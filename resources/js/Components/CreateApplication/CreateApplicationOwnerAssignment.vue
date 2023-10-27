@@ -65,8 +65,8 @@ onMounted(() => {
   <div>
     <div class="text-xl font-semibold text-neutral-800">Application Owner</div>
     <div></div>
-    <div class="mt-7 flex flex-wrap gap-x-5 gap-y-3">
-      <div class="min-w-80">
+    <div class="mt-3 grid grid-cols-1 gap-x-5 gap-y-3 md:grid-cols-2">
+      <div class="w-full">
         <div class="text-sm font-semibold">Owner</div>
         <SelectButton
           id="ownerAssignment"
@@ -83,7 +83,7 @@ onMounted(() => {
           }"
         />
       </div>
-      <div class="w-80" v-if="groups.length === 0 || groups.length > 1">
+      <div class="w-full" v-if="groups.length === 0 || groups.length > 1">
         <div class="text-sm font-semibold">Group</div>
         <GroupSelect
           class="mt-2"

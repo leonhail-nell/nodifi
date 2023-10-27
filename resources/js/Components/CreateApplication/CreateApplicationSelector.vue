@@ -29,7 +29,7 @@ const emits = defineEmits<{
 </script>
 
 <template>
-  <div class="grid grid-cols-2 gap-x-5 gap-y-3">
+  <div class="grid grid-cols-1 gap-x-5 gap-y-3 md:grid-cols-2">
     <RadioButtonSelection
       v-for="option in options"
       :key="option.display"

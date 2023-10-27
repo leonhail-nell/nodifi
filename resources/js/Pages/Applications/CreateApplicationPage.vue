@@ -77,7 +77,7 @@ function handleSubmit() {
   <div class="h-full">
     <Head title="Create Application" />
 
-    <div class="mx-auto mt-6 w-[620px] p-6" v-if="!application.guid">
+    <div class="mx-auto mt-6 max-w-3xl p-6" v-if="!application.guid">
       <div class="text-4xl font-bold text-neutral-800">New Application</div>
       <div class="mt-9 flex flex-col space-y-9">
         <div>

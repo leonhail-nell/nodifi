@@ -13,7 +13,7 @@ function onNewScenario() {
 </script>
 
 <template>
-  <div class="flex w-full max-w-2xl flex-col items-center justify-center pb-6">
+  <div class="mx-auto flex min-w-3xl flex-col items-center rounded-md bg-primary-100 py-6">
     <div class="mb-6 text-xl font-bold text-primary-600">Your scenario has been created.</div>
     <div class="flex gap-6">
       <Button @click="onViewScenarios" label="View Scenarios" />

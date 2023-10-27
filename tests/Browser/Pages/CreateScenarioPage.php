@@ -26,9 +26,18 @@ class CreateScenarioPage extends Page
     {
         return [
             '@prev-step' => '#createScenarioPreviousStep',
-            '@next-step' => '#createScenarioNextStep',
-            '@consumer' => '#createScenarioConsumerButton',
-            '@commercial' => '#createScenarioCommercialButton',
+            '@next-step' => '#selectScenarioTypeNextStep',
+            '@submit-step' => '#customerDetailsNextStep',
+            '@own-assignment' => '#ownerAssignment div[aria-label="Me"]',
+            '@other-assignment' => '#ownerAssignment div[aria-label="Other User"]',
+            '@group-select-owner-assignment' => '.group-select-input',
+            '@group-select-filter-input' => '.group-select-filter-input',
+            '@second-group-option' => '#secondGroupOption',
+            '@user-select-owner-assignment' => '.user-select-input',
+            '@user-select-filter-input' => '.user-select-filter-input',
+            '@other-user-option' => '#otherUserOption',
+            '@consumer' => '#consumer',
+            '@commercial' => '#commercial',
             '@name' => '#scenarioName',
             '@abn' => '#scenarioAbn',
             '@gst-yes' => '#scenarioGst div[aria-label="Yes"]',
@@ -69,9 +78,9 @@ class CreateScenarioPage extends Page
             ->type('@notes', $notes)
             ->scrollIntoView('@name')
             ->click($gst ? '@gst-yes' : '@gst-no')
-            ->scrollIntoView('@next-step')
+            ->scrollIntoView('@submit-step')
             ->pause(500)
-            ->click('@next-step');
+            ->click('@submit-step');
     }
 
     public function doConsumerForm(
@@ -88,8 +97,32 @@ class CreateScenarioPage extends Page
             ->type('@strengths', $strengths)
             ->type('@concerns', $concerns)
             ->type('@notes', $notes)
-            ->scrollIntoView('@next-step')
+            ->scrollIntoView('@submit-step')
             ->pause(500)
-            ->click('@next-step');
+            ->click('@submit-step');
+    }
+
+    public function selectGroup(
+        Browser $browser,
+        string $group,
+    ) {
+        $browser->click('@group-select-owner-assignment')
+            ->waitForTransition()
+            ->type('@group-select-filter-input', $group)
+            ->waitForTransition()
+            ->click('@second-group-option')
+            ->waitForTransition();
+    }
+
+    public function selectUser(
+        Browser $browser,
+        string $user,
+    ) {
+        $browser->click('@user-select-owner-assignment')
+            ->waitForTransition()
+            ->type('@user-select-filter-input', $user)
+            ->waitForTransition()
+            ->click('@other-user-option')
+            ->waitForTransition();
     }
 }

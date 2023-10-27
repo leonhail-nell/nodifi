@@ -7,7 +7,6 @@ namespace Tests\Browser;
 use App\Enums\Scenarios\ScenarioType;
 use App\Models\Application\Group;
 use Laravel\Dusk\Browser;
-use Tests\Browser\Components\OwnerAssignmentModal;
 use Tests\Browser\Pages\CreateScenarioPage;
 use Tests\TenantedDuskTestCase;
 
@@ -21,17 +20,40 @@ class CreateScenarioTest extends TenantedDuskTestCase
      */
     public function it_creates_commercial_scenario_for_registered_user(): void
     {
-        $this->resolveActor('user')->userSetting()->update([
+        $user = $this->resolveActor('user');
+        $user->userSetting()->update([
             'can_select_app_owner_own' => 1,
             'can_select_scenario' => 1,
         ]);
+        $secondGroup = Group::factory()->create([
+            'name' => 'Second Group',
+            'slug' => 'Second Group',
+        ]);
+        $user->groups()->save($secondGroup);
 
-        $this->browse(function (Browser $browser) {
+        $this->browse(function (Browser $browser) use ($secondGroup, $user) {
             $browser
-                ->loginAs($this->resolveActor('user'))
+                ->loginAs($user)
                 ->visit(new CreateScenarioPage)
                 ->waitForTransition()
+                ->assertSee('New Scenario')
+                ->assertSee('Application Owner')
+                ->assertSee('Owner')
+                ->assertSee('Me')
+                ->assertSee('Other User')
+                ->assertSee('Group')
+                ->assertSee('Select Group')
+                ->assertSee('Scenario Type')
+                ->assertSee('Scenario Type')
+                ->assertSee('Consumer')
+                ->assertSee('Commercial')
+                ->selectGroup($secondGroup->name)
                 ->selectScenarioType(ScenarioType::Commercial)
+                ->waitUntilMissing('@next-step .p-disabled', 2)
+                ->scrollIntoView('@next-step')
+                ->waitForTransition()
+                ->click('@next-step')
+                ->waitForTransition()
                 ->doCommercialForm(
                     name: '',
                     abn: '',
@@ -76,25 +98,44 @@ class CreateScenarioTest extends TenantedDuskTestCase
             'can_select_app_owner_others' => 1,
             'can_select_scenario' => 1,
         ]);
-        $user->groups()->save(Group::factory()->create([
+        $otherUser = $user->factory()->active()->create([
+            'first_name' => 'Other user',
+            'last_name' => 'Other user',
+            'username' => 'Other user',
+        ]);
+        $secondGroup = Group::factory()->create([
             'name' => 'Second Group',
-        ]));
+            'slug' => 'Second Group',
+        ]);
+        $user->groups()->save($secondGroup);
+        $otherUser->groups()->save($secondGroup);
 
-        $this->browse(function (Browser $browser) use ($user) {
+        $this->browse(function (Browser $browser) use ($user, $secondGroup, $otherUser) {
             $browser
                 ->loginAs($user)
                 ->visit(new CreateScenarioPage)
-                ->waitForTransition()
+                ->assertSee('New Scenario')
+                ->assertSee('Application Owner')
+                ->assertSee('Owner')
+                ->assertSee('Me')
+                ->assertSee('Other User')
+                ->assertSee('Group')
+                ->assertSee('Select Group')
+                ->assertSee('Scenario Type')
+                ->assertSee('Scenario Type')
+                ->assertSee('Consumer')
+                ->assertSee('Commercial')
+                ->click('@other-assignment')
+                ->assertSee('Other User')
+                ->assertSee('Select User')
+                ->selectGroup($secondGroup->name)
+                ->selectUser($otherUser->username)
                 ->selectScenarioType(ScenarioType::Consumer)
+                ->waitUntilMissing('@next-step .p-disabled', 2)
+                ->scrollIntoView('@next-step')
                 ->waitForTransition()
-                ->within(new OwnerAssignmentModal, fn (Browser $browser) => $browser
-                    ->selectAnotherUser()
-                    ->selectUser('testing.user')
-                    ->assertGroupIsSelected('Testing Group')
-                    ->selectMe()
-                    ->selectGroup('Second Group')
-                    ->confirm()
-                )
+                ->click('@next-step')
+                ->waitForTransition()
                 ->doConsumerForm(
                     name: '',
                     description: '',

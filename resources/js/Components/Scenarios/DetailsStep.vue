@@ -72,29 +72,30 @@ watch(
 </script>
 
 <template>
-  <div class="w-full max-w-2xl">
-    <div class="col-span-12 grid w-full gap-x-6 px-6 md:grid-cols-12">
-      <div class="col-span-12">
-        <label class="font-medium" for="scenarioName">Scenario Name</label>
-        <div class="mt-2">
-          <InputText
-            v-model="form.name"
-            class="w-full"
-            :class="[v.name.$errors.length && 'p-invalid']"
-            id="scenarioName"
-            type="text"
-            @blur="v.name.$touch()"
-          />
-          <small class="p-error" id="scenarioNameError">{{ v.name.$errors[0]?.$message || '&nbsp;' }}</small>
-        </div>
+  <div class="w-full">
+    <div class="w-full">
+      <label class="text-sm font-semibold" for="scenarioName">Name</label>
+      <div class="text-xs text-gray-500">This is a name to help you identify a scenario.</div>
+      <div class="mt-2">
+        <InputText
+          v-model="form.name"
+          class="w-full"
+          :class="[v.name.$errors.length && 'p-invalid']"
+          id="scenarioName"
+          type="text"
+          @blur="v.name.$touch()"
+        />
+        <small class="p-error" id="scenarioNameError">{{ v.name.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
+    </div>
 
-      <div class="col-span-6" v-if="scenarioType === EnumsScenariosScenarioType.Commercial">
-        <label class="font-medium" for="scenarioAbn">ABN</label>
+    <div v-if="scenarioType === EnumsScenariosScenarioType.Commercial" class="grid grid-cols-1 gap-x-3 md:grid-cols-2">
+      <div class="w-full">
+        <label class="text-sm font-semibold" for="scenarioAbn">ABN</label>
         <div class="mt-2">
           <InputText
             v-model="form.abn"
-            class="w-full"
+            class="h-11 w-full"
             :class="[v.abn.$errors.length && 'p-invalid']"
             id="scenarioAbn"
             type="text"
@@ -103,16 +104,15 @@ watch(
           <small class="p-error" id="scenarioAbnError">{{ v.abn.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
       </div>
-
-      <div class="col-span-6" v-if="scenarioType === EnumsScenariosScenarioType.Commercial">
-        <label class="font-medium" for="scenarioGst">Registered for GST?</label>
+      <div class="w-full">
+        <label class="text-sm font-semibold" for="scenarioGst">Registered for GST?</label>
         <div class="mt-2">
           <SelectButton
             @change="(value) => onGstChanged(value.value)"
             v-model="gst"
             :options="gstOptions"
             option-label="name"
-            class="col-span-2 flex w-full justify-between"
+            class="col-span-2 flex h-11 w-full justify-between"
             id="scenarioGst"
             type="text"
             :pt="{
@@ -124,94 +124,110 @@ watch(
           <small class="p-error" id="scenarioGstError">&nbsp;</small>
         </div>
       </div>
+    </div>
 
-      <div class="col-span-12" v-if="scenarioType === EnumsScenariosScenarioType.Commercial">
-        <label class="font-medium" for="scenarioFinances">Finances Available</label>
-        <div class="mt-2">
-          <Textarea
-            v-model="form.financialsAvailable"
-            class="w-full resize-none"
-            :class="[v.financialsAvailable.$errors.length && 'p-invalid']"
-            id="scenarioFinances"
-            type="text"
-            :auto-resize="false"
-            rows="4"
-            @blur="v.financialsAvailable.$touch()"
-          />
-          <small class="p-error" id="scenarioFinancesError">{{
-            v.financialsAvailable.$errors[0]?.$message || '&nbsp;'
-          }}</small>
-        </div>
+    <div v-if="scenarioType === EnumsScenariosScenarioType.Commercial">
+      <label class="text-sm font-semibold" for="scenarioFinances">Finances Available</label>
+      <div class="text-xs text-gray-500">
+        Please detail what financial or supporting documentation is available, if any.
       </div>
-
-      <div class="col-span-6">
-        <label class="font-medium" for="scenarioDescription">Description</label>
-        <div class="mt-2">
-          <Textarea
-            v-model="form.description"
-            class="w-full resize-none"
-            :class="[v.description.$errors.length && 'p-invalid']"
-            id="scenarioDescription"
-            type="text"
-            :auto-resize="false"
-            rows="4"
-            @blur="v.description.$touch()"
-          />
-          <small class="p-error" id="scenarioDescriptionError">{{
-            v.description.$errors[0]?.$message || '&nbsp;'
-          }}</small>
-        </div>
+      <div class="mt-2">
+        <Textarea
+          v-model="form.financialsAvailable"
+          class="w-full resize-none"
+          :class="[v.financialsAvailable.$errors.length && 'p-invalid']"
+          id="scenarioFinances"
+          type="text"
+          :auto-resize="false"
+          rows="4"
+          @blur="v.financialsAvailable.$touch()"
+        />
+        <small class="p-error" id="scenarioFinancesError">{{
+          v.financialsAvailable.$errors[0]?.$message || '&nbsp;'
+        }}</small>
       </div>
+    </div>
 
-      <div class="col-span-6">
-        <label class="font-medium" for="scenarioStrengths">Strengths</label>
-        <div class="mt-2">
-          <Textarea
-            v-model="form.strengths"
-            class="w-full resize-none"
-            :class="[v.strengths.$errors.length && 'p-invalid']"
-            id="scenarioStrengths"
-            type="text"
-            :auto-resize="false"
-            rows="4"
-            @blur="v.strengths.$touch()"
-          />
-          <small class="p-error" id="scenarioStrengthsError">{{ v.strengths.$errors[0]?.$message || '&nbsp;' }}</small>
-        </div>
+    <div class="w-full">
+      <label class="text-sm font-semibold" for="scenarioDescription">Scenario Description</label>
+      <div class="text-xs text-gray-500">
+        This provides the LMG Asset Finance Referral Hub the basics of the scenario, such as what the applicant is
+        looking to purchase.
       </div>
-
-      <div class="col-span-6">
-        <label class="font-medium" for="scenarioConcerns">Concerns</label>
-        <div class="mt-2">
-          <Textarea
-            v-model="form.concerns"
-            class="w-full resize-none"
-            :class="[v.concerns.$errors.length && 'p-invalid']"
-            id="scenarioConcerns"
-            type="text"
-            :auto-resize="false"
-            rows="4"
-            @blur="v.concerns.$touch()"
-          />
-          <small class="p-error" id="scenarioConcernsError">{{ v.concerns.$errors[0]?.$message || '&nbsp;' }}</small>
-        </div>
+      <div class="mt-2">
+        <Textarea
+          v-model="form.description"
+          class="w-full resize-none"
+          :class="[v.description.$errors.length && 'p-invalid']"
+          id="scenarioDescription"
+          type="text"
+          :auto-resize="false"
+          rows="4"
+          @blur="v.description.$touch()"
+        />
+        <small class="p-error" id="scenarioDescriptionError">{{
+          v.description.$errors[0]?.$message || '&nbsp;'
+        }}</small>
       </div>
+    </div>
 
-      <div class="col-span-6">
-        <label class="font-medium" for="scenarioNotes">Notes</label>
-        <div class="mt-2">
-          <Textarea
-            v-model="form.notes"
-            class="w-full resize-none"
-            :class="[v.notes.$errors.length && 'p-invalid']"
-            id="scenarioNotes"
-            type="text"
-            :auto-resize="false"
-            rows="4"
-            @blur="v.notes.$touch()"
-          />
-          <small class="p-error" id="scenarioNotesError">{{ v.notes.$errors[0]?.$message || '&nbsp;' }}</small>
-        </div>
+    <div class="w-full">
+      <label class="text-sm font-semibold" for="scenarioStrengths">Strengths</label>
+      <div class="text-xs text-gray-500">List any factors you see as being strengths for the application.</div>
+      <div class="mt-2">
+        <Textarea
+          v-model="form.strengths"
+          class="w-full resize-none"
+          :class="[v.strengths.$errors.length && 'p-invalid']"
+          id="scenarioStrengths"
+          type="text"
+          :auto-resize="false"
+          rows="4"
+          @blur="v.strengths.$touch()"
+        />
+        <small class="p-error" id="scenarioStrengthsError">{{ v.strengths.$errors[0]?.$message || '&nbsp;' }}</small>
+      </div>
+    </div>
+
+    <div class="w-full">
+      <label class="text-sm font-semibold" for="scenarioConcerns">Concerns</label>
+      <div class="text-xs text-gray-500">
+        List any issues you feel are a concern for the application that may impact the ability for the loan to be
+        approved.
+      </div>
+      <div class="mt-2">
+        <Textarea
+          v-model="form.concerns"
+          class="w-full resize-none"
+          :class="[v.concerns.$errors.length && 'p-invalid']"
+          id="scenarioConcerns"
+          type="text"
+          :auto-resize="false"
+          rows="4"
+          @blur="v.concerns.$touch()"
+        />
+        <small class="p-error" id="scenarioConcernsError">{{ v.concerns.$errors[0]?.$message || '&nbsp;' }}</small>
+      </div>
+    </div>
+
+    <div class="w-full">
+      <label class="text-sm font-semibold" for="scenarioNotes">Additional Information</label>
+      <div class="text-xs text-gray-500">
+        Please provide any additional information you feel is relevant to the application so the LMG Asset Finance team
+        can best answer the scenario.
+      </div>
+      <div class="mt-2">
+        <Textarea
+          v-model="form.notes"
+          class="w-full resize-none"
+          :class="[v.notes.$errors.length && 'p-invalid']"
+          id="scenarioNotes"
+          type="text"
+          :auto-resize="false"
+          rows="4"
+          @blur="v.notes.$touch()"
+        />
+        <small class="p-error" id="scenarioNotesError">{{ v.notes.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
     </div>
   </div>

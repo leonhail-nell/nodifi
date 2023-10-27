@@ -1,4 +1,4 @@
 import DetailsStep from './DetailsStep.vue';
-import TypeStep from './TypeStep.vue';
+import ScenarioTypes from './ScenarioTypes.vue';
 
-export { DetailsStep, TypeStep };
+export { DetailsStep, ScenarioTypes };

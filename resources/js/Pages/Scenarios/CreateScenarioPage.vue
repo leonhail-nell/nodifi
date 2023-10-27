@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { Step, Stepper } from '@/Components';
-import { Title } from '@/Components/Common/Page';
+import { CreateApplicationOwnerAssignment } from '@/Components/CreateApplication';
 import CompletedStep from '@/Components/Scenarios/CompletedStep.vue';
 import DetailsStep from '@/Components/Scenarios/DetailsStep.vue';
-import TypeStep from '@/Components/Scenarios/TypeStep.vue';
-import { useErrors, useOwnerAssignmentModal } from '@/Composables';
+import ScenarioTypes from '@/Components/Scenarios/ScenarioTypes.vue';
+import { useErrors } from '@/Composables';
 import { SCENARIO_DETAILS_VALIDATOR_NAME } from '@/Constants/Scenarios';
 import {
   EnumsScenariosScenarioType,
@@ -15,23 +15,33 @@ import {
 import { Head, useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { useStepper } from '@vueuse/core';
+import { camelCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 const loading = ref(false);
+const selectedLoanType = ref<TypeOfEnumsScenariosScenarioType | undefined>();
+const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>();
+const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
+
+const isValidScenarios = computed(() => selectedGroup.value?.id && selectedUser.value?.id && selectedLoanType.value);
 
 const v = useVuelidate();
 const { toastErrors } = useErrors();
-const { open, onSubmit } = useOwnerAssignmentModal();
 const stepper = useStepper({
   type: {
     title: 'Select Scenario Type',
+    isValid: () => isValidScenarios.value,
     back: null,
-    next: null,
+    next: {
+      label: 'Next',
+      action: () => onSubmitScenario(),
+    },
   },
   details: {
-    title: 'Enter Customer Details',
+    title: 'Customer Details',
+    isValid: () => true,
     back: {
       label: 'Back',
       action: () => stepper.goToPrevious(),
@@ -61,15 +71,16 @@ const form = useForm<ScenarioForm>({
 });
 
 onMounted(() => toastErrors());
-onSubmit((options) => {
-  form.owner = options.user.id;
-  form.group = options.group.id;
-  stepper.goToNext();
-});
 
-function onTypeStepCompleted(type: TypeOfEnumsScenariosScenarioType) {
+function onScenarioSelected(type: TypeOfEnumsScenariosScenarioType) {
+  selectedLoanType.value = type;
   form.type = type;
-  open();
+}
+
+function onSubmitScenario() {
+  form.owner = selectedUser.value?.id;
+  form.group = selectedGroup.value?.id;
+  stepper.goToNext();
 }
 
 function onDetailsStepChanged(details: ScenarioDetails) {
@@ -93,48 +104,54 @@ async function onDetailsStepCompleted() {
 </script>
 
 <template>
-  <Head title="New Scenario" />
+  <div class="w-full">
+    <Head title="New Scenario" />
 
-  <Title page="New" sub-page="Scenario" />
+    <div class="mx-auto mt-6 max-w-3xl p-6">
+      <div class="flex flex-col justify-between">
+        <div v-if="!stepper.isLast.value" class="text-4xl font-bold text-neutral-800">New Scenario</div>
+        <Stepper :step="stepper.index.value">
+          <Step>
+            <div class="mt-9 flex w-full flex-col">
+              <CreateApplicationOwnerAssignment
+                @selected-user="selectedUser = $event"
+                @selected-group="selectedGroup = $event"
+              />
+              <div class="text-neutralbg-red-800 mb-3 mt-6 text-xl font-semibold">Scenario Type</div>
+              <ScenarioTypes :model-value="selectedLoanType" @update:model-value="onScenarioSelected" />
+            </div>
+          </Step>
 
-  <div class="mt-6 w-full max-w-5xl rounded-xl border border-gray-100 bg-white shadow-sm">
-    <div class="flex flex-col justify-between">
-      <div class="mx-6 mb-6 mt-6 text-3xl font-bold text-primary-600">{{ stepper.current.value.title }}</div>
+          <Step>
+            <DetailsStep class="mt-9 flex w-full flex-col" :scenario-type="form.type" @changed="onDetailsStepChanged" />
+          </Step>
 
-      <Stepper :step="stepper.index.value">
-        <Step>
-          <TypeStep @completed="onTypeStepCompleted" />
-        </Step>
+          <Step>
+            <CompletedStep class="mt-9" />
+          </Step>
+        </Stepper>
 
-        <Step>
-          <DetailsStep :scenario-type="form.type" @changed="onDetailsStepChanged" />
-        </Step>
+        <div class="flex justify-between py-6">
+          <div>
+            <Button
+              id="createScenarioPreviousStep"
+              v-if="!stepper.isFirst.value && stepper.current.value.back"
+              @click="stepper.current.value.back?.action && stepper.current.value.back.action()"
+              :disabled="loading"
+              outlined
+              :label="stepper.current.value.back.label"
+            />
+          </div>
 
-        <Step>
-          <CompletedStep />
-        </Step>
-      </Stepper>
-
-      <div class="flex h-32 items-end justify-between gap-x-2 rounded-b-xl bg-primary-100 p-6">
-        <div>
-          <Button
-            id="createScenarioPreviousStep"
-            v-if="!stepper.isFirst.value && stepper.current.value.back"
-            @click="stepper.current.value.back?.action && stepper.current.value.back.action()"
-            :disabled="loading"
-            outlined
-            :label="stepper.current.value.back.label"
-          />
-        </div>
-
-        <div>
-          <Button
-            id="createScenarioNextStep"
-            v-if="stepper.current.value.next"
-            @click="stepper.current.value.next && stepper.current.value.next.action()"
-            :disabled="loading"
-            :label="stepper.current.value.next.label"
-          />
+          <div>
+            <Button
+              :id="`${camelCase(stepper.current.value.title)}NextStep`"
+              v-if="stepper.current.value.next"
+              @click="stepper.current.value.next && stepper.current.value.next.action()"
+              :disabled="!stepper.current.value.isValid() || loading"
+              :label="stepper.current.value.next.label"
+            />
+          </div>
         </div>
       </div>
     </div>
