@@ -37,11 +37,11 @@ use Inertia\Inertia;
 
 class ApplicationController extends Controller
 {
-    public function show(Application $application)
+    public function show(Application $application, Request $request)
     {
         return match ($application->isCommercial()) {
-            true => redirect()->route('inertia.applications.roles', $application),
-            false => redirect()->route('inertia.applications.people', $application),
+            true => redirect()->route('inertia.applications.roles', ['application' => $application, 'embed' => $request->get('embed')]),
+            false => redirect()->route('inertia.applications.people', ['application' => $application, 'embed' => $request->get('embed')]),
         };
     }
 

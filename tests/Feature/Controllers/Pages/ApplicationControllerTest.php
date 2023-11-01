@@ -237,6 +237,22 @@ class ApplicationControllerTest extends TenantedTestCase
             ]);
     }
 
+    /** @test */
+    public function it_redirects_with_embed_parameter()
+    {
+        $application = Application::factory()->commercialIndividual()->withOccupancies()->create();
+
+        $this->actingAs($this->resolveActor('admin'))
+            ->get(route('inertia.applications.show', [
+                'application' => $application->guid,
+                'embed' => 'mycrm',
+            ]))
+            ->assertRedirectToRoute('inertia.applications.roles', [
+                'application' => $application->guid,
+                'embed' => 'mycrm',
+            ]);
+    }
+
     /**
      * @test
      */
