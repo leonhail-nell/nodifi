@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self assetFinance()
  * @method static self propertyFinance()
@@ -12,6 +16,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isUnsecured(int|string $value = null)
  * @method static bool isNovatedLease(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class LoanType extends Value
 {
 }

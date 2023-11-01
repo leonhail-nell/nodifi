@@ -8,6 +8,7 @@ import GroupSelect from './GroupSelect.vue';
 import Logo from './Logo.vue';
 import NodDatePicker from './NodDatePicker.vue';
 import Notification from './Notification.vue';
+import OwnerAssignment from './OwnerAssignment.vue';
 import PersonCards from './PersonCards.vue';
 import RadioButtonSelection from './RadioButtonSelection.vue';
 import SettingsTabs from './SettingsTabs.vue';
@@ -28,6 +29,7 @@ export {
   Logo,
   NodDatePicker,
   Notification,
+  OwnerAssignment,
   PersonCards,
   RadioButtonSelection,
   SettingsTabs,

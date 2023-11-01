@@ -6,7 +6,7 @@ defineProps<{ form: any }>();
 </script>
 
 <template>
-  <div class="grid grid-cols-1 px-6 lg:grid-cols-2">
+  <div class="grid grid-cols-1 lg:grid-cols-2">
     <div class="mt-4 overflow-hidden sm:rounded-lg">
       <div class="px-4 py-6 sm:px-6">
         <h3 class="text-xl font-semibold leading-7 text-gray-900">Summary</h3>

@@ -12,8 +12,10 @@ declare global {
 }
 
 export type Option = {
-  id: string | number;
+  id: string | number | boolean;
   value: string;
+  isDisabled?: boolean;
+  isHidden?: boolean;
 };
 
 export interface Paginator<T> {
@@ -55,3 +57,6 @@ export interface PaginatorMeta {
 }
 
 export type UnwrapArray<T> = T extends Array<infer U> ? U : T;
+
+export type User = App.Data.UserData | App.Data.UserListData;
+export type Group = App.Data.Groups.GroupData | App.Data.Groups.GroupListData;

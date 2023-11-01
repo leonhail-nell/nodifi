@@ -63,10 +63,10 @@ defineEmits<{
 </script>
 
 <template>
-  <div class="h-full w-full">
-    <div class="mx-auto flex h-full max-w-2xl flex-col">
-      <div class="col-span-12 grid gap-x-6 px-6 md:grid-cols-12">
-        <div class="col-span-12 mb-4 text-2xl text-primary-400">Customer Details</div>
+  <div class="mb-5 w-full">
+    <div class="mx-auto flex h-full max-w-3xl flex-col">
+      <div class="col-span-12 grid gap-x-6 md:grid-cols-12">
+        <div class="col-span-12 mb-4 text-xl font-semibold text-neutral-800">Customer Details</div>
         <div class="col-span-6">
           <label class="font-medium" for="person_1_first_name">First Name</label>
           <div class="mt-2">
@@ -75,7 +75,7 @@ defineEmits<{
               @update:model-value="$emit('update:firstname', $event)"
               class="w-full"
               :class="[v.firstname.$errors.length && 'p-invalid']"
-              id="person-1-first-name"
+              id="tnfFirstname"
               type="text"
               @blur="v.firstname.$touch()"
             />
@@ -90,7 +90,7 @@ defineEmits<{
               @update:model-value="$emit('update:lastname', $event)"
               class="w-full"
               :class="[v.lastname.$errors.length && 'p-invalid']"
-              id="person-1-last-name"
+              id="tnfLastname"
               type="text"
               @blur="v.lastname.$touch()"
             />
@@ -107,7 +107,7 @@ defineEmits<{
               @update:model-value="$emit('update:mobile', $event)"
               class="w-full"
               :class="[v.mobile.$errors.length && 'p-invalid']"
-              id="last-name"
+              id="tnfMobileNumber"
               mask="9999 999 999"
               :unmask="true"
               slot-char=""
@@ -126,7 +126,7 @@ defineEmits<{
               @update:model-value="$emit('update:otherPhone', $event)"
               :class="[v.otherPhone.$errors.length && 'p-invalid']"
               class="w-full"
-              id="person-1-other-phone"
+              id="tnfOtherPhoneNumber"
               type="text"
               @blur="v.otherPhone.$touch()"
             />
@@ -135,7 +135,7 @@ defineEmits<{
             }}</small>
           </div>
         </div>
-        <div class="col-span-6">
+        <div class="col-span-12">
           <label class="font-medium" for="person-1-email">Email</label>
           <div class="mt-2">
             <InputText
@@ -143,7 +143,7 @@ defineEmits<{
               @update:model-value="$emit('update:email', $event)"
               class="w-full"
               :class="[v.email.$errors.length && 'p-invalid']"
-              id="person-1-email"
+              id="tnfEmail"
               type="text"
               @blur="v.email.$touch()"
             />
@@ -158,7 +158,7 @@ defineEmits<{
               @update:model-value="$emit('update:notes', $event)"
               class="w-full resize-none"
               :class="[v.notes.$errors.length && 'p-invalid']"
-              id="notes"
+              id="tnfNotes"
               type="text"
               :auto-resize="false"
               rows="4"

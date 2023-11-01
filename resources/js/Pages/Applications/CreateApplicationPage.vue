@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { RadioButtonSelection } from '@/Components';
+import { OwnerAssignment } from '@/Components/Common';
 import FlexAppIFrame from '@/Components/Common/FlexAppIFrame.vue';
-import { CreateApplicationOwnerAssignment, CreateApplicationSelector } from '@/Components/CreateApplication';
-import { type Option } from '@/Components/CreateApplication/CreateApplicationSelector.vue';
 import { useSharedData } from '@/Composables';
 import { BusinessApplicantType, ConsumerApplicantType, loanTypes } from '@/Constants/Applications/createApplication';
+import type { Option } from '@/Types';
 import { NodifiEnumValuesAppLoanType } from '@/Types';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
@@ -24,10 +25,10 @@ const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>(
 const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
 
 const isBusinessUse = computed(() => {
-  return selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
+  return (
+    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
     selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.BusinessFunding
-    ? true
-    : false;
+  );
 });
 
 const applicantTypes = computed(() => {
@@ -50,14 +51,14 @@ const createApplicationDisabled = computed(
     !selectedApplicantType.value
 );
 
-function onSelectLoanType(loanType: Option | undefined) {
-  selectedLoanType.value = loanType;
+function onSelectLoanType(value: string | boolean) {
+  selectedLoanType.value = loanTypes(user).find((option) => option.id === value);
   selectedApplicantType.value = undefined;
   confirmBusinessUse.value = false;
 }
 
-function onSelectApplicantType(loanType: Option | undefined) {
-  selectedApplicantType.value = loanType;
+function onSelectApplicantType(value: string | boolean) {
+  selectedApplicantType.value = applicantTypes.value.find((option) => option.id === value);
 }
 
 const form = useForm({});
@@ -67,7 +68,7 @@ function handleSubmit() {
     .transform(() => ({
       group_id: selectedGroup.value?.id,
       owner_user_id: selectedUser.value?.id,
-      template: selectedApplicantType.value?.value,
+      template: selectedApplicantType.value?.id,
     }))
     .submit('post', route('inertia.applications.store'));
 }
@@ -81,20 +82,28 @@ function handleSubmit() {
       <div class="text-4xl font-bold text-neutral-800">New Application</div>
       <div class="mt-9 flex flex-col space-y-9">
         <div>
-          <CreateApplicationOwnerAssignment
-            @selected-user="selectedUser = $event"
-            @selected-group="selectedGroup = $event"
+          <OwnerAssignment
+            :selected-group="selectedGroup"
+            :selected-user="selectedUser"
+            @update:selected-user="selectedUser = $event"
+            @update:selected-group="selectedGroup = $event"
           />
         </div>
         <div>
           <div class="text-xl font-semibold text-neutral-800">Loan Type</div>
-          <CreateApplicationSelector
-            class="mt-4"
-            :model-value="selectedLoanType"
-            :disabled="false"
-            :options="loanTypes(user)"
-            @on-changed="onSelectLoanType($event)"
-          ></CreateApplicationSelector>
+          <div class="mt-4 grid grid-cols-1 gap-x-5 gap-y-3 md:grid-cols-2">
+            <RadioButtonSelection
+              v-for="option in loanTypes(user)"
+              :key="String(option.id)"
+              class="min-h-12 min-w-80"
+              :model-value="String(selectedLoanType?.id)"
+              :value="String(option.id)"
+              :display="option.value"
+              :disable="option.isDisabled"
+              :hide="option.isHidden"
+              @update:model-value="onSelectLoanType"
+            />
+          </div>
         </div>
         <div v-if="selectedLoanType">
           <div class="text-xl font-semibold text-neutral-800">Applicant Type</div>
@@ -109,13 +118,19 @@ function handleSubmit() {
               I confirm that the asset being purchased is for more than 50% business use
             </label>
           </div>
-          <CreateApplicationSelector
-            class="mt-7"
-            :model-value="selectedApplicantType"
-            :disabled="isBusinessUse && !confirmBusinessUse"
-            :options="applicantTypes"
-            @on-changed="onSelectApplicantType($event)"
-          ></CreateApplicationSelector>
+          <div class="mt-4 grid grid-cols-1 gap-x-5 gap-y-3 md:grid-cols-2">
+            <RadioButtonSelection
+              v-for="option in applicantTypes"
+              :key="String(option.id)"
+              class="min-h-12 min-w-80"
+              :model-value="String(selectedApplicantType?.id)"
+              :value="String(option.id)"
+              :display="option.value"
+              :disable="option.isDisabled"
+              :hide="option.isHidden"
+              @update:model-value="onSelectApplicantType"
+            />
+          </div>
         </div>
         <div class="flex justify-end pb-6">
           <Button
@@ -123,7 +138,7 @@ function handleSubmit() {
             size="small"
             class="!font-bold"
             @click="handleSubmit"
-            :disabled="createApplicationDisabled"
+            :disabled="createApplicationDisabled || form.processing"
             >Create Application</Button
           >
         </div>

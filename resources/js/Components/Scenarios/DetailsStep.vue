@@ -111,6 +111,7 @@ watch(
             @change="(value) => onGstChanged(value.value)"
             v-model="gst"
             :options="gstOptions"
+            :unselectable="true"
             option-label="name"
             class="col-span-2 flex h-11 w-full justify-between"
             id="scenarioGst"

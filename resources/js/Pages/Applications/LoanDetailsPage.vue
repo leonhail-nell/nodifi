@@ -204,7 +204,7 @@ const LoanAmount = computed(() => ({
         <GridItem title="Lender" :value="application.loan.lender?.name" />
         <GridItem title="Loan Reference" :value="application.loan.lenderReference || '-'" />
         <GridItem title="Finance for Business Purpose" :value="application.loan.financeForBusiness ? 'Yes' : 'No'" />
-        <GridItem title="Loan Type" :value="application.loan.loanType" />
+        <GridItem title="Loan Type" :value="application.loan.loanType ?? ''" />
         <GridItem
           v-if="showRowItem(application.type, LoanRows.LoanReason)"
           title="Personal Loan Reason"

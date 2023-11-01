@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import type { LoanType } from '@/Components';
-import { CustomerDetailsStep, LoanTypeStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
-import { useOwnerAssignmentModal } from '@/Composables';
+import { CustomerDetailsStep, RequirementsStep, Step, Stepper, SuccessStep } from '@/Components';
 import { CustomerDetailsStepValidator } from '@/Constants';
+import type { TickFlickLoanTypeOption } from '@/Types';
+import { NodifiEnumValuesAppLoanType } from '@/Types';
 import { useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { useStepper } from '@vueuse/core';
+import { camelCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
-import { ref } from 'vue';
-import { Title } from '../Common/Page';
-import type { Requirement } from './RequirementsStep.vue';
+import { computed, ref } from 'vue';
+import type { Acknowledgement } from './RequirementsStep.vue';
 
 const form = useForm<{
-  group_id: string | null;
-  owner_user_id: string | null;
+  group_id?: number;
+  owner_user_id?: number;
   loan_type: string;
   application_type: string;
   finance_for_business_purposes: 'No' | 'Yes';
@@ -25,8 +25,8 @@ const form = useForm<{
   person_1_other_phone: string;
   notes: string;
 }>({
-  group_id: null,
-  owner_user_id: null,
+  group_id: undefined,
+  owner_user_id: undefined,
   loan_type: '',
   application_type: '',
   finance_for_business_purposes: 'No',
@@ -40,7 +40,41 @@ const form = useForm<{
 
 const v = useVuelidate();
 defineProps<{ success: boolean }>();
-const acceptedRequirements = ref<Requirement[]>([]);
+const acceptedAcknowledgements = ref<Acknowledgement[]>([]);
+
+const acknowledgements = ref<Acknowledgement[]>([
+  {
+    id: 'acknowledgement1',
+    value: false,
+    label:
+      'The customer is aware I am making this referral to Nodifi and that they will be receiving an SMS from Nodifi requesting digital privacy consent',
+  },
+  {
+    id: 'acknowledgement2',
+    value: false,
+    label: 'I have not quoted any rates, repayments, or lender recommendations to the client',
+  },
+]);
+
+const selectedUser = ref<App.Data.UserData | App.Data.UserListData | undefined>();
+const selectedGroup = ref<App.Data.Groups.GroupData | App.Data.Groups.GroupListData | undefined>();
+const selectedLoanType = ref<TickFlickLoanTypeOption>();
+const confirmBusinessUse = ref(false);
+
+const isBusinessUse = computed(
+  () =>
+    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.CommercialAsset ||
+    selectedLoanType.value?.value === NodifiEnumValuesAppLoanType.BusinessFunding
+);
+
+const isValidRequirements = computed(
+  () =>
+    acceptedAcknowledgements.value.length === acknowledgements.value.length &&
+    selectedUser.value &&
+    selectedGroup.value &&
+    selectedLoanType.value &&
+    (!isBusinessUse.value || confirmBusinessUse.value)
+);
 
 async function submit() {
   if (await v.value.$getResultsForChild(CustomerDetailsStepValidator)?.$validate()) {
@@ -52,27 +86,27 @@ async function submit() {
   }
 }
 
+function saveRequirements() {
+  form.group_id = selectedGroup.value?.id;
+  form.owner_user_id = selectedUser.value?.id;
+  form.loan_type = String(selectedLoanType.value?.loanType);
+  form.application_type = String(selectedLoanType.value?.applicationType);
+  form.finance_for_business_purposes = confirmBusinessUse.value ? 'Yes' : 'No';
+  stepper.goToNext();
+}
+
 const stepper = useStepper({
   requirements: {
     title: 'Requirements',
-    isValid: () => acceptedRequirements.value.length === requirements.value.length,
+    isValid: () => isValidRequirements.value,
     back: {
       label: 'Back',
       action: () => stepper.goToPrevious(),
     },
     next: {
       label: 'Next',
-      action: () => stepper.goToNext(),
+      action: () => saveRequirements(),
     },
-  },
-  loan_type: {
-    title: 'Loan Type',
-    isValid: () => true,
-    back: {
-      label: 'Back',
-      action: () => stepper.goToPrevious(),
-    },
-    next: null,
   },
   customer_details: {
     title: 'Customer Details',
@@ -96,8 +130,8 @@ const stepper = useStepper({
       label: 'Start Again',
       action: () => {
         form.defaults({
-          group_id: null || '',
-          owner_user_id: form.owner_user_id ?? '',
+          group_id: undefined,
+          owner_user_id: form.owner_user_id ?? undefined,
           loan_type: '',
           application_type: '',
           finance_for_business_purposes: 'No',
@@ -109,83 +143,70 @@ const stepper = useStepper({
           notes: '',
         });
         form.reset();
-        acceptedRequirements.value = [];
+        selectedLoanType.value = undefined;
+        confirmBusinessUse.value = false;
+        acknowledgements.value = acknowledgements.value.map((ack) => ({
+          ...ack,
+          value: false,
+        }));
+        acceptedAcknowledgements.value = [];
         stepper.goTo('requirements');
       },
     },
   },
 });
-
-const { open, onSubmit } = useOwnerAssignmentModal();
-onSubmit((data) => {
-  form.owner_user_id = String(data.user.id);
-  form.group_id = String(data.group.id);
-  stepper.goToNext();
-});
-
-const requirements = ref<Requirement[]>([
-  {
-    id: 'req1',
-    label:
-      'The customer is aware I am making this referral to Nodifi and that they will be receiving an SMS from Nodifi requesting digital privacy consent',
-  },
-  { id: 'req2', label: 'I have not quoted any rates, repayments, or lender recommendations to the client' },
-]);
-
-function onClickLoanType(loanType: LoanType) {
-  form['loan_type'] = loanType.loanType;
-  form['application_type'] = loanType.applicationType;
-  open();
-}
 </script>
 
 <template>
-  <Title page="New" sub-page="Tick n Flick" />
-  <div class="mt-6 h-fit rounded-xl bg-white p-6 shadow-md sm:h-1 sm:min-h-2xl">
-    <div class="flex h-full flex-col">
-      <div class="grow">
-        <Stepper :step="stepper.index.value">
-          <Step>
-            <RequirementsStep :requirements="requirements" v-model:accepted-requirements="acceptedRequirements" />
-          </Step>
-          <Step>
-            <LoanTypeStep
-              @clicked="onClickLoanType"
-              @confirm-business-use="form['finance_for_business_purposes'] = 'Yes'"
-            />
-          </Step>
-          <Step class="grow">
-            <CustomerDetailsStep
-              v-model:firstname="form.person_1_first_name"
-              v-model:lastname="form.person_1_last_name"
-              v-model:mobile="form.person_1_mobile"
-              v-model:other-phone="form.person_1_other_phone"
-              v-model:email="form.person_1_email"
-              v-model:notes="form.notes"
-            />
-          </Step>
-          <Step class="flex grow items-center justify-center self-start">
-            <SuccessStep class="self-start" :form="form" />
-          </Step>
-        </Stepper>
+  <div class="mx-auto mt-6 max-w-3xl p-6">
+    <div class="text-4xl font-bold text-neutral-800">New Tick’n’Flick</div>
+    <div class="mt-9 flex flex-col space-y-9">
+      <Stepper :step="stepper.index.value">
+        <Step>
+          <RequirementsStep
+            :is-business-use="isBusinessUse"
+            v-model:confirm-business-use="confirmBusinessUse"
+            v-model:selected-group="selectedGroup"
+            v-model:selected-user="selectedUser"
+            v-model:selected-loan-type="selectedLoanType"
+            v-model:accepted-acknowledgements="acceptedAcknowledgements"
+            v-model:business-use-confirmation="confirmBusinessUse"
+            :acknowledgements="acknowledgements"
+          />
+        </Step>
+        <Step class="grow">
+          <CustomerDetailsStep
+            v-model:firstname="form.person_1_first_name"
+            v-model:lastname="form.person_1_last_name"
+            v-model:mobile="form.person_1_mobile"
+            v-model:other-phone="form.person_1_other_phone"
+            v-model:email="form.person_1_email"
+            v-model:notes="form.notes"
+          />
+        </Step>
+        <Step class="grow">
+          <SuccessStep :form="form" />
+        </Step>
+      </Stepper>
+    </div>
+    <div class="flex justify-between gap-x-2">
+      <div>
+        <Button
+          v-if="!stepper.isFirst.value && stepper.current.value.back"
+          id="createTicknFlickPreviousStep"
+          @click="stepper.current.value.back?.action && stepper.current.value.back.action()"
+          outlined
+          :label="stepper.current.value.back.label"
+        ></Button>
       </div>
-      <div class="flex justify-between gap-x-2">
-        <div>
-          <Button
-            v-if="!stepper.isFirst.value && stepper.current.value.back"
-            @click="stepper.current.value.back?.action && stepper.current.value.back.action()"
-            outlined
-            :label="stepper.current.value.back.label"
-          ></Button>
-        </div>
-        <div>
-          <Button
-            v-if="stepper.current.value.next"
-            @click="stepper.current.value.next && stepper.current.value.next.action()"
-            :disabled="!stepper.current.value.isValid() || form.processing"
-            :label="stepper.current.value.next.label"
-          ></Button>
-        </div>
+      <div>
+        <Button
+          v-if="stepper.current.value.next"
+          :id="`${camelCase(stepper.current.value.next.label)}Step`"
+          @click="stepper.current.value.next && stepper.current.value.next.action()"
+          :disabled="!stepper.current.value.isValid() || form.processing"
+          :label="stepper.current.value.next.label"
+        ></Button>
       </div>
     </div>
   </div>

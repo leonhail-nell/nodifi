@@ -1,57 +1,56 @@
 <script setup lang="ts">
 import { useSharedData } from '@/Composables';
 import { features } from '@/Services/features';
+import type { Group, Option, User } from '@/Types';
 import SelectButton from 'primevue/selectbutton';
 import { computed, onMounted, ref } from 'vue';
 import { GroupSelect, UserSelect } from '../Common';
-import { type Option } from './CreateApplicationSelector.vue';
 
-type User = App.Data.UserData | App.Data.UserListData;
-type Group = App.Data.Groups.GroupData | App.Data.Groups.GroupListData;
+defineProps<{
+  selectedUser?: User;
+  selectedGroup?: Group;
+}>();
 
 const emit = defineEmits<{
-  (event: 'selectedUser', payload?: User): void;
-  (event: 'selectedGroup', payload?: Group): void;
+  (event: 'update:selectedUser', payload?: User): void;
+  (event: 'update:selectedGroup', payload?: Group): void;
 }>();
 
 const { user } = useSharedData();
 
-const groups = ref<Group[]>([]);
-const selectedUser = ref<User | undefined>();
-const selectedGroup = ref<Group | undefined>();
 const submissionOption = ref<Option>();
 const submissionOptions = ref<Option[]>([
-  { display: 'Me', value: true, disable: !features.selectAppOwnerOwn(user) },
-  { display: 'Other User', value: false, disable: !features.selectAppOwnerOthers(user) },
+  { value: 'Me', id: true, isDisabled: !features.selectAppOwnerOwn(user) },
+  { value: 'Other User', id: false, isDisabled: !features.selectAppOwnerOthers(user) },
 ]);
-const isOwnSubmission = computed(() => submissionOption?.value?.value === true);
+
+const isOwnSubmission = computed(() => submissionOption?.value?.id === true);
 
 async function onChangeOwnerSubmission(option: Option) {
   submissionOption.value = option;
-  selectedGroup.value = undefined;
-  emit('selectedGroup', undefined);
-  assignUser(user);
+  emit('update:selectedGroup', undefined);
+  if (option.value) {
+    assignUser(user);
+  }
 }
 
 function assignUser(user?: User) {
-  selectedUser.value = user;
-  emit('selectedUser', user);
+  emit('update:selectedUser', user);
 }
 
 function handleSelectGroup(group?: Group) {
-  emit('selectedGroup', group);
+  emit('update:selectedGroup', group);
   if (!isOwnSubmission.value) {
-    selectedUser.value = undefined;
-    emit('selectedUser', undefined);
+    emit('update:selectedUser', undefined);
   }
 }
 
 function setInitialState() {
   if (features.selectAppOwnerOwn(user)) {
-    submissionOption.value = submissionOptions.value.find((o) => o.value === true);
+    submissionOption.value = submissionOptions.value.find((o) => o.id === true);
     assignUser(user);
   } else if (features.selectAppOwnerOthers(user)) {
-    submissionOption.value = submissionOptions.value.find((o) => o.value === false);
+    submissionOption.value = submissionOptions.value.find((o) => o.id === false);
     assignUser(undefined);
   }
 }
@@ -74,7 +73,8 @@ onMounted(() => {
           @update:model-value="onChangeOwnerSubmission($event)"
           :unselectable="true"
           :options="submissionOptions"
-          option-label="display"
+          option-disabled="disabled"
+          option-label="value"
           class="mt-2"
           :pt="{
             button: () => ({
@@ -83,11 +83,11 @@ onMounted(() => {
           }"
         />
       </div>
-      <div class="w-full" v-if="groups.length === 0 || groups.length > 1">
+      <div class="w-full">
         <div class="text-sm font-semibold">Group</div>
         <GroupSelect
           class="mt-2"
-          v-model="selectedGroup"
+          :model-value="selectedGroup"
           :user="selectedUser?.id"
           @update:model-value="handleSelectGroup"
         />
@@ -97,9 +97,9 @@ onMounted(() => {
       <div class="text-sm font-semibold">Other User</div>
       <UserSelect
         class="mt-2"
-        v-model="selectedUser"
+        :model-value="selectedUser"
         :group="selectedGroup"
-        @update:model-value="emit('selectedUser', $event)"
+        @update:model-value="emit('update:selectedUser', $event)"
       />
     </div>
   </div>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Step, Stepper } from '@/Components';
-import { CreateApplicationOwnerAssignment } from '@/Components/CreateApplication';
+import { RadioButtonSelection, Step, Stepper } from '@/Components';
+import { OwnerAssignment } from '@/Components/Common';
 import CompletedStep from '@/Components/Scenarios/CompletedStep.vue';
 import DetailsStep from '@/Components/Scenarios/DetailsStep.vue';
-import ScenarioTypes from '@/Components/Scenarios/ScenarioTypes.vue';
 import { useErrors } from '@/Composables';
 import { SCENARIO_DETAILS_VALIDATOR_NAME } from '@/Constants/Scenarios';
+import type { Option } from '@/Types';
 import {
   EnumsScenariosScenarioType,
   type ScenarioDetails,
@@ -19,6 +19,17 @@ import { camelCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
 import { computed, onMounted, ref } from 'vue';
+
+const scenariosTypeList: Option[] = [
+  {
+    id: EnumsScenariosScenarioType.Consumer,
+    value: EnumsScenariosScenarioType.Consumer,
+  },
+  {
+    id: EnumsScenariosScenarioType.Commercial,
+    value: EnumsScenariosScenarioType.Commercial,
+  },
+];
 
 const loading = ref(false);
 const selectedLoanType = ref<TypeOfEnumsScenariosScenarioType | undefined>();
@@ -72,9 +83,13 @@ const form = useForm<ScenarioForm>({
 
 onMounted(() => toastErrors());
 
-function onScenarioSelected(type: TypeOfEnumsScenariosScenarioType) {
-  selectedLoanType.value = type;
-  form.type = type;
+function onScenarioSelected(value?: string | boolean) {
+  const val =
+    value === EnumsScenariosScenarioType.Commercial
+      ? EnumsScenariosScenarioType.Commercial
+      : EnumsScenariosScenarioType.Consumer;
+  selectedLoanType.value = val;
+  form.type = val;
 }
 
 function onSubmitScenario() {
@@ -89,6 +104,7 @@ function onDetailsStepChanged(details: ScenarioDetails) {
   form.strengths = details.strengths;
   form.concerns = details.concerns;
   form.notes = details.notes;
+  form.gst = details.gst;
 }
 
 async function onDetailsStepCompleted() {
@@ -113,12 +129,24 @@ async function onDetailsStepCompleted() {
         <Stepper :step="stepper.index.value">
           <Step>
             <div class="mt-9 flex w-full flex-col">
-              <CreateApplicationOwnerAssignment
-                @selected-user="selectedUser = $event"
-                @selected-group="selectedGroup = $event"
+              <OwnerAssignment
+                :selected-group="selectedGroup"
+                :selected-user="selectedUser"
+                @update:selected-user="selectedUser = $event"
+                @update:selected-group="selectedGroup = $event"
               />
               <div class="text-neutralbg-red-800 mb-3 mt-6 text-xl font-semibold">Scenario Type</div>
-              <ScenarioTypes :model-value="selectedLoanType" @update:model-value="onScenarioSelected" />
+              <div class="grid grid-cols-1 gap-x-5 gap-y-3 md:grid-cols-2">
+                <RadioButtonSelection
+                  v-for="option in scenariosTypeList"
+                  :key="String(option.id)"
+                  class="min-h-12 min-w-80"
+                  :model-value="selectedLoanType"
+                  :value="option.value"
+                  :display="String(option.id)"
+                  @update:model-value="onScenarioSelected"
+                />
+              </div>
             </div>
           </Step>
 

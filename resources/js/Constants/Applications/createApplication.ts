@@ -1,70 +1,69 @@
-import { type Option } from '@/Components/CreateApplication/CreateApplicationSelector.vue';
-import { NodifiEnumValuesAppLoanType, NodifiEnumValuesApplicationType } from '@/Types';
-import { features } from './../../Services/features';
+import { features } from '@/Services/features';
+import { NodifiEnumValuesAppLoanType, NodifiEnumValuesApplicationType, type Option } from '@/Types';
 
-export function loanTypes(user: App.Data.UserData): Option[] {
+export function loanTypes(user: App.Data.UserData): Array<Option> {
   return [
     {
-      display: NodifiEnumValuesAppLoanType.CommercialAsset,
+      id: NodifiEnumValuesAppLoanType.CommercialAsset,
       value: NodifiEnumValuesAppLoanType.CommercialAsset,
-      hide: !features.selectAppCommercialAsset(user),
+      isHidden: !features.selectAppCommercialAsset(user),
     },
     {
-      display: NodifiEnumValuesAppLoanType.ConsumerAsset,
+      id: NodifiEnumValuesAppLoanType.ConsumerAsset,
       value: NodifiEnumValuesAppLoanType.ConsumerAsset,
-      hide: !features.selectAppConsumerAsset(user),
+      isHidden: !features.selectAppConsumerAsset(user),
     },
     {
-      display: NodifiEnumValuesAppLoanType.BusinessFunding,
+      id: NodifiEnumValuesAppLoanType.BusinessFunding,
       value: NodifiEnumValuesAppLoanType.BusinessFunding,
-      hide: !features.selectAppCommercialFunding(user),
+      isHidden: !features.selectAppCommercialFunding(user),
     },
     {
-      display: NodifiEnumValuesAppLoanType.PersonalLoan,
+      id: NodifiEnumValuesAppLoanType.PersonalLoan,
       value: NodifiEnumValuesAppLoanType.PersonalLoan,
-      hide: !features.selectAppConsumerPersonal(user),
+      isHidden: !features.selectAppConsumerPersonal(user),
     },
   ];
 }
 
 export const ConsumerApplicantType: Option[] = [
   {
-    display: 'Individual Loan for Single Applicant',
-    value: NodifiEnumValuesApplicationType.ConsumerIndividual,
+    value: 'Individual Loan for Single Applicant',
+    id: NodifiEnumValuesApplicationType.ConsumerIndividual,
   },
   {
-    display: 'Individual Loan & Non-Borrowing Spouse Single Applicant',
-    value: NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse,
+    value: 'Individual Loan & Non-Borrowing Spouse Single Applicant',
+    id: NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse,
   },
   {
-    display: 'Joint Loan with Two Applicants',
-    value: NodifiEnumValuesApplicationType.ConsumerJoint,
+    value: 'Joint Loan with Two Applicants',
+    id: NodifiEnumValuesApplicationType.ConsumerJoint,
   },
 ];
 
 export const BusinessApplicantType: Option[] = [
   {
-    display: 'Company Entity',
-    value: NodifiEnumValuesApplicationType.CommercialCompany,
+    value: 'Company Entity',
+    id: NodifiEnumValuesApplicationType.CommercialCompany,
   },
   {
-    display: 'Partnership Entity',
-    value: NodifiEnumValuesApplicationType.CommercialPartnership,
+    value: 'Partnership Entity',
+    id: NodifiEnumValuesApplicationType.CommercialPartnership,
   },
   {
-    display: 'Sole Trader',
-    value: NodifiEnumValuesApplicationType.CommercialSoleTrader,
+    value: 'Sole Trader',
+    id: NodifiEnumValuesApplicationType.CommercialSoleTrader,
   },
   {
-    display: 'Trust Company Trustee',
-    value: NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee,
+    value: 'Trust Company Trustee',
+    id: NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee,
   },
   {
-    display: 'PAYG Chattel Mortgage',
-    value: NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage,
+    value: 'PAYG Chattel Mortgage',
+    id: NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage,
   },
   {
-    display: 'Trust Individual Trustee',
-    value: NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee,
+    value: 'Trust Individual Trustee',
+    id: NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee,
   },
 ];
