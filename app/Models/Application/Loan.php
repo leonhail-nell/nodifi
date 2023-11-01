@@ -177,6 +177,7 @@ class Loan extends Model
         'actual_broker_fee' => 'double',
         'actual_account_fee' => 'double',
         'actual_writing_rate' => 'double',
+        'actual_lender_id' => 'int',
         'actual_lender_reference' => 'string',
         'other_lender_name' => 'string',
         'actual_partner_split' => 'double',

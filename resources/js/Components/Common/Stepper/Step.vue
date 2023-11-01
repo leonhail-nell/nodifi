@@ -75,7 +75,7 @@ onUnmounted(() => {
     @leave-cancelled="onAfterTransition"
     @enter="onEnterTransition"
   >
-    <div class="flex h-full w-full grow items-center justify-center self-start">
+    <div v-show="stepper.isActive(id)" class="flex h-full w-full grow items-center justify-center self-start">
       <slot></slot>
     </div>
   </Transition>

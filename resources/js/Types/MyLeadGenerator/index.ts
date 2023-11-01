@@ -1,3 +1,4 @@
+import type { TypeOfNodifiEnumValuesSaleType } from '@/Types';
 import type { FunctionalComponent } from 'vue';
 import { LogoList, type LogoType } from './../../Services/logo';
 
@@ -134,7 +135,7 @@ export type ConditionType = keyof typeof Condition;
 
 export type SaleTypeKeys = 'Dealer' | 'PrivateSale' | 'Refinance';
 
-export const SaleType: Record<SaleTypeKeys, App.Nodifi.Enum.Values.SaleType> = {
+export const SaleType: Record<SaleTypeKeys, TypeOfNodifiEnumValuesSaleType> = {
   Dealer: 'Dealer',
   PrivateSale: 'Private Sale',
   Refinance: 'Refinance',

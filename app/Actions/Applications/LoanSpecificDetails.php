@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Applications;
+
+use App\Http\Requests\Pages\Applications\LoanSpecificDetailsRequest;
+use App\Models\Application\Application;
+use App\Nodifi\Concerns\Makeable;
+
+class LoanSpecificDetails
+{
+    use Makeable;
+
+    public function __invoke(Application $application, LoanSpecificDetailsRequest $request)
+    {
+
+        $application->loan->forceFill(array_filter($request->only([
+            'actual_lender_id',
+            'actual_lender_reference',
+            'actual_term_months',
+            'actual_balloon',
+            'actual_customer_rate',
+            'actual_broker_commission_inc_gst',
+            'actual_base_rate',
+            'actual_lender_fees',
+            'actual_lender_id',
+            'actual_payment_frequency',
+            'actual_payment_terms',
+            'actual_monthly_payments',
+            'actual_account_fee',
+            'actual_bank_fees',
+            'actual_broker_fee',
+            'actual_risk_fee',
+            'actual_ppsr_fee',
+            'sale_type',
+        ])))->save();
+    }
+}

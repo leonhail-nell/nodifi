@@ -6,6 +6,8 @@ export function useHttp(): {
   http: Axios;
   getAccessibleUsers: (filter?: string, groupId?: number) => Promise<App.Data.UserListData[]>;
   getAccessibleGroups: (user?: number, filter?: string) => Promise<App.Data.Groups.GroupListData[]>;
+  getApplicationStatuses: () => Promise<App.Data.Applications.ApplicationStatusData>;
+  getLenders: () => Promise<App.Data.LenderData[]>;
 } {
   const vm = getCurrentInstance();
   const http = vm?.appContext.config.globalProperties.$http;
@@ -36,9 +38,19 @@ export function useHttp(): {
     ).data;
   };
 
+  const getApplicationStatuses = async () => {
+    return (await http.get(route('api.v2.application-status-map'))).data;
+  };
+
+  const getLenders = async () => {
+    return (await http.get(route('api.v2.application-lenders'))).data;
+  };
+
   return {
     http,
     getAccessibleUsers,
     getAccessibleGroups,
+    getApplicationStatuses,
+    getLenders,
   };
 }

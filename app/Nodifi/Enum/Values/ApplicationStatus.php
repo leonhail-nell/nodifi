@@ -26,4 +26,49 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ApplicationStatus extends Value
 {
+    public function applicableStages()
+    {
+        return match ($this) {
+            ApplicationStatus::draft() => [
+                ApplicationStage::active(),
+            ],
+            ApplicationStatus::review() => [
+                ApplicationStage::waitingOnDocs(),
+                ApplicationStage::appDocsReceivedNotChecked(),
+                ApplicationStage::readyForSubmission(),
+                ApplicationStage::applicationFormsSent(),
+                ApplicationStage::applicationReview(),
+            ],
+            ApplicationStatus::submitted() => [
+                ApplicationStage::submittedToLender(),
+                ApplicationStage::referredByLender(),
+                ApplicationStage::deferredByLender(),
+            ],
+            ApplicationStatus::approved() => [
+                ApplicationStage::approvedWithConditions(),
+                ApplicationStage::taxInvoiceRequested(),
+                ApplicationStage::insuranceOfferingSent(),
+                ApplicationStage::finalModificationsRFS(),
+                ApplicationStage::finalModificationsWOAA(),
+                ApplicationStage::finalModificationsApproved(),
+            ],
+            ApplicationStatus::committed() => [
+                ApplicationStage::loanDocsRequested(),
+                ApplicationStage::documentsSentToClient(),
+                ApplicationStage::partDocsReceived(),
+                ApplicationStage::docsReceivedNotChecked(),
+                ApplicationStage::sentForSettlement(),
+                ApplicationStage::suspendedSettlement(),
+                ApplicationStage::committedReworkRequired(),
+            ],
+            ApplicationStatus::closedLost() => [
+                ApplicationStage::closedLost(),
+                ApplicationStage::referredOut(),
+            ],
+            ApplicationStatus::closedWon() => [
+                ApplicationStage::closedWon(),
+            ],
+            default => [],
+        };
+    }
 }

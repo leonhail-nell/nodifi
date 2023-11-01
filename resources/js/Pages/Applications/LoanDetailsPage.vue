@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ApplicationActions, GridItem, Logo, PageContainer, Tabs, Title } from '@/Components';
+import { ApplicationActions, GridItem, LoanDetailsForm, Logo, PageContainer, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import {
   ApplicationPages,
@@ -11,15 +11,18 @@ import {
 import { type LogoType } from '@/Services/logo';
 import { NodifiEnumValuesAppLoanType, type KeyOfLoanDetailsConfiguration } from '@/Types';
 import { Head } from '@inertiajs/vue3';
+import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
-import { computed, toRefs } from 'vue';
+import { computed, ref, toRefs } from 'vue';
 
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData;
   };
 }>();
+
+const showDetailsForm = ref(false);
 
 const { application } = toRefs(props);
 
@@ -158,7 +161,7 @@ const LoanAmount = computed(() => ({
             {{ application.loan.lenderReference }}
           </p>
           <p v-if="application.loan.actualCustomerRate" class="text-3xl font-bold">
-            {{ application.loan.actualCustomerRate }}
+            {{ Number(application.loan.actualCustomerRate).toFixed(2) }}%
           </p>
         </div>
       </div>
@@ -172,7 +175,7 @@ const LoanAmount = computed(() => ({
         </div>
         <div v-if="application.loan.actualTermMonths" class="flex flex-col">
           <p class="text-lg font-bold text-primary-500">Loan Term</p>
-          <p class="text-xl font-bold">{{ application.loan.actualTermMonths }}</p>
+          <p class="text-xl font-bold">{{ application.loan.actualTermMonths }} months</p>
         </div>
         <div v-if="showRowItem(application.type, LoanRows.Balloon)" class="flex flex-col">
           <p class="text-lg font-bold text-primary-500">Balloon</p>
@@ -183,7 +186,14 @@ const LoanAmount = computed(() => ({
 
     <div class="mt-10">
       <div class="flex w-full flex-row justify-between">
-        <p class="text-3xl font-bold">Loan Specific Details</p>
+        <div>
+          <div class="flex flex-row items-end">
+            <p class="text-3xl font-bold">Loan Specific Details</p>
+
+            <Button class="!mx-1 h-1" label="Edit" @click="showDetailsForm = true" link />
+          </div>
+        </div>
+
         <div class="flex w-1/6 flex-col rounded-md border border-gray-200 p-4 text-right">
           <p class="text-lg text-gray-400">Total Commissions</p>
           <p class="text-lg font-bold">{{ application.loan.actualBrokerCommission?.currency }}</p>
@@ -200,14 +210,17 @@ const LoanAmount = computed(() => ({
           title="Personal Loan Reason"
           :value="application.loan.personalLoanReason || '-'"
         />
-        <GridItem title="Loan Term" :value="application.loan.actualTermMonths || '-'" />
+        <GridItem
+          title="Loan Term"
+          :value="application.loan.actualTermMonths ? application.loan.actualTermMonths + ' months' : '-'"
+        />
         <GridItem
           v-if="showRowItem(application.type, LoanRows.Balloon)"
           title="Balloon"
           :value="application.loan.actualBalloon?.currency || '-'"
         />
-        <GridItem title="Loan Rate" :value="application.loan.actualCustomerRate || '-'" />
-        <GridItem title="Base Rate" :value="application.loan.actualBaseRate || '-'" />
+        <GridItem title="Loan Rate" :value="Number(application.loan.actualCustomerRate).toFixed(2) + '%' || '-'" />
+        <GridItem title="Base Rate" :value="Number(application.loan.actualBaseRate).toFixed(2) + '%' || '-'" />
         <GridItem title="Brokerage Inc Gst" :value="application.loan.actualBrokerCommission?.currency" />
         <GridItem title="Brokerage Financed" :value="application.loan.actualBrokerFee?.currency" />
         <GridItem title="" class="col-span-2" />
@@ -217,7 +230,7 @@ const LoanAmount = computed(() => ({
           title="Payment Terms"
           :value="application.loan.actualPaymentTerms || '-'"
         />
-        <GridItem title="Regular Monthly Payment inc" :value="application.loan.actualMonthlyPayments?.currency" />
+        <GridItem title="Regular Monthly Payment (AKF)" :value="application.loan.actualMonthlyPayments?.currency" />
         <GridItem title="Monthly Account Keeping Fees (AKF)" :value="application.loan.actualAccountFee?.currency" />
       </div>
     </div>
@@ -243,4 +256,10 @@ const LoanAmount = computed(() => ({
       </div>
     </div>
   </PageContainer>
+  <LoanDetailsForm
+    :loan="application.loan"
+    :application-guid="application.guid"
+    :visible="showDetailsForm"
+    @close="showDetailsForm = false"
+  />
 </template>

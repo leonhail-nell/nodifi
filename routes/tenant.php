@@ -7,6 +7,8 @@ use App\Features\Scenario;
 use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
+use App\Http\Controllers\Api\ApplicationLendersController;
+use App\Http\Controllers\Api\ApplicationStatusController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
@@ -15,8 +17,10 @@ use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
 use App\Http\Controllers\Pages\Applications\CloseApplicationController;
 use App\Http\Controllers\Pages\Applications\InviteApplicantController;
+use App\Http\Controllers\Pages\Applications\LoanSpecificDetailsController;
 use App\Http\Controllers\Pages\Applications\NotesApplicationController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
+use App\Http\Controllers\Pages\Applications\StatusStageController;
 use App\Http\Controllers\Pages\Applications\SubmitApplicationController;
 use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\WithdrawApplicationController;
@@ -125,6 +129,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
             Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
             Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
+            Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
+            Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
 
             // Settings.
             Route::name('settings.')->group(function () {
@@ -165,6 +171,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
 
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
+            Route::get('application-status-map', ApplicationStatusController::class)->name('application-status-map');
+            Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
         })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

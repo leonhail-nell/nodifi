@@ -20,7 +20,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self submittedToLender()
  * @method static self deferredByLender()
  * @method static self referredByLender()
- * @method static self appropvedWithConditions()
+ * @method static self approvedWithConditions()
  * @method static self taxInvoiceRequested()
  * @method static self insuranceOfferingSent()
  * @method static self finalModificationsRFS()

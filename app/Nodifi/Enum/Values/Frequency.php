@@ -4,6 +4,9 @@ namespace App\Nodifi\Enum\Values;
 
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Contracts\MonthlyFrequency;
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self daily()
@@ -21,6 +24,8 @@ use App\Nodifi\Contracts\MonthlyFrequency;
  * @method static bool isHalfYearly(int|string $value = null)
  * @method static bool isAnnual(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
 {
     public function annualMultiplier(): int
