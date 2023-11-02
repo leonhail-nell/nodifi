@@ -20,8 +20,6 @@ enum AdditionalLoanPurpose: string
 
     case CaravanPurchase = 'Caravan Purchase';
 
-    case DebtConsolidation = 'Debt Consolidation';
-
     case DentalExpenses = 'Dental Expenses';
 
     case EducationalExpenses = 'Educational Expenses';
