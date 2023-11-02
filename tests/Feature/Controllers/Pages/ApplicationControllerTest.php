@@ -208,7 +208,7 @@ class ApplicationControllerTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_redirects_to_people_page_on_consumer_application_from_base_route()
+    public function it_redirects_to_loan_details_page_from_base_route()
     {
         $application = Application::factory()->consumerJoint()->withOccupancies()->create();
 
@@ -216,7 +216,7 @@ class ApplicationControllerTest extends TenantedTestCase
             ->get(route('inertia.applications.show', [
                 'application' => $application->guid,
             ]))
-            ->assertRedirectToRoute('inertia.applications.people', [
+            ->assertRedirectToRoute('inertia.applications.loan-details', [
                 'application' => $application->guid,
             ]);
     }
@@ -224,20 +224,6 @@ class ApplicationControllerTest extends TenantedTestCase
     /**
      * @test
      */
-    public function it_redirects_to_roles_page_on_commercial_application_from_base_route()
-    {
-        $application = Application::factory()->commercialIndividual()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.show', [
-                'application' => $application->guid,
-            ]))
-            ->assertRedirectToRoute('inertia.applications.roles', [
-                'application' => $application->guid,
-            ]);
-    }
-
-    /** @test */
     public function it_redirects_with_embed_parameter()
     {
         $application = Application::factory()->commercialIndividual()->withOccupancies()->create();
@@ -247,7 +233,7 @@ class ApplicationControllerTest extends TenantedTestCase
                 'application' => $application->guid,
                 'embed' => 'mycrm',
             ]))
-            ->assertRedirectToRoute('inertia.applications.roles', [
+            ->assertRedirectToRoute('inertia.applications.loan-details', [
                 'application' => $application->guid,
                 'embed' => 'mycrm',
             ]);

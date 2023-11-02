@@ -37,6 +37,11 @@ export function useApplicationTabs(application: Partial<App.Data.Applications.Ap
   });
 
   const applicationTabs: Ref<ApplicationTab[]> = ref([
+    {
+      icon: InboxIcon,
+      label: ApplicationPages.LoanDetails,
+      route: route(ApplicationInertia.LoanDetails, application.guid),
+    },
     ...(application.isCommercial
       ? [
           {
@@ -73,11 +78,15 @@ export function useApplicationTabs(application: Partial<App.Data.Applications.Ap
           },
         ]
       : []),
-    {
-      icon: WalletIcon,
-      label: ApplicationPages.Purchases,
-      route: route(ApplicationInertia.Purchases, application.guid),
-    },
+    ...(!['Business Funding', 'Personal Loan'].includes(application.type as string)
+      ? [
+          {
+            icon: WalletIcon,
+            label: ApplicationPages.Purchases,
+            route: route(ApplicationInertia.Purchases, application.guid),
+          },
+        ]
+      : []),
     {
       icon: IdentificationIcon,
       label: ApplicationPages.References,
@@ -93,20 +102,13 @@ export function useApplicationTabs(application: Partial<App.Data.Applications.Ap
         ]
       : []),
     {
-      icon: InboxIcon,
-      label: ApplicationPages.LoanDetails,
-      route: route(ApplicationInertia.LoanDetails, application.guid),
-    },
-    {
       icon: PencilSquareIcon,
       label: ApplicationPages.Notes,
       route: route(ApplicationInertia.Notes, application.guid),
     },
   ]);
 
-  const applicationRoot = computed(() =>
-    route(application.isCommercial ? ApplicationInertia.Roles : ApplicationInertia.People, application.guid)
-  );
+  const applicationRoot = computed(() => route(ApplicationInertia.LoanDetails, application.guid));
 
   const selectedTab = applicationTabs.value.find((t) =>
     t.route.includes(currentRoute.value as string)

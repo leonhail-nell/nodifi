@@ -25,6 +25,7 @@ class LoanData extends Data
         public string $lenderReference,
         public MoneyData $actualMonthlyPayments,
         public MoneyData $actualBalloon,
+        public MoneyData $totalCommissions,
         public MoneyData $actualBrokerCommission,
         public bool $financeForBusiness,
         public ?LoanType $loanType,
@@ -54,14 +55,22 @@ class LoanData extends Data
     {
         $purchases = $loan->application->purchases()->get();
 
+        $totalCommissions = Money::make($loan->actual_broker_commission_inc_gst)->plus(Money::make($loan->actual_broker_fee))->toFloat();
+        $paymentAndPayoutAmount = Money::make($purchases->sum('purchase_price'))->plus(Money::make($purchases->sum('payout_amount')))->toFloat();
+        $depositAndTradeInAmount = Money::make($purchases->sum('cash_deposit'))->plus(Money::make($purchases->sum('trade_in_amount')))->toFloat();
+        $requiredLoanAmount = $loan->actual_required_loan_amount ?: Money::make($paymentAndPayoutAmount)->minus(Money::make($depositAndTradeInAmount))->toFloat();
+        $totalAmountFinanced = Money::make($requiredLoanAmount)->plus(Money::make($loan->actual_broker_fee))->plus(Money::make($loan->actual_bank_fees))->plus(Money::make($loan->actual_risk_fee))->plus(Money::make($loan->actual_ppsr_fee))->toFloat();
+        $totalBankFees = Money::make($loan->actual_bank_fees)->plus(Money::make($loan->actual_ppsr_fee))->plus(Money::make($loan->actual_risk_fee))->toFloat();
+
         return new static(
             $loan->id,
             KindData::tryFrom($loan->kind),
-            MoneyData::from($loan->sum_purchase_price),
+            MoneyData::from($purchases->sum('purchase_price')),
             LenderData::tryFrom($loan->actualLender),
             $loan->actual_lender_reference ?: '',
             MoneyData::from($loan->actual_monthly_payments),
             MoneyData::from($loan->actual_balloon),
+            MoneyData::from($totalCommissions),
             MoneyData::from($loan->actual_broker_commission_inc_gst),
             YesNo::tryFrom($loan->finance_for_business_purposes ?: YesNo::No->value)->toBoolean(),
             LoanType::tryFrom($loan->loan_type),
@@ -69,25 +78,20 @@ class LoanData extends Data
             $loan->actual_customer_rate ?: null,
             $loan->actual_base_rate ?: null,
             MoneyData::from($loan->actual_broker_fee),
-            Frequency::tryFrom($loan->lender_payment_frequency),
+            Frequency::tryFrom($loan->actual_payment_frequency),
             $loan->actual_payment_terms ?: '',
             MoneyData::from($loan->actual_account_fee),
             SaleType::tryFrom($loan->sale_type),
-            MoneyData::from($loan->actual_total_amount_financed),
+            MoneyData::from($totalAmountFinanced),
             MoneyData::from($purchases->sum('cash_deposit')),
             MoneyData::from($purchases->sum('trade_in_amount')),
             MoneyData::from($purchases->sum('payout_amount')),
-            MoneyData::from($loan->lender_loan_amount),
+            MoneyData::from($requiredLoanAmount),
             MoneyData::from($loan->actual_broker_fee),
             MoneyData::from($loan->actual_bank_fees),
             MoneyData::from($loan->actual_risk_fee),
             MoneyData::from($loan->actual_ppsr_fee),
-            MoneyData::from(
-                Money::make($loan->actual_bank_fees)
-                    ->plus(Money::make($loan->actual_ppsr_fee))
-                    ->plus(Money::make($loan->actual_risk_fee))
-                    ->toFloat()
-            ),
+            MoneyData::from($totalBankFees),
             $loan->personal_loan_reason ?: '',
         );
     }

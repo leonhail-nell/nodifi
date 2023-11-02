@@ -29,7 +29,7 @@ class CloneApplicationControllerTest extends TenantedTestCase
                 'application' => $application->guid,
             ]))
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/RolesPage')
+                ->component('Applications/LoanDetailsPage')
             );
 
         $this->assertEquals(2, Application::count());

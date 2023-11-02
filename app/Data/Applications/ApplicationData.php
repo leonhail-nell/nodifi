@@ -90,7 +90,7 @@ class ApplicationData extends Data
             MoneyData::from($incomes->sum('net_monthly_amount')),
             MoneyData::from(
                 Money::make($incomes->sum('net_monthly_amount'), 'AUD')
-                    ->minus(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses())
+                    ->minus(SumOfExpenses::make($expenses)->monthlyTotalExpenses())
                     ->toFloat()
             ),
             $application->notes ?: '',

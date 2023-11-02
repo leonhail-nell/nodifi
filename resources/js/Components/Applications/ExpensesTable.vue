@@ -43,7 +43,7 @@ defineProps<{
     <ColumnGroup type="footer">
       <Row>
         <Column
-          :footer="`Total Monthly General Expenses: ${person.totalMonthlyExpenses.currency}`"
+          :footer="`Total Monthly General Expenses: ${person.totalExpenses.totalHouseholdExpenses.currency}`"
           :colspan="2"
           class="!text-right"
         />

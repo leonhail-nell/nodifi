@@ -12,7 +12,7 @@ export const ApplicationPages = {
   Status: 'Status',
   MyApp: 'MyAPP',
   View: 'View',
-  Edit: 'Edit',
+  Edit: 'Edit Application',
   Invite: 'Invite',
   SubmitToHub: 'Submit to Hub',
   SubmitToLender: 'Submit to Lender',

@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { useHttp } from '@/Composables';
 import { ApplicationInertia } from '@/Constants';
-import { NodifiEnumValuesFrequency, NodifiEnumValuesPaymentTerm, NodifiEnumValuesSaleType } from '@/Types';
+import {
+  NodifiEnumValuesAppLoanType,
+  NodifiEnumValuesFrequency,
+  NodifiEnumValuesPaymentTerm,
+  NodifiEnumValuesSaleType,
+} from '@/Types';
 import { useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { helpers, required } from '@vuelidate/validators';
@@ -12,11 +17,11 @@ import Divider from 'primevue/divider';
 import Dropdown from 'primevue/dropdown';
 import InputNumber from 'primevue/inputnumber';
 import InputText from 'primevue/inputtext';
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 
 const props = defineProps<{
   loan: App.Data.Applications.LoanData;
-  applicationGuid: string;
+  application: App.Data.Applications.ApplicationData;
   visible: boolean;
 }>();
 
@@ -27,6 +32,11 @@ const emits = defineEmits<{
 const { getLenders } = useHttp();
 
 const lendersOptions = ref();
+
+const isPersonalOrBusiness = computed(
+  () =>
+    props.application.type === (NodifiEnumValuesAppLoanType.PersonalLoan || NodifiEnumValuesAppLoanType.BusinessFunding)
+);
 
 const form = reactive({
   actual_lender_id: props.loan.lender?.id,
@@ -45,6 +55,8 @@ const form = reactive({
   actual_risk_fee: Number(props.loan.riskFee.value),
   actual_ppsr_fee: Number(props.loan.ppsrFee.value),
   sale_type: props.loan.saleType,
+  actual_required_loan_amount: Number(props.loan.requiredLoanAmount.value),
+  personal_loan_reason: props.loan.personalLoanReason,
 });
 
 const v = useVuelidate(
@@ -97,15 +109,20 @@ const v = useVuelidate(
     sale_type: {
       required: helpers.withMessage('Please select a Sale Type.', required),
     },
+    actual_required_loan_amount: {
+      required: helpers.withMessage('Please enter a Required Loan Amount.', required),
+    },
+    personal_loan_reason: {
+      required: helpers.withMessage('Please enter a Loan Reason.', required),
+    },
   },
   form
 );
 
 const paymentFrequencyOptions = ref([
+  { id: NodifiEnumValuesFrequency.Weekly, value: 'Weekly' },
+  { id: NodifiEnumValuesFrequency.Fortnightly, value: 'Fortnightly' },
   { id: NodifiEnumValuesFrequency.Monthly, value: 'Monthly' },
-  { id: NodifiEnumValuesFrequency.Quarterly, value: 'Quarterly' },
-  { id: NodifiEnumValuesFrequency.HalfYearly, value: 'Half Yearly' },
-  { id: NodifiEnumValuesFrequency.Annual, value: 'Annual' },
 ]);
 
 const loanTermOptions = ref([
@@ -128,10 +145,6 @@ const saleTypeOptions = ref([
   { id: NodifiEnumValuesSaleType.PrivateSale, value: 'Private Sale' },
   { id: NodifiEnumValuesSaleType.Refinance, value: 'Refinance' },
   { id: NodifiEnumValuesSaleType.SaleBuyback, value: 'Sale Buyback' },
-  { id: NodifiEnumValuesSaleType.PreApproval, value: 'Pre Approval' },
-  { id: NodifiEnumValuesSaleType.Purchase, value: 'Purchase' },
-  { id: NodifiEnumValuesSaleType.TopUp, value: 'Top Up' },
-  { id: NodifiEnumValuesSaleType.Variation, value: 'Variation' },
 ]);
 
 async function handleSubmit() {
@@ -139,7 +152,7 @@ async function handleSubmit() {
     useForm(form).submit(
       'post',
       route(ApplicationInertia.EditLoanDetails, {
-        application: props.applicationGuid,
+        application: props.application.guid,
       }),
       {
         preserveScroll: true,
@@ -209,7 +222,7 @@ onMounted(async () => {
           v.actual_term_months.$errors[0]?.$message || '&nbsp;'
         }}</small>
       </div>
-      <div class="flex flex-col">
+      <div v-if="!isPersonalOrBusiness" class="flex flex-col">
         <p class="text-sm font-bold leading-6">Balloon</p>
         <InputNumber
           v-model="form.actual_balloon"
@@ -227,6 +240,7 @@ onMounted(async () => {
           v.actual_balloon.$errors[0]?.$message || '&nbsp;'
         }}</small>
       </div>
+      <div v-else></div>
       <div class="flex flex-col">
         <p class="text-sm font-bold leading-6">Loan Rate</p>
         <InputNumber
@@ -238,6 +252,8 @@ onMounted(async () => {
           }"
           mode="decimal"
           suffix="%"
+          :min-fraction-digits="2"
+          :max-fraction-digits="2"
           :max="100"
           :min="0"
           :step="0.25"
@@ -256,6 +272,8 @@ onMounted(async () => {
             'p-invalid': v.actual_base_rate.$errors?.length,
           }"
           mode="decimal"
+          :min-fraction-digits="2"
+          :max-fraction-digits="2"
           :max="100"
           :min="0"
           :step="0.25"
@@ -355,7 +373,7 @@ onMounted(async () => {
     </div>
     <p class="text-xl font-bold">Fees and Requirements</p>
     <div class="mt-4 grid grid-cols-3 gap-5 md:grid-cols-4">
-      <div class="flex flex-col">
+      <div v-if="!isPersonalOrBusiness" class="flex flex-col">
         <p class="text-sm font-bold leading-6">Sale Type</p>
         <Dropdown
           v-model="form.sale_type"
@@ -366,7 +384,40 @@ onMounted(async () => {
         />
         <small class="p-error" id="inviteApplicantEmailError">{{ v.sale_type.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
-      <div></div>
+      <div v-else class="flex flex-col">
+        <p class="text-sm font-bold leading-6">Required Loan Amount</p>
+        <InputNumber
+          v-model="form.actual_required_loan_amount"
+          type="text"
+          @blur="v.actual_required_loan_amount.$touch()"
+          class="w-full"
+          mode="currency"
+          currency="AUD"
+          locale="en-AU"
+          :class="[v.actual_required_loan_amount.$errors.length && 'p-invalid']"
+          placeholder="Required Loan Amount"
+          :max="100000"
+          :min="0"
+        />
+        <small class="p-error" id="inviteApplicantEmailError">{{
+          v.actual_required_loan_amount.$errors[0]?.$message || '&nbsp;'
+        }}</small>
+      </div>
+      <div v-if="isPersonalOrBusiness" class="flex flex-col">
+        <p class="text-sm font-bold leading-6">Loan Reason</p>
+        <InputText
+          v-model="form.personal_loan_reason"
+          type="text"
+          @blur="v.personal_loan_reason.$touch()"
+          class="w-full"
+          :class="[v.personal_loan_reason.$errors.length && 'p-invalid']"
+          placeholder="Loan Reason"
+        />
+        <small class="p-error" id="inviteApplicantEmailError">{{
+          v.personal_loan_reason.$errors[0]?.$message || '&nbsp;'
+        }}</small>
+      </div>
+      <div v-else></div>
       <div></div>
       <div></div>
       <div class="flex flex-col">

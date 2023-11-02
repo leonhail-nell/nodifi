@@ -34,6 +34,8 @@ class LoanSpecificDetails
             'actual_risk_fee',
             'actual_ppsr_fee',
             'sale_type',
+            'personal_loan_reason',
+            'actual_required_loan_amount',
         ])))->save();
     }
 }

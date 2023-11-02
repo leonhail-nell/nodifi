@@ -39,10 +39,7 @@ class ApplicationController extends Controller
 {
     public function show(Application $application, Request $request)
     {
-        return match ($application->isCommercial()) {
-            true => redirect()->route('inertia.applications.roles', ['application' => $application, 'embed' => $request->get('embed')]),
-            false => redirect()->route('inertia.applications.people', ['application' => $application, 'embed' => $request->get('embed')]),
-        };
+        return redirect()->route('inertia.applications.loan-details', ['application' => $application, 'embed' => $request->get('embed')]);
     }
 
     public function edit(Request $request, Application $application)

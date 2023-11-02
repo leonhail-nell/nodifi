@@ -53,7 +53,7 @@ const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
       <ColumnGroup type="footer">
         <Row>
           <Column
-            :footer="`Total Monthly General Expenses: ${application.totalMonthlyExpenses.currency}`"
+            :footer="`Total Monthly General Expenses: ${application.totalExpenses.totalHouseholdExpenses.currency}`"
             :colspan="2"
             class="!text-right"
           />

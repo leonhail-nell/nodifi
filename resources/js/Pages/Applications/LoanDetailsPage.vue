@@ -119,8 +119,8 @@ const LoanDetails = computed(() => ({
 }));
 
 const LoanAmount = computed(() => ({
-  [NodifiEnumValuesAppLoanType.CommercialAsset]: application.value.loan.purchasePrice?.currency,
-  [NodifiEnumValuesAppLoanType.ConsumerAsset]: application.value.loan.purchasePrice?.currency,
+  [NodifiEnumValuesAppLoanType.CommercialAsset]: application.value.loan.requiredLoanAmount?.currency,
+  [NodifiEnumValuesAppLoanType.ConsumerAsset]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.BusinessFunding]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.requiredLoanAmount?.currency,
 }));
@@ -190,13 +190,13 @@ const LoanAmount = computed(() => ({
           <div class="flex flex-row items-end">
             <p class="text-3xl font-bold">Loan Specific Details</p>
 
-            <Button class="!mx-1 h-1" label="Edit" @click="showDetailsForm = true" link />
+            <Button class="!mx-1 !ml-6" label="Edit" @click="showDetailsForm = true" />
           </div>
         </div>
 
         <div class="flex w-1/6 flex-col rounded-md border border-gray-200 p-4 text-right">
           <p class="text-lg text-gray-400">Total Commissions</p>
-          <p class="text-lg font-bold">{{ application.loan.actualBrokerCommission?.currency }}</p>
+          <p class="text-lg font-bold">{{ application.loan.totalCommissions?.currency }}</p>
         </div>
       </div>
 
@@ -222,7 +222,7 @@ const LoanAmount = computed(() => ({
         <GridItem title="Loan Rate" :value="Number(application.loan.actualCustomerRate).toFixed(2) + '%' || '-'" />
         <GridItem title="Base Rate" :value="Number(application.loan.actualBaseRate).toFixed(2) + '%' || '-'" />
         <GridItem title="Brokerage Inc Gst" :value="application.loan.actualBrokerCommission?.currency" />
-        <GridItem title="Brokerage Financed" :value="application.loan.actualBrokerFee?.currency" />
+        <GridItem title="" class="col-span-1" />
         <GridItem title="" class="col-span-2" />
         <GridItem title="Payment Frequency" :value="application.loan.actualPaymentFrequency || '-'" />
         <GridItem
@@ -258,7 +258,7 @@ const LoanAmount = computed(() => ({
   </PageContainer>
   <LoanDetailsForm
     :loan="application.loan"
-    :application-guid="application.guid"
+    :application="application"
     :visible="showDetailsForm"
     @close="showDetailsForm = false"
   />
