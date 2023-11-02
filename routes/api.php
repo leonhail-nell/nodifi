@@ -69,8 +69,8 @@ Route::middleware([
     PreventAccessFromTenantDomains::class,
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
-    Route::get('/nodificx', NodifiCxController::class)->name('nodificx.iframe')->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
-    Route::get('/nodificx.js', [ServeScriptController::class, 'iframe'])->name('nodificx.iframe');
+    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
+    Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
     Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
     Route::middleware(InitializeTenancyByWidgetSecret::class)->group(function () {
