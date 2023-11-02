@@ -39,7 +39,7 @@ class GenerateEmbedCodeTest extends TenantedTestCase
         );
 
         $this->assertEquals(<<<'DOC'
-<div id="nodifi-widget" style="height: 100%; font-size: 10px !important;"></div>
+<div id="nodifi-widget"></div>
 <script
     async defer
     type="module"
@@ -62,7 +62,7 @@ DOC, $embedCode);
         );
 
         $this->assertEquals(<<<'DOC'
-<div id="nodifi-widget" style="height: 100%; font-size: 10px !important;"></div>
+<div id="nodifi-widget"></div>
 <script
     async defer
     type="module"

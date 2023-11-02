@@ -49,6 +49,7 @@ use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LeadsController;
+use App\Http\Controllers\NodifiCxController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\QuoteSettingsController;
 use App\Http\Controllers\SimpleKycPdfReport;
@@ -67,6 +68,7 @@ Route::middleware([
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
     Route::get('/nodificx.js', ServeScriptController::class)->name('nodificx');
+    Route::get('/nodificx', NodifiCxController::class)->name('nodificx.iframe');
 
     Route::middleware(InitializeTenancyByWidgetSecret::class)->group(function () {
         Route::post('/initialize', InitializeController::class)->name('initialize');
