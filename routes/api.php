@@ -15,6 +15,8 @@
 //    return $request->user();
 //});
 
+use App\Csp\AutomaticPolicy;
+use App\Csp\NodifiPolicy;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
@@ -60,6 +62,7 @@ use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
+use Spatie\Csp\AddCspHeaders;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
@@ -68,7 +71,7 @@ Route::middleware([
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
     Route::get('/nodificx.js', ServeScriptController::class)->name('nodificx');
-    Route::get('/nodificx', NodifiCxController::class)->name('nodificx.iframe');
+    Route::get('/nodificx', NodifiCxController::class)->name('nodificx.iframe')->middleware([AddCspHeaders::class.':'. AutomaticPolicy::class]);
 
     Route::middleware(InitializeTenancyByWidgetSecret::class)->group(function () {
         Route::post('/initialize', InitializeController::class)->name('initialize');

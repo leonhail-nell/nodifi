@@ -39,11 +39,8 @@ export function getElementAttribute() {
 }
 
 export function createAndMountIframe() {
-  const mountingDiv = document.createElement('div');
-  mountingDiv.id = 'nodifi-widget';
-
   const iframe = document.createElement('iframe');
-  iframe.src = `${dataUrl()}widget/nodificx?secret=${getSecretAttribute()}`;
+  iframe.src = `${dataUrl()}widget/nodificx?secret=${getSecretAttribute()}&cxhost=${location.hostname}`;
   iframe.style.height = '100%';
   iframe.style.width = '100%';
 
