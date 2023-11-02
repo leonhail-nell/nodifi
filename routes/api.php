@@ -16,7 +16,6 @@
 //});
 
 use App\Csp\AutomaticPolicy;
-use App\Csp\NodifiPolicy;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
@@ -70,8 +69,9 @@ Route::middleware([
     PreventAccessFromTenantDomains::class,
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
-    Route::get('/nodificx.js', ServeScriptController::class)->name('nodificx');
-    Route::get('/nodificx', NodifiCxController::class)->name('nodificx.iframe')->middleware([AddCspHeaders::class.':'. AutomaticPolicy::class]);
+    Route::get('/nodificx', NodifiCxController::class)->name('nodificx.iframe')->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
+    Route::get('/nodificx.js', [ServeScriptController::class, 'iframe'])->name('nodificx.iframe');
+    Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
     Route::middleware(InitializeTenancyByWidgetSecret::class)->group(function () {
         Route::post('/initialize', InitializeController::class)->name('initialize');

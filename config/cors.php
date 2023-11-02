@@ -62,6 +62,7 @@ return [
      */
     'excepted_routes' => [
         '/widget/nodificx.js',
+        '/widget/nodificx-widget.js',
         '/widget/initialize',
         '/widget/run-quote',
         '/widget/submit',

@@ -13,7 +13,7 @@ export default defineConfig({
     copyPublicDir: false,
     assetsInlineLimit: 12288, // 12KB
     rollupOptions: {
-      input: resolve(__dirname, 'js/widget.ts'),
+      input: [resolve(__dirname, 'js/widget-iframe.ts'), resolve( __dirname, 'js/widget.ts')],
       output: {
         entryFileNames: `[name].js`,
         chunkFileNames: `[name].js`,

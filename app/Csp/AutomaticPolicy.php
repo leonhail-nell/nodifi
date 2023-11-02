@@ -18,9 +18,11 @@ class AutomaticPolicy extends Policy
     {
         $request = request();
 
-        $this->addDirective(
-            Directive::FRAME_ANCESTORS,
-            array_map(fn ($scheme) => "{$scheme}://{$request->get('cxhost')}", ['http', 'https'])
-        );
+        if ($request->has('cxhost')) {
+            $this->addDirective(
+                Directive::FRAME_ANCESTORS,
+                array_map(fn ($scheme) => "{$scheme}://{$request->get('cxhost')}", ['http', 'https'])
+            );
+        }
     }
 }

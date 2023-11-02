@@ -9,7 +9,19 @@ use Illuminate\Support\Facades\Storage;
 
 class ServeScriptController extends Controller
 {
-    public function __invoke()
+    public function iframe()
+    {
+        return response()
+            ->make(
+                Storage::build([
+                    'driver' => 'local',
+                    'root' => public_path(),
+                ])->get('widget/widget-iframe.js')
+            )
+            ->header('Content-Type', 'text/javascript; charset=UTF-8');
+    }
+
+    public function widget()
     {
         return response()
             ->make(

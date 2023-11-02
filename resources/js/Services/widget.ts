@@ -38,31 +38,6 @@ export function getElementAttribute() {
   return attribute;
 }
 
-export function createAndMountIframe() {
-  const iframe = document.createElement('iframe');
-  iframe.src = `${dataUrl()}widget/nodificx?secret=${getSecretAttribute()}&cxhost=${location.hostname}`;
-  iframe.style.height = '100%';
-  iframe.style.width = '100%';
-
-  const nodifiWidget = document.getElementById('nodifi-widget');
-
-  if (!nodifiWidget) {
-    throw Error('No mounting element found');
-  }
-
-  addNodifiWidgetStyles(nodifiWidget).appendChild(iframe);
-}
-
-function addNodifiWidgetStyles(element: HTMLElement) {
-  element.removeAttribute('style');
-  element.style.display = 'flex';
-  element.style.position = 'relative';
-  element.style.flexDirection = 'column';
-  element.style.height = '100%';
-
-  return element;
-}
-
 export const useWidgetFetch = createFetch({
   baseUrl: `${dataUrl()}widget`,
   options: {
