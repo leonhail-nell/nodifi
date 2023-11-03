@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PageContainer, Tabs, Title } from '@/Components';
+import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages } from '@/Constants';
 import { Head, router } from '@inertiajs/vue3';
@@ -28,7 +28,7 @@ function handleSave() {
 
     <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
-        <ApplicationActions :guid="application.guid" />
+        <ApplicationActions :application="application" />
       </template>
     </Title>
 

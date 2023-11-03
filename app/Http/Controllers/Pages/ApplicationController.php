@@ -300,4 +300,20 @@ class ApplicationController extends Controller
                 ->put('loan', LoanData::from($application->loan)),
         ]);
     }
+
+    public function documents(Request $request, Application $application)
+    {
+        return Inertia::render('Applications/DocumentsPage', [
+            'token' => $request->user()->createToken('react-wrapper')->accessToken,
+            'application' => collect(ApplicationData::from($application)),
+        ]);
+    }
+
+    public function taxInvoiceRequest(Request $request, Application $application)
+    {
+        return Inertia::render('Applications/TaxInvoiceRequestPage', [
+            'token' => $request->user()->createToken('react-wrapper')->accessToken,
+            'application' => collect(ApplicationData::from($application)),
+        ]);
+    }
 }

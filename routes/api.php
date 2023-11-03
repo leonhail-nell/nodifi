@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest;
 use App\Http\Controllers\Api\FillApplicationRolesController;
 use App\Http\Controllers\Api\KycSearchController;
@@ -180,6 +181,7 @@ Route::middleware([
             });
 
             Route::prefix('documents')->name('documents.')->group(function () {
+                Route::get('/', ListDocumentsController::class)->name('index');
                 Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)->name('tax-invoice-request.customer');
                 Route::get('tax-invoice-request/lenders', TaxInvoiceRequest\GetLendersController::class)->name('tax-invoice-request.lenders');
             });

@@ -2,14 +2,14 @@ import { AccessibleUsersInput, FieldWrapper, TaxInvoiceRequestCopy } from '@/com
 import { useCopy, useCurrentUser, useCustomer, useLenders } from '@/hooks';
 import { ContentCopy } from '@mui/icons-material';
 import { Autocomplete, Box, Button, Grid, Stack, TextField, Typography } from '@mui/material';
-import { useMemo, useRef, useState } from 'react';
+import { ReactElement, useMemo, useRef, useState } from 'react';
 import {
   TaxInvoiceRequestInvoiceTo,
   TaxInvoiceRequestProps,
   TypeOfTaxInvoiceRequestInvoiceTo,
 } from './TaxInvoiceRequest.types';
 
-export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps) => {
+export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): ReactElement => {
   const { data: customer } = useCustomer(applicationGuid);
   const { data: user, isSuccess: isUserSuccess } = useCurrentUser();
   const { data: lenders, isSuccess: isLenderSuccess } = useLenders();

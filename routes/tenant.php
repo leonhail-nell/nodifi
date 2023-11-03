@@ -117,6 +117,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
             Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
             Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
+            Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
             Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
             Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
             Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
@@ -131,6 +132,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
             Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
             Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
+            Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
 
             // Settings.
             Route::name('settings.')->group(function () {

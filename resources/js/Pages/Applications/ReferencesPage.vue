@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ApplicationActions, ColumnItem, Tabs, Title } from '@/Components';
+import { ApplicationActions, ColumnItem, PageContainer, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages } from '@/Constants';
 import { Head } from '@inertiajs/vue3';

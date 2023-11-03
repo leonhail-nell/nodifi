@@ -26,6 +26,7 @@ export const ApplicationPages = {
   LoanDetails: 'Loan Details',
   Notes: 'Notes',
   EditLoanDetails: 'Edit Loan Details',
+  Documents: 'Documents',
 } as const;
 
 export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof RouterGlobal['routes']> = {
@@ -46,6 +47,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   Notes: 'inertia.applications.notes',
   Status: 'inertia.applications.statusstage',
   EditLoanDetails: 'inertia.applications.loanspecificdetails',
+  Documents: 'inertia.applications.documents',
 };
 
 export * from './asset';

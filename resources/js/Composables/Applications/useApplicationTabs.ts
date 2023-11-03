@@ -1,6 +1,7 @@
 import { ApplicationInertia, ApplicationPages } from '@/Constants';
 import {
   BriefcaseIcon,
+  DocumentIcon,
   IdentificationIcon,
   InboxIcon,
   PencilSquareIcon,
@@ -105,6 +106,11 @@ export function useApplicationTabs(application: Partial<App.Data.Applications.Ap
       icon: PencilSquareIcon,
       label: ApplicationPages.Notes,
       route: route(ApplicationInertia.Notes, application.guid),
+    },
+    {
+      icon: DocumentIcon,
+      label: ApplicationPages.Documents,
+      route: route(ApplicationInertia.Documents, application.guid),
     },
   ]);
 
