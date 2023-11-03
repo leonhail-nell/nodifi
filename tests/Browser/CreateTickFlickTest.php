@@ -12,7 +12,7 @@ use Tests\TenantedDuskTestCase;
 /**
  * @group Browser
  */
-class CreateTicknFlickTest extends TenantedDuskTestCase
+class CreateTickFlickTest extends TenantedDuskTestCase
 {
     /**
      * @test
@@ -91,7 +91,7 @@ class CreateTicknFlickTest extends TenantedDuskTestCase
                 ->fillCustomerDetailsForm(
                     fisrtName: 'bar',
                     lastName: 'foo',
-                    mobile: '0423 443 444',
+                    mobile: '0423443444',
                     otherPhone: '',
                     email: 'foo@gmail.com',
                     notes: 'foooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooo',
@@ -185,7 +185,7 @@ class CreateTicknFlickTest extends TenantedDuskTestCase
                 ->fillCustomerDetailsForm(
                     fisrtName: 'bar',
                     lastName: 'foo',
-                    mobile: '0423 443 444',
+                    mobile: '0423443444',
                     otherPhone: '',
                     email: 'foo@gmail.com',
                     notes: 'foooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooo',
@@ -292,7 +292,7 @@ class CreateTicknFlickTest extends TenantedDuskTestCase
                 ->fillCustomerDetailsForm(
                     fisrtName: 'bar',
                     lastName: 'foo',
-                    mobile: '0423 443 444',
+                    mobile: '0423443444',
                     otherPhone: '',
                     email: 'foo@gmail.com',
                     notes: 'foooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooofoooooofooooofoooo',

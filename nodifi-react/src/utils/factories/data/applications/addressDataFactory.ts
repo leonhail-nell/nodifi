@@ -1,7 +1,7 @@
-import { Factory } from '@/utils/factories/factory';
+import { Factory as BaseFactory } from '@/utils/factories/factory';
 import { faker, fakerEN_AU } from '@faker-js/faker';
 
-export const AddressDataFactory = new (class extends Factory<App.Data.Applications.AddressData> {
+class Factory extends BaseFactory<App.Data.Applications.AddressData> {
   protected override definition() {
     return {
       streetNumber: faker.string.numeric(2),
@@ -40,4 +40,6 @@ export const AddressDataFactory = new (class extends Factory<App.Data.Applicatio
       full: 'Level 1A/262 Marion Rd, Netley SA 5037',
     }));
   }
-})();
+}
+
+export const AddressDataFactory = new Factory();

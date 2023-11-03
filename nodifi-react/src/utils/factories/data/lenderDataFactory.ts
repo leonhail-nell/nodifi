@@ -1,8 +1,8 @@
 import { AddressDataFactory } from '@/utils/factories';
-import { Factory } from '@/utils/factories/factory';
+import { Factory as BaseFactory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
 
-export const LenderDataFactory = new (class extends Factory<App.Data.LenderData> {
+class Factory extends BaseFactory<App.Data.LenderData> {
   protected override definition() {
     return {
       id: faker.helpers.unique(faker.number.int),
@@ -22,4 +22,6 @@ export const LenderDataFactory = new (class extends Factory<App.Data.LenderData>
       address: AddressDataFactory.netley().create(),
     }));
   }
-})();
+}
+
+export const LenderDataFactory = new Factory();

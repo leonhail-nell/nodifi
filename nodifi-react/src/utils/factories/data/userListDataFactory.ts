@@ -1,7 +1,7 @@
-import { Factory } from '@/utils/factories/factory';
+import { Factory as BaseFactory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
 
-export const UserListDataFactory = new (class extends Factory<App.Data.UserListData> {
+class Factory extends BaseFactory<App.Data.UserListData> {
   protected override definition() {
     return {
       id: faker.helpers.unique(faker.number.int),
@@ -28,4 +28,6 @@ export const UserListDataFactory = new (class extends Factory<App.Data.UserListD
       email: 'testing.user@nodifi.com.au',
     }));
   }
-})();
+}
+
+export const UserListDataFactory = new Factory();

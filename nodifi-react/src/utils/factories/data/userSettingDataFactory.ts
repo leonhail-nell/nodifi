@@ -1,7 +1,7 @@
-import { Factory } from '@/utils/factories/factory';
+import { Factory as BaseFactory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
 
-export const UserSettingDataFactory = new (class extends Factory<App.Data.UserSettingData> {
+class Factory extends BaseFactory<App.Data.UserSettingData> {
   protected override definition() {
     return {
       bid: faker.datatype.boolean(),
@@ -28,4 +28,6 @@ export const UserSettingDataFactory = new (class extends Factory<App.Data.UserSe
       assetBroker: faker.datatype.boolean(),
     };
   }
-})();
+}
+
+export const UserSettingDataFactory = new Factory();

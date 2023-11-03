@@ -1,8 +1,8 @@
-import { Factory } from '@/utils/factories/factory';
+import { Factory as BaseFactory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
 
-export const GroupDataFactory = new (class extends Factory<App.Data.Groups.GroupData> {
-  public override definition() {
+class Factory extends BaseFactory<App.Data.Groups.GroupData> {
+  protected override definition() {
     return {
       id: faker.helpers.unique(faker.number.int),
       name: faker.lorem.word(),
@@ -19,4 +19,6 @@ export const GroupDataFactory = new (class extends Factory<App.Data.Groups.Group
       widget: null,
     };
   }
-})();
+}
+
+export const GroupDataFactory = new Factory();

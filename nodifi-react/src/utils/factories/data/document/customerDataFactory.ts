@@ -1,8 +1,8 @@
 import { AddressDataFactory } from '@/utils/factories';
-import { Factory } from '@/utils/factories/factory';
+import { Factory as BaseFactory } from '@/utils/factories/factory';
 import { faker } from '@faker-js/faker';
 
-export const CustomerDataFactory = new (class extends Factory<App.Data.Document.CustomerData> {
+class Factory extends BaseFactory<App.Data.Document.CustomerData> {
   protected override definition() {
     return {
       name: faker.person.fullName(),
@@ -31,4 +31,6 @@ export const CustomerDataFactory = new (class extends Factory<App.Data.Document.
       address: AddressDataFactory.oneTwoThreeFakeStreet().create(),
     }));
   }
-})();
+}
+
+export const CustomerDataFactory = new Factory();
