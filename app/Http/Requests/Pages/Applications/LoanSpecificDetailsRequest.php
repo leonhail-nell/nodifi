@@ -57,12 +57,6 @@ class LoanSpecificDetailsRequest extends FormRequest
             'actual_ppsr_fee' => [
                 'numeric',
             ],
-            'actual_required_loan_amount' => [
-                'numeric',
-            ],
-            'personal_loan_reason' => [
-                'string',
-            ],
         ];
     }
 }

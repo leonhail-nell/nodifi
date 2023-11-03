@@ -109,12 +109,6 @@ const v = useVuelidate(
     sale_type: {
       required: helpers.withMessage('Please select a Sale Type.', required),
     },
-    actual_required_loan_amount: {
-      required: helpers.withMessage('Please enter a Required Loan Amount.', required),
-    },
-    personal_loan_reason: {
-      required: helpers.withMessage('Please enter a Loan Reason.', required),
-    },
   },
   form
 );
@@ -382,40 +376,24 @@ onMounted(async () => {
           option-label="value"
           option-value="id"
         />
-        <small class="p-error" id="inviteApplicantEmailError">{{ v.sale_type.$errors[0]?.$message || '&nbsp;' }}</small>
       </div>
       <div v-else class="flex flex-col">
         <p class="text-sm font-bold leading-6">Required Loan Amount</p>
         <InputNumber
           v-model="form.actual_required_loan_amount"
           type="text"
-          @blur="v.actual_required_loan_amount.$touch()"
           class="w-full"
           mode="currency"
           currency="AUD"
           locale="en-AU"
-          :class="[v.actual_required_loan_amount.$errors.length && 'p-invalid']"
           placeholder="Required Loan Amount"
           :max="100000"
           :min="0"
         />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.actual_required_loan_amount.$errors[0]?.$message || '&nbsp;'
-        }}</small>
       </div>
       <div v-if="isPersonalOrBusiness" class="flex flex-col">
         <p class="text-sm font-bold leading-6">Loan Reason</p>
-        <InputText
-          v-model="form.personal_loan_reason"
-          type="text"
-          @blur="v.personal_loan_reason.$touch()"
-          class="w-full"
-          :class="[v.personal_loan_reason.$errors.length && 'p-invalid']"
-          placeholder="Loan Reason"
-        />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.personal_loan_reason.$errors[0]?.$message || '&nbsp;'
-        }}</small>
+        <InputText v-model="form.personal_loan_reason" type="text" class="w-full" placeholder="Loan Reason" />
       </div>
       <div v-else></div>
       <div></div>
