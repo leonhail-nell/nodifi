@@ -12,6 +12,7 @@ use Spatie\Enum\Enum;
  * @method static self conSSil()
  * @method static self conSGol()
  * @method static self conSPlat()
+ * @method static self conSPrim()
  * @method static self comSSil()
  * @method static self comSGol()
  * @method static self comSPlat()
@@ -20,6 +21,7 @@ use Spatie\Enum\Enum;
  * @method static bool isConSSil(int|string $value = null)
  * @method static bool isConSGol(int|string $value = null)
  * @method static bool isConSPlat(int|string $value = null)
+ * @method static bool isConSPrim(int|string $value = null)
  * @method static bool isComSSil(int|string $value = null)
  * @method static bool isComSGol(int|string $value = null)
  * @method static bool isComSPlat(int|string $value = null)
@@ -42,6 +44,7 @@ class ProductType extends Enum
             'conSSil' => 'CON.S.SIL',
             'conSGol' => 'CON.S.GOL',
             'conSPlat' => 'CON.S.PLAT',
+            'conSPrim' => 'CON.S.PRIM',
             'comSSil' => 'COM.S.SIL',
             'comSGol' => 'COM.S.GOL',
             'comSPlat' => 'COM.S.PLAT',
