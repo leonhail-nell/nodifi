@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Emp
 
 use App\Models\Application\Income;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class PointOfContact extends DataTransferObject
@@ -17,7 +18,9 @@ final class PointOfContact extends DataTransferObject
     public function __construct(array $parameters)
     {
         parent::__construct(tap(
-            $parameters,
+            array_merge($parameters, [
+                'phone' => Str::of($parameters['phone'] ?? null)->toAustralianPhoneNumber()->toString(),
+            ]),
             fn ($parameters) => Validator::validate($parameters, self::rules())
         ));
     }
@@ -38,6 +41,7 @@ final class PointOfContact extends DataTransferObject
             ],
             'phone' => [
                 'filled',
+                'between:6, 12',
             ],
         ];
     }

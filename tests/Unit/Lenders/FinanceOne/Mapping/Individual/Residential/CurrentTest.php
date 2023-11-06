@@ -54,4 +54,16 @@ final class CurrentTest extends ApplicationSubmissionTest
 
         $this->assertEquals($occupancy['numberOfIndividualsOnLease'], $currentOccupancy->lender->financeOne->numberOfIndividualOnLease);
     }
+
+    /** @test */
+    public function it_returns_sanitize_reference_phone()
+    {
+        $occupancy = $this->application->primaryApplicant()->occupancies->first();
+
+        $occupancy->application->references->first->isLandlord()->forceFill([
+            'phone' => '(03) 936 96399',
+        ])->save();
+
+        $this->assertSame('0393696399', Current::fromOccupancy($occupancy)->toArray()['contact']['phone']);
+    }
 }

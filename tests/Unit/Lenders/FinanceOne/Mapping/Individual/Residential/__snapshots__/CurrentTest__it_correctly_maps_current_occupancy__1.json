@@ -1,9 +1,9 @@
 {
     "numberOfIndividualsOnLease": "0",
     "contact": {
-        "name": "N\/A",
-        "phone": "0000000000",
-        "email": null
+        "name": "Landlord",
+        "phone": "0484371494",
+        "email": "landlord@pgatest.com"
     },
     "duration": "10",
     "address": {

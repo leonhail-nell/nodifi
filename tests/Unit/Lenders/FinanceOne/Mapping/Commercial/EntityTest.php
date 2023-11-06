@@ -69,8 +69,8 @@ class EntityTest extends ApplicationSubmissionTest
         );
 
         $this->assertNotNull($entity->accountant);
-        $this->assertSame($entity->accountant->name, 'Accountant');
-        $this->assertSame($entity->accountant->phone, '0484371494');
-        $this->assertSame($entity->accountant->email, 'accountant@pgatest.com');
+        $this->assertSame('Accountant', $entity->accountant->name);
+        $this->assertSame('0484371494', $entity->accountant->phone);
+        $this->assertSame('accountant@pgatest.com', $entity->accountant->email);
     }
 }

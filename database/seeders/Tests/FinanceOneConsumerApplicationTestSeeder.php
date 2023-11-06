@@ -180,12 +180,15 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
                 'start_date' => Date::parse('2022-01-01'),
             ])
         );
+        $currentOccupancy->application()->associate($application)->save();
+
         $previousOccupancy = $primary->occupancies()->save(
             Occupancy::factory()->ownerOccupied()->previous()->create([
                 'start_date' => Date::parse('2013-01-01'),
                 'end_date' => Date::parse('2020-03-01'),
             ])
         );
+        $currentOccupancy->application()->associate($application)->save();
 
         // Addresses
         $currentAddress = $application->addresses()->save(
@@ -467,6 +470,10 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         //Reference
         $application->references()->save(
             Reference::factory()->accountant()->create()
+        );
+
+        $application->references()->save(
+            Reference::factory()->landlord()->create()
         );
 
         Service::$routeName = 'calculate';

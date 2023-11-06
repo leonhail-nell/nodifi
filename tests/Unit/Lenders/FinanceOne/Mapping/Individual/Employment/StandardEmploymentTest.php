@@ -167,6 +167,26 @@ final class StandardEmploymentTest extends ApplicationSubmissionTest
         $this->assertSame('Jane Smith', $class::fromIncome($income)->toArray()['contact']['name']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider employmentProvider
+     */
+    public function it_returns_sanitize_emploment_contact_phone(
+        string $incomeSituation,
+        ?string $endDate,
+        $class
+    ) {
+        $income = $this->application->incomes->first->isPAYGEmployment();
+        $income->update(
+            [
+                'employment_contact_phone' => '(03) 936 96399',
+            ]
+        );
+
+        $this->assertSame('0393696399', $class::fromIncome($income)->toArray()['contact']['phone']);
+    }
+
     public function employmentProvider(): array
     {
         return [
