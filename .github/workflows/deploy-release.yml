@@ -50,5 +50,6 @@ jobs:
           LATEST_RELEASE=$(git for-each-ref --sort=-creatordate --count 1 --format="%(refname:short)" "refs/tags/")
           echo "Deploying release for tag: $LATEST_RELEASE"
           ./vendor/bin/envoy run deploy-release --tag=$LATEST_RELEASE --ghToken=${{secrets.GITHUB_TOKEN}} --environment=${{matrix.environment}} -vvv
+          ./vendor/bin/envoy run migrate-tenant --tenant=all --environment=${{matrix.environment}}
           ./vendor/bin/envoy run seed-tenant --tenant=all --class="\\\\Database\\\\Seeders\\\\DatabaseSeeder" --environment=${{matrix.environment}}
           ./vendor/bin/envoy run hydrate-flows --environment=${{matrix.environment}}
