@@ -505,6 +505,32 @@ class PersonTest extends TenantedTestCase
         $this->assertNull(Person::factory()->withPreviousOccupancy()->create()->current_address);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider employmentDateProvider
+     */
+    public function it_identifies_three_years_employment(
+        string $currentStartDate,
+        string $previousStartDate,
+        string $endDate,
+        bool $expected
+    ): void {
+        Date::setTestNow('2023-10-26');
+        $person = Person::factory()->create();
+        $person->incomes()->saveMany([
+            Income::factory()->currentPaygEmployment()->make([
+                'start_date' => $currentStartDate,
+            ]),
+            Income::factory()->previousPaygEmployment()->make([
+                'start_date' => $previousStartDate,
+                'end_date' => $endDate,
+            ]),
+        ]);
+
+        $this->assertSame($expected, $person->hasThreeYearsEmployment());
+    }
+
     public function personTitleProvider(): iterable
     {
         yield 'Male - Unmarried' => [
@@ -589,6 +615,16 @@ class PersonTest extends TenantedTestCase
             'Email' => [['email' => 'testy.test@nodifi.test']],
             'Mobile' => [['mobile_phone' => '0400123456']],
             'Other Mobile' => [['other_phone' => '1800123456']],
+        ];
+    }
+
+    public function employmentDateProvider(): array
+    {
+        return [
+            '1 year Current & 2 years Previous' => ['2022-10-24', '2020-10-23', '2022-10-23', true],
+            '3 years Current & 0 year Previous' => ['2020-10-24', '2020-09-01', '2020-10-25', true],
+            '1 year Current & 1 year Previous' => ['2022-10-24', '2021-10-23', '2022-10-23', false],
+            '1 year Current & 0 year Previous' => ['2022-10-26', '2022-10-01', '2022-10-25', false],
         ];
     }
 }

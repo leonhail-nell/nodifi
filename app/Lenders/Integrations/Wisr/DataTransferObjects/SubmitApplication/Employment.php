@@ -50,10 +50,14 @@ final class Employment extends BaseEmployment
             'incomeFrequency' => $income->isEmployed()
                 ? Frequency::annual()
                 : Frequency::monthly(),
-            'industry' => Industry::tryFrom($income->lender_wisr_industry),
+            'industry' => $income->isEmployed()
+                ? Industry::tryFrom($income->lender_wisr_industry)
+                : Industry::homeDuties(),
             'isCurrent' => $income->isCurrent(),
             'isPrimaryIncome' => $income->isCurrent(),
-            'occupation' => Occupation::from($income->lender_wisr_occupation),
+            'occupation' => $income->isEmployed()
+                ? Occupation::from($income->lender_wisr_occupation)
+                : Occupation::homeDuties(),
             'startDate' => $income->start_date,
             'totalMonths' => $income->months_active,
         ]);

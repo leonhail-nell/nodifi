@@ -608,4 +608,11 @@ class Person extends Model implements Nameable
                 ?->address
         );
     }
+
+    public function hasThreeYearsEmployment(): bool
+    {
+        return $this->incomes
+            ->filter->isEmployed()
+            ->sum(fn ($income) => $income->years) >= 3;
+    }
 }

@@ -9,6 +9,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Lookups\Wisr\EmploymentStatus;
 use App\Nodifi\Enum\Values\Lookups\Wisr\Industry;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Date;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -47,7 +48,7 @@ abstract class Employment extends DataTransferObject
         return $person->incomes
             ->sortByDesc('start_date')
             ->reject->isNoIncome()
-            ->reject->isSecondaryNonEmployed()
+            ->when($person->hasThreeYearsEmployment(), fn (Collection $collection) => $collection->reject->isSecondaryNonEmployed())
             ->map(fn (Income $income) => static::fromModel($income))
             ->values()
             ->toArray();

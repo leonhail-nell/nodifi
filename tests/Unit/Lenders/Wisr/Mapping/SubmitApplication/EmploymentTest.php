@@ -315,4 +315,74 @@ final class EmploymentTest extends ApplicationSubmission
 
         $this->assertEquals(2, count($employments));
     }
+
+    /** @test */
+    public function it_should_includes_secondary_income_when_employment_is_less_than_three_years(): void
+    {
+        Date::setTestNow('2023-10-27');
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::PAYGEmployment(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2022-08-01',
+                'end_date' => null,
+                'employment_job_status' => 'Full-Time',
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::childSupport(),
+                'income_situation' => (string) IncomeSituation::secondary(),
+                'start_date' => '2016-10-02',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::familyTaxBenefit(),
+                'income_situation' => (string) IncomeSituation::secondary(),
+                'start_date' => '2003-10-02',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employments = Employment::fromPerson(
+            $this->traveler->getApplication()->primaryApplicant()
+        );
+
+        $this->assertEquals(3, count($employments));
+    }
+
+    /** @test */
+    public function it_sets_the_occupation_and_industry_to_home_duties_when_income_is_unemployed(): void
+    {
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::childSupport(),
+                'income_situation' => (string) IncomeSituation::secondary(),
+                'start_date' => '2016-10-02',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'gross_annual_income' => null,
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employment = Employment::fromModel(
+            $this->traveler->getApplication()->primaryApplicant()->incomes->first()
+        );
+
+        EnumAssertions::assertSameEnum(Occupation::homeDuties(), $employment->occupation);
+        EnumAssertions::assertSameEnum(Industry::homeDuties(), $employment->industry);
+    }
 }
