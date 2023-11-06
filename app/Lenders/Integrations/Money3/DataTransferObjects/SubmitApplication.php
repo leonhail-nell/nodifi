@@ -74,7 +74,9 @@ final class SubmitApplication extends DataTransferObject
         $purchase = $application->purchases->first();
 
         return new self([
-            'brokerLoanReferenceId' => $application->guid,
+            'brokerLoanReferenceId' => $application->guid.'-'.$application->getActiveLenderSubmissionFromLender(
+                $application->loan->actualLender
+            )?->id,
             'loanType' => self::mapLoanType($application),
             'loanAmount' => $purchase->required_loan_amount,
             'purpose' => self::makePurpose($purchase),
