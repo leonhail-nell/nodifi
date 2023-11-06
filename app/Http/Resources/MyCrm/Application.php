@@ -32,7 +32,7 @@ class Application extends JsonResource
             'lender-reference' => $this->loan->actual_lender_reference,
             'lender-submission-reference' => $this->successfulLenderSubmission()?->external_reference,
             'loan-amount' => $this->loan->actual_total_amount_financed,
-            'lender' => $this->loan->actualLender?->name,
+            'lender' => $this->loan->actualLender?->slug,
             'purchase-price' => $this->purchases->sum('purchase_price') ?: null,
             'repayment-amount' => $this->loan->getRepayment() ?: null,
             'repayment-frequency' => $this->loan->actual_payment_frequency,
@@ -44,7 +44,7 @@ class Application extends JsonResource
             'lender-fees' => $this->loan->actual_bank_fees,
             'rate-type' => 'Fixed',
             'base-rate' => $this->loan->actual_base_rate,
-            'writing-rate' => $this->loan->actual_writing_rate,
+            'writing-rate' => $this->loan->actual_customer_rate,
             'repayment-type' => 'Principal and Interest',
             'repayment-terms' => $this->loan->actual_repayment_terms ?? 'In Arrears',
             'purchases' => $this->purchases->map(fn (Purchase $p) => [

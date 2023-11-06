@@ -59,10 +59,9 @@ class MyCrmApplicationController
             'settlement_date' => $request->json('data.settlement-date'),
             'closed_reason' => $request->json('data.closed-reason'),
             'status' => $request->json('data.status'),
-            'actualLender' => Lender::firstWhere('name', $request->json('data.lender')),
         ])->filter()->all());
 
-        $application->loan->update(collect([
+        $application->loan->forceFill(collect([
             'actual_broker_commission_inc_gst' => $request->json('data.brokerage'),
             'actual_broker_fee' => $request->json('data.origination-fee'),
             'actual_bank_fees' => $request->json('data.lender-fees'),
@@ -77,7 +76,8 @@ class MyCrmApplicationController
             'actual_payment_frequency' => $request->json('data.repayment-frequency'),
             'actual_repayment_terms' => $request->json('data.loan-term'),
             'actual_partner_split' => $request->json('data.referrer-comission'),
-        ])->filter()->all());
+            'actual_lender_id' => Lender::firstWhere('slug', $request->json('data.lender'))?->id,
+        ])->filter()->all())->save();
 
         collect($request->json('data.purchases'))
             ->map(fn (array $purchase) => $application->purchases()->save(

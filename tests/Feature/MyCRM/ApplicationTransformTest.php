@@ -71,7 +71,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $user = User::factory()->create();
 
-        $lender = Lender::factory()->create(['name' => 'Pepper']);
+        $lender = Lender::firstOrCreate(['name' => 'Pepper', 'slug' => 'pepper']);
 
         $application = Application::factory()->create([
             'credit_officer_name' => $user->name,
@@ -128,7 +128,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Sample Reference', $response['data']['lender-reference']);
         $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', $response['data']['lender-submission-reference']);
         $this->assertEquals(39000, $response['data']['loan-amount']);
-        $this->assertEquals($lender->name, $response['data']['lender']);
+        $this->assertEquals($lender->slug, $response['data']['lender']);
         $this->assertEquals(150000, $response['data']['purchase-price']);
         $this->assertEquals(29000, $response['data']['repayment-amount']);
         $this->assertEquals('Monthly', $response['data']['repayment-frequency']);
@@ -141,7 +141,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals($loan->actual_bank_fees, $response['data']['lender-fees']);
         $this->assertEquals('Fixed', $response['data']['rate-type']);
         $this->assertEquals($loan->actual_base_rate, $response['data']['base-rate']);
-        $this->assertEquals($loan->actual_writing_rate, $response['data']['writing-rate']);
+        $this->assertEquals($loan->actual_customer_rate, $response['data']['writing-rate']);
         $this->assertEquals('In Arrears', $response['data']['repayment-terms']);
         $this->assertEquals('Principal and Interest', $response['data']['repayment-type']);
         $this->assertIsArray($response['data']['purchases']);
@@ -447,5 +447,37 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('9-2', $application->purchases[1]->kind_id);
         $this->assertEquals(100000, $application->purchases[1]->purchase_price);
         $this->assertEquals('test', $application->purchases[1]->description);
+    }
+
+    /** @test */
+    public function it_updates_the_lender_by_slug()
+    {
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $user = User::factory()->create();
+
+        $application = Application::factory()->create([
+            'credit_officer_name' => $user->name,
+            'credit_officer_user_id' => $user->id,
+            'source_external_reference' => 'Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34 (LoanScenario-4726320-)',
+        ]);
+
+        Loan::factory()
+            ->consumerIndividual()
+            ->withApplication($application)
+            ->create();
+
+        $response = $this->putJson(route('mycrm.application.update', $application), [
+            'data' => [
+                'lender' => 'first-mac',
+            ],
+        ]);
+
+        $response->assertOk();
+
+        $application->refresh();
+
+        $this->assertEquals('first-mac', $application->loan->actualLender->slug);
+        $this->assertEquals('first-mac', $response->json('data.lender'));
     }
 }
