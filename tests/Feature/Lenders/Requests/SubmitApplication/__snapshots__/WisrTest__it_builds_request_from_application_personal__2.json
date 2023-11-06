@@ -127,13 +127,7 @@
                 "nonTaxableIncome": {
                     "income": []
                 },
-                "otherIncome": [
-                    {
-                        "amount": 1010.25,
-                        "frequency": "monthly",
-                        "source": "self-employed-business-income"
-                    }
-                ],
+                "otherIncome": [],
                 "partnerTotalAnnualIncome": 0,
                 "personalLoans": [
                     {

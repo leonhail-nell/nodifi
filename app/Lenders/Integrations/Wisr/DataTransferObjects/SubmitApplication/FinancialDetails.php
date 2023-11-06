@@ -84,6 +84,7 @@ final class FinancialDetails extends DataTransferObject
     {
         return $person->incomes
             ->filter->isSecondary()
+            ->reject->isEmployed()
             ->map(fn (Income $income) => OtherIncome::fromModel($income))
             ->values()
             ->toArray();

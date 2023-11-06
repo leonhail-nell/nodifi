@@ -17,6 +17,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Asset as AssetKind;
+use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use Illuminate\Support\Arr;
 use Spatie\Snapshots\MatchesSnapshots;
@@ -208,6 +209,7 @@ final class FinancialDetailsTest extends ApplicationSubmission
     {
         $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isSecondary();
         $income->update([
+            'kind_id' => IncomeKind::agePension(),
             'gross_annual_income' => 120.00,
         ]);
 
