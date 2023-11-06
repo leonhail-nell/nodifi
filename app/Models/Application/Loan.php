@@ -108,13 +108,6 @@ class Loan extends Model
     ];
 
     /**
-     * Primary key type.
-     *
-     * @var string
-     */
-    protected $keyType = 'bigInteger';
-
-    /**
      * The attributes that should be cast to native types.
      *
      * @var array

@@ -14,8 +14,6 @@ class Theme extends Model
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'active_theme_id';
 
-    public $incrementing = false;
-
     // No mass assignment.
     protected $fillable = [];
 

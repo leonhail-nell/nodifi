@@ -118,9 +118,7 @@ class GroupSlugHelperTest extends TenantedTestCase
     public function should_prioritise_application_group_slug_when_authenticated_user_and_application_are_present(): void
     {
         /** @var \App\Models\Application\Theme */
-        $appEmailTheme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
-        ]);
+        $appEmailTheme = Theme::factory()->create();
 
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->grouped()->create();
@@ -204,7 +202,6 @@ class GroupSlugHelperTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Theme */
         $appEmailTheme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
@@ -234,7 +231,6 @@ class GroupSlugHelperTest extends TenantedTestCase
     {
         /** @var \App\Models\Application\Theme */
         $theme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
@@ -265,7 +261,6 @@ class GroupSlugHelperTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Theme */
         $theme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
@@ -310,7 +305,6 @@ class GroupSlugHelperTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Theme */
         $appEmailTheme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
             'mail_config' => 'mail.testing',
         ]);
 
@@ -361,9 +355,7 @@ class GroupSlugHelperTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\Theme */
-        $appEmailTheme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
-        ]);
+        $appEmailTheme = Theme::factory()->create();
 
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->grouped()->create();
@@ -405,9 +397,7 @@ class GroupSlugHelperTest extends TenantedTestCase
         ]);
 
         /** @var \App\Models\Application\Theme */
-        $theme = Theme::factory()->create([
-            'id' => $this->faker->numerify('#####'),
-        ]);
+        $theme = Theme::factory()->create();
 
         /** @var \App\Models\Application\Group */
         $group = Group::factory()->create();

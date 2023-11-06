@@ -15,7 +15,7 @@ class GroupFactory extends Factory
         return [
             'name' => $this->faker->name(),
             'slug' => $this->faker->slug(),
-            'active_theme_id' => $this->faker->numberBetween(1, 100),
+            'active_theme_id' => Theme::factory(),
         ];
     }
 

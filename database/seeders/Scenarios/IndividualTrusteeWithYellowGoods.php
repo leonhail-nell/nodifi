@@ -294,7 +294,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
                 'application_id' => $this->application->id,
                 'kind_id' => (string) Kinds\Asset::investmentProperty(),
                 'asset_value' => 385_000,
-            ])->address()->associate(Models\Address::make([
+            ])->address()->associate(Models\Address::create([
                 'application_id' => $this->application->id,
                 'street_number' => '1E, 262',
                 'street_name' => 'Marion',
@@ -302,7 +302,7 @@ class IndividualTrusteeWithYellowGoods extends SubmissionScenarioSeeder
                 'suburb' => 'Netley',
                 'state' => 'South Australia',
                 'postcode' => '5037',
-            ])->save()),
+            ])),
         ]);
 
         /** @var \App\Models\Application\Liability */

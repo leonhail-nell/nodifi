@@ -38,13 +38,6 @@ class Group extends Model
         'settings',
     ];
 
-    /**
-     * Primary key type.
-     *
-     * @var string
-     */
-    protected $keyType = 'bigInteger';
-
     protected $hidden = [
         'settings',
     ];
