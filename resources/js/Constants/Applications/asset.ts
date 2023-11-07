@@ -30,7 +30,7 @@ export const AssetParent = {
   LesiureAssets: 'Lesiure Assets',
   HeavyVehicles: 'Heavy Vehicles',
   CashInBank: 'Cash in Bank',
-  Investments: 'Investments',
+  Investments: 'Other Investments',
   Cards: 'Cards + Credit',
   OtherLoans: 'Other Unsecured Loans',
   StockEquipment: 'Stock & Equipment',
@@ -65,6 +65,7 @@ const VehicleRows = [
   LiabilityRows.AmountOwing,
   ExpenseRows.Total,
   LiabilityRows.ToBePaidOut,
+  LiabilityRows.FinancialInstitution,
 ];
 
 const CashInBankRows = [AssetRows.FinancialInstitution, AssetRows.OtherInstitution, AssetRows.AssetValue];
@@ -74,9 +75,14 @@ const OtherInvestmentRows = [
   LiabilityRows.FinancialInstitution,
   LiabilityRows.OtherInstitution,
   AssetRows.AssetValue,
-  LiabilityRows.AmountOwing,
-  ExpenseRows.Total,
-  LiabilityRows.ToBePaidOut,
+];
+
+const EquipmentRows = [
+  AssetRows.DescriptionOther,
+  LiabilityRows.FinancialInstitution,
+  LiabilityRows.OtherInstitution,
+  LiabilityRows.AmountFinanced,
+  AssetRows.AssetValue,
 ];
 
 const CardRows = [
@@ -214,7 +220,7 @@ export const AssetsConfiguration: ApplicationConfiguration = {
     },
   },
   [AssetParent.Investments]: {
-    rows: [AssetParentRows.Value, AssetParentRows.Owing, AssetParentRows.Borrowed],
+    rows: [AssetParentRows.Value],
     details: {
       [NodifiEnumKindsAsset.ManagedFunds]: {
         rows: OtherInvestmentRows,
@@ -292,51 +298,51 @@ export const AssetsConfiguration: ApplicationConfiguration = {
     rows: [AssetParentRows.Value, AssetParentRows.Borrowed, AssetParentRows.Owing],
     details: {
       [NodifiEnumKindsAsset.IndustrialPlantLathesEtc]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.MedicalEquipment]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.ComputerHardware]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.POSSystems]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.SolarEquipment]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.OtherNotListed]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.Stock]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.ToolsOfTrade]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.AgriculturalMachinery]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
       [NodifiEnumKindsAsset.YellowGoods]: {
-        rows: OtherInvestmentRows,
+        rows: EquipmentRows,
         details: [],
       },
     },

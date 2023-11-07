@@ -170,14 +170,15 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
         <Column
           :header="`${
             [
+              AssetParent.Cards,
               AssetParent.CashInBank,
-              AssetParent.Investments,
               AssetParent.OtherLiabilities,
               AssetParent.HomeContents,
             ].includes(item.data.title)
               ? ''
               : 'Amt Financed'
           }`"
+          v-if="![AssetParent.Cards].includes(item.data.title)"
           class="w-1/6"
           :pt="{
             headerContent: { class: 'justify-end' },
@@ -188,6 +189,22 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
               v-if="showChildRowItem(item.data.title, data.kind.id, LiabilityRows.AmountFinanced)"
               class="text-right"
               :value="data.amountFinanced.currency"
+            />
+          </template>
+        </Column>
+        <Column
+          v-else
+          :header="`${[AssetParent.Cards].includes(item.data.title) ? 'Credit Limit' : ''}`"
+          class="w-1/6"
+          :pt="{
+            headerContent: { class: 'justify-end' },
+          }"
+        >
+          <template #body="{ data }">
+            <ColumnItem
+              v-if="showChildRowItem(item.data.title, data.kind.id, LiabilityRows.AmountFinanced)"
+              class="text-right"
+              :value="data.creditLimit?.currency"
             />
           </template>
         </Column>

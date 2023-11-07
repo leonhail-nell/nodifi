@@ -155,7 +155,7 @@ const ExpectedData = [
   },
   {
     id: 5,
-    title: 'Investments',
+    title: 'Other Investments',
     value: 0,
     financed: 0,
     owing: 0,

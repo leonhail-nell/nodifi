@@ -32,6 +32,7 @@ class SumOfExpensesTest extends TenantedTestCase
             Expense::factory()->creditCard()->make(),
             Expense::factory()->fuelCard()->make(),
             Expense::factory()->carLoan()->make(),
+            Expense::factory()->lineOfCreditSecured()->make(),
         ]);
     }
 
@@ -61,15 +62,21 @@ class SumOfExpensesTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_fails_when_calculating_incorrect_sum_of_monthly_property_expenses(): void
+    {
+        $this->assertNotSame(8666.67, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyPropertyExpenses());
+    }
+
+    /** @test */
     public function it_returns_sum_of_monthly_property_expenses(): void
     {
-        $this->assertSame(8666.67, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyPropertyExpenses());
+        $this->assertSame(10666.67, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyPropertyExpenses());
     }
 
     /** @test */
     public function it_returns_sum_of_monthly_asset_expenses(): void
     {
-        $this->assertSame(567.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyAssetExpenses());
+        $this->assertSame(3567.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyAssetExpenses());
     }
 
     /** @test */
@@ -93,12 +100,12 @@ class SumOfExpensesTest extends TenantedTestCase
     /** @test */
     public function it_returns_sum_of_monthly_financial_expenses(): void
     {
-        $this->assertSame(21507.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyFinancialExpenses());
+        $this->assertSame(26507.0, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyFinancialExpenses());
     }
 
     /** @test */
     public function it_returns_sum_of_monthly_total_expenses(): void
     {
-        $this->assertSame(31462.66, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyTotalExpenses());
+        $this->assertSame(36462.66, SumOfExpenses::make($this->applicationWithExpenses->expenses)->monthlyTotalExpenses());
     }
 }

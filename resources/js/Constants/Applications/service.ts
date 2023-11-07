@@ -8,7 +8,7 @@ export const ExpenseItems = {
   AssetLoans: 'Asset Loans',
   UnsecuredLoans: 'Unsecured Loans',
   CardsAndCredit: 'Cards + Credit',
-  OtherLoans: 'Other Loans',
+  OtherLoans: 'Other Expenses',
   RentAndBoard: 'Rent / Board',
   Living: 'Living',
 } as const;

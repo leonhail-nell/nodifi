@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
@@ -110,7 +111,10 @@ class PersonData extends Data
             $incomes->sum('estimated_term_in_months'),
             MoneyData::from($incomes->sum('net_monthly_amount')),
             MoneyData::from($assets->sum('asset_value')),
-            MoneyData::from($liabilities->sum('amount_financed')),
+            MoneyData::from(
+                Money::make($liabilities->sum('amount_financed'))
+                    ->plus(Money::make($liabilities->sum('credit_limit')))
+            ),
             MoneyData::from($liabilities->sum('amount_owing')),
             MoneyData::from(SumOfExpenses::make($expenses)->monthlyHouseholdExpenses()),
             MoneyData::from($incomes->sum('revenue')),

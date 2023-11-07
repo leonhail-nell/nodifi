@@ -61,6 +61,7 @@ class SumOfExpenses
         return $this->toMonthly([
             ExpenseKind::mortgageOwnerOccupied(),
             ExpenseKind::mortgageInvestment(),
+            ExpenseKind::lineOfCreditSecured(),
         ]);
     }
 
@@ -68,6 +69,9 @@ class SumOfExpenses
     {
         return $this->toMonthly([
             ExpenseKind::otherAssetLoan(),
+            ExpenseKind::carLoan(),
+            ExpenseKind::equipmentFinance(),
+            ExpenseKind::novatedLease(),
         ]);
     }
 
@@ -75,6 +79,10 @@ class SumOfExpenses
     {
         return $this->toMonthly([
             ExpenseKind::unsecuredPersonalLoan(),
+            ExpenseKind::otherLoan(),
+            ExpenseKind::loanAsGuarantor(),
+            ExpenseKind::interestFreeFinance(),
+            ExpenseKind::payDayLoan(),
         ]);
     }
 
@@ -101,39 +109,58 @@ class SumOfExpenses
     public function monthlyFinancialExpenses()
     {
         return $this->toMonthly([
-            ExpenseKind::mortgageOwnerOccupied(),
-            ExpenseKind::mortgageInvestment(),
-            ExpenseKind::otherAssetLoan(),
-            ExpenseKind::unsecuredPersonalLoan(),
             ExpenseKind::creditCard(),
             ExpenseKind::fuelCard(),
             ExpenseKind::lineOfCreditUnsecured(),
             ExpenseKind::overdraft(),
             ExpenseKind::storeCard(),
+            ExpenseKind::carLoan(),
+            ExpenseKind::equipmentFinance(),
+            ExpenseKind::novatedLease(),
+            ExpenseKind::otherAssetLoan(),
+            ExpenseKind::mortgageOwnerOccupied(),
+            ExpenseKind::ownOutright(),
+            ExpenseKind::interestFreeFinance(),
+            ExpenseKind::loanAsGuarantor(),
+            ExpenseKind::otherLoan(),
+            ExpenseKind::payDayLoan(),
+            ExpenseKind::unsecuredPersonalLoan(),
+            ExpenseKind::lineOfCreditSecured(),
+            ExpenseKind::mortgageInvestment(),
             ExpenseKind::HECSHelp(),
             ExpenseKind::otherExpense(),
             ExpenseKind::outstandingTaxation(),
+
         ]);
     }
 
     public function monthlyTotalExpenses()
     {
         return $this->toMonthly([
-            ExpenseKind::boarder(),
-            ExpenseKind::employerProvided(),
-            ExpenseKind::livingWithParents(),
-            ExpenseKind::renterAgent(),
-            ExpenseKind::renterPrivate(),
-            ExpenseKind::livingExpenses(),
-            ExpenseKind::mortgageOwnerOccupied(),
-            ExpenseKind::mortgageInvestment(),
-            ExpenseKind::otherAssetLoan(),
-            ExpenseKind::unsecuredPersonalLoan(),
             ExpenseKind::creditCard(),
             ExpenseKind::fuelCard(),
             ExpenseKind::lineOfCreditUnsecured(),
             ExpenseKind::overdraft(),
             ExpenseKind::storeCard(),
+            ExpenseKind::livingExpenses(),
+            ExpenseKind::carLoan(),
+            ExpenseKind::equipmentFinance(),
+            ExpenseKind::novatedLease(),
+            ExpenseKind::otherAssetLoan(),
+            ExpenseKind::boarder(),
+            ExpenseKind::employerProvided(),
+            ExpenseKind::livingWithParents(),
+            ExpenseKind::mortgageOwnerOccupied(),
+            ExpenseKind::ownOutright(),
+            ExpenseKind::renterAgent(),
+            ExpenseKind::renterPrivate(),
+            ExpenseKind::interestFreeFinance(),
+            ExpenseKind::loanAsGuarantor(),
+            ExpenseKind::otherLoan(),
+            ExpenseKind::payDayLoan(),
+            ExpenseKind::unsecuredPersonalLoan(),
+            ExpenseKind::lineOfCreditSecured(),
+            ExpenseKind::mortgageInvestment(),
             ExpenseKind::HECSHelp(),
             ExpenseKind::otherExpense(),
             ExpenseKind::outstandingTaxation(),

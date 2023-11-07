@@ -115,6 +115,15 @@ class ExpenseFactory extends Factory
         ]);
     }
 
+    public function lineOfCreditSecured()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) ExpenseKind::lineOfCreditSecured(),
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 2000,
+        ]);
+    }
+
     public function fuelCard()
     {
         return $this->state(fn () => [
