@@ -9,6 +9,7 @@ use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Fields\Income as Fin
 use App\Lenders\Integrations\Money3\DataTransferObjects\Fields\Income as Money3Income;
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\Fields\Income as MoneyPlaceIncome;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields\Income as PepperIncome;
+use App\Lenders\Integrations\Plenti\DataTransferObjects\Fields\Income as PlentiIncome;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\Fields\Income as WestpacIncome;
 
 /**
@@ -23,6 +24,8 @@ class Income extends Lender
     public MoneyPlaceIncome $moneyPlace;
 
     public PepperIncome $pepper;
+
+    public PlentiIncome $plenti;
 
     public WestpacIncome $westpac;
 }

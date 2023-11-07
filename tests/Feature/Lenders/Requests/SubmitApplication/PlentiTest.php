@@ -12,6 +12,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Plenti\EmploymentType;
+use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
@@ -442,6 +443,36 @@ class PlentiTest extends TenantedTestCase
         $this->assertArrayNotHasKey('mortgageBalance', $body['housing']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider applicantMaritalStatusProvider
+     */
+    public function it_correctly_sets_spouse_income_based_on_marital_status(
+        string $maritalStatus,
+        string $value
+    ): void {
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PLENTI);
+        $application->getPrimaryPerson()->update([
+            'marital_status' => MaritalStatus::$maritalStatus(),
+        ]);
+
+        $application->getPrimaryPerson()->incomes()->delete();
+        $application->getPrimaryPerson()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'lender' => [
+                    'plenti' => [
+                        'partnerIncome' => $value,
+                    ],
+                ],
+            ])
+        )->application()->associate($application)->save();
+
+        $request = new SubmitApplicationRequest($application->lenderSubmission);
+
+        $this->assertSame($value, data_get($request->body()->all(), 'Application.income.spouseNetIncome'));
+    }
+
     private function requestFromApplication(Application $application)
     {
         $request = new SubmitApplicationRequest($application->lenderSubmission);
@@ -556,5 +587,14 @@ class PlentiTest extends TenantedTestCase
         yield 'Employer Provided' => ['employerProvided'];
 
         yield 'Boarder' => ['boarder'];
+    }
+
+    public function applicantMaritalStatusProvider(): iterable
+    {
+        yield 'Single' => ['Single', '0'];
+
+        yield 'Married' => ['Married', '100'];
+
+        yield 'De Facto' => ['DeFacto', '100'];
     }
 }

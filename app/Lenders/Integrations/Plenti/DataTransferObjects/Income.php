@@ -11,6 +11,7 @@ use App\Lenders\Integrations\Plenti\Requests\PlentiSubmitApplicationRequest;
 use App\Models\Application\Business;
 use App\Models\Application\Income as IncomeModel;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Arr;
@@ -55,7 +56,7 @@ class Income extends PlentiSubmitApplicationRequest
             'employmentStartDate' => data_get($currentIncome, 'start_date'),
             'netIncome' => static::netMonthlyAmount($person, $business),
             'netIncomeFrequency' => Frequency::monthly(),
-            'spouseNetIncome' => $spouseOfPerson ? static::netMonthlyAmount($spouseOfPerson, $business) : '0',
+            'spouseNetIncome' => $spouseOfPerson ? static::netMonthlyAmount($spouseOfPerson, $business) : static::getPartnerIncome($person),
             'spouseNetIncomeFrequency' => Frequency::monthly(),
             'hasOtherIncome' => ! empty(static::secondaryIncome($person)),
             'other' => static::secondaryIncome($person),
@@ -91,5 +92,17 @@ class Income extends PlentiSubmitApplicationRequest
             ->map(fn (IncomeModel $income) => Other::fromModel($income))
             ->values()
             ->toArray();
+    }
+
+    private static function getPartnerIncome($person): ?Money
+    {
+        if (in_array($person->marital_status, [
+            MaritalStatus::married()->value,
+            MaritalStatus::deFacto()->value,
+        ])) {
+            return $person->incomes()->current()->first()->lender->plenti->partnerIncome;
+        }
+
+        return null;
     }
 }
