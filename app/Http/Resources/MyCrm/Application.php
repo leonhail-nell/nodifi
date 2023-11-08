@@ -31,7 +31,7 @@ class Application extends JsonResource
             'security-type' => $this->securityType(),
             'lender-reference' => $this->loan->actual_lender_reference,
             'lender-submission-reference' => $this->successfulLenderSubmission()?->external_reference,
-            'loan-amount' => $this->loan->actual_total_amount_financed,
+            'loan-amount' => $this->loan->actual_naf,
             'lender' => $this->loan->actualLender?->slug,
             'purchase-price' => $this->purchases->sum('purchase_price') ?: null,
             'repayment-amount' => $this->loan->getRepayment() ?: null,
