@@ -85,6 +85,51 @@ class LixiTransactionServiceTest extends TenantedTestCase
         Str::createUuidsNormally();
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider sourceExternalReferenceProvider
+     * */
+    public function it_sets_the_target_correctly(callable $destructor, ?string $target): void
+    {
+        Storage::fake();
+        Event::fake(TriggeredService::class);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $lixi = $destructor($this->fixture('lixi/package/mycrm-2521439-tnf-company'));
+
+        $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $lixi,
+                'loans' => [
+                ],
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ]);
+
+        $application = Application::first();
+
+        $this->assertEquals($target, $application->target);
+    }
+
     /** @test */
     public function it_only_attaches_the_request_user_if_the_setting_is_enabled(): void
     {
@@ -831,4 +876,27 @@ class LixiTransactionServiceTest extends TenantedTestCase
             }),
         ];
     }
+
+    public function sourceExternalReferenceProvider(): iterable
+    {
+        yield 'Engagement Asset Referral' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinanceReferral');
+            }),
+            'Assister',
+        ];
+        yield 'Engagement Asset Deal' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinance');
+            }),
+            'Lender',
+        ];
+        yield 'Scenario' => [
+            fn ($lixi) => tap($lixi, function (&$lixi) {
+                Arr::set($lixi, 'Package.Content.Application.UniqueID', 'LoanScenario-5170396-');
+            }),
+            null,
+        ];
+    }
+
 }

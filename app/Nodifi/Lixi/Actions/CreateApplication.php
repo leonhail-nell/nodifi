@@ -3,7 +3,9 @@
 namespace App\Nodifi\Lixi\Actions;
 
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
+use Illuminate\Support\Str;
 
 class CreateApplication extends LixiAction
 {
@@ -11,7 +13,8 @@ class CreateApplication extends LixiAction
     {
         $application = tap(Application::make(), function (Application $application) {
             $application->source_external_reference = $this->sourceExternalReference();
-
+            $application->target = $this->applicationTarget();
+            $application->hybrid_tnf = $this->applicationTarget()?->isAssister() ?? null;
             $application->group()->associate($this->request->input('groups.id'));
 
             $this->attachOwner($application);
@@ -38,6 +41,17 @@ class CreateApplication extends LixiAction
         }
 
         return $reference;
+    }
+
+    private function applicationTarget(): ?ApplicationTarget
+    {
+        $haystack = Str::of($this->sourceExternalReference());
+
+        return match (true) {
+            $haystack->contains('AssetFinanceReferral') => ApplicationTarget::assister(),
+            $haystack->contains('AssetFinance') => ApplicationTarget::lender(),
+            default => null,
+        };
     }
 
     private function attachOwner(Application $application)
