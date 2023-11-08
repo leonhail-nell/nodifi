@@ -340,6 +340,55 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertEmpty($payload['additional_loan_purpose']);
     }
 
+    /** @test */
+    public function it_returns_secondary_income_if_previous_income_is_null_for_income_details(): void
+    {
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make()
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->secondaryPaygEmployment()->make()
+        )->application()->associate($application);
+
+        $result = $this->getEmployerIncomeDetails($application->primaryApplicant()->incomes()->get(), ['employment_status' => ['Self-Employed - Company' => 'self_employed']], '');
+
+        $this->assertArrayHasKey('previous_employment_status', $result);
+    }
+
+    /** @test */
+    public function it_returns_secondary_income_if_previous_income_is_null_for_duration_monts(): void
+    {
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->currentPaygEmployment()->make([
+                'start_date' => '2023-10-01',
+            ])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->incomes()->save(
+            Income::factory()->secondaryPaygEmployment()->make([
+                'start_date' => '2020-10-01',
+                'end_date' => '2023-10-31',
+            ])
+        )->application()->associate($application);
+
+        $result = $this->getApplicantEmployerDetails(
+            $application->people,
+            [
+                'employment_status' => ['Full-Time' => 'permanent'],
+                'income_frequency' => ['Monthly' => 'monthly'],
+            ]
+        );
+
+        $this->assertSame(36, $result['previous_duration_months']);
+    }
+
     public function monthlyFrequencyValueProvider(): iterable
     {
         return [

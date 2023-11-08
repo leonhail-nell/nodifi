@@ -108,7 +108,7 @@ trait NowFinance
             $employerIncomeDetails = $this->getEmployerIncomeDetails($incomes, $enums, $prefix);
 
             $currentIncome = $incomes->first->isCurrent();
-            $previousIncome = $incomes->first->isPrevious();
+            $previousIncome = ($incomes->first->isPrevious()) ? $incomes->first->isPrevious() : $incomes->first->isSecondary();
 
             $details = [
                 $prefix.'duration_months' => $currentIncome?->start_date?->diffInMonths($currentIncome->end_date) ?: 1,
@@ -137,7 +137,7 @@ trait NowFinance
 
         foreach ($incomes as $income) {
             $employmentStatus = data_get($enums, "employment_status.{$income->employment_job_status}") ?? 'other';
-            $situation = ($income->income_situation == 'Previous') ? 'previous_' : '';
+            $situation = ($income->isPrevious() || $income->isSecondary()) ? 'previous_' : '';
             $incomePeriod = Frequency::monthly()->value;
 
             if ($employmentStatus == 'other') {
