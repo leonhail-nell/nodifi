@@ -21,6 +21,7 @@ use App\Data\Applications\PurchaseData;
 use App\Data\Applications\ReferenceData;
 use App\Data\Applications\RoleData;
 use App\Data\Applications\TotalExpensesData;
+use App\Data\Applications\TotalIncomesData;
 use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Applications\ListArchivedRequest;
@@ -285,6 +286,7 @@ class ApplicationController extends Controller
                 ->put('loan', LoanData::from($application->loan)),
             'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
+                ->put('totalIncomes', TotalIncomesData::fromPerson($person))
             ),
         ]);
     }

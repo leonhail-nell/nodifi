@@ -2,12 +2,7 @@
 import { ApplicationActions, PageContainer, Tabs, Title } from '@/Components';
 import { useApplicationTabs } from '@/Composables';
 import { ApplicationPages, ExpenseCategories, ExpenseItems } from '@/Constants';
-import {
-  NodifiEnumKindsIncome,
-  NodifiEnumValuesIncomeSituation,
-  type TypeOfExpenseCategories,
-  type TypeOfNodifiEnumValuesIncomeSituation,
-} from '@/Types';
+import type { TypeOfExpenseCategories } from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Column from 'primevue/column';
 import ColumnGroup from 'primevue/columngroup';
@@ -79,24 +74,6 @@ const generalExpenses = computed(() => [
     value: props.application.totalExpenses.totalLivingExpenses.currency,
   },
 ]);
-
-function getIncomeValue(
-  incomes: App.Data.Applications.IncomeData[],
-  incomeSituationType: TypeOfNodifiEnumValuesIncomeSituation
-) {
-  const income = incomes.find((i: App.Data.Applications.IncomeData) => i.incomeSituation === incomeSituationType);
-
-  if (income?.kind && income.kind.id === NodifiEnumKindsIncome.RentalIncome && income.primaryIncomeSplit) {
-    const incomeValue = income.netMonthlyAmount?.value || '0';
-    const splitAmount = (parseInt(incomeValue) * (income.primaryIncomeSplit / 100)).toLocaleString('en-AU', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
-    return `$${splitAmount}`;
-  }
-
-  return income?.netMonthlyAmount?.currency || '-';
-}
 </script>
 
 <template>
@@ -141,23 +118,24 @@ function getIncomeValue(
           >
             <template #body="{ data }">
               <p>
-                {{ getIncomeValue(data.incomes, NodifiEnumValuesIncomeSituation.Current) }}
+                {{ data.totalIncomes.totalPrimaryIncome.currency }}
               </p>
             </template>
           </Column>
           <Column header="Secondary Income" class="!text-right" :pt="{ headerContent: { class: 'justify-end' } }">
             <template #body="{ data }">
               <p>
-                {{ getIncomeValue(data.incomes, NodifiEnumValuesIncomeSituation.Secondary) }}
+                {{ data.totalIncomes.totalSecondaryIncome.currency }}
               </p>
             </template>
           </Column>
-          <Column
-            header="Total"
-            field="totalMonthlyIncome.currency"
-            class="!text-right"
-            :pt="{ headerContent: { class: 'justify-end' } }"
-          />
+          <Column header="Total" class="!text-right" :pt="{ headerContent: { class: 'justify-end' } }">
+            <template #body="{ data }">
+              <p>
+                {{ data.totalIncomes.totalIncome.currency }}
+              </p>
+            </template>
+          </Column>
           <ColumnGroup type="footer">
             <Row>
               <Column

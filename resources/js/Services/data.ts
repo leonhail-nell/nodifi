@@ -64,7 +64,17 @@ export const parseAssetsData = (
           ),
         0
       ),
-      financed: parentItems?.reduce((acc, curr) => acc + parseFloat(curr.amountFinanced?.value || '0'), 0),
+      // Requirement: only set creditLimit for Cards rows
+      financed: parentItems?.reduce(
+        (acc, curr) =>
+          acc +
+          parseFloat(
+            parent === 'Cards'
+              ? (curr as App.Data.Applications.LiabilityData).creditLimit?.value || '0'
+              : curr.amountFinanced?.value || '0'
+          ),
+        0
+      ),
       owing: parentItems?.reduce((acc, curr) => acc + parseFloat(curr.amountOwing?.value || '0'), 0),
       items: parentItems,
     };
