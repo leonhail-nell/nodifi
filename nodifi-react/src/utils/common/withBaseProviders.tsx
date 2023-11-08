@@ -2,6 +2,8 @@ import '@/i18n';
 import { HttpClientProvider } from '@/providers';
 import '@/utils/common/withValidationLocale';
 import '@fontsource/inter/400.css';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ComponentType, FC, ReactElement, useState } from 'react';
@@ -16,14 +18,16 @@ export const withBaseProviders = <P extends object>(
     const [queryClient] = useState(() => new QueryClient());
 
     return (
-      <HttpClientProvider client={client}>
-        <QueryClientProvider client={queryClient}>
-          <ReactQueryDevtools initialIsOpen={false} />
-          <ThemeProvider>
-            <Component {...props} />
-          </ThemeProvider>
-        </QueryClientProvider>
-      </HttpClientProvider>
+      <LocalizationProvider dateAdapter={AdapterDateFns}>
+        <HttpClientProvider client={client}>
+          <QueryClientProvider client={queryClient}>
+            <ReactQueryDevtools initialIsOpen={false} />
+            <ThemeProvider>
+              <Component {...props} />
+            </ThemeProvider>
+          </QueryClientProvider>
+        </HttpClientProvider>
+      </LocalizationProvider>
     );
   };
 };

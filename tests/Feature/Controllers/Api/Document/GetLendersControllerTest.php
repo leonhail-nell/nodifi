@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\Document\TaxInvoiceRequest;
+namespace Tests\Feature\Controllers\Api\Document;
 
 use Tests\TenantedTestCase;
 
@@ -13,7 +13,7 @@ class GetLendersControllerTest extends TenantedTestCase
     {
         $response = $this
             ->getJson(
-                route('documents.tax-invoice-request.lenders'),
+                route('api.v2.documents.lenders'),
                 $this->authenticateAs($this->resolveActor('user')),
             )
             ->assertOk();
@@ -25,7 +25,7 @@ class GetLendersControllerTest extends TenantedTestCase
     public function it_authenticates_when_returning_lenders(): void
     {
         $this
-            ->getJson(route('documents.tax-invoice-request.lenders'))
+            ->getJson(route('api.v2.documents.lenders'))
             ->assertUnauthorized();
     }
 }

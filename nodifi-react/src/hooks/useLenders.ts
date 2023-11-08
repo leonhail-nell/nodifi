@@ -5,7 +5,7 @@ export const useLenders = () => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.LenderData[]>({
-    queryKey: ['TaxInvoiceRequest/getLenders'],
-    queryFn: () => client.get('documents/tax-invoice-request/lenders'),
+    queryKey: ['Documents/getLenders'],
+    queryFn: () => client.get('documents/lenders'),
   });
 };

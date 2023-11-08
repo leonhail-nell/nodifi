@@ -9,7 +9,7 @@ describe('TaxInvoiceRequest', () => {
       UserListDataFactory.testUser().create(),
     ])
     .mockEndpoint('get', 'users/current-user', UserDataFactory.testAdmin().create())
-    .mockEndpoint('get', 'documents/tax-invoice-request/lenders', [
+    .mockEndpoint('get', 'documents/lenders', [
       ...LenderDataFactory.createMany(5),
       LenderDataFactory.exampleLender().create(),
     ])

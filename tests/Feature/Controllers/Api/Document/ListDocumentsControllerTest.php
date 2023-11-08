@@ -21,7 +21,7 @@ class ListDocumentsControllerTest extends TenantedTestCase
         $application = Application::factory()->create();
 
         $this
-            ->getJson(route('documents.index', [
+            ->getJson(route('api.v2.documents.index', [
                 'applicationGuid' => $application->guid,
             ]), $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
@@ -32,7 +32,7 @@ class ListDocumentsControllerTest extends TenantedTestCase
     public function it_fails_when_an_application_is_not_provided(): void
     {
         $this
-            ->getJson(route('documents.index', [
+            ->getJson(route('api.v2.documents.index', [
                 'applicationGuid' => 'garbage guid',
             ]), $this->authenticateAs($this->resolveActor('admin')))
             ->assertNotFound();
@@ -42,7 +42,7 @@ class ListDocumentsControllerTest extends TenantedTestCase
     public function it_is_authenticated(): void
     {
         $this
-            ->getJson(route('documents.index', [
+            ->getJson(route('api.v2.documents.index', [
                 'applicationGuid' => 'garbage guid',
             ]))
             ->assertUnauthorized();

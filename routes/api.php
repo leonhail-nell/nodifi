@@ -18,12 +18,15 @@
 use App\Csp\AutomaticPolicy;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
+use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice;
+use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest;
 use App\Http\Controllers\Api\FillApplicationRolesController;
@@ -174,17 +177,32 @@ Route::middleware([
                 Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
                 Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
             });
+        });
+    });
 
-            Route::prefix('users')->name('users.')->group(function () {
-                Route::get('current-user', CurrentUser::class)->name('current-user');
-                Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
-            });
+    Route::middleware([
+        'auth.token',
+        'auth:api,mycrm',
+        'request.identify',
+    ])->prefix('api/v2')->name('api.v2.')->group(function () {
+        Route::prefix('applications')->name('applications.')->group(function () {
+            Route::get('{application:guid}', GetApplicationController::class)->name('application');
+        });
 
-            Route::prefix('documents')->name('documents.')->group(function () {
-                Route::get('/', ListDocumentsController::class)->name('index');
-                Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)->name('tax-invoice-request.customer');
-                Route::get('tax-invoice-request/lenders', TaxInvoiceRequest\GetLendersController::class)->name('tax-invoice-request.lenders');
-            });
+        Route::prefix('users')->name('users.')->group(function () {
+            Route::get('current-user', CurrentUser::class)->name('current-user');
+            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+        });
+
+        Route::prefix('documents')->name('documents.')->group(function () {
+            Route::get('/', ListDocumentsController::class)->name('index');
+            Route::get('lenders', GetLendersController::class)->name('lenders');
+
+            Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)
+                ->name('tax-invoice-request.customer');
+
+            Route::get('brokerage-and-origination-invoice/suggested-target', BrokerageAndOriginationInvoice\SuggestedTargetController::class)
+                ->name('brokerage-and-origination-invoice.suggested-target');
         });
     });
 

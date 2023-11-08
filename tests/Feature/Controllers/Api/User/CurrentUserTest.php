@@ -14,7 +14,7 @@ class CurrentUserTest extends TenantedTestCase
         $user = $this->resolveActor('user');
 
         $this
-            ->getJson(route('users.current-user'), $this->authenticateAs($user))
+            ->getJson(route('api.v2.users.current-user'), $this->authenticateAs($user))
             ->assertOk()
             ->assertJsonFragment([
                 'id' => $user->id,
@@ -25,7 +25,7 @@ class CurrentUserTest extends TenantedTestCase
     public function it_is_authenticated(): void
     {
         $this
-            ->getJson(route('users.current-user'))
+            ->getJson(route('api.v2.users.current-user'))
             ->assertUnauthorized();
     }
 }

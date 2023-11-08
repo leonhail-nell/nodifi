@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\Data;
 use App\Data\KindData;
 use App\Data\LenderData;
 use App\Data\MoneyData;
@@ -13,7 +14,6 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
-use Spatie\LaravelData\Data;
 
 class LoanData extends Data
 {

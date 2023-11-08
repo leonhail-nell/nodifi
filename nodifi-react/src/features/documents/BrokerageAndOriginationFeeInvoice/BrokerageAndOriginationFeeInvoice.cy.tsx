@@ -1,0 +1,100 @@
+import { BrokerageAndOriginationFeeInvoice } from '@/features';
+import { MockClient, withBaseProviders } from '@/utils';
+import { ApplicationDataFactory, LenderDataFactory, LoanDataFactory } from '@/utils/factories';
+
+describe('BrokerageAndOriginationFeeInvoice', () => {
+  const client = new MockClient()
+    .mockEndpoint('get', 'documents/brokerage-and-origination-invoice/suggested-target', { target: 'Customer' })
+    .mockEndpoint('get', 'documents/lenders', [
+      ...LenderDataFactory.createMany(5),
+      LenderDataFactory.exampleLender().create(),
+    ])
+    .mockEndpoint('get', 'applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', {
+      ...ApplicationDataFactory.create(),
+      loan: LoanDataFactory.withLenderReference().withOriginationAndBrokerage().create(),
+    });
+
+  it('configures a brokerage or origination invoice', () => {
+    const handleDownloadStub = cy.stub();
+    const handlePreviewStub = cy.stub();
+
+    const WrappedComponent = withBaseProviders(
+      () => (
+        <BrokerageAndOriginationFeeInvoice
+          onClickPreview={handlePreviewStub}
+          onClickDownload={handleDownloadStub}
+          applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770"
+        />
+      ),
+      client
+    );
+
+    cy.mount(<WrappedComponent />);
+
+    // Initially, these fields are blank.
+    cy.get('#brokerageAndOriginationFeeInvoiceDescription').should('have.value', '');
+    cy.get('#brokerageAndOriginationFeeInvoicePrice').should('have.value', '');
+
+    // Set invoice type and check autocomplete fields.
+    cy.contains('Suggested from setup:').should('not.exist');
+    cy.contains('Origination').click();
+    cy.contains('Suggested from setup:').should('not.exist');
+    cy.get('#brokerageAndOriginationFeeInvoiceDescription').should(
+      'have.value',
+      'Origination - Application for Jetski #123'
+    );
+    cy.get('#brokerageAndOriginationFeeInvoicePrice').should('have.value', '52.00');
+
+    // Set the lender and check autocompleted fields.
+    cy.contains('Lender').click();
+    cy.get('#brokerageAndOriginationFeeInvoiceLender').click();
+    cy.contains('Example Lender').click();
+    cy.contains('Suggested from setup: Invoice to Customer').should('exist');
+    cy.get('#brokerageAndOriginationFeeInvoiceInvoiceTo').should('have.value', 'Customer');
+
+    // Set the "invoice to" and check the autocompleted fields.
+    cy.contains('Invoice To').click();
+    cy.get('#brokerageAndOriginationFeeInvoiceInvoiceTo').click();
+    cy.get('.MuiAutocomplete-popper').contains('Lender').click();
+    cy.get('#brokerageAndOriginationFeeInvoiceInvoiceTo').should('have.value', 'Lender');
+    cy.contains('Suggested from setup: Invoice to Customer').should('exist');
+
+    // Type in the remaining fields.
+    cy.contains('Description').click();
+    cy.focused().clear().type('Foo Bar - Baz');
+    cy.contains('Invoice Reference').click();
+    cy.focused().clear().type('#FOO123');
+    cy.contains('Price').click();
+    cy.focused().clear().type('1001.12');
+    cy.contains('Invoice Date').click();
+    cy.focused().clear().type('01012000');
+
+    // Submit and assert payload.
+    cy.contains('Preview')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.be.calledWith({
+          invoiceType: 'Origination',
+          lender: 'example-lender',
+          invoiceTo: 'Lender',
+          invoiceDate: new Date('1/1/2000'),
+          invoiceReference: '#FOO123',
+          lineItemDescription: 'Foo Bar - Baz',
+          lineItemPrice: '1,001.12',
+        });
+      });
+    cy.contains('Download')
+      .click()
+      .then(() => {
+        expect(handleDownloadStub).to.be.calledWith({
+          invoiceType: 'Origination',
+          lender: 'example-lender',
+          invoiceTo: 'Lender',
+          invoiceDate: new Date('1/1/2000'),
+          invoiceReference: '#FOO123',
+          lineItemDescription: 'Foo Bar - Baz',
+          lineItemPrice: '1,001.12',
+        });
+      });
+  });
+});

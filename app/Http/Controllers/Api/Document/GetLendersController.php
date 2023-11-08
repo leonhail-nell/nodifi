@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Api\Document\TaxInvoiceRequest;
+namespace App\Http\Controllers\Api\Document;
 
 use App\Data\LenderData;
 use App\Enums\LenderSlug;

@@ -1,0 +1,162 @@
+-
+    Brokerage-afs-consumer: { name: Customer, value: Customer }
+    Brokerage-afs-commercial: { name: Customer, value: Customer }
+-
+    Origination-afs-consumer: { name: Customer, value: Customer }
+    Origination-afs-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-alex-bank-consumer: { name: Customer, value: Customer }
+    Brokerage-alex-bank-commercial: { name: Customer, value: Customer }
+-
+    Origination-alex-bank-consumer: { name: Customer, value: Customer }
+    Origination-alex-bank-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-ammf-consumer: { name: Customer, value: Customer }
+    Brokerage-ammf-commercial: { name: Customer, value: Customer }
+-
+    Origination-ammf-consumer: { name: Customer, value: Customer }
+    Origination-ammf-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-anz-consumer: { name: Lender, value: Lender }
+    Brokerage-anz-commercial: { name: Lender, value: Lender }
+-
+    Origination-anz-consumer: { name: Customer, value: Customer }
+    Origination-anz-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-angle-consumer: { name: Lender, value: Lender }
+    Brokerage-angle-commercial: { name: Lender, value: Lender }
+-
+    Origination-angle-consumer: { name: Lender, value: Lender }
+    Origination-angle-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-capital-consumer: { name: Lender, value: Lender }
+    Brokerage-capital-commercial: { name: Lender, value: Lender }
+-
+    Origination-capital-consumer: { name: Lender, value: Lender }
+    Origination-capital-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-finance-one-consumer: { name: Customer, value: Customer }
+    Brokerage-finance-one-commercial: { name: Customer, value: Customer }
+-
+    Origination-finance-one-consumer: { name: Customer, value: Customer }
+    Origination-finance-one-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-first-mac-consumer: { name: Lender, value: Lender }
+    Brokerage-first-mac-commercial: { name: Lender, value: Lender }
+-
+    Origination-first-mac-consumer: { name: Lender, value: Lender }
+    Origination-first-mac-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-flexi-consumer: { name: Lender, value: Lender }
+    Brokerage-flexi-commercial: { name: Lender, value: Lender }
+-
+    Origination-flexi-consumer: { name: Customer, value: Customer }
+    Origination-flexi-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-grow-consumer: { name: Lender, value: Lender }
+    Brokerage-grow-commercial: { name: Lender, value: Lender }
+-
+    Origination-grow-consumer: { name: Lender, value: Lender }
+    Origination-grow-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-latitude-consumer: { name: Customer, value: Customer }
+    Brokerage-latitude-commercial: { name: Customer, value: Customer }
+-
+    Origination-latitude-consumer: { name: Customer, value: Customer }
+    Origination-latitude-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-liberty-consumer: { name: Customer, value: Customer }
+    Brokerage-liberty-commercial: { name: Customer, value: Customer }
+-
+    Origination-liberty-consumer: { name: Customer, value: Customer }
+    Origination-liberty-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-macquarie-consumer: { name: Customer, value: Customer }
+    Brokerage-macquarie-commercial: { name: Lender, value: Lender }
+-
+    Origination-macquarie-consumer: { name: Customer, value: Customer }
+    Origination-macquarie-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-metro-consumer: { name: Lender, value: Lender }
+    Brokerage-metro-commercial: { name: Lender, value: Lender }
+-
+    Origination-metro-consumer: { name: Lender, value: Lender }
+    Origination-metro-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-money-3-consumer: { name: Lender, value: Lender }
+    Brokerage-money-3-commercial: { name: Lender, value: Lender }
+-
+    Origination-money-3-consumer: { name: Customer, value: Customer }
+    Origination-money-3-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-money-place-consumer: { name: Customer, value: Customer }
+    Brokerage-money-place-commercial: { name: Customer, value: Customer }
+-
+    Origination-money-place-consumer: { name: Customer, value: Customer }
+    Origination-money-place-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-morris-consumer: { name: Lender, value: Lender }
+    Brokerage-morris-commercial: { name: Lender, value: Lender }
+-
+    Origination-morris-consumer: { name: Customer, value: Customer }
+    Origination-morris-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-nab-consumer: { name: Customer, value: Customer }
+    Brokerage-nab-commercial: { name: Customer, value: Customer }
+-
+    Origination-nab-consumer: { name: Customer, value: Customer }
+    Origination-nab-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-now-finance-consumer: { name: Customer, value: Customer }
+    Brokerage-now-finance-commercial: { name: Customer, value: Customer }
+-
+    Origination-now-finance-consumer: { name: Customer, value: Customer }
+    Origination-now-finance-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-other-consumer: { name: Customer, value: Customer }
+    Brokerage-other-commercial: { name: Customer, value: Customer }
+-
+    Origination-other-consumer: { name: Customer, value: Customer }
+    Origination-other-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-pepper-consumer: { name: Customer, value: Customer }
+    Brokerage-pepper-commercial: { name: Customer, value: Customer }
+-
+    Origination-pepper-consumer: { name: Customer, value: Customer }
+    Origination-pepper-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-plenti-consumer: { name: Customer, value: Customer }
+    Brokerage-plenti-commercial: { name: Customer, value: Customer }
+-
+    Origination-plenti-consumer: { name: Customer, value: Customer }
+    Origination-plenti-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-resimac-consumer: { name: Lender, value: Lender }
+    Brokerage-resimac-commercial: { name: Lender, value: Lender }
+-
+    Origination-resimac-consumer: { name: Customer, value: Customer }
+    Origination-resimac-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-selfco-consumer: { name: Lender, value: Lender }
+    Brokerage-selfco-commercial: { name: Lender, value: Lender }
+-
+    Origination-selfco-consumer: { name: Customer, value: Customer }
+    Origination-selfco-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-society-one-consumer: { name: Customer, value: Customer }
+    Brokerage-society-one-commercial: { name: Customer, value: Customer }
+-
+    Origination-society-one-consumer: { name: Customer, value: Customer }
+    Origination-society-one-commercial: { name: Customer, value: Customer }
+-
+    Brokerage-westpac-consumer: { name: Lender, value: Lender }
+    Brokerage-westpac-commercial: { name: Lender, value: Lender }
+-
+    Origination-westpac-consumer: { name: Lender, value: Lender }
+    Origination-westpac-commercial: { name: Lender, value: Lender }
+-
+    Brokerage-wisr-consumer: { name: Customer, value: Customer }
+    Brokerage-wisr-commercial: { name: Customer, value: Customer }
+-
+    Origination-wisr-consumer: { name: Customer, value: Customer }
+    Origination-wisr-commercial: { name: Customer, value: Customer }

@@ -18,7 +18,7 @@ const root = ref<Root | null>(null);
 
 onMounted(() => {
   if (reactWrapper.value) {
-    const client = new NodifiClient(`${tenant.nodifiDataUrl}/api/v1/`, props.token ?? '');
+    const client = new NodifiClient(`${tenant.nodifiDataUrl}/api/v2`, props.token ?? '');
 
     root.value = createRoot(reactWrapper.value);
 

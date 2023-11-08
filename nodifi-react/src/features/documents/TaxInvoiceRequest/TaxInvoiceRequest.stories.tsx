@@ -8,7 +8,7 @@ import { TaxInvoiceRequest } from './TaxInvoiceRequest.component';
 const client = new MockClient()
   .mockEndpoint('get', 'users/accessible-users', UserListDataFactory.createMany(8))
   .mockEndpoint('get', 'users/current-user', UserDataFactory.create())
-  .mockEndpoint('get', 'documents/tax-invoice-request/lenders', LenderDataFactory.createMany(5))
+  .mockEndpoint('get', 'documents/lenders', LenderDataFactory.createMany(5))
   .mockEndpoint(
     'get',
     'documents/tax-invoice-request/customer',

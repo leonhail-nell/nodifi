@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Api\Document\TaxInvoiceRequest;
+namespace Tests\Feature\Controllers\Api\Document\TaxInvoiceRequest;
 
 use App\Models\Application\Application;
 use Tests\TenantedTestCase;
@@ -16,7 +16,7 @@ class GetCustomerControllerTest extends TenantedTestCase
 
         $this
             ->getJson(
-                route('documents.tax-invoice-request.customer', [
+                route('api.v2.documents.tax-invoice-request.customer', [
                     'applicationGuid' => $application->guid,
                 ]),
                 $this->authenticateAs($this->resolveActor('admin'))
@@ -35,7 +35,7 @@ class GetCustomerControllerTest extends TenantedTestCase
 
         $this
             ->getJson(
-                route('documents.tax-invoice-request.customer', [
+                route('api.v2.documents.tax-invoice-request.customer', [
                     'applicationGuid' => $application->guid,
                 ]),
                 $this->authenticateAs($this->resolveActor('admin'))
@@ -59,7 +59,7 @@ class GetCustomerControllerTest extends TenantedTestCase
     {
         $this
             ->getJson(
-                route('documents.tax-invoice-request.customer', [
+                route('api.v2.documents.tax-invoice-request.customer', [
                     'applicationGuid' => 'haha fake application!',
                 ]),
                 $this->authenticateAs($this->resolveActor('admin'))
@@ -74,7 +74,7 @@ class GetCustomerControllerTest extends TenantedTestCase
 
         $this
             ->getJson(
-                route('documents.tax-invoice-request.customer', [
+                route('api.v2.documents.tax-invoice-request.customer', [
                     'applicationGuid' => $application->guid,
                 ]),
                 $this->authenticateAs($this->resolveActor('admin'))
@@ -89,7 +89,7 @@ class GetCustomerControllerTest extends TenantedTestCase
 
         $this
             ->getJson(
-                route('documents.tax-invoice-request.customer', [
+                route('api.v2.documents.tax-invoice-request.customer', [
                     'applicationGuid' => $application->guid,
                 ]),
             )
@@ -103,7 +103,7 @@ class GetCustomerControllerTest extends TenantedTestCase
 
         $this
             ->getJson(
-                route('documents.tax-invoice-request.customer', [
+                route('api.v2.documents.tax-invoice-request.customer', [
                     'applicationGuid' => $application->guid,
                 ]),
                 $this->authenticateAs($this->resolveActor('user'))
