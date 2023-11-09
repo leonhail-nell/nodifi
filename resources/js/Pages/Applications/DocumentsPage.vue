@@ -17,7 +17,7 @@ const props = defineProps<{
   boxReady: boolean;
 }>();
 
-const selectedDocumentsPageTab = ref<ValuesOfDocumentsSubTabs>(DocumentsSubTabs.Generate);
+const selectedDocumentsPageTab = ref<ValuesOfDocumentsSubTabs>(DocumentsSubTabs.Files);
 const documentsPageTabs = [...getTab(DocumentsSubTabs.Files), ...getTab(DocumentsSubTabs.Generate)];
 const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
@@ -34,11 +34,11 @@ const DocumentsSections = {
   [DocumentsSubTabs.Generate]: {
     component: ReactWrapper,
     props: {
-      token: 'token',
+      token: props.token,
       component: ListDocuments,
       componentProps: {
         applicationGuid: props.application.guid,
-        onDocumentClick: handleDocumentClick,
+        onDocumentClick: () => handleDocumentClick,
       },
     },
   },
@@ -84,7 +84,7 @@ function getTab(label: ValuesOfDocumentsSubTabs) {
       <div class="mt-4">
         <Tabs :tabs="documentsPageTabs" :selected="selectedDocumentsPageTab" />
         <component
-          :is="DocumentsSections[selectedDocumentsPageTab].component as unknown"
+          :is="DocumentsSections[selectedDocumentsPageTab].component"
           v-bind="DocumentsSections[selectedDocumentsPageTab].props"
         />
       </div>

@@ -83,6 +83,8 @@ const EquipmentRows = [
   LiabilityRows.FinancialInstitution,
   LiabilityRows.OtherInstitution,
   LiabilityRows.AmountFinanced,
+  LiabilityRows.AmountOwing,
+  ExpenseRows.Total,
   AssetRows.AssetValue,
 ];
 
@@ -349,7 +351,7 @@ export const AssetsConfiguration: ApplicationConfiguration = {
     },
   },
   [AssetParent.OtherLiabilities]: {
-    rows: [AssetParentRows.Value, AssetParentRows.Owing, AssetParentRows.Borrowed],
+    rows: [AssetParentRows.Owing],
     details: {
       [NodifiEnumKindsLiability.HECSHELP]: {
         rows: OtherLiabilityRows,
