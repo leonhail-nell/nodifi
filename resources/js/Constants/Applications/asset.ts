@@ -66,6 +66,7 @@ const VehicleRows = [
   ExpenseRows.Total,
   LiabilityRows.ToBePaidOut,
   LiabilityRows.FinancialInstitution,
+  LiabilityRows.OtherInstitution,
 ];
 
 const CashInBankRows = [AssetRows.FinancialInstitution, AssetRows.OtherInstitution, AssetRows.AssetValue];

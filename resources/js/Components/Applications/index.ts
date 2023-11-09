@@ -3,6 +3,7 @@ import ApplicationActions from './ApplicationActions.vue';
 import ApplicationDropdownMenu from './ApplicationDropdownMenu.vue';
 import AssetsTable from './AssetsTable.vue';
 import BasicDetails from './BasicDetails.vue';
+import BoxFiles from './BoxFiles.vue';
 import CompanyDetails from './CompanyDetails.vue';
 import EmploymentDetails from './EmploymentDetails.vue';
 import EmploymentDetailsTable from './EmploymentDetailsTable.vue';
@@ -22,6 +23,7 @@ export {
   ApplicationDropdownMenu,
   AssetsTable,
   BasicDetails,
+  BoxFiles,
   CompanyDetails,
   EmploymentDetails,
   EmploymentDetailsTable,

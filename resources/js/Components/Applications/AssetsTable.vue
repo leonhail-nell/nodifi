@@ -135,11 +135,12 @@ const showChildRowItem = (key: KeyOfAssetsConfiguration, kind: string, item: str
             <ColumnItem
               v-if="showChildRowItem(item.data.title, data.kind.id, LiabilityRows.FinancialInstitution)"
               class="font-bold"
-              :value="data.financialInstitution"
+              :value="data.liabilities?.length ? data.liabilities[0]?.financialInstitution : data.financialInstitution"
             />
             <ColumnItem
               v-if="showChildRowItem(item.data.title, data.kind.id, LiabilityRows.OtherInstitution)"
-              :value="data.otherInstitution"
+              class="font-bold"
+              :value="data.liabilities?.length ? data.liabilities[0]?.otherInstitution : data.otherInstitution"
             />
           </template>
         </Column>

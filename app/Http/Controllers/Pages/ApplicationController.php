@@ -9,6 +9,9 @@ use App\Actions\Applications\GetSubmissions;
 use App\Actions\Applications\GetTotalSubmissions;
 use App\Actions\Applications\ListApplications;
 use App\Actions\Users\GetAccessibleUsers;
+use App\Box\Box;
+use App\Box\Enums\BoxScope;
+use App\Box\Jobs\CreateFoldersForApplication;
 use App\Data\Applications\ApplicationData;
 use App\Data\Applications\AssetData;
 use App\Data\Applications\ExpenseData;
@@ -303,11 +306,26 @@ class ApplicationController extends Controller
         ]);
     }
 
-    public function documents(Request $request, Application $application)
+    public function documents(Request $request, Application $application, Box $boxClient)
     {
+        $this->authorize('view', $application);
+
+        if (is_null($application->box)) {
+            CreateFoldersForApplication::dispatch($application);
+        }
+
+        $folderId = (string) $application->box?->folder ?: '';
+
         return Inertia::render('Applications/DocumentsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
             'application' => collect(ApplicationData::from($application)),
+            'boxReady' => filled($folderId),
+            'boxFolder' => $folderId,
+            'boxToken' => $folderId ? $boxClient->scopedToken($folderId, [
+                BoxScope::BaseExplorer,
+                BoxScope::ItemDownload,
+                BoxScope::ItemUpload,
+            ]) : '',
         ]);
     }
 

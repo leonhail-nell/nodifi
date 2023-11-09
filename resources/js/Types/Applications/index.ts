@@ -4,6 +4,7 @@ import {
   type AssetParent,
   type AssetsConfiguration,
   type BasicDetailsParts,
+  type DocumentsSubTabs,
   type ExpenseCategories,
   type ExpenseCategory,
   type ExpenseItems,
@@ -82,6 +83,10 @@ export type TypeofRequurementRows = (typeof RequirementRows)[KeyOfRequirementRow
 
 export type KeyOfFeesAndInsuranceRows = keyof typeof FeesAndInsuranceRows;
 export type TypeOfFeesAndInsuranceRows = (typeof FeesAndInsuranceRows)[KeyOfFeesAndInsuranceRows];
+
+export type KeyOfDocumentsSubTabs = keyof typeof DocumentsSubTabs;
+export type TypeOfDocumentsSubTabs = (typeof DocumentsSubTabs)[KeyOfDocumentsSubTabs];
+export type ValuesOfDocumentsSubTabs = (typeof DocumentsSubTabs)[keyof typeof DocumentsSubTabs];
 
 export type KeyOfRolesSubTabs = keyof typeof RolesSubTabs;
 export type TypeOfRolesSubTabs = (typeof RolesSubTabs)[KeyOfRolesSubTabs];

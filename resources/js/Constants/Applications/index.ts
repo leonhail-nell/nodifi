@@ -51,6 +51,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
 };
 
 export * from './asset';
+export * from './documents';
 export * from './expense';
 export * from './income';
 export * from './loan';
