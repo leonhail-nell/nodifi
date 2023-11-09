@@ -38,7 +38,7 @@ const DocumentsSections = {
       component: ListDocuments,
       componentProps: {
         applicationGuid: props.application.guid,
-        onDocumentClick: () => handleDocumentClick,
+        onDocumentClick: handleDocumentClick,
       },
     },
   },
@@ -81,7 +81,7 @@ function getTab(label: ValuesOfDocumentsSubTabs) {
     <Tabs :tabs="applicationTabs" :selected="selectedTab.label" />
 
     <div class="flex justify-start">
-      <div class="mt-4">
+      <div class="mt-4 w-full">
         <Tabs :tabs="documentsPageTabs" :selected="selectedDocumentsPageTab" />
         <component
           :is="DocumentsSections[selectedDocumentsPageTab].component"
