@@ -16,6 +16,8 @@ export function useWidgetTheme() {
         primaryColour: widgetData.group.primaryColour ?? widgetData.tenant.theme.primaryColour,
         secondaryColour: widgetData.group.secondaryColour ?? widgetData.tenant.theme.secondaryColour,
         tertiaryColour: widgetData.group.tertiaryColour ?? widgetData.tenant.theme.tertiaryColour,
+        sidebarColour: widgetData.group.sidebarColour ?? widgetData.tenant.theme.sidebarColour,
+        sidebarTextColour: widgetData.group.sidebarTextColour ?? widgetData.tenant.theme.sidebarTextColour,
       });
 
       isMounting.value = false;

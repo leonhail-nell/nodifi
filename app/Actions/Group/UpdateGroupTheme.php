@@ -14,6 +14,8 @@ class UpdateGroupTheme
         $group->settings->theme->primaryColour = $request->primary_colour;
         $group->settings->theme->secondaryColour = $request->secondary_colour;
         $group->settings->theme->tertiaryColour = $request->tertiary_colour;
+        $group->settings->theme->sidebarColour = $request->sidebar_colour;
+        $group->settings->theme->sidebarTextColour = $request->sidebar_text_colour;
 
         $group->save();
     }

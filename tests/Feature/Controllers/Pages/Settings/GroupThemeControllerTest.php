@@ -40,6 +40,8 @@ class GroupThemeControllerTest extends TenantedTestCase
                 'primary_colour' => '#A0A0A0',
                 'secondary_colour' => '#B0B0B0',
                 'tertiary_colour' => '#C0C0C0',
+                'sidebar_colour' => '#E8E8E8',
+                'sidebar_text_colour' => '#000000',
             ])
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -52,6 +54,8 @@ class GroupThemeControllerTest extends TenantedTestCase
         $this->assertEquals('#A0A0A0', $group->settings->theme->primaryColour);
         $this->assertEquals('#B0B0B0', $group->settings->theme->secondaryColour);
         $this->assertEquals('#C0C0C0', $group->settings->theme->tertiaryColour);
+        $this->assertEquals('#E8E8E8', $group->settings->theme->sidebarColour);
+        $this->assertEquals('#000000', $group->settings->theme->sidebarTextColour);
     }
 
     /** @test */
@@ -66,12 +70,16 @@ class GroupThemeControllerTest extends TenantedTestCase
                 'primary_colour' => '#A0A0A0',
                 'secondary_colour' => '#A0A0A0',
                 'tertiary_colour' => '#A0A0A0',
+                'sidebar_colour' => '#E8E8E8',
+                'sidebar_text_colour' => '#000000',
             ])
             ->assertForbidden();
 
         $this->assertNull($group->settings->theme->primaryColour);
         $this->assertNull($group->settings->theme->secondaryColour);
         $this->assertNull($group->settings->theme->tertiaryColour);
+        $this->assertNull($group->settings->theme->sidebarColour);
+        $this->assertNull($group->settings->theme->sidebarTextColour);
     }
 
     /** @test */
@@ -85,13 +93,18 @@ class GroupThemeControllerTest extends TenantedTestCase
                 'primary_colour' => '#',
                 'secondary_colour' => '#',
                 'tertiary_colour' => '#',
+                'sidebar_colour' => '#',
+                'sidebar_text_colour' => '#',
             ])
             ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('errors.primary_colour', 'Value is not a valid hex code')
-                ->where('errors.secondary_colour', 'Value is not a valid hex code')
-                ->where('errors.tertiary_colour', 'Value is not a valid hex code')
+            ->assertInertia(
+                fn (AssertableInertia $page) => $page
+                    ->component('Settings/GroupSettingsPage')
+                    ->where('errors.primary_colour', 'Value is not a valid hex code')
+                    ->where('errors.secondary_colour', 'Value is not a valid hex code')
+                    ->where('errors.tertiary_colour', 'Value is not a valid hex code')
+                    ->where('errors.sidebar_colour', 'Value is not a valid hex code')
+                    ->where('errors.sidebar_text_colour', 'Value is not a valid hex code')
             );
 
         $group = Group::find(1);
@@ -99,6 +112,8 @@ class GroupThemeControllerTest extends TenantedTestCase
         $this->assertNull($group->settings->theme->primaryColour);
         $this->assertNull($group->settings->theme->secondaryColour);
         $this->assertNull($group->settings->theme->tertiaryColour);
+        $this->assertNull($group->settings->theme->sidebarColour);
+        $this->assertNull($group->settings->theme->sidebarTextColour);
     }
 
     /** @test */
@@ -112,6 +127,8 @@ class GroupThemeControllerTest extends TenantedTestCase
                 'primary_colour' => null,
                 'secondary_colour' => null,
                 'tertiary_colour' => null,
+                'sidebar_colour' => null,
+                'sidebar_text_colour' => null,
             ])
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -124,6 +141,8 @@ class GroupThemeControllerTest extends TenantedTestCase
         $this->assertNull($group->settings->theme->primaryColour);
         $this->assertNull($group->settings->theme->secondaryColour);
         $this->assertNull($group->settings->theme->tertiaryColour);
+        $this->assertNull($group->settings->theme->sidebarColour);
+        $this->assertNull($group->settings->theme->sidebarTextColour);
     }
 
     /** @test */
@@ -156,6 +175,8 @@ class GroupThemeControllerTest extends TenantedTestCase
                 'primary_colour' => '#A0A0A0',
                 'secondary_colour' => '#B0B0B0',
                 'tertiary_colour' => '#C0C0C0',
+                'sidebar_colour' => '#E8E8E8',
+                'sidebar_text_colour' => '#000000',
             ])
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -168,6 +189,8 @@ class GroupThemeControllerTest extends TenantedTestCase
         $this->assertEquals('#A0A0A0', $group->settings->theme->primaryColour);
         $this->assertEquals('#B0B0B0', $group->settings->theme->secondaryColour);
         $this->assertEquals('#C0C0C0', $group->settings->theme->tertiaryColour);
+        $this->assertEquals('#E8E8E8', $group->settings->theme->sidebarColour);
+        $this->assertEquals('#000000', $group->settings->theme->sidebarTextColour);
 
         // Assert logo path has not been mutated / deleted
         Storage::assertExists($group->settings->theme->logoPath);

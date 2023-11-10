@@ -30,6 +30,8 @@ class GroupData extends Data
         public readonly ?string $primaryColour,
         public readonly ?string $secondaryColour,
         public readonly ?string $tertiaryColour,
+        public readonly ?string $sidebarColour,
+        public readonly ?string $sidebarTextColour,
         public readonly ?string $logoUrl,
         #[DataCollectionOf(LenderData::class)]
         public readonly DataCollection $topSixLenders,
@@ -50,6 +52,8 @@ class GroupData extends Data
             $group->settings->theme->primaryColour,
             $group->settings->theme->secondaryColour,
             $group->settings->theme->tertiaryColour,
+            $group->settings->theme->sidebarColour,
+            $group->settings->theme->sidebarTextColour,
             self::getLogoUrl($group->settings->theme->logoPath),
             self::getLendersOrdered($group->settings->lenders->topSix),
             $group->settings->widget

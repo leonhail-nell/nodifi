@@ -28,38 +28,40 @@ defineExpose({
     <component
       :is="item.linkElement"
       :class="[
-        'p-ripple group flex w-full items-center gap-x-3 rounded-md p-3 text-base text-gray-800 transition-all',
-        'hover:bg-gray-200 hover:text-primary-500',
-        selected === item.id ? 'bg-gray-300' : '',
+        'p-ripple group flex w-full items-center gap-x-3 rounded-md p-3 text-base text-sidebar-text-500 transition-all',
+        'hover:bg-sidebar-100',
+        selected === item.id ? 'bg-sidebar-200' : '',
       ]"
       :href="item.href"
       v-ripple
     >
       <component
-        :class="['h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary-500']"
+        :class="['h-6 w-6 shrink-0 text-sidebar-text-500 opacity-50']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
-      <span>{{ item.label }}</span>
+      <span class="text-sm font-medium">{{ item.label }}</span>
     </component>
   </li>
 
   <Disclosure v-else v-slot="{ open }" :default-open="true">
     <DisclosureButton
       :class="[
-        'p-ripple group flex w-full items-center gap-x-3 rounded-md p-3 text-left text-base text-gray-800 transition-all',
-        'hover:bg-gray-200 hover:text-primary-500',
+        'p-ripple group flex w-full items-center gap-x-3 rounded-md px-3 py-2 text-left text-base text-sidebar-text-500 transition-all',
+        'hover:hover:bg-sidebar-100',
       ]"
       v-ripple
       as="div"
     >
       <component
-        :class="['h-6 w-6 shrink-0 text-gray-400 group-hover:text-primary-500']"
+        :class="['h-6 w-6 shrink-0 text-sidebar-text-500 opacity-50']"
         :is="item.icon"
         v-if="item.icon"
       ></component>
-      <span class="flex-1">{{ item.label }}</span>
-      <ChevronDownIcon :class="['h-8 w-8 shrink-0 text-gray-400 transition-all', open ? '-rotate-180' : '']" />
+      <span class="flex-1 text-sm font-medium">{{ item.label }}</span>
+      <ChevronDownIcon
+        :class="['h-8 w-8 shrink-0 text-sidebar-text-500 opacity-30 transition-all', open ? '-rotate-180' : '']"
+      />
     </DisclosureButton>
 
     <Transition

@@ -12,7 +12,9 @@ class GroupThemeData extends Data
         public ?string $primaryColour,
         public ?string $secondaryColour,
         public ?string $tertiaryColour,
-        public ?string $logoPath
+        public ?string $logoPath,
+        public ?string $sidebarColour,
+        public ?string $sidebarTextColour
     ) {
     }
 
@@ -23,6 +25,8 @@ class GroupThemeData extends Data
             $parameters['secondaryColour'] ?? null,
             $parameters['tertiaryColour'] ?? null,
             $parameters['logoPath'] ?? null,
+            $parameters['sidebarColour'] ?? null,
+            $parameters['sidebarTextColour'] ?? null,
         );
     }
 }

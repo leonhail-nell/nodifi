@@ -15,6 +15,7 @@ import {
   PaperAirplaneIcon,
   PencilIcon,
   PencilSquareIcon,
+  PlusIcon,
   UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
@@ -24,14 +25,6 @@ import { route } from 'momentum-trail';
 function navConfig(user: App.Data.UserData): NavItemType[] {
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
-    {
-      id: '1',
-      href: route('inertia.contacts'),
-      linkElement: Link,
-      label: 'Contacts',
-      children: [],
-      icon: UsersIcon,
-    },
     {
       id: '2',
       href: '#',
@@ -74,7 +67,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           visible: features.selectScenario(user),
         },
       ],
-      icon: HomeIcon,
+      icon: PlusIcon,
     },
     {
       id: '3',
@@ -142,6 +135,14 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
         },
       ],
       icon: FolderIcon,
+    },
+    {
+      id: '1',
+      href: route('inertia.contacts'),
+      linkElement: Link,
+      label: 'Contacts',
+      children: [],
+      icon: UsersIcon,
     },
   ];
 }

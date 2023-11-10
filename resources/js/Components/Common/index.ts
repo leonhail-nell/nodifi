@@ -10,6 +10,7 @@ import NodDatePicker from './NodDatePicker.vue';
 import Notification from './Notification.vue';
 import OwnerAssignment from './OwnerAssignment.vue';
 import PersonCards from './PersonCards.vue';
+import PoweredByNodifiLogo from './PoweredByNodifiLogo.vue';
 import RadioButtonSelection from './RadioButtonSelection.vue';
 import SettingsTabs from './SettingsTabs.vue';
 import Tabs from './Tabs.vue';
@@ -31,6 +32,7 @@ export {
   Notification,
   OwnerAssignment,
   PersonCards,
+  PoweredByNodifiLogo,
   RadioButtonSelection,
   SettingsTabs,
   Tabs,

@@ -80,12 +80,20 @@ const themeFormRules = {
   tertiary_colour: {
     validHex: helpers.withMessage('Please enter a valid hex code', validHex),
   },
+  sidebar_colour: {
+    validHex: helpers.withMessage('Please enter a valid hex code', validHex),
+  },
+  sidebar_text_colour: {
+    validHex: helpers.withMessage('Please enter a valid hex code', validHex),
+  },
 };
 
 const themeForm = useForm({
   primary_colour: '',
   secondary_colour: '',
   tertiary_colour: '',
+  sidebar_colour: '',
+  sidebar_text_colour: '',
 });
 
 const vTheme = useVuelidate(themeFormRules, themeForm);
@@ -114,16 +122,21 @@ const widgetForm = useForm<{
 const vWidget = useVuelidate(widgetFormRules, widgetForm);
 
 function setColours(group?: App.Data.Groups.GroupData): void {
-  if (!group || (!group.primaryColour && !group.secondaryColour && !group.tertiaryColour)) {
-    setTenantColours();
-    return;
-  }
-
-  if (group && group.primaryColour && group.secondaryColour && group.tertiaryColour) {
+  if (
+    group &&
+    group.primaryColour &&
+    group.secondaryColour &&
+    group.tertiaryColour &&
+    group.sidebarColour &&
+    group.sidebarTextColour
+  ) {
     themeForm.primary_colour = group.primaryColour;
     themeForm.secondary_colour = group.secondaryColour;
     themeForm.tertiary_colour = group.tertiaryColour;
-    return;
+    themeForm.sidebar_colour = group.sidebarColour;
+    themeForm.sidebar_text_colour = group.sidebarTextColour;
+  } else {
+    setTenantColours();
   }
 }
 
@@ -131,13 +144,20 @@ function setTenantColours(): void {
   themeForm.primary_colour = tenant.theme.primaryColour;
   themeForm.secondary_colour = tenant.theme.secondaryColour;
   themeForm.tertiary_colour = tenant.theme.tertiaryColour;
-  return;
+  themeForm.sidebar_colour = tenant.theme.sidebarColour;
+  themeForm.sidebar_text_colour = tenant.theme.sidebarTextColour;
 }
 
 function onResetColours() {
   themeForm
     .transform(() => {
-      return { primary_colour: null, secondary_colour: null, tertiary_colour: null };
+      return {
+        primary_colour: null,
+        secondary_colour: null,
+        tertiary_colour: null,
+        sidebar_colour: null,
+        sidebar_text_colour: null,
+      };
     })
     .put(route('inertia.settings.group.theme.update', selectedGroup.value.id), {
       preserveScroll: true,
@@ -340,6 +360,46 @@ async function onUpdateWidgetSettings() {
                   }}</small>
                 </div>
                 <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.tertiary_colour" />
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Sidebar Background Color</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputMask
+                    v-model="themeForm.sidebar_colour"
+                    :class="[vTheme.sidebar_colour.$errors[0]?.$message && 'p-invalid']"
+                    mask="#******"
+                    slot-char=" "
+                    :auto-clear="false"
+                    @blur="vTheme.sidebar_colour.$touch"
+                  ></InputMask>
+                  <small class="p-error" id="select-group-error">{{
+                    vTheme.sidebar_colour.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+                <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.sidebar_colour" />
+              </div>
+            </div>
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Sidebar Text Color</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <div class="flex flex-col">
+                  <InputMask
+                    v-model="themeForm.sidebar_text_colour"
+                    :class="[vTheme.sidebar_text_colour.$errors[0]?.$message && 'p-invalid']"
+                    mask="#******"
+                    slot-char=" "
+                    :auto-clear="false"
+                    @blur="vTheme.sidebar_text_colour.$touch"
+                  ></InputMask>
+                  <small class="p-error" id="select-group-error">{{
+                    vTheme.sidebar_text_colour.$errors[0]?.$message || '&nbsp;'
+                  }}</small>
+                </div>
+                <ColorPicker class="ml-4 mt-2 self-start" v-model="themeForm.sidebar_text_colour" />
               </div>
             </div>
 

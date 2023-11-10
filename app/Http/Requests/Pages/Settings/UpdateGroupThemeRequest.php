@@ -32,6 +32,16 @@ class UpdateGroupThemeRequest extends FormRequest
                 'nullable',
                 new ValidHex,
             ],
+            'sidebar_colour' => [
+                'string',
+                'nullable',
+                new ValidHex,
+            ],
+            'sidebar_text_colour' => [
+                'string',
+                'nullable',
+                new ValidHex,
+            ],
         ];
     }
 }

@@ -14,6 +14,8 @@ class Factory extends BaseFactory<App.Data.Groups.GroupData> {
       primaryColour: null,
       secondaryColour: null,
       tertiaryColour: null,
+      sidebarColour: null,
+      sidebarTextColour: null,
       logoUrl: '',
       topSixLenders: [],
       widget: null,

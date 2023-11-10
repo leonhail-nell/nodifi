@@ -7,7 +7,11 @@ import { Bars3Icon } from '@heroicons/vue/24/outline';
 import { ChevronDownIcon, UserCircleIcon } from '@heroicons/vue/24/solid';
 import { Link } from '@inertiajs/vue3';
 
-const emit = defineEmits<{
+defineProps<{
+  open: boolean;
+}>();
+
+defineEmits<{
   (event: 'on-open'): void;
 }>();
 
@@ -16,23 +20,22 @@ const { fallbackLogo, logoUrl } = useTheme();
 </script>
 <template>
   <div
-    class="flex h-16 w-full shrink-0 items-center gap-x-4 border-b border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:pr-6 lg:pr-8"
+    class="flex h-16 w-full shrink-0 items-center gap-x-4 border-b-2 border-gray-100 bg-white px-4 shadow-sm sm:gap-x-6 sm:pr-6 lg:pr-8"
     id="topBar"
   >
-    <div class="flex w-[240px] justify-between">
-      <div class="hidden w-36 shrink-0 p-2 md:flex">
-        <GroupLogo class="mt-2" :logo-url="logoUrl" :fallback="fallbackLogo" />
-      </div>
-      <button type="button" class="pr-4 text-gray-700" @click="emit('on-open')">
+    <div class="flex w-[240px] gap-x-4">
+      <button type="button" class="text-gray-700" @click="$emit('on-open')">
         <span class="sr-only">Open sidebar</span>
         <Bars3Icon class="h-8 w-8" aria-hidden="true" />
       </button>
+      <div class="w-36 shrink-0 p-2 transition-all duration-300" :class="open ? 'opacity-0' : 'opacity-100'">
+        <GroupLogo class="mt-2" :logo-url="logoUrl" :fallback="fallbackLogo" />
+      </div>
     </div>
     <div class="h-6 w-px lg:hidden" aria-hidden="true" />
 
     <div class="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-      <GroupLogo class="mx-auto mt-2 w-32 self-center md:hidden" :logo-url="logoUrl" :fallback="fallbackLogo" />
-      <div class="hidden flex-1 md:block"></div>
+      <div class="block flex-1"></div>
       <div class="flex items-center gap-x-4 lg:gap-x-6">
         <div class="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
 

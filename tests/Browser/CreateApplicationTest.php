@@ -51,7 +51,9 @@ class CreateApplicationTest extends TenantedDuskTestCase
                 ->assertSee('Trust Company Trustee')
                 ->assertSee('PAYG Chattel Mortgage')
                 ->assertSee('Trust Individual Trustee')
+                ->scrollIntoView('@company-entity')
                 ->click('@company-entity')
+                ->scrollIntoView('@create-application')
                 ->click('@create-application')
                 ->waitUntilMissingText('New Application');
         });
@@ -97,7 +99,9 @@ class CreateApplicationTest extends TenantedDuskTestCase
                 ->assertSee('Individual Loan for Single Applicant')
                 ->assertSee('Individual Loan & Non-Borrowing Spouse Single Applicant')
                 ->assertSee('Joint Loan with Two Applicants')
+                ->scrollIntoView('@individual-loan-for-single-applicant')
                 ->click('@individual-loan-for-single-applicant')
+                ->scrollIntoView('@create-application')
                 ->click('@create-application')
                 ->waitUntilMissingText('New Application');
         });
@@ -143,7 +147,9 @@ class CreateApplicationTest extends TenantedDuskTestCase
                 ->assertSee('Individual Loan for Single Applicant')
                 ->assertSee('Individual Loan & Non-Borrowing Spouse Single Applicant')
                 ->assertSee('Joint Loan with Two Applicants')
+                ->scrollIntoView('@individual-loan-for-single-applicant')
                 ->click('@individual-loan-for-single-applicant')
+                ->scrollIntoView('@create-application')
                 ->click('@create-application')
                 ->waitUntilMissingText('New Application');
         });

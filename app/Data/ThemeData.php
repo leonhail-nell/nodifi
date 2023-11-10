@@ -14,6 +14,8 @@ class ThemeData extends Data
         public string $primaryColour = '#327E73',
         public string $secondaryColour = '#416A9F',
         public string $tertiaryColour = '#EA9B7B',
+        public string $sidebarColour = '#E8E8E8',
+        public string $sidebarTextColour = '#000000',
     ) {
     }
 
@@ -23,7 +25,9 @@ class ThemeData extends Data
             data_get($tenant, 'theme.logo') ?: 'lmgaf',
             data_get($tenant, 'theme.primary_colour') ?: '#327E73',
             data_get($tenant, 'theme.secondary_colour') ?: '#416A9F',
-            data_get($tenant, 'theme.tertiary_color') ?: '#EA9B7B'
+            data_get($tenant, 'theme.tertiary_colour') ?: '#EA9B7B',
+            data_get($tenant, 'theme.sidebar_colour') ?: '#E8E8E8',
+            data_get($tenant, 'theme.sidebar_text_colour') ?: '#000000'
         );
     }
 }

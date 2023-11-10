@@ -40,6 +40,8 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                         ->has('primaryColour')
                         ->has('secondaryColour')
                         ->has('tertiaryColour')
+                        ->has('sidebarColour')
+                        ->has('sidebarTextColour')
                     )
                 )
                 ->has('user', fn (Assert $user) => $user
@@ -117,6 +119,8 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                         ->has('primaryColour')
                         ->has('secondaryColour')
                         ->has('tertiaryColour')
+                        ->has('sidebarColour')
+                        ->has('sidebarTextColour')
                     )
                 )
                 ->has('user', fn (Assert $user) => $user
@@ -136,6 +140,8 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                         'primaryColour' => null,
                         'secondaryColour' => null,
                         'tertiaryColour' => null,
+                        'sidebarColour' => null,
+                        'sidebarTextColour' => null,
                         'logoUrl' => null,
                         'topSixLenders' => [],
                         'widget' => [

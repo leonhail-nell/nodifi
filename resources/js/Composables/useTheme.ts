@@ -12,17 +12,27 @@ export function useTheme() {
 
   function setColours() {
     const { user } = useSharedData();
-    if (user.defaultGroup?.primaryColour && user.defaultGroup?.secondaryColour && user.defaultGroup?.tertiaryColour) {
+    if (
+      user.defaultGroup?.primaryColour &&
+      user.defaultGroup?.secondaryColour &&
+      user.defaultGroup?.tertiaryColour &&
+      user.defaultGroup?.sidebarColour &&
+      user.defaultGroup?.sidebarTextColour
+    ) {
       Color.setColorConfig({
         primaryColour: user.defaultGroup.primaryColour,
         secondaryColour: user.defaultGroup.secondaryColour,
         tertiaryColour: user.defaultGroup.tertiaryColour,
+        sidebarColour: user.defaultGroup.sidebarColour,
+        sidebarTextColour: user.defaultGroup.sidebarTextColour,
       });
     } else {
       Color.setColorConfig({
         primaryColour: tenant.theme.primaryColour,
         secondaryColour: tenant.theme.secondaryColour,
         tertiaryColour: tenant.theme.tertiaryColour,
+        sidebarColour: tenant.theme.sidebarColour,
+        sidebarTextColour: tenant.theme.sidebarTextColour,
       });
     }
   }

@@ -5,11 +5,16 @@ import type { PaletteConfig } from './ColorUtility/types';
  */
 export default class Color {
   public static setColorConfig(
-    theme: Pick<App.Data.ThemeData, 'primaryColour' | 'secondaryColour' | 'tertiaryColour'>
+    theme: Pick<
+      App.Data.ThemeData,
+      'primaryColour' | 'secondaryColour' | 'tertiaryColour' | 'sidebarColour' | 'sidebarTextColour'
+    >
   ) {
     this.setPrimary(theme.primaryColour);
     this.setSecondary(theme.secondaryColour);
     this.setTertiary(theme.tertiaryColour);
+    this.setSidebar(theme.sidebarColour);
+    this.setSidebarText(theme.sidebarTextColour);
   }
   /**
    * Set the primary color. This will change the color of all components
@@ -45,6 +50,30 @@ export default class Color {
    */
   public static setTertiary(color: string) {
     this.setColor('--tertiary-color-tw', color);
+  }
+
+  /**
+   * Set the sidebar color. This will change the color sidebar component
+   * using this color.
+   *
+   * @param color The new sidebar color in hex format. E.g. "#000000".
+   *
+   * @throws Error When an invalid hex code is supplied.
+   */
+  public static setSidebar(color: string) {
+    this.setColor('--sidebar-color-tw', color);
+  }
+
+  /**
+   * Set the sidebar text color. This will change the color sidebar text
+   * using this color.
+   *
+   * @param color The new sidebar text color in hex format. E.g. "#000000".
+   *
+   * @throws Error When an invalid hex code is supplied.
+   */
+  public static setSidebarText(color: string) {
+    this.setColor('--sidebar-text-color-tw', color);
   }
 
   private static setColor(variable: string, color: string) {

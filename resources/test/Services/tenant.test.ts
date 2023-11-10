@@ -15,6 +15,8 @@ describe('fallbackLogo', () => {
           primaryColour: '',
           secondaryColour: '',
           tertiaryColour: '',
+          sidebarColour: '',
+          sidebarTextColour: '',
         },
         features: {
           brokerBible: false,
@@ -37,6 +39,8 @@ describe('fallbackLogo', () => {
           primaryColour: '',
           secondaryColour: '',
           tertiaryColour: '',
+          sidebarColour: '',
+          sidebarTextColour: '',
         },
         features: {
           brokerBible: false,
