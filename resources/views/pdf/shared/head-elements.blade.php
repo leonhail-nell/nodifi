@@ -16,6 +16,13 @@ body {
     vertical-align: top;
 }
 
+div.page {
+    padding: 32px 32px 0 32px;
+    display: block;
+    clear: both;
+    page-break-after: always;
+}
+
 table {
     width: 100%;
 }

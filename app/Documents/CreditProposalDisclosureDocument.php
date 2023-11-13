@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\DataTransferObjects\CPDD;
@@ -16,7 +17,7 @@ use App\Nodifi\Money\Money;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\Settings;
 
-class CreditProposalDisclosureDocument extends DocxDocument
+class CreditProposalDisclosureDocument extends DocxDocument implements CanGeneratePdf
 {
     protected Template $template = Template::CreditProposalDisclosureDocument;
 
@@ -33,6 +34,11 @@ class CreditProposalDisclosureDocument extends DocxDocument
         public Referrer $referrer,
         public CPDD $cpdd,
     ) {
+    }
+
+    public function pdfTemplate(): string
+    {
+        return 'pdf.credit-proposal-disclosure-document';
     }
 
     public function data(): array
