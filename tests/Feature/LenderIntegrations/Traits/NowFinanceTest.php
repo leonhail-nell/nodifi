@@ -276,6 +276,27 @@ class NowFinanceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_sets_address_unit_number_to_null_when_it_doesnt_have(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
+
+        $application->primaryApplicant()->occupancies->first->isCurrent()->address->update([
+            'street_number' => '45',
+        ]);
+
+        $details = $this->getAddresses($application->primaryApplicant()->occupancies, [
+            'state' => ['Western Australia' => 'WA', 'South Australia' => 'SA'],
+            'street' => ['ALLEY'],
+        ], '');
+
+        $this->assertSame('null', $details['current_unit_number']);
+        $this->assertSame('45', $details['current_street_number']);
+    }
+
+    /** @test */
     public function it_correctly_returns_value_of_lender_specific_field(): void
     {
         Carbon::setTestNow('2023-06-20');
