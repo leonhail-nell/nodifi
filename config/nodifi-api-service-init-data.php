@@ -132,11 +132,11 @@ return [
 
         // B2B CONSUMER
         'b2b-consumer-personal' => [
-            'default' => 'b2b-consumer-personal-9',
+            'default' => 'b2b-consumer-personal-8',
         ],
 
         'b2b-consumer-asset' => [
-            'default' => 'b2b-consumer-asset-9',
+            'default' => 'b2b-consumer-asset-8',
         ],
 
         // LENDER SUBMISSION

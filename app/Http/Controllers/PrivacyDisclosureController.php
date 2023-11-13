@@ -51,7 +51,9 @@ class PrivacyDisclosureController
 
         $person->setRelation('privacyDisclosure', $disclosure);
 
-        CreatePrivacyAndCreditGuide::dispatchIf($disclosure->wasRecentlyCreated, $person);
+        if ($disclosure->wasRecentlyCreated) {
+            CreatePrivacyAndCreditGuide::dispatchSync($person);
+        }
 
         return PrivacyDisclosureResource::make($disclosure);
     }
