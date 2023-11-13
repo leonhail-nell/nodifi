@@ -5,14 +5,17 @@ namespace Tests\Unit\Documents;
 use App\Data\Groups\GroupSettingsData;
 use App\Documents\CreditGuideAndQuote;
 use App\Documents\CreditProposalDisclosureDocument;
-use App\Documents\DataTransferObjects\Aggregator;
+use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\Broker;
+use App\Documents\DataTransferObjects\CPDD;
+use App\Documents\DataTransferObjects\CreditRepresentitive;
+use App\Documents\DataTransferObjects\IDR;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\PrivacyDisclosure;
+use App\Values\Abn;
 use Ramsey\Uuid\Uuid;
 use RuntimeException;
 use SplFileInfo;
@@ -24,30 +27,26 @@ use Tests\TestCase;
  */
 class DocumentGenerationTest extends TestCase
 {
-    /**
-     * @test
-     *
-     * @group DocumentGeneration-PrivacyDisclosure
-     */
-    public function it_generates_a_privacy_document()
+    private function privacy(): PrivacyDisclosure
     {
-        $privacy = new PrivacyDisclosure(
-            broker: new Broker(
-                name: 'Sams Loans',
-                abn: '11 222 333 444',
-                address: 'Level 1, 262 Marion Road, Netley SA 5037',
-                aggregator: new Aggregator(
-                    name: 'Nodifi Pty Ltd',
-                    acl: '518444',
-                    abn: '19 619 419 028',
-                ),
-                email: 'contact@brokerdomain.com.au',
-                phone: '1300 123 456',
-                privacy: 'https://samgreenwood.me/document.pdf',
-                trust: 'Greenwood Family Trust',
-                tradingName: 'The Best Loans',
-                crn: '123 456 789',
-                acn: '555 666 777',
+        return new PrivacyDisclosure(
+            broker: new CreditRepresentitive(
+                name: 'Sam Greenwood',
+                entityName: 'Sam\'s Loans',
+                address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
+                phone: '1300 000 000',
+                abn: new Abn('83105221967'),
+                top6: Top6::forAssister(),
+                number: '112233',
+            ),
+            acl: new ACL(
+                number: '445566',
+                entityName: 'Big Dog ACL',
+                address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
+                email: 'bigdog@lmg.broker',
+                abn: new Abn('19619419028'),
+                top6: Top6::forAssister(),
+                phone: '0400000000',
             ),
             applicant: new Applicant(
                 name: 'Sam Greenwood',
@@ -55,6 +54,49 @@ class DocumentGenerationTest extends TestCase
                 email: 'sam@samgreenwood.me'
             )
         );
+    }
+
+    private function creditGuideAndQuote(): CreditGuideAndQuote
+    {
+        return new CreditGuideAndQuote(
+            broker: new CreditRepresentitive(
+                name: 'Sam Greenwood',
+                entityName: 'Sam\'s Loans',
+                address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
+                phone: '1300 000 000',
+                abn: new Abn('83105221967'),
+                top6: Top6::forAssister(),
+                number: '112233',
+            ),
+            acl: new ACL(
+                number: '445566',
+                entityName: 'Big Dog ACL',
+                address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
+                email: 'bigdog@lmg.broker',
+                abn: new Abn('19619419028'),
+                top6: Top6::forAssister(),
+                phone: '0400000000',
+            ),
+            applicant: new Applicant(
+                name: 'Sam Greenwood',
+                phone: '0423350768',
+                email: 'sam@samgreenwood.me'
+            ),
+            idr: new IDR(
+                address: '1a/262 Marion Road Netley SA 5037',
+                email: 'idr@nodifi.com.au',
+                phone: '0400000000'
+            )
+        );
+    }
+    /**
+     * @test
+     *
+     * @group DocumentGeneration-PrivacyDisclosure
+     */
+    public function it_generates_a_privacy_document()
+    {
+        $privacy = $this->privacy();
 
         $filename = Uuid::uuid4().'.docx';
         $privacy->generate($filename);
@@ -69,30 +111,7 @@ class DocumentGenerationTest extends TestCase
     /** @test */
     public function it_handles_file_not_yet_generated()
     {
-        $privacy = new PrivacyDisclosure(
-            broker: new Broker(
-                name: 'Sams Loans',
-                abn: '11 222 333 444',
-                address: 'Level 1, 262 Marion Road, Netley SA 5037',
-                aggregator: new Aggregator(
-                    name: 'Nodifi Pty Ltd',
-                    acl: '518444',
-                    abn: '19 619 419 028',
-                ),
-                email: 'contact@brokerdomain.com.au',
-                phone: '1300 123 456',
-                privacy: 'https://samgreenwood.me/document.pdf',
-                trust: 'Greenwood Family Trust',
-                tradingName: 'The Best Loans',
-                crn: '123 456 789',
-                acn: '555 666 777',
-            ),
-            applicant: new Applicant(
-                name: 'Sam Greenwood',
-                phone: '0423350768',
-                email: 'sam@samgreenwood.me'
-            )
-        );
+        $privacy = $this->privacy();
 
         $this->expectException(RuntimeException::class);
 
@@ -106,38 +125,7 @@ class DocumentGenerationTest extends TestCase
      */
     public function it_generates_a_credit_guide_and_quote()
     {
-        $creditGuideAndQuote = new CreditGuideAndQuote(
-            broker: new Broker(
-                name: 'Sams Loans',
-                abn: '11 222 333 444',
-                address: 'Level 1, 262 Marion Road, Netley SA 5037',
-                aggregator: new Aggregator(
-                    name: 'Nodifi Pty Ltd',
-                    acl: '518444',
-                    abn: '19 619 419 028',
-                ),
-                email: 'contact@brokerdomain.com.au',
-                phone: '1300 123 456',
-                privacy: 'https://samgreenwood.me/document.pdf',
-                trust: 'Greenwood Family Trust',
-                tradingName: 'The Best Loans',
-                crn: '123 456 789',
-                acn: '555 666 777',
-            ),
-            applicant: new Applicant(
-                name: 'Sam Greenwood',
-                phone: '0423350768',
-                email: 'sam@samgreenwood.me'
-            ),
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
-            )
-        );
+        $creditGuideAndQuote = $this->creditGuideAndQuote();
 
         $filename = Uuid::uuid4().'.docx';
         $creditGuideAndQuote->generate($filename);
@@ -153,28 +141,48 @@ class DocumentGenerationTest extends TestCase
     public function it_generates_a_credit_proposal_disclosure_document()
     {
         $creditProposalDisclosureDocument = new CreditProposalDisclosureDocument(
-            broker: new Broker(
+            broker: new CreditRepresentitive(
                 name: 'Sams Loans',
                 abn: '11 222 333 444',
                 address: 'Level 1, 262 Marion Road, Netley SA 5037',
-                aggregator: new Aggregator(
-                    name: 'Nodifi Pty Ltd',
-                    acl: '518444',
-                    abn: '19 619 419 028',
-                ),
-                email: 'contact@brokerdomain.com.au',
                 phone: '1300 123 456',
-                privacy: 'https://samgreenwood.me/document.pdf',
-                trust: 'Greenwood Family Trust',
-                tradingName: 'The Best Loans',
-                crn: '123 456 789',
-                acn: '555 666 777',
+                entityName: 'Viancs Entityname',
+                top6: new Top6(
+                    lender1: new Lender('ANZ'),
+                    lender2: new Lender('CBA'),
+                    lender3: new Lender('Westpac'),
+                    lender4: new Lender('Pepper'),
+                    lender5: new Lender('Plenti'),
+                    lender6: new Lender('Money3'),
+                ),
+                number: '555 666 777'
             ),
-            applicants: [new Applicant(
+            acl: new ACL(
+                number: '12345678',
+                entityName: 'Viancs Company',
+                address: 'Level 1, 262 Marion Road, Netley SA 5037',
+                email: 'partner@contact.com.au',
+                phone: '1300 123 456',
+                abn: '11 222 333 444',
+                top6: new Top6(
+                    lender1: new Lender('ANZ'),
+                    lender2: new Lender('CBA'),
+                    lender3: new Lender('Westpac'),
+                    lender4: new Lender('Pepper'),
+                    lender5: new Lender('Plenti'),
+                    lender6: new Lender('Money3'),
+                ),
+            ),
+            applicant: new Applicant(
                 name: 'Sam Greenwood',
                 phone: '0423350768',
                 email: 'sam@samgreenwood.me'
-            )],
+            ),
+            coApplicant: new Applicant(
+                name: 'Vianca Aquino',
+                phone: '0423350768',
+                email: 'vianca@aquino.me'
+            ),
             lender: new Lender('ANZ'),
             loan: new Loan(
                 amountFinanced: 10000,
@@ -183,9 +191,28 @@ class DocumentGenerationTest extends TestCase
                 ppsrFee: 100,
                 totalComission: 250,
                 term: 60,
-                originationFee: 990
+                balloonAmount: 12000,
+                originationFee: 990,
+                requestedBalloon: 12000,
+                requestedTerm: 60,
+                requestedPaymentFrequency: 'Monthly',
+                saleType: 'Dealer',
+                budgetedPaymentAmount: 20000
             ),
-            referrer: new Referrer("Elliot's Loans", 50)
+            referrer: new Referrer("Elliot's Loans", 50),
+            cpdd: new CPDD(
+                clientLenderPreference: 'I prefer this lender',
+                whyThisLender: 'I choose this lender because it has low interest',
+                lookingFor: 'looking for this lender',
+                priorities: 'Loan Flexibility, Fast Settlement, Lowest Repayments, Low Early Payout Fees, Maximum Pre-
+                Approval Limit',
+                needsObjectives: 'This is needs an objective',
+                clientBudgetedMonthlyRepayment: 'Monthly',
+                clientAdditionalPayments: 'This is additional payment',
+                clientSettlement: 'This is settlement',
+                otherPriorities: 'I have other priorities',
+                recommendationReasoning: 'This is recommendation reasoning'
+            )
         );
 
         $filename = Uuid::uuid4().'.docx';

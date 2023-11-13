@@ -24,11 +24,24 @@ final class DocumentGenerationFailed extends RuntimeException
 
     public const NO_DOCUMENT_GENERATED = 7;
 
+    public const NO_LICENSEE = 8;
+
+    public const NO_ACCOUNT = 9;
+
+    public static function noAccount(Models\Application $application): static
+    {
+        return new self("No account for application {$application->guid}", self::NO_ACCOUNT);
+    }
+
     public static function noPartner(Models\Application $application): static
     {
         return new self("No partner for application {$application->guid}", self::NO_PARTNER);
     }
 
+    public static function noLicensee(Models\Application $application): static
+    {
+        return new self("No licensee for application {$application->guid}", self::NO_LICENSEE);
+    }
     /**
      * @param  class-string<\App\Documents\Document\Document>  $document
      */

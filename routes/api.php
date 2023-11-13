@@ -49,7 +49,9 @@ use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\BidPdfSignController;
 use App\Http\Controllers\BoxController;
 use App\Http\Controllers\CreditProposalDisclosureController;
+use App\Http\Controllers\DownloadCreditProposalDisclosure;
 use App\Http\Controllers\FlowStatusController;
+use App\Http\Controllers\GenerateCreditProposalDisclosure;
 use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
@@ -68,6 +70,8 @@ use Illuminate\Support\Facades\Route;
 use Spatie\Csp\AddCspHeaders;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
+
+Route::webhooks('webhooks/box-sign', 'box-sign');
 
 Route::middleware([
     PreventAccessFromTenantDomains::class,
@@ -174,6 +178,9 @@ Route::middleware([
                 Route::get('{application:guid}/people/{person}/privacy-disclosure', [PrivacyDisclosureController::class, 'show'])->name('people.privacy-disclosures.show');
                 Route::get('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'index'])->name('people.privacy-disclosures.index');
                 Route::post('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('credit-proposal-disclosures.store');
+                Route::patch('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'update'])->name('credit-proposal-disclosures.update');
+                Route::post('{application:guid}/generate-credit-proposal-disclosures', GenerateCreditProposalDisclosure::class)->name('credit-proposal-disclosures.generate');
+                Route::get('{application:guid}/download-credit-proposal-disclosures', DownloadCreditProposalDisclosure::class)->name('credit-proposal-disclosures.download');
                 Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
                 Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
             });

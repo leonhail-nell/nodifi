@@ -6,11 +6,11 @@ namespace App\Documents\Enums;
 
 enum Template: string
 {
-    case PrivacyDisclosure = '1.1 Blank - Privacy Disclosure Statement - 20230524.docx';
+    case PrivacyDisclosure = 'Privacy Disclosure and Consent.docx';
 
-    case CreditGuideAndQuote = '1.2 Blank - Credit Guide and Quote - 20230524.docx';
+    case CreditGuideAndQuote = 'Credit Guide and Quote.docx';
 
-    case CreditProposalDisclosureDocument = '1.3.1 Blank - Credit Proposal Disclosure Document - 20230524.docx';
+    case CreditProposalDisclosureDocument = 'Credit Proposal Disclosure.docx';
 
     public function template(): string
     {

@@ -52,17 +52,31 @@ class CreditProposalDisclosureTest extends TenantedTestCase
                 riskFee: 100,
                 ppsrFee: 100,
                 totalComission: 300,
-                term: '84'
+                term: 84,
+                balloonAmount: 123,
+                originationFee: 456,
+                requestedBalloon: 789,
+                requestedTerm: 72,
+                requestedPaymentFrequency: 'Weekly',
+                saleType: 'Dealer',
+                budgetedPaymentAmount: 200,
             ))->fingerprint(),
         ]);
 
         $this->assertFalse($disclosure->willBeVoid($lender, new Loan(
-            term: '84',
-            riskFee: 100,
             amountFinanced: 40_000,
             establishmentFee: 250,
+            riskFee: 100,
             ppsrFee: 100,
-            totalComission: 300
+            totalComission: 300,
+            term: 84,
+            balloonAmount: 123,
+            originationFee: 456,
+            requestedBalloon: 789,
+            requestedTerm: 72,
+            requestedPaymentFrequency: 'Weekly',
+            saleType: 'Dealer',
+            budgetedPaymentAmount: 200,
         )));
     }
 
@@ -77,7 +91,14 @@ class CreditProposalDisclosureTest extends TenantedTestCase
                 riskFee: 100,
                 ppsrFee: 100,
                 totalComission: 300,
-                term: '84'
+                term: 84,
+                balloonAmount: 123,
+                originationFee: 456,
+                requestedBalloon: 789,
+                requestedTerm: 72,
+                requestedPaymentFrequency: 'Weekly',
+                saleType: 'Dealer',
+                budgetedPaymentAmount: 200,
             ))->fingerprint(),
         ]);
 
@@ -106,6 +127,13 @@ class CreditProposalDisclosureTest extends TenantedTestCase
                 ppsrFee: 100,
                 totalComission: 300,
                 term: 84,
+                balloonAmount: 123,
+                originationFee: 456,
+                requestedBalloon: 789,
+                requestedTerm: 72,
+                requestedPaymentFrequency: 'Weekly',
+                saleType: 'Dealer',
+                budgetedPaymentAmount: 200,
             ))->fingerprint(),
         ]);
 
@@ -180,7 +208,13 @@ class CreditProposalDisclosureTest extends TenantedTestCase
             'PPSR fee' => [fn (Loan $loan) => $loan->with(ppsrFee: 125)],
             'Total comission' => [fn (Loan $loan) => $loan->with(totalComission: 275)],
             'Term' => [fn (Loan $loan) => $loan->with(term: 72)],
+            'Balloon amount' => [fn (Loan $loan) => $loan->with(balloonAmount: 234)],
             'Origination fee' => [fn (Loan $loan) => $loan->with(originationFee: 50)],
+            'Requested balloon' => [fn (Loan $loan) => $loan->with(requestedBalloon: 890)],
+            'Requested term' => [fn (Loan $loan) => $loan->with(requestedTerm: 84)],
+            'Requested payment frequency' => [fn (Loan $loan) => $loan->with(requestedPaymentFrequency: 'Fortnightly')],
+            'Sale type' => [fn (Loan $loan) => $loan->with(saleType: 'Private')],
+            'Budgeted payment amount' => [fn (Loan $loan) => $loan->with(budgetedPaymentAmount: 300)],
         ];
     }
 

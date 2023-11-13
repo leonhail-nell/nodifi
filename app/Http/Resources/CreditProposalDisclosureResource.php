@@ -28,6 +28,15 @@ class CreditProposalDisclosureResource extends JsonResource
                 'partner_name' => $this->referral_partner_name,
                 'fee_estimate' => Money::make($this->referral_fee_estimate)->toDollars(),
             ]),
+            'client_budgeted_monthly_repayment' => $this->client_budgeted_monthly_repayment,
+            'client_lender_preference' => $this->client_lender_preference,
+            'why_this_lender' => $this->why_this_lender,
+            'looking_for' => $this->looking_for,
+            'priorities' => $this->priorities,
+            'needs_objectives' => $this->needs_objectives,
+            'other_priorities' => $this->other_priorities,
+            'client_additional_payments' => $this->client_additional_payments,
+            'client_settlement' => $this->client_settlement,
             'sent_at' => $this->sent_at?->toJSON(),
         ];
     }

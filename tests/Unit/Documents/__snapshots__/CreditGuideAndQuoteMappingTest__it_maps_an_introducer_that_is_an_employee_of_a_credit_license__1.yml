@@ -1,0 +1,26 @@
+acl.entityName: 'Bobs Finance House Pty Ltd'
+acl.address: '123 Main Street, ADELAIDE SA 5000 Australia'
+acl.phone: '0885555555'
+acl.email: creditlicence@nodifi.com.au
+acl.number: 'Bobs Finance House Pty Ltd'
+idr.address: '262 Marion Road, Netley, South Australia, 5037'
+idr.email: thisisidr@nodifi.com.au
+idr.phone: '0881234567'
+acl.lender1: Pepper
+acl.lender2: CBA
+acl.lender3: NAB
+acl.lender4: ANZ
+acl.lender5: ING
+acl.lender6: Bluestone
+broker.name: 'Bobs Finance House Pty Ltd'
+broker.abn: '22233445566'
+broker.address: '123 Main Street, ADELAIDE SA 5000 Australia'
+broker.phone: ''
+broker.number: '22334455'
+broker.lender1: Pepper
+broker.lender2: CBA
+broker.lender3: NAB
+broker.lender4: ANZ
+broker.lender5: ING
+broker.lender6: Bluestone
+customer.name: 'Jane Smith'

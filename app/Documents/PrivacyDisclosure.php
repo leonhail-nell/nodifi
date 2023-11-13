@@ -4,19 +4,18 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\Broker;
+use App\Documents\DataTransferObjects\CreditRepresentitive;
 use App\Documents\Enums\Template;
-use App\Models\Application\Person;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
 
 class PrivacyDisclosure extends DocxDocument
 {
     protected Template $template = Template::PrivacyDisclosure;
 
     public function __construct(
-        public Broker $broker,
+        public CreditRepresentitive $broker,
+        public ACL $acl,
         public Applicant $applicant
     ) {
     }
@@ -24,40 +23,20 @@ class PrivacyDisclosure extends DocxDocument
     public function data(): array
     {
         return [
-            'broker_name' => $this->broker->name,
-            'broker_abn' => $this->broker->abn,
-            'broker_acl' => $this->broker->acl,
-            'broker_acn' => $this->broker->acn,
-            'broker_aggregator_abn' => $this->broker->aggregator->abn,
-            'broker_aggregator_acl' => $this->broker->aggregator->acl,
-            'broker_aggregator_name' => $this->broker->aggregator->name,
-            'broker_business_entity_name' => $this->broker->name,
-            'broker_credit_representative_number' => $this->broker->crn,
-            'broker_privacy_address' => $this->broker->address,
-            'broker_privacy_email' => $this->broker->email,
-            'broker_privacy_number' => $this->broker->phone,
-            'broker_privacy_policy' => $this->broker->privacy,
-            'broker_complaints_address' => $this->broker->address,
-            'broker_complaints_email' => $this->broker->email,
-            'broker_complaints_phone' => $this->broker->phone,
-            'broker_trading_name' => $this->broker->tradingName ?? $this->broker->name,
-            'broker_trust_name' => $this->broker->trust,
-            'customer_name' => $this->applicant->name,
+            'acl.entityName' => $this->acl->entityName,
+            'acl.address' => $this->acl->address,
+            'acl.email' => $this->acl->email,
+            'acl.number' => $this->acl->number,
+            'acl.abn' => $this->acl->abn,
+            'broker.name' => $this->broker->name,
+            'broker.entityName' => $this->broker->entityName,
+            'broker.address' => $this->broker->address,
+            'broker.phone' => $this->broker->phone,
+            'broker.number' => $this->broker->number,
+            'broker.abn' => $this->broker->abn,
+            'customer.name' => $this->applicant->name,
+            'sign.date' => '[[d|1]]',
+            'sign.signature' => '[[s|1]]',
         ];
-    }
-    public static function forDirect(Person $person, Partner $partner, Relationship $relationship): self
-    {
-        return new static(
-            broker: Broker::fromPartner($partner, $relationship),
-            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure)
-        );
-    }
-
-    public static function forAssister(Person $person): self
-    {
-        return new static(
-            broker: Broker::forAssister(),
-            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure)
-        );
     }
 }

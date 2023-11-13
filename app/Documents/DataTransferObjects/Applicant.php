@@ -12,7 +12,8 @@ readonly class Applicant
     public function __construct(
         public string $name,
         public string $phone,
-        public string $email
+        public string $email,
+        public ?string $address = '',
     ) {
     }
 
@@ -21,7 +22,8 @@ readonly class Applicant
         return new static(
             name: $person->name(),
             phone: $person->mobile_phone ?: $person->other_phone,
-            email: $person->email
+            email: $person->email,
+            address: $person->address,
         );
     }
 
@@ -30,7 +32,7 @@ readonly class Applicant
         return new static(
             name: $privacyDisclosure->name,
             phone: $privacyDisclosure->phone,
-            email: $privacyDisclosure->email
+            email: $privacyDisclosure->email,
         );
     }
 }

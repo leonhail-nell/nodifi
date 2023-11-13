@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\Broker;
+use App\Documents\DataTransferObjects\CPDD;
+use App\Documents\DataTransferObjects\CreditRepresentitive;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\Enums\Template;
-use App\Models\Application as Models;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
 use App\Nodifi\Money\Money;
+use PhpOffice\PhpWord\IOFactory;
+use PhpOffice\PhpWord\Settings;
 
 class CreditProposalDisclosureDocument extends DocxDocument
 {
@@ -23,79 +24,68 @@ class CreditProposalDisclosureDocument extends DocxDocument
      * @param  Applicant[]  $applicants
      */
     public function __construct(
-        public Broker $broker,
-        public array $applicants,
+        public CreditRepresentitive $broker,
+        public ACL $acl,
+        public Applicant $applicant,
+        public ?Applicant $coApplicant,
         public Lender $lender,
         public Loan $loan,
-        public Referrer $referrer
+        public Referrer $referrer,
+        public CPDD $cpdd,
     ) {
     }
 
     public function data(): array
     {
         return [
-            'broker_name' => $this->broker->name,
-            'broker_abn' => $this->broker->abn,
-            'broker_acl' => $this->broker->acl,
-            'broker_acn' => $this->broker->acn,
-            'broker_crn' => $this->broker->crn,
-            'broker_trust' => $this->broker->trust,
-            'broker_address' => $this->broker->address,
-            'broker_phone' => $this->broker->phone,
-            'broker_email' => $this->broker->email,
-            'broker_aggregator_abn' => $this->broker->aggregator->abn,
-            'broker_aggregator_acl' => $this->broker->aggregator->acl,
-            'broker_aggregator_name' => $this->broker->aggregator->name,
-            'broker_business_entity_name' => $this->broker->name,
-            'broker_credit_representative_number' => $this->broker->crn,
-            'broker_trading_name' => $this->broker->tradingName ?? $this->broker->name,
-            'broker_trust_name' => $this->broker->trust,
-            'applicant_1_fullname' => data_get($this->applicants, '0.name'),
-            'applicant_2_fullname' => data_get($this->applicants, '1.name', 'Not Applicable'),
-            'comission_plan_fee' => $this->referrer->comissionPlanFee,
-            'origination_fee_charged' => $this->loan->originationFee,
-            'lender' => $this->lender->name,
-            'amount_financed' => Money::make($this->loan->amountFinanced)->toDollars(),
-            'loan_term' => $this->loan->term.' Months',
+            'customer.name' => $this->applicant->name,
+            'customer.address' => $this->applicant->address,
+            'acl.entityName' => $this->acl->entityName,
+            'acl.address' => $this->acl->address,
+            'acl.email' => $this->acl->email,
+            'acl.number' => $this->acl->number,
+            'acl.abn' => $this->acl->abn,
+            'broker.name' => $this->broker->name,
+            'broker.entityName' => $this->broker->entityName,
+            'broker.address' => $this->broker->address,
+            'broker.phone' => $this->broker->phone,
+            'broker.number' => $this->broker->number,
+            'broker.abn' => $this->broker->abn,
+            'coapplicant.name' => $this->coApplicant?->name ?? 'NA',
+            'cpdd.looking_for' => $this->cpdd->lookingFor,
+            'cpdd.priorities' => $this->cpdd->priorities,
+            'cpdd.needs_objectives' => $this->cpdd->needsObjectives,
+            'cpdd.other_priorities' => $this->cpdd->otherPriorities,
+            'cpdd.recommendation_reasoning' => $this->cpdd->recommendationReasoning,
+            'cpdd.why_this_lender' => $this->cpdd->whyThisLender,
+            'cpdd.client_budgeted_monthly_repayment' => Money::make($this->loan->budgetedPaymentAmount)->toDollars(),
+            'cpdd.lender_preference' => $this->cpdd->clientLenderPreference,
+            'cpdd.client_additional_payments' => $this->cpdd->clientAdditionalPayments,
+            'cpdd.client_settlement' => $this->cpdd->clientSettlement,
+            'loan.requested_payment_frequency' => $this->loan->requestedPaymentFrequency,
+            'loan.requested_term_months' => $this->loan->requestedTerm,
+            'loan.requested_balloon' => Money::make($this->loan->requestedBalloon)->toDollars(),
+            'loan.sale_type' => $this->loan->saleType,
+            'loan.lender' => $this->lender->name,
+            'loan.term' => $this->loan->term,
+            'loan.amount_financed' => Money::make($this->loan->amountFinanced)->toDollars(),
+            'loan.balloon_amount' => Money::make($this->loan->balloonAmount)->toDollars(),
+            'loan.origination_fee' => Money::make($this->loan->originationFee)->toDollars(),
+            'total_commission_payable' => Money::make($this->loan->totalComission)->toDollars(),
             'establishment_fee' => Money::make($this->loan->establishmentFee)->toDollars(),
             'risk_fee' => Money::make($this->loan->riskFee)->toDollars(),
             'ppsr_fee' => Money::make($this->loan->ppsrFee)->toDollars(),
             'total_fees' => Money::make($this->loan->totalFees())->toDollars(),
-            'credit_after_fees' => Money::make($this->loan->creditAfterFees())->toDollars(),
             'referral_partner_name' => $this->referrer->name,
-            'total_comission_payable' => $this->loan->totalComission,
+            'referral_commission' => Money::make($this->referrer->comissionPlanFee)->toDollars(),
         ];
     }
 
-    /**
-     * @param  \App\Documents\DataTransferObjects\Applicant[]  $applicants
-     */
-    public static function forAssister(Models\Application $application, array $applicants): self
+    public function convertToPDF(string $filename): void
     {
-        return new static(
-            broker: Broker::forAssister(),
-            applicants: $applicants,
-            lender: new Lender($application->creditProposalDisclosure->lender->name),
-            loan: Loan::fromLoan($application->loan),
-            referrer: Referrer::fromCreditProposalDisclosure($application->creditProposalDisclosure)
-        );
-    }
-
-    /**
-     * @param  \App\Documents\DataTransferObjects\Applicant[]  $applicants
-     */
-    public static function forDirect(
-        Models\Application $application,
-        Partner $partner,
-        array $applicants,
-        Relationship $relationship,
-    ): self {
-        return new static(
-            broker: Broker::fromPartner($partner, $relationship),
-            applicants: $applicants,
-            lender: new Lender($application->creditProposalDisclosure->lender->name ?: ''),
-            loan: Loan::fromLoan($application->loan),
-            referrer: Referrer::fromCreditProposalDisclosure($application->creditProposalDisclosure)
-        );
+        Settings::setPdfRendererPath(base_path('vendor/dompdf/dompdf'));
+        Settings::setPdfRendererName(Settings::PDF_RENDERER_DOMPDF);
+        $content = IOFactory::load(storage_path("app/{$filename}.docx"));
+        $content->save(storage_path("app/{$filename}.pdf"), 'PDF');
     }
 }

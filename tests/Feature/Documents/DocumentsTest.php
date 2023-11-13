@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature\Documents;
 
 use App\Documents\CreditGuideAndQuote;
-use App\Documents\DataTransferObjects\Aggregator;
+use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\Broker;
+use App\Documents\DataTransferObjects\CreditRepresentitive;
+use App\Documents\DataTransferObjects\IDR;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Documents;
@@ -66,35 +67,47 @@ class DocumentsTest extends TenantedTestCase
     public function it_generates_a_docx_document_and_returns_download_response(): void
     {
         $document = new CreditGuideAndQuote(
-            broker: new Broker(
+            broker: new CreditRepresentitive(
                 name: 'Sams Loans',
                 abn: '11 222 333 444',
                 address: 'Level 1, 262 Marion Road, Netley SA 5037',
-                aggregator: new Aggregator(
-                    name: 'Nodifi Pty Ltd',
-                    acl: '518444',
-                    abn: '19 619 419 028',
-                ),
-                email: 'contact@brokerdomain.com.au',
                 phone: '1300 123 456',
-                privacy: 'https://samgreenwood.me/document.pdf',
-                trust: 'Greenwood Family Trust',
-                tradingName: 'The Best Loans',
-                crn: '123 456 789',
-                acn: '555 666 777',
+                entityName: 'Viancs Entityname',
+                top6: new Top6(
+                    lender1: new Lender('ANZ'),
+                    lender2: new Lender('CBA'),
+                    lender3: new Lender('Westpac'),
+                    lender4: new Lender('Pepper'),
+                    lender5: new Lender('Plenti'),
+                    lender6: new Lender('Money3'),
+                ),
+                number: '555 666 777'
+            ),
+            acl: new ACL(
+                number: '12345678',
+                entityName: 'Viancs Company',
+                address: 'Level 1, 262 Marion Road, Netley SA 5037',
+                email: 'partner@contact.com.au',
+                phone: '1300 123 456',
+                abn: '11 222 333 444',
+                top6: new Top6(
+                    lender1: new Lender('ANZ'),
+                    lender2: new Lender('CBA'),
+                    lender3: new Lender('Westpac'),
+                    lender4: new Lender('Pepper'),
+                    lender5: new Lender('Plenti'),
+                    lender6: new Lender('Money3'),
+                ),
             ),
             applicant: new Applicant(
                 name: 'Sam Greenwood',
                 phone: '0423350768',
                 email: 'sam@samgreenwood.me'
             ),
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
+            idr: new IDR(
+                address: 'Vianca Aquino',
+                phone: '0484371494',
+                email: 'vianca@aquino.me'
             )
         );
 
@@ -128,35 +141,47 @@ class DocumentsTest extends TenantedTestCase
     public function it_generates_a_docx_document_and_returns_inline_response(): void
     {
         $document = new CreditGuideAndQuote(
-            broker: new Broker(
+            broker: new CreditRepresentitive(
                 name: 'Sams Loans',
                 abn: '11 222 333 444',
                 address: 'Level 1, 262 Marion Road, Netley SA 5037',
-                aggregator: new Aggregator(
-                    name: 'Nodifi Pty Ltd',
-                    acl: '518444',
-                    abn: '19 619 419 028',
-                ),
-                email: 'contact@brokerdomain.com.au',
                 phone: '1300 123 456',
-                privacy: 'https://samgreenwood.me/document.pdf',
-                trust: 'Greenwood Family Trust',
-                tradingName: 'The Best Loans',
-                crn: '123 456 789',
-                acn: '555 666 777',
+                entityName: 'Viancs Entityname',
+                top6: new Top6(
+                    lender1: new Lender('ANZ'),
+                    lender2: new Lender('CBA'),
+                    lender3: new Lender('Westpac'),
+                    lender4: new Lender('Pepper'),
+                    lender5: new Lender('Plenti'),
+                    lender6: new Lender('Money3'),
+                ),
+                number: '555 666 777'
+            ),
+            acl: new ACL(
+                number: '12345678',
+                entityName: 'Viancs Company',
+                address: 'Level 1, 262 Marion Road, Netley SA 5037',
+                email: 'partner@contact.com.au',
+                phone: '1300 123 456',
+                abn: '11 222 333 444',
+                top6: new Top6(
+                    lender1: new Lender('ANZ'),
+                    lender2: new Lender('CBA'),
+                    lender3: new Lender('Westpac'),
+                    lender4: new Lender('Pepper'),
+                    lender5: new Lender('Plenti'),
+                    lender6: new Lender('Money3'),
+                ),
             ),
             applicant: new Applicant(
                 name: 'Sam Greenwood',
                 phone: '0423350768',
                 email: 'sam@samgreenwood.me'
             ),
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
+            idr: new IDR(
+                address: 'Vianca Aquino',
+                phone: '0484371494',
+                email: 'vianca@aquino.me'
             )
         );
 

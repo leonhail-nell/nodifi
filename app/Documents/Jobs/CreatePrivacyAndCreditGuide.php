@@ -5,14 +5,13 @@ declare(strict_types=1);
 namespace App\Documents\Jobs;
 
 use App\Box\Box;
-use App\Documents\CreditGuideAndQuote;
+use App\Documents\Actions\CreditGuideAndQuote as ActionsCreditGuideAndQuote;
+use App\Documents\Actions\PrivacyForApplicant;
 use App\Documents\Exceptions\DocumentGenerationFailed;
-use App\Documents\PrivacyDisclosure;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
-use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -41,25 +40,20 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         $this->privacyDisclosure = $this->person?->privacyDisclosure;
     }
 
-    public function handle(Box $box)
+    public function handle(Box $box, PrivacyForApplicant $privacyForApplicant, ActionsCreditGuideAndQuote $creditGuideAndQuote)
     {
-        if (! $this->application->target?->isAssister()) {
-            $this->relationship = Relationship::firstWhere('Nodifi_Username__c', $this->application->owner?->username);
-            $this->partner = Partner::find($this->relationship?->Partner__c);
-
-            throw_if(is_null($this->partner), DocumentGenerationFailed::noPartner($this->application));
-        }
-
         throw_if(
             is_null($this->privacyDisclosure),
             DocumentGenerationFailed::noDocument(Models\PrivacyDisclosure::class, $this->application),
         );
 
         // Fill the privacy docx template
-        $privacy = $this->preparePrivacyDocument();
+        $privacy = $privacyForApplicant($this->person);
+        $privacy->generate();
 
         // Fill the credit guide and quote docx
-        $creditGuide = $this->prepareCreditGuideAndQuote();
+        $creditGuide = $creditGuideAndQuote($this->person);
+        $creditGuide->generate();
 
         // Upload both files to our box working directory
         $privacyFile = $box->uploadFromContent(
@@ -79,8 +73,8 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             email: $this->privacyDisclosure->email,
             fileIds: [$privacyFile->id, $creditGuideAndQuoteFile->id],
             destinationFolderId: $this->tempFolderId,
-            recipients: [$privacy->broker->email],
-            externalId: $this->application->guid
+            externalId: $this->application->guid,
+            recipients: [$this->application->owner?->email]
         );
 
         $this->privacyDisclosure->update([
@@ -90,26 +84,5 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         ]);
 
         SendPrivacyAndCreditGuideNotification::dispatch($this->person);
-    }
-
-    private function preparePrivacyDocument(): PrivacyDisclosure
-    {
-        return tap(match ($this->application->target) {
-            ApplicationTarget::assister() => PrivacyDisclosure::forAssister($this->person),
-            default => PrivacyDisclosure::forDirect($this->person, $this->partner, $this->relationship)
-        })->generate();
-    }
-
-    private function prepareCreditGuideAndQuote(): CreditGuideAndQuote
-    {
-        return tap(match ($this->application->target) {
-            ApplicationTarget::assister() => CreditGuideAndQuote::forAssister($this->person),
-            default => CreditGuideAndQuote::forDirect(
-                $this->person,
-                $this->partner,
-                $this->application->group->settings,
-                $this->relationship,
-            )
-        })->generate();
     }
 }

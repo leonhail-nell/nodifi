@@ -932,14 +932,17 @@ class Application extends Model
     {
         // There are a few places the application name can be derived from. Here
         // we query for that name.
-        $query->where(fn ($query) => $query
-            ->whereHas('leads', fn ($query) => $query->where('name', 'like', '%'.$partialName.'%'))
-            ->orWhereHas('businesses', fn ($query) => $query->where('registered_business_name', 'like', '%'.$partialName.'%'))
-            ->orWhereHas('people', fn ($query) => $query
-                ->where('first_name', 'like', '%'.$partialName.'%')
-                ->orWhere('last_name', 'like', '%'.$partialName.'%')
-                ->orWhereRaw('CONCAT(`first_name`, \' \', `last_name`) like ?', '%'.$partialName.'%')
-            )
+        $query->where(
+            fn ($query) => $query
+                ->whereHas('leads', fn ($query) => $query->where('name', 'like', '%'.$partialName.'%'))
+                ->orWhereHas('businesses', fn ($query) => $query->where('registered_business_name', 'like', '%'.$partialName.'%'))
+                ->orWhereHas(
+                    'people',
+                    fn ($query) => $query
+                        ->where('first_name', 'like', '%'.$partialName.'%')
+                        ->orWhere('last_name', 'like', '%'.$partialName.'%')
+                        ->orWhereRaw('CONCAT(`first_name`, \' \', `last_name`) like ?', '%'.$partialName.'%')
+                )
         );
     }
 
@@ -955,7 +958,8 @@ class Application extends Model
         $records = collect();
 
         if (($guids = getMiddlewareData('StoreKeys', 'keys.guids')) &&
-            Resources::hasBasePermissions('read', 'applications', 'guest')) {
+            Resources::hasBasePermissions('read', 'applications', 'guest')
+        ) {
             $records = $records->merge(self::whereDoesntHave('users')->whereIn('guid', $guids)->get());
         }
 

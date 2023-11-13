@@ -4,18 +4,16 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Documents;
 
-use App\Box\Box;
-use App\Box\DataTransferObjects\File;
-use App\Box\DataTransferObjects\SignRequest;
 use App\Box\Requests\TokenRequest;
 use App\Box\Requests\UploadFile;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreateCreditProposalDisclosure;
+use App\Enums\LenderSlug;
 use App\Models\Application as Models;
+use App\Models\Application\Lender;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
-use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\TenantedTestCase;
@@ -32,41 +30,31 @@ class CreateCreditProposalDisclosureTest extends TenantedTestCase
     public function it_generates_a_credit_proposal_disclosure_document_and_updates_the_record_for_assister()
     {
         $this->freezeTime();
+        Date::setTestNow('2023-11-01 09:30:11');
 
         /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->consumerIndividual()->targetAssister()->create();
+        $application = Models\Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
+
+        $application->loan->forceFill([
+            'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
+        ])->save();
 
         $disclosure = $application->creditProposalDisclosures()->save(
-            Models\CreditProposalDisclosure::factory()->current([
+            Models\CreditProposalDisclosure::factory()->current()->make([
                 'lender_id' => $application->loan->actual_lender_id,
                 'fingerprint' => Loan::fromLoan($application->loan)->fingerprint(),
-            ])->make()
+                'priorities' => '[Loan Flexibility,Fast Settlement,Lowest Repayments,Low Early Payout Fees,Maximum Pre-Approval Limit]',
+            ])
         );
-
-        $signRequest = new SignRequest(
-            id: $this->faker->uuid,
-            url: $this->faker->url,
-            status: 'successful'
-        );
-
-        $this->mock(Box::class, function (MockInterface $mock) use ($application, $signRequest) {
-            $mock->shouldReceive('uploadFromContent')->withSomeOfArgs("CreditProposalDisclosure-{$application->guid}.docx")->once()->andReturn(new File([
-                'id' => 'cpdd-file-id',
-                'name' => "CreditProposalDisclosure-{$application->guid}.docx",
-            ]));
-            $mock->shouldReceive('createSignRequest')->withSomeOfArgs('assetsupport@loanmarket.com.au', ['cpdd-file-id'])->once()->andReturn($signRequest);
-        });
 
         CreateCreditProposalDisclosure::dispatch($application);
 
         $application->refresh();
 
-        $this->assertSame($signRequest->id, $application->creditProposalDisclosure->document_id);
-        $this->assertSame($signRequest->url, $application->creditProposalDisclosure->url);
-
-        $this->assertSame($application->creditProposalDisclosure->sent_at->toDateTimeString(), Date::now()->toDateTimeString());
-
-        $this->assertFileDoesNotExist("CreditProposalDisclosure->{$application->id}.docx");
+        $this->assertFileDoesNotExist("CreditProposalDisclosure-{$application->guid}-".Date::now()->format('YmdHis').'.docx');
     }
 
     /** @test */

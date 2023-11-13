@@ -8,8 +8,10 @@ use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
 class CreditProposalDisclosure extends Model
 {
@@ -33,6 +35,15 @@ class CreditProposalDisclosure extends Model
         'tmd_client_fit' => 'boolean',
         'referral_payment' => 'boolean',
         'referral_fee_estimate' => 'integer',
+        'client_budgeted_monthly_repayment' => 'string',
+        'client_lender_preference' => 'string',
+        'why_this_lender' => 'string',
+        'priorities' => 'string',
+        'looking_for' => 'string',
+        'other_priorities' => 'string',
+        'client_additional_payments' => 'string',
+        'client_settlement' => 'string',
+        'needs_objectives' => 'string',
         'sent_at' => 'datetime',
     ];
 
@@ -66,6 +77,14 @@ class CreditProposalDisclosure extends Model
      */
     public function willBeVoid(Lender $lender, Loan $loan, array $changes = []): bool
     {
+        if (is_null($this->document_id)) {
+            return false;
+        }
+
+        if (! is_null($this->sent_at)) {
+            return true;
+        }
+
         if ($lender->id !== $this->lender_id) {
             return true;
         }
@@ -93,5 +112,17 @@ class CreditProposalDisclosure extends Model
     public function scopeVoid(Builder $query): void
     {
         $query->where('status', CreditProposalDisclosureStatus::Void->name);
+    }
+
+    public function formatPriorities(): ?string
+    {
+        return Str::replace(',', ', ', trim($this->priorities, '[]'));
+    }
+
+    public function referralPartnerName(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => Str::title($value),
+        );
     }
 }

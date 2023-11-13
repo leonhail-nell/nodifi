@@ -1,0 +1,98 @@
+{
+    "type": "webhook_event",
+    "id": "dd8cae70-ca25-478b-a68e-5136c0a92d74",
+    "created_at": "2023-10-22T17:59:52-07:00",
+    "trigger": "SIGN_REQUEST.COMPLETED",
+    "webhook": {
+        "id": "2033809817",
+        "type": "webhook"
+    },
+    "created_by": {
+        "type": "user",
+        "id": "2436439530",
+        "name": "Joy Tapar",
+        "login": "mary.tapar@positivelendingsolutions.com.au"
+    },
+    "source": {
+        "id": "1341467396956",
+        "type": "file",
+        "file_version": {
+            "type": "file_version",
+            "id": "1468255931792",
+            "sha1": "29db8f12e516e4d64db9605f6e896101914f0710"
+        },
+        "sequence_id": "2",
+        "etag": "2",
+        "sha1": "29db8f12e516e4d64db9605f6e896101914f0710",
+        "name": "signhere.pdf",
+        "description": "",
+        "size": 134935,
+        "path_collection": {
+            "total_count": 3,
+            "entries": [
+                {
+                    "type": "folder",
+                    "id": "0",
+                    "sequence_id": null,
+                    "etag": null,
+                    "name": "All Files"
+                },
+                {
+                    "type": "folder",
+                    "id": "40302946110",
+                    "sequence_id": "5",
+                    "etag": "5",
+                    "name": "Web Dev"
+                },
+                {
+                    "type": "folder",
+                    "id": "145279773003",
+                    "sequence_id": "4",
+                    "etag": "4",
+                    "name": "nodifi-cloud-dev"
+                }
+            ]
+        },
+        "created_at": "2023-10-22T17:58:02-07:00",
+        "modified_at": "2023-10-22T17:59:43-07:00",
+        "trashed_at": null,
+        "purged_at": null,
+        "content_created_at": "2023-10-22T17:57:53-07:00",
+        "content_modified_at": "2023-10-22T17:59:43-07:00",
+        "created_by": {
+            "type": "user",
+            "id": "2436439530",
+            "name": "Joy Tapar",
+            "login": "mary.tapar@positivelendingsolutions.com.au"
+        },
+        "modified_by": {
+            "type": "user",
+            "id": "16371441643",
+            "name": "Box Sign",
+            "login": "AutomationUser_1519487_GBsgja6E9G@boxdevedition.com"
+        },
+        "owned_by": {
+            "type": "user",
+            "id": "3852962680",
+            "name": "Rexie David",
+            "login": "rexie.david@positivelendingsolutions.com.au"
+        },
+        "shared_link": null,
+        "parent": {
+            "type": "folder",
+            "id": "145279773003",
+            "sequence_id": "4",
+            "etag": "4",
+            "name": "nodifi-cloud-dev"
+        },
+        "item_status": "active"
+    },
+    "additional_info": {
+        "sign_request_id": "9a1b0563-0877-4874-a0ac-8eace7660e29",
+        "signer_emails": [
+            "mary.tapar@positivelendingsolutions.com.au",
+            "sam@samgreenwood.me"
+        ],
+        "external_id": null
+    }
+}

@@ -28,6 +28,7 @@ class CreditProposalDisclosureFactory extends Factory
     public function current()
     {
         return $this->state([
+            'document_id' => $this->faker->lexify('??????'),
             'status' => CreditProposalDisclosureStatus::Current,
         ]);
     }

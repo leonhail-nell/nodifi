@@ -5,11 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Requests;
 
 use App\Models\Application\CreditProposalDisclosure;
-use App\Models\Application\Lender;
 use Illuminate\Auth\Access\Response;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator;
 
 class StoreCreditProposalDisclosureRequest extends FormRequest
 {
@@ -24,6 +21,15 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
         ]);
     }
 
+    public function attributes()
+    {
+        return [
+            'needs_objectives' => 'immediate goals and objectives',
+            'other_priorities' => 'other customer priorities',
+            'looking_for' => 'client looking to do',
+        ];
+    }
+
     /**
      * Get the validation rules that apply to the request.
      *
@@ -32,41 +38,38 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'tmd_client_fit' => [
+            'client_lender_preference' => [
                 'required',
-                'boolean',
+                'string',
             ],
-            'tmd_client_recommendation_reason' => [
-                'required_unless:tmd_client_fit,true',
-            ],
-            'referral_payment' => [
+            'why_this_lender' => [
                 'required',
-                'boolean',
+                'string',
             ],
-            'referral_partner_name' => [
-                'required_if:referral_payment,true',
+            'looking_for' => [
+                'required',
+                'string',
             ],
-            'referral_fee_estimate' => [
-                'required_if:referral_payment,true',
-                'numeric',
-                'min:0',
+            'priorities' => [
+                'required',
+                'string',
             ],
-            'lender_id' => [
-                'sometimes',
-                'nullable',
-                Rule::exists(Lender::class, 'id'),
+            'needs_objectives' => [
+                'required',
+                'string',
             ],
-        ];
-    }
-
-    public function after(): array
-    {
-        return [
-            function (Validator $validator) {
-                if ($this->missing('lender_id') && is_null($this->application->loan?->actual_lender_id)) {
-                    $validator->errors()->add('application', 'There is no lender selected for this application.');
-                }
-            },
+            'other_priorities' => [
+                'required',
+                'string',
+            ],
+            'client_additional_payments' => [
+                'required',
+                'string',
+            ],
+            'client_settlement' => [
+                'required',
+                'string',
+            ],
         ];
     }
 }

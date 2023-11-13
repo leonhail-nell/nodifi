@@ -1,0 +1,19 @@
+broker:
+    name: 'Bob Lictest'
+    entityName: N/A
+    address: 'NETLEY SA 5037 Australia'
+    phone: '0422222222'
+    abn: '112233442211'
+    top6: { lender1: { name: lender }, lender2: { name: lender }, lender3: { name: lender }, lender4: { name: lender }, lender5: { name: lender }, lender6: { name: lender } }
+    number: '112233'
+acl:
+    number: '43214321'
+    entityName: 'Bobs Finance House Pty Ltd'
+    address: '123 Main Street, ADELAIDE SA 5000 Australia'
+    email: creditlicence@nodifi.com.au
+    abn: '22233445566'
+    top6: { lender1: { name: Pepper }, lender2: { name: CBA }, lender3: { name: NAB }, lender4: { name: ANZ }, lender5: { name: ING }, lender6: { name: Bluestone } }
+applicant:
+    name: 'Jane Smith'
+    phone: '0413688492'
+    email: johnsmith@emailaddress.com

@@ -4,76 +4,54 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\Data\Groups\GroupSettingsData;
+use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\Broker;
-use App\Documents\DataTransferObjects\Top6;
+use App\Documents\DataTransferObjects\CreditRepresentitive;
+use App\Documents\DataTransferObjects\IDR;
 use App\Documents\Enums\Template;
-use App\Models\Application\Person;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
 
 class CreditGuideAndQuote extends DocxDocument
 {
     protected Template $template = Template::CreditGuideAndQuote;
 
     public function __construct(
-        public Broker $broker,
+        public CreditRepresentitive $broker,
+        public ACL $acl,
         public Applicant $applicant,
-        public Top6 $top6
+        public IDR $idr
     ) {
     }
 
     public function data(): array
     {
         return [
-            'broker_name' => $this->broker->name,
-            'broker_abn' => $this->broker->abn,
-            'broker_acl' => $this->broker->acl,
-            'broker_acn' => $this->broker->acn,
-            'broker_aggregator_abn' => $this->broker->aggregator->abn,
-            'broker_aggregator_acl' => $this->broker->aggregator->acl,
-            'broker_aggregator_name' => $this->broker->aggregator->name,
-            'broker_business_entity_name' => $this->broker->name,
-            'broker_credit_representative_number' => $this->broker->crn,
-            'broker_privacy_address' => $this->broker->address,
-            'broker_privacy_email' => $this->broker->email,
-            'broker_privacy_number' => $this->broker->phone,
-            'broker_privacy_policy' => $this->broker->privacy,
-            'broker_complaints_address' => $this->broker->address,
-            'broker_complaints_email' => $this->broker->email,
-            'broker_complaints_phone' => $this->broker->phone,
-            'broker_trading_name' => $this->broker->tradingName ?: $this->broker->name,
-            'broker_trust_name' => $this->broker->trust,
-            'customer_name' => $this->applicant->name,
-            'lender_1' => $this->top6->lender1->name,
-            'lender_2' => $this->top6->lender2->name,
-            'lender_3' => $this->top6->lender3->name,
-            'lender_4' => $this->top6->lender4->name,
-            'lender_5' => $this->top6->lender5->name,
-            'lender_6' => $this->top6->lender6->name,
+            'acl.entityName' => $this->acl->entityName,
+            'acl.address' => $this->acl->address,
+            'acl.phone' => $this->acl->phone,
+            'acl.email' => $this->acl->email,
+            'acl.number' => $this->acl->entityName,
+            'idr.address' => $this->idr->address,
+            'idr.email' => $this->idr->email,
+            'idr.phone' => $this->idr->phone,
+            'acl.lender1' => $this->acl->top6->lender1->name,
+            'acl.lender2' => $this->acl->top6->lender2->name,
+            'acl.lender3' => $this->acl->top6->lender3->name,
+            'acl.lender4' => $this->acl->top6->lender4->name,
+            'acl.lender5' => $this->acl->top6->lender5->name,
+            'acl.lender6' => $this->acl->top6->lender6->name,
+            'broker.name' => $this->broker->name,
+            'broker.abn' => $this->broker->abn,
+            'broker.address' => $this->broker->address,
+            'broker.phone' => $this->broker->phone,
+            'broker.number' => $this->broker->number,
+            'broker.lender1' => $this->broker->top6->lender1->name,
+            'broker.lender2' => $this->broker->top6->lender2->name,
+            'broker.lender3' => $this->broker->top6->lender3->name,
+            'broker.lender4' => $this->broker->top6->lender4->name,
+            'broker.lender5' => $this->broker->top6->lender5->name,
+            'broker.lender6' => $this->broker->top6->lender6->name,
+            'customer.name' => $this->applicant->name,
+
         ];
-    }
-
-    public static function forDirect(
-        Person $person,
-        Partner $partner,
-        GroupSettingsData $settings,
-        Relationship $relationship,
-    ): self {
-        return new static(
-            broker: Broker::fromPartner($partner, $relationship),
-            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure),
-            top6: Top6::fromSettings($settings),
-        );
-    }
-
-    public static function forAssister(Person $person): self
-    {
-        return new static(
-            broker: Broker::forAssister(),
-            applicant: Applicant::fromPrivacyDisclosure($person->privacyDisclosure),
-            top6: Top6::forAssister(),
-        );
     }
 }

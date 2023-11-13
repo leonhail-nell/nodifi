@@ -239,6 +239,7 @@ jobs:
           CAPITAL_API_USER_ID: "test.capital"
           BOX_AU_CLIENT_ID: "test.box.au.client.id"
           BOX_APP_USER_ID: "test.box.au.user.id"
+          BOX_WEBHOOK_CLIENT_SECRET: "testing"
           ABR_API_BASE_URL: ${{secrets.ABR_API_BASE_URL}}
           ABR_API_AUTH_GUID: ${{secrets.ABR_API_AUTH_GUID}}
         run: |

@@ -6,7 +6,6 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGenerateDocx;
 use App\Documents\Contracts\Document;
-use App\Documents\DataTransferObjects\Broker;
 use App\Documents\Enums\Section;
 use App\Documents\Enums\Template;
 use Exception;
@@ -20,16 +19,9 @@ abstract class DocxDocument implements Document, CanGenerateDocx
 {
     protected Template $template;
 
-    protected Broker $broker;
-
     protected SplFileInfo $file;
 
-    protected array $availableSections = [
-        Section::CreditLicense,
-        Section::CreditLicenseTrust,
-        Section::CreditRepresentative,
-        Section::CreditRepresentativeTrust,
-    ];
+    protected array $availableSections = [];
 
     abstract public function data(): array;
 
@@ -97,12 +89,7 @@ abstract class DocxDocument implements Document, CanGenerateDocx
 
     public function sections(): array
     {
-        return array_keys(array_filter([
-            Section::CreditRepresentativeTrust->value => ($this->broker->crn && $this->broker->trust),
-            Section::CreditRepresentative->value => ($this->broker->crn && ! $this->broker->trust),
-            Section::CreditLicense->value => ($this->broker->acl && ! $this->broker->trust),
-            Section::CreditLicenseTrust->value => ($this->broker->acl && $this->broker->trust),
-        ]));
+        return [];
     }
 
     /**
