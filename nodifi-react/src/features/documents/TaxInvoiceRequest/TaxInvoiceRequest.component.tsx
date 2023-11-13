@@ -27,8 +27,8 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
     setReplyTo(user);
   }
 
-  if (isLenderSuccess && !lender) {
-    setLender(lenders?.at(0)?.slug ?? '');
+  if (isLenderSuccess && !lender && lenders?.length) {
+    setLender(lenders[0]?.slug ?? '');
   }
 
   return (

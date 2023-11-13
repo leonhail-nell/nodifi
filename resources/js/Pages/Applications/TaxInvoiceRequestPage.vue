@@ -1,16 +1,20 @@
 <script setup lang="ts">
-import { PageContainer, Title } from '@/Components';
-import ReactWrapper from '@/Components/React/ReactWrapper.vue';
+import { PageContainer, ReactWrapper, Title } from '@/Components';
 import { ApplicationPages } from '@/Constants';
 import { Head, router } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import { TaxInvoiceRequest } from 'nodifi-react';
 import Button from 'primevue/button';
+import { computed } from 'vue';
 
 const props = defineProps<{
   token: string;
   application: App.Data.Applications.ApplicationData;
 }>();
+
+const data = computed(() => {
+  return { applicationGuid: props.application.guid };
+});
 
 function handleBack() {
   router.visit(
@@ -32,13 +36,7 @@ function handleBack() {
     </Title>
 
     <div class="pb-6">
-      <ReactWrapper
-        :token="token"
-        :component="TaxInvoiceRequest"
-        :component-props="{
-          applicationGuid: application.guid,
-        }"
-      />
+      <ReactWrapper :token="token" :component="TaxInvoiceRequest" :data="data" />
     </div>
   </PageContainer>
 </template>

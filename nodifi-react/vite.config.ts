@@ -43,7 +43,7 @@ export default defineConfig({
         chunkFileNames: `[name].js`,
         assetFileNames: `[name].[ext]`,
       },
-      external: ['nodifi-data', 'react', 'react-dom', 'react-router-dom'],
+      external: ['nodifi-inertia', 'react', 'react-dom', 'react-router-dom'],
     },
   },
   resolve: {

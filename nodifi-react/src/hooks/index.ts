@@ -4,5 +4,6 @@ export * from './useApplication';
 export * from './useCopy';
 export * from './useCurrentUser';
 export * from './useCustomer';
+export * from './useDebounce';
 export * from './useDocuments';
 export * from './useLenders';

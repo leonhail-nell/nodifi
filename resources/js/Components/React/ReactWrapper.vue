@@ -2,37 +2,32 @@
 import { useSharedData } from '@/Composables';
 import { NodifiClient, withBaseProviders } from 'nodifi-react';
 import { createElement, type ElementType } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+import ReactDOM from 'react-dom';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{
   component: ElementType;
   token?: string;
-  componentProps?: object;
+  data?: object;
 }>();
 
 const { tenant } = useSharedData();
 
-const reactWrapper = ref<Element | null>(null);
-const root = ref<Root | null>(null);
+const reactRoot = ref<Element | null>(null);
+
+const client = computed(() => {
+  return new NodifiClient(`${tenant.nodifiDataUrl}/api/v2`, props.token ?? '');
+});
 
 onMounted(() => {
-  if (reactWrapper.value) {
-    const client = new NodifiClient(`${tenant.nodifiDataUrl}/api/v2`, props.token ?? '');
-
-    root.value = createRoot(reactWrapper.value);
-
-    root.value.render(createElement(withBaseProviders(props.component as ElementType, client), props.componentProps));
-  }
+  ReactDOM.render(createElement(withBaseProviders(props.component, client.value), { ...props.data }), reactRoot.value);
 });
 
 onBeforeUnmount(() => {
-  if (root.value) {
-    root.value.unmount();
-  }
+  ReactDOM.unmountComponentAtNode(reactRoot.value as Element);
 });
 </script>
 
 <template>
-  <div ref="reactWrapper" class="h-full w-full"></div>
+  <div ref="reactRoot"></div>
 </template>

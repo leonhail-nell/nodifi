@@ -1,18 +1,13 @@
 import { AccessibleUsersProps } from '@/components';
-import { useAccessibleUsers } from '@/hooks';
-import { Autocomplete, TextField, debounce } from '@mui/material';
-import { useMemo, useState } from 'react';
+import { useAccessibleUsers, useDebounce } from '@/hooks';
+import { Autocomplete, TextField } from '@mui/material';
+import { useState } from 'react';
 
 export const AccessibleUsersInput = (props: AccessibleUsersProps) => {
-  const [filter, setFilter] = useState('');
-  const { data: users, isFetching } = useAccessibleUsers(filter);
-  const debouncedSetFilter = useMemo(
-    () =>
-      debounce((filter) => {
-        setFilter(filter);
-      }, 400),
-    []
-  );
+  const [inputValue, setInputValue] = useState('');
+  const deboundedFilter = useDebounce(inputValue, 400);
+
+  const { data: users, isFetching } = useAccessibleUsers(deboundedFilter);
 
   return (
     <Autocomplete
@@ -21,7 +16,7 @@ export const AccessibleUsersInput = (props: AccessibleUsersProps) => {
       loading={isFetching}
       getOptionLabel={(option) => option.email}
       onInputChange={(_, newInputValue) => {
-        debouncedSetFilter(newInputValue);
+        setInputValue(newInputValue);
       }}
       options={users ?? []}
       filterOptions={(x) => x}

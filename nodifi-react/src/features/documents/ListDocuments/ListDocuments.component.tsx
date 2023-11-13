@@ -15,9 +15,11 @@ export const ListDocuments = ({ applicationGuid, onDocumentClick }: ListDocument
 
   const documentsToDisplay = useMemo(() => documents?.filter((d) => DocumentsToDisplay.includes(d)) ?? [], [documents]);
 
-  return isLoading ? (
-    <CircularProgress />
-  ) : (
+  if (isLoading) {
+    return <CircularProgress />;
+  }
+
+  return (
     <>
       <Typography marginBottom={3} variant="body2">
         Select a document template below to generate.

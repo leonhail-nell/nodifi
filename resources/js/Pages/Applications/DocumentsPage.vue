@@ -21,28 +21,34 @@ const selectedDocumentsPageTab = ref<ValuesOfDocumentsSubTabs>(DocumentsSubTabs.
 const documentsPageTabs = [...getTab(DocumentsSubTabs.Files), ...getTab(DocumentsSubTabs.Generate)];
 const { applicationTabs, selectedTab } = useApplicationTabs(props.application);
 
-const DocumentsSections = {
-  [DocumentsSubTabs.Files]: {
-    component: BoxFiles,
-    props: {
-      boxToken: props.boxToken,
-      boxFolder: props.boxFolder,
-      boxReady: props.boxReady,
-      application: props.application,
-    },
-  },
-  [DocumentsSubTabs.Generate]: {
-    component: ReactWrapper,
-    props: {
-      token: props.token,
-      component: ListDocuments,
-      componentProps: {
-        applicationGuid: props.application.guid,
-        onDocumentClick: handleDocumentClick,
+const DocumentsSections = new Map([
+  [
+    DocumentsSubTabs.Files,
+    {
+      component: BoxFiles,
+      props: {
+        boxToken: props.boxToken,
+        boxFolder: props.boxFolder,
+        boxReady: props.boxReady,
+        application: props.application,
       },
     },
-  },
-};
+  ],
+  [
+    DocumentsSubTabs.Generate,
+    {
+      component: ReactWrapper,
+      props: {
+        token: props.token,
+        component: ListDocuments,
+        data: {
+          applicationGuid: props.application.guid,
+          onDocumentClick: handleDocumentClick,
+        },
+      },
+    },
+  ],
+]);
 
 function handleDocumentClick(document: TypeOfEnumsDocument) {
   switch (document) {
@@ -84,8 +90,8 @@ function getTab(label: ValuesOfDocumentsSubTabs) {
       <div class="mt-4 w-full">
         <Tabs :tabs="documentsPageTabs" :selected="selectedDocumentsPageTab" />
         <component
-          :is="DocumentsSections[selectedDocumentsPageTab].component"
-          v-bind="DocumentsSections[selectedDocumentsPageTab].props"
+          :is="DocumentsSections.get(selectedDocumentsPageTab)?.component"
+          v-bind="DocumentsSections.get(selectedDocumentsPageTab)?.props"
         />
       </div>
     </div>
