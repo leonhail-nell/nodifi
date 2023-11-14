@@ -618,7 +618,7 @@ class ProxyHelpers
     public static function setAssetBroker($application)
     {
         if (! is_null($owner = $application->owner()->first())) {
-            return $owner->userSetting->asset_broker ? ' Yes' : 'No';
+            return $owner->userSetting->asset_broker ? 'Yes' : 'No';
         }
 
         return 'Yes';
