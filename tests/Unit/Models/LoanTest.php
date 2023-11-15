@@ -324,8 +324,8 @@ class LoanTest extends TenantedTestCase
             'actual_ppsr_fee' => 500,
         ]);
 
-        $this->assertSame(40925.0, $loan->actual_naf);
-        $this->assertSame(40925.0, $loan->actual_total_amount_financed);
+        $this->assertSame(40925.0, $loan->fresh()->actual_naf);
+        $this->assertSame(40925.0, $loan->fresh()->actual_total_amount_financed);
     }
 
     public function totalAmountFinancedProvider(): iterable

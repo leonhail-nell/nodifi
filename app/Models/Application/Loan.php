@@ -378,7 +378,7 @@ class Loan extends Model
                 $this->actual_risk_fee,
                 $this->actual_broker_fee,
                 $this->actual_bank_fees,
-            ]),
+            ]) ?: null,
         );
     }
 }

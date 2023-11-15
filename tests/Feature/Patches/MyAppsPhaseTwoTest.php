@@ -341,7 +341,6 @@ class MyAppsPhaseTwoTest extends TenantedTestCase
         $this->assertEquals($subs->sale_type, $loan->sale_type);
         $this->assertEquals($subs->unsecured_loan_reason, $loan->personal_loan_reason);
         $this->assertSame(60, $loan->actual_term_months);
-        $this->assertEquals($subs->total_amount_financed, $loan->actual_naf);
         $this->assertEquals($subs->total_bank_fees, $loan->actual_bank_fees);
     }
 

@@ -78,6 +78,6 @@ class PurchaseTest extends TenantedTestCase
 
         $purchase->update(['required_loan_amount' => 45000]);
 
-        $this->assertSame(45000.0, $purchase->application->loan->actual_required_loan_amount);
+        $this->assertSame(45000.0, $purchase->application->loan->fresh()->actual_required_loan_amount);
     }
 }
