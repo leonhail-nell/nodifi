@@ -65,13 +65,13 @@
                     "readOnly": true
                 },
                 "brokerage": {
-                    "type": ["integer", "null"]
+                    "type": ["number", "null"]
                 },
                 "origination-fee": {
-                    "type": ["integer", "null"]
+                    "type": ["number", "null"]
                 },
                 "lender-fees": {
-                    "type": ["integer", "null"]
+                    "type": ["number", "null"]
                 },
                 "base-rate": {
                     "type": ["number", "null"]
