@@ -41,7 +41,7 @@ class Application extends JsonResource
             'referral-id' => sprintf('%s-%s', Str::of(tenant()->name)->replace(' ', '')->lower(), $this->id),
             'referral-agent' => $this->creditOfficer?->name,
             'origination-fee' => $this->loan->actual_broker_fee,
-            'lender-fees' => $this->loan->actual_bank_fees,
+            'lender-fees' => $this->loan->actual_bank_fees + $this->loan->actual_ppsr_fee + $this->loan->actual_risk_fee,
             'rate-type' => 'Fixed',
             'base-rate' => $this->loan->actual_base_rate,
             'writing-rate' => $this->loan->actual_customer_rate,
