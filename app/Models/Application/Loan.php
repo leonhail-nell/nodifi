@@ -368,4 +368,17 @@ class Loan extends Model
     {
         return PersonalLoanReason::tryFrom($this->personal_loan_reason)?->equals(PersonalLoanReason::other()) ?: false;
     }
+
+    public function totalNaf(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => array_sum([
+                $this->actual_required_loan_amount,
+                $this->actual_ppsr_fee,
+                $this->actual_risk_fee,
+                $this->actual_broker_fee,
+                $this->actual_bank_fees,
+            ]),
+        );
+    }
 }

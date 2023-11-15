@@ -3,6 +3,7 @@
 namespace Tests\Feature\Api\Resources\Fam;
 
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
@@ -92,6 +93,9 @@ class PurchaseResourceTest extends TenantedTestCase
     public function it_can_update_purchase_resource(): void
     {
         $purchase = Purchase::factory()->withApplication()->create();
+        $purchase->application->loan()->save(
+            Loan::factory()->make()
+        );
 
         $this
             ->withResourceType('purchases')

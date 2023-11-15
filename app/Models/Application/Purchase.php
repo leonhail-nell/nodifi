@@ -294,4 +294,20 @@ class Purchase extends Model
         return $this->kind->parent?->name;
     }
 
+    public function getChangedFields(array $changes = []): bool
+    {
+        return (clone $this)->fill($changes)->isDirty([
+            'purchase_price',
+            'cash_deposit',
+            'required_loan_amount',
+        ]);
+    }
+
+    public function recalculatedRequiredLoanAmount(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => ($this->purchase_price + $this->payout_amount) - ($this->cash_deposit + $this->trade_in_amount)
+        );
+    }
+
 }

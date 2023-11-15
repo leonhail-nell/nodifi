@@ -30,4 +30,54 @@ class PurchaseTest extends TenantedTestCase
 
         $this->assertSame(KindsPurchase::boatTrailered()->value, $p->formatted_description);
     }
+
+    /** @test */
+    public function it_sets_required_loan_amount_correctly_when_purchase_cash_deposit_is_updated()
+    {
+        $purchase = Purchase::factory()
+            ->motorVehicle()
+            ->withApplication()
+            ->create([
+                'purchase_price' => 80000,
+                'cash_deposit' => 10000,
+                'trade_in_amount' => 15000,
+                'payout_amount' => 2000,
+                'required_loan_amount' => 57000,
+            ]);
+
+        $purchase->application->loan()->create();
+
+        $updatePurchase = $purchase->update([
+            'cash_deposit' => 25000,
+        ]);
+
+        $updatedPurchase = $purchase->fresh();
+        $calculatedAmount = ($updatedPurchase->purchase_price + $updatedPurchase->payout_amount) - ($updatedPurchase->cash_deposit + $updatedPurchase->trade_in_amount);
+
+        $this->assertSame($calculatedAmount, $purchase->required_loan_amount);
+        $this->assertSame(42000.0, $purchase->required_loan_amount);
+    }
+
+    /** @test */
+    public function it_recalculates_actual_required_loan_amount_if_purchase_required_loan_amount_is_updated()
+    {
+        $purchase = Purchase::factory()
+            ->motorVehicle()
+            ->withApplication()
+            ->create([
+                'purchase_price' => 80000,
+                'cash_deposit' => 10000,
+                'trade_in_amount' => 15000,
+                'payout_amount' => 2000,
+                'required_loan_amount' => 57000,
+            ]);
+
+        $purchase->application->loan()->create([
+            'actual_required_loan_amount' => 57000,
+        ]);
+
+        $purchase->update(['required_loan_amount' => 45000]);
+
+        $this->assertSame(45000.0, $purchase->application->loan->actual_required_loan_amount);
+    }
 }

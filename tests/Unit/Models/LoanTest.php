@@ -306,6 +306,28 @@ class LoanTest extends TenantedTestCase
         $this->assertSame($expected, (string) $loan->loan_purpose);
     }
 
+    /** @test */
+    public function it_updates_actual_naf_if_related_fields_are_updated()
+    {
+        $loan = Loan::factory()->for(Application::factory())->create([
+            'actual_required_loan_amount' => 40000,
+            'actual_ppsr_fee' => 250,
+            'actual_risk_fee' => 100,
+            'actual_broker_fee' => 125,
+            'actual_bank_fees' => 200,
+            'actual_naf' => 40675,
+        ]);
+
+        $this->assertSame(40675.0, $loan->actual_naf);
+
+        $loan->update([
+            'actual_ppsr_fee' => 500,
+        ]);
+
+        $this->assertSame(40925.0, $loan->actual_naf);
+        $this->assertSame(40925.0, $loan->actual_total_amount_financed);
+    }
+
     public function totalAmountFinancedProvider(): iterable
     {
         yield 'null' => [null, 1000];
