@@ -18,7 +18,7 @@ const client = new MockClient()
   );
 
 const meta = {
-  title: 'Feature/Documents/Tax Invoice Request',
+  title: 'Features/Documents/Tax Invoice Request',
   component: TaxInvoiceRequest,
   parameters: {
     layout: 'centered',

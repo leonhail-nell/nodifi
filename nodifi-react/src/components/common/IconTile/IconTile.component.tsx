@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 import { IconTileProps } from './IconTile.types';
 
-export const IconTile = ({ icon, bgColour = 'primary.main', iconColour = 'white' }: IconTileProps) => {
+export const IconTile = ({ icon, bgColour = 'primary.main', iconColour = 'white', ...rest }: IconTileProps) => {
   const Icon = icon;
 
   return (
@@ -12,6 +12,7 @@ export const IconTile = ({ icon, bgColour = 'primary.main', iconColour = 'white'
       color={iconColour}
       display={'flex'}
       justifyContent={'center'}
+      {...rest}
     >
       <Icon />
     </Box>

@@ -5,7 +5,7 @@ import { ReactElement } from 'react';
 import { LoanRequirementsForm } from './LoanRequirementsForm.component';
 
 const meta = {
-  title: 'Feature/Quotes/Loan Requirements Form',
+  title: 'Features/Quotes/Loan Requirements Form',
   component: LoanRequirementsForm,
   parameters: {
     layout: 'centered',

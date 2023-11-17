@@ -167,7 +167,7 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '7',
-      href: route('inertia.broker-hub'),
+      href: '/broker-hub',
       linkElement: Link,
       label: 'Broker Hub',
       children: [],

@@ -1,0 +1,203 @@
+import { Close } from '@mui/icons-material';
+import { Box, Button, Card, Stack } from '@mui/material';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { DataGroupProps, GroupItem } from './DataGroup.types';
+import { DataGroupItem } from './DataGroupItem.component';
+
+export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
+  const [groupData, setGroupData] = useState<GroupItem[]>(data);
+  const [hiddenData, setHiddenData] = useState<GroupItem[]>([]);
+  const [expandedItem, setExpandedItem] = useState('');
+  const [expandedHeight, setExpandedHeight] = useState(0);
+
+  const DEFAULT_WIDTH = 350;
+
+  const Filter = filter;
+
+  const itemRefs = useRef<Record<string, HTMLDivElement[]>>({});
+
+  const handleItemClicked = useCallback((item: string) => {
+    if (itemRefs.current[item]) {
+      const currentItem = itemRefs.current[item];
+
+      if (currentItem) {
+        const tallest = currentItem
+          .filter((item) => item)
+          .reduce((accumulatedHeight, ref) => {
+            return ref.scrollHeight > accumulatedHeight ? ref.scrollHeight : accumulatedHeight;
+          }, 0);
+        setExpandedHeight(tallest);
+      }
+    }
+
+    setExpandedItem(item);
+  }, []);
+
+  const handleHideData = useCallback(
+    (item: GroupItem) => {
+      const dataToHide = groupData.find((d) => d.name === item.name);
+
+      if (!dataToHide) return;
+
+      const updatedGroupData = groupData.filter((d) => d.name !== item.name);
+      const updatedHiddenData = [...hiddenData, dataToHide];
+
+      setGroupData(updatedGroupData);
+      setHiddenData(updatedHiddenData);
+    },
+    [groupData, hiddenData]
+  );
+
+  const handleRestoreData = useCallback(
+    (item: GroupItem) => {
+      const dataToRestore = hiddenData.find((d) => d.name === item.name);
+
+      if (!dataToRestore) return;
+
+      const updatedGroupData = [...groupData, dataToRestore];
+      const updatedHiddenData = hiddenData.filter((d) => d.name !== item.name);
+
+      setGroupData(updatedGroupData.sort((a, b) => a.name.localeCompare(b.name)));
+      setHiddenData(updatedHiddenData);
+    },
+    [hiddenData, groupData, setHiddenData, setGroupData]
+  );
+
+  useEffect(() => {
+    setGroupData(data);
+    setHiddenData([]);
+  }, [data]);
+
+  return (
+    <Stack
+      direction="column"
+      sx={{ position: 'relative', width: '100%', height: 'calc(100vh - 90px)', overflow: 'auto' }}
+    >
+      <Stack direction="column" flexGrow={1} sx={{ position: 'absolute' }}>
+        <Stack direction="row" spacing={2} useFlexGap>
+          <Stack direction="column" flex={1} sx={{ position: 'sticky', left: 0, zIndex: 1, bgcolor: 'white' }}>
+            <Box sx={{ width: DEFAULT_WIDTH, position: 'sticky', top: 0, bgcolor: 'white', zIndex: 1, py: 2 }}>
+              <Filter
+                hiddenItems={hiddenData as GroupItem[]}
+                updatedCallback={(item: GroupItem) => handleRestoreData(item)}
+              />
+            </Box>
+
+            <Card
+              variant="outlined"
+              sx={(theme) => ({
+                width: '350px',
+                maxWidth: '350px',
+                bgcolor: theme.palette.grey[100],
+              })}
+            >
+              {keys.map((key) => (
+                <DataGroupItem
+                  key={key}
+                  label={key}
+                  expanded={expandedItem === key}
+                  expandedHeight={expandedHeight}
+                  onClick={() => handleItemClicked(key)}
+                  refProp={(el: HTMLDivElement) => {
+                    if (!itemRefs.current[key]) {
+                      itemRefs.current[key] = [];
+                    }
+
+                    const currentItem = itemRefs.current[key];
+                    if (currentItem) {
+                      if (!currentItem.includes(el)) {
+                        currentItem.push(el);
+                      }
+                    }
+                  }}
+                  showExpander
+                />
+              ))}
+            </Card>
+          </Stack>
+
+          {groupData &&
+            groupData.map((data) => (
+              <Stack
+                key={data.name}
+                direction="column"
+                flex={1}
+                sx={{ zIndex: 0, bgcolor: 'white' }}
+                className="lender-card"
+              >
+                <Box sx={{ bgcolor: 'white', pt: 2, position: 'sticky', top: 0 }}>
+                  <Box sx={{ position: 'absolute', right: 0, top: 30 }}>
+                    <Button
+                      id="hide-resource"
+                      variant="text"
+                      disableRipple
+                      disableElevation
+                      size="small"
+                      onClick={() => handleHideData(data)}
+                      sx={{
+                        '&:hover': {
+                          bgcolor: 'transparent',
+                        },
+                        color: 'grey.600',
+                      }}
+                    >
+                      <Close />
+                    </Button>
+                  </Box>
+                  <Card
+                    variant="outlined"
+                    sx={{
+                      bgcolor: 'white',
+                      zIndex: 1,
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      p: 3.7,
+                      borderBottomLeftRadius: 0,
+                      borderBottomRightRadius: 0,
+                    }}
+                    className={['lender-logo', data.logo].join(' ')}
+                  >
+                    <img src={`assets/lender/img/${data.logo}.png`} alt="" style={{ height: '40px' }} />
+                  </Card>
+                </Box>
+                <Card
+                  variant="outlined"
+                  sx={{
+                    width: DEFAULT_WIDTH,
+                    maxWidth: DEFAULT_WIDTH,
+                    borderTop: 'none',
+                    borderTopLeftRadius: 0,
+                    borderTopRightRadius: 0,
+                  }}
+                >
+                  {keys.map((key) => (
+                    <DataGroupItem
+                      key={key}
+                      label={data.items[key]?.label}
+                      summary={data.items[key]?.summary}
+                      expanded={expandedItem === key}
+                      expandedHeight={expandedHeight}
+                      onClick={() => handleItemClicked(key)}
+                      refProp={(el: HTMLDivElement) => {
+                        if (!itemRefs.current[key]) {
+                          itemRefs.current[key] = [];
+                        }
+                        const currentItem = itemRefs.current[key];
+
+                        if (currentItem) {
+                          if (!currentItem.includes(el)) {
+                            currentItem.push(el);
+                          }
+                        }
+                      }}
+                    />
+                  ))}
+                </Card>
+              </Stack>
+            ))}
+        </Stack>
+      </Stack>
+    </Stack>
+  );
+};

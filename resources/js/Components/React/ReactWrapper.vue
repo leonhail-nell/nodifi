@@ -1,6 +1,6 @@
 <script setup lang="tsx">
 import { useSharedData } from '@/Composables';
-import { NodifiClient, withBaseProviders } from 'nodifi-react';
+import { NodifiClient, withBaseProviders, withBrowserRouter } from 'nodifi-react';
 import { createElement, type ElementType } from 'react';
 import ReactDOM from 'react-dom';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
@@ -20,7 +20,10 @@ const client = computed(() => {
 });
 
 onMounted(() => {
-  ReactDOM.render(createElement(withBaseProviders(props.component, client.value), { ...props.data }), reactRoot.value);
+  ReactDOM.render(
+    createElement(withBaseProviders(withBrowserRouter(props.component), client.value), { ...props.data }),
+    reactRoot.value
+  );
 });
 
 onBeforeUnmount(() => {

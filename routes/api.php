@@ -56,6 +56,7 @@ use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LeadsController;
+use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\NodifiCxController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\QuoteSettingsController;
@@ -210,6 +211,15 @@ Route::middleware([
 
             Route::get('brokerage-and-origination-invoice/suggested-target', BrokerageAndOriginationInvoice\SuggestedTargetController::class)
                 ->name('brokerage-and-origination-invoice.suggested-target');
+        });
+
+        Route::prefix('lender-resources')->name('lender-resources.')->group(function () {
+            Route::get('box-token', LenderResourceFilesController::class)->name('box-token');
+
+            Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
+                Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
+            });
+
         });
     });
 

@@ -9,7 +9,8 @@ const StyledButton = styled(Button)(({ theme }) => ({
   borderRadius: '4px',
   padding: theme.spacing(2),
   fontWeight: 600,
-  borderColor: theme.palette.grey[300],
+  border: '1px solid',
+  borderColor: theme.palette.grey[200],
 }));
 
 export const CardButton = ({ icon, direction = 'forward', ...rest }: CardButtonProps) => {

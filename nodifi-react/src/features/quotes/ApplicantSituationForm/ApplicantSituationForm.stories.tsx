@@ -5,7 +5,7 @@ import { ReactElement } from 'react';
 import { ApplicantSituationForm } from './ApplicantSituationForm.component';
 
 const meta = {
-  title: 'Feature/Quotes/Applicant Situation Form',
+  title: 'Features/Quotes/Applicant Situation Form',
   component: ApplicantSituationForm,
   parameters: {
     layout: 'centered',

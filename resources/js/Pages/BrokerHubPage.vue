@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { FlexAppIFrame } from '@/Components';
+import { ReactWrapper } from '@/Components';
 import { Head } from '@inertiajs/vue3';
+import { BrokerHub } from 'nodifi-react';
 
 defineProps<{
   nodifiCloudAccessToken: string;
@@ -10,5 +11,5 @@ defineProps<{
 <template>
   <Head title="Broker Hub" />
 
-  <FlexAppIFrame :token="nodifiCloudAccessToken" source="broker-hub" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="BrokerHub" />
 </template>

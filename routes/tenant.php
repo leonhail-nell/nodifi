@@ -161,7 +161,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             // Tools.
             Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
-            Route::get('broker-hub', BrokerHubController::class)->name('broker-hub');
+            Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::post('servicing-calculator', [ServicingCalculatorController::class, 'calculate'])->name('servicing-calculator.calculate');
             Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');

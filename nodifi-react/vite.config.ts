@@ -15,7 +15,7 @@ export default defineConfig({
       name: 'nodifi-react',
       filename: 'remoteEntry.js',
       exposes: {
-        './BrokerHub': './src/features/BrokerHub.tsx',
+        './BrokerHub': './src/features/BrokerHub/BrokerHub.component.tsx',
         './CardButton': './src/components/buttons/CardButton/CardButton.component.tsx',
         './withBaseProviders': './src/utils/common/withBaseProviders.tsx',
         './MyCrmClient': './src/utils/http/myCrmClient.ts',

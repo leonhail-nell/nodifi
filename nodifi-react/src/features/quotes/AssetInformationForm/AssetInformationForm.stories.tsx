@@ -5,7 +5,7 @@ import { ReactElement } from 'react';
 import { AssetInformationForm } from './AssetInformationForm.component';
 
 const meta = {
-  title: 'Feature/Quotes/Asset Information Form',
+  title: 'Features/Quotes/Asset Information Form',
   component: AssetInformationForm,
   parameters: {},
   decorators: [(Story, args) => withBaseProviders(Story, client)(args) as ReactElement, withNodifiTheme],
