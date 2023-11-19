@@ -141,6 +141,11 @@ class LenderQuoteAlgorithmBaseData
             'lender_submission_connector_type_id' => 1,
         ],
         [
+            'slug' => 'nod-asset-now-finance',
+            'lender_slug' => 'now-finance',
+            'lender_submission_connector_type_id' => 1,
+        ],
+        [
             'slug' => 'nod-asset-grow',
             'lender_slug' => 'grow',
             'lender_submission_connector_type_id' => null,
