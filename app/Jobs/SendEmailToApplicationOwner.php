@@ -12,8 +12,10 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class SendEmailToApplicationOwner implements ShouldQueue
 {
@@ -37,6 +39,16 @@ class SendEmailToApplicationOwner implements ShouldQueue
     public function handle(): void
     {
         if (! $this->flow->hasInviteTag()) {
+            return;
+        }
+
+        if (! Arr::exists($this->application->getActiveAssisterSubmission()?->external_data ?? [], 'sf-opportunity')) {
+
+            Log::info('Lead is not yet converted to Opportunity', [
+                'application' => $this->application->guid,
+                'flow' => $this->flow->slug,
+            ]);
+
             return;
         }
 

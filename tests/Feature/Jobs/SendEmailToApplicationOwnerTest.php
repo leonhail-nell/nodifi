@@ -25,6 +25,7 @@ class SendEmailToApplicationOwnerTest extends TenantedTestCase
         $application = Application::factory()
             ->consumerIndividual()
             ->withFlowStatusesInviteFlowTag()
+            ->withSetOpportunityIdActiveAssisterSubmissions()
             ->owned()
             ->create();
 
@@ -95,6 +96,7 @@ class SendEmailToApplicationOwnerTest extends TenantedTestCase
         $application = Application::factory()
             ->consumerIndividual()
             ->withFlowStatusesInviteFlowTag()
+            ->withSetOpportunityIdActiveAssisterSubmissions()
             ->withTickNFlick()
             ->owned()
             ->create();
@@ -122,5 +124,52 @@ class SendEmailToApplicationOwnerTest extends TenantedTestCase
         $this->assertFalse($application->flowStatuses->first()->flow->hasInviteTag());
 
         Mail::assertNotSent(SendMail::class);
+    }
+
+    /** @test */
+    public function it_will_not_send_an_email_if_lead_has_no_opportunity()
+    {
+        Mail::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->withFlowStatusesInviteFlowTag()
+            ->withAssisterSubmissions()
+            ->owned()
+            ->create();
+
+        $application->assisterSubmissions->first()->update([
+            'external_data' => [
+                'sf-case' => 'xxxx',
+                'sf-frontend-submission' => 'xxxx',
+                'sf-application-number' => 'xxxx',
+            ],
+        ]);
+
+        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+
+        Mail::assertNotSent(SendMail::class);
+    }
+
+    /** @test */
+    public function it_will_not_send_an_email_if_lead_has_opportunity()
+    {
+        Mail::fake();
+
+        Passport::actingAs($this->resolveActor('admin'));
+
+        $application = Application::factory()
+            ->consumerIndividual()
+            ->withFlowStatusesInviteFlowTag()
+            ->withSetOpportunityIdActiveAssisterSubmissions()
+            ->owned()
+            ->create();
+
+        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+
+        $this->assertSame('alreadyset', $application->assisterSubmissions->first()->external_data['sf-opportunity']);
+
+        Mail::assertSent(SendMail::class);
     }
 }
