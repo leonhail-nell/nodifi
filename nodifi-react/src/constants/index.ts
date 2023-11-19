@@ -1,4 +1,4 @@
 export * from './common';
-export * from './lenderResources';
+export * from './lenders';
 export * from './loans';
 export * from './quotes';

@@ -1,5 +1,6 @@
 import { GroupItem, LenderResource, facetType } from '@/components';
-import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
+import { LenderLogos } from '@/constants';
+import { KeyOfLenderLogos, TypeOfApplicantType, TypeOfLoanType } from '@/types';
 
 export interface ParseLendersInterface {
   lenders?: LenderResource[];
@@ -29,7 +30,7 @@ export const parseLenders = ({ lenders, applicantType, loanType }: ParseLendersI
 
     return {
       name: lender.name,
-      logo: lender.logo,
+      logo: LenderLogos[lender.name as KeyOfLenderLogos],
       items,
     };
   });

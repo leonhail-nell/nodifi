@@ -4,14 +4,14 @@ import { LoanTypeSelector } from '@/pages/BrokerHub/components';
 import { useBrokerHubContext } from '@/providers';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { Business, CarRental, Person, Work } from '@mui/icons-material';
-import { Box, Container, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 
 export const BrokerHubAssetFinancePage = () => {
   const { applicableLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
 
   return (
-    <Container maxWidth={!loanType ? 'sm' : undefined}>
-      <Stack direction="column" spacing={2}>
+    <Stack maxWidth={!loanType ? 'sm' : undefined} m={!loanType ? 'auto' : undefined} flexGrow="1">
+      <Stack direction="column" spacing={2} flexGrow="1">
         <Typography variant="h1">LMG Asset Finance Knowledge</Typography>
 
         {!loanType ? (
@@ -89,6 +89,6 @@ export const BrokerHubAssetFinancePage = () => {
           />
         )}
       </Stack>
-    </Container>
+    </Stack>
   );
 };

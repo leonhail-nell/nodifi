@@ -32,5 +32,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="reactRoot"></div>
+  <div ref="reactRoot" class="flex h-full w-full flex-col"></div>
 </template>

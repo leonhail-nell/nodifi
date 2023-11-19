@@ -1,4 +1,3 @@
-export * from './brokerageAndOriginationInvoice';
 export * from './useAccessibleUsers';
 export * from './useApplication';
 export * from './useBoxToken';
@@ -10,3 +9,4 @@ export * from './useDebounce';
 export * from './useDocuments';
 export * from './useLenderResources';
 export * from './useLenders';
+export * from './useSuggestedTarget';

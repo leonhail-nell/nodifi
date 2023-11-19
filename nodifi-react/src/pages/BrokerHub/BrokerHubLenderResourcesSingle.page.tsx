@@ -1,5 +1,5 @@
 import { LenderResource } from '@/components';
-import { LoadingStatus } from '@/constants';
+import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { BusinessContacts, IndividualContacts, Resources } from '@/pages/BrokerHub/components';
 import {
@@ -8,7 +8,7 @@ import {
   IndividualContactsData,
   TabPanelProps,
 } from '@/pages/BrokerHub/types';
-import { KeyOfLenderLogos, LenderLogos } from '@/types';
+import { KeyOfLenderLogos } from '@/types';
 import {
   Business,
   FmdGoodOutlined,

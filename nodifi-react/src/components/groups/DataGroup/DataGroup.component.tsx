@@ -69,10 +69,7 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
   }, [data]);
 
   return (
-    <Stack
-      direction="column"
-      sx={{ position: 'relative', width: '100%', height: 'calc(100vh - 90px)', overflow: 'auto' }}
-    >
+    <Stack direction="column" sx={{ position: 'relative', width: '100%', height: '100%', overflow: 'auto' }}>
       <Stack direction="column" flexGrow={1} sx={{ position: 'absolute' }}>
         <Stack direction="row" spacing={2} useFlexGap>
           <Stack direction="column" flex={1} sx={{ position: 'sticky', left: 0, zIndex: 1, bgcolor: 'white' }}>
@@ -158,7 +155,7 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
                     }}
                     className={['lender-logo', data.logo].join(' ')}
                   >
-                    <img src={`assets/lender/img/${data.logo}.png`} alt="" style={{ height: '40px' }} />
+                    <img src={data.logo} alt={data.name} style={{ height: '40px' }} />
                   </Card>
                 </Box>
                 <Card

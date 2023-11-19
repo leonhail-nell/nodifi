@@ -1,9 +1,9 @@
 import { LenderResource } from '@/components';
-import { LoadingStatus } from '@/constants';
+import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { LenderResourcesSearch } from '@/pages/BrokerHub/components';
-import { KeyOfLenderLogos, LenderLogos } from '@/types';
-import { Box, Container, Stack, Typography, useTheme } from '@mui/material';
+import { KeyOfLenderLogos } from '@/types';
+import { Box, Stack, Typography, useTheme } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -41,7 +41,7 @@ export const BrokerHubLenderResourcesPage = () => {
   }, [status, data]);
 
   return (
-    <Container>
+    <Stack direction="column">
       <Box sx={{ width: '100%', maxWidth: '1080px', margin: 'auto' }}>
         <Stack direction="column" sx={{ mb: 4 }}>
           <Typography variant="h1" sx={{ fontWeight: 700, letterSpacing: -1.5 }}>
@@ -88,6 +88,6 @@ export const BrokerHubLenderResourcesPage = () => {
           ))}
         </Grid>
       </Box>
-    </Container>
+    </Stack>
   );
 };
