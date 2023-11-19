@@ -20,7 +20,7 @@ function addNodifiWidgetStyles(element: HTMLElement) {
   element.style.position = 'relative';
   element.style.flexDirection = 'column';
   element.style.height = '100%';
-
+  element.style.minHeight = '800px';
   return element;
 }
 
