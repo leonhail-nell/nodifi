@@ -83,6 +83,19 @@ final class AddressTest extends ApplicationSubmission
         $this->assertNull(Address::fromModel($occupancy));
     }
 
+    /** @test */
+    public function it_omits_address_when_state_is_outside_australia(): void
+    {
+        $occupancy = Occupancy::factory()->previous()->create([
+            'address_id' => ApplicationAddress::factory()->make([
+                'state' => 'Outside Australia',
+                'country' => null,
+            ]),
+        ]);
+
+        $this->assertNull(Address::fromModel($occupancy));
+    }
+
     /**
      * @test
      *

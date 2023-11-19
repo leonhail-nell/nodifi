@@ -9,6 +9,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Wisr\ResidencyStatus;
 use App\Nodifi\Enum\Values\Lookups\Wisr\State;
+use App\Nodifi\Enum\Values\State as NodifiState;
 use Illuminate\Support\Str;
 use Spatie\DataTransferObject\DataTransferObject;
 
@@ -62,7 +63,7 @@ final class Address extends DataTransferObject
         // Wisr does not accept non-Australian addresses, so we omit those. This
         // is most relevant for previous address history. Wisr will determine
         // residential stability during standard credit assessment process.
-        if (Country::outsideAustralia($occupancy->address->country)) {
+        if (Country::outsideAustralia($occupancy->address->country) || NodifiState::checkOutsideAustralia($occupancy->address->state)) {
             return null;
         }
 
