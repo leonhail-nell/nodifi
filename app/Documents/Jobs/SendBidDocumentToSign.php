@@ -79,6 +79,6 @@ class SendBidDocumentToSign implements ShouldQueue
     {
         return collect(Storage::files("files/bids/{$this->application->guid}"))
             ->filter(fn ($file) => basename($file), $this->application->bid->bidFilename)
-            ->toArray()[0] ?? null;
+            ->last() ?? null;
     }
 }

@@ -2074,7 +2074,7 @@ $base_color = $pdfData['broker']['branding_color'];
                                 </tr>
                                 <tr>
                                     <td class="pt-2">
-                                        Date
+                                        Date <font style="font-size:15px;color:transparent">[[d|1 ]]</font>
                                     </td>
                                 </tr>
                                 <tr></tr>
@@ -2101,7 +2101,7 @@ $base_color = $pdfData['broker']['branding_color'];
                                 </tr>
                                 <tr>
                                     <td class="pt-2">
-                                        Date
+                                        Date <font style="font-size:15px;color:transparent">[[d|0 ]]</font>
                                     </td>
                                 </tr>
                                 <tr></tr>
