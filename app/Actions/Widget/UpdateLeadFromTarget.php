@@ -22,9 +22,9 @@ class UpdateLeadFromTarget
     public function __invoke(Lead $lead, Target $target): void
     {
         match ($target) {
-            Target::Invite => $this->expandLead($lead)->inviteApplicant($lead),
+            Target::Invite => $this->expandLead($lead)->inviteApplicant($lead)->sendNewLeadEmail($lead),
             Target::Draft => $this->expandLead($lead)->sendNewLeadEmail($lead),
-            Target::SubmitInvite => $this->expandLead($lead)->submitToReferralHub($lead)->inviteApplicant($lead),
+            Target::SubmitInvite => $this->expandLead($lead)->submitToReferralHub($lead)->inviteApplicant($lead)->sendNewLeadEmail($lead),
             default => $this->submitToReferralHub($lead),
         };
     }

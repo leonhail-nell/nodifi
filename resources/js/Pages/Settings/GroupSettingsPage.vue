@@ -27,6 +27,8 @@ const props = defineProps<{
   group: App.Data.Groups.GroupData;
   widgetScript: string;
   widgetTargets: App.Enums.Widget.Target[];
+  users: App.Data.UserData[];
+  owner: App.Data.UserData | null;
 }>();
 
 const isLoading = ref(false);
@@ -38,6 +40,7 @@ onBeforeMount(() => {
   widgetForm.origination_fee = props.group.widget?.originationFee ?? null;
   widgetForm.customer_discount_rate = props.group.widget?.customerDiscountRate ?? null;
   widgetForm.target = props.group.widget?.target ?? 'Submit as Tick n Flick';
+  widgetForm.owner = props.owner ?? null;
 });
 
 function onSelectGroup() {
@@ -112,10 +115,12 @@ const widgetFormRules = {
 const widgetForm = useForm<{
   origination_fee: number | null;
   customer_discount_rate: number | null;
+  owner: App.Data.UserData | null;
   target: App.Enums.Widget.Target | null;
 }>({
   origination_fee: null,
   customer_discount_rate: null,
+  owner: null,
   target: null,
 });
 
@@ -217,6 +222,13 @@ async function onUpdateWidgetSettings() {
     preserveScroll: true,
     onStart: () => (isLoading.value = true),
     onSuccess: () => (isLoading.value = false),
+  });
+}
+
+async function changeOwner() {
+  router.visit(route('inertia.settings.group', selectedGroup.value?.id), {
+    preserveState: true,
+    data: { owner: widgetForm.owner },
   });
 }
 </script>
@@ -565,13 +577,6 @@ async function onUpdateWidgetSettings() {
             </div>
 
             <div class="col-span-full">
-              <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
-              <div class="col-span-2 mt-2 flex items-end">
-                <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
-              </div>
-            </div>
-
-            <div class="col-span-full">
               <div class="col-span-3 flex flex-row-reverse">
                 <div class="flex gap-x-4">
                   <Button
@@ -583,6 +588,29 @@ async function onUpdateWidgetSettings() {
                     @click="onUpdateWidgetSettings"
                   />
                 </div>
+              </div>
+            </div>
+
+            <hr />
+
+            <div class="col-span-full">
+              <label class="block text-sm font-medium leading-6 text-black">Owner</label>
+              <div class="mt-2 w-full">
+                <Dropdown
+                  class="w-full"
+                  v-model="widgetForm.owner"
+                  :options="users"
+                  option-label="email"
+                  option-value="id"
+                  @change="changeOwner"
+                />
+              </div>
+            </div>
+
+            <div class="col-span-full" v-show="widgetForm.owner !== null">
+              <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
+              <div class="col-span-2 mt-2 flex items-end">
+                <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
               </div>
             </div>
           </div>
