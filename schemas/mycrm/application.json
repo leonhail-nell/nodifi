@@ -233,6 +233,9 @@
                 "repayment-amount": {
                     "type": ["number", "null"]
                 },
+                "balloon-amount": {
+                    "type": ["number", "null"]
+                },
                 "repayment-frequency": {
                     "type": ["string", "null"],
                     "enum": [

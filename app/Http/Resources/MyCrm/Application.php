@@ -32,6 +32,7 @@ class Application extends JsonResource
             'lender-reference' => $this->loan->actual_lender_reference,
             'lender-submission-reference' => $this->successfulLenderSubmission()?->external_reference,
             'loan-amount' => $this->loan->actual_naf,
+            'balloon-amount' => $this->loan->actual_balloon,
             'lender' => $this->loan->actualLender?->slug,
             'purchase-price' => $this->purchases->sum('purchase_price') ?: null,
             'repayment-amount' => $this->loan->getRepayment() ?: null,

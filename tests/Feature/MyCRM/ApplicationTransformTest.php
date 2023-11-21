@@ -143,6 +143,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Fixed', $response['data']['rate-type']);
         $this->assertEquals($loan->actual_base_rate, $response['data']['base-rate']);
         $this->assertEquals($loan->actual_customer_rate, $response['data']['writing-rate']);
+        $this->assertEquals($loan->actual_balloon, $response['data']['balloon-amount']);
         $this->assertEquals('In Arrears', $response['data']['repayment-terms']);
         $this->assertEquals('Principal and Interest', $response['data']['repayment-type']);
         $this->assertIsArray($response['data']['purchases']);
