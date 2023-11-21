@@ -34,6 +34,8 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
 }));
 
 export const BusinessContacts = (props: BusinessContactsProps) => {
+  const { abn, acn } = props;
+
   const [expanded, setExpanded] = useState<string | false>('panel1');
 
   const handleAccordionChange = (panel: string) => (_event: SyntheticEvent, newExpanded: boolean) => {
@@ -42,16 +44,23 @@ export const BusinessContacts = (props: BusinessContactsProps) => {
 
   return (
     <Stack direction="column" spacing={4} sx={{ py: 4 }}>
-      <Stack direction="row" spacing={4}>
-        <Stack direction="column">
-          <Typography>ABN</Typography>
-          {props.abn ? <Typography>{props.abn}</Typography> : <>&mdash;</>}
+      {abn || acn ? (
+        <Stack direction="row" spacing={4}>
+          {abn && (
+            <Stack direction="column">
+              <Typography>ABN</Typography>
+              {props.abn ? <Typography>{props.abn}</Typography> : <>&mdash;</>}
+            </Stack>
+          )}
+          {acn && (
+            <Stack direction="column">
+              <Typography>ACN</Typography>
+              {props.acn ? <Typography>{props.acn}</Typography> : <>&mdash;</>}
+            </Stack>
+          )}
         </Stack>
-        <Stack direction="column">
-          <Typography>ACN</Typography>
-          {props.acn ? <Typography>{props.acn}</Typography> : <>&mdash;</>}
-        </Stack>
-      </Stack>
+      ) : null}
+
       <Accordion expanded={expanded === 'panel1'} onChange={handleAccordionChange('panel1')}>
         <AccordionSummary>
           <Typography>Details</Typography>

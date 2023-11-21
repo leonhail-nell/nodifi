@@ -19,6 +19,13 @@ export const AppLoanTypeMap = {
   [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Commercial',
 };
 
+export const AppLoanTypeNameMap = {
+  [NodifiEnumValuesAppLoanType.ConsumerAsset]: 'Consumer Asset',
+  [NodifiEnumValuesAppLoanType.CommercialAsset]: 'Commercial Asset',
+  [NodifiEnumValuesAppLoanType.PersonalLoan]: 'Unsecured Consumer',
+  [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Unsecured Business Funding',
+} as const;
+
 export const ApplicantTypeMap: LoanMapType = {
   [NodifiEnumValuesAppLoanType.ConsumerAsset]: {
     loanType: LoanType.Secured,

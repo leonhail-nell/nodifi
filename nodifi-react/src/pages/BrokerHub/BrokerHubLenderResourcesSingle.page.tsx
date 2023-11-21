@@ -11,10 +11,8 @@ import {
 import { KeyOfLenderLogos } from '@/types';
 import {
   Business,
-  FmdGoodOutlined,
   FolderOutlined,
   KeyboardBackspaceOutlined,
-  LaunchOutlined,
   LocalOfferOutlined,
   PeopleAltOutlined,
 } from '@mui/icons-material';
@@ -111,22 +109,10 @@ export const BrokerHubLenderResourcesSinglePage = () => {
                 src={LenderLogos[lender.name as KeyOfLenderLogos]}
                 alt={lender.name}
               />
-              <Stack direction="column" spacing={2}>
-                <Stack direction="row" spacing={2}>
-                  <FmdGoodOutlined />
-                  <Typography>&mdash;</Typography>
-                </Stack>
-                <Stack direction="row" spacing={2}>
-                  <LaunchOutlined />
-                  <Stack direction="column" spacing={1}>
-                    <Typography>&mdash;</Typography>
-                    <Stack direction="row" spacing={1}>
-                      {tags.map((tag) => (
-                        <AppLoanTypeChip tag={tag} key={tag} />
-                      ))}
-                    </Stack>
-                  </Stack>
-                </Stack>
+              <Stack direction="row" spacing={1}>
+                {tags.map((tag) => (
+                  <AppLoanTypeChip tag={tag} key={tag} />
+                ))}
               </Stack>
             </Stack>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>

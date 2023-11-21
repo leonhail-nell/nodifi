@@ -11,27 +11,35 @@ export interface ParseLendersInterface {
 export const parseLenders = ({ lenders, applicantType, loanType }: ParseLendersInterface): GroupItem[] => {
   if (!lenders || !applicantType || !loanType) return [];
 
-  return lenders.map((lender) => {
-    const items = Object.entries(lender.facets[applicantType.toLowerCase() as facetType]).reduce(
-      (accumulatedItems, [, facet]) => {
-        const label = facet.data[loanType.toLowerCase()]?.label || '-';
-        const summary = facet.data[loanType.toLowerCase()]?.summary || '-';
+  return filterLenders(
+    lenders.map((lender) => {
+      const items = Object.entries(lender.facets[applicantType.toLowerCase() as facetType]).reduce(
+        (accumulatedItems, [, facet]) => {
+          if (!facet.data[loanType.toLowerCase()]) return accumulatedItems;
 
-        return {
-          ...accumulatedItems,
-          [facet.name as string]: {
-            label,
-            summary,
-          },
-        };
-      },
-      {}
-    );
+          const label = facet.data[loanType.toLowerCase()]?.label || '-';
+          const summary = facet.data[loanType.toLowerCase()]?.summary || '-';
 
-    return {
-      name: lender.name,
-      logo: LenderLogos[lender.name as KeyOfLenderLogos],
-      items,
-    };
-  });
+          return {
+            ...accumulatedItems,
+            [facet.name as string]: {
+              label,
+              summary,
+            },
+          };
+        },
+        {}
+      );
+
+      return {
+        name: lender.name,
+        logo: LenderLogos[lender.name as KeyOfLenderLogos],
+        items,
+      };
+    })
+  );
+};
+
+const filterLenders = (lenders: GroupItem[]): GroupItem[] => {
+  return lenders.filter((lender) => Object.keys(lender.items).length);
 };

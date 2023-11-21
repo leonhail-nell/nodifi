@@ -1,5 +1,5 @@
 import { DataGroupFilterType } from '@/components/groups';
-import { ApplicantTypeMap } from '@/constants';
+import { ApplicantTypeMap, AppLoanTypeNameMap } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
 import { NodifiEnumValuesAppLoanType, TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
@@ -23,9 +23,9 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const toggleOptionsOpen = Boolean(anchorEl);
 
-  const handleToggleOptions = (event: MouseEvent<HTMLElement>) => {
+  const handleToggleOptions = useCallback((event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
-  };
+  }, []);
 
   const handleCloseOptions = useCallback(() => {
     setAnchorEl(null);
@@ -60,7 +60,7 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
           >
             {Object.values(NodifiEnumValuesAppLoanType).map((type) => (
               <MenuItem key={type} value={type}>
-                {type}
+                {AppLoanTypeNameMap[type]}
               </MenuItem>
             ))}
           </Select>

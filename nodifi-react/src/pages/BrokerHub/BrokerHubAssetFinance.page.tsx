@@ -1,5 +1,5 @@
 import { DataGroup, NavigationCard } from '@/components';
-import { ApplicantType, DEFAULT_INDEX, LoanType } from '@/constants';
+import { AppLoanTypeNameMap, ApplicantType, DEFAULT_INDEX, LoanType } from '@/constants';
 import { LoanTypeSelector } from '@/pages/BrokerHub/components';
 import { useBrokerHubContext } from '@/providers';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
@@ -20,7 +20,7 @@ export const BrokerHubAssetFinancePage = () => {
 
             <NavigationCard
               id="consumerAssetLink"
-              title={NodifiEnumValuesAppLoanType.ConsumerAsset}
+              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.ConsumerAsset]}
               icon={CarRental}
               onClick={() => {
                 setApplicantType(ApplicantType.Consumer);
@@ -32,7 +32,7 @@ export const BrokerHubAssetFinancePage = () => {
 
             <NavigationCard
               id="commercialAssetLink"
-              title={NodifiEnumValuesAppLoanType.CommercialAsset}
+              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.CommercialAsset]}
               icon={Business}
               onClick={() => {
                 setApplicantType(ApplicantType.Commercial);
@@ -44,7 +44,7 @@ export const BrokerHubAssetFinancePage = () => {
 
             <NavigationCard
               id="personalLoanLink"
-              title={NodifiEnumValuesAppLoanType.PersonalLoan}
+              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.PersonalLoan]}
               icon={Person}
               onClick={() => {
                 setApplicantType(ApplicantType.Consumer);
@@ -56,7 +56,7 @@ export const BrokerHubAssetFinancePage = () => {
 
             <NavigationCard
               id="businessFundingLink"
-              title={NodifiEnumValuesAppLoanType.BusinessFunding}
+              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.BusinessFunding]}
               icon={Work}
               onClick={() => {
                 setApplicantType(ApplicantType.Commercial);

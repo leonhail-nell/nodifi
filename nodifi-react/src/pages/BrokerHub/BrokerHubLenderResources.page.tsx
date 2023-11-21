@@ -3,7 +3,7 @@ import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { LenderResourcesSearch } from '@/pages/BrokerHub/components';
 import { KeyOfLenderLogos } from '@/types';
-import { Box, Stack, Typography, useTheme } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -12,7 +12,6 @@ export const BrokerHubLenderResourcesPage = () => {
   const {
     getLenderResources: { data, status },
   } = useLenderResources({ type: 'lender_hub' });
-  const theme = useTheme();
 
   const [lenders, setLenders] = useState<LenderResource[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -61,7 +60,7 @@ export const BrokerHubLenderResourcesPage = () => {
               <Box
                 component={Link}
                 to={`/broker-hub/lender-resources/${lender.name}`}
-                sx={{
+                sx={(theme) => ({
                   display: 'flex',
                   borderRadius: 2,
                   borderWidth: 2,
@@ -70,13 +69,13 @@ export const BrokerHubLenderResourcesPage = () => {
                   justifyContent: 'center',
                   height: '130px',
                   width: '100%',
-                }}
+                })}
               >
                 <Box
                   component="img"
                   sx={{
                     maxWidth: '140px',
-                    maxHeight: '40px',
+                    maxHeight: '100px',
                     justifySelf: 'center',
                   }}
                   src={LenderLogos[lender.name as KeyOfLenderLogos]}
