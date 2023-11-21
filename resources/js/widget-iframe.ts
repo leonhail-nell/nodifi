@@ -4,6 +4,7 @@ function createAndMountIframe() {
   iframe.style.height = '100%';
   iframe.style.width = '100%';
   iframe.style.border = 'none';
+  iframe.style.minHeight = '800px';
 
   const nodifiWidget = document.getElementById('nodifi-widget');
 
