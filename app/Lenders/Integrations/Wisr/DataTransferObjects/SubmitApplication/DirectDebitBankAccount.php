@@ -18,7 +18,7 @@ final class DirectDebitBankAccount extends DataTransferObject
     public static function fromModel(Loan $loan): self
     {
         return new self([
-            'accountName' => $loan->bank_account_name,
+            'accountName' => ($loan->bank_account_name) ? preg_replace("/[^a-zA-Z\-\s']+/", '', $loan->bank_account_name) : null,
             'accountNumber' => $loan->bank_account_number,
             'bsb' => $loan->bank_bsb_number,
         ]);
