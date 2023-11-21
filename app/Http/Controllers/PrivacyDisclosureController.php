@@ -11,6 +11,9 @@ use App\Http\Requests\ViewPrivacyDisclosuresRequest;
 use App\Http\Resources\PrivacyDisclosureResource;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use Exception;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response;
 
 class PrivacyDisclosureController
 {
@@ -52,7 +55,15 @@ class PrivacyDisclosureController
         $person->setRelation('privacyDisclosure', $disclosure);
 
         if ($disclosure->wasRecentlyCreated) {
-            CreatePrivacyAndCreditGuide::dispatchSync($person);
+            try {
+                CreatePrivacyAndCreditGuide::dispatchSync($person);
+            } catch (Exception $e) {
+                $disclosure->delete();
+
+                Log::error('Unable to generate Privacy '.$e->getMessage());
+
+                return response()->json(['message' => 'Unable to generate Privacy, please contact your account manager'], Response::HTTP_BAD_REQUEST);
+            }
         }
 
         return PrivacyDisclosureResource::make($disclosure);

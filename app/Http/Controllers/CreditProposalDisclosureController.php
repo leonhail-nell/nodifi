@@ -37,8 +37,8 @@ class CreditProposalDisclosureController
 
     public function update(UpdateCreditProposalDisclosureRequest $request, Application $application)
     {
-        return CreditProposalDisclosureResource::make(
-            $application->creditProposalDisclosure->update($request->validated())
-        );
+        $application->creditProposalDisclosure->update($request->validated());
+
+        return CreditProposalDisclosureResource::make($application->creditProposalDisclosure);
     }
 }

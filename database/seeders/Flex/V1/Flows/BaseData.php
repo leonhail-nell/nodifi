@@ -1146,6 +1146,16 @@ class BaseData
             'config' => 'b2b/b2b-consumer-asset-8.json',
         ],
         [
+            'slug' => 'b2b-consumer-personal-9',
+            'description' => 'B2B full application for consumer personal loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-consumer-personal-9.json',
+        ],
+        [
+            'slug' => 'b2b-consumer-asset-9',
+            'description' => 'B2B full application for consumer asset loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
+            'config' => 'b2b/b2b-consumer-asset-9.json',
+        ],
+        [
             'slug' => 'b2b-commercial-individual-funding-8',
             'description' => 'B2B full application for commercial individual funding loans with app owner info in sidebar. Updates for Lender Submission from BID Flows relating to Hybrid/Co-pilot',
             'config' => 'b2b/b2b-commercial-individual-funding-8.json',

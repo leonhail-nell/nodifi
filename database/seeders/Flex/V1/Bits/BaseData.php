@@ -195,6 +195,7 @@ class BaseData
         ['name' => 'WestpacSecurity1'],
         ['name' => 'WestpacSubmit1'],
         ['name' => 'NowFinanceDebtConsolidation1'],
+        ['name' => 'CPDDEditor1'],
     ];
 
     // !! IMPORTANT : ALWAYS PUT NEW RECORDS ON THE END OF THE SUBSCRIPTIONS ARRAY.

@@ -2,8 +2,6 @@
 
 namespace Tests\Feature\Controllers\CreditProposalDisclosures;
 
-use App\Documents\DataTransferObjects\Loan;
-use App\Documents\Jobs\CreateCreditProposalDisclosure;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Application as Models;
 use App\Models\Application\CreditProposalDisclosure;
@@ -24,6 +22,8 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
         Queue::fake();
 
         $application = Models\Application::factory()
+            ->consumerIndividual()
+            ->owned()
             ->has(Models\Loan::factory()->pepper())
             ->has(Models\CreditProposalDisclosure::factory([
                 'tmd_client_fit' => null,
@@ -34,31 +34,24 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
                 'referral_fee_estimate' => null,
             ])->current())
             ->create();
-        $loan = Loan::fromLoan($application->loan);
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         Passport::actingAs($this->resolveActor('admin'));
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), $changes = [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
+            ]))
             ->assertOk();
 
-        $this->assertDatabaseHas(Models\CreditProposalDisclosure::class, array_merge([
+        $this->assertDatabaseHas(Models\CreditProposalDisclosure::class, [
             'application_id' => $application->id,
             'status' => CreditProposalDisclosureStatus::Current->name,
-        ], $changes));
+        ]);
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
-
-        Queue::assertPushed(fn (CreateCreditProposalDisclosure $job) => $job->application->is($application));
     }
 
     /**
@@ -72,23 +65,21 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
+            ->consumerIndividual()
+            ->owned()
             ->has(Models\CreditProposalDisclosure::factory()->current())
             ->has(Models\Loan::factory()->pepper())
             ->create();
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         Passport::actingAs($this->resolveActor($user));
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
+            ]))
             ->assertStatus($expected);
     }
 
@@ -101,23 +92,21 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
+            ->consumerIndividual()
+            ->owned()
             ->has(Models\CreditProposalDisclosure::factory()->current())
             ->has(Models\Loan::factory()->pepper())
             ->create([
                 'group_id' => $actor->groups->first()->id,
             ]);
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
+            ]))
             ->assertOk();
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
@@ -130,23 +119,20 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
+            ->owned()
             ->has(Models\CreditProposalDisclosure::factory()->current())
             ->has(Models\Loan::factory()->pepper())
             ->create([
                 'group_id' => $actor->groups->first()->id,
             ]);
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
+            ]))
             ->assertForbidden();
     }
 
@@ -159,23 +145,21 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
+            ->consumerIndividual()
+            ->owned()
             ->has(Models\CreditProposalDisclosure::factory()->current())
             ->has(Models\Loan::factory()->pepper())
             ->create([
                 'owner_user_id' => $actor->id,
             ]);
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
+            ]))
             ->assertOk();
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
@@ -190,23 +174,20 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
+            ->consumerIndividual()
             ->has(Models\CreditProposalDisclosure::factory()->current())
             ->has(Models\Loan::factory()->pepper())
             ->owned()
             ->create();
         $application->users()->attach($actor);
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
+            ]))
             ->assertOk();
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
@@ -227,16 +208,7 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'client_lender_preference' => 'Testing',
-                'why_this_lender' => 'Why not?',
-                'looking_for' => 'money to buy a thing',
-                'priorities' => 'first, second, and third',
-                'needs_objectives' => 'i cannot tell you',
-                'other_priorities' => 'i cannot tell you',
-                'client_additional_payments' => 'no thanks',
-                'client_settlement' => 'asap',
-            ])
+            ]))
             ->assertForbidden();
     }
 
@@ -247,6 +219,7 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()
+            ->consumerIndividual()
             ->has(Models\CreditProposalDisclosure::factory([
                 'tmd_client_fit' => null,
                 'tmd_client_recommendation_reason' => null,
@@ -258,21 +231,16 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
             ->has(Models\Loan::factory()->pepper())
             ->owned()
             ->create();
+        $application->owner->update([
+            'username' => 'LMAF.070572',
+        ]);
 
         Passport::actingAs($application->owner);
 
         $this
             ->postJson(route('applications.credit-proposal-disclosures.generate', [
                 $application,
-            ]), [
-                'tmd_client_fit' => true,
-                'tmd_client_recommendation_reason' => 'Other',
-                'tmd_client_recommendation_reason_other' => 'because this is a test',
-                'referral_payment' => true,
-                'referral_partner_name' => 'tester',
-                'referral_fee_estimate' => 123.45,
-            ])
-            ->tap(fn ($r) => ray($r->json()))
+            ]))
             ->assertOk();
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);

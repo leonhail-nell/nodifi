@@ -114,9 +114,9 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             status: 'successful'
         );
 
-        $this->mock(Box::class, function (MockInterface $mock) use ($application, $primaryApplicant, $signRequest) {
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}.docx")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}.docx"]));
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}.docx")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}.docx"]));
+        $this->mock(Box::class, function (MockInterface $mock) use ($application, $primaryApplicant, $signRequest, $privacyDisclosure) {
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"]));
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"]));
             $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($application->primaryApplicant()->privacyDisclosure->email, ['privacy-file-id', 'pccg-file-id'])->andReturn($signRequest);
         });
 
@@ -131,8 +131,8 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             $this->assertFalse($privacyDisclosure->isSigned());
         });
 
-        $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}-{$primaryApplicant->id}.docx"));
-        $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}.docx"));
+        $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"));
+        $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"));
     }
 
     /** @test */

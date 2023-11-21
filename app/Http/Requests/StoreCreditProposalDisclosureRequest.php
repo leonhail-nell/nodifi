@@ -70,6 +70,10 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
                 'required',
                 'string',
             ],
+            'client_budgeted_monthly_repayment' => [
+                'required',
+                'string',
+            ],
         ];
     }
 }

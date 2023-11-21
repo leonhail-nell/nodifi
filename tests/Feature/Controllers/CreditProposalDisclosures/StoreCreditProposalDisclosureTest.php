@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Controllers\CreditProposalDisclosures;
 
-use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Application as Models;
 use App\Models\Application\CreditProposalDisclosure;
@@ -25,7 +24,6 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
         $application = Models\Application::factory()
             ->has(Models\Loan::factory())
             ->create();
-        $loan = Loan::fromLoan($application->loan);
 
         Passport::actingAs($this->resolveActor('admin'));
 
@@ -41,6 +39,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertCreated();
 
@@ -55,6 +54,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
             'other_priorities' => 'i cannot tell you',
             'client_additional_payments' => 'no thanks',
             'client_settlement' => 'asap',
+            'client_budgeted_monthly_repayment' => 100,
         ]);
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
@@ -84,6 +84,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertStatus($expected);
     }
@@ -110,6 +111,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertCreated();
 
@@ -138,6 +140,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertForbidden();
 
@@ -166,6 +169,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertCreated();
 
@@ -193,6 +197,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertCreated();
 
@@ -219,6 +224,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertForbidden();
 
@@ -261,6 +267,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
             ])
             ->assertOk();
 
@@ -289,6 +296,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'other_priorities' => 'i cannot tell you',
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => 120,
             ])->current())
             ->create();
 
@@ -308,6 +316,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                     'other_priorities',
                     'client_additional_payments',
                     'client_settlement',
+                    'client_budgeted_monthly_repayment',
                 ]), $changes)
             )
             ->assertOk();

@@ -67,6 +67,19 @@ class UpdateCreditProposalDisclosureRequest extends FormRequest
             ],
             'tmd_client_recommendation_reason' => [
                 'required_unless:tmd_client_fit,true',
+                'string',
+            ],
+            'referral_payment' => [
+                'sometimes',
+                'boolean',
+            ],
+            'referral_fee_estimate' => [
+                'required_unless:referral_payment,true',
+                'string',
+            ],
+            'referral_partner_name' => [
+                'required_unless:referral_payment,true',
+                'string',
             ],
         ];
     }

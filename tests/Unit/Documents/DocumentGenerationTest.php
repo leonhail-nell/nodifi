@@ -14,8 +14,10 @@ use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\DataTransferObjects\Top6;
+use App\Documents\Documents;
 use App\Documents\PrivacyDisclosure;
 use App\Values\Abn;
+use Illuminate\Support\Facades\Storage;
 use Ramsey\Uuid\Uuid;
 use RuntimeException;
 use SplFileInfo;
@@ -140,6 +142,8 @@ class DocumentGenerationTest extends TestCase
     /** @test */
     public function it_generates_a_credit_proposal_disclosure_document()
     {
+        Storage::fake();
+
         $creditProposalDisclosureDocument = new CreditProposalDisclosureDocument(
             broker: new CreditRepresentitive(
                 name: 'Sams Loans',
@@ -215,14 +219,15 @@ class DocumentGenerationTest extends TestCase
             )
         );
 
-        $filename = Uuid::uuid4().'.docx';
-        $creditProposalDisclosureDocument->generate($filename);
+        $documents = $this->app->make(Documents::class);
 
-        $this->assertInstanceOf(SplFileInfo::class, $creditProposalDisclosureDocument->file());
-        $this->assertFileExists($creditProposalDisclosureDocument->file()->getRealPath());
-        $this->assertIsString($creditProposalDisclosureDocument->contents());
+        $filename = Uuid::uuid4().'.pdf';
+        $documents->generatePdf($creditProposalDisclosureDocument)->save($filename);
+        $contents = $documents->content();
 
-        $this->assertFileExists($filename);
+        Storage::assertExists($filename);
+        $this->assertIsString($contents);
+        $this->assertFileExists(Storage::path($filename));
     }
 
     /**

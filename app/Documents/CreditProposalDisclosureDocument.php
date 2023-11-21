@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
+use App\Documents\Contracts\Document;
 use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\DataTransferObjects\CPDD;
@@ -12,15 +13,13 @@ use App\Documents\DataTransferObjects\CreditRepresentitive;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
-use App\Documents\Enums\Template;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Date;
 use PhpOffice\PhpWord\IOFactory;
 use PhpOffice\PhpWord\Settings;
 
-class CreditProposalDisclosureDocument extends DocxDocument implements CanGeneratePdf
+class CreditProposalDisclosureDocument implements Document, CanGeneratePdf
 {
-    protected Template $template = Template::CreditProposalDisclosureDocument;
-
     /**
      * @param  Applicant[]  $applicants
      */
@@ -34,6 +33,14 @@ class CreditProposalDisclosureDocument extends DocxDocument implements CanGenera
         public Referrer $referrer,
         public CPDD $cpdd,
     ) {
+    }
+
+    public function name(): string
+    {
+        return sprintf(
+            'CPDD for %s',
+            $this->applicant->name ?: 'Application'
+        );
     }
 
     public function pdfTemplate(): string
@@ -57,7 +64,7 @@ class CreditProposalDisclosureDocument extends DocxDocument implements CanGenera
             'broker.phone' => $this->broker->phone,
             'broker.number' => $this->broker->number,
             'broker.abn' => $this->broker->abn,
-            'coapplicant.name' => $this->coApplicant?->name ?? 'NA',
+            'coapplicant.name' => $this->coApplicant?->name,
             'cpdd.looking_for' => $this->cpdd->lookingFor,
             'cpdd.priorities' => $this->cpdd->priorities,
             'cpdd.needs_objectives' => $this->cpdd->needsObjectives,
@@ -84,6 +91,7 @@ class CreditProposalDisclosureDocument extends DocxDocument implements CanGenera
             'total_fees' => Money::make($this->loan->totalFees())->toDollars(),
             'referral_partner_name' => $this->referrer->name,
             'referral_commission' => Money::make($this->referrer->comissionPlanFee)->toDollars(),
+            'document_version_control' => 'LMGAF'.Date::now()->format('Ymd'),
         ];
     }
 

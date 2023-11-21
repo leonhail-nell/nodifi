@@ -19,12 +19,14 @@ class PrivacyForApplicant
     public function __invoke(Person $person): PrivacyDisclosure
     {
         $relationship = Relationship::firstWhere('Nodifi_Username__c', $person->application->owner?->username);
-        $partner = Partner::find($relationship?->Partner__c);
-        $licensee = Partner::find($partner->Licensee__c);
-        $account = Account::find($relationship->Associated_Account__c);
 
+        $partner = Partner::find($relationship?->Partner__c);
         throw_if(is_null($partner), DocumentGenerationFailed::noPartner($person->application));
+
+        $licensee = Partner::find($partner->Licensee__c);
         throw_if(is_null($licensee), DocumentGenerationFailed::noLicensee($person->application));
+
+        $account = Account::find($relationship->Associated_Account__c);
         throw_if(is_null($account), DocumentGenerationFailed::noAccount($person->application));
 
         $acl = ACL::fromPartner($licensee);

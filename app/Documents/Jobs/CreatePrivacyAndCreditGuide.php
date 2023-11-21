@@ -57,13 +57,13 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
         // Upload both files to our box working directory
         $privacyFile = $box->uploadFromContent(
-            "Privacy-{$this->application->id}-{$this->person->id}.docx",
+            "Privacy-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.docx",
             $privacy->contents(),
             $this->tempFolderId
         );
 
         $creditGuideAndQuoteFile = $box->uploadFromContent(
-            "CreditGuideAndQuote-{$this->application->id}-{$this->person->id}.docx",
+            "CreditGuideAndQuote-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.docx",
             $creditGuide->contents(),
             $this->tempFolderId
         );

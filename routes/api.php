@@ -49,7 +49,6 @@ use App\Http\Controllers\ApplicationsController;
 use App\Http\Controllers\BidPdfSignController;
 use App\Http\Controllers\BoxController;
 use App\Http\Controllers\CreditProposalDisclosureController;
-use App\Http\Controllers\DownloadCreditProposalDisclosure;
 use App\Http\Controllers\FlowStatusController;
 use App\Http\Controllers\GenerateCreditProposalDisclosure;
 use App\Http\Controllers\JsonApiController;
@@ -181,7 +180,6 @@ Route::middleware([
                 Route::post('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'store'])->name('credit-proposal-disclosures.store');
                 Route::patch('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'update'])->name('credit-proposal-disclosures.update');
                 Route::post('{application:guid}/generate-credit-proposal-disclosures', GenerateCreditProposalDisclosure::class)->name('credit-proposal-disclosures.generate');
-                Route::get('{application:guid}/download-credit-proposal-disclosures', DownloadCreditProposalDisclosure::class)->name('credit-proposal-disclosures.download');
                 Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
                 Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
             });

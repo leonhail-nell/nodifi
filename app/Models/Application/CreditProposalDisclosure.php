@@ -116,7 +116,7 @@ class CreditProposalDisclosure extends Model
 
     public function formatPriorities(): ?string
     {
-        return Str::replace(',', ', ', trim($this->priorities, '[]'));
+        return Str::replace(',', ', ', trim($this->priorities ?: '', '[]'));
     }
 
     public function referralPartnerName(): Attribute
