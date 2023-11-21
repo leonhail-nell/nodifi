@@ -16,22 +16,31 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
 
   const itemRefs = useRef<Record<string, HTMLDivElement[]>>({});
 
-  const handleItemClicked = useCallback((item: string) => {
-    if (itemRefs.current[item]) {
-      const currentItem = itemRefs.current[item];
-
-      if (currentItem) {
-        const tallest = currentItem
-          .filter((item) => item)
-          .reduce((accumulatedHeight, ref) => {
-            return ref.scrollHeight > accumulatedHeight ? ref.scrollHeight : accumulatedHeight;
-          }, 0);
-        setExpandedHeight(tallest);
+  const handleItemClicked = useCallback(
+    (item: string) => {
+      if (expandedItem === item) {
+        setExpandedItem('');
+        setExpandedHeight(0);
+        return;
       }
-    }
 
-    setExpandedItem(item);
-  }, []);
+      if (itemRefs.current[item]) {
+        const currentItem = itemRefs.current[item];
+
+        if (currentItem) {
+          const tallest = currentItem
+            .filter((item) => item)
+            .reduce((accumulatedHeight, ref) => {
+              return ref.scrollHeight > accumulatedHeight ? ref.scrollHeight : accumulatedHeight;
+            }, 0);
+          setExpandedHeight(tallest);
+        }
+      }
+
+      setExpandedItem(item);
+    },
+    [expandedItem]
+  );
 
   const handleHideData = useCallback(
     (item: GroupItem) => {

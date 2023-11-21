@@ -2,21 +2,10 @@ import { LenderResource } from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { BusinessContacts, IndividualContacts, Resources } from '@/pages/BrokerHub/components';
-import {
-  AppLoanTypeChipProp,
-  BusinessContactsProps,
-  IndividualContactsData,
-  TabPanelProps,
-} from '@/pages/BrokerHub/types';
+import { BusinessContactsProps, IndividualContactsData, TabPanelProps } from '@/pages/BrokerHub/types';
 import { KeyOfLenderLogos } from '@/types';
-import {
-  Business,
-  FolderOutlined,
-  KeyboardBackspaceOutlined,
-  LocalOfferOutlined,
-  PeopleAltOutlined,
-} from '@mui/icons-material';
-import { Box, Chip, Container, IconButton, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Business, FolderOutlined, KeyboardBackspaceOutlined, PeopleAltOutlined } from '@mui/icons-material';
+import { Box, Container, IconButton, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -32,7 +21,6 @@ export const BrokerHubLenderResourcesSinglePage = () => {
   const [value, setValue] = useState(0);
   const [individualContacts, setIndividualContacts] = useState<IndividualContactsData>({});
   const [individualContactKeys, setIndividualContactKeys] = useState<string[]>([]);
-  const [tags, setTags] = useState<string[]>([]);
 
   const handleChange = useCallback((_: SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -46,18 +34,6 @@ export const BrokerHubLenderResourcesSinglePage = () => {
       </div>
     );
   }, []);
-
-  const AppLoanTypeChip = ({ tag }: AppLoanTypeChipProp) => {
-    const types = {
-      Secured: 'LMG Asset',
-      Unsecured: 'LMG Personal',
-      Consumer: 'LMG Consumer',
-      Commercial: 'LMG Commercial',
-    };
-    return (
-      <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={types[tag as keyof typeof types]} />
-    );
-  };
 
   useEffect(() => {
     if (status === LoadingStatus.Loading) return;
@@ -78,8 +54,6 @@ export const BrokerHubLenderResourcesSinglePage = () => {
 
       setIndividualContacts(lenderData.contacts['Individual']);
       setIndividualContactKeys(Object.keys(lenderData.contacts['Individual']));
-
-      setTags([...lenderData['applicant-types'], ...lenderData['loan-types']]);
     }
   }, [status, data, params]);
 
@@ -109,11 +83,6 @@ export const BrokerHubLenderResourcesSinglePage = () => {
                 src={LenderLogos[lender.name as KeyOfLenderLogos]}
                 alt={lender.name}
               />
-              <Stack direction="row" spacing={1}>
-                {tags.map((tag) => (
-                  <AppLoanTypeChip tag={tag} key={tag} />
-                ))}
-              </Stack>
             </Stack>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <Tabs value={value} onChange={handleChange}>
