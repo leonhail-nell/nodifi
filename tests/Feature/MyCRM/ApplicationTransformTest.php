@@ -87,6 +87,7 @@ class ApplicationTransformTest extends TenantedTestCase
             ->create([
                 'actual_lender_id' => $lender->id,
                 'actual_naf' => 12345,
+                'actual_required_loan_amount' => 456789,
             ]);
 
         LenderSubmission::factory()
@@ -128,6 +129,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $this->assertEquals('Motor Vehicle', $response['data']['security-type']);
         $this->assertEquals('Sample Reference', $response['data']['lender-reference']);
         $this->assertEquals('edcf2e5b-9ddd-4d59-bd90-23413ce82f34', $response['data']['lender-submission-reference']);
+        $this->assertEquals(456789, $response['data']['required-loan-amount']);
         $this->assertEquals(12345, $response['data']['loan-amount']);
         $this->assertEquals($lender->slug, $response['data']['lender']);
         $this->assertEquals(150000, $response['data']['purchase-price']);

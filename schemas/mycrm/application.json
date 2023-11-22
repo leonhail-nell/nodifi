@@ -194,6 +194,9 @@
                 "loan-amount": {
                     "type": ["number", "null"]
                 },
+                "required-loan-amount": {
+                    "type": ["number", "null"]
+                },
                 "lender": {
                     "type": ["string", "null"],
                     "enum": [
