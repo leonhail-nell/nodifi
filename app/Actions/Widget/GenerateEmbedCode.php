@@ -27,6 +27,9 @@ class GenerateEmbedCode
         );
 
         return <<<DOC
+<!-- Nodifi CX Widget -->
+<!-- Group: {$group->name} -->
+<!-- User: {$user->email} -->
 <div id="nodifi-widget"></div>
 <script
     async defer

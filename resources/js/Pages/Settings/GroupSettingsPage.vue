@@ -18,8 +18,8 @@ import InputMask from 'primevue/inputmask';
 import InputNumber from 'primevue/inputnumber';
 import MultiSelect from 'primevue/multiselect';
 import Textarea from 'primevue/textarea';
+import { useToast } from 'primevue/usetoast';
 import { onBeforeMount, ref } from 'vue';
-
 const { user, tenant } = useSharedData();
 
 const props = defineProps<{
@@ -33,6 +33,7 @@ const props = defineProps<{
 
 const isLoading = ref(false);
 const selectedGroup = ref<App.Data.Groups.GroupListData>(props.group);
+const toast = useToast();
 
 onBeforeMount(() => {
   setColours(props.group);
@@ -230,6 +231,17 @@ async function changeOwner() {
     preserveState: true,
     data: { owner: widgetForm.owner },
   });
+}
+
+function copyWidgetEmbed() {
+  toast.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Code copied to clipboard',
+    life: 3000,
+  });
+
+  navigator.clipboard.writeText(props.widgetScript);
 }
 </script>
 
@@ -611,6 +623,9 @@ async function changeOwner() {
               <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
               <div class="col-span-2 mt-2 flex items-end">
                 <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
+              </div>
+              <div class="mt-2 w-full">
+                <Button class="!ml-auto" outline plain label="Copy" @click="copyWidgetEmbed" />
               </div>
             </div>
           </div>
