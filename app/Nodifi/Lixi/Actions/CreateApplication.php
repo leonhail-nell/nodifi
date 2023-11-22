@@ -14,7 +14,8 @@ class CreateApplication extends LixiAction
         $application = tap(Application::make(), function (Application $application) {
             $application->source_external_reference = $this->sourceExternalReference();
             $application->target = $this->applicationTarget();
-            $application->hybrid_tnf = $this->applicationTarget()?->isAssister() ?? null;
+            $application->hybrid_tnf = ($this->applicationTarget()?->isAssister() && ! $this->isReferral()) ? true : null;
+            $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
             $application->group()->associate($this->request->input('groups.id'));
 
             $this->attachOwner($application);
@@ -41,6 +42,11 @@ class CreateApplication extends LixiAction
         }
 
         return $reference;
+    }
+
+    private function isReferral(): bool
+    {
+        return Str::of($this->sourceExternalReference())->contains('AssetFinanceReferral');
     }
 
     private function applicationTarget(): ?ApplicationTarget

@@ -90,7 +90,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
      *
      * @dataProvider sourceExternalReferenceProvider
      * */
-    public function it_sets_the_target_correctly(callable $destructor, ?string $target): void
+    public function it_sets_the_target_correctly(callable $destructor, ?string $target, array $applicationFields): void
     {
         Storage::fake();
         Event::fake(TriggeredService::class);
@@ -128,6 +128,9 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $application = Application::first();
 
         $this->assertEquals($target, $application->target);
+
+        $this->assertEquals(data_get($applicationFields, 'hybrid_tnf'), $application->hybrid_tnf);
+        $this->assertEquals(data_get($applicationFields, 'tnf'), $application->tnf);
     }
 
     /** @test */
@@ -884,18 +887,21 @@ class LixiTransactionServiceTest extends TenantedTestCase
                 Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinanceReferral');
             }),
             'Assister',
+            ['hybrid_tnf' => null, 'tnf' => 1],
         ];
         yield 'Engagement Asset Deal' => [
             fn ($lixi) => tap($lixi, function (&$lixi) {
                 Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinance');
             }),
             'Lender',
+            ['hybrid_tnf' => null, 'tnf' => null],
         ];
         yield 'Scenario' => [
             fn ($lixi) => tap($lixi, function (&$lixi) {
                 Arr::set($lixi, 'Package.Content.Application.UniqueID', 'LoanScenario-5170396-');
             }),
             null,
+            ['hybrid_tnf' => null, 'tnf' => null],
         ];
     }
 
