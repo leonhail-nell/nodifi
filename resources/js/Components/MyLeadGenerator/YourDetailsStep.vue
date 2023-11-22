@@ -5,6 +5,7 @@ import { StepNames } from '@/Types/MyLeadGenerator';
 import useVuelidate from '@vuelidate/core';
 import { helpers, email as isValidEmail, maxLength, minLength, required } from '@vuelidate/validators';
 import Button from 'primevue/button';
+import Checkbox from 'primevue/checkbox';
 import InputMask from 'primevue/inputmask';
 import InputText from 'primevue/inputtext';
 import { ref } from 'vue';
@@ -27,6 +28,7 @@ const firstName = ref<string>();
 const lastName = ref<string>();
 const mobile = ref<string>();
 const email = ref<string>();
+const privacy = ref<boolean>();
 
 const rules = {
   firstName: { required: helpers.withMessage('Please enter your first name.', required) },
@@ -41,6 +43,9 @@ const rules = {
     required: helpers.withMessage('Please enter your email address.', required),
     email: helpers.withMessage('Please enter a valid email address.', isValidEmail),
   },
+  privacy: {
+    required: helpers.withMessage('Please accept the privacy policy.', required),
+  },
 };
 
 const v = useVuelidate(
@@ -50,6 +55,7 @@ const v = useVuelidate(
     lastName,
     mobile,
     email,
+    privacy,
   },
   { $registerAs: StepNames.yourDetails }
 );
@@ -74,48 +80,63 @@ const v = useVuelidate(
       <div v-else class="nd-text-left nd-flex nd-flex-col nd-space-y-5 nd-max-w-xl nd-text-center nd-mb-8">
         <div>Please add your details so we can get in contact with you to continue the application process.</div>
       </div>
-      <div v-if="!isComplete" class="nd-grid nd-w-full @3xl:nd-grid-cols-2 nd-gap-3 nd-mb-6">
-        <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center nd-font-semibold">First Name</div>
-          <InputText
-            v-model="firstName"
-            class="nd-w-full"
-            :class="[v.firstName.$errors.length && 'p-invalid']"
-            @blur="v.firstName.$touch"
-          />
-          <small class="p-error" id="input-error">{{ v.firstName.$errors[0]?.$message || '&nbsp;' }}</small>
+      <div v-if="!isComplete" class="nd-w-full">
+        <div class="nd-grid nd-w-full @3xl:nd-grid-cols-2 nd-gap-3 nd-mb-6">
+          <div class="nd-w-full">
+            <div class="nd-mb-3 nd-text-center nd-font-semibold">First Name</div>
+            <InputText
+              v-model="firstName"
+              class="nd-w-full"
+              :class="[v.firstName.$errors.length && 'p-invalid']"
+              @blur="v.firstName.$touch"
+            />
+            <small class="p-error" id="input-error">{{ v.firstName.$errors[0]?.$message || '&nbsp;' }}</small>
+          </div>
+          <div class="nd-w-full">
+            <div class="nd-mb-3 nd-text-center nd-font-semibold">Last Name</div>
+            <InputText
+              v-model="lastName"
+              class="nd-w-full"
+              :class="[v.lastName.$errors.length && 'p-invalid']"
+              @blur="v.lastName.$touch"
+            />
+            <small class="p-error" id="input-error">{{ v.lastName.$errors[0]?.$message || '&nbsp;' }}</small>
+          </div>
+          <div class="nd-w-full">
+            <div class="nd-mb-3 nd-text-center nd-font-semibold">Mobile</div>
+            <InputMask
+              v-model="mobile"
+              mask="9999999999"
+              slot-char=""
+              class="nd-w-full"
+              :class="[v.mobile.$errors.length && 'p-invalid']"
+              @blur="v.mobile.$touch"
+            />
+            <small class="p-error" id="input-error">{{ v.mobile.$errors[0]?.$message || '&nbsp;' }}</small>
+          </div>
+          <div class="nd-w-full">
+            <div class="nd-mb-3 nd-text-center nd-font-semibold">Email</div>
+            <InputText
+              v-model="email"
+              class="nd-w-full"
+              :class="[v.email.$errors.length && 'p-invalid']"
+              @blur="v.email.$touch"
+            />
+            <small class="p-error" id="input-error">{{ v.email.$errors[0]?.$message || '&nbsp;' }}</small>
+          </div>
         </div>
-        <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center nd-font-semibold">Last Name</div>
-          <InputText
-            v-model="lastName"
-            class="nd-w-full"
-            :class="[v.lastName.$errors.length && 'p-invalid']"
-            @blur="v.lastName.$touch"
-          />
-          <small class="p-error" id="input-error">{{ v.lastName.$errors[0]?.$message || '&nbsp;' }}</small>
-        </div>
-        <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center nd-font-semibold">Mobile</div>
-          <InputMask
-            v-model="mobile"
-            mask="9999999999"
-            slot-char=""
-            class="nd-w-full"
-            :class="[v.mobile.$errors.length && 'p-invalid']"
-            @blur="v.mobile.$touch"
-          />
-          <small class="p-error" id="input-error">{{ v.mobile.$errors[0]?.$message || '&nbsp;' }}</small>
-        </div>
-        <div class="nd-w-full">
-          <div class="nd-mb-3 nd-text-center nd-font-semibold">Email</div>
-          <InputText
-            v-model="email"
-            class="nd-w-full"
-            :class="[v.email.$errors.length && 'p-invalid']"
-            @blur="v.email.$touch"
-          />
-          <small class="p-error" id="input-error">{{ v.email.$errors[0]?.$message || '&nbsp;' }}</small>
+        <div class="nd-tw-full">
+          <Checkbox v-model="privacy" name="privacy" :binary="true" />
+          <label class="ml-2" for="privacy"
+            >&nbsp;By submitting this form I am accepting the Terms and Conditions and
+            <a
+              target="_blank"
+              href="https://broker.loanmarket.com.au/media/1wbljys0/lmg-consumer-privacy-policy-aug-2021-1.pdf"
+              >Privacy Policy</a
+            >
+            for this website.</label
+          >
+          <small class="p-error" id="input-error">{{ v.privacy.$errors[0]?.$message || '&nbsp;' }}</small>
         </div>
       </div>
       <div v-else class="nd-min-h-96 nd-flex nd-flex-col">

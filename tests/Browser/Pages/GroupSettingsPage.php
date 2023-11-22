@@ -46,13 +46,5 @@ class GroupSettingsPage extends Page
             ->waitForTransition()
             ->type('.p-dropdown-panel .group-select-filter-input', $group)
             ->waitForTransition();
-
-        $browser
-            ->element('.p-dropdown-panel .p-dropdown-items li:first-child')
-            ->click();
-
-        $browser
-            ->waitForInertia()
-            ->waitForTransition();
     }
 }

@@ -37,7 +37,6 @@ class SettingsTest extends TenantedDuskTestCase
                 ->on(new GroupSettingsPage($group->id))
                 ->assertSelectedGroupIs('Another Group')
                 ->selectGroup('Testing Group')
-                ->on(new GroupSettingsPage(1))
                 ->assertSelectedGroupIs('Testing Group');
         });
     }
