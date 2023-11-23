@@ -10,7 +10,7 @@ use App\Lenders\Integrations\Macquarie\Requests\TestQuoteRequest;
 
 class CredentialsTester extends BaseCredentialsTester
 {
-    public function auth(): string
+    public function auth(): ?string
     {
         return TestAuthRequest::make($this->credentials)
             ->send()
@@ -19,6 +19,10 @@ class CredentialsTester extends BaseCredentialsTester
 
     public function test(): bool
     {
+        if (is_null($this->auth())) {
+            return false;
+        }
+
         return TestQuoteRequest::make($this->credentials, $this->auth())
             ->send()
             ->successful();
