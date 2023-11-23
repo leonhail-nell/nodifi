@@ -336,4 +336,12 @@ class ApplicationController extends Controller
             'application' => collect(ApplicationData::from($application)),
         ]);
     }
+
+    public function brokerageAndOriginationInvoice(Request $request, Application $application)
+    {
+        return Inertia::render('Applications/BrokerageAndOriginationInvoicePage', [
+            'token' => $request->user()->createToken('react-wrapper')->accessToken,
+            'application' => collect(ApplicationData::from($application)),
+        ]);
+    }
 }

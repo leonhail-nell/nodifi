@@ -29,6 +29,7 @@ class DocumentsForApplicationTest extends TenantedTestCase
 
         $this->assertEqualsCanonicalizing([
             Document::CreditGuideAndQuote,
+            Document::BrokerageAndOriginationFeeInvoice,
             Document::PrivacyDisclosure,
             Document::TaxInvoiceRequest,
         ], $documents->toArray());
@@ -49,6 +50,7 @@ class DocumentsForApplicationTest extends TenantedTestCase
         $this->assertEqualsCanonicalizing([
             Document::BestInterestDutyDocument,
             Document::CreditGuideAndQuote,
+            Document::BrokerageAndOriginationFeeInvoice,
             Document::PrivacyDisclosure,
             Document::TaxInvoiceRequest,
         ], $documents->toArray());
@@ -83,6 +85,7 @@ class DocumentsForApplicationTest extends TenantedTestCase
         $this->assertEqualsCanonicalizing([
             Document::CreditProposalDisclosureDocument,
             Document::CreditGuideAndQuote,
+            Document::BrokerageAndOriginationFeeInvoice,
             Document::PrivacyDisclosure,
             Document::TaxInvoiceRequest,
         ], $documents->toArray());

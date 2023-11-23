@@ -39,6 +39,9 @@ class GenerateEmbedCodeTest extends TenantedTestCase
         );
 
         $this->assertEquals(<<<'DOC'
+<!-- Nodifi CX Widget -->
+<!-- Group: Testing Group -->
+<!-- User: testing.admin@nodifi.com.au -->
 <div id="nodifi-widget"></div>
 <script
     async defer
@@ -62,6 +65,9 @@ DOC, $embedCode);
         );
 
         $this->assertEquals(<<<'DOC'
+<!-- Nodifi CX Widget -->
+<!-- Group: Testing Group -->
+<!-- User: testing.admin@nodifi.com.au -->
 <div id="nodifi-widget"></div>
 <script
     async defer

@@ -1,0 +1,13 @@
+isDraft: false
+invoiceToName: Westpac
+invoiceToAddress: '1 King Street, Concord West, New South Wales, Australia, 2138'
+invoiceToAbn: ''
+invoiceDate: 01/01/2000
+referenceNumber: '#LEN-123'
+lineItemDescription: 'Origination Fee - Lender Invoice'
+totalExGst: $100.00
+totalGst: $10.00
+total: $110.00
+accountName: 'TRUST OF THE TESTY TEST'
+accountBsb: '123 456'
+accountNumber: '1234 5678'

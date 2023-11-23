@@ -33,8 +33,7 @@ class SettingsTest extends TenantedDuskTestCase
                 ->assertDefaultGroupIs('Testing Group')
                 ->selectGroup('Another Group')
                 ->assertDefaultGroupIs('Another Group')
-                ->visit(route('inertia.settings.group.index'))
-                ->on(new GroupSettingsPage($group->id))
+                ->visit(new GroupSettingsPage($group->id))
                 ->assertSelectedGroupIs('Another Group')
                 ->selectGroup('Testing Group')
                 ->assertSelectedGroupIs('Testing Group');

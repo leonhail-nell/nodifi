@@ -36,7 +36,7 @@ class GroupSettingsPage extends Page
     public function assertSelectedGroupIs(Browser $browser, string $group): void
     {
         $browser
-            ->assertSeeIn('@selected-group', $group);
+            ->waitForTextIn('@selected-group', $group, 500);
     }
 
     public function selectGroup(Browser $browser, string $group)
@@ -46,5 +46,11 @@ class GroupSettingsPage extends Page
             ->waitForTransition()
             ->type('.p-dropdown-panel .group-select-filter-input', $group)
             ->waitForTransition();
+
+        $browser
+            ->element('.p-dropdown-panel .p-dropdown-items li:first-child')
+            ->click();
+
+        $browser->waitForTransition();
     }
 }

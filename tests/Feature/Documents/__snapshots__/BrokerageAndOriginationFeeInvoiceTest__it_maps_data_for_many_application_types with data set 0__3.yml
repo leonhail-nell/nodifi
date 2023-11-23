@@ -1,0 +1,13 @@
+isDraft: false
+invoiceToName: 'John Smiths Construction'
+invoiceToAddress: '262 Marion Road, Netley, South Australia, 5037'
+invoiceToAbn: '19619419028'
+invoiceDate: 01/01/2000
+referenceNumber: '#CUS-123'
+lineItemDescription: 'Origination Fee - Customer Invoice'
+totalExGst: $20.20
+totalGst: $2.02
+total: $22.22
+accountName: 'TRUST OF THE TESTY TEST'
+accountBsb: '123 456'
+accountNumber: '1234 5678'

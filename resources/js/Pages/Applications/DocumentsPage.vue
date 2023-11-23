@@ -59,6 +59,13 @@ function handleDocumentClick(document: TypeOfEnumsDocument) {
         })
       );
       break;
+    case EnumsDocument.BrokerageAndOriginationFeeInvoice:
+      router.visit(
+        route('inertia.applications.brokerage-and-origination-invoice', {
+          application: props.application.guid,
+        })
+      );
+      break;
   }
 }
 

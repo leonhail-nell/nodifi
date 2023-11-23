@@ -27,6 +27,7 @@ use App\Http\Controllers\Pages\Applications\WithdrawApplicationController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
+use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
@@ -133,6 +134,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
             Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
             Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
+            Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
 
             // Settings.
             Route::name('settings.')->group(function () {
@@ -165,6 +167,12 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::post('servicing-calculator', [ServicingCalculatorController::class, 'calculate'])->name('servicing-calculator.calculate');
             Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
+
+            // Download documents.
+            Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
+                ->name('brokerage-and-origination-invoice.download');
+            Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
+                ->name('brokerage-and-origination-invoice.preview');
         });
 
         // Sanctum API routes.

@@ -49,7 +49,7 @@ const onFilterGroups = debounce(() => getGroups(), 300);
     <Dropdown
       :loading="loading"
       class="group-select-input w-full"
-      :disabled="disabled || loading || groups.length === 1"
+      :disabled="disabled || loading"
       :options="groups"
       option-label="name"
       aria-describedby="select-group-error"

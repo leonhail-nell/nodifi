@@ -2,8 +2,10 @@
 
 namespace App\Enums;
 
+use App\Models\Application\Lender;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use ArchTech\Enums\Options;
+use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -66,4 +68,9 @@ enum LenderSlug: string
     case Westpac = 'westpac';
 
     case Wisr = 'wisr';
+
+    public function toApplicationLender(): Lender
+    {
+        return Lender::whereSlug($this->value)->first() ?: throw new RuntimeException("No lender for slug {$this->value}");
+    }
 }

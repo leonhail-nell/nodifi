@@ -97,12 +97,20 @@ p {
     height: auto;
 }
 
+.color-white {
+    color: #ffffff;
+}
+
 .color-black {
     color: #000000;
 }
 
 .color-gray {
     color: #333333;
+}
+
+.color-light-gray {
+    color: #666666;
 }
 
 .font-light {

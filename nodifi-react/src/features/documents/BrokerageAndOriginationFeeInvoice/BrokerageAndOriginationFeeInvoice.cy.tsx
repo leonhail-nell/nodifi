@@ -41,7 +41,7 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     cy.contains('Suggested from setup:').should('not.exist');
     cy.get('#brokerageAndOriginationFeeInvoiceDescription').should(
       'have.value',
-      'Origination - Application for Jetski #123'
+      'Origination Fee - Application for Jetski #123'
     );
     cy.get('#brokerageAndOriginationFeeInvoicePrice').should('have.value', '52.00');
 
@@ -66,6 +66,12 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     cy.focused().clear().type('#FOO123');
     cy.contains('Price').click();
     cy.focused().clear().type('1001.12');
+    cy.contains('Account Name').click();
+    cy.focused().clear().type('HAYDNS TRUST');
+    cy.contains('Account BSB').click();
+    cy.focused().clear().type('123-456');
+    cy.contains('Account Number').click();
+    cy.focused().clear().type('12 345 678');
     cy.contains('Invoice Date').click();
     cy.focused().clear().type('01012000');
 
@@ -80,7 +86,10 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
           invoiceDate: new Date('1/1/2000'),
           invoiceReference: '#FOO123',
           lineItemDescription: 'Foo Bar - Baz',
-          lineItemPrice: '1,001.12',
+          lineItemPrice: '1001.12',
+          accountName: 'HAYDNS TRUST',
+          accountBsb: '123-456',
+          accountNumber: '12 345 678',
         });
       });
     cy.contains('Download')
@@ -93,8 +102,88 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
           invoiceDate: new Date('1/1/2000'),
           invoiceReference: '#FOO123',
           lineItemDescription: 'Foo Bar - Baz',
-          lineItemPrice: '1,001.12',
+          lineItemPrice: '1001.12',
+          accountName: 'HAYDNS TRUST',
+          accountBsb: '123-456',
+          accountNumber: '12 345 678',
         });
+      });
+  });
+
+  it('does not fire events when data is invalid', () => {
+    const handleDownloadStub = cy.stub();
+    const handlePreviewStub = cy.stub();
+
+    const WrappedComponent = withBaseProviders(
+      () => (
+        <BrokerageAndOriginationFeeInvoice
+          onClickPreview={handlePreviewStub}
+          onClickDownload={handleDownloadStub}
+          applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770"
+        />
+      ),
+      client
+    );
+
+    cy.mount(<WrappedComponent />);
+
+    cy.contains('Preview')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.not.be.called;
+      });
+    cy.contains('Download')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.not.be.called;
+      });
+
+    cy.contains('Origination').click();
+
+    cy.contains('Preview')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.not.be.called;
+      });
+    cy.contains('Download')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.not.be.called;
+      });
+
+    cy.contains('Lender').click();
+    cy.get('#brokerageAndOriginationFeeInvoiceLender').click();
+    cy.contains('Example Lender').click();
+
+    cy.contains('Preview')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.not.be.called;
+      });
+    cy.contains('Download')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.not.be.called;
+      });
+
+    cy.contains('Invoice Reference').click();
+    cy.focused().clear().type('#FOO123');
+    cy.contains('Account Name').click();
+    cy.focused().clear().type('HAYDNS TRUST');
+    cy.contains('Account BSB').click();
+    cy.focused().clear().type('123-456');
+    cy.contains('Account Number').click();
+    cy.focused().clear().type('12 345 678');
+
+    cy.contains('Preview')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.be.called;
+      });
+    cy.contains('Download')
+      .click()
+      .then(() => {
+        expect(handlePreviewStub).to.be.called;
       });
   });
 });

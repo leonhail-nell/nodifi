@@ -7,6 +7,7 @@ import {
   TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType,
   TypeOfEnumsLenderSlug,
 } from '@/types/enums';
+import { maskitoParseNumber } from '@maskito/kit';
 import { Download, OpenInNew } from '@mui/icons-material';
 import {
   Autocomplete,
@@ -21,8 +22,10 @@ import {
   Typography,
 } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
-import { ReactElement, useCallback, useEffect, useState } from 'react';
+import { ReactElement, useCallback, useEffect } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import {
+  BrokerageAndOriginationFeeInvoiceForm,
   BrokerageAndOriginationFeeInvoiceProps,
   BrokerageAndOriginationInvoiceDownloadType,
 } from './BrokerageAndOriginationFeeInvoice.types';
@@ -32,13 +35,21 @@ export const BrokerageAndOriginationFeeInvoice = ({
   onClickPreview,
   onClickDownload,
 }: BrokerageAndOriginationFeeInvoiceProps): ReactElement => {
-  const [invoiceType, setInvoiceType] = useState<TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType | null>(null);
-  const [lender, setLender] = useState<App.Data.LenderData | null>(null);
-  const [invoiceTo, setInvoiceTo] = useState<TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget | null>(null);
-  const [invoiceDate, setInvoiceDate] = useState(new Date());
-  const [price, setPrice] = useState('');
-  const [reference, setReference] = useState('');
-  const [description, setDescription] = useState('');
+  const {
+    register,
+    formState: { errors },
+    setValue,
+    control,
+    watch,
+    getValues,
+    trigger,
+  } = useForm<BrokerageAndOriginationFeeInvoiceForm>({
+    defaultValues: {
+      lender: null,
+      invoiceTo: null,
+      date: new Date(),
+    },
+  });
 
   const { data: lenders, isSuccess: isLenderSuccess } = useLenders();
   const { data: application, isSuccess: isApplicationSuccess } = useApplication(applicationGuid);
@@ -46,7 +57,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
     data: suggestedTarget,
     isSuccess: isSuggestedTargetSuccess,
     isPreviousData: isSuggestedTargetPreviousData,
-  } = useSuggestedTarget(invoiceType, lender?.slug ?? null, applicationGuid);
+  } = useSuggestedTarget(getValues().invoiceType, getValues().lender?.slug ?? null, applicationGuid);
 
   const handleInvoiceTypeChange = useCallback(
     (newInvoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType) => {
@@ -55,37 +66,60 @@ export const BrokerageAndOriginationFeeInvoice = ({
           ? application?.loan?.actualBrokerFee.value
           : application?.loan?.originationFee.value;
 
-      setInvoiceType(newInvoiceType);
-      setDescription(`${newInvoiceType} - ${application?.loan?.lenderReference ?? '{Lender Reference Number}'}`);
-      setPrice(newPrice ?? '');
+      setValue('invoiceType', newInvoiceType);
+      setValue('price', newPrice ?? '');
+      setValue(
+        'description',
+        `${newInvoiceType} Fee - ${
+          application?.loan?.lenderReference ? application.loan.lenderReference : '{Lender Reference Number}'
+        }`
+      );
     },
-    [application]
+    [application, setValue]
   );
 
+  const [invoiceType, lender, invoiceTo] = watch(['invoiceType', 'lender', 'invoiceTo']);
   useEffect(() => {
-    if (!invoiceType || !lender || isSuggestedTargetPreviousData || !isSuggestedTargetSuccess || invoiceTo) return;
-
-    setInvoiceTo(suggestedTarget);
-  }, [invoiceType, lender, suggestedTarget, invoiceTo, isSuggestedTargetPreviousData, isSuggestedTargetSuccess]);
+    if (invoiceType && lender && !isSuggestedTargetPreviousData && isSuggestedTargetSuccess && !invoiceTo) {
+      setValue('invoiceTo', suggestedTarget);
+    }
+  }, [
+    invoiceType,
+    lender,
+    invoiceTo,
+    suggestedTarget,
+    isSuggestedTargetPreviousData,
+    isSuggestedTargetSuccess,
+    setValue,
+  ]);
 
   const handlePreviewAndDownload = useCallback(
-    (type: BrokerageAndOriginationInvoiceDownloadType) => {
-      if (!invoiceType || !lender || !invoiceTo) return;
+    async (type: BrokerageAndOriginationInvoiceDownloadType) => {
+      const validated = await trigger();
 
-      const payload = {
-        invoiceType,
-        lender: lender.slug as TypeOfEnumsLenderSlug,
-        invoiceTo,
-        invoiceDate,
-        invoiceReference: reference,
-        lineItemDescription: description,
-        lineItemPrice: price,
-      };
+      if (validated) {
+        const data = getValues();
 
-      type === 'Preview' && onClickPreview(payload);
-      type === 'Download' && onClickDownload(payload);
+        if (!data.lender || !data.invoiceTo) return;
+
+        const payload = {
+          invoiceType: data.invoiceType,
+          lender: data.lender.slug as TypeOfEnumsLenderSlug,
+          invoiceTo: data.invoiceTo,
+          invoiceDate: data.date,
+          invoiceReference: data.reference,
+          lineItemDescription: data.description,
+          lineItemPrice: String(maskitoParseNumber(data.price)),
+          accountName: data.accountName,
+          accountBsb: data.accountBsb,
+          accountNumber: data.accountNumber,
+        };
+
+        type === 'Preview' && onClickPreview(payload);
+        type === 'Download' && onClickDownload(payload);
+      }
     },
-    [onClickPreview, onClickDownload, invoiceType, lender, invoiceTo, invoiceDate, reference, description, price]
+    [onClickPreview, onClickDownload, trigger, getValues]
   );
 
   if (!isLenderSuccess || !isApplicationSuccess) {
@@ -109,33 +143,62 @@ export const BrokerageAndOriginationFeeInvoice = ({
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <FieldWrapper fieldId="taxInvoiceInvoiceType" label="Invoice Type">
-            <ToggleButtonGroup
-              value={invoiceType}
-              exclusive
-              onChange={(_, newValue) => newValue && handleInvoiceTypeChange(newValue)}
-            >
-              <ToggleButton value="Brokerage" sx={{ flexGrow: 1 }}>
-                Brokerage
-              </ToggleButton>
-              <ToggleButton value="Origination" sx={{ flexGrow: 1 }}>
-                Origination
-              </ToggleButton>
-            </ToggleButtonGroup>
+          <FieldWrapper
+            fieldId="taxInvoiceInvoiceType"
+            label="Invoice Type"
+            error={!!errors.invoiceType}
+            errorMessage={errors.invoiceType?.message}
+          >
+            <Controller
+              control={control}
+              name="invoiceType"
+              rules={{
+                required: 'Invoice type is required.',
+              }}
+              render={({ field }) => (
+                <ToggleButtonGroup
+                  {...field}
+                  onChange={(_, newValue) => newValue && handleInvoiceTypeChange(newValue)}
+                  exclusive
+                  fullWidth
+                >
+                  <ToggleButton value="Brokerage">Brokerage</ToggleButton>
+                  <ToggleButton value="Origination">Origination</ToggleButton>
+                </ToggleButtonGroup>
+              )}
+            />
           </FieldWrapper>
         </Grid>
 
         <Grid item xs={12} sm={6}>
-          <FieldWrapper fieldId="brokerageAndOriginationFeeInvoiceLender" label="Lender">
-            <Autocomplete
-              value={lender as App.Data.LenderData}
-              disableClearable
-              id="brokerageAndOriginationFeeInvoiceLender"
-              onChange={(_, option) => setLender(option)}
-              sx={{ width: '100%' }}
-              options={lenders}
-              getOptionLabel={(option) => option.name}
-              renderInput={(params) => <TextField {...params} />}
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoiceLender"
+            label="Lender"
+            error={!!errors.lender}
+            errorMessage={errors.lender?.message}
+          >
+            <Controller
+              control={control}
+              name="lender"
+              rules={{
+                required: 'Lender is required.',
+              }}
+              render={({ field }) => (
+                <>
+                  <Autocomplete
+                    {...field}
+                    value={field.value as App.Data.LenderData}
+                    onChange={(_, data) => field.onChange(data)}
+                    isOptionEqualToValue={(option, value) => option.slug === value.slug}
+                    disableClearable
+                    id="brokerageAndOriginationFeeInvoiceLender"
+                    fullWidth
+                    options={lenders}
+                    getOptionLabel={(option) => option.name}
+                    renderInput={(params) => <TextField {...params} />}
+                  />
+                </>
+              )}
             />
           </FieldWrapper>
         </Grid>
@@ -150,37 +213,61 @@ export const BrokerageAndOriginationFeeInvoice = ({
           <FieldWrapper
             fieldId="brokerageAndOriginationFeeInvoiceInvoiceTo"
             label="Invoice To"
+            error={!!errors.invoiceTo}
+            errorMessage={errors.invoiceTo?.message}
             helpText={
-              isSuggestedTargetSuccess && invoiceType && lender
+              isSuggestedTargetSuccess && getValues().invoiceType && getValues().lender
                 ? `Suggested from setup: Invoice to ${suggestedTarget}.`
                 : ''
             }
           >
-            <Autocomplete
-              value={invoiceTo as TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget}
-              disableClearable
-              id="brokerageAndOriginationFeeInvoiceInvoiceTo"
-              onChange={(_, option) => {
-                setInvoiceTo(option);
+            <Controller
+              control={control}
+              name="invoiceTo"
+              rules={{
+                required: 'Invoice must have a target.',
               }}
-              sx={{ width: '100%' }}
-              options={Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget)}
-              renderInput={(params) => <TextField {...params} />}
+              render={({ field }) => (
+                <Autocomplete
+                  {...field}
+                  value={field.value as TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget}
+                  disableClearable
+                  id="brokerageAndOriginationFeeInvoiceInvoiceTo"
+                  onChange={(_, option) => field.onChange(option)}
+                  fullWidth
+                  options={Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget)}
+                  renderInput={(params) => <TextField {...params} />}
+                />
+              )}
             />
           </FieldWrapper>
         </Grid>
 
         <Grid item xs={12} sm={3}>
-          <FieldWrapper fieldId="brokerageAndOriginationFeeInvoiceDate" label="Invoice Date">
-            <DatePicker
-              slotProps={{
-                textField: {
-                  required: true,
-                  id: 'brokerageAndOriginationFeeInvoiceDate',
-                },
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoiceDate"
+            label="Invoice Date"
+            error={!!errors.date}
+            errorMessage={errors.date?.message}
+          >
+            <Controller
+              control={control}
+              name="date"
+              rules={{
+                required: 'Invoice date is required.',
               }}
-              value={invoiceDate}
-              onChange={(newValue) => newValue && setInvoiceDate(newValue)}
+              render={({ field }) => (
+                <DatePicker
+                  slotProps={{
+                    textField: {
+                      required: true,
+                      id: 'brokerageAndOriginationFeeInvoiceDate',
+                    },
+                  }}
+                  value={field.value}
+                  onChange={(newValue) => newValue && field.onChange(newValue)}
+                />
+              )}
             />
           </FieldWrapper>
         </Grid>
@@ -190,12 +277,16 @@ export const BrokerageAndOriginationFeeInvoice = ({
             fieldId="brokerageAndOriginationFeeInvoiceReference"
             label="Invoice Reference"
             helpText="A unique reference so this invoice can be reconciled in your accounting system."
+            error={!!errors.reference}
+            errorMessage={errors.reference?.message}
           >
             <TextField
+              {...register('reference', {
+                required: 'Reference is required',
+                maxLength: { value: 32, message: 'Max length is 32 characters' },
+              })}
               id="brokerageAndOriginationFeeInvoiceReference"
               placeholder="#ABC-123"
-              value={reference}
-              onChange={(ev) => setReference(ev.target.value)}
             />
           </FieldWrapper>
         </Grid>
@@ -207,22 +298,94 @@ export const BrokerageAndOriginationFeeInvoice = ({
         </Grid>
 
         <Grid item xs={12} sm={9}>
-          <FieldWrapper fieldId="brokerageAndOriginationFeeInvoiceDescription" label="Description">
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoiceDescription"
+            label="Description"
+            error={!!errors.description}
+            errorMessage={errors.description?.message}
+          >
             <TextField
+              {...register('description', {
+                required: 'Description is required',
+                maxLength: { value: 256, message: 'Max length is 256 characters' },
+              })}
               id="brokerageAndOriginationFeeInvoiceDescription"
               placeholder="{invoice_type} - {lender_reference}"
-              value={description}
-              onChange={(ev) => setDescription(ev.target.value)}
             />
           </FieldWrapper>
         </Grid>
 
         <Grid item xs={12} sm={3}>
-          <FieldWrapper fieldId="brokerageAndOriginationFeeInvoicePrice" label="Price" helpText="Inclusive of GST">
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoicePrice"
+            label="Price"
+            helpText="Inclusive of GST"
+            error={!!errors.price}
+            errorMessage={errors.price?.message}
+          >
             <CurrencyField
+              {...register('price', {
+                required: 'Price is required',
+                min: 0,
+              })}
               id="brokerageAndOriginationFeeInvoicePrice"
-              value={price}
-              onChange={(ev) => setPrice(ev.target.value)}
+            />
+          </FieldWrapper>
+        </Grid>
+
+        <Grid item sm={12}>
+          <Typography marginBottom={1} variant="h3">
+            Payee Details
+          </Typography>
+        </Grid>
+
+        <Grid item xs={12} sm={4}>
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoiceAccountName"
+            label="Account Name"
+            error={!!errors.accountName}
+            errorMessage={errors.accountName?.message}
+          >
+            <TextField
+              {...register('accountName', {
+                required: 'Account name is required',
+                maxLength: { value: 32, message: 'Max length is 32 characters' },
+              })}
+              id="brokerageAndOriginationFeeInvoiceAccountName"
+            />
+          </FieldWrapper>
+        </Grid>
+
+        <Grid item xs={12} sm={4}>
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoiceBsb"
+            label="Account BSB"
+            error={!!errors.accountBsb}
+            errorMessage={errors.accountBsb?.message}
+          >
+            <TextField
+              {...register('accountBsb', {
+                required: 'BSB is required.',
+                pattern: { value: /^([0-9]{6}|[0-9-\s]{7})$/, message: 'BSB must be valid.' },
+              })}
+              id="brokerageAndOriginationFeeInvoiceBsb"
+            />
+          </FieldWrapper>
+        </Grid>
+
+        <Grid item xs={12} sm={4}>
+          <FieldWrapper
+            fieldId="brokerageAndOriginationFeeInvoiceAccountNumber"
+            label="Account Number"
+            error={!!errors.accountNumber}
+            errorMessage={errors.accountNumber?.message}
+          >
+            <TextField
+              {...register('accountNumber', {
+                required: 'Account number is required.',
+                pattern: { value: /^[0-9\s]+$/, message: 'Account number must valid.' },
+              })}
+              id="brokerageAndOriginationFeeInvoiceAccountNumber"
             />
           </FieldWrapper>
         </Grid>

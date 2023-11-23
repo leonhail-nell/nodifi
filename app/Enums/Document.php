@@ -21,4 +21,6 @@ enum Document: string
     case CreditProposalDisclosureDocument = 'Credit Proposal Disclosure Document';
 
     case TaxInvoiceRequest = 'Tax Invoice Request';
+
+    case BrokerageAndOriginationFeeInvoice = 'Brokerage And Origination Fee Invoice';
 }

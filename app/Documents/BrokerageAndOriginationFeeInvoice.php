@@ -1,0 +1,120 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Documents;
+
+use App\Documents\Contracts\CanGeneratePdf;
+use App\Documents\Contracts\Document;
+use App\Enums\Documents\BrokerageAndOriginationInvoiceTarget;
+use App\Enums\Documents\BrokerageAndOriginationInvoiceType;
+use App\Enums\LenderSlug;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Lender;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\ApplicantType;
+use App\Nodifi\Money\Money;
+use DateTimeInterface;
+use Illuminate\Support\Facades\Storage;
+
+class BrokerageAndOriginationFeeInvoice implements Document, CanGeneratePdf
+{
+    private Person|Business|null $primaryApplicant;
+
+    private Lender $lender;
+
+    public function __construct(
+        private Application $application,
+        private BrokerageAndOriginationInvoiceType $invoiceType,
+        private LenderSlug $lenderSlug,
+        private BrokerageAndOriginationInvoiceTarget $invoiceTo,
+        private DateTimeInterface $invoiceDate,
+        private string $invoiceReference,
+        private string $lineItemDescription,
+        private Money $priceIncGst,
+        private string $accountName,
+        private string $accountBsb,
+        private string $accountNumber,
+        private bool $isDraft = false
+    ) {
+        $this->primaryApplicant = $application->primaryApplicantType() === ApplicantType::business()->value
+            ? $application->primaryBusiness()
+            : $application->primaryApplicant();
+
+        $this->lender = $lenderSlug->toApplicationLender();
+    }
+
+    public function pdfTemplate(): string
+    {
+        return 'pdf.brokerage-and-origination-fee-invoice';
+    }
+
+    public function name(): string
+    {
+        return "{$this->invoiceType->value} Fee Invoice for Application {$this->application->applicationName()}";
+    }
+
+    public function data(): array
+    {
+        return [
+            'isDraft' => $this->isDraft,
+            'logoPath' => $this->application->group->settings->theme->logoPath ? Storage::path($this->application->group->settings->theme->logoPath) : resource_path('/img/logos/lmgaf.png'),
+            'invoiceToName' => $this->invoiceToName(),
+            'invoiceToAddress' => $this->invoiceToAddress(),
+            'invoiceToAbn' => $this->invoiceToAbn(),
+            'invoiceDate' => $this->invoiceDate->format('d/m/Y'),
+            'referenceNumber' => $this->invoiceReference,
+            'lineItemDescription' => $this->lineItemDescription,
+            'totalExGst' => $this->priceIncGst->dividedBy(11)->multipliedBy(10)->toDollars(),
+            'totalGst' => $this->priceIncGst->dividedBy(11)->toDollars(),
+            'total' => $this->priceIncGst->toDollars(),
+            'accountName' => $this->accountName,
+            'accountBsb' => $this->accountBsb,
+            'accountNumber' => $this->accountNumber,
+        ];
+    }
+
+    private function invoiceToName(): string
+    {
+        if ($this->invoiceTo === BrokerageAndOriginationInvoiceTarget::Lender) {
+            return $this->lender->name;
+        }
+
+        if ($this->primaryApplicant instanceof Person) {
+            return $this->primaryApplicant->fullname() ?: '';
+        }
+
+        if ($this->primaryApplicant instanceof Business) {
+            return $this->primaryApplicant->registered_business_name ?: '';
+        }
+
+        return '[No Applicant]';
+    }
+
+    private function invoiceToAbn(): string
+    {
+        if (
+            filled($this->primaryApplicant)
+            && $this->invoiceTo === BrokerageAndOriginationInvoiceTarget::Customer
+            && $this->primaryApplicant instanceof Business
+        ) {
+            return $this->primaryApplicant->abn_number ?: '';
+        }
+
+        return '';
+    }
+
+    private function invoiceToAddress(): string
+    {
+        if ($this->invoiceTo === BrokerageAndOriginationInvoiceTarget::Lender) {
+            return $this->lender->address->fullAddress();
+        }
+
+        if (filled($this->primaryApplicant) && filled($this->primaryApplicant->current_address)) {
+            return $this->primaryApplicant->current_address?->fullAddress();
+        }
+
+        return '[No Applicant Address]';
+    }
+}
