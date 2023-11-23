@@ -61,7 +61,7 @@ final class RateEstimate extends DataTransferObject
             'declarations' => Declarations::fromModel($application),
             'loanAmount' => $application->loan->lender_submission_fields->requiredLoanAmount->toDecimal(),
             'loanPurpose' => $loanPurpose,
-            'otherDetail' => $loanPurpose->equals(LoanPurpose::other()) ? $application->loan->personal_loan_reason : null,
+            'otherDetail' => ! is_null($loanPurpose) ? $application->loan->personal_loan_reason : null,
             'rateDiscount' => self::getRateDiscount((float) $application->loan->customer_discount_rate),
             'requestSecuredRate' => $application->loan->isSecured(),
             'securedAssetDetails' => $application->loan->isSecured()

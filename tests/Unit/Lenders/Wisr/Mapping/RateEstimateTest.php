@@ -53,7 +53,7 @@ final class RateEstimateTest extends ApplicationSubmission
     {
         return [
             'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', 'car'],
-            'Unsecured' => ['Unsecured', 'Funeral Expenses', 'funeral'],
+            'Unsecured' => ['Unsecured', 'Home Improvements', 'home-improvements'],
         ];
     }
 }

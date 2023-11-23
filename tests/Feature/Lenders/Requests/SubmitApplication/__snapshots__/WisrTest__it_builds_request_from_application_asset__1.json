@@ -133,7 +133,7 @@
     "googleClickId": null,
     "loanAmount": 30000,
     "loanPurpose": "car",
-    "otherDetail": null,
+    "otherDetail": "Motor or Leisure Vehicle",
     "rateDiscount": 2,
     "requestSecuredRate": true,
     "securedAssetDetails": {

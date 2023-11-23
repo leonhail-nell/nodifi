@@ -58,7 +58,7 @@ final class SubmitApplication extends DataTransferObject
             'loanPurpose' => $loanPurpose,
             'loanRequirementsAndObjectives' => $application->loan->submission_comments,
             'offerId' => $offerId,
-            'otherDetail' => ($loanPurpose?->equals(LoanPurpose::other()) ?: false)
+            'otherDetail' => ! is_null($loanPurpose)
                 ? $application->loan->personal_loan_reason
                 : null,
             'requestSecuredRate' => $application->loan->isSecured() ?: false,

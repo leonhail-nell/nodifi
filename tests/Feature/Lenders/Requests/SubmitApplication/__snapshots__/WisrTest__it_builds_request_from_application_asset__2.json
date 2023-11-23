@@ -448,7 +448,7 @@
     "loanAmount": 30000,
     "loanPurpose": "car",
     "offerId": "test-offer-id",
-    "otherDetail": null,
+    "otherDetail": "Motor or Leisure Vehicle",
     "loanRequirementsAndObjectives": "Factory consumer application",
     "requestSecuredRate": true,
     "securedAssetDetails": {
