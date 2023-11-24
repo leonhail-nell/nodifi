@@ -91,6 +91,9 @@ export const useComponentTheme = () => {
         },
       },
       MuiToggleButton: {
+        defaultProps: {
+          size: 'small',
+        },
         styleOverrides: {
           root: {
             transitionProperty: 'all',
@@ -105,8 +108,22 @@ export const useComponentTheme = () => {
             },
             ':hover': {
               backgroundColor: alpha(defaultTheme.palette.primary.main, 0.2),
-              borderColor: defaultTheme.palette.primary.main,
+              borderColor: [defaultTheme.palette.primary.main, 'important'],
             },
+          },
+        },
+      },
+      MuiFormLabel: {
+        styleOverrides: {
+          root: {
+            fontWeight: 500,
+          },
+        },
+      },
+      MuiFormHelperText: {
+        styleOverrides: {
+          root: {
+            lineHeight: 1,
           },
         },
       },

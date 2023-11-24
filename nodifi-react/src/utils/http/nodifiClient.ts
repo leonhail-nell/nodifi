@@ -27,14 +27,14 @@ export class NodifiClient implements HttpClientInterface {
     endpoint: string,
     data?: RequestPayload
   ): Promise<ResponsePayload> {
-    return await this.request<ResponsePayload, RequestPayload>('post', endpoint, data);
+    return await this.request<ResponsePayload, RequestPayload>('post', endpoint, undefined, data);
   }
 
   public async patch<ResponsePayload, RequestPayload = unknown>(
     endpoint: string,
     data?: RequestPayload
   ): Promise<ResponsePayload> {
-    return await this.request<ResponsePayload, RequestPayload>('patch', endpoint, data);
+    return await this.request<ResponsePayload, RequestPayload>('patch', endpoint, undefined, data);
   }
 
   public async delete<ResponsePayload, RequestPayload = unknown>(
@@ -44,11 +44,12 @@ export class NodifiClient implements HttpClientInterface {
     return await this.request<ResponsePayload, RequestPayload>('delete', endpoint, data);
   }
 
-  private async request<T, U>(method: HttpMethod, endpoint: string, data?: U): Promise<T> {
+  private async request<T, U>(method: HttpMethod, endpoint: string, params?: U, data?: U): Promise<T> {
     const response = await this.axios.request<T>({
       url: endpoint,
       method: method,
-      params: data,
+      params: params,
+      data: data,
     });
 
     return response.data;

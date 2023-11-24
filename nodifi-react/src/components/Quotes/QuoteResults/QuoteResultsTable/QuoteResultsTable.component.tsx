@@ -1,0 +1,159 @@
+import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
+import { KeyOfLenderLogosLowercase, LenderLogosLowercase } from '@/constants';
+import { Box, Checkbox, CircularProgress, Stack } from '@mui/material';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableRow from '@mui/material/TableRow';
+import { isFunction } from 'lodash';
+import React, { useEffect, useMemo, useState } from 'react';
+
+function createData(
+  lender: string,
+  repayments: number,
+  rate: number,
+  term: number,
+  balloon: number,
+  commission: number
+): QuoteResultsTableData {
+  return {
+    lender,
+    repayments,
+    rate,
+    term,
+    balloon,
+    commission,
+  };
+}
+
+function descendingComparator<T>(a: T, b: T, orderBy: keyof T) {
+  if (b[orderBy] < a[orderBy]) {
+    return -1;
+  }
+  if (b[orderBy] > a[orderBy]) {
+    return 1;
+  }
+  return 0;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function getComparator<Key extends keyof any>(
+  order: Order,
+  orderBy: Key
+): (a: { [key in Key]: number | string }, b: { [key in Key]: number | string }) => number {
+  return order === 'desc'
+    ? (a, b) => descendingComparator(a, b, orderBy)
+    : (a, b) => -descendingComparator(a, b, orderBy);
+}
+
+export function QuoteResultsTable({ results, loading, onChange, selectable = false }: QuoteResultsTableProps) {
+  const [order, setOrder] = useState<Order>('asc');
+  const [orderBy, setOrderBy] = useState<keyof QuoteResultsTableData>('repayments');
+  const [selected, setSelected] = useState<string[]>([]);
+
+  const handleRequestSort = (_event: React.MouseEvent<unknown>, property: keyof QuoteResultsTableData) => {
+    const isAsc = orderBy === property && order === 'asc';
+    setOrder(isAsc ? 'desc' : 'asc');
+    setOrderBy(property);
+  };
+
+  const rows: QuoteResultsTableData[] | [] = useMemo(() => {
+    return (
+      results?.map((row) => {
+        return createData(
+          row.lenderSlug,
+          Number(row.monthlyPayment),
+          Number(row.interestRate),
+          row.termInMonths,
+          Number(row.balloon),
+          Number(row.commission)
+        );
+      }) ?? []
+    );
+  }, [results]);
+
+  const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.checked) {
+      const newSelected = rows.map((row) => row.lender);
+      setSelected(newSelected);
+      return;
+    }
+    setSelected([]);
+  };
+
+  const handleClick = (lender: string) => {
+    const isSelected = selected.includes(lender);
+    if (isSelected) {
+      setSelected((prevSelected) => prevSelected.filter((i) => i !== lender));
+    } else {
+      setSelected((prevSelected) => [...prevSelected, lender]);
+    }
+  };
+
+  const visibleRows = React.useMemo(() => rows.sort(getComparator(order, orderBy)), [order, orderBy, rows]);
+
+  useEffect(() => {
+    if (isFunction(onChange)) {
+      onChange(selected);
+    }
+  }, [selected, onChange]);
+
+  return (
+    <Box sx={{ width: '100%' }}>
+      <TableContainer sx={{ maxHeight: 550, minWidth: 700 }}>
+        <Table aria-labelledby="tableTitle" stickyHeader>
+          <QuotesResultsTableHeader
+            selectable={selectable}
+            order={order}
+            orderBy={orderBy}
+            onRequestSort={handleRequestSort}
+            onSelectAllClick={handleSelectAllClick}
+            rowCount={rows.length}
+          />
+          <TableBody sx={{ width: '100%' }}>
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={7}>
+                  <Stack flexDirection={'row'} justifyContent={'center'}>
+                    <CircularProgress />
+                  </Stack>
+                </TableCell>
+              </TableRow>
+            ) : (
+              visibleRows.length > 0 &&
+              visibleRows.map((row, idx) => {
+                const isSelected = selected.includes(row.lender);
+                return (
+                  <TableRow hover tabIndex={-1} key={idx} onClick={() => handleClick(row.lender || String(idx))}>
+                    {selectable && (
+                      <TableCell padding="checkbox">
+                        <Checkbox color="primary" checked={isSelected} />
+                      </TableCell>
+                    )}
+                    <TableCell component="th" scope="row">
+                      <Box
+                        component="img"
+                        maxWidth={70}
+                        maxHeight={30}
+                        justifySelf={'center'}
+                        src={LenderLogosLowercase[row.lender as KeyOfLenderLogosLowercase]}
+                        alt={row.lender}
+                        loading="lazy"
+                      />
+                    </TableCell>
+                    <TableCell align="right">${row.repayments} / month</TableCell>
+                    <TableCell align="right">{row.rate} %</TableCell>
+                    <TableCell align="right">{row.term} months</TableCell>
+                    <TableCell align="right">${row.balloon}</TableCell>
+                    <TableCell align="right">${row.commission}</TableCell>
+                  </TableRow>
+                );
+              })
+            )}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </Box>
+  );
+}

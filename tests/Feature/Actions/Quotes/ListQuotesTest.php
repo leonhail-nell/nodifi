@@ -56,6 +56,48 @@ class ListQuotesTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_lists_quote_templates()
+    {
+        QuoteSetting::factory()->create([
+            'user_id' => User::factory()->inactive(),
+        ]);
+        QuoteSetting::factory()->count(5)->create();
+        QuoteSetting::factory()->count(5)->create([
+            'template' => 1,
+        ]);
+        QuoteSetting::factory()->count(5)->create([
+            'template' => 0,
+        ]);
+
+        $quotes = $this->action->__invoke($this->request, 1);
+
+        $this->assertInstanceOf(PaginatedDataCollection::class, $quotes);
+        $this->assertCount(5, $quotes);
+        $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
+    }
+
+    /** @test */
+    public function it_only_lists_quotes_and_not_templates()
+    {
+        QuoteSetting::factory()->create([
+            'user_id' => User::factory()->inactive(),
+        ]);
+        QuoteSetting::factory()->count(5)->create();
+        QuoteSetting::factory()->count(5)->create([
+            'template' => 1,
+        ]);
+        QuoteSetting::factory()->count(5)->create([
+            'template' => 0,
+        ]);
+
+        $quotes = $this->action->__invoke($this->request, 0);
+
+        $this->assertInstanceOf(PaginatedDataCollection::class, $quotes);
+        $this->assertCount(10, $quotes);
+        $this->assertInstanceOf(QuoteSettingData::class, $quotes->items()->items()[0]);
+    }
+
+    /** @test */
     public function it_filters_quotes()
     {
         QuoteSetting::factory()->count(5)->create();

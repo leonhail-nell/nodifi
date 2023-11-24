@@ -13,13 +13,14 @@ class ListQuotes
     /**
      * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Quotes\QuoteSettingData>
      */
-    public function __invoke(ListApplicationsRequest $request)
+    public function __invoke(ListApplicationsRequest $request, int $template = 0)
     {
         $quotes = QuoteSetting::with('owner')
             ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()))
             ->where(fn ($query) => $query
-                ->where('template', 0)
-                ->orWhereNull('template')
+                ->when($template,
+                    fn ($query, $template) => $query->where('template', $template),
+                    fn ($query, $template) => $query->where('template', $template)->orWhereNull('template'))
             );
 
         if (filled($request->nameFilter())) {
@@ -33,7 +34,7 @@ class ListQuotes
         return QuoteSettingData::collection($quotes
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
             ->paginate(
-                perPage: $request->rowsPerPage(),
+                perPage: $request->rowsPerPage,
                 page: $request->page()
             )
         );

@@ -1,0 +1,199 @@
+import { LoanRequirementsForm } from '@/components';
+import { MockClient, withBaseProviders } from '@/utils';
+
+describe('LoanRequirementsForm', () => {
+  const client = new MockClient();
+  const WrappedComponent = withBaseProviders(LoanRequirementsForm, client);
+  beforeEach(() => cy.mount(<WrappedComponent />));
+
+  it('renders and contains correct fields', () => {
+    cy.contains('Purchase Price').should('exist');
+    cy.contains('Cash Deposit').should('exist');
+    cy.contains('Trade In Value').should('exist');
+    cy.contains('Payout Amount').should('exist');
+    cy.contains('Required Loan Amount').should('exist');
+    cy.contains('Preferred Loan Term').should('exist');
+    cy.contains(/^Balloon Method$/).should('exist');
+    cy.contains(/^Balloon$/).should('exist');
+  });
+
+  describe('purchase price field', () => {
+    it('displays required error', () => {
+      cy.contains('Purchase Price').click();
+      cy.focused().type('50').clear();
+      cy.contains('Purchase Price required');
+    });
+
+    it('does not accept non numeric values', () => {
+      cy.contains('Purchase Price').click();
+      cy.focused().type('abc!@#').should('be.empty');
+    });
+
+    it('accepts digits', () => {
+      cy.contains('Purchase Price').click();
+      cy.focused().type('123').should('have.value', '123');
+    });
+
+    it('formats number correctly', () => {
+      cy.contains('Purchase Price').click();
+      cy.focused().type('50000').should('have.value', '50,000');
+    });
+  });
+
+  describe('cash deposit field', () => {
+    it('displays required error', () => {
+      cy.contains('Cash Deposit').click();
+      cy.focused().type('50').clear();
+      cy.contains('Cash Deposit required');
+    });
+
+    it('does not accept non numeric values', () => {
+      cy.contains('Cash Deposit').click();
+      cy.focused().type('abc!@#').should('be.empty');
+    });
+
+    it('accepts numeric values', () => {
+      cy.contains('Cash Deposit').click();
+      cy.focused().clear().type('123').should('have.value', '123');
+    });
+
+    it('formats number correctly', () => {
+      cy.contains('Cash Deposit').click();
+      cy.focused().clear().type('50000').should('have.value', '50,000');
+    });
+  });
+
+  describe('trade in value field', () => {
+    it('displays required error', () => {
+      cy.contains('Trade In Value').click();
+      cy.focused().clear().type('50').clear();
+      cy.contains('Trade In Value required');
+    });
+
+    it('does not accept non numeric values', () => {
+      cy.contains('Trade In Value').click();
+      cy.focused().type('abc!@#').should('be.empty');
+    });
+
+    it('accepts numeric values', () => {
+      cy.contains('Trade In Value').click();
+      cy.focused().clear().type('123').should('have.value', '123');
+    });
+
+    it('formats number correctly', () => {
+      cy.contains('Trade In Value').click();
+      cy.focused().clear().type('50000').should('have.value', '50,000');
+    });
+  });
+
+  describe('payout amount field', () => {
+    it('displays required error', () => {
+      cy.contains('Payout Amount').click();
+      cy.focused().type('50').clear();
+      cy.contains('Payout Amount required');
+    });
+
+    it('does not accept non numeric values', () => {
+      cy.contains('Payout Amount').click();
+      cy.focused().type('abc!@#').should('be.empty');
+    });
+
+    it('accepts numeric values', () => {
+      cy.contains('Payout Amount').click();
+      cy.focused().clear().type('123').should('have.value', '123');
+    });
+
+    it('formats number correctly', () => {
+      cy.contains('Payout Amount').click();
+      cy.focused().clear().type('50000').should('have.value', '50,000');
+    });
+  });
+
+  describe('required loan amount field', () => {
+    it('is disabled', () => {
+      cy.get('#requiredLoanAmount').should('have.attr', 'disabled');
+    });
+
+    it('calculates correctly', () => {
+      cy.contains('Purchase Price').click();
+      cy.focused().clear().type('50000').should('have.value', '50,000');
+      cy.get('#requiredLoanAmount').should('have.value', '50,000');
+
+      cy.contains('Cash Deposit').click();
+      cy.focused().clear().type('5000').should('have.value', '5,000');
+      cy.get('#requiredLoanAmount').should('have.value', '45,000');
+
+      cy.contains('Trade In Value').click();
+      cy.focused().clear().type('5000').should('have.value', '5,000');
+      cy.get('#requiredLoanAmount').should('have.value', '40,000');
+
+      cy.contains('Payout Amount').click();
+      cy.focused().clear().type('5000').should('have.value', '5,000');
+      cy.get('#requiredLoanAmount').should('have.value', '45,000');
+    });
+  });
+
+  describe('preferred loan term field', () => {
+    it('can change value', () => {
+      cy.contains('Preferred Loan Term').click();
+      cy.focused().click();
+      cy.contains('24').click();
+      cy.focused().should('have.value', '24');
+    });
+  });
+
+  describe('balloon method field', () => {
+    it('has default value $', () => {
+      cy.get('button[value="$"]').should('have.attr', 'aria-pressed', 'true');
+      cy.get('#balloon').parent().contains('$');
+      cy.get('#balloon').clear().type('5000').should('have.value', '5,000');
+    });
+
+    it('can change value', () => {
+      cy.get('button[value="%"]').click().should('have.attr', 'aria-pressed', 'true');
+      cy.get('#balloon').parent().contains('%');
+    });
+  });
+
+  describe('balloon field', () => {
+    describe('when balloon method $', () => {
+      it('displays required error', () => {
+        cy.get('#balloon').click();
+        cy.focused().clear().type('50').clear();
+        cy.contains('Balloon required');
+      });
+
+      it('does not accept non numeric values', () => {
+        cy.get('#balloon').type('abc!@#').should('have.value', '0');
+      });
+
+      it('accepts numeric values', () => {
+        cy.get('#balloon').clear().type('5000').should('have.value', '5,000');
+      });
+    });
+
+    describe('when balloon method %', () => {
+      it('displays required error', () => {
+        cy.get('button[value="%"]').click().should('have.attr', 'aria-pressed', 'true');
+        cy.get('#balloon').parent().contains('%');
+        cy.get('#balloon').click();
+        cy.focused().type('50').clear();
+        cy.contains('Balloon required');
+      });
+
+      it('does not accept non numeric values', () => {
+        cy.get('button[value="%"]').click().should('have.attr', 'aria-pressed', 'true');
+        cy.get('#balloon').parent().contains('%');
+        cy.get('#balloon').type('abc!@#').should('have.value', '');
+      });
+
+      it('accepts numeric values', () => {
+        cy.get('button[value="%"]').click().should('have.attr', 'aria-pressed', 'true');
+        cy.get('#balloon').parent().contains('%');
+        cy.get('#balloon').type('150').should('have.value', '100');
+        cy.get('#balloon').clear().type('50').should('have.value', '50');
+        cy.get('#balloon').clear().type('-50').should('have.value', '50');
+      });
+    });
+  });
+});

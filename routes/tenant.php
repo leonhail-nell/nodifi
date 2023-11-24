@@ -2,7 +2,6 @@
 
 use App\Csp\NodifiPolicy;
 use App\Features\Integration;
-use App\Features\Quote;
 use App\Features\Scenario;
 use App\Features\TickNFlick;
 use App\Http\Controllers\Api\AccessibleGroupsController;
@@ -91,15 +90,12 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
                 'create',
                 'store',
             ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-            Route::resource('quotes', QuoteController::class)->only([
-                'index',
-                'destroy',
-                'create',
-            ])->middleware(EnsureFeaturesAreActive::using(Quote::class));
             Route::resource('tickflick', TickFlickController::class)->only([
                 'index',
                 'store',
             ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
+
+            Route::get('quotes{path}', [QuoteController::class, 'index'])->name('quotes')->where(['path' => '.*']);
 
             Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
             Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');

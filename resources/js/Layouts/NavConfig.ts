@@ -25,6 +25,7 @@ import { route } from 'momentum-trail';
 function navConfig(user: App.Data.UserData): NavItemType[] {
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
+    { id: '1', href: '/quotes', linkElement: Link, label: 'Quotes', children: [], icon: ChatBubbleLeftEllipsisIcon },
     {
       id: '2',
       href: '#',
@@ -33,7 +34,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       children: [
         {
           id: '2-0',
-          href: route('inertia.quotes.create'),
+          href: '/quotes/create',
           linkElement: Link,
           label: 'Quote',
           children: [],
@@ -86,15 +87,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
         },
         {
           id: '3-1',
-          href: route('inertia.quotes.index'),
-          linkElement: Link,
-          label: 'Quotes',
-          children: [],
-          icon: ChatBubbleLeftEllipsisIcon,
-          visible: features.selectQuote(user),
-        },
-        {
-          id: '3-2',
           href: route('inertia.applications.drafts'),
           linkElement: Link,
           label: 'Drafts',
@@ -102,7 +94,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: PencilIcon,
         },
         {
-          id: '3-3',
+          id: '3-2',
           href: route('inertia.applications.submissions'),
           linkElement: Link,
           label: 'Submissions',
@@ -110,7 +102,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: PaperAirplaneIcon,
         },
         {
-          id: '3-4',
+          id: '3-3',
           href: route('inertia.applications.settled'),
           linkElement: Link,
           label: 'Settled',
@@ -118,7 +110,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: CheckBadgeIcon,
         },
         {
-          id: '3-5',
+          id: '3-4',
           href: route('inertia.applications.lost'),
           linkElement: Link,
           label: 'Lost',
@@ -126,7 +118,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: XCircleIcon,
         },
         {
-          id: '3-6',
+          id: '3-5',
           href: route('inertia.applications.archived'),
           linkElement: Link,
           label: 'Archived',
@@ -137,7 +129,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       icon: FolderIcon,
     },
     {
-      id: '1',
+      id: '4',
       href: route('inertia.contacts'),
       linkElement: Link,
       label: 'Contacts',

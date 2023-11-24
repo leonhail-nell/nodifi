@@ -31,7 +31,7 @@ export const usePaletteTheme = () => {
         contrastText: '#ffffff',
       },
       text: {
-        primary: '#000000',
+        primary: alpha('#000000', 0.87),
         secondary: alpha('#000000', 0.6),
         disabled: '#9E9E9E',
       },

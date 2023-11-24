@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Concerns;
 
-use App\Enums\Widget\AssetType;
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\TermRequested;
+use App\Enums\Widget\AssetType as WidgetAssetType;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -32,6 +35,31 @@ trait RunsQuotesFromWidget
         return static::QUOTE_NAME;
     }
 
+    public function description(): ?string
+    {
+        return null;
+    }
+
+    public function vehiclePurchasePrice(): null
+    {
+        return null;
+    }
+
+    public function payoutAmount(): null
+    {
+        return null;
+    }
+
+    public function deposit(): null
+    {
+        return null;
+    }
+
+    public function creditScore(): null
+    {
+        return null;
+    }
+
     public function loanProduct(): LoanProduct
     {
         // The widget will always quote for consumer asset. It doesn't do commercial.
@@ -48,14 +76,24 @@ trait RunsQuotesFromWidget
         return $this->integer('balloon_requested');
     }
 
-    public function termRequestedInMonths(): int
+    public function termRequestedInMonths(): TermRequested
     {
-        return $this->integer('term_requested') * 12;
+        return TermRequested::from($this->integer('term_requested') * 12);
     }
 
     public function assetType(): AssetType
     {
-        return AssetType::from($this->input('asset_type'));
+        return WidgetAssetType::from($this->input('asset_type'))->toAssetType();
+    }
+
+    public function subAssetType(): ?AssetTypeLeisure
+    {
+        return WidgetAssetType::from($this->input('asset_type'))->toAssetTypeLeisure();
+    }
+
+    public function propertyOwner(): null
+    {
+        return null;
     }
 
     public function assetCondition(): Condition
@@ -78,7 +116,7 @@ trait RunsQuotesFromWidget
         return ResidentialSituation::from($this->input('residential_status'));
     }
 
-    public function residentialMoveInDate(): DateTimeInterface
+    public function termCurrentResidential(): DateTimeInterface
     {
         return Date::parse($this->input('residential_move_in_date'));
     }
@@ -88,7 +126,7 @@ trait RunsQuotesFromWidget
         return EmploymentJobStatus::from($this->input('employment_status'));
     }
 
-    public function employmentStartDate(): DateTimeInterface
+    public function termCurrentEmployment(): DateTimeInterface
     {
         return Date::parse($this->input('employment_start_date'));
     }
@@ -106,5 +144,80 @@ trait RunsQuotesFromWidget
     public function dateOfBirth(): DateTimeInterface
     {
         return Date::parse($this->input('date_of_birth'));
+    }
+
+    public function oneScore(): ?int
+    {
+        return null;
+    }
+
+    public function negativeData(): ?int
+    {
+        return null;
+    }
+
+    public function vedaScore(): ?int
+    {
+        return null;
+    }
+
+    public function brokeragePercentage(): ?float
+    {
+        return null;
+    }
+
+    public function brokerageAmount(): ?int
+    {
+        return null;
+    }
+
+    public function preferredRate(): ?float
+    {
+        return null;
+    }
+
+    public function nvic(): ?string
+    {
+        return null;
+    }
+
+    public function abnRegisteredTerm(): ?DateTimeInterface
+    {
+        return null;
+    }
+
+    public function gstRegistrationDate(): ?DateTimeInterface
+    {
+        return null;
+    }
+
+    public function isGstRegistered(): ?bool
+    {
+        return null;
+    }
+
+    public function customerDiscountRate(): string
+    {
+        return (string) $this
+            ->secrets
+            ->group()
+            ->settings
+            ->widget
+            ->customerDiscountRate ?: '0';
+    }
+
+    public function requestedBrokerFee(): string
+    {
+        return (string) $this
+            ->secrets
+            ->group()
+            ->settings
+            ->widget
+            ->originationFee ?: '0';
+    }
+
+    public function template(): ?int
+    {
+        return $this->integer('template');
     }
 }

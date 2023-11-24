@@ -1,0 +1,162 @@
+import {
+  FieldWrapper,
+  GlassGuideCard,
+  GlassGuidePlaceholder,
+  GlassGuideProps,
+  GlassGuideVehicleSelector,
+} from '@/components';
+import {
+  useGlassesGuideAutoDetails,
+  useGlassesGuideKilometerAdjustment,
+  useGlassesGuideManufacturers,
+  useGlassesGuideModels,
+  useGlassesGuideVariants,
+  useGlassesGuideVehicleSpec,
+  useGlassesGuideYears,
+} from '@/hooks';
+import { maskitoParseNumber } from '@maskito/kit';
+import { Autocomplete, FormLabel, Grid, Stack, TextField, Typography } from '@mui/material';
+import { useCallback, useState } from 'react';
+
+export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
+  const [actualKilometers, setActualKilometers] = useState<string>('0');
+  const [year, setYear] = useState<string | null>(null);
+  const [manufacturer, setManufacturer] = useState<App.Data.GlassGuide.ManufacturerData | null>(null);
+  const [model, setModel] = useState<App.Data.GlassGuide.ModelData | null>(null);
+  const [variant, setVariant] = useState<App.Data.GlassGuide.VariantData | null>(null);
+  const [selectedVehicle, setSelectedVehicle] = useState<App.Data.GlassGuide.AutoDetailsData | null>(null);
+
+  // Fetching glass guide data
+  const years = useGlassesGuideYears();
+  const manufacturers = useGlassesGuideManufacturers(year);
+  const models = useGlassesGuideModels(year, manufacturer?.code ?? null);
+  const variants = useGlassesGuideVariants(year, manufacturer?.code ?? null, model?.code ?? null);
+  const autoDetails = useGlassesGuideAutoDetails(year, manufacturer?.code ?? null, model?.code ?? null, variant?.name);
+  const kilometerAdjustment = useGlassesGuideKilometerAdjustment(
+    selectedVehicle?.nvic,
+    selectedVehicle?.calculatedKilometers ?? 0,
+    maskitoParseNumber(actualKilometers) ?? 0
+  );
+  const vehicleSpecification = useGlassesGuideVehicleSpec(selectedVehicle?.nvic);
+
+  const handleSetYear = useCallback((year: string | null) => {
+    setYear(year);
+    setManufacturer(null);
+    setModel(null);
+    setVariant(null);
+  }, []);
+
+  const handleSetManufacturer = useCallback((manufacturer: App.Data.GlassGuide.ManufacturerData | null) => {
+    setManufacturer(manufacturer);
+    setModel(null);
+    setVariant(null);
+  }, []);
+
+  const handleSetModel = useCallback((model: App.Data.GlassGuide.ModelData | null) => {
+    setModel(model);
+    setVariant(null);
+  }, []);
+
+  const handleSelectVehicle = useCallback((item: App.Data.GlassGuide.AutoDetailsData) => {
+    setSelectedVehicle(item);
+    setActualKilometers(String(item.calculatedKilometers));
+  }, []);
+
+  return (
+    <>
+      <Typography variant={'h2'} marginBottom={3} marginTop={3}>
+        Glass's Guide
+      </Typography>
+      <Grid container spacing={4}>
+        <Grid item md={6} xs={12}>
+          <Stack display={'flex'} direction={'column'} flex={1}>
+            <FieldWrapper
+              fieldId="year"
+              label="Year"
+              renderField={(error) => (
+                <Autocomplete
+                  id="year"
+                  value={year}
+                  disabled={!years.isSuccess}
+                  options={years.data ?? []}
+                  onChange={(_e, option) => handleSetYear(option)}
+                  isOptionEqualToValue={(option, value) => option === value}
+                  renderInput={(params) => <TextField {...params} error={error} />}
+                />
+              )}
+            />
+            <FieldWrapper
+              fieldId="manufacturer"
+              label="Manufacturer"
+              renderField={(error) => (
+                <Autocomplete
+                  id="manufacturer"
+                  value={manufacturer}
+                  options={manufacturers.data ?? []}
+                  disabled={!manufacturers.isSuccess}
+                  onChange={(_e, option) => handleSetManufacturer(option)}
+                  getOptionLabel={(option) => option.name}
+                  isOptionEqualToValue={(option, value) => option.code === value.code}
+                  renderInput={(params) => <TextField {...params} error={error} />}
+                />
+              )}
+            />
+            <FieldWrapper
+              fieldId="model"
+              label="Model"
+              renderField={(error) => (
+                <Autocomplete
+                  id="model"
+                  value={model}
+                  options={models.data ?? []}
+                  disabled={!models.isSuccess}
+                  onChange={(_e, option) => handleSetModel(option)}
+                  getOptionLabel={(option) => option.name}
+                  isOptionEqualToValue={(option, value) => option.code === value.code}
+                  renderInput={(params) => <TextField {...params} error={error} />}
+                />
+              )}
+            />
+            <FieldWrapper
+              fieldId="variant"
+              label="Variant"
+              renderField={(error) => (
+                <Autocomplete
+                  id="variant"
+                  value={variant}
+                  options={variants.data ?? []}
+                  disabled={!variants.isSuccess}
+                  getOptionLabel={(option) => option.name}
+                  onChange={(_e, option) => setVariant(option)}
+                  isOptionEqualToValue={(option, value) => option.name === value.name}
+                  renderInput={(params) => <TextField {...params} error={error} />}
+                />
+              )}
+            />
+            <FormLabel sx={{ marginBottom: 0.5 }}>Select Vehicle</FormLabel>
+            <GlassGuideVehicleSelector
+              selectedVehicle={selectedVehicle}
+              autoDetails={autoDetails.data}
+              handleSelectVehicle={handleSelectVehicle}
+            />
+          </Stack>
+        </Grid>
+        <Grid item md={6} xs={12}>
+          {selectedVehicle && vehicleSpecification.isSuccess ? (
+            <GlassGuideCard
+              selectedVehicle={selectedVehicle}
+              vehicleSpecification={vehicleSpecification.data}
+              actualKilometers={actualKilometers}
+              setActualKilometers={setActualKilometers}
+              kilometerAdjustment={kilometerAdjustment.data}
+              kilometerAdjustmentIsLoading={kilometerAdjustment.isLoading}
+              onSelectNvic={onSelectNvic}
+            />
+          ) : (
+            <GlassGuidePlaceholder />
+          )}
+        </Grid>
+      </Grid>
+    </>
+  );
+};

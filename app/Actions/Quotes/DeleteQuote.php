@@ -22,7 +22,7 @@ class DeleteQuote
                 ->__invoke(Auth::user())
                 ->toCollection()
                 ->pluck('id')
-                ->contains($quote->user_id),
+                ->contains($quote->user_id) || Auth::user()->id === $quote->user_id,
             403
         );
 

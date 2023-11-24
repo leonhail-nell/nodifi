@@ -21,7 +21,7 @@ export const Default: Story = {
   args: {
     fieldId: 'fieldId',
     label: 'Field Label',
-    children: <TextField id="fieldId" />,
+    renderField: () => <TextField id="fieldId" />,
   },
 };
 
@@ -43,7 +43,7 @@ export const WithErrorText: Story = {
 export const WithoutLabel: Story = {
   args: {
     fieldId: 'fieldId',
-    children: <TextField id="fieldId" />,
+    renderField: () => <TextField id="fieldId" />,
     helpText: 'Field helper text displayed here',
   },
 };

@@ -148,26 +148,27 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Invoice Type"
             error={!!errors.invoiceType}
             errorMessage={errors.invoiceType?.message}
-          >
-            <Controller
-              control={control}
-              name="invoiceType"
-              rules={{
-                required: 'Invoice type is required.',
-              }}
-              render={({ field }) => (
-                <ToggleButtonGroup
-                  {...field}
-                  onChange={(_, newValue) => newValue && handleInvoiceTypeChange(newValue)}
-                  exclusive
-                  fullWidth
-                >
-                  <ToggleButton value="Brokerage">Brokerage</ToggleButton>
-                  <ToggleButton value="Origination">Origination</ToggleButton>
-                </ToggleButtonGroup>
-              )}
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <Controller
+                control={control}
+                name="invoiceType"
+                rules={{
+                  required: 'Invoice type is required.',
+                }}
+                render={({ field }) => (
+                  <ToggleButtonGroup
+                    {...field}
+                    onChange={(_, newValue) => newValue && handleInvoiceTypeChange(newValue)}
+                    exclusive
+                    fullWidth
+                  >
+                    <ToggleButton value="Brokerage">Brokerage</ToggleButton>
+                    <ToggleButton value="Origination">Origination</ToggleButton>
+                  </ToggleButtonGroup>
+                )}
+              />
+            )}
+          />
         </Grid>
 
         <Grid item xs={12} sm={6}>
@@ -176,31 +177,32 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Lender"
             error={!!errors.lender}
             errorMessage={errors.lender?.message}
-          >
-            <Controller
-              control={control}
-              name="lender"
-              rules={{
-                required: 'Lender is required.',
-              }}
-              render={({ field }) => (
-                <>
-                  <Autocomplete
-                    {...field}
-                    value={field.value as App.Data.LenderData}
-                    onChange={(_, data) => field.onChange(data)}
-                    isOptionEqualToValue={(option, value) => option.slug === value.slug}
-                    disableClearable
-                    id="brokerageAndOriginationFeeInvoiceLender"
-                    fullWidth
-                    options={lenders}
-                    getOptionLabel={(option) => option.name}
-                    renderInput={(params) => <TextField {...params} />}
-                  />
-                </>
-              )}
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <Controller
+                control={control}
+                name="lender"
+                rules={{
+                  required: 'Lender is required.',
+                }}
+                render={({ field }) => (
+                  <>
+                    <Autocomplete
+                      {...field}
+                      value={field.value as App.Data.LenderData}
+                      onChange={(_, data) => field.onChange(data)}
+                      isOptionEqualToValue={(option, value) => option.slug === value.slug}
+                      disableClearable
+                      id="brokerageAndOriginationFeeInvoiceLender"
+                      fullWidth
+                      options={lenders}
+                      getOptionLabel={(option) => option.name}
+                      renderInput={(params) => <TextField {...params} />}
+                    />
+                  </>
+                )}
+              />
+            )}
+          />
         </Grid>
 
         <Grid item sm={12}>
@@ -220,27 +222,28 @@ export const BrokerageAndOriginationFeeInvoice = ({
                 ? `Suggested from setup: Invoice to ${suggestedTarget}.`
                 : ''
             }
-          >
-            <Controller
-              control={control}
-              name="invoiceTo"
-              rules={{
-                required: 'Invoice must have a target.',
-              }}
-              render={({ field }) => (
-                <Autocomplete
-                  {...field}
-                  value={field.value as TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget}
-                  disableClearable
-                  id="brokerageAndOriginationFeeInvoiceInvoiceTo"
-                  onChange={(_, option) => field.onChange(option)}
-                  fullWidth
-                  options={Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget)}
-                  renderInput={(params) => <TextField {...params} />}
-                />
-              )}
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <Controller
+                control={control}
+                name="invoiceTo"
+                rules={{
+                  required: 'Invoice must have a target.',
+                }}
+                render={({ field }) => (
+                  <Autocomplete
+                    {...field}
+                    value={field.value as TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceTarget}
+                    disableClearable
+                    id="brokerageAndOriginationFeeInvoiceInvoiceTo"
+                    onChange={(_, option) => field.onChange(option)}
+                    fullWidth
+                    options={Object.values(EnumsDocumentsBrokerageAndOriginationInvoiceTarget)}
+                    renderInput={(params) => <TextField {...params} />}
+                  />
+                )}
+              />
+            )}
+          />
         </Grid>
 
         <Grid item xs={12} sm={3}>
@@ -249,27 +252,28 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Invoice Date"
             error={!!errors.date}
             errorMessage={errors.date?.message}
-          >
-            <Controller
-              control={control}
-              name="date"
-              rules={{
-                required: 'Invoice date is required.',
-              }}
-              render={({ field }) => (
-                <DatePicker
-                  slotProps={{
-                    textField: {
-                      required: true,
-                      id: 'brokerageAndOriginationFeeInvoiceDate',
-                    },
-                  }}
-                  value={field.value}
-                  onChange={(newValue) => newValue && field.onChange(newValue)}
-                />
-              )}
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <Controller
+                control={control}
+                name="date"
+                rules={{
+                  required: 'Invoice date is required.',
+                }}
+                render={({ field }) => (
+                  <DatePicker
+                    slotProps={{
+                      textField: {
+                        required: true,
+                        id: 'brokerageAndOriginationFeeInvoiceDate',
+                      },
+                    }}
+                    value={field.value}
+                    onChange={(newValue) => newValue && field.onChange(newValue)}
+                  />
+                )}
+              />
+            )}
+          />
         </Grid>
 
         <Grid item xs={12} sm={3}>
@@ -279,16 +283,17 @@ export const BrokerageAndOriginationFeeInvoice = ({
             helpText="A unique reference so this invoice can be reconciled in your accounting system."
             error={!!errors.reference}
             errorMessage={errors.reference?.message}
-          >
-            <TextField
-              {...register('reference', {
-                required: 'Reference is required',
-                maxLength: { value: 32, message: 'Max length is 32 characters' },
-              })}
-              id="brokerageAndOriginationFeeInvoiceReference"
-              placeholder="#ABC-123"
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <TextField
+                {...register('reference', {
+                  required: 'Reference is required',
+                  maxLength: { value: 32, message: 'Max length is 32 characters' },
+                })}
+                id="brokerageAndOriginationFeeInvoiceReference"
+                placeholder="#ABC-123"
+              />
+            )}
+          />
         </Grid>
 
         <Grid item sm={12}>
@@ -303,16 +308,17 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Description"
             error={!!errors.description}
             errorMessage={errors.description?.message}
-          >
-            <TextField
-              {...register('description', {
-                required: 'Description is required',
-                maxLength: { value: 256, message: 'Max length is 256 characters' },
-              })}
-              id="brokerageAndOriginationFeeInvoiceDescription"
-              placeholder="{invoice_type} - {lender_reference}"
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <TextField
+                {...register('description', {
+                  required: 'Description is required',
+                  maxLength: { value: 256, message: 'Max length is 256 characters' },
+                })}
+                id="brokerageAndOriginationFeeInvoiceDescription"
+                placeholder="{invoice_type} - {lender_reference}"
+              />
+            )}
+          />
         </Grid>
 
         <Grid item xs={12} sm={3}>
@@ -322,15 +328,16 @@ export const BrokerageAndOriginationFeeInvoice = ({
             helpText="Inclusive of GST"
             error={!!errors.price}
             errorMessage={errors.price?.message}
-          >
-            <CurrencyField
-              {...register('price', {
-                required: 'Price is required',
-                min: 0,
-              })}
-              id="brokerageAndOriginationFeeInvoicePrice"
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <CurrencyField
+                {...register('price', {
+                  required: 'Price is required',
+                  min: 0,
+                })}
+                id="brokerageAndOriginationFeeInvoicePrice"
+              />
+            )}
+          />
         </Grid>
 
         <Grid item sm={12}>
@@ -345,15 +352,16 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Account Name"
             error={!!errors.accountName}
             errorMessage={errors.accountName?.message}
-          >
-            <TextField
-              {...register('accountName', {
-                required: 'Account name is required',
-                maxLength: { value: 32, message: 'Max length is 32 characters' },
-              })}
-              id="brokerageAndOriginationFeeInvoiceAccountName"
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <TextField
+                {...register('accountName', {
+                  required: 'Account name is required',
+                  maxLength: { value: 32, message: 'Max length is 32 characters' },
+                })}
+                id="brokerageAndOriginationFeeInvoiceAccountName"
+              />
+            )}
+          />
         </Grid>
 
         <Grid item xs={12} sm={4}>
@@ -362,15 +370,16 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Account BSB"
             error={!!errors.accountBsb}
             errorMessage={errors.accountBsb?.message}
-          >
-            <TextField
-              {...register('accountBsb', {
-                required: 'BSB is required.',
-                pattern: { value: /^([0-9]{6}|[0-9-\s]{7})$/, message: 'BSB must be valid.' },
-              })}
-              id="brokerageAndOriginationFeeInvoiceBsb"
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <TextField
+                {...register('accountBsb', {
+                  required: 'BSB is required.',
+                  pattern: { value: /^([0-9]{6}|[0-9-\s]{7})$/, message: 'BSB must be valid.' },
+                })}
+                id="brokerageAndOriginationFeeInvoiceBsb"
+              />
+            )}
+          />
         </Grid>
 
         <Grid item xs={12} sm={4}>
@@ -379,15 +388,16 @@ export const BrokerageAndOriginationFeeInvoice = ({
             label="Account Number"
             error={!!errors.accountNumber}
             errorMessage={errors.accountNumber?.message}
-          >
-            <TextField
-              {...register('accountNumber', {
-                required: 'Account number is required.',
-                pattern: { value: /^[0-9\s]+$/, message: 'Account number must valid.' },
-              })}
-              id="brokerageAndOriginationFeeInvoiceAccountNumber"
-            />
-          </FieldWrapper>
+            renderField={() => (
+              <TextField
+                {...register('accountNumber', {
+                  required: 'Account number is required.',
+                  pattern: { value: /^[0-9\s]+$/, message: 'Account number must valid.' },
+                })}
+                id="brokerageAndOriginationFeeInvoiceAccountNumber"
+              />
+            )}
+          />
         </Grid>
 
         <Grid item sm={12}>

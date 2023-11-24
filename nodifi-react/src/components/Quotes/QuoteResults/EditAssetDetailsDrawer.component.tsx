@@ -1,0 +1,55 @@
+import { AssetInformationForm, EditAssetDetailsDrawerProps } from '@/components';
+import { QuoteFormSchemaType } from '@/pages';
+import { Close } from '@mui/icons-material';
+import { Box, Button, Drawer, IconButton, Stack, Typography } from '@mui/material';
+import { isFunction } from 'lodash';
+import { useCallback } from 'react';
+import { useFormContext } from 'react-hook-form';
+
+export const EditAssetDetailsDrawer = ({ open, setOpenState, onSave, onCancel }: EditAssetDetailsDrawerProps) => {
+  const { getValues } = useFormContext<QuoteFormSchemaType>();
+
+  const handleCancel = useCallback(() => {
+    if (isFunction(onCancel)) {
+      onCancel();
+    }
+    setOpenState(false);
+  }, [setOpenState, onCancel]);
+
+  const handleSave = useCallback(() => {
+    if (isFunction(onSave)) {
+      onSave(getValues());
+    }
+    setOpenState(false);
+  }, [setOpenState, onSave, getValues]);
+
+  return (
+    <Drawer
+      open={open}
+      anchor={'right'}
+      aria-labelledby="alert-dialog-title"
+      aria-describedby="alert-dialog-description"
+      ModalProps={{ onClose: () => setOpenState(false) }}
+    >
+      <Box padding={3} display={'flex'} flexDirection={'column'} height={'100%'}>
+        <Stack direction={'row'} alignItems={'center'} justifyContent={'space-between'} marginBottom={3}>
+          <Typography variant={'h3'}>Asset Details</Typography>
+          <IconButton onClick={() => setOpenState(false)}>
+            <Close />
+          </IconButton>
+        </Stack>
+        <Box sx={{ width: { xs: '100vw', md: '50vw' } }} flex={1}>
+          <AssetInformationForm />
+        </Box>
+        <Stack direction={'row'} justifyContent={'space-between'}>
+          <Button onClick={handleCancel} color={'secondary'}>
+            Cancel
+          </Button>
+          <Button onClick={handleSave} variant={'contained'}>
+            Save
+          </Button>
+        </Stack>
+      </Box>
+    </Drawer>
+  );
+};

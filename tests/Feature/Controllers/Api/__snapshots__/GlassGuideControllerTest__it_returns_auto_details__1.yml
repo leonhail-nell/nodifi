@@ -1,0 +1,96 @@
+-
+    nvic: 06BN20
+    model: 06BN
+    name: 'AUDI A1 30 TFSI S TRONIC GB MY20 5D SPORTBACK TURBO 3 999 cc TDFI 7 SP AUTO DUAL CLUTCH'
+    rrp: '32350.00'
+    year: '2020'
+    tradeLow: '20700.00'
+    trade: '23900.00'
+    retail: '29500.00'
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2019-07-01T00:00:00+10:00'
+    averageKilometers: 14
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+    calculatedKilometers: 42000
+-
+    nvic: 08MN20
+    model: 08MN
+    name: 'AUDI A1 30 TFSI S TRONIC GB MY21 5D SPORTBACK TURBO 3 999 cc TDFI 7 SP AUTO DUAL CLUTCH'
+    rrp: '32750.00'
+    year: '2020'
+    tradeLow: '20900.00'
+    trade: '24200.00'
+    retail: '29900.00'
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2020-07-01T00:00:00+10:00'
+    averageKilometers: 14
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+    calculatedKilometers: 42000
+-
+    nvic: 06BO20
+    model: 06BO
+    name: 'AUDI A1 35 TFSI S TRONIC GB MY20 5D SPORTBACK TURBO 4 1498 cc TDFI 7 SP AUTO DUAL CLUTCH'
+    rrp: '35290.00'
+    year: '2020'
+    tradeLow: '22800.00'
+    trade: '26700.00'
+    retail: '32200.00'
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2019-07-01T00:00:00+10:00'
+    averageKilometers: 14
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+    calculatedKilometers: 42000
+-
+    nvic: 08MS20
+    model: 08MS
+    name: 'AUDI A1 35 TFSI S TRONIC GB MY21 5D SPORTBACK TURBO 4 1498 cc TDFI 7 SP AUTO DUAL CLUTCH'
+    rrp: '35290.00'
+    year: '2020'
+    tradeLow: '22800.00'
+    trade: '26700.00'
+    retail: '32200.00'
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2020-07-01T00:00:00+10:00'
+    averageKilometers: 14
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+    calculatedKilometers: 42000
+-
+    nvic: 06BP20
+    model: 06BP
+    name: 'AUDI A1 40 TFSI S LINE S TRONIC GB MY20 5D SPORTBACK TURBO 4 1984 cc TDFI 6 SP AUTO DIRECT SHIFT'
+    rrp: '46450.00'
+    year: '2020'
+    tradeLow: '30400.00'
+    trade: '36000.00'
+    retail: '42400.00'
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2019-07-01T00:00:00+10:00'
+    averageKilometers: 14
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+    calculatedKilometers: 42000
+-
+    nvic: 08MT20
+    model: 08MT
+    name: 'AUDI A1 40 TFSI S LINE S TRONIC GB MY21 5D SPORTBACK TURBO 4 1984 cc TDFI 6 SP AUTO DIRECT SHIFT'
+    rrp: '46450.00'
+    year: '2020'
+    tradeLow: '30400.00'
+    trade: '36000.00'
+    retail: '42400.00'
+    classCode: PAS
+    className: 'PASSENGER VEHICLE'
+    releaseDate: '2020-07-01T00:00:00+10:00'
+    averageKilometers: 14
+    averageKilometersFor: 3
+    averageKilometersThen: 14
+    calculatedKilometers: 42000

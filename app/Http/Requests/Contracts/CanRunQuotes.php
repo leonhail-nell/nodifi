@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Contracts;
 
-use App\Enums\Widget\AssetType;
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -18,39 +22,63 @@ interface CanRunQuotes
 {
     public function quoteUser(): User;
 
-    public function name(): string;
+    public function name(): ?string;
+
+    public function description(): ?string;
 
     public function loanProduct(): LoanProduct;
 
-    public function amountRequired(): int;
+    public function amountRequired(): ?int;
 
-    public function balloonRequested(): int;
+    public function balloonRequested(): ?int;
 
-    public function termRequestedInMonths(): int;
+    public function termRequestedInMonths(): TermRequested;
 
     public function assetType(): AssetType;
+
+    public function subAssetType(): AssetTypeLeisure|AssetTypeHeavyVehicle|AssetTypeOtherEquipment|null;
 
     public function assetCondition(): Condition;
 
     public function assetYear(): int;
 
+    public function nvic(): ?string;
+
     public function saleType(): SaleType;
 
     public function residentialStatus(): ResidentialSituation;
 
-    public function residentialMoveInDate(): DateTimeInterface;
+    public function termCurrentResidential(): ?DateTimeInterface;
 
     public function employmentStatus(): EmploymentJobStatus;
 
-    public function employmentStartDate(): DateTimeInterface;
+    public function termCurrentEmployment(): ?DateTimeInterface;
 
     public function creditStatus(): CreditStatus;
 
-    public function previouslyBankrupt(): bool;
+    public function propertyOwner(): ?bool;
 
-    public function customerDiscountPercentage(): float;
+    public function previouslyBankrupt(): ?bool;
 
-    public function requestedBrokerFee(): int;
+    public function vehiclePurchasePrice(): ?float;
+
+    public function deposit(): ?int;
+
+    public function payoutAmount(): ?int;
+
+    public function creditScore(): ?string;
 
     public function dateOfBirth(): DateTimeInterface;
+
+    public function customerDiscountRate(): ?string;
+
+    public function requestedBrokerFee(): ?string;
+
+    public function abnRegisteredTerm(): ?DateTimeInterface;
+
+    public function gstRegistrationDate(): ?DateTimeInterface;
+
+    public function isGstRegistered(): ?bool;
+
+    public function template(): ?int;
 }

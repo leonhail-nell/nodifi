@@ -6,6 +6,7 @@ import { MouseEvent, useState } from 'react';
 export const NavigationCardMenu = ({ menuItems, ...rest }: NavigationCardMenuProps) => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const handleClick = (event: MouseEvent<HTMLElement>) => {
+    event.stopPropagation();
     setAnchorEl(event.currentTarget);
   };
   const handleClose = () => {

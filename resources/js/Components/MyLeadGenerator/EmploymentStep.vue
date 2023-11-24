@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { TypeOfNodifiEnumValuesEmploymentJobStatus } from '@/Types';
 import { EmploymentType, PayGEmploymentType, SelfEmployedEmploymentType, StepNames } from '@/Types/MyLeadGenerator';
 import { RadioGroup, RadioGroupOption } from '@headlessui/vue';
 import useVuelidate from '@vuelidate/core';
@@ -10,7 +11,7 @@ defineProps<{
   title: string;
 }>();
 
-const employmentJobStatus = ref<App.Nodifi.Enum.Values.EmploymentJobStatus>();
+const employmentJobStatus = ref<TypeOfNodifiEnumValuesEmploymentJobStatus>();
 
 const employmentTypeOptions = Object.values(EmploymentType);
 const employmentType = ref();

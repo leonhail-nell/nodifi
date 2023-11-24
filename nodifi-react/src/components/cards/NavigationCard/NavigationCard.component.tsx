@@ -1,7 +1,6 @@
-import { IconTile, NavigationCardProps } from '@/components';
+import { IconTile, NavigationCardMenu, NavigationCardProps } from '@/components';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Box, Card, CardContent, CardProps, GridDirection, Stack, Typography, alpha, styled } from '@mui/material';
-import { NavigationCardMenu } from './NavigationCardMenu.component';
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   transitionProperty: 'all',

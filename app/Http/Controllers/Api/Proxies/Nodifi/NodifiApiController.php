@@ -131,6 +131,8 @@ abstract class NodifiApiController extends Controller
         $client = App::make(Client::class);
         $url = $this->nodifi_api_url.'/v1/'.$this->apiRouteNOD;
 
+        ray($this->post_params)->confetti();
+
         $req = $client->request('POST', $url, [
             'headers' => array_filter(array_merge($this->headers, [
                 'X-Request-ID' => request()->header('X-Request-ID'),

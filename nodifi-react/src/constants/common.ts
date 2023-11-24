@@ -6,3 +6,7 @@ export const LoadingStatus = {
 } as const;
 
 export const DEFAULT_INDEX = 0;
+
+export const DateFormat = {
+  DAY_MONTH_YEAR: 'dd/MM/yyyy',
+};

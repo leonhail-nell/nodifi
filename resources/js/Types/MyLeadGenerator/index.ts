@@ -1,5 +1,12 @@
 import type { TypeOfNodifiEnumValuesSaleType } from '@/Types';
 import type { FunctionalComponent } from 'vue';
+import type {
+  KeyOfNodifiEnumValuesCondition,
+  TypeOfNodifiEnumValuesCondition,
+  TypeOfNodifiEnumValuesCreditStatus,
+  TypeOfNodifiEnumValuesEmploymentJobStatus,
+  TypeOfNodifiEnumValuesResidentialSituation,
+} from '../enums';
 import { LogoList, type LogoType } from './../../Services/logo';
 
 export const Status = {
@@ -125,7 +132,7 @@ export const AssetType = {
 
 export type AssetTypeType = keyof typeof AssetType;
 
-export const Condition: Record<App.Nodifi.Enum.Values.Condition, App.Nodifi.Enum.Values.Condition> = {
+export const Condition: Record<KeyOfNodifiEnumValuesCondition, TypeOfNodifiEnumValuesCondition> = {
   New: 'New',
   Demo: 'Demo',
   Used: 'Used',
@@ -152,7 +159,7 @@ export type ResidentialSituationKeys =
   | 'RenterAgent'
   | 'RenterPrivate';
 
-export const ResidentialSituation: Record<ResidentialSituationKeys, App.Nodifi.Enum.Values.ResidentialSituation> = {
+export const ResidentialSituation: Record<ResidentialSituationKeys, TypeOfNodifiEnumValuesResidentialSituation> = {
   Boarder: 'Boarder',
   EmployerProvided: 'Employer Provided',
   LivingWithParents: 'Living With Parents',
@@ -170,14 +177,14 @@ export const EmploymentType = {
   Other: 'Other',
 } as const;
 
-export const PayGEmploymentType: { [key: string]: App.Nodifi.Enum.Values.EmploymentJobStatus } = {
+export const PayGEmploymentType: { [key: string]: TypeOfNodifiEnumValuesEmploymentJobStatus } = {
   FullTime: 'Full-Time',
   PartTime: 'Part-Time',
   Casual: 'Casual',
   Contract: 'Contract',
 } as const;
 
-export const SelfEmployedEmploymentType: { [key: string]: App.Nodifi.Enum.Values.EmploymentJobStatus } = {
+export const SelfEmployedEmploymentType: { [key: string]: TypeOfNodifiEnumValuesEmploymentJobStatus } = {
   SoleTrader: 'Self-Employed - Sole-Trader',
   Company: 'Self-Employed - Company',
   Other: 'Self-Employed - Other',
@@ -185,7 +192,7 @@ export const SelfEmployedEmploymentType: { [key: string]: App.Nodifi.Enum.Values
 
 export type CreditStatusKeys = 'NoInfringements' | 'PaidInfringements' | 'UnpaidInfringements';
 
-export const CreditStatus: Record<CreditStatusKeys, App.Nodifi.Enum.Values.CreditStatus> = {
+export const CreditStatus: Record<CreditStatusKeys, TypeOfNodifiEnumValuesCreditStatus> = {
   NoInfringements: 'No Infringements',
   PaidInfringements: 'Paid Infringements',
   UnpaidInfringements: 'Unpaid Infringements',

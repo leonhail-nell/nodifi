@@ -1,0 +1,47 @@
+import { useHttpClientContext } from '@/providers';
+import { useMutation } from '@tanstack/react-query';
+
+export interface CreateQuoteRequest {
+  id?: number;
+  loanProduct?: string;
+  name?: string;
+  description?: string;
+  assetType?: string;
+  subAssetType?: string;
+  saleType?: string;
+  assetCondition?: string;
+  nvic?: string;
+  assetYear?: string;
+  purchasePrice?: number;
+  deposit?: number;
+  tradeInValue?: number;
+  payoutAmount?: number;
+  amountRequired?: number;
+  balloonRequested?: number;
+  termRequested?: string;
+  paymentTerms?: string;
+  dateOfBirth?: Date;
+  employmentStatus?: string;
+  businessIncomeVerificationMethod?: string;
+  residentialStatus?: string;
+  propertyOwner?: boolean;
+  creditStatus?: string;
+  previouslyBankrupt?: boolean;
+  creditScore?: string;
+  gstRegisteredTerm?: string;
+  abnRegisteredTerm?: string;
+  requestedBrokerFee?: string;
+  customerDiscountRate?: string;
+  preferredRate?: string;
+  template?: boolean;
+}
+
+export const useCreateQuote = () => {
+  const { client } = useHttpClientContext();
+
+  return useMutation({
+    mutationKey: ['createQuote'],
+    mutationFn: async (data: CreateQuoteRequest) =>
+      client.post<App.Data.Quotes.QuoteSettingData, CreateQuoteRequest>(`quotes`, data),
+  });
+};

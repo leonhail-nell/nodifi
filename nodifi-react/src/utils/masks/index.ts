@@ -1,6 +1,6 @@
 import { CurrencyOptions } from '@/components/form/CurrencyField/CurrencyField.types';
 import { maskitoTransform } from '@maskito/core';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
+import { maskitoNumberOptionsGenerator, maskitoParseNumber } from '@maskito/kit';
 import { merge } from 'lodash';
 
 export const defaultCurrencyOptions: CurrencyOptions = {
@@ -9,6 +9,16 @@ export const defaultCurrencyOptions: CurrencyOptions = {
   thousandSeparator: ',',
 };
 
-export const transformNumberToCurrency = (value: number, options: CurrencyOptions) => {
+export const YearMask = [/\d/, /\d/, /\d/, /\d/];
+
+export const transformNumberToCurrency = (value: number, options?: CurrencyOptions) => {
   return maskitoTransform(String(value), maskitoNumberOptionsGenerator(merge(defaultCurrencyOptions, options)));
+};
+
+export const transformStringToCurrency = (value: string, options?: CurrencyOptions) => {
+  return maskitoTransform(value, maskitoNumberOptionsGenerator(merge(defaultCurrencyOptions, options)));
+};
+
+export const transformCurrencyToStringNumeric = (value: string) => {
+  return String(maskitoParseNumber(value));
 };

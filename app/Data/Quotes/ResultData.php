@@ -26,7 +26,8 @@ class ResultData extends Data
         public Money $originationFee,
         public Money $bankSetupFee,
         public Money $amountFinanced,
-        public Money $balloon
+        public Money $balloon,
+        public Money $commission
     ) {
     }
 
@@ -58,7 +59,7 @@ class ResultData extends Data
         );
     }
 
-    private static function fromQuoteResultArray(
+    public static function fromQuoteResultArray(
         string $lenderQuoteAlgorithmSlug,
         string $lenderSlug,
         float $amountRequired,
@@ -77,7 +78,8 @@ class ResultData extends Data
             Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon'))
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon')),
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
         );
     }
 }

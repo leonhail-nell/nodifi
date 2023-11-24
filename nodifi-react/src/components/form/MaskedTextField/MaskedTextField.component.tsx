@@ -6,14 +6,16 @@ import { MaskedTextFieldProps } from './MaskedTextField.types';
 
 export const MaskedTextField = ({ maskOptions, ptRegister, ...rest }: MaskedTextFieldProps) => {
   const inputRef = useMaskito({ options: maskOptions });
-  let registerProps;
+  let fieldProps = {
+    ref: inputRef,
+  };
 
   if (ptRegister) {
-    registerProps = Object.assign(ptRegister, {
+    fieldProps = Object.assign(ptRegister, {
       ref: mergeRefs([ptRegister.ref, inputRef]),
       onInput: (e: FormEvent<HTMLInputElement>) => ptRegister.onChange(e),
     });
   }
 
-  return <TextField {...(registerProps && registerProps)} {...rest} />;
+  return <TextField {...fieldProps} {...rest} />;
 };

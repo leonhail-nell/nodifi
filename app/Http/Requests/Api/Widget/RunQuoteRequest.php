@@ -103,24 +103,4 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
             ],
         ];
     }
-
-    public function customerDiscountPercentage(): float
-    {
-        return (float) $this
-            ->secrets
-            ->group()
-            ->settings
-            ->widget
-            ->customerDiscountRate ?: 0;
-    }
-
-    public function requestedBrokerFee(): int
-    {
-        return $this
-            ->secrets
-            ->group()
-            ->settings
-            ->widget
-            ->originationFee ?: 0;
-    }
 }

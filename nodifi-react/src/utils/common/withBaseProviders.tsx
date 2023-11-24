@@ -2,7 +2,6 @@ import '@/i18n';
 import { HttpClientProvider } from '@/providers';
 import { ThemeProvider } from '@/themes';
 import { HttpClientInterface } from '@/utils';
-import '@/utils/common/withValidationLocale';
 import '@fontsource/inter/400.css';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';

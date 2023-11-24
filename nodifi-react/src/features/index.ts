@@ -1,3 +1,4 @@
+export * from './GlassGuide';
+export * from './Quotes';
 export * from './documents';
-export * from './quotes';
 export * from './resources';

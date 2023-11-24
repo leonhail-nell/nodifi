@@ -1,0 +1,220 @@
+import {
+  ApplicantSituationForm,
+  ApplicantSituationFormCommercial,
+  AssetInformationForm,
+  FieldWrapper,
+  LoanRequirementsForm,
+  NavigationCard,
+  QuoteCustomisationForm,
+  TemplateDetailsForm,
+} from '@/components';
+import { loanPurposeOptions } from '@/constants';
+import { useCreateQuote, useEditQuote } from '@/hooks';
+import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
+import { parseQuoteForMutation } from '@/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Add, Business, Person } from '@mui/icons-material';
+import { LoadingButton } from '@mui/lab';
+import { Autocomplete, Box, Button, Grid, Stack, TextField, Typography } from '@mui/material';
+import { useEffect, useMemo, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, useNavigate } from 'react-router-dom';
+
+export const EditQuoteTemplate = ({
+  quoteTemplate,
+  isNewTemplate = false,
+}: {
+  quoteTemplate?: QuoteFormSchemaType;
+  isNewTemplate?: boolean;
+}) => {
+  const createQuote = useCreateQuote();
+  const editQuote = useEditQuote();
+  const navigate = useNavigate();
+  const [loanPurpose, setLoanPurpose] = useState<'personal' | 'business'>('personal');
+  const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
+    resolver: zodResolver(quoteFormSchema),
+    defaultValues: {
+      type: undefined,
+      templateDetails: {
+        name: '',
+        description: '',
+      },
+      assetInformation: {
+        assetType: undefined,
+        assetSubtype: undefined,
+        vendorType: undefined,
+        assetCondition: undefined,
+        vehicleKnown: undefined,
+        nvic: undefined,
+        yearOfManufacture: undefined,
+      },
+      loanRequirements: {
+        isForBusiness: false,
+        purchasePrice: '',
+        cashDeposit: '0',
+        tradeInValue: '0',
+        payoutAmount: '0',
+        requiredLoanAmount: '',
+        balloonMethod: '$',
+        balloon: '0',
+        preferredLoanTerm: undefined,
+        paymentTerms: undefined,
+      },
+      applicantSituation: {
+        dateOfBirth: undefined,
+        employmentType: undefined,
+        residentialStatus: undefined,
+        hasInvestmentProperty: undefined,
+        creditDefaults: undefined,
+        bankruptcyClaimed: undefined,
+        hasCreditScore: undefined,
+        creditScore: '',
+      },
+      applicantSituationCommercial: {
+        incomeVerificationMethod: undefined,
+        abnRegisteredDate: undefined,
+        gstRegistrationDate: undefined,
+        employmentType: undefined,
+        isGstRegistered: undefined,
+        residentialStatus: undefined,
+        hasInvestmentProperty: undefined,
+        creditDefaults: undefined,
+        bankruptcyClaimed: undefined,
+        hasCreditScore: undefined,
+        creditScore: '',
+      },
+      quoteCustomisation: {
+        isForBusiness: false,
+        originationFee: '',
+        customerRateReduction: '',
+        preferredRate: '',
+      },
+    },
+    mode: 'onChange',
+    values: quoteTemplate,
+  });
+  const { handleSubmit, getValues, setValue, resetField, trigger } = methods;
+
+  const isForBusiness = loanPurpose === 'business';
+
+  useEffect(() => {
+    setValue('loanRequirements.isForBusiness', isForBusiness);
+    setValue('quoteCustomisation.isForBusiness', isForBusiness);
+    if (isForBusiness) {
+      setValue('type', 'business');
+      resetField('applicantSituation');
+    } else {
+      setValue('type', 'personal');
+      resetField('applicantSituationCommercial');
+    }
+  }, [isForBusiness, setValue, resetField, getValues]);
+
+  const handleSave = async () => {
+    trigger();
+    handleSubmit(saveTemplate)();
+  };
+
+  const saveTemplate = async (data: QuoteFormSchemaType) => {
+    let id;
+
+    if (isNewTemplate) {
+      const response = await createQuote.mutateAsync(parseQuoteForMutation(data, true));
+      id = response.id;
+    } else {
+      const response = await editQuote.mutateAsync(parseQuoteForMutation(data, true));
+      id = response.id;
+    }
+
+    navigate(`/quotes/${id}`);
+  };
+
+  const applicantSituation = useMemo(() => {
+    return !isForBusiness ? <ApplicantSituationForm /> : <ApplicantSituationFormCommercial />;
+  }, [isForBusiness]);
+
+  return (
+    <FormProvider {...methods}>
+      <>
+        <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginBottom={2} marginTop={6}>
+          <Box>
+            <Box marginBottom={1}>
+              <Link to={'/quotes/create'}>
+                <Button variant={'outlined'}>Back</Button>
+              </Link>
+            </Box>
+            <Typography variant={'h2'}>Edit Template</Typography>
+          </Box>
+          <NavigationCard
+            title={getValues('templateDetails.name') || 'Template Name'}
+            description={getValues('templateDetails.description') || 'Template Description'}
+            sx={{ minWidth: '280px', pointerEvents: 'none' }}
+            icon={isForBusiness ? Business : Person}
+          />
+        </Stack>
+
+        <Box marginBottom={6}>
+          <Typography variant={'h3'} marginBottom={3}>
+            Template Details
+          </Typography>
+          <Grid container columnSpacing={3} rowSpacing={1}>
+            <Grid item sm={6}>
+              <FieldWrapper
+                fieldId="loanPurpose"
+                label="Loan Purpose"
+                renderField={() => (
+                  <Autocomplete
+                    id="loanPurpose"
+                    disableClearable
+                    onChange={(_, data) => {
+                      setLoanPurpose(data.value);
+                    }}
+                    value={loanPurposeOptions.find((o) => o.value === loanPurpose)}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    options={loanPurposeOptions}
+                    renderInput={(params) => <TextField {...params} variant="outlined" />}
+                  />
+                )}
+              ></FieldWrapper>
+            </Grid>
+          </Grid>
+          <TemplateDetailsForm />
+        </Box>
+        <Box marginBottom={6}>
+          <Typography variant={'h3'} marginBottom={3}>
+            Asset Information
+          </Typography>
+          <AssetInformationForm />
+        </Box>
+        <Box marginBottom={6}>
+          <Typography variant={'h3'} marginBottom={3}>
+            Loan Requirements
+          </Typography>
+          <LoanRequirementsForm isForBusiness={isForBusiness} />
+        </Box>
+        <Box marginBottom={6}>
+          <Typography variant={'h3'} marginBottom={3}>
+            Applicant Situation
+          </Typography>
+          {applicantSituation}
+        </Box>
+        <Box marginBottom={2}>
+          <Typography variant={'h3'} marginBottom={3}>
+            Quote Customisation
+          </Typography>
+          <QuoteCustomisationForm isForBusiness={isForBusiness} />
+        </Box>
+        <Stack flexDirection={'row-reverse'} marginBottom={3}>
+          <LoadingButton
+            loading={createQuote.isLoading}
+            loadingPosition="start"
+            startIcon={<Add />}
+            variant="contained"
+            onClick={handleSave}
+          >
+            Save Template
+          </LoadingButton>
+        </Stack>
+      </>
+    </FormProvider>
+  );
+};

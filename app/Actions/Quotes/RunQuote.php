@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Actions\Quotes;
 
-use App\Data\Quotes\QuoteSettingData;
+use App\Data\Quotes\ResultData;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Requests\Contracts\CanRunQuotes;
-use App\Models\Application\QuoteSetting;
+use App\Models\Application\LenderQuoteAlgorithm;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use Illuminate\Http\Request;
 
 class RunQuote
 {
@@ -20,95 +22,95 @@ class RunQuote
     /**
      * @return \Spatie\LaravelData\DataCollection<array-key, \App\Data\Quotes\ResultData>
      */
-    public function __invoke(CanRunQuotes $request)
-    {
-        $quoteSetting = QuoteSetting::forceCreate([
-            'user_id' => $request->quoteUser()->id,
+    public function __invoke(
+        CanRunQuotes&Request $request,
+    ) {
+        $request->replace([
+            'abn_registered_term' => null,
             'active' => 1,
-            'name' => $request->name(),
-            'loan_product' => $request->loanProduct()->value,
-            'amount_required' => $request->amountRequired(),
+            'amount_required' => (string) $request->amountRequired(),
+            'applicant_type' => null,
+            'asset_type' => $request->assetType()->value,
             'balloon_requested' => $request->balloonRequested(),
-            'term_requested' => $request->termRequestedInMonths(),
-            'asset_type' => $request->assetType()->toAssetType()->value,
-            'sub_asset_type' => $request->assetType()->toAssetTypeLeisure()?->value,
-            'vehicle_condition' => $request->assetCondition()->value,
-            'vehicle_year' => $request->assetYear(),
-            'vendor_type' => $request->saleType()->value,
-            'residential_status' => $request->residentialStatus()->value,
-            'term_current_residential' => $request->residentialMoveInDate(),
-            'employment_type' => $request->employmentStatus()->value,
-            'term_current_employment' => $request->employmentStartDate(),
+            'business_in_operation_term' => null,
+            'business_income_verification_method' => null,
+            'created_at' => null,
             'credit_history' => $request->creditStatus()->value,
-            'property_owner' => YesNo::fromBooleanValue($request->residentialStatus()->isPropertyOwner())->value,
-            'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
-            'vehicle_purchase_price' => $request->amountRequired(),
-            'deposit' => 0,
-            'payout_amount' => 0,
-            'credit_score_range' => 0,
-            'asset_broker' => $this->assetBroker($request),
-            'template' => 1,
+            'credit_score_range' => $request->creditScore(),
+            'customer_discount_rate' => $request->customerDiscountRate(),
             'date_of_birth' => $request->dateOfBirth(),
-            'customer_discount_rate' => $this->customerDiscountPercentage($request),
-            'requested_broker_fee' => $request->requestedBrokerFee(),
-        ]);
-
-        // For compliance reasons we need to do another quote at $30,000 over 60 months and present this as the comparison rate
-        // The way the calculation happens in the quote tool is more accurate, however non compliant
-        $comparisonRateQuoteSetting = QuoteSetting::forceCreate([
-            'user_id' => $request->quoteUser()->id,
-            'active' => 1,
-            'name' => $request->name(),
+            'deposit' => 0,
+            'description' => $request->description(),
+            'employment_type' => $this->getEmploymentStatus($request->employmentStatus()),
+            'gap_between_jobs' => null,
+            'gst_registered_term' => null,
             'loan_product' => $request->loanProduct()->value,
-            'amount_required' => 30000,
-            'balloon_requested' => 0,
-            'term_requested' => 60,
-            'asset_type' => $request->assetType()->toAssetType()->value,
-            'sub_asset_type' => $request->assetType()->toAssetTypeLeisure()?->value,
+            'name' => $request->name(),
+            'nvic' => $request->nvic(),
+            'payment_terms' => null,
+            'payout_amount' => 0,
+            'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
+            'requested_broker_fee' => $request->requestedBrokerFee(),
+            'requested_writing_rate' => $request->preferredRate,
+            'residential_status' => $request->residentialStatus()->value,
+            'retail_value' => null,
+            'dealer_retail' => null,
+            'status' => null,
+            'sub_asset_type' => $request->subAssetType()?->value,
+            'term_current_employment' => $request->termCurrentEmployment(),
+            'term_current_residential' => $request->termCurrentResidential(),
+            'term_previous_employment' => null,
+            'term_previous_residential' => null,
+            'term_requested' => (string) $request->termRequestedInMonths()->value,
+            'trade_low' => 0,
+            'trade_value' => 0,
+            'updated_at' => null,
+            'vehicle_body_type' => null,
             'vehicle_condition' => $request->assetCondition()->value,
+            'vehicle_doors' => null,
+            'vehicle_fuel_type' => null,
+            'vehicle_glasses_description' => null,
+            'vehicle_gross_mass' => null,
+            'vehicle_make' => null,
+            'vehicle_model' => null,
+            'vehicle_purchase_price' => '50000',
+            'vehicle_rrp' => null,
+            'vehicle_series' => null,
+            'vehicle_transmission' => null,
+            'vehicle_variant' => null,
             'vehicle_year' => $request->assetYear(),
             'vendor_type' => $request->saleType()->value,
-            'residential_status' => $request->residentialStatus()->value,
-            'term_current_residential' => $request->residentialMoveInDate(),
-            'employment_type' => $request->employmentStatus()->value,
-            'term_current_employment' => $request->employmentStartDate(),
-            'credit_history' => $request->creditStatus()->value,
-            'property_owner' => YesNo::fromBooleanValue($request->residentialStatus()->isPropertyOwner())->value,
-            'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
-            'vehicle_purchase_price' => $request->amountRequired(),
-            'deposit' => 0,
-            'payout_amount' => 0,
-            'credit_score_range' => 0,
-            'asset_broker' => $this->assetBroker($request),
-            'template' => 1,
-            'date_of_birth' => $request->dateOfBirth(),
-            'customer_discount_rate' => $this->customerDiscountPercentage($request),
-            'requested_broker_fee' => 0,
+            'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())->value,
+            'vehicle_known' => 'No',
+            'is_gst_registered' => null,
+            'asset_broker' => 'Yes',
+            'use_defaults' => 'No',
         ]);
 
-        $this->proxy->runQuoteSetting($quoteSetting);
-        $this->proxy->runQuoteSetting($comparisonRateQuoteSetting);
+        $response = $this->proxy->run($request);
 
-        $quotes = QuoteSettingData::fromQuoteSetting($quoteSetting);
-        $quotesComparisonRate = QuoteSettingData::fromQuoteSetting($comparisonRateQuoteSetting);
+        $lenderQuoteAlgorithms = LenderQuoteAlgorithm::with('lender')->get();
 
-        $quotes->results->each(function ($r) use ($quotesComparisonRate) {
-            $comparisonQuote = $quotesComparisonRate->results->first(fn ($cr) => $r->lenderQuoteAlgorithmSlug === $cr->lenderQuoteAlgorithmSlug);
-            $r->comparisonRate = $comparisonQuote?->interestRate ?: $r->comparisonRate;
-        });
-
-        return $quotes;
-
+        return collect(data_get($response, 'data.attributes.output.lenders'))
+            ->where('quotable', 'Yes')
+            ->map(fn ($data, $lenderQuoteAlgorithmSlug) => ResultData::fromQuoteResultArray(
+                $lenderQuoteAlgorithmSlug,
+                $lenderQuoteAlgorithms->firstWhere('slug', $lenderQuoteAlgorithmSlug)?->lender->slug ?: '',
+                $request->amountRequired(),
+                $data,
+            ))
+            ->values();
     }
 
-    private function customerDiscountPercentage(CanRunQuotes $request): float
+    public function getEmploymentStatus(EmploymentJobStatus $status): string
     {
-        return $request->quoteUser()->userSetting?->locked_discount
-            ?: $request->customerDiscountPercentage();
-    }
-
-    private function assetBroker(CanRunQuotes $request): bool
-    {
-        return (bool) $request->quoteUser()->userSetting?->asset_broker ?: false;
+        return match ($status) {
+            EmploymentJobStatus::fullTime() => 'Full Time',
+            EmploymentJobStatus::partTime() => 'Part Time',
+            EmploymentJobStatus::casual() => 'Casual',
+            EmploymentJobStatus::contract() => 'Contract',
+            EmploymentJobStatus::selfEmployedSoleTrader() => 'Self Employed - Sole Trader',
+            EmploymentJobStatus::selfEmployedCompany() => 'Self Employed - Company',
+        };
     }
 }

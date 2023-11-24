@@ -47,54 +47,70 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
           </Typography>
         </Grid>
         <Grid item sm={6}>
-          <FieldWrapper fieldId="taxInvoiceRequestAccessibleUserId" label="User">
-            <AccessibleUsersInput
-              id="taxInvoiceRequestAccessibleUserId"
-              disableClearable
-              value={replyTo}
-              onChange={(_, option) => setReplyTo(option)}
-              fullWidth
-            />
-          </FieldWrapper>
+          <FieldWrapper
+            fieldId="taxInvoiceRequestAccessibleUserId"
+            label="User"
+            renderField={() => (
+              <AccessibleUsersInput
+                id="taxInvoiceRequestAccessibleUserId"
+                disableClearable
+                value={replyTo}
+                onChange={(_, option) => setReplyTo(option)}
+                fullWidth
+              />
+            )}
+          />
         </Grid>
         <Grid item sm={6}></Grid>
         <Grid item sm={6}>
           <Typography marginBottom={1} variant="h4">
             Invoice To
           </Typography>
-          <FieldWrapper fieldId="taxInvoiceRequestInvoiceToType" label="Type">
-            <Autocomplete
-              defaultValue={TaxInvoiceRequestInvoiceTo.Customer}
-              disableClearable
-              id="taxInvoiceRequestInvoiceToType"
-              onChange={(_, option) => setInvoiceTo(option)}
-              options={Object.values(TaxInvoiceRequestInvoiceTo)}
-              fullWidth
-              renderInput={(params) => <TextField {...params} />}
-            />
-          </FieldWrapper>
-          {invoiceTo === TaxInvoiceRequestInvoiceTo.Lender && (
-            <FieldWrapper fieldId="taxInvoiceRequestInvoiceToLender" label="Lender">
+          <FieldWrapper
+            fieldId="taxInvoiceRequestInvoiceToType"
+            label="Type"
+            renderField={() => (
               <Autocomplete
-                defaultValue={lenderOptions[0]}
+                defaultValue={TaxInvoiceRequestInvoiceTo.Customer}
                 disableClearable
-                id="taxInvoiceRequestInvoiceToLender"
-                onChange={(_, option) => setLender(option.value)}
-                sx={{ width: '100%' }}
-                options={lenderOptions}
+                id="taxInvoiceRequestInvoiceToType"
+                onChange={(_, option) => setInvoiceTo(option)}
+                options={Object.values(TaxInvoiceRequestInvoiceTo)}
+                fullWidth
                 renderInput={(params) => <TextField {...params} />}
               />
-            </FieldWrapper>
+            )}
+          />
+          {invoiceTo === TaxInvoiceRequestInvoiceTo.Lender && (
+            <FieldWrapper
+              fieldId="taxInvoiceRequestInvoiceToLender"
+              label="Lender"
+              renderField={() => (
+                <Autocomplete
+                  defaultValue={lenderOptions[0]}
+                  disableClearable
+                  id="taxInvoiceRequestInvoiceToLender"
+                  onChange={(_, option) => setLender(option.value)}
+                  sx={{ width: '100%' }}
+                  options={lenderOptions}
+                  renderInput={(params) => <TextField {...params} />}
+                />
+              )}
+            />
           )}
           {invoiceTo === TaxInvoiceRequestInvoiceTo.Customer && (
-            <FieldWrapper fieldId="taxInvoiceRequestInvoiceToAddress" label="Address">
-              <TextField
-                id="taxInvoiceRequestInvoiceToAddress"
-                variant="outlined"
-                disabled
-                value={customer?.address?.full ?? 'No customer for this application.'}
-              />
-            </FieldWrapper>
+            <FieldWrapper
+              fieldId="taxInvoiceRequestInvoiceToAddress"
+              label="Address"
+              renderField={() => (
+                <TextField
+                  id="taxInvoiceRequestInvoiceToAddress"
+                  variant="outlined"
+                  disabled
+                  value={customer?.address?.full ?? 'No customer for this application.'}
+                />
+              )}
+            />
           )}
         </Grid>
         <Grid item sm={6}>
@@ -102,22 +118,30 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
             Delivery To
           </Typography>
           <Box>
-            <FieldWrapper fieldId="taxInvoiceRequestDeliveryToType" label="Type">
-              <TextField
-                id="taxInvoiceRequestDeliveryToType"
-                variant="outlined"
-                disabled
-                value={TaxInvoiceRequestInvoiceTo.Customer}
-              />
-            </FieldWrapper>
-            <FieldWrapper fieldId="taxInvoiceRequestDeliveryToAddress" label="Address">
-              <TextField
-                id="taxInvoiceRequestDeliveryToAddress"
-                variant="outlined"
-                disabled
-                value={customer?.address?.full ?? 'No customer for this application.'}
-              />
-            </FieldWrapper>
+            <FieldWrapper
+              fieldId="taxInvoiceRequestDeliveryToType"
+              label="Type"
+              renderField={() => (
+                <TextField
+                  id="taxInvoiceRequestDeliveryToType"
+                  variant="outlined"
+                  disabled
+                  value={TaxInvoiceRequestInvoiceTo.Customer}
+                />
+              )}
+            ></FieldWrapper>
+            <FieldWrapper
+              fieldId="taxInvoiceRequestDeliveryToAddress"
+              label="Address"
+              renderField={() => (
+                <TextField
+                  id="taxInvoiceRequestDeliveryToAddress"
+                  variant="outlined"
+                  disabled
+                  value={customer?.address?.full ?? 'No customer for this application.'}
+                />
+              )}
+            />
           </Box>
         </Grid>
         <Grid item sm={12}>

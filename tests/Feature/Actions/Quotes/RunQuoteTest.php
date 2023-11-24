@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Actions\Quotes;
 
-use App\Actions\Quotes\RunQuote;
+use App\Actions\Quotes\RunWidgetQuote;
 use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\ResultData;
-use App\Enums\Widget\AssetType;
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\TermRequested;
+use App\Enums\Widget\AssetType as WidgetAssetType;
 use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Concerns\Makeable;
@@ -51,15 +54,16 @@ class RunQuoteTest extends TenantedTestCase
      */
     public function it_runs_a_quote(): void
     {
-        $result = App::make(RunQuote::class)->__invoke(
+        $result = App::make(RunWidgetQuote::class)->__invoke(
             MockCanRunQuotes::make([
                 'quote_user' => $this->resolveActor('admin'),
                 'name' => 'Test Quote.',
+                'description' => 'quote description',
                 'loan_product' => LoanProduct::consumerAsset(),
                 'amount_required' => 30000,
                 'balloon_requested' => 1000,
                 'term_requested' => 48,
-                'asset_type' => AssetType::Jetski,
+                'asset_type' => AssetTypeLeisure::Jetski->value,
                 'asset_condition' => Condition::new(),
                 'asset_year' => 2022,
                 'sale_type' => SaleType::dealer(),
@@ -70,8 +74,9 @@ class RunQuoteTest extends TenantedTestCase
                 'credit_status' => CreditStatus::noInfringements(),
                 'previously_bankrupt' => false,
                 'date_of_birth' => Date::parse('1994-06-24'),
-                'customer_discount' => 0.2,
-                'requested_broker_fee' => 500,
+                'customer_discount' => '0.2',
+                'requested_broker_fee' => '500',
+                'template' => null,
             ])
         );
 
@@ -129,6 +134,31 @@ class MockCanRunQuotes implements CanRunQuotes
         return $this->params['name'];
     }
 
+    public function description(): ?string
+    {
+        return $this->params['description'];
+    }
+
+    public function creditScore(): null
+    {
+        return null;
+    }
+
+    public function vehiclePurchasePrice(): null
+    {
+        return null;
+    }
+
+    public function payoutAmount(): null
+    {
+        return null;
+    }
+
+    public function deposit(): null
+    {
+        return null;
+    }
+
     public function loanProduct(): LoanProduct
     {
         return $this->params['loan_product'];
@@ -139,19 +169,39 @@ class MockCanRunQuotes implements CanRunQuotes
         return $this->params['amount_required'];
     }
 
+    public function propertyOwner(): null
+    {
+        return null;
+    }
+
     public function balloonRequested(): int
     {
         return $this->params['balloon_requested'];
     }
 
-    public function termRequestedInMonths(): int
+    public function termRequestedInMonths(): TermRequested
     {
-        return $this->params['term_requested'];
+        return TermRequested::from($this->params['term_requested']);
     }
 
     public function assetType(): AssetType
     {
-        return $this->params['asset_type'];
+        return WidgetAssetType::from($this->params['asset_type'])->toAssetType();
+    }
+
+    public function subAssetType(): ?AssetTypeLeisure
+    {
+        return WidgetAssetType::from($this->params['asset_type'])->toAssetTypeLeisure();
+    }
+
+    public function termCurrentResidential(): DateTimeInterface
+    {
+        return Date::parse($this->params['residential_move_in_date']);
+    }
+
+    public function termCurrentEmployment(): DateTimeInterface
+    {
+        return Date::parse($this->params['employment_start_date']);
     }
 
     public function assetCondition(): Condition
@@ -204,13 +254,38 @@ class MockCanRunQuotes implements CanRunQuotes
         return $this->params['date_of_birth'];
     }
 
-    public function customerDiscountPercentage(): float
+    public function customerDiscountRate(): string
     {
         return $this->params['customer_discount'];
     }
 
-    public function requestedBrokerFee(): int
+    public function requestedBrokerFee(): string
     {
         return $this->params['requested_broker_fee'];
+    }
+
+    public function nvic(): ?string
+    {
+        return null;
+    }
+
+    public function abnRegisteredTerm(): ?DateTimeInterface
+    {
+        return null;
+    }
+
+    public function gstRegistrationDate(): ?DateTimeInterface
+    {
+        return null;
+    }
+
+    public function isGstRegistered(): ?bool
+    {
+        return null;
+    }
+
+    public function template(): ?int
+    {
+        return $this->params['template'];
     }
 }

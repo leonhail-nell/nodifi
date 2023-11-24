@@ -77,7 +77,6 @@ const { reload, data } = useInertiaReloads<{
 
 const tabs = ref([
   { label: MyAppsPages.Scenarios, route: route('inertia.scenarios.index') },
-  { label: MyAppsPages.Quotes, route: route('inertia.quotes.index') },
   { label: MyAppsPages.Drafts, route: route('inertia.applications.drafts') },
   { label: MyAppsPages.Submissions, route: route('inertia.applications.submissions') },
   { label: MyAppsPages.Settled, route: route('inertia.applications.settled') },

@@ -1,0 +1,216 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Requests\Concerns;
+
+use App\Enums\Quote\AssetType;
+use App\Enums\Quote\AssetTypeHeavyVehicle;
+use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\TermRequested;
+use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\CreditStatus;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\SaleType;
+use App\User;
+use DateTimeInterface;
+use Illuminate\Support\Facades\Date;
+
+/**
+ * @mixin \Illuminate\Http\Request
+ */
+trait CreatesQuote
+{
+    public function quoteUser(): User
+    {
+        return $this->user();
+    }
+
+    public function name(): ?string
+    {
+        return $this->input('name');
+    }
+
+    public function description(): ?string
+    {
+        return $this->input('description');
+    }
+
+    public function vehiclePurchasePrice(): ?float
+    {
+        return $this->input('vehiclePurchasePrice');
+    }
+
+    public function payoutAmount(): null
+    {
+        return $this->input('payoutAmnount');
+    }
+
+    public function deposit(): ?int
+    {
+        return $this->input('deposit');
+    }
+
+    public function creditScore(): ?string
+    {
+        return $this->input('creditScore');
+    }
+
+    public function loanProduct(): LoanProduct
+    {
+        return LoanProduct::from($this->input('loanProduct'));
+    }
+
+    public function amountRequired(): int
+    {
+        return $this->integer('amountRequired');
+    }
+
+    public function balloonRequested(): ?int
+    {
+        return $this->integer('balloonRequested');
+    }
+
+    public function termRequestedInMonths(): TermRequested
+    {
+        return TermRequested::from($this->integer('termRequested'));
+    }
+
+    public function assetType(): AssetType
+    {
+        return AssetType::from($this->input('assetType'));
+    }
+
+    public function subAssetType(): AssetTypeLeisure|AssetTypeHeavyVehicle|AssetTypeOtherEquipment|null
+    {
+        return match (AssetType::from($this->assetType()->value)) {
+            AssetType::LeisureGoods => AssetTypeLeisure::from($this->input('subAssetType')),
+            AssetType::HeavyVehicles => AssetTypeHeavyVehicle::from($this->input('subAssetType')),
+            AssetType::OtherEquipment => AssetTypeOtherEquipment::from($this->input('subAssetType')),
+            default => null,
+        };
+    }
+
+    public function propertyOwner(): ?bool
+    {
+        return $this->input('propertyOwner');
+    }
+
+    public function assetCondition(): Condition
+    {
+        return Condition::from($this->input('assetCondition'));
+    }
+
+    public function assetYear(): int
+    {
+        return $this->integer('assetYear');
+    }
+
+    public function nvic(): ?string
+    {
+        return $this->input('nvic');
+    }
+
+    public function saleType(): SaleType
+    {
+        return SaleType::from($this->input('saleType'));
+    }
+
+    public function residentialStatus(): ResidentialSituation
+    {
+        return ResidentialSituation::from($this->input('residentialStatus'));
+    }
+
+    public function termCurrentResidential(): ?DateTimeInterface
+    {
+        return $this->input('termCurrentResidential') ? Date::parse($this->input('termCurrentResidential')) : null;
+    }
+
+    public function employmentStatus(): EmploymentJobStatus
+    {
+        return EmploymentJobStatus::from($this->input('employmentStatus'));
+    }
+
+    public function termCurrentEmployment(): ?DateTimeInterface
+    {
+        return $this->input('termCurrentEmployment') ? Date::parse($this->input('termCurrentEmployment')) : null;
+    }
+
+    public function creditStatus(): CreditStatus
+    {
+        return CreditStatus::from($this->input('creditStatus'));
+    }
+
+    public function previouslyBankrupt(): ?bool
+    {
+        return $this->boolean('previouslyBankrupt');
+    }
+
+    public function dateOfBirth(): DateTimeInterface
+    {
+        return Date::parse($this->input('dateOfBirth'));
+    }
+
+    public function customerDiscountRate(): ?string
+    {
+        return $this->input('customerDiscountRate');
+    }
+
+    public function requestedBrokerFee(): ?string
+    {
+        return $this->input('requestedBrokerFee');
+    }
+
+    public function oneScore(): ?int
+    {
+        return $this->input('oneScore');
+    }
+
+    public function negativeData(): ?int
+    {
+        return $this->input('negativeData');
+    }
+
+    public function vedaScore(): ?int
+    {
+        return $this->input('vedaScore');
+    }
+
+    public function brokeragePercentage(): ?float
+    {
+        return $this->input('brokeragePercentage');
+    }
+
+    public function brokerageAmount(): ?int
+    {
+        return $this->input('brokerageAmount');
+    }
+
+    public function preferredRate(): ?float
+    {
+        return $this->input('preferredRate');
+    }
+
+    public function abnRegisteredTerm(): ?DateTimeInterface
+    {
+        return $this->input('abnRegisteredTerm');
+    }
+
+    public function gstRegistrationDate(): ?DateTimeInterface
+    {
+        return $this->input('gstRegistrationDate');
+    }
+
+    public function isGstRegistered(): ?bool
+    {
+        return $this->input('isGstRegistered');
+    }
+
+    public function template(): ?int
+    {
+        return $this->input('template') === true ? 1 : 0;
+    }
+}

@@ -1,9 +1,18 @@
 import {
-  EnumsQuoteAssetPurchaseType,
   EnumsQuoteAssetType,
-  NodifiEnumKindsPurchase,
+  EnumsQuoteAssetTypeHeavyVehicle,
+  EnumsQuoteAssetTypeLeisure,
+  EnumsQuoteAssetTypeOtherEquipment,
+  EnumsQuoteTermRequested,
+  NodifiEnumValuesCondition,
+  NodifiEnumValuesCreditStatus,
+  NodifiEnumValuesEmploymentJobStatus,
+  NodifiEnumValuesResidentialSituation,
+  NodifiEnumValuesSaleType,
   TypeOfEnumsQuoteAssetType,
-  TypeOfNodifiEnumKindsPurchase,
+  TypeOfEnumsQuoteAssetTypeHeavyVehicle,
+  TypeOfEnumsQuoteAssetTypeLeisure,
+  TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@/types/enums';
 
 export const assetTypeOptions = [
@@ -33,118 +42,298 @@ export const assetTypeOptions = [
   },
 ];
 
-export const leisureGoodsSubtypeOptions: { label: string; value: TypeOfNodifiEnumKindsPurchase }[] = [
+export const leisureGoodsSubtypeOptions: { label: string; value: TypeOfEnumsQuoteAssetTypeLeisure }[] = [
   {
     label: 'Boat (Moored)',
-    value: NodifiEnumKindsPurchase.BoatMoared,
+    value: EnumsQuoteAssetTypeLeisure.BoatMoored,
   },
   {
     label: 'Boat (Trailered)',
-    value: NodifiEnumKindsPurchase.BoatTrailered,
+    value: EnumsQuoteAssetTypeLeisure.BoatTrailered,
   },
   {
     label: 'Camper Trailer',
-    value: NodifiEnumKindsPurchase.CamperTrailer,
+    value: EnumsQuoteAssetTypeLeisure.CamperTrailer,
   },
   {
     label: 'Caravan',
-    value: NodifiEnumKindsPurchase.Caravan,
+    value: EnumsQuoteAssetTypeLeisure.Caravan,
   },
   {
     label: 'Jetski',
-    value: NodifiEnumKindsPurchase.Jetski,
+    value: EnumsQuoteAssetTypeLeisure.Jetski,
   },
 ];
 
-export const heavyVehicleSubtypeOptions: { label: string; value: TypeOfNodifiEnumKindsPurchase }[] = [
+export const heavyVehicleSubtypeOptions: { label: string; value: TypeOfEnumsQuoteAssetTypeHeavyVehicle }[] = [
   {
     label: 'Bus',
-    value: NodifiEnumKindsPurchase.Bus,
+    value: EnumsQuoteAssetTypeHeavyVehicle.Bus,
   },
   {
     label: 'Crane',
-    value: NodifiEnumKindsPurchase.Crane,
+    value: EnumsQuoteAssetTypeHeavyVehicle.Crane,
   },
   {
     label: 'Prime Mover',
-    value: NodifiEnumKindsPurchase.PrimeMover,
+    value: EnumsQuoteAssetTypeHeavyVehicle.PrimeMover,
   },
   {
     label: 'Rigid Truck (> 4.5t)',
-    value: NodifiEnumKindsPurchase.RigidTruck45t,
+    value: EnumsQuoteAssetTypeHeavyVehicle.RigidTruck45t,
   },
   {
     label: 'Trailer (Truck)',
-    value: NodifiEnumKindsPurchase.TrailerTruck,
+    value: EnumsQuoteAssetTypeHeavyVehicle.TrailerTruck,
   },
 ];
 
-export const otherEquipmentSubtypeOptions: { label: string; value: TypeOfNodifiEnumKindsPurchase }[] = [
+export const otherEquipmentSubtypeOptions: { label: string; value: TypeOfEnumsQuoteAssetTypeOtherEquipment }[] = [
   {
     label: 'Computer Hardware',
-    value: NodifiEnumKindsPurchase.ComputerHardware,
+    value: EnumsQuoteAssetTypeOtherEquipment.ComputerHardware,
   },
   {
     label: 'Industrial Plant (Lathes etc.)',
-    value: NodifiEnumKindsPurchase.IndustrialPlantLathesEtc,
+    value: EnumsQuoteAssetTypeOtherEquipment.IndustrialPlantLathesEtc,
   },
   {
     label: 'Material Handling (Fork Lifts etc.)',
-    value: NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc,
+    value: EnumsQuoteAssetTypeOtherEquipment.MaterialHandlingForkLiftsEtc,
   },
   {
     label: 'Medical Equipment',
-    value: NodifiEnumKindsPurchase.MedicalEquipment,
+    value: EnumsQuoteAssetTypeOtherEquipment.MedicalEquipment,
   },
   {
     label: 'Office Equipment (Copiers etc.)',
-    value: NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc,
+    value: EnumsQuoteAssetTypeOtherEquipment.OfficeEquipmentCopiersEtc,
   },
   {
     label: 'Other (Not Listed)',
-    value: NodifiEnumKindsPurchase.OtherNotListed,
+    value: EnumsQuoteAssetTypeOtherEquipment.OtherNotListed,
   },
 ];
 
 export const vendorTypeOptions = [
   {
     label: 'Dealer',
-    value: EnumsQuoteAssetPurchaseType.Dealer,
+    value: NodifiEnumValuesSaleType.Dealer,
   },
   {
     label: 'Private Sale',
-    value: EnumsQuoteAssetPurchaseType.PrivateSale,
+    value: NodifiEnumValuesSaleType.PrivateSale,
   },
   {
     label: 'Refinance',
-    value: EnumsQuoteAssetPurchaseType.Refinance,
+    value: NodifiEnumValuesSaleType.Refinance,
   },
 ];
 
 export const assetConditionOptions = [
   {
     label: 'New',
-    value: 'new',
+    value: NodifiEnumValuesCondition.New,
   },
   {
     label: 'Used',
-    value: 'used',
+    value: NodifiEnumValuesCondition.Used,
+  },
+] as const;
+
+export const employmentTypeOptions = [
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.FullTime,
+    label: NodifiEnumValuesEmploymentJobStatus.FullTime,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.PartTime,
+    label: NodifiEnumValuesEmploymentJobStatus.PartTime,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.Casual,
+    label: NodifiEnumValuesEmploymentJobStatus.Casual,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.Contract,
+    label: NodifiEnumValuesEmploymentJobStatus.Contract,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader,
+    label: NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+    label: NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+  },
+];
+
+export const employmentTypeCommercialOptions = [
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader,
+    label: NodifiEnumValuesEmploymentJobStatus.SelfEmployedSoleTrader,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+    label: NodifiEnumValuesEmploymentJobStatus.SelfEmployedCompany,
+  },
+  {
+    value: NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther,
+    label: NodifiEnumValuesEmploymentJobStatus.SelfEmployedOther,
+  },
+];
+
+export const residentialStatusOptions = [
+  {
+    value: NodifiEnumValuesResidentialSituation.Boarder,
+    label: NodifiEnumValuesResidentialSituation.Boarder,
+  },
+  {
+    value: NodifiEnumValuesResidentialSituation.EmployerProvided,
+    label: NodifiEnumValuesResidentialSituation.EmployerProvided,
+  },
+  {
+    value: NodifiEnumValuesResidentialSituation.LivingWithParents,
+    label: NodifiEnumValuesResidentialSituation.LivingWithParents,
+  },
+  {
+    value: NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied,
+    label: NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied,
+  },
+  {
+    value: NodifiEnumValuesResidentialSituation.OwnOutright,
+    label: NodifiEnumValuesResidentialSituation.OwnOutright,
+  },
+  {
+    value: NodifiEnumValuesResidentialSituation.RenterAgent,
+    label: NodifiEnumValuesResidentialSituation.RenterAgent,
+  },
+];
+
+export const creditHistoryOptions = [
+  {
+    label: 'None',
+    value: NodifiEnumValuesCreditStatus.NoInfringements,
+  },
+  {
+    label: 'Paid',
+    value: NodifiEnumValuesCreditStatus.PaidInfringements,
+  },
+  {
+    label: 'Unpaid',
+    value: NodifiEnumValuesCreditStatus.UnpaidInfringements,
   },
 ];
 
 export const getAssetSubtypeOptions = (assetType: TypeOfEnumsQuoteAssetType) => {
-  if (assetType === 'Leisure Goods') return leisureGoodsSubtypeOptions;
-  if (assetType === 'Heavy Vehicles') return heavyVehicleSubtypeOptions;
-  if (assetType === 'Other Equipment') return otherEquipmentSubtypeOptions;
+  if (assetType === EnumsQuoteAssetType.LeisureGoods) return leisureGoodsSubtypeOptions;
+  if (assetType === EnumsQuoteAssetType.HeavyVehicles) return heavyVehicleSubtypeOptions;
+  if (assetType === EnumsQuoteAssetType.OtherEquipment) return otherEquipmentSubtypeOptions;
   else return [];
 };
 
-export const loanTermOptions = [
-  { label: '12', value: 12 },
-  { label: '24', value: 24 },
-  { label: '36', value: 36 },
-  { label: '48', value: 48 },
-  { label: '60', value: 60 },
-  { label: '72', value: 72 },
-  { label: '84', value: 84 },
-];
+export const subtypeOptions = {
+  [EnumsQuoteAssetType.LeisureGoods]: [
+    {
+      label: 'Boat (Moored)',
+      value: EnumsQuoteAssetTypeLeisure.BoatMoored,
+    },
+    {
+      label: 'Boat (Trailered)',
+      value: EnumsQuoteAssetTypeLeisure.BoatTrailered,
+    },
+    {
+      label: 'Camper Trailer',
+      value: EnumsQuoteAssetTypeLeisure.CamperTrailer,
+    },
+    {
+      label: 'Caravan',
+      value: EnumsQuoteAssetTypeLeisure.Caravan,
+    },
+    {
+      label: 'Jetski',
+      value: EnumsQuoteAssetTypeLeisure.Jetski,
+    },
+  ],
+  [EnumsQuoteAssetType.HeavyVehicles]: [
+    {
+      label: 'Bus',
+      value: EnumsQuoteAssetTypeHeavyVehicle.Bus,
+    },
+    {
+      label: 'Crane',
+      value: EnumsQuoteAssetTypeHeavyVehicle.Crane,
+    },
+    {
+      label: 'Prime Mover',
+      value: EnumsQuoteAssetTypeHeavyVehicle.PrimeMover,
+    },
+    {
+      label: 'Rigid Truck (> 4.5t)',
+      value: EnumsQuoteAssetTypeHeavyVehicle.RigidTruck45t,
+    },
+    {
+      label: 'Trailer (Truck)',
+      value: EnumsQuoteAssetTypeHeavyVehicle.TrailerTruck,
+    },
+  ],
+  [EnumsQuoteAssetType.OtherEquipment]: [
+    {
+      label: 'Computer Hardware',
+      value: EnumsQuoteAssetTypeOtherEquipment.ComputerHardware,
+    },
+    {
+      label: 'Industrial Plant (Lathes etc.)',
+      value: EnumsQuoteAssetTypeOtherEquipment.IndustrialPlantLathesEtc,
+    },
+    {
+      label: 'Material Handling (Fork Lifts etc.)',
+      value: EnumsQuoteAssetTypeOtherEquipment.MaterialHandlingForkLiftsEtc,
+    },
+    {
+      label: 'Medical Equipment',
+      value: EnumsQuoteAssetTypeOtherEquipment.MedicalEquipment,
+    },
+    {
+      label: 'Office Equipment (Copiers etc.)',
+      value: EnumsQuoteAssetTypeOtherEquipment.OfficeEquipmentCopiersEtc,
+    },
+    {
+      label: 'Other (Not Listed)',
+      value: EnumsQuoteAssetTypeOtherEquipment.OtherNotListed,
+    },
+  ],
+};
+
+export const BrokerageMethodSymbol = {
+  percent: '%',
+  dollar: '$',
+} as const;
+
+export const QuoteType = {
+  business: 'business',
+  personal: 'personal',
+} as const;
+
+export const loanPurposeOptions = [
+  {
+    label: 'Personal',
+    value: QuoteType.personal,
+  },
+  {
+    label: 'Business',
+    value: QuoteType.business,
+  },
+] as const;
+
+export type QuoteTypeType = keyof typeof QuoteType;
+
+export const LoanTermOptions = [
+  { label: '12', value: EnumsQuoteTermRequested.TERM_12_MONTHS },
+  { label: '24', value: EnumsQuoteTermRequested.TERM_24_MONTHS },
+  { label: '36', value: EnumsQuoteTermRequested.TERM_36_MONTHS },
+  { label: '48', value: EnumsQuoteTermRequested.TERM_48_MONTHS },
+  { label: '60', value: EnumsQuoteTermRequested.TERM_60_MONTHS },
+  { label: '72', value: EnumsQuoteTermRequested.TERM_72_MONTHS },
+  { label: '84', value: EnumsQuoteTermRequested.TERM_84_MONTHS },
+] as const;

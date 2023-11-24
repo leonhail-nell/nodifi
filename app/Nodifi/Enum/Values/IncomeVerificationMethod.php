@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self fullDocumentation()
  * @method static self noDocumentation()
@@ -12,6 +16,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isNoDocumentation(int|string $value = null)
  * @method static bool isSelfDeclaration(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class IncomeVerificationMethod extends Value
 {
     protected static function values(): array

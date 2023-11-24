@@ -30,12 +30,14 @@ use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest;
 use App\Http\Controllers\Api\FillApplicationRolesController;
+use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
+use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\Api\User\CurrentUser;
@@ -213,6 +215,26 @@ Route::middleware([
                 ->name('brokerage-and-origination-invoice.suggested-target');
         });
 
+        Route::prefix('quotes')->name('quotes.')->group(function () {
+            Route::get('/', [QuotesController::class, 'index'])->name('index');
+            Route::post('/', [QuotesController::class, 'store'])->name('store');
+            Route::post('/run', [QuotesController::class, 'run'])->name('run');
+            Route::get('/{quoteSetting}', [QuotesController::class, 'show'])->name('show');
+            Route::patch('/{quoteSetting}', [QuotesController::class, 'edit'])->name('edit');
+            Route::delete('/{quoteSetting}', [QuotesController::class, 'destroy'])->name('delete');
+            Route::post('/{quoteSetting}/generate-pdf', [QuotesController::class, 'generatePDF'])->name('pdf');
+        });
+
+        Route::prefix('glass-guide')->name('glass-guide.')->group(function () {
+            Route::get('/years', [GlassGuideController::class, 'years'])->name('years');
+            Route::get('/manufacturers', [GlassGuideController::class, 'manufacturers'])->name('manufacturers');
+            Route::get('/models', [GlassGuideController::class, 'models'])->name('models');
+            Route::get('/variants', [GlassGuideController::class, 'variants'])->name('variants');
+            Route::get('/auto-details', [GlassGuideController::class, 'autoDetails'])->name('auto-details');
+            Route::get('/vehicle-specification', [GlassGuideController::class, 'vehicleSpecification'])->name('vehicle-specification');
+            Route::get('/kilometer-adjustment', [GlassGuideController::class, 'kilometerAdjustment'])->name('kilometer-adjustment');
+        });
+
         Route::prefix('lender-resources')->name('lender-resources.')->group(function () {
             Route::get('box-token', LenderResourceFilesController::class)->name('box-token');
 
@@ -220,6 +242,17 @@ Route::middleware([
                 Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
             });
 
+        });
+
+        Route::prefix('documents')->name('documents.')->group(function () {
+            Route::get('/', ListDocumentsController::class)->name('index');
+            Route::get('lenders', GetLendersController::class)->name('lenders');
+
+            Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)
+                ->name('tax-invoice-request.customer');
+
+            Route::get('brokerage-and-origination-invoice/suggested-target', BrokerageAndOriginationInvoice\SuggestedTargetController::class)
+                ->name('brokerage-and-origination-invoice.suggested-target');
         });
     });
 

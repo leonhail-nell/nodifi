@@ -6,7 +6,6 @@ export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Car
   title: string;
   description?: string;
   icon?: SvgIconComponent;
-  NavigationCardMenuProps?: NavigationCardMenuProps;
   type?: 'horizontal' | 'vertical';
   direction?: 'forward' | 'reverse';
   actions?: NavigationCardMenuItem[];

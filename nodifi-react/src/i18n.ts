@@ -1,5 +1,8 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { z } from 'zod';
+import { zodI18nMap } from 'zod-i18n-map';
+import translation from 'zod-i18n-map/locales/en/zod.json';
 
 i18n.use(initReactI18next).init({
   interpolation: {
@@ -9,13 +12,10 @@ i18n.use(initReactI18next).init({
   lng: 'en',
   resources: {
     en: {
-      translation: {
-        schema: {
-          error: { required: '{{value}} is required', valid: '{{value}} is not valid' },
-        },
-      },
+      zod: translation,
     },
   },
 });
+z.setErrorMap(zodI18nMap);
 
 export default i18n;
