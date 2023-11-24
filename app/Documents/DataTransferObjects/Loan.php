@@ -32,13 +32,13 @@ readonly class Loan
     public static function fromLoan(Models\Loan $loan)
     {
         return new static(
-            amountFinanced: (int) $loan->actual_naf,
+            amountFinanced: (int) $loan->quoted_naf,
             establishmentFee: (int) $loan->quoted_bank_fees,
             riskFee: (int) $loan->quoted_risk_fee,
             ppsrFee: (int) $loan->quoted_ppsr_fee,
-            totalComission: (int) $loan->actual_broker_commission_inc_gst + (int) $loan->actual_broker_fee,
+            totalComission: (int) $loan->quoted_broker_commission_inc_gst + (int) $loan->quoted_broker_fee,
             term: $loan->quoted_term_months,
-            balloonAmount: (int) $loan->actual_balloon,
+            balloonAmount: (int) $loan->quoted_balloon,
             originationFee: (int) $loan->quoted_broker_fee,
             requestedBalloon: (int) $loan->requested_balloon,
             requestedTerm: $loan->requested_term_months,

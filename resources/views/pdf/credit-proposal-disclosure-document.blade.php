@@ -162,7 +162,7 @@ $data = get_defined_vars()['__data'];
             <td class="font-bold" style="padding-bottom: 2px;" colspan="2">Preferred Loan Term</td>
         </tr>
         <tr>
-            <td style="padding-bottom: 8px;" colspan="2">{{ $data['loan.requested_term_months'] }}</td>
+            <td style="padding-bottom: 8px;" colspan="2">{{ $data['loan.requested_term_months'] }} Months</td>
         </tr>
         <tr>
             <td class="font-bold" style="padding-bottom: 2px;" colspan="2">Balloon Amount</td>
@@ -219,7 +219,7 @@ $data = get_defined_vars()['__data'];
         </tr>
         <tr>
             <td style="padding-bottom: 2px;">Finance Term</td>
-            <td class="text-right" style="padding-bottom: 2px;">{{ $data['loan.term'] }}</td>
+            <td class="text-right" style="padding-bottom: 2px;">{{ $data['loan.term'] }} Months</td>
         </tr>
         <tr>
             <td style="padding-bottom: 2px;">Financed Amount</td>
@@ -252,7 +252,7 @@ $data = get_defined_vars()['__data'];
         </tr>
         <tr>
             <td style="padding-bottom: 2px;">Risk Fee</td>
-            <td class="text-right" style="padding-bottom: 2px;">{{ $data['risk_fee'] }} Months</td>
+            <td class="text-right" style="padding-bottom: 2px;">{{ $data['risk_fee'] }}</td>
         </tr>
         <tr>
             <td style="padding-bottom: 2px;">Personal Property Security Registration Fee</td>

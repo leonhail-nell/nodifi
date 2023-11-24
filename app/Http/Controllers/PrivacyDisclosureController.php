@@ -68,4 +68,5 @@ class PrivacyDisclosureController
 
         return PrivacyDisclosureResource::make($disclosure);
     }
+
 }

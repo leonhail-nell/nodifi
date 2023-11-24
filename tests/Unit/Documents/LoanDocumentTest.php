@@ -13,16 +13,16 @@ class LoanDocumentTest extends TenantedTestCase
     public function it_maps_loan_document_from_loan_model()
     {
         $model = Models\Loan::factory()->make([
-            'actual_lender_id' => Models\Lender::where('slug', LenderSlug::Pepper)->value('id'),
-            'actual_naf' => 40000,
+            'quoted_lender_id' => Models\Lender::where('slug', LenderSlug::Pepper)->value('id'),
+            'quoted_naf' => 40000,
             'quoted_bank_fees' => 250,
             'quoted_risk_fee' => 100,
             'quoted_ppsr_fee' => 125,
-            'actual_balloon' => 1000,
-            'actual_broker_commission_inc_gst' => 100,
+            'quoted_balloon' => 1000,
+            'quoted_broker_commission_inc_gst' => 100,
             'quoted_term_months' => 84,
             'quoted_broker_fee' => 200,
-            'actual_broker_fee' => 200,
+            'quoted_broker_fee' => 200,
             'requested_term_months' => 60,
             'requested_balloon' => 2000,
             'requested_payment_frequency' => 'Monthly',

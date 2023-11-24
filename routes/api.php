@@ -63,6 +63,7 @@ use App\Http\Controllers\SimpleKycPdfReport;
 use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
@@ -182,6 +183,7 @@ Route::middleware([
                 Route::post('{application:guid}/generate-credit-proposal-disclosures', GenerateCreditProposalDisclosure::class)->name('credit-proposal-disclosures.generate');
                 Route::get('{application:guid}/credit-proposal-disclosures', [CreditProposalDisclosureController::class, 'index'])->name('credit-proposal-disclosures.index');
                 Route::get('{application:guid}/credit-proposal-disclosure', [CreditProposalDisclosureController::class, 'show'])->name('credit-proposal-disclosures.show');
+                Route::get('{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('valid-credit-license');
             });
         });
     });

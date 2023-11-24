@@ -23,7 +23,7 @@ readonly class Applicant
             name: $person->name(),
             phone: $person->mobile_phone ?: $person->other_phone,
             email: $person->email,
-            address: $person->current_address?->complete,
+            address: $person->current_address?->complete
         );
     }
 
