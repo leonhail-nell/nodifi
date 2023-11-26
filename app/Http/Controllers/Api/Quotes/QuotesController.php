@@ -46,7 +46,7 @@ class QuotesController
         return $createQuoteSetting($request);
     }
 
-    public function show(QuoteSetting $quoteSetting, GetAccessibleUsers $getAccessibleUsers, QuoteController $proxy)
+    public function show(QuoteSetting $quoteSetting, GetAccessibleUsers $getAccessibleUsers)
     {
         abort_unless(
             Auth::user()->id === $quoteSetting->user_id ||

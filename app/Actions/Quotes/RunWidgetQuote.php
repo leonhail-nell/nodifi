@@ -71,7 +71,7 @@ class RunWidgetQuote
 
     private function assetBroker(CanRunQuotes $request): bool
     {
-        return $request->quoteUser()->userSetting?->asset_broker ?: false;
+        return (bool) $request->quoteUser()->userSetting?->asset_broker ?: false;
     }
 
     private function createComparisonQuote(CanRunQuotes $request): QuoteSetting

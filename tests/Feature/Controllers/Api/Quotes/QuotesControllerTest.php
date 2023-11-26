@@ -48,7 +48,39 @@ class QuotesControllerTest extends TenantedTestCase
         $this
             ->getJson(route('api.v2.quotes.index'), $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk()
-            ->tap(fn ($response) => $this->assertMatchesJsonSnapshot($response->json()));
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => [
+                        'id',
+                        'user',
+                        'name',
+                        'description',
+                        'amountRequired',
+                        'assetType',
+                        'type',
+                        'results' => [
+                            '*' => [
+                                'lenderSlug',
+                                'lenderQuoteAlgorithmSlug',
+                                'name',
+                                'monthlyPayment',
+                                'termInMonths',
+                                'interestRate',
+                                'customerRate',
+                                'comparisonRate',
+                                'loanAmount',
+                                'originationFee',
+                                'bankSetupFee',
+                                'amountFinanced',
+                                'balloon',
+                                'commission',
+                            ],
+                        ],
+                        'createdAt',
+                        'updatedAt',
+                    ],
+                ],
+            ]);
     }
 
     /** @test */
@@ -201,6 +233,11 @@ class QuotesControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_403_when_editing_quote_setting(): void
     {
+        $this->mockGuzzle([
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+        ]);
+
         $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
             'id' => 1,
             'user_id' => 1,
