@@ -31,11 +31,12 @@ class QuotePdf
 
         $quoteLenders = [];
         if ($quoteResult) {
-            foreach ($quoteResult['lenders'] as $key => $qr) {
-                if (in_array($qr['name'], $selectedLenders)) {
-                    $quoteLenders[] = $qr;
-                }
-            }
+            $quoteLenders = collect($quoteResult['lenders'])
+                ->reject(function ($lender) use ($selectedLenders) {
+                    return ! in_array($lender['name'], $selectedLenders);
+                })->sortBy(function ($element) {
+                    return $element['actual-payment']['monthly-payment'];
+                });
         }
 
         $pdfData = [];

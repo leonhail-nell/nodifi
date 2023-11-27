@@ -2,7 +2,7 @@
   "lenders": {
     "nod-asset-macquarie": {
       "name": "Macquarie",
-      "logo-class": "lender-logo-mcquarie",
+      "logo-class": "lender-logo-macquarie",
       "supporting-docs": [
         "Privacy Consent",
         "Last 2 pay slips",
@@ -57,7 +57,7 @@
     },
     "nod-asset-first-mac": {
       "name": "First Mac",
-      "logo-class": "lender-logo-firstmac",
+      "logo-class": "lender-logo-first-mac",
       "supporting-docs": [
         "Please check with lender."
       ],

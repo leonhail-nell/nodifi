@@ -106,10 +106,16 @@ class LenderIdentifier extends Enum
                 $suffix = 'yamaha';
                 break;
             case $this->isMacquarie():
-                $suffix = 'mcquarie';
+                $suffix = 'macquarie';
                 break;
             case $this->isSocietyOne():
                 $suffix = 'society-one';
+                break;
+            case $this->isFirstMac():
+                $suffix = 'first-mac';
+                break;
+            case $this->isNowFinance():
+                $suffix = 'now-finance';
                 break;
             default:
                 $suffix = strtolower($this->value);

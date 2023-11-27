@@ -64,7 +64,7 @@ class LendersBaseData
         [
             'name' => 'Macquarie',
             'slug' => Enums\LenderSlug::Macquarie->value,
-            'logo' => 'lender-logo-mcquarie',
+            'logo' => 'lender-logo-macquarie',
             'business_name' => 'Macquarie Group Limited',
             'address' => [
                 'street_number' => 'Level 4/63',
@@ -139,7 +139,7 @@ class LendersBaseData
         [
             'name' => 'First Mac',
             'slug' => Enums\LenderSlug::FirstMac->value,
-            'logo' => 'lender-logo-firstmac',
+            'logo' => 'lender-logo-first-mac',
             'business_name' => 'Firstmac Asset Funding (Commercial) Pty Ltd',
             'address' => [
                 'street_number' => 'Level 40, 123',
@@ -357,7 +357,7 @@ class LendersBaseData
         [
             'name' => 'Now Finance',
             'slug' => Enums\LenderSlug::NowFinance->value,
-            'logo' => 'lender-logo-nowfinance',
+            'logo' => 'lender-logo-now-finance',
             'business_name' => 'Now Finance Group Pty Ltd',
             'address' => [
                 'street_number' => '3/468',

@@ -7,7 +7,7 @@
                 "lenders": {
                     "first-mac": {
                         "name": "First Mac",
-                        "logo-class": "lender-logo-firstmac",
+                        "logo-class": "lender-logo-first-mac",
                         "supporting-docs": [
                             "Please check with lender."
                         ],
@@ -517,7 +517,7 @@
                 },
                 "biggest-earn": {
                     "name": "First Mac",
-                    "logo": "lender-logo-firstmac",
+                    "logo": "lender-logo-first-mac",
                     "monthly-payment": "$714.64",
                     "commission": "$2,042.50",
                     "rate": {

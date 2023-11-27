@@ -10,7 +10,7 @@ class RunQuote extends RunQuoteResponse
 {
     public ?string $name = 'Now Finance';
 
-    public ?string $logoClass = 'lender-logo-nowfinance';
+    public ?string $logoClass = 'lender-logo-now-finance';
 
     public function __construct(array $parameters = [])
     {

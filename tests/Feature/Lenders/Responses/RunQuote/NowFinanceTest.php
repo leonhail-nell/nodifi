@@ -37,7 +37,7 @@ class NowFinanceTest extends TestCase
         $this->assertInstanceOf(RunQuote::class, $dto);
 
         $this->assertSame('Now Finance', $dto->name);
-        $this->assertSame('lender-logo-nowfinance', $dto->logoClass);
+        $this->assertSame('lender-logo-now-finance', $dto->logoClass);
         $this->assertEqualsCanonicalizing([
             'Please check with lender.',
         ], $dto->supportingDocs);

@@ -302,11 +302,11 @@ return [
     'nod-asset-angle'            => ['lender-logo-angle', 'Angle', ''],
     'nod-asset-anz-edge'         => ['lender-logo-anz', 'ANZ Edge', ''],
     'nod-asset-anz-other-wheels' => ['lender-logo-anz', 'ANZ Other Edge', ''],
-    'nod-asset-macquarie'        => ['lender-logo-mcquarie', 'Macquarie', ''],
+    'nod-asset-macquarie'        => ['lender-logo-macquarie', 'Macquarie', ''],
     'nod-asset-pepper'           => ['lender-logo-pepper', 'Pepper', ''],
     'nod-asset-metro'            => ['lender-logo-metro', 'Metro', ''],
     'nod-asset-capital'          => ['lender-logo-capital', 'Capital', ''],
-    'nod-asset-first-mac'        => ['lender-logo-firstmac', 'First Mac', ''],
+    'nod-asset-first-mac'        => ['lender-logo-first-mac', 'First Mac', ''],
     'nod-asset-nab'              => ['lender-logo-nab', 'Nab', 'Asset'],
     'nod-asset-westpac'          => ['lender-logo-westpac', 'Westpac', ''],
     'nod-asset-plenti'           => ['lender-logo-plenti', 'Plenti', ''],
@@ -322,7 +322,7 @@ return [
     
     'api-personal-society-one'   => ['lender-logo-society','Society One', 'SubmitApplication'],
     'api-personal-plenti'        => ['lender-logo-plenti','Plenti', 'SubmitApplication'], 
-    'api-personal-now-finance'   => ['lender-logo-nowfinance','Now Finance', 'SubmitApplication'],
+    'api-personal-now-finance'   => ['lender-logo-now-finance','Now Finance', 'SubmitApplication'],
     'api-asset-plenti'           => ['lender-logo-plenti', 'Plenti', 'SubmitApplication'],
     // generated lender
     'api-personal-new-lender'  => ['lender-logo-newlender', 'New Lender', 'SubmitApplication'],

@@ -23,7 +23,7 @@ class QuoteServiceTest extends TenantedTestCase
                     'output' => [
                         'first-mac' => [
                             'name' => 'FirstMac',
-                            'logo-class' => 'lender-logo-firstmac',
+                            'logo-class' => 'lender-logo-first-mac',
                             'supporting-docs' => [
                                 'Pleasecheckwithlender.',
                             ],
