@@ -23,7 +23,7 @@ const { sidebarOpen } = useHideNavigation();
 <template>
   <div class="flex h-full overflow-hidden">
     <Sidebar :open="sidebarOpen" @on-close="sidebarOpen = false" />
-    <div class="relative flex h-full grow flex-col">
+    <div class="relative flex h-full grow flex-col overflow-auto">
       <NavigationBar :open="sidebarOpen" @on-open="sidebarOpen = !sidebarOpen" />
       <PageContent>
         <slot></slot>
