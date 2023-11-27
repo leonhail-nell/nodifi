@@ -66,6 +66,7 @@ use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\ValidCreditLicenseController;
+use App\Http\Controllers\YTDWageCalculatorController;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
@@ -117,6 +118,11 @@ Route::middleware([
 
         //Bid Docu Sign
         Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
+
+        // Calculators
+        Route::prefix('calculators')->group(function () {
+            Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
+        });
 
         // Proxies
         Route::middleware(['auth.token', 'auth:api,mycrm', 'nodifi.services', 'request.identify'])->group(function () {
