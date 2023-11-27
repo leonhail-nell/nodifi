@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import FlexAppIFrame from '@/Components/Common/FlexAppIFrame.vue';
+import { Title } from '@/Components/Common/Page';
+import ReactWrapper from '@/Components/React/ReactWrapper.vue';
 import { Head } from '@inertiajs/vue3';
+import { AbnLookup } from 'nodifi-react';
 
 defineProps<{
   nodifiCloudAccessToken: string;
@@ -10,5 +12,7 @@ defineProps<{
 <template>
   <Head title="ABN Lookup" />
 
-  <FlexAppIFrame :token="nodifiCloudAccessToken" source="abn-lookup" />
+  <Title page="Tools" sub-page="ABN Lookup" />
+
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="AbnLookup" />
 </template>

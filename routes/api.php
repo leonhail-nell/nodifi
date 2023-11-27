@@ -80,7 +80,7 @@ Route::middleware([
     PreventAccessFromTenantDomains::class,
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
-    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
+    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class . ':' . AutomaticPolicy::class]);
     Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
     Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
@@ -163,6 +163,8 @@ Route::middleware([
 
             Route::get('/wisr-partners', WisrPartnerController::class)->name('wisr.partners');
 
+            Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
+
             // Simple KYC Tool.
             Route::prefix('kyc')->name('kyc.')->group(function () {
                 Route::post('/search', KycSearchController::class)->name('search');
@@ -173,7 +175,6 @@ Route::middleware([
                 Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
             });
 
-            Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
 
             Route::prefix('applications')->name('applications.')->group(function () {
                 Route::get('{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('supporting-documents');
@@ -241,7 +242,6 @@ Route::middleware([
             Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
                 Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
             });
-
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {
@@ -254,6 +254,7 @@ Route::middleware([
             Route::get('brokerage-and-origination-invoice/suggested-target', BrokerageAndOriginationInvoice\SuggestedTargetController::class)
                 ->name('brokerage-and-origination-invoice.suggested-target');
         });
+        Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
     });
 
     Route::middleware([

@@ -40,7 +40,6 @@ class AbrSearchControllerTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertMatchesJsonSnapshot($response->json());
-
     }
 
     /** @test */
@@ -75,7 +74,6 @@ class AbrSearchControllerTest extends TenantedTestCase
             ->assertOk();
 
         $this->assertMatchesJsonSnapshot($response->json());
-
     }
 
     /** @test */

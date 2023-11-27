@@ -20,7 +20,7 @@ class AbrSearchController
                 default => 'searchByName',
             };
 
-            return $client->{$method}($request->input('searchTerm'));
+            return $client->{$method}($request->input('searchTerm'))->results;
         } catch (AbrClientException $e) {
             return response()->json([
                 'error' => $e->getMessage(),
