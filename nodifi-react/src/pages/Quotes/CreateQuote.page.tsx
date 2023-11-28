@@ -31,7 +31,7 @@ export const CreateQuote = () => {
       <Stack flexDirection={'row'} justifyContent={'space-between'} marginTop={6} marginBottom={3}>
         <Typography variant={'h2'}>Quote Estimate</Typography>
         <Link to={'/quotes'}>
-          <Button variant={'outlined'}>Back</Button>
+          <Button variant={'contained'}>Back</Button>
         </Link>
       </Stack>
       <Link to={'/quotes/wizard'}>
@@ -52,16 +52,22 @@ export const CreateQuote = () => {
               type={'vertical'}
               icon={Person}
               sx={{ minHeight: '140px' }}
+              noWrapText
+              onClick={() => navigate(`/quotes/${template.id}`)}
               actions={[
                 {
                   icon: Edit,
                   text: 'Edit',
-                  onClick: () => navigate(`/quotes/${template.id}/edit`),
+                  onClick: () => {
+                    navigate(`/quotes/${template.id}/edit`);
+                  },
                 },
                 {
                   icon: Delete,
                   text: 'Delete',
-                  onClick: () => handleClickOpen(template.id),
+                  onClick: () => {
+                    handleClickOpen(template.id);
+                  },
                 },
               ]}
             />

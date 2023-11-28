@@ -4,6 +4,7 @@ import { ComponentPropsWithoutRef } from 'react';
 
 export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Card> {
   title: string;
+  noWrapText?: boolean;
   description?: string;
   icon?: SvgIconComponent;
   type?: 'horizontal' | 'vertical';

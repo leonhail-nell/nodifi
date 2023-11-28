@@ -95,7 +95,7 @@ class QuotesControllerTest extends TenantedTestCase
 
         $this
             ->postJson(
-                route('api.v2.quotes.store'),
+                route('api.v2.quotes.run'),
                 [
                     'loanProduct' => 'Consumer Asset',
                     'assetType' => AssetType::MotorVehicle->value,
@@ -115,13 +115,24 @@ class QuotesControllerTest extends TenantedTestCase
                     'creditStatus' => CreditStatus::noInfringements()->value,
                 ],
                 $this->authenticateAs($user))
-            ->assertCreated()
+            ->assertOk()
             ->assertJsonStructure([
-                'id',
-                'user',
-                'name',
-                'description',
-                'type',
+                'loanProduct',
+                'assetType',
+                'saleType',
+                'assetCondition',
+                'purchasePrice',
+                'amountRequired',
+                'deposit',
+                'tradeInValue',
+                'payoutAmount',
+                'termRequested',
+                'balloonRequested',
+                'employmentStatus',
+                'residentialStatus',
+                'previouslyBankrupt',
+                'propertyOwner',
+                'creditStatus',
                 'results' => [
                     '*' => [
                         'lenderSlug',
@@ -140,8 +151,6 @@ class QuotesControllerTest extends TenantedTestCase
                         'commission',
                     ],
                 ],
-                'createdAt',
-                'updatedAt',
             ]);
     }
 

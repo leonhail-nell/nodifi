@@ -49,6 +49,8 @@ class CreateQuoteSetting
             'payout_amount' => $request->payoutAmount(),
             'credit_score_range' => $request->creditScore(),
             'asset_broker' => $this->assetBroker($request),
+            'gst_registered_term' => $request->gstRegisteredTerm(),
+            'abn_registered_term' => $request->abnRegisteredTerm(),
             'template' => $request->template(),
             'date_of_birth' => $request->dateOfBirth(),
             'requested_writing_rate' => $request->preferredRate,
@@ -67,8 +69,8 @@ class CreateQuoteSetting
             ?: $request->customerDiscountRate();
     }
 
-    private function assetBroker(CanRunQuotes $request): bool
+    private function assetBroker(CanRunQuotes $request): int
     {
-        return $request->quoteUser()->userSetting?->asset_broker ?: false;
+        return $request->quoteUser()->userSetting?->asset_broker ?: 0;
     }
 }

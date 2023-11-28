@@ -1,19 +1,23 @@
 import { QuoteResults } from '@/components';
-import { useEditQuote, useGenerateQuotePdf, useGetQuote } from '@/hooks';
+import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
-import { parseQuoteForMutation } from '@/utils';
+import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Container } from '@mui/material';
-import { debounce } from 'lodash';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const QuoteResultsPage = () => {
   // Hooks
   const { id } = useParams();
-  const quote = useGetQuote(Number(id));
+  const [saved, setSaved] = useState(true);
+  const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
+  const quote = useGetQuote(Number(id), saved);
+  const runQuote = useRunQuote(formState);
   const editQuote = useEditQuote();
+  const createQuote = useCreateQuote();
+  const navigate = useNavigate();
   const generateQuotePdf = useGenerateQuotePdf();
   // State
   const [isForBusiness] = useState<boolean>(false);
@@ -84,17 +88,38 @@ export const QuoteResultsPage = () => {
     [id, generateQuotePdf]
   );
 
-  const debounceEditQuote = useCallback(
-    (quote: QuoteFormSchemaType) =>
-      debounce(() => {
-        editQuote.mutate(parseQuoteForMutation(quote));
-      }, 600)(),
-    [editQuote]
+  const handleChange = useCallback(
+    (quote: QuoteFormSchemaType) => {
+      setSaved(false);
+      setFormState(quote);
+    },
+    [setFormState]
   );
 
-  const handleChange = (quote: QuoteFormSchemaType) => {
-    debounceEditQuote(quote);
-  };
+  const handleSave = useCallback(
+    (quote: QuoteFormSchemaType) => {
+      setFormState(undefined);
+      if (id) {
+        editQuote.mutate(
+          transformQuoteForMutation({
+            ...quote,
+            id: Number(id),
+          })
+        );
+      }
+      setSaved(true);
+    },
+    [setFormState, setSaved, editQuote, id]
+  );
+
+  const handleSaveAs = useCallback(
+    async (quote: QuoteFormSchemaType) => {
+      const response = await createQuote.mutateAsync(transformQuoteForMutation(quote));
+
+      navigate(`/quotes/${response.id}`);
+    },
+    [navigate, createQuote]
+  );
 
   return (
     <Container maxWidth={'xl'}>
@@ -102,11 +127,13 @@ export const QuoteResultsPage = () => {
         {quote.isSuccess && (
           <QuoteResults
             onChange={handleChange}
-            quote={quote.data}
-            results={quote.data?.results}
-            isLoading={quote.isLoading || editQuote.isLoading}
+            quote={runQuote.data || quote.data}
+            results={runQuote.data?.results || quote.data?.results}
+            isLoading={saved ? quote.isLoading || editQuote.isLoading : runQuote.isLoading}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
-            saveQuoteDrawerProps={{ onSave: handleChange }}
+            saveQuoteDrawerProps={{ onSave: handleSave }}
+            saveAsQuoteDrawerProps={{ onSaveAs: handleSaveAs }}
+            isSaved={saved}
           />
         )}
       </FormProvider>

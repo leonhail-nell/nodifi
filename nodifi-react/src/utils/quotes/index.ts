@@ -1,20 +1,106 @@
 import { QuoteType } from '@/constants';
+import { CreateQuoteRequest } from '@/hooks';
 import { QuoteFormSchemaType } from '@/pages';
 import {
   NodifiEnumValuesAppLoanType,
+  TypeOfEnumsQuoteAssetType,
   TypeOfEnumsQuoteTermRequested,
   TypeOfNodifiEnumValuesCondition,
+  TypeOfNodifiEnumValuesCreditStatus,
+  TypeOfNodifiEnumValuesEmploymentJobStatus,
   TypeOfNodifiEnumValuesIncomeVerificationMethod,
   TypeOfNodifiEnumValuesPaymentTerm,
+  TypeOfNodifiEnumValuesResidentialSituation,
   TypeOfNodifiEnumValuesSaleType,
 } from '@/types/enums';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { maskitoParseNumber } from '@maskito/kit';
 
+export const transformRunQuoteResponse = (
+  data: CreateQuoteRequest & { results: App.Data.Quotes.ResultData[] }
+): QuoteFormSchemaType => {
+  const baseQuoteForm = {
+    results: data.results,
+    assetInformation: {
+      assetType: (data.assetType ?? '') as TypeOfEnumsQuoteAssetType,
+      assetSubtype: data.subAssetType ?? '',
+      vendorType: (data.saleType ?? '') as Extract<
+        TypeOfNodifiEnumValuesSaleType,
+        'Dealer' | 'Private Sale' | 'Refinance'
+      >,
+      assetCondition: (data.assetCondition ?? '') as Extract<TypeOfNodifiEnumValuesCondition, 'New' | 'Used'>,
+      vehicleKnown: !!data.nvic,
+      nvic: data.nvic ?? '',
+      yearOfManufacture: data.assetYear ?? '',
+    },
+    loanRequirements: {
+      purchasePrice: String(data.purchasePrice),
+      cashDeposit: String(data.deposit),
+      tradeInValue: String(data.tradeInValue),
+      payoutAmount: String(data.payoutAmount),
+      requiredLoanAmount: String(data.amountRequired),
+      balloonMethod: '$',
+      balloon: String(data.balloonRequested),
+      preferredLoanTerm: (data.termRequested ?? '') as TypeOfEnumsQuoteTermRequested,
+      paymentTerms: (data.paymentTerms ?? '') as TypeOfNodifiEnumValuesPaymentTerm,
+    },
+    quoteCustomisation: {
+      originationFee: data.requestedBrokerFee ?? '',
+      customerRateReduction: data.customerDiscountRate ?? '',
+      preferredRate: data.preferredRate ?? '',
+    },
+  } as const;
+
+  if (data.loanProduct === NodifiEnumValuesAppLoanType.ConsumerAsset) {
+    return {
+      ...baseQuoteForm,
+      type: QuoteType.personal,
+      templateDetails: {
+        name: data.name ?? '',
+        description: data.description ?? '',
+      },
+      applicantSituation: {
+        dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : new Date(),
+        employmentType: (data.employmentStatus ?? '') as TypeOfNodifiEnumValuesEmploymentJobStatus,
+        residentialStatus: (data.residentialStatus ?? '') as TypeOfNodifiEnumValuesResidentialSituation,
+        hasInvestmentProperty: !!data.propertyOwner,
+        creditDefaults: (data.creditStatus ?? '') as TypeOfNodifiEnumValuesCreditStatus,
+        bankruptcyClaimed: !!data.previouslyBankrupt,
+        hasCreditScore: !!data.creditScore,
+        creditScore: data.creditScore ?? '',
+      },
+    };
+  } else {
+    return {
+      ...baseQuoteForm,
+      type: QuoteType.business,
+      templateDetails: {
+        name: data.name || '',
+        description: data.description || '',
+      },
+      applicantSituationCommercial: {
+        employmentType: (data.employmentStatus || '') as TypeOfNodifiEnumValuesEmploymentJobStatus,
+        residentialStatus: (data.residentialStatus || '') as TypeOfNodifiEnumValuesResidentialSituation,
+        hasInvestmentProperty: !!data.propertyOwner,
+        creditDefaults: (data.creditStatus || '') as TypeOfNodifiEnumValuesCreditStatus,
+        bankruptcyClaimed: !!data.previouslyBankrupt,
+        incomeVerificationMethod:
+          data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
+        abnRegisteredDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
+        gstRegistrationDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
+        isGstRegistered: !!data.gstRegisteredTerm,
+        hasCreditScore: !!data.creditScore,
+        creditScore: data.creditScore,
+      },
+    };
+  }
+};
+
 export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): QuoteFormSchemaType => {
   const baseQuoteForm = {
     id: data.id,
     results: data.results,
+    template: Boolean(data.template),
     assetInformation: {
       assetType: data.assetType,
       assetSubtype: data.assetSubType,
@@ -75,10 +161,11 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
         hasInvestmentProperty: !!data.propertyOwner,
         creditDefaults: data.creditDefaults,
         bankruptcyClaimed: !!data.previousBankrupt,
-        incomeVerificationMethod: '' as TypeOfNodifiEnumValuesIncomeVerificationMethod, // needs adding
-        abnRegisteredDate: new Date(), // needs adding
-        gstRegistrationDate: new Date(), // needs adding
-        isGstRegistered: false, // needs adding
+        incomeVerificationMethod:
+          data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
+        abnRegisteredDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
+        gstRegistrationDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
+        isGstRegistered: !!data.gstRegisteredTerm,
         hasCreditScore: !!data.creditScore,
         creditScore: data.creditScore,
       },
@@ -86,7 +173,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
   }
 };
 
-export const parseQuoteForMutation = (data: QuoteFormSchemaType, isTemplate: boolean = false) => {
+export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate: boolean = false) => {
   if (data.type === QuoteType.personal) {
     return {
       id: data.id,
@@ -133,6 +220,9 @@ export const parseQuoteForMutation = (data: QuoteFormSchemaType, isTemplate: boo
     assetCondition: data.assetInformation?.assetCondition,
     nvic: data.assetInformation?.nvic || '',
     assetYear: data.assetInformation?.yearOfManufacture,
+    businessIncomeVerificationMethod: data.applicantSituationCommercial?.incomeVerificationMethod,
+    abnRegisteredTerm: data.applicantSituationCommercial?.abnRegisteredDate,
+    gstRegisteredTerm: data.applicantSituationCommercial?.gstRegistrationDate,
     purchasePrice: data.loanRequirements?.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
     deposit: data.loanRequirements?.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
     tradeInValue: data.loanRequirements?.tradeInValue ? maskitoParseNumber(data.loanRequirements.tradeInValue) : 0,

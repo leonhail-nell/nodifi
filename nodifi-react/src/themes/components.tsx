@@ -99,6 +99,9 @@ export const useComponentTheme = () => {
             transitionProperty: 'all',
             transitionDuration: `${defaultTheme.transitions.duration.short}ms`,
             transitionTimingFunction: defaultTheme.transitions.easing.easeInOut,
+            '&.MuiToggleButton-root': {
+              padding: '14px',
+            },
             '&.Mui-selected': {
               backgroundColor: defaultTheme.palette.primary.main,
               color: defaultTheme.palette.primary.contrastText,
@@ -109,6 +112,9 @@ export const useComponentTheme = () => {
             ':hover': {
               backgroundColor: alpha(defaultTheme.palette.primary.main, 0.2),
               borderColor: [defaultTheme.palette.primary.main, 'important'],
+              ['&.MuiToggleButtonGroup-grouped']: {
+                borderLeft: `1px solid ${defaultTheme.palette.primary.main}`,
+              },
             },
           },
         },

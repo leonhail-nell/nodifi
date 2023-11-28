@@ -11,7 +11,7 @@ import {
 import { loanPurposeOptions } from '@/constants';
 import { useCreateQuote, useEditQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
-import { parseQuoteForMutation } from '@/utils';
+import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Add, Business, Person } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
@@ -118,10 +118,10 @@ export const EditQuoteTemplate = ({
     let id;
 
     if (isNewTemplate) {
-      const response = await createQuote.mutateAsync(parseQuoteForMutation(data, true));
+      const response = await createQuote.mutateAsync(transformQuoteForMutation(data, true));
       id = response.id;
     } else {
-      const response = await editQuote.mutateAsync(parseQuoteForMutation(data, true));
+      const response = await editQuote.mutateAsync(transformQuoteForMutation(data, true));
       id = response.id;
     }
 
@@ -139,7 +139,7 @@ export const EditQuoteTemplate = ({
           <Box>
             <Box marginBottom={1}>
               <Link to={'/quotes/create'}>
-                <Button variant={'outlined'}>Back</Button>
+                <Button variant={'contained'}>Back</Button>
               </Link>
             </Box>
             <Typography variant={'h2'}>Edit Template</Typography>
@@ -147,8 +147,9 @@ export const EditQuoteTemplate = ({
           <NavigationCard
             title={getValues('templateDetails.name') || 'Template Name'}
             description={getValues('templateDetails.description') || 'Template Description'}
-            sx={{ minWidth: '280px', pointerEvents: 'none' }}
+            sx={{ minWidth: 280, maxWidth: 400, pointerEvents: 'none' }}
             icon={isForBusiness ? Business : Person}
+            noWrapText
           />
         </Stack>
 

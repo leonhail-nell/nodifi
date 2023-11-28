@@ -59,7 +59,7 @@ export const QuotesIndex = () => {
         <Stack flexDirection={'row'} justifyContent={'space-between'} marginTop={2} marginBottom={3}>
           <Typography variant={'h2'}>Quote Estimates</Typography>
           <Link to={'/quotes/create'}>
-            <Button variant={'outlined'} startIcon={<Add />}>
+            <Button variant={'contained'} startIcon={<Add />}>
               Quote
             </Button>
           </Link>

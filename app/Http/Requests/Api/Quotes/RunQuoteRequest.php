@@ -123,6 +123,7 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
             ],
             'paymentTerms' => [
                 'sometimes',
+                'nullable',
                 new AcceptedEnum(PaymentTerm::class),
             ],
             'businessIncomeVerificationMethod' => [

@@ -11,10 +11,11 @@ export const quoteFormSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal(QuoteType.personal),
     id: z.number().optional(),
+    template: z.boolean().optional(),
     results: z.any(),
     templateDetails: z.object({
-      name: z.string(),
-      description: z.string(),
+      name: z.string().min(1, { message: 'Name is required' }),
+      description: z.string().min(1, { message: 'Description is required' }),
     }),
     assetInformation: assetInformationFormSchema,
     loanRequirements: loanRequirementsFormSchema,
@@ -24,10 +25,11 @@ export const quoteFormSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal(QuoteType.business),
     id: z.number().optional(),
+    template: z.boolean().optional(),
     results: z.any(),
     templateDetails: z.object({
-      name: z.string(),
-      description: z.string(),
+      name: z.string().min(1, { message: 'Name is required' }),
+      description: z.string().min(1, { message: 'Description is required' }),
     }),
     assetInformation: assetInformationFormSchema,
     loanRequirements: loanRequirementsFormSchema,

@@ -64,12 +64,21 @@ export interface SaveQuoteDrawerProps {
   onCancel?: () => void;
 }
 
+export interface SaveAsQuoteDrawerProps {
+  open: boolean;
+  setOpenState: Dispatch<SetStateAction<boolean>>;
+  onSaveAs: (quote: QuoteFormSchemaType) => Promise<void> | void;
+  onCancel?: () => void;
+}
+
 export interface QuoteResultsProps {
   saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave' | 'onCancel'>;
+  saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSaveAs' | 'onCancel'>;
   generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave' | 'onCancel'>;
   quote?: QuoteFormSchemaType;
   results?: App.Data.Quotes.ResultData[];
   isLoading?: boolean;
+  isSaved?: boolean;
   onChange: (quote: QuoteFormSchemaType) => void;
 }
 

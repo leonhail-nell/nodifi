@@ -16,10 +16,11 @@ import {
 import { DateFormat } from '@/constants';
 import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '@/hooks';
 import { QuoteFormSchemaType, QuoteWizardStepper, QuoteWizardSteps, quoteFormSchema } from '@/pages';
-import { parseQuoteForMutation } from '@/utils';
+import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
+import { isFunction } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -28,12 +29,17 @@ export const QuoteWizardPage = () => {
   const [isForBusiness, setIsForBusiness] = useState<boolean>(false);
   const generateQuotePdf = useGenerateQuotePdf();
   const createQuote = useCreateQuote();
-  const runQuote = useRunQuote();
+  const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>(undefined);
+  const runQuote = useRunQuote(formState);
   const navigate = useNavigate();
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
       type: undefined,
+      templateDetails: {
+        name: 'Quote',
+        description: `Created: ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}}`,
+      },
       assetInformation: {
         assetType: undefined,
         assetSubtype: undefined,
@@ -87,7 +93,6 @@ export const QuoteWizardPage = () => {
     },
     mode: 'onChange',
   });
-  const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>(undefined);
   const { getValues, setValue, handleSubmit, reset, trigger } = methods;
 
   const validateAssetInformationStep = () => {
@@ -149,6 +154,7 @@ export const QuoteWizardPage = () => {
       name: 'Quote Customisation',
       description: 'Configure the requirements for your quote.',
       isValid: () => validateQuoteCustomisationStep(),
+      onNext: () => handleSubmitWizard(),
     },
     quoteResults: {
       name: 'Quote Results',
@@ -158,11 +164,17 @@ export const QuoteWizardPage = () => {
 
   const handleRunQuote = useCallback(
     (data: QuoteFormSchemaType) => {
-      runQuote.mutate(parseQuoteForMutation(data));
       setFormState(data);
+      stepper.goToNext();
     },
-    [runQuote, setFormState]
+    [stepper]
   );
+
+  const handleSubmitWizard = async () => {
+    if (await stepper.current.isValid(isForBusiness)) {
+      await handleSubmit(handleRunQuote, (errors) => console.log(errors))();
+    }
+  };
 
   const handleBack = useCallback(async () => {
     if (stepper.current.back) {
@@ -173,19 +185,15 @@ export const QuoteWizardPage = () => {
   }, [stepper]);
 
   const handleNext = useCallback(async () => {
+    if (isFunction(stepper.current.onNext)) {
+      stepper.current.onNext();
+      return;
+    }
+
     if (await stepper.current.isValid(isForBusiness)) {
-      if (stepper.isCurrent('quoteCustomisation')) {
-        setValue('templateDetails', {
-          name: '',
-          description: '',
-        });
-
-        await handleSubmit(handleRunQuote)();
-      }
-
       stepper.goToNext();
     }
-  }, [stepper, handleSubmit, setValue, handleRunQuote, isForBusiness]);
+  }, [stepper, isForBusiness]);
 
   const handleClickPersonal = useCallback(() => {
     setValue('quoteCustomisation.isForBusiness', false);
@@ -213,7 +221,7 @@ export const QuoteWizardPage = () => {
 
     if (!id) {
       setValue('templateDetails.name', name ?? `Quote - ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`);
-      quoteSetting = await createQuote.mutateAsync(parseQuoteForMutation(getValues()));
+      quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(getValues()));
     }
 
     if (quoteSetting) {
@@ -224,14 +232,14 @@ export const QuoteWizardPage = () => {
 
   const handleRun = useCallback(
     (quote: QuoteFormSchemaType) => {
-      handleRunQuote(quote);
+      setFormState(quote);
     },
-    [handleRunQuote]
+    [setFormState]
   );
 
   const handleSave = useCallback(
     async (quote: QuoteFormSchemaType) => {
-      const quoteSetting = await createQuote.mutateAsync(parseQuoteForMutation(quote));
+      const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
 
       if (quoteSetting) {
         navigate(`../quotes/${quoteSetting.id}`);
@@ -266,10 +274,10 @@ export const QuoteWizardPage = () => {
             <QuoteCustomisationForm isForBusiness={isForBusiness} />
           )}
           <Stack marginTop={5} display={'flex'} direction={'row'} justifyContent={'space-between'}>
-            <Button onClick={handleBack} variant={'outlined'}>
+            <Button onClick={handleBack} variant={'contained'}>
               Back
             </Button>
-            <Button onClick={handleNext} variant={'outlined'}>
+            <Button onClick={handleNext} variant={'contained'}>
               Next
             </Button>
           </Stack>
@@ -278,12 +286,13 @@ export const QuoteWizardPage = () => {
         stepper.isCurrent(QuoteWizardSteps.quoteResults) &&
         formState && (
           <QuoteResults
-            quote={formState}
+            quote={runQuote.data}
             results={runQuote.data?.results}
             isLoading={runQuote.isLoading}
             onChange={handleRun}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
+            saveAsQuoteDrawerProps={{ onSaveAs: () => undefined }}
           />
         )
       )}

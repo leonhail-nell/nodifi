@@ -28,8 +28,8 @@ export interface CreateQuoteRequest {
   creditStatus?: string;
   previouslyBankrupt?: boolean;
   creditScore?: string;
-  gstRegisteredTerm?: string;
-  abnRegisteredTerm?: string;
+  gstRegisteredTerm?: Date;
+  abnRegisteredTerm?: Date;
   requestedBrokerFee?: string;
   customerDiscountRate?: string;
   preferredRate?: string;

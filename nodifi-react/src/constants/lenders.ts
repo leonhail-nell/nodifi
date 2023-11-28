@@ -96,10 +96,10 @@ export const LenderLogos = {
   ZIP: zip,
 } as const;
 
-export const LenderLogosLowercase = {
+export const LenderLogosFromSlug = {
   acl: acl,
   afs: afs,
-  alexbank: alexbank,
+  'alex-bank': alexbank,
   angle: angle,
   ammf: ammf,
   anz: anz,
@@ -111,7 +111,7 @@ export const LenderLogosLowercase = {
   cba: cba,
   'e-motor': emotor,
   earlypay: earlypay,
-  finance1: financeone,
+  'finance-one': financeone,
   'first-mac': firstmac,
   flexi: flexi,
   gedda: gedda,
@@ -123,26 +123,26 @@ export const LenderLogosLowercase = {
   macquarie: macquarie,
   medfin: medfin,
   metro: metro,
-  money3: money3,
-  moneyplace: moneyplace,
+  'money-3': money3,
+  'money-place': moneyplace,
   morris: morris,
   moula: moula,
   multipli: multipli,
   nab: nab,
-  nowfinance: nowfinance,
+  'now-finance': nowfinance,
   ondeck: ondeck,
   pepper: pepper,
   plenti: plenti,
   prospa: prospa,
   resimac: resimac,
   scotpac: scotpac,
-  selco: selco,
+  selfco: selco,
   shift: shift,
-  societyone: societyone,
+  'society-one': societyone,
   thorn: thornmoney,
   westpac: westpac,
   wisr: wisr,
   zip: zip,
 } as const;
 
-export type KeyOfLenderLogosLowercase = keyof typeof LenderLogosLowercase;
+export type KeyOfLenderLogosFromSlug = keyof typeof LenderLogosFromSlug;

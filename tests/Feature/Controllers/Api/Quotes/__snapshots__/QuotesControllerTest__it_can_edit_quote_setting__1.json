@@ -28,6 +28,9 @@
     "requestedBrokerFee": "",
     "customerRateReduction": "",
     "requestedWritingRate": "",
+    "abnRegisteredTerm": "",
+    "gstRegisteredTerm": "",
+    "businessIncomeVerificationMethod": "",
     "results": [
         {
             "lenderSlug": "wisr",

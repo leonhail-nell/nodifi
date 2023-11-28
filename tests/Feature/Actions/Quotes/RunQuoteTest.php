@@ -17,6 +17,7 @@ use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
@@ -274,7 +275,12 @@ class MockCanRunQuotes implements CanRunQuotes
         return null;
     }
 
-    public function gstRegistrationDate(): ?DateTimeInterface
+    public function gstRegisteredTerm(): ?DateTimeInterface
+    {
+        return null;
+    }
+
+    public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod
     {
         return null;
     }

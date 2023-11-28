@@ -28,6 +28,9 @@
     "requestedBrokerFee": "100",
     "customerRateReduction": "",
     "requestedWritingRate": "",
+    "abnRegisteredTerm": "",
+    "gstRegisteredTerm": "",
+    "businessIncomeVerificationMethod": "",
     "results": [
         {
             "lenderSlug": "macquarie",

@@ -2,43 +2,44 @@ import {
   ApplicantSituationCard,
   ApplicantSituationCardCommercial,
   AssetDetailsCard,
-  CurrencyField,
   EditApplicantSituationDrawer,
   EditAssetDetailsDrawer,
   EditLoanRequirementsDrawer,
   FieldWrapper,
   GenerateQuotePdfDrawer,
   LoanRequirementsCard,
-  MaskedTextField,
   QuoteResultsProps,
   QuoteResultsTable,
+  SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
 import { QuoteType } from '@/constants';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
-import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined } from '@mui/icons-material';
-import { Box, Button, Container, Grid, InputAdornment, Stack, Typography } from '@mui/material';
-import { debounce } from 'lodash';
-import { useCallback, useEffect, useState } from 'react';
-import { EventType, FormProvider, useForm } from 'react-hook-form';
+import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
+import { Box, Button, Container, Grid, InputAdornment, Stack, TextField, Typography, debounce } from '@mui/material';
+import { isNumber } from 'lodash';
+import { useEffect, useMemo, useState } from 'react';
+import { Controller, EventType, FormProvider, useForm } from 'react-hook-form';
+import { NumericFormat } from 'react-number-format';
 
 export const QuoteResults = ({
   quote,
   saveQuoteDrawerProps,
+  saveAsQuoteDrawerProps,
   generateQuotePdfDrawerProps,
   results,
   onChange,
+  isSaved = false,
   isLoading = false,
 }: QuoteResultsProps) => {
   const [saveDrawerOpen, setSaveDrawerOpen] = useState(false);
+  const [saveAsDrawerOpen, setSaveAsDrawerOpen] = useState(false);
   const [editAssetDetailsDrawerOpen, setEditAssetDetailsDrawerOpen] = useState(false);
   const [editLoanRequirementsDrawerOpen, setEditLoanRequirementsDrawerOpen] = useState(false);
   const [applicantSituationDrawerOpen, setApplicantSituationDrawerOpen] = useState(false);
   const [generatePDFDrawerOpen, setGeneratePDFDrawerOpen] = useState(false);
   const isForBusiness = quote?.type === QuoteType.business;
-  const isSaved = typeof quote?.id === 'number';
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -98,31 +99,34 @@ export const QuoteResults = ({
     mode: 'onChange',
   });
   const {
-    formState: { errors },
-    register,
+    formState: { errors, isDirty },
     watch,
     handleSubmit,
   } = methods;
 
-  const debouncedHandleSubmit = useCallback(
+  const debouncedHandleSubmit = useMemo(
     () =>
       debounce(() => {
-        handleSubmit(onChange)();
-      }, 600)(),
+        handleSubmit(onChange, (errors) => console.log(errors))();
+      }, 600),
     [handleSubmit, onChange]
   );
 
   useEffect(() => {
     const subscription = watch((_value, { name, type }) => {
-      const isOriginationFeeOrCustomerRateReduction =
-        name === 'quoteCustomisation.originationFee' || name === 'quoteCustomisation.customerRateReduction';
+      const shouldSubmit =
+        (name === 'quoteCustomisation.originationFee' ||
+          name === 'quoteCustomisation.customerRateReduction' ||
+          name === 'quoteCustomisation.preferredRate') &&
+        type === ('change' as EventType) &&
+        isDirty;
 
-      if (isOriginationFeeOrCustomerRateReduction && type === ('input' as EventType)) {
+      if (shouldSubmit) {
         debouncedHandleSubmit();
       }
     });
     return () => subscription.unsubscribe();
-  }, [watch, debouncedHandleSubmit]);
+  }, [watch, debouncedHandleSubmit, isDirty]);
 
   return (
     <FormProvider {...methods}>
@@ -149,6 +153,7 @@ export const QuoteResults = ({
           setOpenState={setSaveDrawerOpen}
           {...saveQuoteDrawerProps}
         />
+        <SaveAsQuoteDrawer open={saveAsDrawerOpen} setOpenState={setSaveAsDrawerOpen} {...saveAsQuoteDrawerProps} />
         <GenerateQuotePdfDrawer
           id={quote?.id}
           name={quote?.templateDetails?.name || ''}
@@ -158,11 +163,11 @@ export const QuoteResults = ({
           setOpenState={setGeneratePDFDrawerOpen}
           {...generateQuotePdfDrawerProps}
         />
-        <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginBottom={2} marginTop={6}>
+        <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginBottom={2} marginTop={2}>
           <Box>
             <Typography variant={'h2'}>Quote Estimate</Typography>
             <Typography variant={'h4'} color="text.secondary">
-              {quote?.templateDetails.name || ' '}
+              {quote?.id ? quote?.templateDetails.name || ' ' : ' '}
             </Typography>
           </Box>
           <Stack direction={'row'} spacing={1}>
@@ -173,19 +178,33 @@ export const QuoteResults = ({
                 startIcon={<ContentCopyOutlined />}
                 onClick={() => setGeneratePDFDrawerOpen(true)}
               >
-                PDF
+                Generate PDF
               </Button>
             </Box>
-            <Box>
-              <Button
-                variant={'outlined'}
-                sx={{ marginTop: 1 }}
-                onClick={() => setSaveDrawerOpen(true)}
-                startIcon={<SaveAsOutlined />}
-              >
-                {isSaved ? 'Save As' : 'Save'}
-              </Button>
-            </Box>
+            {!quote?.template && (
+              <Box>
+                <Button
+                  variant={'outlined'}
+                  sx={{ marginTop: 1 }}
+                  onClick={() => setSaveDrawerOpen(true)}
+                  startIcon={<SaveOutlined />}
+                >
+                  Save
+                </Button>
+              </Box>
+            )}
+            {isSaved && (
+              <Box>
+                <Button
+                  variant={'outlined'}
+                  sx={{ marginTop: 1 }}
+                  onClick={() => setSaveAsDrawerOpen(true)}
+                  startIcon={<SaveAsOutlined />}
+                >
+                  Save As
+                </Button>
+              </Box>
+            )}
             <Box>
               <Button variant={'contained'} sx={{ marginTop: 1 }}>
                 Proceed to Application
@@ -207,13 +226,27 @@ export const QuoteResults = ({
                     error={!!errors.quoteCustomisation?.originationFee}
                     errorMessage={errors.quoteCustomisation?.originationFee?.message}
                     renderField={(error) => (
-                      <CurrencyField
-                        id="originationFee"
-                        fullWidth
-                        currencyOptions={{ precision: 0 }}
-                        placeholder="0"
-                        error={error}
-                        {...register('quoteCustomisation.originationFee')}
+                      <Controller
+                        name="quoteCustomisation.originationFee"
+                        render={({ field: { onChange, name, value } }) => (
+                          <NumericFormat
+                            fullWidth
+                            customInput={TextField}
+                            error={error}
+                            thousandSeparator={true}
+                            name={name}
+                            onValueChange={(v) => {
+                              onChange(v.value);
+                            }}
+                            variant="outlined"
+                            allowNegative={false}
+                            value={value}
+                            InputProps={{
+                              startAdornment: <InputAdornment position="start">$</InputAdornment>,
+                              inputProps: { style: { textAlign: 'right' } },
+                            }}
+                          />
+                        )}
                       />
                     )}
                   />
@@ -226,16 +259,29 @@ export const QuoteResults = ({
                       error={!!errors.quoteCustomisation?.preferredRate}
                       errorMessage={errors.quoteCustomisation?.preferredRate?.message}
                       renderField={(error) => (
-                        <MaskedTextField
-                          fullWidth
-                          id="preferredRate"
-                          maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 2 })}
-                          ptRegister={register('quoteCustomisation.preferredRate')}
-                          error={error}
-                          InputProps={{
-                            endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                            inputProps: { style: { textAlign: 'right' } },
-                          }}
+                        <Controller
+                          name="quoteCustomisation.preferredRate"
+                          render={({ field: { onChange, name, value } }) => (
+                            <NumericFormat
+                              customInput={TextField}
+                              error={error}
+                              name={name}
+                              onValueChange={(v) => {
+                                onChange(v.value);
+                              }}
+                              variant="outlined"
+                              min={0}
+                              max={10}
+                              allowNegative={false}
+                              decimalScale={2}
+                              value={value}
+                              fullWidth
+                              InputProps={{
+                                endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
+                                inputProps: { style: { textAlign: 'right' } },
+                              }}
+                            />
+                          )}
                         />
                       )}
                     />
@@ -248,16 +294,32 @@ export const QuoteResults = ({
                       error={!!errors.quoteCustomisation?.customerRateReduction}
                       errorMessage={errors.quoteCustomisation?.customerRateReduction?.message}
                       renderField={(error) => (
-                        <MaskedTextField
-                          fullWidth
-                          id="customerRateReduction"
-                          maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 2 })}
-                          ptRegister={register('quoteCustomisation.customerRateReduction')}
-                          error={error}
-                          InputProps={{
-                            endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                            inputProps: { style: { textAlign: 'right' } },
-                          }}
+                        <Controller
+                          name="quoteCustomisation.customerRateReduction"
+                          render={({ field: { onChange, name, value } }) => (
+                            <NumericFormat
+                              fullWidth
+                              customInput={TextField}
+                              error={error}
+                              name={name}
+                              onValueChange={(v) => {
+                                onChange(v.value);
+                              }}
+                              variant="outlined"
+                              isAllowed={(values) => {
+                                const { floatValue } = values;
+                                const isLessThan100 = isNumber(floatValue) && floatValue <= 100;
+                                return floatValue === undefined || isLessThan100;
+                              }}
+                              decimalScale={2}
+                              allowNegative={false}
+                              value={value}
+                              InputProps={{
+                                endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
+                                inputProps: { style: { textAlign: 'right' } },
+                              }}
+                            />
+                          )}
                         />
                       )}
                     />
@@ -306,7 +368,7 @@ export const QuoteResults = ({
                   <ApplicantSituationCardCommercial
                     verificationMethod={quote?.applicantSituationCommercial.incomeVerificationMethod}
                     gstRegistration={quote?.applicantSituationCommercial.gstRegistrationDate}
-                    businessType={quote?.applicantSituationCommercial.businessType}
+                    businessType={quote?.applicantSituationCommercial.employmentType}
                     assetBacked={quote?.applicantSituationCommercial.hasInvestmentProperty ? 'Yes' : 'No'}
                     creditDefaults={quote?.applicantSituationCommercial.creditDefaults}
                     previouslyBankrupt={quote?.applicantSituationCommercial.bankruptcyClaimed}

@@ -12,6 +12,7 @@ use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
@@ -76,7 +77,9 @@ interface CanRunQuotes
 
     public function abnRegisteredTerm(): ?DateTimeInterface;
 
-    public function gstRegistrationDate(): ?DateTimeInterface;
+    public function gstRegisteredTerm(): ?DateTimeInterface;
+
+    public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod;
 
     public function isGstRegistered(): ?bool;
 

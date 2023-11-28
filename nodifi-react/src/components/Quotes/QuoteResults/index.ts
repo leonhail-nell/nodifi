@@ -9,4 +9,5 @@ export * from './LoanRequirementsCard.component';
 export * from './QuoteResults.component';
 export * from './QuoteResults.types';
 export * from './QuoteResultsTable';
+export * from './SaveAsQuoteDrawer.component';
 export * from './SaveQuoteDrawer.component';

@@ -1,5 +1,5 @@
 import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
-import { KeyOfLenderLogosLowercase, LenderLogosLowercase } from '@/constants';
+import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug } from '@/constants';
 import { Box, Checkbox, CircularProgress, Stack } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -137,7 +137,7 @@ export function QuoteResultsTable({ results, loading, onChange, selectable = fal
                         maxWidth={70}
                         maxHeight={30}
                         justifySelf={'center'}
-                        src={LenderLogosLowercase[row.lender as KeyOfLenderLogosLowercase]}
+                        src={LenderLogosFromSlug[row.lender as KeyOfLenderLogosFromSlug]}
                         alt={row.lender}
                         loading="lazy"
                       />

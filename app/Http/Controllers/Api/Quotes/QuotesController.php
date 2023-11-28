@@ -38,7 +38,10 @@ class QuotesController
 
     public function run(RunQuoteRequest $request, RunQuote $runQuote)
     {
-        return ['results' => $runQuote($request), 'quoteInput' => $request->all()];
+        return [
+            ...$request->all(),
+            'results' => $runQuote($request),
+        ];
     }
 
     public function store(RunQuoteRequest $request, CreateQuoteSetting $createQuoteSetting)

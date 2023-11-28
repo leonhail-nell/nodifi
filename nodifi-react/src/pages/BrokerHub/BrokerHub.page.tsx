@@ -15,6 +15,7 @@ export const BrokerHubPage = () => {
           <Link id="assetFinanceLink" to={'/broker-hub/lmg-asset-finance-knowledge'}>
             <NavigationCard
               icon={Star}
+              type="vertical"
               title="LMG Asset Finance Knowledge"
               description="Search and filter through lender policies for consumer and commercial asset finance."
               sx={{ maxWidth: 350 }}
@@ -23,6 +24,7 @@ export const BrokerHubPage = () => {
           <Link to={'/broker-hub/lender-resources'}>
             <NavigationCard
               icon={Star}
+              type="vertical"
               title="Lender Resources"
               description="Access lender resources including contacts, rate cards and policy documents."
               sx={{ maxWidth: 350 }}
@@ -31,6 +33,7 @@ export const BrokerHubPage = () => {
           <Link to={'/broker-hub/broker-resources'}>
             <NavigationCard
               icon={Star}
+              type="vertical"
               title="Broker Resources"
               description="Access broker resources including compliance, commision schedules and invoicing information."
               sx={{ maxWidth: 350 }}

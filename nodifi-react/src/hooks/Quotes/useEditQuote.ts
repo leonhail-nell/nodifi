@@ -7,9 +7,15 @@ export const useEditQuote = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: CreateQuoteRequest) =>
-      client.patch<App.Data.Quotes.QuoteSettingDetailedData, CreateQuoteRequest>(`quotes/${data.id}`, data),
-    onSuccess: (data: App.Data.Quotes.QuoteSettingDetailedData) =>
-      queryClient.invalidateQueries({ queryKey: ['useGetQuote', data.id] }),
+    mutationKey: ['editQuote'],
+    mutationFn: (data: CreateQuoteRequest) => {
+      return client.patch<App.Data.Quotes.QuoteSettingDetailedData, CreateQuoteRequest>(`quotes/${data.id}`, data);
+    },
+    onSuccess: (data) => {
+      queryClient.setQueryData(['useGetQuote', data.id], data);
+    },
+    onSettled: (data) => {
+      queryClient.invalidateQueries(['useGetQuotes', data?.id]);
+    },
   });
 };

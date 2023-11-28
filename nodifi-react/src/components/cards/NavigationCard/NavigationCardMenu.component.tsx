@@ -9,12 +9,14 @@ export const NavigationCardMenu = ({ menuItems, ...rest }: NavigationCardMenuPro
     event.stopPropagation();
     setAnchorEl(event.currentTarget);
   };
-  const handleClose = () => {
+  const handleClose = (e: MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
     setAnchorEl(null);
   };
-  const handleClickItem = (item: NavigationCardMenuItem) => {
+  const handleClickItem = (item: NavigationCardMenuItem, e: MouseEvent<HTMLElement>) => {
+    e.stopPropagation();
     item.onClick();
-    handleClose();
+    handleClose(e);
   };
 
   return (
@@ -39,7 +41,7 @@ export const NavigationCardMenu = ({ menuItems, ...rest }: NavigationCardMenuPro
       >
         <MenuList>
           {menuItems?.map((item) => (
-            <MenuItem key={item.text} onClick={() => handleClickItem(item)}>
+            <MenuItem key={item.text} onClick={(e) => handleClickItem(item, e)}>
               <ListItemIcon>
                 <item.icon />
               </ListItemIcon>

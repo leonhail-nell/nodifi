@@ -12,6 +12,7 @@ use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
@@ -199,9 +200,14 @@ trait CreatesQuote
         return $this->input('abnRegisteredTerm');
     }
 
-    public function gstRegistrationDate(): ?DateTimeInterface
+    public function gstRegisteredTerm(): ?DateTimeInterface
     {
-        return $this->input('gstRegistrationDate');
+        return $this->input('gstRegisteredTerm');
+    }
+
+    public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod
+    {
+        return IncomeVerificationMethod::from($this->input('businessIncomeVerificationMethod'));
     }
 
     public function isGstRegistered(): ?bool

@@ -10,6 +10,13 @@ export function ApplicantSituationCard({
   previouslyBankrupt,
   creditScore,
 }: ApplicantSituationCardProps) {
+  const previouslyBankruptText = (previouslyBankrupt?: boolean) => {
+    if (previouslyBankrupt === undefined) {
+      return '-';
+    }
+    return previouslyBankrupt ? 'Yes' : 'No';
+  };
+
   return (
     <Grid container spacing={2}>
       <Grid item lg={4} md={6} xs={12}>
@@ -25,7 +32,7 @@ export function ApplicantSituationCard({
         <KeyValue keyText={'Credit History'} valueText={creditHistory || '-'} />
       </Grid>
       <Grid item lg={4} md={6} xs={12}>
-        <KeyValue keyText={'Previously Bankrupt'} valueText={previouslyBankrupt ? 'Yes' : 'No'} />
+        <KeyValue keyText={'Previously Bankrupt'} valueText={previouslyBankruptText(previouslyBankrupt)} />
       </Grid>
       <Grid item lg={4} md={6} xs={12}>
         <KeyValue keyText={'Credit Score'} valueText={creditScore || '-'} />
