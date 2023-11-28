@@ -11,7 +11,7 @@ import Carousel from 'primevue/carousel';
 import Dropdown from 'primevue/dropdown';
 import InputNumber from 'primevue/inputnumber';
 import ProgressSpinner from 'primevue/progressspinner';
-import { ref, watch, watchEffect } from 'vue';
+import { onActivated, ref, watch, watchEffect } from 'vue';
 import { Logo } from '..';
 
 const props = defineProps<{
@@ -35,6 +35,11 @@ const quote = ref<App.Data.Quotes.ResultData>();
 const { renderComponent, visible } = useCarouselResponsive(props.widgetContainerRef, 3);
 
 watchEffect(() => {
+  resultsLoanAmount.value = props.defaultAmount;
+  resultsLoanTerm.value = props.defaultTerm;
+});
+
+onActivated(() => {
   resultsLoanAmount.value = props.defaultAmount;
   resultsLoanTerm.value = props.defaultTerm;
 });
