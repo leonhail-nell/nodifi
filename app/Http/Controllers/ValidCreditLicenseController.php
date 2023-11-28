@@ -13,6 +13,8 @@ use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use Exception;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ValidCreditLicenseController extends Controller
 {
@@ -35,7 +37,12 @@ class ValidCreditLicenseController extends Controller
 
             return response()->json(['message' => 'Valid credit license details'], Response::HTTP_OK);
 
-        } catch (Exception) {
+        } catch (Throwable $e) {
+            Log::error('Incomplete Broker Credit License', [
+                'application' => $application->guid,
+                'error' => $e->getMessage(),
+            ]);
+
             return response()->json(['message' => 'Credit license not configured.'], Response::HTTP_BAD_REQUEST);
         }
     }

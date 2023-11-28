@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Controllers\PrivacyDisclosures;
+namespace Tests\Feature\Controllers;
 
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -53,6 +53,27 @@ class ValidCreditLicenseTest extends TenantedTestCase
         );
 
         Passport::actingAs($this->resolveActor('admin'));
+        $this
+            ->getJson(route('applications.valid-credit-license', [
+                $person->application,
+            ]))
+            ->assertStatus(Response::HTTP_BAD_REQUEST);
+    }
+
+    /** @test */
+    public function it_handles_type_error_with_incomplete_SF_data()
+    {
+        $user = User::factory()->create(['username' => 'LMAF.069697']);
+
+        /** @var \App\Models\Application\Person */
+        $person = Person::factory()->for(Application::factory(['owner_user_id' => $user->id]))->create();
+
+        $person->privacyDisclosures()->save(
+            PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
+        );
+
+        Passport::actingAs($this->resolveActor('admin'));
+
         $this
             ->getJson(route('applications.valid-credit-license', [
                 $person->application,
