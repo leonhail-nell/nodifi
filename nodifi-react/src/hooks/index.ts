@@ -13,5 +13,6 @@ export * from './useDocuments';
 export * from './useGlassesGuide';
 export * from './useLenderResources';
 export * from './useLenders';
+export * from './useServiceabilityCalculator';
 export * from './useStepper';
 export * from './useSuggestedTarget';

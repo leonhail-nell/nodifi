@@ -15,6 +15,7 @@
 //    return $request->user();
 //});
 
+use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\Csp\AutomaticPolicy;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
@@ -59,6 +60,7 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LeadsController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\NodifiCxController;
+use App\Http\Controllers\Pages\ServicingCalculatorController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\QuoteSettingsController;
 use App\Http\Controllers\SimpleKycPdfReport;
@@ -261,6 +263,7 @@ Route::middleware([
                 ->name('brokerage-and-origination-invoice.suggested-target');
         });
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
+        Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
     });
 
     Route::middleware([

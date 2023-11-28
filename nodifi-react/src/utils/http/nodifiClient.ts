@@ -51,7 +51,6 @@ export class NodifiClient implements HttpClientInterface {
       params: params,
       data: data,
     });
-
     return response.data;
   }
 }

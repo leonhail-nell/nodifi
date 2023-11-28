@@ -161,7 +161,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
-            Route::post('servicing-calculator', [ServicingCalculatorController::class, 'calculate'])->name('servicing-calculator.calculate');
             Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
 
             // Download documents.
@@ -179,6 +178,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
             Route::get('application-status-map', ApplicationStatusController::class)->name('application-status-map');
             Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
-        })->middleware(EnsureFrontendRequestsAreStateful::class);
+    })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

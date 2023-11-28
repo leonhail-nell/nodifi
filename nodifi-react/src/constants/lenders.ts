@@ -1,49 +1,84 @@
 import acl from '../../../public/assets/lender/img/lender-logo-acl.png';
 import afs from '../../../public/assets/lender/img/lender-logo-afs.png';
+import afsWhite from '../../../public/assets/lender/img/lender-logo-afs_white.png';
 import alexbank from '../../../public/assets/lender/img/lender-logo-alexbank.png';
 import ammf from '../../../public/assets/lender/img/lender-logo-ammf.png';
 import angle from '../../../public/assets/lender/img/lender-logo-angle.png';
 import anz from '../../../public/assets/lender/img/lender-logo-anz.png';
 import azora from '../../../public/assets/lender/img/lender-logo-azora.png';
+import azoraWhite from '../../../public/assets/lender/img/lender-logo-azora_white.png';
 import banjo from '../../../public/assets/lender/img/lender-logo-banjo.png';
 import bizcap from '../../../public/assets/lender/img/lender-logo-bizcap.png';
 import boq from '../../../public/assets/lender/img/lender-logo-boq.png';
+import byob from '../../../public/assets/lender/img/lender-logo-byob.png';
+import byobLmg from '../../../public/assets/lender/img/lender-logo-byob_lmg.png';
 import capital from '../../../public/assets/lender/img/lender-logo-capital.png';
 import cba from '../../../public/assets/lender/img/lender-logo-cba.png';
+import cba2 from '../../../public/assets/lender/img/lender-logo-cba_2.png';
+import cfa from '../../../public/assets/lender/img/lender-logo-cfa.png';
+import choice from '../../../public/assets/lender/img/lender-logo-choice.png';
 import earlypay from '../../../public/assets/lender/img/lender-logo-earlypay.png';
+import earlypayWhite from '../../../public/assets/lender/img/lender-logo-earlypay_white.png';
 import emotor from '../../../public/assets/lender/img/lender-logo-emotor.png';
+import fast from '../../../public/assets/lender/img/lender-logo-fast.png';
 import financeone from '../../../public/assets/lender/img/lender-logo-finance-one.png';
+import financeoneWhite from '../../../public/assets/lender/img/lender-logo-financeone_white.png';
 import firstmac from '../../../public/assets/lender/img/lender-logo-first-mac.png';
+import firstmacWhite from '../../../public/assets/lender/img/lender-logo-firstmac_white.png';
 import flexi from '../../../public/assets/lender/img/lender-logo-flexi.png';
 import gedda from '../../../public/assets/lender/img/lender-logo-gedda.png';
+import geddamoney from '../../../public/assets/lender/img/lender-logo-geddamoney.png';
 import greenlight from '../../../public/assets/lender/img/lender-logo-greenlight.png';
+import greenlightWhite from '../../../public/assets/lender/img/lender-logo-greenlight_white.png';
 import grow from '../../../public/assets/lender/img/lender-logo-grow.png';
 import judobank from '../../../public/assets/lender/img/lender-logo-judobank.png';
 import latitude from '../../../public/assets/lender/img/lender-logo-latitude.png';
 import liberty from '../../../public/assets/lender/img/lender-logo-liberty.png';
+import libertyWhite from '../../../public/assets/lender/img/lender-logo-liberty_white.png';
+import lmg from '../../../public/assets/lender/img/lender-logo-lmg.png';
+import lmgaf from '../../../public/assets/lender/img/lender-logo-lmgaf.png';
+import loanmarket from '../../../public/assets/lender/img/lender-logo-loanmarket.png';
 import macquarie from '../../../public/assets/lender/img/lender-logo-macquarie.png';
+import medezi from '../../../public/assets/lender/img/lender-logo-medezi.png';
 import medfin from '../../../public/assets/lender/img/lender-logo-medfinfinance.png';
 import metro from '../../../public/assets/lender/img/lender-logo-metro.png';
+import metroWhite from '../../../public/assets/lender/img/lender-logo-metro_white.png';
 import money3 from '../../../public/assets/lender/img/lender-logo-money-3.png';
 import moneyplace from '../../../public/assets/lender/img/lender-logo-money-place.png';
 import morris from '../../../public/assets/lender/img/lender-logo-morris.png';
 import moula from '../../../public/assets/lender/img/lender-logo-moula.png';
+import moulaWhite from '../../../public/assets/lender/img/lender-logo-moula_white.png';
 import multipli from '../../../public/assets/lender/img/lender-logo-multipli.png';
+import mycrm from '../../../public/assets/lender/img/lender-logo-mycrm.png';
 import nab from '../../../public/assets/lender/img/lender-logo-nab.png';
+import nectar from '../../../public/assets/lender/img/lender-logo-nectar.png';
+import nodifi from '../../../public/assets/lender/img/lender-logo-nodifi.png';
 import nowfinance from '../../../public/assets/lender/img/lender-logo-now-finance.png';
 import ondeck from '../../../public/assets/lender/img/lender-logo-ondeck.png';
+import onlineloans from '../../../public/assets/lender/img/lender-logo-onlineloans.png';
 import pepper from '../../../public/assets/lender/img/lender-logo-pepper.png';
+import peppermoney2 from '../../../public/assets/lender/img/lender-logo-peppermoney_2.png';
+import plan from '../../../public/assets/lender/img/lender-logo-plan.png';
 import plenti from '../../../public/assets/lender/img/lender-logo-plenti.png';
+import plentiWhite from '../../../public/assets/lender/img/lender-logo-plenti_white.png';
 import prospa from '../../../public/assets/lender/img/lender-logo-prospa.png';
 import resimac from '../../../public/assets/lender/img/lender-logo-resimac.png';
 import scotpac from '../../../public/assets/lender/img/lender-logo-scotpac.png';
 import selco from '../../../public/assets/lender/img/lender-logo-selco.png';
 import shift from '../../../public/assets/lender/img/lender-logo-shift.png';
-import societyone from '../../../public/assets/lender/img/lender-logo-society-one.png';
+import shiftWhite from '../../../public/assets/lender/img/lender-logo-shift_white.png';
+import simplekyc from '../../../public/assets/lender/img/lender-logo-simplekyc.png';
+import {
+  default as societyOne,
+  default as societyone,
+} from '../../../public/assets/lender/img/lender-logo-society-one.png';
 import thornmoney from '../../../public/assets/lender/img/lender-logo-thornmoney.png';
+import thornmoney2 from '../../../public/assets/lender/img/lender-logo-thornmoney_2.png';
 import westpac from '../../../public/assets/lender/img/lender-logo-westpac.png';
 import wisr from '../../../public/assets/lender/img/lender-logo-wisr.png';
+import wisrWhite from '../../../public/assets/lender/img/lender-logo-wisr_white.png';
 import zip from '../../../public/assets/lender/img/lender-logo-zip.png';
+import zipWhite from '../../../public/assets/lender/img/lender-logo-zip_white.png';
 
 export const LENDER_RESOURCES_FOLDER_ID = '219624292607';
 
@@ -143,6 +178,83 @@ export const LenderLogosFromSlug = {
   westpac: westpac,
   wisr: wisr,
   zip: zip,
+} as const;
+
+export const LenderResultsLogo = {
+  acl: acl,
+  afs: afs,
+  afs_white: afsWhite,
+  alexbank: alexbank,
+  yamaha: ammf,
+  angle: angle,
+  anz: anz,
+  azora: azora,
+  azora_white: azoraWhite,
+  banjo: banjo,
+  bizcap: bizcap,
+  byob: byob,
+  byob_lmg: byobLmg,
+  cba: cba,
+  cba_2: cba2,
+  cfa: cfa,
+  choice: choice,
+  earlypay: earlypay,
+  earlypay_white: earlypayWhite,
+  fast: fast,
+  finance1: financeone,
+  financeone_white: financeoneWhite,
+  'first-mac': firstmac,
+  firstmac_white: firstmacWhite,
+  flexi: flexi,
+  gedda: gedda,
+  geddamoney: geddamoney,
+  gla: greenlight,
+  greenlight_white: greenlightWhite,
+  grow: grow,
+  latitude: latitude,
+  liberty: liberty,
+  liberty_white: libertyWhite,
+  lmg: lmg,
+  lmgaf: lmgaf,
+  loanmarket: loanmarket,
+  macquarie: macquarie,
+  medezi: medezi,
+  metro: metro,
+  metro_white: metroWhite,
+  money3: money3,
+  moneyplace: moneyplace,
+  morris: morris,
+  moula: moula,
+  moula_white: moulaWhite,
+  multipli: multipli,
+  mycrm: mycrm,
+  nab: nab,
+  nectar: nectar,
+  nodifi: nodifi,
+  nodifi_logo: nodifi,
+  nodifi_white: nodifi,
+  'now-finance': nowfinance,
+  ondeck: ondeck,
+  onlineloans: onlineloans,
+  pepper: pepper,
+  peppermoney_2: peppermoney2,
+  plan: plan,
+  plenti: plenti,
+  plenti_white: plentiWhite,
+  prospa: prospa,
+  resimac: resimac,
+  selco: selco,
+  shift: shift,
+  shift_white: shiftWhite,
+  simplekyc: simplekyc,
+  'society-one': societyOne,
+  thornmoney: thornmoney,
+  thornmoney_2: thornmoney2,
+  westpac: westpac,
+  wisr: wisr,
+  wisr_white: wisrWhite,
+  zip: zip,
+  zip_white: zipWhite,
 } as const;
 
 export type KeyOfLenderLogosFromSlug = keyof typeof LenderLogosFromSlug;
