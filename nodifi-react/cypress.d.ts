@@ -8,6 +8,8 @@ declare global {
   namespace Cypress {
     interface Chainable {
       mount: typeof mount;
+      mockEndpoint: (mocks: object[]) => void;
+      resetMockService: () => void;
     }
   }
 }

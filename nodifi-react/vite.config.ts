@@ -15,9 +15,8 @@ export default defineConfig({
       name: 'nodifi-react',
       filename: 'remoteEntry.js',
       exposes: {
-        './BrokerHub': './src/features/resources/BrokerHub/BrokerHub.component.tsx',
+        './BrokerHub': './src/features/BrokerHub/BrokerHub.component.tsx',
         './withBaseProviders': './src/utils/common/withBaseProviders.tsx',
-        './NodifiClient': './src/utils/http/nodifiClient.ts',
       },
       shared: [],
     }),
@@ -51,6 +50,6 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ['@mui/material', 'react', 'react-dom'],
+    include: ['@mui/material', 'react', 'react-dom', 'react-route-dom', 'msw', '@emotion/react', '@emotion/styled'],
   },
 });

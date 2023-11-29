@@ -1,6 +1,5 @@
-import { DataGroup, NavigationCard } from '@/components';
+import { DataGroup, LoanTypeSelector, NavigationCard } from '@/components';
 import { ApplicantType, DEFAULT_INDEX, LoanType } from '@/constants';
-import { LoanTypeSelector } from '@/pages/BrokerHub/components';
 import { useBrokerHubContext } from '@/providers';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { Business, Work } from '@mui/icons-material';

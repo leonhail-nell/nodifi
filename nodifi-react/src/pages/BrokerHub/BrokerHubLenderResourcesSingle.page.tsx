@@ -1,8 +1,7 @@
-import { LenderResource } from '@/components';
+import { BusinessContacts, IndividualContacts, LenderResource, Resources } from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
-import { BusinessContacts, IndividualContacts, Resources } from '@/pages/BrokerHub/components';
-import { BusinessContactsProps, IndividualContactsData, TabPanelProps } from '@/pages/BrokerHub/types';
+import { BusinessContactsProps, IndividualContactsData, TabPanelProps } from '@/pages';
 import { KeyOfLenderLogos } from '@/types';
 import { Business, FolderOutlined, KeyboardBackspaceOutlined, PeopleAltOutlined } from '@mui/icons-material';
 import { Box, Container, IconButton, Stack, Tab, Tabs, Typography } from '@mui/material';

@@ -1,7 +1,6 @@
-import { LenderResource } from '@/components';
+import { LenderResource, LenderResourcesSearch } from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
-import { LenderResourcesSearch } from '@/pages/BrokerHub/components';
 import { KeyOfLenderLogos } from '@/types';
 import { Box, Stack, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';

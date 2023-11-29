@@ -20,6 +20,7 @@ import './commands';
 // require('./commands')
 
 import { mount } from 'cypress/react18';
+import * as MockService from '../../src/utils/Services/mock.service';
 
 // Augment the Cypress namespace to include type definitions for
 // your custom command.
@@ -29,11 +30,22 @@ declare global {
   namespace Cypress {
     interface Chainable {
       mount: typeof mount;
+      mockEndpoint: (mocks: object[]) => void;
+      resetMockService: () => void;
     }
   }
 }
 
 Cypress.Commands.add('mount', mount);
 
-// Example use:
-// cy.mount(<MyComponent />)
+Cypress.Commands.add('mockEndpoint', (mocks: any) => {
+  MockService.startMockService();
+
+  mocks.forEach(({ method, endpoint, response }) => {
+    MockService.mockEndpoint(method, endpoint, response);
+  });
+});
+
+Cypress.Commands.add('resetMockService', () => {
+  MockService.resetHandlers();
+});

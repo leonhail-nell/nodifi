@@ -1,0 +1,61 @@
+import { HttpClientInterface, HttpMethod } from '@/utils';
+import axios, { AxiosInstance } from 'axios';
+
+export interface NodifiClientProps {
+  baseUrl: string;
+  token?: string;
+}
+
+export class NodifiClient implements HttpClientInterface {
+  private axios: AxiosInstance;
+
+  public constructor({ baseUrl, token }: NodifiClientProps) {
+    const bearerToken = token || window.auth?.authStateManager.getAuthState().accessToken.accessToken;
+
+    this.axios = axios.create({
+      baseURL: baseUrl,
+      withCredentials: false,
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${bearerToken}`,
+      },
+    });
+  }
+
+  public async get<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload> {
+    return await this.request<ResponsePayload, RequestPayload>('get', endpoint, data);
+  }
+
+  public async post<ResponsePayload, RequestPayload>(
+    endpoint: string,
+    data?: RequestPayload
+  ): Promise<ResponsePayload> {
+    return await this.request<ResponsePayload, RequestPayload>('post', endpoint, undefined, data);
+  }
+
+  public async patch<ResponsePayload, RequestPayload>(
+    endpoint: string,
+    data?: RequestPayload
+  ): Promise<ResponsePayload> {
+    return await this.request<ResponsePayload, RequestPayload>('patch', endpoint, undefined, data);
+  }
+
+  public async delete<ResponsePayload, RequestPayload>(
+    endpoint: string,
+    data?: RequestPayload
+  ): Promise<ResponsePayload> {
+    return await this.request<ResponsePayload, RequestPayload>('delete', endpoint, data);
+  }
+
+  private async request<T, U>(method: HttpMethod, endpoint: string, params?: U, data?: U): Promise<T> {
+    const response = await this.axios.request<T>({
+      url: endpoint,
+      method,
+      params,
+      data,
+    });
+
+    return response.data;
+  }
+}

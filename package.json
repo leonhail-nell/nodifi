@@ -1,9 +1,6 @@
 {
   "private": true,
-  "workspaces": [
-    "resources",
-    "nodifi-react"
-  ],
+  "workspaces": ["resources", "nodifi-react"],
   "scripts": {
     "pdf": "npx mix",
     "generate": "php artisan app:generate-typescript && php artisan trail:generate"

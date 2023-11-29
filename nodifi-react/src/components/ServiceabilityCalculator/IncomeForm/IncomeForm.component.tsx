@@ -1,6 +1,6 @@
 import { CurrencyField, FieldWrapper } from '@/components';
-import { ServiceabilityCalculatorFormWrapperSchemaType } from '@/features/serviceabilityCalculator/ServiceabilityCalculator/ServiceabilityCalculator.schema';
-import Info from '@mui/icons-material/Info';
+import { ServiceabilityCalculatorSchemaType } from '@/features';
+import { Info } from '@mui/icons-material';
 import { Box, Tooltip, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
@@ -14,7 +14,7 @@ export const IncomeForm = ({
   const {
     formState: { errors },
     register,
-  } = useFormContext<ServiceabilityCalculatorFormWrapperSchemaType>();
+  } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
     <>

@@ -1,5 +1,5 @@
 import { FieldWrapper, MaskedTextField } from '@/components';
-import { ServiceabilityCalculatorFormWrapperSchemaType } from '@/features/serviceabilityCalculator/ServiceabilityCalculator/ServiceabilityCalculator.schema';
+import { ServiceabilityCalculatorSchemaType } from '@/features';
 import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,
@@ -14,7 +14,7 @@ export const ApplicationInformationForm = () => {
     formState: { errors },
     control,
     register,
-  } = useFormContext<ServiceabilityCalculatorFormWrapperSchemaType>();
+  } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
     <>

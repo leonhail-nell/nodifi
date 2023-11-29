@@ -14,6 +14,7 @@ resources/js/Types/enums.ts
 
 nodifi-react/node_modules
 nodifi-react/build
+nodifi-react/storybook-static
 nodifi-react/src/types/routes.d.ts
 nodifi-react/src/types/generated.d.ts
 nodifi-react/src/types/enums.ts
@@ -24,6 +25,7 @@ nodifi-react/src/types/enums.ts
 /public/hot
 /public/release
 /public/storage
+/public/storybook
 /public/vendor/xhprof
 /public/widget
 /public/nodifi

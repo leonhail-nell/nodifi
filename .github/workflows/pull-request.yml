@@ -361,7 +361,7 @@ jobs:
       - run: npm install -g yarn
       - run: yarn
       - run: yarn generate
-      - run: yarn workspace nodifi-react cypress
+      - run: yarn workspace nodifi-react cypress:component
   dusk:
     runs-on: ubuntu-20.04
     needs: ["changed-files"]

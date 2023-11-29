@@ -1,0 +1,53 @@
+import { withBaseProviders } from '@/utils';
+import { LenderResultsDataFactory } from '@/utils/Factories';
+import { ServiceabilityCalculator } from './ServiceabilityCalculator.component';
+
+describe('ServiceabilityCalculatorFormWrapper', () => {
+  const WrappedComponent = withBaseProviders(ServiceabilityCalculator, {
+    baseUrl: 'http://localhost/',
+    token: '',
+  });
+
+  before(() => {
+    cy.mockEndpoint([
+      {
+        method: 'post',
+        endpoint: 'http:///localhost/servicing-calculator',
+        response: LenderResultsDataFactory.createMany(20),
+      },
+    ]);
+  });
+
+  beforeEach(() => cy.mount(<WrappedComponent />));
+
+  it('renders and contains correct fields', () => {
+    cy.viewport(1280, 768);
+    cy.contains('Number of Applicants').should('exist');
+    cy.contains('Relationship Status').should('exist');
+    cy.contains('Number of Dependants').should('exist');
+    cy.contains('Residential Status').should('exist');
+    cy.contains('Monthly Accommodation').should('exist');
+    cy.contains('Credit Card Limit').should('exist');
+    cy.contains('Other Monthly Liabilities').should('exist');
+    cy.contains('Monthly General Living').should('exist');
+    cy.contains('Net Monthly (primary applicant)').should('exist');
+    cy.contains('New Payment Estimate').should('exist');
+
+    cy.contains('Net Monthly (secondary applicant)').should('not.exist');
+    cy.contains('Mortgage Balance').should('not.exist');
+  });
+  it('toggles secondary applicant field', () => {
+    cy.viewport(1280, 768);
+    cy.get('#multipleApplicant').click();
+    cy.contains('Net Monthly (secondary applicant)').should('exist');
+    cy.get('#singleApplicant').click();
+    cy.contains('Net Monthly (secondary applicant)').should('not.exist');
+  });
+  it('toggles mortgage field', () => {
+    cy.viewport(1280, 768);
+    cy.get('#residentialStatusField').click().type('{downArrow}{downArrow}{enter}');
+    cy.contains('Mortgage Balance').should('exist');
+    cy.get('#residentialStatusField').click().type('{upArrow}{upArrow}{enter}');
+    cy.contains('Mortgage Balance').should('not.exist');
+  });
+});

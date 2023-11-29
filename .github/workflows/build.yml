@@ -8,8 +8,8 @@ jobs:
   build:
     strategy:
       matrix:
-        php-versions: ['8.2']
-        node-versions: ['18']
+        php-versions: ["8.2"]
+        node-versions: ["18"]
       fail-fast: false
     runs-on: ubuntu-20.04
     steps:
@@ -32,7 +32,7 @@ jobs:
       - name: Cache Node Dependencies
         uses: actions/cache@v3
         with:
-          path: 'node_modules'
+          path: "node_modules"
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
       - name: Install PHP Dependencies
         run: |
@@ -58,6 +58,8 @@ jobs:
           yarn pdf
           yarn generate
           yarn workspace nodifi-react build
+          yarn workspace nodifi-react build-storybook
+          yarn workspace nodifi-react build-files
           yarn workspace nodifi-inertia widget:build
           yarn workspace nodifi-inertia build
       - name: Upload Sourcemaps to Datadog
@@ -76,7 +78,7 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ env.RELEASE_NAME }}
-          tag_prefix: ''
+          tag_prefix: ""
       - name: Create Release
         # https://github.com/softprops/action-gh-release
         uses: softprops/action-gh-release@v1

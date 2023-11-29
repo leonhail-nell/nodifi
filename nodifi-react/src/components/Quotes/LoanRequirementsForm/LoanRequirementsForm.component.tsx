@@ -7,7 +7,7 @@ import {
 } from '@/components';
 import { LoanTermOptions } from '@/constants';
 import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
-import { transformNumberToCurrency } from '@/utils/masks';
+import { transformNumberToCurrency } from '@/utils';
 import { maskitoNumberOptionsGenerator, maskitoParseNumber } from '@maskito/kit';
 import { Autocomplete, Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { grey } from '@mui/material/colors';

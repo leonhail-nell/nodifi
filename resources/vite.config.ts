@@ -9,6 +9,15 @@ export default defineConfig({
     target: 'esnext',
     sourcemap: true,
     outDir: '../public/build',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react'],
+          'react-dom': ['react-dom'],
+          'nodifi-react': ['nodifi-react'],
+        },
+      },
+    },
   },
   resolve: {
     alias: {

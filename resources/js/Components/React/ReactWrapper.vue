@@ -1,9 +1,9 @@
 <script setup lang="tsx">
 import { useSharedData } from '@/Composables';
-import { NodifiClient, withBaseProviders, withBrowserRouter } from 'nodifi-react';
+import { withBaseProviders, withBrowserRouter } from 'nodifi-react';
 import { createElement, type ElementType } from 'react';
 import ReactDOM from 'react-dom';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{
   component: ElementType;
@@ -15,13 +15,15 @@ const { tenant } = useSharedData();
 
 const reactRoot = ref<Element | null>(null);
 
-const client = computed(() => {
-  return new NodifiClient(`${tenant.nodifiDataUrl}/api/v2`, props.token ?? '');
-});
-
 onMounted(() => {
   ReactDOM.render(
-    createElement(withBaseProviders(withBrowserRouter(props.component), client.value), { ...props.data }),
+    createElement(
+      withBaseProviders(withBrowserRouter(props.component), {
+        baseUrl: `${tenant.nodifiDataUrl}/api/v2`,
+        token: props.token,
+      }),
+      { ...props.data }
+    ),
     reactRoot.value
   );
 });
