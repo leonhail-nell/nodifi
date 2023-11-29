@@ -58,7 +58,6 @@ jobs:
           yarn pdf
           yarn generate
           yarn workspace nodifi-react build
-          yarn workspace nodifi-react build-storybook
           yarn workspace nodifi-react build-files
           yarn workspace nodifi-inertia widget:build
           yarn workspace nodifi-inertia build
