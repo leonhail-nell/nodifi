@@ -83,7 +83,7 @@ Route::middleware([
     PreventAccessFromTenantDomains::class,
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
-    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class . ':' . AutomaticPolicy::class]);
+    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
     Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
     Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
@@ -182,7 +182,6 @@ Route::middleware([
                 Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
                 Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
             });
-
 
             Route::prefix('applications')->name('applications.')->group(function () {
                 Route::get('{application:guid}/supporting-documents', SupportingDocumentsController::class)->name('supporting-documents');

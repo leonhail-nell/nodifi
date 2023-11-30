@@ -405,8 +405,8 @@ final class EstimateOfferTest extends ApplicationSubmission
     public function addressStatusProvider(): array
     {
         return [
-            'homeOwnerWithMortgage' => ['homeowner with mortgage', 'Mortgage - Owner Occupied'],
-            'homeOwnerWithoutMortgage' => ['homeowner without mortgage', 'Own Outright'],
+            'homeOwnerWithMortgage' => ['home owner with mortgage', 'Mortgage - Owner Occupied'],
+            'homeOwnerWithoutMortgage' => ['home owner without mortgage', 'Own Outright'],
             'renting' => ['renting', 'Renter - Agent'],
         ];
     }
