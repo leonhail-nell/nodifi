@@ -1,16 +1,39 @@
 import { Factory as BaseFactory, GroupDataFactory, UserSettingDataFactory } from '@/utils/Factories';
 import { faker } from '@faker-js/faker';
 
-class Factory extends BaseFactory<App.Data.UserData> {
+class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.TenantData }> {
   protected override definition() {
     return {
-      id: faker.helpers.unique(faker.number.int),
-      name: faker.person.fullName(),
-      username: faker.internet.userName(),
-      email: faker.internet.email(),
-      groups: GroupDataFactory.createMany(2),
-      userSettings: UserSettingDataFactory.create(),
-      defaultGroup: null,
+      user: {
+        id: faker.helpers.unique(faker.number.int),
+        name: faker.person.fullName(),
+        username: faker.internet.userName(),
+        email: faker.internet.email(),
+        groups: GroupDataFactory.createMany(2),
+        userSettings: UserSettingDataFactory.create(),
+        defaultGroup: null,
+      },
+      tenant: {
+        id: 'tenant',
+        name: 'Nodifi Testing Tenant',
+        subdomain: 'nodifi',
+        nodifiCloudUrl: '',
+        nodifiDataUrl: '',
+        theme: {
+          logo: 'lmgaf',
+          primaryColour: '#327E73',
+          secondaryColour: '#416A9F',
+          tertiaryColour: '#EA9B7B',
+          sidebarColour: '#E8E8E8',
+          sidebarTextColour: '#000000',
+        },
+        features: {
+          brokerBible: true,
+          serviceabilityCalculator: false,
+          fillApplication: false,
+          loginWithMyCrm: true,
+        },
+      },
     };
   }
 
@@ -20,7 +43,7 @@ class Factory extends BaseFactory<App.Data.UserData> {
 
       return {
         ...obj,
-        groups: [...obj.groups, defaultGroup],
+        groups: [...obj.user.groups, defaultGroup],
         defaultGroup,
       };
     });

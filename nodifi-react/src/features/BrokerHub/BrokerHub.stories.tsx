@@ -1,4 +1,4 @@
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { withMemoryRouter } from '@/utils/common/withMemoryRouter';
 import { Container } from '@mui/material';
 import type { Args, StoryFn, StoryObj } from '@storybook/react';
@@ -12,11 +12,10 @@ const meta = {
   decorators: [
     (Story: StoryFn, args: Args) => (
       <Container sx={{ display: 'flex', height: '100vh' }}>
-        {withBaseProviders(Story, { baseUrl: 'http://localhost/', token: '' })(args) as ReactElement}
+        {withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}
       </Container>
     ),
     (Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/broker-hub'])(args) as ReactElement,
-    withNodifiTheme,
     withMockService,
   ],
   tags: ['features', 'brokerhub'],
@@ -36,7 +35,7 @@ export const BrokerHubLanding: Story = {
     mocks: [
       {
         method: 'get',
-        endpoint: 'http://localhost/lender-resources/broker-bible',
+        endpoint: '/lender-resources/broker-bible',
         response: { data: [...consumerResources, ...commercialResources] },
       },
     ],

@@ -14,6 +14,8 @@ export const withMockService = (Story: FC, context: StoryContext): JSX.Element =
 
   MockService.resetHandlers();
 
+  MockService.mockEndpoint('get', '/users/current-user', null);
+
   const mocks = context.parameters?.mocks as MockParameter[] | undefined;
 
   if (mocks) {

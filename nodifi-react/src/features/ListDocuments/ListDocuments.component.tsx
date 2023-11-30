@@ -27,13 +27,14 @@ export const ListDocuments = ({ applicationGuid, onDocumentClick }: ListDocument
 
       <Grid container rowSpacing={2} columnSpacing={2}>
         {documentsToDisplay.map((document) => (
-          <Grid item xs={12} sm={6} lg={3} key={document}>
+          <Grid item xs={12} sm={6} lg={6} key={document}>
             <NavigationCard
               title={document}
               description={descriptionMap(document)}
               variant="outlined"
               icon={DocumentScanner}
               onClick={() => onDocumentClick(document)}
+              noWrapText={false}
             ></NavigationCard>
           </Grid>
         ))}

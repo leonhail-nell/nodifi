@@ -1,5 +1,5 @@
 import { GlassGuide, GlassGuideProps } from '@/components';
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { Box, Button, Container, Drawer } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ReactElement, useState } from 'react';
@@ -8,8 +8,7 @@ const meta = {
   title: 'Features/Glasses Guide/Glasses Guide',
   component: GlassGuide,
   decorators: [
-    (Story, args) => withBaseProviders(Story, { baseUrl: 'http://localhost/', token: '' })(args) as ReactElement,
-    withNodifiTheme,
+    (Story, args) => withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement,
     withMockService,
   ],
   tags: ['autodocs', 'feature'],
@@ -17,37 +16,37 @@ const meta = {
     mocks: [
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/years',
+        endpoint: '/glass-guide/years',
         response: [],
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/manufacturers',
+        endpoint: '/glass-guide/manufacturers',
         response: [],
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/models',
+        endpoint: '/glass-guide/models',
         response: [],
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/auto-details',
+        endpoint: '/glass-guide/auto-details',
         response: [],
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/variants',
+        endpoint: '/glass-guide/variants',
         response: [],
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/kilometer-adjustment',
+        endpoint: '/glass-guide/kilometer-adjustment',
         response: [],
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/glass-guide/vehicle-specification',
+        endpoint: '/glass-guide/vehicle-specification',
         response: [],
       },
     ],

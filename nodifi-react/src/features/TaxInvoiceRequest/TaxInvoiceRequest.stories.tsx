@@ -1,4 +1,4 @@
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { CustomerDataFactory, LenderDataFactory, UserDataFactory, UserListDataFactory } from '@/utils/Factories';
 import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
@@ -13,11 +13,8 @@ const meta = {
   },
   decorators: [
     (Story, args) => (
-      <Container maxWidth="md">
-        {withBaseProviders(Story, { baseUrl: 'http://localhost/', token: '' })(args) as ReactElement}
-      </Container>
+      <Container maxWidth="md">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
     ),
-    withNodifiTheme,
     withMockService,
   ],
   tags: ['features', 'autodocs'],
@@ -35,22 +32,22 @@ export const Default: Story = {
     mocks: [
       {
         method: 'get',
-        endpoint: 'http://localhost/users/accessible-users',
+        endpoint: '/users/accessible-users',
         response: UserListDataFactory.createMany(8),
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/users/current-user',
+        endpoint: '/users/current-user',
         response: UserDataFactory.create(),
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/documents/lenders',
+        endpoint: '/documents/lenders',
         response: LenderDataFactory.createMany(5),
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/documents/tax-invoice-request/customer',
+        endpoint: '/documents/tax-invoice-request/customer',
         response: {
           ...CustomerDataFactory.person().create(),
           ...CustomerDataFactory.business().create(),

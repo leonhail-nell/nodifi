@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ContentExplorer } from '.';
 
@@ -8,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'fullscreen',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
 } satisfies Meta<typeof ContentExplorer>;
 
 export default meta;

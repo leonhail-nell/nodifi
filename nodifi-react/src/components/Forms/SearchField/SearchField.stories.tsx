@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
 import type { Meta, StoryObj } from '@storybook/react';
 import { SearchField } from './';
@@ -9,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['autodocs', 'form'],
 } satisfies Meta<typeof SearchField>;
 

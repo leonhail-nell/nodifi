@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useCurrentUser = () => {
   const { client } = useHttpClientContext();
 
-  return useQuery<App.Data.UserData>({
+  return useQuery<{ user: App.Data.UserData; tenant: App.Data.TenantData }>({
     queryKey: ['getCurrentUser'],
     queryFn: () => client.get('users/current-user'),
   });

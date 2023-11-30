@@ -11,9 +11,9 @@ import {
 
 export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): ReactElement => {
   const { data: customer } = useCustomer(applicationGuid);
-  const { data: user, isSuccess: isUserSuccess } = useCurrentUser();
+  const { data, isSuccess: isUserSuccess } = useCurrentUser();
   const { data: lenders, isSuccess: isLenderSuccess } = useLenders();
-  const [replyTo, setReplyTo] = useState<App.Data.UserListData | null>(user ?? null);
+  const [replyTo, setReplyTo] = useState<App.Data.UserListData | null>(data?.user ?? null);
   const [invoiceTo, setInvoiceTo] = useState<TypeOfTaxInvoiceRequestInvoiceTo>(TaxInvoiceRequestInvoiceTo.Customer);
   const [lender, setLender] = useState('');
   const copyContent = useRef<HTMLElement>();
@@ -24,7 +24,7 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
   const lenderOptions = useMemo(() => lenders?.map((l) => ({ label: l.name, value: l.slug })) ?? [], [lenders]);
 
   if (isUserSuccess && !replyTo) {
-    setReplyTo(user);
+    setReplyTo(data.user);
   }
 
   if (isLenderSuccess && !lender && lenders?.length) {

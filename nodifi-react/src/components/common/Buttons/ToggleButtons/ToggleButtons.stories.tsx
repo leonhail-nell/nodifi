@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
 import { ToggleButtons } from './ToggleButtons.component';
@@ -10,7 +9,7 @@ const meta = {
     layout: 'centered',
   },
   argTypes: { onChanged: { action: 'onChanged' } },
-  decorators: [(Story, args) => Story(args) as ReactElement, withNodifiTheme],
+  decorators: [(Story, args) => Story(args) as ReactElement],
   tags: ['buttons', 'autodocs'],
 } satisfies Meta<typeof ToggleButtons>;
 

@@ -1,5 +1,4 @@
 import { Steps } from '@/components';
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -8,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['common'],
 } satisfies Meta<typeof Steps>;
 

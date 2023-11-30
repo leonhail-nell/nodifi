@@ -40,6 +40,7 @@ Cypress.Commands.add('mount', mount);
 
 Cypress.Commands.add('mockEndpoint', (mocks: any) => {
   MockService.startMockService();
+  MockService.mockEndpoint('get', 'http://localhost/users/current-user', null);
 
   mocks.forEach(({ method, endpoint, response }) => {
     MockService.mockEndpoint(method, endpoint, response);

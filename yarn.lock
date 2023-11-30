@@ -93,19 +93,19 @@
     tslib "^1.11.1"
 
 "@aws-sdk/client-cloudwatch-logs@^3.454.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-cloudwatch-logs/-/client-cloudwatch-logs-3.460.0.tgz#811ad4c77d46e0c19c29a63b411b9a1d03b8c796"
-  integrity sha512-Ihebi8y1cUgbO0Vu0Ca+xeCJzvrr+6MGNi5BPnbrXmj1dNlXgP+VdqWSUSupgS//7MZnVDdNyuA/Gaxk5gFcXQ==
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-cloudwatch-logs/-/client-cloudwatch-logs-3.461.0.tgz#2a49bada570c1a3d99b997075b4397e9c9ecc968"
+  integrity sha512-4Km/D1XGrbYACIx9+CFFsxQ/LLPfFwpzAbeXVnjvGWXIh9wFPlnk8jm8FYfsj26l0ZJYE0ykG+GqzzkTgXNOrg==
   dependencies:
     "@aws-crypto/sha256-browser" "3.0.0"
     "@aws-crypto/sha256-js" "3.0.0"
-    "@aws-sdk/client-sts" "3.460.0"
+    "@aws-sdk/client-sts" "3.461.0"
     "@aws-sdk/core" "3.451.0"
     "@aws-sdk/credential-provider-node" "3.460.0"
     "@aws-sdk/middleware-host-header" "3.460.0"
     "@aws-sdk/middleware-logger" "3.460.0"
     "@aws-sdk/middleware-recursion-detection" "3.460.0"
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/middleware-user-agent" "3.460.0"
     "@aws-sdk/region-config-resolver" "3.451.0"
     "@aws-sdk/types" "3.460.0"
@@ -138,20 +138,20 @@
     tslib "^2.5.0"
     uuid "^8.3.2"
 
-"@aws-sdk/client-cognito-identity@3.460.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-cognito-identity/-/client-cognito-identity-3.460.0.tgz#e41b81e6a5d8f33dece4b5a8a4560151fdd20dcf"
-  integrity sha512-Q3LH9/2yRUhOVqKVBVnX4L5QghT3tJaUMN8kQviRLKA8PJQpxknfJ4Em1EYcksPQjmd8xQgLhpQh/H2pipn5Lw==
+"@aws-sdk/client-cognito-identity@3.461.0":
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-cognito-identity/-/client-cognito-identity-3.461.0.tgz#bdc8b9092abb674e2448989391d3f56c98a754b9"
+  integrity sha512-rttO5tsvNqZghQwUgPk67LSo+0Yy4ItmsI3sgl81WDUP2A9Q4rwB8L99gLWroUz1uJtBujQ/HoYu6GN4kRa3MQ==
   dependencies:
     "@aws-crypto/sha256-browser" "3.0.0"
     "@aws-crypto/sha256-js" "3.0.0"
-    "@aws-sdk/client-sts" "3.460.0"
+    "@aws-sdk/client-sts" "3.461.0"
     "@aws-sdk/core" "3.451.0"
     "@aws-sdk/credential-provider-node" "3.460.0"
     "@aws-sdk/middleware-host-header" "3.460.0"
     "@aws-sdk/middleware-logger" "3.460.0"
     "@aws-sdk/middleware-recursion-detection" "3.460.0"
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/middleware-user-agent" "3.460.0"
     "@aws-sdk/region-config-resolver" "3.451.0"
     "@aws-sdk/types" "3.460.0"
@@ -184,19 +184,19 @@
     tslib "^2.5.0"
 
 "@aws-sdk/client-iam@^3.454.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-iam/-/client-iam-3.460.0.tgz#621780683612b25741e5b9adf1563ce455b4dcf2"
-  integrity sha512-JS+El3KqGTVkHLvCOvlF5ISAMrNe5O+PtKr84xY6kvULMMbPsQPh0dVVk/2THWJwQPGE1eiIyffopvGLI9eEYQ==
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-iam/-/client-iam-3.461.0.tgz#895761dac69814b8456ee4d63d46473f37af8ad3"
+  integrity sha512-DwIB5o1dbaa6OpnN5AYMHagKLg5bnw+hSOA5jh0HnP/K+wfADRXkDLxL1FZO9oVEXe22Uk/g59J0lny7Mkk3Uw==
   dependencies:
     "@aws-crypto/sha256-browser" "3.0.0"
     "@aws-crypto/sha256-js" "3.0.0"
-    "@aws-sdk/client-sts" "3.460.0"
+    "@aws-sdk/client-sts" "3.461.0"
     "@aws-sdk/core" "3.451.0"
     "@aws-sdk/credential-provider-node" "3.460.0"
     "@aws-sdk/middleware-host-header" "3.460.0"
     "@aws-sdk/middleware-logger" "3.460.0"
     "@aws-sdk/middleware-recursion-detection" "3.460.0"
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/middleware-user-agent" "3.460.0"
     "@aws-sdk/region-config-resolver" "3.451.0"
     "@aws-sdk/types" "3.460.0"
@@ -231,19 +231,19 @@
     tslib "^2.5.0"
 
 "@aws-sdk/client-lambda@^3.454.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-lambda/-/client-lambda-3.460.0.tgz#a95b118b57be7984b91c76c7d1c3d31c256bc371"
-  integrity sha512-GxLIzgLHSUqWXRbTOoSt7d7GG6RTkAT56yuBNDqT2JZmbYn6vSrpoEAEyVninKHx00vfKgXV2M4aOc1koT2YeQ==
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-lambda/-/client-lambda-3.461.0.tgz#2235be450dd2e9539052b513bbd5522daa5667c8"
+  integrity sha512-rkN7kLkb5ukVmEV8dluJ9nkdc0tAMeAgpoOu6D/tzWg+xWE21L671aSX+a+wWFPJYQp0qc7jBCHbPEvuC0k31w==
   dependencies:
     "@aws-crypto/sha256-browser" "3.0.0"
     "@aws-crypto/sha256-js" "3.0.0"
-    "@aws-sdk/client-sts" "3.460.0"
+    "@aws-sdk/client-sts" "3.461.0"
     "@aws-sdk/core" "3.451.0"
     "@aws-sdk/credential-provider-node" "3.460.0"
     "@aws-sdk/middleware-host-header" "3.460.0"
     "@aws-sdk/middleware-logger" "3.460.0"
     "@aws-sdk/middleware-recursion-detection" "3.460.0"
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/middleware-user-agent" "3.460.0"
     "@aws-sdk/region-config-resolver" "3.451.0"
     "@aws-sdk/types" "3.460.0"
@@ -281,19 +281,19 @@
     tslib "^2.5.0"
 
 "@aws-sdk/client-sfn@^3.454.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-sfn/-/client-sfn-3.460.0.tgz#841a09f72701678794456e53bfaf6db073793361"
-  integrity sha512-kOtPcVFHlS/v7OzoTjijuAQD86SO0ZQe02YZgA51Dp6PQ9wPPsypFXMgqPw/D2rKJk1/GfYlgrwQ+bykevB97w==
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-sfn/-/client-sfn-3.461.0.tgz#b4d6d52883017d1bb4d8a81ce658edaf628e924a"
+  integrity sha512-8oXcKNuvHhTwOTIIGdGJNkAPOZ+yyfKBGx+D/XiHuhAv9Y7i1wge6uuOt6KmKsJU0d8tR0YORkzrqfJd1xJtiw==
   dependencies:
     "@aws-crypto/sha256-browser" "3.0.0"
     "@aws-crypto/sha256-js" "3.0.0"
-    "@aws-sdk/client-sts" "3.460.0"
+    "@aws-sdk/client-sts" "3.461.0"
     "@aws-sdk/core" "3.451.0"
     "@aws-sdk/credential-provider-node" "3.460.0"
     "@aws-sdk/middleware-host-header" "3.460.0"
     "@aws-sdk/middleware-logger" "3.460.0"
     "@aws-sdk/middleware-recursion-detection" "3.460.0"
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/middleware-user-agent" "3.460.0"
     "@aws-sdk/region-config-resolver" "3.451.0"
     "@aws-sdk/types" "3.460.0"
@@ -368,10 +368,10 @@
     "@smithy/util-utf8" "^2.0.2"
     tslib "^2.5.0"
 
-"@aws-sdk/client-sts@3.460.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-sts/-/client-sts-3.460.0.tgz#6f76b02c99267a9ac6ceb7dfcfdff7577284e988"
-  integrity sha512-Z4h9hZJG5RB9iwhyXlkcnJqCP25+rgIrT8UDryItJfWyK+Pberk1Zft7XwEiyDGXoc48BJvtf7SbOwx3cutgFw==
+"@aws-sdk/client-sts@3.461.0":
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-sts/-/client-sts-3.461.0.tgz#f62f75bb7483f73169896bd283ab126b7e97f287"
+  integrity sha512-1u+t31m23vuc9zkiUk51L4QbwuRQEuBeMArHK/thmq4V+A0VmjoAr/x2D0eQ0deOuBqG5YC62oaqUfIhj03SIw==
   dependencies:
     "@aws-crypto/sha256-browser" "3.0.0"
     "@aws-crypto/sha256-js" "3.0.0"
@@ -380,8 +380,8 @@
     "@aws-sdk/middleware-host-header" "3.460.0"
     "@aws-sdk/middleware-logger" "3.460.0"
     "@aws-sdk/middleware-recursion-detection" "3.460.0"
-    "@aws-sdk/middleware-sdk-sts" "3.460.0"
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-sdk-sts" "3.461.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/middleware-user-agent" "3.460.0"
     "@aws-sdk/region-config-resolver" "3.451.0"
     "@aws-sdk/types" "3.460.0"
@@ -422,12 +422,12 @@
     "@smithy/smithy-client" "^2.1.15"
     tslib "^2.5.0"
 
-"@aws-sdk/credential-provider-cognito-identity@3.460.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/credential-provider-cognito-identity/-/credential-provider-cognito-identity-3.460.0.tgz#a2fd4be48a32b9422499ca27b48b0104cc0d8117"
-  integrity sha512-S1GLrg65esgAs13htd8v7M1NSSjcX78aMcUcujeQpIND7Vtk5umgwbSqgt8fjzPxQk/spL8PztqqzKsLD3oqEA==
+"@aws-sdk/credential-provider-cognito-identity@3.461.0":
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/credential-provider-cognito-identity/-/credential-provider-cognito-identity-3.461.0.tgz#d7bee522a36926beabe9197e946b2466bac9a093"
+  integrity sha512-D3bayvoEMxxheSpLug0VpAmGiVsDdYU4GsT8ls6389NjgQsAhPrmHd5wAxf1AtZYxghO9cT2rsZK60u0VQ1Q1w==
   dependencies:
-    "@aws-sdk/client-cognito-identity" "3.460.0"
+    "@aws-sdk/client-cognito-identity" "3.461.0"
     "@aws-sdk/types" "3.460.0"
     "@smithy/property-provider" "^2.0.0"
     "@smithy/types" "^2.5.0"
@@ -526,14 +526,14 @@
     tslib "^2.5.0"
 
 "@aws-sdk/credential-providers@^3.454.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/credential-providers/-/credential-providers-3.460.0.tgz#1d8a41d749159b8a67d87657f8b0120454f05d27"
-  integrity sha512-+hjkPcisMeYgrpv7ErK8y3kJW757cW6qvFd1CrzGoQ48OxUV070Oggp08s+co6EssKqKgSX8xbJJ9hOkA4XwCA==
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/credential-providers/-/credential-providers-3.461.0.tgz#7c409e805e31b4176a96ca7a6a1dfb7c5e8db4b3"
+  integrity sha512-sJjGjJxs0KajPK+WbdIRSuidWqm1xobX/Uv0x7TTQCCj1Fsuyq03pNP1aLRbJnLazKx+qyJef7rEFwQeFEAiNA==
   dependencies:
-    "@aws-sdk/client-cognito-identity" "3.460.0"
+    "@aws-sdk/client-cognito-identity" "3.461.0"
     "@aws-sdk/client-sso" "3.460.0"
-    "@aws-sdk/client-sts" "3.460.0"
-    "@aws-sdk/credential-provider-cognito-identity" "3.460.0"
+    "@aws-sdk/client-sts" "3.461.0"
+    "@aws-sdk/credential-provider-cognito-identity" "3.461.0"
     "@aws-sdk/credential-provider-env" "3.460.0"
     "@aws-sdk/credential-provider-http" "3.460.0"
     "@aws-sdk/credential-provider-ini" "3.460.0"
@@ -576,20 +576,20 @@
     "@smithy/types" "^2.5.0"
     tslib "^2.5.0"
 
-"@aws-sdk/middleware-sdk-sts@3.460.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/middleware-sdk-sts/-/middleware-sdk-sts-3.460.0.tgz#5f9047f63ea77a02826023332a63fe327a3813aa"
-  integrity sha512-eAaKBULwvIEToKweJtZ+gLrDPVwdi/XYjiJMJFBVDFk1n6kfHeS6BlNVrw713YrThpPiWfKNz8U3TvWtvD2Wpg==
+"@aws-sdk/middleware-sdk-sts@3.461.0":
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/middleware-sdk-sts/-/middleware-sdk-sts-3.461.0.tgz#746afa5958c22989e4c1a1217fc2a008f7e04bf3"
+  integrity sha512-sgNxkwKdJ/NZm7SJZBnbYPkbspmzn3lDyRSJH7PTCvyzDBzY2PB6yS/dfnGkitR+PYwromuOYMha37W4su2SOw==
   dependencies:
-    "@aws-sdk/middleware-signing" "3.460.0"
+    "@aws-sdk/middleware-signing" "3.461.0"
     "@aws-sdk/types" "3.460.0"
     "@smithy/types" "^2.5.0"
     tslib "^2.5.0"
 
-"@aws-sdk/middleware-signing@3.460.0":
-  version "3.460.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/middleware-signing/-/middleware-signing-3.460.0.tgz#7eacc102a3516b595c020cfc06dd4250fbe865c5"
-  integrity sha512-f7dPf0TdyGMMlMoaGLV85nCfcGZOMIaNm+nR0x21H4SJyn1vCNSLMD6Nksav26hAdI3zreBtI2enudj8YYl2XA==
+"@aws-sdk/middleware-signing@3.461.0":
+  version "3.461.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/middleware-signing/-/middleware-signing-3.461.0.tgz#e7393f755660eb65a160e64584ad9383724bd2e1"
+  integrity sha512-aM/7VupHlsgeRG1UZSAQMWJX+2Jam4GG8ZGVAbLfBr9yh9cBwnUUndpUpYI9rU7atA8n+vISr162EbR7WTiFhQ==
   dependencies:
     "@aws-sdk/types" "3.460.0"
     "@smithy/property-provider" "^2.0.0"
@@ -2738,9 +2738,9 @@
   integrity sha512-0ZcCVQxifZmhwNBoQIrystCb+2sWBY2Zw8lpfJBPCHGCA/HWqehITeCRVIv4VMy8MPlaHo2w2pTHFV2pFfqKPw==
 
 "@mswjs/interceptors@^0.25.11":
-  version "0.25.12"
-  resolved "https://registry.yarnpkg.com/@mswjs/interceptors/-/interceptors-0.25.12.tgz#f54d9e432aa5d3b149aa6c6356e611ac12eba5d4"
-  integrity sha512-a+zyoR01cPQeukSmaDEkE6aMwSjjfcT5ILzsyxmctEeCePnc2DMOd0X8Fn9bytq1IsAfMxJf/lu2aTfdivDbRg==
+  version "0.25.13"
+  resolved "https://registry.yarnpkg.com/@mswjs/interceptors/-/interceptors-0.25.13.tgz#c7f8b845b5fdbd8f0f71fbbde06d8a40a9e81b35"
+  integrity sha512-xfjR81WwXPHwhDbqJRHlxYmboJuiSaIKpP4I5TJVFl/EmByOU13jOBT9hmEnxcjR3jvFYoqoNKt7MM9uqerj9A==
   dependencies:
     "@open-draft/deferred-promise" "^2.2.0"
     "@open-draft/logger" "^0.3.0"
@@ -3362,9 +3362,9 @@
     picomatch "^2.2.2"
 
 "@rollup/pluginutils@^5.0.2", "@rollup/pluginutils@^5.0.3", "@rollup/pluginutils@^5.0.4", "@rollup/pluginutils@^5.0.5":
-  version "5.0.5"
-  resolved "https://registry.yarnpkg.com/@rollup/pluginutils/-/pluginutils-5.0.5.tgz#bbb4c175e19ebfeeb8c132c2eea0ecb89941a66c"
-  integrity sha512-6aEYR910NyP73oHiJglti74iRyOwgFU4x3meH/H8OJx6Ry0j6cOVZ5X/wTvub7G7Ao6qaHBEaNsV3GLJkSsF+Q==
+  version "5.1.0"
+  resolved "https://registry.yarnpkg.com/@rollup/pluginutils/-/pluginutils-5.1.0.tgz#7e53eddc8c7f483a4ad0b94afb1f7f5fd3c771e0"
+  integrity sha512-XTIWOPPcpvyKI6L1NHo0lFlCyznUEyPmPY1mc3KpPVDYulHSTvyeLNVW00QTLIAFNhR3kYnJTQHeGqU4M3n09g==
   dependencies:
     "@types/estree" "^1.0.0"
     estree-walker "^2.0.2"
@@ -5916,9 +5916,9 @@
     vue-demi "^0.13.11"
 
 "@vuepic/vue-datepicker@^7.2.0":
-  version "7.2.2"
-  resolved "https://registry.yarnpkg.com/@vuepic/vue-datepicker/-/vue-datepicker-7.2.2.tgz#aeef39554effbbd2930a4acdce6da2afa2473d45"
-  integrity sha512-+nEzroIbbDyq+v2tsMCKKJfBIEgFYYehWE4kRipEo7CcmffH6cJU+RseQPxV1Y7iID0WvgrZ7aKHDzU0aZdZ4g==
+  version "7.3.0"
+  resolved "https://registry.yarnpkg.com/@vuepic/vue-datepicker/-/vue-datepicker-7.3.0.tgz#16e195914925c55ea73ea87913dc9fa3000ee50d"
+  integrity sha512-bPMMEShIcOJaoGVnR7QZO4CzNLVDS08XPZKdLNMRDTdHv6cbAtgBCCItTtrr62bkp2kkw3m63ED+duhd/9PoYA==
   dependencies:
     date-fns "^2.30.0"
     date-fns-tz "^1.3.7"
@@ -8271,9 +8271,9 @@ ejs@^3.1.8:
     jake "^10.8.5"
 
 electron-to-chromium@^1.4.535:
-  version "1.4.595"
-  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.4.595.tgz#fa33309eb9aabb7426915f8e166ec60f664e9ad4"
-  integrity sha512-+ozvXuamBhDOKvMNUQvecxfbyICmIAwS4GpLmR0bsiSBlGnLaOcs2Cj7J8XSbW+YEaN3Xl3ffgpm+srTUWFwFQ==
+  version "1.4.596"
+  resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.4.596.tgz#6752d1aa795d942d49dfc5d3764d6ea283fab1d7"
+  integrity sha512-zW3zbZ40Icb2BCWjm47nxwcFGYlIgdXkAx85XDO7cyky9J4QQfq8t0W19/TLZqq3JPQXtlv8BPIGmfa9Jb4scg==
 
 elliptic@^6.5.3, elliptic@^6.5.4:
   version "6.5.4"
@@ -9985,9 +9985,9 @@ hyphenate-style-name@^1.0.3:
   integrity sha512-ygGZLjmXfPHj+ZWh6LwbC37l43MhfztxetbFCoYTM2VjkIUpeHgSNn7QIyVFj7YQ1Wl9Cbw5sholVJPzWvC2MQ==
 
 i18next@^23.5.1:
-  version "23.7.6"
-  resolved "https://registry.yarnpkg.com/i18next/-/i18next-23.7.6.tgz#7328e76c899052d5d33d930164612dd21e575f74"
-  integrity sha512-O66BhXBw0fH4bEJMA0/klQKPEbcwAp5wjXEL803pdAynNbg2f4qhLIYlNHJyE7icrL6XmSZKPYaaXwy11kJ6YQ==
+  version "23.7.7"
+  resolved "https://registry.yarnpkg.com/i18next/-/i18next-23.7.7.tgz#e650ee962417186c5ba78bdaea3979abd31d3bfc"
+  integrity sha512-peTvdT+Lma+o0LfLFD7IC2M37N9DJ04dH0IJYOyOHRhDfLo6nK36v7LkrQH35C2l8NHiiXZqGirhKESlEb/5PA==
   dependencies:
     "@babel/runtime" "^7.23.2"
 
@@ -11748,10 +11748,10 @@ momentum-lock@^0.1.2:
   resolved "https://registry.yarnpkg.com/momentum-lock/-/momentum-lock-0.1.2.tgz#c26a2a4a6a62bb703e284c95cba1c4f743faf506"
   integrity sha512-9g4czW1lvRA4hWZ/IhOok2oeu19aBP0z4hXHAZ5nXQk2Okc/IEGai1BdqP0ae7QhVelr97bJFbubghn7HCyUiw==
 
-momentum-trail@^0.3.3:
-  version "0.3.5"
-  resolved "https://registry.yarnpkg.com/momentum-trail/-/momentum-trail-0.3.5.tgz#863fcfa744db60e546a9bc56ccfdca6319ace6b0"
-  integrity sha512-OUFw4ZJ4t71CqgH37JObw6vQD+/WGRvPKUdWzgtpKnnGnct6iUvL//lDv6yZUJSynbLRrpcqO8a2szP4jXDoPg==
+momentum-trail@0.3.3:
+  version "0.3.3"
+  resolved "https://registry.yarnpkg.com/momentum-trail/-/momentum-trail-0.3.3.tgz#41b0866a08de4907f0559605fdf60a60ead9b800"
+  integrity sha512-W2dS29JhdS+TRlalBb89+Zuhq6d93AOkF9OO4eflb7sf1cdBtiGWLrX+Pjv+YkUsBG3j3wkkLmySqBn8tQIRbg==
   dependencies:
     ziggy-js "^1.5.0"
 
@@ -15321,9 +15321,9 @@ vite-svg-loader@^4.0.0:
     svgo "^3.0.2"
 
 "vite@^3.0.0 || ^4.0.0 || ^5.0.0-0", "vite@^3.1.0 || ^4.0.0 || ^5.0.0-0":
-  version "5.0.2"
-  resolved "https://registry.yarnpkg.com/vite/-/vite-5.0.2.tgz#3c94627dace83b9bf04b64eaf618038e30fb95c0"
-  integrity sha512-6CCq1CAJCNM1ya2ZZA7+jS2KgnhbzvxakmlIjN24cF/PXhRMzpM/z8QgsVJA/Dm5fWUWnVEsmtBoMhmerPxT0g==
+  version "5.0.3"
+  resolved "https://registry.yarnpkg.com/vite/-/vite-5.0.3.tgz#febf6801604c618234de331bd04382cf9a149ec6"
+  integrity sha512-WgEq8WEKpZ8c0DL4M1+E+kBZEJyjBmGVrul6z8Ljfhv+PPbNF4aGq014DwNYxGz2FGq6NKL0N8usdiESWd2l2w==
   dependencies:
     esbuild "^0.19.3"
     postcss "^8.4.31"

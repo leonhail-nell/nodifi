@@ -1,5 +1,5 @@
 import { AccessibleUsersInput } from '@/components';
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { UserListDataFactory } from '@/utils/Factories';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
@@ -14,7 +14,6 @@ const meta = {
     (Story, args) => (
       <div style={{ width: 300 }}>{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</div>
     ),
-    withNodifiTheme,
     withMockService,
   ],
   tags: ['inputs', 'autodocs'],
@@ -29,7 +28,7 @@ export const Default: Story = {
     mocks: [
       {
         method: 'get',
-        endpoint: 'http://localhost/users/accessible-users',
+        endpoint: '/users/accessible-users',
         response: UserListDataFactory.createMany(8),
       },
     ],

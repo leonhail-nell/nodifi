@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import { TextField } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { FieldWrapper } from './';
@@ -9,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['autodocs', 'form'],
 } satisfies Meta<typeof FieldWrapper>;
 

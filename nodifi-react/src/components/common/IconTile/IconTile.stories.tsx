@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import { Person } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { IconTile } from '.';
@@ -9,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['cards'],
 } satisfies Meta<typeof IconTile>;
 

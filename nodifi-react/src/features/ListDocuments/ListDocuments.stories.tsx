@@ -1,5 +1,5 @@
 import { EnumsDocument } from '@/types/enums';
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
@@ -13,11 +13,8 @@ const meta = {
   },
   decorators: [
     (Story, args) => (
-      <Container maxWidth="md">
-        {withBaseProviders(Story, { baseUrl: 'http://localhost/', token: '' })(args) as ReactElement}
-      </Container>
+      <Container maxWidth="lg">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
     ),
-    withNodifiTheme,
     withMockService,
   ],
   tags: ['features', 'autodocs'],
@@ -35,7 +32,7 @@ export const Default: Story = {
     mocks: [
       {
         method: 'get',
-        endpoint: 'http://localhost/documents',
+        endpoint: '/documents',
         response: [
           EnumsDocument.TaxInvoiceRequest,
           EnumsDocument.BestInterestDutyDocument,

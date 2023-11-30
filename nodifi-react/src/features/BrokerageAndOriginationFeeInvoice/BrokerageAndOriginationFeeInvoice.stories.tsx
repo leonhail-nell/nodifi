@@ -1,4 +1,4 @@
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { ApplicationDataFactory, LenderDataFactory, LoanDataFactory } from '@/utils/Factories';
 import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
@@ -13,11 +13,8 @@ const meta = {
   },
   decorators: [
     (Story, args) => (
-      <Container maxWidth="md">
-        {withBaseProviders(Story, { baseUrl: 'http://localhost/', token: '' })(args) as ReactElement}
-      </Container>
+      <Container maxWidth="md">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
     ),
-    withNodifiTheme,
     withMockService,
   ],
   tags: ['features', 'autodocs'],
@@ -35,17 +32,17 @@ export const Default: Story = {
     mocks: [
       {
         method: 'get',
-        endpoint: 'http://localhost/documents/brokerage-and-origination-invoice/suggested-target',
+        endpoint: '/documents/brokerage-and-origination-invoice/suggested-target',
         response: { target: 'Customer' },
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/documents/lenders',
+        endpoint: '/documents/lenders',
         response: LenderDataFactory.createMany(5),
       },
       {
         method: 'get',
-        endpoint: 'http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770',
+        endpoint: '/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770',
         response: {
           ...ApplicationDataFactory.create(),
           loan: LoanDataFactory.create(),

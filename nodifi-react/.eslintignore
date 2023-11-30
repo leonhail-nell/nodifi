@@ -1,4 +1,5 @@
 build
 cypress
+storybook-static
 src/types/*.d.ts
 src/types/enums.ts

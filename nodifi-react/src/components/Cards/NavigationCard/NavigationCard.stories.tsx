@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import { DeleteForever, Edit, Person } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { NavigationCard } from '.';
@@ -9,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['autodocs', 'cards'],
 } satisfies Meta<typeof NavigationCard>;
 

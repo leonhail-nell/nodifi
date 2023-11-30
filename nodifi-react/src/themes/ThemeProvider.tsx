@@ -1,34 +1,72 @@
-import { useComponentTheme, usePaletteTheme, useTypographyTheme } from '@/themes';
-import { CssBaseline, ThemeProvider as MUIThemeProvider, createTheme } from '@mui/material';
-import { ReactNode } from 'react';
+import { LoadingStatus } from '@/constants';
+import { useCurrentUser } from '@/hooks';
+import { breakpoints, componentsOverride, palette, shadows, typography } from '@/themes';
+import { getColorSwatches } from '@/utils/common/getColorSwatches';
+import {
+  CircularProgress,
+  CssBaseline,
+  ThemeProvider as MUIThemeProvider,
+  ThemeOptions,
+  createTheme,
+} from '@mui/material';
+import { ReactNode, useCallback, useMemo } from 'react';
 
-interface ThemeType {
-  [key: string]: Partial<Record<string, { [property: string]: string | number } | object>>;
-}
+type ThemeMode = 'light' | 'dark';
 
 interface ThemeProps {
   children: ReactNode;
 }
 
-declare module '@mui/material/styles' {
-  interface Theme {
-    ui: ThemeType;
-  }
-}
-
-export const useDefaultTheme = () => {
-  const paletteTheme = usePaletteTheme();
-  return createTheme({ ...paletteTheme });
-};
-
 export const ThemeProvider = ({ children }: ThemeProps) => {
-  const defaultTheme = useDefaultTheme();
-  const componentTheme = useComponentTheme();
-  const typographyTheme = useTypographyTheme();
-  const theme = createTheme(defaultTheme, { ...typographyTheme, ...componentTheme });
+  const { data, status } = useCurrentUser();
+
+  const mode: ThemeMode = 'light';
+  const hasColorData = useMemo(() => data && (data.user.defaultGroup || data.tenant.theme), [data]);
+
+  const getColor = useCallback(
+    (colorType: 'primaryColour' | 'secondaryColour' | 'tertiaryColour') => {
+      const groupColor = data?.user.defaultGroup?.[colorType];
+      const tenantColor = data?.tenant.theme?.[colorType];
+      return groupColor || tenantColor || '';
+    },
+    [data]
+  );
+
+  const paletteOverrides = useMemo(
+    () =>
+      hasColorData
+        ? {
+            primary: getColorSwatches(getColor('primaryColour')),
+            secondary: getColorSwatches(getColor('secondaryColour')),
+            tertiary: getColorSwatches(getColor('tertiaryColour')),
+          }
+        : {},
+    [getColor, hasColorData]
+  );
+
+  const themeOptions: ThemeOptions = useMemo(
+    () => ({
+      palette: {
+        ...palette['light'],
+        ...(hasColorData && { ...paletteOverrides }),
+      },
+      typography,
+      breakpoints,
+      shadows: shadows[mode],
+    }),
+    [paletteOverrides, mode, hasColorData]
+  );
+
+  const defaultTheme = createTheme(themeOptions);
+
+  defaultTheme.components = componentsOverride(defaultTheme);
+
+  if (status === LoadingStatus.Loading) {
+    return <CircularProgress sx={{ position: 'absolute', top: '50%', left: '50%' }} />;
+  }
 
   return (
-    <MUIThemeProvider theme={theme}>
+    <MUIThemeProvider theme={defaultTheme}>
       <CssBaseline />
       {children}
     </MUIThemeProvider>

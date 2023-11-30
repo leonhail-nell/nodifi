@@ -1,4 +1,3 @@
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import type { Meta, StoryObj } from '@storybook/react';
 import { EmptyCard } from '.';
 
@@ -8,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['autodocs', 'cards'],
 } satisfies Meta<typeof EmptyCard>;
 

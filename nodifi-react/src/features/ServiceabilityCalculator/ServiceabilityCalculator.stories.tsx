@@ -1,5 +1,5 @@
 import { ServiceabilityCalculator } from '@/features';
-import { withBaseProviders, withMockService, withNodifiTheme } from '@/utils';
+import { withBaseProviders, withMockService } from '@/utils';
 import { LenderResultsDataFactory } from '@/utils/Factories';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
@@ -11,8 +11,7 @@ const meta = {
     layout: 'centered',
   },
   decorators: [
-    (Story, args) => withBaseProviders(Story, { baseUrl: 'http://localhost/', token: '' })(args) as ReactElement,
-    withNodifiTheme,
+    (Story, args) => withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement,
     withMockService,
   ],
 } satisfies Meta<typeof ServiceabilityCalculator>;
@@ -27,7 +26,7 @@ export const Default: Story = {
     mocks: [
       {
         method: 'post',
-        endpoint: 'http://localhost/servicing-calculator',
+        endpoint: '/servicing-calculator',
         response: LenderResultsDataFactory.createMany(10),
       },
     ],

@@ -1,5 +1,5 @@
 import { TaxInvoiceRequestInvoiceTo } from '@/features';
-import { withBaseProviders, withNodifiTheme } from '@/utils';
+import { withBaseProviders } from '@/utils';
 import { CustomerDataFactory, LenderDataFactory, UserListDataFactory } from '@/utils/Factories';
 import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
@@ -16,7 +16,6 @@ const meta = {
     (Story, args) => (
       <Container maxWidth="md">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
     ),
-    withNodifiTheme,
   ],
   tags: ['features', 'autodocs'],
 } satisfies Meta<typeof TaxInvoiceRequestCopy>;

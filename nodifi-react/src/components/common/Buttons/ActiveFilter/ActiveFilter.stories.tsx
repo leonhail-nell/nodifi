@@ -1,5 +1,4 @@
 import { defaultFilter } from '@/constants';
-import { withNodifiTheme } from '@/utils/common/withNodifiTheme';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ActiveFilter } from './ActiveFilter.component';
 
@@ -9,7 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [withNodifiTheme],
+  decorators: [],
   tags: ['autodocs', 'buttons'],
 } satisfies Meta<typeof ActiveFilter>;
 
