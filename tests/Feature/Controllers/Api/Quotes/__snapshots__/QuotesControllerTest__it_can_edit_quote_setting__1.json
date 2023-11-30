@@ -37,6 +37,7 @@
             "lenderQuoteAlgorithmSlug": "nod-personal-wisr",
             "name": "Wisr PL",
             "monthlyPayment": "1346.53",
+            "monthlyAccountFee": "0.00",
             "termInMonths": 36,
             "interestRate": "3.95",
             "customerRate": "5.95",
@@ -46,7 +47,8 @@
             "bankSetupFee": "795.00",
             "amountFinanced": "44295.00",
             "balloon": "0.00",
-            "commission": "350.00"
+            "commission": "350.00",
+            "totalCommission": "1850.00"
         }
     ],
     "template": null,

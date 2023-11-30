@@ -1,5 +1,13 @@
+import { QuoteResultsTableData } from '@/components';
 import { QuoteFormSchemaType } from '@/pages';
 import { Dispatch, SetStateAction } from 'react';
+
+export interface BasicTermsAndFeesDrawerProps {
+  open: boolean;
+  lender?: QuoteResultsTableData & { paymentTerms?: string };
+  setOpenState: Dispatch<SetStateAction<boolean>>;
+  onCancel?: () => void;
+}
 
 export interface AssetDetailsCardProps {
   assetType?: string;
@@ -75,6 +83,7 @@ export interface QuoteResultsProps {
   saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave' | 'onCancel'>;
   saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSaveAs' | 'onCancel'>;
   generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave' | 'onCancel'>;
+  onProceedToApplication?: (quote: QuoteFormSchemaType) => void;
   quote?: QuoteFormSchemaType;
   results?: App.Data.Quotes.ResultData[];
   isLoading?: boolean;

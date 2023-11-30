@@ -97,6 +97,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
 
             Route::get('quotes{path}', [QuoteController::class, 'index'])->name('quotes')->where(['path' => '.*']);
 
+            Route::get('applications/startapp/{quoteSetting:id}', [CreateApplicationController::class, 'convertQuoteSetting'])->name('applications.create.quote-setting');
             Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
             Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');
             Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');

@@ -1,6 +1,6 @@
 import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
 import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug } from '@/constants';
-import { Box, Checkbox, CircularProgress, Stack } from '@mui/material';
+import { Box, Checkbox, CircularProgress, Stack, Typography } from '@mui/material';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -11,19 +11,37 @@ import React, { useEffect, useMemo, useState } from 'react';
 
 function createData(
   lender: string,
+  lenderAlgoSlug: string,
   repayments: number,
   rate: number,
   term: number,
   balloon: number,
-  commission: number
+  monthlyPayment: number,
+  monthlyAccountFee: number,
+  commission: number,
+  totalCommission: number,
+  loanAmount: number,
+  amountFinanced: number,
+  bankSetupFee: string,
+  originationFee: string,
+  customerRate: string
 ): QuoteResultsTableData {
   return {
     lender,
+    lenderAlgoSlug,
     repayments,
     rate,
     term,
     balloon,
+    monthlyPayment,
+    monthlyAccountFee,
     commission,
+    totalCommission,
+    loanAmount,
+    amountFinanced,
+    bankSetupFee,
+    originationFee,
+    customerRate,
   };
 }
 
@@ -47,7 +65,14 @@ function getComparator<Key extends keyof any>(
     : (a, b) => -descendingComparator(a, b, orderBy);
 }
 
-export function QuoteResultsTable({ results, loading, onChange, selectable = false }: QuoteResultsTableProps) {
+export function QuoteResultsTable({
+  results,
+  loading,
+  onChange,
+  maxHeight,
+  onClickRow,
+  selectable = false,
+}: QuoteResultsTableProps) {
   const [order, setOrder] = useState<Order>('asc');
   const [orderBy, setOrderBy] = useState<keyof QuoteResultsTableData>('repayments');
   const [selected, setSelected] = useState<string[]>([]);
@@ -63,11 +88,20 @@ export function QuoteResultsTable({ results, loading, onChange, selectable = fal
       results?.map((row) => {
         return createData(
           row.lenderSlug,
+          row.lenderQuoteAlgorithmSlug,
           Number(row.monthlyPayment),
           Number(row.interestRate),
           row.termInMonths,
           Number(row.balloon),
-          Number(row.commission)
+          Number(row.monthlyPayment),
+          Number(row.monthlyAccountFee),
+          Number(row.commission),
+          Number(row.totalCommission),
+          Number(row.loanAmount),
+          Number(row.amountFinanced),
+          row.bankSetupFee,
+          row.originationFee,
+          row.customerRate
         );
       }) ?? []
     );
@@ -75,7 +109,7 @@ export function QuoteResultsTable({ results, loading, onChange, selectable = fal
 
   const handleSelectAllClick = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.checked) {
-      const newSelected = rows.map((row) => row.lender);
+      const newSelected = rows.map((row) => row.lenderAlgoSlug);
       setSelected(newSelected);
       return;
     }
@@ -101,7 +135,7 @@ export function QuoteResultsTable({ results, loading, onChange, selectable = fal
 
   return (
     <Box sx={{ width: '100%' }}>
-      <TableContainer sx={{ maxHeight: 550, minWidth: 700 }}>
+      <TableContainer sx={{ maxHeight, minWidth: 700 }}>
         <Table aria-labelledby="tableTitle" stickyHeader>
           <QuotesResultsTableHeader
             selectable={selectable}
@@ -123,9 +157,17 @@ export function QuoteResultsTable({ results, loading, onChange, selectable = fal
             ) : (
               visibleRows.length > 0 &&
               visibleRows.map((row, idx) => {
-                const isSelected = selected.includes(row.lender);
+                const isSelected = selected.includes(row.lenderAlgoSlug);
                 return (
-                  <TableRow hover tabIndex={-1} key={idx} onClick={() => handleClick(row.lender || String(idx))}>
+                  <TableRow
+                    hover
+                    tabIndex={-1}
+                    key={idx}
+                    onClick={() => {
+                      handleClick(row.lenderAlgoSlug || String(idx));
+                      isFunction(onClickRow) && onClickRow(row);
+                    }}
+                  >
                     {selectable && (
                       <TableCell padding="checkbox">
                         <Checkbox color="primary" checked={isSelected} />
@@ -142,11 +184,21 @@ export function QuoteResultsTable({ results, loading, onChange, selectable = fal
                         loading="lazy"
                       />
                     </TableCell>
-                    <TableCell align="right">${row.repayments} / month</TableCell>
-                    <TableCell align="right">{row.rate} %</TableCell>
-                    <TableCell align="right">{row.term} months</TableCell>
-                    <TableCell align="right">${row.balloon}</TableCell>
-                    <TableCell align="right">${row.commission}</TableCell>
+                    <TableCell align="right">
+                      <Typography variant={'body1'}>${row.repayments} / month</Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography variant={'body1'}>{row.rate} %</Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography variant={'body1'}>{row.term} months</Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography variant={'body1'}>${row.balloon}</Typography>
+                    </TableCell>
+                    <TableCell align="right">
+                      <Typography variant={'body1'}>${row.commission}</Typography>
+                    </TableCell>
                   </TableRow>
                 );
               })

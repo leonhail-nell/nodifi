@@ -1,4 +1,4 @@
-export const GlassGuideYears: string[] = [
+export const GlassGuideYears: Readonly<string[]> = [
   '2023',
   '2022',
   '2021',
@@ -65,7 +65,7 @@ export const GlassGuideYears: string[] = [
   '1960',
 ];
 
-export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
+export const GlassGuideManufacturers: Readonly<App.Data.GlassGuide.ManufacturerData[]> = [
   {
     code: 'ABA',
     name: 'ABARTH',
@@ -107,6 +107,10 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'CATERHAM',
   },
   {
+    code: 'CHY',
+    name: 'CHERY',
+  },
+  {
     code: 'CHE',
     name: 'CHEVROLET',
   },
@@ -117,6 +121,18 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
   {
     code: 'CIT',
     name: 'CITROEN',
+  },
+  {
+    code: 'CUP',
+    name: 'CUPRA',
+  },
+  {
+    code: 'DAF',
+    name: 'DAF',
+  },
+  {
+    code: 'DAI',
+    name: 'DAIHATSU',
   },
   {
     code: 'FER',
@@ -135,12 +151,12 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'FOTON',
   },
   {
-    code: 'GEN',
-    name: 'GENESIS',
+    code: 'FUS',
+    name: 'FUSO',
   },
   {
-    code: 'GWM',
-    name: 'GREAT WALL',
+    code: 'GEN',
+    name: 'GENESIS',
   },
   {
     code: 'GWA',
@@ -155,16 +171,8 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'HINO',
   },
   {
-    code: 'HOL',
-    name: 'HOLDEN',
-  },
-  {
     code: 'HON',
     name: 'HONDA',
-  },
-  {
-    code: 'HSV',
-    name: 'HSV',
   },
   {
     code: 'HYU',
@@ -175,8 +183,8 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'HYUNDAI TRUCKS',
   },
   {
-    code: 'INF',
-    name: 'INFINITI',
+    code: 'INE',
+    name: 'INEOS',
   },
   {
     code: 'INT',
@@ -197,6 +205,10 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
   {
     code: 'JEE',
     name: 'JEEP',
+  },
+  {
+    code: 'JOL',
+    name: 'JOYLONG',
   },
   {
     code: 'KIA',
@@ -259,14 +271,6 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'MITSUBISHI',
   },
   {
-    code: 'MIF',
-    name: 'MITSUBISHI FUSO',
-  },
-  {
-    code: 'MGN',
-    name: 'MORGAN',
-  },
-  {
     code: 'MCL',
     name: 'McLAREN',
   },
@@ -275,12 +279,12 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'NISSAN',
   },
   {
-    code: 'PFM',
-    name: 'PERFORMAX',
-  },
-  {
     code: 'PEU',
     name: 'PEUGEOT',
+  },
+  {
+    code: 'POL',
+    name: 'POLESTAR',
   },
   {
     code: 'POR',
@@ -303,6 +307,10 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'SKODA',
   },
   {
+    code: 'SKY',
+    name: 'SKYWELL',
+  },
+  {
     code: 'SSA',
     name: 'SSANGYONG',
   },
@@ -315,10 +323,6 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'SUZUKI',
   },
   {
-    code: 'TAT',
-    name: 'TATA',
-  },
-  {
     code: 'TES',
     name: 'TESLA',
   },
@@ -327,8 +331,8 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
     name: 'TOYOTA',
   },
   {
-    code: 'UD-',
-    name: 'UD',
+    code: 'VAU',
+    name: 'VAUXHALL',
   },
   {
     code: 'VWN',
@@ -340,14 +344,10 @@ export const GlassGuideManufacturers: App.Data.GlassGuide.ManufacturerData[] = [
   },
 ];
 
-export const GlassGuideModels: App.Data.GlassGuide.ModelData[] = [
+export const GlassGuideModels: Readonly<App.Data.GlassGuide.ModelData[]> = [
   {
-    code: '595',
-    name: '595',
-  },
-  {
-    code: '59C',
-    name: '595C',
+    code: '50E',
+    name: '500e',
   },
   {
     code: '695',
@@ -355,138 +355,153 @@ export const GlassGuideModels: App.Data.GlassGuide.ModelData[] = [
   },
 ];
 
-export const GlassGuideVariants: App.Data.GlassGuide.VariantData[] = [
+export const GlassGuideVariant: Readonly<App.Data.GlassGuide.AutoDetailsData[]> = [
   {
-    name: 'COMPETIZIONE',
-  },
-];
-
-export const GlassGuideAutoDetails: App.Data.GlassGuide.AutoDetailsData[] = [
-  {
-    nvic: '09Q422',
-    model: '09Q4',
-    name: 'ABARTH 595 COMPETIZIONE SERIES 5 MY21 3D HATCHBACK TURBO 4 1368 cc TMPFI 5 SP AUTOMATED MANUAL',
-    rrp: '36250.00',
-    year: '2022',
-    tradeLow: '24800.00',
-    trade: '29000.00',
-    retail: '34900.00',
+    nvic: '0E3423',
+    model: '0E34',
+    name: 'ABARTH 500e SCORPIONISSIMA LAUNCH EDITION MY23 SERIES 0 3D HATCHBACK NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+    rrp: '60500.00',
+    year: '2023',
+    tradeLow: '0.00',
+    trade: '0.00',
+    retail: '0.00',
     classCode: 'PAS',
     className: 'PASSENGER VEHICLE',
-    releaseDate: '2021-03-01T00:00:00+11:00',
+    releaseDate: '2023-07-01T00:00:00+10:00',
     averageKilometers: 14,
     averageKilometersFor: 3,
     averageKilometersThen: 14,
-    calculatedKilometers: 14000,
-  },
-  {
-    nvic: '09Q522',
-    model: '09Q5',
-    name: 'ABARTH 595 COMPETIZIONE SERIES 5 MY21 3D HATCHBACK TURBO 4 1368 cc TMPFI 5 SP MANUAL',
-    rrp: '34260.00',
-    year: '2022',
-    tradeLow: '23300.00',
-    trade: '27300.00',
-    retail: '32900.00',
-    classCode: 'PAS',
-    className: 'PASSENGER VEHICLE',
-    releaseDate: '2021-03-01T00:00:00+11:00',
-    averageKilometers: 14,
-    averageKilometersFor: 3,
-    averageKilometersThen: 14,
-    calculatedKilometers: 14000,
+    calculatedKilometers: 0,
   },
 ];
 
-export const GlassGuideVehicleSpecification: App.Data.GlassGuide.AutoDetailsSpecificationData = {
+export const GlassGuideAutoDetails: Readonly<App.Data.GlassGuide.AutoDetailsData[]> = [
+  {
+    nvic: '0E3423',
+    model: '0E34',
+    name: 'ABARTH 500e SCORPIONISSIMA LAUNCH EDITION MY23 SERIES 0 3D HATCHBACK NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+    rrp: '60500.00',
+    year: '2023',
+    tradeLow: '0.00',
+    trade: '0.00',
+    retail: '0.00',
+    classCode: 'PAS',
+    className: 'PASSENGER VEHICLE',
+    releaseDate: '2023-07-01T00:00:00+10:00',
+    averageKilometers: 14,
+    averageKilometersFor: 3,
+    averageKilometersThen: 14,
+    calculatedKilometers: 0,
+  },
+  {
+    nvic: '0E3523',
+    model: '0E35',
+    name: 'ABARTH 500e TURISMO MY23 SERIES 0 3D HATCHBACK NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+    rrp: '58900.00',
+    year: '2023',
+    tradeLow: '0.00',
+    trade: '0.00',
+    retail: '0.00',
+    classCode: 'PAS',
+    className: 'PASSENGER VEHICLE',
+    releaseDate: '2023-07-01T00:00:00+10:00',
+    averageKilometers: 14,
+    averageKilometersFor: 3,
+    averageKilometersThen: 14,
+    calculatedKilometers: 0,
+  },
+];
+
+export const GlassGuideVehicleSpecification: Readonly<App.Data.GlassGuide.AutoDetailsSpecificationData> = {
   modelTypeCode: 'A',
-  nvicModel: '09Q4',
+  nvicModel: '0E34',
   manufacturerCode: 'ABA',
-  familyCode: '595',
-  variantCode: 'CO',
-  seriesCode: '21',
+  familyCode: '50E',
+  variantCode: 'SC',
+  seriesCode: '23',
   segmentCode: 'MIC',
   classCode: 'PAS',
-  countryCode: 'POL',
-  releaseDate: '2021-03-01T00:00:00+11:00',
-  marketingModelCode: '66-150-168-5 +407',
+  countryCode: 'ITA',
+  releaseDate: '2023-07-01T00:00:00+10:00',
+  marketingModelCode: '00-332-A13-0',
   manufacturerName: 'ABARTH',
   className: 'PASSENGER VEHICLE',
   segmentName: 'MICRO',
-  familyName: '595',
-  variantName: 'COMPETIZIONE',
-  seriesName: 'SERIES 5 MY21',
-  countryName: 'POLAND',
+  familyName: '500e',
+  variantName: 'SCORPIONISSIMA LAUNCH EDITION',
+  seriesName: 'MY23 SERIES 0',
+  countryName: 'ITALY',
   bodyName: '3D HATCHBACK',
   engineConfigName: '',
-  ccName: '1368 cc',
-  engineName: 'TURBO MPFI',
-  transmissionName: '5 SP AUTOMATED MANUAL',
-  modelName: 'ABARTH 595 COMPETIZIONE SERIES 5 MY21 3D HATCHBACK TURBO 4 1368 cc TMPFI 5 SP AUTOMATED MANUAL',
-  nvic: '09Q422',
-  rrp: '36250.00',
-  year: '2022',
-  tradeLow: '24800.00',
-  trade: '29000.00',
-  retail: '34900.00',
-  valveGearName: 'DUAL OVERHEAD CAM',
-  numberOfValves: 16,
-  compressionRatio: '9',
-  bore: '72',
-  stroke: '84',
-  kilowatts: '132',
-  kilowattsRpm: '5500',
-  torque: '250',
-  torqueRpm: '3000',
-  fuelName: 'PREMIUM UNLEADED PETROL',
-  capacity: '35.00',
-  cityConsumption: '5.80',
+  ccName: '0000',
+  engineName: 'ELECTRIC',
+  transmissionName: '1 SP AUTOMATIC',
+  modelName:
+    'ABARTH 500e SCORPIONISSIMA LAUNCH EDITION MY23 SERIES 0 3D HATCHBACK NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+  nvic: '0E3423',
+  rrp: '60500.00',
+  year: '2023',
+  tradeLow: '0.00',
+  trade: '0.00',
+  retail: '0.00',
+  valveGearName: 'NOT APPLICABLE',
+  numberOfValves: 0,
+  compressionRatio: '',
+  bore: '0',
+  stroke: '0',
+  kilowatts: '113',
+  kilowattsRpm: '0',
+  torque: '235',
+  torqueRpm: '0',
+  fuelName: 'ELECTRIC',
+  capacity: '0.00',
+  cityConsumption: '0.00',
   highwayConsumption: '0.00',
   drivenWheelsName: 'FRONT WHEEL DRIVE',
   gearFinalRatio: '0.0000',
-  wheelRimsFront: '7Jx17',
-  wheelRimsRear: '7Jx17',
-  tyresFront: '205/40 R17',
-  tyresRear: '205/40 R17',
-  vinLocationName: 'RHS - On Floor in Boot Comp   ',
-  vinNumber: 'ZFA?F1?H?MJ?12345',
-  vinCompPlateCode: 'LHS - On Floor in Boot Comp   ',
+  wheelRimsFront: '7.5Jx18',
+  wheelRimsRear: '7.5Jx18',
+  tyresFront: '205/40 R18',
+  tyresRear: '205/40 R18',
+  vinLocationName: 'Centre Eng Bay Scuttle        ',
+  vinNumber: 'ZFAEFA261RX123456',
+  vinCompPlateCode: 'Lower Driver Side B-Pillar    ',
   numberOfDoors: 3,
-  height: '1485.0000',
-  length: '3657.0000',
-  width: '1627.0000',
-  groundClearance: '110.0000',
-  wheelBase: '2300.0000',
+  height: '1518.0000',
+  length: '3673.0000',
+  width: '1683.0000',
+  groundClearance: '130.0000',
+  wheelBase: '2322.0000',
   gcm: '0.0000',
-  gvm: '0.0000',
-  kerbWeight: '1045.0000',
-  turningCircle: '11.0000',
-  trackFront: '1415.0000',
-  trackRear: '1408.0000',
+  gvm: '1720.0000',
+  kerbWeight: '1335.0000',
+  turningCircle: '9.4000',
+  trackFront: '1475.0000',
+  trackRear: '1465.0000',
   towCapacityBraked: '0.0000',
   towCapacityUnbraked: '0.0000',
   numberOfSeats: 0,
   payload: '0.0000',
   steeringName: 'ELECTRIC POWER STEERING',
-  frontBrakes: 'DISC - VENTILATED',
+  frontBrakes: 'DISC',
   rearBrakes: 'DISC',
-  frontSuspension: 'McSt;ARB;SA;',
-  rearSuspension: 'ToB;ARB;SA;',
-  serviceMonths: 12,
-  serviceKilometers: '15.00',
-  co2Emission: '134',
+  frontSuspension: 'McSt;',
+  rearSuspension: 'TBM;',
+  serviceMonths: 0,
+  serviceKilometers: '0.00',
+  co2Emission: '0',
   ancapSafetyRating: '9.0',
   overallRating: '0.00',
   greenhouse: '0.00',
   airPollution: '0.00',
-  mth: '3',
+  mth: '7',
   averageKilometers: 14,
   averageKilometersFor: 3,
   averageKilometersThen: 14,
-  calculatedKilometers: 14000,
+  calculatedKilometers: 0,
 };
 
-export const KilometerAdjustment: App.Data.GlassGuide.KilometersAdjustmentData = {
+export const GlassGuideKilometerAdjustment: App.Data.GlassGuide.KilometersAdjustmentData = {
   adjustmentAmount: 0,
-  adjustedActual: 14000,
+  adjustedActual: 0,
 };

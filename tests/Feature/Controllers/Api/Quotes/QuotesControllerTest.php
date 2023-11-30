@@ -375,7 +375,7 @@ class QuotesControllerTest extends TenantedTestCase
         $this
             ->postJson(
                 route('api.v2.quotes.pdf', $quote->id),
-                ['lenders' => ['metro']],
+                ['lenders' => ['nod-asset-metro']],
                 $this->authenticateAs($user)
             )->assertForbidden();
     }
@@ -396,7 +396,7 @@ class QuotesControllerTest extends TenantedTestCase
         $response = $this
             ->postJson(
                 route('api.v2.quotes.pdf', $quote->id),
-                ['lenders' => ['metro']],
+                ['lenders' => ['nod-asset-metro']],
                 $this->authenticateAs($user)
             )->assertOk();
 

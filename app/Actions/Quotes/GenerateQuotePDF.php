@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Actions\Quotes;
 
-use App\Enums\LenderSlug;
 use App\Nodifi\Services\MakeFileService;
 use Illuminate\Support\Arr;
 
@@ -15,7 +14,7 @@ class GenerateQuotePDF
      */
     public function __invoke(
         int $quoteSettingId,
-        array $lenderSlugs,
+        array $lenderAlgoSlug,
     ) {
         MakeFileService::$routeName = 'make-file';
 
@@ -24,7 +23,7 @@ class GenerateQuotePDF
                 'file' => 'quote-pdf',
                 'quote-setting-id' => $quoteSettingId,
                 'selected-lenders' => Arr::map(
-                    $lenderSlugs, fn ($lenderSlug) => $this->lenderSlugToLenderName($lenderSlug)
+                    $lenderAlgoSlug, fn ($lenderAlgoSlug) => $this->lenderAlgoSlugToLenderName($lenderAlgoSlug)
                 ),
             ],
         ], false);
@@ -34,36 +33,47 @@ class GenerateQuotePDF
         return $service->responseData;
     }
 
-    private function lenderSlugToLenderName(string $lenderSlug): string
+    private function lenderAlgoSlugToLenderName(string $lenderAlgoSlug): string
     {
-        return match (LenderSlug::from($lenderSlug)) {
-            LenderSlug::ANZ => 'ANZ Edge',
-            LenderSlug::AFS => 'AFS',
-            LenderSlug::AMMF => 'AMMF',
-            LenderSlug::ANZ => 'ANZ',
-            LenderSlug::Angle => 'Angle',
-            LenderSlug::Capital => 'Capital',
-            LenderSlug::FinanceOne => 'Finance One',
-            LenderSlug::FirstMac => 'First Mac',
-            LenderSlug::FlexiCommercial => 'Flexi Commercial',
-            LenderSlug::Grow => 'Grow',
-            LenderSlug::Latitude => 'Latitude',
-            LenderSlug::Liberty => 'Liberty',
-            LenderSlug::Macquarie => 'Macquarie',
-            LenderSlug::Metro => 'Metro',
-            LenderSlug::Money3 => 'Money 3',
-            LenderSlug::MoneyPlace => 'Money Place',
-            LenderSlug::Morris => 'Morris',
-            LenderSlug::NAB => 'NAB',
-            LenderSlug::NowFinance => 'Now Finance',
-            LenderSlug::Other => 'Other',
-            LenderSlug::Pepper => 'Pepper',
-            LenderSlug::Plenti => 'Plenti',
-            LenderSlug::Resimac => 'Resimac',
-            LenderSlug::SelfcoLeasing => 'Selfco Leasing',
-            LenderSlug::SocietyOne => 'Society One',
-            LenderSlug::Westpac => 'Westpac',
-            LenderSlug::Wisr => 'Wisr',
+        return match ($lenderAlgoSlug) {
+            'nod-asset-angle' => 'Angle',
+            'nod-asset-anz-edge' => 'ANZ Edge',
+            'nod-asset-anz-other-wheels' => 'ANZ Other Wheels',
+            'nod-asset-macquarie' => 'Macquarie',
+            'nod-asset-pepper' => 'Pepper',
+            'nod-asset-metro' => 'Metro Consumer',
+            'nod-asset-capital' => 'Capital',
+            'nod-asset-first-mac' => 'First Mac',
+            'nod-asset-nab' => 'Nab',
+            'nod-asset-westpac' => 'Westpac',
+            'nod-asset-plenti' => 'Plenti',
+            'nod-asset-pepper-consumer' => 'Pepper Consumer',
+            'nod-asset-liberty' => 'Liberty',
+            'nod-asset-liberty-commercial' => 'Liberty Commercial',
+            'nod-asset-ammf' => 'AMMF',
+            'nod-asset-now-finance' => 'Now Finance',
+            'api-personal-now-finance' => 'Now Finance',
+            'nod-asset-afs' => 'AFS',
+            'nod-asset-latitude' => 'Latitude',
+            'nod-asset-wisr-auto' => 'Wisr Auto',
+            'nod-asset-resimac' => 'Resimac',
+            'nod-asset-morris' => 'Morris',
+            'nod-personal-wisr' => 'Wisr PL',
+            'api-personal-society-one' => 'Society One',
+            'api-personal-plenti' => 'Plenti',
+            'api-personal-now-finance' => 'Now Finance',
+            'api-personal-now-finance' => 'NowFinance',
+            'nod-asset-grow' => 'Grow',
+            'nod-asset-flexi-commercial' => 'Flexi Commercial',
+            'nod-asset-selfco-leasing' => 'Selfco Leasing',
+            'nod-asset-finance-one-commercial' => 'Finance One',
+            'nod-asset-plenti-auto-mortgage' => 'Plenti',
+            'api-money-place' => 'Money Place',
+            'api-secured-money-3' => 'Money 3',
+            'api-finance-one' => 'Finance Once',
+            'nod-asset-alex-bank' => 'Alex Bank',
+            'api-westpac' => 'Westpac',
+            'api-capital' => 'Capital',
         };
     }
 }

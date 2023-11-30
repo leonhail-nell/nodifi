@@ -10,8 +10,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
+use App\Models\Application\QuoteSetting;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Inertia\Inertia;
 
@@ -36,5 +38,13 @@ class CreateApplicationController extends Controller
         $application = $createApplicationTemplate($request);
 
         return to_route('inertia.applications.create')->with('application', $application);
+    }
+
+    public function convertQuoteSetting(QuoteSetting $quoteSetting)
+    {
+        return Inertia::render('Applications/ConvertApplicationPage', [
+            'nodifiCloudAccessToken' => Auth::user()->createToken('embed')->accessToken,
+            'quoteSettingId' => $quoteSetting->id,
+        ]);
     }
 }

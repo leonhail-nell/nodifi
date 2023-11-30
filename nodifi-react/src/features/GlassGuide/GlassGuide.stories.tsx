@@ -3,6 +3,15 @@ import { withBaseProviders, withMockService } from '@/utils';
 import { Box, Button, Container, Drawer } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ReactElement, useState } from 'react';
+import {
+  GlassGuideAutoDetails,
+  GlassGuideKilometerAdjustment,
+  GlassGuideManufacturers,
+  GlassGuideModels,
+  GlassGuideVariant,
+  GlassGuideVehicleSpecification,
+  GlassGuideYears,
+} from './GlassGuide.fixtures';
 
 const meta = {
   title: 'Features/Glasses Guide/Glasses Guide',
@@ -16,38 +25,38 @@ const meta = {
     mocks: [
       {
         method: 'get',
-        endpoint: '/glass-guide/years',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/years',
+        response: GlassGuideYears,
       },
       {
         method: 'get',
-        endpoint: '/glass-guide/manufacturers',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/manufacturers?year=2023',
+        response: GlassGuideManufacturers,
       },
       {
         method: 'get',
-        endpoint: '/glass-guide/models',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/models?year=2023&manufacturer=ABA',
+        response: GlassGuideModels,
       },
       {
         method: 'get',
-        endpoint: '/glass-guide/auto-details',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/auto-details?year=2023&manufacturer=ABA&model=50E',
+        response: GlassGuideAutoDetails,
       },
       {
         method: 'get',
-        endpoint: '/glass-guide/variants',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/variants?year=2023&manufacturer=ABA&model=50E',
+        response: GlassGuideVariant,
       },
       {
         method: 'get',
-        endpoint: '/glass-guide/kilometer-adjustment',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/vehicle-specification?nvic=0E3523',
+        response: GlassGuideVehicleSpecification,
       },
       {
         method: 'get',
-        endpoint: '/glass-guide/vehicle-specification',
-        response: [],
+        endpoint: 'http://localhost/glass-guide/kilometer-adjustment?nvic=0E3423&averagekm=0&actualkm=0',
+        response: GlassGuideKilometerAdjustment,
       },
     ],
   },

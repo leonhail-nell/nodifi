@@ -172,7 +172,7 @@ export const QuoteWizardPage = () => {
 
   const handleSubmitWizard = async () => {
     if (await stepper.current.isValid(isForBusiness)) {
-      await handleSubmit(handleRunQuote, (errors) => console.log(errors))();
+      await handleSubmit(handleRunQuote)();
     }
   };
 
@@ -241,9 +241,17 @@ export const QuoteWizardPage = () => {
     async (quote: QuoteFormSchemaType) => {
       const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
 
-      if (quoteSetting) {
-        navigate(`../quotes/${quoteSetting.id}`);
-      }
+      navigate(`../quotes/${quoteSetting.id}`);
+    },
+    [createQuote, navigate]
+  );
+
+  const handleProceedToApplication = useCallback(
+    async (quote: QuoteFormSchemaType) => {
+      const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
+
+      navigate(`../applications/startapp/${quoteSetting.id}`);
+      navigate(0);
     },
     [createQuote, navigate]
   );
@@ -288,8 +296,9 @@ export const QuoteWizardPage = () => {
           <QuoteResults
             quote={runQuote.data}
             results={runQuote.data?.results}
-            isLoading={runQuote.isLoading}
+            isLoading={runQuote.isFetching}
             onChange={handleRun}
+            onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
             saveAsQuoteDrawerProps={{ onSaveAs: () => undefined }}

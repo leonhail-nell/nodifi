@@ -18,6 +18,7 @@ class ResultData extends Data
         public string $lenderQuoteAlgorithmSlug,
         public string $name,
         public Money $monthlyPayment,
+        public Money $monthlyAccountFee,
         public int $termInMonths,
         public string $interestRate,
         public string $customerRate,
@@ -27,7 +28,8 @@ class ResultData extends Data
         public Money $bankSetupFee,
         public Money $amountFinanced,
         public Money $balloon,
-        public Money $commission
+        public Money $commission,
+        public Money $totalCommission,
     ) {
     }
 
@@ -70,6 +72,7 @@ class ResultData extends Data
             $lenderQuoteAlgorithmSlug,
             Arr::get($quoteResultLender, 'name'),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.monthly-payment')),
+            Money::make(Arr::get($quoteResultLender, 'variables.monthly-account-fee')),
             intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
             bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.base-rate')), '1', 2),
             bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.customer-rate')), '1', 2),
@@ -79,7 +82,12 @@ class ResultData extends Data
             Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon')),
-            Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
+            Money::make(bcadd(
+                strval(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
+                strval(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
+                2
+            ))
         );
     }
 }

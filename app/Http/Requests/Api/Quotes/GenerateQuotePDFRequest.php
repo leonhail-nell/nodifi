@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Api\Quotes;
 
-use App\Enums\LenderSlug;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rules\Enum;
+use Illuminate\Validation\Rule;
 
 class GenerateQuotePDFRequest extends FormRequest
 {
@@ -17,7 +16,7 @@ class GenerateQuotePDFRequest extends FormRequest
                 'required',
                 'array',
             ],
-            'lenders.*' => [new Enum(LenderSlug::class)],
+            'lenders.*' => Rule::exists('lender_quote_algorithms', 'slug'),
         ];
     }
 }

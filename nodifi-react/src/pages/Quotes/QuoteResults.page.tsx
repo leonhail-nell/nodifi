@@ -121,6 +121,25 @@ export const QuoteResultsPage = () => {
     [navigate, createQuote]
   );
 
+  const handleProceedToApplication = useCallback(
+    async (quote: QuoteFormSchemaType) => {
+      if (saved) {
+        if (quote) {
+          navigate(`../applications/startapp/${quote.id}`);
+          navigate(0);
+        }
+      } else {
+        const quoteSetting = await createQuote.mutateAsync(transformQuoteForMutation(quote));
+
+        if (quoteSetting) {
+          navigate(`../applications/startapp/${quoteSetting.id}`);
+          navigate(0);
+        }
+      }
+    },
+    [createQuote, navigate, saved]
+  );
+
   return (
     <Container maxWidth={'xl'}>
       <FormProvider {...methods}>
@@ -129,7 +148,8 @@ export const QuoteResultsPage = () => {
             onChange={handleChange}
             quote={runQuote.data || quote.data}
             results={runQuote.data?.results || quote.data?.results}
-            isLoading={saved ? quote.isLoading || editQuote.isLoading : runQuote.isLoading}
+            isLoading={saved ? quote.isLoading || editQuote.isLoading : runQuote.isFetching}
+            onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
             saveAsQuoteDrawerProps={{ onSaveAs: handleSaveAs }}

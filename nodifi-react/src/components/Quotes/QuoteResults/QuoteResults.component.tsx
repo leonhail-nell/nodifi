@@ -10,24 +10,28 @@ import {
   LoanRequirementsCard,
   QuoteResultsProps,
   QuoteResultsTable,
+  QuoteResultsTableData,
   SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
-import { QuoteType } from '@/constants';
+import { DateFormat, QuoteType } from '@/constants';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
 import { Box, Button, Container, Grid, InputAdornment, Stack, TextField, Typography, debounce } from '@mui/material';
-import { isNumber } from 'lodash';
+import { format } from 'date-fns';
+import { isFunction, isNumber } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, EventType, FormProvider, useForm } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
+import { BasicTermsAndFeesDrawer } from './BasicTermsAndFeesDrawer.component';
 
 export const QuoteResults = ({
   quote,
   saveQuoteDrawerProps,
   saveAsQuoteDrawerProps,
   generateQuotePdfDrawerProps,
+  onProceedToApplication,
   results,
   onChange,
   isSaved = false,
@@ -39,6 +43,8 @@ export const QuoteResults = ({
   const [editLoanRequirementsDrawerOpen, setEditLoanRequirementsDrawerOpen] = useState(false);
   const [applicantSituationDrawerOpen, setApplicantSituationDrawerOpen] = useState(false);
   const [generatePDFDrawerOpen, setGeneratePDFDrawerOpen] = useState(false);
+  const [basicTermsAndFeesDrawerOpen, setBasicTermsAndFeesDrawerOpen] = useState(false);
+  const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
   const isForBusiness = quote?.type === QuoteType.business;
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
@@ -102,12 +108,14 @@ export const QuoteResults = ({
     formState: { errors, isDirty },
     watch,
     handleSubmit,
+    getValues,
+    setValue,
   } = methods;
 
   const debouncedHandleSubmit = useMemo(
     () =>
       debounce(() => {
-        handleSubmit(onChange, (errors) => console.log(errors))();
+        handleSubmit(onChange)();
       }, 600),
     [handleSubmit, onChange]
   );
@@ -127,6 +135,19 @@ export const QuoteResults = ({
     });
     return () => subscription.unsubscribe();
   }, [watch, debouncedHandleSubmit, isDirty]);
+
+  const handleProceedToApplication = () => {
+    if (!isFunction(onProceedToApplication)) return;
+
+    if (!getValues('templateDetails.name')) {
+      setValue('templateDetails.name', `Quote - ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`);
+    }
+    if (!getValues('templateDetails.description')) {
+      setValue('templateDetails.description', ' ');
+    }
+
+    handleSubmit(onProceedToApplication)();
+  };
 
   return (
     <FormProvider {...methods}>
@@ -162,6 +183,11 @@ export const QuoteResults = ({
           open={generatePDFDrawerOpen}
           setOpenState={setGeneratePDFDrawerOpen}
           {...generateQuotePdfDrawerProps}
+        />
+        <BasicTermsAndFeesDrawer
+          lender={clickedLender}
+          open={basicTermsAndFeesDrawerOpen}
+          setOpenState={setBasicTermsAndFeesDrawerOpen}
         />
         <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginBottom={2} marginTop={2}>
           <Box>
@@ -206,7 +232,7 @@ export const QuoteResults = ({
               </Box>
             )}
             <Box>
-              <Button variant={'contained'} sx={{ marginTop: 1 }}>
+              <Button variant={'contained'} sx={{ marginTop: 1 }} onClick={() => handleProceedToApplication()}>
                 Proceed to Application
               </Button>
             </Box>
@@ -398,7 +424,18 @@ export const QuoteResults = ({
             </Stack>
           </Box>
           <Box flex={1}>
-            <QuoteResultsTable results={results} loading={isLoading} />
+            <QuoteResultsTable
+              maxHeight={650}
+              results={results}
+              loading={isLoading}
+              onClickRow={(row) => {
+                setClickedLender({
+                  ...row,
+                  paymentTerms: getValues('loanRequirements.paymentTerms'),
+                });
+                setBasicTermsAndFeesDrawerOpen(true);
+              }}
+            />
           </Box>
         </Stack>
       </Container>

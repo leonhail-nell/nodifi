@@ -220,7 +220,7 @@ export const LoanRequirementsForm = ({ isForBusiness = false }: LoanRequirements
                   id="balloon"
                   maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 0 })}
                   ptRegister={register('loanRequirements.balloon')}
-                  name={'balloon'}
+                  name={'loanRequirements.balloon'}
                   error={!!errors.loanRequirements?.balloon}
                   InputProps={{
                     endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,

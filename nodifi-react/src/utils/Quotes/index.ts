@@ -1,4 +1,4 @@
-import { QuoteType } from '@/constants';
+import { BrokerageMethodSymbol, QuoteType } from '@/constants';
 import { CreateQuoteRequest } from '@/hooks';
 import { QuoteFormSchemaType } from '@/pages';
 import {
@@ -133,8 +133,8 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       ...baseQuoteForm,
       type: QuoteType.personal,
       templateDetails: {
-        name: data.name,
-        description: data.description,
+        name: data.name ?? 'Quote',
+        description: data.description || 'Quote description unset',
       },
       applicantSituation: {
         dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : new Date(),
@@ -152,8 +152,8 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       ...baseQuoteForm,
       type: QuoteType.business,
       templateDetails: {
-        name: data.name,
-        description: data.description,
+        name: data.name ?? 'Quote',
+        description: data.description || 'Quote description unset',
       },
       applicantSituationCommercial: {
         employmentType: data.employmentType,
@@ -193,7 +193,15 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       amountRequired: data.loanRequirements?.requiredLoanAmount
         ? maskitoParseNumber(data.loanRequirements.requiredLoanAmount)
         : 0,
-      balloonRequested: data.loanRequirements?.balloon ? maskitoParseNumber(data.loanRequirements.balloon) : 0,
+      balloonRequested:
+        data.loanRequirements?.balloonMethod === BrokerageMethodSymbol.dollar
+          ? data.loanRequirements?.balloon
+            ? maskitoParseNumber(data.loanRequirements.balloon)
+            : 0
+          : calculateBalloonFromPercentage(
+              maskitoParseNumber(data.loanRequirements.requiredLoanAmount),
+              maskitoParseNumber(data.loanRequirements.balloon)
+            ),
       termRequested: data.loanRequirements?.preferredLoanTerm,
       dateOfBirth: data.applicantSituation?.dateOfBirth,
       employmentStatus: data.applicantSituation?.employmentType,
@@ -230,7 +238,15 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     amountRequired: data.loanRequirements?.requiredLoanAmount
       ? maskitoParseNumber(data.loanRequirements.requiredLoanAmount)
       : 0,
-    balloonRequested: data.loanRequirements?.balloon ? maskitoParseNumber(data.loanRequirements.balloon) : 0,
+    balloonRequested:
+      data.loanRequirements?.balloonMethod === BrokerageMethodSymbol.dollar
+        ? data.loanRequirements?.balloon
+          ? maskitoParseNumber(data.loanRequirements.balloon)
+          : 0
+        : calculateBalloonFromPercentage(
+            maskitoParseNumber(data.loanRequirements.requiredLoanAmount),
+            maskitoParseNumber(data.loanRequirements.balloon)
+          ),
     termRequested: data.loanRequirements?.preferredLoanTerm,
     paymentTerms: data.loanRequirements.paymentTerms,
     employmentStatus: data.applicantSituationCommercial?.employmentType,
@@ -244,4 +260,8 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     customerDiscountRate: '0',
     template: isTemplate,
   };
+};
+
+const calculateBalloonFromPercentage = (requiredLoanAmount: number, balloonAmount: number) => {
+  return requiredLoanAmount * (balloonAmount / 100);
 };

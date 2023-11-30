@@ -104,7 +104,7 @@ export function GenerateQuotePdfDrawer({
               ></FieldWrapper>
             </Box>
           )}
-          <QuoteResultsTable selectable results={results} onChange={setSelectedLenders} />
+          <QuoteResultsTable maxHeight={550} selectable results={results} onChange={setSelectedLenders} />
         </Box>
         <Stack direction={'row'} justifyContent={'space-between'}>
           <Button onClick={handleCancel} color={'secondary'} disabled={!!generateIsMutating || !!createIsMutating}>
