@@ -35,18 +35,19 @@ class BenefitType extends Enum implements Nodifiable
     {
         return [
             NodifiIncome::agePension()->value => static::benefitAgedPension()->value,
-            NodifiIncome::familyTaxBenefit()->value => static::benefitFamilyTax()->value,
-            NodifiIncome::carerAllowance()->value => static::benefitCarerPension()->value,
-            NodifiIncome::defenceServicePension()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::otherBenefits()->value => static::internationalPension()->value,
-            NodifiIncome::workersCompensation()->value => static::workersCompensation()->value,
-            NodifiIncome::newstart()->value => static::benefitNewstartFamily()->value,
-            NodifiIncome::disabilitySupportPension()->value => static::benefitDsp()->value,
             NodifiIncome::childCareBenefit()->value => static::benefitFamilyTax()->value,
             NodifiIncome::familyAllowance()->value => static::benefitFamilyTax()->value,
+            NodifiIncome::familyTaxBenefit()->value => static::benefitFamilyTax()->value,
             NodifiIncome::parentingPayments()->value => static::benefitFamilyTax()->value,
+            NodifiIncome::carerAllowance()->value => static::benefitCarerPension()->value,
+            NodifiIncome::defenceServicePension()->value => static::benefitVetAffairs()->value,
             NodifiIncome::widowsAllowance()->value => static::benefitVetAffairs()->value,
+            NodifiIncome::otherBenefits()->value => static::internationalPension()->value,
+            NodifiIncome::incomeProtectionPayment()->value => static::workersCompensation()->value,
+            NodifiIncome::workersCompensation()->value => static::workersCompensation()->value,
+            NodifiIncome::newstart()->value => static::benefitNewstartFamily()->value,
             NodifiIncome::youthAllowance()->value => static::benefitNewstartFamily()->value,
+            NodifiIncome::disabilitySupportPension()->value => static::benefitDsp()->value,
         ];
     }
 

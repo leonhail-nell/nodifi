@@ -50,6 +50,11 @@ class IncomeType extends Enum implements Nodifiable
     public static function map(): array
     {
         return [
+            NodifiIncome::otherBenefits()->value => static::otherIncome()->value,
+            NodifiIncome::otherInvestment()->value => static::otherIncome()->value,
+            NodifiIncome::privatePension()->value => static::otherIncome()->value,
+            NodifiIncome::superannuation()->value => static::otherIncome()->value,
+            NodifiIncome::otherIncome()->value => static::otherIncome()->value,
             NodifiIncome::companyDirector()->value => static::businessIncome()->value,
             NodifiIncome::selfEmployed()->value => static::businessIncome()->value,
             NodifiIncome::businessIncome()->value => static::businessIncome()->value,
@@ -61,20 +66,15 @@ class IncomeType extends Enum implements Nodifiable
             NodifiIncome::carerAllowance()->value => static::benefitCarerPension()->value,
             NodifiIncome::disabilitySupportPension()->value => static::benefitDsp()->value,
             NodifiIncome::newstart()->value => static::benefitNewstartFamily()->value,
+            NodifiIncome::youthAllowance()->value => static::benefitNewstartFamily()->value,
             NodifiIncome::childCareBenefit()->value => static::benefitFamilyTax()->value,
             NodifiIncome::familyAllowance()->value => static::benefitFamilyTax()->value,
             NodifiIncome::familyTaxBenefit()->value => static::benefitFamilyTax()->value,
+            NodifiIncome::parentingPayments()->value => static::benefitFamilyTax()->value,
             NodifiIncome::defenceServicePension()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::otherBenefits()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::parentingPayments()->value => static::benefitVetAffairs()->value,
             NodifiIncome::widowsAllowance()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::youthAllowance()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::otherInvestment()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::privatePension()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::superannuation()->value => static::benefitVetAffairs()->value,
-            NodifiIncome::incomeProtectionPayment()->value => static::benefitVetAffairs()->value,
+            NodifiIncome::incomeProtectionPayment()->value => static::workersCompensation()->value,
             NodifiIncome::workersCompensation()->value => static::workersCompensation()->value,
-            NodifiIncome::otherIncome()->value => static::workersCompensation()->value,
         ];
     }
 

@@ -139,7 +139,7 @@
             },
             "incomes": [
                 {
-                    "type": "benefit_vet_affairs",
+                    "type": "other_income",
                     "value": "266.50",
                     "frequency": "monthly",
                     "comment": ""
