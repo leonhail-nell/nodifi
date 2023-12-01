@@ -25,4 +25,5 @@ return [
     ['id' => '19', 'active' => 1, 'name' => 'can_select_app_commercial_funding'],
     ['id' => '20', 'active' => 1, 'name' => 'can_select_integrations'],
     ['id' => '21', 'active' => 1, 'name' => 'asset_broker'],
+    ['id' => '22', 'active' => 1, 'name' => 'restrict_to_lightning_lenders'],
 ];

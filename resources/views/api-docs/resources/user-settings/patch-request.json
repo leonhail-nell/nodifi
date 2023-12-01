@@ -23,7 +23,11 @@
             "attach-to-users-on-applications-created": 0,
             "attach-to-users-on-applications-updated": 0,
             "can-select-app-inspector": 0,
-            "asset-broker": 0
+            "asset-broker": 0,
+            "restrict-to-lightning-lenders": [
+                "nod-asset-angle", 
+                "api-personal-plenti"
+            ]
         },
         "relationships": {
             "owner": {

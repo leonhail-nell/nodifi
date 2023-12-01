@@ -73,6 +73,7 @@ class InitPageServiceTest extends TenantedTestCase
                         'can-select-app-inspector' => $user->userSetting->can_select_app_inspector,
                         'can-select-integrations' => $user->userSetting->can_select_integrations,
                         'asset-broker' => $user->userSetting->asset_broker,
+                        'restrict-to-lightning-lenders' => $user->userSetting->restrict_to_lightning_lenders,
                     ],
                 ],
             ]);

@@ -142,6 +142,10 @@ abstract class NodifiApiController extends Controller
 
         $payloadData = ProxyHelpers::standardPayload($response, false, $this->apiRouteNOD);
 
+        if ($payloadData['data']['type'] == 'quotes') {
+            $payloadData['data']['attributes']['output']['lenders'] = $this->filterRestrictedLenders($payloadData['data']['attributes']['output']['lenders']);
+        }
+
         return $payloadData;
     }
 
@@ -150,5 +154,17 @@ abstract class NodifiApiController extends Controller
         $service = $this->serviceName ?: Str::camel($this->apiRouteNOD);
 
         event(new TriggeredService("run.{$service}"));
+    }
+
+    public function filterRestrictedLenders($lenders)
+    {
+        $hasRestrictedLenders = auth()->user()?->userSetting?->restrict_to_lightning_lenders;
+
+        if (! $hasRestrictedLenders) {
+            return $lenders;
+        }
+
+        return collect($lenders)
+            ->filter(fn ($lender, $key) => in_array($key, $hasRestrictedLenders));
     }
 }

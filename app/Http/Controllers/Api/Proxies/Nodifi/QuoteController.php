@@ -274,7 +274,9 @@ class QuoteController extends NodifiApiController
             return $includedLenders;
         }
 
-        foreach ($this->lendersSelected as $name => $lender) {
+        $lenders = $this->filterRestrictedLenders($this->lendersSelected);
+
+        foreach ($lenders as $name => $lender) {
             if ($lender['include'] == 'Yes') {
                 $includedLenders[] = $name;
             }

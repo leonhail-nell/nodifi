@@ -62,7 +62,11 @@
               "can-select-quote": 0,
               "can-select-application": 0,
               "can-select-app-inspector": 0,
-              "asset-broker": 0
+              "asset-broker": 0,
+              "restrict-to-lightning-lenders": [
+                "nod-asset-angle", 
+                "api-personal-plenti"
+              ]
             }
           },
           "user-groups": {
@@ -441,6 +445,12 @@
                         null,
                         1,
                         0
+                      ]
+                    },
+                    "restrict-to-lightning-lenders": {
+                      "type": [
+                        "array",
+                        "null"
                       ]
                     }
                   }

@@ -221,6 +221,12 @@
             1,
             0
           ]
+        },
+        "restrict-to-lightning-lenders": {
+          "type": [
+            "array",
+            "null"
+          ]
         }
       }
     },

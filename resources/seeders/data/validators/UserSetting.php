@@ -325,4 +325,28 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '27',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-22', // restrict_to_lightning_lenders
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
+    [
+        'id' => '28',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '42-22', // restrict_to_lightning_lenders
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'array',
+        ],
+    ],
 ];
