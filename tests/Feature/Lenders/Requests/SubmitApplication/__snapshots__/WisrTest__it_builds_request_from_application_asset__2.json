@@ -44,23 +44,6 @@
                     "endDate": null,
                     "industry": "technology",
                     "startDate": "08\/2016"
-                },
-                {
-                    "employerName": "Kramerica Industries",
-                    "incomeAmount": "50300",
-                    "incomeFrequency": "annual",
-                    "isCurrent": false,
-                    "isPrimaryIncome": false,
-                    "occupation": "professional",
-                    "totalMonths": 11,
-                    "employerAreaCode": null,
-                    "employerMobile": null,
-                    "employerPhone": "0413688492",
-                    "employerPhoneExtension": null,
-                    "employmentStatus": "full-time",
-                    "endDate": "12\/2012",
-                    "industry": "technology",
-                    "startDate": "01\/2012"
                 }
             ],
             "financialDetails": {

@@ -56,6 +56,6 @@ final class ApplicantTest extends ApplicationSubmission
             ])
         )->application()->associate($this->traveler->getApplication());
 
-        $this->assertCount(3, Applicant::fromModel($applicant)->employments);
+        $this->assertCount(2, Applicant::fromModel($applicant)->employments);
     }
 }
