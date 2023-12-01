@@ -1868,7 +1868,7 @@ class Occupation extends Enum
             'telemarketer' => 'Telemarketer',
             'telephoneTechnician' => 'Telephone Technician',
             'telephonistSwitchboardOperator' => 'Telephonist/Switchboard Operator',
-            'theatreCinemaIndustryActorActress' => 'Theatre/Cinema Industry:Actor/Actress',
+            'theatreCinemaIndustryActorActress' => 'Theatre/Cinema Industry: Actor/Actress',
             'tiler' => 'Tiler',
             'timberIndustrySupervisorUpTo10Manual' => 'Timber Industry:Supervisor (Up To 10% Manual)',
             'trackMaintainer' => 'Track Maintainer',
