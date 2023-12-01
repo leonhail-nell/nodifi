@@ -338,6 +338,70 @@ class NowFinanceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_correctly_returns_additional_loan_purpose(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+
+        $application->loan->update([
+            'lender' => [
+                'nowFinance' => [
+                    'additionalLoanAmount' => Money::make(5000),
+                    'additionalLoanPurpose' => AdditionalLoanPurpose::Other,
+                    'additionalDescription' => 'Education',
+                ],
+            ],
+            'personal_loan_reason' => 'Debt Consolidation',
+        ]);
+
+        $application->primaryApplicant()->liabilities()->save(
+            NodifiLiability::factory()->creditCard()->create([
+                'amount_owing' => 5000,
+                'to_be_paid_out' => 'Yes',
+                'financial_institution' => 'Latitude',
+                'lender' => [
+                    'moneyPlace' => [
+                        'creditCardPayments' => CreditCardPayment::ahead(),
+                    ],
+                ],
+            ])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->liabilities()->save(
+            NodifiLiability::factory()->creditCard()->create([
+                'amount_owing' => 6000,
+                'to_be_paid_out' => 'Yes',
+                'financial_institution' => 'Latitude',
+                'lender' => [
+                    'moneyPlace' => [
+                        'creditCardPayments' => CreditCardPayment::ahead(),
+                    ],
+                ],
+            ])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->liabilities()->save(
+            NodifiLiability::factory()->creditCard()->create([
+                'amount_owing' => 1000,
+                'to_be_paid_out' => 'Yes',
+                'financial_institution' => 'Latitude',
+                'lender' => [
+                    'moneyPlace' => [
+                        'creditCardPayments' => CreditCardPayment::ahead(),
+                    ],
+                ],
+            ])
+        )->application()->associate($application);
+
+        $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
+        $payload = $accessSeeker->setPayload();
+
+        $this->assertSame(5000, $payload['additional_loan_purpose']['loan_amount']);
+        $this->assertSame(AdditionalLoanPurpose::Other, $payload['additional_loan_purpose']['loan_purpose']);
+        $this->assertSame('Education', $payload['additional_loan_purpose']['description']);
+    }
+
+    /** @test */
     public function it_does_not_return_additional_loan_purpose_if_conditions_arent_met(): void
     {
         Carbon::setTestNow('2023-06-20');
