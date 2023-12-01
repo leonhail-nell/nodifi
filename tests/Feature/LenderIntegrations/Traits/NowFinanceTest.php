@@ -308,6 +308,7 @@ class NowFinanceTest extends TenantedTestCase
                     'additionalLoanAmount' => Money::make(5000),
                     'additionalLoanPurpose' => AdditionalLoanPurpose::Other,
                     'additionalDescription' => 'Education',
+                    'otherLoanPurposeDescription' => 'Renovation',
                 ],
             ],
             'personal_loan_reason' => 'Debt Consolidation',
@@ -333,6 +334,7 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertSame(5000, $payload['additional_loan_purpose']['loan_amount']);
         $this->assertSame(AdditionalLoanPurpose::Other, $payload['additional_loan_purpose']['loan_purpose']);
         $this->assertSame('Education', $payload['additional_loan_purpose']['description']);
+        $this->assertSame('Renovation', $payload['loan_purpose_description']);
     }
 
     /** @test */

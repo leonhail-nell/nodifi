@@ -17,12 +17,15 @@ class Loan extends DataTransferObject implements BuildsFromAttributes
 
     public ?string $additionalDescription;
 
+    public ?string $otherLoanPurposeDescription;
+
     public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
             'additionalLoanAmount' => Money::make($lender['additionalLoanAmount'] ?? null),
             'additionalLoanPurpose' => AdditionalLoanPurpose::tryFrom($lender['additionalLoanPurpose'] ?? ''),
             'additionalDescription' => $lender['additionalDescription'] ?? null,
+            'otherLoanPurposeDescription' => $lender['otherLoanPurposeDescription'] ?? null,
         ]);
     }
 
@@ -32,6 +35,7 @@ class Loan extends DataTransferObject implements BuildsFromAttributes
             'additionalLoanAmount' => $this->additionalLoanAmount->toInteger(),
             'additionalLoanPurpose' => (string) $this->additionalLoanPurpose,
             'additionalDescription' => $this->additionalDescription,
+            'otherLoanPurposeDescription' => (string) $this->otherLoanPurposeDescription,
         ];
     }
 }
