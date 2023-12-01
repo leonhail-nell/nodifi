@@ -54,10 +54,12 @@ jobs:
           VITE_APP_VERSION: ${{ env.RELEASE_NAME }}
           VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
           VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
+          NODE_OPTIONS: "--max-old-space-size=6096"
         run: |
           yarn pdf
           yarn generate
           yarn workspace nodifi-react build
+          yarn workspace nodifi-react build-storybook
           yarn workspace nodifi-react build-files
           yarn workspace nodifi-inertia widget:build
           yarn workspace nodifi-inertia build

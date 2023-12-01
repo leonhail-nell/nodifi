@@ -1,8 +1,5 @@
-import { withBaseProviders, withMockService } from '@/utils';
 import { ApplicationDataFactory, LenderDataFactory, LoanDataFactory } from '@/utils/Factories';
-import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
-import { ReactElement } from 'react';
 import { BrokerageAndOriginationFeeInvoice } from './BrokerageAndOriginationFeeInvoice.component';
 
 const meta = {
@@ -11,12 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [
-    (Story, args) => (
-      <Container maxWidth="md">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
-    ),
-    withMockService,
-  ],
+  decorators: [],
   tags: ['features', 'autodocs'],
 } satisfies Meta<typeof BrokerageAndOriginationFeeInvoice>;
 

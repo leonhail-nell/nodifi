@@ -2,6 +2,9 @@
 module.exports = {
   content: ['../storage/framework/views/*.php', './views/**/*.blade.php', './js/**/*.vue'],
   theme: {
+    fontFamily: {
+      sans: ['Inter', 'sans-serif'],
+    },
     extend: {
       minWidth: {
         0: '0px',

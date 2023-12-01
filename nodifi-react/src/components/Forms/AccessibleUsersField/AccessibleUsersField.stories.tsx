@@ -1,8 +1,6 @@
 import { AccessibleUsersInput } from '@/components';
-import { withBaseProviders, withMockService } from '@/utils';
 import { UserListDataFactory } from '@/utils/Factories';
 import { Meta, StoryObj } from '@storybook/react';
-import { ReactElement } from 'react';
 
 const meta = {
   title: 'Components/Form/Accessible Users Field',
@@ -10,12 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [
-    (Story, args) => (
-      <div style={{ width: 300 }}>{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</div>
-    ),
-    withMockService,
-  ],
+  decorators: [],
   tags: ['inputs', 'autodocs'],
 } satisfies Meta<typeof AccessibleUsersInput>;
 

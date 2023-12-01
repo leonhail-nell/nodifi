@@ -1,8 +1,6 @@
 import { ServiceabilityCalculator } from '@/features';
-import { withBaseProviders, withMockService } from '@/utils';
 import { LenderResultsDataFactory } from '@/utils/Factories';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ReactElement } from 'react';
 
 const meta = {
   title: 'Features/Serviceability Calculator/Serviceability Calculator',
@@ -10,10 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [
-    (Story, args) => withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement,
-    withMockService,
-  ],
+  decorators: [],
 } satisfies Meta<typeof ServiceabilityCalculator>;
 
 export default meta;
@@ -23,6 +18,10 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {},
   parameters: {
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/file/MyzOd4YFDBnVRl70mKGLoC/Nodifi-Inertia-Frontend?type=design&node-id=2578-5180&mode=design&t=WugkK19rrKdxP49G-4',
+    },
     mocks: [
       {
         method: 'post',

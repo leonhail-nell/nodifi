@@ -1,9 +1,6 @@
 import { TaxInvoiceRequestInvoiceTo } from '@/features';
-import { withBaseProviders } from '@/utils';
 import { CustomerDataFactory, LenderDataFactory, UserListDataFactory } from '@/utils/Factories';
-import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
-import { ReactElement } from 'react';
 import { TaxInvoiceRequestCopy } from './TaxInvoiceRequestCopy.component';
 
 const meta = {
@@ -12,11 +9,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [
-    (Story, args) => (
-      <Container maxWidth="md">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
-    ),
-  ],
+  decorators: [],
   tags: ['features', 'autodocs'],
 } satisfies Meta<typeof TaxInvoiceRequestCopy>;
 

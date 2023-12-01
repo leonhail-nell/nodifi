@@ -622,7 +622,7 @@ function copyWidgetEmbed() {
             <div class="col-span-full" v-show="widgetForm.owner !== null">
               <label class="block text-sm font-medium leading-6 text-black">Widget Embed Link</label>
               <div class="col-span-2 mt-2 flex items-end">
-                <Textarea class="w-full resize-none !font-mono" disabled :value="widgetScript" rows="5" />
+                <Textarea class="!font-mono w-full resize-none" disabled :value="widgetScript" rows="5" />
               </div>
               <div class="mt-2 w-full">
                 <Button class="!ml-auto" outline plain label="Copy" @click="copyWidgetEmbed" />

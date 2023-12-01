@@ -1,8 +1,7 @@
 import { GlassGuide, GlassGuideProps } from '@/components';
-import { withBaseProviders, withMockService } from '@/utils';
 import { Box, Button, Container, Drawer } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ReactElement, useState } from 'react';
+import { useState } from 'react';
 import {
   GlassGuideAutoDetails,
   GlassGuideKilometerAdjustment,
@@ -16,10 +15,7 @@ import {
 const meta = {
   title: 'Features/Glasses Guide/Glasses Guide',
   component: GlassGuide,
-  decorators: [
-    (Story, args) => withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement,
-    withMockService,
-  ],
+  decorators: [],
   tags: ['autodocs', 'feature'],
   parameters: {
     mocks: [

@@ -1,8 +1,5 @@
 import { EnumsDocument } from '@/types/enums';
-import { withBaseProviders, withMockService } from '@/utils';
-import { Container } from '@mui/material';
 import { Meta, StoryObj } from '@storybook/react';
-import { ReactElement } from 'react';
 import { ListDocuments } from './ListDocuments.component';
 
 const meta = {
@@ -11,12 +8,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  decorators: [
-    (Story, args) => (
-      <Container maxWidth="lg">{withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}</Container>
-    ),
-    withMockService,
-  ],
+  decorators: [],
   tags: ['features', 'autodocs'],
 } satisfies Meta<typeof ListDocuments>;
 

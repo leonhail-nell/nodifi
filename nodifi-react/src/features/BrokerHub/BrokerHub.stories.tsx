@@ -1,4 +1,3 @@
-import { withBaseProviders, withMockService } from '@/utils';
 import { withMemoryRouter } from '@/utils/common/withMemoryRouter';
 import { Container } from '@mui/material';
 import type { Args, StoryFn, StoryObj } from '@storybook/react';
@@ -10,15 +9,14 @@ const meta = {
   title: 'Features/Broker Hub/Broker Hub',
   component: BrokerHub,
   decorators: [
-    (Story: StoryFn, args: Args) => (
+    (Story: StoryFn) => (
       <Container sx={{ display: 'flex', height: '100vh' }}>
-        {withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement}
+        <Story />
       </Container>
     ),
     (Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/broker-hub'])(args) as ReactElement,
-    withMockService,
   ],
-  tags: ['features', 'brokerhub'],
+  tags: ['features', 'brokerhub', 'autodocs'],
 };
 
 type Story = StoryObj<typeof BrokerHub>;

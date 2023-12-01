@@ -1,5 +1,4 @@
 import { Meta, StoryObj } from '@storybook/react';
-import { ReactElement } from 'react';
 import { ToggleButtons } from './ToggleButtons.component';
 
 const meta = {
@@ -9,7 +8,7 @@ const meta = {
     layout: 'centered',
   },
   argTypes: { onChanged: { action: 'onChanged' } },
-  decorators: [(Story, args) => Story(args) as ReactElement],
+  decorators: [],
   tags: ['buttons', 'autodocs'],
 } satisfies Meta<typeof ToggleButtons>;
 

@@ -1,16 +1,12 @@
 import { GeneratePdf, GetQuote, ListQuotes, Quotes, RunQuote } from '@/features';
-import { withBaseProviders, withMemoryRouter, withMockService } from '@/utils';
+import { withMemoryRouter } from '@/utils';
 import type { Args, Meta, StoryFn, StoryObj } from '@storybook/react';
 import { ReactElement } from 'react';
 
 const meta = {
   title: 'Features/Quotes/Quotes',
   component: Quotes,
-  decorators: [
-    (Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/quotes'])(args) as ReactElement,
-    (Story, args) => withBaseProviders(Story, { baseUrl: '', token: '' })(args) as ReactElement,
-    withMockService,
-  ],
+  decorators: [(Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/quotes'])(args) as ReactElement],
   tags: ['autodocs', 'quotes', 'form'],
   parameters: {
     mocks: [
