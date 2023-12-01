@@ -54,7 +54,8 @@
             "payment-terms": "In Arrears",
             "customer-discount-rate": "29",
             "asset-broker": "No",
-            "dealer-retail": 29000
+            "dealer-retail": 29000,
+            "brokerage-amount": 29000
         }
     }
 }

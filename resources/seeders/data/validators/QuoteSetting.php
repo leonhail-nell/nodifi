@@ -1419,4 +1419,28 @@ return [
             'rule' => 'nullable',
         ],
     ],
+    [
+        'id' => '119',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '44-56', // brokerage_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'numeric',
+        ],
+    ],
+    [
+        'id' => '120',
+        'resource' => $resource,
+        'active' => 1,
+        'strict' => '1',
+        'level' => 'field',
+        'field_id' => '44-56', // brokerage_amount
+        'validator' => 'Laravel',
+        'data' => [
+            'rule' => 'nullable',
+        ],
+    ],
 ];

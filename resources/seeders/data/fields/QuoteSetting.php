@@ -59,4 +59,5 @@ return [
     ['id' => '53', 'active' => 1, 'name' => 'template'],
     ['id' => '54', 'active' => 1, 'name' => 'asset_broker'],
     ['id' => '55', 'active' => 1, 'name' => 'dealer_retail'],
+    ['id' => '56', 'active' => 1, 'name' => 'brokerage_amount'],
 ];

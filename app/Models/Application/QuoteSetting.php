@@ -79,6 +79,7 @@ class QuoteSetting extends Model
         'template',
         'asset_broker',
         'dealer_retail',
+        'brokerage_amount',
     ];
 
     /**
@@ -143,6 +144,7 @@ class QuoteSetting extends Model
         'template' => 'integer',
         'asset_broker' => 'string',
         'dealer_retail' => 'double',
+        'brokerage_amount' => 'double',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
