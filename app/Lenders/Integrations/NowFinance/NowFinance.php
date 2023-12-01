@@ -157,7 +157,7 @@ trait NowFinance
             $details[$prefix.'annual_bonus'] = 0;
             $details[$prefix.'sales_incentive_commission'] = 0;
 
-            if (in_array($income->income_kind, [Income::PAYGEmployment(), Income::selfEmployed()])) {
+            if (in_array($income->income_kind, [Income::PAYGEmployment(), Income::selfEmployed()]) || $income->isCentreLink()) {
                 $details[$prefix.$situation.'job_description'] = $income->job_title ?: '';
                 $details[$prefix.$situation.'employer_name'] = $income->employer_name ?: '';
                 $details[$prefix.$situation.'employment_status'] = $employmentStatus;

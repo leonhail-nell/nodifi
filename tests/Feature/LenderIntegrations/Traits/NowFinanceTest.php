@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -474,6 +475,40 @@ class NowFinanceTest extends TenantedTestCase
         );
 
         $this->assertSame(36, $result['previous_duration_months']);
+    }
+
+    /** @test */
+    public function it_returns_secondary_income_if_previous_income_is_null_for_centrelink(): void
+    {
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+
+        $application->incomes()->save(
+            $income1 = Income::factory()->currentPaygEmployment()->make([
+                'start_date' => '2023-10-01',
+            ])
+        );
+        $income1->people()->attach($application->primaryApplicant());
+        $income1->save();
+
+        $application->incomes()->save(
+            $income2 = Income::factory()->secondaryAgePension()->make([
+                'start_date' => '2020-10-01',
+                'end_date' => '2023-10-31',
+                'employment_job_status' => (string) EmploymentJobStatus::otherIncome(),
+            ])
+        );
+        $income2->people()->attach($application->primaryApplicant());
+        $income2->save();
+
+        $result = $this->getEmployerIncomeDetails(
+            $application->primaryApplicant()->incomes()->get(),
+            LenderHelpers::getEnumValues('NowFinance'),
+            ''
+        );
+
+        $this->assertEmpty($application->incomes->first->isPrevious());
+        $this->assertSame('other', $result['previous_employment_status']);
     }
 
     public function monthlyFrequencyValueProvider(): iterable
