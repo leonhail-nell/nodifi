@@ -50,6 +50,15 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    include: ['@mui/material', 'react', 'react-dom', 'react-route-dom', 'msw', '@emotion/react', '@emotion/styled'],
+    include: [
+      '@mui/material',
+      'react',
+      'react-dom',
+      'react-route-dom',
+      'msw',
+      '@emotion/react',
+      '@emotion/styled',
+      '@mui/material/Unstable_Grid2',
+    ],
   },
 });
