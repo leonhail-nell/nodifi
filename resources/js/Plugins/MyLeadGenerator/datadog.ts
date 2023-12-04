@@ -19,6 +19,7 @@ export const datadog = () => {
     trackResources: true,
     trackLongTasks: true,
     defaultPrivacyLevel: 'mask-user-input',
+    allowFallbackToLocalStorage: true,
   });
 
   datadogRum.startSessionReplayRecording();
