@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import { useHttp, useSharedData } from '@/Composables';
+import { useHttp } from '@/Composables';
 import { ApplicationActions, ApplicationInertia, ApplicationPages } from '@/Constants';
-import {
-  NodifiEnumValuesApplicationStatus,
-  NodifiEnumValuesApplicationTarget,
-  type TypeOfNodifiEnumValuesApplicationStage,
-} from '@/Types';
+import { NodifiEnumValuesApplicationStatus, type TypeOfNodifiEnumValuesApplicationStage } from '@/Types';
 import { router, useForm } from '@inertiajs/vue3';
 import useVuelidate from '@vuelidate/core';
 import { email, helpers, required } from '@vuelidate/validators';
@@ -41,7 +37,6 @@ const statusOptions = ref([
   { id: NodifiEnumValuesApplicationStatus.ClosedWon, value: 'Closed - Won' },
 ]);
 
-const { user } = useSharedData();
 const { getApplicationStatuses } = useHttp();
 
 const form = reactive({
@@ -82,23 +77,6 @@ const stageOptions = computed(() => {
   return applicableStages?.stages?.map((i: string) => ({ id: i, value: i })) || [];
 });
 
-const showSubmit = (type: string) => {
-  const { assister } = user.userSettings;
-  const { status, referralType, isCommercial, target } = props.application;
-
-  const isSubmitToHub = type === ApplicationPages.SubmitToHub;
-  const isSubmitToLender = type === ApplicationPages.SubmitToLender;
-
-  if (isSubmitToHub && assister) return false;
-  if (isSubmitToHub && referralType === 'Co-Pilot' && isCommercial) return true;
-  if (isSubmitToHub && target === NodifiEnumValuesApplicationTarget.Assister) return true;
-
-  if (isSubmitToLender && assister && status === NodifiEnumValuesApplicationStatus.Review) return true;
-  if (isSubmitToLender && target === NodifiEnumValuesApplicationTarget.Lender) return true;
-
-  return false;
-};
-
 const ApplicationActionMap: Record<string, ButtonProps> = {
   [ApplicationActions.Status]: {
     label: ApplicationPages.Status,
@@ -115,26 +93,6 @@ const ApplicationActionMap: Record<string, ButtonProps> = {
     route: ApplicationInertia.Edit,
     callback: () => router.visit(route(ApplicationInertia.Edit, { application: props.application.guid })),
   },
-  ...(showSubmit(ApplicationPages.SubmitToHub) && {
-    [ApplicationActions.SubmitToHub]: {
-      label: ApplicationPages.SubmitToHub,
-      route: ApplicationInertia.SubmitToHub,
-      callback: () =>
-        router.put(
-          route(ApplicationInertia.SubmitToHub, { application: props.application.guid, lenderSubmission: false })
-        ),
-    },
-  }),
-  ...(showSubmit(ApplicationPages.SubmitToLender) && {
-    [ApplicationActions.SubmitToLender]: {
-      label: ApplicationPages.SubmitToLender,
-      route: ApplicationInertia.SubmitToLender,
-      callback: () =>
-        router.put(
-          route(ApplicationInertia.SubmitToLender, { application: props.application.guid, lenderSubmission: false })
-        ),
-    },
-  }),
 };
 
 async function handleSubmit() {
