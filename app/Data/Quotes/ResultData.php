@@ -83,11 +83,8 @@ class ResultData extends Data
             Money::make(Arr::get($quoteResultLender, 'actual-payment.naf')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.balloon')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
-            Money::make(bcadd(
-                strval(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst')),
-                strval(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
-                2
-            ))
+            Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
+                ->add(Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee'))),
         );
     }
 }
