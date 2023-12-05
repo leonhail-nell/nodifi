@@ -13,6 +13,8 @@ export const ToggleButton = (theme: Theme) => {
           transitionTimingFunction: theme.transitions.easing.easeInOut,
           '&.MuiToggleButton-root': {
             padding: '14px',
+            borderColor: theme.palette.grey[400],
+            textTransform: 'none',
           },
           '&.Mui-selected': {
             backgroundColor: theme.palette.primary.main,

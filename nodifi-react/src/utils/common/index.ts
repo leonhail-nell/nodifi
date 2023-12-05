@@ -2,6 +2,7 @@ export * from './formatAbnAcn';
 export * from './getTradeValues';
 export * from './parseLenders';
 export * from './transformNumberToCurrency';
+export * from './validation';
 export * from './withBaseProviders';
 export * from './withBrokerHubProvider';
 export * from './withBrowserRouter';
