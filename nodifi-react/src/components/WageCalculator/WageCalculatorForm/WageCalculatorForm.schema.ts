@@ -1,0 +1,54 @@
+import { CalculatorsEnumFrequency, CalculatorsEnumType } from '@/types/enums';
+import { format, isWithinInterval } from 'date-fns';
+import { isEmpty } from 'lodash';
+import z from 'zod';
+
+export const wageCalculatorFormSchema = z
+  .object({
+    financialYearStart: z.string({
+      required_error: 'Financial Year Start Required',
+    }),
+    paidToDate: z.date({
+      required_error: 'Pay Period Ending Required',
+    }),
+    payFrequency: z.nativeEnum(CalculatorsEnumFrequency, {
+      required_error: 'Pay Frequency Required',
+    }),
+    income: z.string(),
+    type: z.nativeEnum(CalculatorsEnumType),
+  })
+  .superRefine((value, ctx) => {
+    const financialYearStart = value.financialYearStart
+      ? new Date(parseInt(value.financialYearStart) - 1, 6, 1)
+      : undefined;
+    const financialYearEnd = value.financialYearStart ? new Date(parseInt(value.financialYearStart), 5, 30) : undefined;
+
+    if (
+      value.paidToDate &&
+      financialYearStart &&
+      financialYearEnd &&
+      !isWithinInterval(value.paidToDate, {
+        start: financialYearStart,
+        end: financialYearEnd,
+      })
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `Pay Period Ending must be from ${format(financialYearStart, 'dd/MM/yyyy')} to ${format(
+          financialYearEnd,
+          'dd/MM/yyyy'
+        )}`,
+        path: ['paidToDate'],
+      });
+    }
+
+    if (isEmpty(value.income) || parseFloat(value.income) <= 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Income must be Greater than 0',
+        path: ['income'],
+      });
+    }
+  });
+
+export type WageCalculatorFormSchemaType = z.infer<typeof wageCalculatorFormSchema>;

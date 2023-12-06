@@ -1,0 +1,62 @@
+import { WageCalculator } from '@/features';
+import { withBaseProviders } from '@/utils';
+import { WageCalculatorOutput } from './WageCalculator.fixtures';
+
+describe('WageCalculator', () => {
+  const WrappedComponent = withBaseProviders(WageCalculator, { baseUrl: 'http://localhost/', token: '' });
+
+  before(() => {
+    cy.mockEndpoint([
+      {
+        method: 'post',
+        endpoint: 'http://localhost/calculators/ytd-wage',
+        response: WageCalculatorOutput,
+      },
+    ]);
+  });
+
+  beforeEach(() => {
+    cy.mount(<WrappedComponent />);
+  });
+
+  it('it can can calculate year to date pay', () => {
+    const currentYear = new Date().getFullYear().toString();
+
+    // Intitial content of the page
+    cy.contains('Year to Date Pay Calculator').should('exist');
+    cy.contains(
+      'This calculator allows you to calculate the gross or net income for an individual based on a single payslip.'
+    ).should('exist');
+    cy.contains('Financial Year Start').should('exist');
+    cy.contains('Pay Period Ending').should('exist');
+    cy.contains('Pay Frequency').should('exist');
+    cy.contains('Year To Date Income').should('exist');
+    cy.contains('Calculate').should('exist');
+    cy.contains('Annualised Results').should('not.exist');
+
+    // validate forms
+    cy.contains('Calculate').click();
+    cy.contains('Pay Period Ending Required').should('exist');
+    cy.get('#financialYearStart').click();
+    cy.contains(currentYear).click();
+    cy.get('#paidToDate').type(`01012021`);
+    cy.get('#payFrequency').click();
+    cy.contains('Monthly').click();
+    cy.contains('Calculate').click();
+    cy.contains('Pay Period Ending must be from').should('exist');
+    cy.get('#paidToDate').clear();
+    cy.get('#paidToDate').type(`01/01/${currentYear}`);
+    cy.contains('Calculate').click();
+    cy.contains('Income must be Greater than 0').should('exist');
+    cy.get('#income').type('23456');
+    cy.contains('Calculate').click();
+    cy.wait(5);
+
+    // results
+    cy.contains('Annualised Results').should('exist');
+    cy.contains('Gross').should('exist');
+    cy.contains('Amount Per Cycle').should('exist');
+    cy.contains('Annualised Amount').should('exist');
+    cy.contains('Monthly').should('exist');
+  });
+});

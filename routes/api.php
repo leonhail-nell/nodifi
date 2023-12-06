@@ -82,7 +82,7 @@ Route::middleware([
     PreventAccessFromTenantDomains::class,
     'throttle',
 ])->prefix('widget')->name('widget.')->group(function () {
-    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class.':'.AutomaticPolicy::class]);
+    Route::get('/nodificx', NodifiCxController::class)->middleware([AddCspHeaders::class . ':' . AutomaticPolicy::class]);
     Route::get('/nodificx.js', [ServeScriptController::class, 'iframe']);
     Route::get('/nodificx-widget.js', [ServeScriptController::class, 'widget'])->name('nodificx');
 
@@ -263,6 +263,10 @@ Route::middleware([
 
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
         Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
+
+        Route::prefix('calculators')->group(function () {
+            Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
+        });
     });
 
     Route::middleware([

@@ -1,0 +1,24 @@
+import { WageCalculatorFormSchemaType } from '@/components';
+import { useHttpClientContext } from '@/providers';
+import { useQuery } from '@tanstack/react-query';
+import { format } from 'date-fns';
+
+export const useWageCalculator = (formData?: WageCalculatorFormSchemaType) => {
+  const { client } = useHttpClientContext();
+
+  const requestData = {
+    frequency: formData?.payFrequency,
+    type: formData?.type,
+    financial_year_start: formData?.financialYearStart,
+    paid_to_date: formData?.paidToDate ? format(formData.paidToDate, 'yyyy-MM-dd') : null,
+    income: formData?.income,
+  };
+
+  return useQuery<{ data: App.Calculators.Data.YTDWageCalculatorOutput }>({
+    queryKey: ['wageCalculator', requestData],
+    queryFn: () => {
+      return client.post('calculators/ytd-wage', requestData);
+    },
+    enabled: !!formData,
+  });
+};

@@ -4,3 +4,4 @@ export * from './filter';
 export * from './lenders';
 export * from './loans';
 export * from './quotes';
+export * from './wageCalculator';

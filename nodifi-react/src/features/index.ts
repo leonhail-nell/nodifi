@@ -6,3 +6,4 @@ export * from './ListDocuments';
 export * from './Quotes';
 export * from './ServiceabilityCalculator';
 export * from './TaxInvoiceRequest';
+export * from './WageCalculator';
