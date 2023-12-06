@@ -95,7 +95,7 @@
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.13.0",
         "brianium/paratest": "^6.9.1",
-        "cloudcreativity/json-api-testing": "dev-v2.1.0-php81",
+        "cloudcreativity/json-api-testing": "dev-v2.1.0-php81#43bd3f5",
         "ergebnis/phpstan-rules": "^2.0",
         "fakerphp/faker": "^1.22",
         "filp/whoops": "^2.15.2",
