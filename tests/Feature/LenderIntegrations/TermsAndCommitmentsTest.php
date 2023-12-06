@@ -84,11 +84,6 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         foreach ($groupSlugs as $slug) {
             $terms = Term::forGroup($slug)->pluck('id');
 
-            if ($slug == 'now-pl-submission-joint') {
-                // @phpstan-ignore-next-line
-                $terms = Term::forGroup($slug)->pluck('id')->except([3, 5]);
-            }
-
             $this->withResourceType('commitments')
                 ->doCreate($this->payload('lender-integrations/create-commitments', [
                     'applicationId' => $application->getKey(),
@@ -177,9 +172,11 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         yield 'Now Finance Joint' => [
             'now-pl-submission-joint',
             [
+                'now-access-002',
                 'now-accuracy-002',
                 'now-privacy-002',
                 'now-discretionary-expenses-002',
+                'now-electronic-communication-002',
                 'now-equifax-verification-exchange-002',
             ],
             [
@@ -193,9 +190,9 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             [
                 'access_seeker_authorisation' => true,
                 'accuracy_acknowledgement' => true,
-                'privacy_consent_provided' => false,
+                'privacy_consent_provided' => true,
                 'discretionary_expenses_acknowledgement' => true,
-                'electronic_communication_acknowledgement' => false,
+                'electronic_communication_acknowledgement' => true,
                 'equifax_ve_acknowledgement' => true,
             ],
         ];
