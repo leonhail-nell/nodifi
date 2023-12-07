@@ -58,6 +58,9 @@ final class Asset extends BaseAsset
             'type' => $type,
             'vin' => $purchase->vin,
             'yearOfManufacture' => $purchase->year_of_manufacture,
+            'make' => $purchase->make,
+            'model' => $purchase->model,
+            'variant' => $purchase->variant,
         ]);
     }
 }

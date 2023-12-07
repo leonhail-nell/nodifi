@@ -67,6 +67,28 @@ class AssetTest extends TenantedTestCase
         }
     }
 
+    /** @test */
+    public function it_returns_purchase_details()
+    {
+        $purchase = Purchase::factory()->motorVehicle()
+            ->for(Application::factory()->targetAssister()->has(Loan::factory([
+                'actual_balloon' => '2500',
+                'actual_term_months' => '60',
+                'quoted_balloon' => '1500',
+                'quoted_term_months' => '60',
+                'requested_balloon' => '500',
+            ])))
+            ->create([
+                'description' => 'This is test description',
+            ]);
+
+        $asset = Asset::fromModel($purchase)->toArray();
+
+        $this->assertArrayHasKey('make', $asset);
+        $this->assertArrayHasKey('model', $asset);
+        $this->assertArrayHasKey('variant', $asset);
+    }
+
     public function registrationStateProvider(): iterable
     {
         yield 'Valid State' => [

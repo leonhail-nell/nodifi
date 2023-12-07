@@ -10,6 +10,8 @@
     "deposit": 10000,
     "description": "This is test description",
     "engineNumber": "1029384756",
+    "make": "TESLA",
+    "model": "MODEL S",
     "nvic": "06E719",
     "odometer": 5000,
     "registrationNumber": "AA123Z",
@@ -17,6 +19,7 @@
         "payoutAmount": 2000,
         "value": 15000
     },
+    "variant": "TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC",
     "vin": "LRWYHCEK4MCR00103",
     "yearOfManufacture": 2019
 }
