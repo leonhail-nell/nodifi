@@ -60,6 +60,36 @@ class AssetTest extends TenantedTestCase
 
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider registrationStateProvider
+     */
+    public function it_correctly_maps_purchase_registration_state(
+        ?string $registrationState,
+        ?string $expected,
+    ) {
+        $purchase = Purchase::factory()->motorVehicle()
+            ->for(Application::factory()->targetAssister()->has(Loan::factory([
+                'actual_balloon' => '2500',
+                'actual_term_months' => '60',
+                'quoted_balloon' => '1500',
+                'quoted_term_months' => '60',
+            ])))
+            ->create([
+                'description' => 'This is test description',
+                'registration_state' => $registrationState,
+            ]);
+
+        $asset = Asset::fromPurchase($purchase)->toArray();
+
+        if ($registrationState) {
+            $this->assertSame($expected, $asset['registrationState']);
+        } else {
+            $this->assertArrayNotHasKey('registrationState', $asset);
+        }
+    }
+
     public function applicationTargetProvider(): iterable
     {
         yield 'Application Target - Assister' => [
@@ -75,6 +105,19 @@ class AssetTest extends TenantedTestCase
         yield 'No Application Target' => [
             'targetNone',
             1500.0,
+        ];
+    }
+
+    public function registrationStateProvider(): iterable
+    {
+        yield 'Valid State' => [
+            'South Australia',
+            'SA',
+        ];
+
+        yield 'Null State' => [
+            null,
+            null,
         ];
     }
 }

@@ -179,6 +179,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
             Route::get('application-status-map', ApplicationStatusController::class)->name('application-status-map');
             Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
-    })->middleware(EnsureFrontendRequestsAreStateful::class);
+        })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

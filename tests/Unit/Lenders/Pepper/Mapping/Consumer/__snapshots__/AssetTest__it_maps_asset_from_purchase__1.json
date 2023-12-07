@@ -1,0 +1,22 @@
+{
+    "category": "MOTORVEHICLE",
+    "type": "MOTORVEHICLE",
+    "registrationState": "SA",
+    "assetCost": 88296,
+    "balloonAmount": 500,
+    "class": "Used",
+    "colour": "white",
+    "complianceDate": "2022-06-09",
+    "deposit": 10000,
+    "description": "This is test description",
+    "engineNumber": "1029384756",
+    "nvic": "06E719",
+    "odometer": 5000,
+    "registrationNumber": "AA123Z",
+    "tradeIn": {
+        "payoutAmount": 2000,
+        "value": 15000
+    },
+    "vin": "LRWYHCEK4MCR00103",
+    "yearOfManufacture": 2019
+}

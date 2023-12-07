@@ -94,6 +94,7 @@
         {
             "category": "MOTORVEHICLE",
             "type": "MOTORVEHICLE",
+            "registrationState": "SA",
             "assetCost": 88296,
             "balloonAmount": 3000,
             "class": "Used",

@@ -23,12 +23,15 @@ final class Asset extends BaseAsset
 
     public AssetType $type;
 
+    public ?State $registrationState;
+
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
             'additionalAsset' => AdditionalAsset::tryFrom($parameters['additionalAsset'] ?? null),
             'category' => AssetCategory::from($parameters['category']),
             'type' => AssetType::from($parameters['type']),
+            'registrationState' => State::tryFrom($parameters['registrationState'] ?? null),
         ]));
     }
 
