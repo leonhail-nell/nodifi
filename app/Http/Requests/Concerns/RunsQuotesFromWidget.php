@@ -167,7 +167,7 @@ trait RunsQuotesFromWidget
         return null;
     }
 
-    public function brokerageAmount(): ?int
+    public function brokerageAmount(): ?float
     {
         return null;
     }

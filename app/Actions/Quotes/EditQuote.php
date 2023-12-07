@@ -53,6 +53,7 @@ class EditQuote
         ?DateTimeInterface $dateOfBirth = null,
         ?string $customerDiscountRate = null,
         ?string $requestedBrokerFee = null,
+        ?float $brokerageAmount = null,
     ) {
         $quoteSetting->forceFill([
             'name' => $name,
@@ -80,6 +81,7 @@ class EditQuote
             'date_of_birth' => $dateOfBirth,
             'customer_discount_rate' => $customerDiscountRate,
             'requested_broker_fee' => $requestedBrokerFee,
+            'brokerage_amount' => $brokerageAmount,
         ])->save();
 
         return $quoteSetting;

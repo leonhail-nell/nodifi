@@ -305,10 +305,19 @@ export const subtypeOptions = {
   ],
 };
 
-export const BrokerageMethodSymbol = {
+export const BalloonMethods = {
   percent: '%',
   dollar: '$',
 } as const;
+
+export const BrokerageMethods = {
+  percent: '%',
+  dollar: '$',
+  preferredRate: 'preferredRate',
+} as const;
+
+export type KeyOfBrokerageMethods = keyof typeof BrokerageMethods;
+export type TypeOfBrokerageMethods = (typeof BrokerageMethods)[KeyOfBrokerageMethods];
 
 export const QuoteType = {
   business: 'business',

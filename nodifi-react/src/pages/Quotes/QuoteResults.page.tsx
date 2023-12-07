@@ -1,4 +1,5 @@
 import { QuoteResults } from '@/components';
+import { BrokerageMethods } from '@/constants';
 import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { transformQuoteForMutation } from '@/utils';
@@ -70,10 +71,12 @@ export const QuoteResultsPage = () => {
         creditScore: '',
       },
       quoteCustomisation: {
-        isForBusiness: false,
+        isForBusiness: undefined,
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
+        brokerageMethod: BrokerageMethods.dollar,
+        brokerageAmount: '',
       },
     },
     mode: 'onChange',

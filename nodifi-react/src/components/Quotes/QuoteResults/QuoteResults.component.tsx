@@ -5,7 +5,6 @@ import {
   EditApplicantSituationDrawer,
   EditAssetDetailsDrawer,
   EditLoanRequirementsDrawer,
-  FieldWrapper,
   GenerateQuotePdfDrawer,
   LoanRequirementsCard,
   QuoteResultsProps,
@@ -14,17 +13,17 @@ import {
   SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
-import { DateFormat, QuoteType } from '@/constants';
+import { BrokerageMethods, DateFormat, QuoteType } from '@/constants';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
-import { Box, Button, Container, Grid, InputAdornment, Stack, TextField, Typography, debounce } from '@mui/material';
+import { Box, Button, Container, Stack, Typography, debounce } from '@mui/material';
 import { format } from 'date-fns';
-import { isFunction, isNumber } from 'lodash';
+import { isFunction } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
-import { Controller, EventType, FormProvider, useForm } from 'react-hook-form';
-import { NumericFormat } from 'react-number-format';
+import { EventType, FormProvider, useForm } from 'react-hook-form';
 import { BasicTermsAndFeesDrawer } from './BasicTermsAndFeesDrawer.component';
+import { QuoteResultsQuoteCustomisation } from './QuoteResultsQuoteCustomisation.component';
 
 export const QuoteResults = ({
   quote,
@@ -99,13 +98,15 @@ export const QuoteResults = ({
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
+        brokerageMethod: BrokerageMethods.dollar,
+        brokerageAmount: '',
       },
     },
     values: quote,
     mode: 'onChange',
   });
   const {
-    formState: { errors, isDirty },
+    formState: { isDirty },
     watch,
     handleSubmit,
     getValues,
@@ -125,7 +126,8 @@ export const QuoteResults = ({
       const shouldSubmit =
         (name === 'quoteCustomisation.originationFee' ||
           name === 'quoteCustomisation.customerRateReduction' ||
-          name === 'quoteCustomisation.preferredRate') &&
+          name === 'quoteCustomisation.preferredRate' ||
+          name === 'quoteCustomisation.brokerageAmount') &&
         type === ('change' as EventType) &&
         isDirty;
 
@@ -238,120 +240,13 @@ export const QuoteResults = ({
             </Box>
           </Stack>
         </Stack>
-        <Stack direction={'row'}>
+        <Stack direction={'row'} marginBottom={4}>
           <Box flex={1} paddingRight={2}>
             <Typography variant={'h4'} marginBottom={2}>
               Quote Customisation
             </Typography>
             <Box marginBottom={2}>
-              <Grid container columnSpacing={3} rowSpacing={1}>
-                <Grid item sm={12} lg={6}>
-                  <FieldWrapper
-                    fieldId="originationFee"
-                    label="Origination Fee"
-                    error={!!errors.quoteCustomisation?.originationFee}
-                    errorMessage={errors.quoteCustomisation?.originationFee?.message}
-                    renderField={(error) => (
-                      <Controller
-                        name="quoteCustomisation.originationFee"
-                        render={({ field: { onChange, name, value } }) => (
-                          <NumericFormat
-                            fullWidth
-                            customInput={TextField}
-                            error={error}
-                            thousandSeparator={true}
-                            name={name}
-                            onValueChange={(v) => {
-                              onChange(v.value);
-                            }}
-                            variant="outlined"
-                            allowNegative={false}
-                            value={value}
-                            InputProps={{
-                              startAdornment: <InputAdornment position="start">$</InputAdornment>,
-                              inputProps: { style: { textAlign: 'right' } },
-                            }}
-                          />
-                        )}
-                      />
-                    )}
-                  />
-                </Grid>
-                {isForBusiness ? (
-                  <Grid item sm={12} lg={6}>
-                    <FieldWrapper
-                      fieldId="preferredRate"
-                      label="Preferred Rate"
-                      error={!!errors.quoteCustomisation?.preferredRate}
-                      errorMessage={errors.quoteCustomisation?.preferredRate?.message}
-                      renderField={(error) => (
-                        <Controller
-                          name="quoteCustomisation.preferredRate"
-                          render={({ field: { onChange, name, value } }) => (
-                            <NumericFormat
-                              customInput={TextField}
-                              error={error}
-                              name={name}
-                              onValueChange={(v) => {
-                                onChange(v.value);
-                              }}
-                              variant="outlined"
-                              min={0}
-                              max={10}
-                              allowNegative={false}
-                              decimalScale={2}
-                              value={value}
-                              fullWidth
-                              InputProps={{
-                                endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                                inputProps: { style: { textAlign: 'right' } },
-                              }}
-                            />
-                          )}
-                        />
-                      )}
-                    />
-                  </Grid>
-                ) : (
-                  <Grid item sm={12} lg={6}>
-                    <FieldWrapper
-                      fieldId="customerRateReduction"
-                      label="Customer Rate Reduction"
-                      error={!!errors.quoteCustomisation?.customerRateReduction}
-                      errorMessage={errors.quoteCustomisation?.customerRateReduction?.message}
-                      renderField={(error) => (
-                        <Controller
-                          name="quoteCustomisation.customerRateReduction"
-                          render={({ field: { onChange, name, value } }) => (
-                            <NumericFormat
-                              fullWidth
-                              customInput={TextField}
-                              error={error}
-                              name={name}
-                              onValueChange={(v) => {
-                                onChange(v.value);
-                              }}
-                              variant="outlined"
-                              isAllowed={(values) => {
-                                const { floatValue } = values;
-                                const isLessThan100 = isNumber(floatValue) && floatValue <= 100;
-                                return floatValue === undefined || isLessThan100;
-                              }}
-                              decimalScale={2}
-                              allowNegative={false}
-                              value={value}
-                              InputProps={{
-                                endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                                inputProps: { style: { textAlign: 'right' } },
-                              }}
-                            />
-                          )}
-                        />
-                      )}
-                    />
-                  </Grid>
-                )}
-              </Grid>
+              <QuoteResultsQuoteCustomisation isForBusiness={isForBusiness} />
             </Box>
             <Stack marginRight={3} spacing={3} marginBottom={3}>
               <Box>

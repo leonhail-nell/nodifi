@@ -104,6 +104,7 @@ class QuotesController
             dateOfBirth: Date::parse($request->dateOfBirth),
             customerDiscountRate: $request->customerDiscountRate,
             requestedBrokerFee: $request->requestedBrokerFee,
+            brokerageAmount: $request->brokerageAmount,
         );
 
         $proxy->runQuoteSetting($newQuoteSetting);

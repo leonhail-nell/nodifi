@@ -16,6 +16,7 @@
     "payoutAmount": 0,
     "amountRequired": 10000,
     "balloonRequested": 0,
+    "brokerageAmount": null,
     "termRequested": "12",
     "paymentTerms": "",
     "dateOfBirth": "2020-01-01",

@@ -18,8 +18,8 @@ export const Steps = ({ steps, index }: { steps: number; index: number }) => {
                   height={'10px'}
                   width={'10px'}
                   borderRadius={'8px'}
-                  bgcolor={'blue'}
                   sx={(theme) => ({
+                    backgroundColor: theme.palette.primary.main,
                     ...(stepIndex === index && {
                       outline: '3px solid',
                       outlineColor: alpha(theme.palette.primary.light, 0.3),

@@ -8,7 +8,7 @@ import {
   QuoteCustomisationForm,
   TemplateDetailsForm,
 } from '@/components';
-import { loanPurposeOptions } from '@/constants';
+import { BrokerageMethods, loanPurposeOptions } from '@/constants';
 import { useCreateQuote, useEditQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { transformQuoteForMutation } from '@/utils';
@@ -88,6 +88,8 @@ export const EditQuoteTemplate = ({
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
+        brokerageMethod: BrokerageMethods.dollar,
+        brokerageAmount: '',
       },
     },
     mode: 'onChange',

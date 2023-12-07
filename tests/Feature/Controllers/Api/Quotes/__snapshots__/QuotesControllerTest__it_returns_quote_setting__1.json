@@ -16,6 +16,7 @@
     "payoutAmount": 0,
     "amountRequired": 4000,
     "balloonRequested": 200,
+    "brokerageAmount": null,
     "termRequested": "24",
     "paymentTerms": "",
     "dateOfBirth": "1994-06-24",

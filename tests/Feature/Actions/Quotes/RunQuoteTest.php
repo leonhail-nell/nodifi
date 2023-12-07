@@ -270,6 +270,11 @@ class MockCanRunQuotes implements CanRunQuotes
         return null;
     }
 
+    public function brokerageAmount(): ?float
+    {
+        return null;
+    }
+
     public function abnRegisteredTerm(): ?DateTimeInterface
     {
         return null;

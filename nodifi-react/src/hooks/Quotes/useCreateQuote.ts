@@ -31,6 +31,7 @@ export interface CreateQuoteRequest {
   gstRegisteredTerm?: Date;
   abnRegisteredTerm?: Date;
   requestedBrokerFee?: string;
+  brokerageAmount?: number;
   customerDiscountRate?: string;
   preferredRate?: string;
   template?: boolean;

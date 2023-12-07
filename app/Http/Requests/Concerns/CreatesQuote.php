@@ -185,7 +185,7 @@ trait CreatesQuote
         return $this->input('brokeragePercentage');
     }
 
-    public function brokerageAmount(): ?int
+    public function brokerageAmount(): ?float
     {
         return $this->input('brokerageAmount');
     }
@@ -197,12 +197,12 @@ trait CreatesQuote
 
     public function abnRegisteredTerm(): ?DateTimeInterface
     {
-        return $this->input('abnRegisteredTerm');
+        return $this->input('abnRegisteredTerm') ? Date::parse($this->input('abnRegisteredTerm')) : null;
     }
 
     public function gstRegisteredTerm(): ?DateTimeInterface
     {
-        return $this->input('gstRegisteredTerm');
+        return $this->input('gstRegisteredTerm') ? Date::parse($this->input('gstRegisteredTerm')) : null;
     }
 
     public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod

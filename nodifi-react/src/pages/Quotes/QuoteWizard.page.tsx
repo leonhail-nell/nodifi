@@ -13,7 +13,7 @@ import {
   loanRequirementsFormSchema,
   quoteCustomisationFormSchema,
 } from '@/components';
-import { DateFormat } from '@/constants';
+import { BrokerageMethods, DateFormat } from '@/constants';
 import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '@/hooks';
 import { QuoteFormSchemaType, QuoteWizardStepper, QuoteWizardSteps, quoteFormSchema } from '@/pages';
 import { transformQuoteForMutation } from '@/utils';
@@ -89,6 +89,8 @@ export const QuoteWizardPage = () => {
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
+        brokerageMethod: BrokerageMethods.dollar,
+        brokerageAmount: '',
       },
     },
     mode: 'onChange',

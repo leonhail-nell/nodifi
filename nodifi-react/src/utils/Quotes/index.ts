@@ -1,4 +1,4 @@
-import { BrokerageMethodSymbol, QuoteType } from '@/constants';
+import { BalloonMethods, BrokerageMethods, QuoteType, TypeOfBrokerageMethods } from '@/constants';
 import { CreateQuoteRequest } from '@/hooks';
 import { QuoteFormSchemaType } from '@/pages';
 import {
@@ -48,6 +48,8 @@ export const transformRunQuoteResponse = (
       originationFee: data.requestedBrokerFee ?? '',
       customerRateReduction: data.customerDiscountRate ?? '',
       preferredRate: data.preferredRate ?? '',
+      brokerageAmount: String(data.brokerageAmount) ?? undefined,
+      brokerageMethod: data.preferredRate ? BrokerageMethods.preferredRate : BrokerageMethods.dollar,
     },
   } as const;
 
@@ -86,8 +88,8 @@ export const transformRunQuoteResponse = (
         bankruptcyClaimed: !!data.previouslyBankrupt,
         incomeVerificationMethod:
           data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
-        abnRegisteredDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
-        gstRegistrationDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
+        abnRegisteredDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
+        gstRegistrationDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
         isGstRegistered: !!data.gstRegisteredTerm,
         hasCreditScore: !!data.creditScore,
         creditScore: data.creditScore,
@@ -122,9 +124,13 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       paymentTerms: data.paymentTerms as TypeOfNodifiEnumValuesPaymentTerm,
     },
     quoteCustomisation: {
+      isForBusiness: data.loanProduct === NodifiEnumValuesAppLoanType.CommercialAsset,
       originationFee: data.requestedBrokerFee,
       customerRateReduction: data.customerRateReduction,
       preferredRate: data.requestedWritingRate,
+      brokerageMethod:
+        data.loanProduct === NodifiEnumValuesAppLoanType.ConsumerAsset ? undefined : BrokerageMethods.dollar,
+      brokerageAmount: data.brokerageAmount ? String(data.brokerageAmount) : undefined,
     },
   } as const;
 
@@ -180,39 +186,39 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       name: data.templateDetails.name,
       description: data.templateDetails.description,
       loanProduct: NodifiEnumValuesAppLoanType.ConsumerAsset,
-      assetType: data.assetInformation?.assetType,
-      subAssetType: data.assetInformation?.assetSubtype,
-      saleType: data.assetInformation?.vendorType,
-      assetCondition: data.assetInformation?.assetCondition,
-      nvic: data.assetInformation?.nvic || '',
-      assetYear: data.assetInformation?.yearOfManufacture,
-      purchasePrice: data.loanRequirements?.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
-      deposit: data.loanRequirements?.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
-      tradeInValue: data.loanRequirements?.tradeInValue ? maskitoParseNumber(data.loanRequirements.tradeInValue) : 0,
-      payoutAmount: data.loanRequirements?.payoutAmount ? maskitoParseNumber(data.loanRequirements.payoutAmount) : 0,
-      amountRequired: data.loanRequirements?.requiredLoanAmount
+      assetType: data.assetInformation.assetType,
+      subAssetType: data.assetInformation.assetSubtype,
+      saleType: data.assetInformation.vendorType,
+      assetCondition: data.assetInformation.assetCondition,
+      nvic: data.assetInformation.nvic || '',
+      assetYear: data.assetInformation.yearOfManufacture,
+      purchasePrice: data.loanRequirements.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
+      deposit: data.loanRequirements.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
+      tradeInValue: data.loanRequirements.tradeInValue ? maskitoParseNumber(data.loanRequirements.tradeInValue) : 0,
+      payoutAmount: data.loanRequirements.payoutAmount ? maskitoParseNumber(data.loanRequirements.payoutAmount) : 0,
+      amountRequired: data.loanRequirements.requiredLoanAmount
         ? maskitoParseNumber(data.loanRequirements.requiredLoanAmount)
         : 0,
       balloonRequested:
-        data.loanRequirements?.balloonMethod === BrokerageMethodSymbol.dollar
-          ? data.loanRequirements?.balloon
+        data.loanRequirements.balloonMethod === BalloonMethods.dollar
+          ? data.loanRequirements.balloon
             ? maskitoParseNumber(data.loanRequirements.balloon)
             : 0
           : calculateBalloonFromPercentage(
               maskitoParseNumber(data.loanRequirements.requiredLoanAmount),
               maskitoParseNumber(data.loanRequirements.balloon)
             ),
-      termRequested: data.loanRequirements?.preferredLoanTerm,
-      dateOfBirth: data.applicantSituation?.dateOfBirth,
-      employmentStatus: data.applicantSituation?.employmentType,
-      residentialStatus: data.applicantSituation?.residentialStatus,
-      propertyOwner: data.applicantSituation?.hasInvestmentProperty,
+      termRequested: data.loanRequirements.preferredLoanTerm,
+      dateOfBirth: data.applicantSituation.dateOfBirth,
+      employmentStatus: data.applicantSituation.employmentType,
+      residentialStatus: data.applicantSituation.residentialStatus,
+      propertyOwner: data.applicantSituation.hasInvestmentProperty,
       paymentTerms: data.loanRequirements.paymentTerms,
-      creditStatus: data.applicantSituation?.creditDefaults,
-      previouslyBankrupt: data.applicantSituation?.bankruptcyClaimed,
-      creditScore: data.applicantSituation?.creditScore || undefined,
-      requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation?.originationFee),
-      customerDiscountRate: data.quoteCustomisation?.customerRateReduction,
+      creditStatus: data.applicantSituation.creditDefaults,
+      previouslyBankrupt: data.applicantSituation.bankruptcyClaimed,
+      creditScore: data.applicantSituation.creditScore || undefined,
+      requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee),
+      customerDiscountRate: data.quoteCustomisation.customerRateReduction,
       template: isTemplate,
     };
   }
@@ -222,46 +228,73 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     name: data.templateDetails.name,
     description: data.templateDetails.description,
     loanProduct: NodifiEnumValuesAppLoanType.CommercialAsset,
-    assetType: data.assetInformation?.assetType,
-    subAssetType: data.assetInformation?.assetSubtype,
-    saleType: data.assetInformation?.vendorType,
-    assetCondition: data.assetInformation?.assetCondition,
-    nvic: data.assetInformation?.nvic || '',
-    assetYear: data.assetInformation?.yearOfManufacture,
-    businessIncomeVerificationMethod: data.applicantSituationCommercial?.incomeVerificationMethod,
-    abnRegisteredTerm: data.applicantSituationCommercial?.abnRegisteredDate,
-    gstRegisteredTerm: data.applicantSituationCommercial?.gstRegistrationDate,
-    purchasePrice: data.loanRequirements?.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
-    deposit: data.loanRequirements?.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
-    tradeInValue: data.loanRequirements?.tradeInValue ? maskitoParseNumber(data.loanRequirements.tradeInValue) : 0,
-    payoutAmount: data.loanRequirements?.payoutAmount ? maskitoParseNumber(data.loanRequirements.payoutAmount) : 0,
-    amountRequired: data.loanRequirements?.requiredLoanAmount
+    assetType: data.assetInformation.assetType,
+    subAssetType: data.assetInformation.assetSubtype,
+    saleType: data.assetInformation.vendorType,
+    assetCondition: data.assetInformation.assetCondition,
+    nvic: data.assetInformation.nvic || '',
+    assetYear: data.assetInformation.yearOfManufacture,
+    businessIncomeVerificationMethod: data.applicantSituationCommercial.incomeVerificationMethod,
+    abnRegisteredTerm: data.applicantSituationCommercial.abnRegisteredDate,
+    gstRegisteredTerm: data.applicantSituationCommercial.gstRegistrationDate,
+    purchasePrice: data.loanRequirements.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
+    deposit: data.loanRequirements.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
+    tradeInValue: data.loanRequirements.tradeInValue ? maskitoParseNumber(data.loanRequirements.tradeInValue) : 0,
+    payoutAmount: data.loanRequirements.payoutAmount ? maskitoParseNumber(data.loanRequirements.payoutAmount) : 0,
+    amountRequired: data.loanRequirements.requiredLoanAmount
       ? maskitoParseNumber(data.loanRequirements.requiredLoanAmount)
       : 0,
     balloonRequested:
-      data.loanRequirements?.balloonMethod === BrokerageMethodSymbol.dollar
-        ? data.loanRequirements?.balloon
+      data.loanRequirements.balloonMethod === BalloonMethods.dollar
+        ? data.loanRequirements.balloon
           ? maskitoParseNumber(data.loanRequirements.balloon)
           : 0
         : calculateBalloonFromPercentage(
             maskitoParseNumber(data.loanRequirements.requiredLoanAmount),
             maskitoParseNumber(data.loanRequirements.balloon)
           ),
-    termRequested: data.loanRequirements?.preferredLoanTerm,
+    termRequested: data.loanRequirements.preferredLoanTerm,
     paymentTerms: data.loanRequirements.paymentTerms,
-    employmentStatus: data.applicantSituationCommercial?.employmentType,
-    residentialStatus: data.applicantSituationCommercial?.residentialStatus,
-    propertyOwner: data.applicantSituationCommercial?.hasInvestmentProperty,
-    creditStatus: data.applicantSituationCommercial?.creditDefaults,
-    previouslyBankrupt: data.applicantSituationCommercial?.bankruptcyClaimed,
-    creditScore: data.applicantSituationCommercial?.creditScore || undefined,
-    requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation?.originationFee),
-    preferredRate: data.quoteCustomisation?.preferredRate,
+    employmentStatus: data.applicantSituationCommercial.employmentType,
+    residentialStatus: data.applicantSituationCommercial.residentialStatus,
+    propertyOwner: data.applicantSituationCommercial.hasInvestmentProperty,
+    creditStatus: data.applicantSituationCommercial.creditDefaults,
+    previouslyBankrupt: data.applicantSituationCommercial.bankruptcyClaimed,
+    creditScore: data.applicantSituationCommercial.creditScore || undefined,
+    requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee),
+    preferredRate: data.quoteCustomisation.preferredRate,
+    brokerageAmount:
+      data.quoteCustomisation.brokerageMethod === BrokerageMethods.preferredRate
+        ? undefined
+        : calculateBrokerageAmount(
+            data.loanRequirements.requiredLoanAmount,
+            data.quoteCustomisation.brokerageMethod,
+            data.quoteCustomisation.brokerageAmount
+          ),
     customerDiscountRate: '0',
     template: isTemplate,
   };
 };
 
+const calculateBrokerageAmount = (
+  requiredLoanAmount: string,
+  brokerageMethod?: TypeOfBrokerageMethods,
+  brokerageAmount?: string
+) => {
+  if (brokerageMethod === BrokerageMethods.dollar) {
+    return brokerageAmount ? maskitoParseNumber(brokerageAmount) : undefined;
+  }
+
+  return calculateBrokerageFromPercentage(
+    maskitoParseNumber(requiredLoanAmount),
+    maskitoParseNumber(brokerageAmount ?? '0')
+  );
+};
+
 const calculateBalloonFromPercentage = (requiredLoanAmount: number, balloonAmount: number) => {
   return requiredLoanAmount * (balloonAmount / 100);
+};
+
+const calculateBrokerageFromPercentage = (requiredLoanAmount: number, brokerageAmount: number) => {
+  return requiredLoanAmount * (brokerageAmount / 100);
 };

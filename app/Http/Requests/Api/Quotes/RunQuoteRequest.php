@@ -170,6 +170,11 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
                 'sometimes',
                 'numeric',
             ],
+            'brokerageAmount' => [
+                'sometimes',
+                'nullable',
+                'numeric',
+            ],
             'customerDiscountRate' => [
                 'sometimes',
                 'nullable',

@@ -49,6 +49,7 @@ class CreateQuoteSetting
             'payout_amount' => $request->payoutAmount(),
             'credit_score_range' => $request->creditScore(),
             'asset_broker' => $this->assetBroker($request),
+            'brokerage_amount' => $request->brokerageAmount(),
             'gst_registered_term' => $request->gstRegisteredTerm(),
             'abn_registered_term' => $request->abnRegisteredTerm(),
             'template' => $request->template(),

@@ -75,6 +75,8 @@ interface CanRunQuotes
 
     public function requestedBrokerFee(): ?string;
 
+    public function brokerageAmount(): ?float;
+
     public function abnRegisteredTerm(): ?DateTimeInterface;
 
     public function gstRegisteredTerm(): ?DateTimeInterface;
