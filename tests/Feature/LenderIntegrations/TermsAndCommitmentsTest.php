@@ -76,27 +76,64 @@ class TermsAndCommitmentsTest extends TenantedTestCase
     ): void {
         $application = Application::factory()->create();
 
-        $groupSlugs = ['plenti-asset-submission', 'society-pl-submission',
-            'now-pl-submission-individual', 'now-pl-submission-joint',
-            'pepper-asset-submission',
-        ];
+        $terms = Term::forGroup($groupSlug)->pluck('id');
 
-        foreach ($groupSlugs as $slug) {
-            $terms = Term::forGroup($slug)->pluck('id');
-
-            $this->withResourceType('commitments')
-                ->doCreate($this->payload('lender-integrations/create-commitments', [
-                    'applicationId' => $application->getKey(),
-                    'terms' => $terms,
-                ]))
-                ->assertStatus(201);
-        }
+        $this->withResourceType('commitments')
+            ->doCreate($this->payload('lender-integrations/create-commitments', [
+                'applicationId' => $application->getKey(),
+                'terms' => $terms,
+            ]))
+            ->assertStatus(201);
 
         $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug($groupSlug);
 
-        $this->assertEquals(5, $application->commitments->count());
+        $this->assertEquals(1, $application->commitments->count());
         $this->assertEqualsCanonicalizing($expectedCommitedTerms, $actualCommittedTerms->toArray());
         $this->assertEqualsCanonicalizing($expectedResult, LenderHelpers::getCommitmentTerms($actualCommittedTerms, $termSlugs));
+    }
+
+    /** @test */
+    public function it_correctly_gets_the_terms_and_conditions_even_with_multiple_commitments(): void
+    {
+        $application = Application::factory()->create();
+
+        $terms = Term::forGroup('pepper-asset-submission');
+
+        foreach ($terms->pluck('id') as $term) {
+            $this
+                ->withResourceType('commitments')
+                ->doCreate([
+                    'type' => 'commitments',
+                    'relationships' => [
+                        'application' => [
+                            'data' => [
+                                'type' => 'applications',
+                                'id' => (string) $application->getKey(),
+                            ],
+                        ],
+                        'terms' => [
+                            'data' => [
+                                [
+                                    'type' => 'terms',
+                                    'id' => (string) $term,
+                                ],
+                            ],
+                        ],
+                    ],
+                ])
+                ->assertStatus(201);
+        }
+
+        $actualCommittedTerms = $application->getCommittedTermsFromGroupSlug('pepper-asset-submission');
+
+        $this->assertEquals(2, $application->commitments->count());
+        $this->assertEqualsCanonicalizing($terms->pluck('slug')->toArray(), $actualCommittedTerms->toArray());
+        $this->assertEqualsCanonicalizing(
+            [
+                'privacyFlag' => true,
+                'brokerDeclaration' => true,
+            ],
+            LenderHelpers::getCommitmentTerms($actualCommittedTerms, $terms->pluck('slug')->toArray()));
     }
 
     public function termsPerLender(): iterable
@@ -174,10 +211,10 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             [
                 'now-access-002',
                 'now-accuracy-002',
-                'now-privacy-002',
                 'now-discretionary-expenses-002',
                 'now-electronic-communication-002',
                 'now-equifax-verification-exchange-002',
+                'now-privacy-002',
             ],
             [
                 'access_seeker_authorisation' => 'now-access-002',
