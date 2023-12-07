@@ -105,6 +105,8 @@ class QuotesController
             customerDiscountRate: $request->customerDiscountRate,
             requestedBrokerFee: $request->requestedBrokerFee,
             brokerageAmount: $request->brokerageAmount,
+            abnRegisteredTerm: $request->abnRegisteredTerm,
+            gstRegisteredTerm: $request->gstRegisteredTerm,
         );
 
         $proxy->runQuoteSetting($newQuoteSetting);

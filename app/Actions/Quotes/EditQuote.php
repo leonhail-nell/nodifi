@@ -54,6 +54,8 @@ class EditQuote
         ?string $customerDiscountRate = null,
         ?string $requestedBrokerFee = null,
         ?float $brokerageAmount = null,
+        ?DateTimeInterface $abnRegisteredTerm = null,
+        ?DateTimeInterface $gstRegisteredTerm = null,
     ) {
         $quoteSetting->forceFill([
             'name' => $name,
@@ -82,6 +84,8 @@ class EditQuote
             'customer_discount_rate' => $customerDiscountRate,
             'requested_broker_fee' => $requestedBrokerFee,
             'brokerage_amount' => $brokerageAmount,
+            'abn_registered_term' => $abnRegisteredTerm,
+            'gst_registered_term' => $gstRegisteredTerm,
         ])->save();
 
         return $quoteSetting;

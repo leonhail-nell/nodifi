@@ -207,7 +207,9 @@ trait CreatesQuote
 
     public function businessIncomeVerificationMethod(): ?IncomeVerificationMethod
     {
-        return IncomeVerificationMethod::from($this->input('businessIncomeVerificationMethod'));
+        return $this->input('businessIncomeVerificationMethod')
+            ? IncomeVerificationMethod::from($this->input('businessIncomeVerificationMethod'))
+            : null;
     }
 
     public function isGstRegistered(): ?bool

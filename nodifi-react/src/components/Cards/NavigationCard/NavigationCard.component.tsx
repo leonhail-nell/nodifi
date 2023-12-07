@@ -25,6 +25,7 @@ export const NavigationCard = ({
   type = 'horizontal',
   direction = 'forward',
   variant = 'outlined',
+  noWrapText = false,
   icon,
   actions,
   isLink = false,
@@ -65,7 +66,7 @@ export const NavigationCard = ({
           justifyContent="space-between"
           useFlexGap
           spacing={2}
-          flexWrap={'wrap'}
+          minWidth={0}
           width={'100%'}
         >
           {isVertical && (
@@ -82,11 +83,15 @@ export const NavigationCard = ({
             sx={{ flexGrow: 1, order: icon && type === 'vertical' ? 3 : hasActions ? 2 : 1 }}
             flexDirection={'column'}
             alignSelf={isVertical ? 'start' : 'center'}
+            minWidth={0}
+            width={'100%'}
           >
-            <Typography variant="h6" noWrap>
+            <Typography variant="h6" noWrap={noWrapText}>
               {title}
             </Typography>
-            <Typography variant="body1">{description}</Typography>
+            <Typography variant="body1" noWrap={noWrapText}>
+              {description}
+            </Typography>
           </Box>
         </Stack>
       </CardContent>

@@ -41,7 +41,7 @@ export const applicantSituationFormCommercialSchema = z
     hasCreditScore: z.boolean({
       required_error: 'Has Credit Score required',
     }),
-    creditScore: z.string().min(1, 'Credit Score required').optional(),
+    creditScore: z.string().optional(),
   })
   .superRefine((value, ctx) => {
     if (value.hasCreditScore && !value.creditScore) {

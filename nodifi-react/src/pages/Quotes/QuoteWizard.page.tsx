@@ -283,7 +283,7 @@ export const QuoteWizardPage = () => {
           {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && (
             <QuoteCustomisationForm isForBusiness={isForBusiness} />
           )}
-          <Stack marginTop={5} display={'flex'} direction={'row'} justifyContent={'space-between'}>
+          <Stack marginY={5} display={'flex'} direction={'row'} justifyContent={'space-between'}>
             <Button onClick={handleBack} variant={'contained'}>
               Back
             </Button>
