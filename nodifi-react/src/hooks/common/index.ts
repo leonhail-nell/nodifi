@@ -11,4 +11,4 @@ export * from './useGlassesGuide';
 export * from './useLenders';
 export * from './useServiceabilityCalculator';
 export * from './useStepper';
-export * from './useWageCalculator';
+export * from './useYTDPayCalculator';

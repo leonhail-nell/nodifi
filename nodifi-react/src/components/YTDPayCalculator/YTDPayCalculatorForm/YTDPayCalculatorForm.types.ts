@@ -1,4 +1,4 @@
-export interface WageCalculatorFormProps {
+export interface YTDPayCalculatorFormProps {
   onCalculate: () => void;
   loading?: boolean;
 }

@@ -1,6 +1,6 @@
-import { WageCalculatorForm, wageCalculatorFormSchema, type WageCalculatorFormSchemaType } from '@/components';
-import { wageCalculatorHeader } from '@/constants';
-import { useWageCalculator } from '@/hooks';
+import { YTDPayCalculatorForm, YTDPayCalculatorFormSchema, type YTDPayCalculatorFormSchemaType } from '@/components';
+import { ytdPayCalculatorHeader } from '@/constants';
+import { useYTDPayCalculator } from '@/hooks';
 import { CalculatorsEnumFrequency, CalculatorsEnumType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -18,13 +18,14 @@ import currency from 'currency.js';
 import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-export const WageCalculator = (): ReactElement => {
-  const [wageCalculatorForm, setWageCalculatorForm] = useState<WageCalculatorFormSchemaType>();
+export const YTDPayCalculator = (): ReactElement => {
+  const [ytdPayCalculatorForm, setYTDPayCalculatorForm] = useState<YTDPayCalculatorFormSchemaType>();
 
-  const { data: wageCalculatorData, isFetching: wageCalculatorFetching } = useWageCalculator(wageCalculatorForm);
+  const { data: ytdPayCalculatorData, isFetching: ytdPayCalculatorFetching } =
+    useYTDPayCalculator(ytdPayCalculatorForm);
 
-  const methods = useForm<WageCalculatorFormSchemaType>({
-    resolver: zodResolver(wageCalculatorFormSchema),
+  const methods = useForm<YTDPayCalculatorFormSchemaType>({
+    resolver: zodResolver(YTDPayCalculatorFormSchema),
     defaultValues: {
       financialYearStart: new Date().getFullYear().toString(),
       paidToDate: undefined,
@@ -43,8 +44,8 @@ export const WageCalculator = (): ReactElement => {
   } = methods;
 
   const onSubmit = useCallback(
-    (data: WageCalculatorFormSchemaType) => {
-      setWageCalculatorForm(data);
+    (data: YTDPayCalculatorFormSchemaType) => {
+      setYTDPayCalculatorForm(data);
       reset(
         {
           financialYearStart: getValues('financialYearStart'),
@@ -74,10 +75,10 @@ export const WageCalculator = (): ReactElement => {
         </Typography>
       </Box>
       <FormProvider {...methods}>
-        <WageCalculatorForm onCalculate={handleCalculate} loading={wageCalculatorFetching} />
+        <YTDPayCalculatorForm onCalculate={handleCalculate} loading={ytdPayCalculatorFetching} />
       </FormProvider>
 
-      {wageCalculatorData && (
+      {ytdPayCalculatorData && (
         <TableContainer>
           <Box sx={{ mt: 3, mb: 2 }}>
             <Typography variant="h4">Annualised Results</Typography>
@@ -91,14 +92,14 @@ export const WageCalculator = (): ReactElement => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {wageCalculatorHeader.map((header, index) => (
+              {ytdPayCalculatorHeader.map((header, index) => (
                 <TableRow key={index}>
                   <TableCell align="left">
                     <Typography variant="body2">{header.text}</Typography>
                   </TableCell>
                   <TableCell align="right">
                     <Typography variant="body1">
-                      {!isDirty ? currency(wageCalculatorData.data[header.field]).format() : '-'}
+                      {!isDirty ? currency(ytdPayCalculatorData.data[header.field]).format() : '-'}
                     </Typography>
                   </TableCell>
                 </TableRow>

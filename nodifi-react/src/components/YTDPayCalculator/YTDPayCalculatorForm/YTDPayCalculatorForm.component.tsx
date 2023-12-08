@@ -1,17 +1,18 @@
-import { CurrencyField, FieldWrapper, type WageCalculatorFormSchemaType } from '@/components';
-import { DateFormat, wageCalculatorFinancialYear, wageCalculatorFrequency } from '@/constants';
+import { CurrencyField, FieldWrapper } from '@/components';
+import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '@/constants';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Grid, Stack, TextField } from '@mui/material';
 import { DatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
-import { WageCalculatorFormProps } from './WageCalculatorForm.types';
+import { type YTDPayCalculatorFormSchemaType } from './YTDPayCalculatorForm.schema';
+import { YTDPayCalculatorFormProps } from './YTDPayCalculatorForm.types';
 
-export const WageCalculatorForm = ({ loading, onCalculate }: WageCalculatorFormProps) => {
+export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorFormProps) => {
   const {
     formState: { errors },
     control,
     watch,
-  } = useFormContext<WageCalculatorFormSchemaType>();
+  } = useFormContext<YTDPayCalculatorFormSchemaType>();
 
   const financialYearStart = watch('financialYearStart');
 
@@ -37,7 +38,7 @@ export const WageCalculatorForm = ({ loading, onCalculate }: WageCalculatorFormP
                   disableClearable
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
-                  options={wageCalculatorFinancialYear}
+                  options={ytdPayCalculatorFinancialYear}
                   renderInput={(params) => <TextField {...params} {...field} inputRef={ref} error={error} />}
                 />
               )}
@@ -96,7 +97,7 @@ export const WageCalculatorForm = ({ loading, onCalculate }: WageCalculatorFormP
                   disableClearable
                   value={value ?? null}
                   isOptionEqualToValue={(option, value) => option === value}
-                  options={wageCalculatorFrequency}
+                  options={ytdPayCalculatorFrequency}
                   renderInput={(params) => <TextField {...params} {...field} inputRef={ref} error={error} />}
                 />
               )}

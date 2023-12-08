@@ -43,6 +43,7 @@ use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
 use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\TickFlickController;
+use App\Http\Controllers\Pages\YTDPayCalculatorController;
 use App\Http\Controllers\PrivacyController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
@@ -69,7 +70,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
         PreventAccessFromCentralDomains::class,
         'auth',
         'throttle:tenant',
-        AddCspHeaders::class.':'.NodifiPolicy::class,
+        AddCspHeaders::class . ':' . NodifiPolicy::class,
     )->group(function () {
         // Inertia page routes.
         Route::name('inertia.')->group(function () {
@@ -163,6 +164,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
+            Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)

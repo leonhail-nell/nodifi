@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { WageCalculator } from './WageCalculator.component';
-import { WageCalculatorOutput } from './WageCalculator.fixtures';
+import { YTDPayCalculator } from './YTDPayCalculator.component';
+import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
 const meta = {
-  title: 'Features/Wage Calculator/Wage Calculator',
-  component: WageCalculator,
+  title: 'Features/YTD Pay Calculator/YTD Pay Calculator',
+  component: YTDPayCalculator,
   decorators: [],
   tags: ['features', 'autodocs'],
-} satisfies Meta<typeof WageCalculator>;
+} satisfies Meta<typeof YTDPayCalculator>;
 
 export default meta;
 
@@ -24,7 +24,7 @@ export const Default: Story = {
       {
         method: 'post',
         endpoint: '/calculators/ytd-wage',
-        response: WageCalculatorOutput,
+        response: YTDPayCalculatorOutput,
       },
     ],
   },

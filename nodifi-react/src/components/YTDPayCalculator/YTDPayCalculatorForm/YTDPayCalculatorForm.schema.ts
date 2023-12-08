@@ -3,7 +3,7 @@ import { format, isWithinInterval } from 'date-fns';
 import { isEmpty } from 'lodash';
 import z from 'zod';
 
-export const wageCalculatorFormSchema = z
+export const YTDPayCalculatorFormSchema = z
   .object({
     financialYearStart: z.string({
       required_error: 'Financial Year Start Required',
@@ -51,4 +51,4 @@ export const wageCalculatorFormSchema = z
     }
   });
 
-export type WageCalculatorFormSchemaType = z.infer<typeof wageCalculatorFormSchema>;
+export type YTDPayCalculatorFormSchemaType = z.infer<typeof YTDPayCalculatorFormSchema>;

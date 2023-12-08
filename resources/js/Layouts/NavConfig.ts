@@ -175,6 +175,14 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '9',
+      href: route('inertia.ytd-pay-calculator'),
+      linkElement: Link,
+      label: 'Year to Date Pay Calculator',
+      children: [],
+      icon: CalculatorIcon,
+    },
+    {
+      id: '10',
       href: route('inertia.simplekyc'),
       linkElement: Link,
       label: 'SimpleKYC',

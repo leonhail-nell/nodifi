@@ -1,17 +1,17 @@
-import { KeyOfYTDWageCalculatorOutput } from '@/types';
+import { KeyOfYTDPayCalculatorOutput } from '@/types';
 import { CalculatorsEnumFrequency } from '@/types/enums';
 
-export const wageCalculatorHeader: { text: string; field: KeyOfYTDWageCalculatorOutput }[] = [
+export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculatorOutput }[] = [
   { text: 'Amount Per Cycle', field: 'amountPerCycle' },
   { text: 'Annualised Amount', field: 'annualisedAmount' },
   { text: 'Monthly', field: 'ytdMonthly' },
 ];
 
-export const wageCalculatorFinancialYear: string[] = Array.from({ length: 7 }, (_, index) =>
+export const ytdPayCalculatorFinancialYear: string[] = Array.from({ length: 7 }, (_, index) =>
   (new Date().getFullYear() + index).toString()
 );
 
-export const wageCalculatorFrequency = [
+export const ytdPayCalculatorFrequency = [
   CalculatorsEnumFrequency.Weekly,
   CalculatorsEnumFrequency.Monthly,
   CalculatorsEnumFrequency.Fortnightly,

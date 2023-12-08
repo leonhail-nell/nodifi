@@ -1,9 +1,9 @@
-import { WageCalculatorFormSchemaType } from '@/components';
+import { YTDPayCalculatorFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 
-export const useWageCalculator = (formData?: WageCalculatorFormSchemaType) => {
+export const useYTDPayCalculator = (formData?: YTDPayCalculatorFormSchemaType) => {
   const { client } = useHttpClientContext();
 
   const requestData = {
@@ -15,7 +15,7 @@ export const useWageCalculator = (formData?: WageCalculatorFormSchemaType) => {
   };
 
   return useQuery<{ data: App.Calculators.Data.YTDWageCalculatorOutput }>({
-    queryKey: ['wageCalculator', requestData],
+    queryKey: ['ytdPayCalculator', requestData],
     queryFn: () => {
       return client.post('calculators/ytd-wage', requestData);
     },

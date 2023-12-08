@@ -1,16 +1,16 @@
-import { WageCalculator } from '@/features';
+import { YTDPayCalculator } from '@/features';
 import { withBaseProviders } from '@/utils';
-import { WageCalculatorOutput } from './WageCalculator.fixtures';
+import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
-describe('WageCalculator', () => {
-  const WrappedComponent = withBaseProviders(WageCalculator, { baseUrl: 'http://localhost/', token: '' });
+describe('YTDPayCalculator', () => {
+  const WrappedComponent = withBaseProviders(YTDPayCalculator, { baseUrl: 'http://localhost/', token: '' });
 
   before(() => {
     cy.mockEndpoint([
       {
         method: 'post',
         endpoint: 'http://localhost/calculators/ytd-wage',
-        response: WageCalculatorOutput,
+        response: YTDPayCalculatorOutput,
       },
     ]);
   });

@@ -9,5 +9,5 @@ export * from './Quotes';
 export * from './ServiceabilityCalculator';
 export * from './Tables';
 export * from './TaxInvoiceRequest';
-export * from './WageCalculator';
+export * from './YTDPayCalculator';
 export * from './common';
