@@ -57,7 +57,11 @@ class SendPrivacyAndCreditGuideNotification implements ShouldQueue
             to: $this->privacyDisclosure->phone,
             message: __('sms.privacy', [
                 'name' => $this->privacyDisclosure->name,
-                'url' => route('privacy', Hashids::encode($this->person->id)),
+                'url' => vsprintf('%s/%s/%s', [
+                    getNodifiDataUrl(),
+                    'privacy',
+                    Hashids::encode($this->person->id),
+                ]),
             ])
         );
     }
