@@ -196,6 +196,18 @@ class PersonTest extends TenantedTestCase
         );
     }
 
+    /** @test */
+    public function it_identifies_if_its_borrower_and_no_parent_parts(): void
+    {
+        $this->assertFalse(
+            Person::factory()->create()->isBorrower()
+        );
+
+        $this->assertTrue(
+            Person::factory()->applicant()->create()->isBorrower()
+        );
+    }
+
     /**
      * @test
      *

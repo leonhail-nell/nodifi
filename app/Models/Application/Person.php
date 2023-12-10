@@ -380,6 +380,10 @@ class Person extends Model implements Nameable
 
     public function isBorrower(): bool
     {
+        if ($this->parentParts->isEmpty()) {
+            return false;
+        }
+
         return ($this->parentParts->first()->kind_id ?? null) !== Kinds\Part::nonBorrowingSpouse()->value;
     }
 

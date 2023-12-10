@@ -6,6 +6,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use Tests\TenantedTestCase;
 
@@ -17,12 +18,19 @@ class BidTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
 
-        $application->people()->save(
-            Person::factory()->make([
-                'first_name' => 'Jane',
-                'last_name' => 'Smith',
-            ])
+        /** @var \App\Models\Application\Person $primaryPerson */
+        $primaryPerson = $application->people()->save(
+            Person::factory()->primaryPerson()->make()
         );
+
+        /** @var \App\Models\Application\Part $partPriorityOne */
+        $partPriorityOne = $application->parts()->save(
+            Part::factory()->individualPriority1()->make()
+        );
+
+        $partPriorityOne->parent()->associate($application->loan);
+        $partPriorityOne->child()->associate($primaryPerson);
+        $partPriorityOne->save();
 
         $application->bid()->save(
             $bid = Bid::factory()->make([
@@ -39,13 +47,23 @@ class BidTest extends TenantedTestCase
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->create();
 
-        $application->people()->save(
-            Person::factory()->make([
+        /** @var \App\Models\Application\Person $primaryPerson */
+        $primaryPerson = $application->people()->save(
+            Person::factory()->primaryPerson()->make([
                 'first_name' => 'Jane',
                 'last_name' => 'Smith',
                 'email' => 'janesmith@test.com',
             ])
         );
+
+        /** @var \App\Models\Application\Part $part */
+        $part = $application->parts()->save(
+            Part::factory()->individualPriority1()->make()
+        );
+
+        $part->parent()->associate($application->loan);
+        $part->child()->associate($primaryPerson);
+        $part->save();
 
         $application->bid()->save(
             $bid = Bid::factory()->make()
