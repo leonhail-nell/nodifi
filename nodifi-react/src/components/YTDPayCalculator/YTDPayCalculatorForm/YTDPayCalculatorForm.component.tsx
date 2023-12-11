@@ -61,8 +61,8 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
                   inputRef={ref}
                   format={DateFormat.DAY_MONTH_YEAR}
                   value={value ?? null}
-                  minDate={new Date(parseInt(financialYearStart) - 1, 6, 1)}
-                  maxDate={new Date(parseInt(financialYearStart), 5, 30)}
+                  minDate={new Date(parseInt(financialYearStart), 6, 1)}
+                  maxDate={new Date(parseInt(financialYearStart) + 1, 5, 30)}
                   onChange={(value) => {
                     onChange(value);
                   }}

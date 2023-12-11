@@ -39,13 +39,13 @@ describe('YTDPayCalculator', () => {
     cy.contains('Pay Period Ending Required').should('exist');
     cy.get('#financialYearStart').click();
     cy.contains(currentYear).click();
-    cy.get('#paidToDate').type(`01012021`);
+    cy.get('#paidToDate').type(`03122021`);
     cy.get('#payFrequency').click();
     cy.contains('Monthly').click();
     cy.contains('Calculate').click();
     cy.contains('Pay Period Ending must be from').should('exist');
     cy.get('#paidToDate').clear();
-    cy.get('#paidToDate').type(`01/01/${currentYear}`);
+    cy.get('#paidToDate').type(`03/12/${currentYear}`);
     cy.contains('Calculate').click();
     cy.contains('Income must be Greater than 0').should('exist');
     cy.get('#income').type('23456');

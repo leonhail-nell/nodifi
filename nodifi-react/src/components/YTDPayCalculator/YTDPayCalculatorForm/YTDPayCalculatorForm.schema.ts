@@ -19,9 +19,11 @@ export const YTDPayCalculatorFormSchema = z
   })
   .superRefine((value, ctx) => {
     const financialYearStart = value.financialYearStart
-      ? new Date(parseInt(value.financialYearStart) - 1, 6, 1)
+      ? new Date(parseInt(value.financialYearStart), 6, 1)
       : undefined;
-    const financialYearEnd = value.financialYearStart ? new Date(parseInt(value.financialYearStart), 5, 30) : undefined;
+    const financialYearEnd = value.financialYearStart
+      ? new Date(parseInt(value.financialYearStart) + 1, 5, 30)
+      : undefined;
 
     if (
       value.paidToDate &&
