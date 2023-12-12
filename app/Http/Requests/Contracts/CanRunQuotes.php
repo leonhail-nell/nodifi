@@ -8,12 +8,14 @@ use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use App\User;
@@ -65,6 +67,14 @@ interface CanRunQuotes
 
     public function deposit(): ?int;
 
+    public function tradeInValue(): int;
+
+    public function paymentTerms(): ?PaymentTerm;
+
+    public function vehicleKnown(): ?bool;
+
+    public function preferredRate(): ?float;
+
     public function payoutAmount(): ?int;
 
     public function creditScore(): ?string;
@@ -76,6 +86,8 @@ interface CanRunQuotes
     public function requestedBrokerFee(): ?string;
 
     public function brokerageAmount(): ?float;
+
+    public function brokerageMethod(): ?BrokerageMethod;
 
     public function abnRegisteredTerm(): ?DateTimeInterface;
 

@@ -162,6 +162,11 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
                 'required',
                 'boolean',
             ],
+            'isGstRegistered' => [
+                'sometimes',
+                'nullable',
+                'boolean',
+            ],
             'creditScore' => [
                 'sometimes',
                 'numeric',
@@ -188,6 +193,14 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
             'template' => [
                 'sometimes',
                 'boolean',
+            ],
+            'brokerageMethod' => [
+                'sometimes',
+                'nullable',
+                Rule::in([
+                    '$',
+                    '%',
+                ]),
             ],
         ];
     }

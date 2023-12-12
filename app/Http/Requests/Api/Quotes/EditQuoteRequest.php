@@ -87,7 +87,7 @@ class EditQuoteRequest extends FormRequest
                 'min:0',
                 'max:10000000',
             ],
-            'cashDeposit' => [
+            'deposit' => [
                 'sometimes',
                 'integer',
                 'min:0',
@@ -176,9 +176,28 @@ class EditQuoteRequest extends FormRequest
                 'sometimes',
                 'int',
             ],
+            'brokerageAmount' => [
+                'sometimes',
+                'nullable',
+                'numeric',
+            ],
             'customerDiscountRate' => [
                 'sometimes',
+                'nullable',
                 'numeric',
+            ],
+            'preferredRate' => [
+                'sometimes',
+                'nullable',
+                'numeric',
+            ],
+            'brokerageMethod' => [
+                'sometimes',
+                'nullable',
+                Rule::in([
+                    '$',
+                    '%',
+                ]),
             ],
         ];
     }

@@ -87,6 +87,7 @@ export interface QuoteResultsProps {
   quote?: QuoteFormSchemaType;
   results?: App.Data.Quotes.ResultData[];
   isLoading?: boolean;
+  isForBusiness?: boolean;
   isSaved?: boolean;
   onChange: (quote: QuoteFormSchemaType) => void;
 }

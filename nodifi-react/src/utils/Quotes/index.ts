@@ -49,7 +49,7 @@ export const transformRunQuoteResponse = (
       customerRateReduction: data.customerDiscountRate ?? '',
       preferredRate: data.preferredRate ?? '',
       brokerageAmount: String(data.brokerageAmount) ?? undefined,
-      brokerageMethod: data.preferredRate ? BrokerageMethods.preferredRate : BrokerageMethods.dollar,
+      brokerageMethod: data.brokerageMethod as TypeOfBrokerageMethods,
     },
   } as const;
 
@@ -129,7 +129,11 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       customerRateReduction: data.customerRateReduction,
       preferredRate: data.requestedWritingRate,
       brokerageMethod:
-        data.loanProduct === NodifiEnumValuesAppLoanType.ConsumerAsset ? undefined : BrokerageMethods.dollar,
+        data.brokerageMethod === BrokerageMethods.dollar
+          ? BrokerageMethods.dollar
+          : data.brokerageMethod === null
+          ? undefined
+          : BrokerageMethods.percent,
       brokerageAmount: data.brokerageAmount ? String(data.brokerageAmount) : undefined,
     },
   } as const;
@@ -254,6 +258,8 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
             maskitoParseNumber(data.loanRequirements.balloon)
           ),
     termRequested: data.loanRequirements.preferredLoanTerm,
+    isGstRegistered: data.applicantSituationCommercial.isGstRegistered,
+    brokerageMethod: data.quoteCustomisation.brokerageMethod,
     paymentTerms: data.loanRequirements.paymentTerms,
     employmentStatus: data.applicantSituationCommercial.employmentType,
     residentialStatus: data.applicantSituationCommercial.residentialStatus,
@@ -263,38 +269,14 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     creditScore: data.applicantSituationCommercial.creditScore || undefined,
     requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee),
     preferredRate: data.quoteCustomisation.preferredRate,
-    brokerageAmount:
-      data.quoteCustomisation.brokerageMethod === BrokerageMethods.preferredRate
-        ? undefined
-        : calculateBrokerageAmount(
-            data.loanRequirements.requiredLoanAmount,
-            data.quoteCustomisation.brokerageMethod,
-            data.quoteCustomisation.brokerageAmount
-          ),
+    brokerageAmount: data.quoteCustomisation.brokerageAmount
+      ? maskitoParseNumber(data.quoteCustomisation.brokerageAmount)
+      : 0,
     customerDiscountRate: '0',
     template: isTemplate,
   };
 };
 
-const calculateBrokerageAmount = (
-  requiredLoanAmount: string,
-  brokerageMethod?: TypeOfBrokerageMethods,
-  brokerageAmount?: string
-) => {
-  if (brokerageMethod === BrokerageMethods.dollar) {
-    return brokerageAmount ? maskitoParseNumber(brokerageAmount) : undefined;
-  }
-
-  return calculateBrokerageFromPercentage(
-    maskitoParseNumber(requiredLoanAmount),
-    maskitoParseNumber(brokerageAmount ?? '0')
-  );
-};
-
 const calculateBalloonFromPercentage = (requiredLoanAmount: number, balloonAmount: number) => {
   return requiredLoanAmount * (balloonAmount / 100);
-};
-
-const calculateBrokerageFromPercentage = (requiredLoanAmount: number, brokerageAmount: number) => {
-  return requiredLoanAmount * (brokerageAmount / 100);
 };

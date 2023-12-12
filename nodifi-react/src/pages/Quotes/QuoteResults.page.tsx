@@ -152,6 +152,7 @@ export const QuoteResultsPage = () => {
             quote={runQuote.data || quote.data}
             results={runQuote.data?.results || quote.data?.results}
             isLoading={saved ? quote.isLoading || editQuote.isLoading : runQuote.isFetching}
+            isForBusiness={quote.data.type === 'business'}
             onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}

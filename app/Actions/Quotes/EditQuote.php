@@ -12,7 +12,9 @@ use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use DateTimeInterface;
@@ -54,8 +56,14 @@ class EditQuote
         ?string $customerDiscountRate = null,
         ?string $requestedBrokerFee = null,
         ?float $brokerageAmount = null,
+        ?string $brokerageMethod = null,
         ?DateTimeInterface $abnRegisteredTerm = null,
         ?DateTimeInterface $gstRegisteredTerm = null,
+        ?string $nvic = null,
+        ?IncomeVerificationMethod $businessIncomeVerificationMethod = null,
+        ?PaymentTerm $paymentTerms = null,
+        ?float $tradeInValue = null,
+        ?float $preferredRate = null,
     ) {
         $quoteSetting->forceFill([
             'name' => $name,
@@ -84,8 +92,14 @@ class EditQuote
             'customer_discount_rate' => $customerDiscountRate,
             'requested_broker_fee' => $requestedBrokerFee,
             'brokerage_amount' => $brokerageAmount,
+            'brokerage_method' => $brokerageMethod,
             'abn_registered_term' => $abnRegisteredTerm,
             'gst_registered_term' => $gstRegisteredTerm,
+            'requested_writing_rate' => $preferredRate,
+            'nvic' => $nvic,
+            'business_income_verification_method' => $businessIncomeVerificationMethod?->value,
+            'payment_terms' => $paymentTerms,
+            'trade_value' => $tradeInValue,
         ])->save();
 
         return $quoteSetting;

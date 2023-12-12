@@ -1,18 +1,48 @@
-import { FieldWrapper, QuoteCustomisationFormSchemaType } from '@/components';
+import { FieldWrapper, LoanRequirementsFormSchemaType, QuoteCustomisationFormSchemaType } from '@/components';
 import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
 import { Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
 
-export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isForBusiness?: boolean }) => {
+export const QuoteResultsQuoteCustomisation = ({
+  isLoading = false,
+  isForBusiness = false,
+}: {
+  isLoading?: boolean;
+  isForBusiness?: boolean;
+}) => {
   const {
     formState: { errors },
     control,
     setValue,
     watch,
-  } = useFormContext<{ quoteCustomisation: QuoteCustomisationFormSchemaType }>();
+  } = useFormContext<{
+    loanRequirements: LoanRequirementsFormSchemaType;
+    quoteCustomisation: QuoteCustomisationFormSchemaType;
+  }>();
 
   const brokerageMethod = watch('quoteCustomisation.brokerageMethod');
+  const brokerageAmount = watch('quoteCustomisation.brokerageAmount');
+  const purchasePrice = watch('loanRequirements.purchasePrice');
+
+  const handleClickMethod = (method: TypeOfBrokerageMethods) => {
+    if (method === brokerageMethod) return;
+
+    if (method === BrokerageMethods.percent) {
+      setValue('quoteCustomisation.brokerageAmount', String((Number(brokerageAmount) / Number(purchasePrice)) * 100));
+      setValue('quoteCustomisation.preferredRate', '');
+    }
+
+    if (method === BrokerageMethods.dollar) {
+      setValue('quoteCustomisation.brokerageAmount', String((Number(purchasePrice) / 100) * Number(brokerageAmount)));
+      setValue('quoteCustomisation.preferredRate', '');
+    }
+
+    if (method === BrokerageMethods.preferredRate) {
+      setValue('quoteCustomisation.brokerageMethod', 'preferredRate');
+      setValue('quoteCustomisation.brokerageAmount', '');
+    }
+  };
 
   const brokerageField = (method?: TypeOfBrokerageMethods) => {
     if (method === BrokerageMethods.dollar) {
@@ -32,6 +62,7 @@ export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isFo
               variant="outlined"
               allowNegative={false}
               value={value}
+              disabled={isLoading}
               InputProps={{
                 startAdornment: <InputAdornment position="start">$</InputAdornment>,
                 inputProps: { style: { textAlign: 'right' } },
@@ -60,6 +91,7 @@ export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isFo
             decimalScale={2}
             value={value}
             fullWidth
+            disabled={isLoading}
             InputProps={{
               endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
               inputProps: { style: { textAlign: 'right' } },
@@ -91,6 +123,7 @@ export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isFo
                   onValueChange={(v) => {
                     onChange(v.value);
                   }}
+                  disabled={isLoading}
                   variant="outlined"
                   allowNegative={false}
                   value={value}
@@ -125,6 +158,7 @@ export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isFo
                     variant="outlined"
                     min={0}
                     max={10}
+                    disabled={isLoading}
                     allowNegative={false}
                     decimalScale={2}
                     value={value}
@@ -156,34 +190,17 @@ export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isFo
                   control={control}
                   name="quoteCustomisation.brokerageMethod"
                   render={({ field }) => (
-                    <ToggleButtonGroup fullWidth {...field} exclusive id="brokerageMethod">
-                      <ToggleButton
-                        value={'$'}
-                        onClick={() => {
-                          setValue('quoteCustomisation.brokerageMethod', '$');
-                          setValue('quoteCustomisation.brokerageAmount', '');
-                          setValue('quoteCustomisation.preferredRate', '');
-                        }}
-                      >
+                    <ToggleButtonGroup fullWidth {...field} exclusive id="brokerageMethod" disabled={isLoading}>
+                      <ToggleButton value={'$'} onClick={() => handleClickMethod(BrokerageMethods.dollar)}>
                         $
                       </ToggleButton>
-                      <ToggleButton
-                        value={'%'}
-                        onClick={() => {
-                          setValue('quoteCustomisation.brokerageMethod', '%');
-                          setValue('quoteCustomisation.brokerageAmount', '');
-                          setValue('quoteCustomisation.preferredRate', '');
-                        }}
-                      >
+                      <ToggleButton value={'%'} onClick={() => handleClickMethod(BrokerageMethods.percent)}>
                         %
                       </ToggleButton>
                       <ToggleButton
                         sx={{ flexGrow: 1, textWrap: 'nowrap' }}
                         value={'preferredRate'}
-                        onClick={() => {
-                          setValue('quoteCustomisation.brokerageMethod', '%');
-                          setValue('quoteCustomisation.brokerageAmount', '');
-                        }}
+                        onClick={() => handleClickMethod(BrokerageMethods.preferredRate)}
                       >
                         Preferred Rate
                       </ToggleButton>
@@ -217,6 +234,7 @@ export const QuoteResultsQuoteCustomisation = ({ isForBusiness = false }: { isFo
                         allowNegative={false}
                         decimalScale={2}
                         value={value}
+                        disabled={isLoading}
                         fullWidth
                         InputProps={{
                           endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,

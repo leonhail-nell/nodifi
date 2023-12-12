@@ -185,19 +185,19 @@ export function QuoteResultsTable({
                       />
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>${row.repayments} / month</Typography>
+                      <Typography variant={'body1'}>${row.repayments.toFixed(2)} / month</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>{row.rate} %</Typography>
+                      <Typography variant={'body1'}>{row.customerRate} %</Typography>
                     </TableCell>
                     <TableCell align="right">
                       <Typography variant={'body1'}>{row.term} months</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>${row.balloon}</Typography>
+                      <Typography variant={'body1'}>${row.balloon.toFixed(2)}</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>${row.commission}</Typography>
+                      <Typography variant={'body1'}>${row.totalCommission.toFixed(2)}</Typography>
                     </TableCell>
                   </TableRow>
                 );

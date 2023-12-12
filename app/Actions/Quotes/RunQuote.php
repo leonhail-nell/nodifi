@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Actions\Quotes;
 
 use App\Data\Quotes\ResultData;
+use App\Enums\Quote\BrokerageMethod;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
+use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -26,7 +28,9 @@ class RunQuote
         CanRunQuotes&Request $request,
     ) {
         $request->replace([
-            'abn_registered_term' => $request->abnRegisteredTerm(),
+            'abn_registered_term' => $request->abnRegisteredTerm()
+                ? floatval(ProxyHelpers::diff_in_days_from_now($request->abnRegisteredTerm())) / 365
+                : null,
             'active' => 1,
             'amount_required' => (string) $request->amountRequired(),
             'applicant_type' => null,
@@ -39,18 +43,22 @@ class RunQuote
             'credit_score_range' => $request->creditScore(),
             'customer_discount_rate' => $request->customerDiscountRate(),
             'date_of_birth' => $request->dateOfBirth(),
-            'deposit' => 0,
+            'deposit' => $request->deposit(),
             'description' => $request->description(),
             'employment_type' => $this->getEmploymentStatus($request->employmentStatus()),
             'gap_between_jobs' => null,
-            'gst_registered_term' => $request->gstRegisteredTerm(),
+            'gst_registered_term' => $request->gstRegisteredTerm
+                ? floatval(ProxyHelpers::diff_in_days_from_now($request->gstRegisteredTerm())) / 365
+                : null,
             'loan_product' => $request->loanProduct()->value,
             'name' => $request->name(),
             'nvic' => $request->nvic(),
-            'payment_terms' => null,
-            'payout_amount' => 0,
+            'payment_terms' => $request->paymentTerms(),
+            'payout_amount' => $request->payoutAmount(),
             'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
-            'brokerage_amount' => $request->brokerageAmount(),
+            'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value
+                ? floatval(bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
+                : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
             'requested_writing_rate' => $request->preferredRate,
             'residential_status' => $request->residentialStatus()->value,
@@ -64,7 +72,7 @@ class RunQuote
             'term_previous_residential' => null,
             'term_requested' => (string) $request->termRequestedInMonths()->value,
             'trade_low' => 0,
-            'trade_value' => 0,
+            'trade_value' => $request->tradeInValue(),
             'updated_at' => null,
             'vehicle_body_type' => null,
             'vehicle_condition' => $request->assetCondition()->value,
@@ -74,16 +82,16 @@ class RunQuote
             'vehicle_gross_mass' => null,
             'vehicle_make' => null,
             'vehicle_model' => null,
-            'vehicle_purchase_price' => '50000',
+            'vehicle_purchase_price' => $request->vehiclePurchasePrice(),
             'vehicle_rrp' => null,
             'vehicle_series' => null,
             'vehicle_transmission' => null,
             'vehicle_variant' => null,
             'vehicle_year' => $request->assetYear(),
             'vendor_type' => $request->saleType()->value,
-            'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())->value,
-            'vehicle_known' => 'No',
-            'is_gst_registered' => $request->isGstRegistered(),
+            'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())?->value,
+            'vehicle_known' => YesNo::fromBooleanValue($request->vehicleKnown())?->value,
+            'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
             'asset_broker' => 'Yes',
             'use_defaults' => 'No',
         ]);

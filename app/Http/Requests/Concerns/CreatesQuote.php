@@ -8,12 +8,14 @@ use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use App\User;
@@ -42,7 +44,7 @@ trait CreatesQuote
 
     public function vehiclePurchasePrice(): ?float
     {
-        return $this->input('vehiclePurchasePrice');
+        return $this->input('purchasePrice');
     }
 
     public function payoutAmount(): null
@@ -108,6 +110,21 @@ trait CreatesQuote
     public function assetYear(): int
     {
         return $this->integer('assetYear');
+    }
+
+    public function tradeInValue(): int
+    {
+        return $this->integer('tradeInValue');
+    }
+
+    public function vehicleKnown(): ?bool
+    {
+        return boolval($this->input('nvic'));
+    }
+
+    public function paymentTerms(): ?PaymentTerm
+    {
+        return $this->input('paymentTerms') ? PaymentTerm::from($this->input('paymentTerms')) : null;
     }
 
     public function nvic(): ?string
@@ -188,6 +205,11 @@ trait CreatesQuote
     public function brokerageAmount(): ?float
     {
         return $this->input('brokerageAmount');
+    }
+
+    public function brokerageMethod(): ?BrokerageMethod
+    {
+        return $this->input('brokerageMethod') ? BrokerageMethod::from($this->input('brokerageMethod')) : null;
     }
 
     public function preferredRate(): ?float

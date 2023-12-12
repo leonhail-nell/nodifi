@@ -16,7 +16,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Add, Business, Person } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Box, Button, Grid, Stack, TextField, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -31,6 +31,7 @@ export const EditQuoteTemplate = ({
   const editQuote = useEditQuote();
   const navigate = useNavigate();
   const [loanPurpose, setLoanPurpose] = useState<'personal' | 'business'>('personal');
+  const [isForBusiness, setIsForBusiness] = useState(false);
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -97,23 +98,39 @@ export const EditQuoteTemplate = ({
   });
   const { handleSubmit, getValues, setValue, resetField, trigger } = methods;
 
-  const isForBusiness = loanPurpose === 'business';
+  const setFormLoanPurpose = useCallback(
+    (isForBusiness: boolean) => {
+      setValue('loanRequirements.isForBusiness', isForBusiness);
+      setValue('quoteCustomisation.isForBusiness', isForBusiness);
+
+      if (isForBusiness) {
+        setValue('type', 'business');
+        resetField('applicantSituationCommercial');
+      } else {
+        setValue('type', 'personal');
+        resetField('applicantSituation');
+      }
+
+      setIsForBusiness(isForBusiness);
+    },
+    [setValue, resetField, setIsForBusiness]
+  );
 
   useEffect(() => {
-    setValue('loanRequirements.isForBusiness', isForBusiness);
-    setValue('quoteCustomisation.isForBusiness', isForBusiness);
-    if (isForBusiness) {
-      setValue('type', 'business');
-      resetField('applicantSituation');
-    } else {
-      setValue('type', 'personal');
-      resetField('applicantSituationCommercial');
+    if (quoteTemplate?.type === 'business') {
+      setIsForBusiness(true);
+      setLoanPurpose('business');
+      return;
     }
-  }, [isForBusiness, setValue, resetField, getValues]);
+
+    setLoanPurpose('personal');
+    setIsForBusiness(false);
+  }, [quoteTemplate]);
 
   const handleSave = async () => {
+    isForBusiness ? setValue('type', 'business') : setValue('type', 'personal');
     trigger();
-    handleSubmit(saveTemplate)();
+    handleSubmit(saveTemplate, (errors) => console.log(errors))();
   };
 
   const saveTemplate = async (data: QuoteFormSchemaType) => {
@@ -131,7 +148,7 @@ export const EditQuoteTemplate = ({
   };
 
   const applicantSituation = useMemo(() => {
-    return !isForBusiness ? <ApplicantSituationForm /> : <ApplicantSituationFormCommercial />;
+    return isForBusiness ? <ApplicantSituationFormCommercial /> : <ApplicantSituationForm />;
   }, [isForBusiness]);
 
   return (
@@ -168,7 +185,9 @@ export const EditQuoteTemplate = ({
                   <Autocomplete
                     id="loanPurpose"
                     disableClearable
+                    disabled={!!quoteTemplate}
                     onChange={(_, data) => {
+                      setFormLoanPurpose(data.value === 'business');
                       setLoanPurpose(data.value);
                     }}
                     value={loanPurposeOptions.find((o) => o.value === loanPurpose)}

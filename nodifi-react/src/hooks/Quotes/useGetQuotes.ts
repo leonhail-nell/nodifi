@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 export type UseQuotesParams = {
   template?: 1 | 0;
+  rowsPerPage?: number;
 };
 
 export const useGetQuotes = (params?: UseQuotesParams) => {

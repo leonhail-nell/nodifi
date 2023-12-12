@@ -7,7 +7,7 @@ import { Link, useNavigate } from 'react-router-dom';
 
 export const CreateQuote = () => {
   const navigate = useNavigate();
-  const quotes = useGetQuotes({ template: 1 });
+  const quotes = useGetQuotes({ template: 1, rowsPerPage: 8 });
   const deleteQuote = useDeleteQuote();
   const [open, setOpen] = useState(false);
   const [selectedQuoteId, setSelectedQuoteId] = useState<number | undefined>();

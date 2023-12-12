@@ -9,6 +9,7 @@ use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\ResultData;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeLeisure;
+use App\Enums\Quote\BrokerageMethod;
 use App\Enums\Quote\TermRequested;
 use App\Enums\Widget\AssetType as WidgetAssetType;
 use App\Http\Requests\Contracts\CanRunQuotes;
@@ -19,6 +20,7 @@ use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use App\User;
@@ -270,7 +272,32 @@ class MockCanRunQuotes implements CanRunQuotes
         return null;
     }
 
+    public function tradeInValue(): int
+    {
+        return 0;
+    }
+
+    public function paymentTerms(): ?PaymentTerm
+    {
+        return null;
+    }
+
+    public function vehicleKnown(): ?bool
+    {
+        return null;
+    }
+
+    public function preferredRate(): ?float
+    {
+        return null;
+    }
+
     public function brokerageAmount(): ?float
+    {
+        return null;
+    }
+
+    public function brokerageMethod(): ?BrokerageMethod
     {
         return null;
     }

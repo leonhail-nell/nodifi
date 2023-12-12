@@ -38,7 +38,7 @@ export const QuoteWizardPage = () => {
       type: undefined,
       templateDetails: {
         name: 'Quote',
-        description: `Created: ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}}`,
+        description: `Created: ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`,
       },
       assetInformation: {
         assetType: undefined,
@@ -300,6 +300,7 @@ export const QuoteWizardPage = () => {
             results={runQuote.data?.results}
             isLoading={runQuote.isFetching}
             onChange={handleRun}
+            isForBusiness={isForBusiness}
             onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}

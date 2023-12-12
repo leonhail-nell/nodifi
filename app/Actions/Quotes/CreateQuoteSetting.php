@@ -50,13 +50,18 @@ class CreateQuoteSetting
             'credit_score_range' => $request->creditScore(),
             'asset_broker' => $this->assetBroker($request),
             'brokerage_amount' => $request->brokerageAmount(),
+            'brokerage_method' => $request->brokerageMethod(),
             'gst_registered_term' => $request->gstRegisteredTerm(),
             'abn_registered_term' => $request->abnRegisteredTerm(),
             'template' => $request->template(),
             'date_of_birth' => $request->dateOfBirth(),
-            'requested_writing_rate' => $request->preferredRate,
+            'requested_writing_rate' => $request->preferredRate(),
             'customer_discount_rate' => $this->customerDiscountPercentage($request),
             'requested_broker_fee' => $request->requestedBrokerFee() ?: 0,
+            'payment_terms' => $request->paymentTerms(),
+            'nvic' => $request->nvic(),
+            'business_income_verification_method' => $request->businessIncomeVerificationMethod()?->value,
+            'trade_value' => $request->tradeInValue(),
         ]);
 
         $this->proxy->runQuoteSetting($quoteSetting);

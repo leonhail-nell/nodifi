@@ -56,7 +56,7 @@ export const applicantSituationFormCommercialSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'GST Registration Date required',
-        path: ['creditScore'],
+        path: ['gstRegistrationDate'],
       });
     }
   });

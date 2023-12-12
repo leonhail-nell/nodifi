@@ -13,7 +13,7 @@ import {
   SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
-import { BrokerageMethods, DateFormat, QuoteType } from '@/constants';
+import { BrokerageMethods, DateFormat } from '@/constants';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
@@ -33,6 +33,7 @@ export const QuoteResults = ({
   onProceedToApplication,
   results,
   onChange,
+  isForBusiness = true,
   isSaved = false,
   isLoading = false,
 }: QuoteResultsProps) => {
@@ -44,7 +45,6 @@ export const QuoteResults = ({
   const [generatePDFDrawerOpen, setGeneratePDFDrawerOpen] = useState(false);
   const [basicTermsAndFeesDrawerOpen, setBasicTermsAndFeesDrawerOpen] = useState(false);
   const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
-  const isForBusiness = quote?.type === QuoteType.business;
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -246,7 +246,7 @@ export const QuoteResults = ({
               Quote Customisation
             </Typography>
             <Box marginBottom={2}>
-              <QuoteResultsQuoteCustomisation isForBusiness={isForBusiness} />
+              <QuoteResultsQuoteCustomisation isForBusiness={isForBusiness} isLoading={isLoading} />
             </Box>
             <Stack marginRight={3} spacing={3} marginBottom={3}>
               <Box>
@@ -285,7 +285,7 @@ export const QuoteResults = ({
                     Edit
                   </Button>
                 </Stack>
-                {isForBusiness ? (
+                {quote?.type === 'business' ? (
                   <ApplicantSituationCardCommercial
                     verificationMethod={quote?.applicantSituationCommercial.incomeVerificationMethod}
                     gstRegistration={quote?.applicantSituationCommercial.gstRegistrationDate}
@@ -319,6 +319,9 @@ export const QuoteResults = ({
             </Stack>
           </Box>
           <Box flex={1}>
+            <Typography variant={'h4'} marginBottom={2}>
+              Results
+            </Typography>
             <QuoteResultsTable
               maxHeight={650}
               results={results}
