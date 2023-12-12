@@ -33,6 +33,8 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton('sms.sender', fn () => new SendSMS());
 
         if (! $this->app->environment('production')) {
+            $this->app->register(DuskServiceProvider::class);
+
             Factory::macro('states', function (array $states) {
                 return array_reduce($states, fn ($factory, $state) => $factory->{$state}(), $this);
             });

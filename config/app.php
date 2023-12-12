@@ -3,7 +3,6 @@
 use App\Providers\BladeDirectivesProvider;
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
-use App\Providers\DuskServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\InertiaServiceProvider;
@@ -255,7 +254,6 @@ return [
         BladeDirectivesProvider::class,
         FortifyServiceProvider::class,
         InertiaServiceProvider::class,
-        DuskServiceProvider::class,
         PennantServiceProvider::class,
     ],
 
@@ -271,7 +269,6 @@ return [
     */
 
     'aliases' => Facade::defaultAliases()->merge([
-        'CommonHelper' => App\Http\Helpers\JsonApi\CommonHelper::class,
         'NodifiData' => App\Nodifi\Facades\NodifiData::class,
         'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
         'Redis' => Illuminate\Support\Facades\Redis::class,
