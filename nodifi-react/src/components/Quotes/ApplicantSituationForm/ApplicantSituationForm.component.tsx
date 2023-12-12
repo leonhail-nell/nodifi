@@ -2,7 +2,7 @@ import { ApplicantSituationFormSchemaType, FieldWrapper, MaskedTextField } from 
 import { DateFormat, creditHistoryOptions, employmentTypeOptions, residentialStatusOptions } from '@/constants';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Autocomplete, Grid, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { isNull } from 'lodash';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -30,7 +30,7 @@ export const ApplicantSituationForm = () => {
                 control={control}
                 name="applicantSituation.dateOfBirth"
                 render={({ field: { value, onChange, ...field } }) => (
-                  <DatePicker
+                  <DesktopDatePicker
                     format={DateFormat.DAY_MONTH_YEAR}
                     value={value ?? null}
                     onChange={(value) => {

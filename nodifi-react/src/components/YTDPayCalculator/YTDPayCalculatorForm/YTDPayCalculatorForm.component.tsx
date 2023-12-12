@@ -2,7 +2,7 @@ import { CurrencyField, FieldWrapper } from '@/components';
 import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '@/constants';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Grid, Stack, TextField } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 import { type YTDPayCalculatorFormSchemaType } from './YTDPayCalculatorForm.schema';
 import { YTDPayCalculatorFormProps } from './YTDPayCalculatorForm.types';
@@ -57,7 +57,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
               control={control}
               name="paidToDate"
               render={({ field: { value, ref, onChange, ...field } }) => (
-                <DatePicker
+                <DesktopDatePicker
                   inputRef={ref}
                   format={DateFormat.DAY_MONTH_YEAR}
                   value={value ?? null}

@@ -8,7 +8,7 @@ import {
 import { NodifiEnumValuesIncomeVerificationMethod } from '@/types/enums';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Autocomplete, Grid, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { isNull } from 'lodash';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -63,7 +63,7 @@ export const ApplicantSituationFormCommercial = () => {
               control={control}
               name="applicantSituationCommercial.abnRegisteredDate"
               render={({ field: { onChange, value, ...field } }) => (
-                <DatePicker
+                <DesktopDatePicker
                   value={value ?? null}
                   format={DateFormat.DAY_MONTH_YEAR}
                   onChange={(value) => {
@@ -125,7 +125,7 @@ export const ApplicantSituationFormCommercial = () => {
                 control={control}
                 name="applicantSituationCommercial.gstRegistrationDate"
                 render={({ field: { value, ...field } }) => (
-                  <DatePicker
+                  <DesktopDatePicker
                     format={DateFormat.DAY_MONTH_YEAR}
                     value={value ?? null}
                     {...field}

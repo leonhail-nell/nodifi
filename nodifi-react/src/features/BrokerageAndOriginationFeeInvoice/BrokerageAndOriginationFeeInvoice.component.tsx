@@ -21,7 +21,7 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { ReactElement, useCallback, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import {
@@ -260,7 +260,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
                   required: 'Invoice date is required.',
                 }}
                 render={({ field }) => (
-                  <DatePicker
+                  <DesktopDatePicker
                     slotProps={{
                       textField: {
                         required: true,
