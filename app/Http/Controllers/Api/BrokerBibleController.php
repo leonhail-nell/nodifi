@@ -27,8 +27,13 @@ class BrokerBibleController
             Lender::active()
                 ->filterFor($request->for)
                 ->forAppendices($request->appendix)
+                ->forLoanType($request->loan_type)
+                ->forApplicantType($request->applicant_type)
+                ->forClassification($request->classification)
+                ->forIndustry($request->industry)
                 ->orderBy('name')
                 ->get()
         );
     }
+
 }

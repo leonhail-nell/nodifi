@@ -20,6 +20,7 @@ class Lender extends JsonResource
             'box-folder-id' => $this->box_folder_id ?? null,
             'facets' => $this->whenLoaded('facets', Facets::make($this->facets)),
             'contacts' => $this->whenLoaded('contacts', Contacts::make($this->contacts)),
+            'tags' => json_decode($this->lmg_vertical),
         ];
     }
 }

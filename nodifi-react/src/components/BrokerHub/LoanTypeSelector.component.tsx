@@ -1,8 +1,13 @@
 import { DataGroupFilterType } from '@/components';
-import { ApplicantTypeMap, AppLoanTypeNameMap } from '@/constants';
+import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
-import { NodifiEnumValuesAppLoanType, TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
+import {
+  NodifiEnumValuesAppLoanType,
+  TypeOfNodifiBrokerBibleEnumsCategory,
+  TypeOfNodifiBrokerBibleEnumsIndustry,
+  TypeOfNodifiEnumValuesAppLoanType,
+} from '@/types/enums';
 import {
   Box,
   Button,
@@ -15,13 +20,24 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { MouseEvent, useCallback, useState } from 'react';
+import { MouseEvent, useCallback, useMemo, useState } from 'react';
 
 export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
-  const { applicableLenders, loanCategory, setLoanCategory, setApplicantType, setLoanType } = useBrokerHubContext();
+  const {
+    parsedLenders,
+    classification,
+    industry,
+    loanCategory,
+    setIndustry,
+    setLoanCategory,
+    setApplicantType,
+    setLoanType,
+  } = useBrokerHubContext();
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const toggleOptionsOpen = Boolean(anchorEl);
+
+  const isCommercialFinance = useMemo(() => !!classification, [classification]);
 
   const handleToggleOptions = useCallback((event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -35,11 +51,15 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
     (event: SelectChangeEvent) => {
       const type = event.target.value as TypeOfNodifiEnumValuesAppLoanType;
 
-      setLoanCategory(type);
-      setApplicantType(ApplicantTypeMap[type]?.applicantType as TypeOfApplicantType);
-      setLoanType(ApplicantTypeMap[type]?.loanType as TypeOfLoanType);
+      if (!isCommercialFinance) {
+        setLoanCategory(type);
+        setApplicantType(ApplicantTypeMap[type]?.applicantType as TypeOfApplicantType);
+        setLoanType(ApplicantTypeMap[type]?.loanType as TypeOfLoanType);
+      } else {
+        setIndustry(type as TypeOfNodifiBrokerBibleEnumsIndustry);
+      }
     },
-    [setLoanCategory, setApplicantType, setLoanType]
+    [setLoanCategory, setApplicantType, setLoanType, setIndustry, isCommercialFinance]
   );
 
   return (
@@ -47,20 +67,26 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
       <Box>
         <FormControl sx={{ width: '100%' }}>
           <InputLabel id="loan-type-label">
-            <Typography variant="caption">Loan Type</Typography>
+            <Typography variant="caption">{!isCommercialFinance ? 'Loan Type' : 'Industry'}</Typography>
           </InputLabel>
           <Select
             id="loanTypeOption"
             labelId="loan-type-label"
             size="small"
-            value={loanCategory as string}
+            value={(!isCommercialFinance ? loanCategory : industry) as string}
             label="Loan Type"
             onChange={handleSetLoanType}
             sx={{ width: '100%' }}
           >
-            {Object.values(NodifiEnumValuesAppLoanType).map((type) => (
+            {Object.values(
+              !isCommercialFinance
+                ? NodifiEnumValuesAppLoanType
+                : IndustryEnumMap[classification as TypeOfNodifiBrokerBibleEnumsCategory]
+            ).map((type) => (
               <MenuItem key={type} value={type}>
-                {AppLoanTypeNameMap[type]}
+                {!isCommercialFinance
+                  ? AppLoanTypeNameMap[type as TypeOfNodifiEnumValuesAppLoanType]
+                  : IndustryNameMap[type as TypeOfNodifiBrokerBibleEnumsIndustry]}
               </MenuItem>
             ))}
           </Select>
@@ -68,7 +94,7 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
       </Box>
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ height: '47px', pt: 2 }}>
         <Box>
-          <Typography variant="body1">{applicableLenders?.length} Lenders</Typography>
+          <Typography variant="body1">{parsedLenders?.length} Lenders</Typography>
         </Box>
         <Box>
           {rest.hiddenItems && rest.hiddenItems.length > 0 && (

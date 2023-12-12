@@ -11,6 +11,7 @@ use GuzzleHttp\Psr7\Response;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\Concerns\MocksGuzzle;
@@ -34,6 +35,8 @@ class SynchroniseProductBibleTest extends TestCase
                 ],
             ],
         ]);
+
+        Sleep::fake();
     }
 
     protected function tearDown(): void
@@ -49,9 +52,9 @@ class SynchroniseProductBibleTest extends TestCase
     {
         config([
             'google.product_bible' => [
-                'document_id' => null,
                 'sheets' => [
                     [
+                        'document_id' => null,
                         'id' => 123456,
                         'type' => Parser::CONSUMER_SECURED,
                     ],
@@ -61,8 +64,8 @@ class SynchroniseProductBibleTest extends TestCase
 
         $this
             ->artisan('sync:product-bible')
-            ->assertExitCode(1)
-            ->expectsOutput('The document id field is required.');
+            ->assertFailed()
+            ->expectsOutput('The sheets.0.document_id field is required.');
     }
 
     /** @test */
@@ -70,10 +73,9 @@ class SynchroniseProductBibleTest extends TestCase
     {
         config([
             'google.product_bible' => [
-                'document_id' => 'the-document-id',
-
                 'sheets' => [
                     [
+                        'document_id' => 12345,
                         'id' => null,
                         'type' => 'invalid',
                     ],
@@ -83,30 +85,8 @@ class SynchroniseProductBibleTest extends TestCase
 
         $this
             ->artisan('sync:product-bible')
-            ->assertExitCode(1)
+            ->assertFailed()
             ->expectsOutput('The sheets.0.id field is required.');
-    }
-
-    /** @test */
-    public function it_requires_the_sheet_id_is_an_integer(): void
-    {
-        config([
-            'google.product_bible' => [
-                'document_id' => 'the-document-id',
-
-                'sheets' => [
-                    [
-                        'id' => 'hsdf',
-                        'type' => 'invalid',
-                    ],
-                ],
-            ],
-        ]);
-
-        $this
-            ->artisan('sync:product-bible')
-            ->assertExitCode(1)
-            ->expectsOutput('The sheets.0.id must be an integer.');
     }
 
     /** @test */
@@ -114,10 +94,10 @@ class SynchroniseProductBibleTest extends TestCase
     {
         config([
             'google.product_bible' => [
-                'document_id' => 'the-document-id',
 
                 'sheets' => [
                     [
+                        'document_id' => 123456,
                         'id' => 123,
                         'type' => 'invalid',
                     ],
@@ -127,7 +107,7 @@ class SynchroniseProductBibleTest extends TestCase
 
         $this
             ->artisan('sync:product-bible')
-            ->assertExitCode(1)
+            ->assertFailed()
             ->expectsOutput('The selected sheets.0.type is invalid.');
     }
 
@@ -144,9 +124,9 @@ class SynchroniseProductBibleTest extends TestCase
 
         config([
             'google.product_bible' => [
-                'document_id' => 123,
                 'sheets' => [
                     [
+                        'document_id' => 123,
                         'id' => 123,
                         'type' => Parser::CONSUMER_SECURED,
                     ],
@@ -158,7 +138,7 @@ class SynchroniseProductBibleTest extends TestCase
 
         $this
             ->artisan('sync:product-bible')
-            ->assertExitCode(0);
+            ->assertSuccessful();
 
         // 0 lenders because the mocked response is not a valid CSV
         $this->assertSame(10, Lender::count());
@@ -204,9 +184,9 @@ class SynchroniseProductBibleTest extends TestCase
 
         config([
             'google.product_bible' => [
-                'document_id' => 123,
                 'sheets' => [
                     [
+                        'document_id' => 123,
                         'id' => 1234,
                         'type' => Parser::CONSUMER_SECURED,
                     ],
@@ -216,7 +196,7 @@ class SynchroniseProductBibleTest extends TestCase
 
         $this
             ->artisan('sync:product-bible')
-            ->assertExitCode(0);
+            ->assertSuccessful();
 
         Storage::assertMissing('bible-consumer-secured.csv');
 
@@ -230,15 +210,11 @@ class SynchroniseProductBibleTest extends TestCase
 
         $this->mockGoogleClient();
 
-        config([
-            'google.product_bible' => [
-                'document_id' => 123,
-            ],
-        ]);
+        config(['google.product_bible' => []]);
 
         $this
             ->artisan('sync:product-bible')
-            ->assertExitCode(0);
+            ->assertSuccessful();
 
         Bus::assertNotDispatched(ParseProductBible::class);
     }

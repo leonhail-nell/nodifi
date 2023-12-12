@@ -45,6 +45,7 @@ export interface LenderResource {
       [key: string]: Contact[];
     };
   };
+  tags: string[];
 }
 
 export interface LenderResourceResponse {

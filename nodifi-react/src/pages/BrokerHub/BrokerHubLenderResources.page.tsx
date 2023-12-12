@@ -8,9 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 export const BrokerHubLenderResourcesPage = () => {
-  const {
-    getLenderResources: { data, status },
-  } = useLenderResources({ type: 'lender_hub' });
+  const { data, status } = useLenderResources({ type: 'lender_hub' });
 
   const [lenders, setLenders] = useState<LenderResource[]>([]);
   const [searchTerm, setSearchTerm] = useState('');

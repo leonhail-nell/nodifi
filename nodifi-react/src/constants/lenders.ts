@@ -1,3 +1,4 @@
+import { NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
 import acl from '../../../public/assets/lender/img/lender-logo-acl.png';
 import afs from '../../../public/assets/lender/img/lender-logo-afs.png';
 import afsWhite from '../../../public/assets/lender/img/lender-logo-afs_white.png';
@@ -9,7 +10,7 @@ import azora from '../../../public/assets/lender/img/lender-logo-azora.png';
 import azoraWhite from '../../../public/assets/lender/img/lender-logo-azora_white.png';
 import banjo from '../../../public/assets/lender/img/lender-logo-banjo.png';
 import bizcap from '../../../public/assets/lender/img/lender-logo-bizcap.png';
-import boq from '../../../public/assets/lender/img/lender-logo-boq.png';
+import boqspecialist from '../../../public/assets/lender/img/lender-logo-boqspecialist.svg';
 import byob from '../../../public/assets/lender/img/lender-logo-byob.png';
 import byobLmg from '../../../public/assets/lender/img/lender-logo-byob_lmg.png';
 import capital from '../../../public/assets/lender/img/lender-logo-capital.png';
@@ -92,7 +93,7 @@ export const LenderLogos = {
   AZORA: azora,
   BANJO: banjo,
   BIZCAP: bizcap,
-  BOQ: boq,
+  'BOQ Specialist': boqspecialist,
   CAPITAL: capital,
   CBA: cba,
   'E-Motor': emotor,
@@ -141,7 +142,7 @@ export const LenderLogosFromSlug = {
   azora: azora,
   banjo: banjo,
   bizcap: bizcap,
-  boq: boq,
+  boq: boqspecialist,
   capital: capital,
   cba: cba,
   'e-motor': emotor,
@@ -258,3 +259,20 @@ export const LenderResultsLogo = {
 } as const;
 
 export type KeyOfLenderLogosFromSlug = keyof typeof LenderLogosFromSlug;
+
+export const IndustryEnumMap = {
+  [NodifiBrokerBibleEnumsCategory.Health]: [
+    NodifiBrokerBibleEnumsIndustry.Medical,
+    NodifiBrokerBibleEnumsIndustry.AlliedHealth,
+    NodifiBrokerBibleEnumsIndustry.Pharmacy,
+    NodifiBrokerBibleEnumsIndustry.Specialist,
+  ],
+  [NodifiBrokerBibleEnumsCategory.ProfessionalServices]: [
+    NodifiBrokerBibleEnumsIndustry.Accounting,
+    NodifiBrokerBibleEnumsIndustry.FinancialPlanning,
+    NodifiBrokerBibleEnumsIndustry.Legal,
+    NodifiBrokerBibleEnumsIndustry.InsuranceBroking,
+    NodifiBrokerBibleEnumsIndustry.FinanceBroking,
+    NodifiBrokerBibleEnumsIndustry.RealEstate,
+  ],
+};

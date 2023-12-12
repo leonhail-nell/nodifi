@@ -3,6 +3,10 @@
 namespace App\Models\Central;
 
 use App\Models\Model;
+use App\Nodifi\BrokerBible\Enums\ApplicantType;
+use App\Nodifi\BrokerBible\Enums\Category;
+use App\Nodifi\BrokerBible\Enums\Industry;
+use App\Nodifi\BrokerBible\Enums\LoanType;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,6 +31,11 @@ class LenderFacet extends Model
 
     protected $guarded = [];
 
+    protected $casts = [
+        'classification' => Category::class,
+        'industry' => Industry::class,
+    ];
+
     public function lender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);
@@ -48,6 +57,42 @@ class LenderFacet extends Model
             ->whereIn('loan_type', array_filter(
                 Arr::wrap($appendices),
                 fn ($appendix) => in_array($appendix, self::APPENDIX_TYPES)
+            ));
+    }
+
+    public function scopeForClassification(Builder $query, array|string $classifications): void
+    {
+        $query
+            ->whereIn('classification', array_filter(
+                Arr::wrap($classifications),
+                fn ($appendix) => in_array($appendix, Category::values())
+            ));
+    }
+
+    public function scopeForIndustry(Builder $query, array|string $industries): void
+    {
+        $query
+            ->whereIn('industry', array_filter(
+                Arr::wrap($industries),
+                fn ($appendix) => in_array($appendix, Industry::values())
+            ));
+    }
+
+    public function scopeForApplicantType(Builder $query, array|string $applicantTypes): void
+    {
+        $query
+            ->whereIn('applicant_type', array_filter(
+                Arr::wrap($applicantTypes),
+                fn ($appendix) => in_array($appendix, ApplicantType::values())
+            ));
+    }
+
+    public function scopeForLoanType(Builder $query, array|string $loanTypes): void
+    {
+        $query
+            ->whereIn('loan_type', array_filter(
+                Arr::wrap($loanTypes),
+                fn ($appendix) => in_array($appendix, LoanType::values())
             ));
     }
 

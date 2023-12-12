@@ -3,6 +3,8 @@
 namespace Tests\Unit\BrokerBible;
 
 use App\Models\Central\Lender;
+use App\Nodifi\BrokerBible\Enums\Category;
+use App\Nodifi\BrokerBible\Enums\Industry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -244,6 +246,46 @@ class LenderTest extends TestCase
 
             $this->assertSame(1, $queried->first()->facets->count());
             $this->assertSame('age-pension', $queried->first()->facets->first()->type);
+        });
+    }
+
+    /** @test */
+    public function it_scopes_for_classification()
+    {
+        /** @var \App\Models\Central\Lender $lender */
+        $lender = Lender::factory()->create();
+        $lender->facets()->createMany([
+            ['classification' => Category::Health],
+            ['classification' => null],
+        ]);
+
+        tap(Lender::forClassification(Category::Health->name)->get(), function (Collection $queried) use ($lender) {
+            $this->assertTrue($queried->first()->relationLoaded('facets'));
+
+            $this->assertTrue($queried->contains('id', $lender->id));
+
+            $this->assertSame(1, $queried->first()->facets->count());
+            $this->assertSame(Category::Health, $queried->first()->facets->first()->classification);
+        });
+    }
+
+    /** @test */
+    public function it_scopes_for_industry()
+    {
+        /** @var \App\Models\Central\Lender $lender */
+        $lender = Lender::factory()->create();
+        $lender->facets()->createMany([
+            ['industry' => Industry::AlliedHealth],
+            ['industry' => null],
+        ]);
+
+        tap(Lender::forIndustry(Industry::AlliedHealth->value)->get(), function (Collection $queried) use ($lender) {
+            $this->assertTrue($queried->first()->relationLoaded('facets'));
+
+            $this->assertTrue($queried->contains('id', $lender->id));
+
+            $this->assertSame(1, $queried->first()->facets->count());
+            $this->assertSame(Industry::AlliedHealth, $queried->first()->facets->first()->industry);
         });
     }
 

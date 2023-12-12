@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Central\Lender;
+use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -18,14 +19,16 @@ class ParseProductBible implements ShouldQueue
 
     protected Parser $parser;
 
-    public function __construct(string $path, ?string $type = null)
-    {
-        $this->parser = Parser::make($type ?: Parser::CONSUMER_SECURED, $path);
+    public function __construct(
+        protected DocumentConfig $config,
+    ) {
+        $this->parser = Parser::make($this->config);
     }
 
     public function handle(): void
     {
-        tap($this->parser)->parse()
+        tap($this->parser)
+            ->parse()
             ->records()
             ->each(fn ($record) => $this->createLender($record));
     }
@@ -42,6 +45,12 @@ class ParseProductBible implements ShouldQueue
                 'prime' => $this->resolveCategory($lender, $record, 'prime'),
                 'midprime' => $this->resolveCategory($lender, $record, 'midprime'),
                 'subprime' => $this->resolveCategory($lender, $record, 'subprime'),
+                'classification' => array_filter(array_unique(
+                    array_merge($lender->categories['classification'] ?? [], [$this->config->category?->name])
+                )),
+                'industry' => array_filter(array_unique(
+                    array_merge($lender->categories['industry'] ?? [], [$this->config->industry?->name])
+                )),
             ],
             'applicant_types' => array_unique(
                 array_merge($lender->applicant_types ?: [], [$this->parser->applicantType()])
@@ -54,7 +63,7 @@ class ParseProductBible implements ShouldQueue
         ]);
 
         data_get($record, 'facets')->each(
-            fn ($facet) => rescue(fn () => $lender->facets()->create($facet))
+            fn ($facet) => $lender->facets()->create($facet)
         );
     }
 

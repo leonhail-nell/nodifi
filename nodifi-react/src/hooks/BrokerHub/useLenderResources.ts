@@ -1,18 +1,40 @@
-import { LenderResourceResponse } from '@/components';
+import { LenderResource } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import {
+  TypeOfNodifiBrokerBibleEnumsApplicantType,
+  TypeOfNodifiBrokerBibleEnumsCategory,
+  TypeOfNodifiBrokerBibleEnumsIndustry,
+  TypeOfNodifiBrokerBibleEnumsLoanType,
+} from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 export interface LenderResourcesQuery {
   type?: 'knowledge' | 'lender_hub';
+  loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
+  applicantType?: TypeOfNodifiBrokerBibleEnumsApplicantType | null;
+  classification?: TypeOfNodifiBrokerBibleEnumsCategory | null;
+  industry?: TypeOfNodifiBrokerBibleEnumsIndustry | null;
 }
 
-export const useLenderResources = ({ type }: LenderResourcesQuery) => {
+export const useLenderResources = ({
+  type,
+  applicantType,
+  loanType,
+  classification,
+  industry,
+}: LenderResourcesQuery) => {
   const { client } = useHttpClientContext();
 
-  return {
-    getLenderResources: useQuery<LenderResourceResponse>({
-      queryKey: ['getLenderResources'],
-      queryFn: () => client.get('lender-resources/broker-bible', { type }),
-    }),
-  };
+  return useQuery<{ data: LenderResource[] }>({
+    queryKey: ['getLenderResources', applicantType, loanType, classification, industry],
+    queryFn: () =>
+      client.get('lender-resources/broker-bible', {
+        for: type,
+        applicant_type: applicantType,
+        loan_type: loanType,
+        classification: classification,
+        industry: industry,
+      }),
+    keepPreviousData: true,
+  });
 };

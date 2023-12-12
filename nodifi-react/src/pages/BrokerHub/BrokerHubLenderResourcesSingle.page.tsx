@@ -3,23 +3,28 @@ import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { BusinessContactsProps, IndividualContactsData, TabPanelProps } from '@/pages';
 import { KeyOfLenderLogos } from '@/types';
-import { Business, FolderOutlined, KeyboardBackspaceOutlined, PeopleAltOutlined } from '@mui/icons-material';
-import { Box, Container, IconButton, Stack, Tab, Tabs, Typography } from '@mui/material';
+import {
+  Business,
+  FolderOutlined,
+  KeyboardBackspaceOutlined,
+  LocalOfferOutlined,
+  PeopleAltOutlined,
+} from '@mui/icons-material';
+import { Box, Chip, Container, IconButton, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const BrokerHubLenderResourcesSinglePage = () => {
   const params = useParams();
   const navigate = useNavigate();
-  const {
-    getLenderResources: { data, status },
-  } = useLenderResources({ type: 'knowledge' });
+  const { data, status } = useLenderResources({ type: 'knowledge' });
 
   const [lender, setLender] = useState<LenderResource | null>(null);
   const [businessContacts, setBusinessContacts] = useState<BusinessContactsProps | null>(null);
   const [value, setValue] = useState(0);
   const [individualContacts, setIndividualContacts] = useState<IndividualContactsData>({});
   const [individualContactKeys, setIndividualContactKeys] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>([]);
 
   const handleChange = useCallback((_: SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -53,6 +58,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
 
       setIndividualContacts(lenderData.contacts['Individual']);
       setIndividualContactKeys(Object.keys(lenderData.contacts['Individual']));
+      setTags(lenderData.tags);
     }
   }, [status, data, params]);
 
@@ -82,6 +88,12 @@ export const BrokerHubLenderResourcesSinglePage = () => {
                 src={LenderLogos[lender.name as KeyOfLenderLogos]}
                 alt={lender.name}
               />
+              <Stack direction="row" spacing={1}>
+                {tags &&
+                  tags.map((tag) => (
+                    <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />
+                  ))}
+              </Stack>
             </Stack>
             <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
               <Tabs value={value} onChange={handleChange}>

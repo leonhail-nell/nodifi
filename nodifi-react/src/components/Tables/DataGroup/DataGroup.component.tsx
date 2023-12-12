@@ -5,7 +5,7 @@ import { DataGroupProps, GroupItem } from './DataGroup.types';
 import { DataGroupItem } from './DataGroupItem.component';
 
 export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
-  const [groupData, setGroupData] = useState<GroupItem[]>(data);
+  const [groupData, setGroupData] = useState<GroupItem[]>(data || []);
   const [hiddenData, setHiddenData] = useState<GroupItem[]>([]);
   const [expandedItem, setExpandedItem] = useState('');
   const [expandedHeight, setExpandedHeight] = useState(0);
@@ -73,7 +73,7 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
   );
 
   useEffect(() => {
-    setGroupData(data);
+    setGroupData(data || []);
     setHiddenData([]);
   }, [data]);
 

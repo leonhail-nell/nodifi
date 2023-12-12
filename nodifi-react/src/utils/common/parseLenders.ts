@@ -1,11 +1,12 @@
 import { GroupItem, LenderResource, facetType } from '@/components';
 import { LenderLogos } from '@/constants';
-import { KeyOfLenderLogos, TypeOfApplicantType, TypeOfLoanType } from '@/types';
+import { KeyOfLenderLogos } from '@/types';
+import { TypeOfNodifiBrokerBibleEnumsApplicantType, TypeOfNodifiBrokerBibleEnumsLoanType } from '@/types/enums';
 
 export interface ParseLendersInterface {
   lenders?: LenderResource[];
-  applicantType?: TypeOfApplicantType | null;
-  loanType?: TypeOfLoanType | null;
+  applicantType?: TypeOfNodifiBrokerBibleEnumsApplicantType | null;
+  loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
 }
 
 export const parseLenders = ({ lenders, applicantType, loanType }: ParseLendersInterface): GroupItem[] => {

@@ -5,9 +5,9 @@ namespace Tests\Feature\BrokerBible;
 use App\Jobs\ParseProductBible;
 use App\Models\Central\Lender;
 use App\Models\Central\LenderFacet;
+use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -33,10 +33,12 @@ class OtherIncomeParserTest extends TestCase
         array $categories,
         string $logo
     ): void {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
-            'type' => Parser::CONSUMER_OTHER_INCOME,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::CONSUMER_OTHER_INCOME,
+            path: base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere([
             'name' => $name,
@@ -58,10 +60,12 @@ class OtherIncomeParserTest extends TestCase
     /** @test */
     public function it_creates_facets_from_the_consumer_other_income_sheet(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
-            'type' => Parser::CONSUMER_OTHER_INCOME,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::CONSUMER_OTHER_INCOME,
+            path: base_path('tests/fixtures/broker-bible/consumer-other-income.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere('name', 'AMMF');
 

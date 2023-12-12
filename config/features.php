@@ -6,7 +6,7 @@
  */
 return [
     'broker_bible' => [
-        'enabled' => env('FEATURE_BROKER_BIBLE_ENABLED', false),
+        'enabled' => env('FEATURE_BROKER_BIBLE_ENABLED', true),
     ],
 
     'serviceability_calculator' => [

@@ -5,9 +5,9 @@ namespace Tests\Feature\BrokerBible;
 use App\Jobs\ParseProductBible;
 use App\Models\Central\Lender;
 use App\Models\Central\LenderFacet;
+use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -34,10 +34,12 @@ class ConsumerParserTest extends TestCase
         array $assetTypes,
         string $logo
     ): void {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
-            'type' => Parser::CONSUMER_SECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::CONSUMER_SECURED,
+            path: base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
+        )))->handle();
 
         $lender = Lender::with([
             'facets' => fn ($q) => $q->where('type', 'asset-types'),
@@ -69,10 +71,12 @@ class ConsumerParserTest extends TestCase
         array $categories,
         string $logo
     ): void {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
-            'type' => Parser::CONSUMER_UNSECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::CONSUMER_UNSECURED,
+            path: base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere([
             'name' => $name,
@@ -91,9 +95,12 @@ class ConsumerParserTest extends TestCase
     /** @test */
     public function it_creates_facets_from_the_consumer_secured_sheet(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::CONSUMER_SECURED,
+            path: base_path('tests/fixtures/broker-bible/consumer-secured.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere('name', 'AMMF');
 
@@ -117,10 +124,12 @@ class ConsumerParserTest extends TestCase
     /** @test */
     public function it_creates_facets_from_the_consumer_unsecured_sheet(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
-            'type' => Parser::CONSUMER_UNSECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::CONSUMER_UNSECURED,
+            path: base_path('tests/fixtures/broker-bible/consumer-unsecured.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere('name', 'Latitude');
 

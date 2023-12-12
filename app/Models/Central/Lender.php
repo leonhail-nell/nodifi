@@ -135,6 +135,50 @@ class Lender extends Model
             ]);
     }
 
+    public function scopeForClassification(Builder $query, array|string $classifications = null): void
+    {
+        $classifications = Arr::wrap($classifications);
+
+        $query
+            ->when($classifications)
+            ->withWhereHas('facets', function ($query) use ($classifications) {
+                $query->forClassification($classifications);
+            });
+    }
+
+    public function scopeForIndustry(Builder $query, array|string $industries = null): void
+    {
+        $industries = Arr::wrap($industries);
+
+        $query
+            ->when($industries)
+            ->withWhereHas('facets', function ($query) use ($industries) {
+                $query->forIndustry($industries);
+            });
+    }
+
+    public function scopeForApplicantType(Builder $query, array|string $applicantTypes = null): void
+    {
+        $applicantTypes = Arr::wrap($applicantTypes);
+
+        $query
+            ->when($applicantTypes)
+            ->withWhereHas('facets', function ($query) use ($applicantTypes) {
+                $query->forApplicantType($applicantTypes);
+            });
+    }
+
+    public function scopeForLoanType(Builder $query, array|string $loanTypes = null): void
+    {
+        $loanTypes = Arr::wrap($loanTypes);
+
+        $query
+            ->when($loanTypes)
+            ->withWhereHas('facets', function ($query) use ($loanTypes) {
+                $query->forLoanType($loanTypes);
+            });
+    }
+
     private function mapAppendix(?string $appendix): ?string
     {
         return [

@@ -5,9 +5,9 @@ namespace Tests\Feature\BrokerBible;
 use App\Jobs\ParseProductBible;
 use App\Models\Central\Lender;
 use App\Models\Central\LenderFacet;
+use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -28,15 +28,17 @@ class LowDocParserTest extends TestCase
      *
      * @dataProvider commercialLowDocProvider
      */
-    public function it_creates_lenders_from_the_consumer_other_income_sheet(
+    public function it_creates_lenders_from_the_commercial_low_doc_sheet(
         string $name,
         string $docType,
         string $logo
     ): void {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
-            'type' => Parser::COMMERCIAL_LOW_DOC,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_LOW_DOC,
+            path: base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere([
             'name' => $name,
@@ -50,12 +52,14 @@ class LowDocParserTest extends TestCase
     }
 
     /** @test */
-    public function it_creates_facets_from_the_consumer_other_income_sheet(): void
+    public function it_creates_facets_from_the_commercial_low_doc_sheet(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
-            'type' => Parser::COMMERCIAL_LOW_DOC,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_LOW_DOC,
+            path: base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere('name', 'Angle');
 
@@ -82,10 +86,12 @@ class LowDocParserTest extends TestCase
     /** @test */
     public function it_handles_the_same_lender_with_different_low_doc_requirements(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-low-doc-duplicates.csv'),
-            'type' => Parser::COMMERCIAL_LOW_DOC,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_LOW_DOC,
+            path: base_path('tests/fixtures/broker-bible/commercial-low-doc-duplicates.csv'),
+        )))->handle();
 
         $this->assertSame(1, Lender::where('name', 'RESIMAC')->count());
 

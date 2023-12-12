@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\BrokerBible;
 
+use App\Nodifi\BrokerBible\Parsers\CommercialFacility;
 use App\Nodifi\BrokerBible\Parsers\LowDoc\Commercial as LowDocCommercial;
 use App\Nodifi\BrokerBible\Parsers\OtherIncome\Consumer as ConsumerOtherIncome;
 use App\Nodifi\BrokerBible\Parsers\Secured\Commercial as SecuredCommercial;
@@ -10,8 +11,8 @@ use App\Nodifi\BrokerBible\Parsers\Unsecured\Commercial as UnsecuredCommercial;
 use App\Nodifi\BrokerBible\Parsers\Unsecured\Consumer as UnsecuredConsumer;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
@@ -29,6 +30,8 @@ abstract class Parser
 
     public const COMMERCIAL_LOW_DOC = 'commercial-low-doc';
 
+    public const COMMERCIAL_FACILITY = 'commercial-facility';
+
     protected Collection $headers;
 
     protected string $path;
@@ -40,25 +43,24 @@ abstract class Parser
         self::COMMERCIAL_SECURED => SecuredCommercial::class,
         self::COMMERCIAL_UNSECURED => UnsecuredCommercial::class,
         self::COMMERCIAL_LOW_DOC => LowDocCommercial::class,
+        self::COMMERCIAL_FACILITY => CommercialFacility::class,
     ];
 
     protected Collection $records;
 
-    public function __construct(string $path)
+    public function __construct(protected DocumentConfig $config)
     {
-        $this->path = $path;
+        $this->path = $this->config->path ?: Storage::disk('local')->path($this->config->filename());
         $this->records = collect();
     }
 
-    public static function make(string $type, string $path): self
+    public static function make(DocumentConfig $config): self
     {
-        $parser = Arr::get(static::$parsers, $type, function () use ($type) {
-            throw new InvalidArgumentException("Unknown broker bible parser `{$type}`");
+        $parser = Arr::get(static::$parsers, $config->type, function () use ($config) {
+            throw new InvalidArgumentException("Unknown broker bible parser `{$config->type}`");
         });
 
-        return App::make($parser, [
-            'path' => $path,
-        ]);
+        return new $parser($config);
     }
 
     public static function validParsers(): array
@@ -154,6 +156,8 @@ abstract class Parser
             ->map(fn ($facet, $type) => [
                 'applicant_type' => $this->applicantType(),
                 'loan_type' => $this->facetLoanType(),
+                'classification' => $this->config->category,
+                'industry' => $this->config->industry,
                 'name' => data_get(
                     $this->headers->first(fn (array $header): bool => $header['slug'] === $type),
                     'name'

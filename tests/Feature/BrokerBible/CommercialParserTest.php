@@ -5,9 +5,9 @@ namespace Tests\Feature\BrokerBible;
 use App\Jobs\ParseProductBible;
 use App\Models\Central\Lender;
 use App\Models\Central\LenderFacet;
+use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\App;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
@@ -34,10 +34,12 @@ class CommercialParserTest extends TestCase
         array $assetTypes,
         string $logo
     ): void {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
-            'type' => Parser::COMMERCIAL_SECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_SECURED,
+            path: base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
+        )))->handle();
 
         $lender = Lender::with([
             'facets' => fn ($q) => $q->where('type', 'asset-types'),
@@ -69,10 +71,12 @@ class CommercialParserTest extends TestCase
         array $categories,
         string $logo
     ): void {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
-            'type' => Parser::COMMERCIAL_UNSECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_UNSECURED,
+            path: base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere([
             'name' => $name,
@@ -91,10 +95,12 @@ class CommercialParserTest extends TestCase
     /** @test */
     public function it_creates_facets_from_the_commercial_secured_sheet(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
-            'type' => Parser::COMMERCIAL_SECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_SECURED,
+            path: base_path('tests/fixtures/broker-bible/commercial-secured.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere('name', 'Angle');
 
@@ -118,10 +124,12 @@ class CommercialParserTest extends TestCase
     /** @test */
     public function it_creates_facets_from_the_commercial_unsecured_sheet(): void
     {
-        App::make(ParseProductBible::class, [
-            'path' => base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
-            'type' => Parser::COMMERCIAL_UNSECURED,
-        ])->handle();
+        (new ParseProductBible(new DocumentConfig(
+            documentId: 'abc123',
+            sheetId: '1234',
+            type: Parser::COMMERCIAL_UNSECURED,
+            path: base_path('tests/fixtures/broker-bible/commercial-unsecured.csv'),
+        )))->handle();
 
         $lender = Lender::with('facets')->firstWhere('name', 'Moula');
 

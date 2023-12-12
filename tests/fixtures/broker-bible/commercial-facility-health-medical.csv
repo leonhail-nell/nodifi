@@ -1,0 +1,37 @@
+"Lender","NAB","MedFin","Westpac"
+"PURPOSE - Purchasing existing Medical Practice","Yes","Yes","Yes"
+"","Business Acquisition","Business Acquisition","Business Acquisition"
+"PURPOSE - Setting up New Practice","Yes","Yes","Yes"
+"","New Business Establishment	","New Business Establishment	","New Business Establishment	"
+"PURPOSE - Business Growth","Yes","Yes","Yes"
+"","Cash Flow
+Growth Funding
+Capital Expenditure","Cash Flow
+Growth Funding
+Capital Expenditure","Cash Flow
+Growth Funding
+Capital Expenditure"
+"PURPOSE - Purchase owner occupied property","Yes","Yes","Yes"
+"","Purchase/convert medical premises","Purchase/convert medical premises.","Purchase/convert medical premises"
+"SECURITY - GSA","Fixed & Floating Charge","Fixed & Floating Charge","Fixed & Floating Charge"
+"","","",""
+"SECURITY - Fixed Charge over Equipment","LVR up to 100%","LVR up to 100%","LVR up to 100% (max $350k)"
+"","","",""
+"SECURITY - Freehold Property Commercial","LVR up to 100%","LVR up to 100%","LVR up to 100%"
+"","","",""
+"SECURITY - Freehold Property Residential","LVR up to 100%","LVR up to 100%","LVR up to 100%"
+"","","",""
+"SECURITY - Directors Personal Guarantees","Joint & Several","Joint & Several","Joint & Several"
+"","","",""
+"SECURITY - Corporate Guarantees","Yes","Yes","Yes"
+"","Subject to group corporate structure","Subject to group corporate structure","Subject to group corporate structure"
+"SECURITY - Key Person Insurance","Yes","Yes","Yes"
+"","Subject to management structure and experience","Subject to management structure and experience","Subject to management structure and experience"
+"Loan Term","Up to 30 years","Up to 30 years","Individual Assessment"
+"","Up to 30 years - residential secured and P&I repayments","Up to 30 years if business lending <$2m, otherwise 25 years max",""
+"Interest Only Repayments","Yes","Yes","Yes"
+"","Up to 2 years","Property - yes
+Goodwill - no","Yes, but P&I if high LVR funding"
+"LVR - Practice Goodwill","EBITDA / LVR","EBITDA / LVR","EBITDA / LVR"
+"","Debt / EBITDA - up to 5.0x
+EBIT / Interest - minimum 2.0x","Up to 100% of purchase price based on vendor's financials",""

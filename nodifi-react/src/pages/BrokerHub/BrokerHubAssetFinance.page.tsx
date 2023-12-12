@@ -1,12 +1,16 @@
 import { DataGroup, LoanTypeSelector, NavigationCard } from '@/components';
-import { AppLoanTypeNameMap, ApplicantType, DEFAULT_INDEX, LoanType } from '@/constants';
+import { AppLoanTypeNameMap, DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
-import { NodifiEnumValuesAppLoanType } from '@/types/enums';
-import { Business, CarRental, Person, Work } from '@mui/icons-material';
+import {
+  NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsLoanType,
+  NodifiEnumValuesAppLoanType,
+} from '@/types/enums';
+import { Business, CarRental, Note, Person, Work } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
 
 export const BrokerHubAssetFinancePage = () => {
-  const { applicableLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
+  const { parsedLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
 
   return (
     <Stack maxWidth={!loanType ? 'sm' : undefined} m={!loanType ? 'auto' : undefined} flexGrow="1">
@@ -22,8 +26,8 @@ export const BrokerHubAssetFinancePage = () => {
               title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.ConsumerAsset]}
               icon={CarRental}
               onClick={() => {
-                setApplicantType(ApplicantType.Consumer);
-                setLoanType(LoanType.Secured);
+                setApplicantType(NodifiBrokerBibleEnumsApplicantType.Consumer);
+                setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.ConsumerAsset);
               }}
               isLink={true}
@@ -34,9 +38,21 @@ export const BrokerHubAssetFinancePage = () => {
               title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.CommercialAsset]}
               icon={Business}
               onClick={() => {
-                setApplicantType(ApplicantType.Commercial);
-                setLoanType(LoanType.Secured);
+                setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
+                setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.CommercialAsset);
+              }}
+              isLink
+            />
+
+            <NavigationCard
+              id="commericalAssetLowDocLink"
+              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.NoDoc]}
+              icon={Note}
+              onClick={() => {
+                setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
+                setLoanType(NodifiBrokerBibleEnumsLoanType.NoDoc);
+                setLoanCategory(NodifiBrokerBibleEnumsLoanType.NoDoc);
               }}
               isLink
             />
@@ -46,8 +62,8 @@ export const BrokerHubAssetFinancePage = () => {
               title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.PersonalLoan]}
               icon={Person}
               onClick={() => {
-                setApplicantType(ApplicantType.Consumer);
-                setLoanType(LoanType.Unsecured);
+                setApplicantType(NodifiBrokerBibleEnumsApplicantType.Consumer);
+                setLoanType(NodifiBrokerBibleEnumsLoanType.Unsecured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.PersonalLoan);
               }}
               isLink={true}
@@ -58,8 +74,8 @@ export const BrokerHubAssetFinancePage = () => {
               title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.BusinessFunding]}
               icon={Work}
               onClick={() => {
-                setApplicantType(ApplicantType.Commercial);
-                setLoanType(LoanType.Unsecured);
+                setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
+                setLoanType(NodifiBrokerBibleEnumsLoanType.Unsecured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.BusinessFunding);
               }}
               isLink
@@ -82,8 +98,8 @@ export const BrokerHubAssetFinancePage = () => {
           </Stack>
         ) : (
           <DataGroup
-            keys={Object.keys(applicableLenders[DEFAULT_INDEX]?.items || [])}
-            data={applicableLenders}
+            keys={Object.keys(parsedLenders[DEFAULT_INDEX]?.items || [])}
+            data={parsedLenders}
             filter={LoanTypeSelector}
           />
         )}

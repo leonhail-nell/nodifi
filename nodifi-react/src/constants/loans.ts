@@ -1,10 +1,11 @@
 import { LoanMapType } from '@/types';
-import { NodifiEnumValuesAppLoanType } from '@/types/enums';
-import { Business, CarRental, Person, Work } from '@mui/icons-material';
+import { NodifiBrokerBibleEnumsIndustry, NodifiEnumValuesAppLoanType } from '@/types/enums';
+import { Business, CarRental, Note, Person, Work } from '@mui/icons-material';
 
 export const LoanType = {
   Secured: 'Secured',
   Unsecured: 'Unsecured',
+  NoDoc: 'No Doc',
 } as const;
 
 export const ApplicantType = {
@@ -22,8 +23,22 @@ export const AppLoanTypeMap = {
 export const AppLoanTypeNameMap = {
   [NodifiEnumValuesAppLoanType.ConsumerAsset]: 'Consumer Asset',
   [NodifiEnumValuesAppLoanType.CommercialAsset]: 'Commercial Asset',
+  [NodifiEnumValuesAppLoanType.NoDoc]: 'Commercial Asset Low Doc',
   [NodifiEnumValuesAppLoanType.PersonalLoan]: 'Unsecured Consumer',
   [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Unsecured Business Funding',
+} as const;
+
+export const IndustryNameMap = {
+  [NodifiBrokerBibleEnumsIndustry.Medical]: 'Medical Specialist',
+  [NodifiBrokerBibleEnumsIndustry.AlliedHealth]: 'Allied Health',
+  [NodifiBrokerBibleEnumsIndustry.Pharmacy]: 'Pharmacists',
+  [NodifiBrokerBibleEnumsIndustry.Specialist]: 'Specialist',
+  [NodifiBrokerBibleEnumsIndustry.Accounting]: 'Accounting',
+  [NodifiBrokerBibleEnumsIndustry.FinancialPlanning]: 'Financial Planning',
+  [NodifiBrokerBibleEnumsIndustry.Legal]: 'Legal',
+  [NodifiBrokerBibleEnumsIndustry.InsuranceBroking]: 'Insurance Broking',
+  [NodifiBrokerBibleEnumsIndustry.FinanceBroking]: 'Finance Broking',
+  [NodifiBrokerBibleEnumsIndustry.RealEstate]: 'Real Estate Agent',
 } as const;
 
 export const ApplicantTypeMap: LoanMapType = {
@@ -32,15 +47,20 @@ export const ApplicantTypeMap: LoanMapType = {
     applicantType: ApplicantType.Consumer,
     icon: CarRental,
   },
-  [NodifiEnumValuesAppLoanType.PersonalLoan]: {
-    loanType: LoanType.Unsecured,
-    applicantType: ApplicantType.Consumer,
-    icon: Person,
-  },
   [NodifiEnumValuesAppLoanType.CommercialAsset]: {
     loanType: LoanType.Secured,
     applicantType: ApplicantType.Commercial,
     icon: Business,
+  },
+  [NodifiEnumValuesAppLoanType.NoDoc]: {
+    loanType: NodifiEnumValuesAppLoanType.NoDoc,
+    applicantType: ApplicantType.Commercial,
+    icon: Note,
+  },
+  [NodifiEnumValuesAppLoanType.PersonalLoan]: {
+    loanType: LoanType.Unsecured,
+    applicantType: ApplicantType.Consumer,
+    icon: Person,
   },
   [NodifiEnumValuesAppLoanType.BusinessFunding]: {
     loanType: LoanType.Unsecured,

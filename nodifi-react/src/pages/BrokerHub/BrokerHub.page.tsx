@@ -21,6 +21,15 @@ export const BrokerHubPage = () => {
               sx={{ maxWidth: 350 }}
             />
           </Link>
+          <Link id="commercialFinanceLink" to={'/broker-hub/lmg-commercial-finance-knowledge'}>
+            <NavigationCard
+              icon={Star}
+              type="vertical"
+              title="LMG Commercial Finance Knowledge"
+              description="Search and filter through lender policies for commercial finance."
+              sx={{ maxWidth: 350 }}
+            />
+          </Link>
           <Link to={'/broker-hub/lender-resources'}>
             <NavigationCard
               icon={Star}

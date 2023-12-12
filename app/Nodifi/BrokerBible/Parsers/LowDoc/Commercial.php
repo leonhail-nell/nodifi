@@ -18,7 +18,7 @@ class Commercial extends LowDoc
             ->groupBy(fn ($value, $key) => Str::before($key, '-summary'))
             ->map(fn ($facet, $type) => [
                 'applicant_type' => $this->applicantType(),
-                'loan_type' => $loanType,
+                'loan_type' => 'No Doc',
                 'type' => $type,
                 'label' => trim($facet[0] ?? '') ?: null,
                 'summary' => trim($facet[1] ?? '') ?: null,

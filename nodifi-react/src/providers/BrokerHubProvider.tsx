@@ -1,23 +1,28 @@
-import { GroupItem, LenderResource } from '@/components';
-import { LoadingStatus } from '@/constants';
+import { GroupItem } from '@/components';
 import { useLenderResources } from '@/hooks';
-import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
-import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
+import {
+  NodifiBrokerBibleEnumsLoanType,
+  TypeOfNodifiBrokerBibleEnumsApplicantType,
+  TypeOfNodifiBrokerBibleEnumsCategory,
+  TypeOfNodifiBrokerBibleEnumsIndustry,
+  TypeOfNodifiBrokerBibleEnumsLoanType,
+  TypeOfNodifiEnumValuesAppLoanType,
+} from '@/types/enums';
 import { parseLenders } from '@/utils';
-import { ReactElement, ReactNode, createContext, useContext, useEffect, useMemo, useState } from 'react';
-
-export type ApplicantType = 'commercial' | 'consumer';
-export type LoanType = 'secured' | 'unsecured';
+import { ReactElement, ReactNode, createContext, useContext, useMemo, useState } from 'react';
 
 interface BrokerHubContextInterface {
-  loanType: TypeOfLoanType | null;
-  applicantType: TypeOfApplicantType | null;
-  lenders: LenderResource[] | null;
-  applicableLenders: GroupItem[];
-  loanCategory: string | null;
-  setLoanType: (loanType: TypeOfLoanType) => void;
-  setApplicantType: (applicantType: TypeOfApplicantType) => void;
-  setLoanCategory: (loanCategory: TypeOfNodifiEnumValuesAppLoanType) => void;
+  loanType?: TypeOfNodifiBrokerBibleEnumsLoanType | null;
+  applicantType?: TypeOfNodifiBrokerBibleEnumsApplicantType | null;
+  classification?: TypeOfNodifiBrokerBibleEnumsCategory | null;
+  industry?: TypeOfNodifiBrokerBibleEnumsIndustry | null;
+  parsedLenders: GroupItem[];
+  loanCategory?: string | null;
+  setLoanType: (loanType: TypeOfNodifiBrokerBibleEnumsLoanType) => void;
+  setApplicantType: (applicantType: TypeOfNodifiBrokerBibleEnumsApplicantType) => void;
+  setClassification: (classification: TypeOfNodifiBrokerBibleEnumsCategory) => void;
+  setIndustry: (industry: TypeOfNodifiBrokerBibleEnumsIndustry) => void;
+  setLoanCategory: (loanCategory: TypeOfNodifiEnumValuesAppLoanType | TypeOfNodifiBrokerBibleEnumsLoanType) => void;
 }
 
 interface BrokerHubProviderProps {
@@ -27,47 +32,45 @@ interface BrokerHubProviderProps {
 export const BrokerHubContext = createContext<BrokerHubContextInterface | null>(null);
 
 export const BrokerHubProvider = ({ children }: BrokerHubProviderProps): ReactElement => {
-  const {
-    getLenderResources: { data, status },
-  } = useLenderResources({ type: 'knowledge' });
+  const [applicantType, setApplicantType] = useState<TypeOfNodifiBrokerBibleEnumsApplicantType | null>();
+  const [loanType, setLoanType] = useState<TypeOfNodifiBrokerBibleEnumsLoanType | null>();
+  const [classification, setClassification] = useState<TypeOfNodifiBrokerBibleEnumsCategory | null>();
+  const [industry, setIndustry] = useState<TypeOfNodifiBrokerBibleEnumsIndustry | null>();
+  const [loanCategory, setLoanCategory] = useState<string | null>();
 
-  const [lenders, setLenders] = useState<LenderResource[]>([]);
-  const [applicantType, setApplicantType] = useState<TypeOfApplicantType | null>(null);
-  const [loanType, setLoanType] = useState<TypeOfLoanType | null>(null);
-  const [loanCategory, setLoanCategory] = useState<TypeOfNodifiEnumValuesAppLoanType | null>(null);
+  const { data: lenders } = useLenderResources({
+    type: 'knowledge',
+    applicantType,
+    loanType,
+    classification,
+    industry,
+  });
 
-  const applicableLenders = useMemo(
+  const parsedLenders = useMemo(
     () =>
       parseLenders({
-        lenders: lenders?.filter(
-          (lender) =>
-            lender['loan-types'].includes(loanType as string) &&
-            lender['applicant-types'].includes(applicantType as string)
-        ),
+        lenders: lenders?.data,
         applicantType,
-        loanType,
+        loanType: loanType === NodifiBrokerBibleEnumsLoanType.NoDoc ? NodifiBrokerBibleEnumsLoanType.Secured : loanType,
       }),
-    [applicantType, loanType, lenders]
+    [lenders, applicantType, loanType]
   );
-
-  useEffect(() => {
-    if (status === LoadingStatus.Loading) return;
-
-    setLenders(data?.data || []);
-  }, [status, data]);
 
   const contextValue = useMemo(
     () => ({
+      parsedLenders,
       applicantType,
       loanType,
-      lenders,
-      applicableLenders,
+      classification,
+      industry,
       loanCategory,
       setApplicantType,
       setLoanType,
       setLoanCategory,
+      setClassification,
+      setIndustry,
     }),
-    [loanType, applicantType, lenders, applicableLenders, loanCategory]
+    [loanType, applicantType, classification, industry, loanCategory, parsedLenders]
   );
 
   return <BrokerHubContext.Provider value={contextValue}>{children}</BrokerHubContext.Provider>;

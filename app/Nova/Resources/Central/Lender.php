@@ -59,6 +59,10 @@ class Lender extends Resource
                 'Secured' => 'Secured',
                 'Unsecured' => 'Unsecured',
             ]),
+            MultiSelect::make('LMG Vertical')->options([
+                'LMG Asset Finance' => 'LMG Asset Finance',
+                'LMG Commercial' => 'LMG Commercial',
+            ]),
             BooleanGroup::make('Categories')->options([
                 'Subprime' => 'Subprime',
                 'Midprime' => 'Midprime',
