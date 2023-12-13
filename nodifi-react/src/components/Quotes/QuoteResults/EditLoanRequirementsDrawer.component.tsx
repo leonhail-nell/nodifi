@@ -6,7 +6,13 @@ import { isFunction } from 'lodash';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-export const EditLoanRequirementsDrawer = ({ open, setOpenState, onCancel, onSave }: EditLoanRequirementsProps) => {
+export const EditLoanRequirementsDrawer = ({
+  open,
+  setOpenState,
+  onCancel,
+  onSave,
+  isForBusiness = false,
+}: EditLoanRequirementsProps) => {
   const { getValues } = useFormContext<QuoteFormSchemaType>();
 
   const handleCancel = useCallback(() => {
@@ -39,7 +45,7 @@ export const EditLoanRequirementsDrawer = ({ open, setOpenState, onCancel, onSav
           </IconButton>
         </Stack>
         <Box sx={{ width: { xs: '100vw', md: '50vw' } }} flex={1}>
-          <LoanRequirementsForm isForBusiness={false} />
+          <LoanRequirementsForm isForBusiness={isForBusiness} />
         </Box>
         <Stack direction={'row'} justifyContent={'space-between'}>
           <Button onClick={handleCancel} color={'secondary'}>

@@ -23,4 +23,8 @@ enum AssetTypeOtherEquipment: string
     case OfficeEquipmentCopiersEtc = 'Office Equipment - Copiers, Printers, etc';
 
     case OtherNotListed = 'Other - Not Listed';
+
+    case POSSystems = 'POS systems';
+
+    case SolarEquipment = 'Solar Equipment';
 }

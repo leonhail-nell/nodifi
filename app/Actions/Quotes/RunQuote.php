@@ -13,6 +13,7 @@ use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class RunQuote
 {
@@ -53,14 +54,14 @@ class RunQuote
             'loan_product' => $request->loanProduct()->value,
             'name' => $request->name(),
             'nvic' => $request->nvic(),
-            'payment_terms' => $request->paymentTerms(),
+            'payment_terms' => $request->paymentTerms()?->value,
             'payout_amount' => $request->payoutAmount(),
             'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
             'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value
                 ? floatval(bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
                 : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
-            'requested_writing_rate' => $request->preferredRate,
+            'requested_writing_rate' => $request->preferredRate() ?? 0,
             'residential_status' => $request->residentialStatus()->value,
             'retail_value' => null,
             'dealer_retail' => null,
@@ -82,17 +83,17 @@ class RunQuote
             'vehicle_gross_mass' => null,
             'vehicle_make' => null,
             'vehicle_model' => null,
-            'vehicle_purchase_price' => $request->vehiclePurchasePrice(),
+            'vehicle_purchase_price' => (string) $request->vehiclePurchasePrice(),
             'vehicle_rrp' => null,
             'vehicle_series' => null,
             'vehicle_transmission' => null,
             'vehicle_variant' => null,
-            'vehicle_year' => $request->assetYear(),
+            'vehicle_year' => (string) $request->assetYear(),
             'vendor_type' => $request->saleType()->value,
             'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())?->value,
             'vehicle_known' => YesNo::fromBooleanValue($request->vehicleKnown())?->value,
             'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
-            'asset_broker' => 'Yes',
+            'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
             'use_defaults' => 'No',
         ]);
 

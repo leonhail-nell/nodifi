@@ -167,9 +167,9 @@ trait CreatesQuote
         return $this->boolean('previouslyBankrupt');
     }
 
-    public function dateOfBirth(): DateTimeInterface
+    public function dateOfBirth(): ?DateTimeInterface
     {
-        return Date::parse($this->input('dateOfBirth'));
+        return $this->input('dateOfBirth') ? Date::parse($this->input('dateOfBirth')) : null;
     }
 
     public function customerDiscountRate(): ?string

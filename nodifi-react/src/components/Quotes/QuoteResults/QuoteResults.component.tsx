@@ -151,6 +151,8 @@ export const QuoteResults = ({
     handleSubmit(onProceedToApplication)();
   };
 
+  const isBusinessQuote = quote?.type === 'business';
+
   return (
     <FormProvider {...methods}>
       <Container maxWidth={'xl'}>
@@ -162,10 +164,11 @@ export const QuoteResults = ({
         <EditLoanRequirementsDrawer
           open={editLoanRequirementsDrawerOpen}
           setOpenState={setEditLoanRequirementsDrawerOpen}
+          isForBusiness={isBusinessQuote}
           onSave={onChange}
         />
         <EditApplicantSituationDrawer
-          isForBusiness={isForBusiness}
+          isForBusiness={isBusinessQuote}
           open={applicantSituationDrawerOpen}
           setOpenState={setApplicantSituationDrawerOpen}
           onSave={onChange}
@@ -246,7 +249,7 @@ export const QuoteResults = ({
               Quote Customisation
             </Typography>
             <Box marginBottom={2}>
-              <QuoteResultsQuoteCustomisation isForBusiness={isForBusiness} isLoading={isLoading} />
+              <QuoteResultsQuoteCustomisation isForBusiness={isBusinessQuote} isLoading={isLoading} />
             </Box>
             <Stack marginRight={3} spacing={3} marginBottom={3}>
               <Box>
@@ -285,7 +288,7 @@ export const QuoteResults = ({
                     Edit
                   </Button>
                 </Stack>
-                {quote?.type === 'business' ? (
+                {isBusinessQuote ? (
                   <ApplicantSituationCardCommercial
                     verificationMethod={quote?.applicantSituationCommercial.incomeVerificationMethod}
                     gstRegistration={quote?.applicantSituationCommercial.gstRegistrationDate}

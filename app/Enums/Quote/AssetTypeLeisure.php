@@ -30,4 +30,10 @@ enum AssetTypeLeisure: string
     case MotorHome = 'Motorhome';
 
     case OtherLeisure = 'Other Leisure';
+
+    case HorseFloat = 'Horse Float';
+
+    case MarineEngine = 'Marine Engine';
+
+    case LightTrailer = 'Light Trailer';
 }

@@ -63,6 +63,30 @@ export const leisureGoodsSubtypeOptions: { label: string; value: TypeOfEnumsQuot
     label: 'Jetski',
     value: EnumsQuoteAssetTypeLeisure.Jetski,
   },
+  {
+    label: 'Horse Float',
+    value: EnumsQuoteAssetTypeLeisure.HorseFloat,
+  },
+  {
+    label: 'Motorbike',
+    value: EnumsQuoteAssetTypeLeisure.MotorbikeRoadRegistered,
+  },
+  {
+    label: 'Trail Bike',
+    value: EnumsQuoteAssetTypeLeisure.TrailBikeUnregistered,
+  },
+  {
+    label: 'Motorhome',
+    value: EnumsQuoteAssetTypeLeisure.MotorHome,
+  },
+  {
+    label: 'Light Trailer',
+    value: EnumsQuoteAssetTypeLeisure.LightTrailer,
+  },
+  {
+    label: 'Marine Engine',
+    value: EnumsQuoteAssetTypeLeisure.MarineEngine,
+  },
 ];
 
 export const heavyVehicleSubtypeOptions: { label: string; value: TypeOfEnumsQuoteAssetTypeHeavyVehicle }[] = [
@@ -112,6 +136,14 @@ export const otherEquipmentSubtypeOptions: { label: string; value: TypeOfEnumsQu
   {
     label: 'Other (Not Listed)',
     value: EnumsQuoteAssetTypeOtherEquipment.OtherNotListed,
+  },
+  {
+    label: 'POS Systems',
+    value: EnumsQuoteAssetTypeOtherEquipment.POSSystems,
+  },
+  {
+    label: 'Solar Equipment',
+    value: EnumsQuoteAssetTypeOtherEquipment.SolarEquipment,
   },
 ];
 
@@ -254,6 +286,30 @@ export const subtypeOptions = {
       label: 'Jetski',
       value: EnumsQuoteAssetTypeLeisure.Jetski,
     },
+    {
+      label: 'Horse Float',
+      value: EnumsQuoteAssetTypeLeisure.HorseFloat,
+    },
+    {
+      label: 'Motorbike',
+      value: EnumsQuoteAssetTypeLeisure.MotorbikeRoadRegistered,
+    },
+    {
+      label: 'Trail Bike',
+      value: EnumsQuoteAssetTypeLeisure.TrailBikeUnregistered,
+    },
+    {
+      label: 'Motorhome',
+      value: EnumsQuoteAssetTypeLeisure.MotorHome,
+    },
+    {
+      label: 'Light Trailer',
+      value: EnumsQuoteAssetTypeLeisure.LightTrailer,
+    },
+    {
+      label: 'Marine Engine',
+      value: EnumsQuoteAssetTypeLeisure.MarineEngine,
+    },
   ],
   [EnumsQuoteAssetType.HeavyVehicles]: [
     {
@@ -301,6 +357,14 @@ export const subtypeOptions = {
     {
       label: 'Other (Not Listed)',
       value: EnumsQuoteAssetTypeOtherEquipment.OtherNotListed,
+    },
+    {
+      label: 'POS Systems',
+      value: EnumsQuoteAssetTypeOtherEquipment.POSSystems,
+    },
+    {
+      label: 'Solar Equipment',
+      value: EnumsQuoteAssetTypeOtherEquipment.SolarEquipment,
     },
   ],
 };

@@ -79,7 +79,7 @@ interface CanRunQuotes
 
     public function creditScore(): ?string;
 
-    public function dateOfBirth(): DateTimeInterface;
+    public function dateOfBirth(): ?DateTimeInterface;
 
     public function customerDiscountRate(): ?string;
 

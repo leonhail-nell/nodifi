@@ -140,6 +140,7 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
             ],
             'dateOfBirth' => [
                 'sometimes',
+                'nullable',
                 'date:Y-m-d',
             ],
             'employmentStatus' => [

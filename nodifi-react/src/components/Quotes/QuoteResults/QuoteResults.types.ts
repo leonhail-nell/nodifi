@@ -44,6 +44,7 @@ export interface ApplicantSituationCardProps {
 
 export interface EditLoanRequirementsProps {
   open: boolean;
+  isForBusiness?: boolean;
   setOpenState: Dispatch<SetStateAction<boolean>>;
   onSave: (quote: QuoteFormSchemaType) => void;
   onCancel?: () => void;

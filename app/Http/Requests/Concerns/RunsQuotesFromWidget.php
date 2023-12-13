@@ -144,7 +144,7 @@ trait RunsQuotesFromWidget
         return $this->boolean('previously_bankrupt');
     }
 
-    public function dateOfBirth(): DateTimeInterface
+    public function dateOfBirth(): ?DateTimeInterface
     {
         return Date::parse($this->input('date_of_birth'));
     }
