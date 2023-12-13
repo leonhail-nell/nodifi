@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
@@ -24,5 +25,6 @@ class ModelObserverProvider extends ServiceProvider
         CreditProposalDisclosure::observe(Observers\Application\CreditProposalDisclosureObserver::class);
         FlowStatus::observe(Observers\Application\FlowStatusObserver::class);
         Purchase::observe(Observers\Application\PurchaseObserver::class);
+        Application::observe(Observers\Application\ApplicationObserver::class);
     }
 }

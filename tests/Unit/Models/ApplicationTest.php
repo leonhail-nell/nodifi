@@ -14,6 +14,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\User;
@@ -791,6 +792,26 @@ class ApplicationTest extends TenantedTestCase
 
         $this->assertSame(2, $application->employments()->whereIn('id', [$payg->id, $self->id])->count());
         $this->assertSame(0, $application->employments()->whereNotIn('id', [$payg->id, $self->id])->count());
+    }
+
+    /** @test */
+    public function it_will_reset_the_flow_status_if_stage_changed(): void
+    {
+        $application = Application::factory()
+            ->withFlowStatuses()
+            ->targetLender()
+            ->create();
+
+        $application->flowStatuses->first()->update([
+            'completed' => 1,
+        ]);
+
+        $application->update([
+            'status' => ApplicationStatus::submitted(),
+            'stage' => ApplicationStage::won(),
+        ]);
+
+        $this->assertEquals(0, $application->refresh()->flowStatuses->first()->completed);
     }
 
     public function commercialApplicationTypeProvider(): array

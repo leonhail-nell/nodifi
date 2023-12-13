@@ -5,6 +5,7 @@ namespace App\Models\Flex;
 use App\Models\Application\Application;
 use App\Models\Application\EventLog;
 use App\Traits\PatchesJsonAttribute;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -109,5 +110,15 @@ class FlowStatus extends FlexModel
     public function setDataAttribute($value)
     {
         $this->attributes['data'] = $this->patchField('data', $value);
+    }
+
+    public function scopeCompleted($query): void
+    {
+        $query->where('completed', 1);
+    }
+
+    public function scopeNotB2C(Builder $query): void
+    {
+        $query->whereHas('flow', fn ($query) => $query->where('slug', 'not like', 'b2c-%'));
     }
 }
