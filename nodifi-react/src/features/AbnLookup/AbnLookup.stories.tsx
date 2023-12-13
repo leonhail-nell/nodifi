@@ -1,5 +1,6 @@
 import { BusinessEntityDataFactory, SearchResultsDataFactory } from '@/utils/Factories';
 import type { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { AbnLookup } from './AbnLookup.component';
 
 const meta = {
@@ -21,16 +22,12 @@ export const Default: Story = {
       url: 'https://www.figma.com/file/MyzOd4YFDBnVRl70mKGLoC/Nodifi-Inertia-Frontend?type=design&node-id=376-42007&mode=design&t=WugkK19rrKdxP49G-0',
     },
     mocks: [
-      {
-        method: 'get',
-        endpoint: '/abr/search/name',
-        response: SearchResultsDataFactory.createMany(20),
-      },
-      {
-        method: 'get',
-        endpoint: '/abr/search/abn',
-        response: BusinessEntityDataFactory.createMany(1),
-      },
+      http.get('/abr/search/abn', () => {
+        return HttpResponse.json(BusinessEntityDataFactory.createMany(1));
+      }),
+      http.get('/abr/search/name', () => {
+        return HttpResponse.json(SearchResultsDataFactory.createMany(20));
+      }),
     ],
   },
 };

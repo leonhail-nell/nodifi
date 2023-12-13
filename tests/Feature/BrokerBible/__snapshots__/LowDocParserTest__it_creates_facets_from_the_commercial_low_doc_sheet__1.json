@@ -1,7 +1,7 @@
 [
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "abn-length",
         "2 Years",
@@ -9,7 +9,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "credit-reference-required",
         "No",
@@ -17,7 +17,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "defaults",
         "No",
@@ -25,7 +25,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "financial-docs-rquired",
         "Nil",
@@ -33,7 +33,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "gst-length",
         "Day 1",
@@ -41,7 +41,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "max-loan-amount",
         "$250,000",
@@ -49,7 +49,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "max-vehicle-age",
         "15 Years",
@@ -57,7 +57,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "min-credit-score",
         "500",
@@ -65,7 +65,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "other-conditionsinformation",
         "Nil",
@@ -73,7 +73,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "property-ownership",
         "No",
@@ -81,7 +81,7 @@
     ],
     [
         "Commercial",
-        "Low Doc",
+        "No Doc",
         null,
         "vendor-type",
         "Dealer or Private",

@@ -1,5 +1,6 @@
 import { EnumsDocument } from '@/types/enums';
 import { withBaseProviders } from '@/utils';
+import { HttpResponse, http } from 'msw';
 import { useState } from 'react';
 import { ListDocuments } from './ListDocuments.component';
 
@@ -25,15 +26,13 @@ describe('ListDocuments', () => {
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'get',
-        endpoint: 'http://localhost/documents',
-        response: [
+      http.get('http://localhost/documents', () => {
+        return HttpResponse.json([
           EnumsDocument.TaxInvoiceRequest,
           EnumsDocument.CreditProposalDisclosureDocument,
           EnumsDocument.BestInterestDutyDocument,
-        ],
-      },
+        ]);
+      }),
     ]);
   });
 

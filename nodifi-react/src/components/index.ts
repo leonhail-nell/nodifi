@@ -6,6 +6,7 @@ export * from './Documents';
 export * from './Forms';
 export * from './GlassGuide';
 export * from './Quotes';
+export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './Tables';
 export * from './TaxInvoiceRequest';

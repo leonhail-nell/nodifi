@@ -9,6 +9,7 @@ import anz from '../../../public/assets/lender/img/lender-logo-anz.png';
 import azora from '../../../public/assets/lender/img/lender-logo-azora.png';
 import azoraWhite from '../../../public/assets/lender/img/lender-logo-azora_white.png';
 import banjo from '../../../public/assets/lender/img/lender-logo-banjo.png';
+import bendigobank from '../../../public/assets/lender/img/lender-logo-bendigobank.svg';
 import bizcap from '../../../public/assets/lender/img/lender-logo-bizcap.png';
 import boqspecialist from '../../../public/assets/lender/img/lender-logo-boqspecialist.svg';
 import byob from '../../../public/assets/lender/img/lender-logo-byob.png';
@@ -94,6 +95,7 @@ export const LenderLogos = {
   BANJO: banjo,
   BIZCAP: bizcap,
   'BOQ Specialist': boqspecialist,
+  'Bendigo Bank': bendigobank,
   CAPITAL: capital,
   CBA: cba,
   'E-Motor': emotor,
@@ -141,6 +143,7 @@ export const LenderLogosFromSlug = {
   anz: anz,
   azora: azora,
   banjo: banjo,
+  bendigobank: bendigobank,
   bizcap: bizcap,
   boq: boqspecialist,
   capital: capital,
@@ -192,6 +195,7 @@ export const LenderResultsLogo = {
   azora: azora,
   azora_white: azoraWhite,
   banjo: banjo,
+  bendigobank: bendigobank,
   bizcap: bizcap,
   byob: byob,
   byob_lmg: byobLmg,

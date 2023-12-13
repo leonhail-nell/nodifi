@@ -1,28 +1,23 @@
 import { BrokerageAndOriginationFeeInvoice } from '@/features';
 import { withBaseProviders } from '@/utils';
 import { ApplicationDataFactory, LenderDataFactory, LoanDataFactory } from '@/utils/Factories';
+import { HttpResponse, http } from 'msw';
 
 describe('BrokerageAndOriginationFeeInvoice', () => {
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'get',
-        endpoint: 'http://localhost/documents/brokerage-and-origination-invoice/suggested-target',
-        response: { target: 'Customer' },
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/documents/lenders',
-        response: [...LenderDataFactory.createMany(5), LenderDataFactory.exampleLender().create()],
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770',
-        response: {
+      http.get('http://localhost/documents/brokerage-and-origination-invoice/suggested-target', () => {
+        return HttpResponse.json({ target: 'Customer' });
+      }),
+      http.get('http://localhost/documents/lenders', () => {
+        return HttpResponse.json([...LenderDataFactory.createMany(5), LenderDataFactory.exampleLender().create()]);
+      }),
+      http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
+        return HttpResponse.json({
           ...ApplicationDataFactory.create(),
           loan: LoanDataFactory.withLenderReference().withOriginationAndBrokerage().create(),
-        },
-      },
+        });
+      }),
     ]);
   });
 

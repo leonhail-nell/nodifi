@@ -1,5 +1,6 @@
 import { withBaseProviders } from '@/utils';
 import { LenderResultsDataFactory } from '@/utils/Factories';
+import { HttpResponse, http } from 'msw';
 import { ServiceabilityCalculator } from './ServiceabilityCalculator.component';
 
 describe('ServiceabilityCalculatorFormWrapper', () => {
@@ -10,11 +11,9 @@ describe('ServiceabilityCalculatorFormWrapper', () => {
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'post',
-        endpoint: 'http:///localhost/servicing-calculator',
-        response: LenderResultsDataFactory.createMany(20),
-      },
+      http.post('http://localhost/servicing-calculator', () => {
+        return HttpResponse.json(LenderResultsDataFactory.createMany(20));
+      }),
     ]);
   });
 

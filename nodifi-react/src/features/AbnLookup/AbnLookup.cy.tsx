@@ -1,22 +1,19 @@
 import { AbnLookup } from '@/features';
 import { withBaseProviders } from '@/utils';
 import { BusinessEntityDataFactory, SearchResultsDataFactory } from '@/utils/Factories';
+import { HttpResponse, http } from 'msw';
 
 describe('AbnLookup', () => {
   const WrappedComponent = withBaseProviders(AbnLookup, { baseUrl: 'http://localhost/', token: '' });
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'get',
-        endpoint: 'http://localhost/abr/search/name',
-        response: SearchResultsDataFactory.createMany(20),
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/abr/search/abn',
-        response: BusinessEntityDataFactory.createMany(1),
-      },
+      http.get('http://localhost/abr/search/name', () => {
+        return HttpResponse.json(SearchResultsDataFactory.createMany(20));
+      }),
+      http.get('http://localhost/abr/search/abn', () => {
+        return HttpResponse.json(BusinessEntityDataFactory.createMany(1));
+      }),
     ]);
   });
 

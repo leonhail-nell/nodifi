@@ -16,10 +16,12 @@ class PurchaseData extends Data
     public function __construct(
         public int $id,
         public ?KindData $kind,
+        public string $parentKindId,
         public ?Condition $condition,
         public string $vendorKnown,
         public string $vendorName,
         public string $vendorPhone,
+        public string $vendorEmail,
         public string $nvic,
         public ?int $yearOfManufacture,
         public string $make,
@@ -39,9 +41,12 @@ class PurchaseData extends Data
         public ?DateTimeImmutable $buildDate,
         public ?DateTimeImmutable $complianceDate,
         public string $colour,
+        public string $bodyType,
         public ?int $odometer,
         public string $hin,
         public ?int $hours,
+        public string $fuelType,
+        public string $transmission,
         public string $serialNumber
     ) {
     }
@@ -51,10 +56,12 @@ class PurchaseData extends Data
         return new self(
             $purchase->id,
             KindData::tryFrom($purchase->kind),
+            $purchase->kind->parent_kind_id ?: '',
             Condition::tryFrom($purchase->condition),
             $purchase->vendor_known ?: '',
             $purchase->vendor_name ?: '',
             $purchase->vendor_phone ?: '',
+            $purchase->vendor_email ?: '',
             $purchase->nvic ?: '',
             $purchase->year_of_manufacture ?: null,
             $purchase->make ?: '',
@@ -74,9 +81,12 @@ class PurchaseData extends Data
             $purchase->build_date ?: null,
             $purchase->compliance_date ?: null,
             $purchase->colour ?: '',
+            $purchase->body_type ?: '',
             $purchase->odometer ?: null,
             $purchase->hin ?: '',
             $purchase->hours ?: null,
+            $purchase->fuelType ?: '',
+            $purchase->transmission ?: '',
             $purchase->serialNumber ?: '',
         );
     }

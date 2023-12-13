@@ -1,6 +1,7 @@
 import { TaxInvoiceRequest } from '@/features';
 import { withBaseProviders } from '@/utils';
 import { CustomerDataFactory, LenderDataFactory, UserDataFactory, UserListDataFactory } from '@/utils/Factories';
+import { HttpResponse, http } from 'msw';
 
 describe('TaxInvoiceRequest', () => {
   const WrappedComponent = withBaseProviders(
@@ -10,28 +11,18 @@ describe('TaxInvoiceRequest', () => {
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'get',
-        endpoint: 'http://localhost/users/accessible-users',
-        response: [UserListDataFactory.testAdmin().create(), UserListDataFactory.testUser().create()],
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/users/current-user',
-        response: UserDataFactory.testAdmin().create(),
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/documents/lenders',
-        response: [...LenderDataFactory.createMany(5), LenderDataFactory.exampleLender().create()],
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/documents/tax-invoice-request/customer',
-        response: CustomerDataFactory.person().withAddress().create({
-          name: 'Jason Argonaut',
-        }),
-      },
+      http.get('http://localhost/users/accessible-users', () => {
+        return HttpResponse.json([UserListDataFactory.testAdmin().create(), UserListDataFactory.testUser().create()]);
+      }),
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json(UserDataFactory.testAdmin().create());
+      }),
+      http.get('http://localhost/documents/lenders', () => {
+        return HttpResponse.json([...LenderDataFactory.createMany(5), LenderDataFactory.exampleLender().create()]);
+      }),
+      http.get('http://localhost/documents/tax-invoice-request/customer', () => {
+        return HttpResponse.json(CustomerDataFactory.person().withAddress().create({ name: 'Jason Argonaut' }));
+      }),
     ]);
   });
 

@@ -5,6 +5,8 @@ import {
   FormHelperText,
   FormLabel,
   Select,
+  TableCell,
+  TableRow,
   ToggleButton,
   Typography,
 } from '@/themes/overrides';
@@ -19,6 +21,8 @@ export const componentsOverride = (theme: Theme) => {
     FormLabel(theme),
     FormHelperText(theme),
     CssBaseline(theme),
-    Autocomplete(theme)
+    Autocomplete(theme),
+    TableCell(theme),
+    TableRow(theme)
   );
 };

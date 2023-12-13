@@ -1,6 +1,7 @@
 import { BrokerHub, commercialResources, consumerResources } from '@/features';
 import { withBaseProviders } from '@/utils';
 import { Container } from '@mui/material';
+import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 describe('BrokerHub', () => {
@@ -15,11 +16,9 @@ describe('BrokerHub', () => {
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'get',
-        endpoint: 'http://localhost/lender-resources/broker-bible',
-        response: { data: [...consumerResources, ...commercialResources] },
-      },
+      http.get('http://localhost/lender-resources/broker-bible', () => {
+        return HttpResponse.json({ data: [...consumerResources, ...commercialResources] });
+      }),
     ]);
   });
 

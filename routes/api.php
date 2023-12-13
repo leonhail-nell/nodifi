@@ -20,6 +20,7 @@ use App\Csp\AutomaticPolicy;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
+use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -204,6 +205,10 @@ Route::middleware([
     ])->prefix('api/v2')->name('api.v2.')->group(function () {
         Route::prefix('applications')->name('applications.')->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('application');
+        });
+
+        Route::prefix('securities')->name('securities.')->group(function () {
+            Route::get('{application:guid}', SecuritiesController::class)->name('securities');
         });
 
         Route::prefix('users')->name('users.')->group(function () {

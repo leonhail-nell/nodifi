@@ -5,7 +5,7 @@ export const useLenders = () => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.LenderData[]>({
-    queryKey: ['Documents/getLenders'],
+    queryKey: ['getLenders'],
     queryFn: () => client.get('documents/lenders'),
   });
 };

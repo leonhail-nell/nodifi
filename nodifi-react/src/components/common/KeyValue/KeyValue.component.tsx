@@ -8,7 +8,7 @@ export const KeyValue = ({ keyText, valueText, keyProps, valueProps }: KeyValueP
         {keyText || <>&nbsp;</>}
       </Typography>
       <Typography {...valueProps} color={(theme) => theme.palette.text.primary} fontWeight={500}>
-        {valueText || <>&nbsp;</>}
+        {valueText === '' ? '-' : valueText || <>&nbsp;</>}
       </Typography>
     </>
   );

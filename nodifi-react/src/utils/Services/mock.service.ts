@@ -1,5 +1,4 @@
-import { HttpMethod } from '@/utils';
-import { HttpResponse, http } from 'msw';
+import { RequestHandler } from 'msw';
 import { setupWorker } from 'msw/browser';
 
 const worker = setupWorker();
@@ -13,12 +12,8 @@ export const startMockService = () => {
   }
 };
 
-export const mockEndpoint = (method: HttpMethod, endpoint: string, response: object | null) => {
-  const handler = http[method](endpoint, () => {
-    return HttpResponse.json(response);
-  });
-
-  worker.use(handler);
+export const mockEndpoint = (handlers: RequestHandler[]) => {
+  worker.use(...handlers);
 };
 
 export const resetHandlers = () => {

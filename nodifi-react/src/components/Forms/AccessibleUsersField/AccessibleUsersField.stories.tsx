@@ -1,6 +1,7 @@
 import { AccessibleUsersInput } from '@/components';
 import { UserListDataFactory } from '@/utils/Factories';
 import { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 
 const meta = {
   title: 'Components/Form/Accessible Users Field',
@@ -19,11 +20,9 @@ export default meta;
 export const Default: Story = {
   parameters: {
     mocks: [
-      {
-        method: 'get',
-        endpoint: '/users/accessible-users',
-        response: UserListDataFactory.createMany(8),
-      },
+      http.get('/users/current-user', () => {
+        return HttpResponse.json(UserListDataFactory.createMany(8));
+      }),
     ],
   },
 };

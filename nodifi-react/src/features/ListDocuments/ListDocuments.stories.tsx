@@ -1,5 +1,6 @@
 import { EnumsDocument } from '@/types/enums';
 import { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { ListDocuments } from './ListDocuments.component';
 
 const meta = {
@@ -22,15 +23,13 @@ export const Default: Story = {
   },
   parameters: {
     mocks: [
-      {
-        method: 'get',
-        endpoint: '/documents',
-        response: [
+      http.get('/documents', () => {
+        return HttpResponse.json([
           EnumsDocument.TaxInvoiceRequest,
           EnumsDocument.BestInterestDutyDocument,
           EnumsDocument.CreditProposalDisclosureDocument,
-        ],
-      },
+        ]);
+      }),
     ],
   },
 };

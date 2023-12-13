@@ -2,7 +2,7 @@ import { AccessibleUsersInput, FieldWrapper, TaxInvoiceRequestCopy } from '@/com
 import { useCopy, useCurrentUser, useCustomer, useLenders } from '@/hooks';
 import { ContentCopy } from '@mui/icons-material';
 import { Autocomplete, Box, Button, Grid, Stack, TextField, Typography } from '@mui/material';
-import { ReactElement, useMemo, useRef, useState } from 'react';
+import { ReactElement, useCallback, useMemo, useRef, useState } from 'react';
 import {
   TaxInvoiceRequestInvoiceTo,
   TaxInvoiceRequestProps,
@@ -19,9 +19,9 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
   const copyContent = useRef<HTMLElement>();
   const { copy, isCopied } = useCopy(copyContent);
 
-  const selectedLender = useMemo(() => lenders?.find((l) => l.slug === lender), [lenders, lender]);
-
   const lenderOptions = useMemo(() => lenders?.map((l) => ({ label: l.name, value: l.slug })) ?? [], [lenders]);
+
+  const getSelectedLender = useCallback((lender: string) => lenders?.find((l) => l.slug === lender), [lenders]);
 
   if (isUserSuccess && !replyTo) {
     setReplyTo(data.user);
@@ -165,8 +165,13 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
         </Grid>
       </Grid>
       <Box ref={copyContent}>
-        {replyTo && selectedLender && (
-          <TaxInvoiceRequestCopy invoiceTo={invoiceTo} replyTo={replyTo} customer={customer} lender={selectedLender} />
+        {replyTo && lender && (
+          <TaxInvoiceRequestCopy
+            invoiceTo={invoiceTo}
+            replyTo={replyTo}
+            customer={customer}
+            lender={getSelectedLender(lender)}
+          />
         )}
       </Box>
     </Stack>

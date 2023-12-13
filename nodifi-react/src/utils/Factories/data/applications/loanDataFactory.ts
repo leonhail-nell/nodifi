@@ -1,9 +1,6 @@
 import { NodifiEnumValuesFrequency, NodifiEnumValuesLoanType, NodifiEnumValuesSaleType } from '@/types/enums';
-import { Factory as BaseFactory } from '@/utils/Factories';
+import { Factory as BaseFactory, KindDataFactory, LenderDataFactory, MoneyDataFactory } from '@/utils/Factories';
 import { faker } from '@faker-js/faker';
-import { KindDataFactory } from '../kindDataFactory';
-import { LenderDataFactory } from '../lenderDataFactory';
-import { MoneyDataFactory } from '../moneyDataFactory';
 
 class Factory extends BaseFactory<App.Data.Applications.LoanData> {
   protected override definition() {

@@ -1,6 +1,7 @@
 import { GlassGuide, GlassGuideProps } from '@/components';
 import { Box, Button, Container, Drawer } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { useState } from 'react';
 import {
   GlassGuideAutoDetails,
@@ -19,41 +20,27 @@ const meta = {
   tags: ['autodocs', 'feature'],
   parameters: {
     mocks: [
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/years',
-        response: GlassGuideYears,
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/manufacturers?year=2023',
-        response: GlassGuideManufacturers,
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/models?year=2023&manufacturer=ABA',
-        response: GlassGuideModels,
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/auto-details?year=2023&manufacturer=ABA&model=50E',
-        response: GlassGuideAutoDetails,
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/variants?year=2023&manufacturer=ABA&model=50E',
-        response: GlassGuideVariant,
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/vehicle-specification?nvic=0E3523',
-        response: GlassGuideVehicleSpecification,
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/kilometer-adjustment?nvic=0E3423&averagekm=0&actualkm=0',
-        response: GlassGuideKilometerAdjustment,
-      },
+      http.get('/glass-guide/years', () => {
+        return HttpResponse.json(GlassGuideYears);
+      }),
+      http.get('/glass-guide/manufacturers', () => {
+        return HttpResponse.json(GlassGuideManufacturers);
+      }),
+      http.get('/glass-guide/models', () => {
+        return HttpResponse.json(GlassGuideModels);
+      }),
+      http.get('/glass-guide/auto-details', () => {
+        return HttpResponse.json(GlassGuideAutoDetails);
+      }),
+      http.get('/glass-guide/variants', () => {
+        return HttpResponse.json(GlassGuideVariant);
+      }),
+      http.get('/glass-guide/vehicle-specification', () => {
+        return HttpResponse.json(GlassGuideVehicleSpecification);
+      }),
+      http.get('/glass-guide/kilometer-adjustment', () => {
+        return HttpResponse.json(GlassGuideKilometerAdjustment);
+      }),
     ],
   },
 } satisfies Meta<typeof GlassGuide>;

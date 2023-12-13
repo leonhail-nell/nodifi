@@ -9,6 +9,7 @@ export * from './useDebounce';
 export * from './useDocuments';
 export * from './useGlassesGuide';
 export * from './useLenders';
+export * from './useSecurities';
 export * from './useServiceabilityCalculator';
 export * from './useStepper';
 export * from './useYTDPayCalculator';

@@ -1,5 +1,6 @@
 import { CustomerDataFactory, LenderDataFactory, UserDataFactory, UserListDataFactory } from '@/utils/Factories';
 import { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { TaxInvoiceRequest } from './TaxInvoiceRequest.component';
 
 const meta = {
@@ -22,29 +23,21 @@ export const Default: Story = {
   },
   parameters: {
     mocks: [
-      {
-        method: 'get',
-        endpoint: '/users/accessible-users',
-        response: UserListDataFactory.createMany(8),
-      },
-      {
-        method: 'get',
-        endpoint: '/users/current-user',
-        response: UserDataFactory.create(),
-      },
-      {
-        method: 'get',
-        endpoint: '/documents/lenders',
-        response: LenderDataFactory.createMany(5),
-      },
-      {
-        method: 'get',
-        endpoint: '/documents/tax-invoice-request/customer',
-        response: {
+      http.get('/users/accessible-users', () => {
+        return HttpResponse.json(UserListDataFactory.createMany(8));
+      }),
+      http.get('/users/current-user', () => {
+        return HttpResponse.json(UserDataFactory.create());
+      }),
+      http.get('/documents/lenders', () => {
+        return HttpResponse.json(LenderDataFactory.createMany(5));
+      }),
+      http.get('/documents/tax-invoice-request/customer', () => {
+        return HttpResponse.json({
           ...CustomerDataFactory.person().create(),
           ...CustomerDataFactory.business().create(),
-        },
-      },
+        });
+      }),
     ],
   },
 };

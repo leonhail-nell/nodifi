@@ -20,6 +20,8 @@ import './commands';
 // require('./commands')
 
 import { mount } from 'cypress/react18';
+import { HttpResponse, http } from 'msw';
+import { UserDataFactory } from '../../src/utils/Factories/data/userDataFactory';
 import * as MockService from '../../src/utils/Services/mock.service';
 
 // Augment the Cypress namespace to include type definitions for
@@ -40,11 +42,11 @@ Cypress.Commands.add('mount', mount);
 
 Cypress.Commands.add('mockEndpoint', (mocks: any) => {
   MockService.startMockService();
-  MockService.mockEndpoint('get', 'http://localhost/users/current-user', null);
 
-  mocks.forEach(({ method, endpoint, response }) => {
-    MockService.mockEndpoint(method, endpoint, response);
-  });
+  MockService.mockEndpoint([
+    http.get('http://localhost/users/current-user', () => HttpResponse.json(UserDataFactory.testAdmin().create())),
+    ...mocks,
+  ]);
 });
 
 Cypress.Commands.add('resetMockService', () => {

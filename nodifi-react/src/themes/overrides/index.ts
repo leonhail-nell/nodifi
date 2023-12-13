@@ -4,5 +4,7 @@ export * from './CssBaseline';
 export * from './FormHelperText';
 export * from './FormLabel';
 export * from './Select';
+export * from './TableCell';
+export * from './TableRow';
 export * from './ToggleButton';
 export * from './Typography';

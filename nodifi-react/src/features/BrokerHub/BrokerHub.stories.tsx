@@ -1,6 +1,7 @@
 import { withMemoryRouter } from '@/utils/common/withMemoryRouter';
 import { Container } from '@mui/material';
 import type { Args, StoryFn, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { ReactElement } from 'react';
 import { BrokerHub } from './BrokerHub.component';
 import { commercialResources, consumerResources } from './BrokerHub.fixtures';
@@ -31,11 +32,9 @@ export const BrokerHubLanding: Story = {
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=1-94&mode=dev',
     },
     mocks: [
-      {
-        method: 'get',
-        endpoint: '/lender-resources/broker-bible',
-        response: { data: [...consumerResources, ...commercialResources] },
-      },
+      http.get(`/lender-resources/broker-bible`, () => {
+        return HttpResponse.json({ data: [...consumerResources, ...commercialResources] });
+      }),
     ],
   },
 };

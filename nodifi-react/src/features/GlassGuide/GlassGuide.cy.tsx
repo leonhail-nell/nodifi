@@ -1,52 +1,41 @@
 import { GlassGuide } from '@/components';
 import { withBaseProviders } from '@/utils';
 import { faker } from '@faker-js/faker';
+import { HttpResponse, http } from 'msw';
 
 describe('ApplicantSituationForm', () => {
   const WrappedComponent = withBaseProviders(GlassGuide, { baseUrl: 'http://localhost/', token: '' });
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/years',
-        response: Array.from({ length: 30 }, () =>
-          faker.date.between({ from: '2021-01-01', to: '2023-01-01' }).getFullYear()
-        ),
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/manufacturers',
-        response: Array.from({ length: 30 }, () => ({
-          id: faker.string.alpha({ length: 3 }),
-          name: faker.string.alpha({ length: 3 }),
-        })),
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/models',
-        response: {},
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/auto-details',
-        response: {},
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/variants',
-        response: {},
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/kilometer-adjustment',
-        response: {},
-      },
-      {
-        method: 'get',
-        endpoint: 'http://localhost/glass-guide/vehicle-specification',
-        response: {},
-      },
+      http.get('http://localhost/glass-guide/years', () => {
+        return HttpResponse.json(
+          Array.from({ length: 30 }, () => faker.date.between({ from: '2021-01-01', to: '2023-01-01' }).getFullYear())
+        );
+      }),
+      http.get('http://localhost/glass-guide/manufacturers', () => {
+        return HttpResponse.json(
+          Array.from({ length: 30 }, () => ({
+            id: faker.string.alpha({ length: 3 }),
+            name: faker.string.alpha({ length: 3 }),
+          }))
+        );
+      }),
+      http.get('http://localhost/glass-guide/models', () => {
+        return HttpResponse.json({});
+      }),
+      http.get('http://localhost/glass-guide/auto-details', () => {
+        return HttpResponse.json({});
+      }),
+      http.get('http://localhost/glass-guide/variants', () => {
+        return HttpResponse.json({});
+      }),
+      http.get('http://localhost/glass-guide/kilometer-adjustment', () => {
+        return HttpResponse.json({});
+      }),
+      http.get('http://localhost/glass-guide/vehicle-specification', () => {
+        return HttpResponse.json({});
+      }),
     ]);
   });
 

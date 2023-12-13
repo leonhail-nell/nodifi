@@ -1,4 +1,4 @@
-import { AccordionSelectorItem, AccordionSelectorProps } from '@/components';
+import { AccordionSelectorItem, AccordionSelectorProps, Motion } from '@/components';
 import { ChevronRight, ExpandMore } from '@mui/icons-material';
 import {
   Box,
@@ -34,15 +34,9 @@ export const AccordionSelector = <T,>({
   const itemIcon = useCallback(
     (item: AccordionSelectorItem<T>) => {
       return item.children && !noChildren ? (
-        <ExpandMore
-          sx={(theme) => ({
-            transition: theme.transitions.create(['background-color', 'transform'], {
-              duration: theme.transitions.duration.shorter,
-              easing: theme.transitions.easing.easeInOut,
-            }),
-            transform: openItems.includes(item.id) ? 'rotate(-180deg)' : 'rotate(0deg)',
-          })}
-        />
+        <Motion key={item.id} type={'rotate'} animate={openItems.includes(item.id)}>
+          <ExpandMore />
+        </Motion>
       ) : (
         <ChevronRight />
       );

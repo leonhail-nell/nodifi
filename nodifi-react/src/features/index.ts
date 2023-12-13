@@ -4,6 +4,7 @@ export * from './BrokerageAndOriginationFeeInvoice';
 export * from './GlassGuide';
 export * from './ListDocuments';
 export * from './Quotes';
+export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './TaxInvoiceRequest';
 export * from './YTDPayCalculator';

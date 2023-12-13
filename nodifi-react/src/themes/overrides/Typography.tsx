@@ -19,6 +19,12 @@ export const Typography = (theme: Theme) => {
             letterSpacing: '0.17px',
           },
         },
+        {
+          props: { variant: 'button' },
+          style: {
+            textTransform: 'none',
+          },
+        },
       ],
     },
   };

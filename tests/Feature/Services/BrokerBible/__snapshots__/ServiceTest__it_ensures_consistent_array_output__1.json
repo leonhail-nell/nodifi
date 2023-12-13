@@ -15,7 +15,8 @@
                 "Broker Support": [],
                 "Customer Support": [],
                 "Individual": []
-            }
+            },
+            "tags": null
         }
     ]
 }

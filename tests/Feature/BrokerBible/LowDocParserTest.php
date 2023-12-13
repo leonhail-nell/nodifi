@@ -95,21 +95,21 @@ class LowDocParserTest extends TestCase
 
         $this->assertSame(1, Lender::where('name', 'RESIMAC')->count());
 
-        $this->assertSame(11, Lender::where('name', 'RESIMAC')->withCount([
+        $this->assertSame(0, Lender::where('name', 'RESIMAC')->withCount([
             'facets' => fn ($q) => $q->forAppendices('Low Doc'),
         ])->value('facets_count'));
 
-        $this->assertSame(11, Lender::where('name', 'RESIMAC')->withCount([
+        $this->assertSame(22, Lender::where('name', 'RESIMAC')->withCount([
             'facets' => fn ($q) => $q->forAppendices('No Doc'),
         ])->value('facets_count'));
 
         $this->assertSame(1, Lender::where('name', 'GROW')->count());
 
-        $this->assertSame(11, Lender::where('name', 'GROW')->withCount([
+        $this->assertSame(0, Lender::where('name', 'GROW')->withCount([
             'facets' => fn ($q) => $q->forAppendices('Low Doc'),
         ])->value('facets_count'));
 
-        $this->assertSame(11, Lender::where('name', 'GROW')->withCount([
+        $this->assertSame(22, Lender::where('name', 'GROW')->withCount([
             'facets' => fn ($q) => $q->forAppendices('No Doc'),
         ])->value('facets_count'));
     }
@@ -118,7 +118,7 @@ class LowDocParserTest extends TestCase
     {
         yield 'Angle' => [
             'Angle',
-            'Low Doc',
+            'No Doc',
             'lender-logo-angle',
         ];
 

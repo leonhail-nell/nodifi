@@ -1,28 +1,20 @@
 import * as MockService from '@/utils';
-import { HttpMethod } from '@/utils';
 import type { StoryContext } from '@storybook/react';
+import { HttpResponse, RequestHandler, http } from 'msw';
 import { FC } from 'react';
-
-interface MockParameter {
-  method: HttpMethod;
-  endpoint: string;
-  response: object | null;
-}
+import { UserDataFactory } from '../Factories';
 
 export const withMockService = (Story: FC, context: StoryContext): JSX.Element => {
   MockService.startMockService();
 
   MockService.resetHandlers();
 
-  MockService.mockEndpoint('get', '/users/current-user', null);
+  const mocks = (context.parameters?.mocks || []) as RequestHandler[] | [];
 
-  const mocks = context.parameters?.mocks as MockParameter[] | undefined;
-
-  if (mocks) {
-    mocks.forEach(({ method, endpoint, response }) => {
-      MockService.mockEndpoint(method, endpoint, response);
-    });
-  }
+  MockService.mockEndpoint([
+    http.get(`/users/current-user`, () => HttpResponse.json(UserDataFactory.testAdmin().create())),
+    ...mocks,
+  ]);
 
   return <Story />;
 };

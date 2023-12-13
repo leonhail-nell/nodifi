@@ -1,5 +1,6 @@
 import { YTDPayCalculator } from '@/features';
 import { withBaseProviders } from '@/utils';
+import { HttpResponse, http } from 'msw';
 import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
 describe('YTDPayCalculator', () => {
@@ -7,11 +8,9 @@ describe('YTDPayCalculator', () => {
 
   before(() => {
     cy.mockEndpoint([
-      {
-        method: 'post',
-        endpoint: 'http://localhost/calculators/ytd-wage',
-        response: YTDPayCalculatorOutput,
-      },
+      http.post('http://localhost/calculators/ytd-wage', () => {
+        return HttpResponse.json(YTDPayCalculatorOutput);
+      }),
     ]);
   });
 
