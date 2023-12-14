@@ -33,7 +33,6 @@ export const QuoteResults = ({
   onProceedToApplication,
   results,
   onChange,
-  isForBusiness = true,
   isSaved = false,
   isLoading = false,
 }: QuoteResultsProps) => {
@@ -59,7 +58,6 @@ export const QuoteResults = ({
         yearOfManufacture: undefined,
       },
       loanRequirements: {
-        isForBusiness: isForBusiness,
         purchasePrice: '',
         cashDeposit: '0',
         tradeInValue: '0',
@@ -94,7 +92,6 @@ export const QuoteResults = ({
         creditScore: '',
       },
       quoteCustomisation: {
-        isForBusiness: isForBusiness,
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
@@ -164,7 +161,6 @@ export const QuoteResults = ({
         <EditLoanRequirementsDrawer
           open={editLoanRequirementsDrawerOpen}
           setOpenState={setEditLoanRequirementsDrawerOpen}
-          isForBusiness={isBusinessQuote}
           onSave={onChange}
         />
         <EditApplicantSituationDrawer
@@ -249,7 +245,7 @@ export const QuoteResults = ({
               Quote Customisation
             </Typography>
             <Box marginBottom={2}>
-              <QuoteResultsQuoteCustomisation isForBusiness={isBusinessQuote} isLoading={isLoading} />
+              <QuoteResultsQuoteCustomisation isLoading={isLoading} />
             </Box>
             <Stack marginRight={3} spacing={3} marginBottom={3}>
               <Box>

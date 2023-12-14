@@ -23,7 +23,9 @@ use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\LoanProduct;
+use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Support\Facades\Auth;
@@ -100,6 +102,12 @@ class QuotesController
             vehiclePurchasePrice: $request->purchasePrice,
             deposit: $request->deposit,
             payoutAmount: $request->payoutAmount,
+            businessIncomeVerificationMethod: $request->businessIncomeVerificationMethod
+                ? IncomeVerificationMethod::from($request->businessIncomeVerificationMethod)
+                : null,
+            paymentTerms: $request->paymentTerms
+                ? PaymentTerm::from($request->paymentTerms)
+                : null,
             creditScoreRange: $request->creditScoreRange,
             dateOfBirth: Date::parse($request->dateOfBirth),
             customerDiscountRate: $request->customerDiscountRate,

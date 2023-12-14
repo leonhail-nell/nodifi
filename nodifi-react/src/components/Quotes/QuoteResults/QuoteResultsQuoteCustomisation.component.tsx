@@ -1,25 +1,29 @@
-import { FieldWrapper, LoanRequirementsFormSchemaType, QuoteCustomisationFormSchemaType } from '@/components';
+import {
+  FieldWrapper,
+  QuoteCustomisationCommercialFormSchemaType,
+  QuoteCustomisationFormSchemaType,
+} from '@/components';
 import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
+import { QuoteFormSchemaType } from '@/pages';
 import { Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';
 
-export const QuoteResultsQuoteCustomisation = ({
-  isLoading = false,
-  isForBusiness = false,
-}: {
-  isLoading?: boolean;
-  isForBusiness?: boolean;
-}) => {
+export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoading?: boolean }) => {
   const {
     formState: { errors },
     control,
     setValue,
     watch,
-  } = useFormContext<{
-    loanRequirements: LoanRequirementsFormSchemaType;
-    quoteCustomisation: QuoteCustomisationFormSchemaType;
-  }>();
+    getValues,
+  } = useFormContext<QuoteFormSchemaType>();
+
+  const isForBusiness = getValues('type') === 'business';
+
+  const consumerErrors = errors.quoteCustomisation as FieldErrorsImpl<QuoteCustomisationFormSchemaType> | undefined;
+  const commercialErrors = errors.quoteCustomisation as
+    | FieldErrorsImpl<QuoteCustomisationCommercialFormSchemaType>
+    | undefined;
 
   const brokerageMethod = watch('quoteCustomisation.brokerageMethod');
   const brokerageAmount = watch('quoteCustomisation.brokerageAmount');
@@ -53,7 +57,7 @@ export const QuoteResultsQuoteCustomisation = ({
             <NumericFormat
               fullWidth
               customInput={TextField}
-              error={!!errors.quoteCustomisation?.brokerageAmount}
+              error={!!commercialErrors?.brokerageAmount}
               thousandSeparator={true}
               name={name}
               onValueChange={(v) => {
@@ -79,7 +83,7 @@ export const QuoteResultsQuoteCustomisation = ({
         render={({ field: { onChange, name, value } }) => (
           <NumericFormat
             customInput={TextField}
-            error={!!errors.quoteCustomisation?.brokerageAmount}
+            error={!!commercialErrors?.brokerageAmount}
             name={name}
             onValueChange={(v) => {
               onChange(v.value);
@@ -108,8 +112,8 @@ export const QuoteResultsQuoteCustomisation = ({
         <FieldWrapper
           fieldId="originationFee"
           label="Origination Fee"
-          error={!!errors.quoteCustomisation?.originationFee}
-          errorMessage={errors.quoteCustomisation?.originationFee?.message}
+          error={!!consumerErrors?.originationFee}
+          errorMessage={consumerErrors?.originationFee?.message}
           renderField={(error) => (
             <Controller
               name="quoteCustomisation.originationFee"
@@ -142,8 +146,8 @@ export const QuoteResultsQuoteCustomisation = ({
           <FieldWrapper
             fieldId="customerRateReduction"
             label="Customer Rate Reduction"
-            error={!!errors.quoteCustomisation?.customerRateReduction}
-            errorMessage={errors.quoteCustomisation?.customerRateReduction?.message}
+            error={!!consumerErrors?.customerRateReduction}
+            errorMessage={consumerErrors?.customerRateReduction?.message}
             renderField={(error) => (
               <Controller
                 name="quoteCustomisation.customerRateReduction"
@@ -183,8 +187,8 @@ export const QuoteResultsQuoteCustomisation = ({
             <FieldWrapper
               fieldId="brokerageMethod"
               label="Method"
-              error={!!errors.quoteCustomisation?.brokerageMethod}
-              errorMessage={errors.quoteCustomisation?.brokerageMethod?.message}
+              error={!!commercialErrors?.brokerageMethod}
+              errorMessage={commercialErrors?.brokerageMethod?.message}
               renderField={() => (
                 <Controller
                   control={control}
@@ -215,8 +219,8 @@ export const QuoteResultsQuoteCustomisation = ({
               <FieldWrapper
                 fieldId="preferredRate"
                 label={'Preferred Rate'}
-                error={!!errors.quoteCustomisation?.preferredRate}
-                errorMessage={errors.quoteCustomisation?.preferredRate?.message}
+                error={!!commercialErrors?.preferredRate}
+                errorMessage={commercialErrors?.preferredRate?.message}
                 renderField={(error) => (
                   <Controller
                     name="quoteCustomisation.preferredRate"
@@ -253,8 +257,8 @@ export const QuoteResultsQuoteCustomisation = ({
                 label={
                   brokerageMethod === BrokerageMethods.dollar ? 'Brokerage Amount' : 'Brokerage Percentage (exGST)'
                 }
-                error={!!errors.quoteCustomisation?.brokerageAmount}
-                errorMessage={errors.quoteCustomisation?.brokerageAmount?.message}
+                error={!!commercialErrors?.brokerageAmount}
+                errorMessage={commercialErrors?.brokerageAmount?.message}
                 renderField={() => brokerageField(brokerageMethod)}
               />
             </Grid>

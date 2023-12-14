@@ -1,8 +1,14 @@
 import { applicantSituationFormSchema } from '@/components/Quotes/ApplicantSituationForm/ApplicantSituationForm.schema';
 import { applicantSituationFormCommercialSchema } from '@/components/Quotes/ApplicantSituationFormCommercial/ApplicantSituationFormCommercial.schema';
 import { assetInformationFormSchema } from '@/components/Quotes/AssetInformationForm/AssetInformationForm.schema';
-import { loanRequirementsFormSchema } from '@/components/Quotes/LoanRequirementsForm/LoanRequirementsForm.schema';
-import { quoteCustomisationFormSchema } from '@/components/Quotes/QuoteCustomisationForm/QuoteCustomisationForm.schema';
+import {
+  loanRequirementsCommercialFormSchema,
+  loanRequirementsFormSchema,
+} from '@/components/Quotes/LoanRequirementsForm/LoanRequirementsForm.schema';
+import {
+  quoteCustomisationCommercialFormSchema,
+  quoteCustomisationFormSchema,
+} from '@/components/Quotes/QuoteCustomisationForm/QuoteCustomisationForm.schema';
 
 import { QuoteType } from '@/constants';
 import { z } from 'zod';
@@ -32,9 +38,9 @@ export const quoteFormSchema = z.discriminatedUnion('type', [
       description: z.string().min(1, { message: 'Description is required' }),
     }),
     assetInformation: assetInformationFormSchema,
-    loanRequirements: loanRequirementsFormSchema,
+    loanRequirements: loanRequirementsCommercialFormSchema,
     applicantSituationCommercial: applicantSituationFormCommercialSchema,
-    quoteCustomisation: quoteCustomisationFormSchema,
+    quoteCustomisation: quoteCustomisationCommercialFormSchema,
   }),
 ]);
 

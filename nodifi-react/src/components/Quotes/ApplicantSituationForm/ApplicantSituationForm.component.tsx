@@ -1,5 +1,6 @@
 import { ApplicantSituationFormSchemaType, FieldWrapper, MaskedTextField } from '@/components';
 import { DateFormat, creditHistoryOptions, employmentTypeOptions, residentialStatusOptions } from '@/constants';
+import { NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Autocomplete, Grid, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
@@ -12,9 +13,11 @@ export const ApplicantSituationForm = () => {
     control,
     register,
     watch,
+    setValue,
   } = useFormContext<{ applicantSituation: ApplicantSituationFormSchemaType }>();
 
   const hasCreditScore = watch('applicantSituation.hasCreditScore');
+  const residentialStatus = watch('applicantSituation.residentialStatus');
 
   return (
     <>
@@ -85,6 +88,11 @@ export const ApplicantSituationForm = () => {
                   <Autocomplete
                     id="residentialStatus"
                     onChange={(_, data) => {
+                      if (data?.value === 'Mortgage - Owner Occupied' || data?.value === 'Own Outright') {
+                        setValue('applicantSituation.hasInvestmentProperty', true);
+                      } else {
+                        setValue('applicantSituation.hasInvestmentProperty', false);
+                      }
                       onChange(data?.value);
                     }}
                     value={residentialStatusOptions.find((o) => o.value === value) ?? null}
@@ -97,36 +105,44 @@ export const ApplicantSituationForm = () => {
             )}
           />
         </Grid>
-        <Grid item sm={6}>
-          <FieldWrapper
-            fieldId="hasInvestmentProperty"
-            label="Has Investment Property"
-            error={!!errors.applicantSituation?.hasInvestmentProperty}
-            errorMessage={errors.applicantSituation?.hasInvestmentProperty?.message}
-            renderField={() => (
-              <Controller
-                control={control}
-                name="applicantSituation.hasInvestmentProperty"
-                render={({ field: { onChange, value, ...field } }) => (
-                  <ToggleButtonGroup
-                    {...field}
-                    value={value}
-                    onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
-                    exclusive
-                    fullWidth
-                  >
-                    <ToggleButton sx={{ flexGrow: 1 }} value={true}>
-                      Yes
-                    </ToggleButton>
-                    <ToggleButton sx={{ flexGrow: 1 }} value={false}>
-                      No
-                    </ToggleButton>
-                  </ToggleButtonGroup>
-                )}
-              />
-            )}
-          />
-        </Grid>
+        {!(
+          residentialStatus === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+          residentialStatus === NodifiEnumValuesResidentialSituation.OwnOutright ||
+          residentialStatus === undefined
+        ) ? (
+          <Grid item sm={6}>
+            <FieldWrapper
+              fieldId="hasInvestmentProperty"
+              label="Has Investment Property"
+              error={!!errors.applicantSituation?.hasInvestmentProperty}
+              errorMessage={errors.applicantSituation?.hasInvestmentProperty?.message}
+              renderField={() => (
+                <Controller
+                  control={control}
+                  name="applicantSituation.hasInvestmentProperty"
+                  render={({ field: { onChange, value, ...field } }) => (
+                    <ToggleButtonGroup
+                      {...field}
+                      value={value}
+                      onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
+                      exclusive
+                      fullWidth
+                    >
+                      <ToggleButton sx={{ flexGrow: 1 }} value={true}>
+                        Yes
+                      </ToggleButton>
+                      <ToggleButton sx={{ flexGrow: 1 }} value={false}>
+                        No
+                      </ToggleButton>
+                    </ToggleButtonGroup>
+                  )}
+                />
+              )}
+            />
+          </Grid>
+        ) : (
+          <Grid item sm={6} />
+        )}
         <Grid item sm={6}>
           <FieldWrapper
             fieldId="creditDefaults"

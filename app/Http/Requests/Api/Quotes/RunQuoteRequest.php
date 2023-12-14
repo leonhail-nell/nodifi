@@ -201,6 +201,7 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes
                 Rule::in([
                     '$',
                     '%',
+                    'preferredRate',
                 ]),
             ],
         ];

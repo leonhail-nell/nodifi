@@ -50,7 +50,6 @@ export const QuoteWizardPage = () => {
         yearOfManufacture: undefined,
       },
       loanRequirements: {
-        isForBusiness: isForBusiness,
         purchasePrice: '',
         cashDeposit: '0',
         tradeInValue: '0',
@@ -85,7 +84,6 @@ export const QuoteWizardPage = () => {
         creditScore: '',
       },
       quoteCustomisation: {
-        isForBusiness: isForBusiness,
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
@@ -198,8 +196,6 @@ export const QuoteWizardPage = () => {
   }, [stepper, isForBusiness]);
 
   const handleClickPersonal = useCallback(() => {
-    setValue('quoteCustomisation.isForBusiness', false);
-    setValue('loanRequirements.isForBusiness', false);
     setValue('type', 'personal');
 
     stepper.goToNext();
@@ -207,8 +203,6 @@ export const QuoteWizardPage = () => {
 
   const handleClickBusiness = useCallback(() => {
     setValue('type', 'business');
-    setValue('quoteCustomisation.isForBusiness', true);
-    setValue('loanRequirements.isForBusiness', true);
     setIsForBusiness(true);
 
     stepper.goToNext();
@@ -276,13 +270,9 @@ export const QuoteWizardPage = () => {
             <LoanPurposeStep onClickPersonal={handleClickPersonal} onClickBusiness={handleClickBusiness} />
           )}
           {stepper.isCurrent(QuoteWizardSteps.assetInformation) && <AssetInformationForm />}
-          {stepper.isCurrent(QuoteWizardSteps.loanRequirements) && (
-            <LoanRequirementsForm isForBusiness={isForBusiness} />
-          )}
+          {stepper.isCurrent(QuoteWizardSteps.loanRequirements) && <LoanRequirementsForm />}
           {stepper.isCurrent(QuoteWizardSteps.applicantSituation) && applicantSituationStep}
-          {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && (
-            <QuoteCustomisationForm isForBusiness={isForBusiness} />
-          )}
+          {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && <QuoteCustomisationForm />}
           <Stack marginY={5} display={'flex'} direction={'row'} justifyContent={'space-between'}>
             <Button onClick={handleBack} variant={'contained'}>
               Back

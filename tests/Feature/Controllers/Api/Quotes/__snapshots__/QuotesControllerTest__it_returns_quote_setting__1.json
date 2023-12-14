@@ -28,7 +28,7 @@
     "previousBankrupt": false,
     "creditScore": "700",
     "requestedBrokerFee": "100",
-    "customerRateReduction": "",
+    "customerRateReduction": "0",
     "requestedWritingRate": "",
     "abnRegisteredTerm": "",
     "gstRegisteredTerm": "",

@@ -1,28 +1,24 @@
-import {
-  CurrencyField,
-  FieldWrapper,
-  LoanRequirementsFormProps,
-  LoanRequirementsFormSchemaType,
-  MaskedTextField,
-} from '@/components';
+import { CurrencyField, FieldWrapper, LoanRequirementsCommercialFormSchemaType, MaskedTextField } from '@/components';
 import { LoanTermOptions } from '@/constants';
+import { QuoteFormSchemaType } from '@/pages';
 import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { transformNumberToCurrency } from '@/utils';
 import { maskitoNumberOptionsGenerator, maskitoParseNumber } from '@maskito/kit';
 import { Autocomplete, Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { useCallback, useEffect, useMemo } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 
-export const LoanRequirementsForm = ({ isForBusiness = false }: LoanRequirementsFormProps) => {
+export const LoanRequirementsForm = () => {
   const {
     formState: { errors },
+    getValues,
     register,
     control,
     setValue,
     watch,
     clearErrors,
-  } = useFormContext<{ loanRequirements: LoanRequirementsFormSchemaType }>();
+  } = useFormContext<QuoteFormSchemaType>();
   const purchasePrice = watch('loanRequirements.purchasePrice');
   const cashDeposit = watch('loanRequirements.cashDeposit');
   const tradeInValue = watch('loanRequirements.tradeInValue');
@@ -36,6 +32,8 @@ export const LoanRequirementsForm = ({ isForBusiness = false }: LoanRequirements
     []
   );
 
+  const commercialErrors = errors.loanRequirements as FieldErrorsImpl<LoanRequirementsCommercialFormSchemaType>;
+
   const requiredLoanAmount = useMemo(
     () =>
       calculateRequiredLoanAmount(
@@ -46,8 +44,6 @@ export const LoanRequirementsForm = ({ isForBusiness = false }: LoanRequirements
       ),
     [purchasePrice, cashDeposit, tradeInValue, payoutAmount, calculateRequiredLoanAmount]
   );
-
-  register('loanRequirements.isForBusiness');
 
   useEffect(() => {
     setValue('loanRequirements.requiredLoanAmount', transformNumberToCurrency(requiredLoanAmount, { min: -Infinity }));
@@ -231,13 +227,13 @@ export const LoanRequirementsForm = ({ isForBusiness = false }: LoanRequirements
             }
           />
         </Grid>
-        {isForBusiness && (
+        {getValues('type') === 'business' && (
           <Grid item sm={6}>
             <FieldWrapper
               fieldId="paymentTerms"
               label="Payment Terms"
-              error={!!errors.loanRequirements?.paymentTerms}
-              errorMessage={errors.loanRequirements?.paymentTerms?.message}
+              error={!!commercialErrors?.paymentTerms}
+              errorMessage={commercialErrors?.paymentTerms?.message}
               renderField={() => (
                 <Controller
                   control={control}

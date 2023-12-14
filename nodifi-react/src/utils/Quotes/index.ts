@@ -128,13 +128,8 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       originationFee: data.requestedBrokerFee,
       customerRateReduction: data.customerRateReduction,
       preferredRate: data.requestedWritingRate,
-      brokerageMethod:
-        data.brokerageMethod === BrokerageMethods.dollar
-          ? BrokerageMethods.dollar
-          : data.brokerageMethod === null
-          ? undefined
-          : BrokerageMethods.percent,
-      brokerageAmount: data.brokerageAmount ? String(data.brokerageAmount) : undefined,
+      brokerageMethod: brokerageMethod(data.brokerageMethod, data.requestedWritingRate),
+      brokerageAmount: data.brokerageAmount ? String(data.brokerageAmount) : '',
     },
   } as const;
 
@@ -217,7 +212,6 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       employmentStatus: data.applicantSituation.employmentType,
       residentialStatus: data.applicantSituation.residentialStatus,
       propertyOwner: data.applicantSituation.hasInvestmentProperty,
-      paymentTerms: data.loanRequirements.paymentTerms,
       creditStatus: data.applicantSituation.creditDefaults,
       previouslyBankrupt: data.applicantSituation.bankruptcyClaimed,
       creditScore: data.applicantSituation.creditScore || undefined,
@@ -279,4 +273,16 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
 
 const calculateBalloonFromPercentage = (requiredLoanAmount: number, balloonAmount: number) => {
   return requiredLoanAmount * (balloonAmount / 100);
+};
+
+const brokerageMethod = (method?: string | null, preferredRate?: string) => {
+  if (preferredRate) {
+    return BrokerageMethods.preferredRate;
+  }
+
+  if (method === BrokerageMethods.percent) {
+    return BrokerageMethods.percent;
+  }
+
+  return BrokerageMethods.dollar;
 };

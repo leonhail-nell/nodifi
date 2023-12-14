@@ -20,8 +20,6 @@ export const QuoteResultsPage = () => {
   const createQuote = useCreateQuote();
   const navigate = useNavigate();
   const generateQuotePdf = useGenerateQuotePdf();
-  // State
-  const [isForBusiness] = useState<boolean>(false);
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -36,7 +34,6 @@ export const QuoteResultsPage = () => {
         yearOfManufacture: undefined,
       },
       loanRequirements: {
-        isForBusiness: isForBusiness,
         purchasePrice: '',
         cashDeposit: '0',
         tradeInValue: '0',
@@ -71,7 +68,6 @@ export const QuoteResultsPage = () => {
         creditScore: '',
       },
       quoteCustomisation: {
-        isForBusiness: undefined,
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',

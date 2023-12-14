@@ -194,7 +194,7 @@ trait RunsQuotesFromWidget
         return null;
     }
 
-    public function preferredRate(): ?float
+    public function preferredRate(): ?string
     {
         return null;
     }

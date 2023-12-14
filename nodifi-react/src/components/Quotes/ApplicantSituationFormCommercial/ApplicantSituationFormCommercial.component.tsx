@@ -5,7 +5,7 @@ import {
   employmentTypeCommercialOptions,
   residentialStatusOptions,
 } from '@/constants';
-import { NodifiEnumValuesIncomeVerificationMethod } from '@/types/enums';
+import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Autocomplete, Grid, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
@@ -18,10 +18,12 @@ export const ApplicantSituationFormCommercial = () => {
     control,
     register,
     watch,
+    setValue,
   } = useFormContext<{ applicantSituationCommercial: ApplicantSituationFormCommercialSchemaType }>();
 
   const isGstRegistered = watch('applicantSituationCommercial.isGstRegistered');
   const hasCreditScore = watch('applicantSituationCommercial.hasCreditScore');
+  const residentialStatus = watch('applicantSituationCommercial.residentialStatus');
 
   return (
     <Grid container spacing={2}>
@@ -164,6 +166,11 @@ export const ApplicantSituationFormCommercial = () => {
                 <Autocomplete
                   id="residentialStatus"
                   onChange={(_, data) => {
+                    if (data?.value === 'Mortgage - Owner Occupied' || data?.value === 'Own Outright') {
+                      setValue('applicantSituationCommercial.hasInvestmentProperty', true);
+                    } else {
+                      setValue('applicantSituationCommercial.hasInvestmentProperty', false);
+                    }
                     onChange(data?.value);
                   }}
                   value={residentialStatusOptions.find((o) => o.value === value) ?? null}
@@ -176,10 +183,48 @@ export const ApplicantSituationFormCommercial = () => {
           )}
         />
       </Grid>
+      {!(
+        residentialStatus === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+        residentialStatus === NodifiEnumValuesResidentialSituation.OwnOutright ||
+        residentialStatus === undefined
+      ) ? (
+        <Grid item sm={6}>
+          <FieldWrapper
+            fieldId="hasInvestmentProperty"
+            label="Has Investment Property"
+            error={!!errors.applicantSituationCommercial?.hasInvestmentProperty}
+            errorMessage={errors.applicantSituationCommercial?.hasInvestmentProperty?.message}
+            renderField={() => (
+              <Controller
+                control={control}
+                name="applicantSituationCommercial.hasInvestmentProperty"
+                render={({ field: { onChange, value, ...field } }) => (
+                  <ToggleButtonGroup
+                    {...field}
+                    value={value}
+                    onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
+                    exclusive
+                    fullWidth
+                  >
+                    <ToggleButton sx={{ flexGrow: 1 }} value={true}>
+                      Yes
+                    </ToggleButton>
+                    <ToggleButton sx={{ flexGrow: 1 }} value={false}>
+                      No
+                    </ToggleButton>
+                  </ToggleButtonGroup>
+                )}
+              />
+            )}
+          />
+        </Grid>
+      ) : (
+        <Grid item sm={6} />
+      )}
       <Grid item sm={6}>
         <FieldWrapper
           fieldId="employmentType"
-          label="Employment Type"
+          label="Business Type"
           error={!!errors.applicantSituationCommercial?.employmentType}
           errorMessage={errors.applicantSituationCommercial?.employmentType?.message}
           renderField={(error) => (
@@ -197,36 +242,6 @@ export const ApplicantSituationFormCommercial = () => {
                   options={employmentTypeCommercialOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
-              )}
-            />
-          )}
-        />
-      </Grid>
-      <Grid item sm={6}>
-        <FieldWrapper
-          fieldId="hasInvestmentProperty"
-          label="Has Investment Property"
-          error={!!errors.applicantSituationCommercial?.hasInvestmentProperty}
-          errorMessage={errors.applicantSituationCommercial?.hasInvestmentProperty?.message}
-          renderField={() => (
-            <Controller
-              control={control}
-              name="applicantSituationCommercial.hasInvestmentProperty"
-              render={({ field: { onChange, value, ...field } }) => (
-                <ToggleButtonGroup
-                  {...field}
-                  value={value}
-                  onChange={(_e, d) => (isNull(d) ? undefined : onChange(d))}
-                  exclusive
-                  fullWidth
-                >
-                  <ToggleButton sx={{ flexGrow: 1 }} value={true}>
-                    Yes
-                  </ToggleButton>
-                  <ToggleButton sx={{ flexGrow: 1 }} value={false}>
-                    No
-                  </ToggleButton>
-                </ToggleButtonGroup>
               )}
             />
           )}

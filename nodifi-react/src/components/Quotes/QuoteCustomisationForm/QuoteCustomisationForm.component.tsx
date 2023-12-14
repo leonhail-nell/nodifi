@@ -2,24 +2,33 @@ import {
   CurrencyField,
   FieldWrapper,
   MaskedTextField,
-  QuoteCustomisationFormProps,
+  QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
 } from '@/components';
 import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
+import { QuoteFormSchemaType } from '@/pages';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Grid, InputAdornment, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 
-export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisationFormProps) => {
+export const QuoteCustomisationForm = () => {
   const {
     formState: { errors },
     register,
     control,
     setValue,
     watch,
-  } = useFormContext<{ quoteCustomisation: QuoteCustomisationFormSchemaType }>();
+    getValues,
+  } = useFormContext<QuoteFormSchemaType>();
 
   const brokerageMethod = watch('quoteCustomisation.brokerageMethod');
+
+  const isForBusiness = getValues('type') === 'business';
+
+  const consumerErrors = errors.quoteCustomisation as FieldErrorsImpl<QuoteCustomisationFormSchemaType> | undefined;
+  const commercialErrors = errors.quoteCustomisation as
+    | FieldErrorsImpl<QuoteCustomisationCommercialFormSchemaType>
+    | undefined;
 
   const brokerageField = (method?: TypeOfBrokerageMethods) => {
     if (method === BrokerageMethods.dollar) {
@@ -30,7 +39,7 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
           placeholder="0"
           currencyOptions={{ precision: 0 }}
           {...register('quoteCustomisation.brokerageAmount')}
-          error={!!errors.quoteCustomisation?.brokerageAmount}
+          error={!!commercialErrors?.brokerageAmount}
         />
       );
     }
@@ -42,7 +51,7 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
         maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 0 })}
         ptRegister={register('quoteCustomisation.brokerageAmount')}
         name={'quoteCustomisation.brokerageAmount'}
-        error={!!errors.quoteCustomisation?.brokerageAmount}
+        error={!!commercialErrors?.brokerageAmount}
         InputProps={{
           endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
           inputProps: { style: { textAlign: 'right' } },
@@ -57,8 +66,8 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
         <FieldWrapper
           fieldId="originationFee"
           label="Origination Fee"
-          error={!!errors.quoteCustomisation?.originationFee}
-          errorMessage={errors.quoteCustomisation?.originationFee?.message}
+          error={!!consumerErrors?.originationFee}
+          errorMessage={consumerErrors?.originationFee?.message}
           renderField={(error) => (
             <CurrencyField
               id="originationFee"
@@ -76,8 +85,8 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
           <FieldWrapper
             fieldId="customerRateReduction"
             label="Customer Rate Reduction"
-            error={!!errors.quoteCustomisation?.customerRateReduction}
-            errorMessage={errors.quoteCustomisation?.customerRateReduction?.message}
+            error={!!consumerErrors?.customerRateReduction}
+            errorMessage={consumerErrors?.customerRateReduction?.message}
             renderField={(error) => (
               <MaskedTextField
                 fullWidth
@@ -103,8 +112,8 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
             <FieldWrapper
               fieldId="brokerageMethod"
               label="Method"
-              error={!!errors.quoteCustomisation?.brokerageMethod}
-              errorMessage={errors.quoteCustomisation?.brokerageMethod?.message}
+              error={!!commercialErrors?.brokerageMethod}
+              errorMessage={commercialErrors?.brokerageMethod?.message}
               renderField={() => (
                 <Controller
                   control={control}
@@ -139,8 +148,8 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
               <FieldWrapper
                 fieldId="preferredRate"
                 label={'Preferred Rate'}
-                error={!!errors.quoteCustomisation?.preferredRate}
-                errorMessage={errors.quoteCustomisation?.preferredRate?.message}
+                error={!!commercialErrors?.preferredRate}
+                errorMessage={commercialErrors?.preferredRate?.message}
                 renderField={(error) => (
                   <MaskedTextField
                     fullWidth
@@ -164,8 +173,8 @@ export const QuoteCustomisationForm = ({ isForBusiness = false }: QuoteCustomisa
                 label={
                   brokerageMethod === BrokerageMethods.dollar ? 'Brokerage Amount' : 'Brokerage Percentage (exGST)'
                 }
-                error={!!errors.quoteCustomisation?.brokerageAmount}
-                errorMessage={errors.quoteCustomisation?.brokerageAmount?.message}
+                error={!!commercialErrors?.brokerageAmount}
+                errorMessage={commercialErrors?.brokerageAmount?.message}
                 renderField={() => brokerageField(brokerageMethod)}
               />
             </Grid>

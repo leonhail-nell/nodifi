@@ -7,6 +7,8 @@ namespace App\Data\Quotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
 use Illuminate\Support\Arr;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
@@ -74,9 +76,9 @@ class ResultData extends Data
             Money::make(Arr::get($quoteResultLender, 'actual-payment.monthly-payment')),
             Money::make(Arr::get($quoteResultLender, 'variables.monthly-account-fee')),
             intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
-            bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.base-rate')), '1', 2),
-            bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.customer-rate')), '1', 2),
-            bcmul(strval(Arr::get($quoteResultLender, 'actual-payment.comparison-rate')), '1', 2),
+            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.base-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.customer-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.comparison-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
             Money::make($amountRequired),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),

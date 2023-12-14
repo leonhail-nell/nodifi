@@ -73,7 +73,7 @@ interface CanRunQuotes
 
     public function vehicleKnown(): ?bool;
 
-    public function preferredRate(): ?float;
+    public function preferredRate(): ?string;
 
     public function payoutAmount(): ?int;
 

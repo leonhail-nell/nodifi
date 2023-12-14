@@ -12,6 +12,8 @@ use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -121,6 +123,25 @@ class RunQuote
             EmploymentJobStatus::contract() => 'Contract',
             EmploymentJobStatus::selfEmployedSoleTrader() => 'Self Employed - Sole Trader',
             EmploymentJobStatus::selfEmployedCompany() => 'Self Employed - Company',
+            default => $status->value
+        };
+    }
+
+    public function getSaleType(SaleType $saleType): string
+    {
+        return match ($saleType) {
+            SaleType::saleBuyback() => 'Sale & Buy Back',
+            default => $saleType->value
+        };
+    }
+
+    public function getResidentialSituation(ResidentialSituation $residentialSituation): string
+    {
+        return match ($residentialSituation) {
+            ResidentialSituation::livingWithParents() => 'Living with Parents',
+            ResidentialSituation::mortgageOwnerOccupied() => 'Mortgage',
+            ResidentialSituation::renterAgent() => 'Renter Agent',
+            default => $residentialSituation->value
         };
     }
 }

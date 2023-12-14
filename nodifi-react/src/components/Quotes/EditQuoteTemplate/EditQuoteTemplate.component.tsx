@@ -50,7 +50,6 @@ export const EditQuoteTemplate = ({
         yearOfManufacture: undefined,
       },
       loanRequirements: {
-        isForBusiness: false,
         purchasePrice: '',
         cashDeposit: '0',
         tradeInValue: '0',
@@ -85,7 +84,6 @@ export const EditQuoteTemplate = ({
         creditScore: '',
       },
       quoteCustomisation: {
-        isForBusiness: false,
         originationFee: '',
         customerRateReduction: '',
         preferredRate: '',
@@ -100,9 +98,6 @@ export const EditQuoteTemplate = ({
 
   const setFormLoanPurpose = useCallback(
     (isForBusiness: boolean) => {
-      setValue('loanRequirements.isForBusiness', isForBusiness);
-      setValue('quoteCustomisation.isForBusiness', isForBusiness);
-
       if (isForBusiness) {
         setValue('type', 'business');
         resetField('applicantSituationCommercial');
@@ -211,7 +206,7 @@ export const EditQuoteTemplate = ({
           <Typography variant={'h3'} marginBottom={3}>
             Loan Requirements
           </Typography>
-          <LoanRequirementsForm isForBusiness={isForBusiness} />
+          <LoanRequirementsForm />
         </Box>
         <Box marginBottom={6}>
           <Typography variant={'h3'} marginBottom={3}>
@@ -223,7 +218,7 @@ export const EditQuoteTemplate = ({
           <Typography variant={'h3'} marginBottom={3}>
             Quote Customisation
           </Typography>
-          <QuoteCustomisationForm isForBusiness={isForBusiness} />
+          <QuoteCustomisationForm />
         </Box>
         <Stack flexDirection={'row-reverse'} marginBottom={3}>
           <LoadingButton

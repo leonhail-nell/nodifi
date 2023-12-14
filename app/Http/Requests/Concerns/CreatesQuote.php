@@ -209,10 +209,10 @@ trait CreatesQuote
 
     public function brokerageMethod(): ?BrokerageMethod
     {
-        return $this->input('brokerageMethod') ? BrokerageMethod::from($this->input('brokerageMethod')) : null;
+        return $this->getBrokerageMethod($this->input('brokerageMethod'));
     }
 
-    public function preferredRate(): ?float
+    public function preferredRate(): ?string
     {
         return $this->input('preferredRate');
     }
@@ -242,5 +242,15 @@ trait CreatesQuote
     public function template(): ?int
     {
         return $this->input('template') === true ? 1 : 0;
+    }
+
+    private function getBrokerageMethod(?string $method): BrokerageMethod|null
+    {
+        return match ($method) {
+            'preferredRate' => null,
+            '%' => BrokerageMethod::from($method),
+            '$' => BrokerageMethod::from($method),
+            default => null,
+        };
     }
 }
