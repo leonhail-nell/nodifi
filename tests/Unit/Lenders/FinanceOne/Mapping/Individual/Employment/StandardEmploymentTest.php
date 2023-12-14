@@ -4,7 +4,9 @@ namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Employment;
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Employment\Current\StandardEmployment as CurrentStandardEmployment;
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Employment\Previous\StandardEmployment as PreviousStandardEmployment;
+use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Employment\StandardEmployment\PointOfContact;
 use App\Lenders\Integrations\FinanceOne\Enum\State;
+use App\Models\Application\Income;
 use Illuminate\Validation\ValidationException;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
@@ -187,6 +189,22 @@ final class StandardEmploymentTest extends ApplicationSubmissionTest
         $this->assertSame('0393696399', $class::fromIncome($income)->toArray()['contact']['phone']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider employerPhoneProvider
+     */
+    public function it_returns_valid_employment_contact_phone(
+        string $phone,
+        string $expected
+    ) {
+        $income = Income::factory()->currentPaygEmployment()->make([
+            'employment_contact_phone' => $phone,
+        ]);
+
+        $this->assertSame($expected, PointOfContact::fromIncome($income)->toArray()['phone']);
+    }
+
     public function employmentProvider(): array
     {
         return [
@@ -194,4 +212,14 @@ final class StandardEmploymentTest extends ApplicationSubmissionTest
             'Previous Income' => ['previous', '2021-02-01', PreviousStandardEmployment::class],
         ];
     }
+
+    public function employerPhoneProvider(): array
+    {
+        return [
+            'parenthesis' => ['(03) 936 96399', '0393696399'],
+            'starts with 02' => ['0200000000', '0200000000'],
+            'starts with 04' => ['0429005097', '0429005097'],
+        ];
+    }
+
 }

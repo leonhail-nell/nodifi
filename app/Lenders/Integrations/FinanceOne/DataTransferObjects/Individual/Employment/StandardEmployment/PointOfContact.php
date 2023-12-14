@@ -19,7 +19,7 @@ final class PointOfContact extends DataTransferObject
     {
         parent::__construct(tap(
             array_merge($parameters, [
-                'phone' => Str::of($parameters['phone'] ?? null)->toAustralianPhoneNumber()->toString(),
+                'phone' => Str::of($parameters['phone'] ?? null)->toAustralianPhoneNumber(disallowMobile: false)->toString(),
             ]),
             fn ($parameters) => Validator::validate($parameters, self::rules())
         ));
