@@ -385,4 +385,53 @@ final class EmploymentTest extends ApplicationSubmission
         EnumAssertions::assertSameEnum(Occupation::homeDuties(), $employment->occupation);
         EnumAssertions::assertSameEnum(Industry::homeDuties(), $employment->industry);
     }
+
+    /** @test */
+    public function it_should_correctly_check_current_payg_income_if_less_than_three_years_then_return_previous_payg_income(): void
+    {
+        Date::setTestNow('2023-10-27');
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::PAYGEmployment(),
+                'income_situation' => (string) IncomeSituation::current(),
+                'start_date' => '2022-08-01',
+                'end_date' => null,
+                'employment_job_status' => 'Full-Time',
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::PAYGEmployment(),
+                'income_situation' => (string) IncomeSituation::previous(),
+                'start_date' => '2016-10-02',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+            Income::factory()->make([
+                'kind_id' => (string) IncomeKind::PAYGEmployment(),
+                'income_situation' => (string) IncomeSituation::previous(),
+                'start_date' => '2003-10-02',
+                'end_date' => null,
+                'employment_job_status' => 'Other Income',
+                'lender_wisr_occupation' => Occupation::professional(),
+                'lender_wisr_industry' => Industry::technology(),
+            ])
+        )->application()->associate($this->traveler->getApplication());
+
+        $employments = Employment::fromPerson(
+            $this->traveler->getApplication()->primaryApplicant()
+        );
+
+        $this->assertEquals(3, count($employments));
+    }
 }

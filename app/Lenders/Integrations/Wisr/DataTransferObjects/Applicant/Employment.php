@@ -45,11 +45,13 @@ abstract class Employment extends DataTransferObject
 
     public static function fromPerson(Person $person): array
     {
+        $currentHasThreeYears = ($person->incomes->filter->isCurrent()->first()->years >= 3);
+
         return $person->incomes
             ->sortByDesc('start_date')
             ->reject->isNoIncome()
-            ->when($person->hasThreeYearsEmployment(), fn (Collection $collection) => $collection->reject->isSecondaryNonEmployed())
-            ->when($person->hasThreeYearsEmployment(), fn (Collection $collection) => $collection->reject->isPrevious())
+            ->when($currentHasThreeYears && $person->hasThreeYearsEmployment(), fn (Collection $collection) => $collection->reject->isSecondaryNonEmployed())
+            ->when($currentHasThreeYears && $person->hasThreeYearsEmployment(), fn (Collection $collection) => $collection->reject->isPrevious())
             ->map(fn (Income $income) => static::fromModel($income))
             ->values()
             ->toArray();
