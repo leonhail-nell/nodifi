@@ -277,7 +277,8 @@
         "applicantAssets": [
             {
                 "type": "Residential Property",
-                "value": 4321
+                "value": 4321,
+                "owner": "Joint"
             }
         ],
         "basicExpenses": [

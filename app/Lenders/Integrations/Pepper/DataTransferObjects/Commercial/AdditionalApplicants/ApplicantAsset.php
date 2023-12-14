@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Additio
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Consumer\ApplicantAssetType;
+use App\Lenders\Integrations\Pepper\Enum\Owner;
 use App\Models\Application\Asset;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Str;
@@ -19,6 +20,8 @@ final class ApplicantAsset extends DataTransferObject
     public ApplicantAssetType $type;
 
     public Money $value;
+
+    public ?Owner $owner;
 
     public function __construct(array $parameters = [])
     {
@@ -38,6 +41,7 @@ final class ApplicantAsset extends DataTransferObject
             'type' => $type,
             'value' => $asset->asset_value,
             'description' => $type?->isOther() ? $asset->asset_kind->label : null,
+            'owner' => Owner::fromModel($asset),
         ]);
     }
 

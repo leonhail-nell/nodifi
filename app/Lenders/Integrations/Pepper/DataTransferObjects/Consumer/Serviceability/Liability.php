@@ -7,6 +7,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceab
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Frequency;
 use App\Lenders\Integrations\Pepper\Enum\LiabilityType;
+use App\Lenders\Integrations\Pepper\Enum\Owner;
 use App\Models\Application\Expense as NodifiExpense;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Nodifi\Enum\Values\Frequency as NodifiFrequency;
@@ -30,6 +31,8 @@ final class Liability extends DataTransferObject
     public Money $outstandingAmount;
 
     public LiabilityType $type;
+
+    public ?Owner $owner;
 
     public function __construct(array $parameters = [])
     {
@@ -60,6 +63,7 @@ final class Liability extends DataTransferObject
             'limit' => $liability->credit_limit,
             'outstandingAmount' => $liability->amount_owing,
             'type' => LiabilityType::fromNodifi($liability->liability_kind),
+            'owner' => Owner::fromModel($liability),
         ]);
     }
 

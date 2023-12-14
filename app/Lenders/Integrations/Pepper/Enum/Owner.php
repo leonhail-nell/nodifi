@@ -4,24 +4,27 @@ declare(strict_types=1);
 
 namespace App\Lenders\Integrations\Pepper\Enum;
 
-use Spatie\Enum\Enum as BaseEnum;
+use App\Models\Application\Asset;
+use App\Models\Application\Liability;
 
-/**
- * @method static self coBorrower()
- * @method static self joint()
- * @method static self primary()
- * @method static bool isCoBorrower(int|string $value = null)
- * @method static bool isJoint(int|string $value = null)
- * @method static bool isPrimary(int|string $value = null)
- */
-class Owner extends BaseEnum
+enum Owner: string
 {
-    protected static function values(): array
+    case CoBorrower = 'Co-borrower';
+
+    case Joint = 'Joint';
+
+    case Primary = 'Primary';
+
+    /**
+     * @throws \InvalidArgumentException
+     */
+    public static function fromModel(Asset|Liability $entity): ?self
     {
-        return [
-            'coBorrower' => 'Co-borrower',
-            'joint' => 'Joint',
-            'primary' => 'Primary',
-        ];
+        return match (true) {
+            $entity->people->count() > 1 => self::Joint,
+            $entity->people->first()?->isSpouse() => self::CoBorrower,
+            ! empty($entity->people->first()) => self::Primary,
+            default => null
+        };
     }
 }

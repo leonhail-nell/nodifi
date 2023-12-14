@@ -2,24 +2,24 @@
     "currentAddress": {
         "mailingAsResidential": true,
         "residentialStatus": "Buyer",
+        "timeAtAddressInMonths": 10,
         "addressLine1": "6 Halton Place",
         "countryCode": "AUS",
         "format": "Non Standard",
         "postcode": "6021",
         "state": "WA",
-        "suburb": "Balcatta",
-        "timeAtAddressInMonths": 10
+        "suburb": "Balcatta"
     },
     "previousAddress": [
         {
+            "residentialStatus": "Buyer",
+            "timeAtAddressInMonths": 86,
             "addressLine1": "111 Haydn Road",
             "countryCode": "AUS",
             "format": "Non Standard",
             "postcode": "5070",
-            "residentialStatus": "Buyer",
             "state": "SA",
-            "suburb": "Payneham South",
-            "timeAtAddressInMonths": 86
+            "suburb": "Payneham South"
         }
     ]
 }

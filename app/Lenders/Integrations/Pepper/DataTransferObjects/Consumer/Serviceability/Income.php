@@ -42,8 +42,8 @@ final class Income extends DataTransferObject
             'incomeId' => $income->id,
             'type' => $type,
             'owner' => $income->people->first->isPrimaryApplicant()
-                ? Owner::primary()
-                : Owner::coBorrower(),
+                ? Owner::Primary
+                : Owner::CoBorrower,
             'frequency' => Frequency::monthly(),
             'amount' => $income->net_monthly_amount,
             'description' => $type?->isOther()
