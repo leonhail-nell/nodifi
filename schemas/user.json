@@ -49,6 +49,11 @@
                     "maxLength": 255,
                     "example": "Sam Greenwood"
                 },
+                "phone": {
+                    "type": ["string", "null"],
+                    "maxLength": 255,
+                    "example": "0412345678"
+                },
                 "state": {
                     "type": ["string", "null"],
                     "maxLength": 255,

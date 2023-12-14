@@ -247,9 +247,6 @@ class Application extends Model
         return $this->getEnum(ApplicationTarget::class, data_get($this->attributes, 'target'));
     }
 
-    /**
-     * Return user attached.
-     */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'owner_user_id', 'id');
@@ -379,10 +376,6 @@ class Application extends Model
         return $this->hasMany(Validation::class);
     }
 
-    /*
-     *  groups
-     * */
-
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
@@ -421,6 +414,11 @@ class Application extends Model
     public function bidLenders(): HasManyThrough
     {
         return $this->hasManyThrough(BidLender::class, Bid::class);
+    }
+
+    public function lead(): HasOne
+    {
+        return $this->hasOne(Lead::class);
     }
 
     public function leads(): HasMany
@@ -750,6 +748,13 @@ class Application extends Model
         return $this->primaryBusiness()?->name();
     }
 
+    public function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->applicationName()
+        );
+    }
+
     public function loanAmount()
     {
         return $this->loan->requested_required_loan_amount ?? 0;
@@ -850,6 +855,28 @@ class Application extends Model
         }
 
         return false;
+    }
+
+    public function scopeAccessible(Builder $query, User $user)
+    {
+        if ($user->canRead('all', self::TYPE)) {
+            return;
+        }
+
+        $query->where(function (Builder $query) use ($user) {
+            $groups = $user->groups->pluck('id')->toArray();
+
+            if ($groups && $user->canRead('group', self::TYPE)) {
+                $query->whereHas('groups', function ($query) use ($groups) {
+                    $query->whereIntegerInRaw('id', $groups);
+                });
+            }
+
+            if ($user->canRead('own', self::TYPE)) {
+                $query->orWhere('id', $user->id);
+            }
+        });
+
     }
 
     public function scopeGuestApps($query)

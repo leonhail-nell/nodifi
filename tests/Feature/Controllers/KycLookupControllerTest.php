@@ -316,7 +316,7 @@ class KycLookupControllerTest extends TenantedTestCase
             })
             ->assertJsonPath('data.5.external_reference', 'testing')
             ->assertJsonPath('data.5.owner.id', 1)
-            ->assertJsonPath('data.5.owner.name', $actor->name);
+            ->assertJsonPath('data.5.owner.name', null);
     }
 
     /** @test */

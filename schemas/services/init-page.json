@@ -12,7 +12,6 @@
             "attributes": {
               "created-by-user-id": null,
               "active": 1,
-              "username": "admin",
               "email": "admin@user.com",
               "email-verified-at": "2022-09-20 00:21:06"
             }
@@ -64,7 +63,7 @@
               "can-select-app-inspector": 0,
               "asset-broker": 0,
               "restrict-to-lightning-lenders": [
-                "nod-asset-angle", 
+                "nod-asset-angle",
                 "api-personal-plenti"
               ]
             }
@@ -286,6 +285,12 @@
                     },
                     "username": {
                       "type": "string"
+                    },
+                    "phone": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "email": {
                       "type": "string"

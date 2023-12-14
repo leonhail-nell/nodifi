@@ -7,6 +7,7 @@ use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
+use App\Providers\LodataServiceProvider;
 use App\Providers\ModelObserverProvider;
 use App\Providers\PennantServiceProvider;
 use App\Providers\StringableServiceProvider;
@@ -255,6 +256,7 @@ return [
         FortifyServiceProvider::class,
         InertiaServiceProvider::class,
         PennantServiceProvider::class,
+        LodataServiceProvider::class,
     ],
 
     /*

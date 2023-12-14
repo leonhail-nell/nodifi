@@ -96,6 +96,13 @@
             "null"
           ]
         },
+        "should-expand": {
+          "example": false,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "finance-for-business-purposes": {
           "type": [
             "string",

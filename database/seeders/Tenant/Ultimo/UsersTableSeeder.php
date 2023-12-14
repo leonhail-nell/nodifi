@@ -1,0 +1,235 @@
+<?php
+
+namespace Database\Seeders\Tenant\Ultimo;
+
+use Database\Seeders\Tenant\UserSeeder;
+use Faker\Factory;
+
+class UsersTableSeeder extends UserSeeder
+{
+    protected function data(): array
+    {
+        if (config('app.env') !== 'production') {
+            $faker = Factory::create();
+            /**
+             * Groups.
+             *
+             * Get the group ids via gorup slug, so we can relate users to those groups e.g.
+             * to relate a user to the 'nodifi' group:
+             *
+             * [
+             *     // ...
+             *    'groups'	=> $groupIds['nodifi'],
+             * ]
+             *
+             * If the group slugs passed to getIdsForGroupDependencies are not found, an error will be thrown
+             */
+            $groupIds = $this->getIdsForGroupDependencies([
+                'lmg',
+                'lmg-asset-finance',
+                'agile-finance-co',
+            ]);
+
+            /*
+             * note:
+             * * Please ALWAYS ADD 'registered' role (5-1) to a new user.
+             * * Roles that are here replace the existing roles the user already has if the seeder is re-run
+             */
+
+            return [
+                [
+                    'active' => '1',
+                    'first_name' => 'Nodifi',
+                    'last_name' => 'Data',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'nodifidata.user1',
+                    'email' => 'nodifidata.user1@nodifi.com.au',
+                    'password' => '7~zT@t*_ImAK',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Nodifi',
+                    'last_name' => 'Developer',
+                    'username' => 'developer',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'email' => 'developer@nodifi.com.au',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Chris',
+                    'last_name' => 'Sims',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'chris.sims',
+                    'email' => 'chris.sims@lmg.broker',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Elliot',
+                    'last_name' => 'Bloem',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'elliot.bloem',
+                    'email' => 'elliot.bloem@lmg.broker',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Sam',
+                    'last_name' => 'Greenwood',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'sam.greenwood',
+                    'email' => 'sam.greenwood@lmg.broker',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Jordan',
+                    'last_name' => 'Mutton',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'jordan.mutton',
+                    'email' => 'jordan.mutton@lmg.broker',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '4-1'],
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                    'groups' => $groupIds['lmg-asset-finance'],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Daniel',
+                    'last_name' => 'Adams',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'daniel.adams',
+                    'email' => 'daniel.adams@lmg.broker',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '4-2'],
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                    'groups' => $groupIds['lmg-asset-finance'],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Francis',
+                    'last_name' => 'Ycoy',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'francis.ycoy',
+                    'email' => 'francis.ycoy@lmg.broker',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1'],
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                    'groups' => $groupIds['lmg-asset-finance'],
+                ],
+                [
+                    'active' => '1',
+                    'first_name' => 'Luke',
+                    'last_name' => 'Caesar',
+                    'phone' => $faker->e164PhoneNumber(),
+                    'username' => 'luke.caesar',
+                    'email' => 'luke@agilefinanceco.com.au',
+                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
+                    'roles' => ['5-1', '4-1'],
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                        'assister' => 0,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 1,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 1,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                    'groups' => $groupIds['agile-finance-co'],
+                ],
+            ];
+        }
+    }
+}

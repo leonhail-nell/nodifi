@@ -3,16 +3,32 @@
 namespace App\Models\Application;
 
 use App\Data\Groups\GroupSettingsData;
+use App\Lodata\LodataReadonly;
 use App\Models\Model;
 use App\Nodifi\Enum\RoleName;
 use App\User;
+use Flat3\Lodata\Attributes\LodataDateTimeOffset;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataInt64;
+use Flat3\Lodata\Attributes\LodataRelationship;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Group extends Model
+#[
+    LodataIdentifier('Groups'),
+    LodataTypeIdentifier('Group'),
+    LodataInt64(name: 'id', key: true, computed: true),
+    LodataString(name: 'name', source: 'name'),
+    LodataString(name: 'group_type', source: 'group_type'),
+    LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
+    LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
+]
+class Group extends Model implements LodataReadonly
 {
     use HasFactory;
 
@@ -89,6 +105,7 @@ class Group extends Model
         return $this->casts;
     }
 
+    #[LodataRelationship('Users')]
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'group_user');

@@ -7,6 +7,12 @@ use App\Models\Model;
 use App\Nodifi\Encryption\Encrypter;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\Traits\PatchesJsonAttribute;
+use Flat3\Lodata\Attributes\LodataBoolean;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataInt64;
+use Flat3\Lodata\Attributes\LodataRelationship;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +23,14 @@ use Illuminate\Support\Facades\Storage;
 /**
  * @property-read string $external_identifier
  */
+#[
+    LodataIdentifier('LenderSubmissions'),
+    LodataTypeIdentifier('LenderSubmission'),
+    LodataInt64(name: 'id', key: 'id'),
+    LodataBoolean(name: 'active', source: 'active'),
+    LodataString(name: 'status', source: 'status'),
+    LodataString(name: 'external_reference', source: 'external_reference')
+]
 class LenderSubmission extends Model
 {
     use HasFactory, CastsEnums, PatchesJsonAttribute;
@@ -100,6 +114,7 @@ class LenderSubmission extends Model
 
     // Relationships
 
+    #[LodataRelationship('Application')]
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);

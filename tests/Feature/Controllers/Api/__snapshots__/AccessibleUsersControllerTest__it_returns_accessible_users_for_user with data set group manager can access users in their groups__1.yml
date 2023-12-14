@@ -1,40 +1,40 @@
 -
     id: 1
-    name: ''
+    name: testing.admin
     username: testing.admin
     email: testing.admin@nodifi.com.au
 -
     id: 2
-    name: ''
+    name: testing.tenant_app_manager
     username: testing.tenant_app_manager
     email: testing.tenant_app_manager@nodifi.com.au
 -
     id: 3
-    name: ''
+    name: testing.app_viewer
     username: testing.app_viewer
     email: testing.app_viewer@nodifi.com.au
 -
     id: 4
-    name: ''
+    name: testing.user_manager
     username: testing.user_manager
     email: testing.user_manager@nodifi.com.au
 -
     id: 5
-    name: ''
+    name: testing.group_app_manager
     username: testing.group_app_manager
     email: testing.group_app_manager@nodifi.com.au
 -
     id: 6
-    name: ''
+    name: testing.group_app_support
     username: testing.group_app_support
     email: testing.group_app_support@nodifi.com.au
 -
     id: 7
-    name: ''
+    name: testing.group_user_manager
     username: testing.group_user_manager
     email: testing.group_user_manager@nodifi.com.au
 -
     id: 8
-    name: ''
+    name: testing.user
     username: testing.user
     email: testing.user@nodifi.com.au

@@ -128,7 +128,7 @@ jobs:
           - "--parallel tests/Feature --group FAM,Slow --exclude-group Lenders"
           - "--parallel tests/Feature --group Lixi,Serviceability"
           - "--parallel tests/Feature --group Lenders"
-          - "--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser"
+          - "--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser,SalesforceUltimo"
           - "tests/Feature --group ExcludeParallel"
     runs-on: ubuntu-20.04
     needs: ["changed-files"]

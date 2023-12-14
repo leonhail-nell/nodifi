@@ -60,10 +60,15 @@ class UserSeeder extends Seeder
                 ['username' => $data['username']],
                 [
                     'email' => $data['email'],
+                    'phone' => $data['phone'],
+                    'first_name' => $data['first_name'],
+                    'last_name' => $data['last_name'],
+                    'email' => $data['email'],
                     'email_verified_at' => date('Y-m-d H:i:s'),
                     'remember_token' => 'yes',
                     'password' => bcrypt($data['password']),
                     'active' => $data['active'],
+                    'default_group_id' => $data['groups'][0] ?? null,
                 ]
             );
 

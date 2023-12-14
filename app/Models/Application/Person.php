@@ -6,6 +6,7 @@ use App\Contracts\Nameable;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
 use App\Enums\Person\Title;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
@@ -15,6 +16,12 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\OccupancySituation;
+use Flat3\Lodata\Attributes\LodataDateTimeOffset;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataInt64;
+use Flat3\Lodata\Attributes\LodataRelationship;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,10 +32,22 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
-/**
- * @property-read \App\Models\Application\Address|null $current_address
- */
-class Person extends Model implements Nameable
+#[
+    LodataIdentifier('People'),
+    LodataTypeIdentifier('People'),
+    LodataInt64(name: 'id', key: true, computed: true),
+    LodataInt64(name: 'application_id', computed: true),
+    LodataString(name: 'name', source: 'name', computed: true),
+    LodataString(name: 'first_name', source: 'first_name'),
+    LodataString(name: 'last_name', source: 'last_name'),
+    LodataString(name: 'mobile_phone', source: 'mobile_phone'),
+    LodataString(name: 'other_phone', source: 'other_phone'),
+    LodataString(name: 'email', source: 'email'),
+    LodataDateTimeOffset(name: 'date_of_birth', source: 'date_of_birth'),
+    LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
+    LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
+]
+class Person extends Model implements Nameable, FamResource
 {
     use CastsEnums;
     use ExternallyIdentifiable;
@@ -258,6 +277,7 @@ class Person extends Model implements Nameable
     /**
      * Return application this person belongs to.
      */
+    #[LodataRelationship('Application')]
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -409,6 +429,11 @@ class Person extends Model implements Nameable
     public function fullname(): ?string
     {
         return Str::of("{$this->first_name} {$this->middle_name} {$this->last_name}")->squish()->toString() ?: null;
+    }
+
+    public function getNameAttribute(): ?string
+    {
+        return $this->fullname();
     }
 
     public function getCurrentOccupancyAttribute(): Occupancy

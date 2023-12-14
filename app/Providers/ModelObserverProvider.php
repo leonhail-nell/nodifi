@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Application\Application;
 use App\Models\Application\CreditProposalDisclosure;
+use App\Models\Application\Lead;
 use App\Models\Application\Loan;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
@@ -18,7 +19,6 @@ class ModelObserverProvider extends ServiceProvider
     public function boot(): void
     {
         User::observe(Observers\UserObserver::class);
-
         Loan::observe(Observers\Application\LoanObserver::class);
         Person::observe(Observers\Application\PersonObserver::class);
         PrivacyDisclosure::observe(Observers\Application\PrivacyDisclosureObserver::class);
@@ -26,5 +26,6 @@ class ModelObserverProvider extends ServiceProvider
         FlowStatus::observe(Observers\Application\FlowStatusObserver::class);
         Purchase::observe(Observers\Application\PurchaseObserver::class);
         Application::observe(Observers\Application\ApplicationObserver::class);
+        Lead::observe(Observers\Application\LeadObserver::class);
     }
 }

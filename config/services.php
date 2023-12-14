@@ -226,4 +226,8 @@ return [
         'api-key' => env('MACQUARIE_API_KEY'),
         'api-secret' => env('MACQUARIE_API_SECRET'),
     ],
+
+    'salesforce_ultimo' => [
+        'canvas_secret' => env('SALESFORCE_ULTIMO_CANVAS_SECRET'),
+    ],
 ];

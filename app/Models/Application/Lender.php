@@ -3,8 +3,13 @@
 namespace App\Models\Application;
 
 use App\Enums\LenderFeature;
+use App\Lodata\LodataReadonly;
 use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataInt64;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -13,7 +18,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property-read string[] $features
  */
-class Lender extends Model
+#[
+    LodataIdentifier('Lenders'),
+    LodataTypeIdentifier('Lender'),
+    LodataInt64(name: 'id', key: true, computed: true),
+    LodataString(name: 'name', source: 'name'),
+    LodataString(name: 'slug', source: 'slug'),
+]
+class Lender extends Model implements LodataReadonly
 {
     use HasFactory;
     use SupportsFeatures;

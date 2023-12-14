@@ -10,15 +10,13 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Flat3\Lodata\Attributes\LodataRelationship;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
-/**
- * @property \App\DataTransferObjects\Lender\Loan $lender
- */
 class Loan extends Model
 {
     use HasFactory;
@@ -215,6 +213,7 @@ class Loan extends Model
         return $this->casts;
     }
 
+    #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -228,6 +227,7 @@ class Loan extends Model
         return $this->belongsTo(Kind::class);
     }
 
+    #[LodataRelationship(name: 'Lender')]
     public function actualLender(): BelongsTo
     {
         return $this->belongsTo(Lender::class);

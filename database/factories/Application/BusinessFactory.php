@@ -56,7 +56,7 @@ class BusinessFactory extends Factory
     {
         return $this->state(fn () => [
             'kind_id' => (string) BusinessKind::company(),
-            'business_legal_name' => "Vianca's Corporation",
+            'business_legal_name' => $this->faker->company(),
         ])->afterCreating(function (Business $business) {
             $business->parentParts()->save(
                 Part::factory()->create([

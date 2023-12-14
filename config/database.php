@@ -133,6 +133,17 @@ return [
             'password' => env('SALESFORCE_PASSWORD'),
         ],
 
+        'ultimo' => [
+            'driver' => 'soql',
+            'database' => null,
+            'consumerKey' => env('SALESFORCE_ULTIMO_API_CLIENT_ID'),
+            'consumerSecret' => env('SALESFORCE_ULTIMO_API_CLIENT_SECRET'),
+            'loginURL' => env('SALESFORCE_ULTIMO_URL'),
+            // Only required for UserPassword authentication:
+            'username' => env('SALESFORCE_ULTIMO_USERNAME'),
+            // Security token might need to be amended to password unless IP Address is whitelisted
+            'password' => env('SALESFORCE_ULTIMO_PASSWORD'),
+        ],
     ],
 
     /*

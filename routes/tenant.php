@@ -45,6 +45,9 @@ use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\Pages\YTDPayCalculatorController;
 use App\Http\Controllers\PrivacyController;
+use App\Http\Controllers\Salesforce\SalesforceApplicationController;
+use App\Http\Controllers\Salesforce\SalesforceToolController;
+use App\Http\Middleware\SalesforceCanvasMiddleware;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 use Laravel\Sanctum\Http\Controllers\CsrfCookieController;
@@ -62,9 +65,15 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     Route::get('login/{provider}', [Auth\ProviderLoginController::class, 'redirectToProvider'])->name('sso-login');
     Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
+    Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
+
+    // This is for the old SF org and will be removed
     Route::post('salesforce/authorise', Auth\AuthoriseSalesForceCanvas::class)->name('authorise-salesforce-canvas');
 
-    Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
+    Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.NodifiPolicy::class)->group(function () {
+        Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
+        Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
+    });
 
     Route::middleware(
         PreventAccessFromCentralDomains::class,

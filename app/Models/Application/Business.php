@@ -4,12 +4,19 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CalculatesAge;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
 use App\Values\Abn;
 use App\Values\Acn;
+use Flat3\Lodata\Attributes\LodataDateTimeOffset;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataInt64;
+use Flat3\Lodata\Attributes\LodataRelationship;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -24,7 +31,21 @@ use Illuminate\Support\Str;
  * @property \App\DataTransferObjects\Lender\Business $lender
  * @property-read \App\Models\Application\Address|null $current_address
  */
-class Business extends Model
+#[
+    LodataIdentifier('Business'),
+    LodataTypeIdentifier('Business'),
+    LodataInt64(name: 'id', key: true, computed: true),
+    LodataInt64(name: 'application_id', computed: true),
+    LodataString(name: 'name', source: 'name', computed: true),
+    LodataString(name: 'business_legal_name', source: 'business_legal_name'),
+    LodataString(name: 'registered_business_name', source: 'registered_business_name'),
+    LodataString(name: 'abn_number', source: 'abn_number'),
+    LodataString(name: 'acn_number', source: 'acn_number'),
+    LodataString(name: 'business_phone_number', source: 'business_phone_number'),
+    LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
+    LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
+]
+class Business extends Model implements FamResource
 {
     use CalculatesAge;
     use ExternallyIdentifiable;
@@ -123,6 +144,7 @@ class Business extends Model
     /**
      * Return application this business belongs to.
      */
+    #[LodataRelationship('Application')]
     public function application(): BelongsTo
     {
         return $this->belongsTo(Application::class);
@@ -229,6 +251,11 @@ class Business extends Model
     public function name(): ?string
     {
         return Str::of($this->business_legal_name)->trim()->__toString() ?: null;
+    }
+
+    public function getNameAttribute(): ?string
+    {
+        return $this->business_legal_name ?: $this->registered_business_name;
     }
 
     public function scopePrimaryBusiness($query)

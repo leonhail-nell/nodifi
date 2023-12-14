@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Events\User\Saved;
+use App\Lodata\LodataReadonly;
 use App\Models\Application\Application;
 use App\Models\Application\Commitment;
 use App\Models\Application\Connector;
@@ -11,6 +12,11 @@ use App\Models\Application\Group;
 use App\Models\Application\KycLookup;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataInt64;
+use Flat3\Lodata\Attributes\LodataRelationship;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,7 +39,18 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
 /**
  * @property string|null $name
  */
-class User extends Authenticatable
+#[
+    LodataIdentifier('Users'),
+    LodataTypeIdentifier('User'),
+    LodataInt64(name: 'id', key: true, computed: true),
+    LodataString(name: 'name', source: 'name', computed: true),
+    LodataString(name: 'first_name', source: 'first_name'),
+    LodataString(name: 'last_name', source: 'last_name'),
+    LodataString(name: 'phone', source: 'phone'),
+    LodataString(name: 'username', source: 'username'),
+    LodataString(name: 'email', source: 'email'),
+]
+class User extends Authenticatable implements LodataReadonly
 {
     use HasFactory;
     use HasApiTokens, Notifiable;
@@ -60,7 +77,7 @@ class User extends Authenticatable
      * @var array
      */
     protected $fillable = [
-        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed',
+        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed', 'phone',
     ];
 
     /**
@@ -88,6 +105,7 @@ class User extends Authenticatable
         'first_name' => 'string',
         'last_name' => 'string',
         'preferred_name' => 'string',
+        'phone' => 'string',
         'remember_token' => 'string',
         'default_group_id' => 'integer',
         'created_at' => 'datetime',
@@ -159,6 +177,7 @@ class User extends Authenticatable
         return $this->belongsToMany(Role::class);
     }
 
+    #[LodataRelationship('Groups')]
     public function groups(): BelongsToMany
     {
         return $this->belongsToMany(Group::class, 'group_user');
@@ -384,7 +403,7 @@ class User extends Authenticatable
     public function name(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => $this->preferred_name ?? trim(sprintf('%s %s', $this->first_name, $this->last_name))
+            get: fn ($value) => $this->preferred_name ?? trim(sprintf('%s %s', $this->first_name, $this->last_name)) ?: $this->username
         );
     }
 
