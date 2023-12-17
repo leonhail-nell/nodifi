@@ -7,7 +7,7 @@
     termInMonths: 36
     interestRate: '3.95'
     customerRate: '5.95'
-    comparisonRate: '8.00'
+    comparisonRate: '5.95'
     loanAmount: '30000.00'
     originationFee: '1500.00'
     bankSetupFee: '795.00'
