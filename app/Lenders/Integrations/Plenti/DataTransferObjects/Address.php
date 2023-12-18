@@ -6,7 +6,6 @@ namespace App\Lenders\Integrations\Plenti\DataTransferObjects;
 
 use App\Http\Helpers\DataHelpers;
 use App\Models\Application\Occupancy;
-use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Lookups\Plenti\State;
 use Illuminate\Support\Arr;
 use Spatie\DataTransferObject\FlexibleDataTransferObject;
@@ -68,7 +67,7 @@ class Address extends FlexibleDataTransferObject
 
     private static function getState(Occupancy $occupancy)
     {
-        if ($occupancy->isPrevious() && Country::outsideAustralia($occupancy->address->country)) {
+        if ($occupancy->isPrevious() && $occupancy->address->isOutsideAustralia()) {
             return $occupancy->application->primaryApplicant()->current_occupancy->address->state;
         }
 

@@ -77,12 +77,16 @@ class AddressTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider stateProvider
+     * @dataProvider stateCountryProvider
      */
-    public function it_identifies_outside_australia(?string $state, bool $expected): void
-    {
+    public function it_identifies_outside_australia(
+        ?string $state,
+        ?string $country,
+        bool $expected
+    ): void {
         $this->assertSame($expected, Address::make([
             'state' => $state,
+            'country' => $country,
         ])->isOutsideAustralia());
     }
 
@@ -222,18 +226,19 @@ class AddressTest extends TenantedTestCase
         ];
     }
 
-    public function stateProvider(): iterable
+    public function stateCountryProvider(): iterable
     {
-        yield 'Australian Capital Territory' => ['Australian Capital Territory', false];
-        yield 'New South Wales' => ['New South Wales', false];
-        yield 'Northern Territory' => ['Northern Territory', false];
-        yield 'Queensland' => ['Queensland', false];
-        yield 'South Australia' => ['South Australia', false];
-        yield 'Tasmania' => ['Tasmania', false];
-        yield 'Victoria' => ['Victoria', false];
-        yield 'Western Australia' => ['Western Australia', false];
-        yield 'Outside Australia' => ['Outside Australia', true];
-        yield 'Florida' => ['Florida', true];
-        yield 'Null' => [null, true];
+        yield 'Australian Capital Territory' => ['Australian Capital Territory', null, false];
+        yield 'New South Wales' => ['New South Wales', null, false];
+        yield 'Northern Territory' => ['Northern Territory', null, false];
+        yield 'Queensland' => ['Queensland', null, false];
+        yield 'South Australia' => ['South Australia', null, false];
+        yield 'Tasmania' => ['Tasmania', null, false];
+        yield 'Victoria' => ['Victoria', null, false];
+        yield 'Western Australia' => ['Western Australia', null, false];
+        yield 'Florida' => ['Florida', null, true];
+        yield 'Outside Australia (Country)' => ['Outside Australia', null, true];
+        yield 'Outside Australia (State)' => [null, 'Outside Australia', true];
+        yield 'Null' => [null, null, true];
     }
 }

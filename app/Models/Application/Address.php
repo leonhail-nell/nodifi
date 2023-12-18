@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\DataTransferObjects\Lender\Address as LenderAddress;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
+use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -234,6 +235,6 @@ class Address extends Model
             return true;
         }
 
-        return $state->equals(State::outsideAustralia());
+        return $state->equals(State::outsideAustralia()) || Country::outsideAustralia($this->country);
     }
 }
