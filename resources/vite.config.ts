@@ -1,32 +1,15 @@
-import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import { watch } from 'vite-plugin-watch';
+import { resolve } from 'path';
 
-export default defineConfig({
-  build: {
-    target: 'esnext',
-    sourcemap: true,
-    outDir: '../public/build',
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          react: ['react'],
-          'react-dom': ['react-dom'],
-          'nodifi-react': ['nodifi-react'],
-        },
-      },
-    },
-  },
-  resolve: {
-    alias: {
-      '@': '/js',
-      '~': '/node_modules',
-    },
-  },
-  test: {
-    include: ['test/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+export default defineConfig(({mode}) => {
+const env = loadEnv(mode, process.cwd(), '');
+
+return  {
+  define: {
+    'process.env.NODE_ENV': JSON.stringify(env.NODE_ENV)
   },
   plugins: [
     laravel({
@@ -35,7 +18,6 @@ export default defineConfig({
       input: './js/app.ts',
       refresh: true,
     }),
-    react(),
     vue({
       template: {
         transformAssetUrls: {
@@ -55,4 +37,30 @@ export default defineConfig({
       onInit: true,
     }),
   ],
-});
+  build: {
+    target: 'esnext',
+    sourcemap: true,
+    outDir: '../public/build',
+    rollupOptions: {
+      input: resolve(__dirname, 'js/app.ts'),
+      output: {
+        entryFileNames: `[name].js`,
+        chunkFileNames: `[name].js`,
+        assetFileNames: `[name].[ext]`,
+        manualChunks: {
+          'faker': ['@faker-js/faker'],
+          'nodifi-react': ['nodifi-react'],
+        },
+      },
+    },
+  },
+  resolve: {
+    alias: {
+      '@': '/js',
+      '~': '/node_modules',
+    },
+  },
+  test: {
+    include: ['test/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+  },
+}});

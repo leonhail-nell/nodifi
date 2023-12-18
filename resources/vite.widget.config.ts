@@ -18,6 +18,10 @@ export default defineConfig({
         entryFileNames: `[name].js`,
         chunkFileNames: `[name].js`,
         assetFileNames: `[name].[ext]`,
+        manualChunks: {
+          'faker': ['@faker-js/faker'],
+          'nodifi-react': ['nodifi-react'],
+        },
       },
     },
   },
@@ -55,4 +59,10 @@ export default defineConfig({
     cssInjectedByJsPlugin(),
     svgLoader(),
   ],
+  optimizeDeps: {
+    include: [
+      '@faker-js/faker',
+      'nodifi-react',
+    ],
+  },
 });

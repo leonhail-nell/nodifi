@@ -1,12 +1,10 @@
-<script setup lang="tsx">
+<script setup lang="ts">
 import { useSharedData } from '@/Composables';
-import { withBaseProviders, withBrowserRouter } from 'nodifi-react';
-import { createElement, type ElementType } from 'react';
-import ReactDOM from 'react-dom';
+import { RenderWrapper, UnmountWrapper, type ReactWrapperRoot, type ReactWrapperType } from 'nodifi-react';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 const props = defineProps<{
-  component: ElementType;
+  component: ReactWrapperType;
   token?: string;
   data?: object;
 }>();
@@ -14,22 +12,19 @@ const props = defineProps<{
 const { tenant } = useSharedData();
 
 const reactRoot = ref<Element | null>(null);
+const reactRef = ref<ReactWrapperRoot | null>(null);
 
 onMounted(() => {
-  ReactDOM.render(
-    createElement(
-      withBaseProviders(withBrowserRouter(props.component), {
-        baseUrl: `${tenant.nodifiDataUrl}/api/v2`,
-        token: props.token,
-      }),
-      { ...props.data }
-    ),
-    reactRoot.value
-  );
+  reactRef.value = RenderWrapper(props.component, {
+    baseUrl: `${tenant.nodifiDataUrl}/api/v2`,
+    token: props.token ?? '',
+    data: props.data,
+    root: reactRoot.value,
+  });
 });
 
 onBeforeUnmount(() => {
-  ReactDOM.unmountComponentAtNode(reactRoot.value as Element);
+  UnmountWrapper(reactRef.value);
 });
 </script>
 

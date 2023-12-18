@@ -319,6 +319,7 @@ jobs:
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
+          yarn workspace nodifi-react build
           yarn workspace nodifi-inertia test
           yarn workspace nodifi-react test
 

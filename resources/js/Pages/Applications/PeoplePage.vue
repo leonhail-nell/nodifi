@@ -64,7 +64,7 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
     <PersonCards
       :people="people"
       :selected="selectedPerson as App.Data.Applications.PersonData"
-      @select="selected => (selectedPerson = selected as typeof selectedPerson)"
+      @select="(selected) => (selectedPerson = selected as typeof selectedPerson)"
     />
 
     <div v-if="selectedPerson" class="mt-6">

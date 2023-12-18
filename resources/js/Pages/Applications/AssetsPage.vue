@@ -47,7 +47,7 @@ const selectedPerson = ref(props.people.length > 1 ? props.application : (props.
       :people="people"
       :application="application"
       :selected="selectedPerson as typeof selectedPerson"
-      @select="selected => (selectedPerson = selected as typeof selectedPerson)"
+      @select="(selected) => (selectedPerson = selected as typeof selectedPerson)"
       grouped
     />
 

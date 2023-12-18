@@ -6,4 +6,5 @@ export * from './Motion';
 export * from './PageLoader';
 export * from './PageTitle';
 export * from './Popups';
+export * from './ReactWrapper';
 export * from './Steps';
