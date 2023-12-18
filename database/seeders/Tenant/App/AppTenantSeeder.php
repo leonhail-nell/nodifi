@@ -1,12 +1,12 @@
 <?php
 
-namespace Database\Seeders\Tenant\Ultimo;
+namespace Database\Seeders\Tenant\App;
 
 use Illuminate\Database\Seeder;
 
-class UltimoTenantSeeder extends Seeder
+class AppTenantSeeder extends Seeder
 {
-    const TENANT_NAME = 'Ultimo';
+    const TENANT_NAME = 'App';
 
     /**
      * Seed the application's database.

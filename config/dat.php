@@ -89,5 +89,12 @@ return [
         'dat_client_id' => env('ND_DEMO_API_CLIENT_ID'),
         'dat_client_secret' => env('ND_DEMO_API_CLIENT_SECRET'),
     ],
+    'app' => [
+        'dat_api_url' => env('ND_APP_API_URL'),
+        'dat_username' => env('ND_APP_API_USERNAME'),
+        'dat_password' => env('ND_APP_API_PASSWORD'),
+        'dat_client_id' => env('ND_APP_API_CLIENT_ID'),
+        'dat_client_secret' => env('ND_APP_API_CLIENT_SECRET'),
+    ],
 
 ];

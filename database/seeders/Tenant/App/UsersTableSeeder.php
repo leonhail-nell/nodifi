@@ -1,7 +1,8 @@
 <?php
 
-namespace Database\Seeders\Tenant\Ultimo;
+namespace Database\Seeders\Tenant\App;
 
+use App\Http\Helpers\TenantUserHelpers;
 use Database\Seeders\Tenant\UserSeeder;
 use Faker\Factory;
 
@@ -9,7 +10,22 @@ class UsersTableSeeder extends UserSeeder
 {
     protected function data(): array
     {
-        if (config('app.env') !== 'production') {
+        if (app()->isProduction()) {
+            return [
+                [
+                    'active' => '1',
+                    'username' => 'admin.developer',
+                    'email' => 'admin.developer@nodifi.com.au',
+                    'password' => TenantUserHelpers::randomPassword(),
+                    'roles' => ['5-1', '1-1'], // admin
+                    'user_settings' => [
+                        'bid' => 0,
+                        'b2b' => 1,
+                    ],
+                ],
+            ];
+
+        } else {
             $faker = Factory::create();
             /**
              * Groups.

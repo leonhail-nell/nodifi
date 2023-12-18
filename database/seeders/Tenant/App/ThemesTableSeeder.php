@@ -1,6 +1,6 @@
 <?php
 
-namespace Database\Seeders\Tenant\Ultimo;
+namespace Database\Seeders\Tenant\App;
 
 use Database\Seeders\Tenant\ThemeSeeder;
 
