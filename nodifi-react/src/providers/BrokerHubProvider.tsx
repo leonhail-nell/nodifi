@@ -51,7 +51,10 @@ export const BrokerHubProvider = ({ children }: BrokerHubProviderProps): ReactEl
       parseLenders({
         lenders: lenders?.data,
         applicantType,
-        loanType: loanType === NodifiBrokerBibleEnumsLoanType.NoDoc ? NodifiBrokerBibleEnumsLoanType.Secured : loanType,
+        loanType:
+          loanType === NodifiBrokerBibleEnumsLoanType.NoDoc
+            ? ('no-doc' as TypeOfNodifiBrokerBibleEnumsLoanType)
+            : loanType,
       }),
     [lenders, applicantType, loanType]
   );
