@@ -14,7 +14,7 @@ class CreateApplication extends LixiAction
         $application = tap(Application::make(), function (Application $application) {
             $application->source_external_reference = $this->sourceExternalReference();
             $application->target = $this->applicationTarget();
-            $application->hybrid_tnf = ($this->applicationTarget()?->isAssister() && ! $this->isReferral()) ? true : null;
+            $application->hybrid_tnf = $this->applicationTarget()?->isLender() ? false : null;
             $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
             $application->group()->associate($this->request->input('groups.id'));
 

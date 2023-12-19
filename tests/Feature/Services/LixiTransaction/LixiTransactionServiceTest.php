@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Services\LixiTransaction;
 
 use App\Events\Lead\Created;
@@ -129,8 +131,8 @@ class LixiTransactionServiceTest extends TenantedTestCase
 
         $this->assertEquals($target, $application->target);
 
-        $this->assertEquals(data_get($applicationFields, 'hybrid_tnf'), $application->hybrid_tnf);
-        $this->assertEquals(data_get($applicationFields, 'tnf'), $application->tnf);
+        $this->assertSame(data_get($applicationFields, 'hybrid_tnf'), $application->hybrid_tnf);
+        $this->assertSame(data_get($applicationFields, 'tnf'), $application->tnf);
     }
 
     /** @test */
@@ -894,7 +896,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
                 Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinance');
             }),
             'Lender',
-            ['hybrid_tnf' => null, 'tnf' => null],
+            ['hybrid_tnf' => 0, 'tnf' => null],
         ];
         yield 'Scenario' => [
             fn ($lixi) => tap($lixi, function (&$lixi) {
