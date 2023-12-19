@@ -1,5 +1,5 @@
 import { SimpleKYC } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import {
@@ -13,13 +13,12 @@ import {
 } from './SimpleKYC.fixtures';
 
 describe('SimpleKYC', () => {
-  const WrappedComponent = withBaseProviders(
-    () => (
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/simplekyc']}>
         <SimpleKYC />
       </MemoryRouter>
-    ),
-    { baseUrl: 'http://localhost/', token: '' }
+    </BaseProvider>
   );
 
   before(() => {

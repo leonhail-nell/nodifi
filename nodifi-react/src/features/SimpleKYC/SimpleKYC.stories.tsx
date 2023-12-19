@@ -1,7 +1,6 @@
-import { withMemoryRouter } from '@/utils/common/withMemoryRouter';
-import type { Args, StoryFn, StoryObj } from '@storybook/react';
+import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { SimpleKYC } from './SimpleKYC.component';
 
 import {
@@ -17,8 +16,11 @@ const meta = {
   title: 'Features/Simple KYC/Simple KYC',
   component: SimpleKYC,
   decorators: [
-    (Story: StoryFn) => <Story />,
-    (Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/simplekyc'])(args) as ReactElement,
+    (Story: StoryFn) => (
+      <MemoryRouter>
+        <Story />
+      </MemoryRouter>
+    ),
   ],
   tags: ['features', 'SimpleKYC'],
 };

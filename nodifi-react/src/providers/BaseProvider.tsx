@@ -15,7 +15,7 @@ interface BaseProvidersInterface {
 
 export const BaseProvidersContext = createContext<BaseProvidersInterface | null>(null);
 
-export const BaseProviders = ({ baseUrl, token, children }: BaseProvidersInterface) => {
+export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterface) => {
   const [nodifiClient] = useState(() => new NodifiClient({ baseUrl, token }));
   const [queryClient] = useState(() => new QueryClient());
 

@@ -1,13 +1,18 @@
 import { GeneratePdf, GetQuote, ListQuotes, Quotes, RunQuote } from '@/features';
-import { withMemoryRouter } from '@/utils';
-import type { Args, Meta, StoryFn, StoryObj } from '@storybook/react';
+import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
   title: 'Features/Quotes/Quotes',
   component: Quotes,
-  decorators: [(Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/quotes'])(args) as ReactElement],
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/quotes']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   tags: ['autodocs', 'quotes', 'form'],
   parameters: {
     mocks: [

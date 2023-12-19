@@ -1,13 +1,14 @@
 import { Securities } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { SecuritiesFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 describe('Securities', () => {
-  const WrappedComponent = withBaseProviders(
-    () => <Securities applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770" />,
-    { baseUrl: 'http://localhost/', token: '' }
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <Securities applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770" />{' '}
+    </BaseProvider>
   );
 
   before(() => {

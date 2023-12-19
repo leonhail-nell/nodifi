@@ -1,28 +1,25 @@
+import { BaseProvider } from '@/providers';
 import { EnumsDocument } from '@/types/enums';
-import { withBaseProviders } from '@/utils';
 import { HttpResponse, http } from 'msw';
 import { useState } from 'react';
 import { ListDocuments } from './ListDocuments.component';
 
 describe('ListDocuments', () => {
-  const WrappedComponent = withBaseProviders(
-    () => {
-      const [clicked, setClicked] = useState<string>('');
+  const WrappedComponent = () => {
+    const [clicked, setClicked] = useState<string>('');
 
-      return (
-        <>
-          <>Clicked: {clicked}</>
-          <ListDocuments
-            applicationGuid="foobar"
-            onDocumentClick={(document) => {
-              setClicked(document);
-            }}
-          />
-        </>
-      );
-    },
-    { baseUrl: 'http://localhost/', token: '' }
-  );
+    return (
+      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+        <>Clicked: {clicked}</>
+        <ListDocuments
+          applicationGuid="foobar"
+          onDocumentClick={(document) => {
+            setClicked(document);
+          }}
+        />
+      </BaseProvider>
+    );
+  };
 
   before(() => {
     cy.mockEndpoint([

@@ -1,14 +1,19 @@
 import { Securities } from '@/features';
-import { withMemoryRouter } from '@/utils/common/withMemoryRouter';
 import { SecuritiesFactory } from '@/utils/Factories';
-import { Args, Meta, StoryFn, StoryObj } from '@storybook/react';
-import { http, HttpResponse } from 'msw';
-import { ReactElement } from 'react';
+import { Meta, StoryFn, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
+import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
   title: 'Features/Securities/Securities',
   component: Securities,
-  decorators: [(Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/securities'])(args) as ReactElement],
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/securities']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
   tags: ['autodocs', 'securities'],
 } satisfies Meta<typeof Securities>;
 

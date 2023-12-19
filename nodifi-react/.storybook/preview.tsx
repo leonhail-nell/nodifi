@@ -1,7 +1,7 @@
 import { Container } from '@mui/material';
-import type { Args, Preview, StoryFn } from '@storybook/react';
-import React from 'react';
-import { withBaseProviders, withMockService } from '../src/utils';
+import type { Preview, StoryFn } from '@storybook/react';
+import { BaseProvider } from '../src/providers';
+import { withMockService } from '../src/utils';
 
 // augment the global import.meta type
 declare global {
@@ -25,25 +25,14 @@ const preview: Preview = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Container maxWidth="lg">
-        <Story />
-      </Container>
+      <BaseProvider baseUrl={'/'} token={''}>
+        <Container maxWidth="lg">
+          <Story />
+        </Container>
+      </BaseProvider>
     ),
-    (Story: StoryFn, args: Args) =>
-      withBaseProviders(Story, {
-        baseUrl: getBaseUrl(),
-        token: '',
-      })(args) as React.ReactElement,
     withMockService,
   ],
-};
-
-const getBaseUrl = () => {
-  if (!import.meta.env.PROD) {
-    return '';
-  }
-
-  return `${window.location.origin + '/storybook'}`;
 };
 
 export default preview;

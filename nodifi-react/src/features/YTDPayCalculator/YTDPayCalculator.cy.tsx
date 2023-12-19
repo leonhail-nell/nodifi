@@ -1,10 +1,14 @@
 import { YTDPayCalculator } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { HttpResponse, http } from 'msw';
 import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
 describe('YTDPayCalculator', () => {
-  const WrappedComponent = withBaseProviders(YTDPayCalculator, { baseUrl: 'http://localhost/', token: '' });
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <YTDPayCalculator />
+    </BaseProvider>
+  );
 
   before(() => {
     cy.mockEndpoint([

@@ -1,5 +1,5 @@
 import { BrokerageAndOriginationFeeInvoice } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { ApplicationDataFactory, LenderDataFactory, LoanDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 
@@ -25,18 +25,14 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     const handleDownloadStub = cy.stub();
     const handlePreviewStub = cy.stub();
 
-    const WrappedComponent = withBaseProviders(
-      () => (
+    const WrappedComponent = () => (
+      <BaseProvider baseUrl={'http://localhost/'} token={''}>
         <BrokerageAndOriginationFeeInvoice
           onClickPreview={handlePreviewStub}
           onClickDownload={handleDownloadStub}
           applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770"
         />
-      ),
-      {
-        baseUrl: 'http://localhost/',
-        token: '',
-      }
+      </BaseProvider>
     );
 
     cy.mount(<WrappedComponent />);
@@ -124,15 +120,14 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     const handleDownloadStub = cy.stub();
     const handlePreviewStub = cy.stub();
 
-    const WrappedComponent = withBaseProviders(
-      () => (
+    const WrappedComponent = () => (
+      <BaseProvider baseUrl={'http://localhost/'} token={''}>
         <BrokerageAndOriginationFeeInvoice
           onClickPreview={handlePreviewStub}
           onClickDownload={handleDownloadStub}
           applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770"
         />
-      ),
-      { baseUrl: 'http://localhost/', token: '' }
+      </BaseProvider>
     );
 
     cy.mount(<WrappedComponent />);

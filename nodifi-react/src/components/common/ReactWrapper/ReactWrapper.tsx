@@ -1,4 +1,4 @@
-import { BaseProviders } from '@/providers';
+import { BaseProvider } from '@/providers';
 import { ElementType } from 'react';
 import { Root, createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
@@ -14,11 +14,11 @@ export const RenderWrapper = (
 
   const renderRoot = createRoot(root as Element);
   const renderComponents = () => (
-    <BaseProviders baseUrl={baseUrl} token={token}>
+    <BaseProvider baseUrl={baseUrl} token={token}>
       <BrowserRouter>
         <Component {...data} />
       </BrowserRouter>
-    </BaseProviders>
+    </BaseProvider>
   );
 
   renderRoot.render(renderComponents());

@@ -1,17 +1,16 @@
 import { BrokerHub, commercialResources, consumerResources } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { Container } from '@mui/material';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 describe('BrokerHub', () => {
-  const WrappedComponent = withBaseProviders(
-    () => (
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/broker-hub']}>
         <BrokerHub />
       </MemoryRouter>
-    ),
-    { baseUrl: 'http://localhost/', token: '' }
+    </BaseProvider>
   );
 
   before(() => {

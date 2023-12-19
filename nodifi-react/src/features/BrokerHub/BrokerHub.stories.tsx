@@ -1,8 +1,7 @@
-import { withMemoryRouter } from '@/utils/common/withMemoryRouter';
 import { Container } from '@mui/material';
-import type { Args, StoryFn, StoryObj } from '@storybook/react';
+import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { ReactElement } from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { BrokerHub } from './BrokerHub.component';
 import { commercialResources, consumerResources } from './BrokerHub.fixtures';
 
@@ -12,10 +11,11 @@ const meta = {
   decorators: [
     (Story: StoryFn) => (
       <Container sx={{ display: 'flex', height: '100vh' }}>
-        <Story />
+        <MemoryRouter initialEntries={['/broker-hub']}>
+          <Story />
+        </MemoryRouter>
       </Container>
     ),
-    (Story: StoryFn, args: Args) => withMemoryRouter(Story, ['/broker-hub'])(args) as ReactElement,
   ],
   tags: ['features', 'brokerhub', 'autodocs'],
 };

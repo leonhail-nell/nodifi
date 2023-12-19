@@ -1,13 +1,14 @@
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { LenderResultsDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 import { ServiceabilityCalculator } from './ServiceabilityCalculator.component';
 
 describe('ServiceabilityCalculatorFormWrapper', () => {
-  const WrappedComponent = withBaseProviders(ServiceabilityCalculator, {
-    baseUrl: 'http://localhost/',
-    token: '',
-  });
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <ServiceabilityCalculator />
+    </BaseProvider>
+  );
 
   before(() => {
     cy.mockEndpoint([

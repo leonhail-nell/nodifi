@@ -1,12 +1,13 @@
 import { TaxInvoiceRequest } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { CustomerDataFactory, LenderDataFactory, UserDataFactory, UserListDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 
 describe('TaxInvoiceRequest', () => {
-  const WrappedComponent = withBaseProviders(
-    () => <TaxInvoiceRequest applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770" />,
-    { baseUrl: 'http://localhost/', token: '' }
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <TaxInvoiceRequest applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770" />
+    </BaseProvider>
   );
 
   before(() => {

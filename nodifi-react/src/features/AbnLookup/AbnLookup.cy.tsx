@@ -1,10 +1,14 @@
 import { AbnLookup } from '@/features';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { BusinessEntityDataFactory, SearchResultsDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 
 describe('AbnLookup', () => {
-  const WrappedComponent = withBaseProviders(AbnLookup, { baseUrl: 'http://localhost/', token: '' });
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <AbnLookup />
+    </BaseProvider>
+  );
 
   before(() => {
     cy.mockEndpoint([

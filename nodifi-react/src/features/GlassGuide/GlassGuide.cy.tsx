@@ -1,10 +1,14 @@
 import { GlassGuide } from '@/components';
-import { withBaseProviders } from '@/utils';
+import { BaseProvider } from '@/providers';
 import { faker } from '@faker-js/faker';
 import { HttpResponse, http } from 'msw';
 
 describe('ApplicantSituationForm', () => {
-  const WrappedComponent = withBaseProviders(GlassGuide, { baseUrl: 'http://localhost/', token: '' });
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <GlassGuide />
+    </BaseProvider>
+  );
 
   before(() => {
     cy.mockEndpoint([
