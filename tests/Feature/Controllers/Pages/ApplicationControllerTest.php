@@ -176,6 +176,24 @@ class ApplicationControllerTest extends TenantedTestCase
      *
      * @dataProvider listDataProvider
      */
+    public function it_returns_validation_error_for_per_page()
+    {
+        $this
+            ->actingAs($this->resolveActor('admin'))
+            ->followingRedirects()
+            ->get(route('inertia.applications.drafts', [
+                'per_page' => 'uh oh',
+            ]))
+            ->assertOk()
+            ->assertInertiaHasPagination($this->paginatedDataKey)
+            ->assertInertiaHasErrors('per_page');
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider listDataProvider
+     */
     public function it_doesnt_display_for_unauthorised_users(string $route, string $component)
     {
         $this

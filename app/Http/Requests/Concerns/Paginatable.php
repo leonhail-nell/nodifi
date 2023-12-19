@@ -19,7 +19,7 @@ trait Paginatable
                 'sometimes',
                 'integer',
             ],
-            $this->perPageParameter => [
+            $this->rowsPerPageParameter => [
                 'sometimes',
                 'integer',
             ],
