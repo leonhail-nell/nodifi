@@ -20,6 +20,7 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static self horseFloat()
  * @method static self mower()
  * @method static self tractor()
+ * @method static self trailer()
  * @method static bool isMotorvehicle(int|string $value = null)
  * @method static bool isMotorbike(int|string $value = null)
  * @method static bool isCaravan(int|string $value = null)
@@ -30,6 +31,7 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static bool isHorseFloat(int|string $value = null)
  * @method static bool isMower(int|string $value = null)
  * @method static bool isTractor(int|string $value = null)
+ * @method static bool isTrailer(int|string $value = null)
  */
 class AssetType extends BaseEnum implements Nodifiable
 {

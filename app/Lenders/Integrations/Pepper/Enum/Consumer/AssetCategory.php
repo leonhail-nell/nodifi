@@ -15,11 +15,13 @@ use Spatie\Enum\Enum as BaseEnum;
  * @method static self caravan()
  * @method static self marine()
  * @method static self otherGoods()
+ * @method static self otherGoodsPrimary()
  * @method static bool isMotorvehicle(int|string $value = null)
  * @method static bool isMotorbike(int|string $value = null)
  * @method static bool isCaravan(int|string $value = null)
  * @method static bool isMarine(int|string $value = null)
  * @method static bool isOtherGoods(int|string $value = null)
+ * @method static self isOtherGoodsPrimary(int|string $value = null)
  */
 class AssetCategory extends BaseEnum implements Nodifiable
 {
@@ -38,6 +40,7 @@ class AssetCategory extends BaseEnum implements Nodifiable
             Purchase::camperTrailer()->value => static::caravan()->value,
             Purchase::caravan()->value => static::caravan()->value,
             Purchase::jetski()->value => static::marine()->value,
+            Purchase::lightTrailer()->value => static::otherGoodsPrimary()->value,
         ];
     }
 
@@ -58,6 +61,7 @@ class AssetCategory extends BaseEnum implements Nodifiable
             'motorbike' => 'MOTORBIKE',
             'caravan' => 'CARAVAN',
             'marine' => 'MARINE',
+            'otherGoodsPrimary' => 'OTHER GOODS PRIMARY',
         ];
     }
 }
