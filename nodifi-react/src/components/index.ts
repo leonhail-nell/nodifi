@@ -8,6 +8,7 @@ export * from './GlassGuide';
 export * from './Quotes';
 export * from './Securities';
 export * from './ServiceabilityCalculator';
+export * from './SimpleKYC';
 export * from './Tables';
 export * from './TaxInvoiceRequest';
 export * from './YTDPayCalculator';

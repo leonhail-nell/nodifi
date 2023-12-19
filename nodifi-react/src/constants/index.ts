@@ -6,3 +6,4 @@ export * from './lenders';
 export * from './loans';
 export * from './motion';
 export * from './quotes';
+export * from './simplekyc';

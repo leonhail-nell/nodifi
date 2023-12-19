@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import FlexAppIFrame from '@/Components/Common/FlexAppIFrame.vue';
+import ReactWrapper from '@/Components/React/ReactWrapper.vue';
 import { Head } from '@inertiajs/vue3';
+import { SimpleKYC } from 'nodifi-react';
 
 defineProps<{
   nodifiCloudAccessToken: string;
@@ -9,6 +10,5 @@ defineProps<{
 
 <template>
   <Head title="SimpleKYC" />
-
-  <FlexAppIFrame :token="nodifiCloudAccessToken" source="simplekyc" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="SimpleKYC" />
 </template>

@@ -10,3 +10,10 @@ export const DEFAULT_INDEX = 0;
 export const DateFormat = {
   DAY_MONTH_YEAR: 'dd/MM/yyyy',
 };
+
+export const SortOrder = {
+  asc: 'asc',
+  desc: 'desc',
+} as const;
+export type KeyOfSortOrder = keyof typeof SortOrder;
+export type TypeOfSortOrder = (typeof SortOrder)[KeyOfSortOrder];

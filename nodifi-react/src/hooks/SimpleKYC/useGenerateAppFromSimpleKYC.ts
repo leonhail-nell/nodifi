@@ -1,0 +1,24 @@
+import { useHttpClientContext } from '@/providers';
+import { useMutation } from '@tanstack/react-query';
+
+export interface GenerateAppFromSimpleKYCRequest {
+  group: number;
+}
+
+export interface GenerateAppFromSimpleKYCData {
+  id: number;
+  name: string;
+  links: unknown;
+}
+export interface GenerateAppFromSimpleKYCResponse {
+  data: GenerateAppFromSimpleKYCData;
+}
+
+export const useGenerateAppFromSimpleKYC = (id: string) => {
+  const { client } = useHttpClientContext();
+  return useMutation({
+    mutationKey: ['useGenerateAppFromSimpleKYC'],
+    mutationFn: async (data: GenerateAppFromSimpleKYCRequest) =>
+      client.post<GenerateAppFromSimpleKYCResponse, GenerateAppFromSimpleKYCRequest>(`kyc/${id}/applications`, data),
+  });
+};

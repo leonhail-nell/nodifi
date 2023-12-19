@@ -1,6 +1,7 @@
 export const EasingValue = {
   Default: [0.175, 0.85, 0.42, 0.96],
   Spring: [0.175, 0.85, 0.2, 1.15],
+  Linear: [0, 0, 1, 1],
 } as const;
 
 export const MotionDefaults = {
@@ -37,9 +38,19 @@ export const createStretchMotion = (custom: CustomMotion, duration = 0.2) => ({
   transition: { duration, ease: EasingValue.Spring },
 });
 
+export const createSpinMotion = (custom: CustomMotion, duration = 1) => ({
+  transform: `rotate(${custom.value ?? -360}deg)`,
+  transition: {
+    duration,
+    ease: EasingValue.Linear,
+    repeat: Infinity,
+  },
+});
+
 export const MotionVariants = {
   fade: (custom: CustomMotion) => createFadeMotion(custom, 0.1),
   slide: (custom: CustomMotion) => createSlideMotion(custom, 0.2),
   rotate: (custom: CustomMotion) => createRotateMotion(custom, 0.2),
   stretch: (custom: CustomMotion) => createStretchMotion(custom, 0.2),
+  spin: (custom: CustomMotion) => createSpinMotion(custom, 1),
 };

@@ -1,9 +1,11 @@
 import {
   Autocomplete,
   Button,
+  Chip,
   CssBaseline,
   FormHelperText,
   FormLabel,
+  IconButton,
   Select,
   TableCell,
   TableRow,
@@ -23,6 +25,8 @@ export const componentsOverride = (theme: Theme) => {
     CssBaseline(theme),
     Autocomplete(theme),
     TableCell(theme),
-    TableRow(theme)
+    TableRow(theme),
+    IconButton(),
+    Chip(theme)
   );
 };

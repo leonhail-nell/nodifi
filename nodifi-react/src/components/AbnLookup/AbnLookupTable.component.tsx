@@ -13,7 +13,10 @@ export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTab
             {headers?.length &&
               headers.map((header) => (
                 <TableCell
-                  sx={{ backgroundColor: '#E0E0E0', py: '10px' }}
+                  sx={(theme) => ({
+                    backgroundColor: theme.palette.grey[100],
+                    py: '10px',
+                  })}
                   key={header.id}
                   align={header.align}
                   style={{ minWidth: header.minWidth }}

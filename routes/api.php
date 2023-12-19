@@ -279,6 +279,20 @@ Route::middleware([
         Route::prefix('calculators')->group(function () {
             Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
         });
+
+        // Simple KYC Tool.
+        Route::prefix('kyc')->name('kyc.')->group(function () {
+            Route::post('/search', KycSearchController::class)->name('search');
+
+            Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
+            Route::post('/', [KycLookupController::class, 'store'])->name('lookups.store');
+            Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
+            Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
+        });
+
+        Route::resource('connector-types', ConnectorTypesController::class)->only('index');
+        Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
+
     });
 
     Route::middleware([

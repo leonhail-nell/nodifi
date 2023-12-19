@@ -12,4 +12,5 @@ export * from './useLenders';
 export * from './useSecurities';
 export * from './useServiceabilityCalculator';
 export * from './useStepper';
+export * from './useUserConnectors';
 export * from './useYTDPayCalculator';

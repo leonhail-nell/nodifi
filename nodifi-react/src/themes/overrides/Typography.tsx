@@ -3,6 +3,7 @@ import { Theme } from '@mui/material/styles';
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
     custom: true;
+    small: true;
   }
 }
 

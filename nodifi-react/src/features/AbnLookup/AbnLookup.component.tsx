@@ -85,8 +85,12 @@ export const AbnLookup = (): ReactElement => {
             onSearch={(value) => handleSearch(value)}
             endInputAdornment={
               filteredNameResult ? (
-                <Stack direction="row" spacing={1}>
-                  <Box sx={{ py: '9px', fontSize: '10.5px' }}>{filteredNameResult.length} Results</Box>
+                <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
+                  <Box>
+                    <Typography fontSize={12} sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
+                      {filteredNameResult.length} {filteredNameResult.length === 1 ? 'Result' : 'Results'}
+                    </Typography>
+                  </Box>
                   <ActiveFilter
                     data={filter}
                     onChange={(data) =>
@@ -102,17 +106,17 @@ export const AbnLookup = (): ReactElement => {
                   <IconButton
                     aria-label="sort"
                     size="small"
-                    sx={{ borderRadius: '5px', height: '38px', px: '1px' }}
+                    sx={{ borderRadius: '5px', height: '38px' }}
                     onClick={() => setAscOrder(!ascOrder)}
                   >
                     {ascOrder ? (
                       <div>
-                        <Straight sx={{ width: '16px', rotate: '180deg', mr: '-7px' }} />
+                        <Straight sx={{ width: '16px', rotate: '180deg', mr: '-5px' }} />
                         <Sort sx={{ width: '18px' }} />
                       </div>
                     ) : (
                       <div>
-                        <Straight sx={{ width: '16px', marginRight: '-7px' }} />
+                        <Straight sx={{ width: '16px', mr: '-5px' }} />
                         <Sort sx={{ width: '18px' }} />
                       </div>
                     )}

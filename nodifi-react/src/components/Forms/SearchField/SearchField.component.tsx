@@ -6,9 +6,7 @@ import { SearchFieldProps } from './SearchField.types';
 export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFieldProps): ReactElement => {
   const handleSearch = useCallback(
     (event: ChangeEvent<HTMLInputElement>) => {
-      if (event.target.value) {
-        onSearch(event.target.value);
-      }
+      onSearch(event.target?.value);
     },
     [onSearch]
   );
@@ -20,25 +18,24 @@ export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFiel
           {...rest}
           id="SearchField"
           placeholder="Search"
-          variant="standard"
+          variant="filled"
+          hiddenLabel
           fullWidth
-          sx={{
-            '& .MuiInputBase-root': {
-              height: '45px',
-            },
-          }}
           onChange={handleSearch}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ width: '18px', ml: '10px' }} />
+                <SearchIcon sx={{ width: '24px' }} />
               </InputAdornment>
             ),
-            endAdornment: (
-              <InputAdornment position="end" sx={{ mr: '10px' }}>
-                {endInputAdornment}
-              </InputAdornment>
-            ),
+            endAdornment: <InputAdornment position="end">{endInputAdornment}</InputAdornment>,
+            sx: (theme) => ({
+              bgcolor: 'transparent',
+              ':before': { borderBottomColor: theme.palette.grey[300] },
+              '&::placeholder': {
+                color: 'red',
+              },
+            }),
           }}
         />
       </Stack>

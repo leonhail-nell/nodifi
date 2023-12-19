@@ -51,4 +51,8 @@ export const typography = {
     fontSize: '2.5rem',
     fontWeight: 600,
   },
+  small: {
+    color: 'rgba(0, 0, 0, 0.6)',
+    fontSize: '0.86rem',
+  },
 } as const;
