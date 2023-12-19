@@ -28,7 +28,7 @@ nodifi-react/src/types/enums.ts
 /public/storybook
 /public/vendor/xhprof
 /public/widget
-/public/nodifi
+/public/nodifi-react
 /storage/*.key
 /storage/*.pem
 /storage/tenant*

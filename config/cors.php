@@ -66,5 +66,6 @@ return [
         '/widget/initialize',
         '/widget/run-quote',
         '/widget/submit',
+        '/nodifi-react/remoteEntry.js',
     ],
 ];

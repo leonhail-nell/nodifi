@@ -95,6 +95,13 @@ Route::middleware([
 });
 
 Route::middleware([
+    PreventAccessFromTenantDomains::class,
+    'throttle',
+])->prefix('nodifi-react')->name('nodifi-react.')->group(function () {
+    Route::get('/remoteEntry.js', [ServeScriptController::class, 'remote']);
+});
+
+Route::middleware([
     InitializeTenancyByDomain::class,
     PreventAccessFromCentralDomains::class,
     'throttle:tenant',

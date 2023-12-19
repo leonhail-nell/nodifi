@@ -32,4 +32,16 @@ class ServeScriptController extends Controller
             )
             ->header('Content-Type', 'text/javascript; charset=UTF-8');
     }
+
+    public function remote()
+    {
+        return response()
+            ->make(
+                Storage::build([
+                    'driver' => 'local',
+                    'root' => public_path(),
+                ])->get('nodifi-react/assets/remoteEntry.js')
+            )
+            ->header('Content-Type', 'text/javascript; charset=UTF-8');
+    }
 }
