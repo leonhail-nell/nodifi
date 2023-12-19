@@ -19,7 +19,7 @@ import cba from '../../../public/assets/lender/img/lender-logo-cba.png';
 import cba2 from '../../../public/assets/lender/img/lender-logo-cba_2.png';
 import cfa from '../../../public/assets/lender/img/lender-logo-cfa.png';
 import choice from '../../../public/assets/lender/img/lender-logo-choice.png';
-import dynamoney from '../../../public/assets/lender/img/lender-logo-dynamoney.png';
+import dynamoney from '../../../public/assets/lender/img/lender-logo-dynamoney.svg';
 import earlypay from '../../../public/assets/lender/img/lender-logo-earlypay.png';
 import earlypayWhite from '../../../public/assets/lender/img/lender-logo-earlypay_white.png';
 import emotor from '../../../public/assets/lender/img/lender-logo-emotor.png';
@@ -107,7 +107,7 @@ export const LenderLogos = {
   Gedda: gedda,
   'Green Light Auto': greenlight,
   GROW: grow,
-  dynamoney: dynamoney,
+  Dynamoney: dynamoney,
   'Judo Bank': judobank,
   Latitude: latitude,
   Liberty: liberty,
