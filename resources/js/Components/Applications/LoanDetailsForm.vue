@@ -70,9 +70,6 @@ const v = useVuelidate(
     actual_term_months: {
       required: helpers.withMessage('Please select a Loan Term.', required),
     },
-    actual_balloon: {
-      required: helpers.withMessage('Please enter a Balloon.', required),
-    },
     actual_customer_rate: {
       required: helpers.withMessage('Please enter a Loan Rate.', required),
     },
@@ -105,9 +102,6 @@ const v = useVuelidate(
     },
     actual_ppsr_fee: {
       required: helpers.withMessage('Please enter a PPSR Fee.', required),
-    },
-    sale_type: {
-      required: helpers.withMessage('Please select a Sale Type.', required),
     },
   },
   form
