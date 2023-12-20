@@ -5,13 +5,17 @@ declare(strict_types=1);
 namespace App\Data\Quotes;
 
 use App\Models\Application\QuoteSetting;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
 use DateTimeImmutable;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 
-class QuoteSettingData extends Data
+class QuoteSettingData extends Data implements HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
+
     public function __construct(
         public int $id,
         public string $user,

@@ -1,0 +1,176 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [],
+                "requestBody": {
+                    "description": "An example request body.",
+                    "content": {
+                        "application\/json": {
+                            "schema": {
+                                "$ref": "#\/components\/schemas\/DummyResolvedRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": [],
+                "tags": [
+                    "Ungrouped Endpoints"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DummyResolvedRequest": {
+                "type": "object",
+                "properties": {
+                    "dummyInteger": {
+                        "type": "integer"
+                    },
+                    "dummyNumeric": {
+                        "type": "number"
+                    },
+                    "dummyBoolean": {
+                        "type": "boolean"
+                    },
+                    "dummyDecimal": {
+                        "type": "number"
+                    },
+                    "dummyArray": {
+                        "type": "array",
+                        "items": {
+                            "type": "number"
+                        }
+                    },
+                    "stringWithSize": {
+                        "type": "string",
+                        "minimum": "256",
+                        "maximum": "256"
+                    },
+                    "stringWithBetween": {
+                        "type": "string",
+                        "minimum": "20",
+                        "maximum": "30"
+                    },
+                    "dummyArrayInteger": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "dummyArrayString": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minimum": "5",
+                            "maximum": "5"
+                        }
+                    },
+                    "dummyArrayBoolean": {
+                        "type": "array",
+                        "items": {
+                            "type": "boolean"
+                        }
+                    },
+                    "dummySet": {
+                        "type": "string",
+                        "enum": [
+                            "1",
+                            "2",
+                            "3"
+                        ]
+                    },
+                    "dummyDate": {
+                        "type": "string"
+                    },
+                    "dummyFormattedDate": {
+                        "type": "string"
+                    },
+                    "dummyMinimumValue": {
+                        "type": "integer",
+                        "minimum": "2"
+                    },
+                    "dummyMinimumValueFloat": {
+                        "type": "number",
+                        "minimum": "2.7"
+                    },
+                    "dummyMaximumValue": {
+                        "type": "integer",
+                        "minimum": "1",
+                        "maximum": "2"
+                    },
+                    "dummyMaximumValueFloat": {
+                        "type": "number",
+                        "minimum": "0.8",
+                        "maximum": "2.7"
+                    },
+                    "dummyBackedEnum": {
+                        "type": "string",
+                        "enum": [
+                            "foo",
+                            "bar"
+                        ]
+                    },
+                    "dummySpatieEnum": {
+                        "type": "string",
+                        "enum": [
+                            "foo",
+                            "bar"
+                        ]
+                    }
+                },
+                "required": [
+                    "dummyInteger",
+                    "dummyArray",
+                    "dummyArrayInteger",
+                    "dummyArrayString"
+                ],
+                "example": {
+                    "dummyInteger": 6,
+                    "dummyNumeric": 6.25,
+                    "dummyBoolean": true,
+                    "dummyDecimal": 6.25,
+                    "dummyArray": [
+                        6.25
+                    ],
+                    "stringWithSize": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in",
+                    "stringWithBetween": "Lorem ipsum dolor si",
+                    "dummyArrayInteger": [
+                        6
+                    ],
+                    "dummyArrayString": [
+                        "Lorem"
+                    ],
+                    "dummyArrayBoolean": [
+                        true
+                    ],
+                    "dummySet": "1",
+                    "dummyDate": "1970-01-01T00:00:00+00:00",
+                    "dummyFormattedDate": "1970-01-01",
+                    "dummyMinimumValue": 8,
+                    "dummyMinimumValueFloat": 8.25,
+                    "dummyMaximumValue": 1,
+                    "dummyMaximumValueFloat": 1.25,
+                    "dummyBackedEnum": "foo",
+                    "dummySpatieEnum": "foo"
+                }
+            }
+        }
+    },
+    "tags": []
+}

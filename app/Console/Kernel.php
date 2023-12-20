@@ -11,6 +11,10 @@ use Laravel\Horizon\Console\SnapshotCommand;
 
 class Kernel extends ConsoleKernel
 {
+    protected $commands = [
+        \App\OpenApi\Commands\GenerateDocumentation::class,
+    ];
+
     /**
      * Define the application's command schedule.
      */

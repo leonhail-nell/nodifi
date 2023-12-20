@@ -70,6 +70,14 @@ jobs:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
         run: |
           npx datadog-ci sourcemaps upload ./public/build/assets --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
+      - name: Generate OpenAPI
+        run: |
+          php artisan openapi:generate
+      - name: Generate Swagger UI
+        uses: Legion2/swagger-ui-action@v1
+        with:
+          output: public/openapi
+          spec-file: storage/app/docs/openapi.json
       - name: Create Tar Artifact
         run: |
           cd ..

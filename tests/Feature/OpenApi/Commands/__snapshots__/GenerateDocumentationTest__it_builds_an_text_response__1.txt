@@ -1,0 +1,239 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "requiredQueryParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": "im_a_query_param",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "optionalQueryParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": false,
+                        "example": "foobarbaz",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "booleanQueryParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": true,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "arrayQueryParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": [
+                            12
+                        ],
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    {
+                        "name": "floatQueryParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": 123.56,
+                        "schema": {
+                            "type": "number",
+                            "minimum": 100
+                        }
+                    },
+                    {
+                        "name": "integerQueryParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": 12,
+                        "schema": {
+                            "type": "integer",
+                            "maximum": 99
+                        }
+                    },
+                    {
+                        "name": "backedEnumBodyParameter",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": "foo",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "foo",
+                                "bar"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "requiredHeader",
+                        "in": "header",
+                        "description": "",
+                        "required": true,
+                        "example": "X-TEST-HEADER",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "optionalHeader",
+                        "in": "header",
+                        "description": "",
+                        "required": false,
+                        "example": "X-TEST-HEADER",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "",
+                    "content": {
+                        "text\/plain": {
+                            "schema": {
+                                "$ref": "#\/components\/schemas\/DummyRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "text\/plain": {
+                                "schema": {
+                                    "$ref": "#\/components\/schemas\/DummyData"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Ungrouped Endpoints"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DummyRequest": {
+                "type": "object",
+                "properties": {
+                    "requiredBodyParameter": {
+                        "type": "string"
+                    },
+                    "optionalBodyParameter": {
+                        "type": "string"
+                    },
+                    "booleanBodyParameter": {
+                        "type": "boolean"
+                    },
+                    "arrayBodyParameter": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "integerBodyParameter": {
+                        "type": "integer"
+                    },
+                    "floatBodyParameter": {
+                        "type": "number"
+                    },
+                    "backedEnumBodyParameter": {
+                        "type": "string",
+                        "enum": [
+                            "foo",
+                            "bar"
+                        ]
+                    },
+                    "objectBodyParameter": {
+                        "$ref": "#\/components\/schemas\/DummyData"
+                    },
+                    "arrayObjectBodyParameter": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#\/components\/schemas\/DummyData"
+                        }
+                    }
+                },
+                "required": [
+                    "requiredBodyParameter",
+                    "booleanBodyParameter",
+                    "arrayBodyParameter",
+                    "integerBodyParameter",
+                    "floatBodyParameter",
+                    "backedEnumBodyParameter",
+                    "objectBodyParameter"
+                ],
+                "example": {
+                    "requiredBodyParameter": "im_a_body_param",
+                    "optionalBodyParameter": "im_a_body_param",
+                    "booleanBodyParameter": false,
+                    "arrayBodyParameter": [
+                        "foo"
+                    ],
+                    "integerBodyParameter": 1,
+                    "floatBodyParameter": 1,
+                    "backedEnumBodyParameter": "foo",
+                    "objectBodyParameter": {
+                        "test": "foobarbaz"
+                    },
+                    "arrayObjectBodyParameter": [
+                        {
+                            "test": "foobarbaz"
+                        }
+                    ]
+                }
+            },
+            "DummyData": {
+                "type": "object",
+                "properties": {
+                    "test": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "test"
+                ],
+                "example": {
+                    "test": "foobarbaz"
+                }
+            }
+        }
+    },
+    "tags": []
+}

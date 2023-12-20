@@ -1,0 +1,163 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [],
+                "requestBody": [],
+                "responses": {
+                    "200": {
+                        "description": "An example request body.",
+                        "content": {
+                            "application\/json": {
+                                "schema": {
+                                    "$ref": "#\/components\/schemas\/DummyResolvedData"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "Ungrouped Endpoints"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DummyResolvedData": {
+                "type": "object",
+                "properties": {
+                    "before": {
+                        "type": "string"
+                    },
+                    "stringValue": {
+                        "type": "string"
+                    },
+                    "intValue": {
+                        "type": "integer"
+                    },
+                    "boolValue": {
+                        "type": "boolean"
+                    },
+                    "floatValue": {
+                        "type": "number"
+                    },
+                    "backedEnumValue": {
+                        "type": "string",
+                        "enum": [
+                            "foo",
+                            "bar"
+                        ]
+                    },
+                    "backedEnumIntValue": {
+                        "type": "integer",
+                        "enum": [
+                            42,
+                            99
+                        ]
+                    },
+                    "dataValue": {
+                        "$ref": "#\/components\/schemas\/DummyData"
+                    },
+                    "nullableData": {
+                        "$ref": "#\/components\/schemas\/DummyData"
+                    },
+                    "nullableString": {
+                        "type": "string"
+                    },
+                    "spatieEnum": {
+                        "type": "string",
+                        "enum": [
+                            "foo",
+                            "bar"
+                        ]
+                    },
+                    "dataCollection": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#\/components\/schemas\/DummyData"
+                        }
+                    },
+                    "arrayValue": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "after": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "before",
+                    "stringValue",
+                    "intValue",
+                    "boolValue",
+                    "floatValue",
+                    "backedEnumValue",
+                    "backedEnumIntValue",
+                    "dataValue",
+                    "spatieEnum",
+                    "dataCollection",
+                    "arrayValue",
+                    "after"
+                ],
+                "example": {
+                    "before": "foobarbaz",
+                    "stringValue": "Lorem ipsum",
+                    "intValue": 6,
+                    "boolValue": true,
+                    "floatValue": 6.25,
+                    "backedEnumValue": "foo",
+                    "backedEnumIntValue": 42,
+                    "dataValue": {
+                        "test": "foobarbaz"
+                    },
+                    "nullableData": {
+                        "test": "foobarbaz"
+                    },
+                    "nullableString": "Lorem ipsum",
+                    "spatieEnum": "foo",
+                    "dataCollection": [
+                        {
+                            "test": "foobarbaz"
+                        }
+                    ],
+                    "arrayValue": [
+                        "Lorem ipsum"
+                    ],
+                    "after": "foobarbaz"
+                }
+            },
+            "DummyData": {
+                "type": "object",
+                "properties": {
+                    "test": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "test"
+                ],
+                "example": {
+                    "test": "foobarbaz"
+                }
+            }
+        }
+    },
+    "tags": []
+}

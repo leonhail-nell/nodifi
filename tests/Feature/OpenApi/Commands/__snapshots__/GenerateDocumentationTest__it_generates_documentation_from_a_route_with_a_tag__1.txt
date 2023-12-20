@@ -1,0 +1,67 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [],
+                "requestBody": [],
+                "responses": [],
+                "tags": [
+                    "Tag Test"
+                ]
+            }
+        },
+        "\/test\/route2": {
+            "get": {
+                "summary": "Path Test 2",
+                "operationId": "test.route2",
+                "description": "",
+                "parameters": [],
+                "requestBody": [],
+                "responses": [],
+                "tags": [
+                    "Tag Test 2"
+                ]
+            }
+        },
+        "\/test\/route3": {
+            "get": {
+                "summary": "Path Test 2",
+                "operationId": "test.route3",
+                "description": "",
+                "parameters": [],
+                "requestBody": [],
+                "responses": [],
+                "tags": [
+                    "Tag Test"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": []
+    },
+    "tags": [
+        {
+            "name": "Tag Test",
+            "description": "This is a test of the tag attribute."
+        },
+        {
+            "name": "Tag Test 2",
+            "description": "This is a test of the tag attribute."
+        }
+    ]
+}

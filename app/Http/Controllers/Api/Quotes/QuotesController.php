@@ -11,7 +11,9 @@ use App\Actions\Quotes\GenerateQuotePDF;
 use App\Actions\Quotes\ListQuotes;
 use App\Actions\Quotes\RunQuote;
 use App\Actions\Users\GetAccessibleUsers;
+use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\QuoteSettingDetailedData;
+use App\Data\Quotes\ResultData;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\TermRequested;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
@@ -28,16 +30,31 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\OpenApi\Attributes\Operation;
+use App\OpenApi\Attributes\Request;
+use App\OpenApi\Attributes\Response;
+use App\OpenApi\Attributes\Tag;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 class QuotesController
 {
+    #[Operation('Read Quotes')]
+    #[Tag('Quotes')]
+    #[Request(ListQuotesRequest::class)]
+    #[Response(QuoteSettingData::class, isPaginated: true)]
     public function index(ListQuotesRequest $request, ListQuotes $listQuotes)
     {
         return $listQuotes($request, $request->integer('template'));
     }
 
+    #[Operation('Run Quote')]
+    #[Tag('Quotes')]
+    #[Request(RunQuoteRequest::class)]
+    #[Response([
+        'results' => [ResultData::class],
+    ])]
     public function run(RunQuoteRequest $request, RunQuote $runQuote)
     {
         return [
@@ -46,11 +63,18 @@ class QuotesController
         ];
     }
 
+    #[Operation('Create Quote')]
+    #[Tag('Quotes')]
+    #[Request(RunQuoteRequest::class)]
+    #[Response(QuoteSettingData::class, status: HttpResponse::HTTP_CREATED)]
     public function store(RunQuoteRequest $request, CreateQuoteSetting $createQuoteSetting)
     {
         return $createQuoteSetting($request);
     }
 
+    #[Operation('Read Quote')]
+    #[Tag('Quotes')]
+    #[Response(QuoteSettingDetailedData::class)]
     public function show(QuoteSetting $quoteSetting, GetAccessibleUsers $getAccessibleUsers)
     {
         abort_unless(
@@ -66,6 +90,10 @@ class QuotesController
         return QuoteSettingDetailedData::fromQuoteSetting($quoteSetting);
     }
 
+    #[Operation('Update Quote')]
+    #[Tag('Quotes')]
+    #[Request(EditQuoteRequest::class)]
+    #[Response(QuoteSettingDetailedData::class)]
     public function edit(QuoteSetting $quoteSetting, EditQuoteRequest $request, EditQuote $editQuote, GetAccessibleUsers $getAccessibleUsers, QuoteController $proxy)
     {
         abort_unless(
@@ -123,6 +151,11 @@ class QuotesController
         return QuoteSettingDetailedData::fromQuoteSetting($newQuoteSetting);
     }
 
+    #[Operation('Generate PDF')]
+    #[Tag('Quotes')]
+    #[Response([
+        'file-url' => 'https://nodifi.cloud/path/to/pdf',
+    ])]
     public function generatePDF(QuoteSetting $quoteSetting, GenerateQuotePDF $generateQuotePDF, GenerateQuotePDFRequest $request, GetAccessibleUsers $getAccessibleUsers)
     {
         abort_unless(
@@ -138,6 +171,9 @@ class QuotesController
         return $generateQuotePDF($quoteSetting->id, $request->input('lenders'));
     }
 
+    #[Operation('Delete Quote')]
+    #[Tag('Quotes')]
+    #[Response(description: 'Returns an empty 200 response on success.')]
     public function destroy(QuoteSetting $quoteSetting, DeleteQuote $deleteQuote)
     {
         return $deleteQuote($quoteSetting);

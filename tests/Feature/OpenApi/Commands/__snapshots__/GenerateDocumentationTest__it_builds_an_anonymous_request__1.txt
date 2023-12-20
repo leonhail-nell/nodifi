@@ -1,0 +1,195 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "stringData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": "testing...",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "intData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": 1,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "floatData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": 12.34,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "booleanData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "schemaData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": {
+                            "test": "foobarbaz"
+                        },
+                        "schema": {
+                            "$ref": "#\/components\/schemas\/DummyData"
+                        }
+                    },
+                    {
+                        "name": "listData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": [
+                            {
+                                "test": "foobarbaz"
+                            }
+                        ],
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#\/components\/schemas\/DummyData"
+                            }
+                        }
+                    },
+                    {
+                        "name": "enumData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": "foo",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "nestedData",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": {
+                            "stringData": "testing...",
+                            "intData": 1,
+                            "floatData": 12.34,
+                            "booleanData": false,
+                            "schemaData": {
+                                "test": "foobarbaz"
+                            },
+                            "listData": [
+                                {
+                                    "test": "foobarbaz"
+                                }
+                            ]
+                        },
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "stringData": {
+                                    "type": "string"
+                                },
+                                "intData": {
+                                    "type": "integer"
+                                },
+                                "floatData": {
+                                    "type": "number"
+                                },
+                                "booleanData": {
+                                    "type": "boolean"
+                                },
+                                "schemaData": {
+                                    "$ref": "#\/components\/schemas\/DummyData"
+                                },
+                                "listData": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#\/components\/schemas\/DummyData"
+                                    }
+                                }
+                            },
+                            "required": [
+                                "stringData",
+                                "intData",
+                                "floatData",
+                                "booleanData",
+                                "schemaData",
+                                "listData"
+                            ],
+                            "example": {
+                                "stringData": "testing...",
+                                "intData": 1,
+                                "floatData": 12.34,
+                                "booleanData": false,
+                                "schemaData": {
+                                    "test": "foobarbaz"
+                                },
+                                "listData": [
+                                    {
+                                        "test": "foobarbaz"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "requestBody": [],
+                "responses": [],
+                "tags": [
+                    "Ungrouped Endpoints"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DummyData": {
+                "type": "object",
+                "properties": {
+                    "test": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "test"
+                ],
+                "example": {
+                    "test": "foobarbaz"
+                }
+            }
+        }
+    },
+    "tags": []
+}

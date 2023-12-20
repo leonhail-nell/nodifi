@@ -17,14 +17,18 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class EditQuoteRequest extends FormRequest
+class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
+
     public function rules(): array
     {
         return [

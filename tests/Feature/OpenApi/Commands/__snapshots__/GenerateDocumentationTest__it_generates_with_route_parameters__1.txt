@@ -1,0 +1,53 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route\/{param1}\/{?param2}": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "This is a test of the path attribute.",
+                "parameters": [
+                    {
+                        "name": "param1",
+                        "in": "url",
+                        "description": "",
+                        "required": true,
+                        "example": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "param2",
+                        "in": "url",
+                        "description": "",
+                        "required": false,
+                        "example": "",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": [],
+                "responses": [],
+                "tags": [
+                    "Ungrouped Endpoints"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": []
+    },
+    "tags": []
+}

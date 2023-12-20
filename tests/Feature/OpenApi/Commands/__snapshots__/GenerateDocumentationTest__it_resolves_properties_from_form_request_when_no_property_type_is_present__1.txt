@@ -1,0 +1,56 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API Documentation",
+        "description": "API documentation for the Nodifi platform.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "get": {
+                "summary": "Path Test",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [],
+                "requestBody": {
+                    "description": "An example request body.",
+                    "content": {
+                        "application\/json": {
+                            "schema": {
+                                "$ref": "#\/components\/schemas\/DummyRequestNoPropType"
+                            }
+                        }
+                    }
+                },
+                "responses": [],
+                "tags": [
+                    "Ungrouped Endpoints"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "DummyRequestNoPropType": {
+                "type": "object",
+                "properties": {
+                    "dummyInteger": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "dummyInteger"
+                ],
+                "example": {
+                    "dummyInteger": 6
+                }
+            }
+        }
+    },
+    "tags": []
+}

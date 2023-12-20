@@ -19,14 +19,17 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class RunQuoteRequest extends FormRequest implements CanRunQuotes
+class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
     use CreatesQuote;
 
     public function rules(): array

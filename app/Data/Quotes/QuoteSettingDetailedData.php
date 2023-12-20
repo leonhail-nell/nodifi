@@ -10,13 +10,17 @@ use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
 use DateTimeImmutable;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 
-class QuoteSettingDetailedData extends Data
+class QuoteSettingDetailedData extends Data implements HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
+
     public function __construct(
         public int $id,
         public string $user,
