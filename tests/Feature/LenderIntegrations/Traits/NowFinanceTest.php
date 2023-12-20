@@ -511,6 +511,35 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertSame('other', $result['previous_employment_status']);
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider personalLoanReasonProvider
+     */
+    public function it_correctly_set_loan_purpose_description_as_personal_loan_reason_when_its_not_being_set(
+        string $personalLoanReason,
+        string $expectedMapping,
+        string $expectedLoanDescription
+    ): void {
+        Carbon::setTestNow('2023-06-20');
+        $application = Application::factory()->consumerIndividual()->create();
+
+        $application->loan->update([
+            'personal_loan_reason' => $personalLoanReason,
+            'lender' => [
+                'nowFinance' => [
+                    'otherLoanPurposeDescription' => null,
+                ],
+            ],
+        ]);
+
+        $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
+        $payload = $accessSeeker->setPayload();
+
+        $this->assertSame($expectedMapping, $payload['loan_purpose']->value);
+        $this->assertSame($expectedLoanDescription, $payload['loan_purpose_description']);
+    }
+
     public function monthlyFrequencyValueProvider(): iterable
     {
         return [
@@ -530,6 +559,15 @@ class NowFinanceTest extends TenantedTestCase
             'Annual' => ['Annual', 'monthly'],
             'Weekly' => ['Weekly', 'monthly'],
             'Fortnightly' => ['Fortnightly', 'monthly'],
+        ];
+    }
+
+    public function personalLoanReasonProvider(): iterable
+    {
+        return [
+            'Vehicle Repairs' => ['Vehicle Repairs', 'Other', 'Vehicle Repairs'],
+            'Solar Energy' => ['Solar Energy', 'Other', 'Solar Energy'],
+            'Tax Debt' => ['Tax Debt', 'Other', 'Tax Debt'],
         ];
     }
 }

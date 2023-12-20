@@ -48,7 +48,7 @@ class AccessSeeker
 
         return array_merge($debtsDetails, $applicantDetails, [
             'loan_purpose' => LoanPurpose::fromNodifi($this->loan->personal_loan_reason),
-            'loan_purpose_description' => $this->loan->lender->nowFinance->otherLoanPurposeDescription,
+            'loan_purpose_description' => $this->loan->lender->nowFinance->otherLoanPurposeDescription ?: $this->loan->personal_loan_reason,
             'loan_amount' => $this->loan->lender_loan_amount ?: 0,
             'term_in_months' => $this->loan->lender_submission_fields->termMonths,
             'billing_frequency' => $this->enums['billing_frequency'][$this->loan->lender_payment_frequency],
