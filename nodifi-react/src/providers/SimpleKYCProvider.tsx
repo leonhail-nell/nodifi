@@ -20,8 +20,8 @@ interface SimpleKYCProviderProps {
 export const SimpleKYCHubContext = createContext<SimpleKYCContextInterface | null>(null);
 
 export const SimpleKYCProvider = ({ children }: SimpleKYCProviderProps): ReactElement => {
-  const { data: currentUser, isSuccess } = useCurrentUser();
-  const { data: connectors } = useUserConnectors({ 'users[]': currentUser?.user.id });
+  const { data: currentUser, isSuccess: isCurrentUserSuccess } = useCurrentUser();
+  const { data: connectors, isSuccess: isConnectorsSuccess } = useUserConnectors({ 'users[]': currentUser?.user.id });
   const [selectedEntity, setSelectedEntity] = useState<SimpleKYCData | null>(null);
   const [groupsDialog, setGroupsDialog] = useState(false);
   const generateApp = useGenerateAppFromSimpleKYC(selectedEntity?.id ?? '');
@@ -49,7 +49,10 @@ export const SimpleKYCProvider = ({ children }: SimpleKYCProviderProps): ReactEl
     [connectors?.data]
   );
 
-  const isReady = useMemo(() => hasConnectors && isSuccess, [hasConnectors, isSuccess]);
+  const isReady = useMemo(
+    () => isConnectorsSuccess && isCurrentUserSuccess,
+    [isConnectorsSuccess, isCurrentUserSuccess]
+  );
 
   const contextValue = useMemo(
     () => ({

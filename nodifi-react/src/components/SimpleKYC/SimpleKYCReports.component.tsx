@@ -54,7 +54,7 @@ export const SimpleKYCReports = () => {
 
   useEffect(() => {
     if (kycStatus === LoadingStatus.Success) {
-      setEntities(kycData?.data ?? []);
+      setEntities(kycData?.data.reverse() ?? []);
       setTableMeta(kycData?.meta);
     }
   }, [kycData, kycStatus, setEntities]);
