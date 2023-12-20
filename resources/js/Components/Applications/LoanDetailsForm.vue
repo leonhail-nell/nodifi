@@ -33,9 +33,10 @@ const { getLenders } = useHttp();
 
 const lendersOptions = ref();
 
-const isPersonalOrBusiness = computed(
-  () =>
-    props.application.type === (NodifiEnumValuesAppLoanType.PersonalLoan || NodifiEnumValuesAppLoanType.BusinessFunding)
+const isPersonalOrBusiness = computed(() =>
+  [NodifiEnumValuesAppLoanType.PersonalLoan, NodifiEnumValuesAppLoanType.BusinessFunding].includes(
+    props.application.type as 'Business Funding' | 'Personal Loan'
+  )
 );
 
 const form = reactive({
@@ -99,9 +100,6 @@ const v = useVuelidate(
     },
     actual_risk_fee: {
       required: helpers.withMessage('Please enter a Risk Fee.', required),
-    },
-    actual_ppsr_fee: {
-      required: helpers.withMessage('Please enter a PPSR Fee.', required),
     },
   },
   form
@@ -219,14 +217,10 @@ onMounted(async () => {
           mode="currency"
           currency="AUD"
           locale="en-AU"
-          :class="[v.actual_balloon.$errors.length && 'p-invalid']"
           placeholder="Balloon"
           :max="100000"
           :min="0"
         />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.actual_balloon.$errors[0]?.$message || '&nbsp;'
-        }}</small>
       </div>
       <div v-else></div>
       <div class="flex flex-col">
@@ -449,7 +443,7 @@ onMounted(async () => {
           v.actual_risk_fee.$errors[0]?.$message || '&nbsp;'
         }}</small>
       </div>
-      <div class="flex flex-col">
+      <div v-if="!isPersonalOrBusiness" class="flex flex-col">
         <p class="text-sm font-bold leading-6">PPSR Fee</p>
         <InputNumber
           v-model="form.actual_ppsr_fee"
@@ -459,14 +453,10 @@ onMounted(async () => {
           mode="currency"
           currency="AUD"
           locale="en-AU"
-          :class="[v.actual_ppsr_fee.$errors.length && 'p-invalid']"
           placeholder="PPSR Fee"
           :max="100000"
           :min="0"
         />
-        <small class="p-error" id="inviteApplicantEmailError">{{
-          v.actual_ppsr_fee.$errors[0]?.$message || '&nbsp;'
-        }}</small>
       </div>
     </div>
     <template #footer>
