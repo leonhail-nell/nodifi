@@ -156,6 +156,7 @@ class InitPageServiceTest extends TenantedTestCase
                                 'active-theme-id' => $group->active_theme_id,
                                 'active-email-theme-id' => $group->active_email_theme_id,
                                 'settings' => null,
+                                'crm' => 'mycrm',
                             ],
                         ],
                     ],
@@ -199,6 +200,7 @@ class InitPageServiceTest extends TenantedTestCase
                                 'active-theme-id' => 1,
                                 'active-email-theme-id' => null,
                                 'settings' => null,
+                                'crm' => 'mycrm',
                             ],
                         ],
                         [
@@ -214,6 +216,7 @@ class InitPageServiceTest extends TenantedTestCase
                                 'active-theme-id' => $group->active_theme_id,
                                 'active-email-theme-id' => $group->active_email_theme_id,
                                 'settings' => null,
+                                'crm' => 'mycrm',
                             ],
                         ],
                     ],

@@ -62,7 +62,13 @@
 							"type": "object"
 						}
 					}
-				}
+				},
+				"crm": {
+				  "type": [
+				    "string",
+				    "null"
+				  ]
+        }
 			}
 		},
 		"relationships": {

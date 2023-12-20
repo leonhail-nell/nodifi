@@ -548,6 +548,12 @@
                               "null",
                               "object"
                             ]
+                          },
+                          "crm": {
+                            "type": [
+                              "null",
+                              "string"
+                            ]
                           }
                         }
                       }

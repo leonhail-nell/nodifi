@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Jobs\Ultimo\SyncApplicationToUltimo;
 use App\Models\Application as Models;
 
 class LoanObserver
@@ -22,6 +23,13 @@ class LoanObserver
                     ? $loan->actualLenderQuoteAlgorithm?->lender_id
                     : $loan->selectedLenderQuoteAlgorithm?->lender_id
             );
+        }
+    }
+
+    public function updated(Models\Loan $loan): void
+    {
+        if ($loan->application?->group?->usesUltimoCrm() && $loan->isDirty()) {
+            SyncApplicationToUltimo::dispatch($loan->application);
         }
     }
 }

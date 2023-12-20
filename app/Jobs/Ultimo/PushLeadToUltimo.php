@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs\Ultimo;
 
 use App\Jobs\Concerns\TagsJobs;
+use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead as NodifiLead;
 use App\Models\Ultimo\Lead;
@@ -16,9 +17,11 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class PushLeadToUlitmo implements ShouldQueue
+class PushLeadToUltimo implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
+
+    private Application $application;
 
     public function __construct(private NodifiLead $lead, private Group $group)
     {
@@ -28,10 +31,16 @@ class PushLeadToUlitmo implements ShouldQueue
         config()->set('eloquent_sf.forrest.credentials', $config);
         config()->set('forrest.credentials', $config);
 
+        $this->application = $lead->application;
+
     }
 
     public function handle(): void
     {
+        if (! $this->application->group->usesUltimoCrm()) {
+            return;
+        }
+
         if (! $this->lead->expanded) {
             $this->lead->update(['should_expand' => true]);
             $this->lead->refresh();

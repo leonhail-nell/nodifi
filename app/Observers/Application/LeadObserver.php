@@ -18,4 +18,5 @@ class LeadObserver
             ))->expandTo($lead);
         }
     }
+
 }

@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Data\Groups\GroupSettingsData;
+use App\Enums\Crm;
 use App\Lodata\LodataReadonly;
 use App\Models\Model;
 use App\Nodifi\Enum\RoleName;
@@ -56,6 +57,7 @@ class Group extends Model implements LodataReadonly
 
     protected $hidden = [
         'settings',
+        'crm',
     ];
 
     /**
@@ -76,6 +78,7 @@ class Group extends Model implements LodataReadonly
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'settings' => GroupSettingsData::class,
+        'crm' => Crm::class,
     ];
 
     /*
@@ -176,5 +179,16 @@ class Group extends Model implements LodataReadonly
             ->where('name', 'like', '%'.$name.'%')
             ->orWhere('slug', 'like', '%'.$name.'%')
         );
+    }
+
+    public function usesMyCrm(): bool
+    {
+        return $this->crm === Crm::MyCRM;
+    }
+
+    public function usesUltimoCrm(): bool
+    {
+
+        return $this->crm === Crm::Ultimo;
     }
 }
