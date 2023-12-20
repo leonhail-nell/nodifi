@@ -36,7 +36,7 @@ export const SimpleKYCSplashScreen = () => {
                   Speak to your BDM today for a demo!
                 </Typography>
               </Stack>
-              <Button variant="contained" size="large" color="primary" href="/integrations">
+              <Button variant="contained" size="large" color="primary" href="/settings/integrations">
                 Integration Settings
               </Button>
             </Grid>
