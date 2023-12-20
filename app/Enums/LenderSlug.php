@@ -33,7 +33,7 @@ enum LenderSlug: string
 
     case FlexiCommercial = 'flexi';
 
-    case Grow = 'grow';
+    case Dynamoney = 'dynamoney';
 
     case Latitude = 'latitude';
 

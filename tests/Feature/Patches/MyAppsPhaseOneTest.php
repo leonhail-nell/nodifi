@@ -169,7 +169,7 @@ class MyAppsPhaseOneTest extends TenantedTestCase
         yield 'Latitude' => ['Latitude', 'nod-asset-latitude'];
         yield 'Resimac' => ['Resimac', 'nod-asset-resimac'];
         yield 'Morris' => ['Morris', 'nod-asset-morris'];
-        yield 'Grow' => ['Grow', 'nod-asset-grow'];
+        yield 'Dynamoney' => ['Dynamoney', 'nod-asset-dynamoney'];
         yield 'Flexi Commercial' => ['Flexi Commercial', 'nod-asset-flexi-commercial'];
         yield 'Selfco Leasing' => ['Selfco Leasing', 'nod-asset-selfco-leasing'];
         yield 'Not set' => [null, null];

@@ -63,7 +63,7 @@ class GenerateQuotePDF
             'api-personal-plenti' => 'Plenti',
             'api-personal-now-finance' => 'Now Finance',
             'api-personal-now-finance' => 'NowFinance',
-            'nod-asset-grow' => 'Grow',
+            'nod-asset-dynamoney' => 'Dynamoney',
             'nod-asset-flexi-commercial' => 'Flexi Commercial',
             'nod-asset-selfco-leasing' => 'Selfco Leasing',
             'nod-asset-finance-one-commercial' => 'Finance One',

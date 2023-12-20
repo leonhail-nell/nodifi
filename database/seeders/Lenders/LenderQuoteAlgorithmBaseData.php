@@ -146,8 +146,8 @@ class LenderQuoteAlgorithmBaseData
             'lender_submission_connector_type_id' => 1,
         ],
         [
-            'slug' => 'nod-asset-grow',
-            'lender_slug' => 'grow',
+            'slug' => 'nod-asset-dynamoney',
+            'lender_slug' => 'dynamoney',
             'lender_submission_connector_type_id' => null,
         ],
         [

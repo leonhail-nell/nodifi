@@ -34,7 +34,7 @@ class SuggestTarget
             case LenderSlug::Metro:
             case LenderSlug::Morris:
             case LenderSlug::Resimac:
-            case LenderSlug::Grow:
+            case LenderSlug::Dynamoney:
             case LenderSlug::SelfcoLeasing:
             case LenderSlug::FlexiCommercial:
             case LenderSlug::Capital:
@@ -52,7 +52,7 @@ class SuggestTarget
             case LenderSlug::Angle:
             case LenderSlug::Westpac:
             case LenderSlug::Metro:
-            case LenderSlug::Grow:
+            case LenderSlug::Dynamoney:
             case LenderSlug::Capital:
             case LenderSlug::FirstMac:
                 return BrokerageAndOriginationInvoiceTarget::Lender;

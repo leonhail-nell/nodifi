@@ -374,10 +374,10 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Grow',
-            'slug' => Enums\LenderSlug::Grow->value,
-            'logo' => 'lender-logo-grow',
-            'business_name' => 'Grow Funding Pty Ltd',
+            'name' => 'Dynamoney',
+            'slug' => Enums\LenderSlug::Dynamoney->value,
+            'logo' => 'lender-logo-dynamoney',
+            'business_name' => 'Dynamoney Funding Pty Ltd',
             'address' => [
                 'street_number' => '4/333',
                 'street_name' => 'George',

@@ -42,7 +42,7 @@ class MyAppsPhaseOnePatch extends Seeder
         // 'Plenti' => 'api-personal-plenti', // intentionally omitted, there is a unique condition in run() that covers this
         'Now Finance' => 'api-personal-now-finance',
         'NowFinance' => 'api-personal-now-finance',
-        'Grow' => 'nod-asset-grow',
+        'Dynamoney' => 'nod-asset-dynamoney',
         'Flexi Commercial' => 'nod-asset-flexi-commercial',
         'Selfco Leasing' => 'nod-asset-selfco-leasing',
     ];

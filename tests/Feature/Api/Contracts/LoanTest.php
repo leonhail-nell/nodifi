@@ -443,7 +443,7 @@ class LoanTest extends TenantedTestCase
         yield 'api-personal-society-one' => ['api-personal-society-one'];
         yield 'api-personal-plenti' => ['api-personal-plenti'];
         yield 'api-personal-now-finance' => ['api-personal-now-finance'];
-        yield 'nod-asset-grow' => ['nod-asset-grow'];
+        yield 'nod-asset-dynamoney' => ['nod-asset-dynamoney'];
         yield 'nod-asset-flexi-commercial' => ['nod-asset-flexi-commercial'];
         yield 'nod-asset-selfco-leasing' => ['nod-asset-selfco-leasing'];
         yield 'Null' => [null];

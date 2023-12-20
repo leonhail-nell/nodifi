@@ -53,11 +53,11 @@
     Origination-flexi-consumer: { name: Customer, value: Customer }
     Origination-flexi-commercial: { name: Customer, value: Customer }
 -
-    Brokerage-grow-consumer: { name: Lender, value: Lender }
-    Brokerage-grow-commercial: { name: Lender, value: Lender }
+    Brokerage-dynamoney-consumer: { name: Lender, value: Lender }
+    Brokerage-dynamoney-commercial: { name: Lender, value: Lender }
 -
-    Origination-grow-consumer: { name: Lender, value: Lender }
-    Origination-grow-commercial: { name: Lender, value: Lender }
+    Origination-dynamoney-consumer: { name: Lender, value: Lender }
+    Origination-dynamoney-commercial: { name: Lender, value: Lender }
 -
     Brokerage-latitude-consumer: { name: Customer, value: Customer }
     Brokerage-latitude-commercial: { name: Customer, value: Customer }
