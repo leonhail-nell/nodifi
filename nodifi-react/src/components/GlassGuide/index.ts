@@ -3,7 +3,7 @@ export * from './GlassGuide.component';
 export * from './GlassGuideCard';
 export * from './GlassGuidePlaceholder';
 export * from './GlassGuideVehicleSelector';
-export * from './GlassGuideVehicleSpecificationDrawer';
+export * from './GlassGuideVehicleSpecification';
 
 // types
 export * from './GlassGuide.types';

@@ -8,5 +8,4 @@ export interface GlassGuideCardProps extends ComponentPropsWithoutRef<typeof Sta
   setActualKilometers: Dispatch<SetStateAction<string>>;
   kilometerAdjustment?: App.Data.GlassGuide.KilometersAdjustmentData;
   kilometerAdjustmentIsLoading?: boolean;
-  onSelectNvic?: (vehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => void;
 }

@@ -2,14 +2,16 @@ import {
   GlassGuideCardProps,
   GlassGuideCardTable,
   GlassGuideCardVehicleDetails,
-  GlassGuideVehicleSpecificationDrawer,
+  GlassGuideVehicleSpecification,
   MaskedTextField,
 } from '@/components';
+import { useModal } from '@/hooks/common/useModal';
+import { ModalType } from '@/providers';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { InfoOutlined } from '@mui/icons-material';
 import { Box, Button, InputAdornment, Stack, Typography } from '@mui/material';
 import { debounce } from 'lodash';
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent } from 'react';
 import noImage from '../../../../../public/assets/img/no-image.png';
 
 export const GlassGuideCard = ({
@@ -19,10 +21,21 @@ export const GlassGuideCard = ({
   setActualKilometers,
   kilometerAdjustment,
   kilometerAdjustmentIsLoading,
-  onSelectNvic,
   ...rest
 }: GlassGuideCardProps) => {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const { open, close } = useModal(
+    <GlassGuideVehicleSpecification vehicleSpecification={vehicleSpecification} />,
+    ModalType.Drawer,
+    {
+      title: 'Vehicle Specifications',
+      actions: [
+        {
+          text: 'Close',
+          onClick: () => close(),
+        },
+      ],
+    }
+  );
 
   const debounceSetActualKilometers = debounce((kilometers: string) => setActualKilometers(kilometers), 500);
 
@@ -35,7 +48,7 @@ export const GlassGuideCard = ({
         height={'100%'}
         width={'100%'}
         borderRadius={2}
-        sx={{ objectFit: 'cover' }}
+        sx={{ objectFit: 'cover', display: { xs: 'none', sm: 'block' } }}
         onError={({ currentTarget }) => {
           currentTarget.src = noImage;
           currentTarget.onerror = null;
@@ -60,6 +73,7 @@ export const GlassGuideCard = ({
         <Typography>Vehicle Kilometers</Typography>
         <MaskedTextField
           value={actualKilometers}
+          size={'small'}
           onInput={(e: ChangeEvent<HTMLInputElement>) => debounceSetActualKilometers(e.target.value || '0')}
           InputProps={{
             endAdornment: <InputAdornment position="end">Kms</InputAdornment>,
@@ -82,25 +96,17 @@ export const GlassGuideCard = ({
           loading={kilometerAdjustmentIsLoading}
         />
       </Box>
-      <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginTop={1.5}>
-        <Button variant={'contained'} onClick={() => onSelectNvic && onSelectNvic(vehicleSpecification)}>
-          Use Selected NVIC
-        </Button>
+      <Stack display={'flex'} direction={'row-reverse'} justifyContent={'space-between'} marginY={1.5}>
         <Button
           variant={'outlined'}
           color={'secondary'}
           size={'small'}
-          onClick={() => setDrawerOpen(!drawerOpen)}
+          onClick={() => open()}
           startIcon={<InfoOutlined />}
         >
           Full Details
         </Button>
       </Stack>
-      <GlassGuideVehicleSpecificationDrawer
-        open={drawerOpen}
-        toggleDrawer={setDrawerOpen}
-        vehicleSpecification={vehicleSpecification}
-      />
     </Stack>
   );
 };

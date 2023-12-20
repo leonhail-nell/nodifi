@@ -5,7 +5,7 @@ import { ReactElement } from 'react';
 export interface PageTitleProps {
   title: string;
   subtitle?: string;
-  actions: {
+  actions?: {
     label: string;
     icon?: SvgIconComponent;
     onClick?: () => void;
@@ -27,24 +27,26 @@ export const PageTitle = ({ title, subtitle, actions }: PageTitleProps): ReactEl
             </Typography>
           )}
         </Stack>
-        <Stack direction="row" spacing={1} alignItems="center" gap={1}>
-          {actions.map((action) => {
-            return (
-              <Button
-                key={action.label}
-                href={action?.href}
-                component={action?.component ?? 'button'}
-                variant={action?.variant ?? 'contained'}
-                sx={{ gap: 1 }}
-                color="primary"
-                onClick={action.onClick}
-              >
-                {action.icon && <action.icon fontSize="small" />}
-                <Typography variant="button">{action.label}</Typography>
-              </Button>
-            );
-          })}
-        </Stack>
+        {actions && (
+          <Stack direction="row" spacing={1} alignItems="center" gap={1}>
+            {actions.map((action) => {
+              return (
+                <Button
+                  key={action.label}
+                  href={action?.href}
+                  component={action?.component ?? 'button'}
+                  variant={action?.variant ?? 'contained'}
+                  sx={{ gap: 1 }}
+                  color="primary"
+                  onClick={action.onClick}
+                >
+                  {action.icon && <action.icon fontSize="small" />}
+                  <Typography variant="button">{action.label}</Typography>
+                </Button>
+              );
+            })}
+          </Stack>
+        )}
       </Stack>
     </Stack>
   );

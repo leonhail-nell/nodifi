@@ -1,22 +1,24 @@
-import { GlassGuide, GlassGuideProps } from '@/components';
-import { Box, Button, Container, Drawer } from '@mui/material';
+import { GlassGuide } from '@/components';
+import { useModal } from '@/hooks/common/useModal';
+import { ModalType } from '@/providers/LayoutProvider.types';
+import { Button } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { useState } from 'react';
+import { GlassGuideFeature } from './GlassGuide.component';
 import {
   GlassGuideAutoDetails,
   GlassGuideKilometerAdjustment,
   GlassGuideManufacturers,
   GlassGuideModels,
   GlassGuideVariant,
-  GlassGuideVehicleSpecification,
+  GlassGuideVehicleSpecificationFixture,
   GlassGuideYears,
 } from './GlassGuide.fixtures';
 
 const meta = {
   title: 'Features/Glasses Guide/Glasses Guide',
-  component: GlassGuide,
-  decorators: [],
+  component: GlassGuideFeature,
   tags: ['autodocs', 'feature'],
   parameters: {
     mocks: [
@@ -36,44 +38,60 @@ const meta = {
         return HttpResponse.json(GlassGuideVariant);
       }),
       http.get('/glass-guide/vehicle-specification', () => {
-        return HttpResponse.json(GlassGuideVehicleSpecification);
+        return HttpResponse.json(GlassGuideVehicleSpecificationFixture);
       }),
       http.get('/glass-guide/kilometer-adjustment', () => {
         return HttpResponse.json(GlassGuideKilometerAdjustment);
       }),
     ],
   },
-} satisfies Meta<typeof GlassGuide>;
+} satisfies Meta<typeof GlassGuideFeature>;
 
 export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+const GlassGuideDrawer = () => {
+  const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsData>();
+  const { open, close } = useModal(
+    <GlassGuide onSelected={(autoDetails) => setVehicle(autoDetails)} />,
+    ModalType.Drawer,
+    {
+      title: 'Glass Guide',
+      actions: [
+        {
+          text: 'Cancel',
+          onClick: () => (close ? close() : undefined),
+        },
+        {
+          text: 'Use Selected',
+          onClick: () => {
+            close ? close() : undefined;
+          },
+          buttonProps: {
+            disabled: !vehicle,
+          },
+        },
+      ],
+    }
+  );
 
-const Template = (props: GlassGuideProps) => {
-  const [glassGuideOpen, setGlassGuideOpen] = useState(true);
+  const handleClick = () => {
+    if (open) open();
+  };
+
   return (
-    <>
-      <Button variant="outlined" onClick={() => setGlassGuideOpen(!glassGuideOpen)}>
-        Open Glass Guide
-      </Button>
-      <Drawer open={glassGuideOpen} anchor={'right'} ModalProps={{ onClose: () => setGlassGuideOpen(!glassGuideOpen) }}>
-        <Box
-          sx={{
-            minWidth: 800,
-            padding: 3,
-          }}
-        >
-          <Container maxWidth={'md'}>
-            <GlassGuide {...props} />
-          </Container>
-        </Box>
-      </Drawer>
-    </>
+    <Button variant={'contained'} onClick={handleClick}>
+      Open Glass Guide
+    </Button>
   );
 };
 
-export const InDrawer: Story = {
-  render: (props) => <Template {...props} />,
+export const Default: Story = {};
+
+export const Drawer: Story = {
+  decorators: () => <GlassGuideDrawer />,
+  parameters: {
+    layout: 'centered',
+  },
 };

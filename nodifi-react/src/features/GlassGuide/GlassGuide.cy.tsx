@@ -46,7 +46,6 @@ describe('ApplicantSituationForm', () => {
   beforeEach(() => cy.mount(<WrappedComponent />));
 
   it('renders glass guide component with correct fields', () => {
-    cy.contains("Glass's Guide").should('exist');
     cy.contains('Year').should('exist');
     cy.contains('Manufacturer').should('exist');
     cy.contains('Model').should('exist');

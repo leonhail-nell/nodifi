@@ -79,7 +79,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
         PreventAccessFromCentralDomains::class,
         'auth',
         'throttle:tenant',
-        AddCspHeaders::class . ':' . NodifiPolicy::class,
+        AddCspHeaders::class.':'.NodifiPolicy::class,
     )->group(function () {
         // Inertia page routes.
         Route::name('inertia.')->group(function () {

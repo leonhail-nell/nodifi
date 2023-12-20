@@ -412,7 +412,7 @@ export const GlassGuideAutoDetails: Readonly<App.Data.GlassGuide.AutoDetailsData
   },
 ];
 
-export const GlassGuideVehicleSpecification: Readonly<App.Data.GlassGuide.AutoDetailsSpecificationData> = {
+export const GlassGuideVehicleSpecificationFixture: Readonly<App.Data.GlassGuide.AutoDetailsSpecificationData> = {
   modelTypeCode: 'A',
   nvicModel: '0E34',
   manufacturerCode: 'ABA',

@@ -1,4 +1,6 @@
 export * from './AccordionSelector';
+export * from './BaseDialog';
+export * from './BaseDrawer';
 export * from './Buttons';
 export * from './IconTile';
 export * from './KeyValue';

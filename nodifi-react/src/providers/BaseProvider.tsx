@@ -6,6 +6,7 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode, createContext, useState } from 'react';
+import { LayoutProvider } from './LayoutProvider';
 
 interface BaseProvidersInterface {
   baseUrl: string;
@@ -24,7 +25,9 @@ export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterfac
       <HttpClientProvider client={nodifiClient}>
         <QueryClientProvider client={queryClient}>
           <ReactQueryDevtools initialIsOpen={false} />
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+            <LayoutProvider>{children}</LayoutProvider>
+          </ThemeProvider>
         </QueryClientProvider>
       </HttpClientProvider>
     </LocalizationProvider>

@@ -15,10 +15,10 @@ import {
   useGlassesGuideYears,
 } from '@/hooks';
 import { maskitoParseNumber } from '@maskito/kit';
-import { Autocomplete, FormLabel, Grid, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, FormLabel, Grid, Stack, TextField } from '@mui/material';
 import { useCallback, useState } from 'react';
 
-export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
+export const GlassGuide = ({ onSelected }: GlassGuideProps) => {
   const [actualKilometers, setActualKilometers] = useState<string>('0');
   const [year, setYear] = useState<string | null>(null);
   const [manufacturer, setManufacturer] = useState<App.Data.GlassGuide.ManufacturerData | null>(null);
@@ -57,16 +57,20 @@ export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
     setVariant(null);
   }, []);
 
-  const handleSelectVehicle = useCallback((item: App.Data.GlassGuide.AutoDetailsData) => {
-    setSelectedVehicle(item);
-    setActualKilometers(String(item.calculatedKilometers));
-  }, []);
+  const handleSelectVehicle = useCallback(
+    (item: App.Data.GlassGuide.AutoDetailsData) => {
+      if (onSelected) {
+        onSelected(item);
+      }
+
+      setSelectedVehicle(item);
+      setActualKilometers(String(item.calculatedKilometers));
+    },
+    [onSelected]
+  );
 
   return (
     <>
-      <Typography variant={'h2'} marginBottom={3} marginTop={3}>
-        Glass's Guide
-      </Typography>
       <Grid container spacing={4}>
         <Grid item md={6} xs={12}>
           <Stack display={'flex'} direction={'column'} flex={1}>
@@ -79,6 +83,7 @@ export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
                   value={year}
                   disabled={!years.isSuccess}
                   options={years.data ?? []}
+                  size={'small'}
                   onChange={(_e, option) => handleSetYear(option)}
                   isOptionEqualToValue={(option, value) => option === value}
                   renderInput={(params) => <TextField {...params} error={error} />}
@@ -96,6 +101,7 @@ export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
                   disabled={!manufacturers.isSuccess}
                   onChange={(_e, option) => handleSetManufacturer(option)}
                   getOptionLabel={(option) => option.name}
+                  size={'small'}
                   isOptionEqualToValue={(option, value) => option.code === value.code}
                   renderInput={(params) => <TextField {...params} error={error} />}
                 />
@@ -112,6 +118,7 @@ export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
                   disabled={!models.isSuccess}
                   onChange={(_e, option) => handleSetModel(option)}
                   getOptionLabel={(option) => option.name}
+                  size={'small'}
                   isOptionEqualToValue={(option, value) => option.code === value.code}
                   renderInput={(params) => <TextField {...params} error={error} />}
                 />
@@ -128,6 +135,7 @@ export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
                   disabled={!variants.isSuccess}
                   getOptionLabel={(option) => option.name}
                   onChange={(_e, option) => setVariant(option)}
+                  size={'small'}
                   isOptionEqualToValue={(option, value) => option.name === value.name}
                   renderInput={(params) => <TextField {...params} error={error} />}
                 />
@@ -150,7 +158,6 @@ export const GlassGuide = ({ onSelectNvic }: GlassGuideProps) => {
               setActualKilometers={setActualKilometers}
               kilometerAdjustment={kilometerAdjustment.data}
               kilometerAdjustmentIsLoading={kilometerAdjustment.isLoading}
-              onSelectNvic={onSelectNvic}
             />
           ) : (
             <GlassGuidePlaceholder />

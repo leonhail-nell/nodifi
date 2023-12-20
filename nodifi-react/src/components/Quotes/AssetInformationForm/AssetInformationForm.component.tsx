@@ -51,7 +51,7 @@ export const AssetInformationForm = () => {
   }, [setGlassGuideOpen, glassGuideOpen]);
 
   const handleSelectNvic = useCallback(
-    (selectedVehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => {
+    (selectedVehicle: App.Data.GlassGuide.AutoDetailsData) => {
       setValue('assetInformation.nvic', selectedVehicle.nvic);
       setGlassGuideOpen(false);
     },
@@ -243,9 +243,7 @@ export const AssetInformationForm = () => {
       </Grid>
       <Drawer open={glassGuideOpen} anchor={'right'} ModalProps={{ onClose: () => setGlassGuideOpen(!glassGuideOpen) }}>
         <Box sx={{ maxWidth: 900, minWidth: 900, paddingX: 4, paddingY: 2 }}>
-          <GlassGuide
-            onSelectNvic={(vehicle: App.Data.GlassGuide.AutoDetailsSpecificationData) => handleSelectNvic(vehicle)}
-          />
+          <GlassGuide onSelected={(autoDetails) => handleSelectNvic(autoDetails)} />
         </Box>
       </Drawer>
     </>

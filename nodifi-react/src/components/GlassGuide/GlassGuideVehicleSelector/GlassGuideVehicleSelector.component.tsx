@@ -31,6 +31,7 @@ export const GlassGuideVehicleSelector = ({
         <TextField
           fullWidth
           placeholder="Search"
+          size={'small'}
           InputProps={{
             startAdornment: (
               <InputAdornment position={'start'}>

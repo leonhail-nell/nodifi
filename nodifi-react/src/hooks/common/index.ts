@@ -8,6 +8,7 @@ export * from './useCurrentUser';
 export * from './useDebounce';
 export * from './useDocuments';
 export * from './useGlassesGuide';
+export * from './useLayoutContext';
 export * from './useLenders';
 export * from './useSecurities';
 export * from './useServiceabilityCalculator';
