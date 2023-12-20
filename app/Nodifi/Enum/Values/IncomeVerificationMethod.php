@@ -26,6 +26,7 @@ class IncomeVerificationMethod extends Value
             'fullDocumentation' => 'Full Documentation',
             'noDocumentation' => 'No Documentation',
             'selfDeclaration' => 'Self Declaration',
+            'liteDocumentation' => 'Lite Documentation',
         ];
     }
 }

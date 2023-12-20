@@ -381,6 +381,7 @@ return [
         'Full Documentation',
         'No Documentation',
         'Self Declaration',
+        'Lite Documentation',
     ],
     'mortgage_structures' => [
         'Variable',
