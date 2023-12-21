@@ -183,6 +183,7 @@ final class SubmitApplication extends DataTransferObject
     {
         return $application->expenses
             ->reject->isLivingExpenses()
+            ->reject->isOwnOutright()
             ->map(fn (ExpenseModel $expense) => Expense::fromModel($expense))
             ->values()
             ->toArray();

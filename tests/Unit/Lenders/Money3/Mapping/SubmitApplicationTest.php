@@ -5,6 +5,7 @@ namespace Tests\Unit\Lenders\Money3\Mapping;
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
 use App\Models\Application\Expense;
+use App\Nodifi\Enum\Kinds\Expense as KindsExpense;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType as NodifiLoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -128,6 +129,31 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
         $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
         $this->assertNotEmpty($submitApp['expenses']);
+    }
+
+    /** @test */
+    public function it_exclude_own_outright_expenses()
+    {
+        $this->application->expenses()->delete();
+
+        $expense1 = $this->application->primaryApplicant()->expenses()->save(
+            Expense::factory()->livingExpenses()->create()
+        );
+        $this->application->expenses()->save($expense1);
+        // living expenses are 7 in default
+
+        $expense2 = $this->application->primaryApplicant()->expenses()->save(
+            Expense::factory()->make([
+                'kind_id' => (string) KindsExpense::ownOutright(),
+                'payment_frequency' => 'Monthly',
+                'payment_amount' => 2000,
+            ])
+        );
+        $this->application->expenses()->save($expense2);
+
+        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+
+        $this->assertEquals(7, count($submitApp['expenses']));
     }
 
     public function loanTypeProvider(): iterable

@@ -292,4 +292,9 @@ class Expense extends Model
     {
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
+
+    public function isOwnOutright(): bool
+    {
+        return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::ownOutright()) ?: false;
+    }
 }
