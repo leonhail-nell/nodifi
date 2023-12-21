@@ -1,4 +1,4 @@
-import { DataGroup, LoanTypeSelector, NavigationCard } from '@/components';
+import { DataGroup, LoanTypeSelector, NavigationCard, PageContainer, PageTitle } from '@/components';
 import { AppLoanTypeNameMap, DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import {
@@ -13,9 +13,9 @@ export const BrokerHubAssetFinancePage = () => {
   const { parsedLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
 
   return (
-    <Stack maxWidth={!loanType ? 'sm' : undefined} m={!loanType ? 'auto' : undefined} flexGrow="1">
-      <Stack direction="column" spacing={2} flexGrow="1">
-        <Typography variant="h1">LMG Asset Finance Knowledge</Typography>
+    <PageContainer halfWidth={!loanType}>
+      <Stack sx={{ height: '100%' }}>
+        <PageTitle title="LMG Asset Finance Knowledge" />
 
         {!loanType ? (
           <Stack direction="column" spacing={2} useFlexGap paddingTop={3}>
@@ -97,13 +97,15 @@ export const BrokerHubAssetFinancePage = () => {
             </Box>
           </Stack>
         ) : (
-          <DataGroup
-            keys={Object.keys(parsedLenders[DEFAULT_INDEX]?.items || [])}
-            data={parsedLenders}
-            filter={LoanTypeSelector}
-          />
+          <Stack flexGrow="1">
+            <DataGroup
+              keys={Object.keys(parsedLenders[DEFAULT_INDEX]?.items || [])}
+              data={parsedLenders}
+              filter={LoanTypeSelector}
+            />
+          </Stack>
         )}
       </Stack>
-    </Stack>
+    </PageContainer>
   );
 };

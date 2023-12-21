@@ -5,6 +5,7 @@ export * from './Buttons';
 export * from './IconTile';
 export * from './KeyValue';
 export * from './Motion';
+export * from './PageContainer';
 export * from './PageLoader';
 export * from './PageTitle';
 export * from './Popups';

@@ -1,4 +1,4 @@
-import { DataGroup, IndustryCards, LoanTypeSelector } from '@/components';
+import { DataGroup, IndustryCards, LoanTypeSelector, PageContainer, PageTitle } from '@/components';
 import { DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import { Stack, Typography } from '@mui/material';
@@ -13,25 +13,25 @@ export const BrokerHubCommercialFinanceIndustryPage = () => {
   }
 
   return (
-    <Stack maxWidth={!industry ? 'sm' : undefined} m={!industry ? 'auto' : undefined} flexGrow="1">
-      <Stack direction="column" spacing={2} flexGrow={1}>
-        <Typography variant="h1" sx={{ fontWeight: 700, letterSpacing: -1.5 }}>
-          LMG Commercial Finance Knowledge
-        </Typography>
+    <PageContainer halfWidth={!industry}>
+      <Stack sx={{ height: '100%' }}>
+        <PageTitle title="LMG Commercial Finance Knowledge" />
         {!industry ? (
-          <Stack direction="column" spacing={2} useFlexGap paddingTop={3}>
+          <Stack direction="column" spacing={2} useFlexGap>
             <Typography variant="body1">Please select a loan to view:</Typography>
 
             <IndustryCards />
           </Stack>
         ) : (
-          <DataGroup
-            keys={Object.keys(parsedLenders[DEFAULT_INDEX]?.items || [])}
-            data={parsedLenders}
-            filter={LoanTypeSelector}
-          />
+          <Stack flexGrow="1">
+            <DataGroup
+              keys={Object.keys(parsedLenders[DEFAULT_INDEX]?.items || [])}
+              data={parsedLenders}
+              filter={LoanTypeSelector}
+            />
+          </Stack>
         )}
       </Stack>
-    </Stack>
+    </PageContainer>
   );
 };

@@ -1,22 +1,22 @@
-import { BusinessContacts, IndividualContacts, LenderResource, Resources } from '@/components';
+import {
+  BusinessContacts,
+  IndividualContacts,
+  LenderResource,
+  PageContainer,
+  PageTitle,
+  Resources,
+} from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { BusinessContactsProps, IndividualContactsData, TabPanelProps } from '@/pages';
 import { KeyOfLenderLogos } from '@/types';
-import {
-  Business,
-  FolderOutlined,
-  KeyboardBackspaceOutlined,
-  LocalOfferOutlined,
-  PeopleAltOutlined,
-} from '@mui/icons-material';
-import { Box, Chip, Container, IconButton, Stack, Tab, Tabs, Typography } from '@mui/material';
+import { Business, FolderOutlined, LocalOfferOutlined, PeopleAltOutlined } from '@mui/icons-material';
+import { Box, Chip, Stack, Tab, Tabs } from '@mui/material';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 
 export const BrokerHubLenderResourcesSinglePage = () => {
   const params = useParams();
-  const navigate = useNavigate();
   const { data, status } = useLenderResources({ type: 'knowledge' });
 
   const [lender, setLender] = useState<LenderResource | null>(null);
@@ -63,64 +63,51 @@ export const BrokerHubLenderResourcesSinglePage = () => {
   }, [status, data, params]);
 
   return (
-    <Container>
-      <Box sx={{ width: '100%', maxWidth: '1080px', margin: 'auto' }}>
-        <Stack direction="column" sx={{ mb: 4 }}>
-          <Stack direction="row" justifyContent={'space-between'}>
-            <Typography variant="h1" sx={{ fontWeight: 700, letterSpacing: -1.5 }}>
-              Lender Resources {lender && `| ${lender.name}`}
-            </Typography>
-            <IconButton onClick={() => navigate(-1)}>
-              <KeyboardBackspaceOutlined />
-            </IconButton>
-          </Stack>
-        </Stack>
-        {lender && (
-          <>
-            <Stack direction="row" sx={{ mb: 4 }} spacing={4}>
-              <Box
-                component="img"
-                sx={{
-                  maxWidth: '150px',
-                  maxHeight: '40px',
-                  justifySelf: 'center',
-                }}
-                src={LenderLogos[lender.name as KeyOfLenderLogos]}
-                alt={lender.name}
-              />
-              <Stack direction="row" spacing={1}>
-                {tags &&
-                  tags.map((tag) => (
-                    <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />
-                  ))}
-              </Stack>
+    <PageContainer>
+      <PageTitle title={'Lender Resources' + (lender && ` - ${lender.name}`)} />
+      {lender && (
+        <>
+          <Stack direction="row" sx={{ mb: 4 }} spacing={4}>
+            <Box
+              component="img"
+              sx={{
+                maxWidth: '150px',
+                maxHeight: '40px',
+                justifySelf: 'center',
+              }}
+              src={LenderLogos[lender.name as KeyOfLenderLogos]}
+              alt={lender.name}
+            />
+            <Stack direction="row" spacing={1}>
+              {tags &&
+                tags.map((tag) => <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />)}
             </Stack>
-            <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-              <Tabs value={value} onChange={handleChange}>
-                <Tab icon={<Business />} iconPosition="start" label="Business Contacts" />
-                <Tab icon={<PeopleAltOutlined />} iconPosition="start" label="Individual Contacts" />
-                <Tab icon={<FolderOutlined />} iconPosition="start" label="Resources" />
-              </Tabs>
-            </Box>
-            <TabPanel value={value} index={0}>
-              {businessContacts && (
-                <BusinessContacts
-                  abn={businessContacts?.abn}
-                  acn={businessContacts?.acn}
-                  brokerSupport={businessContacts.brokerSupport}
-                  customerSupport={businessContacts.customerSupport}
-                />
-              )}
-            </TabPanel>
-            <TabPanel value={value} index={1}>
-              <IndividualContacts keys={individualContactKeys} data={individualContacts} />
-            </TabPanel>
-            <TabPanel value={value} index={2}>
-              {lender && <Resources boxFolderId={lender['box-folder-id']} />}
-            </TabPanel>
-          </>
-        )}
-      </Box>
-    </Container>
+          </Stack>
+          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+            <Tabs value={value} onChange={handleChange}>
+              <Tab icon={<Business />} iconPosition="start" label="Business Contacts" />
+              <Tab icon={<PeopleAltOutlined />} iconPosition="start" label="Individual Contacts" />
+              <Tab icon={<FolderOutlined />} iconPosition="start" label="Resources" />
+            </Tabs>
+          </Box>
+          <TabPanel value={value} index={0}>
+            {businessContacts && (
+              <BusinessContacts
+                abn={businessContacts?.abn}
+                acn={businessContacts?.acn}
+                brokerSupport={businessContacts.brokerSupport}
+                customerSupport={businessContacts.customerSupport}
+              />
+            )}
+          </TabPanel>
+          <TabPanel value={value} index={1}>
+            <IndividualContacts keys={individualContactKeys} data={individualContacts} />
+          </TabPanel>
+          <TabPanel value={value} index={2}>
+            {lender && <Resources boxFolderId={lender['box-folder-id']} />}
+          </TabPanel>
+        </>
+      )}
+    </PageContainer>
   );
 };

@@ -1,8 +1,8 @@
-import { ContentExplorer } from '@/components';
+import { ContentExplorer, PageLoader } from '@/components';
 import { LoadingStatus } from '@/constants';
 import { useBoxToken } from '@/hooks';
 import { ResourcesProps } from '@/pages';
-import { CircularProgress, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';
 
 export const Resources = ({ boxFolderId }: ResourcesProps) => {
@@ -25,5 +25,10 @@ export const Resources = ({ boxFolderId }: ResourcesProps) => {
     boxToken,
   };
 
-  return <Stack direction="column">{boxToken ? <ContentExplorer {...boxSettings} /> : <CircularProgress />}</Stack>;
+  return (
+    <Stack direction="column">
+      {<PageLoader isLoading={!boxToken} />}
+      {boxToken && <ContentExplorer {...boxSettings} />}
+    </Stack>
+  );
 };

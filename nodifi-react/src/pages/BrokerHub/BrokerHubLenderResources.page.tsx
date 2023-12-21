@@ -1,8 +1,8 @@
-import { LenderResource, LenderResourcesSearch } from '@/components';
+import { LenderResource, LenderResourcesSearch, PageContainer, PageTitle } from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { KeyOfLenderLogos } from '@/types';
-import { Box, Stack, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -37,53 +37,47 @@ export const BrokerHubLenderResourcesPage = () => {
   }, [status, data]);
 
   return (
-    <Stack direction="column">
-      <Box sx={{ width: '100%', maxWidth: '1080px', margin: 'auto' }}>
-        <Stack direction="column" sx={{ mb: 4 }}>
-          <Typography variant="h1" sx={{ fontWeight: 700, letterSpacing: -1.5 }}>
-            Lender Resources
-          </Typography>
-        </Stack>
-        <LenderResourcesSearch
-          onChange={handleChange}
-          resultCount={filteredLenders(searchTerm).length}
-          sx={{
-            mb: 4.5,
-          }}
-        />
-        <Grid container rowSpacing={{ xs: 1, sm: 2, md: 3 }} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
-          {filteredLenders(searchTerm).map((lender: LenderResource) => (
-            <Grid sm={6} md={3} key={lender.name}>
+    <PageContainer>
+      <PageTitle title="Lender Resources" />
+      <LenderResourcesSearch
+        onChange={handleChange}
+        resultCount={filteredLenders(searchTerm).length}
+        sx={{
+          mb: 4.5,
+        }}
+      />
+      <Grid container rowSpacing={{ xs: 1, sm: 2, md: 3 }} columnSpacing={{ xs: 1, sm: 2, md: 3 }}>
+        {filteredLenders(searchTerm).map((lender: LenderResource) => (
+          <Grid sm={6} md={3} key={lender.name}>
+            <Box
+              component={Link}
+              to={`/broker-hub/lender-resources/${lender.name}`}
+              sx={(theme) => ({
+                display: 'flex',
+                borderRadius: 2,
+                borderWidth: 2,
+                borderColor: theme.palette.grey[300],
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '130px',
+                width: '100%',
+              })}
+            >
               <Box
-                component={Link}
-                to={`/broker-hub/lender-resources/${lender.name}`}
-                sx={(theme) => ({
-                  display: 'flex',
-                  borderRadius: 2,
-                  borderWidth: 2,
-                  borderColor: theme.palette.grey[300],
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  height: '130px',
-                  width: '100%',
-                })}
-              >
-                <Box
-                  component="img"
-                  sx={{
-                    maxWidth: '140px',
-                    maxHeight: '100px',
-                    justifySelf: 'center',
-                  }}
-                  src={LenderLogos[lender.name as KeyOfLenderLogos]}
-                  alt={lender.name}
-                  loading="lazy"
-                />
-              </Box>
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
-    </Stack>
+                component="img"
+                sx={{
+                  maxWidth: '140px',
+                  maxHeight: '100px',
+                  justifySelf: 'center',
+                }}
+                src={LenderLogos[lender.name as KeyOfLenderLogos]}
+                alt={lender.name}
+                loading="lazy"
+              />
+            </Box>
+          </Grid>
+        ))}
+      </Grid>
+    </PageContainer>
   );
 };
