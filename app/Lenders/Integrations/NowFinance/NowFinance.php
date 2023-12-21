@@ -297,10 +297,19 @@ trait NowFinance
                     $prefix.$situation.'_street_type' => Str::upper(data_get($enums, "street.{$occupancy->address->street_type}", 'street')),
                     $prefix.$situation.'_postcode' => $occupancy->address->postcode,
                     $prefix.$situation.'_suburb' => $occupancy->address->suburb,
-                    $prefix.$situation.'_state' => $state = data_get($enums, "state.{$occupancy->address->state}"),
+                    $prefix.$situation.'_state' => $state = $this->getState($occupancy, $enums['state']),
                     $prefix.$situation.'_country' => Str::of($state)->isNotEmpty() ? 'australia' : null,
                 ]);
             })->all());
+    }
+
+    private function getState(Occupancy $occupancy, array $states)
+    {
+        if ($occupancy->isPrevious() && $occupancy->address->isOutsideAustralia()) {
+            return $states[$occupancy->application->primaryApplicant()->current_occupancy->address->state];
+        }
+
+        return data_get($states, $occupancy->address->state);
     }
 
     public function getLengthResidence($occupancies)

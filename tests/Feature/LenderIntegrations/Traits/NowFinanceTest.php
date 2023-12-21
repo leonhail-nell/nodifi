@@ -540,6 +540,30 @@ class NowFinanceTest extends TenantedTestCase
         $this->assertSame($expectedLoanDescription, $payload['loan_purpose_description']);
     }
 
+    /** @test */
+    public function it_correctly_sets_the_state_to_current_address_state_when_it_is_outside_au(): void
+    {
+        Carbon::setTestNow('2023-06-20');
+
+        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
+
+        $application->primaryApplicant()->occupancies->first->isCurrent()->address->update([
+            'state' => 'South Australia',
+        ]);
+
+        $application->primaryApplicant()->occupancies->first->isPrevious()->address->update([
+            'state' => 'Outside Australia',
+        ]);
+
+        $addresses = $this->getAddresses($application->primaryApplicant()->occupancies, [
+            'state' => ['Western Australia' => 'WA', 'South Australia' => 'SA'],
+            'street' => ['ALLEY'],
+        ], '');
+
+        $this->assertSame('SA', $addresses['previous_state']);
+    }
+
     public function monthlyFrequencyValueProvider(): iterable
     {
         return [
