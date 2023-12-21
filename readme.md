@@ -1,3 +1,4 @@
+
 ## Getting Started
 
 ### About
@@ -9,46 +10,60 @@ The Nodifi Codebase
 -   [Node.js](https://nodejs.org/en/) - Javascript runtime
 -   [Yarn](https://yarnpkg.com/en/) - Dependency management
 -   [Composer](https://getcomposer.org/) - Dependency management
--   [PHP](https://www.php.net/) - PHP runtime
+-   [PHP](https://www.php.net/) - PHP Runtime
 -   [MySQL](https://www.mysql.com/) - Database
--   [Valet](https://laravel.com/docs/8.x/valet) - Local development environment
+
+### Suggested Environment
+-   [NVM](https://github.com/nvm-sh/nvm) - Node Verision Manager
+-   [Herd](https://herd.laravel.com/) - Local PHP Environment
+-   [DBEngin](https://dbngin.com/) - Multi database server tool
 
 ### Installing
 
-1. Clone this repo [Nodifi-Data](https://github.com/positivegroup/nodifi-data)
+1. Clone this repo [Nodifi](https://github.com/positivegroup/nodifi-data)
 
 #### Backend
 
-1. Install dependecies  
+1. Install dependencies
    `composer install`
-2. Create your .env and copy credentials from 1pass  
+2. Create your .env and from the example
    `cp .env.example .env`
-3. Generate app key  
+3. Generate app key
    `php artisan key:generate`
-4. Create database  
-   `dat_central`
-5. Setup database  
-   `php artisan migrate --database=dat_central`
-6. Run seeder  
-   `php artisan tenants:seed --class="Database\Seeders\Test\LocalTenantSetupSeeder" --tenants={tenant-uuid}`
-7. Generate passport keys  
+4. Ensure telescope temporary database exists
+`touch database/telescope.sqlite`
+5. Create database in your DB tool of choice or CLI
+   `mysqladmin create dat_central`
+6. Migrate central database
+7. Generate passport keys
    `php artisan passport:keys`
+   `php artisan migrate`
+8. Create initial tenant
+    `php artisan tinker`
+     `$tenant = Tenant::create();
+$tenant->createDomain([
+	'domain' => 'app.nodifi.local',
+]);`
+9. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
+`php artisan tenants:migrate`
+`php artisan tenants:seed`
+`php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
 
 #### Frontend
 
-1. Install dependencies  
+1. Install dependencies
    `yarn`
 
 ##### Frontend (Vue3 + Inertia)
 
-1. Start dev server  
+1. Start dev server
    `yarn dev`
-2. Visit in your browser  
+2. Visit in your browser
    `https://nodifi-data.test/`
 
 #### Frontend (React UI)
 
-1. Build the project  
+1. Build the project
    `yarn react-ui:build`
 
 ### Development
@@ -56,74 +71,31 @@ The Nodifi Codebase
 The components found in the `React-UI` frontend can be imported into our `Vue3 + Inertia` frontend or other platforms.
 You can `--watch` and hot-reload with Vite for developing locally on both projects at the same time.
 
-1. Watch for changed files  
+1. Watch for changed files
    `yarn react-ui:watch`
-2. Import components from `React-UI`  
+2. Import components from `React-UI`
    `import { MyComponent } from '@react-ui`
 
 ### Installing New Dependencies
 
 Your can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependancies get installed.
 
-1. Install new dependency from root directory  
-   `yarn workspace react-ui add @mui/material`  
+1. Install new dependency from root directory
+   `yarn workspace react-ui add @mui/material`
    `yarn workspace nodifi-data add tailwindcss`
 
 ### Running Scripts (Workspaces)
 
-1. Run certain scripts using workspaces  
-   `yarn workspace react-ui build`  
+1. Run certain scripts using workspaces
+   `yarn workspace react-ui build`
    `yarn workspace nodifi-data build`
 
-### Get the API up and running. (WINDOWS SETUP)
+## Testing
 
-1. [Download, install, and run Laragon](https://laragon.org/download/)
-2. [Setup your SSH on Bitbucket](https://bitbucket.org/account/settings/ssh-keys/)
-3. Clone the repository
-   `git clone git@bitbucket.org:pgadevs/dat.git`
-4. Change Laragon's Document Root to your local repo, the path should be `...\dat`
-5. Install dependencies.
-   `composer install`
-6. Create your .env
-   `cp .env.example .env`
-7. Generate app key
-   `php artisan key:generate`
-8. Create databases named `dat_central` and `dummy`
-9. Setup central database.
-   `php artisan migrate --database=central`
-10. Add an .htaccess file in your public folder
+1. Create .env.testing from 1Password
+   `op item get .env.testing --fields label=notesPlain >> .env.testing`
+2. You can run the full test suite using parallel testing
+   `composer test`
+3. You can run specific tests for your feature passing standard PHPUnit arguments
+   `composer test tests\Feature\MyTest.php`
 
-```html
-<IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c> Options -MultiViews -Indexes </IfModule>
-
-    RewriteEngine On # Handle Authorization Header RewriteCond %{HTTP:Authorization} . RewriteRule .* -
-    [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}] # Handle Front Controller... RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-f RewriteRule ^ index.php [L]
-</IfModule>
-```
-
-11. Access the tenant-admin page. `http://nodifidb.test/admin`
-12. Create a tenant and migrate and seed.
-13. Add subdomain/tenant to your host file. (e.g. your-tenant.nodifidb.test)
-14. Run this seeder to create an `admin` user for the LOCAL environment and setup the client and client secret. Use your tenant's UUID.
-    `php artisan tenants:seed --class="Database\Seeders\Tests\LocalTenantSetupSeeder" --tenants=your-tenant-uuid`
-15. Generate Passport Keys
-    `php artisan passport:keys`
-
----
-
-You can now try to generate an API token. Here are the data you need to start.
-
--   `request url`: (POST) `your-tenant.nodifidb.test/oauth/token`
-
-Body:
-
--   `client_id`: check in the `oauth_client` table
--   `client_secret`: check in the `oauth_client` table
--   `username`: admin
--   `password`: secret
--   `grant_type`: password
-
-See how to access resource API in the tenant api documentation (e.g. `your-tenant.nodifidb.test/api/docs/v1/introduction`).
-You can try the token generation and all api requests in Postman.
