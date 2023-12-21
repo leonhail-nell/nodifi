@@ -5,6 +5,7 @@
 !.env.example
 .idea/
 .DS_Store
+openapi.json
 box_private_key.pem
 resources/node_modules
 resources/js/routes.json
