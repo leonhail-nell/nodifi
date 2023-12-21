@@ -89,7 +89,7 @@ class QuoteSettingDetailedData extends Data implements HasOpenApiSchema
             $quoteSetting->date_of_birth?->format('Y-m-d') ?: '',
             EmploymentJobStatus::from($quoteSetting->employment_type),
             ResidentialSituation::from($quoteSetting->residential_status),
-            YesNo::from($quoteSetting->property_owner)->toBoolean(),
+            YesNo::from($quoteSetting->property_owner ?: 'No')->toBoolean(),
             CreditStatus::from($quoteSetting->credit_history),
             $quoteSetting->previous_bankrupt ? YesNo::from($quoteSetting->previous_bankrupt)->toBoolean() : null,
             $quoteSetting->credit_score_range ?: '',
