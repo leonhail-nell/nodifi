@@ -114,19 +114,21 @@ const emailExampleHTML = computed(() => {
 <template>
   <Disclosure v-slot="{ open }">
     <DisclosureButton class="col-span-3 grid grid-cols-3 gap-x-4" @click="onClick" ref="disclosure">
-      <div class="ml-8 max-h-28 min-h-20 w-44 px-2 py-4">
-        <Logo
-          :logo="
-            !isLender
-              ? fromConnectorSlug(connectorType.slug ?? 'nodifi')
-              : fromLenderSlug(connectorType.lenderSlug ?? 'nodifi')
-          "
-        ></Logo>
-        <div
-          v-if="connectorType.lenderSlug === 'plenti'"
-          class="mt-3 rounded-md bg-gray-100 py-1 text-sm text-gray-400"
-        >
-          {{ getLoanType(connectorType.slug) }}
+      <div class="ml-8 flex min-h-20 w-44 items-center px-2 py-4">
+        <div>
+          <Logo
+            :logo="
+              !isLender
+                ? fromConnectorSlug(connectorType.slug ?? 'nodifi')
+                : fromLenderSlug(connectorType.lenderSlug ?? 'nodifi')
+            "
+          ></Logo>
+          <div
+            v-if="connectorType.lenderSlug === 'plenti'"
+            class="mt-3 rounded-md bg-gray-100 py-1 text-sm text-gray-400"
+          >
+            {{ getLoanType(connectorType.slug) }}
+          </div>
         </div>
       </div>
       <div class="col-span-2 flex h-full flex-row-reverse items-center">

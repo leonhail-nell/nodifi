@@ -32,7 +32,7 @@ function closeDisclosure(id: string) {
 </script>
 
 <template>
-  <div class="mx-auto grid grid-cols-1 gap-y-6 md:grid-cols-3">
+  <div class="mx-auto grid w-full grid-cols-1 gap-y-6 md:grid-cols-3">
     <div class="col-span-3">
       <Message severity="info" :closable="false">
         <div class="ml-2 flex flex-col">
@@ -42,7 +42,7 @@ function closeDisclosure(id: string) {
       </Message>
     </div>
 
-    <div class="col-span-3 border-t border-gray-100">
+    <div class="col-span-3 w-full border-t border-gray-100">
       <dl class="divide-y divide-gray-100">
         <div class="gap-4 p-2 px-0 sm:grid sm:grid-cols-3">
           <h1 class="col-span-3 mx-4">Lender</h1>

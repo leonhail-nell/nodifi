@@ -9,7 +9,7 @@
   },
   {
     "slug": "connector-submission-wisr",
-    "details": "<div class='font-bold '>Please email<span class='font-light'> api@nodifi.com.au</span> with the following information.</div><ul class='mt-5 mb-5'><li>Name of your aggregator</li><li>Your name as listed in your accreditation</li><li>Your email</li></ul><div class=' mt-3'>Please set the subject of the email as <b>Now Finance Integration Request</b></div>"
+    "details": "<div class='font-bold '>Please email<span class='font-light'> api@nodifi.com.au</span> with the following information.</div><ul class='mt-5 mb-5'><li>Name of your aggregator</li><li>Your name as listed in your accreditation</li><li>Your email</li></ul><div class=' mt-3'>Please set the subject of the email as <b>Wisr Integration Request</b></div>"
   },
   {
     "slug": "connector-submission-pepper",
@@ -25,7 +25,7 @@
   },
   {
     "slug": "connector-submission-society-one",
-    "details": "<div><div class='mb-5 font-bold'>Send an email to Julian Antonescu <br> <span class='font-light'>*julian@moneyme.com.au</span></div><div class='mb-5'><b>Email Subject:</b> <br> Nodifi API Request</div><div class='font-bold mb-5'>Email Body: </div><div class='mb-3'>Hi Julian,</div><div class='mb-3'>I a aggregate through (insert aggregator name) and I use the Nodifi Platform in my business. I would like to turn on Integrated Submissions with Society One.  </div><div>Could you please provide me with my Partner ID?</div></div>"
+    "details": "<div><div class='mb-5 font-bold'>Send an email to Joanne Nguyen <br> <span class='font-light'>*joanne.nguyen@moneyme.com.au</span></div><div class='mb-5'><b>Email Subject:</b> <br> Nodifi API Request</div><div class='font-bold mb-5'>Email Body: </div><div class='mb-3'>Hi Joanne,</div><div class='mb-3'>I a aggregate through (insert aggregator name) and I use the Nodifi Platform in my business. I would like to turn on Integrated Submissions with Society One.  </div><div>Could you please provide me with my Partner ID?</div></div>"
   },
   {
     "slug": "connector-submission-finance-one-secured",
@@ -37,6 +37,30 @@
   },
   {
     "slug": "connector-submission-money-place",
-    "details": "<div class>Please email<span class='font-bold'> api@nodifi.com.au</span> with the following information.</div><ul class='mt-5 mb-5'><li>Name of your aggregator</li><li>Your name as listed in your accreditation</li><li>Your email</li></ul><div class='mt-3'>Please set the subject of the email as <b>Finance One Integration Request</b></div>"
+    "details": "<div class='mb-5'>Login into your Moneyplace portal with your current username and password</div><div class='mb-5'>Navigate to your user settings in the top right-hand corner</div><div class='mb-5'>Select Resources, under My Dashboard</div><div class='mb-5'>Navigate to your API access code</div><div class='mb-5'>Copy and paste the code into the credential loader</div>"
+  },
+  {
+    "slug": "connector-submission-capital",
+    "details": "<div class='font-bold mb-5'>DriveOnline Credentials</div>Add your Capital DriveOnline email address and password to activate your Capital integrated submission."
+  },
+  {
+    "slug": "connector-submission-finance-one",
+    "details": "<div class='font-bold mb-5'>Send an email to your Finance One BDM</div><div class='mb-5'>Your BDMs will be able to provide you with your associated BrokerID.</div><div class='font-bold mb-5'>Example Email:</div><div class='mb-5'>Hi {BDM Name},</div><div class='mb-5'>I am using the Nodifi Platform in my business and I would like to turn on Integrated Submissions with Finance One. Could you please provide me with my Broker ID?</div>"
+  },
+  {
+    "slug": "connector-submission-macquarie",
+    "details": "<div class='mb-5'>Please email <span class='font-bold'>leasingaccreditations@macquarie.com</span> with the subject 'API Integration Token Request'.</div><div class='mb-5 font-bold'>Example Email:</div><div class='mb-5'>Hi Macquarie Accreditations Team,</div><div class='mb-5'>I am using the Nodifi Platform and its API integration. Can you please provide my API token?</div><div class='mb-5'>Regards,</div><div>[Broker Name]</div>"
+  },
+  {
+    "slug": "connector-submission-money-3",
+    "details": "<div class='mb-5'>Money 3 is currently not on the LMG panel or available for integrated submissions at this time.</div><div>If you believe your client is best suited to Money 3. Please submit to the LMG Asset Finance referral hub.</div>"
+  },
+  {
+    "slug": "connector-submission-westpac",
+    "details": "<div class='font-bold mb-5'>Please email<span class='font-light'>api@nodifi.com.au</span> with the following information.</div><div>Name of your aggregator</div><div>Your name as listed in your accreditation</div><div class='mb-5'>Your email</div><div>Please set the subject of the email as <span class='font-bold'>Westpac Integration Request</span></div>"
+  },
+  {
+    "slug": "connector-simple-kyc",
+    "details": "<div class='mb-5'>Email your LMG Asset Finance state manager to obtain your SimpleKYC credentials.</div><div class='mb-5'>Once you have your personal API Credentials, please input them to the Nodifi credential system. You will then be able to use their tool.</div>"
   }
 ]

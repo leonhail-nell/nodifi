@@ -11,6 +11,7 @@ const LogoList = {
   bizcap: 'bizcap',
   byob_lmg: 'byob_lmg',
   byob: 'byob',
+  capital: 'capital',
   cba: 'cba',
   cba_2: 'cba_2',
   cfa: 'cfa',
