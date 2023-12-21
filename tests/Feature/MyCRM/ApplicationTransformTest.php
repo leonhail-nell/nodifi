@@ -385,6 +385,7 @@ class ApplicationTransformTest extends TenantedTestCase
 
         $response = $this->putJson(route('mycrm.application.update', $application), [
             'data' => [
+                'submitted-date' => '2022-01-01',
                 'approval-date' => '2022-01-01',
                 'settlement-date' => '2022-01-01',
                 'closed-reason' => 'Won',
@@ -402,6 +403,7 @@ class ApplicationTransformTest extends TenantedTestCase
         $application->refresh();
 
         $this->assertSame('2022-01-01', $application->approval_date->format('Y-m-d'));
+        $this->assertSame('2022-01-01', $application->submitted_to_lender_date->format('Y-m-d'));
         $this->assertCount(1, $application->purchases);
         $this->assertSame('test', $application->purchases[0]->description);
     }

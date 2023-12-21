@@ -57,6 +57,7 @@ class MyCrmApplicationController
         $application->update(collect([
             'approval_date' => $request->json('data.approval-date'),
             'settlement_date' => $request->json('data.settlement-date'),
+            'submitted_to_lender_date' => $request->json('data.submitted-date'),
             'closed_reason' => $request->json('data.closed-reason'),
             'status' => $request->json('data.status'),
         ])->filter()->all());
@@ -68,7 +69,6 @@ class MyCrmApplicationController
             'actual_base_rate' => $request->json('data.base-rate'),
             'actual_writing_rate' => $request->json('data.writing-rate'),
             'actual_repament_terms' => $request->json('data.repayment-terms'),
-            'submitted_to_lender_date' => $request->json('data.submitted-date'),
             'lead_purpose' => $request->json('data.purpose'),
             'actual_lender_reference' => $request->json('data.lender-reference'),
             'actual_total_amount_financed' => $request->json('data.loan-amount'),
