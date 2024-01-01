@@ -2,28 +2,28 @@ import {
   ApplicantSituationCard,
   ApplicantSituationCardCommercial,
   AssetDetailsCard,
+  BasicTermsAndFeesDrawer,
   EditApplicantSituationDrawer,
-  EditAssetDetailsDrawer,
+  EditAssetInformationDrawer,
   EditLoanRequirementsDrawer,
   GenerateQuotePdfDrawer,
   LoanRequirementsCard,
   QuoteResultsProps,
+  QuoteResultsQuoteCustomisation,
   QuoteResultsTable,
   QuoteResultsTableData,
   SaveAsQuoteDrawer,
   SaveQuoteDrawer,
 } from '@/components';
-import { BrokerageMethods, DateFormat } from '@/constants';
+import { BrokerageMethods, DateFormat, Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
-import { Box, Button, Container, Stack, Typography, debounce } from '@mui/material';
+import { DescriptionOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
+import { Box, Button, Chip, Container, Stack, Typography, debounce } from '@mui/material';
 import { format } from 'date-fns';
-import { isFunction } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { EventType, FormProvider, useForm } from 'react-hook-form';
-import { BasicTermsAndFeesDrawer } from './BasicTermsAndFeesDrawer.component';
-import { QuoteResultsQuoteCustomisation } from './QuoteResultsQuoteCustomisation.component';
 
 export const QuoteResults = ({
   quote,
@@ -33,17 +33,10 @@ export const QuoteResults = ({
   onProceedToApplication,
   results,
   onChange,
+  isWizard = false,
   isSaved = false,
   isLoading = false,
 }: QuoteResultsProps) => {
-  const [saveDrawerOpen, setSaveDrawerOpen] = useState(false);
-  const [saveAsDrawerOpen, setSaveAsDrawerOpen] = useState(false);
-  const [editAssetDetailsDrawerOpen, setEditAssetDetailsDrawerOpen] = useState(false);
-  const [editLoanRequirementsDrawerOpen, setEditLoanRequirementsDrawerOpen] = useState(false);
-  const [applicantSituationDrawerOpen, setApplicantSituationDrawerOpen] = useState(false);
-  const [generatePDFDrawerOpen, setGeneratePDFDrawerOpen] = useState(false);
-  const [basicTermsAndFeesDrawerOpen, setBasicTermsAndFeesDrawerOpen] = useState(false);
-  const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -109,6 +102,14 @@ export const QuoteResults = ({
     getValues,
     setValue,
   } = methods;
+  const [clickedLender, setClickedLender] = useState<(QuoteResultsTableData & { paymentTerms?: string }) | undefined>();
+  const [openEditAssetInformation] = useModal(Modal.QuoteResultsEditAssetInformation);
+  const [openEditLoanRequirements] = useModal(Modal.QuoteResultsEditLoanRequirements);
+  const [openEditApplicantSituation] = useModal(Modal.QuoteResultsEditApplicantSituation);
+  const [openBasicTerms] = useModal(Modal.QuoteResultsBasicTerms);
+  const [openSaveQuote] = useModal(Modal.QuoteResultsSaveQuote);
+  const [openSaveAsQuote] = useModal(Modal.QuoteResultsSaveAsQuote);
+  const [openGenerateQuotePdf] = useModal(Modal.QuoteResultsGenerateQuotePdf);
 
   const debouncedHandleSubmit = useMemo(
     () =>
@@ -120,13 +121,17 @@ export const QuoteResults = ({
 
   useEffect(() => {
     const subscription = watch((_value, { name, type }) => {
+      console.log('name', name);
+      console.log('type', type);
+      console.log('value', _value);
+      console.log('isDirty', isDirty);
+
       const shouldSubmit =
         (name === 'quoteCustomisation.originationFee' ||
           name === 'quoteCustomisation.customerRateReduction' ||
           name === 'quoteCustomisation.preferredRate' ||
           name === 'quoteCustomisation.brokerageAmount') &&
-        type === ('change' as EventType) &&
-        isDirty;
+        type === ('change' as EventType);
 
       if (shouldSubmit) {
         debouncedHandleSubmit();
@@ -136,7 +141,7 @@ export const QuoteResults = ({
   }, [watch, debouncedHandleSubmit, isDirty]);
 
   const handleProceedToApplication = () => {
-    if (!isFunction(onProceedToApplication)) return;
+    if (!onProceedToApplication) return;
 
     if (!getValues('templateDetails.name')) {
       setValue('templateDetails.name', `Quote - ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`);
@@ -153,67 +158,50 @@ export const QuoteResults = ({
   return (
     <FormProvider {...methods}>
       <Container maxWidth={'xl'}>
-        <EditAssetDetailsDrawer
-          open={editAssetDetailsDrawerOpen}
-          setOpenState={setEditAssetDetailsDrawerOpen}
-          onSave={onChange}
-        />
-        <EditLoanRequirementsDrawer
-          open={editLoanRequirementsDrawerOpen}
-          setOpenState={setEditLoanRequirementsDrawerOpen}
-          onSave={onChange}
-        />
-        <EditApplicantSituationDrawer
-          isForBusiness={isBusinessQuote}
-          open={applicantSituationDrawerOpen}
-          setOpenState={setApplicantSituationDrawerOpen}
-          onSave={onChange}
-        />
-        <SaveQuoteDrawer
-          name={quote?.templateDetails.name || ''}
-          open={saveDrawerOpen}
-          setOpenState={setSaveDrawerOpen}
-          {...saveQuoteDrawerProps}
-        />
-        <SaveAsQuoteDrawer open={saveAsDrawerOpen} setOpenState={setSaveAsDrawerOpen} {...saveAsQuoteDrawerProps} />
+        <EditAssetInformationDrawer onSave={onChange} />
+        <EditLoanRequirementsDrawer onSave={onChange} />
+        <EditApplicantSituationDrawer onSave={onChange} isForBusiness={isBusinessQuote} />
+        <BasicTermsAndFeesDrawer lender={clickedLender} />
+        <SaveQuoteDrawer onSave={saveQuoteDrawerProps.onSave} />
+        <SaveAsQuoteDrawer onSave={saveAsQuoteDrawerProps.onSave} />
         <GenerateQuotePdfDrawer
           id={quote?.id}
           name={quote?.templateDetails?.name || ''}
           isSaved={!!quote?.id}
           results={results}
-          open={generatePDFDrawerOpen}
-          setOpenState={setGeneratePDFDrawerOpen}
           {...generateQuotePdfDrawerProps}
-        />
-        <BasicTermsAndFeesDrawer
-          lender={clickedLender}
-          open={basicTermsAndFeesDrawerOpen}
-          setOpenState={setBasicTermsAndFeesDrawerOpen}
         />
         <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginBottom={2} marginTop={2}>
           <Box>
             <Typography variant={'h2'}>Quote Estimate</Typography>
-            <Typography variant={'h4'} color="text.secondary">
-              {quote?.id ? quote?.templateDetails.name || ' ' : ' '}
-            </Typography>
+            {!isWizard && (
+              <Stack flexDirection={'row'}>
+                <Typography variant={'h4'} color="text.secondary">
+                  {quote?.templateDetails.name || ' '}
+                </Typography>
+                {!isSaved && (
+                  <Chip label="Unsaved Changes" size="small" variant="outlined" color="info" sx={{ marginLeft: 1 }} />
+                )}
+              </Stack>
+            )}
           </Box>
           <Stack direction={'row'} spacing={1}>
             <Box>
               <Button
-                variant={'outlined'}
+                variant={'light'}
                 sx={{ marginTop: 1 }}
-                startIcon={<ContentCopyOutlined />}
-                onClick={() => setGeneratePDFDrawerOpen(true)}
+                startIcon={<DescriptionOutlined />}
+                onClick={() => openGenerateQuotePdf()}
               >
-                Generate PDF
+                PDF
               </Button>
             </Box>
             {!quote?.template && (
               <Box>
                 <Button
-                  variant={'outlined'}
+                  variant={'light'}
                   sx={{ marginTop: 1 }}
-                  onClick={() => setSaveDrawerOpen(true)}
+                  onClick={() => openSaveQuote()}
                   startIcon={<SaveOutlined />}
                 >
                   Save
@@ -223,9 +211,9 @@ export const QuoteResults = ({
             {isSaved && (
               <Box>
                 <Button
-                  variant={'outlined'}
+                  variant={'light'}
                   sx={{ marginTop: 1 }}
-                  onClick={() => setSaveAsDrawerOpen(true)}
+                  onClick={() => openSaveAsQuote()}
                   startIcon={<SaveAsOutlined />}
                 >
                   Save As
@@ -234,7 +222,7 @@ export const QuoteResults = ({
             )}
             <Box>
               <Button variant={'contained'} sx={{ marginTop: 1 }} onClick={() => handleProceedToApplication()}>
-                Proceed to Application
+                Create Application
               </Button>
             </Box>
           </Stack>
@@ -251,7 +239,7 @@ export const QuoteResults = ({
               <Box>
                 <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} marginBottom={2}>
                   <Typography variant={'h4'}>Asset Details</Typography>
-                  <Button startIcon={<Edit />} onClick={() => setEditAssetDetailsDrawerOpen(true)}>
+                  <Button startIcon={<Edit />} onClick={() => openEditAssetInformation()}>
                     Edit
                   </Button>
                 </Stack>
@@ -267,7 +255,7 @@ export const QuoteResults = ({
               <Box>
                 <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} marginBottom={2}>
                   <Typography variant={'h4'}>Loan Requirement Details</Typography>
-                  <Button startIcon={<Edit />} onClick={() => setEditLoanRequirementsDrawerOpen(true)}>
+                  <Button startIcon={<Edit />} onClick={() => openEditLoanRequirements()}>
                     Edit
                   </Button>
                 </Stack>
@@ -280,7 +268,7 @@ export const QuoteResults = ({
               <Box>
                 <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} marginBottom={2}>
                   <Typography variant={'h4'}>Applicant Situation</Typography>
-                  <Button startIcon={<Edit />} onClick={() => setApplicantSituationDrawerOpen(true)}>
+                  <Button startIcon={<Edit />} onClick={() => openEditApplicantSituation()}>
                     Edit
                   </Button>
                 </Stack>
@@ -330,7 +318,7 @@ export const QuoteResults = ({
                   ...row,
                   paymentTerms: getValues('loanRequirements.paymentTerms'),
                 });
-                setBasicTermsAndFeesDrawerOpen(true);
+                openBasicTerms();
               }}
             />
           </Box>

@@ -20,7 +20,6 @@ import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
-import { isFunction } from 'lodash';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -37,7 +36,7 @@ export const QuoteWizardPage = () => {
     defaultValues: {
       type: undefined,
       templateDetails: {
-        name: 'Quote',
+        name: 'New Quote',
         description: `Created: ${format(new Date(), DateFormat.DAY_MONTH_YEAR)}`,
       },
       assetInformation: {
@@ -185,7 +184,7 @@ export const QuoteWizardPage = () => {
   }, [stepper]);
 
   const handleNext = useCallback(async () => {
-    if (isFunction(stepper.current.onNext)) {
+    if (stepper.current.onNext) {
       stepper.current.onNext();
       return;
     }
@@ -290,11 +289,12 @@ export const QuoteWizardPage = () => {
             results={runQuote.data?.results}
             isLoading={runQuote.isFetching}
             onChange={handleRun}
+            isWizard
             isForBusiness={isForBusiness}
             onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
-            saveAsQuoteDrawerProps={{ onSaveAs: () => undefined }}
+            saveAsQuoteDrawerProps={{ onSave: () => undefined }}
           />
         )
       )}

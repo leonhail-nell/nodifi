@@ -319,6 +319,7 @@ class QuoteSettingTest extends TenantedTestCase
         yield 'Full Documentation' => ['Full Documentation'];
         yield 'No Documentation' => ['No Documentation'];
         yield 'Self Declaration' => ['Self Declaration'];
+        yield 'Lite Documentation' => ['Lite Documentation'];
         yield 'Null' => [null];
     }
 

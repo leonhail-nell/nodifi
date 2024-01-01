@@ -1,10 +1,9 @@
-import { GlassGuide } from '@/components';
-import { useModal } from '@/hooks/common/useModal';
-import { ModalType } from '@/providers/LayoutProvider.types';
+import { BaseDrawer, GlassGuide } from '@/components';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { Button } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { useState } from 'react';
 import { GlassGuideFeature } from './GlassGuide.component';
 import {
   GlassGuideAutoDetails,
@@ -52,38 +51,31 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const GlassGuideDrawer = () => {
-  const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsData>();
-  const { open, close } = useModal(
-    <GlassGuide onSelected={(autoDetails) => setVehicle(autoDetails)} />,
-    ModalType.Drawer,
-    {
-      title: 'Glass Guide',
-      actions: [
-        {
-          text: 'Cancel',
-          onClick: () => (close ? close() : undefined),
-        },
-        {
-          text: 'Use Selected',
-          onClick: () => {
-            close ? close() : undefined;
-          },
-          buttonProps: {
-            disabled: !vehicle,
-          },
-        },
-      ],
-    }
-  );
+  const [open, close, isOpen] = useModal(Modal.GlassGuideDrawer);
 
   const handleClick = () => {
     if (open) open();
   };
 
   return (
-    <Button variant={'contained'} onClick={handleClick}>
-      Open Glass Guide
-    </Button>
+    <>
+      <Button variant={'contained'} onClick={handleClick}>
+        Open Glass Guide
+      </Button>
+      <BaseDrawer
+        open={!!isOpen}
+        title={'Test Dialog'}
+        onClose={() => close()}
+        actions={[
+          {
+            text: 'Close',
+            onClick: () => close(),
+          },
+        ]}
+      >
+        <GlassGuide />
+      </BaseDrawer>
+    </>
   );
 };
 

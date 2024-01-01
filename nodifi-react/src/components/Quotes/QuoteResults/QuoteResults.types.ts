@@ -1,12 +1,8 @@
 import { QuoteResultsTableData } from '@/components';
 import { QuoteFormSchemaType } from '@/pages';
-import { Dispatch, SetStateAction } from 'react';
 
 export interface BasicTermsAndFeesDrawerProps {
-  open: boolean;
   lender?: QuoteResultsTableData & { paymentTerms?: string };
-  setOpenState: Dispatch<SetStateAction<boolean>>;
-  onCancel?: () => void;
 }
 
 export interface AssetDetailsCardProps {
@@ -42,53 +38,39 @@ export interface ApplicantSituationCardProps {
   creditScore?: string;
 }
 
-export interface EditLoanRequirementsProps {
-  open: boolean;
-  setOpenState: Dispatch<SetStateAction<boolean>>;
+export interface EditLoanRequirementsDrawerProps {
   onSave: (quote: QuoteFormSchemaType) => void;
-  onCancel?: () => void;
 }
 
 export interface EditAssetDetailsDrawerProps {
-  open: boolean;
-  setOpenState: Dispatch<SetStateAction<boolean>>;
   onSave: (quote: QuoteFormSchemaType) => void;
-  onCancel?: () => void;
 }
 
 export interface EditApplicantSituationDrawerProps {
   isForBusiness?: boolean;
-  open: boolean;
-  setOpenState: Dispatch<SetStateAction<boolean>>;
   onSave: (quote: QuoteFormSchemaType) => void;
-  onCancel?: () => void;
 }
 
 export interface SaveQuoteDrawerProps {
   name?: string;
-  open: boolean;
-  setOpenState: Dispatch<SetStateAction<boolean>>;
   onSave: (quote: QuoteFormSchemaType) => void;
-  onCancel?: () => void;
 }
 
 export interface SaveAsQuoteDrawerProps {
-  open: boolean;
-  setOpenState: Dispatch<SetStateAction<boolean>>;
-  onSaveAs: (quote: QuoteFormSchemaType) => Promise<void> | void;
-  onCancel?: () => void;
+  onSave: (quote: QuoteFormSchemaType) => Promise<void> | void;
 }
 
 export interface QuoteResultsProps {
-  saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave' | 'onCancel'>;
-  saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSaveAs' | 'onCancel'>;
-  generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave' | 'onCancel'>;
+  saveQuoteDrawerProps: Pick<SaveQuoteDrawerProps, 'onSave'>;
+  saveAsQuoteDrawerProps: Pick<SaveAsQuoteDrawerProps, 'onSave'>;
+  generateQuotePdfDrawerProps: Pick<GenerateQuotePdfDrawerProps, 'onSave'>;
   onProceedToApplication?: (quote: QuoteFormSchemaType) => void;
   quote?: QuoteFormSchemaType;
   results?: App.Data.Quotes.ResultData[];
   isLoading?: boolean;
   isForBusiness?: boolean;
   isSaved?: boolean;
+  isWizard?: boolean;
   onChange: (quote: QuoteFormSchemaType) => void;
 }
 
@@ -97,8 +79,5 @@ export interface GenerateQuotePdfDrawerProps {
   name?: string;
   isSaved: boolean;
   results?: App.Data.Quotes.ResultData[];
-  open: boolean;
-  setOpenState: Dispatch<SetStateAction<boolean>>;
   onSave: (lenders: string[], name?: string, id?: number) => Promise<void> | void;
-  onCancel?: () => void;
 }

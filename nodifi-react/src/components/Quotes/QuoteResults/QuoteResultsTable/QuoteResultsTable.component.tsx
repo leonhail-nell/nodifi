@@ -6,7 +6,6 @@ import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
-import { isFunction } from 'lodash';
 import React, { useEffect, useMemo, useState } from 'react';
 
 function createData(
@@ -128,7 +127,7 @@ export function QuoteResultsTable({
   const visibleRows = React.useMemo(() => rows.sort(getComparator(order, orderBy)), [order, orderBy, rows]);
 
   useEffect(() => {
-    if (isFunction(onChange)) {
+    if (onChange) {
       onChange(selected);
     }
   }, [selected, onChange]);
@@ -165,7 +164,7 @@ export function QuoteResultsTable({
                     key={idx}
                     onClick={() => {
                       handleClick(row.lenderAlgoSlug || String(idx));
-                      isFunction(onClickRow) && onClickRow(row);
+                      onClickRow && onClickRow(row);
                     }}
                   >
                     {selectable && (

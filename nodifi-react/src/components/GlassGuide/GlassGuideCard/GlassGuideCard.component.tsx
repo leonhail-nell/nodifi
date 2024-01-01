@@ -1,12 +1,13 @@
 import {
+  BaseDrawer,
   GlassGuideCardProps,
   GlassGuideCardTable,
   GlassGuideCardVehicleDetails,
   GlassGuideVehicleSpecification,
   MaskedTextField,
 } from '@/components';
-import { useModal } from '@/hooks/common/useModal';
-import { ModalType } from '@/providers';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { InfoOutlined } from '@mui/icons-material';
 import { Box, Button, InputAdornment, Stack, Typography } from '@mui/material';
@@ -23,24 +24,23 @@ export const GlassGuideCard = ({
   kilometerAdjustmentIsLoading,
   ...rest
 }: GlassGuideCardProps) => {
-  const { open, close } = useModal(
-    <GlassGuideVehicleSpecification vehicleSpecification={vehicleSpecification} />,
-    ModalType.Drawer,
-    {
-      title: 'Vehicle Specifications',
-      actions: [
-        {
-          text: 'Close',
-          onClick: () => close(),
-        },
-      ],
-    }
-  );
+  const [open, close, isOpen] = useModal(Modal.VehicleSpecificationDrawer);
 
   const debounceSetActualKilometers = debounce((kilometers: string) => setActualKilometers(kilometers), 500);
 
   return (
     <Stack display={'flex'} direction={'column'} {...rest}>
+      <BaseDrawer
+        open={isOpen}
+        title={'Vehicle Specifications'}
+        onClose={() => close()}
+        primaryAction={{
+          text: 'Close',
+          onClick: () => close(),
+        }}
+      >
+        <GlassGuideVehicleSpecification vehicleSpecification={vehicleSpecification} />
+      </BaseDrawer>
       <Box
         overflow={'hidden'}
         component={'img'}
@@ -97,13 +97,7 @@ export const GlassGuideCard = ({
         />
       </Box>
       <Stack display={'flex'} direction={'row-reverse'} justifyContent={'space-between'} marginY={1.5}>
-        <Button
-          variant={'outlined'}
-          color={'secondary'}
-          size={'small'}
-          onClick={() => open()}
-          startIcon={<InfoOutlined />}
-        >
+        <Button variant={'outlined'} color={'secondary'} size={'small'} onClick={open} startIcon={<InfoOutlined />}>
           Full Details
         </Button>
       </Stack>

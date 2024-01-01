@@ -82,7 +82,7 @@ class ResultData extends Data implements HasOpenApiSchema
             intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
             strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.base-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
             strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.customer-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
-            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.comparison-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            static::getComparisonRate($quoteResultLender),
             Money::make($amountRequired),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.bank-fees')),
@@ -92,5 +92,18 @@ class ResultData extends Data implements HasOpenApiSchema
             Money::make(Arr::get($quoteResultLender, 'actual-payment.commission-inc-gst'))
                 ->add(Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee'))),
         );
+    }
+
+    /**
+     * Get different comparison rate for consumer quotes (used by Nodifi-CX)
+     * If comparison rate is not available, use actual-payment.comparison-rate instead.
+     */
+    private static function getComparisonRate(array $quoteResultLender)
+    {
+        if (Arr::get($quoteResultLender, 'comparison-rate.customer-rate')) {
+            return strval(BigDecimal::of(Arr::get($quoteResultLender, 'comparison-rate.customer-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP));
+        }
+
+        return strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.comparison-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP));
     }
 }

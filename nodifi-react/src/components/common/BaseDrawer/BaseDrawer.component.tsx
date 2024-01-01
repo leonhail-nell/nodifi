@@ -1,10 +1,25 @@
+import { LoadingButton } from '@mui/lab';
 import { Box, Button, Drawer, Stack } from '@mui/material';
 import { BaseDrawerProps } from './BaseDrawer.types';
 import { BaseDrawerHeader } from './BaseDrawerHeader.component';
 
-export const BaseDrawer = ({ title, actions, onClose, actionsSx, children, ...rest }: BaseDrawerProps) => {
+export const BaseDrawer = ({
+  title,
+  onClose,
+  children,
+  primaryAction,
+  secondaryAction,
+  tertiaryAction,
+  ...rest
+}: BaseDrawerProps) => {
+  const hasAction = primaryAction || secondaryAction || tertiaryAction;
+
   return (
     <Drawer
+      anchor={'right'}
+      ModalProps={{
+        onClose,
+      }}
       PaperProps={{ sx: { overflow: 'hidden', width: { xs: '100%', sm: '95%', md: '80%', lg: '50%', xl: '50%' } } }}
       {...rest}
     >
@@ -13,20 +28,42 @@ export const BaseDrawer = ({ title, actions, onClose, actionsSx, children, ...re
         <Box flex={1} overflow={'auto'} paddingX={3}>
           {children}
         </Box>
-        {actions && (
-          <Stack padding={3} gap={2} sx={{ flexDirection: 'row', justifyContent: 'flex-end', ...actionsSx }}>
-            {actions.map((action, idx) => (
+        {hasAction && (
+          <Stack padding={3} gap={2} sx={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+            {tertiaryAction && (
               <Button
-                key={idx}
+                key={'tertiary-action'}
                 variant={'contained'}
-                sx={{ ...action.sx }}
-                {...(action.icon && { startIcon: <action.icon /> })}
-                onClick={action.onClick}
-                {...action.buttonProps}
+                {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
+                onClick={tertiaryAction.onClick}
+                {...tertiaryAction.buttonProps}
+                sx={{ marginRight: 'auto' }}
               >
-                {action.text}
+                {tertiaryAction?.text}
               </Button>
-            ))}
+            )}
+            {secondaryAction && (
+              <Button
+                key={'secondary-action'}
+                variant={'contained'}
+                {...(secondaryAction.icon && { startIcon: <secondaryAction.icon /> })}
+                onClick={secondaryAction.onClick}
+                {...secondaryAction.buttonProps}
+              >
+                {secondaryAction?.text}
+              </Button>
+            )}
+            {primaryAction && (
+              <LoadingButton
+                key={'primary-action'}
+                variant={'contained'}
+                {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
+                onClick={primaryAction.onClick}
+                {...primaryAction.buttonProps}
+              >
+                {primaryAction?.text}
+              </LoadingButton>
+            )}
           </Stack>
         )}
       </Stack>

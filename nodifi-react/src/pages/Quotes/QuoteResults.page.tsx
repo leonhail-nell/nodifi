@@ -152,7 +152,7 @@ export const QuoteResultsPage = () => {
             onProceedToApplication={handleProceedToApplication}
             generateQuotePdfDrawerProps={{ onSave: handleGeneratePdf }}
             saveQuoteDrawerProps={{ onSave: handleSave }}
-            saveAsQuoteDrawerProps={{ onSaveAs: handleSaveAs }}
+            saveAsQuoteDrawerProps={{ onSave: handleSaveAs }}
             isSaved={saved}
           />
         )}

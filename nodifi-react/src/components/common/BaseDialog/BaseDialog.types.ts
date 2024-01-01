@@ -1,4 +1,4 @@
-import { ModalActions } from '@/providers';
+import { ModalActions } from '@/types';
 import { Dialog, SxProps, Theme } from '@mui/material';
 import { ComponentPropsWithoutRef, ReactElement } from 'react';
 

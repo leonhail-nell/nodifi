@@ -1,26 +1,29 @@
-import { ModalOptions, TypeOfModalType } from '@/providers/LayoutProvider.types';
-import { createId } from '@/utils';
-import { ReactElement, useCallback, useEffect, useRef } from 'react';
+import { TypeOfModal } from '@/types';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useLayoutContext } from './useLayoutContext';
 
-export function useModal<T extends TypeOfModalType>(
-  component: ReactElement,
-  type: T,
-  options: ModalOptions<typeof type>
-) {
-  const { createModal, handleClose, updateModalOptions } = useLayoutContext();
-  const id = useRef(createId());
+export type UseModalReturn = [() => void, () => void, boolean];
+
+export function useModal(id: TypeOfModal): UseModalReturn {
+  const { modals, registerModal, openModal, handleClose } = useLayoutContext();
+
+  if (!modals?.[id]) {
+    registerModal(id);
+  }
 
   useEffect(() => {
-    updateModalOptions(id.current, options);
-  }, [id, options, updateModalOptions]);
+    return () => {
+      delete modals?.[id];
+    };
+  }, [id, modals]);
 
-  const open = useCallback(
-    () => createModal(id.current, component, type, options),
-    [id, component, type, createModal, options]
-  );
+  const open = useCallback(() => openModal(id), [id, openModal]);
 
-  const close = useCallback(() => handleClose(id.current), [handleClose, id]);
+  const close = useCallback(() => {
+    handleClose(id);
+  }, [id, handleClose]);
 
-  return { open, close };
+  const isOpen = useMemo(() => !!modals?.[id]?.open, [id, modals]);
+
+  return [open, close, isOpen];
 }

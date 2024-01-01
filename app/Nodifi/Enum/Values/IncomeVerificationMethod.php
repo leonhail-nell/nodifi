@@ -12,9 +12,11 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self fullDocumentation()
  * @method static self noDocumentation()
  * @method static self selfDeclaration()
+ * @method static self liteDocumentation()
  * @method static bool isFullDocumentation(int|string $value = null)
  * @method static bool isNoDocumentation(int|string $value = null)
  * @method static bool isSelfDeclaration(int|string $value = null)
+ * @method static bool isLiteDocumentation(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]

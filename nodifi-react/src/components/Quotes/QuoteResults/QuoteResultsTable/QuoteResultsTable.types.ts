@@ -28,7 +28,7 @@ export interface QuoteResultsTableData {
 }
 
 export interface QuoteResultsTableProps {
-  maxHeight?: number;
+  maxHeight?: string | number;
   selectable?: boolean;
   onClickRow?: (row: QuoteResultsTableData) => void;
   onChange?: (value: string[]) => void;

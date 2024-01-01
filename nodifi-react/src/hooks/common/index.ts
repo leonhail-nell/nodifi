@@ -10,6 +10,7 @@ export * from './useDocuments';
 export * from './useGlassesGuide';
 export * from './useLayoutContext';
 export * from './useLenders';
+export * from './useModal';
 export * from './useSecurities';
 export * from './useServiceabilityCalculator';
 export * from './useStepper';

@@ -4,6 +4,7 @@ export * from './common';
 export * from './filter';
 export * from './lenders';
 export * from './loans';
+export * from './modal';
 export * from './motion';
 export * from './quotes';
 export * from './simplekyc';

@@ -433,6 +433,7 @@
                         "Full Documentation",
                         "No Documentation",
                         "Self Declaration",
+                        "Lite Documentation",
                         null
                     ]
                 },

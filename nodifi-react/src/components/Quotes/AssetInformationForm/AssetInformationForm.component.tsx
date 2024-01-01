@@ -1,5 +1,6 @@
-import { AssetInformationFormSchemaType, FieldWrapper, GlassGuide, MaskedTextField } from '@/components';
+import { FieldWrapper, GlassGuide, MaskedTextField } from '@/components';
 import { assetConditionOptions, assetTypeOptions, subtypeOptions, vendorTypeOptions } from '@/constants';
+import { QuoteFormSchemaType } from '@/pages';
 import {
   EnumsQuoteAssetType,
   TypeOfEnumsQuoteAssetPurchaseType,
@@ -36,7 +37,7 @@ export const AssetInformationForm = () => {
     resetField,
     getValues,
     setValue,
-  } = useFormContext<{ assetInformation: AssetInformationFormSchemaType }>();
+  } = useFormContext<QuoteFormSchemaType>();
   const [glassGuideOpen, setGlassGuideOpen] = useState(false);
   const vehicleKnown = watch('assetInformation.vehicleKnown');
   const assetType = watch('assetInformation.assetType');

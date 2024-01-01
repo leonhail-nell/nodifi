@@ -11,7 +11,6 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { isFunction } from 'lodash';
 import { useCallback, useState } from 'react';
 
 const StyledListItem = styled(ListItem, {
@@ -47,7 +46,7 @@ export const AccordionSelector = <T,>({
   const handleClickParent = useCallback(
     (item: AccordionSelectorItem<T>) => {
       if (!item.children || noChildren) {
-        if (!isFunction(onClick)) return;
+        if (!onClick) return;
 
         onClick(item);
       }
@@ -64,7 +63,7 @@ export const AccordionSelector = <T,>({
 
   const handleClickChild = useCallback(
     (item: AccordionSelectorItem<T>) => {
-      if (!isFunction(onClick)) return;
+      if (!onClick) return;
 
       onClick(item);
     },
