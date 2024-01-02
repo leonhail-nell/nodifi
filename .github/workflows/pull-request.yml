@@ -23,12 +23,12 @@ jobs:
           fetch-depth: 0
       - name: Get Changed Frontend Files
         id: frontend-files
-        uses: tj-actions/changed-files@v37
+        uses: tj-actions/changed-files@v41
         with:
           files: "{resources,nodifi-react}/**/*"
       - name: Get Changed Backend Files
         id: backend-files
-        uses: tj-actions/changed-files@v37
+        uses: tj-actions/changed-files@v41
         with:
           files: "{app,tests}/**/*"
 
