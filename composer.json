@@ -106,7 +106,7 @@
         "laravel/telescope": "^4.15",
         "mockery/mockery": "^1.5.1",
         "nunomaduro/collision": "^6.4",
-        "nunomaduro/larastan": "^2.6",
+        "larastan/larastan": "^2.6",
         "phpunit/phpunit": "^9.6.8",
         "sixlive/laravel-json-schema-assertions": "dev-l10-compatibility",
         "spatie/laravel-ignition": "^2.1.2",

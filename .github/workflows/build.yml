@@ -11,7 +11,7 @@ jobs:
         php-versions: ["8.2"]
         node-versions: ["18"]
       fail-fast: false
-    runs-on: ubuntu-latest-8-core
+    runs-on: ubuntu-latest-8-cores
     steps:
       - name: Checkout
         uses: actions/checkout@v3
