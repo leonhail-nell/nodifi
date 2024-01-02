@@ -26,5 +26,7 @@ class Lead extends Model
         'NodifiApplicationExternalID__c',
         'NodifiIntroducer__c',
         'NodifiIntroducerGroup__c',
+        'NodifiIntroducerName__c',
+        'NodifiIntroducerEmail__c',
     ];
 }

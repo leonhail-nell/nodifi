@@ -64,6 +64,8 @@ class PushLeadToUltimo implements ShouldQueue
             'NodifiApplicationExternalID__c' => $this->lead->application->guid,
             'NodifiIntroducer__c' => (string) $this->lead->application->owner->id,
             'NodifiIntroducerGroup__c' => (string) $this->lead->application->group_id,
+            'NodifiIntroducerName__c' => $this->lead->application->owner->name,
+            'NodifiIntroducerEmail__c' => $this->lead->application->owner->email,
         ];
 
         try {
