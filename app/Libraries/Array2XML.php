@@ -38,8 +38,6 @@ class Array2XML
     private static $xml = null;
 
     /**
-     * Convert an Array to XML.
-     *
      * @param  string  $node_name  name of the root node to be converted
      * @param  array  $arr  array to be converted
      * @param  array  $docType  optional docType

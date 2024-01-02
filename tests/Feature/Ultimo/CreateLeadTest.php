@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Ultimo;
 
-use App\Jobs\Ultimo\PushLeadToUlitmo;
+use App\Jobs\Ultimo\PushLeadToUltimo;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Ultimo\Lead as UltimoLead;
@@ -30,7 +30,7 @@ class CreateLeadTest extends TenantedTestCase
             'group_id' => $ownerGroup->id,
         ])->save();
 
-        PushLeadToUlitmo::dispatchSync($lead, $salesforceGroup);
+        PushLeadToUltimo::dispatchSync($lead, $salesforceGroup);
 
         $this->assertNotNull($sfLead = UltimoLead::where('NodifiApplicationExternalID__c', $lead->application->guid)->first());
         $this->assertEquals($owner->id, $sfLead->NodifiIntroducer__c);

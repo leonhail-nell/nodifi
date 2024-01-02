@@ -84,7 +84,7 @@ class ApplicationPDFServiceTest extends TenantedTestCase
         $application = Application::factory()->consumerIndividual()->create();
         $application->primaryApplicant()->update([
             'drivers_licence_state' => 'South Australia',
-            'drivers_licence_expiry' => Date::today()->endOfYear(),
+            'drivers_licence_expiry' => Date::parse('2023-12-31'),
             'drivers_licence_number' => 'AB1234',
             'drivers_licence_card_number' => '10293847',
         ]);

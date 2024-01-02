@@ -3,14 +3,13 @@
 namespace App;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 
 class Jitterbit extends Model
 {
     public static function upload($id, $process)
     {
-        $url = Config::get('jitterbit.url');
+        $url = config('jitterbit.url');
 
         $url_with_variables = $url."?NodiFi_appln_id=$id";
 

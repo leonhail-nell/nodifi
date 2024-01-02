@@ -12,9 +12,9 @@ use Tests\TenantedTestCase;
 
 class MyCrmGuardTest extends TenantedTestCase
 {
-    private string $token = 'eyJraWQiOiJvRmNwTFRJZVkxd1RNTWxBT3k3SVl4Z2hMeHU5QUhDdEZVVnA3bVlqdUtBIiwiYWxnIjoiUlMyNTYifQ.eyJ2ZXIiOjEsImp0aSI6IkFULkFLU1NCbEVhS1hUdTRETTNPdTM1THMwdmw5T0tWbFBZUVBTbUFUUVozVHciLCJpc3MiOiJodHRwczovL3NpdC1hdXRoLm15Y3JtLmZpbmFuY2Uvb2F1dGgyL2F1c3FpN2ppeDdBYXpvVU05MGg3IiwiYXVkIjoiYXBpOi8vc2l0Lm15Y3JtIiwic3ViIjoiRkFTVFRlc3RCcm9rZXJAZ21haWwuY29tIiwiaWF0IjoxNjk2MzEzMjc3LCJleHAiOjE2OTYzMTY4NzcsImNpZCI6IjBvYW82bTAyaWZlMUx4Y09wMGg3IiwidWlkIjoiMDB1MTFldWY4MWloRThMSFAwaDgiLCJzY3AiOlsicHJvZmlsZSIsImVtYWlsIiwib3BlbmlkIl0sImF1dGhfdGltZSI6MTY5NjMxMzI3NSwiZmFtaWx5SWQiOjMyNDMyNzksImdyb3VwcyI6WyJTSVQuQWR2aXNlciIsIkV2ZXJ5b25lIl19.gwlEtAfDQi7_DSAmkNGKoXnN4B1RWK3Vh5fcmT7fb4PJ8-oDivWm3BOj9oqnC8jmTPUCVOEQG08yOnfWjBt_i1GcDLhuouxS0et5KRUONQruqNCPXJgFY-cSzz5SqLTmEvOc4iKnXNn29L2Pca1nRxDgUjRQGZTZuMy0RHy9n22J3OR6re0GMzH567OnvJTYPvYOjhhMpW4UV09wKo06NORqQIAv5mhKx6Qz4-qeDGCKRAg4_OP7a-8jxB0pcVZ1KIsBngdxwV5HS-Qtxso0fhV_NXkto-iqOmccurFuBIif434DNWTegMmoUcRR9-di0KA2QEvHWvrHyg7kfRVbeQ';
-    private int $tokenIssued = 1696313277;
-    private int $tokenExpires = 1696316877;
+    private string $token = 'eyJraWQiOiJ1ZG1ybmpINFU3RzZlSUdKeUxBdUNZTmVIMWtpWXFZcU4tb09FWEtpWXhFIiwiYWxnIjoiUlMyNTYifQ.eyJ2ZXIiOjEsImp0aSI6IkFULjZiZWV5U2VST3VGcENma1pyVzVfYzV0aF8tU2JBeUJKRE9WUWh3WGlmQW8iLCJpc3MiOiJodHRwczovL3NpdC1hdXRoLm15Y3JtLmZpbmFuY2Uvb2F1dGgyL2F1c3FpN2ppeDdBYXpvVU05MGg3IiwiYXVkIjoiYXBpOi8vc2l0Lm15Y3JtIiwic3ViIjoiRkFTVFRlc3RCcm9rZXJAZ21haWwuY29tIiwiaWF0IjoxNzA0MTY4Nzk2LCJleHAiOjE3MDQxNzIzOTYsImNpZCI6IjBvYW82bTAyaWZlMUx4Y09wMGg3IiwidWlkIjoiMDB1MTFldWY4MWloRThMSFAwaDgiLCJzY3AiOlsib3BlbmlkIiwiZW1haWwiLCJwcm9maWxlIl0sImF1dGhfdGltZSI6MTcwNDE2ODc5NCwiZmFtaWx5SWQiOjMyNDMyNzksImdyb3VwcyI6WyJTSVQuQWR2aXNlciIsIkV2ZXJ5b25lIl19.IubH0rkafS4DLgMEs9bYFCwVv59HIs8DQ2DevxUhw6Y4wMppV9Nz1vkP2DABd3YAnaiobZCOoXGFNtiGcTPKYPewQGlBOwtzJGUy_jR5oXyvYDS0lkyrnriPMFgIEYSkr4psGRjGfjKO3SVfmloruVnZyJXLzoEpp8ZioobLEEzckW0kcFOo_1-d3s1nUuEBbcHTnrrVC9ngrb8DVbLJgTjezUrxl7s4lS639xQ0Vz3WIpoGhfgTTRfA7pai-ozWkZRHk3yfhhSHNsAJAFYFe-_Ouvt8vjLpd7XA6_Sl_jduk-UL9sizHOQs4XPABUrq87tEr5t3MSH2emvgIw8RXg';
+    private int $tokenIssued = 1704168796;
+    private int $tokenExpires = 1704172396;
 
     /** @test */
     public function it_validates_mycrm_tokens()
@@ -49,7 +49,7 @@ class MyCrmGuardTest extends TenantedTestCase
     /** @test */
     public function it_rejects_expired_tokens()
     {
-        JWT::$timestamp = null;
+        JWT::$timestamp = strtotime('2025-01-01');
 
         User::factory()->active()->create([
             'email' => 'FASTTestBroker@gmail.com',

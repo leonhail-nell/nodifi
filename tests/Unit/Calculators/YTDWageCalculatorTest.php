@@ -10,6 +10,7 @@ use App\Calculators\Requests\YTDWageCalculatorRequest;
 use App\Calculators\Responses\YTDWageCalculatorResponse;
 use App\Http\Controllers\YTDWageCalculatorController;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
@@ -19,6 +20,12 @@ use Tests\TenantedTestCase;
 class YTDWageCalculatorTest extends TenantedTestCase
 {
     use MatchesSnapshots;
+
+    public function setUp(): void
+    {
+        Date::setTestNow('2023-06-01');
+        parent::setUp();
+    }
 
     /** @test */
     public function it_calculates_the_wage_correctly()

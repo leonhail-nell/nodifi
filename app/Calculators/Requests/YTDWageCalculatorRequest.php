@@ -32,7 +32,7 @@ class YTDWageCalculatorRequest extends FormRequest
                 'required',
                 'integer',
                 'digits:4',
-                'min:'.Date::now()->year,
+                'min:'.Date::now()->subYears(1)->year,
                 'max:'.Date::now()->addYears(7)->year,
             ],
             'paid_to_date' => [

@@ -11,10 +11,6 @@
 |
 */
 
-//Route::middleware('auth:api')->get('/user', function (Request $request) {
-//    return $request->user();
-//});
-
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\Csp\AutomaticPolicy;
 use App\Http\Controllers\Api\AbrSearchController;

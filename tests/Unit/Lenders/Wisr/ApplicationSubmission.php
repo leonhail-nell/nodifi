@@ -5,6 +5,7 @@ namespace Tests\Unit\Lenders\Wisr;
 use App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\InvokesActions;
 use Tests\TenantedTestCase;
 
@@ -27,6 +28,8 @@ abstract class ApplicationSubmission extends TenantedTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        Date::setTestNow('2023-12-01');
 
         $this->app->config->set([
             'services.wisr.settings' => [
