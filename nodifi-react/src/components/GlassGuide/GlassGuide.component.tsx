@@ -17,9 +17,9 @@ import {
 } from '@/hooks';
 import { maskitoParseNumber } from '@maskito/kit';
 import { Autocomplete, FormLabel, Stack, TextField } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-export const GlassGuide = ({ onSelected }: GlassGuideProps) => {
+export const GlassGuide = ({ onSelected, onChangeKilometers }: GlassGuideProps) => {
   const [actualKilometers, setActualKilometers] = useState<string>('0');
   const [year, setYear] = useState<string | null>(null);
   const [manufacturer, setManufacturer] = useState<App.Data.GlassGuide.ManufacturerData | null>(null);
@@ -69,6 +69,12 @@ export const GlassGuide = ({ onSelected }: GlassGuideProps) => {
     },
     [onSelected]
   );
+
+  useEffect(() => {
+    if (onChangeKilometers) {
+      onChangeKilometers(maskitoParseNumber(actualKilometers) ?? 0);
+    }
+  }, [actualKilometers, onChangeKilometers]);
 
   return (
     <LayoutGrid spacing={4} breakPoints={{ xs: 12, md: 6 }}>

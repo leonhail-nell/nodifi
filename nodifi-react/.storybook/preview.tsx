@@ -1,4 +1,3 @@
-import { Container } from '@mui/material';
 import type { Preview, StoryFn } from '@storybook/react';
 import { BaseProvider } from '../src/providers';
 import { withMockService } from '../src/utils';
@@ -26,9 +25,7 @@ const preview: Preview = {
   decorators: [
     (Story: StoryFn) => (
       <BaseProvider baseUrl={'/'} token={''}>
-        <Container maxWidth="lg">
-          <Story />
-        </Container>
+        <Story />
       </BaseProvider>
     ),
     withMockService,

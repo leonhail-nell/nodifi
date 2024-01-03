@@ -7,4 +7,5 @@ export * from './loans';
 export * from './modal';
 export * from './motion';
 export * from './quotes';
+export * from './securities';
 export * from './simplekyc';

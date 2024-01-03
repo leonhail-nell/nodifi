@@ -7,15 +7,15 @@ export type UseModalReturn = [() => void, () => void, boolean];
 export function useModal(id: TypeOfModal): UseModalReturn {
   const { modals, registerModal, openModal, handleClose } = useLayoutContext();
 
-  if (!modals?.[id]) {
-    registerModal(id);
-  }
-
   useEffect(() => {
+    if (!modals?.[id]) {
+      registerModal(id);
+    }
+
     return () => {
       delete modals?.[id];
     };
-  }, [id, modals]);
+  }, [id, modals, registerModal]);
 
   const open = useCallback(() => openModal(id), [id, openModal]);
 
