@@ -406,6 +406,9 @@ jobs:
       APP_ENV: browser-testing
       APP_URL: http://127.0.0.1:8000
       DB_HOST: 127.0.0.1
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      CENTRAL_DB_PASSWORD: root
       CENTRAL_DB_HOST: 127.0.0.1
       CENTRAL_DB_DATABASE: test_central
       TENANT_DATABASE_PREFIX: test_
@@ -496,6 +499,10 @@ jobs:
         run: |
           php artisan key:generate
           php artisan passport:key
+      - name: Start MySQL
+        run: |
+          sudo systemctl start mysql.service
+          mysql -u ${{env.DB_USERNAME}} -p${{env.DB_PASSWORD}} -e 'CREATE DATABASE ${{env.CENTRAL_DB_DATABASE}}'
       - name: Install Node
         uses: actions/setup-node@v3
         with:
