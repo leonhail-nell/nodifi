@@ -8,8 +8,7 @@ export const abnTabItem = {
 export const abnTableData = {
   name: 'name',
   abn: 'abn',
-  status: 'status',
-  state: 'state',
+  location: 'location',
 } as const;
 
 export const tabItems: Option[] = [
@@ -20,8 +19,7 @@ export const tabItems: Option[] = [
 export const sortOption: Option[] = [
   { id: abnTableData.abn, value: abnTableData.abn, text: 'ABN' },
   { id: abnTableData.name, value: abnTableData.name, text: 'Name' },
-  { id: abnTableData.state, value: abnTableData.state, text: 'State' },
-  { id: abnTableData.status, value: abnTableData.status, text: 'Status' },
+  { id: abnTableData.location, value: abnTableData.location, text: 'Location' },
 ];
 
 export const headers: TableHeaders[] = [
@@ -34,16 +32,9 @@ export const headers: TableHeaders[] = [
     align: 'left',
   },
   {
-    id: abnTableData.state,
-    text: 'State',
-    field: abnTableData.state,
-    minWidth: 170,
-    align: 'left',
-  },
-  {
-    id: abnTableData.status,
-    text: 'Status',
-    field: abnTableData.status,
+    id: abnTableData.location,
+    text: 'Location',
+    field: abnTableData.location,
     minWidth: 170,
     align: 'left',
   },

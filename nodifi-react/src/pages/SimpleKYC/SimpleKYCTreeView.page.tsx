@@ -1,4 +1,4 @@
-import { PageTitle, PageTitleProps, SimpleKYCLoadingScreen } from '@/components';
+import { PageContainer, PageTitle, PageTitleProps, SimpleKYCLoadingScreen } from '@/components';
 
 import { useGetIndividualSimpleKYC } from '@/hooks';
 import { useSimpleKYCContext } from '@/providers';
@@ -55,7 +55,7 @@ export const SimpleKYCTreeViewPage = () => {
   }, [openGroupsModal, selectedEntity]);
 
   return (
-    <>
+    <PageContainer>
       {!showReport && <SimpleKYCLoadingScreen />}
       <Stack
         direction="column"
@@ -79,6 +79,6 @@ export const SimpleKYCTreeViewPage = () => {
           onLoad={iframeLoaded}
         ></iframe>
       </Stack>
-    </>
+    </PageContainer>
   );
 };

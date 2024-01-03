@@ -38,10 +38,7 @@ describe('AbnLookup', () => {
     cy.contains('Active Filters').should('exist');
     cy.contains('Results').should('exist');
     cy.contains('ABN').should('exist');
-    cy.contains('State').should('exist');
-    cy.contains('Status').should('exist');
-
-    cy.get('body').click();
+    cy.contains('Location').should('exist');
 
     // Setting the selected Abn from the table
     cy.get('#AbnSearchTable').find('tbody tr').first().click();

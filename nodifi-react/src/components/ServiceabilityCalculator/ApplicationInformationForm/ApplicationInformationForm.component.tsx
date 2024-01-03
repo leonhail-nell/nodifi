@@ -5,8 +5,17 @@ import {
   NodifiServiceabilityEnumRelationshipStatus,
   NodifiServiceabilityEnumResidentialStatus,
 } from '@/types/enums';
-import Info from '@mui/icons-material/Info';
-import { Autocomplete, Box, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
+import { InfoOutlined } from '@mui/icons-material';
+import {
+  Autocomplete,
+  Box,
+  Stack,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Tooltip,
+  Typography,
+} from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const ApplicationInformationForm = () => {
@@ -17,29 +26,29 @@ export const ApplicationInformationForm = () => {
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
-    <>
-      <Box marginBottom={2}>
-        <Typography variant="h4" component="h4">
-          Application Information
-        </Typography>
-      </Box>
+    <Stack direction="column" mb={2}>
+      <Typography variant="h4">Application Information</Typography>
 
-      <Box display={'flex'} gap={2} sx={{ flexWrap: { xs: 'wrap', md: 'nowrap' } }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="end"
+        spacing={2}
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
         <FieldWrapper
           fieldId="applicants"
           error={!!errors.applicants}
           errorMessage={errors.applicants?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Number of Applicants
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                <Typography variant="body1">Number of Applicants</Typography>
                 <Tooltip placement="top" title="How many applicants will be on the new loan.">
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
-
+              </Stack>
               <Controller
                 control={control}
                 name="applicants"
@@ -62,7 +71,7 @@ export const ApplicationInformationForm = () => {
                   </ToggleButtonGroup>
                 )}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
 
@@ -71,15 +80,13 @@ export const ApplicationInformationForm = () => {
           error={!!errors.relationshipStatus}
           errorMessage={errors.relationshipStatus?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Relationship Status
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                <Typography variant="body1">Relationship Status</Typography>
                 <Tooltip placement="top" title="The relationship status of the applicant(s).">
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <Controller
                 control={control}
                 name="relationshipStatus"
@@ -109,28 +116,35 @@ export const ApplicationInformationForm = () => {
                   </ToggleButtonGroup>
                 )}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
-      </Box>
-      <Box display={'flex'} gap={2} sx={{ flexWrap: { xs: 'wrap', md: 'nowrap' } }}>
+      </Stack>
+
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="end"
+        spacing={2}
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
         <FieldWrapper
           fieldId="dependantCount"
           error={!!errors.dependantCount}
           errorMessage={errors.dependantCount?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Number of Dependants
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                <Typography variant="body1">Number of Dependants</Typography>
                 <Tooltip
+                  placement="top"
                   title="The number of individuals such as another family member who relies on the applicant(s) for financial
             support."
                 >
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <MaskedTextField
                 id="dependantCountField"
                 fullWidth
@@ -145,7 +159,7 @@ export const ApplicationInformationForm = () => {
                   inputProps: { style: { textAlign: 'right' } },
                 }}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
 
@@ -154,15 +168,13 @@ export const ApplicationInformationForm = () => {
           error={!!errors.residentialStatus}
           errorMessage={errors.residentialStatus?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Residential Status
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
+                <Typography variant="body1">Residential Status</Typography>
                 <Tooltip placement="top" title="The current living situation for the applicant(s).">
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <Controller
                 control={control}
                 name="residentialStatus"
@@ -182,25 +194,27 @@ export const ApplicationInformationForm = () => {
                   />
                 )}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
-      </Box>
+      </Stack>
 
-      <Box display={'flex'} gap={2}>
-        <Box width={{ xs: '100%', md: '50%' }} paddingRight={{ xs: 0, md: 1 }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="end"
+        spacing={2}
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
+        <Box sx={{ width: { sm: '50%', xs: '100%' } }} pr={{ xs: 0, sm: 1 }}>
           <FieldWrapper
             fieldId="state"
             error={!!errors.state}
             errorMessage={errors.state?.message}
             renderField={() => (
-              <>
-                <Box alignItems={'center'} display={'flex'} flexWrap={'nowrap'} marginBottom={1}>
-                  <Typography variant="body1" component="span">
-                    State
-                  </Typography>
-                </Box>
-
+              <Stack direction="column" spacing={1}>
+                <Typography variant="body1">State</Typography>
                 <Controller
                   control={control}
                   name="state"
@@ -219,11 +233,11 @@ export const ApplicationInformationForm = () => {
                     />
                   )}
                 />
-              </>
+              </Stack>
             )}
           ></FieldWrapper>
         </Box>
-      </Box>
-    </>
+      </Stack>
+    </Stack>
   );
 };

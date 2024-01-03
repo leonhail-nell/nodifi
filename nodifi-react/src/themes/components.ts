@@ -7,6 +7,7 @@ import {
   FormLabel,
   IconButton,
   Select,
+  Stack,
   TableCell,
   TableRow,
   ToggleButton,
@@ -27,6 +28,7 @@ export const componentsOverride = (theme: Theme) => {
     TableCell(theme),
     TableRow(theme),
     IconButton(),
-    Chip(theme)
+    Chip(theme),
+    Stack()
   );
 };

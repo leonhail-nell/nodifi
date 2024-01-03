@@ -1,10 +1,9 @@
-import { SearchField, Steps } from '@/components';
+import { PageContainer, SearchField, Steps } from '@/components';
 import { SimpleKYCReportOptions } from '@/components/SimpleKYC';
 import { LoadingStatus, ReportOptions, TypeOfReportOptions } from '@/constants';
 import {
   Box,
   Button,
-  Container,
   Grid,
   IconButton,
   Stack,
@@ -170,7 +169,7 @@ export const SimpleKYCNewReport = () => {
   }
 
   return (
-    <Container>
+    <PageContainer>
       <Stack direction="column" spacing={2}>
         <Box>
           {currentStep == 0 ? (
@@ -391,6 +390,6 @@ export const SimpleKYCNewReport = () => {
           </Button>
         </Stack>
       )}
-    </Container>
+    </PageContainer>
   );
 };

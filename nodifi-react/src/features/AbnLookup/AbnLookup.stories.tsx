@@ -19,7 +19,7 @@ export const Default: Story = {
   parameters: {
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/MyzOd4YFDBnVRl70mKGLoC/Nodifi-Inertia-Frontend?type=design&node-id=376-42007&mode=design&t=WugkK19rrKdxP49G-0',
+      url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=1052-42692',
     },
     mocks: [
       http.get('/abr/search/abn', () => {

@@ -1,6 +1,7 @@
 import {
   CurrencyField,
   FieldWrapper,
+  LayoutGrid,
   MaskedTextField,
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
@@ -8,7 +9,7 @@ import {
 import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
 import { QuoteFormSchemaType } from '@/pages';
 import { maskitoNumberOptionsGenerator } from '@maskito/kit';
-import { Grid, InputAdornment, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { InputAdornment, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 
 export const QuoteCustomisationForm = () => {
@@ -61,8 +62,8 @@ export const QuoteCustomisationForm = () => {
   };
 
   return (
-    <Grid container columnSpacing={3} rowSpacing={1}>
-      <Grid item xs={6}>
+    <Stack spacing={2}>
+      <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
         <FieldWrapper
           fieldId="originationFee"
           label="Origination Fee"
@@ -79,9 +80,8 @@ export const QuoteCustomisationForm = () => {
             />
           )}
         />
-      </Grid>
-      {!isForBusiness && (
-        <Grid item xs={6}>
+
+        {!isForBusiness && (
           <FieldWrapper
             fieldId="customerRateReduction"
             label="Customer Rate Reduction"
@@ -101,14 +101,14 @@ export const QuoteCustomisationForm = () => {
               />
             )}
           />
-        </Grid>
-      )}
+        )}
+      </LayoutGrid>
+
       {isForBusiness && (
-        <>
-          <Grid item xs={12} marginBottom={2}>
-            <Typography variant={'h3'}>Brokerage</Typography>
-          </Grid>
-          <Grid item sm={6}>
+        <Stack spacing={2}>
+          <Typography variant={'h3'}>Brokerage</Typography>
+
+          <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
             <FieldWrapper
               fieldId="brokerageMethod"
               label="Method"
@@ -142,9 +142,7 @@ export const QuoteCustomisationForm = () => {
                 />
               )}
             />
-          </Grid>
-          {brokerageMethod === BrokerageMethods.preferredRate ? (
-            <Grid item xs={6}>
+            {brokerageMethod === BrokerageMethods.preferredRate ? (
               <FieldWrapper
                 fieldId="preferredRate"
                 label={'Preferred Rate'}
@@ -165,9 +163,7 @@ export const QuoteCustomisationForm = () => {
                   />
                 )}
               />
-            </Grid>
-          ) : (
-            <Grid item xs={6}>
+            ) : (
               <FieldWrapper
                 fieldId="brokerageAmount"
                 label={
@@ -177,10 +173,10 @@ export const QuoteCustomisationForm = () => {
                 errorMessage={commercialErrors?.brokerageAmount?.message}
                 renderField={() => brokerageField(brokerageMethod)}
               />
-            </Grid>
-          )}
-        </>
+            )}
+          </LayoutGrid>
+        </Stack>
       )}
-    </Grid>
+    </Stack>
   );
 };

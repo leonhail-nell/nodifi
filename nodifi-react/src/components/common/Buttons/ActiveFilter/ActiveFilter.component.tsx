@@ -7,8 +7,8 @@ import {
   filterStatusItems,
 } from '@/constants';
 import { FilterEnumsAbrEntityStatus, FilterEnumsAuState, FilterMethod } from '@/types';
-import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
-import { Box, Button, FormControl, MenuItem, Popover, Select, Stack, TextField, Typography } from '@mui/material';
+import { FilterList } from '@mui/icons-material';
+import { Button, FormControl, MenuItem, Popover, Select, Stack, TextField, Typography } from '@mui/material';
 import { MouseEvent, ReactElement, useCallback, useMemo, useRef, useState } from 'react';
 import { ActiveFilterProps } from './ActiveFilter.types';
 
@@ -27,51 +27,42 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
   }, []);
 
   const handleChangeFilterMethod = useCallback(
-    (value: FilterMethod) => {
-      if (value === filterMethod.state) {
-        onChange({
-          ...data,
-          state: {
-            active: true,
-            value: filterEnumsAuStateFilter.All,
-          },
-          filterMethod: {
-            active: true,
-            value: value,
-          },
-        });
-      } else {
-        onChange({
-          ...data,
-          postcode: {
-            active: false,
-            value: '',
-          },
-          filterMethod: {
-            active: true,
-            value: value,
-          },
-        });
-      }
-    },
+    (value: FilterMethod) =>
+      onChange({
+        ...data,
+        ...(value === filterMethod.state
+          ? {
+              state: {
+                active: true,
+                value: filterEnumsAuStateFilter.All,
+              },
+            }
+          : {
+              postcode: {
+                active: false,
+                value: '',
+              },
+            }),
+        filterMethod: {
+          active: true,
+          value: value,
+        },
+      }),
+
     [onChange, data]
   );
 
   const activeFilters = useMemo(() => Object.values(data).filter((property) => property.active).length, [data]);
 
   return (
-    <Box id="ActiveFilter">
-      <Button
-        aria-describedby={showFilterPopover.current ? 'hidden-popover' : undefined}
-        sx={{ textTransform: 'none', '&> .MuiSvgIcon-root': { width: '20px' } }}
-        variant="text"
-        onClick={handleShowFilterPopover}
-      >
-        <Stack direction="row" spacing={0}>
-          <FilterAltOutlinedIcon sx={{ height: '23px', width: '18px' }} />
-          <span>{activeFilters} Active Filters</span>
+    <Stack id="ActiveFilter">
+      <Button variant="text" color="inherit" onClick={handleShowFilterPopover}>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <FilterList fontSize="small" />
+          <Typography variant="small">{activeFilters} Active Filters</Typography>
         </Stack>
       </Button>
+
       <Popover
         id="hidden-popover"
         anchorEl={anchorEl}
@@ -82,28 +73,25 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
           horizontal: 'left',
         }}
         sx={{
+          p: 4,
           '& > .MuiPaper-root': {
             borderRadius: '8px',
           },
         }}
       >
-        <Box sx={{ minWidth: 480, minHeight: 346, p: 4 }}>
-          <FormControl fullWidth>
+        <FormControl fullWidth>
+          <Stack direction="column" spacing={2} sx={{ p: 4, width: 400 }}>
             <ToggleButtons
               id="ActiveFilterMethodSelect"
               value={data.filterMethod.value}
               label={'Location Filter Method'}
-              onChanged={(value) => handleChangeFilterMethod(value as FilterMethod)}
+              onChange={(_, value: FilterMethod) => handleChangeFilterMethod(value)}
               items={filterMethodItems}
             />
 
             {data.filterMethod.value === filterMethod.postcode ? (
-              <>
-                <Box sx={{ mb: '2px' }}>
-                  <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                    Postcode
-                  </Typography>
-                </Box>
+              <Stack spacing={1}>
+                <Typography variant="body1">Postcode</Typography>
                 <TextField
                   placeholder="Postcode"
                   id="ActiveFilterPostcodeField"
@@ -119,16 +107,11 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                   }
                   size="small"
                   variant="outlined"
-                  sx={{ mb: 1 }}
                 />
-              </>
+              </Stack>
             ) : (
-              <>
-                <Box sx={{ mb: '2px' }}>
-                  <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                    State
-                  </Typography>
-                </Box>
+              <Stack spacing={1}>
+                <Typography variant="body1">State</Typography>
                 <Select
                   id="ActiveFilterStateSelect"
                   value={data.state.value}
@@ -141,7 +124,6 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                       },
                     })
                   }
-                  sx={{ height: '38px', mb: 1 }}
                 >
                   {filterStateItems.length &&
                     filterStateItems.map((state) => (
@@ -150,33 +132,33 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                       </MenuItem>
                     ))}
                 </Select>
-              </>
+              </Stack>
             )}
+
             <ToggleButtons
               id="ActiveFilterStatusSelect"
               value={data.status.value}
               label={'Status'}
-              onChanged={(value) =>
+              onChange={(_, value: FilterEnumsAbrEntityStatus) =>
                 onChange({
                   ...data,
                   status: {
                     active: true,
-                    value: value as FilterEnumsAbrEntityStatus,
+                    value: value,
                   },
                 })
               }
               items={filterStatusItems}
             />
-            <Box sx={{ my: 1 }}>
-              <Stack direction="row" justifyContent="flex-end" alignItems="center" spacing={2}>
-                <Button variant="contained" onClick={onClear} size="large" sx={{ textTransform: 'none' }}>
-                  Clear Filters
-                </Button>
-              </Stack>
-            </Box>
-          </FormControl>
-        </Box>
+
+            <Stack direction="row" justifyContent="flex-end" alignItems="center" spacing={1}>
+              <Button variant="contained" onClick={onClear}>
+                Clear Filters
+              </Button>
+            </Stack>
+          </Stack>
+        </FormControl>
       </Popover>
-    </Box>
+    </Stack>
   );
 };

@@ -1,7 +1,7 @@
 import { CurrencyField, FieldWrapper } from '@/components';
 import { ServiceabilityCalculatorSchemaType } from '@/features';
-import Info from '@mui/icons-material/Info';
-import { Box, Tooltip, Typography } from '@mui/material';
+import { InfoOutlined } from '@mui/icons-material';
+import { Stack, Tooltip, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
@@ -11,28 +11,31 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
-    <>
-      <Box marginBottom={2}>
-        <Typography gutterBottom variant="h4" component="h4">
-          Expenses
-        </Typography>
-      </Box>
+    <Stack direction="column" mb={2}>
+      <Typography gutterBottom variant="h4">
+        Expenses
+      </Typography>
 
-      <Box display={'flex'} gap={2} sx={{ flexWrap: { xs: 'wrap', md: 'nowrap' } }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="end"
+        spacing={2}
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
         <FieldWrapper
           fieldId="accommodationExpense"
           error={!!errors.accommodationExpense}
           errorMessage={errors.accommodationExpense?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Monthly Accommodation
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                <Typography variant="body1">Monthly Accommodation</Typography>
                 <Tooltip placement="top" title="Accommodation expense will include rent, board, mortgage payment, etc">
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <CurrencyField
                 id="accommodationExpenseField"
                 fullWidth
@@ -45,7 +48,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   thousandSeparator: '',
                 }}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
 
@@ -54,16 +57,13 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           error={!!errors.creditCardLimit}
           errorMessage={errors.creditCardLimit?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Credit Card Limit
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                <Typography variant="body1">Credit Card Limit</Typography>
                 <Tooltip placement="top" title="Combined limit of credit cards.">
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
-
+              </Stack>
               <CurrencyField
                 id="creditCardLimitField"
                 fullWidth
@@ -76,29 +76,34 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   thousandSeparator: '',
                 }}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
-      </Box>
+      </Stack>
 
-      <Box display={'flex'} gap={2} sx={{ flexWrap: { xs: 'wrap', md: 'nowrap' } }}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="end"
+        spacing={2}
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
         <FieldWrapper
           fieldId="otherLiabilityExpenses"
           error={!!errors.otherLiabilityExpenses}
           errorMessage={errors.otherLiabilityExpenses?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Other Monthly Liabilities
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                <Typography variant="body1">Other Monthly Liabilities</Typography>
                 <Tooltip
                   title="Combined monthly repayments of all other expenses for all other liabilities that are not: living expenses,
               accommodation related, or credit card related."
                 >
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <CurrencyField
                 id="otherLiabilityExpensesField"
                 fullWidth
@@ -111,7 +116,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   thousandSeparator: '',
                 }}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
 
@@ -120,18 +125,16 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           error={!!errors.generalLivingDeclared}
           errorMessage={errors.generalLivingDeclared?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Monthly General Living
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                <Typography variant="body1">Monthly General Living</Typography>
                 <Tooltip
                   placement="top"
                   title="The declared general living expenses for full household, including spouse and dependants."
                 >
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <CurrencyField
                 id="generalLivingDeclaredField"
                 fullWidth
@@ -144,25 +147,24 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   thousandSeparator: '',
                 }}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
-      </Box>
+      </Stack>
+
       {isMortgage && (
         <FieldWrapper
           fieldId="ownerOccupiedMortgageBalance"
           error={!!errors.ownerOccupiedMortgageBalance}
           errorMessage={errors.ownerOccupiedMortgageBalance?.message}
           renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  Mortgage Balance
-                </Typography>
+            <Stack direction="column" spacing={1}>
+              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                <Typography variant="body1">Mortgage Balance</Typography>
                 <Tooltip placement="top" title="The outstanding balance of the owner occupied mortgage, if applicable.">
-                  <Info color="info" />
+                  <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
-              </Box>
+              </Stack>
               <CurrencyField
                 id="ownerOccupiedMortgageBalance"
                 fullWidth
@@ -175,10 +177,10 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   thousandSeparator: '',
                 }}
               />
-            </>
+            </Stack>
           )}
         ></FieldWrapper>
       )}
-    </>
+    </Stack>
   );
 };

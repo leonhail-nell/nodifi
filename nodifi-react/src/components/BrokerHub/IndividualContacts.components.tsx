@@ -1,8 +1,7 @@
-import { Contact, LenderResourcesSearch } from '@/components';
+import { Contact, LayoutGrid, LenderResourcesSearch } from '@/components';
 import { IndividualContactsData, IndividualContactsProps } from '@/pages';
 import { EmailOutlined, LocalPhoneOutlined } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
-import Grid from '@mui/system/Unstable_Grid';
 import { useEffect, useState } from 'react';
 
 export const IndividualContacts = ({ keys, data }: IndividualContactsProps) => {
@@ -43,7 +42,7 @@ export const IndividualContacts = ({ keys, data }: IndividualContactsProps) => {
   }, [searchTerm, contactsData, keys]);
 
   return (
-    <Stack direction="column" spacing={4} sx={{ pb: 4 }}>
+    <Stack spacing={4}>
       <LenderResourcesSearch
         onChange={handleChange}
         resultCount={3}
@@ -51,47 +50,44 @@ export const IndividualContacts = ({ keys, data }: IndividualContactsProps) => {
           pb: 2,
         }}
       />
+
       {keys.map((name) => {
         return (
-          <Box key={name}>
-            <Typography variant="h5" sx={{ fontWeight: 700 }}>
-              {name}
-            </Typography>
-            <Box>
-              <Grid container rowSpacing={{ xs: 2, sm: 4 }} columnSpacing={{ xs: 2, sm: 4 }} width={'100%'}>
-                {filteredContacts[name]?.map((item: Contact) => {
-                  return (
-                    <Grid sm={12} md={6} key={item.name}>
-                      <Stack sx={{ borderBottom: 1, borderColor: 'divider', pb: 4 }} spacing={1}>
-                        <Grid container>
-                          <Grid sm={5}>
-                            <Typography fontWeight={700}>{item.name}</Typography>
-                            <Typography>{item.position}</Typography>
-                          </Grid>
-                          <Grid sm={7}>
-                            {item.phone && (
-                              <Stack direction="row" spacing={1}>
-                                <LocalPhoneOutlined />
-                                <Typography>{item.phone}</Typography>
-                              </Stack>
-                            )}
-                            {item.email && (
-                              <Stack direction="row" spacing={1}>
-                                <EmailOutlined />
-                                <Typography fontSize={14} sx={{ wordBreak: 'break-word' }}>
-                                  {item.email}
-                                </Typography>
-                              </Stack>
-                            )}
-                          </Grid>
-                        </Grid>
-                      </Stack>
-                    </Grid>
-                  );
-                })}
-              </Grid>
-            </Box>
-          </Box>
+          <Stack key={name} spacing={1}>
+            <Typography variant="h5">{name}</Typography>
+
+            <LayoutGrid spacing={{ xs: 2, sm: 2 }} breakPoints={{ xs: 12, md: 6 }}>
+              {filteredContacts[name]?.map((item: Contact) => {
+                return (
+                  <Stack spacing={2}>
+                    <Stack direction="row" spacing={2}>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography fontWeight={700}>{item.name}</Typography>
+                        <Typography>{item.position}</Typography>
+                      </Box>
+
+                      <Box sx={{ flex: 2 }}>
+                        {item.phone && (
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <LocalPhoneOutlined fontSize="small" />
+                            <Typography>{item.phone}</Typography>
+                          </Stack>
+                        )}
+                        {item.email && (
+                          <Stack direction="row" spacing={1} alignItems="center">
+                            <EmailOutlined fontSize="small" />
+                            <Typography fontSize={14} sx={{ wordBreak: 'break-word' }}>
+                              {item.email}
+                            </Typography>
+                          </Stack>
+                        )}
+                      </Box>
+                    </Stack>
+                  </Stack>
+                );
+              })}
+            </LayoutGrid>
+          </Stack>
         );
       })}
     </Stack>

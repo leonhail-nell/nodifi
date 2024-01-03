@@ -1,10 +1,9 @@
 import { LenderResultsLogo } from '@/constants';
-import { CheckCircle, Error, VerticalAlignBottom, VerticalAlignTop } from '@mui/icons-material';
+import { CheckCircle, Error } from '@mui/icons-material';
 import {
-  Box,
-  Button,
   FormControlLabel,
   Grid,
+  Stack,
   Switch,
   Table,
   TableBody,
@@ -48,54 +47,54 @@ export const LenderResults = ({ lenders }: { lenders: App.Data.ServicingCalculat
     return LenderResultsLogo[filename];
   }
 
-  const [ascending, setAscending] = useState(true);
   const [showPassOnly, setShowPassOnly] = useState(false);
 
   const parsedLenders = useMemo<App.Data.ServicingCalculator.LenderData[]>(() => {
     return orderBy(
       lenders.filter((item: App.Data.ServicingCalculator.LenderData) => (showPassOnly ? item.serviceable : true)),
-      (item) => parseInt(get(item, 'surplus.value')),
-      ascending ? 'asc' : 'desc'
+      (item) => parseInt(get(item, 'surplus.value'))
     );
-  }, [showPassOnly, ascending, lenders]);
+  }, [showPassOnly, lenders]);
 
   return (
-    <>
-      <Grid container marginBottom={2} justifyContent={'space-between'}>
-        <Grid item>
-          <Box>
-            <Typography gutterBottom variant="h4" component="h4">
-              Results
-            </Typography>
-          </Box>
-          <Typography gutterBottom variant="body1" component="span">
+    <Stack direction="column" spacing={1}>
+      <Stack direction="column" justifyContent="space-between" alignItems="start" spacing={1}>
+        <Typography gutterBottom variant="h4">
+          Results
+        </Typography>
+
+        <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center" alignSelf="stretch">
+          <Typography gutterBottom variant="small">
             {lenders?.length || 0} Results
           </Typography>
-        </Grid>
-        <Grid item>
+
           <FormControlLabel
-            sx={{ display: 'block' }}
-            value="showPassOnly"
+            value="showPassedOnly"
             control={
               <Switch
-                id="showPassOnly"
+                id="showPassedOnly"
                 value={true}
                 checked={showPassOnly}
                 onChange={() => setShowPassOnly(!showPassOnly)}
               />
             }
-            label="Show Pass Only"
+            label={
+              <Stack direction="row">
+                <Typography variant="body1">
+                  Show{' '}
+                  <Typography color="primary" component="span">
+                    Passed
+                  </Typography>{' '}
+                  Only
+                </Typography>
+              </Stack>
+            }
             labelPlacement="start"
+            sx={{ flexDriection: 'row-reverse' }}
           />
+        </Stack>
+      </Stack>
 
-          <Button
-            startIcon={ascending ? <VerticalAlignBottom /> : <VerticalAlignTop />}
-            onClick={() => setAscending(!ascending)}
-          >
-            Surplus {ascending ? 'Ascending' : 'Descending'}
-          </Button>
-        </Grid>
-      </Grid>
       <TableContainer>
         <Table stickyHeader aria-label="sticky table">
           <TableHead>
@@ -132,6 +131,6 @@ export const LenderResults = ({ lenders }: { lenders: App.Data.ServicingCalculat
           </TableBody>
         </Table>
       </TableContainer>
-    </>
+    </Stack>
   );
 };

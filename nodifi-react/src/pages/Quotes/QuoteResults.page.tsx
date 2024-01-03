@@ -1,10 +1,9 @@
-import { QuoteResults } from '@/components';
+import { PageContainer, QuoteResults } from '@/components';
 import { BrokerageMethods } from '@/constants';
 import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Container } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -140,7 +139,7 @@ export const QuoteResultsPage = () => {
   );
 
   return (
-    <Container maxWidth={'xl'}>
+    <PageContainer>
       <FormProvider {...methods}>
         {quote.isSuccess && (
           <QuoteResults
@@ -157,6 +156,6 @@ export const QuoteResultsPage = () => {
           />
         )}
       </FormProvider>
-    </Container>
+    </PageContainer>
   );
 };

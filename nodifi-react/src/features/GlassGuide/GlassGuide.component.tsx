@@ -1,13 +1,12 @@
-import { GlassGuide, PageTitle } from '@/components';
-import { Container } from '@mui/material';
+import { GlassGuide, PageContainer, PageTitle } from '@/components';
 import { ReactElement } from 'react';
 
 export const GlassGuideFeature = (): ReactElement => {
   return (
-    <Container maxWidth={'md'}>
+    <PageContainer halfWidth>
       <PageTitle title="Glass Guide" />
 
       <GlassGuide />
-    </Container>
+    </PageContainer>
   );
 };

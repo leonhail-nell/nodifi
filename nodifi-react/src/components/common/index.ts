@@ -4,6 +4,7 @@ export * from './BaseDrawer';
 export * from './Buttons';
 export * from './IconTile';
 export * from './KeyValue';
+export * from './LayoutGrid';
 export * from './Motion';
 export * from './PageContainer';
 export * from './PageLoader';

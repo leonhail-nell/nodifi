@@ -1,7 +1,7 @@
 import { CurrencyField, FieldWrapper } from '@/components';
 import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '@/constants';
 import { LoadingButton } from '@mui/lab';
-import { Autocomplete, Grid, Stack, TextField } from '@mui/material';
+import { Autocomplete, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 import { type YTDPayCalculatorFormSchemaType } from './YTDPayCalculatorForm.schema';
@@ -17,8 +17,15 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
   const financialYearStart = watch('financialYearStart');
 
   return (
-    <Grid container spacing={2}>
-      <Grid item xs={12} sm={4}>
+    <Stack spacing={1}>
+      <Stack
+        direction="row"
+        spacing={1}
+        justifyContent="space-between"
+        alignItems="end"
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
         <FieldWrapper
           fieldId="financialYearStart"
           label="Financial Year Start"
@@ -45,8 +52,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
             />
           )}
         />
-      </Grid>
-      <Grid item xs={12} sm={4}>
+
         <FieldWrapper
           fieldId="paidToDate"
           label="Pay Period Ending"
@@ -67,7 +73,6 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
                     onChange(value);
                   }}
                   {...field}
-                  sx={{ width: '100%' }}
                   slotProps={{
                     textField: { error: error, id: 'paidToDate' },
                   }}
@@ -76,8 +81,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
             />
           )}
         />
-      </Grid>
-      <Grid item xs={12} sm={4}>
+
         <FieldWrapper
           fieldId="payFrequency"
           label="Pay Frequency"
@@ -104,8 +108,16 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
             />
           )}
         />
-      </Grid>
-      <Grid item xs={12} sm={4}>
+      </Stack>
+
+      <Stack
+        direction="row"
+        spacing={1}
+        justifyContent="space-between"
+        alignItems="center"
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
         <FieldWrapper
           fieldId="income"
           label="Year To Date Income"
@@ -121,7 +133,6 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
                   inputRef={ref}
                   fullWidth
                   value={value}
-                  sx={{ flexGrow: 1 }}
                   onChange={(data) => onChange(data)}
                   {...field}
                   error={error}
@@ -134,21 +145,13 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
               )}
             />
           )}
+          sx={{ width: '33.333333%', pr: 1 }}
         />
-      </Grid>
-      <Grid item xs={12} sm={8}>
-        <Stack
-          direction="row"
-          justifyContent="flex-end"
-          alignItems="flex-end"
-          spacing={2}
-          sx={{ height: '100%', py: 2 }}
-        >
-          <LoadingButton variant="contained" loading={loading} size="large" onClick={onCalculate}>
-            Calculate
-          </LoadingButton>
-        </Stack>
-      </Grid>
-    </Grid>
+
+        <LoadingButton variant="contained" loading={loading} size="large" onClick={onCalculate}>
+          Calculate
+        </LoadingButton>
+      </Stack>
+    </Stack>
   );
 };

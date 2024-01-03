@@ -1,6 +1,5 @@
-import { NavigationCard, PageContainer, PageTitle } from '@/components';
-import { Star } from '@mui/icons-material';
-import { Stack } from '@mui/material';
+import { LayoutGrid, NavigationCard, PageContainer, PageTitle } from '@/components';
+import { BusinessCenter, CarRental, CollectionsBookmark, LocalLibrary } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
 export const BrokerHubPage = () => {
@@ -10,42 +9,42 @@ export const BrokerHubPage = () => {
     <PageContainer>
       <PageTitle title="Broker Hub" />
 
-      <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+      <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <NavigationCard
           id={'assetFinanceLink'}
-          icon={Star}
+          icon={CarRental}
           type="vertical"
           title="LMG Asset Finance Knowledge"
           description="Search and filter through lender policies for consumer and commercial asset finance."
-          sx={{ width: { xs: '100%', md: '30%' } }}
           onClick={() => navigate('/broker-hub/lmg-asset-finance-knowledge')}
+          sx={{ height: '100%' }}
         />
         <NavigationCard
           id={'commercialFinanceLink'}
-          icon={Star}
+          icon={BusinessCenter}
           type="vertical"
           title="LMG Commercial Finance Knowledge"
           description="Search and filter through lender policies for commercial finance."
-          sx={{ width: { xs: '100%', md: '30%' } }}
           onClick={() => navigate('/broker-hub/lmg-commercial-finance-knowledge')}
+          sx={{ height: '100%' }}
         />
         <NavigationCard
-          icon={Star}
+          icon={LocalLibrary}
           type="vertical"
           title="Lender Resources"
           description="Access lender resources including contacts, rate cards and policy documents."
-          sx={{ width: { xs: '100%', md: '30%' } }}
           onClick={() => navigate('/broker-hub/lender-resources')}
+          sx={{ height: '100%' }}
         />
         <NavigationCard
-          icon={Star}
+          icon={CollectionsBookmark}
           type="vertical"
           title="Broker Resources"
           description="Access broker resources including compliance, commision schedules and invoicing information."
-          sx={{ width: { xs: '100%', md: '30%' } }}
           onClick={() => navigate('/broker-hub/broker-resources')}
+          sx={{ height: '100%' }}
         />
-      </Stack>
+      </LayoutGrid>
     </PageContainer>
   );
 };

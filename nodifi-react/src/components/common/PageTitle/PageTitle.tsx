@@ -8,8 +8,8 @@ export interface PageTitleProps {
   actions?: {
     label: string;
     icon?: SvgIconComponent;
-    onClick?: () => void;
     variant?: ButtonProps['variant'];
+    onClick?: () => void;
     component?: ButtonProps['component'];
     href?: string;
   }[];
@@ -17,12 +17,12 @@ export interface PageTitleProps {
 
 export const PageTitle = ({ title, subtitle, actions }: PageTitleProps): ReactElement => {
   return (
-    <Stack direction="column" mb={4}>
+    <Stack mb={4}>
       <Stack direction="row" spacing={2} justifyContent="space-between" alignItems="center">
-        <Stack direction="column" spacing={2}>
+        <Stack spacing={1}>
           <Typography variant="h2">{title}</Typography>
           {!!subtitle && (
-            <Typography variant="h3" color={(theme) => theme.palette.text.disabled}>
+            <Typography variant="h4" color={(theme) => theme.palette.text.disabled}>
               {subtitle}
             </Typography>
           )}

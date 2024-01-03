@@ -69,7 +69,7 @@ jobs:
         env:
           DATADOG_API_KEY: ${{ secrets.DATADOG_API_KEY }}
         run: |
-          npx datadog-ci sourcemaps upload ./public/build/assets --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/assets/
+          npx datadog-ci sourcemaps upload ./public/build --service=inertia-frontend --release-version=${{ env.RELEASE_NAME }} --minified-path-prefix=/build/
       - name: Generate OpenAPI
         run: |
           php artisan openapi:generate

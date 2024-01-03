@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  argTypes: { onChanged: { action: 'onChanged' } },
+  argTypes: { onChange: { action: 'onChange' } },
   decorators: [],
   tags: ['buttons', 'autodocs'],
 } satisfies Meta<typeof ToggleButtons>;

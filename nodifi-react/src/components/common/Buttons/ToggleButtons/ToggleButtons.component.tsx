@@ -1,46 +1,41 @@
 import { ToggleButtonsProps } from '@/components';
-import { Box, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { FilterMethod } from '@/types';
+import { Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
 
-export const ToggleButtons = ({ label, items, onChanged, ...rest }: ToggleButtonsProps) => {
-  const [value, setValue] = useState<string>();
+export const ToggleButtons = ({ label, items, ...rest }: ToggleButtonsProps) => {
+  const [value, setValue] = useState<FilterMethod>();
 
-  const handleChange = useCallback(
-    (value: string) => {
-      setValue(value);
-      onChanged(value);
-    },
-    [onChanged]
-  );
+  // const handleChange = useCallback(
+  //   (value: FilterMethod) => {
+  //     setValue(value);
+  //     onChanged(value);
+  //   },
+  //   [onChanged]
+  // );
 
   useEffect(() => {
     setValue(rest.value);
   }, [rest.value]);
 
   return (
-    <Box sx={{ mb: 1 }}>
-      <Typography sx={{ fontWeight: 600, fontSize: '14px', mb: '2px' }}>{label}</Typography>
+    <Stack spacing={1}>
+      <Typography variant="body1">{label}</Typography>
       <ToggleButtonGroup
-        {...(rest as typeof ToggleButtonGroup)}
         data-cy="button-selection"
         exclusive
         fullWidth
-        onChange={(_, value) => handleChange(value)}
         value={value}
         sx={(theme) => ({
-          '& .MuiButtonBase-root': {
-            height: '38px',
-            borderRadius: '6px',
-          },
-          '& .css-gczcq2-MuiButtonBase-root-MuiToggleButton-root.Mui-selected': {
+          '& .MuiButtonBase-root': {},
+          '& .Mui-selected': {
             backgroundColor: theme.palette.primary.main,
-            fontWeight: 700,
-            fontSize: '14px',
-            '&> .MuiTypography-root': {
-              color: 'white',
+            '& .MuiTypography-root': {
+              color: theme.palette.primary.contrastText,
             },
           },
         })}
+        {...rest}
       >
         {items &&
           items.map((item) => (
@@ -49,6 +44,6 @@ export const ToggleButtons = ({ label, items, onChanged, ...rest }: ToggleButton
             </ToggleButton>
           ))}
       </ToggleButtonGroup>
-    </Box>
+    </Stack>
   );
 };

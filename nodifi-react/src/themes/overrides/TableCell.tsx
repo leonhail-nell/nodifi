@@ -10,6 +10,7 @@ export const TableCell = (theme: Theme) => {
           },
           '&.MuiTableCell-head': {
             fontWeight: theme.typography.body2.fontWeight,
+            backgroundColor: theme.palette.grey[100],
           },
         },
       },

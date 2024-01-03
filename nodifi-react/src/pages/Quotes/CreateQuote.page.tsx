@@ -1,8 +1,8 @@
-import { DeleteQuoteDialog, EmptyCard, NavigationCard } from '@/components';
+import { DeleteQuoteDialog, EmptyCard, LayoutGrid, NavigationCard, PageContainer, PageTitle } from '@/components';
 import { useDeleteQuote, useGetQuotes } from '@/hooks';
 import { Delete, Edit, Person, Quiz } from '@mui/icons-material';
-import { Button, Container, Grid, Stack, Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { Stack } from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 export const CreateQuote = () => {
@@ -26,27 +26,33 @@ export const CreateQuote = () => {
     setOpen(false);
   }, [setOpen, setSelectedQuoteId, selectedQuoteId, deleteQuote]);
 
+  const pageActions = useMemo(() => {
+    return [
+      {
+        label: 'Back',
+        onClick: () => navigate('/quotes'),
+      },
+    ];
+  }, [navigate]);
+
   return (
-    <Container maxWidth={'sm'}>
-      <Stack flexDirection={'row'} justifyContent={'space-between'} marginTop={6} marginBottom={3}>
-        <Typography variant={'h2'}>Quote Estimate</Typography>
-        <Link to={'/quotes'}>
-          <Button variant={'contained'}>Back</Button>
+    <PageContainer halfWidth>
+      <PageTitle title="Quote Estimates" actions={pageActions} />
+
+      <Stack spacing={2}>
+        <Link to={'/quotes/wizard'}>
+          <NavigationCard
+            title={'Quote Wizard'}
+            description={'Create a custom quote estimate.'}
+            variant="outlined"
+            icon={Quiz}
+          />
         </Link>
-      </Stack>
-      <Link to={'/quotes/wizard'}>
-        <NavigationCard
-          sx={{ marginBottom: 6 }}
-          title={'Quote Wizard'}
-          description={'Create a custom quote estimate.'}
-          variant="outlined"
-          icon={Quiz}
-        />
-      </Link>
-      <Grid container spacing={3}>
-        {quotes.data?.data.map((template) => (
-          <Grid item xs={6} key={template.id}>
+
+        <LayoutGrid spacing={3} breakPoints={{ sm: 6 }}>
+          {quotes.data?.data.map((template) => (
             <NavigationCard
+              key={template.id}
               title={template.name}
               description={template.description}
               type={'vertical'}
@@ -71,19 +77,19 @@ export const CreateQuote = () => {
                 },
               ]}
             />
-          </Grid>
-        ))}
-        {quotes.data?.data && quotes.data?.data.length < 8 && (
-          <Grid item xs={6}>
+          ))}
+
+          {quotes.data?.data && quotes.data?.data.length < 8 && (
             <EmptyCard
               sx={{ minHeight: '140px' }}
               title={'Add New Template'}
               onClick={() => navigate('/quotes/create/template')}
             />
-          </Grid>
-        )}
-      </Grid>
+          )}
+        </LayoutGrid>
+      </Stack>
+
       <DeleteQuoteDialog open={open} handleCancel={() => setOpen(false)} handleDelete={handleDelete} isTemplate />
-    </Container>
+    </PageContainer>
   );
 };

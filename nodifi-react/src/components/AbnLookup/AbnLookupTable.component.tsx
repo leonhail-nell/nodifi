@@ -1,29 +1,27 @@
-import { headers } from '@/constants';
-import { ParseNameSearchResultsInterface } from '@/utils';
-import { Box, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import {
+  Box,
+  Chip,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
 import { ReactElement } from 'react';
 import { AbnLookupTableProps } from './AbnLookupTable.types';
 
 export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTableProps): ReactElement => {
   return (
-    <TableContainer sx={{ maxHeight: 700 }}>
+    <TableContainer>
       <Table id="AbnSearchTable" stickyHeader aria-label="sticky table">
         <TableHead>
-          <TableRow sx={{ fontSize: '14px', fontWeight: 700 }}>
-            {headers?.length &&
-              headers.map((header) => (
-                <TableCell
-                  sx={(theme) => ({
-                    backgroundColor: theme.palette.grey[100],
-                    py: '10px',
-                  })}
-                  key={header.id}
-                  align={header.align}
-                  style={{ minWidth: header.minWidth }}
-                >
-                  {header.text}
-                </TableCell>
-              ))}
+          <TableRow>
+            <TableCell>ABN</TableCell>
+            <TableCell>Name</TableCell>
+            <TableCell>Location</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -38,18 +36,16 @@ export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTab
                   sx={{ cursor: 'pointer' }}
                   onClick={() => onSelect(result.abn)}
                 >
-                  {headers?.length &&
-                    headers.map((header) => {
-                      return (
-                        <TableCell
-                          sx={{ fontWeight: 400, fontSize: '14px', py: '14px' }}
-                          key={header.id}
-                          align={header.align}
-                        >
-                          {result[header.field as keyof ParseNameSearchResultsInterface]}
-                        </TableCell>
-                      );
-                    })}
+                  <TableCell>
+                    <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
+                      <Typography sx={{ minWidth: 110 }}>{result.abn}</Typography>
+                      <Chip color={result.status === 'Cancelled' ? 'error' : 'primary'} label={result.status} />
+                    </Stack>
+                  </TableCell>
+                  <TableCell>{result.name}</TableCell>
+                  <TableCell>
+                    {result.state}, {result.postcode}
+                  </TableCell>
                 </TableRow>
               );
             })}

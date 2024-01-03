@@ -1,18 +1,15 @@
 <script setup lang="ts">
-import { Title } from '@/Components';
-import ReactWrapper from '@/Components/React/ReactWrapper.vue';
+import { ReactWrapper } from '@/Components';
+import { Head } from '@inertiajs/vue3';
 import { ServiceabilityCalculator } from 'nodifi-react';
 
 defineProps<{
-  token: string;
+  nodifiCloudAccessToken: string;
 }>();
 </script>
 
 <template>
-  <div class="relative">
-    <div class="mt-6 w-full gap-6">
-      <Title page="Tools" sub-page="Consumer Servicing Calculator" />
-      <ReactWrapper :token="token" :component="ServiceabilityCalculator" />
-    </div>
-  </div>
+  <Head title="Sevicing Calculator" />
+
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="ServiceabilityCalculator" />
 </template>

@@ -27,7 +27,7 @@ export const Resources = ({ boxFolderId }: ResourcesProps) => {
 
   return (
     <Stack direction="column">
-      {<PageLoader isLoading={!boxToken} />}
+      <PageLoader isLoading={!boxToken} />
       {boxToken && <ContentExplorer {...boxSettings} />}
     </Stack>
   );

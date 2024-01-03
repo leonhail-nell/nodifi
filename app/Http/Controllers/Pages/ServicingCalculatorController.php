@@ -13,7 +13,7 @@ class ServicingCalculatorController
     public function index(Request $request)
     {
         return Inertia::render('ServicingCalculatorPage', [
-            'token' => $request->user()->createToken('react-wrapper')->accessToken,
+            'nodifiCloudAccessToken' => $request->user()->createToken('react-wrapper')->accessToken,
             'lenders' => Session::get('lenderResults') ?: [],
         ]);
     }

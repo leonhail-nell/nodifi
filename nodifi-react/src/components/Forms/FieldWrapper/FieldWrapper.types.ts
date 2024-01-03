@@ -1,6 +1,7 @@
+import { FormControlProps } from '@mui/material';
 import { ReactNode } from 'react';
 
-export interface FieldWrapperProps {
+export interface FieldWrapperProps extends FormControlProps {
   fieldId: string;
   label?: string;
   renderField?: (error: boolean) => ReactNode;

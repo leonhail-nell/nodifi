@@ -1,31 +1,24 @@
 import {
   AbnLookupDescription,
-  AbnLookupSort,
   AbnLookupTab,
   AbnLookupTable,
   ActiveFilter,
+  PageContainer,
+  PageLoader,
+  PageTitle,
   SearchField,
 } from '@/components';
-import {
-  abnTableData,
-  defaultFilter,
-  filterEnumsAbrEntityStatusFilter,
-  filterEnumsAuStateFilter,
-  sortOption,
-} from '@/constants';
+import { defaultFilter, filterEnumsAbrEntityStatusFilter, filterEnumsAuStateFilter } from '@/constants';
 import { useAbnNameSearch, useAbnSearch, useDebounce } from '@/hooks';
-import { Filter, TypeofAbnTableData } from '@/types';
-import { ParseNameSearchResultsInterface, parseNameSearchResults } from '@/utils';
-import { Sort, Straight } from '@mui/icons-material';
-import { Box, CircularProgress, Grid, IconButton, Stack, Typography } from '@mui/material';
+import { Filter } from '@/types';
+import { parseNameSearchResults } from '@/utils';
+import { Stack, Typography } from '@mui/material';
 import { isEmpty } from 'lodash';
 import { ReactElement, useCallback, useMemo, useState } from 'react';
 
 export const AbnLookup = (): ReactElement => {
-  const [sort, setSort] = useState<TypeofAbnTableData>(abnTableData.name);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [seletedAbn, setSeletedAbn] = useState<string>('');
-  const [ascOrder, setAscOrder] = useState(true);
   const [filter, setFilter] = useState<Filter>(defaultFilter);
 
   const debouncedSearchTerm = useDebounce(searchTerm, 2000);
@@ -51,16 +44,8 @@ export const AbnLookup = (): ReactElement => {
 
           return statusFilter && stateFilter && postcodeFilter;
         })
-        .sort((a, b) => {
-          return ascOrder
-            ? a[sort as keyof ParseNameSearchResultsInterface].localeCompare(
-                b[sort as keyof ParseNameSearchResultsInterface]
-              )
-            : b[sort as keyof ParseNameSearchResultsInterface].localeCompare(
-                a[sort as keyof ParseNameSearchResultsInterface]
-              );
-        }),
-    [nameResults, filter, ascOrder, sort]
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    [nameResults, filter]
   );
 
   const searchBusinessEntityData = useMemo(
@@ -78,19 +63,20 @@ export const AbnLookup = (): ReactElement => {
   }, []);
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <Grid container rowSpacing={2} columnSpacing={{ xs: 2, sm: 2, md: 3 }}>
-        <Grid item sm={12} md={8}>
+    <PageContainer>
+      <PageTitle title="ABN Lookup" />
+
+      <Stack direction="row" spacing={2} justifyContent={'space-between'} useFlexGap flexWrap="wrap">
+        <Stack spacing={1} sx={{ flex: 2, maxWidth: { sm: 'none', md: '60%' } }}>
           <SearchField
             onSearch={(value) => handleSearch(value)}
             endInputAdornment={
-              filteredNameResult ? (
+              filteredNameResult && (
                 <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
-                  <Box>
-                    <Typography fontSize={12} sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
-                      {filteredNameResult.length} {filteredNameResult.length === 1 ? 'Result' : 'Results'}
-                    </Typography>
-                  </Box>
+                  <Typography variant="small" noWrap>
+                    {filteredNameResult.length} {filteredNameResult.length === 1 ? 'Result' : 'Results'}
+                  </Typography>
+
                   <ActiveFilter
                     data={filter}
                     onChange={(data) =>
@@ -103,68 +89,39 @@ export const AbnLookup = (): ReactElement => {
                     }
                     onClear={handleClear}
                   />
-                  <IconButton
-                    aria-label="sort"
-                    size="small"
-                    sx={{ borderRadius: '5px', height: '38px' }}
-                    onClick={() => setAscOrder(!ascOrder)}
-                  >
-                    {ascOrder ? (
-                      <div>
-                        <Straight sx={{ width: '16px', rotate: '180deg', mr: '-5px' }} />
-                        <Sort sx={{ width: '18px' }} />
-                      </div>
-                    ) : (
-                      <div>
-                        <Straight sx={{ width: '16px', mr: '-5px' }} />
-                        <Sort sx={{ width: '18px' }} />
-                      </div>
-                    )}
-                  </IconButton>
-                  <AbnLookupSort
-                    value={sort}
-                    onChange={(value) => setSort(value as TypeofAbnTableData)}
-                    items={sortOption}
-                  />
                 </Stack>
-              ) : undefined
+              )
             }
           />
-          {filteredNameResult ? (
+          {!filteredNameResult && nameResultsIsFetching && <PageLoader isLoading={true} />}
+
+          {!filteredNameResult && !nameResultsIsFetching && <AbnLookupDescription />}
+
+          {!nameResultsIsFetching && filteredNameResult && (
             <AbnLookupTable
               nameResults={filteredNameResult ?? []}
               selected={seletedAbn}
               onSelect={(value) => setSeletedAbn(value)}
             />
-          ) : nameResultsIsFetching ? (
-            <Box sx={{ width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', p: '20px' }}>
-              <CircularProgress size={20} />
-            </Box>
-          ) : (
-            <AbnLookupDescription />
           )}
-        </Grid>
-        {debouncedSearchTerm !== '' && (
-          <Grid item sm={12} md={4}>
-            <Box sx={{ mb: 1, mt: '8px' }}>
-              <Typography variant="h4" sx={{ fontWeight: 600 }}>
-                Business Details
-              </Typography>
-            </Box>
-            {searchBusinessEntityData ? (
-              <AbnLookupTab businessEntity={searchBusinessEntityData ?? []} />
-            ) : businessEntityIsFetching ? (
-              <Box sx={{ width: '100%', py: '20px' }}>
-                <CircularProgress size={20} />
-              </Box>
-            ) : (
-              <Box sx={{ my: 3 }}>
-                <Typography variant="h6">No ABN Selected.</Typography>
-              </Box>
+        </Stack>
+
+        {searchBusinessEntityData && (
+          <Stack spacing={2} sx={{ flex: 1, mt: -4.7 }}>
+            <Typography variant="h4">Business Details</Typography>
+
+            {businessEntityIsFetching && <PageLoader isLoading={true} />}
+
+            {!businessEntityIsFetching && !searchBusinessEntityData && (
+              <Typography variant="h6">No ABN Selected.</Typography>
             )}
-          </Grid>
+
+            {!businessEntityIsFetching && searchBusinessEntityData && (
+              <AbnLookupTab businessEntity={searchBusinessEntityData} />
+            )}
+          </Stack>
         )}
-      </Grid>
-    </Box>
+      </Stack>
+    </PageContainer>
   );
 };

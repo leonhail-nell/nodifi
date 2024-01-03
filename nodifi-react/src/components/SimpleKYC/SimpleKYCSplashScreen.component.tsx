@@ -1,9 +1,10 @@
+import { PageContainer } from '@/components';
 import { LenderResultsLogo } from '@/constants';
-import { Box, Button, Container, Grid, Stack, Typography } from '@mui/material';
+import { Box, Button, Grid, Stack, Typography } from '@mui/material';
 
 export const SimpleKYCSplashScreen = () => {
   return (
-    <Container>
+    <PageContainer>
       <Stack direction="column" spacing={6}>
         <Box
           component="img"
@@ -55,6 +56,6 @@ export const SimpleKYCSplashScreen = () => {
           </Grid>
         </Box>
       </Stack>
-    </Container>
+    </PageContainer>
   );
 };

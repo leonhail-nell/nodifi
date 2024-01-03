@@ -6,6 +6,7 @@ export * from './FormHelperText';
 export * from './FormLabel';
 export * from './IconButton';
 export * from './Select';
+export * from './Stack';
 export * from './TableCell';
 export * from './TableRow';
 export * from './ToggleButton';

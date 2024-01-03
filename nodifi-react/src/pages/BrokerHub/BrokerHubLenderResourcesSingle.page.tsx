@@ -65,9 +65,10 @@ export const BrokerHubLenderResourcesSinglePage = () => {
   return (
     <PageContainer>
       <PageTitle title={'Lender Resources' + (lender && ` - ${lender.name}`)} />
+
       {lender && (
-        <>
-          <Stack direction="row" sx={{ mb: 4 }} spacing={4}>
+        <Stack spacing={2}>
+          <Stack direction="row" spacing={4}>
             <Box
               component="img"
               sx={{
@@ -83,6 +84,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
                 tags.map((tag) => <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />)}
             </Stack>
           </Stack>
+
           <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs value={value} onChange={handleChange}>
               <Tab icon={<Business />} iconPosition="start" label="Business Contacts" />
@@ -90,6 +92,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
               <Tab icon={<FolderOutlined />} iconPosition="start" label="Resources" />
             </Tabs>
           </Box>
+
           <TabPanel value={value} index={0}>
             {businessContacts && (
               <BusinessContacts
@@ -100,13 +103,15 @@ export const BrokerHubLenderResourcesSinglePage = () => {
               />
             )}
           </TabPanel>
+
           <TabPanel value={value} index={1}>
             <IndividualContacts keys={individualContactKeys} data={individualContacts} />
           </TabPanel>
+
           <TabPanel value={value} index={2}>
             {lender && <Resources boxFolderId={lender['box-folder-id']} />}
           </TabPanel>
-        </>
+        </Stack>
       )}
     </PageContainer>
   );

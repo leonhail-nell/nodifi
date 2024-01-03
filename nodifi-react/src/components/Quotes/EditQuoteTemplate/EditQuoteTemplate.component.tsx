@@ -3,8 +3,11 @@ import {
   ApplicantSituationFormCommercial,
   AssetInformationForm,
   FieldWrapper,
+  LayoutGrid,
   LoanRequirementsForm,
   NavigationCard,
+  PageContainer,
+  PageTitle,
   QuoteCustomisationForm,
   TemplateDetailsForm,
 } from '@/components';
@@ -15,10 +18,10 @@ import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Add, Business, Person } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
-import { Autocomplete, Box, Button, Grid, Stack, TextField, Typography } from '@mui/material';
+import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export const EditQuoteTemplate = ({
   quoteTemplate,
@@ -27,9 +30,9 @@ export const EditQuoteTemplate = ({
   quoteTemplate?: QuoteFormSchemaType;
   isNewTemplate?: boolean;
 }) => {
+  const navigate = useNavigate();
   const createQuote = useCreateQuote();
   const editQuote = useEditQuote();
-  const navigate = useNavigate();
   const [loanPurpose, setLoanPurpose] = useState<'personal' | 'business'>('personal');
   const [isForBusiness, setIsForBusiness] = useState(false);
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
@@ -142,37 +145,30 @@ export const EditQuoteTemplate = ({
     navigate(`/quotes/${id}`);
   };
 
-  const applicantSituation = useMemo(() => {
-    return isForBusiness ? <ApplicantSituationFormCommercial /> : <ApplicantSituationForm />;
+  const ApplicantSituation = useMemo(() => {
+    return isForBusiness ? ApplicantSituationFormCommercial : ApplicantSituationForm;
   }, [isForBusiness]);
 
   return (
-    <FormProvider {...methods}>
-      <>
-        <Stack display={'flex'} direction={'row'} justifyContent={'space-between'} marginBottom={2} marginTop={6}>
-          <Box>
-            <Box marginBottom={1}>
-              <Link to={'/quotes/create'}>
-                <Button variant={'contained'}>Back</Button>
-              </Link>
-            </Box>
-            <Typography variant={'h2'}>Edit Template</Typography>
-          </Box>
-          <NavigationCard
-            title={getValues('templateDetails.name') || 'Template Name'}
-            description={getValues('templateDetails.description') || 'Template Description'}
-            sx={{ minWidth: 280, maxWidth: 400, pointerEvents: 'none' }}
-            icon={isForBusiness ? Business : Person}
-            noWrapText
-          />
-        </Stack>
+    <PageContainer halfWidth>
+      <Stack direction="row" justifyContent="space-between" alignItems="start" flexWrap={{ xs: 'wrap', sm: 'nowrap' }}>
+        <PageTitle title="Edit Template" />
 
-        <Box marginBottom={6}>
-          <Typography variant={'h3'} marginBottom={3}>
-            Template Details
-          </Typography>
-          <Grid container columnSpacing={3} rowSpacing={1}>
-            <Grid item sm={6}>
+        <NavigationCard
+          title={getValues('templateDetails.name') || 'Template Name'}
+          description={getValues('templateDetails.description') || 'Template Description'}
+          sx={{ minWidth: 280, maxWidth: 400, pointerEvents: 'none' }}
+          icon={isForBusiness ? Business : Person}
+          noWrapText
+        />
+      </Stack>
+
+      <FormProvider {...methods}>
+        <Stack spacing={4}>
+          <Stack spacing={2}>
+            <Typography variant="h3">Template Details</Typography>
+
+            <LayoutGrid columnSpacing={2} breakPoints={{ xs: 12, sm: 6 }}>
               <FieldWrapper
                 fieldId="loanPurpose"
                 label="Loan Purpose"
@@ -192,46 +188,51 @@ export const EditQuoteTemplate = ({
                   />
                 )}
               ></FieldWrapper>
-            </Grid>
-          </Grid>
-          <TemplateDetailsForm />
-        </Box>
-        <Box marginBottom={6}>
-          <Typography variant={'h3'} marginBottom={3}>
-            Asset Information
-          </Typography>
-          <AssetInformationForm />
-        </Box>
-        <Box marginBottom={6}>
-          <Typography variant={'h3'} marginBottom={3}>
-            Loan Requirements
-          </Typography>
-          <LoanRequirementsForm />
-        </Box>
-        <Box marginBottom={6}>
-          <Typography variant={'h3'} marginBottom={3}>
-            Applicant Situation
-          </Typography>
-          {applicantSituation}
-        </Box>
-        <Box marginBottom={2}>
-          <Typography variant={'h3'} marginBottom={3}>
-            Quote Customisation
-          </Typography>
-          <QuoteCustomisationForm />
-        </Box>
-        <Stack flexDirection={'row-reverse'} marginBottom={3}>
-          <LoadingButton
-            loading={createQuote.isLoading}
-            loadingPosition="start"
-            startIcon={<Add />}
-            variant="contained"
-            onClick={handleSave}
-          >
-            Save Template
-          </LoadingButton>
+
+              <Box />
+            </LayoutGrid>
+
+            <TemplateDetailsForm />
+          </Stack>
+
+          <Stack spacing={2}>
+            <Typography variant="h3">Asset Information</Typography>
+
+            <AssetInformationForm />
+          </Stack>
+
+          <Stack spacing={2}>
+            <Typography variant="h3">Loan Requirements</Typography>
+
+            <LoanRequirementsForm />
+          </Stack>
+
+          <Stack spacing={2}>
+            <Typography variant="h3">Applicant Situation</Typography>
+
+            <ApplicantSituation />
+          </Stack>
+
+          <Stack spacing={2}>
+            <Typography variant="h3">Quote Customisation</Typography>
+
+            <QuoteCustomisationForm />
+          </Stack>
+
+          <Stack direction="row" justifyContent="flex-end" mb={2}>
+            <LoadingButton
+              loading={createQuote.isLoading}
+              loadingPosition="start"
+              startIcon={<Add />}
+              variant="contained"
+              onClick={handleSave}
+              sx={{ flowDirection: 'row-reverse' }}
+            >
+              Save Template
+            </LoadingButton>
+          </Stack>
         </Stack>
-      </>
-    </FormProvider>
+      </FormProvider>
+    </PageContainer>
   );
 };

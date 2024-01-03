@@ -12,9 +12,10 @@ export const FieldWrapper = ({
   counter = false,
   length = 0,
   maxLength = 0,
+  ...rest
 }: FieldWrapperProps) => {
   return (
-    <FormControl fullWidth>
+    <FormControl fullWidth {...rest}>
       <Stack display={'flex'} flexDirection={'row'} justifyContent={'space-between'}>
         <FormLabel id={`${fieldId}Label`} htmlFor={fieldId} sx={{ marginBottom: 0.5 }}>
           {label}

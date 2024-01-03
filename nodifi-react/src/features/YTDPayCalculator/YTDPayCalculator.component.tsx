@@ -1,19 +1,15 @@
-import { YTDPayCalculatorForm, YTDPayCalculatorFormSchema, type YTDPayCalculatorFormSchemaType } from '@/components';
+import {
+  PageContainer,
+  PageTitle,
+  YTDPayCalculatorForm,
+  YTDPayCalculatorFormSchema,
+  type YTDPayCalculatorFormSchemaType,
+} from '@/components';
 import { ytdPayCalculatorHeader } from '@/constants';
 import { useYTDPayCalculator } from '@/hooks';
 import { CalculatorsEnumFrequency, CalculatorsEnumType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import {
-  Box,
-  Container,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import currency from 'currency.js';
 import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -65,49 +61,49 @@ export const YTDPayCalculator = (): ReactElement => {
   }, [handleSubmit, onSubmit]);
 
   return (
-    <Container maxWidth="md">
-      <Box sx={{ my: 3 }}>
-        <Typography variant="h1">Year to Date Pay Calculator</Typography>
-      </Box>
-      <Box sx={{ mb: 2 }}>
-        <Typography variant="body1">
+    <PageContainer halfWidth>
+      <PageTitle title="Year to Date Pay Calculator" />
+
+      <Stack spacing={1}>
+        <Typography variant="small">
           This calculator allows you to calculate the gross or net income for an individual based on a single payslip.
         </Typography>
-      </Box>
-      <FormProvider {...methods}>
-        <YTDPayCalculatorForm onCalculate={handleCalculate} loading={ytdPayCalculatorFetching} />
-      </FormProvider>
 
-      {ytdPayCalculatorData && (
-        <TableContainer>
-          <Box sx={{ mt: 3, mb: 2 }}>
-            <Typography variant="h4">Annualised Results</Typography>
-          </Box>
-          <Table aria-label="simple table">
-            <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey['100'] })}>
-              <TableRow>
-                <TableCell align="right" colSpan={12}>
-                  <Typography variant="body2">Gross</Typography>
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {ytdPayCalculatorHeader.map((header, index) => (
-                <TableRow key={index}>
-                  <TableCell align="left">
-                    <Typography variant="body2">{header.text}</Typography>
-                  </TableCell>
-                  <TableCell align="right">
-                    <Typography variant="body1">
-                      {!isDirty ? currency(ytdPayCalculatorData.data[header.field]).format() : '-'}
-                    </Typography>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-      )}
-    </Container>
+        <FormProvider {...methods}>
+          <YTDPayCalculatorForm onCalculate={handleCalculate} loading={ytdPayCalculatorFetching} />
+        </FormProvider>
+
+        {ytdPayCalculatorData && (
+          <TableContainer>
+            <Stack direction="column" spacing={2}>
+              <Typography variant="h4">Annualised Results</Typography>
+              <Table aria-label="simple table">
+                <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey['100'] })}>
+                  <TableRow>
+                    <TableCell align="right" colSpan={12}>
+                      <Typography variant="body2">Gross</Typography>
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {ytdPayCalculatorHeader.map((header, index) => (
+                    <TableRow key={index}>
+                      <TableCell align="left">
+                        <Typography variant="body2">{header.text}</Typography>
+                      </TableCell>
+                      <TableCell align="right">
+                        <Typography variant="body1">
+                          {!isDirty ? currency(ytdPayCalculatorData.data[header.field]).format() : '-'}
+                        </Typography>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Stack>
+          </TableContainer>
+        )}
+      </Stack>
+    </PageContainer>
   );
 };

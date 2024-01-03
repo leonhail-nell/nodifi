@@ -1,7 +1,7 @@
 import { CurrencyField, FieldWrapper } from '@/components';
 import { ServiceabilityCalculatorSchemaType } from '@/features';
-import { Info } from '@mui/icons-material';
-import { Box, Tooltip, Typography } from '@mui/material';
+import { InfoOutlined } from '@mui/icons-material';
+import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 export const MonthlyCommitmentForm = () => {
@@ -11,45 +11,51 @@ export const MonthlyCommitmentForm = () => {
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
-    <>
-      <Box marginBottom={2}>
-        <Typography gutterBottom variant="h4" component="h4">
-          New Loan
-        </Typography>
-      </Box>
-      <Box width={{ xs: '100%', md: '50%' }} paddingRight={{ xs: 0, md: 1 }}>
-        <FieldWrapper
-          fieldId="newCommitmentMonthlyPayment"
-          label=""
-          error={!!errors.newCommitmentMonthlyPayment}
-          errorMessage={errors.newCommitmentMonthlyPayment?.message}
-          renderField={() => (
-            <>
-              <Box alignItems={'center'} display={'flex'} gap={1} flexWrap={'nowrap'} marginBottom={1}>
-                <Typography variant="body1" component="span">
-                  New Payment Estimate
-                </Typography>
-                <Tooltip placement="top" title="This is an estimate of the monthly repayment of the new loan.">
-                  <Info color="info" />
-                </Tooltip>
-              </Box>
+    <Stack direction="column" mb={2}>
+      <Typography gutterBottom variant="h4" component="h4">
+        New Loan
+      </Typography>
 
-              <CurrencyField
-                id="newCommitmentMonthlyPaymentField"
-                fullWidth
-                {...register('newCommitmentMonthlyPayment')}
-                sx={{ flexGrow: 1 }}
-                error={!!errors.newCommitmentMonthlyPayment}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
-              />
-            </>
-          )}
-        ></FieldWrapper>
-      </Box>
-    </>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        alignItems="end"
+        spacing={2}
+        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
+        useFlexGap
+      >
+        <Box sx={{ width: { xs: '100%', sm: '50%' } }} pr={{ xs: 0, sm: 1 }}>
+          <FieldWrapper
+            fieldId="newCommitmentMonthlyPayment"
+            label=""
+            error={!!errors.newCommitmentMonthlyPayment}
+            errorMessage={errors.newCommitmentMonthlyPayment?.message}
+            renderField={() => (
+              <Stack direction="column" spacing={1}>
+                <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                  <Typography variant="body1">New Payment Estimate</Typography>
+                  <Tooltip placement="top" title="This is an estimate of the monthly repayment of the new loan.">
+                    <InfoOutlined color="info" />
+                  </Tooltip>
+                </Stack>
+
+                <CurrencyField
+                  id="newCommitmentMonthlyPaymentField"
+                  fullWidth
+                  {...register('newCommitmentMonthlyPayment')}
+                  sx={{ flexGrow: 1 }}
+                  error={!!errors.newCommitmentMonthlyPayment}
+                  currencyOptions={{
+                    min: 0,
+                    precision: 0,
+                    thousandSeparator: '',
+                  }}
+                />
+              </Stack>
+            )}
+          ></FieldWrapper>
+        </Box>
+      </Stack>
+    </Stack>
   );
 };

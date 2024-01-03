@@ -2,7 +2,6 @@ import { Box, Card, CardProps, Typography, alpha, styled } from '@mui/material';
 import { EmptyCardProps } from '.';
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
-  maxWidth: 400,
   transitionProperty: 'all',
   transitionDuration: `${theme.transitions.duration.short}ms`,
   transitionTimingFunction: theme.transitions.easing.easeInOut,

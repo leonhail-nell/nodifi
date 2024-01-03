@@ -1,4 +1,4 @@
-import { Motion, PageTitle, PageTitleProps, SearchField } from '@/components';
+import { Motion, PageContainer, PageTitle, PageTitleProps, SearchField } from '@/components';
 import { SimpleKYCMenu } from '@/components/SimpleKYC';
 import { LoadingStatus, SortOrder, TypeOfSortOrder } from '@/constants';
 import { SimpleKYCQuery, useSimpleKYC } from '@/hooks';
@@ -6,10 +6,8 @@ import { SimpleKYCData, SimpleKYCResponseMeta } from '@/pages/SimpleKYC';
 import { useSimpleKYCContext } from '@/providers';
 import { Add, ArrowDownward, ArrowUpward, Sync } from '@mui/icons-material';
 import {
-  Box,
   Button,
   Chip,
-  Container,
   Stack,
   Table,
   TableBody,
@@ -166,8 +164,9 @@ export const SimpleKYCReports = () => {
 
   if (!entities.length) {
     return (
-      <Container>
+      <PageContainer>
         <PageTitle title="Simple KYC" actions={pageActions} />
+
         <Stack spacing={2}>
           <TableContainer sx={{ width: '100%', margin: 'auto', maxHeight: 'calc(100vh - 290px)' }}>
             <Table stickyHeader>
@@ -182,37 +181,34 @@ export const SimpleKYCReports = () => {
             </Table>
           </TableContainer>
         </Stack>
-      </Container>
+      </PageContainer>
     );
   }
 
   return (
-    <Container>
-      <Stack>
-        <PageTitle title="Simple KYC" actions={pageActions} />
+    <PageContainer>
+      <PageTitle title="Simple KYC" actions={pageActions} />
 
-        <SearchField
-          onSearch={handleChange}
-          endInputAdornment={
-            <Stack direction="row" spacing={2} alignItems={'center'} justifyContent="space-between">
-              <Box>
-                <Typography fontSize={12} sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
-                  {filteredEntities(searchTerm).length}
-                  {filteredEntities(searchTerm).length === 1 ? ' Result' : ' Results'}
-                </Typography>
-              </Box>
-              <Button
-                onClick={toggleOrder}
-                size="small"
-                variant="text"
-                startIcon={order === SortOrder.asc ? <ArrowDownward /> : <ArrowUpward />}
-              >
-                Entity
-              </Button>
-            </Stack>
-          }
-        />
-      </Stack>
+      <SearchField
+        onSearch={handleChange}
+        endInputAdornment={
+          <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+            <Typography variant="small" sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
+              {filteredEntities(searchTerm).length}
+              {filteredEntities(searchTerm).length === 1 ? ' Result' : ' Results'}
+            </Typography>
+            <Button
+              onClick={toggleOrder}
+              size="small"
+              variant="text"
+              startIcon={order === SortOrder.asc ? <ArrowDownward /> : <ArrowUpward />}
+            >
+              Entity
+            </Button>
+          </Stack>
+        }
+      />
+
       <Stack spacing={2}>
         <TableContainer sx={{ width: '100%', margin: 'auto', maxHeight: 'calc(100vh - 290px)' }}>
           <Table stickyHeader>
@@ -270,6 +266,6 @@ export const SimpleKYCReports = () => {
           }}
         />
       </Stack>
-    </Container>
+    </PageContainer>
   );
 };

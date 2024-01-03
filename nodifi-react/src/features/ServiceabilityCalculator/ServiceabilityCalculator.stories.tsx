@@ -19,7 +19,7 @@ export const Default: Story = {
   parameters: {
     design: {
       type: 'figma',
-      url: 'https://www.figma.com/file/MyzOd4YFDBnVRl70mKGLoC/Nodifi-Inertia-Frontend?type=design&node-id=2578-5180&mode=design&t=WugkK19rrKdxP49G-4',
+      url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=6035-229630',
     },
     mocks: [
       http.post('/servicing-calculator', () => {
