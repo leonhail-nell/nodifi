@@ -16,7 +16,8 @@ class WebhookTest extends TenantedTestCase
         Bus::fake();
 
         $this->post(route('webhook-client-box-sign'), [], [
-            'box-signature-primary' => hash_hmac('sha256', '', env('BOX_WEBHOOK_CLIENT_SECRET')),
+            'box-delivery-timestamp' => '2020-01-01',
+            'box-signature-primary' => $this->signContent(),
         ])->assertOk();
     }
 
@@ -24,9 +25,11 @@ class WebhookTest extends TenantedTestCase
     public function it_dispatches_the_correct_job()
     {
         Bus::fake();
+        $this->freezeSecond();
 
         $this->post(route('webhook-client-box-sign'), [], [
-            'box-signature-primary' => hash_hmac('sha256', '', env('BOX_WEBHOOK_CLIENT_SECRET')),
+            'box-delivery-timestamp' => '2020-01-01',
+            'box-signature-primary' => $this->signContent(),
         ])->assertOk();
 
         Bus::assertDispatched(ProcessBoxSignWebhook::class);
@@ -44,11 +47,21 @@ class WebhookTest extends TenantedTestCase
         $body = $this->fixture('box/webhook-sign-completed', false);
 
         $this->post(route('webhook-client-box-sign'), json_decode($body, true), [
-            'box-signature-primary' => hash_hmac('sha256', '', env('BOX_WEBHOOK_CLIENT_SECRET')),
+            'box-delivery-timestamp' => '2020-01-01',
+            'box-signature-primary' => $this->signContent(),
         ])->assertOk();
 
         $this->assertEquals(Date::now(), $privacyDisclosure->refresh()->signed_at);
 
     }
 
+    private function signContent(string $content = '', string $timestamp = '2020-01-01'): string
+    {
+        return base64_encode(hash_hmac(
+            algo: 'sha256',
+            key: env('BOX_WEBHOOK_CLIENT_SECRET'),
+            data: "{$content}{$timestamp}",
+            binary: true
+        ));
+    }
 }
