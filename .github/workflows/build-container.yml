@@ -1,0 +1,86 @@
+name: build-container
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build-container:
+    strategy:
+      matrix:
+        php-versions: ["8.2"]
+        node-versions: ["18"]
+      fail-fast: false
+    runs-on: ubuntu-latest-8-cores
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      # Docs: https://github.com/shivammathur/setup-php
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: :php-psr
+      - name: Get Composer Cache Directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+      - name: Cache PHP Dependencies
+        uses: actions/cache@v3
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Cache Node Dependencies
+        uses: actions/cache@v3
+        with:
+          path: "node_modules"
+          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
+      - name: Install PHP Dependencies
+        run: |
+          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
+          composer install --no-progress --prefer-dist --optimize-autoloader
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: ${{ matrix.node-versions }}
+      - name: Install Node Dependencies
+        run: |
+          echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
+          npm install -g yarn
+          yarn
+      - name: Add Release Name to Environment
+        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
+      - name: Generate Front-end Assets
+        env:
+          VITE_APP_VERSION: ${{ env.RELEASE_NAME }}
+          VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
+          VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
+          NODE_OPTIONS: "--max-old-space-size=6096"
+        run: |
+          yarn pdf
+          yarn generate
+          yarn workspace nodifi-react build
+          yarn workspace nodifi-react build-federation
+          yarn workspace nodifi-react build-storybook
+          yarn workspace nodifi-react build-files
+          yarn workspace nodifi-inertia widget:build
+          yarn workspace nodifi-inertia build
+      - name: Generate short ref
+        id: vars
+        run: |
+          echo "sha=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+          echo "ref=$(git rev-parse --abbrev-ref HEAD | sed 's/[^a-zA-Z0-9]/-/g')" >> $GITHUB_OUTPUT
+      - name: Docker Registry Login
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Container Build and push
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ghcr.io/positivegroup/nodifi-data:${{steps.vars.outputs.ref}}-${{steps.vars.outputs.sha}}
