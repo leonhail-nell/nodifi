@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Models;
 
+use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CreditProposalDisclosure;
@@ -16,9 +17,11 @@ use App\Models\Application\Person;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
@@ -657,7 +660,8 @@ class ApplicationTest extends TenantedTestCase
      * @dataProvider commercialIndividualProvider
      */
     public function it_identifies_if_the_application_is_commecial_individual(
-        callable $applicationType, bool $expected
+        callable $applicationType,
+        bool $expected
     ) {
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->commercialIndividual()->create();
@@ -799,6 +803,7 @@ class ApplicationTest extends TenantedTestCase
     {
         $application = Application::factory()
             ->withFlowStatuses()
+            ->withLoan()
             ->targetLender()
             ->create();
 
@@ -812,6 +817,145 @@ class ApplicationTest extends TenantedTestCase
         ]);
 
         $this->assertEquals(0, $application->refresh()->flowStatuses->first()->completed);
+    }
+
+    /** @test */
+    public function it_will_populate_the_actual_field_if_status_changed_to_submitted(): void
+    {
+        $application = Application::factory()
+            ->withFlowStatuses()
+            ->targetLender()
+            ->create();
+        $application->loan()->save(
+            Loan::factory()->make([
+                'quoted_monthly_payments' => 1234,
+                'quoted_payment_terms' => 'In Arrears',
+                'quoted_naf' => 1234,
+                'quoted_balloon' => 1234,
+                'quoted_base_rate' => 3.34,
+                'quoted_customer_rate' => 1.67,
+                'quoted_broker_commission_inc_gst' => 1234,
+                'quoted_bank_fees' => 123,
+                'quoted_account_fee' => 1234,
+                'quoted_ppsr_fee' => 12,
+                'requested_term_months' => 60,
+                'requested_broker_fee' => 2133,
+                'requested_writing_rate' => 2.50,
+                'requested_payment_frequency' => 'Monthly',
+                'requested_required_loan_amount' => 34223,
+                'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
+                'actual_monthly_payments' => null,
+                'actual_payment_terms' => null,
+                'actual_naf' => null,
+                'actual_balloon' => null,
+                'actual_base_rate' => null,
+                'actual_customer_rate' => null,
+                'actual_broker_commission_inc_gst' => null,
+                'actual_bank_fees' => null,
+                'actual_account_fee' => null,
+                'actual_ppsr_fee' => null,
+                'actual_term_months' => null,
+                'actual_broker_fee' => null,
+                'actual_writing_rate' => null,
+                'actual_payment_frequency' => null,
+                'actual_required_loan_amount' => null,
+                'actual_lender_quote_algorithm_slug' => null,
+            ])
+        );
+
+        $application->update([
+            'status' => ApplicationStatus::submitted(),
+        ]);
+
+        tap($application->refresh()->loan, function (Loan $loan) {
+            $this->assertEquals(1234, $loan->actual_monthly_payments);
+            $this->assertSame('In Arrears', $loan->actual_payment_terms);
+            $this->assertEquals(36491.0, $loan->actual_naf);
+            $this->assertEquals(1234, $loan->actual_balloon);
+            $this->assertEquals(3.34, $loan->actual_base_rate);
+            $this->assertEquals(1.67, $loan->actual_customer_rate);
+            $this->assertEquals(1234, $loan->actual_broker_commission_inc_gst);
+            $this->assertEquals(123, $loan->actual_bank_fees);
+            $this->assertEquals(1234, $loan->actual_account_fee);
+            $this->assertEquals(12, $loan->actual_ppsr_fee);
+            $this->assertEquals(60, $loan->actual_term_months);
+            $this->assertEquals(2133, $loan->actual_broker_fee);
+            $this->assertEquals(2.50, $loan->actual_writing_rate);
+            $this->assertEquals('Monthly', $loan->actual_payment_frequency);
+            $this->assertEquals(34223, $loan->actual_required_loan_amount);
+            $this->assertEquals('nod-asset-angle', $loan->actual_lender_quote_algorithm_slug);
+        });
+    }
+
+    /** @test */
+    public function it_will_not_populate_the_actual_field_if_status_when_application_status_is_not_changed(): void
+    {
+        Bus::fake();
+
+        $application = Application::factory()
+            ->withFlowStatuses()
+            ->withLoan()
+            ->targetLender()
+            ->create();
+
+        $application->update([
+            'target' => ApplicationTarget::assister(),
+        ]);
+
+        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+    }
+
+    /** @test */
+    public function it_will_not_populate_the_actual_field_if_status_when_target_is_assister(): void
+    {
+        Bus::fake();
+
+        $application = Application::factory()
+            ->withFlowStatuses()
+            ->withLoan()
+            ->targetAssister()
+            ->create();
+
+        $application->update([
+            'status' => ApplicationStatus::submitted(),
+        ]);
+
+        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+    }
+
+    /** @test */
+    public function it_will_not_populate_the_actual_field_if_status_when_status_is_not_submitted(): void
+    {
+        Bus::fake();
+
+        $application = Application::factory()
+            ->withFlowStatuses()
+            ->withLoan()
+            ->targetLender()
+            ->create();
+
+        $application->update([
+            'status' => ApplicationStatus::approved(),
+        ]);
+
+        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+    }
+
+    /** @test */
+    public function it_will_not_populate_the_actual_field_if_status_when_it_is_not_associated_with_loan(): void
+    {
+        Bus::fake();
+
+        $application = Application::factory()
+            ->withFlowStatuses()
+            ->targetLender()
+            ->create();
+
+        $application->update([
+            'status' => ApplicationStatus::submitted(),
+        ]);
+
+        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
     }
 
     public function commercialApplicationTypeProvider(): array

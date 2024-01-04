@@ -93,6 +93,8 @@ class ApplicationTest extends TenantedTestCase
     /** @test */
     public function it_identifies_invalid_status_enum_value(): void
     {
+        $this->expectException(BadMethodCallException::class);
+
         /** @var \App\Models\Application\Application $application */
         $application = tap(
             Application::factory()->create(),
@@ -100,8 +102,6 @@ class ApplicationTest extends TenantedTestCase
                 'status' => 'Invalid',
             ])->save()
         );
-
-        $this->expectException(BadMethodCallException::class);
 
         $this
             ->withoutExceptionHandling()
