@@ -1,29 +1,64 @@
-import { defaultCurrencyOptions } from '@/utils';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
-import { useMaskito } from '@maskito/react';
+import { CurrencyFieldProps } from '@/components';
+import { isNumber } from '@/utils';
 import { InputAdornment, TextField } from '@mui/material';
-import useMergedRef from '@react-hook/merged-ref';
-import { merge } from 'lodash';
-import { ChangeEvent, Ref, forwardRef } from 'react';
-import { CurrencyFieldProps } from './CurrencyField.types';
+import { useCallback } from 'react';
+import { Controller, FieldPath, FieldValues } from 'react-hook-form';
+import { NumberFormatValues, NumericFormat } from 'react-number-format';
 
-export const CurrencyField = forwardRef(({ currencyOptions, ...rest }: CurrencyFieldProps, ref: Ref<HTMLElement>) => {
-  const maskInputRef = useMaskito({
-    options: maskitoNumberOptionsGenerator(merge(defaultCurrencyOptions, currencyOptions)),
-  });
+export const CurrencyField = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
+  maxValue,
+  minValue,
+  control,
+  name,
+  decimalScale = 2,
+  placeholder = '0.00',
+  thousandSeparator = ',',
+  allowNegative = false,
+  ...rest
+}: CurrencyFieldProps<TFieldValues, TName>) => {
+  const isAllowed = useCallback(
+    (values: NumberFormatValues) => {
+      const { floatValue } = values;
+      const result = [];
 
-  const mergedRef = useMergedRef(maskInputRef, ref);
+      if (isNumber(maxValue) && typeof floatValue === 'number') {
+        result.push(floatValue <= maxValue);
+      }
+
+      if (isNumber(minValue) && typeof floatValue === 'number') {
+        result.push(floatValue >= minValue);
+      }
+
+      return result.every(Boolean);
+    },
+    [maxValue, minValue]
+  );
 
   return (
-    <TextField
-      {...rest}
-      ref={mergedRef}
-      placeholder={rest.placeholder ?? '0.00'}
-      onInput={(e: ChangeEvent<HTMLInputElement>) => rest.onChange?.(e)}
-      InputProps={{
-        startAdornment: <InputAdornment position="start">$</InputAdornment>,
-        inputProps: { style: { textAlign: 'right' } },
-      }}
+    <Controller
+      name={name}
+      control={control}
+      render={({ field: { ref, ...restField } }) => (
+        <NumericFormat
+          customInput={TextField}
+          placeholder={placeholder}
+          decimalScale={decimalScale}
+          thousandSeparator={thousandSeparator}
+          allowNegative={allowNegative}
+          isAllowed={isAllowed}
+          {...restField}
+          InputProps={{
+            startAdornment: <InputAdornment position="start">$</InputAdornment>,
+            inputProps: { style: { textAlign: 'right' } },
+            name,
+            ref,
+          }}
+          {...rest}
+        />
+      )}
     />
   );
-});
+};

@@ -10,6 +10,7 @@ import {
   Stack,
   TableCell,
   TableRow,
+  TextField,
   ToggleButton,
   Typography,
 } from '@/themes/overrides';
@@ -29,6 +30,7 @@ export const componentsOverride = (theme: Theme) => {
     TableRow(theme),
     IconButton(),
     Chip(theme),
-    Stack()
+    Stack(),
+    TextField(theme)
   );
 };

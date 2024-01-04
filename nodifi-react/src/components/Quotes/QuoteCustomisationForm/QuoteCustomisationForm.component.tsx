@@ -2,20 +2,18 @@ import {
   CurrencyField,
   FieldWrapper,
   LayoutGrid,
-  MaskedTextField,
+  PercentageField,
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
 } from '@/components';
 import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
 import { QuoteFormSchemaType } from '@/pages';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
-import { InputAdornment, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
+import { Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 
 export const QuoteCustomisationForm = () => {
   const {
     formState: { errors },
-    register,
     control,
     setValue,
     watch,
@@ -38,25 +36,22 @@ export const QuoteCustomisationForm = () => {
           fullWidth
           id="brokerageAmount"
           placeholder="0"
-          currencyOptions={{ precision: 0 }}
-          {...register('quoteCustomisation.brokerageAmount')}
+          decimalScale={0}
+          control={control}
+          name={'quoteCustomisation.brokerageAmount'}
           error={!!commercialErrors?.brokerageAmount}
         />
       );
     }
 
     return (
-      <MaskedTextField
+      <PercentageField
         fullWidth
-        id="brokerageAmount"
-        maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 0 })}
-        ptRegister={register('quoteCustomisation.brokerageAmount')}
+        id={'brokerageAmount'}
+        control={control}
         name={'quoteCustomisation.brokerageAmount'}
+        decimalScale={0}
         error={!!commercialErrors?.brokerageAmount}
-        InputProps={{
-          endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-          inputProps: { style: { textAlign: 'right' } },
-        }}
       />
     );
   };
@@ -73,10 +68,11 @@ export const QuoteCustomisationForm = () => {
             <CurrencyField
               id="originationFee"
               fullWidth
-              currencyOptions={{ precision: 0 }}
+              decimalScale={0}
+              control={control}
+              name={'quoteCustomisation.originationFee'}
               placeholder="0"
               error={error}
-              {...register('quoteCustomisation.originationFee')}
             />
           )}
         />
@@ -88,16 +84,13 @@ export const QuoteCustomisationForm = () => {
             error={!!consumerErrors?.customerRateReduction}
             errorMessage={consumerErrors?.customerRateReduction?.message}
             renderField={(error) => (
-              <MaskedTextField
+              <PercentageField
                 fullWidth
-                id="customerRateReduction"
-                maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 2 })}
-                ptRegister={register('quoteCustomisation.customerRateReduction')}
+                id={'customerRateReduction'}
+                control={control}
+                name={'quoteCustomisation.customerRateReduction'}
+                decimalScale={0}
                 error={error}
-                InputProps={{
-                  endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                  inputProps: { style: { textAlign: 'right' } },
-                }}
               />
             )}
           />
@@ -149,17 +142,13 @@ export const QuoteCustomisationForm = () => {
                 error={!!commercialErrors?.preferredRate}
                 errorMessage={commercialErrors?.preferredRate?.message}
                 renderField={(error) => (
-                  <MaskedTextField
+                  <PercentageField
                     fullWidth
-                    id="brokerageAmount"
-                    maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 0 })}
-                    ptRegister={register('quoteCustomisation.brokerageAmount')}
+                    id={'brokerageAmount'}
+                    control={control}
                     name={'quoteCustomisation.brokerageAmount'}
+                    decimalScale={0}
                     error={error}
-                    InputProps={{
-                      endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                      inputProps: { style: { textAlign: 'right' } },
-                    }}
                   />
                 )}
               />

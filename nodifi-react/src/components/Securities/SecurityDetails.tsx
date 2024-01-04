@@ -4,7 +4,6 @@ import { useModal } from '@/hooks';
 import { Clear, Search } from '@mui/icons-material';
 import { Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
-import { grey } from '@mui/material/colors';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { PatternFormat } from 'react-number-format';
@@ -109,7 +108,6 @@ export const SecurityDetails = memo(() => {
                   error={error}
                   id={'nvic'}
                   disabled
-                  sx={{ bgcolor: grey[200] }}
                   {...(nvic && {
                     InputProps: {
                       endAdornment: (

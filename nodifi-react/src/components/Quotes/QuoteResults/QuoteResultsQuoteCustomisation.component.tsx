@@ -1,5 +1,6 @@
 import {
   FieldWrapper,
+  PercentageField,
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
 } from '@/components';
@@ -78,30 +79,15 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
     }
 
     return (
-      <Controller
-        name="quoteCustomisation.brokerageAmount"
-        render={({ field: { onChange, name, value } }) => (
-          <NumericFormat
-            customInput={TextField}
-            error={!!commercialErrors?.brokerageAmount}
-            name={name}
-            onValueChange={(v) => {
-              onChange(v.value);
-            }}
-            variant="outlined"
-            min={0}
-            max={50}
-            allowNegative={false}
-            decimalScale={2}
-            value={value}
-            fullWidth
-            disabled={isLoading}
-            InputProps={{
-              endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-              inputProps: { style: { textAlign: 'right' } },
-            }}
-          />
-        )}
+      <PercentageField
+        fullWidth
+        id={'brokerageAmount'}
+        control={control}
+        name={'quoteCustomisation.brokerageAmount'}
+        decimalScale={0}
+        maxValue={50}
+        disabled={isLoading}
+        error={!!commercialErrors?.brokerageAmount}
       />
     );
   };
@@ -149,30 +135,14 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
             error={!!consumerErrors?.customerRateReduction}
             errorMessage={consumerErrors?.customerRateReduction?.message}
             renderField={(error) => (
-              <Controller
-                name="quoteCustomisation.customerRateReduction"
-                render={({ field: { onChange, name, value } }) => (
-                  <NumericFormat
-                    customInput={TextField}
-                    error={error}
-                    name={name}
-                    onValueChange={(v) => {
-                      onChange(v.value);
-                    }}
-                    variant="outlined"
-                    min={0}
-                    max={10}
-                    disabled={isLoading}
-                    allowNegative={false}
-                    decimalScale={2}
-                    value={value}
-                    fullWidth
-                    InputProps={{
-                      endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                      inputProps: { style: { textAlign: 'right' } },
-                    }}
-                  />
-                )}
+              <PercentageField
+                fullWidth
+                id={'brokerageAmount'}
+                control={control}
+                name={'quoteCustomisation.customerRateReduction'}
+                error={error}
+                disabled={isLoading}
+                maxValue={10}
               />
             )}
           />
@@ -222,30 +192,14 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
                 error={!!commercialErrors?.preferredRate}
                 errorMessage={commercialErrors?.preferredRate?.message}
                 renderField={(error) => (
-                  <Controller
-                    name="quoteCustomisation.preferredRate"
-                    render={({ field: { onChange, name, value } }) => (
-                      <NumericFormat
-                        customInput={TextField}
-                        error={error}
-                        name={name}
-                        onValueChange={(v) => {
-                          onChange(v.value);
-                        }}
-                        variant="outlined"
-                        min={0}
-                        max={10}
-                        allowNegative={false}
-                        decimalScale={2}
-                        value={value}
-                        disabled={isLoading}
-                        fullWidth
-                        InputProps={{
-                          endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                          inputProps: { style: { textAlign: 'right' } },
-                        }}
-                      />
-                    )}
+                  <PercentageField
+                    fullWidth
+                    id={'brokerageAmount'}
+                    control={control}
+                    name={'quoteCustomisation.preferredRate'}
+                    maxValue={10}
+                    error={error}
+                    disabled={isLoading}
                   />
                 )}
               />

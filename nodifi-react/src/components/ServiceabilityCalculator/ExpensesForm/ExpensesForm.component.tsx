@@ -7,7 +7,7 @@ import { useFormContext } from 'react-hook-form';
 export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
   const {
     formState: { errors },
-    register,
+    control,
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
@@ -28,7 +28,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           fieldId="accommodationExpense"
           error={!!errors.accommodationExpense}
           errorMessage={errors.accommodationExpense?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                 <Typography variant="body1">Monthly Accommodation</Typography>
@@ -40,13 +40,10 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 id="accommodationExpenseField"
                 fullWidth
                 sx={{ flexGrow: 1 }}
-                {...register('accommodationExpense')}
-                error={!!errors.accommodationExpense}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
+                control={control}
+                name={'accommodationExpense'}
+                error={error}
+                thousandSeparator={''}
               />
             </Stack>
           )}
@@ -56,7 +53,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           fieldId="creditCardLimit"
           error={!!errors.creditCardLimit}
           errorMessage={errors.creditCardLimit?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                 <Typography variant="body1">Credit Card Limit</Typography>
@@ -67,14 +64,11 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
               <CurrencyField
                 id="creditCardLimitField"
                 fullWidth
-                {...register('creditCardLimit')}
+                control={control}
+                name={'creditCardLimit'}
                 sx={{ flexGrow: 1 }}
-                error={!!errors.creditCardLimit}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
+                error={error}
+                thousandSeparator={''}
               />
             </Stack>
           )}
@@ -93,7 +87,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           fieldId="otherLiabilityExpenses"
           error={!!errors.otherLiabilityExpenses}
           errorMessage={errors.otherLiabilityExpenses?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                 <Typography variant="body1">Other Monthly Liabilities</Typography>
@@ -107,14 +101,11 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
               <CurrencyField
                 id="otherLiabilityExpensesField"
                 fullWidth
+                error={error}
                 sx={{ flexGrow: 1 }}
-                error={!!errors.otherLiabilityExpenses}
-                {...register('otherLiabilityExpenses')}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
+                control={control}
+                name={'otherLiabilityExpenses'}
+                thousandSeparator={''}
               />
             </Stack>
           )}
@@ -124,7 +115,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           fieldId="generalLivingDeclared"
           error={!!errors.generalLivingDeclared}
           errorMessage={errors.generalLivingDeclared?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                 <Typography variant="body1">Monthly General Living</Typography>
@@ -139,13 +130,10 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 id="generalLivingDeclaredField"
                 fullWidth
                 sx={{ flexGrow: 1 }}
-                error={!!errors.generalLivingDeclared}
-                {...register('generalLivingDeclared')}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
+                error={error}
+                control={control}
+                name={'generalLivingDeclared'}
+                thousandSeparator={''}
               />
             </Stack>
           )}
@@ -157,7 +145,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
           fieldId="ownerOccupiedMortgageBalance"
           error={!!errors.ownerOccupiedMortgageBalance}
           errorMessage={errors.ownerOccupiedMortgageBalance?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                 <Typography variant="body1">Mortgage Balance</Typography>
@@ -169,13 +157,10 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 id="ownerOccupiedMortgageBalance"
                 fullWidth
                 sx={{ flexGrow: 1 }}
-                {...register('ownerOccupiedMortgageBalance')}
-                error={!!errors.ownerOccupiedMortgageBalance}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
+                control={control}
+                name={'ownerOccupiedMortgageBalance'}
+                error={error}
+                thousandSeparator={''}
               />
             </Stack>
           )}

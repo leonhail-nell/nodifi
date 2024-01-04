@@ -9,5 +9,6 @@ export * from './Select';
 export * from './Stack';
 export * from './TableCell';
 export * from './TableRow';
+export * from './TextField';
 export * from './ToggleButton';
 export * from './Typography';

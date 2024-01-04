@@ -7,7 +7,7 @@ import { useFormContext } from 'react-hook-form';
 export const MonthlyCommitmentForm = () => {
   const {
     formState: { errors },
-    register,
+    control,
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
@@ -30,7 +30,7 @@ export const MonthlyCommitmentForm = () => {
             label=""
             error={!!errors.newCommitmentMonthlyPayment}
             errorMessage={errors.newCommitmentMonthlyPayment?.message}
-            renderField={() => (
+            renderField={(error) => (
               <Stack direction="column" spacing={1}>
                 <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                   <Typography variant="body1">New Payment Estimate</Typography>
@@ -42,14 +42,11 @@ export const MonthlyCommitmentForm = () => {
                 <CurrencyField
                   id="newCommitmentMonthlyPaymentField"
                   fullWidth
-                  {...register('newCommitmentMonthlyPayment')}
+                  control={control}
+                  name={'newCommitmentMonthlyPayment'}
                   sx={{ flexGrow: 1 }}
-                  error={!!errors.newCommitmentMonthlyPayment}
-                  currencyOptions={{
-                    min: 0,
-                    precision: 0,
-                    thousandSeparator: '',
-                  }}
+                  error={error}
+                  thousandSeparator={''}
                 />
               </Stack>
             )}

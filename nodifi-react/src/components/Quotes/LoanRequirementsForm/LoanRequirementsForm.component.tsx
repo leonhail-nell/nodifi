@@ -3,15 +3,14 @@ import {
   FieldWrapper,
   LayoutGrid,
   LoanRequirementsCommercialFormSchemaType,
-  MaskedTextField,
+  PercentageField,
 } from '@/components';
 import { LoanTermOptions } from '@/constants';
 import { QuoteFormSchemaType } from '@/pages';
 import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { transformNumberToCurrency } from '@/utils';
-import { maskitoNumberOptionsGenerator, maskitoParseNumber } from '@maskito/kit';
-import { Autocomplete, InputAdornment, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
-import { grey } from '@mui/material/colors';
+import { maskitoParseNumber } from '@maskito/kit';
+import { Autocomplete, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 
@@ -19,7 +18,6 @@ export const LoanRequirementsForm = () => {
   const {
     formState: { errors },
     getValues,
-    register,
     control,
     setValue,
     watch,
@@ -62,13 +60,15 @@ export const LoanRequirementsForm = () => {
         label="Purchase Price"
         error={!!errors.loanRequirements?.purchasePrice}
         errorMessage={errors.loanRequirements?.purchasePrice?.message}
-        renderField={() => (
+        renderField={(error) => (
           <CurrencyField
             fullWidth
             id="purchasePrice"
-            placeholder="0"
-            {...register('loanRequirements.purchasePrice')}
-            error={!!errors.loanRequirements?.purchasePrice}
+            error={error}
+            placeholder={'0'}
+            decimalScale={0}
+            control={control}
+            name={'loanRequirements.purchasePrice'}
           />
         )}
       />
@@ -78,13 +78,15 @@ export const LoanRequirementsForm = () => {
         label="Cash Deposit"
         error={!!errors.loanRequirements?.cashDeposit}
         errorMessage={errors.loanRequirements?.cashDeposit?.message}
-        renderField={() => (
+        renderField={(error) => (
           <CurrencyField
             fullWidth
-            placeholder="0"
             id="cashDeposit"
-            {...register('loanRequirements.cashDeposit')}
-            error={!!errors.loanRequirements?.cashDeposit}
+            name={'loanRequirements.cashDeposit'}
+            control={control}
+            error={error}
+            placeholder={'0'}
+            decimalScale={0}
           />
         )}
       />
@@ -94,13 +96,15 @@ export const LoanRequirementsForm = () => {
         label="Trade In Value"
         error={!!errors.loanRequirements?.tradeInValue}
         errorMessage={errors.loanRequirements?.tradeInValue?.message}
-        renderField={() => (
+        renderField={(error) => (
           <CurrencyField
             fullWidth
-            placeholder="0"
             id="tradeInValue"
-            {...register('loanRequirements.tradeInValue')}
-            error={!!errors.loanRequirements?.tradeInValue}
+            control={control}
+            name={'loanRequirements.tradeInValue'}
+            error={error}
+            placeholder={'0'}
+            decimalScale={0}
           />
         )}
       />
@@ -110,13 +114,15 @@ export const LoanRequirementsForm = () => {
         label="Payout Amount"
         error={!!errors.loanRequirements?.payoutAmount}
         errorMessage={errors.loanRequirements?.payoutAmount?.message}
-        renderField={() => (
+        renderField={(error) => (
           <CurrencyField
             fullWidth
+            control={control}
+            name={'loanRequirements.payoutAmount'}
             id="payoutAmount"
-            placeholder="0"
-            {...register('loanRequirements.payoutAmount')}
-            error={!!errors.loanRequirements?.payoutAmount}
+            error={error}
+            placeholder={'0'}
+            decimalScale={0}
           />
         )}
       />
@@ -126,18 +132,15 @@ export const LoanRequirementsForm = () => {
         label="Required Loan Amount"
         error={!!errors.loanRequirements?.requiredLoanAmount}
         errorMessage={errors.loanRequirements?.requiredLoanAmount?.message}
-        renderField={() => (
+        renderField={(error) => (
           <CurrencyField
             fullWidth
+            control={control}
+            name={'loanRequirements.requiredLoanAmount'}
             id="requiredLoanAmount"
             value={requiredLoanAmount}
-            error={!!errors.loanRequirements?.requiredLoanAmount}
+            error={error}
             disabled
-            sx={{
-              '& .Mui-disabled': {
-                background: grey[200],
-              },
-            }}
           />
         )}
       />
@@ -193,28 +196,26 @@ export const LoanRequirementsForm = () => {
         label="Balloon"
         error={!!errors.loanRequirements?.balloon}
         errorMessage={errors.loanRequirements?.balloon?.message}
-        renderField={() =>
+        renderField={(error) =>
           balloonMethod === '$' ? (
             <CurrencyField
               fullWidth
               id="balloon"
-              placeholder="0"
-              currencyOptions={{ precision: 0 }}
-              {...register('loanRequirements.balloon')}
-              error={!!errors.loanRequirements?.balloon}
+              control={control}
+              name={'loanRequirements.balloon'}
+              placeholder={'0'}
+              decimalScale={0}
+              error={error}
             />
           ) : (
-            <MaskedTextField
+            <PercentageField
               fullWidth
               id="balloon"
-              maskOptions={maskitoNumberOptionsGenerator({ min: 0, max: 100, precision: 0 })}
-              ptRegister={register('loanRequirements.balloon')}
+              control={control}
               name={'loanRequirements.balloon'}
-              error={!!errors.loanRequirements?.balloon}
-              InputProps={{
-                endAdornment: <InputAdornment position={'end'}>%</InputAdornment>,
-                inputProps: { style: { textAlign: 'right' } },
-              }}
+              placeholder={'0'}
+              decimalScale={0}
+              error={error}
             />
           )
         }

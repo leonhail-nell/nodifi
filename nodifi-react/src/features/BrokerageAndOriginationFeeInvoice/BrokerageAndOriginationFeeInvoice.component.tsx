@@ -330,11 +330,13 @@ export const BrokerageAndOriginationFeeInvoice = ({
             errorMessage={errors.price?.message}
             renderField={() => (
               <CurrencyField
-                {...register('price', {
+                control={control}
+                name={'price'}
+                id="brokerageAndOriginationFeeInvoicePrice"
+                rules={{
                   required: 'Price is required',
                   min: 0,
-                })}
-                id="brokerageAndOriginationFeeInvoicePrice"
+                }}
               />
             )}
           />

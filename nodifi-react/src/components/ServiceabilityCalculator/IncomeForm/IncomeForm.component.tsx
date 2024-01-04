@@ -13,7 +13,7 @@ export const IncomeForm = ({
 }) => {
   const {
     formState: { errors },
-    register,
+    control,
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
@@ -35,20 +35,17 @@ export const IncomeForm = ({
           label=""
           error={!!errors.netMonthlyTotalIncomePrimaryApplicant}
           errorMessage={errors.netMonthlyTotalIncomePrimaryApplicant?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Typography variant="body1">Net Monthly (primary applicant)</Typography>
               <CurrencyField
                 id="netMonthlyTotalIncomePrimaryApplicantField"
                 fullWidth
                 sx={{ flexGrow: 1 }}
-                {...register('netMonthlyTotalIncomePrimaryApplicant')}
-                error={!!errors.netMonthlyTotalIncomePrimaryApplicant}
-                currencyOptions={{
-                  min: 0,
-                  precision: 0,
-                  thousandSeparator: '',
-                }}
+                control={control}
+                name={'netMonthlyTotalIncomePrimaryApplicant'}
+                error={error}
+                thousandSeparator={''}
               />
             </Stack>
           )}
@@ -59,20 +56,17 @@ export const IncomeForm = ({
             fieldId="netMonthlyTotalIncomeSecondaryApplicant"
             error={!!errors.netMonthlyTotalIncomeSecondaryApplicant}
             errorMessage={errors.netMonthlyTotalIncomeSecondaryApplicant?.message}
-            renderField={() => (
+            renderField={(error) => (
               <Stack direction="column" spacing={1}>
                 <Typography variant="body1">Net Monthly (secondary applicant)</Typography>
                 <CurrencyField
                   id="netMonthlyTotalIncomeSecondaryApplicantField"
                   fullWidth
                   sx={{ flexGrow: 1 }}
-                  {...register('netMonthlyTotalIncomeSecondaryApplicant')}
-                  error={!!errors.netMonthlyTotalIncomeSecondaryApplicant}
-                  currencyOptions={{
-                    min: 0,
-                    precision: 0,
-                    thousandSeparator: '',
-                  }}
+                  control={control}
+                  name={'netMonthlyTotalIncomeSecondaryApplicant'}
+                  error={error}
+                  thousandSeparator={''}
                 />
               </Stack>
             )}
@@ -84,7 +78,7 @@ export const IncomeForm = ({
             fieldId="netMonthlyTotalIncomeNonBorrowingSpouse"
             error={!!errors.netMonthlyTotalIncomeNonBorrowingSpouse}
             errorMessage={errors.netMonthlyTotalIncomeNonBorrowingSpouse?.message}
-            renderField={() => (
+            renderField={(error) => (
               <Stack direction="column" spacing={1}>
                 <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
                   <Typography variant="body1">Net Monthly (non-borrowing spouse)</Typography>
@@ -96,13 +90,10 @@ export const IncomeForm = ({
                   id="netMonthlyTotalIncomeNonBorrowingSpouseField"
                   fullWidth
                   sx={{ flexGrow: 1 }}
-                  {...register('netMonthlyTotalIncomeNonBorrowingSpouse')}
-                  error={!!errors.netMonthlyTotalIncomeNonBorrowingSpouse}
-                  currencyOptions={{
-                    min: 0,
-                    precision: 0,
-                    thousandSeparator: '',
-                  }}
+                  control={control}
+                  name={'netMonthlyTotalIncomeNonBorrowingSpouse'}
+                  error={error}
+                  thousandSeparator={''}
                 />
               </Stack>
             )}

@@ -124,26 +124,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
           error={!!errors.income}
           errorMessage={errors.income?.message}
           renderField={(error) => (
-            <Controller
-              control={control}
-              name="income"
-              render={({ field: { value, ref, onChange, ...field } }) => (
-                <CurrencyField
-                  id="income"
-                  inputRef={ref}
-                  fullWidth
-                  value={value}
-                  onChange={(data) => onChange(data)}
-                  {...field}
-                  error={error}
-                  currencyOptions={{
-                    min: 0,
-                    precision: 0,
-                    thousandSeparator: '',
-                  }}
-                />
-              )}
-            />
+            <CurrencyField id="income" control={control} name={'income'} fullWidth error={error} decimalScale={0} />
           )}
           sx={{ width: '33.333333%', pr: 1 }}
         />
