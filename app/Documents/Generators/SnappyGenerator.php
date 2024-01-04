@@ -26,17 +26,25 @@ class SnappyGenerator
         );
 
         $footerTemplate = sprintf('%s-footer', $template);
+        $headerTemplate = sprintf('%s-header', $template);
 
         // wkhtmltopdf requires a footer html file present on disk to generate a
         // pdf. This creates a temporary one we will delete when we're done.
-        $tmpfile = tmpfile();
+        $tmpfileForFooter = tmpfile();
+        $tmpfileForHeader = tmpfile();
 
         try {
             $data = $document->data();
 
             $pathToFooter = $this->renderTemplateToFile(
-                $tmpfile,
+                $tmpfileForFooter,
                 $footerTemplate,
+                $data
+            );
+
+            $pathToHeader = $this->renderTemplateToFile(
+                $tmpfileForHeader,
+                $headerTemplate,
                 $data
             );
 
@@ -45,16 +53,18 @@ class SnappyGenerator
                 ->setPaper('a4')
                 ->setOption('margin-right', 0)
                 ->setOption('margin-left', 0)
-                ->setOption('margin-top', 0)
+                ->setOption('margin-top', strlen($pathToHeader) ? 33 : 0)
                 ->setOption('margin-bottom', strlen($pathToFooter) ? 25 : 0)
                 ->setOption('dpi', 300)
                 ->setOption('disable-smart-shrinking', true)
                 ->setOption('enable-local-file-access', true)
                 ->setOption('zoom', 1.33)
                 ->setOption('footer-html', $pathToFooter)
+                ->setOption('header-html', $pathToHeader)
                 ->output();
         } finally {
-            fclose($tmpfile);
+            fclose($tmpfileForFooter);
+            fclose($tmpfileForHeader);
         }
     }
 

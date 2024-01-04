@@ -7,6 +7,7 @@ namespace App\Documents\Jobs;
 use App\Box\Box;
 use App\Documents\Actions\CreditGuideAndQuote as ActionsCreditGuideAndQuote;
 use App\Documents\Actions\PrivacyForApplicant;
+use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
@@ -40,8 +41,12 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         $this->privacyDisclosure = $this->person?->privacyDisclosure;
     }
 
-    public function handle(Box $box, PrivacyForApplicant $privacyForApplicant, ActionsCreditGuideAndQuote $creditGuideAndQuote)
-    {
+    public function handle(
+        Box $box,
+        Documents $documents,
+        PrivacyForApplicant $privacyForApplicant,
+        ActionsCreditGuideAndQuote $creditGuideAndQuote
+    ) {
         throw_if(
             is_null($this->privacyDisclosure),
             DocumentGenerationFailed::noDocument(Models\PrivacyDisclosure::class, $this->application),
@@ -49,7 +54,6 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
         // Fill the privacy docx template
         $privacy = $privacyForApplicant($this->person);
-        $privacy->generate();
 
         // Fill the credit guide and quote docx
         $creditGuide = $creditGuideAndQuote($this->person);
@@ -57,8 +61,8 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
         // Upload both files to our box working directory
         $privacyFile = $box->uploadFromContent(
-            "Privacy-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.docx",
-            $privacy->contents(),
+            "Privacy-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.pdf",
+            $documents->generatePdf($privacy)->content(),
             $this->tempFolderId
         );
 

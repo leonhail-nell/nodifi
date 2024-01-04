@@ -27,8 +27,10 @@ class ListScenariosPage extends Page
     public function clickConvertScenario(Browser $browser, string $guid)
     {
         $browser
+            ->scrollIntoView(sprintf('#listScenarioActions_%s > button', $guid))
             ->click(sprintf('#listScenarioActions_%s > button', $guid))
             ->waitForTransition()
+            ->waitForText('Convert to Application')
             ->clickLink('Convert to Application')
             ->waitForInertia();
     }

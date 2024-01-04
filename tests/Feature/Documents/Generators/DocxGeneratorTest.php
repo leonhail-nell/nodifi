@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Documents\Generators;
 
+use App\Documents\CreditGuideAndQuote;
 use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\DataTransferObjects\CreditRepresentitive;
+use App\Documents\DataTransferObjects\IDR;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Generators\DocxGenerator;
-use App\Documents\PrivacyDisclosure;
-use App\Values\Abn;
 use SplFileInfo;
 use Tests\TenantedTestCase;
 
@@ -24,13 +24,13 @@ class DocxGeneratorTest extends TenantedTestCase
     {
         $generator = new DocxGenerator();
 
-        $document = new PrivacyDisclosure(
+        $document = new CreditGuideAndQuote(
             broker: new CreditRepresentitive(
                 name: 'Sam Greenwood',
                 entityName: 'Sam\'s Loans',
                 address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
                 phone: '1300 000 000',
-                abn: (string) new Abn('83105221967'),
+                abn: '83105221967',
                 top6: Top6::forAssister(),
                 number: '112233',
             ),
@@ -39,7 +39,7 @@ class DocxGeneratorTest extends TenantedTestCase
                 entityName: 'Big Dog ACL',
                 address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
                 email: 'bigdog@lmg.broker',
-                abn: (string) new Abn('19619419028'),
+                abn: '19619419028',
                 top6: Top6::forAssister(),
                 phone: '0400000000',
             ),
@@ -47,6 +47,11 @@ class DocxGeneratorTest extends TenantedTestCase
                 name: 'Sam Greenwood',
                 phone: '0423350768',
                 email: 'sam@samgreenwood.me'
+            ),
+            idr: new IDR(
+                address: '1a/262 Marion Road Netley SA 5037',
+                email: 'idr@nodifi.com.au',
+                phone: '0400000000'
             )
         );
 
@@ -69,7 +74,7 @@ class DocxGeneratorTest extends TenantedTestCase
     }
 }
 
-class BadDocument extends PrivacyDisclosure
+class BadDocument extends CreditGuideAndQuote
 {
     public function __construct()
     {

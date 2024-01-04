@@ -15,7 +15,6 @@ use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Documents;
-use App\Documents\PrivacyDisclosure;
 use App\Values\Abn;
 use Illuminate\Support\Facades\Storage;
 use Ramsey\Uuid\Uuid;
@@ -29,35 +28,6 @@ use Tests\TestCase;
  */
 class DocumentGenerationTest extends TestCase
 {
-    private function privacy(): PrivacyDisclosure
-    {
-        return new PrivacyDisclosure(
-            broker: new CreditRepresentitive(
-                name: 'Sam Greenwood',
-                entityName: 'Sam\'s Loans',
-                address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
-                phone: '1300 000 000',
-                abn: new Abn('83105221967'),
-                top6: Top6::forAssister(),
-                number: '112233',
-            ),
-            acl: new ACL(
-                number: '445566',
-                entityName: 'Big Dog ACL',
-                address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
-                email: 'bigdog@lmg.broker',
-                abn: new Abn('19619419028'),
-                top6: Top6::forAssister(),
-                phone: '0400000000',
-            ),
-            applicant: new Applicant(
-                name: 'Sam Greenwood',
-                phone: '0423350768',
-                email: 'sam@samgreenwood.me'
-            )
-        );
-    }
-
     private function creditGuideAndQuote(): CreditGuideAndQuote
     {
         return new CreditGuideAndQuote(
@@ -91,33 +61,15 @@ class DocumentGenerationTest extends TestCase
             )
         );
     }
-    /**
-     * @test
-     *
-     * @group DocumentGeneration-PrivacyDisclosure
-     */
-    public function it_generates_a_privacy_document()
-    {
-        $privacy = $this->privacy();
-
-        $filename = Uuid::uuid4().'.docx';
-        $privacy->generate($filename);
-
-        $this->assertInstanceOf(SplFileInfo::class, $privacy->file());
-        $this->assertFileExists($privacy->file()->getRealPath());
-        $this->assertIsString($privacy->contents());
-
-        $this->assertFileExists($filename);
-    }
 
     /** @test */
     public function it_handles_file_not_yet_generated()
     {
-        $privacy = $this->privacy();
+        $document = $this->creditGuideAndQuote();
 
         $this->expectException(RuntimeException::class);
 
-        $privacy->file();
+        $document->file();
     }
 
     /**

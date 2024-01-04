@@ -17,6 +17,7 @@ use App\Documents\DataTransferObjects\CreditRepresentitive;
 use App\Documents\DataTransferObjects\IDR;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Top6;
+use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
@@ -24,6 +25,7 @@ use App\Models\Application\Application;
 use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
@@ -42,9 +44,14 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
     protected ?CreditGuideAndQuote $creditGuideAndQuote = null;
 
+    protected ?Documents $documentsService = null;
+
     public function setUp(): void
     {
         parent::setUp();
+
+        Storage::fake();
+        Date::setTestNow('01-01-2000');
 
         $top6 = new Top6(
             new Lender('Lender 1'),
@@ -87,11 +94,31 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             phone: '0400000000'
         );
 
+        $application = Application::factory()->consumerIndividual()->create();
+
         $this->creditGuideAndQuote = new CreditGuideAndQuote($cr, $acl, $applicant, $idr);
-        $this->privacyDisclosure = new DocumentsPrivacyDisclosure($cr, $acl, $applicant);
+        $this->privacyDisclosure = new DocumentsPrivacyDisclosure(
+            $application,
+            $application->primaryApplicant(),
+            'ACL Holder',
+            '98765432100',
+            '1 King William St Adelaide SA 5000',
+            '0400000000',
+        );
+        $this->documentsService = app(Documents::class);
 
         $this->mock(ActionsCreditGuideAndQuote::class)->shouldReceive('__invoke')->andReturn($this->creditGuideAndQuote);
         $this->mock(PrivacyForApplicant::class)->shouldReceive('__invoke')->andReturn($this->privacyDisclosure);
+    }
+
+    /** @test */
+    public function it_generates_a_privacy_pdf_document_from_object(): void
+    {
+        $this->documentsService
+            ->generatePdf($this->privacyDisclosure)
+            ->save('test.pdf');
+
+        Storage::assertExists('test.pdf');
     }
 
     /** @test */
@@ -115,7 +142,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         );
 
         $this->mock(Box::class, function (MockInterface $mock) use ($application, $primaryApplicant, $signRequest, $privacyDisclosure) {
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"]));
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"]));
             $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"]));
             $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($application->primaryApplicant()->privacyDisclosure->email, ['privacy-file-id', 'pccg-file-id'])->andReturn($signRequest);
         });
@@ -131,7 +158,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             $this->assertFalse($privacyDisclosure->isSigned());
         });
 
-        $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"));
+        $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"));
         $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"));
     }
 

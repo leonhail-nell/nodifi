@@ -4,13 +4,9 @@ declare(strict_types=1);
 
 namespace App\Documents\Actions;
 
-use App\Documents\DataTransferObjects\ACL;
-use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\CreditRepresentitive;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\PrivacyDisclosure;
 use App\Models\Application\Person;
-use App\Models\Salesforce\Account;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 
@@ -23,19 +19,13 @@ class PrivacyForApplicant
         $partner = Partner::find($relationship?->Partner__c);
         throw_if(is_null($partner), DocumentGenerationFailed::noPartner($person->application));
 
-        $licensee = Partner::find($partner->Licensee__c);
-        throw_if(is_null($licensee), DocumentGenerationFailed::noLicensee($person->application));
-
-        $account = Account::find($relationship->Associated_Account__c);
-        throw_if(is_null($account), DocumentGenerationFailed::noAccount($person->application));
-
-        $acl = ACL::fromPartner($licensee);
-
-        $creditRep = match (true) {
-            $relationship->isEmployee() => CreditRepresentitive::fromPartner($partner, $licensee),
-            default => CreditRepresentitive::fromRelationship($relationship, $account),
-        };
-
-        return new PrivacyDisclosure($creditRep, $acl, Applicant::fromPerson($person));
+        return new PrivacyDisclosure(
+            $person->application,
+            $person,
+            $partner->Legal_Entity_Name_Text__c,
+            $partner->Partner_ABN1__c,
+            $partner->Full_Address__c ?? 'N/A',
+            $partner->Partner_Phone__c ?? 'N/A'
+        );
     }
 }

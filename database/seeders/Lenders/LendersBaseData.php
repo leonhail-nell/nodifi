@@ -30,6 +30,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Angle->value,
             'logo' => 'lender-logo-angle',
             'business_name' => 'ACN 603 303 126 Pty Ltd',
+            'website_url' => 'www.anglefinance.com.au',
             'address' => [
                 'street_number' => 'Level 9, 360',
                 'street_name' => 'Collins',
@@ -48,6 +49,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::ANZ->value,
             'logo' => 'lender-logo-anz',
             'business_name' => 'ANZ Bank Limited',
+            'website_url' => 'www.anz.com.au',
             'address' => [
                 'street_number' => '833',
                 'street_name' => 'Collins',
@@ -66,6 +68,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Macquarie->value,
             'logo' => 'lender-logo-macquarie',
             'business_name' => 'Macquarie Group Limited',
+            'website_url' => 'www.macquarie.com.au',
             'address' => [
                 'street_number' => 'Level 4/63',
                 'street_name' => 'Pirie',
@@ -85,6 +88,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Pepper->value,
             'logo' => 'lender-logo-pepper',
             'business_name' => 'Pepper Money Limited',
+            'website_url' => 'www.pepper.com.au',
             'address' => [
                 'street_number' => '27/177',
                 'street_name' => 'Pacific',
@@ -104,6 +108,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Metro->value,
             'logo' => 'lender-logo-metro',
             'business_name' => 'Metro Finance',
+            'website_url' => 'www.metrofin.com.au',
             'address' => [
                 'street_number' => 'Level 14, 60',
                 'street_name' => 'Caslereagh',
@@ -123,6 +128,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Capital->value,
             'logo' => 'lender-logo-capital',
             'business_name' => 'Capital Finance Australia',
+            'website_url' => 'www.capitalfinance.com.au',
             'address' => [
                 'street_number' => 'Level 7, 530',
                 'street_name' => 'Collins',
@@ -141,6 +147,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::FirstMac->value,
             'logo' => 'lender-logo-first-mac',
             'business_name' => 'Firstmac Asset Funding (Commercial) Pty Ltd',
+            'website_url' => 'www.firstmac.com.au',
             'address' => [
                 'street_number' => 'Level 40, 123',
                 'street_name' => 'Eagle',
@@ -159,6 +166,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::NAB->value,
             'logo' => 'lender-logo-nab',
             'business_name' => 'National Australia Bank Limited',
+            'website_url' => 'www.nab.com.au',
             'address' => [
                 'street_number' => 'Level 28, 395',
                 'street_name' => 'Bourke',
@@ -177,6 +185,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Westpac->value,
             'logo' => 'lender-logo-westpac',
             'business_name' => 'Westpac Banking Group',
+            'website_url' => 'www.westpac.com.au',
             'address' => [
                 'street_number' => '1',
                 'street_name' => 'King',
@@ -195,6 +204,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Plenti->value,
             'logo' => 'lender-logo-plenti',
             'business_name' => 'Plenti RE Ltd',
+            'website_url' => 'www.plenti.com.au',
             'address' => [
                 'street_number' => 'Level 5/14',
                 'street_name' => 'Martin',
@@ -214,6 +224,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Liberty->value,
             'logo' => 'lender-logo-liberty',
             'business_name' => 'Liberty Financial Pty Ltd',
+            'website_url' => 'www.liberty.com.au',
             'address' => [
                 'street_number' => 'Level 16/535',
                 'street_name' => 'Bourke',
@@ -233,6 +244,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::AMMF->value,
             'logo' => 'lender-logo-ammf',
             'business_name' => 'Australian Motorcycle & Marine Finance',
+            'website_url' => 'www.ammf.com.au',
             'address' => [
                 'street_number' => '489-493',
                 'street_name' => 'Victoria',
@@ -252,6 +264,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::AFS->value,
             'logo' => 'lender-logo-afs',
             'business_name' => 'Automotive Financial Services Pty Ltd',
+            'website_url' => 'www.afs.com.au',
             'address' => [
                 'street_number' => 'Mezzanine Level, 310',
                 'street_name' => 'Ann',
@@ -268,6 +281,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Latitude->value,
             'logo' => 'lender-logo-latitude',
             'business_name' => 'Latitude Financial Services',
+            'website_url' => 'www.latitudefinancial.com.au',
             'address' => [
                 'street_number' => '800',
                 'street_name' => 'Collins',
@@ -286,6 +300,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Wisr->value,
             'logo' => 'lender-logo-wisr',
             'business_name' => 'Wisr Finance Pty Ltd',
+            'website_url' => 'www.wisr.com.au',
             'address' => [
                 'street_number' => 'Level 4/55',
                 'street_name' => 'Harrington',
@@ -305,6 +320,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Resimac->value,
             'logo' => 'lender-logo-resimac',
             'business_name' => 'Resimac Group Ltd',
+            'website_url' => 'www.resimacassetfinance.com.au',
             'address' => [
                 'street_number' => 'Level 9/45',
                 'street_name' => 'Clarence',
@@ -323,6 +339,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Morris->value,
             'logo' => 'lender-logo-morris',
             'business_name' => 'Morris Finance Ltd',
+            'website_url' => 'www.morrisfinance.com.au',
             'address' => [
                 'street_number' => 'Level 7/60',
                 'street_name' => 'Moorabool',
@@ -341,6 +358,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::SocietyOne->value,
             'logo' => 'lender-logo-society',
             'business_name' => 'Society One Asset Finance',
+            'website_url' => 'www.societyone.com.au',
             'address' => [
                 'street_number' => 'Level 10/309',
                 'street_name' => 'George',
@@ -359,6 +377,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::NowFinance->value,
             'logo' => 'lender-logo-now-finance',
             'business_name' => 'Now Finance Group Pty Ltd',
+            'website_url' => 'www.nowfinance.com.au',
             'address' => [
                 'street_number' => '3/468',
                 'street_name' => 'St Kilda',
@@ -378,6 +397,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Dynamoney->value,
             'logo' => 'lender-logo-dynamoney',
             'business_name' => 'Dynamoney Funding Pty Ltd',
+            'website_url' => 'www.dynamoney.com',
             'address' => [
                 'street_number' => '4/333',
                 'street_name' => 'George',
@@ -396,6 +416,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::FlexiCommercial->value,
             'logo' => 'lender-logo-flexicomm',
             'business_name' => 'Flexicommerical Pty Ltd',
+            'website_url' => 'www.flexicommercial.com.au',
             'address' => [
                 'street_number' => 'Level 1/121',
                 'street_name' => 'Harrington',
@@ -414,6 +435,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::SelfcoLeasing->value,
             'logo' => 'lender-logo-selfco',
             'business_name' => 'Specialist Equipment Leasing Finance Company',
+            'website_url' => 'www.selfco.com.au',
             'address' => [
                 'street_number' => '25',
                 'street_name' => 'Solent',
@@ -432,6 +454,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::FinanceOne->value,
             'logo' => 'lender-logo-financeone',
             'business_name' => 'Finance One',
+            'website_url' => 'www.financeone.com.au',
             'address' => [
                 'street_number' => '125',
                 'street_name' => 'Dalrymple',
@@ -451,6 +474,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::MoneyPlace->value,
             'logo' => 'lender-logo-moneyplace',
             'business_name' => 'Money Place Assets Pty Ltd',
+            'website_url' => 'www.moneyplace.com.au',
             'address' => [
                 'street_number' => 'Level 16/535',
                 'street_name' => 'Bourke',
@@ -469,6 +493,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Money3->value,
             'logo' => 'lender-logo-money',
             'business_name' => 'Money3 Loans Pty Ltd',
+            'website_url' => 'www.money3.com.au',
             'address' => [
                 'street_number' => 'Level 1, 40',
                 'street_name' => 'Graduate',
@@ -487,6 +512,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::AlexBank->value,
             'logo' => 'lender-logo-alexbank',
             'business_name' => 'Alex Bank Pty Ltd',
+            'website_url' => 'www.alex.bank',
             'address' => [
                 'street_number' => 'GPO Box 3',
                 'suburb' => 'Melbourne',
