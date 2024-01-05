@@ -4,6 +4,7 @@ namespace App\Nodifi\Lixi\Actions;
 
 use App\Events\Lead\Created;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
@@ -64,6 +65,7 @@ class AssociateLead extends LixiAction
             'person_1_email' => $this->applicant->contactEmail(),
             'person_1_mobile' => $this->applicant->contactMobile(),
             'person_1_other_phone' => $this->applicant->contactOther(),
+            'person_1_part' => $this->applicant->isBusiness() ? Part::director()->value : Part::applicant()->value,
             'purchase_1_purchase_price' => collect(
                 $this->getPackage()->application()->loanDetails
             )->sum('amountRequested') ?: null,

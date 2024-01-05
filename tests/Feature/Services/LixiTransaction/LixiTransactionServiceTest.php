@@ -11,6 +11,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
+use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
@@ -537,6 +538,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertSame(6, $application->expenses->count());
         $this->assertSame(0, $application->occupancies->count());
         $this->assertSame(2, $application->users->count());
+        $this->assertSame(2, $application->parts->count());
         $this->assertNull($application->hybrid_tnf);
 
         $this->assertDatabaseHas(Lead::class, [
@@ -552,6 +554,7 @@ class LixiTransactionServiceTest extends TenantedTestCase
             'person_1_email' => 'company.1@nodifi.com.au',
             'person_1_mobile' => null,
             'person_1_other_phone' => '0400000000',
+            'person_1_part' => '3-4',
             'purchase_1_purchase_price' => null,
             'notes' => 'Business Application: Company 1',
         ]);
@@ -780,6 +783,54 @@ class LixiTransactionServiceTest extends TenantedTestCase
         $this->assertDatabaseCount(Application::class, 0);
     }
 
+    /** @test */
+    public function it_correctly_sets_the_part_when_application_is_company()
+    {
+        Storage::fake();
+        Event::fake([
+            TriggeredService::class,
+            Created::class,
+        ]);
+
+        $actor = tap($this->resolveActor('admin'), function (User $actor) {
+            Passport::actingAs($actor);
+
+            $actor->groups()->create([
+                'name' => 'My Group',
+                'can_own_applications' => 1,
+            ]);
+
+            $actor->load('groups');
+        });
+
+        $owner = tap(User::factory()->active()->create([
+            'email' => 'chris.sims@introducer.test',
+        ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
+
+        $response = $this
+            ->postJson(route('run-service', 'lixi-transaction'), [
+                'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+                'groups' => [
+                    'id' => $actor->groups->firstWhere('name', 'My Group')->getKey(),
+                ],
+                'users' => [
+                    'id' => $actor->getKey(),
+                ],
+            ])
+            ->assertCreated();
+
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::query()
+            ->with('owner', 'users', 'group', 'loan', 'calculation', 'addresses', 'people', 'businesses', 'liabilities', 'assets', 'incomes', 'expenses', 'occupancies')
+            ->firstWhere('guid', $response->json('application.guid'));
+
+        $this->assertNotNull($application);
+
+        $this->assertSame(1, $application->businesses->count());
+        $this->assertSame(2, $application->parts->count());
+        $this->assertSame(Part::director()->value, $application->lead->person_1_part);
+    }
+
     public function missingPersonApplicantLeadDetailsProvider(): iterable
     {
         yield 'No person applicant' => [
@@ -906,5 +957,4 @@ class LixiTransactionServiceTest extends TenantedTestCase
             ['hybrid_tnf' => null, 'tnf' => null],
         ];
     }
-
 }
