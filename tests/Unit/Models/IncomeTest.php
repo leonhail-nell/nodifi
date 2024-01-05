@@ -279,6 +279,36 @@ class IncomeTest extends TenantedTestCase
         ])->isSecondaryNonEmployed());
     }
 
+    /**
+     * @test
+     *
+     * @dataProvider incomeAmountProvider
+     */
+    public function it_returns_correct_value_if_centrelink(
+        callable $incomeKind,
+        float $expected,
+    ): void {
+        $this->assertSame($expected, Income::make([
+            'kind_id' => $incomeKind(),
+            'gross_annual_income' => 100,
+            'benefit_amount' => 200,
+        ])->income_amount);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider incomeAmountProvider
+     */
+    public function it_returns_zero_if_benefit_and_gross_is_null(): void
+    {
+        $this->assertSame(0, Income::make([
+            'kind_id' => IncomeKind::PAYGEmployment(),
+            'gross_annual_income' => 0,
+            'benefit_amount' => 0,
+        ])->income_amount);
+    }
+
     public function employerContactPhone(): array
     {
         return [
@@ -350,5 +380,11 @@ class IncomeTest extends TenantedTestCase
         yield 'Other Income' => [fn () => IncomeKind::otherIncome(), true];
         yield 'Rental Income' => [fn () => IncomeKind::rentalIncome(), true];
         yield 'Age Pension' => [fn () => IncomeKind::agePension(), true];
+    }
+
+    public function incomeAmountProvider(): iterable
+    {
+        yield 'PAYG Employment' => [fn () => IncomeKind::PAYGEmployment(), 100];
+        yield 'Age Pension' => [fn () => IncomeKind::agePension(), 200];
     }
 }

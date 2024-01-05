@@ -36,7 +36,7 @@ final class Income extends DataTransferObject
         $person = $income->people->first();
 
         return new self([
-            'incomeAmount' => $income->gross_annual_income,
+            'incomeAmount' => $income->income_amount,
             'incomeDescription' => $income->income_kind->label,
             'incomeFrequency' => Frequency::monthly(),
             'isPartnerIncome' => $person->isNonBorrower(),

@@ -73,6 +73,7 @@ final class FinancialDetailsTest extends ApplicationSubmission
         $person->incomes()->save(
             Income::factory()->secondaryAgePension()->make([
                 'gross_annual_income' => 123456.0,
+                'benefit_amount' => 25000,
             ])
         );
 
@@ -90,18 +91,20 @@ final class FinancialDetailsTest extends ApplicationSubmission
         $person->incomes()->save(
             Income::factory()->currentSelfEmployed()->make([
                 'gross_annual_income' => 654321.0,
+                'benefit_amount' => 21000,
             ])
         );
         $person->incomes()->save(
             Income::factory()->secondaryAgePension()->make([
                 'gross_annual_income' => 123456.0,
+                'benefit_amount' => 22500,
             ])
         );
 
         $nonTaxableIncome = NonTaxableIncome::fromModel($person)->toArray();
 
         $this->assertCount(1, $nonTaxableIncome['income']);
-        $this->assertEquals(123456.0, Arr::first($nonTaxableIncome['income'])['incomeAmount']);
+        $this->assertEquals(22500.0, Arr::first($nonTaxableIncome['income'])['incomeAmount']);
         $this->assertEquals('Age Pension', Arr::first($nonTaxableIncome['income'])['incomeDescription']);
     }
 
@@ -210,12 +213,13 @@ final class FinancialDetailsTest extends ApplicationSubmission
         $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isSecondary();
         $income->update([
             'kind_id' => IncomeKind::agePension(),
-            'gross_annual_income' => 120.00,
+            'gross_annual_income' => 130.00,
+            'benefit_amount' => 120.00,
         ]);
 
         $otherIncome = OtherIncome::fromModel($income)->toArray();
 
-        $this->assertEquals(10.00, $otherIncome['amount']);
+        $this->assertEquals(10.0, $otherIncome['amount']);
     }
 
     /**
@@ -253,6 +257,36 @@ final class FinancialDetailsTest extends ApplicationSubmission
         $details = FinancialDetails::fromModel($person)->toArray();
 
         $this->assertSame('N/A', $details['personalLoans'][0]['financialInstitution']);
+    }
+
+    /** @test */
+    public function it_returns_benefit_amount_if_gross_annual_income_is_null_for_other_income(): void
+    {
+        $person = $this->traveler->getApplication()->getPrimaryPerson();
+        $person->incomes()->delete();
+        $person->incomes()->save(
+            Income::factory()->secondaryAgePension()->make([
+                'gross_annual_income' => 0,
+                'benefit_amount' => 500,
+            ])
+        );
+
+        $this->assertSame(41.67, FinancialDetails::fromModel($person)->toArray()['otherIncome'][0]['amount']);
+    }
+
+    /** @test */
+    public function it_returns_benefit_amount_if_gross_annual_income_is_null_for_non_taxable_income(): void
+    {
+        $person = $this->traveler->getApplication()->getPrimaryPerson();
+        $person->incomes()->delete();
+        $person->incomes()->save(
+            Income::factory()->centrelink()->make([
+                'gross_annual_income' => 0,
+                'benefit_amount' => 500,
+            ])
+        );
+
+        $this->assertSame(500.0, FinancialDetails::fromModel($person)->toArray()['nonTaxableIncome']['income'][0]['incomeAmount']);
     }
 
     public function nonMonthlyFrequencyProvider(): iterable

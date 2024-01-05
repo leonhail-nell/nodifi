@@ -402,4 +402,11 @@ class Income extends Model
     {
         return ! $this->isEmployed() && $this->isSecondary();
     }
+
+    public function incomeAmount(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => ($this->isCentrelink() ? $this->benefit_amount : $this->gross_annual_income) ?: 0
+        );
+    }
 }

@@ -1,7 +1,7 @@
 {
     "income": [
         {
-            "incomeAmount": 123456,
+            "incomeAmount": 25000,
             "netAmount": 54321,
             "incomeDescription": "Age Pension",
             "incomeFrequency": "monthly",
