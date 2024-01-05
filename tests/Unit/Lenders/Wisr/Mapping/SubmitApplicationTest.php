@@ -3,6 +3,7 @@
 namespace Tests\Unit\Lenders\Wisr\Mapping;
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
+use App\Nodifi\Enum\Values\Lookups\Wisr\LoanPurpose;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
 /**
@@ -39,8 +40,10 @@ final class SubmitApplicationTest extends ApplicationSubmission
     public function loanDataProvider(): array
     {
         return [
-            'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', 'car'],
-            'Unsecured' => ['Unsecured', 'Home Improvements', 'home-improvements'],
+            'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', LoanPurpose::car()->value],
+            'Unsecured' => ['Unsecured', 'Home Improvements', LoanPurpose::homeImprovements()->value],
+            'Unsecured Travel' => ['Unsecured', 'Travel', LoanPurpose::holiday()->value],
+            'Unsecured Furniture and Appliances' => ['Unsecured', 'Furniture and Appliances', LoanPurpose::homeContents()->value],
         ];
     }
 }
