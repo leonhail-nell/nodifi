@@ -7,6 +7,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -152,6 +153,18 @@ class IncomeTest extends TenantedTestCase
         $income = Income::factory()->selfEmployed()->make(['business_name' => null, 'employer_name' => null]);
 
         $this->assertEquals($income->people->first->name, $income->entityName());
+    }
+
+    /** @test */
+    public function it_rounds_up_duration_in_months(): void
+    {
+        Carbon::setTestNow('2024-01-05');
+        $income = Income::factory()->currentPaygEmployment()->make([
+            'start_date' => '2023-01-07',
+            'end_date' => null,
+        ]);
+
+        $this->assertEquals(12, $income->duration_in_months);
     }
 
     public function centreLinksProvider(): array

@@ -45,7 +45,7 @@ class TrusteeTest extends ApplicationSubmissionTest
     {
         $trustee = Trustee::fromPerson($this->application->getPrimaryPerson());
 
-        $this->assertEquals(141, $trustee->employment->current->unemployed[0]->duration);
+        $this->assertEquals(142, $trustee->employment->current->unemployed[0]->duration);
     }
 
     /** @test */

@@ -161,7 +161,7 @@
                     "standard": [],
                     "self": [
                         {
-                            "duration": 11,
+                            "duration": 12,
                             "occupation": "Financial",
                             "entity": {
                                 "acn": null,
@@ -325,7 +325,7 @@
                 "current": {
                     "standard": [
                         {
-                            "duration": 62,
+                            "duration": 63,
                             "basis": "full_time",
                             "occupation": "Developer",
                             "employerName": "Vianca's Corporation For Company",

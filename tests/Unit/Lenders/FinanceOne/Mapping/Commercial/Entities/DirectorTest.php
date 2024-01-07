@@ -36,7 +36,7 @@ class DirectorTest extends ApplicationSubmissionTest
     {
         $director = Director::fromPerson($this->application->getPrimaryPerson());
 
-        $this->assertEquals(141, $director->employment->standardEmployments->current->unemployed[0]->duration);
+        $this->assertEquals(142, $director->employment->standardEmployments->current->unemployed[0]->duration);
     }
 
     /** @test */

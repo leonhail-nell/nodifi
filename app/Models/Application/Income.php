@@ -353,7 +353,7 @@ class Income extends Model
     public function durationInMonths(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => Date::parse($this->end_date)->diffInMonths(Date::parse($this->start_date))
+            get: fn ($value) => (int) round(Date::parse($this->end_date)->floatDiffInMonths(Date::parse($this->start_date)))
         );
     }
 

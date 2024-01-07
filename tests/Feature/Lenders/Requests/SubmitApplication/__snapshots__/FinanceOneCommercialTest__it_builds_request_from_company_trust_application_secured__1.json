@@ -98,7 +98,7 @@
             },
             "employment": {
                 "guarantorEmployment": {
-                    "duration": 141
+                    "duration": 142
                 },
                 "standardEmployments": {
                     "current": {
@@ -106,7 +106,7 @@
                         "self": [],
                         "unemployed": [
                             {
-                                "duration": 141,
+                                "duration": 142,
                                 "notes": "Company Director",
                                 "endDate": null
                             }

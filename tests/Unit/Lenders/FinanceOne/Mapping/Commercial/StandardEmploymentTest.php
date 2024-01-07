@@ -23,8 +23,8 @@ class StandardEmploymentTest extends ApplicationSubmissionTest
 
         $standard = StandardEmployment::fromPerson($person);
 
-        $this->assertSame(141, $standard->guarantorEmployment->duration);
-        $this->assertEquals(141, $standard->standardEmployments->current->unemployed[0]->duration);
+        $this->assertSame(142, $standard->guarantorEmployment->duration);
+        $this->assertEquals(142, $standard->standardEmployments->current->unemployed[0]->duration);
         $this->assertIsObject($standard->standardEmployments->previous);
 
         $this->assertIsBool($standard->receivesPaygIncome);

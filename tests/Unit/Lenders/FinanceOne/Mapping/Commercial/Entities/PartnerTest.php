@@ -37,7 +37,7 @@ class PartnerTest extends ApplicationSubmissionTest
     {
         $partner = Partner::fromPerson($this->application->getPrimaryPerson());
 
-        $this->assertEquals(141, $partner->employment->standardEmployments->current->unemployed[0]->duration);
+        $this->assertEquals(142, $partner->employment->standardEmployments->current->unemployed[0]->duration);
     }
 
     /** @test */
