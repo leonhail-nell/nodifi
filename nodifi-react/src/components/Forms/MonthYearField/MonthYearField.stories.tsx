@@ -1,4 +1,5 @@
-import { Meta, StoryObj } from '@storybook/react';
+import { FieldWrapper } from '@/components';
+import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { useForm } from 'react-hook-form';
 import { MonthYearField } from './MonthYearField.component';
 
@@ -21,10 +22,16 @@ export default meta;
 
 export const Default: Story = {
   decorators: [
-    () => {
+    (Story: StoryFn) => {
       const { control } = useForm<{ date: Date }>();
 
-      return <MonthYearField control={control} name={'date'} />;
+      return (
+        <FieldWrapper
+          label="Compliance Date"
+          fieldId="complianceDate"
+          renderField={() => <Story args={{ id: 'complianceDate', control: control, name: 'date' }} />}
+        />
+      );
     },
   ],
 };

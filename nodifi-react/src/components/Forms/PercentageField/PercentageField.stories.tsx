@@ -1,4 +1,4 @@
-import { PercentageField } from '@/components';
+import { FieldWrapper, PercentageField } from '@/components';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { useForm } from 'react-hook-form';
 
@@ -23,9 +23,15 @@ export default meta;
 export const Default: Story = {
   decorators: [
     (Story: StoryFn) => {
-      const { control } = useForm<{ percentage: string }>();
+      const { control } = useForm<{ percentage: string }>({ values: { percentage: '50.22' } });
 
-      return <Story args={{ name: 'percentage', control: control }} />;
+      return (
+        <FieldWrapper
+          label="Rate"
+          fieldId="rate"
+          renderField={() => <Story args={{ id: 'rate', control: control, name: 'percentage' }} />}
+        />
+      );
     },
   ],
 };

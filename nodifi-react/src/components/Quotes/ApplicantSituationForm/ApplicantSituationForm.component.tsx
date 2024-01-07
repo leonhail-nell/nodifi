@@ -1,7 +1,7 @@
-import { ApplicantSituationFormSchemaType, FieldWrapper, LayoutGrid, MaskedTextField } from '@/components';
+import { ApplicantSituationFormSchemaType, FieldWrapper, LayoutGrid } from '@/components';
+import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
 import { DateFormat, creditHistoryOptions, employmentTypeOptions, residentialStatusOptions } from '@/constants';
 import { NodifiEnumValuesResidentialSituation } from '@/types/enums';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Autocomplete, Box, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { isNull } from 'lodash';
@@ -11,7 +11,6 @@ export const ApplicantSituationForm = () => {
   const {
     formState: { errors },
     control,
-    register,
     watch,
     setValue,
   } = useFormContext<{ applicantSituation: ApplicantSituationFormSchemaType }>();
@@ -219,23 +218,17 @@ export const ApplicantSituationForm = () => {
           label="Comprehensive Credit Score"
           error={!!errors.applicantSituation?.creditScore}
           errorMessage={errors.applicantSituation?.creditScore?.message}
-          renderField={() => (
-            <MaskedTextField
-              id="creditScore"
+          renderField={(error) => (
+            <MaskedNumberField
               fullWidth
-              ptRegister={register('applicantSituation.creditScore')}
+              control={control}
+              error={error}
+              id={'creditScore'}
               name={'applicantSituation.creditScore'}
+              size={'small'}
+              maxValue={1200}
+              thousandSeparator={''}
               sx={{ flexGrow: 1 }}
-              error={!!errors.applicantSituation?.creditScore}
-              maskOptions={maskitoNumberOptionsGenerator({
-                min: 0,
-                max: 1200,
-                precision: 0,
-                thousandSeparator: '',
-              })}
-              InputProps={{
-                inputProps: { style: { textAlign: 'right' } },
-              }}
             />
           )}
         />

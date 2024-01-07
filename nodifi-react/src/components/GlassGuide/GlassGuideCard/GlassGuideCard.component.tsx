@@ -4,15 +4,14 @@ import {
   GlassGuideCardTable,
   GlassGuideCardVehicleDetails,
   GlassGuideVehicleSpecification,
-  MaskedTextField,
 } from '@/components';
+import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { InfoOutlined } from '@mui/icons-material';
 import { Box, Button, InputAdornment, Stack, Typography } from '@mui/material';
 import { debounce } from 'lodash';
-import { ChangeEvent } from 'react';
+import { useForm } from 'react-hook-form';
 import noImage from '../../../../../public/assets/img/no-image.png';
 
 export const GlassGuideCard = ({
@@ -25,6 +24,9 @@ export const GlassGuideCard = ({
   ...rest
 }: GlassGuideCardProps) => {
   const [open, close, isOpen] = useModal(Modal.VehicleSpecificationDrawer);
+  const { control } = useForm<{ actualKilometers: string }>({
+    values: { actualKilometers },
+  });
 
   const debounceSetActualKilometers = debounce((kilometers: string) => setActualKilometers(kilometers), 500);
 
@@ -71,22 +73,18 @@ export const GlassGuideCard = ({
         marginBottom={1.5}
       >
         <Typography>Vehicle Kilometers</Typography>
-        <MaskedTextField
-          value={actualKilometers}
+        <MaskedNumberField
+          control={control}
+          name={'actualKilometers'}
           size={'small'}
-          onInput={(e: ChangeEvent<HTMLInputElement>) => debounceSetActualKilometers(e.target.value || '0')}
+          onChange={(e) => debounceSetActualKilometers(e.target.value || '0')}
           InputProps={{
             endAdornment: <InputAdornment position="end">Kms</InputAdornment>,
             inputProps: {
               style: { textAlign: 'right' },
             },
           }}
-          maskOptions={maskitoNumberOptionsGenerator({
-            min: 0,
-            max: 999999,
-            precision: 0,
-            thousandSeparator: ',',
-          })}
+          maxValue={999999}
         />
       </Stack>
       <Box>

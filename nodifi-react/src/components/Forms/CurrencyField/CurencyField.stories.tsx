@@ -1,4 +1,4 @@
-import { CurrencyField } from '@/components';
+import { CurrencyField, FieldWrapper } from '@/components';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { useForm } from 'react-hook-form';
 
@@ -22,9 +22,15 @@ export default meta;
 export const Default: Story = {
   decorators: [
     (Story: StoryFn) => {
-      const { control } = useForm<{ currency: string }>();
+      const { control } = useForm<{ currency: string }>({ values: { currency: '20000.22' } });
 
-      return <Story args={{ name: 'currency', control: control }} />;
+      return (
+        <FieldWrapper
+          label="Income"
+          fieldId="income"
+          renderField={() => <Story args={{ id: 'income', control: control, name: 'currency' }} />}
+        />
+      );
     },
   ],
 };

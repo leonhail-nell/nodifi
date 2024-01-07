@@ -1,4 +1,5 @@
-import { FieldWrapper, MaskedTextField } from '@/components';
+import { FieldWrapper } from '@/components';
+import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
 import { ServiceabilityCalculatorSchemaType } from '@/features';
 import {
   EnumsAuState,
@@ -22,7 +23,6 @@ export const ApplicationInformationForm = () => {
   const {
     formState: { errors },
     control,
-    register,
   } = useFormContext<ServiceabilityCalculatorSchemaType>();
 
   return (
@@ -133,7 +133,7 @@ export const ApplicationInformationForm = () => {
           fieldId="dependantCount"
           error={!!errors.dependantCount}
           errorMessage={errors.dependantCount?.message}
-          renderField={() => (
+          renderField={(error) => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
                 <Typography variant="body1">Number of Dependants</Typography>
@@ -145,19 +145,15 @@ export const ApplicationInformationForm = () => {
                   <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
               </Stack>
-              <MaskedTextField
-                id="dependantCountField"
+              <MaskedNumberField
                 fullWidth
+                control={control}
+                error={error}
+                id={'dependantCountField'}
                 name={'dependantCount'}
+                size={'small'}
+                maxValue={5}
                 sx={{ flexGrow: 1 }}
-                error={!!errors.dependantCount}
-                ptRegister={register('dependantCount')}
-                maskOptions={{
-                  mask: /^[0-5]$/,
-                }}
-                InputProps={{
-                  inputProps: { style: { textAlign: 'right' } },
-                }}
               />
             </Stack>
           )}

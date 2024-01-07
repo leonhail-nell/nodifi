@@ -1,4 +1,5 @@
-import { ApplicantSituationFormCommercialSchemaType, FieldWrapper, LayoutGrid, MaskedTextField } from '@/components';
+import { ApplicantSituationFormCommercialSchemaType, FieldWrapper, LayoutGrid } from '@/components';
+import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
 import {
   DateFormat,
   creditHistoryOptions,
@@ -6,7 +7,6 @@ import {
   residentialStatusOptions,
 } from '@/constants';
 import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesResidentialSituation } from '@/types/enums';
-import { maskitoNumberOptionsGenerator } from '@maskito/kit';
 import { Autocomplete, Box, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { isNull } from 'lodash';
@@ -16,7 +16,6 @@ export const ApplicantSituationFormCommercial = () => {
   const {
     formState: { errors },
     control,
-    register,
     watch,
     setValue,
   } = useFormContext<{ applicantSituationCommercial: ApplicantSituationFormCommercialSchemaType }>();
@@ -319,23 +318,16 @@ export const ApplicantSituationFormCommercial = () => {
               label="Comprehensive Credit Score"
               error={!!errors.applicantSituationCommercial?.creditScore}
               errorMessage={errors.applicantSituationCommercial?.creditScore?.message}
-              renderField={() => (
-                <MaskedTextField
-                  id="creditScore"
+              renderField={(error) => (
+                <MaskedNumberField
                   fullWidth
-                  ptRegister={register('applicantSituationCommercial.creditScore')}
+                  control={control}
+                  error={error}
+                  id={'creditScore'}
                   name={'applicantSituationCommercial.creditScore'}
+                  maxValue={1200}
+                  thousandSeparator={''}
                   sx={{ flexGrow: 1 }}
-                  error={!!errors.applicantSituationCommercial?.creditScore}
-                  maskOptions={maskitoNumberOptionsGenerator({
-                    min: -999,
-                    max: 1200,
-                    precision: 0,
-                    thousandSeparator: '',
-                  })}
-                  InputProps={{
-                    inputProps: { style: { textAlign: 'right' } },
-                  }}
                 />
               )}
             />

@@ -1,4 +1,4 @@
-import { FieldWrapper, GlassGuide, LayoutGrid, MaskedTextField } from '@/components';
+import { FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
 import { assetConditionOptions, assetTypeOptions, subtypeOptions, vendorTypeOptions } from '@/constants';
 import { QuoteFormSchemaType } from '@/pages';
 import {
@@ -7,7 +7,6 @@ import {
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@/types/enums';
-import { YearMask } from '@/utils';
 import { Search } from '@mui/icons-material';
 import { Autocomplete, Box, Button, Drawer, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
@@ -208,15 +207,14 @@ export const AssetInformationForm = () => {
           label="Year of Manufacture"
           error={!!errors.assetInformation?.yearOfManufacture}
           errorMessage={errors.assetInformation?.yearOfManufacture?.message}
-          renderField={() => (
-            <MaskedTextField
-              maskOptions={{ mask: YearMask }}
-              ptRegister={register('assetInformation.yearOfManufacture')}
+          renderField={(error) => (
+            <YearField
+              control={control}
               name={'assetInformation.yearOfManufacture'}
               fullWidth
               id="yearOfManufacture"
               sx={{ flexGrow: 1 }}
-              error={!!errors.assetInformation?.yearOfManufacture}
+              error={error}
             />
           )}
         />

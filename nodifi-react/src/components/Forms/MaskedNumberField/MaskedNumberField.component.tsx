@@ -1,0 +1,60 @@
+import { isNumber } from '@/utils';
+import { TextField } from '@mui/material';
+import { useCallback } from 'react';
+import { Controller, FieldPath, FieldValues } from 'react-hook-form';
+import { NumberFormatValues, NumericFormat } from 'react-number-format';
+import { MaskedNumberFieldProps } from './MaskedNumberField.types';
+
+export const MaskedNumberField = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
+  maxValue,
+  minValue,
+  control,
+  name,
+  decimalScale = 0,
+  thousandSeparator = ',',
+  allowNegative = false,
+  ...rest
+}: MaskedNumberFieldProps<TFieldValues, TName>) => {
+  const isAllowed = useCallback(
+    (values: NumberFormatValues) => {
+      const { floatValue } = values;
+      const result = [];
+
+      if (isNumber(maxValue) && typeof floatValue === 'number') {
+        result.push(floatValue <= maxValue);
+      }
+
+      if (isNumber(minValue) && typeof floatValue === 'number') {
+        result.push(floatValue >= minValue);
+      }
+
+      return result.every(Boolean);
+    },
+    [maxValue, minValue]
+  );
+
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field: { ref, ...field } }) => (
+        <NumericFormat
+          customInput={TextField}
+          decimalScale={decimalScale}
+          thousandSeparator={thousandSeparator}
+          allowNegative={allowNegative}
+          isAllowed={isAllowed}
+          {...field}
+          inputProps={{ style: { textAlign: 'right' } }}
+          InputProps={{
+            ref,
+          }}
+          {...rest}
+        />
+      )}
+    />
+  );
+};
