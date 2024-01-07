@@ -242,6 +242,31 @@ class NowFinanceTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_defaults_current_length_residence_month_into_one(): void
+    {
+        Carbon::setTestNow('2024-01-05');
+        $application = Application::factory()->consumerIndividual()->create();
+        $application->incomes()->delete();
+        $application->occupancies()->delete();
+
+        // Occupancies
+        $application->primaryApplicant()->occupancies()->save(
+            Occupancy::factory()->ownerOccupied()->current()->create([
+                'start_date' => Date::parse('2023-12-20'),
+            ])
+        )->application()->associate($application);
+
+        $application->primaryApplicant()->occupancies()->save(
+            Occupancy::factory()->ownerOccupied()->previous()->create([
+                'start_date' => Date::parse('2018-02-01'),
+                'end_date' => Date::parse('2023-12-19'),
+            ])
+        )->application()->associate($application);
+
+        $this->assertSame(1, $this->getLengthResidence($application->primaryApplicant()->occupancies));
+    }
+
+    /** @test */
     public function it_correctly_maps_address_details(): void
     {
         Carbon::setTestNow('2023-06-20');

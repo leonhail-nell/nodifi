@@ -314,7 +314,7 @@ trait NowFinance
 
     public function getLengthResidence($occupancies)
     {
-        return $occupancies->first->isCurrent()->monthsActive;
+        return $occupancies->first->isCurrent()->monthsActive ?: 1;
     }
 
     public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)
