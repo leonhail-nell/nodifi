@@ -958,6 +958,48 @@ class ApplicationTest extends TenantedTestCase
         Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
     }
 
+    /** @test */
+    public function it_will_set_the_target_to_lender_if_its_null_and_when_status_is_submitted(): void
+    {
+        $application = Application::factory()->create([
+            'target' => null,
+        ]);
+
+        $application->update([
+            'status' => ApplicationStatus::submitted(),
+        ]);
+
+        $this->assertSame(ApplicationTarget::lender()->value, $application->refresh()->target->value);
+    }
+
+    /** @test */
+    public function it_will_not_set_the_target_if_its_set_to_assister(): void
+    {
+        $application = Application::factory()->create([
+            'target' => ApplicationTarget::assister(),
+        ]);
+
+        $application->update([
+            'status' => ApplicationStatus::submitted(),
+        ]);
+
+        $this->assertSame(ApplicationTarget::assister()->value, $application->refresh()->target->value);
+    }
+
+    /** @test */
+    public function it_will_not_set_the_target_to_lender_when_status_is_not_submitted(): void
+    {
+        $application = Application::factory()->create([
+            'target' => null,
+        ]);
+
+        $application->update([
+            'status' => ApplicationStatus::draft(),
+        ]);
+
+        $this->assertNull($application->refresh()->target);
+    }
+
     public function commercialApplicationTypeProvider(): array
     {
         return [

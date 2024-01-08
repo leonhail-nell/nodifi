@@ -7,6 +7,7 @@ namespace App\Observers\Application;
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Jobs\Ultimo\SyncApplicationToUltimo;
 use App\Models\Application\Application;
+use App\Nodifi\Enum\Values\ApplicationTarget;
 
 class ApplicationObserver
 {
@@ -32,6 +33,16 @@ class ApplicationObserver
             $application->loan?->exists()
         ) {
             PopulateActualFromQuotedFields::dispatch($application->loan);
+        }
+    }
+
+    public function updating(Application $application): void
+    {
+        if ($application->isDirty('status') &&
+            $application->status?->isSubmitted() &&
+            is_null($application->target)
+        ) {
+            $application->target = ApplicationTarget::lender();
         }
     }
 }
