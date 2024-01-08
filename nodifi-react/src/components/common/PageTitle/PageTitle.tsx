@@ -19,7 +19,7 @@ export const PageTitle = ({ title, subtitle, actions }: PageTitleProps): ReactEl
   return (
     <Stack mb={4}>
       <Stack direction="row" spacing={2} justifyContent="space-between" alignItems="center">
-        <Stack spacing={1}>
+        <Stack>
           <Typography variant="h2">{title}</Typography>
           {!!subtitle && (
             <Typography variant="h4" color={(theme) => theme.palette.text.disabled}>

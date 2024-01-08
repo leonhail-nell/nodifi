@@ -7,7 +7,11 @@ namespace App\Data\Applications;
 use App\Data\KindData;
 use App\Data\MoneyData;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\BodyType;
+use App\Nodifi\Enum\FuelType;
+use App\Nodifi\Enum\Transmission;
 use App\Nodifi\Enum\Values\Condition;
+use App\Nodifi\Enum\Values\State;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
 
@@ -37,16 +41,16 @@ class PurchaseData extends Data
         public string $vin,
         public string $engineNumber,
         public string $registrationNumber,
-        public string $registrationState,
+        public ?State $registrationState,
         public ?DateTimeImmutable $buildDate,
         public ?DateTimeImmutable $complianceDate,
         public string $colour,
-        public string $bodyType,
+        public ?BodyType $bodyType,
         public ?int $odometer,
         public string $hin,
         public ?int $hours,
-        public string $fuelType,
-        public string $transmission,
+        public ?FuelType $fuelType,
+        public ?Transmission $transmission,
         public string $serialNumber
     ) {
     }
@@ -77,16 +81,16 @@ class PurchaseData extends Data
             $purchase->vin ?: '',
             $purchase->engine_number ?: '',
             $purchase->registration_number ?: '',
-            $purchase->registration_state ?: '',
-            $purchase->build_date ?: null,
-            $purchase->compliance_date ?: null,
+            State::tryFrom($purchase->registration_state ?: ''),
+            $purchase->build_date ?: '',
+            $purchase->compliance_date ?: '',
             $purchase->colour ?: '',
-            $purchase->body_type ?: '',
+            BodyType::tryFrom($purchase->body_type ?: ''),
             $purchase->odometer ?: null,
             $purchase->hin ?: '',
             $purchase->hours ?: null,
-            $purchase->fuelType ?: '',
-            $purchase->transmission ?: '',
+            FuelType::tryFrom($purchase->fuelType ?: ''),
+            Transmission::tryFrom($purchase->transmission ?: ''),
             $purchase->serialNumber ?: '',
         );
     }

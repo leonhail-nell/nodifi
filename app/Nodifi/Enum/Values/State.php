@@ -2,7 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use InvalidArgumentException;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self australianCapitalTerritory()
@@ -24,6 +27,8 @@ use InvalidArgumentException;
  * @method static self isWesternAustralia(int|string $value = null)
  * @method static self isOutsideAustralia(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class State extends Value
 {
     /**

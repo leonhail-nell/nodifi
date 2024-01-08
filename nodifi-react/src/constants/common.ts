@@ -1,3 +1,5 @@
+import { NodifiEnumValuesState } from '@/types/enums';
+
 export const LoadingStatus = {
   Idle: 'idle',
   Loading: 'loading',
@@ -18,3 +20,38 @@ export const SortOrder = {
 } as const;
 export type KeyOfSortOrder = keyof typeof SortOrder;
 export type TypeOfSortOrder = (typeof SortOrder)[KeyOfSortOrder];
+
+export const stateOptions = [
+  {
+    value: NodifiEnumValuesState.AustralianCapitalTerritory,
+    label: NodifiEnumValuesState.AustralianCapitalTerritory,
+  },
+  {
+    value: NodifiEnumValuesState.NewSouthWales,
+    label: NodifiEnumValuesState.NewSouthWales,
+  },
+  {
+    value: NodifiEnumValuesState.NorthernTerritory,
+    label: NodifiEnumValuesState.NorthernTerritory,
+  },
+  {
+    value: NodifiEnumValuesState.Queensland,
+    label: NodifiEnumValuesState.Queensland,
+  },
+  {
+    value: NodifiEnumValuesState.SouthAustralia,
+    label: NodifiEnumValuesState.SouthAustralia,
+  },
+  {
+    value: NodifiEnumValuesState.Tasmania,
+    label: NodifiEnumValuesState.Tasmania,
+  },
+  {
+    value: NodifiEnumValuesState.Victoria,
+    label: NodifiEnumValuesState.Victoria,
+  },
+  {
+    value: NodifiEnumValuesState.WesternAustralia,
+    label: NodifiEnumValuesState.WesternAustralia,
+  },
+];

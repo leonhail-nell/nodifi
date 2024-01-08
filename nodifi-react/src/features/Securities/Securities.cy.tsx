@@ -7,7 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 describe('Securities', () => {
   const WrappedComponent = () => (
     <BaseProvider baseUrl={'http://localhost/'} token={''}>
-      <Securities applicationGuid="69a93505-8f2b-4bc1-8dd5-0f1539660770" />{' '}
+      <Securities />
     </BaseProvider>
   );
 
@@ -21,7 +21,7 @@ describe('Securities', () => {
 
   beforeEach(() =>
     cy.mount(
-      <MemoryRouter initialEntries={['/securities']}>
+      <MemoryRouter initialEntries={['/securities/69a93505-8f2b-4bc1-8dd5-0f1539660770']}>
         <WrappedComponent />
       </MemoryRouter>
     )

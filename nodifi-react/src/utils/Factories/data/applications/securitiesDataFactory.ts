@@ -1,4 +1,10 @@
-import { NodifiEnumValuesCondition } from '@/types/enums';
+import {
+  NodifiEnumValuesCondition,
+  TypeOfNodifiEnumBodyType,
+  TypeOfNodifiEnumFuelType,
+  TypeOfNodifiEnumTransmission,
+  TypeOfNodifiEnumValuesState,
+} from '@/types/enums';
 import { KindDataFactory, MoneyDataFactory } from '@/utils/Factories';
 import { Factory as BaseFactory } from '@/utils/Factories/factory';
 import { faker } from '@faker-js/faker';
@@ -8,7 +14,7 @@ class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
     return {
       id: faker.helpers.unique(faker.number.int),
       kind: KindDataFactory.create(),
-      parentKindId: KindDataFactory.create().id,
+      parentKindId: '9-15',
       condition: faker.helpers.objectValue(NodifiEnumValuesCondition),
       vendorKnown: faker.word.words(),
       vendorName: faker.company.name(),
@@ -32,7 +38,7 @@ class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
       vin: faker.vehicle.vin(),
       engineNumber: faker.vehicle.vin(),
       registrationNumber: faker.vehicle.vin(),
-      registrationState: faker.address.state(),
+      registrationState: faker.address.state() as TypeOfNodifiEnumValuesState,
       buildDate: faker.datatype
         .number({
           min: 1990,
@@ -50,9 +56,9 @@ class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
         min: 100,
         max: 100000,
       }),
-      bodyType: faker.vehicle.type(),
-      transmission: faker.vehicle.fuel(),
-      fuelType: faker.vehicle.fuel(),
+      bodyType: faker.vehicle.type() as TypeOfNodifiEnumBodyType,
+      transmission: faker.vehicle.fuel() as TypeOfNodifiEnumTransmission,
+      fuelType: faker.vehicle.fuel() as TypeOfNodifiEnumFuelType,
       serialNumber: faker.vehicle.vin(),
     };
   }

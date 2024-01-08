@@ -1,0 +1,19 @@
+import { KeyValue, LayoutGrid } from '@/components';
+import { memo } from 'react';
+
+export const YellowGoodsInformation = memo((props: { security: App.Data.Applications.PurchaseData }) => {
+  const { security } = props;
+
+  return (
+    <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 2 }}>
+      <KeyValue keyText="Serial Number" valueText={security.serialNumber} />
+      <KeyValue keyText="Engine Number" valueText={security.engineNumber} />
+      <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />
+      <KeyValue keyText="Registration State" valueText={security.registrationState} />
+      <KeyValue keyText="Build Date" valueText={security.buildDate} />
+      <KeyValue keyText="Compliance Date" valueText={security.complianceDate} />
+      <KeyValue keyText="Colour" valueText={security.colour} />
+      <KeyValue keyText="Hours" valueText={security.hours} />
+    </LayoutGrid>
+  );
+});

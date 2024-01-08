@@ -1,14 +1,13 @@
-import { KeyValue } from '@/components';
+import { KeyValue, LayoutGrid } from '@/components';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
-import { Grid } from '@mui/material';
 import { memo } from 'react';
 
 export const LeisureGoodsInformation = memo((props: { security: App.Data.Applications.PurchaseData }) => {
   const { security } = props;
 
   return (
-    <Grid container spacing={3}>
+    <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 2 }}>
       {itemDoesNotExist(
         [
           NodifiEnumKindsPurchase.BoatMoared,
@@ -18,26 +17,16 @@ export const LeisureGoodsInformation = memo((props: { security: App.Data.Applica
           NodifiEnumKindsPurchase.TrailBikeUnregistered,
         ],
         security.kind?.id
-      ) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="VIN" valueText={security.vin} />
-        </Grid>
-      )}
+      ) && <KeyValue keyText="VIN" valueText={security.vin} />}
 
       {itemExists([NodifiEnumKindsPurchase.TrailBikeUnregistered], security.kind?.id) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="Serial Number" valueText={security.serialNumber} />
-        </Grid>
+        <KeyValue keyText="Serial Number" valueText={security.serialNumber} />
       )}
 
       {itemExists(
         [NodifiEnumKindsPurchase.BoatMoared, NodifiEnumKindsPurchase.BoatTrailered, NodifiEnumKindsPurchase.Jetski],
         security.kind?.id
-      ) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="HIN" valueText={security.hin} />
-        </Grid>
-      )}
+      ) && <KeyValue keyText="HIN" valueText={security.hin} />}
 
       {itemDoesNotExist(
         [
@@ -47,37 +36,23 @@ export const LeisureGoodsInformation = memo((props: { security: App.Data.Applica
           NodifiEnumKindsPurchase.LightTrailer,
         ],
         security.kind?.id
-      ) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="Engine Number" valueText={security.engineNumber} />
-        </Grid>
-      )}
+      ) && <KeyValue keyText="Engine Number" valueText={security.engineNumber} />}
 
       {itemDoesNotExist(
         [NodifiEnumKindsPurchase.MarineEngine, NodifiEnumKindsPurchase.TrailBikeUnregistered],
         security.kind?.id
       ) && (
         <>
-          <Grid item xs={12} sm={2}>
-            <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />
-          </Grid>
-          <Grid item xs={12} sm={2}>
-            <KeyValue keyText="Registration State" valueText={security.registrationState} />
-          </Grid>
+          <KeyValue keyText="Registration Number" valueText={security.registrationNumber} />
+          <KeyValue keyText="Registration State" valueText={security.registrationState} />
         </>
       )}
 
-      <Grid item xs={12} sm={2}>
-        <KeyValue keyText="Build Date" valueText={security.buildDate} />
-      </Grid>
-      <Grid item xs={12} sm={2}>
-        <KeyValue keyText="Compliance Date" valueText={security.complianceDate} />
-      </Grid>
+      <KeyValue keyText="Build Date" valueText={security.buildDate} />
+      <KeyValue keyText="Compliance Date" valueText={security.complianceDate} />
 
       {itemExists([NodifiEnumKindsPurchase.MarineEngine], security.kind?.id) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="Colour" valueText={security.colour} />
-        </Grid>
+        <KeyValue keyText="Colour" valueText={security.colour} />
       )}
 
       {itemExists(
@@ -89,12 +64,8 @@ export const LeisureGoodsInformation = memo((props: { security: App.Data.Applica
         security.kind?.id
       ) && (
         <>
-          <Grid item xs={12} sm={2}>
-            <KeyValue keyText="Transmission" valueText={security.transmission} />
-          </Grid>
-          <Grid item xs={12} sm={2}>
-            <KeyValue keyText="Odometer" valueText={security.odometer} />
-          </Grid>
+          <KeyValue keyText="Transmission" valueText={security.transmission} />
+          <KeyValue keyText="Odometer" valueText={security.odometer} />
         </>
       )}
 
@@ -106,17 +77,11 @@ export const LeisureGoodsInformation = memo((props: { security: App.Data.Applica
           NodifiEnumKindsPurchase.MarineEngine,
         ],
         security.kind?.id
-      ) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="Hours" valueText={security.hours} />
-        </Grid>
-      )}
+      ) && <KeyValue keyText="Hours" valueText={security.hours} />}
 
       {itemExists([NodifiEnumKindsPurchase.TrailBikeUnregistered], security.kind?.id) && (
-        <Grid item xs={12} sm={2}>
-          <KeyValue keyText="Fuel Type" valueText={security.fuelType} />
-        </Grid>
+        <KeyValue keyText="Fuel Type" valueText={security.fuelType} />
       )}
-    </Grid>
+    </LayoutGrid>
   );
 });

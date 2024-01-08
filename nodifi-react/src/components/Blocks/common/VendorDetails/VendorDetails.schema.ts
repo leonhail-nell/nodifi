@@ -8,4 +8,4 @@ export const vendorDetailsSchema = z.object({
   email: z.string().email().or(z.literal('')),
 });
 
-export type VendorDetailsSchema = z.infer<typeof vendorDetailsSchema>;
+export type VendorDetailsSchemaType = z.infer<typeof vendorDetailsSchema>;

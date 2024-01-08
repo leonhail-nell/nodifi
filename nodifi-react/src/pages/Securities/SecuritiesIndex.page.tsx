@@ -27,17 +27,19 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { ReactElement, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { MouseEvent, ReactElement, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
-export const SecuritiesIndex = (props: { applicationGuid: string }) => {
-  const navigate = useNavigate();
+export const SecuritiesIndex = () => {
+  const { application } = useParams();
   const {
     data: securities,
     isLoading: isSecuritiesLoading,
     isSuccess: isSecuritiesSuccess,
     isError: isSecuritiesError,
-  } = useSecurities(props.applicationGuid);
+  } = useSecurities(application || '');
+
+  const navigate = useNavigate();
 
   const pageActions = useMemo(() => {
     return [
@@ -81,29 +83,30 @@ export const SecuritiesIndex = (props: { applicationGuid: string }) => {
     const { row } = props;
     const [open, setOpen] = useState(false);
 
+    const handleClickOpen = (e: MouseEvent) => {
+      e.stopPropagation();
+      setOpen(!open);
+    };
+
     return (
       <>
-        <TableRow id={`security-${row.id}`} sx={{ '& > *': { borderBottom: 'unset' } }}>
+        <TableRow id={`security-${row.id}`} onClick={() => navigate(`/securities/${application}/${row.id}`)}>
           <TableCell scope="row">
-            {`${row.condition} ${row.buildDate} ${row.make} ${row.model} ${row.variant}`}
+            <Typography variant="body1">
+              {`${row.condition} ${row.buildDate} ${row.make} ${row.model} ${row.variant}`}
+            </Typography>
           </TableCell>
           <TableCell align="right">{row.purchasePrice?.currency}</TableCell>
           <TableCell align="right">{row.requiredLoanAmount?.currency}</TableCell>
-          <TableCell align="right" size={'small'} width={10}>
-            <IconButton
-              aria-label="expand row"
-              size="small"
-              sx={{ '&:hover': { backgroundColor: 'transparent' } }}
-              onClick={() => setOpen(!open)}
-              disableTouchRipple
-            >
+          <TableCell align="right" size={'small'} width={10} onClick={(e: MouseEvent) => handleClickOpen(e)}>
+            <IconButton aria-label="expand row" size="small" disableTouchRipple>
               <Motion key={row.id} type="rotate" animate={open}>
                 <KeyboardArrowDown fontSize="small" />
               </Motion>
             </IconButton>
           </TableCell>
         </TableRow>
-        <TableRow>
+        <TableRow sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
           <TableCell sx={{ paddingBottom: 0, paddingTop: 0 }} colSpan={4}>
             <Collapse in={open} timeout="auto" unmountOnExit>
               <Stack direction="column" spacing={2} sx={{ py: 2 }}>

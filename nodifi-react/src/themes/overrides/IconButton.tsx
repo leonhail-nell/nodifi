@@ -7,6 +7,9 @@ declare module '@mui/material/IconButton' {
 export const IconButton = () => {
   return {
     MuiIconButton: {
+      root: {
+        '&:hover': { backgroundColor: 'transparent' },
+      },
       variants: [
         {
           props: { size: 'xlarge' },

@@ -1,4 +1,4 @@
-import { BaseDrawer, FieldWrapper, GlassGuide } from '@/components';
+import { BaseDrawer, FieldWrapper, GlassGuide, YearField } from '@/components';
 import { Modal, conditionOptions } from '@/constants';
 import { useModal } from '@/hooks';
 import { Clear, Search } from '@mui/icons-material';
@@ -6,7 +6,6 @@ import { Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typogra
 import Grid from '@mui/material/Unstable_Grid2';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { PatternFormat } from 'react-number-format';
 import { SecurityDetailsSchemaType } from './SecurityDetails.schema';
 
 export const SecurityDetails = memo(() => {
@@ -140,19 +139,11 @@ export const SecurityDetails = memo(() => {
               error={!!errors.securityDetails?.yearOfManufacture}
               errorMessage={errors.securityDetails?.yearOfManufacture?.message}
               renderField={(error) => (
-                <Controller
+                <YearField
+                  id={'yearOfManufacture'}
+                  name={'securityDetails.yearOfManufacture'}
                   control={control}
-                  name="securityDetails.yearOfManufacture"
-                  render={({ field: { ref, ...rest } }) => (
-                    <PatternFormat
-                      id={'yearOfManufacture'}
-                      format={'####'}
-                      customInput={TextField}
-                      error={error}
-                      inputRef={ref}
-                      {...rest}
-                    />
-                  )}
+                  error={error}
                 />
               )}
             />

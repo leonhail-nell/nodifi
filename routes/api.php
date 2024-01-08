@@ -205,6 +205,7 @@ Route::middleware([
 
         Route::prefix('securities')->name('securities.')->group(function () {
             Route::get('{application:guid}', SecuritiesController::class)->name('securities');
+            Route::get('{application:guid}/{security}', [SecuritiesController::class, 'edit'])->name('edit');
         });
 
         Route::prefix('users')->name('users.')->group(function () {

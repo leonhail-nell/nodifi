@@ -8,6 +8,13 @@ export const TableRow = (theme: Theme) => {
           '&.MuiTableRow-head': {
             backgroundColor: theme.palette.grey[100],
           },
+          '& > *': {
+            borderBottom: 'unset',
+          },
+          cursor: 'pointer',
+          '&:hover': {
+            backgroundColor: theme.palette.grey[100],
+          },
         },
       },
     },

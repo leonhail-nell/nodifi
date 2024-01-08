@@ -9,7 +9,7 @@ import {
   GlassGuideVehicleSpecificationFixture,
   GlassGuideYears,
 } from '../../features/GlassGuide/GlassGuide.fixtures';
-import { SecurityDetails } from './SecurityDetails';
+import { SecurityDetails } from './SecurityDetails.component';
 
 const meta = {
   title: 'Components/Securities/Security Details',

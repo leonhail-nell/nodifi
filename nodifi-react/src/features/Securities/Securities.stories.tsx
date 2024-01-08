@@ -9,7 +9,7 @@ const meta = {
   component: Securities,
   decorators: [
     (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/securities']}>
+      <MemoryRouter initialEntries={['/securities/d58653d2-96d8-3e74-b4d5-bb65e563d9a0']}>
         <Story />
       </MemoryRouter>
     ),
@@ -29,6 +29,9 @@ export const Default: Story = {
     mocks: [
       http.get('/securities/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
         return HttpResponse.json(SecuritiesFactory.createMany(5));
+      }),
+      http.get('/securities/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/*', () => {
+        return HttpResponse.json(SecuritiesFactory.create());
       }),
     ],
   },

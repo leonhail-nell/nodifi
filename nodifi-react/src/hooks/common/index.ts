@@ -12,6 +12,7 @@ export * from './useLayoutContext';
 export * from './useLenders';
 export * from './useModal';
 export * from './useSecurities';
+export * from './useSecurity';
 export * from './useServiceabilityCalculator';
 export * from './useStepper';
 export * from './useUserConnectors';

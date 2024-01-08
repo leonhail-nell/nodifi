@@ -1,10 +1,10 @@
-import { FieldWrapper, LayoutGrid, VendorDetailsSchema } from '@/components';
+import { FieldWrapper, LayoutGrid, VendorDetailsSchemaType } from '@/components';
 import { Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { isNull } from 'lodash';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export type VendorDetails = {
-  vendorDetails: VendorDetailsSchema;
+  vendorDetails: VendorDetailsSchemaType;
 };
 
 export const VendorDetails = () => {
@@ -12,7 +12,7 @@ export const VendorDetails = () => {
     formState: { errors },
     register,
     control,
-  } = useFormContext<{ vendorDetails: VendorDetailsSchema }>();
+  } = useFormContext<{ vendorDetails: VendorDetailsSchemaType }>();
 
   return (
     <Stack spacing={2}>
