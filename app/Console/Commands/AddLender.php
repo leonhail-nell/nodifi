@@ -4,10 +4,6 @@
  * ATTENTION!
  * This class has been disabled because this potentially destructive command was found in it:
  * Artisan::call('config:clear');.
- *
- * This command can break the application if run on production.
- * If you need this class, refactor it so you
- * don't need to run operations on artisan's config cache
  */
 
 namespace App\Console\Commands;

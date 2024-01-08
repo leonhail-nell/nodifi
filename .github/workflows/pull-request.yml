@@ -66,6 +66,12 @@ jobs:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
+      - name: Cache pint.json
+        uses: actions/cache@v3
+        with:
+          path: pint.json
+          key: ${{ runner.os }}-pint
+          restore-keys: ${{ runner.os }}-pint
       - name: Install dependencies
         run: |
           cp .env.example .env
