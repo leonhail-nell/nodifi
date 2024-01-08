@@ -10,7 +10,7 @@ class FakeMappingService extends MappingService
     public function runProcess()
     {
         Mapping::query()
-            ->whereIn('id', $this->data('data.1'))
+            ->whereIn('id', $this->data('data.1') ?: [])
             ->get()
             ->each(function (Mapping $mapping) {
                 $this->createOrUpdate($this->data('data.0'), $mapping, json_encode([

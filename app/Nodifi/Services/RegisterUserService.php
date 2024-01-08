@@ -10,6 +10,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
@@ -69,13 +70,17 @@ class RegisterUserService extends Service
     private function registerUser(): self
     {
         $data = $this->data('data');
+        $username = TenantUserHelpers::createUsername($data['first-name'], $data['last-name']);
+        $id = Str::of($username)->afterLast('.')->toString();
 
-        $this->user = tap(User::create([
-            'username' => TenantUserHelpers::createUsername($data['first-name'], $data['last-name']),
+        $this->user = tap(User::make()->forceFill([
+            'id' => $id,
+            'username' => $username,
             'password' => Hash::make($data['password']),
             'email' => $data['email'],
             'active' => 1,
         ]), function (User $user) {
+            $user->save();
             $user->roles()->sync(['5-1']); // Registered user role
 
             // Default user settings make this a B2C user

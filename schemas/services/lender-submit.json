@@ -1,37 +1,37 @@
 {
-    "type": "object",
-    "properties": {
-        "message": {
-            "type": "string",
-            "example": "Lender Submission Successful"
-        },
-        "data": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "lender-submission-id": {
-                    "type": "integer",
-                    "example": 137
-                },
-                "application-id": {
-                    "type": "integer",
-                    "example": 14
-                },
-                "lender-id": {
-                    "type": "integer",
-                    "example": 20
-                },
-                "external-reference": {
-                    "type": "string",
-                    "example": "Qi1tF3QVwEZmkyCXVoPMvTaaYDRQyvNeTVryaw4kiCXnpsDWiFJzXGzyLcYY"
-                }
-            }
-        }
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "example": "Lender Submission Successful"
     },
-    "required": [
-        "message",
-        "data"
-    ],
-    "title": "Lender Submit",
-    "description": "Lender submit service definition."
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lender-submission-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        },
+        "application-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        },
+        "lender-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        },
+        "external-reference": {
+          "type": "string",
+          "example": "Qi1tF3QVwEZmkyCXVoPMvTaaYDRQyvNeTVryaw4kiCXnpsDWiFJzXGzyLcYY"
+        }
+      }
+    }
+  },
+  "required": ["message", "data"],
+  "title": "Lender Submit",
+  "description": "Lender submit service definition."
 }

@@ -4,9 +4,9 @@ namespace Tests\Feature\Services;
 
 use App\Models\Application\Quote;
 use App\Models\Application\QuoteSetting;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MocksGuzzle;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -15,6 +15,7 @@ use Tests\TenantedTestCase;
 class QuotePdfServiceTest extends TenantedTestCase
 {
     use MocksGuzzle;
+    use MocksSnowflakes;
 
     /** @test */
     public function it_will_always_set_the_abn_gst_to_null_if_application_is_consumer(): void
@@ -45,7 +46,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_return_correct_values_for_abn_and_gst_if_application_is_commercial(): void
     {
-        Carbon::setTestNow('2022-09-06');
+        $this->travelTo('2022-09-06');
 
         $quoteSetting = QuoteSetting::factory()->commercialAsset()
             ->create([
@@ -73,7 +74,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_set_the_correct_date_format_for_abn(): void
     {
-        Carbon::setTestNow('2022-09-06');
+        $this->travelTo('2022-09-06');
 
         $quoteSetting = QuoteSetting::factory()->commercialAsset()
             ->create([
@@ -99,7 +100,7 @@ class QuotePdfServiceTest extends TenantedTestCase
     /** @test */
     public function it_will_set_the_correct_date_format_for_gst(): void
     {
-        Carbon::setTestNow('2022-09-06');
+        $this->travelTo('2022-09-06');
 
         $quoteSetting = QuoteSetting::factory()->commercialAsset()
             ->create([

@@ -42,6 +42,7 @@ class TestingSeeder extends Seeder
     protected function organisation(): self
     {
         $this->organisation = Organisation::firstOrCreate([
+            'id' => 1,
             'name' => 'testing',
             'slug' => 'testing',
         ]);
@@ -76,6 +77,7 @@ class TestingSeeder extends Seeder
     protected function groups(): self
     {
         $this->group = Group::firstOrCreate([
+            'id' => 1,
             'active_theme_id' => $this->theme->id,
             'name' => 'Testing Group',
             'slug' => 'testing-group',
@@ -91,16 +93,17 @@ class TestingSeeder extends Seeder
     protected function users(): self
     {
         foreach ([
-            ['type' => 'admin', 'roles' => ['1-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'tenant_app_manager', 'roles' => ['2-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'app_viewer', 'roles' => ['2-2', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'user_manager', 'roles' => ['2-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'group_app_manager', 'roles' => ['4-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'group_app_support', 'roles' => ['4-4', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'group_user_manager', 'roles' => ['4-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
-            ['type' => 'user', 'roles' => ['5-1'], 'settings' => ['bid' => 1, 'b2b' => 1]],
+            ['id' => 1, 'type' => 'admin', 'roles' => ['1-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 2, 'type' => 'tenant_app_manager', 'roles' => ['2-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 3, 'type' => 'app_viewer', 'roles' => ['2-2', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 4, 'type' => 'user_manager', 'roles' => ['2-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 5, 'type' => 'group_app_manager', 'roles' => ['4-1', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 6, 'type' => 'group_app_support', 'roles' => ['4-4', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 7, 'type' => 'group_user_manager', 'roles' => ['4-3', '5-1'], 'settings' => ['bid' => 0, 'b2b' => 1]],
+            ['id' => 8, 'type' => 'user', 'roles' => ['5-1'], 'settings' => ['bid' => 1, 'b2b' => 1]],
         ] as $configuration) {
             $user = User::firstOrCreate([
+                'id' => $configuration['id'],
                 'active' => true,
                 'username' => "testing.{$configuration['type']}",
                 'email' => "testing.{$configuration['type']}@nodifi.com.au",

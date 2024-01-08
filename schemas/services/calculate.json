@@ -1,29 +1,28 @@
 {
-    "type": "object",
-    "properties": {
-        "message": {
-            "type": "string",
-            "example": "Application calculation finished."
-        },
-        "data": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "application-id": {
-                    "type": "integer",
-                    "example": 1
-                },
-                "calculation-id": {
-                    "type": "integer",
-                    "example": 1
-                }
-            }
-        }
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "example": "Application calculation finished."
     },
-    "required": [
-        "message",
-        "data"
-    ],
-    "description": "Calculate service definition.",
-    "title": "Calculate"
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        },
+        "calculation-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        }
+      }
+    }
+  },
+  "required": ["message", "data"],
+  "description": "Calculate service definition.",
+  "title": "Calculate"
 }

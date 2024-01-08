@@ -13,6 +13,7 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -34,6 +35,7 @@ use Illuminate\Support\Facades\Storage;
 class LenderSubmission extends Model
 {
     use HasFactory, CastsEnums, PatchesJsonAttribute;
+    use HasSnowflakes;
 
     const EVENTS = [
         'submitted' => 'run.lenderSubmit',
@@ -64,10 +66,10 @@ class LenderSubmission extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'integer',
-        'lender_id' => 'integer',
-        'connector_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
+        'lender_id' => 'string',
+        'connector_id' => 'string',
         'other_lender_name' => 'string',
         'active' => 'integer',
         'status' => 'string',

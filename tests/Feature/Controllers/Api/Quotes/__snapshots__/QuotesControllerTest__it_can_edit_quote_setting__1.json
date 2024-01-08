@@ -1,5 +1,5 @@
 {
-    "id": 1,
+    "id": "1",
     "user": "testing.user",
     "name": "Basil Fawlty",
     "description": "whatever",
@@ -30,6 +30,7 @@
     "requestedBrokerFee": "0",
     "customerRateReduction": "0",
     "requestedWritingRate": "",
+    "brokerageAmount": null,
     "abnRegisteredTerm": "",
     "gstRegisteredTerm": "",
     "businessIncomeVerificationMethod": "",

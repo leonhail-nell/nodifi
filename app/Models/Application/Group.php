@@ -14,6 +14,7 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -32,6 +33,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Group extends Model implements LodataReadonly
 {
     use HasFactory;
+    use HasSnowflakes;
 
     const EVENTS = [
         'created' => 'groups.created',
@@ -66,15 +68,15 @@ class Group extends Model implements LodataReadonly
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'slug' => 'string',
         'group_type' => 'string',
         'can_own_applications' => 'integer',
-        'parent_id' => 'integer',
-        'organisation_id' => 'integer',
-        'active_theme_id' => 'integer',
-        'active_email_theme_id' => 'integer',
+        'parent_id' => 'string',
+        'organisation_id' => 'string',
+        'active_theme_id' => 'string',
+        'active_email_theme_id' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'settings' => GroupSettingsData::class,

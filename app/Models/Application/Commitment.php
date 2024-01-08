@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Commitment extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     const EVENTS = [
         'created' => 'commitments.created',
@@ -32,9 +34,9 @@ class Commitment extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'committer_user_id' => 'integer',
-        'application_id' => 'integer',
+        'id' => 'string',
+        'committer_user_id' => 'string',
+        'application_id' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

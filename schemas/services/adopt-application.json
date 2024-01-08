@@ -1,34 +1,33 @@
 {
-    "type": "object",
-    "properties": {
-        "message": {
-            "type": "string",
-            "example": "Application adopted successfully."
-        },
-        "data": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "user-id": {
-                    "type": "integer",
-                    "example": 9
-                },
-                "application-id": {
-                    "type": "integer",
-                    "example": 1
-                },
-                "application-guid": {
-                    "type": "string",
-                    "example": "91bcfc9d-2e05-34f0-9239-314be6da6254",
-                    "format": "uuid"
-                }
-            }
-        }
+  "type": "object",
+  "properties": {
+    "message": {
+      "type": "string",
+      "example": "Application adopted successfully."
     },
-    "required": [
-        "message",
-        "data"
-    ],
-    "title": "Adopt Application",
-    "description": "Adopt application service definition."
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "user-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        },
+        "application-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
+        },
+        "application-guid": {
+          "type": "string",
+          "example": "91bcfc9d-2e05-34f0-9239-314be6da6254",
+          "format": "uuid"
+        }
+      }
+    }
+  },
+  "required": ["message", "data"],
+  "title": "Adopt Application",
+  "description": "Adopt application service definition."
 }

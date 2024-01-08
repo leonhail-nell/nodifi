@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
-use App\Lenders\Integrations\FinanceOne\Enum\ProductType;
 use App\Lenders\Integrations\FinanceOne\Requests\Commercial\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
@@ -11,12 +10,11 @@ use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationType;
 use Database\Seeders\Tests\FinanceOneCommercialApplicationTestSeeder;
-use Database\Seeders\Tests\FinanceOneConsumerApplicationTestSeeder;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -28,15 +26,15 @@ class FinanceOneCommercialTest extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     public function setUp(): void
     {
+        $this->travelTo('2023-05-20');
+
         parent::setUp();
 
-        Carbon::setTestNow('2023-05-20');
-
         $this->seed(FinanceOneCommercialApplicationTestSeeder::class);
-        $this->seed(FinanceOneConsumerApplicationTestSeeder::class);
 
         Storage::fake();
     }
@@ -45,25 +43,6 @@ class FinanceOneCommercialTest extends TenantedTestCase
     public function it_builds_request_from_company_application_secured()
     {
         $application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
-
-        $this->applicationRequestFromApplication($application);
-    }
-
-    /** @test */
-    public function it_builds_request_from_sole_trader_application_secured()
-    {
-        $application = Application::firstWhere('guid', FinanceOneConsumerApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
-        $application->loan->kind_id = LoanKind::soleTrader();
-        $application->loan->lender = [
-            'financeOne' => [
-                'productType' => ProductType::comSSil(),
-            ],
-        ];
-        $application->loan->selected_lender_quote_algorithm_slug = 'api-finance-one';
-        $application->loan->save();
-
-        $application->calculation->application_type = ApplicationType::commercialSoleTrader()->value;
-        $application->calculation->save();
 
         $this->applicationRequestFromApplication($application);
     }

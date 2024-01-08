@@ -8,6 +8,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,6 +23,7 @@ class Purchase extends Model
     use ExternallyIdentifiable;
     use CastsEnums;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'purchase_id';
@@ -86,7 +88,8 @@ class Purchase extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'kind_id' => 'string',
         'purchase_known' => 'string',
         'purchase_price' => 'double',

@@ -9,17 +9,18 @@ use App\Models\Application\QuoteSetting;
 use App\User;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Http\Response as HttpResponse;
-use Illuminate\Support\Facades\Date;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\MocksGuzzle;
+use Tests\Concerns\MocksSnowflakes;
 
 /**
  * @group Widget
  */
 class RunQuoteControllerTest extends WidgetControllerTest
 {
-    use MocksGuzzle;
     use MatchesSnapshots;
+    use MocksGuzzle;
+    use MocksSnowflakes;
 
     protected string $routeName = 'widget.run-quote';
 
@@ -46,9 +47,9 @@ class RunQuoteControllerTest extends WidgetControllerTest
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2022-02-28');
 
-        Date::setTestNow('2022-02-28');
+        parent::setUp();
 
         $this->user = tap($this->resolveActor('admin'), fn ($user) => $user
             ->defaultGroup()

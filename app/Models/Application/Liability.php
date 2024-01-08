@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,6 +26,7 @@ class Liability extends Model
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'liability_id';
@@ -59,7 +61,8 @@ class Liability extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'kind_id' => 'string',
         'amount_financed' => 'double',
         'amount_owing' => 'double',

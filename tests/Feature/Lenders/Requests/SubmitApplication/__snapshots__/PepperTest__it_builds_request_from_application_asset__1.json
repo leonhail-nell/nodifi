@@ -55,7 +55,7 @@
                 "employer": {
                     "ABN": "89105230019",
                     "address": {
-                        "addressLine1": "6 Halton St",
+                        "addressLine1": "6 Halton Place",
                         "countryCode": "AUS",
                         "format": "Non Standard",
                         "postcode": "6021",
@@ -195,7 +195,7 @@
                 "employer": {
                     "ABN": "89105230019",
                     "address": {
-                        "addressLine1": "6 Halton St",
+                        "addressLine1": "6 Halton Place",
                         "countryCode": "AUS",
                         "format": "Non Standard",
                         "postcode": "6021",
@@ -216,7 +216,7 @@
                 "employer": {
                     "ABN": "89105230019",
                     "address": {
-                        "addressLine1": "6 Halton St",
+                        "addressLine1": "6 Halton Place",
                         "countryCode": "AUS",
                         "format": "Non Standard",
                         "postcode": "6021",

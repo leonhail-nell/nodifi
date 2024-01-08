@@ -19,7 +19,7 @@ class Event extends Model
     public $incrementing = false;
 
     protected $fillable = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
     ];
 
@@ -29,7 +29,7 @@ class Event extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

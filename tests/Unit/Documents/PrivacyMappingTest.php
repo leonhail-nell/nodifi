@@ -7,7 +7,6 @@ namespace Tests\Unit\Documents;
 use App\Documents\Actions\PrivacyForApplicant;
 use App\Models\Application\Application;
 use App\User;
-use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
@@ -19,7 +18,7 @@ class PrivacyMappingTest extends TenantedTestCase
     {
         parent::setUp();
 
-        Date::setTestNow('31-12-1999');
+        $this->travelTo('2017-06-15');
     }
 
     /** @test */
@@ -33,7 +32,7 @@ class PrivacyMappingTest extends TenantedTestCase
         unset($privacy['logoPath']);
 
         $this->assertEqualsCanonicalizing([
-            'currentDate' => '31-12-1999',
+            'currentDate' => '15-06-2017',
             'partnerAbn' => '9988778899',
             'customerName' => 'Jane Smith',
             'partnerLegalEntityName' => 'Janes Finance Pty Ltd',
@@ -54,7 +53,7 @@ class PrivacyMappingTest extends TenantedTestCase
         unset($privacy['logoPath']);
 
         $this->assertEqualsCanonicalizing([
-            'currentDate' => '31-12-1999',
+            'currentDate' => '15-06-2017',
             'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
             'partnerAbn' => '22233445566',
             'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
@@ -74,7 +73,7 @@ class PrivacyMappingTest extends TenantedTestCase
         unset($privacy['logoPath']);
 
         $this->assertEqualsCanonicalizing([
-            'currentDate' => '31-12-1999',
+            'currentDate' => '15-06-2017',
             'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
             'partnerAbn' => '22233445566',
             'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',

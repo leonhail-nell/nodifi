@@ -57,7 +57,7 @@ class TickFlickControllerTest extends TenantedTestCase
             ->from(route('inertia.tickflick.index'))
             ->followingRedirects()
             ->post(route('inertia.tickflick.store'), [
-                'group_id' => 1,
+                'group_id' => '1',
                 'owner_user_id' => $user->id,
             ])
             ->assertInertia(fn (AssertableInertia $page) => $page
@@ -182,7 +182,7 @@ class TickFlickControllerTest extends TenantedTestCase
             ->followingRedirects()
             ->post(route('inertia.tickflick.store'), [
                 'group_id' => $user->groups->first()->id,
-                'owner_user_id' => 2,
+                'owner_user_id' => '2',
                 'loan_type' => 'unsecured',
                 'application_type' => 'consumer',
                 'finance_for_business_purposes' => 'No',
@@ -214,7 +214,7 @@ class TickFlickControllerTest extends TenantedTestCase
             ->followingRedirects()
             ->post(route('inertia.tickflick.store'), [
                 'group_id' => $user->groups->first()->id,
-                'owner_user_id' => 2,
+                'owner_user_id' => '2',
                 'loan_type' => 'unsecured',
                 'application_type' => 'consumer',
                 'finance_for_business_purposes' => 'No',
@@ -240,7 +240,7 @@ class TickFlickControllerTest extends TenantedTestCase
             ->from(route('inertia.tickflick.index'))
             ->followingRedirects()
             ->post(route('inertia.tickflick.store'), [
-                'group_id' => 1,
+                'group_id' => '1',
                 'owner_user_id' => $user->id,
                 'loan_type' => 'unsecured',
                 'application_type' => 'consumer',

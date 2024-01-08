@@ -70,6 +70,10 @@ class FakeSalesforceController extends SalesforcePush
 
     public static function fetchLead($data)
     {
+        if (! isset($data['Lead_Loan_Amount__c'])) {
+            return null;
+        }
+
         if (($data['Lead_Loan_Amount__c'] != self::$leadLoanAmount) || self::$newApp) {
             return null;
         }

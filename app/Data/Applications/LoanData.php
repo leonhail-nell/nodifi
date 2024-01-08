@@ -18,7 +18,7 @@ use App\Nodifi\Money\Money;
 class LoanData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public ?KindData $kind,
         public MoneyData $purchasePrice,
         public ?LenderData $lender,

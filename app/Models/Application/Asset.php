@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\State;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -27,6 +28,7 @@ class Asset extends Model implements Nameable
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'asset_id';
@@ -62,9 +64,9 @@ class Asset extends Model implements Nameable
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'kind_id' => 'string',
-        'address_id' => 'integer',
+        'address_id' => 'string',
         'asset_description' => 'string',
         'asset_value' => 'double',
         'bank_account_name' => 'string',

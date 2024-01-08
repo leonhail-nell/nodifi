@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +26,7 @@ class Address extends Model
 {
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'address_id';
@@ -53,7 +55,8 @@ class Address extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'street_number' => 'string',
         'street_name' => 'string',
         'street_type' => 'string',
@@ -61,7 +64,7 @@ class Address extends Model
         'state' => 'string',
         'postcode' => 'string',
         'country' => 'string',
-        'location_id' => 'integer',
+        'location_id' => 'string',
         'lender' => 'array',
         'address_line_1' => 'string',
         'created_at' => 'datetime',

@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
@@ -14,6 +15,7 @@ use Illuminate\Support\Str;
 class QuoteSetting extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // default `type`
     const TYPE = 'quote-settings';
@@ -89,6 +91,7 @@ class QuoteSetting extends Model
      * @var array
      */
     protected $casts = [
+        'id' => 'string',
         'guid' => 'string',
         'active' => 'integer',
         'name' => 'string',

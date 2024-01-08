@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,7 @@ use Illuminate\Support\Str;
 class CreditProposalDisclosure extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     public const VOIDABLE_FIELDS = [
         'lender_id',
@@ -29,8 +31,9 @@ class CreditProposalDisclosure extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'application_id' => 'integer',
-        'lender_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
+        'lender_id' => 'string',
         'status' => CreditProposalDisclosureStatus::class,
         'tmd_client_fit' => 'boolean',
         'referral_payment' => 'boolean',

@@ -8,6 +8,7 @@ use App\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,14 +17,17 @@ use Tests\TenantedTestCase;
 class RegisterUserTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use MocksSnowflakes;
 
     /** @test */
     public function it_can_register_a_new_user(): void
     {
+        $this->travelTo('2023-11-27 10:11:00');
+
         Event::fake([TriggeredService::class, Registered::class]);
 
-        $next = User::make()->nextId();
-        $username = "hoity.otoity.{$next}";
+        // We know that the next snowflake ID generated will be 139265
+        $username = 'hoity.otoity.853939574538379265';
 
         $this
             ->post(route('run-service', 'register-user'), [
@@ -44,6 +48,7 @@ class RegisterUserTest extends TenantedTestCase
             ])
             ->assertJsonMissing(['password']);
 
+        /** @var \App\User */
         $user = User::with('groups', 'roles', 'userSetting')->firstWhere('username', $username);
 
         $this->assertInstanceOf(User::class, $user);

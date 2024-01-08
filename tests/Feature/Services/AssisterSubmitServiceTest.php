@@ -963,12 +963,15 @@ class AssisterSubmitServiceTest extends TenantedTestCase
     public function it_will_catch_error_and_send_email_before_sending_data_to_salesforce(): void
     {
         $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService(false));
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(false));
 
         Mail::fake();
         Event::fake(TriggeredService::class);
 
-        $application = Application::factory()->withFlowStatusesInviteFlowTag()->withTickNFlick()->create();
+        $application = Application::factory()
+            ->withFlowStatusesInviteFlowTag()
+            ->withTickNFlick()
+            ->create();
 
         $this
             ->postJson(route('run-service', 'assister-submit'), [
@@ -978,6 +981,8 @@ class AssisterSubmitServiceTest extends TenantedTestCase
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
             ->assertOk();
+
+        ray($application->assisterSub);
 
         Event::assertDispatched(TriggeredService::class);
         Mail::assertSent(SendMail::class);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Services;
 
 use App\Events\SimpleKycRequestSent;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\EventLog;
@@ -19,13 +20,13 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Date;
 use Ramsey\Uuid\Uuid;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class FillApplicationRolesTest extends TenantedTestCase
@@ -33,20 +34,24 @@ class FillApplicationRolesTest extends TenantedTestCase
     use AuthenticatesApiUsers;
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     protected ?User $actor;
 
     protected function setUp(): void
     {
+        $this->travelTo('2023-01-01');
+
         parent::setUp();
 
-        Date::setTestNow(Date::make('2023-01-01'));
         Cache::clear();
         Config::set('services.simplekyc.polling_attempts', 4);
         Config::set('services.simplekyc.polling_interval', 100);
         Config::set('features.fill_application.enabled', true);
 
         $this->actor = $this->resolveActor('admin');
+
+        Address::query()->delete();
     }
 
     /**

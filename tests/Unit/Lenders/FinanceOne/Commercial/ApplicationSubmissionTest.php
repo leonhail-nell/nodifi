@@ -4,7 +4,7 @@ namespace Tests\Unit\Lenders\FinanceOne\Commercial;
 
 use App\Models\Application\Application;
 use Database\Seeders\Tests\FinanceOneCommercialApplicationTestSeeder;
-use Illuminate\Support\Carbon;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -14,13 +14,15 @@ use Tests\TenantedTestCase;
  */
 abstract class ApplicationSubmissionTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     protected Application $application;
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2023-05-21');
 
-        Carbon::setTestNow('2023-05-21');
+        parent::setUp();
 
         $this->seed(FinanceOneCommercialApplicationTestSeeder::class);
 

@@ -38,19 +38,7 @@ class UserSeeder extends Seeder
      */
     protected function getIdsForGroupDependencies(array $slugs): array
     {
-        $groupIds = [];
-
-        foreach ($slugs as $slug) {
-            $groupId = Group::where('slug', $slug)->value('id');
-
-            if (is_null($groupId)) {
-                throw new \ErrorException("Error. Group dependency '$slug' not found");
-            }
-
-            $groupIds[$slug] = $groupId;
-        }
-
-        return $groupIds;
+        return Group::whereIn('slug', $slugs)->pluck('id', 'slug')->all();
     }
 
     private function insert(array $userData): void
@@ -101,7 +89,7 @@ class UserSeeder extends Seeder
     private function addGroups($user, $groups, $data)
     {
         if (is_null($groups)) {
-            $user->groups()->sync([]);
+            $user->groups()->delete();
 
             return;
         }

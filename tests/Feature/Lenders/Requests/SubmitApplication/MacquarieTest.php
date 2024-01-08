@@ -12,10 +12,10 @@ use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\MacquarieCommercialApplicationTestSeeder;
 use Database\Seeders\Tests\MacquarieConsumerApplicationTestSeeder;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -28,12 +28,13 @@ class MacquarieTest extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2022-11-01');
 
-        Carbon::setTestNow('2022-11-01');
+        parent::setUp();
 
         Storage::fake();
     }

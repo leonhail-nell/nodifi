@@ -1,36 +1,37 @@
 {
-    "type": "object",
-    "x-examples": {
-        "example-1": {
-            "message": "Application cloned successfully.",
-            "data": {
-                "source-application-id": 1,
-                "clone-application-id": 2
-            }
-        }
+  "type": "object",
+  "x-examples": {
+    "example-1": {
+      "message": "Application cloned successfully.",
+      "data": {
+        "source-application-id": 1,
+        "clone-application-id": 2
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "",
+  "properties": {
+    "message": {
+      "type": "string",
+      "example": "Application cloned successfully."
     },
-    "additionalProperties": false,
-    "description": "",
-    "properties": {
-        "message": {
-            "type": "string",
-            "example": "Application cloned successfully."
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source-application-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
         },
-        "data": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-                "source-application-id": {
-                    "type": "integer"
-                },
-                "clone-application-id": {
-                    "type": "integer"
-                }
-            }
+        "clone-application-id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1"
         }
-    },
-    "required": [
-        "message",
-        "data"
-    ]
+      }
+    }
+  },
+  "required": ["message", "data"]
 }

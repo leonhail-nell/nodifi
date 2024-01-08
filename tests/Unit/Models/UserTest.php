@@ -8,17 +8,22 @@ use App\Models\Application\ConnectorType;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class UserTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     /** @test */
     public function it_fetches_the_next_id(): void
     {
-        // Get the current maximum ID value
-        $latest = User::max('id');
+        $this->freezeTime();
 
-        // Make sure that the nextId is the current latest + 1
+        // Get the current maximum ID value
+        $latest = User::make()->nextId();
+
+        // Make sure that the nextId is the current latest + 1 (because we mock the Snowflake generation)
         $this->assertSame($latest + 1, User::make()->nextId());
     }
 
@@ -131,5 +136,37 @@ class UserTest extends TenantedTestCase
         );
 
         $this->assertFalse($user->hasRole('inactive'));
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider usernameDataProvider
+     * */
+    public function it_correctly_returns_a_users(
+        ?string $preferred,
+        ?string $first,
+        ?string $last,
+        string $expected
+    ) {
+        $user = User::factory()->make([
+            'preferred_name' => $preferred,
+            'first_name' => $first,
+            'last_name' => $last,
+            'username' => 'michael.scott',
+        ]);
+
+        $this->assertSame($expected, $user->name);
+    }
+
+    public static function usernameDataProvider(): iterable
+    {
+        yield 'All null' => [null, null, null, 'michael.scott'];
+        yield 'All empty' => ['', '', '', 'michael.scott'];
+        yield 'Null preferred, empty parts' => [null, '', '', 'michael.scott'];
+        yield 'Null preferred, empty-ish parts' => [null, ' ', ' ', 'michael.scott'];
+        yield 'Preferred set' => ['Michael Scott', null, null, 'Michael Scott'];
+        yield 'Null preferred, first name set, last name null' => [null, 'Michael', null, 'Michael'];
+        yield 'Null preferred, first name null, last name set' => [null, null, 'Scott', 'Scott'];
     }
 }

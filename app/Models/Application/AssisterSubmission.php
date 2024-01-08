@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\Traits\PatchesJsonAttribute;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -11,6 +12,7 @@ class AssisterSubmission extends Model
 {
     use HasFactory;
     use PatchesJsonAttribute;
+    use HasSnowflakes;
 
     const EVENTS = [
         'submitted' => 'run.assisterSubmit',
@@ -30,9 +32,9 @@ class AssisterSubmission extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'integer',
-        'assister_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
+        'assister_id' => 'string',
         'active' => 'integer',
         'external_reference' => 'string',
         'external_data' => 'array',

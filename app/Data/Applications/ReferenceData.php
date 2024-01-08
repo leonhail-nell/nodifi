@@ -10,7 +10,7 @@ use Spatie\LaravelData\Data;
 class ReferenceData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public string $relationship,
         public string $name,
         public string $businessName,

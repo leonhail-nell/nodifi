@@ -30,11 +30,11 @@ class CreateTickFlickRequest extends FormRequest
     {
         return [
             'group_id' => [
-                'int',
+                'string',
                 'required',
             ],
             'owner_user_id' => [
-                'int',
+                'string',
                 'required',
             ],
             'loan_type' => [

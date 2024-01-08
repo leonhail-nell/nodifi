@@ -3,11 +3,13 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Visa extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'visa_id';
@@ -37,7 +39,7 @@ class Visa extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'subclass' => 'string',
         'name' => 'string',
         'home_affairs_url' => 'string',

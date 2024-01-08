@@ -7,8 +7,8 @@ use App\Models\Application\Application;
 use App\Nodifi\Lixi\Actions\AssociateRealEstateIncome;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\LixiTraveler;
-use Illuminate\Support\Carbon;
 use Tests\Concerns\InvokesActions;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,11 +18,12 @@ use Tests\TenantedTestCase;
 class AssociateRealEstateIncomeTest extends TenantedTestCase
 {
     use InvokesActions;
+    use MocksSnowflakes;
 
     /** @test */
     public function it_associates_real_estate_income(): void
     {
-        Carbon::setTestNow('2022-06-28');
+        $this->travelTo('2022-06-28');
 
         $traveler = LixiTraveler::make()->setApplication(
             $application = Application::factory()->create()

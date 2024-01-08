@@ -6,9 +6,11 @@ namespace Tests\Feature\Actions\Applications;
 
 use App\Actions\Applications\LoanSpecificDetails;
 use App\Http\Requests\Pages\Applications\LoanSpecificDetailsRequest;
+use App\Models\Application\Lender;
 use App\Models\Application\Loan;
 use App\User;
 use Illuminate\Http\Request;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -16,6 +18,10 @@ use Tests\TenantedTestCase;
  */
 class LoanSpecificDetailsTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
+    private Lender $lender;
+
     private LoanSpecificDetailsRequest $request;
 
     private User $user;

@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
@@ -11,6 +12,7 @@ use Illuminate\Support\Collection;
 class UserSetting extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // default `type`
     const TYPE = 'user-settings';
@@ -58,8 +60,8 @@ class UserSetting extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'settingable_id' => 'integer',
+        'id' => 'string',
+        'settingable_id' => 'string',
         'settingable_type' => 'string',
         'bid' => 'integer',
         'b2b' => 'integer',

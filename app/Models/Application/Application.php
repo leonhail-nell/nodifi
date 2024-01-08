@@ -24,6 +24,7 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -43,8 +44,9 @@ use Illuminate\Support\Str;
 
 class Application extends Model
 {
-    use HasFactory;
     use CastsEnums;
+    use HasFactory;
+    use HasSnowflakes;
 
     // default `type`
     const TYPE = 'applications';
@@ -97,12 +99,12 @@ class Application extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'guid' => 'string',
-        'group_id' => 'integer',
-        'owner_user_id' => 'integer',
+        'group_id' => 'string',
+        'owner_user_id' => 'string',
         'clone' => 'integer',
-        'source_application_id' => 'integer',
+        'source_application_id' => 'string',
         'meta_data' => 'json',
         'tnf' => 'integer',
         'hybrid_tnf' => 'integer',
@@ -742,7 +744,7 @@ class Application extends Model
                 }
             }
 
-            return strlen($name) ? $name : null;
+            return Str::of($name)->isNotEmpty() ? $name : null;
         }
 
         return $this->primaryBusiness()?->name();

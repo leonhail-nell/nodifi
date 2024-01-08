@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Reference as ReferenceKind;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Reference extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'reference_id';
@@ -38,10 +40,10 @@ class Reference extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'kind_id' => 'string',
-        'address_id' => 'integer',
+        'address_id' => 'string',
         'name' => 'string',
         'business_name' => 'string',
         'email' => 'string',

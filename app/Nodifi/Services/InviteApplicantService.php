@@ -15,6 +15,7 @@ use App\Traits\EmailData;
 use App\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 // applications. query service
@@ -107,14 +108,17 @@ class InviteApplicantService extends Service
 
     private function getUser(): User
     {
+        $username = TenantUserHelpers::createUsername(
+            $this->data('data.first-name'),
+            $this->data('data.last-name')
+        );
+
         return User::firstOrCreate([
             'email' => $this->data('data.email'),
             'active' => 1,
         ], [
-            'username' => TenantUserHelpers::createUsername(
-                $this->data('data.first-name'),
-                $this->data('data.last-name')
-            ),
+            'id' => Str::of($username)->afterLast('.')->toString(),
+            'username' => $username,
         ]);
     }
 

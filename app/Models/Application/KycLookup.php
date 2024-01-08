@@ -9,6 +9,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Kyc\LookupStatus;
 use App\Nodifi\Enum\Kyc\Source;
 use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
@@ -18,10 +19,13 @@ class KycLookup extends Model
     public const EXPIRE_IN_MINUTES = 5;
 
     use HasFactory;
+    use HasSnowflakes;
 
     protected $guarded = [];
 
     protected $casts = [
+        'id' => 'string',
+        'user_id' => 'string',
         'source' => Source::class,
         'status' => LookupStatus::class,
     ];

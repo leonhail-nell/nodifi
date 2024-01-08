@@ -2,7 +2,7 @@ isDraft: false
 invoiceToName: '[No Applicant]'
 invoiceToAddress: '[No Applicant Address]'
 invoiceToAbn: ''
-invoiceDate: 01/01/2000
+invoiceDate: 01/01/2020
 referenceNumber: '#NULL-FOO'
 lineItemDescription: 'Beep Boop'
 totalExGst: $112.20

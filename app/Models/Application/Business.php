@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
@@ -17,6 +19,7 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -50,6 +53,7 @@ class Business extends Model implements FamResource
     use CalculatesAge;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasSnowflakes;
     use CalculatesAge;
 
     // foreign key name
@@ -98,7 +102,7 @@ class Business extends Model implements FamResource
         'date_registered_gst' => 'datetime:Y-m-d',
         'deposit_available' => 'string',
         'gst_registered' => 'string',
-        'id' => 'integer',
+        'id' => 'string',
         'kind_id' => 'string',
         'last_tax_return_available' => 'string',
         'nature_of_business' => 'string',

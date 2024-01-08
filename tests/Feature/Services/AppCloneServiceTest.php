@@ -10,10 +10,13 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class AppCloneServiceTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     /** @test */
     public function it_can_run_the_clone_application_service(): void
     {

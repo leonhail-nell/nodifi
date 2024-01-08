@@ -14,11 +14,11 @@ use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\MocksGuzzle;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -26,14 +26,15 @@ use Tests\TenantedTestCase;
  */
 class QuotesControllerTest extends TenantedTestCase
 {
-    use MocksGuzzle;
     use MatchesSnapshots;
+    use MocksGuzzle;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2020-01-01');
 
-        Date::setTestNow('2020-01-01');
+        parent::setUp();
     }
 
     /** @test */

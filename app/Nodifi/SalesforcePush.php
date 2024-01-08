@@ -93,7 +93,11 @@ abstract class SalesforcePush
             return;
         }
 
-        $sf_object_id = $this->salesforce->insertSalesforceObj('Lead', array_merge($leadDataJSON, $leadData), $this->application);
+        $sf_object_id = $this->salesforce->insertSalesforceObj(
+            'Lead',
+            array_merge($leadDataJSON ?: [], $leadData ?: []),
+            $this->application,
+        );
 
         if (is_array($sf_object_id)) {
             $this->failed('Create Lead Salesforce Data Error');

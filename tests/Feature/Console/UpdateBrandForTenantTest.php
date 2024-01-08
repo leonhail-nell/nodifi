@@ -6,7 +6,6 @@ namespace Tests\Feature\Console;
 
 use App\Tenant;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\ParallelTesting;
 use Symfony\Component\Console\Exception\RuntimeException;
 use Tests\TestCase;
 
@@ -28,11 +27,21 @@ class UpdateBrandForTenantTest extends TestCase
             'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
-        $this->tenant = Tenant::firstOrCreate([
-            'id' => 'testing'.ParallelTesting::token(),
+        $this->tenant = tenancy()->model()->create([
+            'name' => 'Tenant Brand',
         ]);
 
         $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
+    }
+
+    protected function tearDown(): void
+    {
+        config([
+            'tenancy.create_database' => false,
+            'tenancy.delete_database_after_tenant_deletion' => false,
+        ]);
+
+        parent::tearDown();
     }
 
     /** @test */

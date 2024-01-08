@@ -13,9 +13,9 @@ use Spatie\LaravelData\Data;
 class LenderSubmissionData extends Data
 {
     public function __construct(
-        public int $id,
-        public int $applicationId,
-        public int $lenderId,
+        public string $id,
+        public string $applicationId,
+        public string $lenderId,
         public bool $active,
         public LenderSubmissionStatus $status,
         public string $externalReference,

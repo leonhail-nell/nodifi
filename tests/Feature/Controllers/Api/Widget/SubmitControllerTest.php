@@ -30,6 +30,7 @@ use App\Nodifi\Facades\SmsSender;
 use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 
 /**
@@ -37,6 +38,8 @@ use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
  */
 class SubmitControllerTest extends WidgetControllerTest
 {
+    use MocksSnowflakes;
+
     protected string $routeName = 'widget.submit';
 
     private User $user;

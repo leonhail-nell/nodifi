@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 class Organisation extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'organisation_id';
@@ -22,7 +24,7 @@ class Organisation extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'slug' => 'string',
         'created_at' => 'datetime',

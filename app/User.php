@@ -17,6 +17,7 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -53,7 +54,9 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
 class User extends Authenticatable implements LodataReadonly
 {
     use HasFactory;
-    use HasApiTokens, Notifiable;
+    use HasApiTokens;
+    use HasSnowflakes;
+    use Notifiable;
     use ProtectWith2FA;
     use TwoFactorAuthenticatable;
 
@@ -95,8 +98,8 @@ class User extends Authenticatable implements LodataReadonly
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'created_by_user_id' => 'integer',
+        'id' => 'string',
+        'created_by_user_id' => 'string',
         'active' => 'integer',
         'username' => 'string',
         'password' => 'string',
@@ -107,7 +110,7 @@ class User extends Authenticatable implements LodataReadonly
         'preferred_name' => 'string',
         'phone' => 'string',
         'remember_token' => 'string',
-        'default_group_id' => 'integer',
+        'default_group_id' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
@@ -119,7 +122,7 @@ class User extends Authenticatable implements LodataReadonly
 
     public function nextId(): int
     {
-        return static::max('id') + 1;
+        return $this->newUniqueId();
     }
 
     public function getRelated()
@@ -412,13 +415,13 @@ class User extends Authenticatable implements LodataReadonly
         return $this->userSetting->can_select_app_owner_own === 1;
     }
 
-    public function canSelectForOther(int $otherId): bool
+    public function canSelectForOther(string $otherId): bool
     {
         return $this->userSetting->can_select_app_owner_others === 1 &&
             $this->allAccessible($this)->pluck('id')->contains($otherId);
     }
 
-    public function canSelectForGroup(int $groupId): bool
+    public function canSelectForGroup(string $groupId): bool
     {
         return $this->groups->pluck('id')->contains($groupId);
     }

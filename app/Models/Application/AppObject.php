@@ -19,7 +19,7 @@ class AppObject extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
     ];
 }

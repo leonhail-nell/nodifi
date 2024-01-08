@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Mockery\MockInterface;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -27,9 +28,12 @@ use Tests\TenantedTestCase;
 class SubmitApplicationTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
+        $this->travelTo('2022-12-02 10:00:00');
+
         parent::setUp();
 
         Config::set(['services.morris' => [
@@ -46,8 +50,6 @@ class SubmitApplicationTest extends TenantedTestCase
     /** @test */
     public function should_be_able_to_send_email_with_correct_contents_when_submitting_morris_lender(): void
     {
-        Carbon::setTestNow('2022-12-02 10:00:00');
-
         /** @var \App\User */
         $user = $this->resolveActor('user');
 

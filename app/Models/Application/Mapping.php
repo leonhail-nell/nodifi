@@ -23,7 +23,7 @@ class Mapping extends Model
      */
     protected $casts = [
         'id' => 'string',
-        'software_id' => 'integer',
+        'software_id' => 'string',
         'method' => 'string',
         'description' => 'string',
     ];

@@ -3,10 +3,13 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Software extends Model
 {
+    use HasSnowflakes;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'software_id';
 
@@ -25,7 +28,7 @@ class Software extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'description' => 'string',
     ];

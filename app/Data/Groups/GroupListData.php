@@ -10,7 +10,7 @@ use Spatie\LaravelData\Data;
 class GroupListData extends Data
 {
     public function __construct(
-        public readonly int $id,
+        public readonly string $id,
         public readonly string $name,
         public readonly string $slug,
     ) {

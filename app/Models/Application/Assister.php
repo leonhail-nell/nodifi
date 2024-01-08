@@ -26,7 +26,7 @@ class Assister extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'slug' => 'string',
         'created_at' => 'datetime',

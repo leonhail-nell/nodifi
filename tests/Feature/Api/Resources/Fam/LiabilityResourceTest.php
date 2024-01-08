@@ -7,11 +7,13 @@ use App\Models\Application\Liability;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Support\Carbon;
 use Laravel\Passport\Passport;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class LiabilityResourceTest extends TenantedTestCase
 {
     use MakesJsonApiRequests;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {

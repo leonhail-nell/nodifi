@@ -30,7 +30,7 @@ final class SubmitApplicationTest extends ApplicationSubmissionTest
 
         $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-        $this->assertSame($this->application->guid.'-'.$this->application->lenderSubmission->id, $submitApp['brokerLoanReferenceId']);
+        $this->assertSame($this->application->id.'-'.$this->application->lenderSubmission->id, $submitApp['brokerLoanReferenceId']);
     }
 
     /** @test */

@@ -13,7 +13,7 @@ use Spatie\LaravelData\Data;
 class AssetData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public ?KindData $kind,
         public string $address,
         public string $description,

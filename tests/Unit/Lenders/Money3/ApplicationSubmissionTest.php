@@ -6,8 +6,8 @@ use App\Lenders\Integrations\Money3\Travelers\SubmissionTraveler;
 use App\Models\Application\Application;
 use App\Models\Application\LenderSubmission;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
-use Illuminate\Support\Carbon;
 use Tests\Concerns\InvokesActions;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,6 +18,7 @@ use Tests\TenantedTestCase;
 abstract class ApplicationSubmissionTest extends TenantedTestCase
 {
     use InvokesActions;
+    use MocksSnowflakes;
 
     protected Application $application;
 
@@ -28,9 +29,9 @@ abstract class ApplicationSubmissionTest extends TenantedTestCase
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2022-11-01');
 
-        Carbon::setTestNow('2022-11-01');
+        parent::setUp();
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 

@@ -84,8 +84,8 @@
                   "group-type": null,
                   "can-own-applications": 1,
                   "parent-id": null,
-                  "organisation-id": 1,
-                  "active-theme-id": 1,
+                  "organisation-id": "1",
+                  "active-theme-id": "1",
                   "active-email-theme-id": null
                 }
               },
@@ -98,8 +98,8 @@
                   "group-type": null,
                   "can-own-applications": 0,
                   "parent-id": null,
-                  "organisation-id": 2,
-                  "active-theme-id": 2,
+                  "organisation-id": "2",
+                  "active-theme-id": "2",
                   "active-email-theme-id": null
                 }
               },
@@ -112,8 +112,8 @@
                   "group-type": null,
                   "can-own-applications": 0,
                   "parent-id": null,
-                  "organisation-id": 3,
-                  "active-theme-id": 3,
+                  "organisation-id": "3",
+                  "active-theme-id": "3",
                   "active-email-theme-id": null
                 }
               },
@@ -127,7 +127,7 @@
                   "can-own-applications": 1,
                   "parent-id": null,
                   "organisation-id": null,
-                  "active-theme-id": 1,
+                  "active-theme-id": "1",
                   "active-email-theme-id": null
                 }
               },
@@ -141,8 +141,8 @@
                   "can-own-applications": 1,
                   "parent-id": null,
                   "organisation-id": null,
-                  "active-theme-id": 1,
-                  "active-email-theme-id": 3
+                  "active-theme-id": "1",
+                  "active-email-theme-id": "3"
                 }
               },
               {
@@ -155,7 +155,7 @@
                   "can-own-applications": 1,
                   "parent-id": null,
                   "organisation-id": null,
-                  "active-theme-id": 1,
+                  "active-theme-id": "1",
                   "active-email-theme-id": null
                 }
               },
@@ -169,7 +169,7 @@
                   "can-own-applications": 1,
                   "parent-id": null,
                   "organisation-id": null,
-                  "active-theme-id": 1,
+                  "active-theme-id": "1",
                   "active-email-theme-id": null
                 }
               },
@@ -183,7 +183,7 @@
                   "can-own-applications": 1,
                   "parent-id": null,
                   "organisation-id": null,
-                  "active-theme-id": 1,
+                  "active-theme-id": "1",
                   "active-email-theme-id": null
                 }
               }
@@ -193,7 +193,7 @@
             "type": "themes",
             "id": "1",
             "attributes": {
-              "organisation-id": 1,
+              "organisation-id": "1",
               "name": "Nodifi Default",
               "slug": "nodifi-default"
             }
@@ -243,14 +243,21 @@
                   "readOnly": true
                 },
                 "id": {
-                  "type": "string"
+                  "type": "string",
+                  "format": "int64",
+                  "example": "1"
                 },
                 "attributes": {
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
                     "created-by-user-id": {
-                      "type": "null"
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "int64",
+                      "example": "1"
                     },
                     "active": {
                       "type": "integer",
@@ -305,11 +312,16 @@
                       "readOnly": true
                     },
                     "default-group-id": {
-                      "type": "null"
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "int64",
+                      "example": "1"
                     },
                     "two-factor-confirmed": {
-                        "type": "integer",
-                        "enum": [
+                      "type": "integer",
+                      "enum": [
                         1,
                         0
                       ]
@@ -342,6 +354,8 @@
                       },
                       "id": {
                         "type": "string",
+                        "format": "int64",
+                        "example": "1",
                         "readOnly": true
                       },
                       "attributes": {
@@ -372,6 +386,8 @@
                 },
                 "id": {
                   "type": "string",
+                  "format": "int64",
+                  "example": "1",
                   "readOnly": true
                 },
                 "attributes": {
@@ -504,7 +520,9 @@
                         "type": "string"
                       },
                       "id": {
-                        "type": "string"
+                        "type": "string",
+                        "format": "int64",
+                        "example": "1"
                       },
                       "attributes": {
                         "type": "object",
@@ -526,22 +544,36 @@
                             "type": "integer"
                           },
                           "parent-id": {
-                            "type": "null"
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "int64",
+                            "example": "1"
                           },
                           "organisation-id": {
                             "type": [
-                              "integer",
+                              "string",
                               "null"
-                            ]
+                            ],
+                            "format": "int64",
+                            "example": "1"
                           },
                           "active-theme-id": {
-                            "type": "integer"
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "int64",
+                            "example": "1"
                           },
                           "active-email-theme-id": {
                             "type": [
-                              "integer",
+                              "string",
                               "null"
-                            ]
+                            ],
+                            "format": "int64",
+                            "example": "1"
                           },
                           "settings": {
                             "type": [
@@ -582,7 +614,12 @@
                   "additionalProperties": false,
                   "properties": {
                     "organisation-id": {
-                      "type": "integer"
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "int64",
+                      "example": "1"
                     },
                     "name": {
                       "type": "string"

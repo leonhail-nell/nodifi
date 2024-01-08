@@ -37,7 +37,7 @@ class Role extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

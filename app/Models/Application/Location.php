@@ -32,7 +32,7 @@ class Location extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'name' => 'string',
         'postcode' => 'string',
         'locality' => 'string',

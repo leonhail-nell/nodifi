@@ -12,7 +12,7 @@ use Spatie\LaravelData\Data;
 class ScenarioData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public string $guid,
         public string $user,
         public string $name,

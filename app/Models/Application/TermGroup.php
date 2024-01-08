@@ -3,12 +3,14 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class TermGroup extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     protected const FOREIGN_KEY_NAME = 'term_group_id';
 
@@ -24,7 +26,7 @@ class TermGroup extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'slug' => 'string',
         'description' => 'string',
         'source' => 'string',

@@ -17,6 +17,7 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -70,6 +71,7 @@ class Lead extends Model implements FamResource
 {
     use CastsEnums;
     use HasFactory;
+    use HasSnowflakes;
 
     const EVENTS = [
         'created' => 'leads.created',
@@ -129,7 +131,8 @@ class Lead extends Model implements FamResource
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'application_type' => 'string',
         'loan_type' => 'string',
         'form' => 'string',

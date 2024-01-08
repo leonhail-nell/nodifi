@@ -35,6 +35,10 @@ class GroupSettingsCast implements CastsAttributes
      */
     public function set(Model $model, string $key, mixed $value, array $attributes)
     {
+        if (is_null($value)) {
+            return null;
+        }
+
         if ($value instanceof GroupSettingsData) {
             $value = $value->toArray();
         }

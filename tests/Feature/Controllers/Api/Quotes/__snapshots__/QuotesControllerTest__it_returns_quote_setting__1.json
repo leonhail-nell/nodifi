@@ -1,5 +1,5 @@
 {
-    "id": 1,
+    "id": "1",
     "user": "testing.user",
     "name": "Gary's quote for a Jetski.",
     "description": "",
@@ -30,6 +30,7 @@
     "requestedBrokerFee": "100",
     "customerRateReduction": "0",
     "requestedWritingRate": "",
+    "brokerageAmount": null,
     "abnRegisteredTerm": "",
     "gstRegisteredTerm": "",
     "businessIncomeVerificationMethod": "",

@@ -73,7 +73,7 @@ class CreateApplicationControllerTest extends TenantedTestCase
             ->from(route('inertia.applications.create'))
             ->followingRedirects()
             ->post(route('inertia.applications.create'), [
-                'group_id' => 1,
+                'group_id' => '1',
                 'owner_user_id' => $user->id,
                 'template' => ApplicationType::consumerIndividual(),
             ])
@@ -95,7 +95,7 @@ class CreateApplicationControllerTest extends TenantedTestCase
             ->from(route('inertia.applications.create'))
             ->followingRedirects()
             ->post(route('inertia.applications.create'), [
-                'group_id' => 1,
+                'group_id' => '1',
                 'owner_user_id' => $user->id,
                 'template' => ApplicationType::consumerIndividual(),
             ])
@@ -115,7 +115,7 @@ class CreateApplicationControllerTest extends TenantedTestCase
             ->from(route('inertia.applications.create'))
             ->followingRedirects()
             ->post(route('inertia.applications.create'), [
-                'group_id' => 1,
+                'group_id' => '1',
                 'owner_user_id' => $user->id,
                 'template' => 'blah',
             ])

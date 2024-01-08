@@ -3,12 +3,14 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class Quote extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // default `type`
     const TYPE = 'quotes';
@@ -30,9 +32,9 @@ class Quote extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'quoteable_id' => 'integer',
-        'quoteable_type' => 'string',
+        'id' => 'string',
+        'quoteable_id' => 'string',
+        'quoteable_type' => 'integer',
         'results' => 'object',
     ];
 

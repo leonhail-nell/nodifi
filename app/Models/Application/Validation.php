@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Validation extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'validation_id';
@@ -22,11 +24,11 @@ class Validation extends Model
     protected $fillable = [];
 
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'field_id' => 'string',
         'validatable_type' => 'string',
-        'validatable_id' => 'integer',
-        'application_id' => 'integer',
+        'validatable_id' => 'string',
+        'application_id' => 'string',
         'validation_rule_id' => 'string',
         'rule_resource' => 'string',
         'rule_name' => 'string',

@@ -14,7 +14,7 @@ use Spatie\LaravelData\Data;
 class BusinessData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public ?KindData $kind,
         public string $abnNumber,
         public string $acnNumber,

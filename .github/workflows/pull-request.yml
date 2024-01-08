@@ -210,6 +210,7 @@ jobs:
       - name: Test with phpunit
         env:
           APP_ENV: testing
+          BITS_EPOCH: "2017-06-15"
           DB_HOST: 127.0.0.1
           CENTRAL_DB_HOST: 127.0.0.1
           NOWFINANCE_URL: https://nowfinance.lender.test

@@ -9,6 +9,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -28,6 +29,7 @@ class Income extends Model
     use CastsEnums;
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'income_id';
@@ -98,7 +100,7 @@ class Income extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'kind_id' => 'string',
         'abn' => 'string',
         'additional_notes' => 'string',

@@ -50,8 +50,9 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     {
         parent::setUp();
 
+        $this->travelTo('2017-06-15');
+
         Storage::fake();
-        Date::setTestNow('01-01-2000');
 
         $top6 = new Top6(
             new Lender('Lender 1'),

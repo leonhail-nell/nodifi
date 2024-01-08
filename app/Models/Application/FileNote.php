@@ -3,12 +3,14 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class FileNote extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'message_id';
@@ -39,8 +41,8 @@ class FileNote extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'sf_comment_body' => 'string',
         'sf_file_note' => 'string',
         'sf_lead' => 'string',

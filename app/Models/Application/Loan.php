@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use Flat3\Lodata\Attributes\LodataRelationship;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,6 +21,7 @@ use Illuminate\Support\Str;
 class Loan extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'loan_id';
@@ -111,7 +113,8 @@ class Loan extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'kind_id' => 'string',
         'loan_type' => 'string',
         'finance_for_business_purposes' => 'string',
@@ -168,7 +171,7 @@ class Loan extends Model
         'actual_broker_fee' => 'double',
         'actual_account_fee' => 'double',
         'actual_writing_rate' => 'double',
-        'actual_lender_id' => 'int',
+        'actual_lender_id' => 'string',
         'actual_lender_reference' => 'string',
         'other_lender_name' => 'string',
         'actual_partner_split' => 'double',

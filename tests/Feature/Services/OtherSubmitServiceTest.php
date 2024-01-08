@@ -9,9 +9,9 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Carbon;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -20,6 +20,7 @@ use Tests\TenantedTestCase;
 class OtherSubmitServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use MocksSnowflakes;
 
     /** @test */
     public function it_can_run_the_other_submit_service(): void
@@ -62,7 +63,7 @@ class OtherSubmitServiceTest extends TenantedTestCase
     /** @test */
     public function it_should_have_updated_application_details(): void
     {
-        Carbon::setTestNow('2022-09-15');
+        $this->travelTo('2022-09-15');
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->withLoan()->create();

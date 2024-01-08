@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class LenderQuoteAlgorithm extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     /**
      * These are the lender slug prefixes.
@@ -38,8 +40,9 @@ class LenderQuoteAlgorithm extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'lender_id' => 'integer',
+        'id' => 'string',
+        'lender_id' => 'string',
+        'lender_submission_connector_type_id' => 'string',
         'slug' => 'string',
     ];
 

@@ -19,7 +19,7 @@ use Spatie\LaravelData\Data;
 class ApplicationData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public string $guid,
         public string $ownerUsername,
         public string $ownerFirstName,

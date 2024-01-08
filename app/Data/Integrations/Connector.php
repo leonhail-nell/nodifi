@@ -10,8 +10,8 @@ use Spatie\LaravelData\Data;
 class Connector extends Data
 {
     public function __construct(
-        public int $id,
-        public int $ownerUserId,
+        public string $id,
+        public string $ownerUserId,
         public ConnectorType $type,
     ) {
     }

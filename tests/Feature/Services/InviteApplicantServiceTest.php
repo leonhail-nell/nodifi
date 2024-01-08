@@ -11,6 +11,7 @@ use App\User;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -18,6 +19,8 @@ use Tests\TenantedTestCase;
  */
 class InviteApplicantServiceTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     /** @test */
     public function it_can_invite_an_applicant_to_an_application(): void
     {
@@ -628,6 +631,8 @@ class InviteApplicantServiceTest extends TenantedTestCase
     /** @test */
     public function it_disallows_invitee_as_application_owner_in_owned_application(): void
     {
+        $this->travelTo('2023-11-24 16:07:00');
+
         Mail::fake();
         SmsSender::fake();
 
@@ -635,8 +640,7 @@ class InviteApplicantServiceTest extends TenantedTestCase
 
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->guest()->create();
-        $next = User::make()->nextId();
-        $username = "dev.pgatest.{$next}";
+        $username = 'dev.pgatest.852942001275019267'; // We know that this is the next Snowflake in sequence
 
         $this
             ->post(route('run-service', 'register-user'), [

@@ -6,6 +6,7 @@ use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Lenders\Integrations\SocietyOne\Credentials\SocietyOne;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -13,6 +14,8 @@ use Tests\TenantedTestCase;
  */
 class ConnectorTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     /** @test */
     public function it_encrypts_the_connector_credentials(): void
     {

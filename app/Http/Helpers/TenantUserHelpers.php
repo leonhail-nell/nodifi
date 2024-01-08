@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Helpers;
 
 use App\User;
@@ -127,7 +129,7 @@ class TenantUserHelpers
         return vsprintf('%s.%s.%s', [
             $firstName,
             $lastName,
-            User::make()->nextId(),
+            $nextId,
         ]);
     }
 }

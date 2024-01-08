@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Model;
 use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,12 +15,16 @@ class Connector extends Model
 {
     use HasFactory;
     use SoftDeletes;
+    use HasSnowflakes;
 
     protected $fillable = [
         'settings',
     ];
 
     protected $casts = [
+        'id' => 'string',
+        'connector_type_id' => 'string',
+        'owner_user_id' => 'string',
         'deleted_at' => 'datetime',
     ];
 

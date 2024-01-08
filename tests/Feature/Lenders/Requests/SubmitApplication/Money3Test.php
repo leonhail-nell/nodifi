@@ -6,10 +6,10 @@ use App\Lenders\Integrations\Money3\Requests\SubmitApplicationRequest;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -21,12 +21,13 @@ class Money3Test extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     public function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2022-11-01');
 
-        Carbon::setTestNow('2022-11-01');
+        parent::setUp();
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 

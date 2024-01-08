@@ -7,6 +7,7 @@ namespace App\Models\Application;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -23,6 +24,7 @@ use Illuminate\Support\Str;
 class PrivacyDisclosure extends Model implements FamResource
 {
     use HasFactory;
+    use HasSnowflakes;
 
     /**
      * Because we want to regenerate on or after 30 days, we
@@ -33,7 +35,8 @@ class PrivacyDisclosure extends Model implements FamResource
     protected $guarded = [];
 
     protected $casts = [
-        'person_id' => 'integer',
+        'application_id' => 'string',
+        'person_id' => 'string',
         'status' => PrivacyDisclosureStatus::class,
         'sent_at' => 'datetime',
         'signed_at' => 'datetime',

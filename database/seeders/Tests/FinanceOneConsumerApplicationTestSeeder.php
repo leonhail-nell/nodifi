@@ -32,10 +32,13 @@ use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Seeder;
+use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Facades\Date;
 
 class FinanceOneConsumerApplicationTestSeeder extends Seeder
 {
+    use InteractsWithTime;
+
     public const APPLICATION_SECURED_FINANCE_ONE = '8c938f57-dec4-45bc-a3db-df2dfc7c091e';
 
     public function run()
@@ -57,6 +60,8 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         LenderSlug $lenderSlug,
         ?LoanType $loanType = null
     ): void {
+        $this->travel(1)->second();
+
         $loanType ??= LoanType::unsecured();
 
         $loanReason = 'Travel';

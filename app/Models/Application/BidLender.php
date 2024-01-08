@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class BidLender extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'bid_lender_id';
@@ -50,8 +52,8 @@ class BidLender extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'bid_id' => 'integer',
+        'id' => 'string',
+        'bid_id' => 'string',
         'lender_type' => 'string',
         'lender_name' => 'string',
         'lender_logo_class' => 'string',

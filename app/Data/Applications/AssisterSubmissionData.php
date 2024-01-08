@@ -11,9 +11,9 @@ use Spatie\LaravelData\Data;
 class AssisterSubmissionData extends Data
 {
     public function __construct(
-        public int $id,
-        public int $applicationId,
-        public int $assisterId,
+        public string $id,
+        public string $applicationId,
+        public string $assisterId,
         public bool $active,
         public string $number,
         public AssisterData $assister,

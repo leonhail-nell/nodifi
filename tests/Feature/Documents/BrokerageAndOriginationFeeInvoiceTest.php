@@ -14,6 +14,7 @@ use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Database\Seeders\Scenarios\SoleTraderWithDealerMotorVehicleSale;
 use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MatchesSnapshots;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -22,12 +23,13 @@ use Tests\TenantedTestCase;
 class BrokerageAndOriginationFeeInvoiceTest extends TenantedTestCase
 {
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2020-01-01');
 
-        Date::setTestNow('01-01-2000');
+        parent::setUp();
     }
 
     /**

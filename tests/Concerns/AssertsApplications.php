@@ -14,9 +14,9 @@ trait AssertsApplications
         Application $application,
         ApplicationPart $part,
         string $parentType,
-        int $parentId,
+        string $parentId,
         string $childType,
-        int $childId,
+        string $childId,
         Part $kind,
         ?int $priority = null
     ): void {

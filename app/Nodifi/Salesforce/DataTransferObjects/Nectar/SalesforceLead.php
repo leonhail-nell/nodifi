@@ -19,7 +19,7 @@ class SalesforceLead extends DataTransferObject
 
     public string $guid;
 
-    public int $id;
+    public string $id;
 
     public Money $loanAmount;
 

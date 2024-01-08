@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Http\Helpers\JsonApi\Resources;
-use App\Models\Flex as Flex;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;

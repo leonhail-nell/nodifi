@@ -1,6 +1,7 @@
 <?php
 
-use App\Models\Application\Lender;
+declare(strict_types=1);
+
 use Database\Seeders\Tenant\SeedActualLenderField;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -18,7 +19,7 @@ return new class extends Migration
         Schema::table('loans', function (Blueprint $table) {
             $table->dropColumn('actual_lender');
             $table
-                ->foreignIdFor(Lender::class, 'actual_lender_id')
+                ->foreignId('actual_lender_id')
                 ->nullable()
                 ->default(null)
                 ->after('requested_balloon')

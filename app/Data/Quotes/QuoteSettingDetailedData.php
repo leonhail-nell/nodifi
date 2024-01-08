@@ -22,7 +22,7 @@ class QuoteSettingDetailedData extends Data implements HasOpenApiSchema
     use ResolvesOpenApiSchema;
 
     public function __construct(
-        public int $id,
+        public string $id,
         public string $user,
         public string $name,
         public string $description,

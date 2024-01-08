@@ -9,6 +9,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Values\ResidentialCategory;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -19,6 +20,7 @@ class Occupancy extends Model
 {
     use ExternallyIdentifiable;
     use HasFactory;
+    use HasSnowflakes;
     use CalculatesAge;
 
     public const OCCUPANCY_CURRENT = 'Current';
@@ -51,7 +53,8 @@ class Occupancy extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'start_date' => 'datetime:Y-m-d',
         'end_date' => 'datetime:Y-m-d',
         'residential_situation' => 'string',

@@ -6,6 +6,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -15,6 +16,7 @@ class Part extends Model
 {
     use CastsEnums;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'part_id';
@@ -33,6 +35,10 @@ class Part extends Model
      * @var array
      */
     protected $casts = [
+        'id' => 'string',
+        'application_id' => 'string',
+        'parent_partable_id' => 'string',
+        'child_partable_id' => 'string',
         'priority' => 'integer',
     ];
 

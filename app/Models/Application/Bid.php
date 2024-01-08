@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +16,7 @@ use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 class Bid extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'bid_id';
@@ -52,9 +54,9 @@ class Bid extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
         'guid' => 'string',
-        'application_id' => 'integer',
+        'application_id' => 'string',
         'recommendation_cost' => 'string',
         'recommendation_priorities' => 'string',
         'recommendation_needs_objectives' => 'string',

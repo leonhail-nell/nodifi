@@ -11,11 +11,11 @@ use App\Models\Application\Reference;
 use App\Nodifi\Enum\Values\Frequency;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -27,12 +27,13 @@ class FinanceOneConsumerTest extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     public function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2023-05-08');
 
-        Carbon::setTestNow('2023-05-08');
+        parent::setUp();
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 

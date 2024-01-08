@@ -11,6 +11,7 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
 
 /**
@@ -22,6 +23,7 @@ use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
 class SoleTraderTest extends ApplicationSubmissionTest
 {
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     /** @test */
     public function it_correctly_maps_the_sole_trader()

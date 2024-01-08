@@ -2,6 +2,8 @@
 
 namespace App\Models\Concerns;
 
+use Spatie\Enum\Enum;
+
 trait CastsEnums
 {
     /**
@@ -30,12 +32,11 @@ trait CastsEnums
      * @template T
      *
      * @param  class-string<T>  $enumClass
-     * @param  \Spatie\Enum\Enum|string|null  $value
      * @return T|null
      *
      * @throws \BadMethodCallException
      */
-    protected function getEnum(string $enumClass, ?string $value)
+    protected function getEnum(string $enumClass, Enum|string|null $value)
     {
         if (is_null($value)) {
             return null;

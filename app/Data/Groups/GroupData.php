@@ -16,7 +16,7 @@ use Spatie\LaravelData\DataCollection;
 class GroupData extends Data
 {
     public function __construct(
-        public readonly int $id,
+        public readonly string $id,
         public readonly string $name,
         public readonly string $slug,
         #[MapInputName('group_type')]
@@ -24,9 +24,9 @@ class GroupData extends Data
         #[MapInputName('can_own_applications')]
         public readonly bool $canOwnApplications,
         #[MapInputName('parent_id')]
-        public readonly ?int $parentId,
+        public readonly ?string $parentId,
         #[MapInputName('organisation_id')]
-        public readonly ?int $organisationId,
+        public readonly ?string $organisationId,
         public readonly ?string $primaryColour,
         public readonly ?string $secondaryColour,
         public readonly ?string $tertiaryColour,

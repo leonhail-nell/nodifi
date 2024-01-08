@@ -13,7 +13,7 @@ class GenerateQuotePDF
      * @param  App\Enums\LenderSlugs[]  $lenderSlugs
      */
     public function __invoke(
-        int $quoteSettingId,
+        string $quoteSettingId,
         array $lenderAlgoSlug,
     ) {
         MakeFileService::$routeName = 'make-file';

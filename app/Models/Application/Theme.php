@@ -19,8 +19,8 @@ class Theme extends Model
 
     // The 'data' field is json data.
     protected $casts = [
-        'id' => 'integer',
-        'organisation_id' => 'integer',
+        'id' => 'string',
+        'organisation_id' => 'string',
         'name' => 'string',
         'slug' => 'string',
         'created_at' => 'datetime',

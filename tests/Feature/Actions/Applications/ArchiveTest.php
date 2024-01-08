@@ -8,6 +8,7 @@ use App\Actions\Applications\Archive;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Date;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 use Throwable;
 
@@ -16,12 +17,22 @@ use Throwable;
  */
 class ArchiveTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
+    protected function setUp(): void
+    {
+        $this->travelTo('2018-06-24 11:59:59');
+
+        parent::setUp();
+
+        $this->beforeApplicationDestroyed(fn () => $this->travelBack());
+    }
+
     /**
      * @test
      */
     public function it_archives_an_application(): void
     {
-        Date::setTestNow('1994-06-24 11:59:59');
         $application = Application::factory()->draft()->create();
 
         Archive::make()->__invoke($application);

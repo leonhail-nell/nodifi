@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Storage;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Spatie\Enum\Phpunit\EnumAssertions;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -20,6 +21,8 @@ use Tests\TenantedTestCase;
  */
 class SubmitApplicationTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     protected function setUp(): void
     {
         parent::setUp();

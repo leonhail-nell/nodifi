@@ -22,7 +22,6 @@ use App\Nodifi\Enum\Values\LenderSubmissionStatus;
 use App\User;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Response;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
@@ -31,6 +30,7 @@ use Illuminate\Testing\TestResponse;
 use Mockery\MockInterface;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\MocksGuzzle;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\Fakes\Nodifi\Lenders\SubmitApplication as FakeSubmitApplication;
 use Tests\TenantedTestCase;
 
@@ -44,6 +44,7 @@ use Tests\TenantedTestCase;
 class LenderSubmitServiceTest extends TenantedTestCase
 {
     use MocksGuzzle;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
@@ -76,7 +77,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             new Response(200),
         ]);
 
-        Carbon::setTestNow('2022-08-29');
+        $this->travelTo('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
@@ -386,7 +387,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-        Carbon::setTestNow('2022-08-29');
+        $this->travelTo('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
@@ -615,7 +616,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-        Carbon::setTestNow('2022-08-29');
+        $this->travelTo('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
@@ -663,7 +664,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
 
         $lender = Lender::firstWhere('slug', LenderSlug::NowFinance->value);
 
-        Carbon::setTestNow('2022-08-29');
+        $this->travelTo('2022-08-29');
 
         Event::fake(TriggeredService::class);
 
@@ -850,7 +851,7 @@ class LenderSubmitServiceTest extends TenantedTestCase
             new Response(200),
         ]);
 
-        Carbon::setTestNow('2022-08-29');
+        $this->travelTo('2022-08-29');
 
         Event::fake(TriggeredService::class);
 

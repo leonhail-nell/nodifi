@@ -7,11 +7,13 @@ use App\Models\Application\Theme;
 use App\Role;
 use Illuminate\Http\Response;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class InitPageServiceTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
+    use MocksSnowflakes;
 
     /** @test */
     public function should_require_authorization_when_running_init_page_service(): void
@@ -196,8 +198,8 @@ class InitPageServiceTest extends TenantedTestCase
                                 'group-type' => null,
                                 'can-own-applications' => 1,
                                 'parent-id' => null,
-                                'organisation-id' => 1,
-                                'active-theme-id' => 1,
+                                'organisation-id' => '1',
+                                'active-theme-id' => '1',
                                 'active-email-theme-id' => null,
                                 'settings' => null,
                                 'crm' => 'mycrm',

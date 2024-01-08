@@ -86,6 +86,10 @@ class InitPageService extends Service
             'id' => (string) $resource->id ?? null,
             'attributes' => collect($resource->getAttributes())
                 ->except(array_merge($exceptFields, ['id']))
+                ->transform(fn ($_, $key) => is_null($resource->getRawOriginal($key))
+                    ? null
+                    : $resource->getAttribute($key)
+                )
                 ->kebabKeys()
                 ->toArray(),
         ];

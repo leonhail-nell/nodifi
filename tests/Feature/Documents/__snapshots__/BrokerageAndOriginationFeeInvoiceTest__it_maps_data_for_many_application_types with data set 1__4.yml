@@ -2,7 +2,7 @@ isDraft: false
 invoiceToName: Westpac
 invoiceToAddress: '1 King Street, Concord West, New South Wales, Australia, 2138'
 invoiceToAbn: ''
-invoiceDate: 01/01/2000
+invoiceDate: 01/01/2020
 referenceNumber: '#LEN-123'
 lineItemDescription: 'Origination Fee - Lender Invoice'
 totalExGst: $100.00

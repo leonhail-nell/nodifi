@@ -58,6 +58,11 @@ class UsersTableSeeder extends UserSeeder
              */
             $groupIds = $this->getIdsForGroupDependencies([
                 'nodifi',
+                'nodifi-test-group-a',
+                'nodifi-test-group-b',
+                'motorscout',
+                'cybercx',
+                'gcfg-test',
                 'dealercell',
                 'nucleus',
             ]);
@@ -807,7 +812,7 @@ class UsersTableSeeder extends UserSeeder
                 // Group roles (manager & viewer)
 
                 [
-                    'groups' => ['1'],
+                    'groups' => $groupIds['nodifi'],
                     'active' => '1',
                     'username' => 'group1_app_manager',
                     'email' => 'app_manager@group1.com',
@@ -820,7 +825,7 @@ class UsersTableSeeder extends UserSeeder
                 ],
 
                 [
-                    'groups' => ['1'],
+                    'groups' => $groupIds['nodifi'],
                     'active' => '1',
                     'username' => 'group1_app_viewer',
                     'email' => 'app_viewer@group1.com',
@@ -833,7 +838,7 @@ class UsersTableSeeder extends UserSeeder
                 ],
 
                 [
-                    'groups' => ['2'],
+                    'groups' => $groupIds['nodifi-test-group-a'],
                     'active' => '1',
                     'username' => 'group2_app_manager',
                     'email' => 'app_manager@group2.com',
@@ -846,7 +851,7 @@ class UsersTableSeeder extends UserSeeder
                 ],
 
                 [
-                    'groups' => ['2'],
+                    'groups' => $groupIds['nodifi-test-group-a'],
                     'active' => '1',
                     'username' => 'group2_app_viewer',
                     'email' => 'app_viewer@group2.com',
@@ -859,7 +864,7 @@ class UsersTableSeeder extends UserSeeder
                 ],
 
                 [
-                    'groups' => ['3'],
+                    'groups' => $groupIds['nodifi-test-group-b'],
                     'active' => '1',
                     'username' => 'group3_app_manager',
                     'email' => 'app_manager@group3.com',
@@ -872,7 +877,7 @@ class UsersTableSeeder extends UserSeeder
                 ],
 
                 [
-                    'groups' => ['3'],
+                    'groups' => $groupIds['nodifi-test-group-b'],
                     'active' => '1',
                     'username' => 'group3_app_viewer',
                     'email' => 'app_viewer@group3.com',
@@ -920,7 +925,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups' => ['5'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups' => $groupIds['cybercx'],
                 ],
 
                 // dealercell 1 (have added dealercell.user2 further down this seeder)
@@ -950,7 +955,7 @@ class UsersTableSeeder extends UserSeeder
                         'bid' => 0,
                         'b2b' => 1,
                     ],
-                    'groups' => ['6'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups' => $groupIds['gcfg-test'],
                 ],
 
                 // codecheck
@@ -969,7 +974,7 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_own' => 1,
                         'can_select_app_owner_others' => 1,
                     ],
-                    'groups' => ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups' => $groupIds['nodifi'],
                 ],
 
                 [
@@ -986,7 +991,7 @@ class UsersTableSeeder extends UserSeeder
                         'can_select_app_owner_own' => 1,
                         'can_select_app_owner_others' => 1,
                     ],
-                    'groups' => ['1'], // auto incrememnt id, not reliable (confirm after seed)
+                    'groups' => $groupIds['nodifi'],
                 ],
 
                 // dealercell 2
@@ -1019,26 +1024,6 @@ class UsersTableSeeder extends UserSeeder
                     ],
                     'groups' => $groupIds['dealercell'],
 
-                ],
-
-                // erin
-                [
-                    'active' => '1',
-                    'username' => 'erin.fitzgerald',
-                    'email' => 'erin.fitzgerald@nodifi.com.au',
-                    'password' => 'Pg85vYir6=GY-AMv',
-                    'roles' => ['5-1'], //user
-                    'user_settings' => [
-                        'bid' => 0,
-                        'b2b' => 1,
-                        'can_submit_app_own' => 1,
-                        'can_submit_app_others' => 0,
-                        'can_select_app_owner_own' => 1,
-                        'can_select_app_owner_others' => 0,
-                        'attach_to_users_on_applications_created' => 0,
-                        'attach_to_users_on_applications_updated' => 0,
-                    ],
-                    'groups' => $groupIds['nodifi'],
                 ],
 
                 // nucleus

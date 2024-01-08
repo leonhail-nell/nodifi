@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models\Application;
 
 use App\Events\EventLog\Created;
 use App\Models\Flex\Flow;
 use App\Models\Model;
 use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Laravel\Passport\Passport;
@@ -13,6 +16,7 @@ use Laravel\Passport\Passport;
 class EventLog extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'event_log_id';
@@ -29,13 +33,13 @@ class EventLog extends Model
     ];
 
     protected $casts = [
-        'id' => 'integer',
-        'client_id' => 'integer',
-        'user_id' => 'integer',
-        'group_id' => 'integer',
-        'application_id' => 'integer',
-        'flow_id' => 'integer',
-        'event_id' => 'integer',
+        'id' => 'string',
+        'client_id' => 'string',
+        'user_id' => 'string',
+        'group_id' => 'string',
+        'application_id' => 'string',
+        'flow_id' => 'string',
+        'event_id' => 'string',
         'ip' => 'string',
         'meta' => 'json',
         'created_at' => 'datetime',

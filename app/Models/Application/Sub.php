@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Sub extends Model
 {
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'sub_id';
@@ -80,8 +82,8 @@ class Sub extends Model
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
-        'application_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'primary_applicant_name' => 'string',
         'application_type' => 'string',
         'status' => 'string',

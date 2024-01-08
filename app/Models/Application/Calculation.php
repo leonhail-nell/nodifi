@@ -6,6 +6,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -13,6 +14,7 @@ class Calculation extends Model
 {
     use CastsEnums;
     use HasFactory;
+    use HasSnowflakes;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'calculation_id';
@@ -23,10 +25,11 @@ class Calculation extends Model
     protected $fillable = [];
 
     protected $casts = [
-        'application_id' => 'integer',
+        'id' => 'string',
+        'application_id' => 'string',
         'application_type' => 'string',
         'loan_amount' => 'double',
-        'primary_applicant_id' => 'integer',
+        'primary_applicant_id' => 'string',
         'primary_applicant_type' => 'string',
         'app_loan_type' => 'string',
         'application_name' => 'string',

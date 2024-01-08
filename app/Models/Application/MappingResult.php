@@ -3,10 +3,13 @@
 namespace App\Models\Application;
 
 use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MappingResult extends Model
 {
+    use HasSnowflakes;
+
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'mapping_result_id';
 
@@ -21,7 +24,7 @@ class MappingResult extends Model
      */
     protected $casts = [
         'id' => 'string',
-        'application_id' => 'integer',
+        'application_id' => 'string',
         'mapping_id' => 'string',
         'output' => 'string',
     ];

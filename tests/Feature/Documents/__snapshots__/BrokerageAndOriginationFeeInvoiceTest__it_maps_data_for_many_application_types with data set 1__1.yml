@@ -2,7 +2,7 @@ isDraft: false
 invoiceToName: 'John Test Doe'
 invoiceToAddress: '262 Marion Road, Netley, South Australia, Australia, 5000'
 invoiceToAbn: ''
-invoiceDate: 01/01/2000
+invoiceDate: 01/01/2020
 referenceNumber: '#REF-123'
 lineItemDescription: 'Brokerage Fee - Customer Invoice'
 totalExGst: $112.20

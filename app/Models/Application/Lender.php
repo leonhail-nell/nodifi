@@ -48,7 +48,8 @@ class Lender extends Model implements LodataReadonly
      * @var array
      */
     protected $casts = [
-        'id' => 'integer',
+        'id' => 'string',
+        'address_id' => 'string',
         'name' => 'string',
         'slug' => 'string',
         'logo' => 'string',

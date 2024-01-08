@@ -1,313 +1,296 @@
 {
-    "additionalProperties": false,
-    "title": "MyCRM Application",
-    "description": "The MyCRM specific transformation of a Nodifi application.",
-    "properties": {
-        "data": {
-            "$id": "application",
+  "additionalProperties": false,
+  "title": "MyCRM Application",
+  "description": "The MyCRM specific transformation of a Nodifi application.",
+  "properties": {
+    "data": {
+      "$id": "application",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64",
+          "example": "1",
+          "readOnly": true
+        },
+        "guid": {
+          "type": "string",
+          "format": "uuid",
+          "example": "0deda609-09c5-42fe-bdca-24d22635bcd8",
+          "readOnly": true
+        },
+        "lixi-id": {
+          "type": "string",
+          "example": "Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
+          "readOnly": true
+        },
+        "mycrm-external-id": {
+          "type": "string",
+          "example": "LoanScenario-472630-",
+          "readOnly": true
+        },
+        "loan-type": {
+          "type": ["string", "null"],
+          "enum": [
+            "Commercial Asset",
+            "Consumer Asset",
+            "Business Funding",
+            "Personal Loan",
+            null
+          ],
+          "readOnly": true
+        },
+        "application-type": {
+          "type": ["string", "null"],
+          "enum": [
+            "Consumer - Individual",
+            "Consumer - Individual - Non Borrowing Spouse",
+            "Consumer - Joint",
+            "Commercial - Company",
+            "Commercial - Partnership",
+            "Commercial - PAYG Chattel Mortgage",
+            "Commercial - Sole Trader",
+            "Commercial - Trust - Individual Trustee",
+            "Commercial - Trust - Company Trustee",
+            null
+          ],
+          "readOnly": true
+        },
+        "type": {
+          "enum": ["Unsecured", "Asset Finance", null],
+          "readOnly": true
+        },
+        "brokerage": {
+          "type": ["number", "null"]
+        },
+        "origination-fee": {
+          "type": ["number", "null"]
+        },
+        "lender-fees": {
+          "type": ["number", "null"]
+        },
+        "base-rate": {
+          "type": ["number", "null"]
+        },
+        "writing-rate": {
+          "type": ["number", "null"]
+        },
+        "repayment-type": {
+          "type": ["string", "null"],
+          "enum": ["Principal and Interest", null],
+          "readOnly": true
+        },
+        "repayment-terms": {
+          "type": ["string", "null"],
+          "enum": ["In Advance", "In Arrears", null]
+        },
+        "rate-type": {
+          "type": ["string", "null"],
+          "enum": ["Fixed"],
+          "readOnly": true
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Draft",
+            "Review",
+            "Closed - Lost",
+            "Closed - Won",
+            "Approved",
+            "Submitted",
+            "Committed"
+          ]
+        },
+        "submitted-date": {
+          "type": ["string", "null"],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2023-03-01"
+        },
+        "approval-date": {
+          "type": ["string", "null"],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2023-03-01"
+        },
+        "settlement-date": {
+          "type": ["string", "null"],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2023-03-01"
+        },
+        "updated-at": {
+          "type": ["string", "null"],
+          "pattern": "\\d{4}-\\d{2}-\\d{2}",
+          "example": "2023-03-01"
+        },
+        "closed-reason": {
+          "type": ["string", "null"],
+          "enum": [
+            "Client not happy with Rate/Repayment",
+            "Closed via SMS Reply",
+            "Contact Info - Number Not Connected",
+            "Contact Info - Wrong Number",
+            "Credit History - 3 or More Pay Day Loans",
+            "Credit History - Bankrupt",
+            "Credit History - Unpaid Defaults",
+            "Deposit Requirements",
+            "Does not meet minimum lender requirements",
+            "Duplicate Case",
+            "Family Emergency",
+            "Home Loan redraw",
+            "Loan Amount / Purpose",
+            "Lost to Bank",
+            "Lost to Broker",
+            "Lost to Cash",
+            "Lost to Dealer",
+            "Minimum commercial requirements",
+            "No Response from Client",
+            "Poor Bank Statement Conduct",
+            "Poor Payment History",
+            "Poor References - Employment",
+            "Poor References - Residential",
+            "Residency Status",
+            "Servicing - Centrelink - NewStart",
+            "Support Documents Not Provided",
+            "Under age",
+            "Undisclosed Debts/Liabilities",
+            null
+          ]
+        },
+        "purpose": {
+          "type": ["string", "null"]
+        },
+        "security-type": {
+          "type": ["string", "null"],
+          "enum": [
+            "Motor Vehicle",
+            "Lesiure Good",
+            "Heavy Vehicles",
+            "Agricultural Machinery",
+            "Yellow Goods",
+            "Other Equipment",
+            null
+          ],
+          "readOnly": true
+        },
+        "lender-reference": {
+          "type": ["string", "null"]
+        },
+        "lender-submission-reference": {
+          "type": ["string", "null"],
+          "readOnly": true
+        },
+        "loan-amount": {
+          "type": ["number", "null"]
+        },
+        "required-loan-amount": {
+          "type": ["number", "null"]
+        },
+        "lender": {
+          "type": ["string", "null"],
+          "enum": [
+            "afs",
+            "alex-bank",
+            "ammf",
+            "angle",
+            "anz",
+            "capital",
+            "finance-one",
+            "first-mac",
+            "flexi",
+            "grow",
+            "latitude",
+            "liberty",
+            "macquarie",
+            "metro",
+            "money-3",
+            "money-place",
+            "morris",
+            "nab",
+            "now-finance",
+            "other",
+            "pepper",
+            "plenti",
+            "resimac",
+            "selfco",
+            "society-one",
+            "westpac",
+            "wisr",
+            null
+          ]
+        },
+        "purchase-price": {
+          "type": ["number", "null"]
+        },
+        "repayment-amount": {
+          "type": ["number", "null"]
+        },
+        "balloon-amount": {
+          "type": ["number", "null"]
+        },
+        "repayment-frequency": {
+          "type": ["string", "null"],
+          "enum": ["Weekly", "Fortnightly", "Monthly", null]
+        },
+        "loan-term": {
+          "type": ["number", "null"],
+          "example": 12
+        },
+        "referrer-commission": {
+          "type": ["number", "null"]
+        },
+        "referral-id": {
+          "type": ["string", "null"],
+          "readOnly": true
+        },
+        "referral-agent": {
+          "type": ["string", "null"],
+          "example": "Johnny Writer",
+          "readOnly": true
+        },
+        "purchases": {
+          "type": ["array"],
+          "items": {
             "type": "object",
-            "additionalProperties": false,
             "properties": {
-                "id": {
-                    "type": "integer",
-                    "example": 1,
-                    "readOnly": true
-                },
-                "guid": {
-                    "type": "string",
-                    "format": "uuid",
-                    "example": "0deda609-09c5-42fe-bdca-24d22635bcd8",
-                    "readOnly": true
-                },
-                "lixi-id": {
-                    "type": "string",
-                    "example": "Lixi-edcf2e5b-9ddd-4d59-bd90-23413ce82f34",
-                    "readOnly": true
-                },
-                "mycrm-external-id": {
-                    "type": "string",
-                    "example": "LoanScenario-472630-",
-                    "readOnly": true
-                },
-                "loan-type": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Commercial Asset",
-                        "Consumer Asset",
-                        "Business Funding",
-                        "Personal Loan",
-                        null
-                    ],
-                    "readOnly": true
-                },
-                "application-type": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Consumer - Individual",
-                        "Consumer - Individual - Non Borrowing Spouse",
-                        "Consumer - Joint",
-                        "Commercial - Company",
-                        "Commercial - Partnership",
-                        "Commercial - PAYG Chattel Mortgage",
-                        "Commercial - Sole Trader",
-                        "Commercial - Trust - Individual Trustee",
-                        "Commercial - Trust - Company Trustee",
-                        null
-                    ],
-                    "readOnly": true
-                },
-               "type": {
-                    "enum": [
-                        "Unsecured",
-                        "Asset Finance",
-                        null
-                    ],
-                    "readOnly": true
-                },
-                "brokerage": {
-                    "type": ["number", "null"]
-                },
-                "origination-fee": {
-                    "type": ["number", "null"]
-                },
-                "lender-fees": {
-                    "type": ["number", "null"]
-                },
-                "base-rate": {
-                    "type": ["number", "null"]
-                },
-                "writing-rate": {
-                    "type": ["number", "null"]
-                },
-                "repayment-type": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Principal and Interest",
-                        null
-                    ],
-                    "readOnly": true
-                },
-                "repayment-terms": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "In Advance",
-                        "In Arrears",
-                        null
-                    ]
-                },
-                "rate-type": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Fixed"
-                    ],
-                    "readOnly": true
-                },
-                "status": {
-                    "type": "string",
-                    "enum": [
-                        "Draft",
-                        "Review",
-                        "Closed - Lost",
-                        "Closed - Won",
-                        "Approved",
-                        "Submitted",
-                        "Committed"
-                    ]
-                },
-                "submitted-date": {
-                    "type": ["string", "null"],
-                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
-                    "example": "2023-03-01"
-                },
-                "approval-date": {
-                    "type": ["string", "null"],
-                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
-                    "example": "2023-03-01"
-                },
-                "settlement-date": {
-                    "type": ["string", "null"],
-                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
-                    "example": "2023-03-01"
-                },
-                "updated-at": {
-                    "type": ["string", "null"],
-                    "pattern": "\\d{4}-\\d{2}-\\d{2}",
-                    "example": "2023-03-01"
-                },
-                "closed-reason": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Client not happy with Rate/Repayment",
-                        "Closed via SMS Reply",
-                        "Contact Info - Number Not Connected",
-                        "Contact Info - Wrong Number",
-                        "Credit History - 3 or More Pay Day Loans",
-                        "Credit History - Bankrupt",
-                        "Credit History - Unpaid Defaults",
-                        "Deposit Requirements",
-                        "Does not meet minimum lender requirements",
-                        "Duplicate Case",
-                        "Family Emergency",
-                        "Home Loan redraw",
-                        "Loan Amount / Purpose",
-                        "Lost to Bank",
-                        "Lost to Broker",
-                        "Lost to Cash",
-                        "Lost to Dealer",
-                        "Minimum commercial requirements",
-                        "No Response from Client",
-                        "Poor Bank Statement Conduct",
-                        "Poor Payment History",
-                        "Poor References - Employment",
-                        "Poor References - Residential",
-                        "Residency Status",
-                        "Servicing - Centrelink - NewStart",
-                        "Support Documents Not Provided",
-                        "Under age",
-                        "Undisclosed Debts/Liabilities",
-                        null
-                    ]
-                },
-                "purpose": {
-                    "type": ["string", "null"]
-                },
-                "security-type": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Motor Vehicle",
-                        "Lesiure Good",
-                        "Heavy Vehicles",
-                        "Agricultural Machinery",
-                        "Yellow Goods",
-                        "Other Equipment",
-                        null
-                    ],
-                    "readOnly": true
-                },
-                "lender-reference": {
-                    "type": ["string", "null"]
-                },
-                "lender-submission-reference": {
-                    "type": ["string", "null"],
-                    "readOnly": true
-                },
-                "loan-amount": {
-                    "type": ["number", "null"]
-                },
-                "required-loan-amount": {
-                    "type": ["number", "null"]
-                },
-                "lender": {
-                    "type": ["string", "null"],
-                    "enum": [
-                      "afs",
-                      "alex-bank",
-                      "ammf",
-                      "angle",
-                      "anz",
-                      "capital",
-                      "finance-one",
-                      "first-mac",
-                      "flexi",
-                      "dynamoney",
-                      "latitude",
-                      "liberty",
-                      "macquarie",
-                      "metro",
-                      "money-3",
-                      "money-place",
-                      "morris",
-                      "nab",
-                      "now-finance",
-                      "other",
-                      "pepper",
-                      "plenti",
-                      "resimac",
-                      "selfco",
-                      "society-one",
-                      "westpac",
-                      "wisr",
-                      null
-                    ]
-                },
-                "purchase-price": {
-                    "type": ["number", "null"]
-                },
-                "repayment-amount": {
-                    "type": ["number", "null"]
-                },
-                "balloon-amount": {
-                    "type": ["number", "null"]
-                },
-                "repayment-frequency": {
-                    "type": ["string", "null"],
-                    "enum": [
-                        "Weekly",
-                        "Fortnightly",
-                        "Monthly",
-                        null
-                    ]
-                },
-                "loan-term": {
-                    "type": ["number", "null"],
-                    "example": 12
-                },
-                "referrer-commission": {
-                    "type": ["number", "null"]
-                },
-                "referral-id": {
-                    "type": ["string", "null"],
-                    "readOnly": true
-                },
-                "referral-agent": {
-                    "type": ["string", "null"],
-                    "example": "Johnny Writer",
-                    "readOnly": true
-                },
-                "purchases": {
-                    "type": ["array"],
-                    "items": {
-                        "type": "object",
-                        "properties": {
-                            "id": {
-                                "type": ["integer"]
-                            },
-                            "description": {
-                                "type": ["string", "null"]
-                            },
-                            "price": {
-                                "type": ["number", "null"]
-                            },
-                            "deposit": {
-                                "type": ["number", "null"]
-                            },
-                            "trade-in-amount": {
-                                "type": ["number", "null"]
-                            },
-                            "payout": {
-                                "type": ["number", "null"]
-                            },
-                            "required-loan-amount": {
-                                "type": ["number", "null"]
-                            },
-                            "security-type": {
-                              "type": ["string"],
-                              "enum": [
-                                  "Motor Vehicle",
-                                  "Lesiure Good",
-                                  "Heavy Vehicles",
-                                  "Agricultural Machinery",
-                                  "Yellow Goods",
-                                  "Other Equipment"
-                              ]
-                            }
-                        }
-                    }
-                }
+              "id": {
+                "type": "string",
+                "format": "int64",
+                "example": "1"
+              },
+              "description": {
+                "type": ["string", "null"]
+              },
+              "price": {
+                "type": ["number", "null"]
+              },
+              "deposit": {
+                "type": ["number", "null"]
+              },
+              "trade-in-amount": {
+                "type": ["number", "null"]
+              },
+              "payout": {
+                "type": ["number", "null"]
+              },
+              "required-loan-amount": {
+                "type": ["number", "null"]
+              },
+              "security-type": {
+                "type": ["string"],
+                "enum": [
+                  "Motor Vehicle",
+                  "Lesiure Good",
+                  "Heavy Vehicles",
+                  "Agricultural Machinery",
+                  "Yellow Goods",
+                  "Other Equipment"
+                ]
+              }
             }
+          }
         }
-    },
-    "required": [
-        "data"
-    ]
+      }
+    }
+  },
+  "required": ["data"]
 }

@@ -47,11 +47,14 @@ use App\User;
 use Database\Seeders\Terms\TermSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
+use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 class SubmittableConsumerApplicationsTestSeeder extends Seeder
 {
+    use InteractsWithTime;
+
     public const APPLICATION_UNSECURED_PLENTI = '8a96dbf7-0b21-41c3-a51f-233d6c6f4802';
 
     public const APPLICATION_SECURED_PLENTI = '62553a2f-a5e7-4fa2-81e5-1c9372e6bbf4';
@@ -102,6 +105,9 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         LenderSlug $lender,
         ?LoanType $loanType = null
     ): void {
+        // Advance time slightly on each call to avoid snowflake collisions
+        $this->travel(1)->second();
+
         $loanType ??= LoanType::unsecured();
 
         $loanReason = 'Travel';
@@ -454,15 +460,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => 'St',
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income1);
+        $currentAddress->incomes()->save($income1);
 
         $primary->incomes()->save(
             $income4 = Income::factory()->states([$otherIncomeState])->create([
@@ -490,15 +488,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => 'St',
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income4);
+        $currentAddress->incomes()->save($income4);
 
         $primary->incomes()->save(
             $income2 = Income::factory()->states([$otherIncomeState])->create([
@@ -535,15 +525,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => $streetType,
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income2);
+        $currentAddress->incomes()->save($income2);
 
         $secondary->incomes()->save(
             $income3 = Income::factory()->currentPaygEmployment()->create([
@@ -572,15 +554,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => 'St',
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income3);
+        $currentAddress->incomes()->save($income3);
 
         // Expenses
         $expense1 = $primary->expenses()->save(

@@ -13,7 +13,7 @@ use Spatie\LaravelData\Data;
 class OccupancyData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public ?OccupancySituation $occupancySituation,
         public ?ResidentialSituation $residentialSituation,
         public string $address,

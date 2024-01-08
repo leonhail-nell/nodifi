@@ -6,10 +6,10 @@ use App\Lenders\Integrations\Wisr\Requests\DraftLoanApplicationRequest;
 use App\Lenders\Integrations\Wisr\Requests\RequestRateEstimateRequest;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -21,12 +21,13 @@ class WisrTest extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     protected function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2022-11-01');
 
-        Carbon::setTestNow('2022-11-01');
+        parent::setUp();
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 

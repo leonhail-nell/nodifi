@@ -18,7 +18,7 @@ use Spatie\LaravelData\Data;
 class PurchaseData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public ?KindData $kind,
         public string $parentKindId,
         public ?Condition $condition,

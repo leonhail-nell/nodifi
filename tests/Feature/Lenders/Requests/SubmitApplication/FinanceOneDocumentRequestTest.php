@@ -5,10 +5,10 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 use App\Lenders\Integrations\FinanceOne\Requests\SubmitDocumentRequest;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -20,12 +20,13 @@ class FinanceOneDocumentRequestTest extends TenantedTestCase
 {
     use HasPayloads;
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     public function setUp(): void
     {
-        parent::setUp();
+        $this->travelTo('2023-05-08');
 
-        Carbon::setTestNow('2023-05-08');
+        parent::setUp();
 
         $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
 

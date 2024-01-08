@@ -17,11 +17,13 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class SendBidDocumentToSignTest extends TenantedTestCase
 {
     use WithFaker;
+    use MocksSnowflakes;
 
     /** @test */
     public function it_sends_bid_pdf_to_sign_by_the_applicant_and_broker()

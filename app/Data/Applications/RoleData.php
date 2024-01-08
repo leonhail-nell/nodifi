@@ -16,7 +16,7 @@ use Spatie\LaravelData\DataCollection;
 class RoleData extends Data
 {
     public function __construct(
-        public int $key,
+        public string $key,
         public RoleType $type,
         public ?KindData $kind,
         public ?KindData $parentKind,

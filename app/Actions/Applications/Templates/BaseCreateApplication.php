@@ -14,7 +14,7 @@ use App\Nodifi\Services\CalculateService;
 
 abstract class BaseCreateApplication
 {
-    protected function createEmptyApplication(int $groupId, int $ownerUserId): Models\Application
+    protected function createEmptyApplication(string $groupId, string $ownerUserId): Models\Application
     {
         return Models\Application::forceCreate([
             'group_id' => $groupId,

@@ -68,7 +68,7 @@ final class Expense extends DataTransferObject
         ]);
     }
 
-    public function setId(int $id, string $type): static
+    public function setId(string $id, string $type): static
     {
         $this->id = '{expense-'.Str::kebab($type).'-'.$id.'}';
 

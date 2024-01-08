@@ -14,6 +14,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\User;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Http\Request;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 class GetSubmissionsTestRequest extends ListApplicationsRequest
@@ -26,6 +27,7 @@ class GetSubmissionsTestRequest extends ListApplicationsRequest
 class GetSubmissionsTest extends TenantedTestCase
 {
     use InteractsWithTime;
+    use MocksSnowflakes;
 
     private GetSubmissions $action;
 

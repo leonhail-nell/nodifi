@@ -6,10 +6,13 @@ use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use Illuminate\Support\Arr;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 abstract class ApplicationInfoService extends TenantedTestCase
 {
+    use MocksSnowflakes;
+
     public string $summariseService;
 
     public array $expectedResultStructure = [];

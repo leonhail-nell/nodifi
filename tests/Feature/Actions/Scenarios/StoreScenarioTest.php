@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Event;
 use Spatie\Snapshots\MatchesSnapshots;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -22,6 +23,7 @@ use Tests\TenantedTestCase;
 class StoreScenarioTest extends TenantedTestCase
 {
     use MatchesSnapshots;
+    use MocksSnowflakes;
 
     /**
      * @test
