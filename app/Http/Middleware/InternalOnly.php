@@ -12,10 +12,10 @@ class InternalOnly
     public const IP_WHITELIST = [
         // Nodifi - Netley
         '27.33.118.226',
-        // Lisa
-        '101.186.129.123',
         // LMG Melbourne Office
         '103.12.130.163',
+        // Steve Sadauskas
+        '203.121.197.146',
     ];
 
     /**
