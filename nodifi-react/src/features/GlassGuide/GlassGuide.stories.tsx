@@ -1,10 +1,5 @@
 import { BaseDrawer, GlassGuide } from '@/components';
 import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
-import { Button } from '@mui/material';
-import type { Meta, StoryObj } from '@storybook/react';
-import { HttpResponse, http } from 'msw';
-import { GlassGuideFeature } from './GlassGuide.component';
 import {
   GlassGuideAutoDetails,
   GlassGuideKilometerAdjustment,
@@ -13,7 +8,12 @@ import {
   GlassGuideVariant,
   GlassGuideVehicleSpecificationFixture,
   GlassGuideYears,
-} from './GlassGuide.fixtures';
+} from '@/features';
+import { useModal } from '@/hooks';
+import { Button } from '@mui/material';
+import type { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
+import { GlassGuideFeature } from './GlassGuide.component';
 
 const meta = {
   title: 'Features/Glasses Guide/Glasses Guide',

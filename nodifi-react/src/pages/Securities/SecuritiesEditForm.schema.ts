@@ -1,6 +1,6 @@
 import { additionalInformationSchema } from '@/components/Blocks/common/AdditionalInformation';
+import { securityDetailsSchema } from '@/components/Blocks/common/SecurityDetails';
 import { vendorDetailsSchema } from '@/components/Blocks/common/VendorDetails';
-import { securityDetailsSchema } from '@/components/Securities/SecurityDetails.schema';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { z } from 'zod';
 

@@ -8,6 +8,10 @@ import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { SecurityDetailsSchemaType } from './SecurityDetails.schema';
 
+export type SecurityDetails = {
+  securityDetails: SecurityDetailsSchemaType;
+};
+
 export const SecurityDetails = memo(() => {
   const [vehicle, setVehicle] = useState<App.Data.GlassGuide.AutoDetailsData>();
   const [kilometers, setKilometers] = useState<number>();
@@ -18,9 +22,7 @@ export const SecurityDetails = memo(() => {
     register,
     setValue,
     watch,
-  } = useFormContext<{
-    securityDetails: SecurityDetailsSchemaType;
-  }>();
+  } = useFormContext<SecurityDetails>();
 
   const handleSelectVehicle = useCallback(
     (vehicle: App.Data.GlassGuide.AutoDetailsData) => {

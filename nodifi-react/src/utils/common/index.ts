@@ -1,5 +1,6 @@
 export * from './createId';
 export * from './formatAbnAcn';
+export * from './formatCurrency';
 export * from './getTradeValues';
 export * from './isNumber';
 export * from './itemExistsDoesNotExist';

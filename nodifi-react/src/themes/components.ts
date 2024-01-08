@@ -22,7 +22,7 @@ export const componentsOverride = (theme: Theme) => {
     Typography(theme),
     Button(theme),
     Select(theme),
-    FormLabel(theme),
+    FormLabel(),
     FormHelperText(theme),
     CssBaseline(theme),
     Autocomplete(theme),
