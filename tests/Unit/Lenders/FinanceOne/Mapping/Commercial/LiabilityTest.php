@@ -7,6 +7,7 @@ use App\Lenders\Integrations\FinanceOne\Enum\CreditFacility;
 use App\Lenders\Integrations\FinanceOne\Enum\StandardLiability;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
+use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use App\Nodifi\Money\Money;
 use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
 
@@ -18,13 +19,20 @@ use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
  */
 class LiabilityTest extends ApplicationSubmissionTest
 {
-    /** @test */
-    public function it_correctly_maps_the_general_liability()
-    {
+    /**
+     * @test
+     *
+     * @dataProvider standardLiabilityProvider
+     */
+    public function it_correctly_maps_the_general_liability(
+        string $standardLiability,
+        string $expected
+    ) {
         $business = $this->application->primaryBusiness();
 
         $business->liabilities()->save(
-            Liability::factory()->mortgageInvestment()->create([
+            Liability::factory()->create([
+                'kind_id' => (string) LiabilityKind::$standardLiability(),
                 'interest_rate' => 3.75,
                 'to_be_paid_out' => 'Yes',
                 'financial_institution' => 'AMP',
@@ -42,7 +50,7 @@ class LiabilityTest extends ApplicationSubmissionTest
             $this->application->primaryBusiness()
         );
 
-        $this->assertSame(StandardLiability::mortgage(), $liability->general[0]->type);
+        $this->assertSame(StandardLiability::$expected(), $liability->general[0]->type);
         $this->assertEquals(Money::make(4000), $liability->general[0]->balance);
         $this->assertSame('AMP', $liability->general[0]->owedTo);
         $this->assertEquals(Money::make(0), $liability->general[0]->monthlyPayment);
@@ -76,6 +84,15 @@ class LiabilityTest extends ApplicationSubmissionTest
         $this->assertEquals(Money::make(1000), $liability->creditFacilities[0]->balance);
         $this->assertSame('Latitude', $liability->creditFacilities[0]->owedTo);
 
+    }
+
+    public function standardLiabilityProvider(): array
+    {
+        return [
+            'Other Liability' => ['otherLiability', 'otherLiability'],
+            'Mortgage' => ['mortgageInvestment', 'mortgage'],
+            'Payday Loan' => ['payDayLoan', 'payDayLoan'],
+        ];
     }
 
 }
