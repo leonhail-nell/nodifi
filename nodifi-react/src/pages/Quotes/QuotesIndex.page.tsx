@@ -15,9 +15,9 @@ export const QuotesIndex = () => {
   const deleteQuote = useDeleteQuote();
   const [filter, setFilter] = useState('');
   const [open, setOpen] = useState(false);
-  const [selectedQuoteId, setSelectedQuoteId] = useState<number | undefined>();
+  const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
 
-  const handleClickOpen = (id: number, e: MouseEvent) => {
+  const handleClickOpen = (id: string, e: MouseEvent) => {
     e.stopPropagation();
     setSelectedQuoteId(id);
     setOpen(true);
@@ -37,7 +37,7 @@ export const QuotesIndex = () => {
         quote.user.toLowerCase().includes(filter.toLowerCase())
     ) ?? [];
 
-  const handleClickQuote = (id: number) => {
+  const handleClickQuote = (id: string) => {
     navigate(`../quotes/${id}`);
   };
 

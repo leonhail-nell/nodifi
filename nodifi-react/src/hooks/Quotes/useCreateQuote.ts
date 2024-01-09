@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
 
 export interface CreateQuoteRequest {
-  id?: number;
+  id?: string;
   loanProduct?: string;
   name?: string;
   description?: string;

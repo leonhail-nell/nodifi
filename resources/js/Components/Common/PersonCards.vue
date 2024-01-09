@@ -13,7 +13,7 @@ const emit = defineEmits<{
   (event: 'select', payload?: App.Data.Applications.PersonData | App.Data.Applications.ApplicationData): void;
 }>();
 
-const isSelected = (personId: number) => props.selected.id === personId;
+const isSelected = (personId: string) => props.selected.id === personId;
 </script>
 
 <template>
@@ -21,11 +21,11 @@ const isSelected = (personId: number) => props.selected.id === personId;
     <Card
       v-if="grouped && people.length > 1"
       class="col-span-1 transition-all hover:cursor-pointer hover:drop-shadow-md"
-      :class="isSelected(application?.id as number) && '!bg-primary-500'"
+      :class="isSelected(application?.id as string) && '!bg-primary-500'"
       @click="emit('select', application)"
     >
       <template #title>
-        <p :class="isSelected(application?.id as number) && 'text-white'">Household</p>
+        <p :class="isSelected(application?.id as string) && 'text-white'">Household</p>
       </template>
     </Card>
 

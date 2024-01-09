@@ -8,7 +8,7 @@ import { onMounted, ref } from 'vue';
 const props = withDefaults(
   defineProps<{
     modelValue?: App.Data.Groups.GroupListData;
-    user?: number;
+    user?: string;
     disabled?: boolean;
   }>(),
   { modelValue: undefined, user: undefined, disabled: false }

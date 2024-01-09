@@ -1,8 +1,8 @@
 import { type TypeOfEnumsScenariosScenarioType } from '@/Types';
 
 export type ScenarioBase = {
-  owner: number | undefined;
-  group: number | undefined;
+  owner: string | undefined;
+  group: string | undefined;
   type: TypeOfEnumsScenariosScenarioType;
 };
 

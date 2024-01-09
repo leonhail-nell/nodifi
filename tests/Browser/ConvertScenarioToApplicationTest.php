@@ -123,7 +123,6 @@ class ConvertScenarioToApplicationTest extends TenantedDuskTestCase
                 ->on(new ListDraftsPage)
                 ->waitForTransition()
                 ->assertSee('Scenario "Test Scenario" Converted to Application')
-                ->assertSee('Application #1')
                 ->assertSee('CO-PILOT');
         });
     }

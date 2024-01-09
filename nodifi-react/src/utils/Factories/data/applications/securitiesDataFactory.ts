@@ -12,7 +12,7 @@ import { faker } from '@faker-js/faker';
 class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
   protected override definition() {
     return {
-      id: faker.helpers.unique(faker.number.int),
+      id: faker.helpers.unique(faker.string.uuid),
       kind: KindDataFactory.create(),
       parentKindId: '9-15',
       condition: faker.helpers.objectValue(NodifiEnumValuesCondition),

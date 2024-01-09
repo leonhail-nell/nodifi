@@ -10,10 +10,10 @@ export const CreateQuote = () => {
   const quotes = useGetQuotes({ template: 1, rowsPerPage: 8 });
   const deleteQuote = useDeleteQuote();
   const [open, setOpen] = useState(false);
-  const [selectedQuoteId, setSelectedQuoteId] = useState<number | undefined>();
+  const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
 
   const handleClickOpen = useCallback(
-    (id: number) => {
+    (id: string) => {
       setSelectedQuoteId(id);
       setOpen(true);
     },

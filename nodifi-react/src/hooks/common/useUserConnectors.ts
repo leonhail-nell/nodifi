@@ -2,13 +2,13 @@ import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
 interface UserConnectorsQuery {
-  [query: string]: number | undefined;
+  [query: string]: string | undefined;
 }
 
 export interface UserConnectorsData {
-  id: string | number;
+  id: string;
   type: string;
-  'owner-user-id': string | number;
+  'owner-user-id': string;
 }
 
 export interface UserConnectorsResponse {

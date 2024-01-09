@@ -16,7 +16,7 @@ import { z } from 'zod';
 export const quoteFormSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal(QuoteType.personal),
-    id: z.number().optional(),
+    id: z.string().optional(),
     template: z.boolean().optional(),
     results: z.any(),
     templateDetails: z.object({
@@ -30,7 +30,7 @@ export const quoteFormSchema = z.discriminatedUnion('type', [
   }),
   z.object({
     type: z.literal(QuoteType.business),
-    id: z.number().optional(),
+    id: z.string().optional(),
     template: z.boolean().optional(),
     results: z.any(),
     templateDetails: z.object({

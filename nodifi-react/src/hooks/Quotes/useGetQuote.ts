@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { transformQuote } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetQuote = (id?: number, enabled: boolean = true) => {
+export const useGetQuote = (id?: string, enabled: boolean = true) => {
   const { client } = useHttpClientContext();
 
   return useQuery({

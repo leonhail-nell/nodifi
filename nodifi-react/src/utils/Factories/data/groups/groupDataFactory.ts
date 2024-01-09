@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker';
 class Factory extends BaseFactory<App.Data.Groups.GroupData> {
   protected override definition() {
     return {
-      id: faker.helpers.unique(faker.number.int),
+      id: faker.helpers.unique(faker.string.uuid),
       name: faker.lorem.word(),
       slug: faker.lorem.slug(),
       groupType: null,

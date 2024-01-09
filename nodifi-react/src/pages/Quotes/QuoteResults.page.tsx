@@ -9,11 +9,10 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const QuoteResultsPage = () => {
-  // Hooks
   const { id } = useParams();
   const [saved, setSaved] = useState(true);
   const [formState, setFormState] = useState<QuoteFormSchemaType | undefined>();
-  const quote = useGetQuote(Number(id), saved);
+  const quote = useGetQuote(id, saved);
   const runQuote = useRunQuote(formState);
   const editQuote = useEditQuote();
   const createQuote = useCreateQuote();
@@ -80,7 +79,7 @@ export const QuoteResultsPage = () => {
   const handleGeneratePdf = useCallback(
     async (lenders: string[]) => {
       if (id) {
-        await generateQuotePdf.mutateAsync({ id: Number(id), lenders });
+        await generateQuotePdf.mutateAsync({ id, lenders });
       }
     },
     [id, generateQuotePdf]
@@ -101,7 +100,7 @@ export const QuoteResultsPage = () => {
         editQuote.mutate(
           transformQuoteForMutation({
             ...quote,
-            id: Number(id),
+            id: id,
           })
         );
       }

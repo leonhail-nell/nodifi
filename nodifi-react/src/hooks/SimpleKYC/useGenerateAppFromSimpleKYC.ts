@@ -2,11 +2,11 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
 
 export interface GenerateAppFromSimpleKYCRequest {
-  group: number;
+  group: string;
 }
 
 export interface GenerateAppFromSimpleKYCData {
-  id: number;
+  id: string;
   name: string;
   links: unknown;
 }

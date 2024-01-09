@@ -213,7 +213,7 @@ export const QuoteWizardPage = () => {
     return !isForBusiness ? ApplicantSituationForm : ApplicantSituationFormCommercial;
   }, [isForBusiness]);
 
-  const handleGeneratePdf = async (lenders: string[], name?: string, id?: number) => {
+  const handleGeneratePdf = async (lenders: string[], name?: string, id?: string) => {
     let quoteSetting;
 
     if (!id) {

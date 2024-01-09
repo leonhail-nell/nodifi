@@ -70,8 +70,8 @@ const stepper = useStepper({
 });
 const form = useForm<ScenarioForm>({
   type: EnumsScenariosScenarioType.Consumer,
-  owner: 0,
-  group: 0,
+  owner: '0',
+  group: '0',
   abn: '',
   gst: false,
   name: '',

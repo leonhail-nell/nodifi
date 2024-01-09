@@ -13,7 +13,7 @@ import { MoneyDataFactory } from '../moneyDataFactory';
 class Factory extends BaseFactory<App.Data.Applications.ApplicationData> {
   protected override definition() {
     return {
-      id: faker.helpers.unique(faker.number.int),
+      id: faker.helpers.unique(faker.string.uuid),
       guid: faker.helpers.unique(faker.string.uuid),
       ownerUsername: faker.internet.userName(),
       ownerFirstName: faker.person.firstName(),

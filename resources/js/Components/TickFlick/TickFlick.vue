@@ -13,8 +13,8 @@ import { computed, ref } from 'vue';
 import type { Acknowledgement } from './RequirementsStep.vue';
 
 const form = useForm<{
-  group_id?: number;
-  owner_user_id?: number;
+  group_id?: string;
+  owner_user_id?: string;
   loan_type: string;
   application_type: string;
   finance_for_business_purposes: 'No' | 'Yes';

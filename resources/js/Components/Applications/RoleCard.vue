@@ -6,7 +6,7 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (event: 'select', payload?: { id: number; type: TypeOfEnumsApplicationsRoleType }): void;
+  (event: 'select', payload?: { id: string; type: TypeOfEnumsApplicationsRoleType }): void;
 }>();
 </script>
 

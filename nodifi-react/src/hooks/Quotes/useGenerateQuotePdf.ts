@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
 
 export type GenerateQuotePdfRequest = {
-  id: number;
+  id: string;
   lenders: string[];
 };
 
