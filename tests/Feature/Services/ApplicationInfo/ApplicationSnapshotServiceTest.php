@@ -246,7 +246,7 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoService
         $this->assertSame('Jane Smith', $primaryApplicant);
     }
 
-    public function commercialIndividualAppTypeProvider()
+    public static function commercialIndividualAppTypeProvider()
     {
         return [
             'PAYG Chattel Mortgage' => ['2-5'],

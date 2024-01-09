@@ -1,9 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
-namespace Tests\Feature\Controllers\Pages\Settings;
-
 use App\Actions\Group\UpdateGroupLogo;
 use App\Models\Application\Group;
 use Illuminate\Http\UploadedFile;
@@ -12,199 +9,180 @@ use Inertia\Testing\AssertableInertia;
 use Mockery\MockInterface;
 use Tests\TenantedTestCase;
 
-/**
- * @group GroupSettings
- */
-class GroupLogoControllerTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_returns_error_with_file_size_under_1_byte()
-    {
-        $file = UploadedFile::fake()->create('group_logo.png', 0);
-        $user = $this->resolveActor('group_app_manager');
+uses(TenantedTestCase::class)
+    ->group('GroupSettings');
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $user->groups->first()->id))
-            ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
-                'logo' => $file,
-            ])
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('errors.logo', 'The logo must be between 1 and 2000000 kilobytes.')
-            );
-    }
+it('returns error with file size under 1 byte', function () {
+    $file = UploadedFile::fake()->create('group_logo.png', 0);
+    $user = $this->resolveActor('group_app_manager');
 
-    /** @test */
-    public function it_returns_error_with__file_size_over_2_megabyte()
-    {
-        $file = UploadedFile::fake()->create('group_logo.png', 2000001);
-        $user = $this->resolveActor('group_app_manager');
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $user->groups->first()->id))
+        ->followingRedirects()
+        ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
+            'logo' => $file,
+        ])
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('errors.logo', 'The logo must be between 1 and 2000000 kilobytes.')
+        );
+});
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $user->groups->first()->id))
-            ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
-                'logo' => $file,
-            ])
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('errors.logo', 'The logo must be between 1 and 2000000 kilobytes.')
-            );
-    }
+it('returns error with  file size over 2 megabyte', function () {
+    $file = UploadedFile::fake()->create('group_logo.png', 2000001);
+    $user = $this->resolveActor('group_app_manager');
 
-    /** @test */
-    public function it_uploads_file_and_returns_success_notification()
-    {
-        Storage::fake();
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $user->groups->first()->id))
+        ->followingRedirects()
+        ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
+            'logo' => $file,
+        ])
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('errors.logo', 'The logo must be between 1 and 2000000 kilobytes.')
+        );
+});
 
-        $file = UploadedFile::fake()->create('group_logo.png', 500);
-        $user = $this->resolveActor('group_app_manager');
+it('uploads file and returns success notification', function () {
+    Storage::fake();
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $user->groups->first()->id))
-            ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
-                'logo' => $file,
-            ])
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+    $file = UploadedFile::fake()->create('group_logo.png', 500);
+    $user = $this->resolveActor('group_app_manager');
 
-        Storage::assertExists(Group::find(1)->settings->theme->logoPath);
-    }
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $user->groups->first()->id))
+        ->followingRedirects()
+        ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
+            'logo' => $file,
+        ])
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('notification.type', 'success')
+            ->where('notification.title', 'Group Settings Updated')
+            ->where('notification.message', 'The group settings were successfully updated')
+        );
 
-    /** @test */
-    public function it_deletes_file_and_returns_success_notification()
-    {
-        Storage::fake();
+    Storage::assertExists(Group::find(1)->settings->theme->logoPath);
+});
 
-        $file = UploadedFile::fake()->create('group_logo.png', 500);
-        $user = $this->resolveActor('group_app_manager');
+it('deletes file and returns success notification', function () {
+    Storage::fake();
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $user->groups->first()->id))
-            ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
-                'logo' => $file,
-            ])
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+    $file = UploadedFile::fake()->create('group_logo.png', 500);
+    $user = $this->resolveActor('group_app_manager');
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $user->groups->first()->id))
-            ->followingRedirects()
-            ->delete(route('inertia.settings.group.logo.store', $user->groups->first()->id))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'success')
-                ->where('notification.title', 'Group Settings Updated')
-                ->where('notification.message', 'The group settings were successfully updated')
-            );
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $user->groups->first()->id))
+        ->followingRedirects()
+        ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
+            'logo' => $file,
+        ])
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('notification.type', 'success')
+            ->where('notification.title', 'Group Settings Updated')
+            ->where('notification.message', 'The group settings were successfully updated')
+        );
 
-        $group = Group::find(1);
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $user->groups->first()->id))
+        ->followingRedirects()
+        ->delete(route('inertia.settings.group.logo.store', $user->groups->first()->id))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('notification.type', 'success')
+            ->where('notification.title', 'Group Settings Updated')
+            ->where('notification.message', 'The group settings were successfully updated')
+        );
 
-        $this->assertNull($group->settings->theme->logoPath);
+    $group = Group::find(1);
 
-        Storage::assertMissing($group->settings->theme->logoPath);
-    }
+    expect($group->settings->theme->logoPath)->toBeNull();
 
-    /** @test */
-    public function it_fails_to_delete_file_and_returns_failed_notification()
-    {
-        Storage::partialMock()->makePartial();
+    Storage::assertMissing($group->settings->theme->logoPath);
+});
 
-        Storage::shouldReceive('delete')
-            ->once()
-            ->andReturnFalse();
+it('fails to delete file and returns failed notification', function () {
+    Storage::partialMock()->makePartial();
 
-        Storage::shouldReceive('url')
-            ->andReturn('');
+    Storage::shouldReceive('delete')
+        ->once()
+        ->andReturnFalse();
 
-        $user = $this->resolveActor('group_app_manager');
+    Storage::shouldReceive('url')
+        ->andReturn('');
 
-        $group = $user->groups->first();
-        $group->settings->theme->logoPath = 'foo';
-        $group->save();
+    $user = $this->resolveActor('group_app_manager');
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $group->id))
-            ->followingRedirects()
-            ->delete(route('inertia.settings.group.logo.store', $group->id))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'error')
-                ->where('notification.title', 'Group Settings Failed To Update')
-                ->where('notification.message', 'Something went wrong, please try again.')
-            );
+    $group = $user->groups->first();
+    $group->settings->theme->logoPath = 'foo';
+    $group->save();
 
-        $this->assertEquals('foo', $group->settings->theme->logoPath);
-    }
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $group->id))
+        ->followingRedirects()
+        ->delete(route('inertia.settings.group.logo.store', $group->id))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('notification.type', 'error')
+            ->where('notification.title', 'Group Settings Failed To Update')
+            ->where('notification.message', 'Something went wrong, please try again.')
+        );
 
-    /** @test */
-    public function it_fails_to_upload_file_and_returns_failed_notification()
-    {
-        Storage::fake();
+    expect($group->settings->theme->logoPath)->toEqual('foo');
+});
 
-        $this->partialMock(UpdateGroupLogo::class, function (MockInterface $mock) {
-            $mock->shouldAllowMockingProtectedMethods();
-            $mock->shouldReceive('storeLogo')->once()->andReturnFalse();
-        });
+it('fails to upload file and returns failed notification', function () {
+    Storage::fake();
 
-        $file = UploadedFile::fake()->create('group_logo.png', 500);
-        $user = $this->resolveActor('group_app_manager');
+    $this->partialMock(UpdateGroupLogo::class, function (MockInterface $mock) {
+        $mock->shouldAllowMockingProtectedMethods();
+        $mock->shouldReceive('storeLogo')->once()->andReturnFalse();
+    });
 
-        $this
-            ->actingAs($user)
-            ->from(route('inertia.settings.group', $user->groups->first()->id))
-            ->followingRedirects()
-            ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
-                'logo' => $file,
-            ])
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Settings/GroupSettingsPage')
-                ->where('notification.type', 'error')
-                ->where('notification.title', 'Group Settings Failed To Update')
-                ->where('notification.message', 'Something went wrong, please try again.')
-            );
+    $file = UploadedFile::fake()->create('group_logo.png', 500);
+    $user = $this->resolveActor('group_app_manager');
 
-        $this->assertNull(Group::find(1)->settings->theme->logoPath);
+    $this
+        ->actingAs($user)
+        ->from(route('inertia.settings.group', $user->groups->first()->id))
+        ->followingRedirects()
+        ->post(route('inertia.settings.group.logo.store', $user->groups->first()->id), [
+            'logo' => $file,
+        ])
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Settings/GroupSettingsPage')
+            ->where('notification.type', 'error')
+            ->where('notification.title', 'Group Settings Failed To Update')
+            ->where('notification.message', 'Something went wrong, please try again.')
+        );
 
-        Storage::assertDirectoryEmpty("groups/{$user->groups->first()->slug}/logos");
-    }
+    expect(Group::find(1)->settings->theme->logoPath)->toBeNull();
 
-    /**
-     * @test
-     */
-    public function it_forbids_if_user_cannot_update_group(): void
-    {
-        Storage::fake();
+    Storage::assertDirectoryEmpty("groups/{$user->groups->first()->slug}/logos");
+});
 
-        $file = UploadedFile::fake()->create('group_logo.png', 500);
+it('forbids if user cannot update group', function () {
+    Storage::fake();
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->post(route('inertia.settings.group.logo.store', Group::factory()->create()->id), [
-                'logo' => $file,
-            ])
-            ->assertForbidden();
-    }
-}
+    $file = UploadedFile::fake()->create('group_logo.png', 500);
+
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->post(route('inertia.settings.group.logo.store', Group::factory()->create()->id), [
+            'logo' => $file,
+        ])
+        ->assertForbidden();
+});

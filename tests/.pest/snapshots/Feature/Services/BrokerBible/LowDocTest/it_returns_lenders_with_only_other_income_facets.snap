@@ -1,0 +1,142 @@
+{
+    "data": [
+        {
+            "name": "The Prime Lender",
+            "logo": "lender-logo-theprimelender",
+            "categories": [
+                "prime"
+            ],
+            "applicant-types": [
+                "Consumer"
+            ],
+            "loan-types": [
+                "Secured"
+            ],
+            "box-folder-id": null,
+            "facets": {
+                "commercial": [],
+                "consumer": {
+                    "abn-length": {
+                        "applicant-type": "Consumer",
+                        "name": null,
+                        "data": {
+                            "low-doc": {
+                                "label": "2 Years",
+                                "summary": "Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications"
+                            }
+                        }
+                    },
+                    "defaults": {
+                        "applicant-type": "Consumer",
+                        "name": null,
+                        "data": {
+                            "low-doc": {
+                                "label": "No",
+                                "summary": "Applicant cannot have any defaults on file to be eligible for low doc loans"
+                            }
+                        }
+                    },
+                    "max-vehicle-age": {
+                        "applicant-type": "Consumer",
+                        "name": null,
+                        "data": {
+                            "low-doc": {
+                                "label": "15 Years",
+                                "summary": "Vehicle must be under 15 years of age and the end of the loan term"
+                            }
+                        }
+                    }
+                }
+            },
+            "contacts": {
+                "Broker Support": [
+                    {
+                        "name": "Myrna Reichel",
+                        "type": "Broker Support",
+                        "email": "jenkins.weston@example.com",
+                        "phone": "(03) 9753 7392",
+                        "position": "Manager"
+                    }
+                ],
+                "Customer Support": [
+                    {
+                        "name": "Angeline Towne",
+                        "type": "Customer Support",
+                        "email": "prohaska.geovanni@example.org",
+                        "phone": "07-7555-2229",
+                        "position": "Manager"
+                    }
+                ],
+                "Individual": {
+                    "New South Wales": [
+                        {
+                            "name": "Raymond Vandervort I",
+                            "type": "Individual",
+                            "email": "mtorp@example.com",
+                            "phone": "0647-8117",
+                            "position": "Janitor"
+                        },
+                        {
+                            "name": "Denice Sy",
+                            "type": "Individual",
+                            "email": "denice.sy@example.com",
+                            "phone": "02-7935-2329",
+                            "position": "Staff"
+                        }
+                    ],
+                    "South Australia": [
+                        {
+                            "name": "Raymond Vandervort I",
+                            "type": "Individual",
+                            "email": "mtorp@example.com",
+                            "phone": "0647-8117",
+                            "position": "Janitor"
+                        }
+                    ],
+                    "Tasmania": [
+                        {
+                            "name": "Dr. Nicklaus Abbott III",
+                            "type": "Individual",
+                            "email": "evie.goyette@example.com",
+                            "phone": "(08) 8994 3849",
+                            "position": "Doctor"
+                        }
+                    ],
+                    "Victoria": [
+                        {
+                            "name": "Dr. Nicklaus Abbott III",
+                            "type": "Individual",
+                            "email": "evie.goyette@example.com",
+                            "phone": "(08) 8994 3849",
+                            "position": "Doctor"
+                        },
+                        {
+                            "name": "Denice Sy",
+                            "type": "Individual",
+                            "email": "denice.sy@example.com",
+                            "phone": "02-7935-2329",
+                            "position": "Staff"
+                        }
+                    ],
+                    "Queensland": [
+                        {
+                            "name": "Dr. Nicklaus Abbott III",
+                            "type": "Individual",
+                            "email": "evie.goyette@example.com",
+                            "phone": "(08) 8994 3849",
+                            "position": "Doctor"
+                        },
+                        {
+                            "name": "Denice Sy",
+                            "type": "Individual",
+                            "email": "denice.sy@example.com",
+                            "phone": "02-7935-2329",
+                            "position": "Staff"
+                        }
+                    ]
+                }
+            },
+            "tags": null
+        }
+    ]
+}

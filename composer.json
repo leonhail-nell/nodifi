@@ -1,191 +1,186 @@
 {
-    "name": "laravel/laravel",
-    "type": "project",
-    "description": "The Laravel Framework.",
-    "keywords": [
-        "framework",
-        "laravel"
-    ],
-    "license": "MIT",
-    "repositories": {
-        "nova": {
-            "type": "composer",
-            "url": "https://nova.laravel.com"
-        },
-        "json-api-testing": {
-            "type": "git",
-            "url": "https://github.com/positivegroup/json-api-testing.git"
-        },
-        "utils-object": {
-            "type": "git",
-            "url": "https://github.com/positivegroup/utils-object.git"
-        },
-        "json-api": {
-            "type": "git",
-            "url": "https://github.com/positivegroup/json-api.git"
-        },
-        "laravel-json-api": {
-            "type": "git",
-            "url": "https://github.com/positivegroup/laravel-json-api.git"
-        },
-        "json-schema-assertions": {
-            "type": "git",
-            "url": "https://github.com/laravel-shift/laravel-json-schema-assertions.git"
-        }
+  "name": "laravel/laravel",
+  "type": "project",
+  "description": "The Laravel Framework.",
+  "keywords": [
+    "framework",
+    "laravel"
+  ],
+  "license": "MIT",
+  "repositories": {
+    "nova": {
+      "type": "composer",
+      "url": "https://nova.laravel.com"
     },
-    "require": {
-        "php": "^8.1",
-        "ext-zip": "^1.15",
-        "archtechx/enums": "^0.3.2",
-        "barryvdh/laravel-snappy": "^1.0.2",
-        "based/momentum-trail": "^0.2.2",
-        "binarytorch/larecipe": "^2.6.1",
-        "brick/phonenumber": "^0.5.0",
-        "cloudcreativity/laravel-json-api": "dev-1.x-php81",
-        "doctrine/dbal": "^3.6.2",
-        "dompdf/dompdf": "^2.0",
-        "flat3/lodata": "^5.32",
-        "glhd/bits": "^0.1.1",
-        "google/apiclient": "^2.15.0",
-        "guzzlehttp/guzzle": "^7.7",
-        "inertiajs/inertia-laravel": "^0.6.9",
-        "konnco/pdf-merge": "^2.2",
-        "laravel/envoy": "^2.8.6",
-        "laravel/fortify": "^1.17",
-        "laravel/framework": "^10.11",
-        "laravel/horizon": "^5.17",
-        "laravel/nova": "^4.24.4",
-        "laravel/passport": "^11.8.7",
-        "laravel/pennant": "^1.5",
-        "laravel/sanctum": "^3.2",
-        "laravel/socialite": "5.10.0",
-        "laravel/tinker": "^2.8.1",
-        "laravel/ui": "^4.2.2",
-        "lcobucci/jwt": "^4.3",
-        "league/flysystem-aws-s3-v3": "^3.15.0",
-        "league/iso3166": "^4.2.1",
-        "nyholm/psr7": "^1.8.0",
-        "outl1ne/nova-multiselect-field": "^4.2.3",
-        "phpoffice/phpword": "^1.0",
-        "predis/predis": "^2.1.2",
-        "ricorocks-digital-agency/soap": "^1.7",
-        "rob-lester-jr04/eloquent-sales-force": "^2.15",
-        "saloonphp/laravel-plugin": "^2.0",
-        "saloonphp/saloon": "^2.0",
-        "setasign/fpdf": "^1.8",
-        "setasign/fpdi": "^2.3",
-        "socialiteproviders/okta": "^4.2.1",
-        "spatie/array-to-xml": "^3.1",
-        "spatie/data-transfer-object": "^2.8.4",
-        "spatie/enum": "^3.13",
-        "spatie/laravel-csp": "^2.8",
-        "spatie/laravel-data": "^3.4",
-        "spatie/laravel-typescript-transformer": "^2.3",
-        "spatie/laravel-webhook-client": "^3.1.8",
-        "spatie/laravel-webhook-server": "^3.4.3",
-        "spatie/url": "^2.2",
-        "stancl/tenancy": "^3.7",
-        "swaggest/json-schema": "^0.12.42",
-        "symfony/cache": "^6.3",
-        "symfony/process": "^6.2.10",
-        "symfony/psr-http-message-bridge": "^2.2.0",
-        "tightenco/ziggy": "^1.5",
-        "vinkla/hashids": "^11.0",
-        "visanduma/nova-two-factor": "^2.2.5",
-        "vyuldashev/xml-to-array": "^1.1"
+    "json-api-testing": {
+      "type": "git",
+      "url": "https://github.com/positivegroup/json-api-testing.git"
     },
-    "require-dev": {
-        "barryvdh/laravel-ide-helper": "^2.13.0",
-        "brianium/paratest": "^6.9.1",
-        "cloudcreativity/json-api-testing": "dev-v2.1.0-php81#43bd3f5",
-        "ergebnis/phpstan-rules": "^2.0",
-        "fakerphp/faker": "^1.22",
-        "filp/whoops": "^2.15.2",
-        "laracraft-tech/laravel-xhprof": "^1.0.9",
-        "laravel/dusk": "^7.9",
-        "laravel/pint": "1.10.3",
-        "laravel/telescope": "^4.15",
-        "mockery/mockery": "^1.5.1",
-        "nunomaduro/collision": "^6.4",
-        "larastan/larastan": "^2.6",
-        "phpunit/phpunit": "^9.6.8",
-        "sixlive/laravel-json-schema-assertions": "dev-l10-compatibility",
-        "spatie/laravel-ignition": "^2.1.2",
-        "spatie/laravel-ray": "^1.32.4",
-        "spatie/phpunit-snapshot-assertions": "^4.2.16",
-        "tightenco/tlint": "^6.3"
+    "utils-object": {
+      "type": "git",
+      "url": "https://github.com/positivegroup/utils-object.git"
     },
-    "config": {
-        "optimize-autoloader": true,
-        "platform": {
-            "php": "8.2.6"
-        },
-        "preferred-install": "dist",
-        "sort-packages": true
+    "json-api": {
+      "type": "git",
+      "url": "https://github.com/positivegroup/json-api.git"
     },
-    "extra": {
-        "laravel": {
-            "dont-discover": [
-                "laravel/telescope"
-            ]
-        }
-    },
-    "autoload": {
-        "psr-4": {
-            "App\\": "app/",
-            "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
-        },
-        "files": [
-            "app/Http/Helpers/GlobalHelpers.php"
-        ]
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Tests\\": "tests/"
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
-    "scripts": {
-        "post-autoload-dump": [
-            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
-        ],
-        "post-root-package-install": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
-        ],
-        "post-create-project-cmd": [
-            "@php artisan key:generate --ansi"
-        ],
-        "check-style": "./vendor/bin/pint --test app database tests",
-        "fix-style": "./vendor/bin/pint app database tests",
-        "test-fast": [
-            "Composer\\Config::disableProcessTimeout",
-            "php -d memory_limit=-1 vendor/bin/phpunit --exclude-group FAM,Slow"
-        ],
-        "test": [
-            "Composer\\Config::disableProcessTimeout",
-            "php -d memory_limit=-1 artisan test"
-        ],
-        "ptest": [
-            "rm -rf storage/tenant* || true",
-            "mysql < database/reset-parallel.sql",
-            "Composer\\Config::disableProcessTimeout",
-            "php artisan test -p -c phpunit.parallel.xml --recreate-databases --verbose"
-        ],
-        "helpers": [
-            "@php artisan tenants:run ide-helper:generate",
-            "@php artisan tenants:run ide-helper:models --option='nowrite=1'"
-        ],
-        "lint": [
-            "vendor/bin/tlint"
-        ],
-        "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
-        ],
-        "stan": [
-            "php -d memory_limit=-1 vendor/bin/phpstan analyse"
-        ]
+    "laravel-json-api": {
+      "type": "git",
+      "url": "https://github.com/positivegroup/laravel-json-api.git"
     }
+  },
+  "require": {
+    "php": "^8.1",
+    "ext-zip": "^1.15",
+    "archtechx/enums": "^0.3.2",
+    "barryvdh/laravel-snappy": "^1.0.2",
+    "based/momentum-trail": "^0.2.2",
+    "binarytorch/larecipe": "^2.6.1",
+    "brick/phonenumber": "^0.5.0",
+    "cloudcreativity/laravel-json-api": "dev-1.x-php81",
+    "doctrine/dbal": "^3.6.2",
+    "dompdf/dompdf": "^2.0",
+    "glhd/bits": "^0.1.1",
+    "google/apiclient": "^2.15.0",
+    "guzzlehttp/guzzle": "^7.7",
+    "inertiajs/inertia-laravel": "^0.6.9",
+    "konnco/pdf-merge": "^2.2",
+    "laravel/envoy": "^2.8.6",
+    "laravel/fortify": "^1.17",
+    "laravel/framework": "^10.11",
+    "laravel/horizon": "^5.17",
+    "laravel/nova": "^4.24.4",
+    "laravel/passport": "^11.8.7",
+    "laravel/pennant": "^1.5",
+    "laravel/sanctum": "^3.2",
+    "laravel/socialite": "5.10.0",
+    "laravel/tinker": "^2.8.1",
+    "laravel/ui": "^4.2.2",
+    "lcobucci/jwt": "^4.3",
+    "league/flysystem-aws-s3-v3": "^3.15.0",
+    "league/iso3166": "^4.2.1",
+    "nyholm/psr7": "^1.8.0",
+    "outl1ne/nova-multiselect-field": "^4.2.3",
+    "phpoffice/phpword": "^1.0",
+    "predis/predis": "^2.1.2",
+    "ricorocks-digital-agency/soap": "^1.7",
+    "rob-lester-jr04/eloquent-sales-force": "^2.15",
+    "saloonphp/laravel-plugin": "^2.0",
+    "saloonphp/saloon": "^2.0",
+    "setasign/fpdf": "^1.8",
+    "setasign/fpdi": "^2.3",
+    "socialiteproviders/okta": "^4.2.1",
+    "spatie/array-to-xml": "^3.1",
+    "spatie/data-transfer-object": "^2.8.4",
+    "spatie/enum": "^3.13",
+    "spatie/laravel-csp": "^2.8",
+    "spatie/laravel-data": "^3.4",
+    "spatie/laravel-typescript-transformer": "^2.3",
+    "spatie/laravel-webhook-client": "^3.1.8",
+    "spatie/laravel-webhook-server": "^3.4.3",
+    "spatie/url": "^2.2",
+    "stancl/tenancy": "^3.7",
+    "swaggest/json-schema": "^0.12.42",
+    "symfony/cache": "^6.3",
+    "symfony/process": "^6.2.10",
+    "symfony/psr-http-message-bridge": "^2.2.0",
+    "tightenco/ziggy": "^1.5",
+    "vinkla/hashids": "^11.0",
+    "visanduma/nova-two-factor": "^2.2.5",
+    "vyuldashev/xml-to-array": "^1.1"
+  },
+  "require-dev": {
+    "barryvdh/laravel-ide-helper": "^2.13.0",
+    "cloudcreativity/json-api-testing": "dev-v2.1.0-php81",
+    "ergebnis/phpstan-rules": "^2.0",
+    "fakerphp/faker": "^1.22",
+    "filp/whoops": "^2.15.2",
+    "laracraft-tech/laravel-xhprof": "^1.0.9",
+    "laravel/dusk": "^7.9",
+    "laravel/pint": "1.10.3",
+    "laravel/telescope": "^4.15",
+    "mockery/mockery": "^1.5.1",
+    "nunomaduro/collision": "^7.0",
+    "larastan/larastan": "^2.6",
+    "pestphp/pest": "^2.0",
+    "pestphp/pest-plugin-drift": "^2.5",
+    "pestphp/pest-plugin-laravel": "^2.0",
+    "sixlive/laravel-json-schema-assertions": "4.2",
+    "spatie/laravel-ignition": "^2.1.2",
+    "spatie/laravel-ray": "^1.32.4",
+    "spatie/phpunit-snapshot-assertions": "^5.1",
+    "tightenco/tlint": "^6.3"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "platform": {
+      "php": "8.2.8"
+    },
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "extra": {
+    "laravel": {
+      "dont-discover": [
+        "laravel/telescope"
+      ]
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/",
+      "Database\\Factories\\": "database/factories/",
+      "Database\\Seeders\\": "database/seeders/"
+    },
+    "files": [
+      "app/Http/Helpers/GlobalHelpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "scripts": {
+    "post-autoload-dump": [
+      "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+      "@php artisan package:discover --ansi"
+    ],
+    "post-root-package-install": [
+      "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+    ],
+    "post-create-project-cmd": [
+      "@php artisan key:generate --ansi"
+    ],
+    "check-style": "./vendor/bin/pint --test app database tests",
+    "fix-style": "./vendor/bin/pint app database tests",
+    "test": [
+      "Composer\\Config::disableProcessTimeout",
+      "vendor/bin/pest"
+    ],
+    "ptest": [
+      "rm -rf storage/tenant* || true",
+      "mysql < database/reset-parallel.sql",
+      "Composer\\Config::disableProcessTimeout",
+      "php -d memory_limit=-1 vendor/bin/pest -p -c phpunit.parallel.xml --display-incomplete --display-skipped --display-deprecations --display-errors --display-notices --display-warnings --bail --exclude-group Central"
+    ],
+    "helpers": [
+      "@php artisan tenants:run ide-helper:generate",
+      "@php artisan tenants:run ide-helper:models --option='nowrite=1'"
+    ],
+    "lint": [
+      "vendor/bin/tlint"
+    ],
+    "post-update-cmd": [
+      "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+    ],
+    "stan": [
+      "php -d memory_limit=-1 vendor/bin/phpstan analyse"
+    ]
+  }
 }

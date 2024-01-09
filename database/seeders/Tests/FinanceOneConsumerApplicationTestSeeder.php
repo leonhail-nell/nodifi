@@ -249,15 +249,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => $streetType,
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income);
+        $currentAddress->incomes()->save($income);
 
         $primary->incomes()->save(
             $income2 = Income::factory()->states([$otherIncomeState])->create([
@@ -273,15 +265,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => $streetType,
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income2);
+        $currentAddress->incomes()->save($income2);
 
         $primary->incomes()->save(
             $income3 = Income::factory()->currentPaygEmployment()->create([
@@ -297,15 +281,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => $streetType,
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income3);
+        $currentAddress->incomes()->save($income3);
 
         $secondary->incomes()->save(
             $income4 = Income::factory()->currentPaygEmployment()->create([
@@ -318,15 +294,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
             ])
         )->application()->associate($application)->save();
 
-        Address::factory()->create([
-            'street_number' => '6',
-            'street_name' => 'Halton',
-            'street_type' => $streetType,
-            'suburb' => 'Balcatta',
-            'state' => 'Western Australia',
-            'postcode' => '6021',
-            'country' => 'Australia',
-        ])->incomes()->save($income4);
+        $currentAddress->incomes()->save($income4);
 
         // Expenses
         $expense1 = $primary->expenses()->save(

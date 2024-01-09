@@ -2,42 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Commercial\Applicant;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\Partner;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class PartnerTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_partner_applicant(): void
-    {
-        $this->assertMatchesJsonSnapshot(Partner::fromBusiness($this->application->primaryBusiness())->toArray());
-    }
+it('correctly maps the partner applicant', function () {
+    expect(Partner::fromBusiness($this->application->primaryBusiness())->toArray())
+        ->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_must_have_individual_partner(): void
-    {
-        $partner = Partner::fromBusiness($this->application->primaryBusiness())->toArray();
-        $this->assertArrayHasKey('individual_partner', $partner);
-        $this->assertNotEmpty($partner['individual_partner']);
-    }
+it('must have individual partner', function () {
+    $partner = Partner::fromBusiness($this->application->primaryBusiness())->toArray();
+    expect($partner)->toHaveKey('individual_partner');
+    expect($partner['individual_partner'])->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_must_have_address(): void
-    {
-        $partner = Partner::fromBusiness($this->application->primaryBusiness())->toArray();
-        $this->assertArrayHasKey('address', $partner);
-        $this->assertNotEmpty($partner['address']);
-    }
-}
+it('must have address', function () {
+    $partner = Partner::fromBusiness($this->application->primaryBusiness())->toArray();
+    expect($partner)->toHaveKey('address');
+    expect($partner['address'])->not->toBeEmpty();
+});

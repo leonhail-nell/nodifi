@@ -73,10 +73,10 @@ class ApplicationFactory extends Factory
         ]);
     }
 
-    public function owned()
+    public function owned(?User $user = null)
     {
         return $this->state(fn () => [
-            'owner_user_id' => User::factory()->active(),
+            'owner_user_id' => $user?->id ?: User::factory()->active(),
         ]);
     }
 

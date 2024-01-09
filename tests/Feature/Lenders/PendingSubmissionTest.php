@@ -52,7 +52,7 @@ class PendingSubmissionTest extends TenantedTestCase
         );
     }
 
-    public function submissionClassProvider(): iterable
+    public static function submissionClassProvider(): iterable
     {
         //
         // Secured submission types

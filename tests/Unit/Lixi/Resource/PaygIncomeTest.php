@@ -144,7 +144,7 @@ class PaygIncomeTest extends TestsTestCase
         ], $income->toNodifi());
     }
 
-    public function nullIncomeInputProvider(): iterable
+    public static function nullIncomeInputProvider(): iterable
     {
         yield 'Work allowance' => ['netMonthlyWorkAllowance', 'work_allowance_net_monthly'];
         yield 'Salary' => ['netMonthlyAmount', 'net_monthly_amount'];

@@ -1,152 +1,116 @@
 <?php
 
-namespace Tests\Feature\Controllers;
+declare(strict_types=1);
 
 use Illuminate\Http\Response;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
 use Tests\TenantedTestCase;
 
-/**
- * @group SimpleKyc
- */
-class KycSearchControllerTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use HasPayloads;
+uses(
+    TenantedTestCase::class,
+    HasPayloads::class,
+)->group('SimpleKyc');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->actor = $this->resolveActor('admin');
+});
 
-        $this->actor = $this->resolveActor('admin');
-    }
+it('searches for business entities', function () {
+    Saloon::fake([
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-search-nodifi'), 200),
+    ]);
 
-    /**
-     * @test
-     */
-    public function it_searches_for_business_entities()
-    {
-        Saloon::fake([
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-search-nodifi'), 200),
-        ]);
+    $response = $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ], $this->authenticateAsActor())
+        ->assertOk();
 
-        $response = $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor())
-            ->assertOk();
+    expect($response->json())->toMatchSnapshot();
+});
 
-        $this->assertMatchesJsonSnapshot($response->json());
-    }
+it('handles a login failure', function () {
+    Saloon::fake([
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-credentials'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-credentials'), 200),
+    ]);
 
-    /**
-     * @test
-     */
-    public function it_handles_a_login_failure()
-    {
-        Saloon::fake([
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-credentials'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-credentials'), 200),
-        ]);
+    $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ], $this->authenticateAsActor())
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+it('handles a search failure', function () {
+    Saloon::fake([
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
+    ]);
 
-    /**
-     * @test
-     */
-    public function it_handles_a_search_failure()
-    {
-        Saloon::fake([
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
-        ]);
+    $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ], $this->authenticateAsActor())
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+it('handles a credentials failure', function () {
+    Saloon::fake([
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-subscription-key'), 401),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-subscription-key'), 401),
+    ]);
 
-    /**
-     * @test
-     */
-    public function it_handles_a_credentials_failure()
-    {
-        Saloon::fake([
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-subscription-key'), 401),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-invalid-subscription-key'), 401),
-        ]);
+    $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ], $this->authenticateAsActor())
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+it('handles an unauthorised failure', function () {
+    Saloon::fake([
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
+    ]);
 
-    /**
-     * @test
-     */
-    public function it_handles_an_unauthorised_failure()
-    {
-        Saloon::fake([
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-unauthorised'), 401),
-        ]);
+    $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ], $this->authenticateAsActor())
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+it('handles a 500 error', function () {
+    Saloon::fake([
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 500),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 500),
+    ]);
 
-    /**
-     * @test
-     */
-    public function it_handles_a_500_error()
-    {
-        Saloon::fake([
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 500),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-error'), 500),
-        ]);
+    $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ], $this->authenticateAsActor())
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ], $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
-
-    /**
-     * @test
-     */
-    public function it_authorises_user()
-    {
-        $this
-            ->postJson(route('kyc.search'), [
-                'searchTerm' => 'Nodifi',
-            ])
-            ->assertUnauthorized();
-    }
-}
+it('authorises user', function () {
+    $this
+        ->postJson(route('kyc.search'), [
+            'searchTerm' => 'Nodifi',
+        ])
+        ->assertUnauthorized();
+});

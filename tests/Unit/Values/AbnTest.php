@@ -37,7 +37,7 @@ class AbnTest extends TestCase
         new Abn($value);
     }
 
-    public function validAbnProvider(): array
+    public static function validAbnProvider(): array
     {
         return [
             'No spaces' => ['19619419028'],
@@ -48,7 +48,7 @@ class AbnTest extends TestCase
         ];
     }
 
-    public function invalidAbnProvider(): array
+    public static function invalidAbnProvider(): array
     {
         return [
             'Empty' => [''],

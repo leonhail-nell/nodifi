@@ -35,7 +35,7 @@ class RelationshipsTest extends TenantedTestCase
         $this->assertTrue($kind->whereHas($relationship, fn ($q) => $q->where('kind_id', $kind->id))->exists());
     }
 
-    public function relationshipProvider(): iterable
+    public static function relationshipProvider(): iterable
     {
         yield 'Assets' => ['assets', '10-3', Asset::class];
         yield 'Businesses' => ['businesses', '5-2', Business::class];

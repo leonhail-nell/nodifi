@@ -7,55 +7,43 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class GroupTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of groups', function (): void {
+    /** @var \App\Models\Application\Group $group */
+    $group = Group::factory()->times(2)->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_groups(): void
-    {
-        /** @var \App\Models\Application\Group $group */
-        $group = Group::factory()->times(2)->create();
+    $this
+        ->withResourceType('groups')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/group.index.json');
+});
 
-        $this
-            ->withResourceType('groups')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/group.index.json');
-    }
+it('sets valid group type enum values', function (?string $groupType): void {
+    /** @var \App\Models\Application\Group $group */
+    $group = Group::factory()->create([
+        'group_type' => $groupType,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider groupTypeProvider
-     */
-    public function it_sets_valid_group_type_enum_values(?string $groupType): void
-    {
-        /** @var \App\Models\Application\Group $group */
-        $group = Group::factory()->create([
-            'group_type' => $groupType,
-        ]);
+    $this
+        ->withResourceType('groups')
+        ->doRead($group->getKey())
+        ->assertOk()
+        ->assertFetchedOne($group)
+        ->assertJsonSchema('schemas/group.show.json');
+})->with('groupTypeProvider');
 
-        $this
-            ->withResourceType('groups')
-            ->doRead($group->getKey())
-            ->assertOk()
-            ->assertFetchedOne($group)
-            ->assertJsonSchema('schemas/group.show.json');
-    }
-
-    public function groupTypeProvider(): iterable
-    {
-        yield 'Organisation' => ['Organisation'];
-        yield 'Business Group' => ['Business Group'];
-        yield 'Site' => ['Site'];
-        yield 'Null' => [null];
-    }
-}
+dataset('groupTypeProvider', function () {
+    yield 'Organisation' => ['Organisation'];
+    yield 'Business Group' => ['Business Group'];
+    yield 'Site' => ['Site'];
+    yield 'Null' => [null];
+});

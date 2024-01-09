@@ -31,7 +31,6 @@ use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\SaleType;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Date;
 
@@ -43,21 +42,18 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_MACQUARIE = 'b596b4a4-e983-4e1d-a471-f6fada0bc575';
 
+    protected User $user;
+
     public function run(): void
     {
         $this->call(TermSeeder::class);
 
-        $user = User::firstWhere('username', 'testing.admin');
+        $this->user = User::firstWhere('username', 'testing.admin');
 
-        $this->setupLenderConnectors($user);
-
-        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, LenderSlug::Pepper, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, LenderSlug::FinanceOne, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_MACQUARIE, LenderSlug::Macquarie, LoanType::assetFinance());
+        $this->setupLenderConnectors();
     }
 
-    private function seedApplication(
-        User $user,
+    protected function seedApplication(
         string $guid,
         LenderSlug $lenderSlug,
         ?LoanType $loanType = null
@@ -71,7 +67,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         /** @var \App\Models\Application\Application */
         $application = Application::factory()->targetLender()->withCommitments()->withFlowStatuses()->create([
             'guid' => $guid,
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         if ($lenderSlug == LenderSlug::FinanceOne) {
@@ -258,18 +254,18 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
         CalculationEngine::calculateValuesInApplication($application);
     }
 
-    private function setupLenderConnectors(Model|User|null $user)
+    private function setupLenderConnectors()
     {
         Connector::factory()->active()->pepperCommercial()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->financeOne()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->macquarie()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
     }
 }

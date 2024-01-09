@@ -10,7 +10,7 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      **/
-    public function famResourceProvider(): iterable
+    public static function famResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
             // Resources that are not related to the application
@@ -20,9 +20,9 @@ trait YieldsResources
 
             yield $resource => [
                 $resource,
-                $this->relationshipMethod($resource),
-                $this->relationshipName($resource),
-                $this->modelClass($resource),
+                static::relationshipMethod($resource),
+                static::relationshipName($resource),
+                static::modelClass($resource),
             ];
         }
     }
@@ -30,7 +30,7 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
-    public function famRelatedResourceProvider(): iterable
+    public static function famRelatedResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
             if (in_array($resource, ['locations'])) {
@@ -39,9 +39,9 @@ trait YieldsResources
 
             yield $resource => [
                 $resource,
-                $this->relationshipMethod($resource),
-                $this->relationshipName($resource),
-                $this->modelClass($resource),
+                static::relationshipMethod($resource),
+                static::relationshipName($resource),
+                static::modelClass($resource),
             ];
         }
     }
@@ -49,7 +49,7 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
-    public function validatableFamResourceProvider(): iterable
+    public static function validatableFamResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
             if (in_array($resource, ['boxes', 'parts', 'locations', 'leads', 'lender-submissions', 'assister-submissions'])) {
@@ -58,8 +58,8 @@ trait YieldsResources
 
             yield $resource => [
                 $resource,
-                $this->relationshipMethod($resource),
-                $this->modelClass($resource),
+                static::relationshipMethod($resource),
+                static::modelClass($resource),
             ];
         }
     }
@@ -67,12 +67,12 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
-    public function flexResourceProvider(): iterable
+    public static function flexResourceProvider(): iterable
     {
         foreach (Resources::FLEX as $resource) {
             yield $resource => [
                 $resource,
-                $this->modelClass($resource, flex: true),
+                static::modelClass($resource, flex: true),
             ];
         }
     }
@@ -80,7 +80,7 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
-    public function famReferenceResourceProvider(): iterable
+    public static function famReferenceResourceProvider(): iterable
     {
         foreach (Resources::FAM_REFERENCE as $resource) {
             yield $resource => [$resource];
@@ -90,7 +90,7 @@ trait YieldsResources
     /**
      * @return iterable<string, string[]>
      */
-    public function famSubmissionResourceProvider(): iterable
+    public static function famSubmissionResourceProvider(): iterable
     {
         foreach (Resources::FAM as $resource) {
             if (in_array($resource, ['assister-submissions', 'lender-submissions'])) {
@@ -102,7 +102,7 @@ trait YieldsResources
         }
     }
 
-    protected function relationshipMethod(string $resource): string
+    protected static function relationshipMethod(string $resource): string
     {
         return Str::camel([
             'bids' => 'bid',
@@ -111,7 +111,7 @@ trait YieldsResources
         ][$resource] ?? $resource);
     }
 
-    protected function relationshipName(string $resource): string
+    protected static function relationshipName(string $resource): string
     {
         return Str::kebab([
             'bids' => 'bid',
@@ -120,7 +120,7 @@ trait YieldsResources
         ][$resource] ?? $resource);
     }
 
-    protected function modelClass(string $resource, bool $flex = false): string
+    protected static function modelClass(string $resource, bool $flex = false): string
     {
         $namespace = $flex ? 'App\\Models\\Flex' : 'App\\Models\\Application';
 

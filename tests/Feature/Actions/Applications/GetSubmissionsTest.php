@@ -304,7 +304,9 @@ class GetSubmissionsTest extends TenantedTestCase
      */
     public function it_returns_the_correct_amount_of_data(string $status)
     {
-        Application::factory()->owned()->withLoan()->$status()->count(50)->create();
+        $user = User::factory()->active()->create();
+
+        Application::factory()->owned($user)->withLoan()->$status()->count(50)->create();
 
         $applications = $this
             ->configureRequest([], $this->resolveActor('admin'))
@@ -321,7 +323,7 @@ class GetSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $applications->count());
     }
 
-    public function applicationStatusDataProvider(): iterable
+    public static function applicationStatusDataProvider(): iterable
     {
         yield 'Review' => [
             'review',

@@ -7,78 +7,65 @@ namespace Tests\Unit\Documents;
 use App\Documents\Actions\PrivacyForApplicant;
 use App\Models\Application\Application;
 use App\User;
-use Tests\Concerns\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-class PrivacyMappingTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Slow');
 
-    public function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->travelTo('2017-06-15');
+});
 
-        $this->travelTo('2017-06-15');
-    }
+it('maps partner that is a credit licensee', function () {
+    $user = User::factory()->create(['username' => 'PLAN.070543']);
+    $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    /** @test */
-    public function it_maps_partner_that_is_a_credit_licensee()
-    {
-        $user = User::factory()->create(['username' => 'PLAN.070543']);
-        $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
+    $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
-        $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
+    unset($privacy['logoPath']);
 
-        unset($privacy['logoPath']);
+    $this->assertEqualsCanonicalizing([
+        'currentDate' => '15-06-2017',
+        'partnerAbn' => '9988778899',
+        'customerName' => 'Jane Smith',
+        'partnerLegalEntityName' => 'Janes Finance Pty Ltd',
+        'partnerPhone' => 'N/A',
+        'partnerFullAddress' => 'N/A',
+    ], $privacy);
+});
 
-        $this->assertEqualsCanonicalizing([
-            'currentDate' => '15-06-2017',
-            'partnerAbn' => '9988778899',
-            'customerName' => 'Jane Smith',
-            'partnerLegalEntityName' => 'Janes Finance Pty Ltd',
-            'partnerPhone' => 'N/A',
-            'partnerFullAddress' => 'N/A',
-        ], $privacy);
+it('maps an introducer that is a credit rep of a license', function () {
+    $user = User::factory()->create(['username' => 'PLAN.070541']);
+    $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-    }
+    $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
-    /** @test */
-    public function it_maps_an_introducer_that_is_a_credit_rep_of_a_license()
-    {
-        $user = User::factory()->create(['username' => 'PLAN.070541']);
-        $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
+    unset($privacy['logoPath']);
 
-        $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
+    $this->assertEqualsCanonicalizing([
+        'currentDate' => '15-06-2017',
+        'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
+        'partnerAbn' => '22233445566',
+        'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
+        'custoemrName' => 'Jane Smith',
+        'partnerPhone' => 'N/A',
+    ], $privacy);
+});
 
-        unset($privacy['logoPath']);
+it('maps an introducer that is an employee of a credit license', function () {
+    $user = User::factory()->create(['username' => 'PLAN.070545']);
+    $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
-        $this->assertEqualsCanonicalizing([
-            'currentDate' => '15-06-2017',
-            'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
-            'partnerAbn' => '22233445566',
-            'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
-            'custoemrName' => 'Jane Smith',
-            'partnerPhone' => 'N/A',
-        ], $privacy);
-    }
+    $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
 
-    /** @test */
-    public function it_maps_an_introducer_that_is_an_employee_of_a_credit_license()
-    {
-        $user = User::factory()->create(['username' => 'PLAN.070545']);
-        $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
+    unset($privacy['logoPath']);
 
-        $privacy = (new PrivacyForApplicant())($application->primaryApplicant())->data();
-
-        unset($privacy['logoPath']);
-
-        $this->assertEqualsCanonicalizing([
-            'currentDate' => '15-06-2017',
-            'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
-            'partnerAbn' => '22233445566',
-            'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
-            'custoemrName' => 'Jane Smith',
-            'partnerPhone' => 'N/A',
-        ], $privacy);
-    }
-}
+    $this->assertEqualsCanonicalizing([
+        'currentDate' => '15-06-2017',
+        'partnerFullAddress' => '123 Main Street, ADELAIDE SA 5000 Australia',
+        'partnerAbn' => '22233445566',
+        'partnerLegalEntityName' => 'Bobs Finance House Pty Ltd',
+        'custoemrName' => 'Jane Smith',
+        'partnerPhone' => 'N/A',
+    ], $privacy);
+});

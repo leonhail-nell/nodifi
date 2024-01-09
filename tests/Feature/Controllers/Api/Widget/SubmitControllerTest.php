@@ -36,7 +36,7 @@ use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 /**
  * @group Widget
  */
-class SubmitControllerTest extends WidgetControllerTest
+class SubmitControllerTest extends WidgetController
 {
     use MocksSnowflakes;
 
@@ -57,7 +57,7 @@ class SubmitControllerTest extends WidgetControllerTest
             'user_id' => $this->user->id,
         ]);
 
-        $this->params = [
+        static::$params = [
             'quote_id' => $this->quote->id,
             'selected_lender_name' => 'Macquarie',
             'first_name' => 'Basil',
@@ -77,7 +77,7 @@ class SubmitControllerTest extends WidgetControllerTest
      */
     public function it_submits_an_application(): void
     {
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -176,7 +176,7 @@ class SubmitControllerTest extends WidgetControllerTest
      */
     public function it_disallows_when_user_is_not_authorised_to_read_quote(): void
     {
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->resolveActor('user')->groups->first()->id,
@@ -212,7 +212,7 @@ class SubmitControllerTest extends WidgetControllerTest
         $group->settings->widget->target = Target::Invite;
         $group->save();
 
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -237,7 +237,7 @@ class SubmitControllerTest extends WidgetControllerTest
         $group->settings->widget->target = Target::Draft;
         $group->save();
 
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -252,7 +252,7 @@ class SubmitControllerTest extends WidgetControllerTest
         SmsSender::assertNothingSent();
     }
 
-    public function itHandlesAnInvalidRequestDataProvider(): iterable
+    public static function itHandlesAnInvalidRequestDataProvider(): iterable
     {
         yield 'Missing Quote' => [
             [

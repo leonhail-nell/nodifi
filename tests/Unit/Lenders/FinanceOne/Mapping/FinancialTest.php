@@ -1,24 +1,13 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Financial;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class FinancialTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_financial_details()
-    {
-        $this->assertMatchesJsonSnapshot(Financial::fromPurchase($this->application->purchases->first())->toArray());
-    }
-}
+it('correctly maps financial details', function () {
+    expect(Financial::fromPurchase($this->application->purchases->first())->toArray())->toMatchSnapshot();
+});

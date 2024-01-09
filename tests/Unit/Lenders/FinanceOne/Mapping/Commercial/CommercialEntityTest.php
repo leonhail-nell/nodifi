@@ -1,44 +1,34 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Commercial;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Entity;
 use App\Lenders\Integrations\FinanceOne\Enum\State;
-use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-class CommercialEntityTest extends ApplicationSubmissionTest
-{
-    /** @test */
-    public function it_correctly_maps_the_commercial_entity()
-    {
-        $commercialEntity = Entity::fromBusiness(
-            $this->application->primaryBusiness()
-        );
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-        $this->assertSame('85661663681', $commercialEntity->abn);
-        $this->assertSame('Test Business', $commercialEntity->predominantBusinessActivity);
-        $this->assertSame('Quantum Inc', $commercialEntity->tradingName);
+it('correctly maps the commercial entity', function () {
+    $commercialEntity = Entity::fromBusiness(
+        $this->application->primaryBusiness()
+    );
 
-        $this->assertNotNull($commercialEntity->address);
-        $this->assertIsObject($commercialEntity->accountant);
-    }
+    expect($commercialEntity->abn)->toBe('85661663681');
+    expect($commercialEntity->predominantBusinessActivity)->toBe('Test Business');
+    expect($commercialEntity->tradingName)->toBe('Quantum Inc');
 
-    /** @test */
-    public function it_correctly_maps_the_commercial_entity_address()
-    {
-        $commercialEntity = Entity::fromBusiness(
-            $this->application->primaryBusiness()
-        );
+    expect($commercialEntity->address)->not->toBeNull();
+    expect($commercialEntity->accountant)->toBeObject();
+});
 
-        $this->assertSame('262 Marion Road', $commercialEntity->address->street);
-        $this->assertSame('Netley', $commercialEntity->address->suburb);
-        $this->assertSame(State::sa(), $commercialEntity->address->state);
-        $this->assertEquals(5037, $commercialEntity->address->postcode);
-    }
-}
+it('correctly maps the commercial entity address', function () {
+    $commercialEntity = Entity::fromBusiness(
+        $this->application->primaryBusiness()
+    );
+
+    expect($commercialEntity->address->street)->toBe('262 Marion Road');
+    expect($commercialEntity->address->suburb)->toBe('Netley');
+    expect($commercialEntity->address->state)->toBe(State::sa());
+    expect($commercialEntity->address->postcode)->toEqual(5037);
+});

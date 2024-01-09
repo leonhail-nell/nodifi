@@ -1,0 +1,62 @@
+<root>
+  <ApplicantRole>Borrower</ApplicantRole>
+  <ApplicantType>Company</ApplicantType>
+  <ApraRegulated>No</ApraRegulated>
+  <CompanyName>
+    <BusinessName>John's Construction</BusinessName>
+    <CompanyFullName>John Smiths Construction</CompanyFullName>
+  </CompanyName>
+  <CompanyNumber>
+    <ABN>19619419028</ABN>
+    <ACN>619419028</ACN>
+    <DateABNRegistered>1/2/2015</DateABNRegistered>
+  </CompanyNumber>
+  <Company>
+    <CompanyTypeName>PtyLtd</CompanyTypeName>
+  </Company>
+  <ContactDetails>
+    <WorkPhone>
+      <CountryCode>61</CountryCode>
+      <AreaCode>08</AreaCode>
+      <PhoneNumber>80000000</PhoneNumber>
+    </WorkPhone>
+    <MobilePhone>
+      <CountryCode>61</CountryCode>
+      <PhoneNumber>433333333</PhoneNumber>
+    </MobilePhone>
+    <Email>
+      <EmailAddress>john.test+scenario1@nodifi.test</EmailAddress>
+      <ConfirmEmailAddress>john.test+scenario1@nodifi.test</ConfirmEmailAddress>
+    </Email>
+    <Addresses>
+      <Address>
+        <AddressPurposeType>Business</AddressPurposeType>
+        <NonStdAddress>
+          <NonStdAddressDetail>2/262 Marion Road</NonStdAddressDetail>
+        </NonStdAddress>
+        <TownCity>Netley</TownCity>
+        <State>SA</State>
+        <Postcode>5037</Postcode>
+        <Country>AU</Country>
+        <StartAndEndDates>
+          <StartDate>1/2/2015</StartDate>
+          <CurrentDate>Yes</CurrentDate>
+        </StartAndEndDates>
+      </Address>
+    </Addresses>
+  </ContactDetails>
+  <ContactJobPosition>Director</ContactJobPosition>
+  <ContactName>John Scenarioone</ContactName>
+  <Directors>
+    <Director>
+      <References/>
+    </Director>
+  </Directors>
+  <HasAssetsLiabilities>No</HasAssetsLiabilities>
+  <HasFinancialAnalysis>No</HasFinancialAnalysis>
+  <Industry>4259P</Industry>
+  <NatureOfBusiness>Big Building Building</NatureOfBusiness>
+  <Verification>
+    <BusinessCustomer>No</BusinessCustomer>
+  </Verification>
+</root>

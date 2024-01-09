@@ -22,7 +22,7 @@ class ResponseCodeTest extends TestCase
         $this->assertSame($enum, ResponseCode::fromResponseCode($responseCode));
     }
 
-    public function responseCodeProvider(): array
+    public static function responseCodeProvider(): array
     {
         return [
             'SKYC-200' => ['SKYC-200', ResponseCode::SKYC_200],

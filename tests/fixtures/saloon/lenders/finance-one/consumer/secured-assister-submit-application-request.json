@@ -1,0 +1,12 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Tue, 09 Jan 2024 04:06:50 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "70",
+    "Connection": "keep-alive",
+    "api-supported-versions": "1.0",
+    "Strict-Transport-Security": "max-age=15724800; includeSubDomains"
+  },
+  "data": "{\"message\":\"The request was successful\",\"data\":{\"accountId\":\"170984\"}}"
+}

@@ -43,7 +43,7 @@ class OtherCommitmentTest extends TestCase
         $this->assertSame($isAccommodation, $repayment->isAccommodation());
     }
 
-    public function repaymentFrequencyProvider(): iterable
+    public static function repaymentFrequencyProvider(): iterable
     {
         yield 'Daily' => ['Daily', 5.00, 152.08];
         yield 'Fortnightly' => ['Fortnightly', 2500.00, 5416.67];
@@ -56,7 +56,7 @@ class OtherCommitmentTest extends TestCase
         yield 'Yearly' => ['Yearly', 120.00, 10.00];
     }
 
-    public function accommodationExpenseProvider(): iterable
+    public static function accommodationExpenseProvider(): iterable
     {
         yield 'Rent' => ['Rent', true];
         yield 'Board' => ['Board', true];

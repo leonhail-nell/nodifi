@@ -1,1 +1,13 @@
-{"statusCode":200,"headers":{"Date":"Tue, 26 Sep 2023 06:34:48 GMT","Content-Type":"application\/json","Content-Length":"720","Strict-Transport-Security":"max-age=31536000","Set-Cookie":["box_visitor_id=65127b87d5f9b1.31024284; expires=Thu, 26-Sep-2024 06:34:47 GMT; Max-Age=31622400; path=\/; domain=.box.com; secure; SameSite=None","bv=ISF-11039; expires=Tue, 03-Oct-2023 06:34:47 GMT; Max-Age=604800; path=\/; domain=.app.box.com; secure","cn=39; expires=Thu, 26-Sep-2024 06:34:47 GMT; Max-Age=31622400; path=\/; domain=.app.box.com; secure","site_preference=desktop; path=\/; domain=.box.com; secure"],"Cache-Control":"no-store","Via":"1.1 google","Alt-Svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"},"data":"{\"access_token\":\"thisisasecretaccesstokenandnoyoucannothaveitsorry\",\"expires_in\":3912,\"restricted_to\":[],\"token_type\":\"bearer\"}"}
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Tue, 26 Sep 2023 06:34:48 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "720",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Cache-Control": "no-store",
+    "Via": "1.1 google",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+  },
+  "data": "{\"access_token\":\"thisisasecretaccesstokenandnoyoucannothaveitsorry\",\"expires_in\":3912,\"restricted_to\":[],\"token_type\":\"bearer\"}"
+}

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\MotorVehicleType;
@@ -9,26 +9,18 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class MotorVehicleTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_motor_vehicle()
-    {
-        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+it('correctly maps motor vehicle', function () {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
 
-        $dto = MotorVehicleType::fromPurchase($application->purchases->first());
+    $dto = MotorVehicleType::fromPurchase($application->purchases->first());
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
-        );
-    }
-}
+    expect(
+        $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
+    )->toMatchSnapshot();
+});

@@ -1,25 +1,22 @@
 <?php
 
-namespace Tests\Feature;
+declare(strict_types=1);
 
 use App\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Tests\TenantedTestCase;
 
-class PassportAuthenticationTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_can_authenticate_a_passport_user()
-    {
-        $user = User::factory()->active()->create([
-            'username' => 'testing.passport',
-            'password' => Hash::make('extremely-secret'),
-        ]);
+uses(TenantedTestCase::class);
 
-        tap($this->authenticateAs($user, 'extremely-secret'), function (array $response) {
-            $this->assertArrayHasKey('Authorization', $response);
-            $this->assertTrue(Str::of($response['Authorization'])->after(' ')->isNotEmpty());
-        });
-    }
-}
+it('can authenticate a passport user', function () {
+    $user = User::factory()->active()->create([
+        'username' => 'testing.passport',
+        'password' => Hash::make('extremely-secret'),
+    ]);
+
+    tap($this->authenticateAs($user, 'extremely-secret'), function (array $response) {
+        $this->assertArrayHasKey('Authorization', $response);
+        $this->assertTrue(Str::of($response['Authorization'])->after(' ')->isNotEmpty());
+    });
+});

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitQuote;
 use App\Lenders\Integrations\MoneyPlace\Enum\AssetPurchaseType;
@@ -18,247 +18,203 @@ use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-MoneyPlace
- * @group Lenders-MoneyPlace-Mapping
- */
-final class SubmitQuoteTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-MoneyPlace', 'Lenders-MoneyPlace-Actions');
 
-    /** @test */
-    public function it_correctly_sets_submit_quote_payload(): void
-    {
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                SubmitQuote::fromApplication($this->traveler->getApplication())->toArray(),
-                ['email']
-            )
-        );
-    }
+it('correctly sets submit quote payload', function () {
+    expect(
+        Arr::except(
+            SubmitQuote::fromApplication($this->traveler->getApplication())->toArray(),
+            ['email']
+        )
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_defaults_the_channel_to_broker(): void
-    {
-        $submitQuote = SubmitQuote::fromApplication($this->traveler->getApplication());
+it('defaults the channel to broker', function () {
+    $submitQuote = SubmitQuote::fromApplication($this->traveler->getApplication());
 
-        EnumAssertions::assertSameEnum(Channel::broker(), $submitQuote->channel);
-    }
+    EnumAssertions::assertSameEnum(Channel::broker(), $submitQuote->channel);
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider productProvider
-     */
-    public function it_correctly_sets_product(string $loanType, string $product): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => $loanType,
-        ]);
+it('correctly sets product', function (string $loanType, string $product) {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => $loanType,
+    ]);
 
-        $submitQuote = SubmitQuote::fromApplication($application);
+    $submitQuote = SubmitQuote::fromApplication($application);
 
-        EnumAssertions::assertSameEnum(Product::$product(), $submitQuote->product);
-    }
+    EnumAssertions::assertSameEnum(Product::$product(), $submitQuote->product);
+})->with('productProvider');
 
-    /** @test */
-    public function it_maps_the_purpose_to_purchase_kind_when_secured_and_vehicle_condition_is_new(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::assetFinance(),
-            'personal_loan_reason' => null,
-        ]);
-        $application->purchases->first()->update([
-            'kind_id' => (string) PurchaseKind::motorVehicle(),
-            'condition' => (string) Condition::new(),
-        ]);
-        $submitQuote = SubmitQuote::fromApplication($application);
+it('maps the purpose to purchase kind when secured and vehicle condition is new', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::assetFinance(),
+        'personal_loan_reason' => null,
+    ]);
+    $application->purchases->first()->update([
+        'kind_id' => (string) PurchaseKind::motorVehicle(),
+        'condition' => (string) Condition::new(),
+    ]);
+    $submitQuote = SubmitQuote::fromApplication($application);
 
-        EnumAssertions::assertSameEnum(Purpose::newCar(), $submitQuote->purpose);
-    }
+    EnumAssertions::assertSameEnum(Purpose::newCar(), $submitQuote->purpose);
+});
 
-    /** @test */
-    public function it_maps_the_purpose_to_personal_loan_reason_when_unsecured(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->purchases()->delete();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::unsecured(),
-            'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
-        ]);
-        $submitQuote = SubmitQuote::fromApplication($application);
+it('maps the purpose to personal loan reason when unsecured', function () {
+    $application = $this->traveler->getApplication();
+    $application->purchases()->delete();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::unsecured(),
+        'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
+    ]);
+    $submitQuote = SubmitQuote::fromApplication($application);
 
-        EnumAssertions::assertSameEnum(Purpose::homeImprovement(), $submitQuote->purpose);
-    }
+    EnumAssertions::assertSameEnum(Purpose::homeImprovement(), $submitQuote->purpose);
+});
 
-    /** @test */
-    public function it_correctly_computes_the_sum_of_assets_and_liabilities(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->primaryApplicant()->assets()->delete();
-        $application->primaryApplicant()->liabilities()->delete();
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->personalAccount()->create([
-                'asset_value' => 54321,
-            ])
-        );
-        $application->primaryApplicant()->liabilities()->save(
-            Liability::factory()->creditCard()->create([
-                'amount_owing' => 10000,
-            ])
-        );
-        $application->primaryApplicant()->liabilities()->save(
-            Liability::factory()->create([
-                'kind_id' => (string) LiabilityKind::unsecuredPersonalLoan(),
-                'amount_owing' => 25430,
-            ])
-        );
+it('correctly computes the sum of assets and liabilities', function () {
+    $application = $this->traveler->getApplication();
+    $application->primaryApplicant()->assets()->delete();
+    $application->primaryApplicant()->liabilities()->delete();
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->personalAccount()->create([
+            'asset_value' => 54321,
+        ])
+    );
+    $application->primaryApplicant()->liabilities()->save(
+        Liability::factory()->creditCard()->create([
+            'amount_owing' => 10000,
+        ])
+    );
+    $application->primaryApplicant()->liabilities()->save(
+        Liability::factory()->create([
+            'kind_id' => (string) LiabilityKind::unsecuredPersonalLoan(),
+            'amount_owing' => 25430,
+        ])
+    );
 
-        $submitQuote = SubmitQuote::fromApplication($application)->toArray();
+    $submitQuote = SubmitQuote::fromApplication($application)->toArray();
 
-        $this->assertSame(54321, $submitQuote['savings']);
-        $this->assertSame(10000, $submitQuote['credit_card_balance']);
-        $this->assertSame(25430, $submitQuote['personal_loan_balance']);
-    }
+    expect($submitQuote['savings'])->toBe(54321);
+    expect($submitQuote['credit_card_balance'])->toBe(10000);
+    expect($submitQuote['personal_loan_balance'])->toBe(25430);
+});
 
-    /** @test */
-    public function it_sets_the_asset_details_to_null_when_unsecured(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->purchases()->delete();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::unsecured(),
-            'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
-        ]);
-        $submitQuote = SubmitQuote::fromApplication($application);
+it('sets the asset details to null when unsecured', function () {
+    $application = $this->traveler->getApplication();
+    $application->purchases()->delete();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::unsecured(),
+        'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
+    ]);
+    $submitQuote = SubmitQuote::fromApplication($application);
 
-        $this->assertNull($submitQuote->assetPurchaseType);
-        $this->assertNull($submitQuote->assetYear);
-    }
+    expect($submitQuote->assetPurchaseType)->toBeNull();
+    expect($submitQuote->assetYear)->toBeNull();
+});
 
-    /** @test */
-    public function it_correctly_sets_the_asset_details_when_secured(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'sale_type' => (string) SaleType::dealer(),
-            'loan_type' => (string) LoanType::assetFinance(),
-            'personal_loan_reason' => null,
-        ]);
-        $application->purchases->first()->update([
-            'kind_id' => (string) PurchaseKind::motorVehicle(),
-            'year_of_manufacture' => 2021,
-        ]);
-        $submitQuote = SubmitQuote::fromApplication($application);
+it('correctly sets the asset details when secured', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'sale_type' => (string) SaleType::dealer(),
+        'loan_type' => (string) LoanType::assetFinance(),
+        'personal_loan_reason' => null,
+    ]);
+    $application->purchases->first()->update([
+        'kind_id' => (string) PurchaseKind::motorVehicle(),
+        'year_of_manufacture' => 2021,
+    ]);
+    $submitQuote = SubmitQuote::fromApplication($application);
 
-        EnumAssertions::assertSameEnum(AssetPurchaseType::dealer(), $submitQuote->assetPurchaseType);
-        $this->assertSame(2021, $submitQuote->assetYear);
-    }
+    EnumAssertions::assertSameEnum(AssetPurchaseType::dealer(), $submitQuote->assetPurchaseType);
+    expect($submitQuote->assetYear)->toBe(2021);
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider assetYearProvider
-     */
-    public function it_correctly_sets_asset_year_between_2000_2021(int $year, int $expected): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::assetFinance(),
-            'personal_loan_reason' => null,
-        ]);
-        $application->purchases->first()->update([
-            'year_of_manufacture' => $year,
-        ]);
-        $submitQuote = SubmitQuote::fromApplication($application);
+it('correctly sets asset year between 2000 2021', function (int $year, int $expected) {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::assetFinance(),
+        'personal_loan_reason' => null,
+    ]);
+    $application->purchases->first()->update([
+        'year_of_manufacture' => $year,
+    ]);
+    $submitQuote = SubmitQuote::fromApplication($application);
 
-        $this->assertSame($expected, $submitQuote->assetYear);
-    }
+    expect($submitQuote->assetYear)->toBe($expected);
+})->with('assetYearProvider');
 
-    /** @test */
-    public function it_correctly_computes_the_net_annual_income(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->primaryApplicant()->incomes()->delete();
+it('correctly computes the net annual income', function () {
+    $application = $this->traveler->getApplication();
+    $application->primaryApplicant()->incomes()->delete();
 
-        $application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentPaygEmployment()->create([
-                'net_monthly_amount' => 12345.0,
-            ])
-        )->application()->associate($application)->save();
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create([
+            'net_monthly_amount' => 12345.0,
+        ])
+    )->application()->associate($application)->save();
 
-        $submitQuote = SubmitQuote::fromApplication($application)->toArray();
+    $submitQuote = SubmitQuote::fromApplication($application)->toArray();
 
-        $this->assertSame(148140, $submitQuote['net_annual_income']);
-    }
+    expect($submitQuote['net_annual_income'])->toBe(148140);
+});
 
-    /** @test */
-    public function it_correctly_sets_the_employment_details_for_payg_employment(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->incomes()->delete();
+it('correctly sets the employment details for payg employment', function () {
+    $application = $this->traveler->getApplication();
+    $application->incomes()->delete();
 
-        $application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentPaygEmployment()->create([
-                'employment_job_status' => 'Full-Time',
-                'net_monthly_amount' => '43000',
-                'start_date' => '2016-08-01',
-            ])
-        );
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create([
+            'employment_job_status' => 'Full-Time',
+            'net_monthly_amount' => '43000',
+            'start_date' => '2016-08-01',
+        ])
+    );
 
-        $submitApp = SubmitQuote::fromApplication($application)->toArray();
+    $submitApp = SubmitQuote::fromApplication($application)->toArray();
 
-        $this->assertSame('full time', $submitApp['employment']);
-        $this->assertSame(516000, $submitApp['net_annual_income']);
-        $this->assertSame(83, $submitApp['employment_months']);
-    }
+    expect($submitApp['employment'])->toBe('full time');
+    expect($submitApp['net_annual_income'])->toBe(516000);
+    expect($submitApp['employment_months'])->toBe(83);
+});
 
-    /** @test */
-    public function it_correctly_sets_the_employment_details_for_self_employed(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->incomes()->delete();
+it('correctly sets the employment details for self employed', function () {
+    $application = $this->traveler->getApplication();
+    $application->incomes()->delete();
 
-        $application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentSelfEmployed()->create([
-                'business_name' => 'Self Employed Business',
-                'employment_job_status' => 'Self-Employed - Sole-Trader',
-                'net_monthly_amount' => '43000',
-                'start_date' => '2016-08-01',
-                'end_date' => null,
-            ])
-        );
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentSelfEmployed()->create([
+            'business_name' => 'Self Employed Business',
+            'employment_job_status' => 'Self-Employed - Sole-Trader',
+            'net_monthly_amount' => '43000',
+            'start_date' => '2016-08-01',
+            'end_date' => null,
+        ])
+    );
 
-        $submitApp = SubmitQuote::fromApplication($application)->toArray();
+    $submitApp = SubmitQuote::fromApplication($application)->toArray();
 
-        $this->assertSame('self employed', $submitApp['employment']);
-        $this->assertSame(516000, $submitApp['net_annual_income']);
-        $this->assertSame(83, $submitApp['employment_months']);
-    }
+    expect($submitApp['employment'])->toBe('self employed');
+    expect($submitApp['net_annual_income'])->toBe(516000);
+    expect($submitApp['employment_months'])->toBe(83);
+});
 
-    public function productProvider(): array
-    {
-        return [
-            'Secured' => ['Asset Finance', 'secured'],
-            'Unsecured' => ['Unsecured', 'unsecured'],
-        ];
-    }
+dataset('productProvider', function () {
+    return [
+        'Secured' => ['Asset Finance', 'secured'],
+        'Unsecured' => ['Unsecured', 'unsecured'],
+    ];
+});
 
-    public function assetYearProvider(): array
-    {
-        return [
-            '1996' => [1996, 2000],
-            '2000' => [2000, 2000],
-            '2015' => [2015, 2015],
-            '2023' => [2023, 2021],
-        ];
-    }
-}
+dataset('assetYearProvider', function () {
+    return [
+        '1996' => [1996, 2000],
+        '2000' => [2000, 2000],
+        '2015' => [2015, 2015],
+        '2023' => [2023, 2021],
+    ];
+});

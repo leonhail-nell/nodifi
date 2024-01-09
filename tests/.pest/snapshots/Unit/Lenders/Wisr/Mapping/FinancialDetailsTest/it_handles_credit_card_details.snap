@@ -1,0 +1,7 @@
+{
+    "balance": 10000,
+    "closeAccount": false,
+    "financialInstitution": "Latitude",
+    "isForConsolidation": false,
+    "limit": 12345
+}

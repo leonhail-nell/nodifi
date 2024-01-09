@@ -12,263 +12,223 @@ use App\Nodifi\Support\AddApplicationPart\AddApplicationPartException;
 use Tests\Concerns\AssertsApplications;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class AddApplicationPartTest extends TenantedTestCase
-{
-    use AssertsApplications;
+uses(
+    TenantedTestCase::class,
+    AssertsApplications::class,
+)->group('Applications');
 
-    private Application $application;
+beforeEach(function () {
+    $this->application = Application::factory()->withLoan()->create();
+});
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+it('creates a person on an application', function () {
+    $child = Person::factory()->create();
+    $part = AddApplicationPart::make($this->application)
+        ->add($child)
+        ->toLoan()
+        ->as(Kinds\Part::partner())
+        ->save();
 
-        $this->application = Application::factory()->withLoan()->create();
-    }
+    $this->assertPart(
+        $this->application,
+        $part,
+        'loans',
+        $this->application->loan->id,
+        'people',
+        $child->id,
+        Kinds\Part::partner()
+    );
+});
 
-    /**
-     * @test
-     */
-    public function it_creates_a_person_on_an_application(): void
-    {
-        $child = Person::factory()->create();
-        $part = AddApplicationPart::make($this->application)
-            ->add($child)
-            ->toLoan()
-            ->as(Kinds\Part::partner())
-            ->save();
+it('creates a business on an application', function () {
+    $child = Business::factory()->create();
+    $part = AddApplicationPart::make($this->application)
+        ->add($child)
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
 
-        $this->assertPart(
-            $this->application,
-            $part,
-            'loans',
-            $this->application->loan->id,
-            'people',
-            $child->id,
-            Kinds\Part::partner()
-        );
-    }
+    $this->assertPart(
+        $this->application,
+        $part,
+        'loans',
+        $this->application->loan->id,
+        'businesses',
+        $child->id,
+        Kinds\Part::applicant()
+    );
+});
 
-    /**
-     * @test
-     */
-    public function it_creates_a_business_on_an_application(): void
-    {
-        $child = Business::factory()->create();
-        $part = AddApplicationPart::make($this->application)
-            ->add($child)
-            ->toLoan()
-            ->as(Kinds\Part::applicant())
-            ->save();
+it('creates a reference on an application', function () {
+    $child = Reference::factory()->create();
+    $part = AddApplicationPart::make($this->application)
+        ->add($child)
+        ->toLoan()
+        ->as(Kinds\Part::referenceBusiness())
+        ->save();
 
-        $this->assertPart(
-            $this->application,
-            $part,
-            'loans',
-            $this->application->loan->id,
-            'businesses',
-            $child->id,
-            Kinds\Part::applicant()
-        );
-    }
+    $this->assertPart(
+        $this->application,
+        $part,
+        'loans',
+        $this->application->loan->id,
+        'references',
+        $child->id,
+        Kinds\Part::referenceBusiness()
+    );
+});
 
-    /**
-     * @test
-     */
-    public function it_creates_a_reference_on_an_application(): void
-    {
-        $child = Reference::factory()->create();
-        $part = AddApplicationPart::make($this->application)
-            ->add($child)
-            ->toLoan()
-            ->as(Kinds\Part::referenceBusiness())
-            ->save();
+it('creates a complex part tree', function () {
+    $applicant = Business::factory()->create();
+    $director1 = Person::factory()->create();
+    $director2 = Person::factory()->create();
+    $trustee = Business::factory()->create();
+    $trusteeDirector = Person::factory()->create();
 
-        $this->assertPart(
-            $this->application,
-            $part,
-            'loans',
-            $this->application->loan->id,
-            'references',
-            $child->id,
-            Kinds\Part::referenceBusiness()
-        );
-    }
+    AddApplicationPart::make($this->application)
+        ->add($applicant)
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
 
-    /**
-     * @test
-     */
-    public function it_creates_a_complex_part_tree(): void
-    {
-        $applicant = Business::factory()->create();
-        $director1 = Person::factory()->create();
-        $director2 = Person::factory()->create();
-        $trustee = Business::factory()->create();
-        $trusteeDirector = Person::factory()->create();
+    AddApplicationPart::make($this->application)
+        ->add($director1)
+        ->to($applicant)
+        ->as(Kinds\Part::director())
+        ->save();
 
-        AddApplicationPart::make($this->application)
-            ->add($applicant)
-            ->toLoan()
-            ->as(Kinds\Part::applicant())
-            ->save();
+    AddApplicationPart::make($this->application)
+        ->add($director2)
+        ->to($applicant)
+        ->as(Kinds\Part::director())
+        ->save();
 
-        AddApplicationPart::make($this->application)
-            ->add($director1)
-            ->to($applicant)
-            ->as(Kinds\Part::director())
-            ->save();
+    AddApplicationPart::make($this->application)
+        ->add($trustee)
+        ->to($applicant)
+        ->as(Kinds\Part::trustee())
+        ->save();
 
-        AddApplicationPart::make($this->application)
-            ->add($director2)
-            ->to($applicant)
-            ->as(Kinds\Part::director())
-            ->save();
+    AddApplicationPart::make($this->application)
+        ->add($trusteeDirector)
+        ->to($trustee)
+        ->as(Kinds\Part::director())
+        ->save();
 
-        AddApplicationPart::make($this->application)
-            ->add($trustee)
-            ->to($applicant)
-            ->as(Kinds\Part::trustee())
-            ->save();
+    $this->assertPart(
+        $this->application,
+        $this->application->loan->childParts->first(),
+        'loans',
+        $this->application->loan->id,
+        'businesses',
+        $applicant->id,
+        Kinds\Part::applicant()
+    );
 
-        AddApplicationPart::make($this->application)
-            ->add($trusteeDirector)
-            ->to($trustee)
-            ->as(Kinds\Part::director())
-            ->save();
+    $this->assertPart(
+        $this->application,
+        $this->application->loan->childParts->first()->child->childParts->first(),
+        'businesses',
+        $applicant->id,
+        'people',
+        $director1->id,
+        Kinds\Part::director()
+    );
 
-        $this->assertPart(
-            $this->application,
-            $this->application->loan->childParts->first(),
-            'loans',
-            $this->application->loan->id,
-            'businesses',
-            $applicant->id,
-            Kinds\Part::applicant()
-        );
+    $this->assertPart(
+        $this->application,
+        $this->application->loan->childParts->first()->child->childParts[1],
+        'businesses',
+        $applicant->id,
+        'people',
+        $director2->id,
+        Kinds\Part::director()
+    );
 
-        $this->assertPart(
-            $this->application,
-            $this->application->loan->childParts->first()->child->childParts->first(),
-            'businesses',
-            $applicant->id,
-            'people',
-            $director1->id,
-            Kinds\Part::director()
-        );
+    $this->assertPart(
+        $this->application,
+        $this->application->loan->childParts->first()->child->childParts[2],
+        'businesses',
+        $applicant->id,
+        'businesses',
+        $trustee->id,
+        Kinds\Part::trustee()
+    );
 
-        $this->assertPart(
-            $this->application,
-            $this->application->loan->childParts->first()->child->childParts[1],
-            'businesses',
-            $applicant->id,
-            'people',
-            $director2->id,
-            Kinds\Part::director()
-        );
+    $this->assertPart(
+        $this->application,
+        $this->application->loan->childParts->first()->child->childParts[2]->child->childParts->first(),
+        'businesses',
+        $trustee->id,
+        'people',
+        $trusteeDirector->id,
+        Kinds\Part::director()
+    );
+});
 
-        $this->assertPart(
-            $this->application,
-            $this->application->loan->childParts->first()->child->childParts[2],
-            'businesses',
-            $applicant->id,
-            'businesses',
-            $trustee->id,
-            Kinds\Part::trustee()
-        );
+it('adds a primary applicant', function () {
+    $applicant = Person::factory()->create();
 
-        $this->assertPart(
-            $this->application,
-            $this->application->loan->childParts->first()->child->childParts[2]->child->childParts->first(),
-            'businesses',
-            $trustee->id,
-            'people',
-            $trusteeDirector->id,
-            Kinds\Part::director()
-        );
-    }
+    AddApplicationPart::make($this->application)
+        ->add($applicant)
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
 
-    /**
-     * @test
-     */
-    public function it_adds_a_primary_applicant(): void
-    {
-        $applicant = Person::factory()->create();
+    $this->assertPart(
+        $this->application,
+        $this->application->loan->childParts->first(),
+        'loans',
+        $this->application->loan->id,
+        'people',
+        $applicant->id,
+        Kinds\Part::applicant(),
+        1
+    );
+});
 
-        AddApplicationPart::make($this->application)
-            ->add($applicant)
-            ->toLoan()
-            ->asPrimaryApplicant()
-            ->save();
+it('fails when no loan on application', function () {
+    $this->expectException(AddApplicationPartException::class);
+    $this->expectExceptionCode(2);
 
-        $this->assertPart(
-            $this->application,
-            $this->application->loan->childParts->first(),
-            'loans',
-            $this->application->loan->id,
-            'people',
-            $applicant->id,
-            Kinds\Part::applicant(),
-            1
-        );
-    }
+    $child = Person::factory()->create();
+    AddApplicationPart::make(Application::factory()->create())
+        ->add($child)
+        ->toLoan()
+        ->as(Kinds\Part::partner())
+        ->save();
+});
 
-    /**
-     * @test
-     */
-    public function it_fails_when_no_loan_on_application(): void
-    {
-        $this->expectException(AddApplicationPartException::class);
-        $this->expectExceptionCode(2);
+it('fails when parent is not in part tree', function () {
+    $this->expectException(AddApplicationPartException::class);
+    $this->expectExceptionCode(1);
 
-        $child = Person::factory()->create();
-        AddApplicationPart::make(Application::factory()->create())
-            ->add($child)
-            ->toLoan()
-            ->as(Kinds\Part::partner())
-            ->save();
-    }
+    $child = Person::factory()->create();
+    $parent = Person::factory()->create();
+    AddApplicationPart::make($this->application)
+        ->add($child)
+        ->to($parent)
+        ->as(Kinds\Part::partner())
+        ->save();
+});
 
-    /**
-     * @test
-     */
-    public function it_fails_when_parent_is_not_in_part_tree(): void
-    {
-        $this->expectException(AddApplicationPartException::class);
-        $this->expectExceptionCode(1);
+it('can set the part priority', function () {
+    $child = Person::factory()->create();
+    $part = AddApplicationPart::make($this->application)
+        ->add($child)
+        ->toLoan()
+        ->as(Kinds\Part::referencePersonal())
+        ->withPriority(999)
+        ->save();
 
-        $child = Person::factory()->create();
-        $parent = Person::factory()->create();
-        AddApplicationPart::make($this->application)
-            ->add($child)
-            ->to($parent)
-            ->as(Kinds\Part::partner())
-            ->save();
-    }
-
-    /**
-     * @test
-     */
-    public function it_can_set_the_part_priority(): void
-    {
-        $child = Person::factory()->create();
-        $part = AddApplicationPart::make($this->application)
-            ->add($child)
-            ->toLoan()
-            ->as(Kinds\Part::referencePersonal())
-            ->withPriority(999)
-            ->save();
-
-        $this->assertPart(
-            $this->application,
-            $part,
-            'loans',
-            $this->application->loan->id,
-            'people',
-            $child->id,
-            Kinds\Part::referencePersonal(),
-            999
-        );
-    }
-}
+    $this->assertPart(
+        $this->application,
+        $part,
+        'loans',
+        $this->application->loan->id,
+        'people',
+        $child->id,
+        Kinds\Part::referencePersonal(),
+        999
+    );
+});

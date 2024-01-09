@@ -61,7 +61,7 @@ class AddressTest extends Mapping
         $this->assertNull($address->details());
     }
 
-    public function addressDetailsProvider(): iterable
+    public static function addressDetailsProvider(): iterable
     {
         yield 'DXBox' => [AddressType::DXBox(), DXBox::class];
         yield 'Non-standard' => [AddressType::nonStandard(), NonStandard::class];
@@ -69,7 +69,7 @@ class AddressTest extends Mapping
         yield 'Standard' => [AddressType::standard(), Standard::class];
     }
 
-    public function validAddressProvider(): iterable
+    public static function validAddressProvider(): iterable
     {
         yield 'Standard - Valid' => ['address/standard-address-valid', true];
         yield 'Standard - Missing street number' => ['address/standard-address-missing-street-number', false];

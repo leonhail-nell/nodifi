@@ -2,55 +2,35 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Actions\Applications;
-
 use App\Actions\Applications\LoanSpecificDetails;
 use App\Http\Requests\Pages\Applications\LoanSpecificDetailsRequest;
-use App\Models\Application\Lender;
 use App\Models\Application\Loan;
-use App\User;
 use Illuminate\Http\Request;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class LoanSpecificDetailsTest extends TenantedTestCase
-{
-    use MocksSnowflakes;
+uses(
+    TenantedTestCase::class,
+    MocksSnowflakes::class,
+)->group('Applications');
 
-    private Lender $lender;
+beforeEach(function () {
+    $this->user = $this->resolveActor('admin');
 
-    private LoanSpecificDetailsRequest $request;
+    $this->app->bind('request', fn () => Request::create('/', 'POST', [
+        'actual_lender_id' => 2,
+    ])->setUserResolver(fn () => $this->user));
 
-    private User $user;
+    $this->request = $this->app->get(LoanSpecificDetailsRequest::class);
+});
 
-    public function setUp(): void
-    {
-        parent::setUp();
+it('updates loan specific details', function (): void {
+    $loan = Loan::factory()->consumerIndividual()->withApplication()->create();
 
-        $this->user = $this->resolveActor('admin');
+    LoanSpecificDetails::make()->__invoke($loan->application, $this->request);
 
-        $this->app->bind('request', fn () => Request::create('/', 'POST', [
-            'actual_lender_id' => 2,
-        ])->setUserResolver(fn () => $this->user));
+    $application = $loan->application;
 
-        $this->request = $this->app->get(LoanSpecificDetailsRequest::class);
-    }
+    $this->assertEquals(2, $application->loan->actual_lender_id);
 
-    /**
-     * @test
-     */
-    public function it_updates_loan_specific_details(): void
-    {
-        $loan = Loan::factory()->consumerIndividual()->withApplication()->create();
-
-        LoanSpecificDetails::make()->__invoke($loan->application, $this->request);
-
-        $application = $loan->application;
-
-        $this->assertEquals(2, $application->loan->actual_lender_id);
-
-    }
-}
+});

@@ -45,13 +45,12 @@ use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\User;
 use Database\Seeders\Terms\TermSeeder;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
-class SubmittableConsumerApplicationsTestSeeder extends Seeder
+abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
 {
     use InteractsWithTime;
 
@@ -77,29 +76,18 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
     public const APPLICATION_SECURED_MACQUARIE = '611e264a-8966-4524-94dd-6df3f585b304';
 
+    protected User $user;
+
     public function run()
     {
         $this->call(TermSeeder::class);
 
-        $user = User::firstWhere('username', 'testing.admin');
+        $this->user = User::firstWhere('username', 'testing.admin');
 
-        $this->setupLenderConnectors($user);
-
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_PLENTI, 'api-personal-plenti', LenderSlug::Plenti);
-        $this->seedApplication($user, static::APPLICATION_SECURED_PLENTI, 'nod-asset-plenti', LenderSlug::Plenti, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_SOCIETY_ONE, 'api-personal-society-one', LenderSlug::SocietyOne);
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_NOW_FINANCE, 'api-personal-now-finance', LenderSlug::NowFinance);
-        $this->seedApplication($user, static::APPLICATION_SECURED_WISR, 'nod-asset-wisr-auto', LenderSlug::Wisr, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_WISR, 'nod-personal-wisr', LenderSlug::Wisr);
-        $this->seedApplication($user, static::APPLICATION_SECURED_PEPPER, 'nod-asset-pepper-consumer', LenderSlug::Pepper, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_MONEY_3, 'api-secured-money-3', LenderSlug::Money3, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_SECURED_FINANCE_ONE, 'api-finance-one', LenderSlug::FinanceOne, LoanType::assetFinance());
-        $this->seedApplication($user, static::APPLICATION_UNSECURED_MONEY_PLACE, 'api-money-place', LenderSlug::MoneyPlace);
-        $this->seedApplication($user, static::APPLICATION_SECURED_MACQUARIE, 'nod-asset-macquarie', LenderSlug::Macquarie, LoanType::assetFinance());
+        $this->setupLenderConnectors();
     }
 
-    private function seedApplication(
-        User $user,
+    protected function seedApplication(
         string $guid,
         string $lenderSlug,
         LenderSlug $lender,
@@ -144,7 +132,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ->withActiveLenderSubmission($lender)
             ->create([
                 'guid' => $guid,
-                'owner_user_id' => $user->id,
+                'owner_user_id' => $this->user->id,
                 'lender' => [
                     'moneyPlace' => [
                         'bankStatementsDocId' => '111111111',
@@ -153,7 +141,7 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
             ]);
 
         // User
-        $user->update([
+        $this->user->update([
             'first_name' => 'Testing',
             'last_name' => 'Admin',
         ]);
@@ -769,50 +757,50 @@ class SubmittableConsumerApplicationsTestSeeder extends Seeder
         ], false))->run();
     }
 
-    private function setupLenderConnectors(Model|User|null $user)
+    private function setupLenderConnectors()
     {
         Connector::factory()->active()->plentiUnsecured()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->plentiSecured()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->societyOne()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->nowFinance()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->wisr()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->pepperConsumer()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->pepperCommercial()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->moneyPlace()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->money3()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->financeOne()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
 
         Connector::factory()->active()->macquarie()->create([
-            'owner_user_id' => $user->id,
+            'owner_user_id' => $this->user->id,
         ]);
     }
 }

@@ -1,39 +1,27 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Enum;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\Enum\Application\LenderName;
 use App\Models\Application\Loan;
 use Tests\TenantedTestCase;
 
-class LenderNameTest extends TenantedTestCase
-{
-    /**
-     * @test
-     *
-     * @dataProvider lenderLoanProvider
-     */
-    public function it_resolves_lender_name_from_loan(LenderSlug $slug, LenderName $name)
-    {
-        $loan = Loan::factory()->{$slug->value}()->make();
+uses(TenantedTestCase::class);
 
-        $this->assertSame($name, LenderName::fromLoan($loan));
-    }
+it('resolves lender name from loan', function (LenderSlug $slug, LenderName $name) {
+    $loan = Loan::factory()->{$slug->value}()->make();
 
-    /** @test */
-    public function it_handles_no_lender_selection()
-    {
-        $loan = Loan::factory()->make([
-            'actual_lender_id' => null,
-        ]);
+    expect(LenderName::fromLoan($loan))->toBe($name);
+})->with([
+    'Capital Finance' => [LenderSlug::Capital, LenderName::CapitalFinance],
+    'Westpac' => [LenderSlug::Westpac, LenderName::Westpac],
+]);
 
-        $this->assertNull(LenderName::fromLoan($loan));
-    }
+it('handles no lender selection', function () {
+    $loan = Loan::factory()->make([
+        'actual_lender_id' => null,
+    ]);
 
-    public function lenderLoanProvider(): iterable
-    {
-        yield 'Capital Finance' => [LenderSlug::Capital, LenderName::CapitalFinance];
-        yield 'Westpac' => [LenderSlug::Westpac, LenderName::Westpac];
-    }
-}
+    expect(LenderName::fromLoan($loan))->toBeNull();
+});

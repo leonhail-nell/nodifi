@@ -1,0 +1,17 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json; charset=utf-8",
+    "Strict-Transport-Security": "max-age=2592000max-age=62536000; includeSubDomains; preload",
+    "Request-Context": "appId=",
+    "api-supported-versions": "2.0",
+    "X-WISR-Correlation-ID": "55395432-8970-45ef-936f-092012fddaa8",
+    "X-Cache": "CONFIG_NOCACHE",
+    "X-Azure-Ref": "0sbVuZQAAAAAxLHSHPD/BQJaSc4B4bPgQU1lEMDNFREdFMTgxMgAyYmY1YWU1Zi1iNzYzLTQ5MGYtYjE4NC0yM2QwMzExM2ZhZjM=",
+    "X-APIM-Debug-RateLimit-RemainingCalls": "9",
+    "X-APIM-Debug-RateLimit-TotalCalls": "10",
+    "Date": "Tue, 05 Dec 2023 05:31:29 GMT"
+  },
+  "data": "{\"applicants\":[{\"firstName\":\"Silver\",\"middleName\":\"FFFPPPFFFPFP RSONE\",\"lastName\":\"Accept\",\"email\":\"api.test@wisr.com.au\"},{\"firstName\":\"John\",\"middleName\":\"FFFPPPFFFPFP RSONE\",\"lastName\":\"Smith\",\"email\":\"johnsmith@emailaddress.com\"}],\"description\":\"This loan application has details saved, but not submitted yet.\",\"loanId\":42410,\"settlementDetails\":{\"contractsIssued\":false},\"status\":\"Saved\",\"suggestJointLoan\":false,\"wisrApplicationId\":\"e1457799-5cd3-4b20-9868-e57efea232c2\",\"equifaxHardEnquiryPerformed\":false,\"illionHardEnquiryPerformed\":false}"
+}

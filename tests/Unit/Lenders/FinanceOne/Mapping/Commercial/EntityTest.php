@@ -1,76 +1,62 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Commercial;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Entity;
 use App\Lenders\Integrations\FinanceOne\Enum\State;
 use App\Models\Application\Reference;
-use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-class EntityTest extends ApplicationSubmissionTest
-{
-    /** @test */
-    public function it_correctly_maps_the_entity()
-    {
-        $entity = Entity::fromBusiness(
-            $this->application->primaryBusiness()
-        );
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-        $this->assertSame('85661663681', $entity->abn);
-        $this->assertSame('Test Business', $entity->predominantBusinessActivity);
-        $this->assertSame('Quantum Inc', $entity->tradingName);
-        $this->assertNotNull($entity->accountant);
-        $this->assertIsObject($entity->address);
-    }
+it('correctly maps the entity', function () {
+    $entity = Entity::fromBusiness(
+        $this->application->primaryBusiness()
+    );
 
-    /** @test */
-    public function it_correctly_maps_the_address()
-    {
-        $entity = Entity::fromBusiness(
-            $this->application->primaryBusiness()
-        );
+    expect($entity->abn)->toBe('85661663681');
+    expect($entity->predominantBusinessActivity)->toBe('Test Business');
+    expect($entity->tradingName)->toBe('Quantum Inc');
+    expect($entity->accountant)->not->toBeNull();
+    expect($entity->address)->toBeObject();
+});
 
-        $this->assertIsObject($entity->address);
-        $this->assertSame($entity->address->street, '262 Marion Road');
-        $this->assertSame($entity->address->suburb, 'Netley');
-        $this->assertSame($entity->address->state, State::sa());
-        $this->assertSame($entity->address->postcode, '5037');
-    }
+it('correctly maps the address', function () {
+    $entity = Entity::fromBusiness(
+        $this->application->primaryBusiness()
+    );
 
-    /** @test */
-    public function it_set_the_address_to_empty_object_if_business_has_no_address()
-    {
-        $business = $this->application->primaryBusiness();
-        $business->addresses->first()->delete();
+    expect($entity->address)->toBeObject();
+    expect('262 Marion Road')->toBe($entity->address->street);
+    expect('Netley')->toBe($entity->address->suburb);
+    expect(State::sa())->toBe($entity->address->state);
+    expect('5037')->toBe($entity->address->postcode);
+});
 
-        $entity = Entity::fromBusiness(
-            $business->refresh()
-        );
+it('set the address to empty object if business has no address', function () {
+    $business = $this->application->primaryBusiness();
+    $business->addresses->first()->delete();
 
-        $this->assertIsObject($entity->address);
-        $this->assertNotNull($entity->address);
-    }
+    $entity = Entity::fromBusiness(
+        $business->refresh()
+    );
 
-    /** @test */
-    public function it_correctly_maps_the_point_of_contact()
-    {
-        $this->application->references()->save(
-            Reference::factory()->accountant()->create()
-        );
+    expect($entity->address)->toBeObject();
+    expect($entity->address)->not->toBeNull();
+});
 
-        $entity = Entity::fromBusiness(
-            $this->application->primaryBusiness()
-        );
+it('correctly maps the point of contact', function () {
+    $this->application->references()->save(
+        Reference::factory()->accountant()->create()
+    );
 
-        $this->assertNotNull($entity->accountant);
-        $this->assertSame('Accountant', $entity->accountant->name);
-        $this->assertSame('0484371494', $entity->accountant->phone);
-        $this->assertSame('accountant@pgatest.com', $entity->accountant->email);
-    }
-}
+    $entity = Entity::fromBusiness(
+        $this->application->primaryBusiness()
+    );
+
+    expect($entity->accountant)->not->toBeNull();
+    expect($entity->accountant->name)->toBe('Accountant');
+    expect($entity->accountant->phone)->toBe('0484371494');
+    expect($entity->accountant->email)->toBe('accountant@pgatest.com');
+});

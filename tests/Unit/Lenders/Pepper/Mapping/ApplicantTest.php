@@ -1,166 +1,128 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\AdditionalIndividualApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\PrimaryIndividualApplicant;
 use App\Lenders\Integrations\Pepper\Enum\RelationshipWithPrimaryIndividualApplicant;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
-final class ApplicantTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seed(PepperSeeder::class);
 
-        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+    $this->application = Application::firstWhere('guid', PepperSeeder::APPLICATION_SECURED_PEPPER);
+});
 
-        $this->application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
-    }
+it('does not include country if primary applicant country is aus', function () {
+    $applicant = PrimaryIndividualApplicant::fromModel(
+        $this->application->people->first->isPrimaryApplicant()
+    );
 
-    /** @test */
-    public function it_does_not_include_country_if_primary_applicant_country_is_aus(): void
-    {
-        $applicant = PrimaryIndividualApplicant::fromModel(
-            $this->application->people->first->isPrimaryApplicant()
-        );
+    $this->assertArrayNotHasKey('country', $applicant->toArray());
+});
 
-        $this->assertArrayNotHasKey('country', $applicant->toArray());
-    }
+it('does not include country if primary applicant country is not aus', function () {
+    $applicant = $this->application->people->first->isPrimaryApplicant();
+    $applicant->primary_country_of_citizenship = 'New Zealand';
 
-    /** @test */
-    public function it_does_not_include_country_if_primary_applicant_country_is_not_aus(): void
-    {
-        $applicant = $this->application->people->first->isPrimaryApplicant();
-        $applicant->primary_country_of_citizenship = 'New Zealand';
+    $applicant = PrimaryIndividualApplicant::fromModel($applicant);
 
-        $applicant = PrimaryIndividualApplicant::fromModel($applicant);
+    tap($applicant->toArray(), function (array $applicant) {
+        expect($applicant)->toHaveKey('country');
+        expect($applicant['country'])->toBe('NZL');
+    });
+});
 
-        tap($applicant->toArray(), function (array $applicant) {
-            $this->assertArrayHasKey('country', $applicant);
-            $this->assertSame('NZL', $applicant['country']);
-        });
-    }
+it('does not include country if secondary applicant country is aus', function () {
+    $applicant = AdditionalIndividualApplicant::fromModel(
+        $this->application->people->first->isNonPrimaryApplicant()
+    );
 
-    /** @test */
-    public function it_does_not_include_country_if_secondary_applicant_country_is_aus(): void
-    {
-        $applicant = AdditionalIndividualApplicant::fromModel(
-            $this->application->people->first->isNonPrimaryApplicant()
-        );
+    $this->assertArrayNotHasKey('country', $applicant->toArray());
+});
 
-        $this->assertArrayNotHasKey('country', $applicant->toArray());
-    }
+it('does not include country if non primary applicant country is not aus', function () {
+    $applicant = $this->application->people->first->isNonPrimaryApplicant();
+    $applicant->primary_country_of_citizenship = 'New Zealand';
 
-    /** @test */
-    public function it_does_not_include_country_if_non_primary_applicant_country_is_not_aus(): void
-    {
-        $applicant = $this->application->people->first->isNonPrimaryApplicant();
-        $applicant->primary_country_of_citizenship = 'New Zealand';
+    $applicant = AdditionalIndividualApplicant::fromModel($applicant);
 
-        $applicant = AdditionalIndividualApplicant::fromModel($applicant);
+    tap($applicant->toArray(), function (array $applicant) {
+        expect($applicant)->toHaveKey('country');
+        expect($applicant['country'])->toBe('NZL');
+    });
+});
 
-        tap($applicant->toArray(), function (array $applicant) {
-            $this->assertArrayHasKey('country', $applicant);
-            $this->assertSame('NZL', $applicant['country']);
-        });
-    }
+it('does not include passport if passport is not present', function () {
+    $applicant = $this->application->people->first->isPrimaryApplicant();
+    $applicant->update([
+        'passport_expiry' => null,
+        'passport_number' => null,
+        'passport_country_of_issue' => null,
+    ]);
 
-    /** @test */
-    public function it_does_not_include_passport_if_passport_is_not_present(): void
-    {
-        $applicant = $this->application->people->first->isPrimaryApplicant();
-        $applicant->update([
-            'passport_expiry' => null,
-            'passport_number' => null,
-            'passport_country_of_issue' => null,
-        ]);
+    expect(PrimaryIndividualApplicant::fromModel($applicant)->passport)->toBeNull();
+});
 
-        $this->assertNull(PrimaryIndividualApplicant::fromModel($applicant)->passport);
-    }
+it('does not include drivers licence if drivers licence is not present', function () {
+    $applicant = $this->application->people->first->isPrimaryApplicant();
+    $applicant->update([
+        'drivers_licence_state' => null,
+        'drivers_licence_expiry' => null,
+        'drivers_licence_number' => null,
+    ]);
 
-    /** @test */
-    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present(): void
-    {
-        $applicant = $this->application->people->first->isPrimaryApplicant();
-        $applicant->update([
-            'drivers_licence_state' => null,
-            'drivers_licence_expiry' => null,
-            'drivers_licence_number' => null,
-        ]);
+    expect(PrimaryIndividualApplicant::fromModel($applicant)->driversLicence)->toBeNull();
+});
 
-        $this->assertNull(PrimaryIndividualApplicant::fromModel($applicant)->driversLicence);
-    }
+it('does not include passport if passport is not present additional applicant', function () {
+    $applicant = $this->application->people->first->isNonPrimaryApplicant();
+    $applicant->update([
+        'passport_expiry' => null,
+        'passport_number' => null,
+        'passport_country_of_issue' => null,
+    ]);
 
-    /** @test */
-    public function it_does_not_include_passport_if_passport_is_not_present_additional_applicant(): void
-    {
-        $applicant = $this->application->people->first->isNonPrimaryApplicant();
-        $applicant->update([
-            'passport_expiry' => null,
-            'passport_number' => null,
-            'passport_country_of_issue' => null,
-        ]);
+    expect(AdditionalIndividualApplicant::fromModel($applicant)->passport)->toBeNull();
+});
 
-        $this->assertNull(AdditionalIndividualApplicant::fromModel($applicant)->passport);
-    }
+it('does not include drivers licence if drivers licence is not present additional applicant', function () {
+    $applicant = $this->application->people->first->isNonPrimaryApplicant();
+    $applicant->update([
+        'drivers_licence_state' => null,
+        'drivers_licence_expiry' => null,
+        'drivers_licence_number' => null,
+    ]);
 
-    /** @test */
-    public function it_does_not_include_drivers_licence_if_drivers_licence_is_not_present_additional_applicant(): void
-    {
-        $applicant = $this->application->people->first->isNonPrimaryApplicant();
-        $applicant->update([
-            'drivers_licence_state' => null,
-            'drivers_licence_expiry' => null,
-            'drivers_licence_number' => null,
-        ]);
+    expect(AdditionalIndividualApplicant::fromModel($applicant)->driversLicence)->toBeNull();
+});
 
-        $this->assertNull(AdditionalIndividualApplicant::fromModel($applicant)->driversLicence);
-    }
+it('correctly maps relationship with primary applicant for additional applicant', function (callable $relationshipEnum, string $relationship) {
+    $applicant = $this->application->people->first->isNonPrimaryApplicant();
+    $applicant->update([
+        'lender_pepper_relationship' => $relationship,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider relationshipProvider
-     */
-    public function it_correctly_maps_relationship_with_primary_applicant_for_additional_applicant(
-        callable $relationshipEnum,
-        string $relationship
-    ) {
-        $applicant = $this->application->people->first->isNonPrimaryApplicant();
-        $applicant->update([
-            'lender_pepper_relationship' => $relationship,
-        ]);
+    EnumAssertions::assertSameEnum(
+        $relationshipEnum(),
+        AdditionalIndividualApplicant::fromModel($applicant)->relationshipWithprimaryIndividualApplicant
+    );
+})->with('relationshipProvider');
 
-        EnumAssertions::assertSameEnum(
-            $relationshipEnum(),
-            AdditionalIndividualApplicant::fromModel($applicant)->relationshipWithprimaryIndividualApplicant
-        );
-    }
+dataset('relationshipProvider', function () {
+    yield 'De Facto' => [
+        fn () => RelationshipWithPrimaryIndividualApplicant::deFacto(),
+        'Defacto',
+    ];
 
-    public function relationshipProvider(): iterable
-    {
-        yield 'De Facto' => [
-            fn () => RelationshipWithPrimaryIndividualApplicant::deFacto(),
-            'Defacto',
-        ];
-
-        yield 'Spouse' => [
-            fn () => RelationshipWithPrimaryIndividualApplicant::spouse(),
-            'Spouse',
-        ];
-    }
-}
+    yield 'Spouse' => [
+        fn () => RelationshipWithPrimaryIndividualApplicant::spouse(),
+        'Spouse',
+    ];
+});

@@ -1,1 +1,15 @@
-{"statusCode":200,"headers":{"Content-Type":"application\/json","X-Content-Type-Options":"nosniff","x-correlation-id":"4778ccd0-cc2c-4255-a6b3-ce2db88f586f","x-request-id":"816e1ab3-00d6-41ae-93fa-afac3c0a49f5","Content-Length":"197","Date":"Mon, 25 Sep 2023 03:37:58 GMT","Connection":"keep-alive","Set-Cookie":"RE=DACTED; Path=\/; Domain=.macquarieleasing.io; Secure; HTTPOnly","Strict-Transport-Security":"max-age=600"},"data":"{\"gross_payment\":810.55,\"payment_frequency\":\"MONTHLY\",\"customer_rate\":7.50,\"financier_rate\":6.00,\"message\":\"QUOTE_CALCULATED_SUCCESSFULLY\",\"lvr_band\":\"BAND_A\",\"lvr\":18.03,\"brokerage_amount\":587.00}"}
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "X-Content-Type-Options": "nosniff",
+    "x-correlation-id": "4778ccd0-cc2c-4255-a6b3-ce2db88f586f",
+    "x-request-id": "816e1ab3-00d6-41ae-93fa-afac3c0a49f5",
+    "Content-Length": "197",
+    "Date": "Mon, 25 Sep 2023 03:37:58 GMT",
+    "Connection": "keep-alive",
+    "Set-Cookie": "RE=DACTED; Path=/; Domain=.macquarieleasing.io; Secure; HTTPOnly",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "{\"gross_payment\":810.55,\"payment_frequency\":\"MONTHLY\",\"customer_rate\":7.50,\"financier_rate\":6.00,\"message\":\"QUOTE_CALCULATED_SUCCESSFULLY\",\"lvr_band\":\"BAND_A\",\"lvr\":18.03,\"brokerage_amount\":587.00}"
+}

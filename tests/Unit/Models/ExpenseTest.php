@@ -1,70 +1,53 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Models\Application\Expense;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense as KindsExpense;
 use Tests\TenantedTestCase;
 
-class ExpenseTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_identifies_if_an_expense_is_related_to_a_person(): void
-    {
-        /** @var \App\Models\Application\Expense $expense */
-        $expense = Expense::factory()->create();
+uses(TenantedTestCase::class);
 
-        /** @var \App\Models\Application\Person $person */
-        $person = $expense->people()->save(
-            Person::factory()->make()
-        );
+it('identifies if an expense is related to a person', function (): void {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->create();
 
-        $this->assertTrue($expense->hasPerson($person->getKey()));
-        $this->assertFalse($expense->doesntHavePerson($person->getKey()));
-    }
+    /** @var \App\Models\Application\Person $person */
+    $person = $expense->people()->save(
+        Person::factory()->make()
+    );
 
-    /**
-     * @test
-     *
-     * @dataProvider rentalExpensesProvider
-     */
-    public function it_identifies_rental_expenses(?callable $kind, bool $result): void
-    {
-        /** @var \App\Models\Application\Expense */
-        $expense = Expense::factory()->create([
-            'kind_id' => $kind(),
-        ]);
+    $this->assertTrue($expense->hasPerson($person->getKey()));
+    $this->assertFalse($expense->doesntHavePerson($person->getKey()));
+});
 
-        $this->assertSame($result, $expense->isRental());
-    }
+it('identifies rental expenses', function (?callable $kind, bool $result): void {
+    /** @var \App\Models\Application\Expense */
+    $expense = Expense::factory()->create([
+        'kind_id' => $kind(),
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider livingExpensesProvider
-     */
-    public function it_identifies_living_expenses(callable $kind, bool $assertion): void
-    {
-        $this->assertSame($assertion, Expense::make(['kind_id' => $kind()])->isLivingExpenses());
-    }
+    $this->assertSame($result, $expense->isRental());
+})->with('rentalExpensesProvider');
 
-    public function livingExpensesProvider(): array
-    {
-        return [
-            'Living Expenses' => [fn () => KindsExpense::livingExpenses(), true],
-            'Other Expense' => [fn () => KindsExpense::otherExpense(), false],
-            'Null' => [fn () => null, false],
-        ];
-    }
+it('identifies living expenses', function (callable $kind, bool $assertion): void {
+    $this->assertSame($assertion, Expense::make(['kind_id' => $kind()])->isLivingExpenses());
+})->with('livingExpensesProvider');
 
-    public function rentalExpensesProvider(): array
-    {
-        return [
-            'Renter Agent' => [fn () => KindsExpense::renterAgent(), true],
-            'Renter Private' => [fn () => KindsExpense::renterPrivate(), true],
-            'Living With Parents' => [fn () => KindsExpense::livingWithParents(), false],
-            'Null' => [fn () => null, false],
-        ];
-    }
-}
+dataset('livingExpensesProvider', function () {
+    return [
+        'Living Expenses' => [fn () => KindsExpense::livingExpenses(), true],
+        'Other Expense' => [fn () => KindsExpense::otherExpense(), false],
+        'Null' => [fn () => null, false],
+    ];
+});
+
+dataset('rentalExpensesProvider', function () {
+    return [
+        'Renter Agent' => [fn () => KindsExpense::renterAgent(), true],
+        'Renter Private' => [fn () => KindsExpense::renterPrivate(), true],
+        'Living With Parents' => [fn () => KindsExpense::livingWithParents(), false],
+        'Null' => [fn () => null, false],
+    ];
+});

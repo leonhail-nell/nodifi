@@ -23,7 +23,7 @@ class NowFinanceLookupTest extends Lookup
         }
     }
 
-    public function lenderLookupProvider(): array
+    public static function lenderLookupProvider(): array
     {
         return [
             'billing_frequency' => ['billing_frequency', BillingFrequency::class],

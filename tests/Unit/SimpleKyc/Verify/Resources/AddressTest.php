@@ -80,7 +80,7 @@ class AddressTest extends TestCase
         $this->assertSame('', $address->sanitisedSuburb());
     }
 
-    public function emptySuburbProvider(): array
+    public static function emptySuburbProvider(): array
     {
         return [
             'Null' => [null],

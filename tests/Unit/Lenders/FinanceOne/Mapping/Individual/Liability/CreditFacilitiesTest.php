@@ -1,46 +1,34 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Liability;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Liability\CreditFacilities;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class CreditFacilitiesTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_credit_facility_liability()
-    {
-        $person = $this->application->primaryApplicant();
+it('correctly maps credit facility liability', function () {
+    $person = $this->application->primaryApplicant();
 
-        $person->liabilities()->delete();
+    $person->liabilities()->delete();
 
-        $liability = $person->liabilities()->save(
-            Liability::factory()->creditCard()->create()
-        );
+    $liability = $person->liabilities()->save(
+        Liability::factory()->creditCard()->create()
+    );
 
-        // Expenses
-        $expense = $person->expenses()->save(
-            Expense::factory()->creditCard()->create()
-        );
+    // Expenses
+    $expense = $person->expenses()->save(
+        Expense::factory()->creditCard()->create()
+    );
 
-        $this->application->expenses()->save($expense);
+    $this->application->expenses()->save($expense);
 
-        $liability->expenses()->save($expense);
+    $liability->expenses()->save($expense);
 
-        $this->assertMatchesJsonSnapshot(
-            CreditFacilities::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()
-        );
-
-    }
-}
+    expect(
+        CreditFacilities::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()
+    )->toMatchSnapshot();
+});

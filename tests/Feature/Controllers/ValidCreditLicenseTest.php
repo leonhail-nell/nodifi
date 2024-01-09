@@ -1,83 +1,76 @@
 <?php
 
-namespace Tests\Feature\Controllers;
+declare(strict_types=1);
+
+namespace Tests\Feature\Controllers\PrivacyDisclosures;
 
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\User;
-use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-PrivacyDisclosure
- */
-class ValidCreditLicenseTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_shows_the_current_privacy_disclosure_for_a_person()
-    {
-        Date::setTestNow('2023-11-22 16:40:00');
+uses(TenantedTestCase::class)
+    ->group('DocumentGeneration', 'DocumentGeneration-PrivacyDisclosure');
 
-        $user = User::factory()->create(['username' => 'PLAN.070543']);
+beforeEach(fn () => config('salesforce.api_disabled') && test()->markTestSkipped('Salesforce API is disabled.'));
 
-        /** @var \App\Models\Application\Person */
-        $person = Person::factory()->for(Application::factory(['owner_user_id' => $user->id]))->create();
+it('shows the current privacy disclosure for a person', function () {
+    $this->travelTo('2023-11-22 16:40:00');
 
-        $person->privacyDisclosures()->save(
-            PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
-        );
+    $user = User::factory()->create(['username' => 'PLAN.070543']);
 
-        Passport::actingAs($this->resolveActor('admin'));
+    /** @var \App\Models\Application\Person */
+    $person = Person::factory()->for(Application::factory(['owner_user_id' => $user->id]))->create();
 
-        $this
-            ->getJson(route('applications.valid-credit-license', [
-                $person->application,
-            ]))
-            ->assertOk();
-    }
+    $person->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
+    );
 
-    /** @test */
-    public function it_handles_error_if_insufficient_details()
-    {
-        Date::setTestNow('2023-11-22 16:40:00');
+    Passport::actingAs($this->resolveActor('admin'));
 
-        /** @var \App\Models\Application\Person */
-        $person = Person::factory()->for(Application::factory())->create();
+    $this
+        ->getJson(route('applications.valid-credit-license', [
+            $person->application,
+        ]))
+        ->assertOk();
+});
 
-        $person->privacyDisclosures()->save(
-            PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
-        );
+it('handles error if insufficient details', function () {
+    $this->travelTo('2023-11-22 16:40:00');
 
-        Passport::actingAs($this->resolveActor('admin'));
-        $this
-            ->getJson(route('applications.valid-credit-license', [
-                $person->application,
-            ]))
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+    /** @var \App\Models\Application\Person */
+    $person = Person::factory()->for(Application::factory())->create();
 
-    /** @test */
-    public function it_handles_type_error_with_incomplete_SF_data()
-    {
-        $user = User::factory()->create(['username' => 'LMAF.069697']);
+    $person->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
+    );
 
-        /** @var \App\Models\Application\Person */
-        $person = Person::factory()->for(Application::factory(['owner_user_id' => $user->id]))->create();
+    Passport::actingAs($this->resolveActor('admin'));
+    $this
+        ->getJson(route('applications.valid-credit-license', [
+            $person->application,
+        ]))
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $person->privacyDisclosures()->save(
-            PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
-        );
+it('handles type error with incomplete SF data', function () {
+    $user = User::factory()->create(['username' => 'LMAF.069697']);
 
-        Passport::actingAs($this->resolveActor('admin'));
+    /** @var \App\Models\Application\Person */
+    $person = Person::factory()->for(Application::factory(['owner_user_id' => $user->id]))->create();
 
-        $this
-            ->getJson(route('applications.valid-credit-license', [
-                $person->application,
-            ]))
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
-}
+    $person->privacyDisclosures()->save(
+        PrivacyDisclosure::factory()->current()->sent()->for($person->application)->make()
+    );
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $this
+        ->getJson(route('applications.valid-credit-license', [
+            $person->application,
+        ]))
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});

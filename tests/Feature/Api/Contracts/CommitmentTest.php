@@ -7,48 +7,41 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class CommitmentTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->actor = $this->resolveActor('admin');
 
-        $this->actor = $this->resolveActor('admin');
+    Passport::actingAs($this->actor);
+});
 
-        Passport::actingAs($this->actor);
-    }
+it('returns the paginated list of commitments', function (): void {
+    /** @var \App\Models\Application\Commitment $commitment */
+    $commitment = Commitment::factory()->times(2)->create([
+        'committer_user_id' => (string) $this->actor->id,
+    ]);
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_commitments(): void
-    {
-        /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = Commitment::factory()->times(2)->create([
-            'committer_user_id' => (string) $this->actor->id,
-        ]);
+    $this
+        ->withResourceType('commitments')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($commitment)
+        ->assertJsonSchema('schemas/commitment.index.json');
+});
 
-        $this
-            ->withResourceType('commitments')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($commitment)
-            ->assertJsonSchema('schemas/commitment.index.json');
-    }
+it('checks the schema format of a single commitment', function (): void {
+    /** @var \App\Models\Application\Commitment $commitment */
+    $commitment = Commitment::factory()->create([
+        'committer_user_id' => (string) $this->actor->id,
+    ]);
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_commitment(): void
-    {
-        /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = Commitment::factory()->create([
-            'committer_user_id' => (string) $this->actor->id,
-        ]);
-
-        $this
-            ->withResourceType('commitments')
-            ->doRead($commitment->getKey())
-            ->assertOk()
-            ->assertFetchedOne($commitment)
-            ->assertJsonSchema('schemas/commitment.show.json');
-    }
-}
+    $this
+        ->withResourceType('commitments')
+        ->doRead($commitment->getKey())
+        ->assertOk()
+        ->assertFetchedOne($commitment)
+        ->assertJsonSchema('schemas/commitment.show.json');
+});

@@ -1,59 +1,41 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Commercial\Entities;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Entities\Trustee;
 use App\Lenders\Integrations\FinanceOne\Enum\ContactMethods;
 use Illuminate\Support\Arr;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-class TrusteeTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_sole_trader()
-    {
-        $trustee = Trustee::fromPerson($this->application->getPrimaryPerson())->toArray();
+it('correctly maps the sole trader', function () {
+    $trustee = Trustee::fromPerson($this->application->getPrimaryPerson())->toArray();
 
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                $trustee,
-                ['residential.postal.address']
-            )
-        );
-    }
+    expect(
+        Arr::except(
+            $trustee,
+            ['residential.postal.address']
+        )
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_maps_the_directors_contact_methods()
-    {
-        $trustee = Trustee::fromPerson($this->application->getPrimaryPerson());
+it('correctly maps the directors contact methods', function () {
+    $trustee = Trustee::fromPerson($this->application->getPrimaryPerson());
 
-        $this->assertSame(ContactMethods::mobilePhone(), $trustee->personal->contactMethods[0]->type);
-        $this->assertEquals('0413688492', $trustee->personal->contactMethods[0]->value);
-    }
+    expect($trustee->personal->contactMethods[0]->type)->toBe(ContactMethods::mobilePhone());
+    expect($trustee->personal->contactMethods[0]->value)->toEqual('0413688492');
+});
 
-    /** @test */
-    public function it_correctly_maps_the_trustee_income()
-    {
-        $trustee = Trustee::fromPerson($this->application->getPrimaryPerson());
+it('correctly maps the trustee income', function () {
+    $trustee = Trustee::fromPerson($this->application->getPrimaryPerson());
 
-        $this->assertEquals(142, $trustee->employment->current->unemployed[0]->duration);
-    }
+    expect($trustee->employment->current->unemployed[0]->duration)->toEqual(142);
+});
 
-    /** @test */
-    public function it_correctly_maps_the_director_without_previous_address()
-    {
-        $director = Trustee::fromPerson($this->application->getPrimaryPerson())->toArray();
+it('correctly maps the director without previous address', function () {
+    $director = Trustee::fromPerson($this->application->getPrimaryPerson())->toArray();
 
-        $this->assertEmpty(data_get($director, 'residential.previous'));
-    }
-
-}
+    expect(data_get($director, 'residential.previous'))->toBeEmpty();
+});

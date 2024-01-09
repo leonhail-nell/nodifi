@@ -7,40 +7,33 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class OrganisationTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of organisations', function (): void {
+    $this
+        ->withResourceType('organisations')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/organisation.index.json');
+});
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_organisations(): void
-    {
-        $this
-            ->withResourceType('organisations')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/organisation.index.json');
-    }
+it('checks the schema format of a single organisation', function (): void {
+    /** @var \App\Models\Application\Organisation $organisation */
+    $organisation = Organisation::factory()->create([
+        'slug' => 'my-organisation',
+    ]);
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_organisation(): void
-    {
-        /** @var \App\Models\Application\Organisation $organisation */
-        $organisation = Organisation::factory()->create([
-            'slug' => 'my-organisation',
-        ]);
-
-        $this
-            ->withResourceType('organisations')
-            ->doRead($organisation->getKey())
-            ->assertOk()
-            ->assertFetchedOne($organisation)
-            ->assertJsonSchema('schemas/organisation.show.json');
-    }
-}
+    $this
+        ->withResourceType('organisations')
+        ->doRead($organisation->getKey())
+        ->assertOk()
+        ->assertFetchedOne($organisation)
+        ->assertJsonSchema('schemas/organisation.show.json');
+});

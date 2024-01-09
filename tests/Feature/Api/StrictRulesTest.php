@@ -284,7 +284,7 @@ class StrictRulesTest extends TenantedTestCase
             ->assertStatus($statusCode);
     }
 
-    public function assetDescriptionProvider(): array
+    public static function assetDescriptionProvider(): array
     {
         return [
             'Empty string' => ['', 422],
@@ -294,7 +294,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function bankAccountNameProvider(): array
+    public static function bankAccountNameProvider(): array
     {
         return [
             'Banco De Oro' => ['Banco De Oro', 201],
@@ -304,7 +304,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationCreateStatusProvider(): array
+    public static function applicationCreateStatusProvider(): array
     {
         return [
             'Draft' => ['Draft', 201],
@@ -313,7 +313,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationUpdateStatusProvider(): array
+    public static function applicationUpdateStatusProvider(): array
     {
         return [
             'Submitted' => ['Submitted', 200],
@@ -322,7 +322,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationCreateStageProvider(): array
+    public static function applicationCreateStageProvider(): array
     {
         return [
             'Active' => ['Active', 201],
@@ -331,7 +331,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationUpdateStageProvider(): array
+    public static function applicationUpdateStageProvider(): array
     {
         return [
             'Submitting to Target' => ['Submitting to Target', 200],
@@ -340,7 +340,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function applicationTargetProvider(): array
+    public static function applicationTargetProvider(): array
     {
         return [
             'Assister' => ['Assister', 200],
@@ -349,7 +349,7 @@ class StrictRulesTest extends TenantedTestCase
         ];
     }
 
-    public function primaryCountryOfCitizenshipProvider(): array
+    public static function primaryCountryOfCitizenshipProvider(): array
     {
         return [
             'Korea, North' => ['Korea, North', 201],

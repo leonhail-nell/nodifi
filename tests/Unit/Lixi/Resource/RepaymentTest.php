@@ -29,7 +29,7 @@ class RepaymentTest extends TestCase
         $this->assertSame($monthly, $repayment->toMonthly());
     }
 
-    public function repaymentFrequencyProvider(): iterable
+    public static function repaymentFrequencyProvider(): iterable
     {
         yield 'Daily' => ['Daily', 5.00, 152.08];
         yield 'Fortnightly' => ['Fortnightly', 2500.00, 5416.67];

@@ -37,7 +37,7 @@ class AcnTest extends TestCase
         new Acn($value);
     }
 
-    public function validAcnProvider(): array
+    public static function validAcnProvider(): array
     {
         return [
             'No spaces' => ['619419028'],
@@ -48,7 +48,7 @@ class AcnTest extends TestCase
         ];
     }
 
-    public function invalidAcnProvider(): array
+    public static function invalidAcnProvider(): array
     {
         return [
             'Empty' => [''],

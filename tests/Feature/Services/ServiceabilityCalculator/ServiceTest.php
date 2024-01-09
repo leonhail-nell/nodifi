@@ -230,14 +230,14 @@ class ServiceTest extends TenantedTestCase
         }
     }
 
-    public function numberOfApplicantsProvider(): iterable
+    public static function numberOfApplicantsProvider(): iterable
     {
         yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
         yield 'One' => [1, Response::HTTP_OK];
         yield 'Three' => [3, Response::HTTP_BAD_REQUEST];
     }
 
-    public function dependantCountProvider(): iterable
+    public static function dependantCountProvider(): iterable
     {
         yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
         yield 'One' => [1, Response::HTTP_OK];
@@ -251,7 +251,7 @@ class ServiceTest extends TenantedTestCase
         yield 'Nine' => [9, Response::HTTP_BAD_REQUEST];
     }
 
-    public function relationshipStatusProvider(): iterable
+    public static function relationshipStatusProvider(): iterable
     {
         yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
         yield 'Partnered' => ['Partnered', Response::HTTP_OK];
@@ -259,7 +259,7 @@ class ServiceTest extends TenantedTestCase
         yield 'Spaghetti' => ['Spaghetti', Response::HTTP_BAD_REQUEST];
     }
 
-    public function residentialStatusProvider(): iterable
+    public static function residentialStatusProvider(): iterable
     {
         yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
         yield 'Boarder' => ['Boarder', Response::HTTP_OK];
@@ -272,7 +272,7 @@ class ServiceTest extends TenantedTestCase
         yield 'The Streets' => ['The Streets', Response::HTTP_BAD_REQUEST];
     }
 
-    public function stateProvider(): iterable
+    public static function stateProvider(): iterable
     {
         yield 'Missing' => [null, Response::HTTP_BAD_REQUEST];
         yield 'ACT' => ['ACT', Response::HTTP_OK];

@@ -2,79 +2,46 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Commercial;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitQuote;
 use App\Lenders\Integrations\Macquarie\Enum\FinanceType;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class SubmitQuoteTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_quote(): void
-    {
-        $this->assertMatchesJsonSnapshot(SubmitQuote::fromLoan($this->application->loan)->toArray());
-    }
+it('correctly maps the quote', function () {
+    expect(SubmitQuote::fromLoan($this->application->loan)->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_includes_effective_rate_for_commercial_app(): void
-    {
-        $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
+it('includes effective rate for commercial app', function () {
+    $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
 
-        $this->assertSame(FinanceType::chattelMortgage(), FinanceType::fromNodifi($this->application->calculation->application_type));
-        $this->assertArrayHasKey('effective_rate', $quote);
-    }
+    expect(FinanceType::fromNodifi($this->application->calculation->application_type))->toBe(FinanceType::chattelMortgage());
+    expect($quote)->toHaveKey('effective_rate');
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider nvicProvider
-     */
-    public function it_maps_asset_known_correctly(
-        ?string $nvic,
-        string $expected
-    ): void {
-        $this->application->purchases->first()->update([
-            'nvic' => $nvic,
-        ]);
+it('maps asset known correctly', function (?string $nvic, string $expected) {
+    $this->application->purchases->first()->update([
+        'nvic' => $nvic,
+    ]);
 
-        $this->assertSame($expected, (string) SubmitQuote::fromLoan($this->application->loan)->toArray()['asset_known']);
-    }
+    expect((string) SubmitQuote::fromLoan($this->application->loan)->toArray()['asset_known'])->toBe($expected);
+})->with([
+    'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
+    'nvic is empty' => ['', (string) YesNo::no()],
+    'nvic is empty-ish' => ['  ', (string) YesNo::no()],
+    'nvic is null' => [null, (string) YesNo::no()],
+]);
 
-    /** @test */
-    public function it_correctly_set_property_ownership(): void
-    {
-        $this->assertNotEmpty($this->application->assets->first->isProperty()->toArray());
+it('correctly set property ownership', function () {
+    expect($this->application->assets->first->isProperty()->toArray())->not->toBeEmpty();
 
-        $this->assertSame((string) YesNo::yes(), SubmitQuote::fromLoan($this->application->loan)->toArray()['property_ownership']);
-    }
+    expect(SubmitQuote::fromLoan($this->application->loan)->toArray()['property_ownership'])->toBe((string) YesNo::yes());
+});
 
-    /** @test */
-    public function it_correctly_set_property_ownership_if_no_assets(): void
-    {
-        $this->application->assets()->delete();
+it('correctly set property ownership if no assets', function () {
+    $this->application->assets()->delete();
 
-        $this->assertSame((string) YesNo::no(), SubmitQuote::fromLoan($this->application->loan)->toArray()['property_ownership']);
-    }
-
-    public function nvicProvider(): array
-    {
-        return [
-            'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
-            'nvic is empty' => ['', (string) YesNo::no()],
-            'nvic is empty-ish' => ['  ', (string) YesNo::no()],
-            'nvic is null' => [null, (string) YesNo::no()],
-        ];
-    }
-}
+    expect(SubmitQuote::fromLoan($this->application->loan)->toArray()['property_ownership'])->toBe((string) YesNo::no());
+});

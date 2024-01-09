@@ -107,7 +107,7 @@ class PlentiTest extends TestCase
         $this->assertFalse($dto->quotable);
     }
 
-    public function transformsRunQuoteRequestFromPlentiProvider(): iterable
+    public static function transformsRunQuoteRequestFromPlentiProvider(): iterable
     {
         yield [
             'payloads/lender-integrations/requests/run-quote-request-response-plenti',
@@ -152,7 +152,7 @@ class PlentiTest extends TestCase
         ];
     }
 
-    public function lessThanOneRatePlentiProvider(): iterable
+    public static function lessThanOneRatePlentiProvider(): iterable
     {
         yield '<= 1 base rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-base-rate'];
         yield '<= 1 customer rate' => ['payloads/lender-integrations/requests/run-quote-request-response-plenti-with-low-annual-rate'];

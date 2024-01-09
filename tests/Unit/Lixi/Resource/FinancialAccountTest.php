@@ -80,7 +80,7 @@ class FinancialAccountTest extends TestCase
         ]))->toNodifi());
     }
 
-    public function accountNumberProvider(): iterable
+    public static function accountNumberProvider(): iterable
     {
         yield 'ANZ' => ['ANZ Bank', null, 'ANZ Bank'];
         yield 'Cash flow it' => ['Other', 'Cash flow it', 'Other'];

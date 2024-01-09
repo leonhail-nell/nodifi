@@ -2,47 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\FinancialStatement;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\FinancialStatement;
 use App\Nodifi\Enum\Values\ApplicationType;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class FinancialStatementTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_individual_applicant(): void
-    {
-        $this->application->calculation->forceFill([
-            'application_type' => (string) ApplicationType::consumerIndividual(),
-        ])->save();
+it('correctly maps individual applicant', function () {
+    $this->application->calculation->forceFill([
+        'application_type' => (string) ApplicationType::consumerIndividual(),
+    ])->save();
 
-        $financialStatement = FinancialStatement::fromModel($this->application->getPrimaryPerson())->toArray();
-        $this->assertNotNull($financialStatement['financial_expense']);
-        $this->assertNotNull($financialStatement['financial_income']);
-        $this->assertNotNull($financialStatement['financial_assets']);
-        $this->assertNotNull($financialStatement['financial_liabilities']);
-        $this->assertMatchesJsonSnapshot($financialStatement);
-    }
+    $financialStatement = FinancialStatement::fromModel($this->application->getPrimaryPerson())->toArray();
+    expect($financialStatement['financial_expense'])->not->toBeNull();
+    expect($financialStatement['financial_income'])->not->toBeNull();
+    expect($financialStatement['financial_assets'])->not->toBeNull();
+    expect($financialStatement['financial_liabilities'])->not->toBeNull();
+    expect($financialStatement)->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_returns_financial_income_only_if_non_primary_applicant(): void
-    {
-        $financialStatement = FinancialStatement::fromModel($this->application->people->filter->isNonPrimaryApplicant()->first())->toArray();
+it('returns financial income only if non primary applicant', function () {
+    $financialStatement = FinancialStatement::fromModel($this->application->people->filter->isNonPrimaryApplicant()->first())->toArray();
 
-        $this->assertNotNull($financialStatement['financial_income']);
-        $this->assertNull($financialStatement['financial_expense']);
-        $this->assertNull($financialStatement['financial_assets']);
-        $this->assertNull($financialStatement['financial_liabilities']);
-    }
-}
+    expect($financialStatement['financial_income'])->not->toBeNull();
+    expect($financialStatement['financial_expense'])->toBeNull();
+    expect($financialStatement['financial_assets'])->toBeNull();
+    expect($financialStatement['financial_liabilities'])->toBeNull();
+});

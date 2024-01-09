@@ -170,7 +170,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         ));
     }
 
-    public function personDocumentTypeProvider(): array
+    public static function personDocumentTypeProvider(): array
     {
         return [
             'Centrelink Statement' => ['Centrelink Statements', 'bank_statement', 'Centrelink Statements', 'centrelink_statement'],
@@ -187,14 +187,14 @@ class SupportingDocumentsTest extends TenantedTestCase
         ];
     }
 
-    public function assetDocumentTypeProvider(): array
+    public static function assetDocumentTypeProvider(): array
     {
         return [
             'Rates notice' => ['Council Rates Notice', 'proof_of_property', 'Council Rates Notice', 'council_rates_notice'],
         ];
     }
 
-    public function applicationDocumentTypeProvider(): array
+    public static function applicationDocumentTypeProvider(): array
     {
         return [
             'Other Documents' => ['Other Documents', 'other_documents', 'Other Documents', 'other_document'],

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Credentials\Credentials;
@@ -16,190 +16,168 @@ use App\User;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-/**
- * @group LenderConnectors
- */
-class ApplicationLenderCredentialsTest extends TenantedTestCase
-{
-    /**
-     * @test
-     *
-     * @dataProvider assisterSubmissionProvider
-     */
-    public function it_can_resolve_default_credentials_for_an_assister_application(
-        string $lender,
-        array $defaults,
-        string $applicationState,
-        string $credentialsClass,
-        array $resolved
-    ): void {
-        config(["services.{$lender}" => $defaults]);
+uses(TenantedTestCase::class)
+    ->group('LenderConnectors');
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()
-            ->targetAssister()
-            ->withCreditOfficer()
-            ->{$applicationState}()
-            ->create();
+it('can resolve default credentials for an assister application', function (
+    string $lender,
+    array $defaults,
+    string $applicationState,
+    string $credentialsClass,
+    array $resolved
+): void {
+    config(["services.{$lender}" => $defaults]);
 
-        /** @var \App\Lenders\Credentials\Credentials $credentials */
-        $credentials = Credentials::forApplication($application);
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()
+        ->targetAssister()
+        ->withCreditOfficer()
+        ->{$applicationState}()
+        ->create();
 
-        $this->assertInstanceOf($credentialsClass, $credentials);
+    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    $credentials = Credentials::forApplication($application);
 
-        foreach ($resolved as $property => $value) {
-            $this->assertSame($value, $credentials->{$property});
-        }
+    $this->assertInstanceOf($credentialsClass, $credentials);
+
+    foreach ($resolved as $property => $value) {
+        $this->assertSame($value, $credentials->{$property});
     }
+})->with('assisterSubmissionProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderSubmissionProvider
-     */
-    public function it_can_resolve_the_connector_credentials_for_a_lender_application(
-        LenderSlug $lenderSlug,
-        array $defaults,
-        string $applicationState,
-        string $credentialsClass,
-        array $resolved,
-        string $connectorSlug
-    ): void {
-        /** @var \App\User $owner */
-        $owner = User::factory()->create();
-        $owner->ownedConnectors()->forceCreate([
-            'connector_type_id' => ConnectorType::where('slug', $connectorSlug)->value('id'),
-            'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
-        ]);
+it('can resolve the connector credentials for a lender application', function (
+    LenderSlug $lenderSlug,
+    array $defaults,
+    string $applicationState,
+    string $credentialsClass,
+    array $resolved,
+    string $connectorSlug
+): void {
+    /** @var \App\User $owner */
+    $owner = User::factory()->create();
+    $owner->ownedConnectors()->forceCreate([
+        'connector_type_id' => ConnectorType::where('slug', $connectorSlug)->value('id'),
+        'settings' => call_user_func_array([$credentialsClass, 'make'], [$defaults]),
+    ]);
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetLender()->{$applicationState}()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->targetLender()->{$applicationState}()->create();
 
-        $application->owner()->associate($owner)->save();
+    $application->owner()->associate($owner)->save();
 
-        /** @var \App\Lenders\Credentials\Credentials $credentials */
-        $credentials = Credentials::forApplication($application);
+    /** @var \App\Lenders\Credentials\Credentials $credentials */
+    $credentials = Credentials::forApplication($application);
 
-        $this->assertInstanceOf($credentialsClass, $credentials);
+    $this->assertInstanceOf($credentialsClass, $credentials);
 
-        foreach ($resolved as $property => $value) {
-            $this->assertSame($value, $credentials->{$property});
-        }
+    foreach ($resolved as $property => $value) {
+        $this->assertSame($value, $credentials->{$property});
     }
+})->with('lenderSubmissionProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider lenderSubmissionProvider
-     */
-    public function it_errors_when_there_are_no_active_connectors_for_the_selected_lender(
-        LenderSlug $lenderSlug,
-        array $defaults,
-        string $applicationState,
-        string $credentialsClass,
-        array $resolved,
-        string $connectorSlug
-    ): void {
-        /** @var \App\User $owner */
-        $owner = User::factory()->create();
+it('errors when there are no active connectors for the selected lender', function (
+    LenderSlug $lenderSlug,
+    array $defaults,
+    string $applicationState,
+    string $credentialsClass,
+    array $resolved,
+    string $connectorSlug
+): void {
+    /** @var \App\User $owner */
+    $owner = User::factory()->create();
 
-        /** @var \App\Models\Application\Connector $connector */
-        $connector = $owner->ownedConnectors()->forceCreate([
-            'deleted_at' => Date::now(),
-        ]);
+    /** @var \App\Models\Application\Connector $connector */
+    $connector = $owner->ownedConnectors()->forceCreate([
+        'deleted_at' => Date::now(),
+    ]);
 
-        $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
+    $connector->type()->associate(ConnectorType::firstWhere('slug', $connectorSlug))->save();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetLender()->{$applicationState}()->withOwner()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->targetLender()->{$applicationState}()->withOwner()->create();
 
-        $application->owner()->associate($owner)->save();
+    $application->owner()->associate($owner)->save();
 
-        $this->expectException(CredentialsException::class);
+    $this->expectException(CredentialsException::class);
 
-        Credentials::forApplication($application);
-    }
+    Credentials::forApplication($application);
+})->with('lenderSubmissionProvider');
 
-    /** @test */
-    public function it_errors_when_there_is_no_selected_lender(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->targetLender()->withOwner()->create();
+it('errors when there is no selected lender', function (): void {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->targetLender()->withOwner()->create();
 
-        $application->loan()->save(
-            Loan::factory()->create([
-                'actual_lender_id' => null,
-            ])
-        );
+    $application->loan()->save(
+        Loan::factory()->create([
+            'actual_lender_id' => null,
+        ])
+    );
 
-        $this->expectException(CredentialsException::class);
-        $this->expectExceptionMessage(CredentialsException::noLenderSelected()->getMessage());
+    $this->expectException(CredentialsException::class);
+    $this->expectExceptionMessage(CredentialsException::noLenderSelected()->getMessage());
 
-        Credentials::forApplication($application);
-    }
+    Credentials::forApplication($application);
+});
 
-    public function assisterSubmissionProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            'now-finance',
-            ['token-key' => 'the-token-key'],
-            'withLoanSelectedLenderNowFinance',
-            NowFinance::class,
-            ['tokenKey' => 'the-token-key'],
-        ];
+dataset('assisterSubmissionProvider', function () {
+    yield 'Now Finance' => [
+        'now-finance',
+        ['token-key' => 'the-token-key'],
+        'withLoanSelectedLenderNowFinance',
+        NowFinance::class,
+        ['tokenKey' => 'the-token-key'],
+    ];
 
-        yield 'Plenti - Asset' => [
-            'plenti',
-            ['partner-asset-id' => 'the partner asset id', 'email' => 'plenti.asset@nodifi.test'],
-            'withLoanSelectedLenderPlentiAsset',
-            PlentiSecured::class,
-            ['partnerId' => 'the partner asset id', 'brokerEmail' => 'plenti.asset@nodifi.test'],
-        ];
+    yield 'Plenti - Asset' => [
+        'plenti',
+        ['partner-asset-id' => 'the partner asset id', 'email' => 'plenti.asset@nodifi.test'],
+        'withLoanSelectedLenderPlentiAsset',
+        PlentiSecured::class,
+        ['partnerId' => 'the partner asset id', 'brokerEmail' => 'plenti.asset@nodifi.test'],
+    ];
 
-        yield 'Plenti - Personal' => [
-            'plenti',
-            ['partner-personal-id' => 'the partner personal id', 'email' => 'plenti.personal@nodifi.test'],
-            'withLoanSelectedLenderPlentiPersonal',
-            PlentiUnsecured::class,
-            ['partnerId' => 'the partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
-        ];
+    yield 'Plenti - Personal' => [
+        'plenti',
+        ['partner-personal-id' => 'the partner personal id', 'email' => 'plenti.personal@nodifi.test'],
+        'withLoanSelectedLenderPlentiPersonal',
+        PlentiUnsecured::class,
+        ['partnerId' => 'the partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
+    ];
 
-        yield 'Society One' => [
-            'society-one',
-            ['aggregator-id' => 'the aggregator id', 'broker-id' => 'the broker id', 'api-key' => 'the api key'],
-            'withLoanSelectedLenderSocietyOne',
-            SocietyOne::class,
-            ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
-        ];
-    }
+    yield 'Society One' => [
+        'society-one',
+        ['aggregator-id' => 'the aggregator id', 'broker-id' => 'the broker id', 'api-key' => 'the api key'],
+        'withLoanSelectedLenderSocietyOne',
+        SocietyOne::class,
+        ['aggregatorId' => 'the aggregator id', 'brokerId' => 'the broker id', 'apiKey' => 'the api key'],
+    ];
+});
 
-    public function lenderSubmissionProvider(): iterable
-    {
-        yield 'Now Finance' => [
-            LenderSlug::NowFinance,
-            ['token-key' => 'connector token key'],
-            'withLoanSelectedLenderNowFinance',
-            NowFinance::class,
-            ['tokenKey' => 'connector token key'],
-            'connector-submission-now-finance',
-        ];
+dataset('lenderSubmissionProvider', function () {
+    yield 'Now Finance' => [
+        LenderSlug::NowFinance,
+        ['token-key' => 'connector token key'],
+        'withLoanSelectedLenderNowFinance',
+        NowFinance::class,
+        ['tokenKey' => 'connector token key'],
+        'connector-submission-now-finance',
+    ];
 
-        yield 'Plenti - Unsecured' => [
-            LenderSlug::Plenti,
-            ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
-            'withLoanSelectedLenderPlentiPersonal',
-            PlentiUnsecured::class,
-            ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
-            'connector-submission-plenti-unsecured',
-        ];
+    yield 'Plenti - Unsecured' => [
+        LenderSlug::Plenti,
+        ['partner-id' => 'connector partner personal id', 'broker-email' => 'plenti.personal@nodifi.test'],
+        'withLoanSelectedLenderPlentiPersonal',
+        PlentiUnsecured::class,
+        ['partnerId' => 'connector partner personal id', 'brokerEmail' => 'plenti.personal@nodifi.test'],
+        'connector-submission-plenti-unsecured',
+    ];
 
-        yield 'Society One' => [
-            LenderSlug::SocietyOne,
-            ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
-            'withLoanSelectedLenderSocietyOne',
-            SocietyOne::class,
-            ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
-            'connector-submission-society-one',
-        ];
-    }
-}
+    yield 'Society One' => [
+        LenderSlug::SocietyOne,
+        ['aggregator-id' => 'connector aggregator id', 'broker-id' => 'connector broker id', 'api-key' => 'connector api key'],
+        'withLoanSelectedLenderSocietyOne',
+        SocietyOne::class,
+        ['aggregatorId' => 'connector aggregator id', 'brokerId' => 'connector broker id', 'apiKey' => 'connector api key'],
+        'connector-submission-society-one',
+    ];
+});

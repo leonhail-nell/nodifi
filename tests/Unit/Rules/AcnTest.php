@@ -33,7 +33,7 @@ class AcnTest extends TenantedTestCase
         $this->assertTrue(Validator::make(compact('acn'), ['acn' => new Acn])->passes());
     }
 
-    public function acnProvider(): array
+    public static function acnProvider(): array
     {
         return [
             'Too short' => ['123', false],
@@ -49,7 +49,7 @@ class AcnTest extends TenantedTestCase
     /**
      * @link https://asic.gov.au/for-business/registering-a-company/steps-to-register-a-company/australian-company-numbers/australian-company-number-digit-check/#:~:text=The%20Australian%20Company%20Number%20(ACN,block%20separated%20by%20a%20blank.
      */
-    public function validAcnProvider(): array
+    public static function validAcnProvider(): array
     {
         return [
             'Valid 1' => ['000 000 019'],

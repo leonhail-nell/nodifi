@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Actions;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\RequestRateEstimate;
 use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
@@ -9,38 +9,28 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Wisr
- * @group Lenders-Wisr-Actions
- */
-final class RequestRateEstimateTest extends ApplicationSubmission
-{
-    /** @test */
-    public function it_handles_successful_rate_estimate_request(): void
-    {
-        Saloon::fake([
-            MockResponse::make([
-                'wisrApplicationId' => 'successful-wisr-application-id',
-            ], Response::HTTP_ACCEPTED),
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Wisr', 'Lenders-Wisr-Actions');
 
-        $this->invokeAction(RequestRateEstimate::class);
+it('handles successful rate estimate request', function () {
+    Saloon::fake([
+        MockResponse::make([
+            'wisrApplicationId' => 'successful-wisr-application-id',
+        ], Response::HTTP_ACCEPTED),
+    ]);
 
-        $this->assertSame('successful-wisr-application-id', $this->traveler->getWisrApplicationId());
-    }
+    $this->invokeAction(RequestRateEstimate::class);
 
-    /** @test */
-    public function it_handles_rate_estimate_request_failure(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], Response::HTTP_BAD_REQUEST),
-        ]);
+    expect($this->traveler->getWisrApplicationId())->toBe('successful-wisr-application-id');
+});
 
-        $this->expectException(RateEstimateException::class);
-        $this->expectExceptionMessageMatches('/Unable to start Wisr rate estimate:/');
+it('handles rate estimate request failure', function () {
+    Saloon::fake([
+        MockResponse::make([], Response::HTTP_BAD_REQUEST),
+    ]);
 
-        $this->invokeAction(RequestRateEstimate::class);
-    }
-}
+    $this->expectException(RateEstimateException::class);
+    $this->expectExceptionMessageMatches('/Unable to start Wisr rate estimate:/');
+
+    $this->invokeAction(RequestRateEstimate::class);
+});

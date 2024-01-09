@@ -7,129 +7,97 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class BusinessTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of businesses', function (): void {
+    /** @var \App\Models\Application\Business $business */
+    $business = Business::factory()->times(2)->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_businesses(): void
-    {
-        /** @var \App\Models\Application\Business $business */
-        $business = Business::factory()->times(2)->create();
+    $this
+        ->withResourceType('businesses')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($business)
+        ->assertJsonSchema('schemas/business.index.json');
+});
 
-        $this
-            ->withResourceType('businesses')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($business)
-            ->assertJsonSchema('schemas/business.index.json');
-    }
+it('checks the schema format of a single business', function (): void {
+    /** @var \App\Models\Application\Business $business */
+    $business = Business::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_business(): void
-    {
-        /** @var \App\Models\Application\Business $business */
-        $business = Business::factory()->create();
+    $this
+        ->withResourceType('businesses')
+        ->doRead($business->getKey())
+        ->assertOk()
+        ->assertFetchedOne($business)
+        ->assertJsonSchema('schemas/business.show.json');
+});
 
-        $this
-            ->withResourceType('businesses')
-            ->doRead($business->getKey())
-            ->assertOk()
-            ->assertFetchedOne($business)
-            ->assertJsonSchema('schemas/business.show.json');
-    }
+it('sets valid for gst registered enum values', function (?string $boolean): void {
+    /** @var \App\Models\Application\Business $business */
+    $business = Business::factory()->create([
+        'gst_registered' => $boolean,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider booleanDataProvider
-     */
-    public function it_sets_valid_for_gst_registered_enum_values(?string $boolean): void
-    {
-        /** @var \App\Models\Application\Business $business */
-        $business = Business::factory()->create([
-            'gst_registered' => $boolean,
-        ]);
+    $this
+        ->withResourceType('businesses')
+        ->doRead($business->getKey())
+        ->assertOk()
+        ->assertFetchedOne($business)
+        ->assertJsonSchema('schemas/business.show.json');
+})->with('booleanDataProvider');
 
-        $this
-            ->withResourceType('businesses')
-            ->doRead($business->getKey())
-            ->assertOk()
-            ->assertFetchedOne($business)
-            ->assertJsonSchema('schemas/business.show.json');
-    }
+it('sets valid for deposit available enum values', function (?string $boolean): void {
+    /** @var \App\Models\Application\Business $business */
+    $business = Business::factory()->create([
+        'deposit_available' => $boolean,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider booleanDataProvider
-     */
-    public function it_sets_valid_for_deposit_available_enum_values(?string $boolean): void
-    {
-        /** @var \App\Models\Application\Business $business */
-        $business = Business::factory()->create([
-            'deposit_available' => $boolean,
-        ]);
+    $this
+        ->withResourceType('businesses')
+        ->doRead($business->getKey())
+        ->assertOk()
+        ->assertFetchedOne($business)
+        ->assertJsonSchema('schemas/business.show.json');
+})->with('booleanDataProvider');
 
-        $this
-            ->withResourceType('businesses')
-            ->doRead($business->getKey())
-            ->assertOk()
-            ->assertFetchedOne($business)
-            ->assertJsonSchema('schemas/business.show.json');
-    }
+it('sets valid for last tax return available enum values', function (?string $boolean): void {
+    /** @var \App\Models\Application\Business $business */
+    $business = Business::factory()->create([
+        'last_tax_return_available' => $boolean,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider booleanDataProvider
-     */
-    public function it_sets_valid_for_last_tax_return_available_enum_values(?string $boolean): void
-    {
-        /** @var \App\Models\Application\Business $business */
-        $business = Business::factory()->create([
-            'last_tax_return_available' => $boolean,
-        ]);
+    $this
+        ->withResourceType('businesses')
+        ->doRead($business->getKey())
+        ->assertOk()
+        ->assertFetchedOne($business)
+        ->assertJsonSchema('schemas/business.show.json');
+})->with('booleanDataProvider');
 
-        $this
-            ->withResourceType('businesses')
-            ->doRead($business->getKey())
-            ->assertOk()
-            ->assertFetchedOne($business)
-            ->assertJsonSchema('schemas/business.show.json');
-    }
+it('sets valid for cash flow forecast available enum values', function (?string $boolean): void {
+    /** @var \App\Models\Application\Business $business */
+    $business = Business::factory()->create([
+        'cash_flow_forecast_available' => $boolean,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider booleanDataProvider
-     */
-    public function it_sets_valid_for_cash_flow_forecast_available_enum_values(?string $boolean): void
-    {
-        /** @var \App\Models\Application\Business $business */
-        $business = Business::factory()->create([
-            'cash_flow_forecast_available' => $boolean,
-        ]);
+    $this
+        ->withResourceType('businesses')
+        ->doRead($business->getKey())
+        ->assertOk()
+        ->assertFetchedOne($business)
+        ->assertJsonSchema('schemas/business.show.json');
+})->with('booleanDataProvider');
 
-        $this
-            ->withResourceType('businesses')
-            ->doRead($business->getKey())
-            ->assertOk()
-            ->assertFetchedOne($business)
-            ->assertJsonSchema('schemas/business.show.json');
-    }
-
-    public function booleanDataProvider(): iterable
-    {
-        yield 'Yes' => ['Yes'];
-        yield 'No' => ['No'];
-        yield 'Null' => [null];
-    }
-}
+dataset('booleanDataProvider', function () {
+    yield 'Yes' => ['Yes'];
+    yield 'No' => ['No'];
+    yield 'Null' => [null];
+});

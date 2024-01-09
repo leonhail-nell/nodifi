@@ -23,7 +23,7 @@ class AccommodationExpenseTest extends TestCase
         $this->assertSame($expectation, $type->isAccommodationExpense());
     }
 
-    public function accommodationExpenseProvider(): iterable
+    public static function accommodationExpenseProvider(): iterable
     {
         yield 'Board' => [OtherCommitmentCategory::board(), true];
         yield 'Boarding' => [HousingStatus::boarding(), true];

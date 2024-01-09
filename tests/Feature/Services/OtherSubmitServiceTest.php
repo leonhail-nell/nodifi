@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
@@ -14,161 +14,139 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- */
-class OtherSubmitServiceTest extends TenantedTestCase
-{
-    use AuthenticatesApiUsers;
-    use MocksSnowflakes;
+uses(
+    TenantedTestCase::class,
+    AuthenticatesApiUsers::class,
+    MocksSnowflakes::class,
+)->group('Services');
 
-    /** @test */
-    public function it_can_run_the_other_submit_service(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create();
+it('can run the other submit service', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create();
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
-    }
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
+});
 
-    /** @test */
-    public function it_should_have_updated_loan_details(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create();
+it('should have updated loan details', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create();
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')));
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')));
 
-        tap($application->refresh()->loan, function (Loan $loan) {
-            $this->assertSame('Test Lender', $loan->other_lender_name);
-            $this->assertSame('A-01234567', $loan->actual_lender_reference);
-        });
-    }
+    tap($application->refresh()->loan, function (Loan $loan) {
+        expect($loan->other_lender_name)->toBe('Test Lender');
+        expect($loan->actual_lender_reference)->toBe('A-01234567');
+    });
+});
 
-    /** @test */
-    public function it_should_have_updated_application_details(): void
-    {
-        $this->travelTo('2022-09-15');
+it('should have updated application details', function () {
+    $this->travelTo('2022-09-15');
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create();
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')));
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')));
 
-        tap($application->refresh(), function (Application $application) {
-            EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->target);
-            EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
-            EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
+    tap($application->refresh(), function (Application $application) {
+        EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->target);
+        EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
 
-            $this->assertTrue($application->submitted_to_lender_date->is('2022-09-15'));
-        });
-    }
+        expect($application->submitted_to_lender_date->is('2022-09-15'))->toBeTrue();
+    });
+});
 
-    /** @test */
-    public function it_should_not_allow_overwrite_of_assister_application_target(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create([
-            'target' => ApplicationTarget::assister(),
-        ]);
+it('should not allow overwrite of assister application target', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create([
+        'target' => ApplicationTarget::assister(),
+    ]);
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertJsonValidationErrors('application');
-    }
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+        ->assertJsonValidationErrors('application');
+});
 
-    /** @test */
-    public function it_should_allow_overwrite_of_lender_application_target(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create([
-            'target' => ApplicationTarget::lender(),
-        ]);
+it('should allow overwrite of lender application target', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create([
+        'target' => ApplicationTarget::lender(),
+    ]);
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(Response::HTTP_OK);
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertStatus(Response::HTTP_OK);
 
-        EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->refresh()->target);
-    }
+    EnumAssertions::assertSameEnum(ApplicationTarget::other(), $application->refresh()->target);
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider requiredFieldsProvider
-     */
-    public function it_should_validate_required_fields(string $field): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create();
+it('should validate required fields', function (string $field) {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create();
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => Arr::except([
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ], $field),
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
-            ->assertJsonValidationErrors($field);
-    }
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => Arr::except([
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ], $field),
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY)
+        ->assertJsonValidationErrors($field);
+})->with('requiredFieldsProvider');
 
-    /** @test */
-    public function it_should_validate_the_application_ownership_of_the_user(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->owned()->withLoan()->create();
+it('should validate the application ownership of the user', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->owned()->withLoan()->create();
 
-        $this
-            ->postJson(route('run-service', 'other-submit'), [
-                'data' => [
-                    'application' => $application->guid,
-                    'name' => 'Test Lender',
-                    'reference' => 'A-01234567',
-                ],
-            ], $this->authenticateAs($this->resolveActor('user')))
-            ->assertForbidden();
-    }
+    $this
+        ->postJson(route('run-service', 'other-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'name' => 'Test Lender',
+                'reference' => 'A-01234567',
+            ],
+        ], $this->authenticateAs($this->resolveActor('user')))
+        ->assertForbidden();
+});
 
-    public function requiredFieldsProvider(): iterable
-    {
-        yield 'Application GUID' => ['application'];
-        yield 'Name' => ['name'];
-    }
-}
+dataset('requiredFieldsProvider', function () {
+    yield 'Application GUID' => ['application'];
+    yield 'Name' => ['name'];
+});

@@ -1,92 +1,76 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Liability;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Liability\General;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class GeneralTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_general_liability()
-    {
-        $person = $this->application->primaryApplicant();
+it('correctly maps general liability', function () {
+    $person = $this->application->primaryApplicant();
 
-        $person->liabilities()->delete();
+    $person->liabilities()->delete();
 
-        $liability = $person->liabilities()->save(
-            Liability::factory()->mortgageOwner()->create()
-        );
+    $liability = $person->liabilities()->save(
+        Liability::factory()->mortgageOwner()->create()
+    );
 
-        // Expenses
-        $expense = $person->expenses()->save(
-            Expense::factory()->mortgageOwner()->create()
-        );
+    // Expenses
+    $expense = $person->expenses()->save(
+        Expense::factory()->mortgageOwner()->create()
+    );
 
-        $this->application->expenses()->save($expense);
+    $this->application->expenses()->save($expense);
 
-        $liability->expenses()->save($expense);
+    $liability->expenses()->save($expense);
 
-        $this->assertMatchesJsonSnapshot(
-            General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()
-        );
+    expect(
+        General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()
+    )->toMatchSnapshot();
+});
 
-    }
+it('returns  n a if residential status is null', function () {
+    $person = $this->application->primaryApplicant();
 
-    /** @test */
-    public function it_returns_NA_if_residential_status_is_null()
-    {
-        $person = $this->application->primaryApplicant();
+    $person->liabilities()->delete();
 
-        $person->liabilities()->delete();
+    $liability = $person->liabilities()->save(
+        Liability::factory()->mortgageOwner()->create([
+            'financial_institution' => null,
+        ])
+    );
 
-        $liability = $person->liabilities()->save(
-            Liability::factory()->mortgageOwner()->create([
-                'financial_institution' => null,
-            ])
-        );
+    // Expenses
+    $expense = $person->expenses()->save(
+        Expense::factory()->mortgageOwner()->create()
+    );
+    $this->application->expenses()->save($expense);
+    $liability->expenses()->save($expense);
 
-        // Expenses
-        $expense = $person->expenses()->save(
-            Expense::factory()->mortgageOwner()->create()
-        );
-        $this->application->expenses()->save($expense);
-        $liability->expenses()->save($expense);
+    expect(General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo'])->toBe('N/A');
+});
 
-        $this->assertSame('N/A', General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo']);
-    }
+it('returns correct residential status if not null', function () {
+    $person = $this->application->primaryApplicant();
 
-    /** @test */
-    public function it_returns_correct_residential_status_if_not_null()
-    {
-        $person = $this->application->primaryApplicant();
+    $person->liabilities()->delete();
 
-        $person->liabilities()->delete();
+    $liability = $person->liabilities()->save(
+        Liability::factory()->mortgageOwner()->create([
+            'financial_institution' => 'ANZ',
+        ])
+    );
 
-        $liability = $person->liabilities()->save(
-            Liability::factory()->mortgageOwner()->create([
-                'financial_institution' => 'ANZ',
-            ])
-        );
+    // Expenses
+    $expense = $person->expenses()->save(
+        Expense::factory()->mortgageOwner()->create()
+    );
+    $this->application->expenses()->save($expense);
+    $liability->expenses()->save($expense);
 
-        // Expenses
-        $expense = $person->expenses()->save(
-            Expense::factory()->mortgageOwner()->create()
-        );
-        $this->application->expenses()->save($expense);
-        $liability->expenses()->save($expense);
-
-        $this->assertSame('ANZ', General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo']);
-    }
-}
+    expect(General::fromLiability($this->application->primaryApplicant()->liabilities->first())->toArray()['owedTo'])->toBe('ANZ');
+});

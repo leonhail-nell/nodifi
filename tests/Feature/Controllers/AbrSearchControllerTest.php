@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Controllers;
+declare(strict_types=1);
 
 use App\Nodifi\Abr\Requests\SearchByAbn;
 use App\Nodifi\Abr\Requests\SearchByAcn;
@@ -8,85 +8,68 @@ use App\Nodifi\Abr\Requests\SearchByName;
 use Illuminate\Http\Response;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Abr
- */
-class AbrSearchControllerTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Abr');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->actor = $this->resolveActor('admin');
+});
 
-        $this->actor = $this->resolveActor('admin');
-    }
+it('searches for business entities', function () {
+    Saloon::fake([
+        SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
+    ]);
 
-    /** @test */
-    public function it_searches_for_business_entities()
-    {
-        Saloon::fake([
-            SearchByName::class => MockResponse::fixture('abr/name-search-nodifi'),
-        ]);
+    $response = $this
+        ->getJson(route('abr.search', [
+            'type' => 'name',
+            'searchTerm' => 'Nodifi',
+        ]), $this->authenticateAsActor())
+        ->assertOk();
 
-        $response = $this
-            ->getJson(route('abr.search', [
-                'type' => 'name',
-                'searchTerm' => 'Nodifi',
-            ]), $this->authenticateAsActor())
-            ->assertOk();
+    expect($response->json())->toMatchSnapshot();
+});
 
-        $this->assertMatchesJsonSnapshot($response->json());
-    }
+it('searches for business abn entity', function () {
+    Saloon::fake([
+        SearchByAbn::class => MockResponse::fixture('abr/abn-search-19619419028'),
+    ]);
 
-    /** @test */
-    public function it_searches_for_business_abn_entity()
-    {
-        Saloon::fake([
-            SearchByAbn::class => MockResponse::fixture('abr/abn-search-19619419028'),
-        ]);
+    $response = $this
+        ->getJson(route('abr.search', [
+            'type' => 'abn',
+            'searchTerm' => '19619419028',
+        ]), $this->authenticateAsActor())
+        ->assertOk();
 
-        $response = $this
-            ->getJson(route('abr.search', [
-                'type' => 'abn',
-                'searchTerm' => '19619419028',
-            ]), $this->authenticateAsActor())
-            ->assertOk();
+    expect($response->json())->toMatchSnapshot();
+});
 
-        $this->assertMatchesJsonSnapshot($response->json());
-    }
+it('searches for business acn entity', function () {
+    Saloon::fake([
+        SearchByAcn::class => MockResponse::fixture('abr/acn-search-619419028'),
+    ]);
 
-    /** @test */
-    public function it_searches_for_business_acn_entity()
-    {
-        Saloon::fake([
-            SearchByAcn::class => MockResponse::fixture('abr/acn-search-619419028'),
-        ]);
+    $response = $this
+        ->getJson(route('abr.search', [
+            'type' => 'acn',
+            'searchTerm' => '619419028',
+        ]), $this->authenticateAsActor())
+        ->assertOk();
 
-        $response = $this
-            ->getJson(route('abr.search', [
-                'type' => 'acn',
-                'searchTerm' => '619419028',
-            ]), $this->authenticateAsActor())
-            ->assertOk();
+    expect($response->json())->toMatchSnapshot();
+});
 
-        $this->assertMatchesJsonSnapshot($response->json());
-    }
+it('handles a 500 error', function () {
+    Saloon::fake([
+        SearchByName::class => MockResponse::fixture('abr/abr-api-response-error'),
+    ]);
 
-    /** @test */
-    public function it_handles_a_500_error()
-    {
-        Saloon::fake([
-            SearchByName::class => MockResponse::fixture('abr/abr-api-response-error'),
-        ]);
-
-        $this
-            ->getJson(route('abr.search', [
-                'searchTerm' => 'Nodifi',
-            ]), $this->authenticateAsActor())
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
-}
+    $this
+        ->getJson(route('abr.search', [
+            'searchTerm' => 'Nodifi',
+        ]), $this->authenticateAsActor())
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});

@@ -162,10 +162,11 @@ jobs:
         php-versions: ["8.2"]
         test-group:
           - "--parallel tests/Unit"
-          - "--parallel tests/Feature --group FAM,Slow --exclude-group Lenders"
+          - "--parallel tests/Feature --group FAM,Slow --exclude-group Central,Lenders"
           - "--parallel tests/Feature --group Lixi,Serviceability"
           - "--parallel tests/Feature --group Lenders"
-          - "--parallel tests/Feature --exclude-group FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser,SalesforceUltimo"
+          - "--parallel tests/Feature --exclude-group Central,FAM,Slow,Lixi,Serviceability,Lenders,ExcludeParallel,Browser,SalesforceUltimo"
+          - "--parallel --group Central"
           - "tests/Feature --group ExcludeParallel"
     runs-on: ubuntu-latest-8-cores
     needs: ["changed-files"]
@@ -265,6 +266,7 @@ jobs:
           MACQUARIE_API_SECRET: ${{secrets.MACQUARIE_API_SECRET}}
           MACQUARIE_ACCESS_TOKEN: ${{secrets.MACQUARIE_ACCESS_TOKEN}}
           SALESFORCE_URL: https://test.salesforce.com
+          SALESFORCE_API_DISABLED: true
           SALESFORCE_API_URL: https://test.salesforce.com/services
           SALESFORCE_USERNAME: ${{secrets.SALESFORCE_USERNAME}}
           SALESFORCE_PASSWORD: "${{secrets.SALESFORCE_PASSWORD}}"
@@ -285,7 +287,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
-          php artisan test --verbose ${{ matrix.test-group }} -c phpunit.parallel.xml
+          vendor/bin/pest ${{ matrix.test-group }} -c phpunit.parallel.xml -v
   typecheck:
     runs-on: ubuntu-latest
     needs: ["changed-files"]
@@ -475,6 +477,7 @@ jobs:
       MACQUARIE_API_SECRET: ${{secrets.MACQUARIE_API_SECRET}}
       MACQUARIE_ACCESS_TOKEN: ${{secrets.MACQUARIE_ACCESS_TOKEN}}
       SALESFORCE_URL: https://test.salesforce.com
+      SALESFORCE_API_DISABLED: true
       SALESFORCE_API_URL: https://test.salesforce.com/services
       SALESFORCE_USERNAME: ${{secrets.SALESFORCE_USERNAME}}
       SALESFORCE_PASSWORD: "${{secrets.SALESFORCE_PASSWORD}}"

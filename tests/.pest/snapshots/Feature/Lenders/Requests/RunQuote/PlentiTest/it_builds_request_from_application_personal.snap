@@ -1,0 +1,24 @@
+{
+    "experience": "Standard",
+    "applicant": {
+        "creditScore": 999
+    },
+    "loan": {
+        "amount": 20000,
+        "purpose": "Car",
+        "securedLoan": false
+    },
+    "employment": {
+        "employmentType": "FullTime",
+        "years": 0,
+        "months": 5,
+        "isCurrent": true
+    },
+    "housing": {
+        "ownershipStatus": "OwnAHomeWithMortgage"
+    },
+    "extraFields": {
+        "brokerage": 1100.5
+    },
+    "platform": "Retail"
+}

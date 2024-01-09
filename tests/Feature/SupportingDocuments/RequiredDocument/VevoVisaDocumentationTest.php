@@ -12,7 +12,7 @@ class VevoVisaDocumentationTest extends IndividualDocumentTest
 {
     protected static string $document = VevoVisaDocumentation::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

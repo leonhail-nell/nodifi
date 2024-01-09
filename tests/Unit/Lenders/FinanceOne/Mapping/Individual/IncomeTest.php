@@ -1,87 +1,71 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Income;
 use App\Models\Application\Income as NodifiIncome;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class IncomeTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_incomes()
-    {
-        $this->application->primaryApplicant()->incomes()->delete();
+it('correctly maps incomes', function () {
+    $this->application->primaryApplicant()->incomes()->delete();
 
-        $this->application->primaryApplicant()->incomes()->save(
-            NodifiIncome::factory()->currentPaygEmployment()->create()
-        );
+    $this->application->primaryApplicant()->incomes()->save(
+        NodifiIncome::factory()->currentPaygEmployment()->create()
+    );
 
-        $this->assertMatchesJsonSnapshot(Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray());
+    expect(
+        Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray()
+    )->toMatchSnapshot();
+});
 
-    }
+it('returns benefit amount if centrelink', function () {
+    $this->application->primaryApplicant()->incomes()->delete();
 
-    /** @test */
-    public function it_returns_benefit_amount_if_centrelink()
-    {
-        $this->application->primaryApplicant()->incomes()->delete();
+    $this->application->primaryApplicant()->incomes()->save(
+        NodifiIncome::factory()->currentPaygEmployment()->create([
+            'kind_id' => IncomeKind::agePension(),
+            'benefit_amount' => 4000,
+            'net_monthly_amount' => 5000,
 
-        $this->application->primaryApplicant()->incomes()->save(
-            NodifiIncome::factory()->currentPaygEmployment()->create([
-                'kind_id' => IncomeKind::agePension(),
-                'benefit_amount' => 4000,
-                'net_monthly_amount' => 5000,
+        ])
+    );
 
-            ])
-        );
+    $income = Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray();
 
-        $income = Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray();
+    expect($this->application->primaryApplicant()->incomes()->first()->benefit_amount)->toEqual($income['value']);
+});
 
-        $this->assertEquals($income['value'], $this->application->primaryApplicant()->incomes()->first()->benefit_amount);
-    }
+it('returns net monthly amount if centrelink', function () {
+    $this->application->primaryApplicant()->incomes()->delete();
 
-    /** @test */
-    public function it_returns_net_monthly_amount_if_centrelink()
-    {
-        $this->application->primaryApplicant()->incomes()->delete();
+    $this->application->primaryApplicant()->incomes()->save(
+        NodifiIncome::factory()->currentPaygEmployment()->create([
+            'kind_id' => IncomeKind::businessIncome(),
+            'benefit_amount' => 4000,
+            'net_monthly_amount' => 5000,
 
-        $this->application->primaryApplicant()->incomes()->save(
-            NodifiIncome::factory()->currentPaygEmployment()->create([
-                'kind_id' => IncomeKind::businessIncome(),
-                'benefit_amount' => 4000,
-                'net_monthly_amount' => 5000,
+        ])
+    );
 
-            ])
-        );
+    $income = Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray();
 
-        $income = Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray();
+    expect($this->application->primaryApplicant()->incomes()->first()->net_monthly_amount)->toEqual($income['value']);
+});
 
-        $this->assertEquals($income['value'], $this->application->primaryApplicant()->incomes()->first()->net_monthly_amount);
-    }
+it('returns comment not null if other income', function () {
+    $this->application->primaryApplicant()->incomes()->delete();
 
-    /** @test */
-    public function it_returns_comment_not_null_if_other_income()
-    {
-        $this->application->primaryApplicant()->incomes()->delete();
+    $this->application->primaryApplicant()->incomes()->save(
+        NodifiIncome::factory()->currentPaygEmployment()->create([
+            'kind_id' => IncomeKind::otherIncome(),
+        ])
+    );
 
-        $this->application->primaryApplicant()->incomes()->save(
-            NodifiIncome::factory()->currentPaygEmployment()->create([
-                'kind_id' => IncomeKind::otherIncome(),
-            ])
-        );
+    $income = Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray();
 
-        $income = Income::fromIncome($this->application->primaryApplicant()->incomes()->first())->toArray();
-
-        $this->assertNotNull($income['comment']);
-    }
-}
+    expect($income['comment'])->not->toBeNull();
+});

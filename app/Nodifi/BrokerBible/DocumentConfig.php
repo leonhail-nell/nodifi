@@ -9,14 +9,17 @@ use App\Nodifi\BrokerBible\Enums\Industry;
 
 readonly class DocumentConfig
 {
+    public ?string $type;
+
     public function __construct(
         public string $documentId,
         public string $sheetId,
-        public string $type,
+        ?string $type = null,
         public ?string $path = null,
         public ?Category $category = null,
         public ?Industry $industry = null,
     ) {
+        $this->type = $type ?: Parser::CONSUMER_SECURED;
     }
 
     public static function fromArray(array $config): self

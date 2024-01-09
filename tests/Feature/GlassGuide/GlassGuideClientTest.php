@@ -205,7 +205,7 @@ class GlassGuideClientTest extends TestCase
         $this->assertMatchesSnapshot($response->toArray());
     }
 
-    public function invalidManufacturersProvider(): iterable
+    public static function invalidManufacturersProvider(): iterable
     {
         yield 'Old' => [
             '1872',
@@ -216,7 +216,7 @@ class GlassGuideClientTest extends TestCase
         ];
     }
 
-    public function invalidModelsProvider(): iterable
+    public static function invalidModelsProvider(): iterable
     {
         yield 'Old Year' => [
             '1872',
@@ -234,7 +234,7 @@ class GlassGuideClientTest extends TestCase
         ];
     }
 
-    public function invalidVariantsProvider(): iterable
+    public static function invalidVariantsProvider(): iterable
     {
         yield 'Old Year' => [
             '1872',
@@ -267,7 +267,7 @@ class GlassGuideClientTest extends TestCase
         ];
     }
 
-    public function invalidAutoDetailsProvider(): iterable
+    public static function invalidAutoDetailsProvider(): iterable
     {
         yield 'Old Year' => [
             '1872',
@@ -312,7 +312,7 @@ class GlassGuideClientTest extends TestCase
         ];
     }
 
-    public function invalidAutoDetailsSpecificationProvider(): iterable
+    public static function invalidAutoDetailsSpecificationProvider(): iterable
     {
         yield 'Junk' => [
             'ertwiy',

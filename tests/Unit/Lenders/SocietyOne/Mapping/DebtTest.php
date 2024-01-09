@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\SocietyOne\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\Debt;
 use App\Lenders\Integrations\SocietyOne\Enum\DebtRepaymentFrequency;
@@ -9,97 +9,67 @@ use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds\Liability as LiabilityKind;
 use App\Nodifi\Enum\Values\Frequency;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\SocietyOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\SocietyOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-SocietyOne
- * @group Lenders-SocietyOne-Mapping
- */
-final class DebtTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-SocietyOne', 'Lenders-SocietyOne-Mapping');
 
-    /**
-     * @test
-     *
-     * @dataProvider frequencyProvider
-     */
-    public function it_correct_sets_dept_repayment_frequency(
-        string $frequency,
-    ): void {
+it('correct sets dept repayment frequency', function (string $frequency) {
+    $liability = $this->application->getPrimaryPerson()->liabilities()->save(
+        Liability::factory()->mortgageInvestment()->create()
+    );
 
-        $liability = $this->application->getPrimaryPerson()->liabilities()->save(
-            Liability::factory()->mortgageInvestment()->create()
-        );
+    $liability->expenses()->save(
+        Expense::factory()->mortgageInvestment()->create([
+            'payment_frequency' => (string) Frequency::$frequency(),
+        ])
+    );
 
+    $debt = Debt::fromModel($liability);
+
+    expect($debt->repaymentFrequency)->toBeInstanceOf(DebtRepaymentFrequency::class);
+    EnumAssertions::assertSameEnum(DebtRepaymentFrequency::$frequency(), $debt->repaymentFrequency);
+})->with('frequencyProvider');
+
+it('correctly sets financial institution', function (string $liabilityKind, string $expectedDebtType, ?string $financialInsitution, ?string $expectedFinancialInsitution) {
+    $this->application->getPrimaryPerson()->liabilities()->delete();
+    $liability = $this->application->getPrimaryPerson()->liabilities()->save(
+        Liability::factory()->create([
+            'kind_id' => (string) LiabilityKind::$liabilityKind(),
+            'financial_institution' => $financialInsitution,
+        ])
+    );
+
+    if (is_null($financialInsitution)) {
         $liability->expenses()->save(
-            Expense::factory()->mortgageInvestment()->create([
-                'payment_frequency' => (string) Frequency::$frequency(),
-            ])
+            Expense::factory()->otherExpense()->create()
         );
-
-        $debt = Debt::fromModel($liability);
-
-        $this->assertInstanceOf(DebtRepaymentFrequency::class, $debt->repaymentFrequency);
-        EnumAssertions::assertSameEnum(DebtRepaymentFrequency::$frequency(), $debt->repaymentFrequency);
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider debtTypeProvider
-     */
-    public function it_correctly_sets_financial_institution(
-        string $liabilityKind,
-        string $expectedDebtType,
-        ?string $financialInsitution,
-        ?string $expectedFinancialInsitution
-    ): void {
-
-        $this->application->getPrimaryPerson()->liabilities()->delete();
-        $liability = $this->application->getPrimaryPerson()->liabilities()->save(
-            Liability::factory()->create([
-                'kind_id' => (string) LiabilityKind::$liabilityKind(),
-                'financial_institution' => $financialInsitution,
-            ])
+    } else {
+        $liability->expenses()->save(
+            Expense::factory()->$liabilityKind()->create()
         );
-
-        if (is_null($financialInsitution)) {
-            $liability->expenses()->save(
-                Expense::factory()->otherExpense()->create()
-            );
-        } else {
-            $liability->expenses()->save(
-                Expense::factory()->$liabilityKind()->create()
-            );
-        }
-
-        $debt = Debt::fromModel($liability);
-
-        $this->assertSame($expectedDebtType, (string) $debt->type);
-        $this->assertSame($expectedFinancialInsitution, $debt->financialInstitution);
     }
 
-    public function frequencyProvider(): array
-    {
-        return [
-            'Weekly' => ['weekly'],
-            'Fortnightly' => ['fortnightly'],
-            'Monthly' => ['monthly'],
-        ];
-    }
+    $debt = Debt::fromModel($liability);
 
-    public function debtTypeProvider(): array
-    {
-        return [
-            'Mortgage Investment' => ['mortgageInvestment', 'Mortgage', 'Resimac', 'Resimac'],
-            'Credit Card' => ['creditCard', 'Credit Card/Overdraft', 'ANZ', 'ANZ'],
-            'Unsecured Personal Loan' => ['unsecuredPersonalLoan', 'Personal loan/Car loan', 'Citi Bank', 'Citi Bank'],
-            'Outstanding Taxation' => ['outstandingTaxation', 'Personal loan/Car loan', null, 'Outstanding Taxation'],
-            'HECS-HELP' => ['HECSHELP', 'Personal loan/Car loan', null, 'HECS-HELP'],
-        ];
-    }
-}
+    expect((string) $debt->type)->toBe($expectedDebtType);
+    expect($debt->financialInstitution)->toBe($expectedFinancialInsitution);
+})->with('debtTypeProvider');
+
+dataset('frequencyProvider', function () {
+    return [
+        'Weekly' => ['weekly'],
+        'Fortnightly' => ['fortnightly'],
+        'Monthly' => ['monthly'],
+    ];
+});
+
+dataset('debtTypeProvider', function () {
+    return [
+        'Mortgage Investment' => ['mortgageInvestment', 'Mortgage', 'Resimac', 'Resimac'],
+        'Credit Card' => ['creditCard', 'Credit Card/Overdraft', 'ANZ', 'ANZ'],
+        'Unsecured Personal Loan' => ['unsecuredPersonalLoan', 'Personal loan/Car loan', 'Citi Bank', 'Citi Bank'],
+        'Outstanding Taxation' => ['outstandingTaxation', 'Personal loan/Car loan', null, 'Outstanding Taxation'],
+        'HECS-HELP' => ['HECSHELP', 'Personal loan/Car loan', null, 'HECS-HELP'],
+    ];
+});

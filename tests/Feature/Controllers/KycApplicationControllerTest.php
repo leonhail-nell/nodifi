@@ -264,7 +264,7 @@ class KycApplicationControllerTest extends TenantedTestCase
         $this->assertDatabaseEmpty(Application::class);
     }
 
-    public function invalidCreateStatusProvider(): array
+    public static function invalidCreateStatusProvider(): array
     {
         return [
             'Pending' => [LookupStatus::Pending],
@@ -274,7 +274,7 @@ class KycApplicationControllerTest extends TenantedTestCase
         ];
     }
 
-    public function groupAssignmentProvider(): array
+    public static function groupAssignmentProvider(): array
     {
         return [
             'Admin' => ['admin'],

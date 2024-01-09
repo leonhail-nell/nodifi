@@ -1,0 +1,19 @@
+{
+    "addressType": "Residential",
+    "isDefaultMailingAddress": true,
+    "isDefaultResidentialAddress": true,
+    "mortgageContact": {
+        "financier": "Resimac"
+    },
+    "postcode": "6021",
+    "property": {
+        "addressStartDate": "2022-01-01",
+        "periodMonth": 10,
+        "periodYear": 0,
+        "residentialStatus": "Mortgage"
+    },
+    "state": "W.A",
+    "streetName": "Halton",
+    "streetNumber": "6",
+    "suburb": "Balcatta"
+}

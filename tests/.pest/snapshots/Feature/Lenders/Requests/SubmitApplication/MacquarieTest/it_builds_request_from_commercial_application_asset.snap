@@ -1,0 +1,198 @@
+{
+    "applicants": [
+        {
+            "company_applicant": {
+                "accountant_contact_name": "Accountant",
+                "accountant_contact_phone": "0484371494",
+                "accountant_firm_name": "Brayan Gorczany",
+                "business_persons": [
+                    {
+                        "accountant_contact_name": "Accountant",
+                        "accountant_contact_phone": "0484371494",
+                        "accountant_firm_name": "Brayan Gorczany",
+                        "bo_flag": "NO",
+                        "address": {
+                            "address_1": "262 Marion Road",
+                            "address_2": "",
+                            "address_3": "Netley",
+                            "postcode": "5037",
+                            "state": "SOUTH_AUSTRALIA",
+                            "overseas_address_flag": "NO",
+                            "years_at_address": 12,
+                            "months_at_address": 10
+                        },
+                        "related_party_occupation": "Test Business",
+                        "title": "MR",
+                        "first_name": "Christopher",
+                        "middle_name": "FFFPPPFFFPFP RSONE",
+                        "other_name": "",
+                        "surname": "Simsarelli",
+                        "date_of_birth": "10\/11\/1990",
+                        "email": "chris@simsarelli.test",
+                        "licence_number": "DT5566889",
+                        "licence_type": "FULL",
+                        "licence_card_number": "7410515",
+                        "licence_state": "SOUTH_AUSTRALIA",
+                        "mobile": "0413688492",
+                        "work_phone": "1300989493",
+                        "residential_status": "RENTING",
+                        "landlord_name": "Landlord",
+                        "landlord_phone": "0484371494",
+                        "au_residency_status": "CITIZEN",
+                        "guarantor_flag": "NO",
+                        "financial_statement": {
+                            "financial_assets": [
+                                {
+                                    "sequence": 1,
+                                    "type": "MOTOR_VEHICLE",
+                                    "amount": "45000.00",
+                                    "owned_outright_flag": false
+                                }
+                            ],
+                            "financial_liabilities": [
+                                {
+                                    "sequence": 1,
+                                    "type": "MOTOR_VEHICLE_LOAN",
+                                    "balance": "10000.00",
+                                    "asset_sequence_link": 1,
+                                    "monthly_payment": "3000.00",
+                                    "financier": "AMP",
+                                    "payout_flag": true,
+                                    "end_date": "06\/08\/2009",
+                                    "limit_amount": "0.00"
+                                }
+                            ],
+                            "financial_expense": null,
+                            "financial_income": null
+                        }
+                    }
+                ],
+                "beneficial_owners": [
+                    {
+                        "individual_beneficial_owner": {
+                            "address": {
+                                "address_1": "262 Marion Road",
+                                "address_2": "",
+                                "address_3": "Netley",
+                                "postcode": "5037",
+                                "state": "SOUTH_AUSTRALIA",
+                                "overseas_address_flag": "NO",
+                                "years_at_address": 12,
+                                "months_at_address": 10
+                            },
+                            "date_of_birth": "10\/11\/1986",
+                            "title": "MS",
+                            "first_name": "Glyzyl",
+                            "middle_name": "FFFPPPFFFPFP RSONE",
+                            "surname": "Simsarelli",
+                            "email": "glyzyl@simsarelli.test",
+                            "mobile": ""
+                        }
+                    }
+                ],
+                "is_ppb_rba": "YES",
+                "is_proprietary_company": "YES",
+                "postal_address": {
+                    "address_1": "262 Marion Road",
+                    "address_2": "",
+                    "address_3": "Netley",
+                    "postcode": "5037",
+                    "state": "SOUTH_AUSTRALIA"
+                },
+                "ppb_address": {
+                    "address_1": "262 Marion Road",
+                    "address_2": "",
+                    "address_3": "Netley",
+                    "postcode": "5037",
+                    "state": "SOUTH_AUSTRALIA"
+                },
+                "abn": "85661663681",
+                "business_num": "661663681",
+                "industry": "Test Business",
+                "is_postal_rba": "YES",
+                "full_name": "Quantum Inc",
+                "telephone": "0413688492",
+                "address": {
+                    "address_1": "262 Marion Road",
+                    "address_2": "",
+                    "address_3": "Netley",
+                    "postcode": "5037",
+                    "state": "SOUTH_AUSTRALIA"
+                },
+                "years_establised": "11",
+                "name": "Quantum Inc"
+            }
+        }
+    ],
+    "decision_disclosure": "YES",
+    "streamline_processing": {
+        "repayment_affordability": "YES",
+        "credit_option": "COMM_EXPRESS",
+        "loan_statement": "NO",
+        "financial_reference": "FR001",
+        "account_reference": "sample details"
+    },
+    "privacy_disclosure": "YES",
+    "asset_subtype": "MOTOV_CARS_-_HIRE_&_TRAVELLERS_AU",
+    "finance_type": "CHATTEL_MORTGAGE",
+    "foreseeable_changes": "YES",
+    "assets": [
+        {
+            "asset_cost": "25000.00",
+            "year_of_manufacture": 2019,
+            "motor_vehicle": {
+                "body_type": "SEDAN",
+                "engine_num": "1029384756",
+                "make": "TESLA",
+                "model": "MODEL S",
+                "registration_num": "AA123Z",
+                "retail_value": "0.00",
+                "nvic": "06E719",
+                "odometer_reading": 5000,
+                "use_glasses_flag": true
+            }
+        }
+    ],
+    "quotation": {
+        "gross_payment": "4000.00",
+        "asset_cost": "25000.00",
+        "asset_cost_gst": "2272.72",
+        "asset_subtype": "MOTOV_CARS_-_HIRE_&_TRAVELLERS_AU",
+        "basis": "ARREARS",
+        "origination_fee": "452.20",
+        "cash_deposit": "200.00",
+        "direct_debit": "NO",
+        "application_fee": "250.00",
+        "effective_rate": "7.50",
+        "finance_type": "CHATTEL_MORTGAGE",
+        "fin_lodge_fee": "YES",
+        "condition": "NEW",
+        "num_of_assets": 1,
+        "payment_frequency": "MONTHLY",
+        "residual_type": "AMOUNT",
+        "sale_type": "DEALER_WITH_ABN",
+        "solve_for": "SOLVE_BROKERAGE_AMOUNT",
+        "state": "SOUTH_AUSTRALIA",
+        "term": "36",
+        "trade_in": "550.00",
+        "asset_known": "YES",
+        "property_ownership": "YES",
+        "lvr_band": "BAND_A",
+        "payout_amount": "1000.00",
+        "residual_value": "200.00",
+        "customer_rate_discount": "2.00",
+        "bureau_score": 800,
+        "assets": [
+            {
+                "year_of_manufacture": 2019,
+                "nvic": "06E719",
+                "odometer_reading": 5000
+            }
+        ]
+    },
+    "comment_texts": [
+        {
+            "comment_text_comment": "Factory commercial entity application"
+        }
+    ]
+}

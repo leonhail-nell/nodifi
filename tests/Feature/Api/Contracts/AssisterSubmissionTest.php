@@ -7,69 +7,55 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class AssisterSubmissionTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of assister submission', function (): void {
+    /** @var \App\Models\Application\AssisterSubmission $assister_submission */
+    $assister_submission = AssisterSubmission::factory()->times(2)->setSfOpportunityId()->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_assister_submission(): void
-    {
-        /** @var \App\Models\Application\AssisterSubmission $assister_submission */
-        $assister_submission = AssisterSubmission::factory()->times(2)->setSfOpportunityId()->create();
+    $this
+        ->withResourceType('assister-submissions')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($assister_submission)
+        ->assertJsonSchema('schemas/assister-submission.index.json');
+});
 
-        $this
-            ->withResourceType('assister-submissions')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($assister_submission)
-            ->assertJsonSchema('schemas/assister-submission.index.json');
-    }
+it('checks the schema format of a single assister submission', function (): void {
+    /** @var \App\Models\Application\AssisterSubmission $assister_submission */
+    $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_assister_submission(): void
-    {
-        /** @var \App\Models\Application\AssisterSubmission $assister_submission */
-        $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create();
+    $this
+        ->withResourceType('assister-submissions')
+        ->doRead($assister_submission->getKey())
+        ->assertOk()
+        ->assertFetchedOne($assister_submission)
+        ->assertJsonSchema('schemas/assister-submission.show.json');
+});
 
-        $this
-            ->withResourceType('assister-submissions')
-            ->doRead($assister_submission->getKey())
-            ->assertOk()
-            ->assertFetchedOne($assister_submission)
-            ->assertJsonSchema('schemas/assister-submission.show.json');
-    }
+it('sets valid active enum values', function (?string $active): void {
+    /** @var \App\Models\Application\AssisterSubmission $assister_submission */
+    $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create([
+        'active' => $active,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider activeProvider
-     */
-    public function it_sets_valid_active_enum_values(?string $active): void
-    {
-        /** @var \App\Models\Application\AssisterSubmission $assister_submission */
-        $assister_submission = AssisterSubmission::factory()->setSfOpportunityId()->create([
-            'active' => $active,
-        ]);
+    $this
+        ->withResourceType('assister-submissions')
+        ->doRead($assister_submission->getKey())
+        ->assertOk()
+        ->assertFetchedOne($assister_submission)
+        ->assertJsonSchema('schemas/assister-submission.show.json');
+})->with('activeProvider');
 
-        $this
-            ->withResourceType('assister-submissions')
-            ->doRead($assister_submission->getKey())
-            ->assertOk()
-            ->assertFetchedOne($assister_submission)
-            ->assertJsonSchema('schemas/assister-submission.show.json');
-    }
-
-    public function activeProvider(): iterable
-    {
-        yield 'One' => ['1'];
-        yield 'Zero' => ['0'];
-        yield 'Null' => [null];
-    }
-}
+dataset('activeProvider', function () {
+    yield 'One' => ['1'];
+    yield 'Zero' => ['0'];
+    yield 'Null' => [null];
+});

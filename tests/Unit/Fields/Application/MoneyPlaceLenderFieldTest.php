@@ -1,117 +1,103 @@
 <?php
 
-namespace Tests\Unit\Fields\Application;
+declare(strict_types=1);
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
 use App\Models\Application\Application;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-class MoneyPlaceLenderFieldTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class);
 
-    /** @test */
-    public function it_handles_null_lender_field()
-    {
-        $application = Application::factory()->create([
-            'lender' => null,
-        ]);
+it('handles null lender field', function () {
+    $application = Application::factory()->create([
+        'lender' => null,
+    ]);
 
-        $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
-        $this->assertNull($application->lender->moneyPlace->estimateId);
-    }
+    $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+    $this->assertNull($application->lender->moneyPlace->estimateId);
+});
 
-    /** @test */
-    public function it_can_access_lender_field_data()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->make([
-            'lender' => [
-                'moneyPlace' => [
-                    'bankStatementsDocId' => '1111111',
-                    'estimateId' => 'money-place-estimate-id',
-                ],
+it('can access lender field data', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->make([
+        'lender' => [
+            'moneyPlace' => [
+                'bankStatementsDocId' => '1111111',
+                'estimateId' => 'money-place-estimate-id',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('1111111', $application->lender->moneyPlace->bankStatementsDocId);
-        $this->assertSame('money-place-estimate-id', $application->lender->moneyPlace->estimateId);
+    $this->assertSame('1111111', $application->lender->moneyPlace->bankStatementsDocId);
+    $this->assertSame('money-place-estimate-id', $application->lender->moneyPlace->estimateId);
 
-        $this->assertMatchesJsonSnapshot($application->lender->moneyPlace->toArray());
-    }
+    expect($application->lender->moneyPlace->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_can_update_lender_field_data()
-    {
+it('can update lender field data', function () {
 
-        $application = Application::factory()->create([
-            'lender' => [
-                'moneyPlace' => [
-                    'bankStatementsDocId' => '1111111',
-                    'estimateId' => 'money-place-estimate-id',
-                ],
+    $application = Application::factory()->create([
+        'lender' => [
+            'moneyPlace' => [
+                'bankStatementsDocId' => '1111111',
+                'estimateId' => 'money-place-estimate-id',
             ],
-        ]);
+        ],
+    ]);
 
-        $application->lender->moneyPlace->bankStatementsDocId = '22222222';
-        $application->lender->moneyPlace->estimateId = 'update-money-place-estimate-id';
+    $application->lender->moneyPlace->bankStatementsDocId = '22222222';
+    $application->lender->moneyPlace->estimateId = 'update-money-place-estimate-id';
 
-        $this->assertSame('22222222', $application->lender->moneyPlace->bankStatementsDocId);
-        $this->assertSame('update-money-place-estimate-id', $application->lender->moneyPlace->estimateId);
+    $this->assertSame('22222222', $application->lender->moneyPlace->bankStatementsDocId);
+    $this->assertSame('update-money-place-estimate-id', $application->lender->moneyPlace->estimateId);
 
-        $application->save();
+    $application->save();
 
-        $this->assertSame('22222222', $application->fresh()->lender->moneyPlace->bankStatementsDocId);
-        $this->assertSame('update-money-place-estimate-id', $application->lender->moneyPlace->estimateId);
-    }
+    $this->assertSame('22222222', $application->fresh()->lender->moneyPlace->bankStatementsDocId);
+    $this->assertSame('update-money-place-estimate-id', $application->lender->moneyPlace->estimateId);
+});
 
-    /** @test */
-    public function it_can_set_a_lender_field_null()
-    {
-        $application = Application::factory()->make([
-            'lender' => [
-                'moneyPlace' => [
-                    'bankStatementsDocId' => '1111111',
-                    'estimateId' => 'money-place-estimate-id',
-                ],
+it('can set a lender field null', function () {
+    $application = Application::factory()->make([
+        'lender' => [
+            'moneyPlace' => [
+                'bankStatementsDocId' => '1111111',
+                'estimateId' => 'money-place-estimate-id',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertInstanceOf(LenderApplication::class, $application->lender);
+    $this->assertInstanceOf(LenderApplication::class, $application->lender);
 
-        $application->lender->moneyPlace->bankStatementsDocId = null;
-        $application->lender->moneyPlace->estimateId = null;
+    $application->lender->moneyPlace->bankStatementsDocId = null;
+    $application->lender->moneyPlace->estimateId = null;
 
-        $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
-        $this->assertNull($application->lender->moneyPlace->estimateId);
+    $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+    $this->assertNull($application->lender->moneyPlace->estimateId);
 
-        $application->save();
+    $application->save();
 
-        $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
-        $this->assertNull($application->lender->moneyPlace->estimateId);
-    }
+    $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+    $this->assertNull($application->lender->moneyPlace->estimateId);
+});
 
-    /** @test */
-    public function it_can_persist_a_lender_field_as_null()
-    {
-        $application = Application::factory()->create([
-            'lender' => [
-                'moneyPlace' => [
-                    'bankStatementsDocId' => '1111111',
-                    'estimateId' => 'money-place-estimate-id',
-                ],
+it('can persist a lender field as null', function () {
+    $application = Application::factory()->create([
+        'lender' => [
+            'moneyPlace' => [
+                'bankStatementsDocId' => '1111111',
+                'estimateId' => 'money-place-estimate-id',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertInstanceOf(LenderApplication::class, $application->lender);
+    $this->assertInstanceOf(LenderApplication::class, $application->lender);
 
-        $application->update([
-            'lender' => null,
-        ]);
+    $application->update([
+        'lender' => null,
+    ]);
 
-        $this->assertInstanceOf(LenderApplication::class, $application->lender);
-        $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
-        $this->assertNull($application->lender->moneyPlace->estimateId);
-    }
-}
+    $this->assertInstanceOf(LenderApplication::class, $application->lender);
+    $this->assertNull($application->lender->moneyPlace->bankStatementsDocId);
+    $this->assertNull($application->lender->moneyPlace->estimateId);
+});

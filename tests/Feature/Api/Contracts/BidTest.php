@@ -7,83 +7,64 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class BidTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of bids', function (): void {
+    /** @var \App\Models\Application\Bid $bid */
+    $bid = Bid::factory()->times(2)->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_bids(): void
-    {
-        /** @var \App\Models\Application\Bid $bid */
-        $bid = Bid::factory()->times(2)->create();
+    $this
+        ->withResourceType('bids')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($bid)
+        ->assertJsonSchema('schemas/bid.index.json');
+});
 
-        $this
-            ->withResourceType('bids')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($bid)
-            ->assertJsonSchema('schemas/bid.index.json');
-    }
+it('sets valid tmd client recommendation reason enum values', function (?string $tmdClientRecommendationReason): void {
+    /** @var \App\Models\Application\Bid $bid */
+    $bid = Bid::factory()->withApplication()->create([
+        'tmd_client_recommendation_reason' => $tmdClientRecommendationReason,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider tmdClientRecommendationReasonProvider
-     */
-    public function it_sets_valid_tmd_client_recommendation_reason_enum_values(?string $tmdClientRecommendationReason): void
-    {
-        /** @var \App\Models\Application\Bid $bid */
-        $bid = Bid::factory()->withApplication()->create([
-            'tmd_client_recommendation_reason' => $tmdClientRecommendationReason,
-        ]);
+    $this
+        ->withResourceType('bids')
+        ->doRead($bid->getKey())
+        ->assertOk()
+        ->assertFetchedOne($bid)
+        ->assertJsonSchema('schemas/bid.show.json');
+})->with('tmdClientRecommendationReasonProvider');
 
-        $this
-            ->withResourceType('bids')
-            ->doRead($bid->getKey())
-            ->assertOk()
-            ->assertFetchedOne($bid)
-            ->assertJsonSchema('schemas/bid.show.json');
-    }
+it('sets valid tmd client fit enum values', function (?string $tmdClientFit): void {
+    /** @var \App\Models\Application\Bid $bid */
+    $bid = Bid::factory()->withApplication()->create([
+        'tmd_client_fit' => $tmdClientFit,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider tmdClientFitProvider
-     */
-    public function it_sets_valid_tmd_client_fit_enum_values(?string $tmdClientFit): void
-    {
-        /** @var \App\Models\Application\Bid $bid */
-        $bid = Bid::factory()->withApplication()->create([
-            'tmd_client_fit' => $tmdClientFit,
-        ]);
+    $this
+        ->withResourceType('bids')
+        ->doRead($bid->getKey())
+        ->assertOk()
+        ->assertFetchedOne($bid)
+        ->assertJsonSchema('schemas/bid.show.json');
+})->with('tmdClientFitProvider');
 
-        $this
-            ->withResourceType('bids')
-            ->doRead($bid->getKey())
-            ->assertOk()
-            ->assertFetchedOne($bid)
-            ->assertJsonSchema('schemas/bid.show.json');
-    }
+dataset('tmdClientRecommendationReasonProvider', function () {
+    yield 'Client Best Interest' => ['Client Best Interest'];
+    yield 'Client Requested' => ['Client Requested'];
+    yield 'Other' => ['Other'];
+    yield 'Null' => [null];
+});
 
-    public function tmdClientRecommendationReasonProvider(): iterable
-    {
-        yield 'Client Best Interest' => ['Client Best Interest'];
-        yield 'Client Requested' => ['Client Requested'];
-        yield 'Other' => ['Other'];
-        yield 'Null' => [null];
-    }
-
-    public function tmdClientFitProvider(): iterable
-    {
-        yield 'Yes' => ['Yes'];
-        yield 'No' => ['No'];
-        yield 'Null' => [null];
-    }
-}
+dataset('tmdClientFitProvider', function () {
+    yield 'Yes' => ['Yes'];
+    yield 'No' => ['No'];
+    yield 'Null' => [null];
+});

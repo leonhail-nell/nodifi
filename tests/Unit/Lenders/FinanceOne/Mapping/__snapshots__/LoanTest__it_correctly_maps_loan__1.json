@@ -1,8 +1,0 @@
-{
-    "purpose": "motor_vehicle",
-    "term": 36,
-    "repaymentCapacity": 212957.33,
-    "repaymentFrequency": "monthly",
-    "feePaymentPreference": "pay_upfront",
-    "otherFeaturesOrRequirements": "Factory consumer application"
-}

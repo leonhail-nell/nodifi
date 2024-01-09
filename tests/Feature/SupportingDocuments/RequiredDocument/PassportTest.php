@@ -12,7 +12,7 @@ class PassportTest extends IndividualDocumentTest
 {
     protected static string $document = Passport::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

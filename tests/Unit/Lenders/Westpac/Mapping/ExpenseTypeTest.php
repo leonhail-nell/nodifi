@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\ExpenseType;
@@ -15,36 +15,28 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class ExpenseTypeTest extends TenantedTestCase
-{
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_expenses()
-    {
-        $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
+it('correctly maps expenses', function () {
+    $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
 
-        $business = Business::with('expenses')->first();
-        $dto = ExpenseType::fromExpense($business->expenses->first());
+    $business = Business::with('expenses')->first();
+    $dto = ExpenseType::fromExpense($business->expenses->first());
 
-        $this->assertSame(ModelStore::get($business->expenses->first()), $dto->UniqueID);
-        $this->assertValidUlid($dto->ownership->UniqueID);
-        $this->assertValidUlid($dto->ownership->percentOwned[0]->UniqueID);
+    expect($dto->UniqueID)->toBe(ModelStore::get($business->expenses->first()));
+    $this->assertValidUlid($dto->ownership->UniqueID);
+    $this->assertValidUlid($dto->ownership->percentOwned[0]->UniqueID);
 
-        $this->assertSame(PeriodUnit::Monthly, $dto->periodUnit);
-        $this->assertEquals(Money::make(545), $dto->value);
+    expect($dto->periodUnit)->toBe(PeriodUnit::Monthly);
+    expect($dto->value)->toEqual(Money::make(545));
 
-        $this->assertSame(LenderName::MacquarieBank, $dto->lender->lenderName);
+    expect($dto->lender->lenderName)->toBe(LenderName::MacquarieBank);
 
-        $this->assertSame(ModelStore::get($business), $dto->ownership->percentOwned[0]->reference);
-        $this->assertSame(100.00, $dto->ownership->percentOwned[0]->percent);
+    expect($dto->ownership->percentOwned[0]->reference)->toBe(ModelStore::get($business));
+    expect($dto->ownership->percentOwned[0]->percent)->toBe(100.00);
 
-        EnumAssertions::assertSameEnumLabel(Kinds\Expense::carLoan(), $dto->expenseType);
-    }
-}
+    EnumAssertions::assertSameEnumLabel(Kinds\Expense::carLoan(), $dto->expenseType);
+});

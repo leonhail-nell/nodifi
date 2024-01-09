@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="./vendor/phpunit/phpunit/phpunit.xsd"
-         bootstrap="vendor/autoload.php"
-         colors="true"
-         stopOnFailure="true"
-         stopOnError="true"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.4/phpunit.xsd"
+    bootstrap="vendor/autoload.php"
+    colors="true"
+    stopOnFailure="true"
+    stopOnError="true"
+    cacheDirectory=".phpunit.cache"
 >
     <testsuites>
         <testsuite name="Unit">
@@ -37,5 +38,6 @@
         <server name="TESTING_SHOULD_TRUNCATE_FLEX" value="false"/>
         <server name="TELESCOPE_ENABLED" value="false"/>
         <server name="SALESFORCE_NECTAR_OPP_RECORDTYPE" value="nectar-opp-recordtype"/>
+        <server name="SALESFORCE_API_DISABLED" value="true"/>
     </php>
 </phpunit>

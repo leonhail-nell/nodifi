@@ -1,101 +1,80 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Broker;
 use App\User;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Money3\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class BrokerTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_a_broker()
-    {
-        $this->assertMatchesJsonSnapshot(
-            Broker::fromUser(new User([
-                'first_name' => 'Testing',
-                'last_name' => 'Admin',
-            ]))
-                ->withBrokerId(123456)
-                ->withCompanyId(789123)
-                ->toArray()
-        );
-    }
-
-    /** @test */
-    public function it_correctly_sets_broker_id()
-    {
-        $broker = Broker::fromUser(new User([
+it('correctly maps a broker', function () {
+    expect(
+        Broker::fromUser(new User([
             'first_name' => 'Testing',
             'last_name' => 'Admin',
         ]))
             ->withBrokerId(123456)
-            ->toArray();
+            ->withCompanyId(789123)
+            ->toArray()
+    )->toMatchSnapshot();
+});
 
-        $this->assertSame(123456, $broker['id']);
-    }
+it('correctly sets broker id', function () {
+    $broker = Broker::fromUser(new User([
+        'first_name' => 'Testing',
+        'last_name' => 'Admin',
+    ]))
+        ->withBrokerId(123456)
+        ->toArray();
 
-    /** @test */
-    public function it_correctly_sets_company_id()
-    {
-        $broker = Broker::fromUser(new User([
-            'first_name' => 'Testing',
-            'last_name' => 'Admin',
-        ]))
-            ->withCompanyId(789123)->toArray();
+    expect($broker['id'])->toBe(123456);
+});
 
-        $this->assertSame(789123, $broker['companyId']);
-    }
+it('correctly sets company id', function () {
+    $broker = Broker::fromUser(new User([
+        'first_name' => 'Testing',
+        'last_name' => 'Admin',
+    ]))
+        ->withCompanyId(789123)->toArray();
 
-    /** @test */
-    public function it_correctly_sets_company_name()
-    {
-        $broker = Broker::fromUser(new User([
-            'first_name' => 'Testing',
-            'last_name' => 'Admin',
-        ]))
-            ->withCompanyName('Test Company Name')->toArray();
+    expect($broker['companyId'])->toBe(789123);
+});
 
-        $this->assertSame('Test Company Name', $broker['company']);
-    }
+it('correctly sets company name', function () {
+    $broker = Broker::fromUser(new User([
+        'first_name' => 'Testing',
+        'last_name' => 'Admin',
+    ]))
+        ->withCompanyName('Test Company Name')->toArray();
 
-    /** @test */
-    public function it_correctly_overwrite_broker_name()
-    {
-        $broker = Broker::fromUser(new User([
-            'first_name' => 'Testing',
-            'last_name' => 'Admin',
-        ]))
-            ->withBrokerName('Onitsuka', 'Tiger')->toArray();
+    expect($broker['company'])->toBe('Test Company Name');
+});
 
-        $this->assertSame('Onitsuka', $broker['firstName']);
-        $this->assertSame('Tiger', $broker['lastName']);
-    }
+it('correctly overwrite broker name', function () {
+    $broker = Broker::fromUser(new User([
+        'first_name' => 'Testing',
+        'last_name' => 'Admin',
+    ]))
+        ->withBrokerName('Onitsuka', 'Tiger')->toArray();
 
-    /** @test */
-    public function it_gets_credit_officer_details_when_broker_name_is_null()
-    {
-        $this->application->forceFill([
-            'credit_officer_user_id' => 7,
-            'target' => 'Assister',
-        ])->save();
+    expect($broker['firstName'])->toBe('Onitsuka');
+    expect($broker['lastName'])->toBe('Tiger');
+});
 
-        $user = tap($this->application->creditOfficer()->first())->update([
-            'first_name' => 'Credit',
-            'last_name' => 'Officer',
-        ]);
-        $broker = Broker::fromUser($user)->withBrokerName(null, null)->toArray();
+it('gets credit officer details when broker name is null', function () {
+    $this->application->forceFill([
+        'credit_officer_user_id' => 7,
+        'target' => 'Assister',
+    ])->save();
 
-        $this->assertSame('Credit', $broker['firstName']);
-        $this->assertSame('Officer', $broker['lastName']);
-    }
-}
+    $user = tap($this->application->creditOfficer()->first())->update([
+        'first_name' => 'Credit',
+        'last_name' => 'Officer',
+    ]);
+    $broker = Broker::fromUser($user)->withBrokerName(null, null)->toArray();
+
+    expect($broker['firstName'])->toBe('Credit');
+    expect($broker['lastName'])->toBe('Officer');
+});

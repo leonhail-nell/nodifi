@@ -1,89 +1,68 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Security;
 use App\Lenders\Integrations\FinanceOne\Enum\WaterCraftType;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class SecurityTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_security()
-    {
-        $this->assertMatchesJsonSnapshot(
-            Security::fromPurchase($this->application->purchases->first())->toArray()
-        );
-    }
+it('correctly maps security', function () {
+    expect(
+        Security::fromPurchase($this->application->purchases->first())->toArray()
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_sends_motor_vehicles()
-    {
-        $purchase = Purchase::factory()->make([
-            'kind_id' => (string) PurchaseKind::motorVehicle(),
-            'body_type' => 'lightTruck',
-        ]);
+it('sends motor vehicles', function () {
+    $purchase = Purchase::factory()->make([
+        'kind_id' => (string) PurchaseKind::motorVehicle(),
+        'body_type' => 'lightTruck',
+    ]);
 
-        $this->assertNotEmpty(Security::fromPurchase($purchase)->motorVehicles);
-    }
+    expect(Security::fromPurchase($purchase)->motorVehicles)->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_sends_motor_bikes()
-    {
-        $purchase = Purchase::factory()->make([
-            'kind_id' => (string) PurchaseKind::motorbikeRoadRegistered(),
-            'year' => 2020,
-            'odometer' => 500,
-            'payout_amount' => 20000,
-        ]);
+it('sends motor bikes', function () {
+    $purchase = Purchase::factory()->make([
+        'kind_id' => (string) PurchaseKind::motorbikeRoadRegistered(),
+        'year' => 2020,
+        'odometer' => 500,
+        'payout_amount' => 20000,
+    ]);
 
-        $this->assertNotEmpty(Security::fromPurchase($purchase)->motorbikes);
-    }
+    expect(Security::fromPurchase($purchase)->motorbikes)->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_sends_recreational_assets()
-    {
-        $purchase = Purchase::factory()->make([
-            'kind_id' => (string) PurchaseKind::caravan(),
-        ]);
+it('sends recreational assets', function () {
+    $purchase = Purchase::factory()->make([
+        'kind_id' => (string) PurchaseKind::caravan(),
+    ]);
 
-        $this->assertNotEmpty(Security::fromPurchase($purchase)->recreationalAssets);
-    }
+    expect(Security::fromPurchase($purchase)->recreationalAssets)->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_sends_watercraft()
-    {
-        $purchase = Purchase::factory()->make([
-            'kind_id' => (string) PurchaseKind::jetski(),
-            'lender' => [
-                'financeOne' => [
-                    'watercraftType' => WaterCraftType::leisure(),
-                ],
+it('sends watercraft', function () {
+    $purchase = Purchase::factory()->make([
+        'kind_id' => (string) PurchaseKind::jetski(),
+        'lender' => [
+            'financeOne' => [
+                'watercraftType' => WaterCraftType::leisure(),
             ],
-            'year' => 2020,
-        ]);
+        ],
+        'year' => 2020,
+    ]);
 
-        $this->assertNotEmpty(Security::fromPurchase($purchase)->watercraft);
-    }
+    expect(Security::fromPurchase($purchase)->watercraft)->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_sends_other_goods()
-    {
-        $purchase = Purchase::factory()->make([
-            'kind_id' => (string) PurchaseKind::solarEquipment(),
-        ]);
+it('sends other goods', function () {
+    $purchase = Purchase::factory()->make([
+        'kind_id' => (string) PurchaseKind::solarEquipment(),
+    ]);
 
-        $this->assertNotEmpty(Security::fromPurchase($purchase)->otherGoods);
-    }
-}
+    expect(Security::fromPurchase($purchase)->otherGoods)->not->toBeEmpty();
+});

@@ -17,7 +17,7 @@ class LenderHelpersTest extends TestCase
         $this->assertSame($expected, LenderHelpers::getBaseFlowSlug($flowSlug));
     }
 
-    public function flowSlugProvider(): iterable
+    public static function flowSlugProvider(): iterable
     {
         yield 'Now Finance' => [
             'lender-submission-now-finance-4', 'lender-submission-now-finance',

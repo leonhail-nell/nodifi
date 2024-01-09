@@ -2,149 +2,121 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Pages\Applications;
-
 use App\Enums\NotificationType;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Event;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class WithdrawApplicationControllerTest extends TenantedTestCase
-{
-    protected function setUp(): void
-    {
-        parent::setUp();
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        Event::fake();
-    }
+beforeEach(function () {
+    Event::fake();
+});
 
-    /**
-     * @test
-     */
-    public function it_displays_the_withdraw_page(): void
-    {
-        $application = Application::factory()
-            ->submitted()
-            ->targetAssister()
-            ->withOwner()
-            ->withAssisterSubmissions()
-            ->create();
+it('displays the withdraw page', function () {
+    $application = Application::factory()
+        ->submitted()
+        ->targetAssister()
+        ->withOwner()
+        ->withAssisterSubmissions()
+        ->create();
 
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.withdraw.show', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/WithdrawPage')
-                ->has('application')
-            );
-    }
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.withdraw.show', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/WithdrawPage')
+            ->has('application')
+        );
+});
 
-    /**
-     * @test
-     */
-    public function it_doesnt_display_the_withdraw_page_when_unauthorized(): void
-    {
-        $application = Application::factory()
-            ->submitted()
-            ->targetAssister()
-            ->withOwner()
-            ->withAssisterSubmissions()
-            ->create();
+it('doesnt display the withdraw page when unauthorized', function () {
+    $application = Application::factory()
+        ->submitted()
+        ->targetAssister()
+        ->withOwner()
+        ->withAssisterSubmissions()
+        ->create();
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->get(route('inertia.applications.withdraw.show', [
-                'application' => $application->guid,
-            ]))
-            ->assertForbidden();
-    }
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->get(route('inertia.applications.withdraw.show', [
+            'application' => $application->guid,
+        ]))
+        ->assertForbidden();
+});
 
-    /**
-     * @test
-     */
-    public function it_withdraws_an_application(): void
-    {
-        $application = Application::factory()
-            ->submitted()
-            ->targetAssister()
-            ->withOwner()
-            ->withActiveAssisterSubmissions()
-            ->create();
+it('withdraws an application', function () {
+    $application = Application::factory()
+        ->submitted()
+        ->targetAssister()
+        ->withOwner()
+        ->withActiveAssisterSubmissions()
+        ->create();
 
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.applications.withdraw.show', [
-                'application' => $application->guid,
-            ]))
-            ->followingRedirects()
-            ->post(route('inertia.applications.withdraw', [
-                'application' => $application->guid,
-            ]), [
-                'message' => 'i wanna withdraw',
-            ])
-            ->assertOk()
-            ->assertInertiaHasNotification(NotificationType::Success)
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/ListSubmissionsPage')
-            );
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->from(route('inertia.applications.withdraw.show', [
+            'application' => $application->guid,
+        ]))
+        ->followingRedirects()
+        ->post(route('inertia.applications.withdraw', [
+            'application' => $application->guid,
+        ]), [
+            'message' => 'i wanna withdraw',
+        ])
+        ->assertOk()
+        ->assertInertiaHasNotification(NotificationType::Success)
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ListSubmissionsPage')
+        );
 
-        $this->assertCount(1, $application->fileNotes);
-    }
+    expect($application->fileNotes)->toHaveCount(1);
+});
 
-    /**
-     * @test
-     */
-    public function it_doesnt_withdraw_an_application_when_unauthorized(): void
-    {
-        $application = Application::factory()
-            ->submitted()
-            ->targetAssister()
-            ->withOwner()
-            ->withActiveAssisterSubmissions()
-            ->create();
+it('doesnt withdraw an application when unauthorized', function () {
+    $application = Application::factory()
+        ->submitted()
+        ->targetAssister()
+        ->withOwner()
+        ->withActiveAssisterSubmissions()
+        ->create();
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->post(route('inertia.applications.withdraw', [
-                'application' => $application->guid,
-            ]), [
-                'message' => 'i wanna withdraw',
-            ])
-            ->assertForbidden();
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->post(route('inertia.applications.withdraw', [
+            'application' => $application->guid,
+        ]), [
+            'message' => 'i wanna withdraw',
+        ])
+        ->assertForbidden();
 
-        $this->assertCount(0, $application->fileNotes);
-    }
+    expect($application->fileNotes)->toHaveCount(0);
+});
 
-    /**
-     * @test
-     */
-    public function it_fails_when_invalid_data_is_sent(): void
-    {
-        $application = Application::factory()
-            ->submitted()
-            ->targetAssister()
-            ->withOwner()
-            ->withActiveAssisterSubmissions()
-            ->create();
+it('fails when invalid data is sent', function () {
+    $application = Application::factory()
+        ->submitted()
+        ->targetAssister()
+        ->withOwner()
+        ->withActiveAssisterSubmissions()
+        ->create();
 
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->from(route('inertia.applications.withdraw.show', [
-                'application' => $application->guid,
-            ]))
-            ->followingRedirects()
-            ->post(route('inertia.applications.withdraw', [
-                'application' => $application->guid,
-            ]))
-            ->assertInertiaHasErrors('message');
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->from(route('inertia.applications.withdraw.show', [
+            'application' => $application->guid,
+        ]))
+        ->followingRedirects()
+        ->post(route('inertia.applications.withdraw', [
+            'application' => $application->guid,
+        ]))
+        ->assertInertiaHasErrors('message');
 
-        $this->assertCount(0, $application->fileNotes);
-    }
-}
+    expect($application->fileNotes)->toHaveCount(0);
+});

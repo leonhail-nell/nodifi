@@ -1,0 +1,31 @@
+<root>
+  <HomePhone>
+    <CountryCode>61</CountryCode>
+    <AreaCode>08</AreaCode>
+    <PhoneNumber>81111111</PhoneNumber>
+  </HomePhone>
+  <MobilePhone>
+    <CountryCode>61</CountryCode>
+    <PhoneNumber>433333333</PhoneNumber>
+  </MobilePhone>
+  <Email>
+    <EmailAddress>john.test+scenario1@nodifi.test</EmailAddress>
+    <ConfirmEmailAddress>john.test+scenario1@nodifi.test</ConfirmEmailAddress>
+  </Email>
+  <Addresses>
+    <Address>
+      <AddressPurposeType>Residential</AddressPurposeType>
+      <ResidentialStatus>LivesWithParents</ResidentialStatus>
+      <NonStdAddress>
+        <NonStdAddressDetail>Level 19, Unit 1, 123 Washington Drive</NonStdAddressDetail>
+      </NonStdAddress>
+      <TownCity>Netley</TownCity>
+      <State>SA</State>
+      <Postcode>5000</Postcode>
+      <Country>AU</Country>
+      <StartAndEndDates>
+        <StartDate>1/1/2016</StartDate>
+      </StartAndEndDates>
+    </Address>
+  </Addresses>
+</root>

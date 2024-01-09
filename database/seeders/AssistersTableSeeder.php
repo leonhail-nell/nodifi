@@ -24,10 +24,12 @@ class AssistersTableSeeder extends Seeder
     {
         return [
             [
+                'id' => 1,
                 'name' => 'Nodifi Referral Hub',
                 'slug' => 'nodifi-referral-hub',
             ],
             [
+                'id' => 2,
                 'name' => 'Nectar Referral Hub',
                 'slug' => 'nectar-referral-hub',
             ],

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Ultimo;
 
 use App\Enums\Crm;
@@ -11,80 +13,67 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\Bus;
 use Tests\TenantedTestCase;
 
-class SyncApplicationTest extends TenantedTestCase
-{
-    /**
-     * @test
-     *
-     * @group SalesforceUltimo
-     **/
-    public function it_syncs_application_information_to_an_opportunity()
-    {
-        $lender = Lender::firstWhere('slug', 'anz');
+uses(TenantedTestCase::class)
+    ->group('SalesforceUltimo');
 
-        $application = Application::factory()->consumerIndividual()->create([
-            'id' => 129,
-            'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
-        ]);
+it('syncs application information to an opportunity', function () {
+    $lender = Lender::firstWhere('slug', 'anz');
 
-        $application->loan->forceFill([
-            'actual_broker_commission_inc_gst' => 5673.23,
-            'actual_lender_id' => $lender->id,
-        ])->save();
+    $application = Application::factory()->consumerIndividual()->create([
+        'id' => 129,
+        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+    ]);
 
-        $application->refresh();
-        $application->loan->refresh();
+    $application->loan->forceFill([
+        'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_lender_id' => $lender->id,
+    ])->save();
 
-        SyncApplicationToUltimo::dispatchSync($application);
+    $application->refresh();
+    $application->loan->refresh();
 
-        $opportunity = Opportunity::firstWhere('NodifiApplicationExternalID__c', (string) $application->id);
+    SyncApplicationToUltimo::dispatchSync($application);
 
-        $this->assertEquals($application->loan->actual_naf, $opportunity->NetAmountFinanced__c);
-        $this->assertEquals('ANZ', $opportunity->Lender__c);
-        $this->assertEquals(5673.23, $opportunity->Amount);
-    }
+    $opportunity = Opportunity::firstWhere('NodifiApplicationExternalID__c', (string) $application->id);
 
-    /**
-     * @test
-     *
-     * @dataProvider crmDataProvider
-     */
-    public function it_only_syncs_to_ultimo_crm(Crm $crm, bool $sync)
-    {
-        Bus::fake();
+    $this->assertEquals($application->loan->actual_naf, $opportunity->NetAmountFinanced__c);
+    $this->assertEquals('ANZ', $opportunity->Lender__c);
+    $this->assertEquals(5673.23, $opportunity->Amount);
+})->skip(fn () => config('salesforce.api_disabled'));
 
-        $lender = Lender::firstWhere('slug', 'anz');
+it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
+    Bus::fake();
 
-        $application = Application::factory()->consumerIndividual()->create([
-            'id' => 129,
-            'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
-        ]);
+    $lender = Lender::firstWhere('slug', 'anz');
 
-        $application->loan->forceFill([
-            'actual_broker_commission_inc_gst' => 5673.23,
-            'actual_lender_id' => $lender->id,
-        ])->save();
+    $application = Application::factory()->consumerIndividual()->create([
+        'id' => 129,
+        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+    ]);
 
-        $application->group->crm = $crm;
-        $application->group->save();
+    $application->loan->forceFill([
+        'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_lender_id' => $lender->id,
+    ])->save();
 
-        $application->update(['status' => ApplicationStatus::approved()]);
+    $application->group->crm = $crm;
+    $application->group->save();
 
-        $sync ? Bus::assertDispatched(SyncApplicationToUltimo::class) : Bus::assertNotDispatched(SyncApplicationToUltimo::class);
+    $application->update(['status' => ApplicationStatus::approved()]);
 
-    }
+    $sync ? Bus::assertDispatched(SyncApplicationToUltimo::class) : Bus::assertNotDispatched(SyncApplicationToUltimo::class);
 
-    public function crmDataProvider(): iterable
-    {
-        yield [
-            'crm' => Crm::MyCRM,
-            'sync' => false,
-        ];
+})->with('crmDataProvider');
 
-        yield [
-            'crm' => Crm::Ultimo,
-            'sync' => true,
-        ];
+dataset('crmDataProvider', function () {
+    yield [
+        'crm' => Crm::MyCRM,
+        'sync' => false,
+    ];
 
-    }
-}
+    yield [
+        'crm' => Crm::Ultimo,
+        'sync' => true,
+    ];
+
+});

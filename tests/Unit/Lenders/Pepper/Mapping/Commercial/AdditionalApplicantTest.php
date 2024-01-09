@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping\Commercial;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\AdditionalApplicant;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
@@ -10,84 +10,64 @@ use Database\Seeders\Tests\PepperCommercialApplicationTestSeeder;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
-final class AdditionalApplicantTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use MocksSnowflakes;
+uses(
+    TenantedTestCase::class,
+    MocksSnowflakes::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-    protected Application $application;
+beforeEach(function () {
+    $this->travelTo('2022-11-01');
 
-    protected function setUp(): void
-    {
-        $this->travelTo('2022-11-01');
+    $this->seed(PepperCommercialApplicationTestSeeder::class);
 
-        parent::setUp();
+    $this->application = Application::firstWhere('guid', PepperCommercialApplicationTestSeeder::APPLICATION_SECURED);
+});
 
-        $this->seed(PepperCommercialApplicationTestSeeder::class);
+it('correctly maps additional applicants individual business', function () {
+    $details = AdditionalApplicant::fromPart($this->application->primaryBusiness()->childParts->first());
 
-        $this->application = Application::firstWhere('guid', PepperCommercialApplicationTestSeeder::APPLICATION_SECURED);
-    }
+    EnumAssertions::assertSameEnum(ApplicantType::individual(), $details->applicantType);
 
-    /** @test */
-    public function it_correctly_maps_additional_applicants_individual_business(): void
-    {
-        $details = AdditionalApplicant::fromPart($this->application->primaryBusiness()->childParts->first());
+    expect($details->relationshipType->value)->toBe(RelationshipType::guarantor->value);
 
-        EnumAssertions::assertSameEnum(ApplicantType::individual(), $details->applicantType);
+    expect(
+        Arr::except(
+            $details->toArray(),
+            [
+                'addresses.currentAddress.addressId', 'applicantAssets.0.applicantAssetId',
+                'applicantId', 'liabilities.0.liabilityId', 'personalDetails.applicantId',
+                'relatedApplicants',
+            ]
+        )
+    )->toMatchSnapshot();
+});
 
-        $this->assertSame(RelationshipType::guarantor->value, $details->relationshipType->value);
+it('correctly maps additional applicants entity', function () {
+    $details = AdditionalApplicant::fromPart($this->application->primaryBusiness()->childParts->last());
 
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                $details->toArray(),
-                [
-                    'addresses.currentAddress.addressId', 'applicantAssets.0.applicantAssetId',
-                    'applicantId', 'liabilities.0.liabilityId', 'personalDetails.applicantId',
-                    'relatedApplicants',
-                ]
-            )
-        );
-    }
+    EnumAssertions::assertSameEnum(ApplicantType::entity(), $details->applicantType);
 
-    /** @test */
-    public function it_correctly_maps_additional_applicants_entity(): void
-    {
-        $details = AdditionalApplicant::fromPart($this->application->primaryBusiness()->childParts->last());
+    expect($details->relationshipType->value)->toBe(RelationshipType::trustee->value);
 
-        EnumAssertions::assertSameEnum(ApplicantType::entity(), $details->applicantType);
+    expect(
+        Arr::except(
+            $details->toArray(),
+            [
+                'addresses.tradingAddress.addressId', 'applicantAssets.0.applicantAssetId',
+                'applicantId', 'liabilities.0.liabilityId', 'personalDetails.applicantId',
+                'relatedApplicants',
+            ]
+        )
+    )->toMatchSnapshot();
+});
 
-        $this->assertSame(RelationshipType::trustee->value, $details->relationshipType->value);
+it('correctly sets related applicants business', function () {
+    $details = AdditionalApplicant::fromPart($this->application->primaryBusiness()->childParts->first());
 
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                $details->toArray(),
-                [
-                    'addresses.tradingAddress.addressId', 'applicantAssets.0.applicantAssetId',
-                    'applicantId', 'liabilities.0.liabilityId', 'personalDetails.applicantId',
-                    'relatedApplicants',
-                ]
-            )
-        );
-    }
-
-    /** @test */
-    public function it_correctly_sets_related_applicants_business(): void
-    {
-        $details = AdditionalApplicant::fromPart($this->application->primaryBusiness()->childParts->first());
-
-        $this->assertSame(1, count($relatedApplicants = $details->toArray()['relatedApplicants']));
-        $this->assertTrue(Str::contains($relatedApplicants[0], '-businesses-'));
-        $this->assertSame($this->application->primaryBusiness()->application->primaryBusiness()->external_identifier, $relatedApplicants[0]);
-    }
-}
+    expect(count($relatedApplicants = $details->toArray()['relatedApplicants']))->toBe(1);
+    expect(Str::contains($relatedApplicants[0], '-businesses-'))->toBeTrue();
+    expect($relatedApplicants[0])->toBe($this->application->primaryBusiness()->application->primaryBusiness()->external_identifier);
+});

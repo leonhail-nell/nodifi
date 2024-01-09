@@ -12,7 +12,7 @@ class MedicareCardTest extends IndividualDocumentTest
 {
     protected static string $document = MedicareCard::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

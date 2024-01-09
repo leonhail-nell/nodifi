@@ -1,78 +1,56 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping\Applicant\Address;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Address\BoardingOrWithParentContact;
 use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Reference;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class BoardingOrWithParentContactTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    /**
-     * @test
-     *
-     * @dataProvider residentialSituationProvider
-     */
-    public function it_correctly_maps_boarding_and_with_parent_contact(string $residentialSituation): void
-    {
-        $occupancy = Occupancy::factory()
-            ->current()
-            ->for(Address::factory()->has(Reference::factory([
-                'name' => 'Akira Tendo',
-                'phone' => '0413688492',
-            ])))
-            ->create(['residential_situation' => $residentialSituation]);
+it('correctly maps boarding and with parent contact', function (string $residentialSituation) {
+    $occupancy = Occupancy::factory()
+        ->current()
+        ->for(Address::factory()->has(Reference::factory([
+            'name' => 'Akira Tendo',
+            'phone' => '0413688492',
+        ])))
+        ->create(['residential_situation' => $residentialSituation]);
 
-        $this->assertMatchesJsonSnapshot(BoardingOrWithParentContact::fromResidentialSituation($occupancy)->toArray());
-    }
+    expect(BoardingOrWithParentContact::fromResidentialSituation($occupancy)->toArray())->toMatchSnapshot();
+})->with('residentialSituationProvider');
 
-    /** @test */
-    public function it_returns_null_when_address_has_no_references()
-    {
-        $occupancy = Occupancy::factory()
-            ->current()
-            ->for(Address::factory())
-            ->create(['residential_situation' => 'Boarder']);
+it('returns null when address has no references', function () {
+    $occupancy = Occupancy::factory()
+        ->current()
+        ->for(Address::factory())
+        ->create(['residential_situation' => 'Boarder']);
 
-        $this->assertNull(BoardingOrWithParentContact::fromResidentialSituation($occupancy));
-    }
+    expect(BoardingOrWithParentContact::fromResidentialSituation($occupancy))->toBeNull();
+});
 
-    /** @test */
-    public function it_returns_null_when_occupancy_is_not_boarding_and_with_parent()
-    {
-        $occupancy = Occupancy::factory()
-            ->current()
-            ->rentingAgent()
-            ->create();
+it('returns null when occupancy is not boarding and with parent', function () {
+    $occupancy = Occupancy::factory()
+        ->current()
+        ->rentingAgent()
+        ->create();
 
-        $this->assertNull(BoardingOrWithParentContact::fromResidentialSituation($occupancy));
-    }
+    expect(BoardingOrWithParentContact::fromResidentialSituation($occupancy))->toBeNull();
+});
 
-    /** @test */
-    public function it_returns_null_when_occupancy_is_not_current()
-    {
-        $occupancy = Occupancy::factory()
-            ->previous()
-            ->ownerOccupied()
-            ->create(['residential_situation' => 'Boarder']);
+it('returns null when occupancy is not current', function () {
+    $occupancy = Occupancy::factory()
+        ->previous()
+        ->ownerOccupied()
+        ->create(['residential_situation' => 'Boarder']);
 
-        $this->assertNull(BoardingOrWithParentContact::fromResidentialSituation($occupancy));
-    }
+    expect(BoardingOrWithParentContact::fromResidentialSituation($occupancy))->toBeNull();
+});
 
-    public function residentialSituationProvider(): iterable
-    {
-        yield 'Boarder' => ['Boarder'];
-        yield 'Living With Parents' => ['Living With Parents'];
-    }
-}
+dataset('residentialSituationProvider', function () {
+    yield 'Boarder' => ['Boarder'];
+    yield 'Living With Parents' => ['Living With Parents'];
+});

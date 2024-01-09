@@ -45,7 +45,7 @@ class LenderFieldTest extends TenantedTestCase
         $this->assertFalse(isset($model->lender->nonExistent));
     }
 
-    public function lenderFieldsProvider(): iterable
+    public static function lenderFieldsProvider(): iterable
     {
         yield 'Business' => [
             Models\Business::class,

@@ -1,0 +1,22 @@
+{
+    "whatIsThePurposeOfThisApplication": "Purchase the asset",
+    "whyDoesThisLoanTermSuitYourRequirements": "Want the maximum amount of time with the minimum repayment",
+    "whatAreYouLookingForInYourLoan": [
+        "Competitive Interest Rate",
+        "Service",
+        "Broker Recommendation"
+    ],
+    "anyForeseeableChangesImpactingLoanRepayment": true,
+    "typeOfChangeExpected": "Extended unpaid leave (e.g. study or parental leave)",
+    "howApplicantIntendToDoLoanRepaymentAfterChange": "foreseeable Changes details",
+    "increaseInLoanAmountForFinancingCostOfInsurance": true,
+    "balloonPaymentAtTheEndOfTheLoan": true,
+    "whatToDoWithBalloonPaymentAtTheEndOfTheLoanTerm": "Payout",
+    "whyAreYouLookingAtRefinancing": "Reduced Repayments",
+    "detailedReasonForReinancing": "Details of refinancing",
+    "isApplicantPlanningToRetireBeforeLoanCompletion": true,
+    "howTheApplicantProposeToRepayTheLoan": {
+        "response": "Other",
+        "details": "Repayment details after retirement"
+    }
+}

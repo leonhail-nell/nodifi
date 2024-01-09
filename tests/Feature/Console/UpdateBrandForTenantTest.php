@@ -5,16 +5,20 @@ declare(strict_types=1);
 namespace Tests\Feature\Console;
 
 use App\Tenant;
-use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Symfony\Component\Console\Exception\RuntimeException;
 use Tests\TestCase;
 
 /**
+ * @group Slow
  * @group Branding
+ *
+ * Don't convert this to Pest; there is some issue resetting Artisan expectations between
+ * the two test functions that use data providers that cause mock expectations to fail.
  */
 class UpdateBrandForTenantTest extends TestCase
 {
-    use RefreshDatabase;
+    use LazilyRefreshDatabase;
 
     protected Tenant $tenant;
 
@@ -23,22 +27,22 @@ class UpdateBrandForTenantTest extends TestCase
         parent::setUp();
 
         config([
-            'tenancy.create_database' => true,
-            'tenancy.delete_database_after_tenant_deletion' => true,
+            'tenancy.create_database' => false,
+            //'tenancy.delete_database_after_tenant_deletion' => true,
         ]);
 
         $this->tenant = tenancy()->model()->create([
             'name' => 'Tenant Brand',
         ]);
 
-        $this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
+        //$this->beforeApplicationDestroyed(fn () => $this->tenant->delete());
     }
 
     protected function tearDown(): void
     {
         config([
-            'tenancy.create_database' => false,
-            'tenancy.delete_database_after_tenant_deletion' => false,
+            //'tenancy.create_database' => false,
+            //'tenancy.delete_database_after_tenant_deletion' => false,
         ]);
 
         parent::tearDown();
@@ -95,7 +99,7 @@ class UpdateBrandForTenantTest extends TestCase
         });
     }
 
-    public function itErrorsWhenInvalidProvider(): iterable
+    public static function itErrorsWhenInvalidProvider(): iterable
     {
         yield [
             'foo',
@@ -119,7 +123,7 @@ class UpdateBrandForTenantTest extends TestCase
         ];
     }
 
-    public function itErrorsWithInvalidArgsProvider(): iterable
+    public static function itErrorsWithInvalidArgsProvider(): iterable
     {
         yield [
             'foo bar',

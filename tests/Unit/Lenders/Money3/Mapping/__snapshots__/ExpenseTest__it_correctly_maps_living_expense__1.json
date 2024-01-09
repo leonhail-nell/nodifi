@@ -1,7 +1,0 @@
-{
-    "amount": 1000,
-    "expenseType": "Food and Entertainment",
-    "frequency": "Monthly",
-    "id": "{expense-food-and-entertainment-1}",
-    "isCurrent": true
-}

@@ -2,75 +2,52 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Commercial\Applicant;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\IndividualTrustee;
 use App\Lenders\Integrations\Macquarie\Enum\TrustType;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class IndividualTrusteeTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_trust_applicant(): void
-    {
-        $this->assertMatchesJsonSnapshot(IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray());
-    }
+it('correctly maps the trust applicant', function () {
+    expect(IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray())
+        ->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_returns_individual_trustee_object(): void
-    {
-        $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+it('returns individual trustee object', function () {
+    $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertNotEmpty($company['individual_trustee']);
-    }
+    expect($company['individual_trustee'])->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_correctly_returns_value_of_lender_specific_field(): void
-    {
-        $this->application->primaryBusiness()->update([
-            'lender' => [
-                'macquarie' => [
-                    'organisationType' => TrustType::tradingTrust(),
-                ],
+it('correctly returns value of lender specific field', function () {
+    $this->application->primaryBusiness()->update([
+        'lender' => [
+            'macquarie' => [
+                'organisationType' => TrustType::tradingTrust(),
             ],
-        ]);
+        ],
+    ]);
 
-        $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+    $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertSame(TrustType::tradingTrust()->value, $company['organisation_type']);
-    }
+    expect($company['organisation_type'])->toBe(TrustType::tradingTrust()->value);
+});
 
-    /** @test */
-    public function it_does_not_return_company_trustee(): void
-    {
-        $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+it('does not return company trustee', function () {
+    $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertArrayNotHasKey('company_trustee', $company);
-    }
+    $this->assertArrayNotHasKey('company_trustee', $company);
+});
 
-    /** @test */
-    public function it_should_return_trust_beneficiaries(): void
-    {
-        $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+it('should return trust beneficiaries', function () {
+    $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertNotEmpty($company['beneficiaries'][0]);
-    }
+    expect($company['beneficiaries'][0])->not->toBeEmpty();
+});
 
-    /** @test */
-    public function it_returns_primary_person_as_beneficiaries(): void
-    {
-        $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+it('returns primary person as beneficiaries', function () {
+    $company = IndividualTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertSame($company['beneficiaries'][0]['name'], $this->application->getPrimaryPerson()->lender->macquarie->name);
-    }
-}
+    expect($this->application->getPrimaryPerson()->lender->macquarie->name)->toBe($company['beneficiaries'][0]['name']);
+});

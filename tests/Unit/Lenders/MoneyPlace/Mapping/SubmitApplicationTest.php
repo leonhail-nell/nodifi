@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\MoneyPlace\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\MoneyPlace\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\MoneyPlace\Enum\CovidImpact;
@@ -13,336 +13,300 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-MoneyPlace
- * @group Lenders-MoneyPlace-Mapping
- */
-final class SubmitApplicationTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-MoneyPlace', 'Lenders-MoneyPlace-Actions');
 
-    /** @test */
-    public function it_correctly_sets_estimate_offer_payload(): void
-    {
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                SubmitApplication::fromApplication($this->traveler->getApplication())->toArray(),
-                ['email']
-            )
-        );
-    }
+it('correctly sets estimate offer payload', function () {
+    expect(
+        Arr::except(
+            SubmitApplication::fromApplication($this->traveler->getApplication())->toArray(),
+            ['email']
+        )
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_defaults_the_covid_impact_to_no_impact(): void
-    {
-        $submitApp = SubmitApplication::fromApplication($this->traveler->getApplication());
+it('defaults the covid impact to no impact', function () {
+    $submitApp = SubmitApplication::fromApplication($this->traveler->getApplication());
 
-        $this->assertIsArray($submitApp->covidImpact);
-        EnumAssertions::assertSameEnum(CovidImpact::noImpact(), $submitApp->covidImpact[0]);
-    }
+    expect($submitApp->covidImpact)->toBeArray();
+    EnumAssertions::assertSameEnum(CovidImpact::noImpact(), $submitApp->covidImpact[0]);
+});
 
-    /** @test */
-    public function it_defaults_the_asset_type_to_car_when_secured(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::assetFinance(),
-        ]);
-        $submitApp = SubmitApplication::fromApplication($application);
+it('defaults the asset type to car when secured', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::assetFinance(),
+    ]);
+    $submitApp = SubmitApplication::fromApplication($application);
 
-        $this->assertSame('Car', $submitApp->assetType);
-    }
+    expect($submitApp->assetType)->toBe('Car');
+});
 
-    /** @test */
-    public function it_correctly_computes_the_sum_of_assets(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->primaryApplicant()->assets()->delete();
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->personalAccount()->create([
-                'asset_value' => 54321,
-            ])
-        );
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->create([
-                'kind_id' => (string) AssetKind::investmentProperty(),
-                'asset_value' => 354210,
-            ])
-        );
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->create([
-                'kind_id' => (string) AssetKind::superannuation(),
-                'asset_value' => 12650,
-            ])
-        );
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->create([
-                'kind_id' => (string) AssetKind::motorVehicle(),
-                'asset_value' => 87546,
-            ])
-        );
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->create([
-                'kind_id' => (string) AssetKind::homeContents(),
-                'asset_value' => 322154,
-            ])
-        );
-        $application->primaryApplicant()->assets()->save(
-            Asset::factory()->create([
-                'kind_id' => (string) AssetKind::goodwillOfBusiness(),
-                'asset_value' => 45216,
-            ])
-        );
+it('correctly computes the sum of assets', function () {
+    $application = $this->traveler->getApplication();
+    $application->primaryApplicant()->assets()->delete();
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->personalAccount()->create([
+            'asset_value' => 54321,
+        ])
+    );
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->create([
+            'kind_id' => (string) AssetKind::investmentProperty(),
+            'asset_value' => 354210,
+        ])
+    );
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->create([
+            'kind_id' => (string) AssetKind::superannuation(),
+            'asset_value' => 12650,
+        ])
+    );
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->create([
+            'kind_id' => (string) AssetKind::motorVehicle(),
+            'asset_value' => 87546,
+        ])
+    );
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->create([
+            'kind_id' => (string) AssetKind::homeContents(),
+            'asset_value' => 322154,
+        ])
+    );
+    $application->primaryApplicant()->assets()->save(
+        Asset::factory()->create([
+            'kind_id' => (string) AssetKind::goodwillOfBusiness(),
+            'asset_value' => 45216,
+        ])
+    );
 
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
-        $this->assertSame(54321, $submitApp['assets_savings']);
-        $this->assertSame(354210, $submitApp['assets_property']);
-        $this->assertSame(12650, $submitApp['assets_superannuation']);
-        $this->assertSame(87546, $submitApp['assets_vehicles']);
-        $this->assertSame(45216, $submitApp['assets_investments']);
-        $this->assertSame(322154, $submitApp['assets_home_contents']);
-    }
+    expect($submitApp['assets_savings'])->toBe(54321);
+    expect($submitApp['assets_property'])->toBe(354210);
+    expect($submitApp['assets_superannuation'])->toBe(12650);
+    expect($submitApp['assets_vehicles'])->toBe(87546);
+    expect($submitApp['assets_investments'])->toBe(45216);
+    expect($submitApp['assets_home_contents'])->toBe(322154);
+});
 
-    /** @test */
-    public function it_omits_asset_details_when_unsecured(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->purchases()->delete();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::unsecured(),
-            'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
-        ]);
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+it('omits asset details when unsecured', function () {
+    $application = $this->traveler->getApplication();
+    $application->purchases()->delete();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::unsecured(),
+        'personal_loan_reason' => (string) PersonalLoanReason::homeImprovements(),
+    ]);
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
-        $this->assertArrayNotHasKey('asset_type', $submitApp);
-        $this->assertArrayNotHasKey('asset_year', $submitApp);
-        $this->assertArrayNotHasKey('asset_registration_number', $submitApp);
-        $this->assertArrayNotHasKey('asset_registration_state', $submitApp);
-        $this->assertArrayNotHasKey('asset_seller_company', $submitApp);
-        $this->assertArrayNotHasKey('asset_seller_name', $submitApp);
-        $this->assertArrayNotHasKey('asset_seller_phone', $submitApp);
-        $this->assertArrayNotHasKey('asset_seller_email', $submitApp);
-    }
+    $this->assertArrayNotHasKey('asset_type', $submitApp);
+    $this->assertArrayNotHasKey('asset_year', $submitApp);
+    $this->assertArrayNotHasKey('asset_registration_number', $submitApp);
+    $this->assertArrayNotHasKey('asset_registration_state', $submitApp);
+    $this->assertArrayNotHasKey('asset_seller_company', $submitApp);
+    $this->assertArrayNotHasKey('asset_seller_name', $submitApp);
+    $this->assertArrayNotHasKey('asset_seller_phone', $submitApp);
+    $this->assertArrayNotHasKey('asset_seller_email', $submitApp);
+});
 
-    /** @test */
-    public function it_correctly_sets_the_asset_details_when_secured(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => (string) LoanType::assetFinance(),
-            'personal_loan_reason' => null,
-        ]);
-        $application->purchases->first()->update([
-            'year_of_manufacture' => '2021',
-            'registration_number' => 'AA123Z',
-            'registration_state' => 'South Australia',
+it('correctly sets the asset details when secured', function () {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => (string) LoanType::assetFinance(),
+        'personal_loan_reason' => null,
+    ]);
+    $application->purchases->first()->update([
+        'year_of_manufacture' => '2021',
+        'registration_number' => 'AA123Z',
+        'registration_state' => 'South Australia',
+        'lender' => [
+            'moneyPlace' => [
+                'assetSellerCompany' => 'Company Group',
+            ],
+        ],
+        'vendor_name' => 'possimus',
+        'vendor_email' => 'vhoppe@yahoo.com',
+        'vendor_phone' => '0484371494',
+    ]);
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+    expect($submitApp['asset_type'])->toBe('Car');
+    expect($submitApp['asset_year'])->toBe('2021');
+    expect($submitApp['asset_registration_number'])->toBe('AA123Z');
+    expect($submitApp['asset_registration_state'])->toBe('SA');
+    expect($submitApp['asset_seller_company'])->toBe('Company Group');
+    expect($submitApp['asset_seller_name'])->toBe('possimus');
+    expect($submitApp['asset_seller_phone'])->toBe('0484371494');
+    expect($submitApp['asset_seller_email'])->toBe('vhoppe@yahoo.com');
+});
+
+it('correctly sets the asset seller name and asset seller email when vendor known is yes', function () {
+    $application = $this->traveler->getApplication();
+    $application->purchases->first()->update([
+        'vendor_name' => 'possimus',
+        'vendor_email' => 'vhoppe@yahoo.com',
+        'vendor_known' => 'Yes',
+    ]);
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+    expect($submitApp['asset_seller_name'])->toBe('possimus');
+    expect($submitApp['asset_seller_email'])->toBe('vhoppe@yahoo.com');
+});
+
+it('omits the asset seller name and asset seller email when vendor known is yes', function () {
+    $application = $this->traveler->getApplication();
+    $application->purchases->first()->update([
+        'vendor_name' => null,
+        'vendor_email' => null,
+        'vendor_known' => 'No',
+    ]);
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+    $this->assertArrayNotHasKey('asset_seller_name', $submitApp);
+    $this->assertArrayNotHasKey('asset_seller_email', $submitApp);
+});
+
+it('correctly computes the sum of expenses fixed', function () {
+    $application = $this->traveler->getApplication();
+    $application->primaryApplicant()->expenses->first->isLivingExpenses()->update([
+        'living_food_and_clothing' => 265,
+        'living_transport' => 123,
+        'living_utilities_and_rates' => 200,
+        'living_lifestyle' => 100,
+        'living_tv_and_communications' => 100,
+        'living_child_care_fees' => 100,
+        'living_family_maintenance' => 100,
+        'living_insurance' => 100,
+        'living_education' => 100,
+        'living_other_living_expenses' => 100,
+    ]);
+
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+    expect($submitApp['expenses_fixed'])->toBe(1288);
+});
+
+it('correctly sets the employment details for payg employment', function () {
+    $application = $this->traveler->getApplication();
+    $application->incomes()->delete();
+
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentPaygEmployment()->create([
+            'employer_name' => 'Payg Company Corp',
+            'employment_contact_person' => 'Abbigail Casper',
+            'job_title' => 'Developer',
+            'employment_job_status' => 'Full-Time',
+            'employment_contact_phone' => '0284371494',
+            'net_monthly_amount' => '43000',
             'lender' => [
                 'moneyPlace' => [
-                    'assetSellerCompany' => 'Company Group',
+                    'covidWfh' => false,
+                    'primaryPermanent' => true,
+                    'primaryHours' => true,
+                    'primaryIndustry' => Industry::accounting(),
                 ],
             ],
-            'vendor_name' => 'possimus',
-            'vendor_email' => 'vhoppe@yahoo.com',
-            'vendor_phone' => '0484371494',
-        ]);
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+            'start_date' => '2016-08-01',
+        ])
+    );
 
-        $this->assertSame('Car', $submitApp['asset_type']);
-        $this->assertSame('2021', $submitApp['asset_year']);
-        $this->assertSame('AA123Z', $submitApp['asset_registration_number']);
-        $this->assertSame('SA', $submitApp['asset_registration_state']);
-        $this->assertSame('Company Group', $submitApp['asset_seller_company']);
-        $this->assertSame('possimus', $submitApp['asset_seller_name']);
-        $this->assertSame('0484371494', $submitApp['asset_seller_phone']);
-        $this->assertSame('vhoppe@yahoo.com', $submitApp['asset_seller_email']);
-    }
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
-    /** @test */
-    public function it_correctly_sets_the_asset_seller_name_and_asset_seller_email_when_vendor_known_is_yes(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->purchases->first()->update([
-            'vendor_name' => 'possimus',
-            'vendor_email' => 'vhoppe@yahoo.com',
-            'vendor_known' => 'Yes',
-        ]);
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+    expect($submitApp['primary_employment_status'])->toBe('full time');
+    expect($submitApp['covid_wfh'])->toBeFalse();
+    expect($submitApp['primary_permanent'])->toBeTrue();
+    expect($submitApp['primary_hours'])->toBeTrue();
+    expect($submitApp['primary_industry'])->toBe('accounting');
+    expect($submitApp['primary_occupation'])->toBe('Developer');
+    expect($submitApp['primary_business_name'])->toBe('Payg Company Corp');
+    expect($submitApp['primary_contact_name'])->toBe('Abbigail Casper');
+    expect($submitApp['primary_contact_number'])->toBe('0284371494');
+    expect($submitApp['primary_employed_years'])->toBe(6);
+    expect($submitApp['primary_employed_months'])->toBe(11);
+});
 
-        $this->assertSame('possimus', $submitApp['asset_seller_name']);
-        $this->assertSame('vhoppe@yahoo.com', $submitApp['asset_seller_email']);
-    }
+it('correctly sets the employment details for self employed', function () {
+    $application = $this->traveler->getApplication();
+    $application->incomes()->delete();
 
-    /** @test */
-    public function it_omits_the_asset_seller_name_and_asset_seller_email_when_vendor_known_is_yes(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->purchases->first()->update([
-            'vendor_name' => null,
-            'vendor_email' => null,
-            'vendor_known' => 'No',
-        ]);
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
-
-        $this->assertArrayNotHasKey('asset_seller_name', $submitApp);
-        $this->assertArrayNotHasKey('asset_seller_email', $submitApp);
-    }
-
-    /** @test */
-    public function it_correctly_computes_the_sum_of_expenses_fixed(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->primaryApplicant()->expenses->first->isLivingExpenses()->update([
-            'living_food_and_clothing' => 265,
-            'living_transport' => 123,
-            'living_utilities_and_rates' => 200,
-            'living_lifestyle' => 100,
-            'living_tv_and_communications' => 100,
-            'living_child_care_fees' => 100,
-            'living_family_maintenance' => 100,
-            'living_insurance' => 100,
-            'living_education' => 100,
-            'living_other_living_expenses' => 100,
-        ]);
-
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
-
-        $this->assertSame(1288, $submitApp['expenses_fixed']);
-    }
-
-    /** @test */
-    public function it_correctly_sets_the_employment_details_for_payg_employment(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->incomes()->delete();
-
-        $application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentPaygEmployment()->create([
-                'employer_name' => 'Payg Company Corp',
-                'employment_contact_person' => 'Abbigail Casper',
-                'job_title' => 'Developer',
-                'employment_job_status' => 'Full-Time',
-                'employment_contact_phone' => '0284371494',
-                'net_monthly_amount' => '43000',
-                'lender' => [
-                    'moneyPlace' => [
-                        'covidWfh' => false,
-                        'primaryPermanent' => true,
-                        'primaryHours' => true,
-                        'primaryIndustry' => Industry::accounting(),
-                    ],
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentSelfEmployed()->create([
+            'business_name' => 'Self Employed Business',
+            'income_period' => null,
+            'job_title' => null,
+            'nature_of_business' => 'Manager',
+            'employment_job_status' => 'Self-Employed - Sole-Trader',
+            'net_monthly_amount' => '43000',
+            'lender' => [
+                'moneyPlace' => [
+                    'covidWfh' => false,
+                    'primaryPermanent' => true,
+                    'primaryHours' => true,
+                    'primaryIndustry' => Industry::accounting(),
                 ],
-                'start_date' => '2016-08-01',
-            ])
-        );
+            ],
+            'start_date' => '2016-08-01',
+            'end_date' => null,
+        ])
+    );
 
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
-        $this->assertSame('full time', $submitApp['primary_employment_status']);
-        $this->assertFalse($submitApp['covid_wfh']);
-        $this->assertTrue($submitApp['primary_permanent']);
-        $this->assertTrue($submitApp['primary_hours']);
-        $this->assertSame('accounting', $submitApp['primary_industry']);
-        $this->assertSame('Developer', $submitApp['primary_occupation']);
-        $this->assertSame('Payg Company Corp', $submitApp['primary_business_name']);
-        $this->assertSame('Abbigail Casper', $submitApp['primary_contact_name']);
-        $this->assertSame('0284371494', $submitApp['primary_contact_number']);
-        $this->assertSame(6, $submitApp['primary_employed_years']);
-        $this->assertSame(11, $submitApp['primary_employed_months']);
-    }
+    expect($submitApp['primary_employment_status'])->toBe('self employed');
+    expect($submitApp['covid_wfh'])->toBeFalse();
+    expect($submitApp['primary_permanent'])->toBeTrue();
+    expect($submitApp['primary_hours'])->toBeTrue();
+    expect($submitApp['primary_industry'])->toBe('accounting');
+    expect($submitApp['primary_occupation'])->toBe('Manager');
+    expect($submitApp['primary_business_name'])->toBe('Self Employed Business');
+    expect($submitApp['primary_employed_years'])->toBe(6);
+    expect($submitApp['primary_employed_months'])->toBe(11);
+});
 
-    /** @test */
-    public function it_correctly_sets_the_employment_details_for_self_employed(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->incomes()->delete();
+it('omits credit cards and loans when application has no liabilities', function () {
+    $application = $this->traveler->getApplication();
+    $application->primaryApplicant()->liabilities()->delete();
+    $application->primaryApplicant()->expenses()->delete();
 
-        $application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentSelfEmployed()->create([
-                'business_name' => 'Self Employed Business',
-                'income_period' => null,
-                'job_title' => null,
-                'nature_of_business' => 'Manager',
-                'employment_job_status' => 'Self-Employed - Sole-Trader',
-                'net_monthly_amount' => '43000',
-                'lender' => [
-                    'moneyPlace' => [
-                        'covidWfh' => false,
-                        'primaryPermanent' => true,
-                        'primaryHours' => true,
-                        'primaryIndustry' => Industry::accounting(),
-                    ],
+    $application->primaryApplicant()->expenses()->save(
+        Expense::factory()->livingExpenses()->create()
+    );
+
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
+
+    expect($submitApp['credit_cards'])->toBeEmpty();
+    expect($submitApp['loans'])->toBeEmpty();
+});
+
+it('sets earn frequency to monthly when self employed', function () {
+    $application = $this->traveler->getApplication();
+    $application->incomes()->delete();
+
+    $application->primaryApplicant()->incomes()->save(
+        Income::factory()->currentSelfEmployed()->create([
+            'business_name' => 'Self Employed Business',
+            'income_period' => null,
+            'job_title' => null,
+            'nature_of_business' => 'Manager',
+            'employment_job_status' => 'Self-Employed - Sole-Trader',
+            'net_monthly_amount' => '43000',
+            'lender' => [
+                'moneyPlace' => [
+                    'covidWfh' => false,
+                    'primaryPermanent' => true,
+                    'primaryHours' => true,
+                    'primaryIndustry' => Industry::accounting(),
                 ],
-                'start_date' => '2016-08-01',
-                'end_date' => null,
-            ])
-        );
+            ],
+            'start_date' => '2016-08-01',
+            'end_date' => null,
+        ])
+    );
 
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
+    $submitApp = SubmitApplication::fromApplication($application)->toArray();
 
-        $this->assertSame('self employed', $submitApp['primary_employment_status']);
-        $this->assertFalse($submitApp['covid_wfh']);
-        $this->assertTrue($submitApp['primary_permanent']);
-        $this->assertTrue($submitApp['primary_hours']);
-        $this->assertSame('accounting', $submitApp['primary_industry']);
-        $this->assertSame('Manager', $submitApp['primary_occupation']);
-        $this->assertSame('Self Employed Business', $submitApp['primary_business_name']);
-        $this->assertSame(6, $submitApp['primary_employed_years']);
-        $this->assertSame(11, $submitApp['primary_employed_months']);
-    }
-
-    /** @test */
-    public function it_omits_credit_cards_and_loans_when_application_has_no_liabilities(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->primaryApplicant()->liabilities()->delete();
-        $application->primaryApplicant()->expenses()->delete();
-
-        $application->primaryApplicant()->expenses()->save(
-            Expense::factory()->livingExpenses()->create()
-        );
-
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
-
-        $this->assertEmpty($submitApp['credit_cards']);
-        $this->assertEmpty($submitApp['loans']);
-    }
-
-    /** @test */
-    public function it_sets_earn_frequency_to_monthly_when_self_employed(): void
-    {
-        $application = $this->traveler->getApplication();
-        $application->incomes()->delete();
-
-        $application->primaryApplicant()->incomes()->save(
-            Income::factory()->currentSelfEmployed()->create([
-                'business_name' => 'Self Employed Business',
-                'income_period' => null,
-                'job_title' => null,
-                'nature_of_business' => 'Manager',
-                'employment_job_status' => 'Self-Employed - Sole-Trader',
-                'net_monthly_amount' => '43000',
-                'lender' => [
-                    'moneyPlace' => [
-                        'covidWfh' => false,
-                        'primaryPermanent' => true,
-                        'primaryHours' => true,
-                        'primaryIndustry' => Industry::accounting(),
-                    ],
-                ],
-                'start_date' => '2016-08-01',
-                'end_date' => null,
-            ])
-        );
-
-        $submitApp = SubmitApplication::fromApplication($application)->toArray();
-
-        $this->assertSame('monthly', $submitApp['incomes'][0]['earn_frequency']);
-    }
-}
+    expect($submitApp['incomes'][0]['earn_frequency'])->toBe('monthly');
+});

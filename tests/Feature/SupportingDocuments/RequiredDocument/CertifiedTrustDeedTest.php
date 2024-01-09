@@ -14,7 +14,7 @@ class CertifiedTrustDeedTest extends IndividualDocumentTest
 {
     protected static string $document = CertifiedTrustDeed::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required - Self-Employed - Company' => [

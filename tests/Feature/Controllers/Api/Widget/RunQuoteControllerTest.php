@@ -14,9 +14,11 @@ use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
 
 /**
+ * Don't convert this to Pest, weird things happen due to the way it is scaffolded.
+ *
  * @group Widget
  */
-class RunQuoteControllerTest extends WidgetControllerTest
+class RunQuoteControllerTest extends WidgetController
 {
     use MatchesSnapshots;
     use MocksGuzzle;
@@ -28,7 +30,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
 
     protected User $user;
 
-    protected array $params = [
+    protected static array $params = [
         'amount_required' => 30000,
         'balloon_requested' => 1000,
         'term_requested' => 6,
@@ -68,7 +70,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
     /** @test */
     public function it_runs_a_quote()
     {
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -102,7 +104,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
 
         $group->save();
 
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -123,7 +125,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         $this->user->defaultGroup()->associate(null);
         $this->user->save();
 
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -141,7 +143,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
     /** @test */
     public function it_converts_loan_term()
     {
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -185,7 +187,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         $group->settings->widget->customerDiscountRate = 1.2;
         $group->save();
 
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -207,7 +209,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
             'locked_discount' => 2.0,
         ])->save();
 
-        $this->postJson($this->route, $this->params, [
+        $this->postJson($this->route, static::$params, [
             'Authorization' => 'Bearer '.$this->resolveSecret(
                 tenant()->id,
                 $this->user->groups->first()->id,
@@ -219,10 +221,10 @@ class RunQuoteControllerTest extends WidgetControllerTest
         $this->assertEquals(2.0, QuoteSetting::first()->customer_discount_rate);
     }
 
-    public function itValidatesAQuoteRequestDataProvider(): iterable
+    public static function itValidatesAQuoteRequestDataProvider(): iterable
     {
         yield 'Negative Amount' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'amount_required' => -1,
             ]),
             [
@@ -231,14 +233,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Amount' => [
-            collect($this->params)->forget('amount_required')->toArray(),
+            collect(static::$params)->forget('amount_required')->toArray(),
             [
                 'amount_required',
             ],
         ];
 
         yield 'Invalid Term' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'term_requested' => 0,
             ]),
             [
@@ -247,7 +249,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'String Term' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'term_requested' => 'yeet',
             ]),
             [
@@ -256,14 +258,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Term' => [
-            collect($this->params)->forget('term_requested')->toArray(),
+            collect(static::$params)->forget('term_requested')->toArray(),
             [
                 'term_requested',
             ],
         ];
 
         yield 'Invalid Asset Type' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'asset_type' => 'Cars',
             ]),
             [
@@ -272,14 +274,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Asset Type' => [
-            collect($this->params)->forget('asset_type')->toArray(),
+            collect(static::$params)->forget('asset_type')->toArray(),
             [
                 'asset_type',
             ],
         ];
 
         yield 'Invalid Asset Condition' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'asset_condition' => 'Old',
             ]),
             [
@@ -288,14 +290,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Asset Condition' => [
-            collect($this->params)->forget('asset_condition')->toArray(),
+            collect(static::$params)->forget('asset_condition')->toArray(),
             [
                 'asset_condition',
             ],
         ];
 
         yield 'Year Too Low' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'asset_year' => '1899',
             ]),
             [
@@ -304,7 +306,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Year Too High' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'asset_year' => date('Y') + 2,
             ]),
             [
@@ -313,7 +315,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Year As String' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'asset_year' => 'Twenty Twenty-two',
             ]),
             [
@@ -322,14 +324,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Year' => [
-            collect($this->params)->forget('asset_year')->toArray(),
+            collect(static::$params)->forget('asset_year')->toArray(),
             [
                 'asset_year',
             ],
         ];
 
         yield 'Invalid Sale Type' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'sale_type' => 'Dealers',
             ]),
             [
@@ -338,14 +340,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Sale Type' => [
-            collect($this->params)->forget('sale_type')->toArray(),
+            collect(static::$params)->forget('sale_type')->toArray(),
             [
                 'sale_type',
             ],
         ];
 
         yield 'Invalid Residential Status' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'residential_status' => 'asdf',
             ]),
             [
@@ -354,14 +356,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Residential Status' => [
-            collect($this->params)->forget('residential_status')->toArray(),
+            collect(static::$params)->forget('residential_status')->toArray(),
             [
                 'residential_status',
             ],
         ];
 
         yield 'Invalid Employment Status' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'employment_status' => 'Casual-Time',
             ]),
             [
@@ -370,14 +372,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Employment Status' => [
-            collect($this->params)->forget('employment_status')->toArray(),
+            collect(static::$params)->forget('employment_status')->toArray(),
             [
                 'employment_status',
             ],
         ];
 
         yield 'Invalid Credit Status' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'credit_status' => 'Heaps of Infringements',
             ]),
             [
@@ -386,14 +388,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Credit Status' => [
-            collect($this->params)->forget('credit_status')->toArray(),
+            collect(static::$params)->forget('credit_status')->toArray(),
             [
                 'credit_status',
             ],
         ];
 
         yield 'Invalid Bankruptcy' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'previously_bankrupt' => 'maybe lol',
             ]),
             [
@@ -402,14 +404,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Bankruptcy' => [
-            collect($this->params)->forget('previously_bankrupt')->toArray(),
+            collect(static::$params)->forget('previously_bankrupt')->toArray(),
             [
                 'previously_bankrupt',
             ],
         ];
 
         yield 'Balloon too High' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'balloon_requested' => 10000,
             ]),
             [
@@ -418,14 +420,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Balloon' => [
-            collect($this->params)->forget('balloon_requested')->toArray(),
+            collect(static::$params)->forget('balloon_requested')->toArray(),
             [
                 'balloon_requested',
             ],
         ];
 
         yield 'Employment Start Date is not Date' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'employment_start_date' => '2022/10',
             ]),
             [
@@ -434,7 +436,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Employment Start Date' => [
-            collect($this->params)->forget('employment_start_date')->toArray(),
+            collect(static::$params)->forget('employment_start_date')->toArray(),
             [
                 'employment_start_date',
             ],
@@ -442,7 +444,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
 
         yield 'Residential Move in Date is not Date' => [
 
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'residential_move_in_date' => '2022/10',
             ]),
             [
@@ -451,14 +453,14 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Residential Move in Date' => [
-            collect($this->params)->forget('residential_move_in_date')->toArray(),
+            collect(static::$params)->forget('residential_move_in_date')->toArray(),
             [
                 'residential_move_in_date',
             ],
         ];
 
         yield 'Date of Birth is not Date' => [
-            array_merge($this->params, [
+            array_merge(static::$params, [
                 'date_of_birth' => '2022/10',
             ]),
             [
@@ -467,7 +469,7 @@ class RunQuoteControllerTest extends WidgetControllerTest
         ];
 
         yield 'Missing Date of Birth' => [
-            collect($this->params)->forget('date_of_birth')->toArray(),
+            collect(static::$params)->forget('date_of_birth')->toArray(),
             [
                 'date_of_birth',
             ],

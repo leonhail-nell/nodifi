@@ -7,70 +7,56 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
+
 /**
  * Tests for Create, Update and Delete is not implemented.
  * Testing Listing, Showing only.
  */
-class RoleTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+it('can list role resource', function (): void {
+    Role::factory()->times(20)->create();
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+    $this
+        ->withResourceType('roles')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/role.index.json');
+});
 
-    /** @test */
-    public function it_can_list_role_resource(): void
-    {
-        Role::factory()->times(20)->create();
+it('can show role resource', function (): void {
+    /** @var \App\Models\Application\Role */
+    $role = Role::factory()->create();
 
-        $this
-            ->withResourceType('roles')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/role.index.json');
-    }
+    $this
+        ->withResourceType('roles')
+        ->doRead($role->getKey())
+        ->assertOk()
+        ->assertFetchedOne($role)
+        ->assertJsonSchema('schemas/role.show.json');
+});
 
-    /** @test */
-    public function it_can_show_role_resource(): void
-    {
-        /** @var \App\Models\Application\Role */
-        $role = Role::factory()->create();
+it('sets valid active enum values', function (int $active): void {
+    /** @var \App\Models\Application\Role */
+    $role = Role::factory()->create([
+        'active' => $active,
+    ]);
 
-        $this
-            ->withResourceType('roles')
-            ->doRead($role->getKey())
-            ->assertOk()
-            ->assertFetchedOne($role)
-            ->assertJsonSchema('schemas/role.show.json');
-    }
+    $this
+        ->withResourceType('roles')
+        ->doRead($role->getKey())
+        ->assertOk()
+        ->assertFetchedOne($role)
+        ->assertJsonSchema('schemas/role.show.json');
+})->with('activeDataProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider activeDataProvider
-     */
-    public function it_sets_valid_active_enum_values(int $active): void
-    {
-        /** @var \App\Models\Application\Role */
-        $role = Role::factory()->create([
-            'active' => $active,
-        ]);
-
-        $this
-            ->withResourceType('roles')
-            ->doRead($role->getKey())
-            ->assertOk()
-            ->assertFetchedOne($role)
-            ->assertJsonSchema('schemas/role.show.json');
-    }
-
-    public function activeDataProvider(): iterable
-    {
-        yield 'Active' => [1];
-        yield 'Inactive' => [0];
-    }
-}
+dataset('activeDataProvider', function () {
+    yield 'Active' => [1];
+    yield 'Inactive' => [0];
+});

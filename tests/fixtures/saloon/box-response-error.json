@@ -1,1 +1,16 @@
-{"statusCode":401,"headers":{"Server":"nginx","Date":"Mon, 09 Oct 2023 03:53:17 GMT","Content-Type":"application\/octet-stream; charset=UTF-8","Content-Length":"0","x-envoy-upstream-service-time":"77","www-authenticate":"Bearer realm=\"Service\", error=\"invalid_token\", error_description=\"The access token provided is invalid.\"","X-Box-Original-Ingress-ADC-Host":"prod-c-traffic-manager-4s8d","Strict-Transport-Security":"max-age=31536000","Via":"1.1 google","Alt-Svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"},"data":""}
+{
+  "statusCode": 401,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Mon, 09 Oct 2023 03:53:17 GMT",
+    "Content-Type": "application/octet-stream; charset=UTF-8",
+    "Content-Length": "0",
+    "x-envoy-upstream-service-time": "77",
+    "www-authenticate": "Bearer realm=\"Service\", error=\"invalid_token\", error_description=\"The access token provided is invalid.\"",
+    "X-Box-Original-Ingress-ADC-Host": "prod-c-traffic-manager-4s8d",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Via": "1.1 google",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+  },
+  "data": ""
+}

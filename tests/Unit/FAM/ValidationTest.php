@@ -49,7 +49,7 @@ class ValidationTest extends TenantedTestCase
         $this->assertTrue($childsParent->is($parents->last()));
     }
 
-    public function validationRelationshipProvider(): iterable
+    public static function validationRelationshipProvider(): iterable
     {
         yield 'Validation rule' => [
             [Field::class, 'hasMany', 'validationRules'],

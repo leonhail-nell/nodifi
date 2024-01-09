@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature;
+declare(strict_types=1);
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Application\EventLog;
@@ -11,177 +11,147 @@ use Laravel\Socialite\Facades\Socialite;
 use Mockery as m;
 use Tests\TenantedTestCase;
 
-class SsoProviderLoginTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_only_allows_valid_sso_providers(): void
-    {
-        $this
-            ->get(route('sso-login', 'definitelynotreal'))
-            ->assertStatus(500);
+uses(TenantedTestCase::class);
 
-        $this
-            ->get(route('sso-callback', 'stillnotreal'))
-            ->assertStatus(500);
-    }
+it('only allows valid sso providers', function (): void {
+    $this
+        ->get(route('sso-login', 'definitelynotreal'))
+        ->assertStatus(500);
 
-    /** @test */
-    public function it_handles_known_but_unconfigured_providers(): void
-    {
-        config(['services.okta' => null]);
+    $this
+        ->get(route('sso-callback', 'stillnotreal'))
+        ->assertStatus(500);
+});
 
-        $this
-            ->get(route('sso-login', 'okta'))
-            ->assertStatus(500);
-    }
+it('handles known but unconfigured providers', function (): void {
+    config(['services.okta' => null]);
 
-    /**
-     * @test
-     *
-     * @dataProvider validProvidersProvider
-     */
-    public function it_works_for_valid_sso_providers_for_redirect(string $provider): void
-    {
-        $this
-            ->get(route('sso-login', $provider))
-            ->assertRedirect();
+    $this
+        ->get(route('sso-login', 'okta'))
+        ->assertStatus(500);
+});
 
-        $this->assertSame(route('sso-callback', $provider), config("services.{$provider}.redirect"));
-    }
+it('works for valid sso providers for redirect', function (string $provider): void {
+    $this
+        ->get(route('sso-login', $provider))
+        ->assertRedirect();
 
-    /** @test */
-    public function it_works_with_okta_for_callback(): void
-    {
-        $user = User::factory()->active()->create();
+    $this->assertSame(route('sso-callback', $provider), config("services.{$provider}.redirect"));
+})->with('validProvidersProvider');
 
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+it('works with okta for callback', function (): void {
+    $user = User::factory()->active()->create();
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
-    }
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-    /** @test */
-    public function it_handles_missing_local_user(): void
-    {
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn('missing@user.com');
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
+});
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+it('handles missing local user', function (): void {
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn('missing@user.com');
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
-    }
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-    /** @test */
-    public function it_handles_inactive_local_user(): void
-    {
-        $user = User::factory()->inactive()->create();
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+});
 
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+it('handles inactive local user', function (): void {
+    $user = User::factory()->inactive()->create();
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
-    }
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-    /** @test */
-    public function it_should_fire_access_token_created_event_when_logging_in_with_okta(): void
-    {
-        Event::fake();
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(getNodifiCloudUrl('/error', ['type' => 'user_not_configured']));
+});
 
-        $user = User::factory()->active()->create();
+it('should fire access token created event when logging in with okta', function (): void {
+    Event::fake();
 
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+    $user = User::factory()->active()->create();
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-        Event::assertDispatched(AccessTokenCreated::class);
-    }
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
 
-    /** @test */
-    public function it_should_have_event_log_when_logging_in_with_okta(): void
-    {
-        $user = User::factory()->active()->create();
+    Event::assertDispatched(AccessTokenCreated::class);
+});
 
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+it('should have event log when logging in with okta', function (): void {
+    $user = User::factory()->active()->create();
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
-        $event = Resources::getClass('events')::where('name', 'users.loggedIn')->first();
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
+    $event = Resources::getClass('events')::where('name', 'users.loggedIn')->first();
 
-        $this->assertTrue(EventLog::where([
-            'user_id' => $user->getKey(),
-            'event_id' => $event->id,
-        ])->exists());
-    }
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(getNodifiCloudUrl('/login/okta/redirect', ['access_token' => '']));
 
-    /**
-     * @test
-     */
-    public function it_redirects_to_intended_url_when_provided(): void
-    {
-        $user = User::factory()->active()->create();
+    $this->assertTrue(EventLog::where([
+        'user_id' => $user->getKey(),
+        'event_id' => $event->id,
+    ])->exists());
+});
 
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+it('redirects to intended url when provided', function (): void {
+    $user = User::factory()->active()->create();
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
-        redirect()->setIntendedUrl(route('inertia.home'));
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertRedirectContains(route('inertia.home'));
-    }
+    redirect()->setIntendedUrl(route('inertia.home'));
 
-    /**
-     * @test
-     */
-    public function it_throws_auth_exception_when_redirect_url_provided_on_failure(): void
-    {
-        $user = User::factory()->inactive()->create();
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertRedirectContains(route('inertia.home'));
+});
 
-        /** @var \Mockery\MockInterface $socialiteUser */
-        $socialiteUser = m::mock('Laravel\Socialite\Two\User');
-        $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
+it('throws auth exception when redirect url provided on failure', function (): void {
+    $user = User::factory()->inactive()->create();
 
-        Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
+    /** @var \Mockery\MockInterface $socialiteUser */
+    $socialiteUser = m::mock('Laravel\Socialite\Two\User');
+    $socialiteUser->shouldReceive('getEmail')->andReturn($user->email);
 
-        redirect()->setIntendedUrl(route('inertia.home'));
+    Socialite::shouldReceive('driver->user')->andReturn($socialiteUser);
 
-        $this
-            ->get(route('sso-callback', 'okta'))
-            ->assertUnauthorized();
-    }
+    redirect()->setIntendedUrl(route('inertia.home'));
 
-    public function validProvidersProvider(): array
-    {
-        return [
-            'okta' => ['okta'],
-        ];
-    }
-}
+    $this
+        ->get(route('sso-callback', 'okta'))
+        ->assertUnauthorized();
+});
+
+dataset('validProvidersProvider', function () {
+    return [
+        'okta' => ['okta'],
+    ];
+});

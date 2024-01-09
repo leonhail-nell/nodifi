@@ -1,123 +1,97 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping\Commercial;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Asset;
 use App\Models\Application\Application;
 use App\Models\Application\Loan;
 use App\Models\Application\Purchase;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Pepper
- * @group Lenders-PepperCommercial
- */
-class AssetTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-    /** @test */
-    public function it_maps_asset_from_purchase()
-    {
-        $purchase = Purchase::factory()->motorVehicle()
-            ->for(Application::factory()->targetAssister()->has(Loan::factory([
-                'actual_balloon' => '2500',
-                'actual_term_months' => '60',
-                'quoted_balloon' => '1500',
-                'quoted_term_months' => '60',
-            ])))
-            ->create([
-                'description' => 'This is test description',
-            ]);
+it('maps asset from purchase', function () {
+    $purchase = Purchase::factory()->motorVehicle()
+        ->for(Application::factory()->targetAssister()->has(Loan::factory([
+            'actual_balloon' => '2500',
+            'actual_term_months' => '60',
+            'quoted_balloon' => '1500',
+            'quoted_term_months' => '60',
+        ])))
+        ->create([
+            'description' => 'This is test description',
+        ]);
 
-        $this->assertMatchesJsonSnapshot(Asset::fromPurchase($purchase)->toArray());
+    expect(Asset::fromPurchase($purchase)->toArray())->toMatchSnapshot();
+});
+
+it('correctly maps baloon amount', function (string $targetState, float $expected) {
+    $purchase = Purchase::factory()->motorVehicle()
+        ->for(Application::factory()->{$targetState}()->has(Loan::factory([
+            'actual_balloon' => '2500',
+            'actual_term_months' => '60',
+            'quoted_balloon' => '1500',
+            'quoted_term_months' => '60',
+        ])))
+        ->create([
+            'description' => 'This is test description',
+        ]);
+
+    $asset = Asset::fromPurchase($purchase)->toArray();
+
+    expect($asset['balloonAmount'])->toBe($expected);
+})->with('applicationTargetProvider');
+
+it('correctly maps purchase registration state', function (
+    ?string $registrationState,
+    ?string $expected,
+) {
+    $purchase = Purchase::factory()->motorVehicle()
+        ->for(Application::factory()->targetAssister()->has(Loan::factory([
+            'actual_balloon' => '2500',
+            'actual_term_months' => '60',
+            'quoted_balloon' => '1500',
+            'quoted_term_months' => '60',
+        ])))
+        ->create([
+            'description' => 'This is test description',
+            'registration_state' => $registrationState,
+        ]);
+
+    $asset = Asset::fromPurchase($purchase)->toArray();
+
+    if ($registrationState) {
+        $this->assertSame($expected, $asset['registrationState']);
+    } else {
+        $this->assertArrayNotHasKey('registrationState', $asset);
     }
+})->with('registrationStateProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationTargetProvider
-     */
-    public function it_correctly_maps_baloon_amount(string $targetState, float $expected)
-    {
-        $purchase = Purchase::factory()->motorVehicle()
-            ->for(Application::factory()->{$targetState}()->has(Loan::factory([
-                'actual_balloon' => '2500',
-                'actual_term_months' => '60',
-                'quoted_balloon' => '1500',
-                'quoted_term_months' => '60',
-            ])))
-            ->create([
-                'description' => 'This is test description',
-            ]);
+dataset('applicationTargetProvider', function () {
+    yield 'Application Target - Assister' => [
+        'targetAssister',
+        2500.0,
+    ];
 
-        $asset = Asset::fromPurchase($purchase)->toArray();
+    yield 'Application Target - Lender' => [
+        'targetLender',
+        1500.0,
+    ];
+    yield 'No Application Target' => [
+        'targetNone',
+        1500.0,
+    ];
+});
 
-        $this->assertSame($expected, $asset['balloonAmount']);
+dataset('registrationStateProvider', function () {
+    yield 'Valid State' => [
+        'South Australia',
+        'SA',
+    ];
 
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider registrationStateProvider
-     */
-    public function it_correctly_maps_purchase_registration_state(
-        ?string $registrationState,
-        ?string $expected,
-    ) {
-        $purchase = Purchase::factory()->motorVehicle()
-            ->for(Application::factory()->targetAssister()->has(Loan::factory([
-                'actual_balloon' => '2500',
-                'actual_term_months' => '60',
-                'quoted_balloon' => '1500',
-                'quoted_term_months' => '60',
-            ])))
-            ->create([
-                'description' => 'This is test description',
-                'registration_state' => $registrationState,
-            ]);
-
-        $asset = Asset::fromPurchase($purchase)->toArray();
-
-        if ($registrationState) {
-            $this->assertSame($expected, $asset['registrationState']);
-        } else {
-            $this->assertArrayNotHasKey('registrationState', $asset);
-        }
-    }
-
-    public function applicationTargetProvider(): iterable
-    {
-        yield 'Application Target - Assister' => [
-            'targetAssister',
-            2500.0,
-        ];
-
-        yield 'Application Target - Lender' => [
-            'targetLender',
-            1500.0,
-        ];
-
-        yield 'No Application Target' => [
-            'targetNone',
-            1500.0,
-        ];
-    }
-
-    public function registrationStateProvider(): iterable
-    {
-        yield 'Valid State' => [
-            'South Australia',
-            'SA',
-        ];
-
-        yield 'Null State' => [
-            null,
-            null,
-        ];
-    }
-}
+    yield 'Null State' => [
+        null,
+        null,
+    ];
+});

@@ -1,0 +1,14 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Cache-Control": "no-cache, no-store",
+    "Content-Type": "application/json",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "Content-Length": "227",
+    "Date": "Mon, 04 Dec 2023 04:57:02 GMT",
+    "Connection": "keep-alive",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "\n            {\n            \"access_token\": \"thisisasecret\",\n            \"token_type\": \"BearerToken\",\n            \"expires_in\": \"779\",\n            \"scope\": \"leasing\",\n            \"state\": \"\"\n            }\n        "
+}

@@ -1,0 +1,20 @@
+{
+    "address_status": "home owner with mortgage",
+    "amount": 20000,
+    "broker_fee": 452,
+    "channel": "broker",
+    "credit_card_balance": 10000,
+    "dependants": 0,
+    "dob": "1945-03-22",
+    "employment": "full time",
+    "employment_months": 83,
+    "equifax_score": 999,
+    "marital_status": "single",
+    "mobile": "0413688492",
+    "net_annual_income": 600000,
+    "personal_loan_balance": 0,
+    "product": "unsecured",
+    "purpose": "travel",
+    "savings": 54321,
+    "term": 3
+}

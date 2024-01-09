@@ -23,9 +23,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         Passport::actingAs($this->resolveActor('admin'));
     }
 
-    /**
-     * @test
-     */
+    /** @test */
     public function application_can_have_multiple_lender_commitments(): void
     {
         $application = Application::factory()->create();
@@ -66,7 +64,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider termsPerLender
+     * @dataProvider termsPerLenderProvider
      */
     public function it_correctly_gets_the_terms_and_conditions(
         string $groupSlug,
@@ -136,7 +134,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
             LenderHelpers::getCommitmentTerms($actualCommittedTerms, $terms->pluck('slug')->toArray()));
     }
 
-    public function termsPerLender(): iterable
+    public static function termsPerLenderProvider(): iterable
     {
         yield 'Plenti' => [
             'plenti-asset-submission',

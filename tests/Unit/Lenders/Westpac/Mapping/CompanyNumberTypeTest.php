@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType;
@@ -11,50 +11,37 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class CompanyNumberTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+});
 
-        $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
-    }
+it('correctly maps company number', function () {
+    $dto = CompanyApplicantType::fromBusiness(Business::first());
 
-    /** @test */
-    public function it_correctly_maps_company_number()
-    {
-        $dto = CompanyApplicantType::fromBusiness(Business::first());
+    $this->assertValidUlid($dto->companyNumber->UniqueID);
+    expect($dto->companyNumber->ABN)->toBe('19619419028');
+    expect($dto->companyNumber->ACN)->toBe('619419028');
+    expect(Date::parse('2015-02-01')->equalTo($dto->companyNumber->dateABNRegistered))->toBeTrue();
+});
 
-        $this->assertValidUlid($dto->companyNumber->UniqueID);
-        $this->assertSame('19619419028', $dto->companyNumber->ABN);
-        $this->assertSame('619419028', $dto->companyNumber->ACN);
-        $this->assertTrue(Date::parse('2015-02-01')->equalTo($dto->companyNumber->dateABNRegistered));
-    }
+it('correctly serialises company name', function () {
+    /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType */
+    $dto = tap(CompanyApplicantType::fromBusiness(Business::first()), function (CompanyApplicantType $dto) {
+        $dto = $dto->toArray();
 
-    /** @test */
-    public function it_correctly_serialises_company_name()
-    {
-        /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType */
-        $dto = tap(CompanyApplicantType::fromBusiness(Business::first()), function (CompanyApplicantType $dto) {
-            $dto = $dto->toArray();
+        $this->assertValidUlid($dto['CompanyNumber']['_attributes']['UniqueID']);
+        expect($dto['CompanyNumber']['ABN'])->toBe('19619419028');
+        expect($dto['CompanyNumber']['ACN'])->toBe('619419028');
+        expect($dto['CompanyNumber']['DateABNRegistered'])->toBe('1/2/2015');
+    });
 
-            $this->assertValidUlid($dto['CompanyNumber']['_attributes']['UniqueID']);
-            $this->assertSame('19619419028', $dto['CompanyNumber']['ABN']);
-            $this->assertSame('619419028', $dto['CompanyNumber']['ACN']);
-            $this->assertSame('1/2/2015', $dto['CompanyNumber']['DateABNRegistered']);
-        });
-
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->companyNumber->toArray())
-        );
-    }
-}
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->companyNumber->toArray())
+    )->toMatchSnapshot();
+});

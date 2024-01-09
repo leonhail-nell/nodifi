@@ -10,67 +10,50 @@ use App\Documents\TaxInvoiceRequest;
 use App\Models\Application\Application;
 use Tests\TenantedTestCase;
 
-class SnappyGeneratorTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_generates_a_pdf(): void
+uses(TenantedTestCase::class);
+
+it('generates a pdf', function (): void {
+    $application = Application::factory()->create();
+
+    /** @var \App\Documents\Generators\SnappyGenerator */
+    $generator = $this->app->make(SnappyGenerator::class);
+
+    $output = $generator->generate(new TaxInvoiceRequest($application));
+
+    $this->assertNotEmpty($output);
+});
+
+it('fails if no blade template is found', function (): void {
+    $this->expectException(DocumentGenerationFailed::class);
+    $this->expectExceptionCode(DocumentGenerationFailed::TEMPLATE_DOES_NOT_EXIST);
+
+    $application = Application::factory()->create();
+
+    /** @var \App\Documents\Generators\SnappyGenerator */
+    $generator = $this->app->make(SnappyGenerator::class);
+
+    $generator->generate(new class($application) extends TaxInvoiceRequest
     {
-        $application = Application::factory()->create();
+        public function pdfTemplate(): string
+        {
+            return 'not-a-template';
+        }
+    });
+});
 
-        /** @var \App\Documents\Generators\SnappyGenerator */
-        $generator = $this->app->make(SnappyGenerator::class);
+it('generates without a footer', function (): void {
+    $application = Application::factory()->create();
 
-        $output = $generator->generate(new TaxInvoiceRequest($application));
+    /** @var \App\Documents\Generators\SnappyGenerator */
+    $generator = $this->app->make(SnappyGenerator::class);
 
-        $this->assertNotEmpty($output);
-    }
-
-    /**
-     * @test
-     */
-    public function it_fails_if_no_blade_template_is_found(): void
+    $output = $generator->generate(new class($application) extends TaxInvoiceRequest
     {
-        $this->expectException(DocumentGenerationFailed::class);
-        $this->expectExceptionCode(DocumentGenerationFailed::TEMPLATE_DOES_NOT_EXIST);
+        public function pdfTemplate(): string
+        {
+            return 'pdf.test-document';
+        }
+    });
 
-        $application = Application::factory()->create();
-
-        /** @var \App\Documents\Generators\SnappyGenerator */
-        $generator = $this->app->make(SnappyGenerator::class);
-
-        $generator->generate(new DocumentWithoutTemplate($application));
-    }
-
-    /**
-     * @test
-     */
-    public function it_generates_without_a_footer(): void
-    {
-        $application = Application::factory()->create();
-
-        /** @var \App\Documents\Generators\SnappyGenerator */
-        $generator = $this->app->make(SnappyGenerator::class);
-
-        $output = $generator->generate(new DocumentWithoutAFooter($application));
-
-        $this->assertNotEmpty($output);
-    }
-}
-
-class DocumentWithoutTemplate extends TaxInvoiceRequest
-{
-    public function pdfTemplate(): string
-    {
-        return 'not-a-template';
-    }
-}
-
-class DocumentWithoutAFooter extends TaxInvoiceRequest
-{
-    public function pdfTemplate(): string
-    {
-        return 'pdf.test-document';
-    }
-}
+    $this->assertNotEmpty($output);
+});

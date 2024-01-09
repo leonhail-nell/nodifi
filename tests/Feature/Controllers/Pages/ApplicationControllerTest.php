@@ -2,20 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Pages;
-
 use App\Models\Application\Application;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class ApplicationControllerTest extends TenantedTestCase
-{
-    protected string $paginatedDataKey = 'applications';
+uses(TenantedTestCase::class)
+    ->group('Tools');
 
-    protected array $paginatedDataFields = [
+beforeEach(function () {
+    createApplicationData($this);
+
+    $this->paginatedDataKey = 'applications';
+
+    $this->paginatedDataFields = [
         'id',
         'ownerUsername',
         'ownerFirstName',
@@ -37,481 +36,373 @@ class ApplicationControllerTest extends TenantedTestCase
         'submittedToLenderAt',
         'settledAt',
     ];
+});
 
-    public function setUp(): void
-    {
-        parent::setUp();
-
-        $this->createApplicationData();
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_returns_data(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->get(route($route))
-            ->assertOk()
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
-                ->has(sprintf('%s.data.0', $this->paginatedDataKey), fn (AssertableInertia $data) => $data
-                    ->hasAll($this->paginatedDataFields)
-                    ->etc()
-                )
-            );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_filters_by_name(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->get(route($route, [
-                'filter' => 'noe',
-            ]))
-            ->assertOk()
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
-            );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_filters_by_user(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->get(route($route, [
-                'user' => $this->resolveActor('admin')->id,
-            ]))
-            ->assertOk()
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
-            );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_filters_by_name_and_user(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->get(route($route, [
-                'user' => $this->resolveActor('admin')->id,
-                'filter' => 'gallagher',
-            ]))
-            ->assertOk()
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
-            );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_paginates_data(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->get(route($route, [
-                'page' => 4,
-                'per_page' => 6,
-            ]))
-            ->assertOk()
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 5)
-            );
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_returns_validation_errors_for_bad_requests(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->followingRedirects()
-            ->get(route($route, [
-                'sort' => 'uh oh',
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+it('returns data', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route($route))
+        ->assertOk()
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+            ->has(sprintf('%s.data.0', $this->paginatedDataKey), fn (AssertableInertia $data) => $data
+                ->hasAll($this->paginatedDataFields)
+                ->etc()
             )
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertiaHasErrors('sort', 'order');
-    }
+        );
+})->with('listDataProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_returns_validation_error_for_per_page()
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->followingRedirects()
-            ->get(route('inertia.applications.drafts', [
-                'per_page' => 'uh oh',
-            ]))
-            ->assertOk()
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertiaHasErrors('per_page');
-    }
+it('filters by name', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route($route, [
+            'filter' => 'noe',
+        ]))
+        ->assertOk()
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        );
+})->with('listDataProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_doesnt_display_for_unauthorised_users(string $route, string $component)
-    {
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->followingRedirects()
-            ->get(route($route, [
-                'user' => $this->resolveActor('admin')->id,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component($component)
-                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
-            )
-            ->assertInertiaHasPagination($this->paginatedDataKey)
-            ->assertInertiaHasErrors('user');
-    }
+it('filters by user', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route($route, [
+            'user' => $this->resolveActor('admin')->id,
+        ]))
+        ->assertOk()
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        );
+})->with('listDataProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider listDataProvider
-     */
-    public function it_doesnt_display_for_unauthenticated_users(string $route, string $component)
-    {
-        $this
-            ->get(route($route))
-            ->assertRedirectToRoute('login');
-    }
+it('filters by name and user', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route($route, [
+            'user' => $this->resolveActor('admin')->id,
+            'filter' => 'gallagher',
+        ]))
+        ->assertOk()
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        );
+})->with('listDataProvider');
 
-    /**
-     * @test
-     */
-    public function it_redirects_to_loan_details_page_from_base_route()
-    {
-        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+it('paginates data', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route($route, [
+            'page' => 4,
+            'per_page' => 6,
+        ]))
+        ->assertOk()
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 5)
+        );
+})->with('listDataProvider');
 
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.show', [
-                'application' => $application->guid,
-            ]))
-            ->assertRedirectToRoute('inertia.applications.loan-details', [
-                'application' => $application->guid,
+it('returns validation errors for bad requests', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->followingRedirects()
+        ->get(route($route, [
+            'sort' => 'uh oh',
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+        )
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertiaHasErrors('sort', 'order');
+})->with('listDataProvider');
+
+it('returns validation error for per page', function () {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->followingRedirects()
+        ->get(route('inertia.applications.drafts', [
+            'per_page' => 'uh oh',
+        ]))
+        ->assertOk()
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertiaHasErrors('per_page');
+});
+
+it('doesnt display for unauthorised users', function (string $route, string $component) {
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->followingRedirects()
+        ->get(route($route, [
+            'user' => $this->resolveActor('admin')->id,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component($component)
+            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        )
+        ->assertInertiaHasPagination($this->paginatedDataKey)
+        ->assertInertiaHasErrors('user');
+})->with('listDataProvider');
+
+it('doesnt display for unauthenticated users', function (string $route, string $component) {
+    $this
+        ->get(route($route))
+        ->assertRedirectToRoute('login');
+})->with('listDataProvider');
+
+it('redirects to loan details page from base route', function () {
+    $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.show', [
+            'application' => $application->guid,
+        ]))
+        ->assertRedirectToRoute('inertia.applications.loan-details', [
+            'application' => $application->guid,
+        ]);
+});
+
+it('redirects with embed parameter', function () {
+    $application = Application::factory()->commercialIndividual()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.show', [
+            'application' => $application->guid,
+            'embed' => 'mycrm',
+        ]))
+        ->assertRedirectToRoute('inertia.applications.loan-details', [
+            'application' => $application->guid,
+            'embed' => 'mycrm',
+        ]);
+});
+
+it('returns ok response for people page', function () {
+    $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.people', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk();
+});
+
+it('returns ok and renders people page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.people', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/PeoplePage')
+            ->has('people')
+            ->has('application')
+        );
+});
+
+it('returns ok and renders assets page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.assets', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/AssetsPage')
+            ->has('people')
+            ->has('application')
+        );
+});
+
+it('returns ok and renders expenses page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withExpenses()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.expenses', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ExpensesPage')
+            ->has('application')
+        );
+});
+
+it('returns ok and renders purchases page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.purchases', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/PurchasesPage')
+            ->has('purchases')
+            ->has('application')
+        );
+});
+
+it('returns ok and renders references page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.references', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ReferencesPage')
+            ->has('application')
+            ->has('application.references'));
+});
+
+it('returns ok and renders services page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withExpenses()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.services', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ServicesPage')
+            ->has('application')
+            ->has('application.expenses')
+            ->has('application.totalExpenses')
+            ->has('people')
+        );
+});
+
+it('returns ok and renders loan details page on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withLoan()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.loan-details', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/LoanDetailsPage')
+            ->has('application')
+            ->has('application.loan')
+        );
+});
+
+it('returns application on initial load', function () {
+    $application = Application::factory()->consumerJoint()->withOccupancies()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.people', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/PeoplePage')
+            ->has('application')
+        );
+});
+
+it('will not fail without occupancy data', function () {
+    $application = Application::factory()->consumerJoint()->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.people', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/PeoplePage')
+            ->has('application')
+        );
+});
+
+it('renders application edit page', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->draft()
+        ->create();
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.edit', $application->guid))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ApplicationPage')
+            ->where('guid', $application->guid)
+            ->has('nodifiCloudAccessToken')
+        );
+});
+
+dataset('listDataProvider', function () {
+    yield 'Drafts' => [
+        'inertia.applications.drafts',
+        'Applications/ListDraftsPage',
+    ];
+
+    yield 'Settled' => [
+        'inertia.applications.settled',
+        'Applications/ListSettledPage',
+    ];
+
+    yield 'Lost' => [
+        'inertia.applications.lost',
+        'Applications/ListLostPage',
+    ];
+
+    yield 'Archived' => [
+        'inertia.applications.archived',
+        'Applications/ListArchivedPage',
+    ];
+});
+
+function createApplicationData(TenantedTestCase $test): void
+{
+    $lists = ['draft', 'submitted', 'settled', 'lost', 'archived'];
+    foreach ($lists as $list) {
+        // For testing pagination
+        Application::factory()->$list()->withLoan()->owned()->count(20)->create();
+
+        // For testing name filters.
+        Application::factory()->$list()->withPeople()->withLoan()->owned()->create()
+            ->people()
+            ->first()
+            ->update([
+                'first_name' => 'Noel',
+                'last_name' => 'Gallagher',
             ]);
-    }
 
-    /**
-     * @test
-     */
-    public function it_redirects_with_embed_parameter()
-    {
-        $application = Application::factory()->commercialIndividual()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.show', [
-                'application' => $application->guid,
-                'embed' => 'mycrm',
-            ]))
-            ->assertRedirectToRoute('inertia.applications.loan-details', [
-                'application' => $application->guid,
-                'embed' => 'mycrm',
+        // For testing user filters.
+        Application::factory()->$list()->withPeople()->withLoan()
+            ->create([
+                'owner_user_id' => $test->resolveActor('admin')->id,
+            ])
+            ->people()
+            ->first()
+            ->update([
+                'first_name' => 'Liam',
+                'last_name' => 'Gallagher',
             ]);
-    }
 
-    /**
-     * @test
-     */
-    public function it_returns_ok_response_for_people_page()
-    {
-        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.people', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk();
-    }
-
-    /**
-     * @test
-     */
-    public function it_returns_ok_and_renders_people_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.people', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/PeoplePage')
-                ->has('people')
-                ->has('application')
-            );
-    }
-
-    /**
-     * @test
-     */
-    public function it_returns_ok_and_renders_assets_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.assets', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/AssetsPage')
-                ->has('people')
-                ->has('application')
-            );
-    }
-
-    /**
-     * @test
-     */
-    public function it_returns_ok_and_renders_expenses_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withExpenses()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.expenses', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/ExpensesPage')
-                ->has('application')
-            );
-    }
-
-    /**
-     * @test
-     */
-    public function it_returns_ok_and_renders_purchases_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.purchases', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/PurchasesPage')
-                ->has('purchases')
-                ->has('application')
-            );
-    }
-
-    /** @test */
-    public function it_returns_ok_and_renders_references_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.references', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/ReferencesPage')
-                ->has('application')
-                ->has('application.references'));
-    }
-
-    /** @test */
-    public function it_returns_ok_and_renders_services_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withExpenses()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.services', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/ServicesPage')
-                ->has('application')
-                ->has('application.expenses')
-                ->has('application.totalExpenses')
-                ->has('people')
-            );
-    }
-
-    /** @test */
-    public function it_returns_ok_and_renders_loan_details_page_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withLoan()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.loan-details', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/LoanDetailsPage')
-                ->has('application')
-                ->has('application.loan')
-            );
-    }
-
-    /**
-     * @test
-     */
-    public function it_returns_application_on_initial_load()
-    {
-        $application = Application::factory()->consumerJoint()->withOccupancies()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.people', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/PeoplePage')
-                ->has('application')
-            );
-    }
-
-    /**
-     * @test
-     */
-    public function it_will_not_fail_without_occupancy_data()
-    {
-        $application = Application::factory()->consumerJoint()->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.people', [
-                'application' => $application->guid,
-            ]))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/PeoplePage')
-                ->has('application')
-            );
-    }
-
-    /**
-     * @test
-     */
-    public function it_renders_application_edit_page(): void
-    {
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->draft()
-            ->create();
-
-        $this->actingAs($this->resolveActor('admin'))
-            ->get(route('inertia.applications.edit', $application->guid))
-            ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/ApplicationPage')
-                ->where('guid', $application->guid)
-                ->has('nodifiCloudAccessToken')
-            );
-    }
-
-    public function listDataProvider(): iterable
-    {
-        yield 'Drafts' => [
-            'inertia.applications.drafts',
-            'Applications/ListDraftsPage',
-        ];
-
-        yield 'Settled' => [
-            'inertia.applications.settled',
-            'Applications/ListSettledPage',
-        ];
-
-        yield 'Lost' => [
-            'inertia.applications.lost',
-            'Applications/ListLostPage',
-        ];
-
-        yield 'Archived' => [
-            'inertia.applications.archived',
-            'Applications/ListArchivedPage',
-        ];
-    }
-
-    public function createApplicationData(): void
-    {
-        $lists = ['draft', 'submitted', 'settled', 'lost', 'archived'];
-        foreach ($lists as $list) {
-            // For testing pagination
-            Application::factory()->$list()->withLoan()->owned()->count(20)->create();
-
-            // For testing name filters.
-            Application::factory()->$list()->withPeople()->withLoan()->owned()->create()
-                ->people()
-                ->first()
-                ->update([
-                    'first_name' => 'Noel',
-                    'last_name' => 'Gallagher',
-                ]);
-
-            // For testing user filters.
-            Application::factory()->$list()->withPeople()->withLoan()
-                ->create([
-                    'owner_user_id' => $this->resolveActor('admin')->id,
-                ])
-                ->people()
-                ->first()
-                ->update([
-                    'first_name' => 'Liam',
-                    'last_name' => 'Gallagher',
-                ]);
-
-            // For testing authorization.
-            Application::factory()
-                ->$list()
-                ->withLoan()
-                ->create([
-                    'owner_user_id' => $this->resolveActor('user')->id,
-                ]);
-        }
+        // For testing authorization.
+        Application::factory()
+            ->$list()
+            ->withLoan()
+            ->create([
+                'owner_user_id' => $test->resolveActor('user')->id,
+            ]);
     }
 }

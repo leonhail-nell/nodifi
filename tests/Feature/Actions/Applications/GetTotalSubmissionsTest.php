@@ -200,7 +200,7 @@ class GetTotalSubmissionsTest extends TenantedTestCase
         $this->assertEquals(20, $total);
     }
 
-    public function applicationStatusDataProvider(): iterable
+    public static function applicationStatusDataProvider(): iterable
     {
         yield 'Review' => [
             'review',

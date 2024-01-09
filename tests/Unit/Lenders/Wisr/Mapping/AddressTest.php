@@ -1,169 +1,131 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Address;
 use App\Models\Application\Address as ApplicationAddress;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Reference;
 use Illuminate\Support\Facades\Date;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Wisr
- * @group Lenders-Wisr-Mapping
- */
-final class AddressTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Wisr', 'Lenders-Wisr-Actions');
 
-    /** @test */
-    public function it_correctly_maps_an_address_object(): void
-    {
-        $this->assertMatchesJsonSnapshot(
-            Address::fromModel($this->traveler->getApplication()->getPrimaryPerson()->current_occupancy)->toArray()
-        );
-    }
+it('correctly maps an address object', function () {
+    expect(
+        Address::fromModel($this->traveler->getApplication()->getPrimaryPerson()->current_occupancy)->toArray()
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_handles_occupancy_with_missing_address(): void
-    {
-        $occupancy = $this->traveler->getApplication()->getPrimaryPerson()->current_occupancy;
-        $occupancy->address()->delete();
+it('handles occupancy with missing address', function () {
+    $occupancy = $this->traveler->getApplication()->getPrimaryPerson()->current_occupancy;
+    $occupancy->address()->delete();
 
-        $this->assertNull(
-            Address::fromModel($occupancy)
-        );
-    }
+    expect(Address::fromModel($occupancy))->toBeNull();
+});
 
-    /** @test */
-    public function it_sorts_occupancy_correct_order(): void
-    {
-        $person = $this->traveler->getApplication()->getPrimaryPerson();
-        $person->current_occupancy->update([
-            'start_date' => Date::parse('2023-01-02'),
-        ]);
-        $person->previous_occupancy->update([
-            'start_date' => Date::parse('2013-01-01'),
-            'end_date' => Date::parse('2020-03-01'),
-        ]);
+it('sorts occupancy correct order', function () {
+    $person = $this->traveler->getApplication()->getPrimaryPerson();
+    $person->current_occupancy->update([
+        'start_date' => Date::parse('2023-01-02'),
+    ]);
+    $person->previous_occupancy->update([
+        'start_date' => Date::parse('2013-01-01'),
+        'end_date' => Date::parse('2020-03-01'),
+    ]);
 
-        $previousOccupancy = $person->occupancies()->save(
-            Occupancy::factory()->ownerOccupied()->previous()->create([
-                'start_date' => Date::parse('2020-03-01'),
-                'end_date' => Date::parse('2023-01-02'),
-            ])
-        );
+    $previousOccupancy = $person->occupancies()->save(
+        Occupancy::factory()->ownerOccupied()->previous()->create([
+            'start_date' => Date::parse('2020-03-01'),
+            'end_date' => Date::parse('2023-01-02'),
+        ])
+    );
 
-        $previousAddress = $this->traveler->getApplication()->addresses()->save(
-            ApplicationAddress::factory()->make()
-        );
-        $previousAddress->occupancies()->save($previousOccupancy);
+    $previousAddress = $this->traveler->getApplication()->addresses()->save(
+        ApplicationAddress::factory()->make()
+    );
+    $previousAddress->occupancies()->save($previousOccupancy);
 
-        $person->refresh();
+    $person->refresh();
 
-        $addressList = Address::fromPerson($person);
+    $addressList = Address::fromPerson($person);
 
-        $this->assertSame('01/2023', $addressList[0]->toArray()['startDate']);
-        $this->assertSame('03/2020', $addressList[1]->toArray()['startDate']);
-        $this->assertSame('01/2013', $addressList[2]->toArray()['startDate']);
-    }
+    expect($addressList[0]->toArray()['startDate'])->toBe('01/2023');
+    expect($addressList[1]->toArray()['startDate'])->toBe('03/2020');
+    expect($addressList[2]->toArray()['startDate'])->toBe('01/2013');
+});
 
-    /** @test */
-    public function it_omits_address_that_is_not_from_australia(): void
-    {
-        $occupancy = Occupancy::factory()->previous()->create([
-            'address_id' => ApplicationAddress::factory()->newZealand(),
-        ]);
+it('omits address that is not from australia', function () {
+    $occupancy = Occupancy::factory()->previous()->create([
+        'address_id' => ApplicationAddress::factory()->newZealand(),
+    ]);
 
-        $this->assertNull(Address::fromModel($occupancy));
-    }
+    expect(Address::fromModel($occupancy))->toBeNull();
+});
 
-    /** @test */
-    public function it_omits_address_when_state_is_outside_australia(): void
-    {
-        $occupancy = Occupancy::factory()->previous()->create([
-            'address_id' => ApplicationAddress::factory()->make([
-                'state' => 'Outside Australia',
-                'country' => null,
-            ]),
-        ]);
+it('omits address when state is outside australia', function () {
+    $occupancy = Occupancy::factory()->previous()->create([
+        'address_id' => ApplicationAddress::factory()->make([
+            'state' => 'Outside Australia',
+            'country' => null,
+        ]),
+    ]);
 
-        $this->assertNull(Address::fromModel($occupancy));
-    }
+    expect(Address::fromModel($occupancy))->toBeNull();
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider countryProvider
-     */
-    public function it_assumes_empty_country_is_australia(?string $country): void
-    {
-        $occupancy = Occupancy::factory()->previous()->create([
-            'address_id' => ApplicationAddress::factory()->create([
-                'country' => $country,
-            ]),
-        ]);
+it('assumes empty country is australia', function (?string $country) {
+    $occupancy = Occupancy::factory()->previous()->create([
+        'address_id' => ApplicationAddress::factory()->create([
+            'country' => $country,
+        ]),
+    ]);
 
-        $this->assertNotNull(Address::fromModel($occupancy));
-    }
+    expect(Address::fromModel($occupancy))->not->toBeNull();
+})->with('countryProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider internationalProvider
-     */
-    public function it_does_not_permit_a_non_australian_address(string $country): void
-    {
-        $occupancy = Occupancy::factory()->previous()->create([
-            'address_id' => ApplicationAddress::factory()->create([
-                'country' => $country,
-            ]),
-        ]);
+it('does not permit a non australian address', function (string $country) {
+    $occupancy = Occupancy::factory()->previous()->create([
+        'address_id' => ApplicationAddress::factory()->create([
+            'country' => $country,
+        ]),
+    ]);
 
-        $this->assertNull(Address::fromModel($occupancy));
-    }
+    expect(Address::fromModel($occupancy))->toBeNull();
+})->with('internationalProvider');
 
-    public function countryProvider(): array
-    {
-        return [
-            'Australia' => ['Australia'],
-            'Null' => [null],
-        ];
-    }
+dataset('countryProvider', function () {
+    return [
+        'Australia' => ['Australia'],
+        'Null' => [null],
+    ];
+});
 
-    public function internationalProvider(): array
-    {
-        return [
-            'Philippines' => ['Philippines'],
-            'New Zealand' => ['New Zealand'],
-        ];
-    }
+dataset('internationalProvider', function () {
+    return [
+        'Philippines' => ['Philippines'],
+        'New Zealand' => ['New Zealand'],
+    ];
+});
 
-    /** @test */
-    public function it_should_have_property_contact_details_from_address_reference(): void
-    {
-        $address = ApplicationAddress::factory()->create();
+it('should have property contact details from address reference', function () {
+    $address = ApplicationAddress::factory()->create();
 
-        $occupancy = Occupancy::factory()->current()->create([
-            'residential_situation' => 'Living With Parents',
-        ]);
-        $address->occupancies()->save($occupancy);
+    $occupancy = Occupancy::factory()->current()->create([
+        'residential_situation' => 'Living With Parents',
+    ]);
+    $address->occupancies()->save($occupancy);
 
-        $address->references()->save(
-            Reference::factory()->create([
-                'kind_id' => '3-12',
-                'name' => 'Jane Smith',
-                'phone' => '0413688492',
-            ])
-        );
+    $address->references()->save(
+        Reference::factory()->create([
+            'kind_id' => '3-12',
+            'name' => 'Jane Smith',
+            'phone' => '0413688492',
+        ])
+    );
 
-        $addressDto = Address::fromModel($occupancy);
-        $this->assertSame('Jane Smith', $addressDto->propertyContactName);
-        $this->assertSame('0413688492', $addressDto->propertyContactNumber);
-    }
-}
+    $addressDto = Address::fromModel($occupancy);
+    expect($addressDto->propertyContactName)->toBe('Jane Smith');
+    expect($addressDto->propertyContactNumber)->toBe('0413688492');
+});

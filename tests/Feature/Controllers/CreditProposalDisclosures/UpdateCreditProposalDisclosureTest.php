@@ -246,7 +246,7 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
     }
 
-    public function permissionProvider(): array
+    public static function permissionProvider(): array
     {
         return [
             'Admin' => ['admin', Response::HTTP_OK],
@@ -256,7 +256,7 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
         ];
     }
 
-    public function creditProposalDisclosureChangeProvider(): array
+    public static function creditProposalDisclosureChangeProvider(): array
     {
         return [
             'Client lender preference' => [['client_lender_preference' => 'some other preference']],

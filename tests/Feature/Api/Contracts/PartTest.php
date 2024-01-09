@@ -7,42 +7,35 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class PartTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of parts', function (): void {
+    /** @var \App\Models\Application\Part $part */
+    $part = Part::factory()->times(2)->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_parts(): void
-    {
-        /** @var \App\Models\Application\Part $part */
-        $part = Part::factory()->times(2)->create();
+    $this
+        ->withResourceType('parts')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($part)
+        ->assertJsonSchema('schemas/part.index.json');
+});
 
-        $this
-            ->withResourceType('parts')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($part)
-            ->assertJsonSchema('schemas/part.index.json');
-    }
+it('checks the schema format of a single part', function (): void {
+    /** @var \App\Models\Application\Part $part */
+    $part = Part::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_part(): void
-    {
-        /** @var \App\Models\Application\Part $part */
-        $part = Part::factory()->create();
-
-        $this
-            ->withResourceType('parts')
-            ->doRead($part->getKey())
-            ->assertOk()
-            ->assertFetchedOne($part)
-            ->assertJsonSchema('schemas/part.show.json');
-    }
-}
+    $this
+        ->withResourceType('parts')
+        ->doRead($part->getKey())
+        ->assertOk()
+        ->assertFetchedOne($part)
+        ->assertJsonSchema('schemas/part.show.json');
+});

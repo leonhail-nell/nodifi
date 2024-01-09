@@ -64,7 +64,7 @@ class ApplicationSnapshotServiceTest extends TenantedTestCase
             ->assertJsonSchema('schemas/services/application-snapshot-commercial-individual-sole-trader.json');
     }
 
-    public function commercialAppTypeProvider(): array
+    public static function commercialAppTypeProvider(): array
     {
         return [
             'PAYG Chattel Mortgage' => ['2-5'],

@@ -18,7 +18,7 @@ class WisrLookupTest extends HemsLookup
         return Wisr::class;
     }
 
-    public function hemsLookupProvider(): iterable
+    public static function hemsLookupProvider(): iterable
     {
         // ACT
         // Single

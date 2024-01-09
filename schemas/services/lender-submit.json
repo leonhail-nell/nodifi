@@ -20,9 +20,9 @@
           "example": "1"
         },
         "lender-id": {
-          "type": "string",
+          "type": "integer",
           "format": "int64",
-          "example": "1"
+          "example": 1
         },
         "external-reference": {
           "type": "string",

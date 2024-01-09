@@ -1,0 +1,16 @@
+<root>
+  <Address>
+    <AddressPurposeType>Business</AddressPurposeType>
+    <NonStdAddress>
+      <NonStdAddressDetail>1A/262 Marion Road</NonStdAddressDetail>
+    </NonStdAddress>
+    <TownCity>Netley</TownCity>
+    <State>SA</State>
+    <Postcode>5037</Postcode>
+    <Country>AU</Country>
+    <StartAndEndDates>
+      <StartDate>1/1/2023</StartDate>
+      <CurrentDate>Yes</CurrentDate>
+    </StartAndEndDates>
+  </Address>
+</root>

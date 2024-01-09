@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\MoneyPlace\Actions;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\SubmitQuoteApplication;
 use App\Lenders\Integrations\MoneyPlace\Exceptions\QuoteSubmissionException;
@@ -9,39 +9,29 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-MoneyPlace
- * @group Lenders-MoneyPlace-Actions
- */
-final class SubmitQuoteTest extends ApplicationSubmission
-{
-    /** @test */
-    public function it_handles_a_successful_submit_quote(): void
-    {
-        Saloon::fake([
-            MockResponse::make(
-                $this->fixture('payloads/lender-integrations/money-place/successful-submit-quote-response'),
-                Response::HTTP_OK
-            ),
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-MoneyPlace', 'Lenders-MoneyPlace-Actions');
 
-        $this->invokeAction(SubmitQuoteApplication::class);
+it('handles a successful submit quote', function () {
+    Saloon::fake([
+        MockResponse::make(
+            $this->fixture('payloads/lender-integrations/money-place/successful-submit-quote-response'),
+            Response::HTTP_OK
+        ),
+    ]);
 
-        $this->assertFalse($this->traveler->getLastResponse()->failed());
-    }
+    $this->invokeAction(SubmitQuoteApplication::class);
 
-    /** @test */
-    public function it_handles_submit_quote_failure(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], Response::HTTP_BAD_REQUEST),
-        ]);
+    expect($this->traveler->getLastResponse()->failed())->toBeFalse();
+});
 
-        $this->expectException(QuoteSubmissionException::class);
-        $this->expectExceptionMessageMatches('/Unable to submit Money Place quote:/');
+it('handles submit quote failure', function () {
+    Saloon::fake([
+        MockResponse::make([], Response::HTTP_BAD_REQUEST),
+    ]);
 
-        $this->invokeAction(SubmitQuoteApplication::class);
-    }
-}
+    $this->expectException(QuoteSubmissionException::class);
+    $this->expectExceptionMessageMatches('/Unable to submit Money Place quote:/');
+
+    $this->invokeAction(SubmitQuoteApplication::class);
+});

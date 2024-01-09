@@ -201,9 +201,9 @@ class RelationshipModificationTest extends TenantedTestCase
         );
     }
 
-    public function famRelatedResourceProvider(): iterable
+    public static function famRelatedResourceProvider(): iterable
     {
-        foreach ($this->baseFamRelatedResourceProvider() as $resource => $details) {
+        foreach (static::baseFamRelatedResourceProvider() as $resource => $details) {
             $status = Response::HTTP_FORBIDDEN;
 
             if (in_array($resource, ['boxes', 'loans', 'bids'])) {
@@ -214,9 +214,9 @@ class RelationshipModificationTest extends TenantedTestCase
         }
     }
 
-    public function replaceFamRelatedResourceProvider(): iterable
+    public static function replaceFamRelatedResourceProvider(): iterable
     {
-        foreach ($this->famRelatedResourceProvider() as $resource => $details) {
+        foreach (static::famRelatedResourceProvider() as $resource => $details) {
             yield $resource => array_merge([Response::HTTP_FORBIDDEN], Arr::except($details, 0));
         }
     }

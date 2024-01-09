@@ -1,1 +1,18 @@
-{"statusCode":400,"headers":{"Date":"Tue, 10 Oct 2023 22:35:42 GMT","Content-Type":"application\/json; charset=utf-8","Content-Length":"23","Connection":"keep-alive","Cache-Control":"private","Referrer-Policy":"strict-origin","Server":"Kestrel","Strict-Transport-Security":"max-age=15768000;includeSubdomains","X-Content-Type-Options":"nosniff","X-Frame-Options":"DENY","X-Ua-Compatible":"IE=Edge,chrome=1","X-Xss-Protection":"1; mode=block"},"data":"\"PartnerId is required\""}
+{
+  "statusCode": 400,
+  "headers": {
+    "Date": "Tue, 10 Oct 2023 22:35:42 GMT",
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": "23",
+    "Connection": "keep-alive",
+    "Cache-Control": "private",
+    "Referrer-Policy": "strict-origin",
+    "Server": "Kestrel",
+    "Strict-Transport-Security": "max-age=15768000;includeSubdomains",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Ua-Compatible": "IE=Edge,chrome=1",
+    "X-Xss-Protection": "1; mode=block"
+  },
+  "data": "\"PartnerId is required\""
+}

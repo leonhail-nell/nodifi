@@ -22,7 +22,7 @@ class PepperLookupTest extends TestCase
         EnumAssertions::assertSameEnum($enum::from($pepper), $enum::fromFieldNamed($nodifi));
     }
 
-    public function fromNodifiFieldLookupProvider(): iterable
+    public static function fromNodifiFieldLookupProvider(): iterable
     {
         yield 'basic' => [BasicExpenseType::class, 'lender_pepper_living_basic', 'Basic'];
         yield 'lifestyle' => [BasicExpenseType::class, 'living_lifestyle', 'Basic'];

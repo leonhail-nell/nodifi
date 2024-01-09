@@ -1,0 +1,8 @@
+{
+    "balance": 10000,
+    "financialInstitution": "Resimac",
+    "isForConsolidation": false,
+    "isJointLoan": false,
+    "repaymentAmount": 5860,
+    "repaymentFrequency": "monthly"
+}

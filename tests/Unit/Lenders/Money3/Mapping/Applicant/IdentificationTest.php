@@ -1,41 +1,23 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping\Applicant;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Identification;
 use App\Models\Application\Person;
 use Illuminate\Support\Carbon;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class IdentificationTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    /**
-     * @test
-     *
-     * @dataProvider identificationProvider
-     */
-    public function it_correctly_maps_identification(string $state, string $fromIdentification)
-    {
-        Carbon::setTestNow('2023-05-02');
+it('correctly maps identification', function (string $state, string $fromIdentification) {
+    Carbon::setTestNow('2023-05-02');
 
-        $person = Person::factory()->{$state}()->create();
+    $person = Person::factory()->{$state}()->create();
 
-        $this->assertMatchesJsonSnapshot(Identification::{$fromIdentification}($person)->toArray());
-    }
-
-    public function identificationProvider(): iterable
-    {
-        yield 'Drivers Licence' => ['withDriversLicence', 'fromDriversLicense'];
-        yield 'Passport' => ['withPassport', 'fromPassport'];
-        yield 'Medicare' => ['withMedicare', 'fromMedicareCard'];
-    }
-}
+    expect(Identification::{$fromIdentification}($person)->toArray())->toMatchSnapshot();
+})->with([
+    'Drivers Licence' => ['withDriversLicence', 'fromDriversLicense'],
+    'Passport' => ['withPassport', 'fromPassport'],
+    'Medicare' => ['withMedicare', 'fromMedicareCard'],
+]);

@@ -1,47 +1,33 @@
 <?php
 
-namespace Tests\Feature;
+declare(strict_types=1);
 
 use Tests\TenantedTestCase;
 
-class TenantApiDocsTest extends TenantedTestCase
-{
-    /**
-     * @test
-     *
-     * @dataProvider environmentProvider
-     */
-    public function should_forbid_access_to_api_root_docs_when_env_is_not_local(string $env, int $statusCode): void
-    {
-        app()->detectEnvironment(fn () => $env);
+uses(TenantedTestCase::class);
 
-        $this->getJson('api/docs/v1')
-            ->assertStatus($statusCode);
-    }
+it('should forbid access to api root docs when env is not local', function (string $env, int $statusCode): void {
+    app()->detectEnvironment(fn () => $env);
 
-    /**
-     * @test
-     *
-     * @dataProvider environmentProvider
-     */
-    public function should_forbid_access_to_api_docs_when_env_is_not_local(string $env, int $rootStatusCode, int $nonRootStatusCode): void
-    {
-        app()->detectEnvironment(fn () => $env);
+    $this->getJson('api/docs/v1')
+        ->assertStatus($statusCode);
+})->with('environmentProvider');
 
-        $this->getJson('api/docs/v1/introduction')
-            ->assertStatus($nonRootStatusCode);
-    }
+it('should forbid access to api docs when env is not local', function (string $env, int $rootStatusCode, int $nonRootStatusCode): void {
+    app()->detectEnvironment(fn () => $env);
 
-    /**
-     * @return <environment, root expected status code, non root expected status code>
-     */
-    public function environmentProvider(): array
-    {
-        return [
-            'Staging' => ['staging', 403, 403],
-            'Production' => ['production', 403, 403],
-            'Local' => ['local', 302, 200],
-            'Testing' => ['testing', 403, 403],
-        ];
-    }
-}
+    $this->getJson('api/docs/v1/introduction')
+        ->assertStatus($nonRootStatusCode);
+})->with('environmentProvider');
+
+/**
+ * @return <environment, root expected status code, non root expected status code>
+ */
+dataset('environmentProvider', function () {
+    return [
+        'Staging' => ['staging', 403, 403],
+        'Production' => ['production', 403, 403],
+        'Local' => ['local', 302, 200],
+        'Testing' => ['testing', 403, 403],
+    ];
+});

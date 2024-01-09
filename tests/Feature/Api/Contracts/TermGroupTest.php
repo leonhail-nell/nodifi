@@ -8,84 +8,68 @@ use Database\Seeders\Terms\TermSeeder;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class TermGroupTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of term groups', function () {
+    $this->seed(TermSeeder::class);
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_term_groups(): void
-    {
-        $this->seed(TermSeeder::class);
+    $this
+        ->withResourceType('term-groups')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/term-group.index.json');
+});
 
-        $this
-            ->withResourceType('term-groups')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/term-group.index.json');
-    }
+it('checks the schema format of a single term group', function () {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->create([
+        'source' => 'api',
+    ]);
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_term_group(): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->create([
-            'source' => 'api',
-        ]);
+    $this
+        ->withResourceType('term-groups')
+        ->doRead($termGroup->getKey())
+        ->assertOk()
+        ->assertFetchedOne($termGroup)
+        ->assertJsonSchema('schemas/term-group.show.json');
+});
 
-        $this
-            ->withResourceType('term-groups')
-            ->doRead($termGroup->getKey())
-            ->assertOk()
-            ->assertFetchedOne($termGroup)
-            ->assertJsonSchema('schemas/term-group.show.json');
-    }
+it('sets valid source enum values', function (?string $source) {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->create([
+        'source' => $source,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider termGroupSourceProvider
-     */
-    public function it_sets_valid_source_enum_values(?string $source): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->create([
-            'source' => $source,
-        ]);
+    $this
+        ->withResourceType('term-groups')
+        ->doRead($termGroup->getKey())
+        ->assertOk()
+        ->assertFetchedOne($termGroup)
+        ->assertJsonSchema('schemas/term-group.show.json');
+})->with('termGroupSourceProvider');
 
-        $this
-            ->withResourceType('term-groups')
-            ->doRead($termGroup->getKey())
-            ->assertOk()
-            ->assertFetchedOne($termGroup)
-            ->assertJsonSchema('schemas/term-group.show.json');
-    }
+it('identifies invalid source enum value', function () {
+    $this
+        ->withResourceType('term-groups')
+        ->doCreate([
+            'type' => 'term-groups',
+            'attributes' => [
+                'slug' => 'plenti-for-applicaton',
+                'description' => 'plenti description',
+                'source' => 'Invalid',
+            ],
+        ])
+        ->assertStatus(422);
+});
 
-    /** @test */
-    public function it_identifies_invalid_source_enum_value(): void
-    {
-        $this
-            ->withResourceType('term-groups')
-            ->doCreate([
-                'type' => 'term-groups',
-                'attributes' => [
-                    'slug' => 'plenti-for-applicaton',
-                    'description' => 'plenti description',
-                    'source' => 'Invalid',
-                ],
-            ])
-            ->assertStatus(422);
-    }
-
-    public function termGroupSourceProvider(): iterable
-    {
-        yield 'Seed' => ['seed'];
-        yield 'Api' => ['api'];
-    }
-}
+dataset('termGroupSourceProvider', function () {
+    yield 'Seed' => ['seed'];
+    yield 'Api' => ['api'];
+});

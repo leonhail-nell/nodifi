@@ -2,47 +2,34 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Pages\Applications;
-
 use App\Models\Application\Application;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class InviteApplicantControllerTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_can_invite_an_applicant()
-    {
-        $application = Application::factory()->create();
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        $this->actingAs($this->resolveActor('admin'))
-            ->followingRedirects()
-            ->put(route('inertia.applications.invite', [
-                'application' => $application->guid,
-            ]), [
-                'email' => 'test@email.com',
-            ])
-            ->assertOk();
-    }
+it('can invite an applicant', function () {
+    $application = Application::factory()->create();
 
-    /**
-     * @test
-     */
-    public function it_fails_when_inviting_an_applicant_without_permissions()
-    {
-        $application = Application::factory()->create();
+    $this->actingAs($this->resolveActor('admin'))
+        ->followingRedirects()
+        ->put(route('inertia.applications.invite', [
+            'application' => $application->guid,
+        ]), [
+            'email' => 'test@email.com',
+        ])
+        ->assertOk();
+});
 
-        $this->actingAs($this->resolveActor('user'))
-            ->followingRedirects()
-            ->put(route('inertia.applications.invite', [
-                'application' => $application->guid,
-            ]), [
-                'email' => 'test@email.com',
-            ])
-            ->assertForbidden();
-    }
-}
+it('fails when inviting an applicant without permissions', function () {
+    $application = Application::factory()->create();
+
+    $this->actingAs($this->resolveActor('user'))
+        ->followingRedirects()
+        ->put(route('inertia.applications.invite', [
+            'application' => $application->guid,
+        ]), [
+            'email' => 'test@email.com',
+        ])
+        ->assertForbidden();
+});

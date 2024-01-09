@@ -19,7 +19,7 @@ class CalculateServiceabilityTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider itCalculatesFromRequest
+     * @dataProvider itCalculatesFromRequestProvider
      */
     public function it_returns_lender_results(array $payload)
     {
@@ -34,7 +34,7 @@ class CalculateServiceabilityTest extends TenantedTestCase
         $this->assertContainsOnlyInstancesOf(LenderData::class, $results);
     }
 
-    public function itCalculatesFromRequest(): iterable
+    public static function itCalculatesFromRequestProvider(): iterable
     {
         yield 'Calculate for a single applicant' => [
             [

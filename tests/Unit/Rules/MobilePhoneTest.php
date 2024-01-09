@@ -24,7 +24,7 @@ class MobilePhoneTest extends TestsTestCase
         }
     }
 
-    public function mobilePhoneProvider(): array
+    public static function mobilePhoneProvider(): array
     {
         return [
             'Too short' => [

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\FeesType;
 use App\Lenders\Integrations\Westpac\Enum;
@@ -9,45 +9,30 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class FeesTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /**
-     * @test
-     *
-     * @dataProvider feeTypeProvider
-     */
-    public function it_correctly_maps_fee_type(Enum\FeesType $type, string $method)
-    {
-        /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\FeesType */
-        $dto = FeesType::$method(100);
+it('correctly maps fee type', function (Enum\FeesType $type, string $method) {
+    /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\FeesType */
+    $dto = FeesType::$method(100);
 
-        $this->assertSame($type, $dto->feesType);
-        $this->assertEquals(Money::make(100), $dto->amount);
+    expect($dto->feesType)->toBe($type);
+    expect($dto->amount)->toEqual(Money::make(100));
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+})->with('feeTypeProvider');
 
-    /** @test */
-    public function it_handles_a_null_fee_value()
-    {
-        $this->assertEquals(Money::make(0), FeesType::ofType(Enum\FeesType::EstablishmentFee, null)->amount);
-    }
+it('handles a null fee value', function () {
+    expect(FeesType::ofType(Enum\FeesType::EstablishmentFee, null)->amount)->toEqual(Money::make(0));
+});
 
-    public function feeTypeProvider(): array
-    {
-        return [
-            'Establishment fee' => [Enum\FeesType::EstablishmentFee, 'establishmentFee'],
-        ];
-    }
-}
+dataset('feeTypeProvider', function () {
+    return [
+        'Establishment fee' => [Enum\FeesType::EstablishmentFee, 'establishmentFee'],
+    ];
+});

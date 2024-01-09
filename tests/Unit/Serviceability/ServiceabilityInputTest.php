@@ -115,7 +115,7 @@ class ServiceabilityInputTest extends TestCase
         $this->assertSame($nonBorrowingSpouseIncomeEntered, $inputs->nonBorrowingSpouseIncomeEntered());
     }
 
-    public function totalMonthlyIncomeProvider(): iterable
+    public static function totalMonthlyIncomeProvider(): iterable
     {
         yield 'Single applicant' => [
             [
@@ -145,7 +145,7 @@ class ServiceabilityInputTest extends TestCase
         ];
     }
 
-    public function hemsProportionateIncomeProvider(): iterable
+    public static function hemsProportionateIncomeProvider(): iterable
     {
         yield 'Single applicant' => [
             [
@@ -184,7 +184,7 @@ class ServiceabilityInputTest extends TestCase
         ];
     }
 
-    public function usedIncomeProvider(): iterable
+    public static function usedIncomeProvider(): iterable
     {
         yield 'Single applicant' => [
             [
@@ -214,7 +214,7 @@ class ServiceabilityInputTest extends TestCase
         ];
     }
 
-    public function hasNonBorrowingSpouseProvider(): iterable
+    public static function hasNonBorrowingSpouseProvider(): iterable
     {
         yield 'Single applicant' => [
             [
@@ -241,7 +241,7 @@ class ServiceabilityInputTest extends TestCase
         ];
     }
 
-    public function nonBorrowingSpouseIncomeProvider(): iterable
+    public static function nonBorrowingSpouseIncomeProvider(): iterable
     {
         yield 'Single applicant' => [
             [
@@ -278,7 +278,7 @@ class ServiceabilityInputTest extends TestCase
         ];
     }
 
-    public function hemsReferenceProvider(): iterable
+    public static function hemsReferenceProvider(): iterable
     {
         yield 'Single with no dependants' => [
             [

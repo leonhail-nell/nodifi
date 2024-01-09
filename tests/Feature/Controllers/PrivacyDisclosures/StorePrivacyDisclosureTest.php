@@ -351,7 +351,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         Queue::assertNotPushed(CreatePrivacyAndCreditGuide::class);
     }
 
-    public function permissionProvider(): array
+    public static function permissionProvider(): array
     {
         return [
             'Admin' => ['admin', Response::HTTP_CREATED],
@@ -361,7 +361,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         ];
     }
 
-    public function changedDataProvider(): array
+    public static function changedDataProvider(): array
     {
         return [
             'First Name' => ['first_name', 'Testing'],

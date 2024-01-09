@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType;
@@ -10,48 +10,35 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class CompanyNameTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+});
 
-        $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
-    }
+it('correctly maps company name', function () {
+    $dto = CompanyApplicantType::fromBusiness(Business::first());
 
-    /** @test */
-    public function it_correctly_maps_company_name()
-    {
-        $dto = CompanyApplicantType::fromBusiness(Business::first());
+    $this->assertValidUlid($dto->companyName->UniqueID);
+    expect($dto->companyName->businessName)->toBe("John's Construction");
+    expect($dto->companyName->companyFullName)->toBe('John Smiths Construction');
+});
 
-        $this->assertValidUlid($dto->companyName->UniqueID);
-        $this->assertSame("John's Construction", $dto->companyName->businessName);
-        $this->assertSame('John Smiths Construction', $dto->companyName->companyFullName);
-    }
+it('correctly serialises company name', function () {
+    /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType */
+    $dto = tap(CompanyApplicantType::fromBusiness(Business::first()), function (CompanyApplicantType $dto) {
+        $dto = $dto->toArray();
 
-    /** @test */
-    public function it_correctly_serialises_company_name()
-    {
-        /** @var \App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyApplicantType */
-        $dto = tap(CompanyApplicantType::fromBusiness(Business::first()), function (CompanyApplicantType $dto) {
-            $dto = $dto->toArray();
+        $this->assertValidUlid($dto['CompanyName']['_attributes']['UniqueID']);
+        expect($dto['CompanyName']['BusinessName'])->toBe("John's Construction");
+        expect($dto['CompanyName']['CompanyFullName'])->toBe('John Smiths Construction');
+    });
 
-            $this->assertValidUlid($dto['CompanyName']['_attributes']['UniqueID']);
-            $this->assertSame("John's Construction", $dto['CompanyName']['BusinessName']);
-            $this->assertSame('John Smiths Construction', $dto['CompanyName']['CompanyFullName']);
-        });
-
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->companyName->toArray())
-        );
-    }
-}
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->companyName->toArray())
+    )->toMatchSnapshot();
+});

@@ -4,7 +4,7 @@ namespace Tests\Feature\Lenders\Requests\SubmitApplication;
 
 use App\Lenders\Integrations\FinanceOne\Requests\SubmitDocumentRequest;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Database\Seeders\Tests\Applications\Consumer\FinanceOneSeeder;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\HasPayloads;
@@ -28,7 +28,7 @@ class FinanceOneDocumentRequestTest extends TenantedTestCase
 
         parent::setUp();
 
-        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $this->seed(FinanceOneSeeder::class);
 
         Storage::fake();
     }
@@ -36,7 +36,7 @@ class FinanceOneDocumentRequestTest extends TenantedTestCase
     /** @test */
     public function it_correctly_gets_x_api_key_from_default_headers()
     {
-        $application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
+        $application = Application::firstWhere('guid', FinanceOneSeeder::APPLICATION_SECURED_FINANCE_ONE);
 
         $request = new SubmitDocumentRequest($application->lenderSubmission);
 

@@ -1,0 +1,17 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "593",
+    "Connection": "keep-alive",
+    "Date": "Fri, 01 Dec 2023 01:40:24 GMT",
+    "x-amzn-RequestId": "8c5d3ba3-2eb5-4369-a088-425bb37a0321",
+    "x-amz-apigw-id": "PPXtRH9RSwMEaSA=",
+    "X-Amzn-Trace-Id": "Root=1-65693987-4990ce342685b9b7116e2c60;Sampled=0;lineage=61f0aa3f:0",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 d514e8121ddfe9bd8ae5ebc0afe93198.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "MEL52-P2",
+    "X-Amz-Cf-Id": "T3lCxEq4iTw_AqbRO4C63WFG3k2YnXQxZ4Hir6G8wJL_Yqn2YBg-aQ=="
+  },
+  "data": "{\"rateRequest\":{\"rateRequestId\":\"e2e35af3-92ad-4400-af5e-8ff603f80155\",\"createdAt\":\"2023-12-01T01:40:24.117Z\",\"amount\":30000,\"term\":3,\"repaymentFrequency\":\"Monthly\",\"brokerServiceFee\":15000 },\"rateEstimates\":[ {\"rateEstimateId\":\"9af812ec-4a17-4035-9e3c-1c8ff0534b13\",\"loanType\":\"Unsecured\",\"repaymentAmount\":1690.14,\"interestRate\":20.29,\"totalLoanAmount\":45000,\"establishmentFee\":0 }, {\"rateEstimateId\":\"7678276d-ddfb-472e-8503-3f084cb086f1\",\"loanType\":\"Secured\",\"repaymentAmount\":1666.7,\"interestRate\":19.29,\"totalLoanAmount\":45000,\"establishmentFee\":0,\"minSecurityValue\":5000 } ],\"statusCode\":200 }"
+}

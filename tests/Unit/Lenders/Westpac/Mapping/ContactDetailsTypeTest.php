@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\AddressType;
@@ -15,136 +15,117 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class ContactDetailsTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+});
 
-        $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
-    }
+it('correctly maps business contact details', function () {
+    $dto = ContactDetailsType::fromBusiness(Business::first());
 
-    /** @test */
-    public function it_correctly_maps_business_contact_details()
-    {
-        $dto = ContactDetailsType::fromBusiness(Business::first());
+    $this->assertValidUlid($dto->UniqueID);
+    $this->assertValidUlid($dto->workPhone->UniqueID);
+    expect($dto->workPhone->countryCode)->toBe('61');
+    expect($dto->workPhone->areaCode)->toBe('08');
+    expect($dto->workPhone->phoneNumber)->toBe('80000000');
+    expect($dto->mobilePhone->countryCode)->toBe('61');
+    expect($dto->mobilePhone->phoneNumber)->toBe('433333333');
+    expect($dto->email->emailAddress)->toBe('john.test+scenario1@nodifi.test');
+    expect($dto->addresses->address[0]->nonStdAddress->nonStdAddressDetail)->toBe('2/262 Marion Road');
+    expect($dto->addresses->address[0]->townCity)->toBe('Netley');
+    expect($dto->addresses->address[0]->state)->toBe(State::SA);
+    expect($dto->addresses->address[0]->postcode)->toBe('5037');
+});
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertValidUlid($dto->workPhone->UniqueID);
-        $this->assertSame('61', $dto->workPhone->countryCode);
-        $this->assertSame('08', $dto->workPhone->areaCode);
-        $this->assertSame('80000000', $dto->workPhone->phoneNumber);
-        $this->assertSame('61', $dto->mobilePhone->countryCode);
-        $this->assertSame('433333333', $dto->mobilePhone->phoneNumber);
-        $this->assertSame('john.test+scenario1@nodifi.test', $dto->email->emailAddress);
-        $this->assertSame('2/262 Marion Road', $dto->addresses->address[0]->nonStdAddress->nonStdAddressDetail);
-        $this->assertSame('Netley', $dto->addresses->address[0]->townCity);
-        $this->assertSame(State::SA, $dto->addresses->address[0]->state);
-        $this->assertSame('5037', $dto->addresses->address[0]->postcode);
-    }
+it('correctly serialises company contact details', function () {
+    $dto = tap(ContactDetailsType::fromBusiness(Business::first()), function (ContactDetailsType $dto) {
+        $dto = $dto->toArray();
 
-    /** @test */
-    public function it_correctly_serialises_company_contact_details()
-    {
-        $dto = tap(ContactDetailsType::fromBusiness(Business::first()), function (ContactDetailsType $dto) {
-            $dto = $dto->toArray();
+        $this->assertValidUlid($dto['WorkPhone']['_attributes']['UniqueID']);
+        expect($dto['WorkPhone']['CountryCode'])->toBe('61');
+        expect($dto['WorkPhone']['AreaCode'])->toBe('08');
+        expect($dto['WorkPhone']['PhoneNumber'])->toBe('80000000');
+        expect($dto['MobilePhone']['CountryCode'])->toBe('61');
+        expect($dto['MobilePhone']['PhoneNumber'])->toBe('433333333');
+        expect($dto['Email']['EmailAddress'])->toBe('john.test+scenario1@nodifi.test');
+        expect($dto['Addresses']['Address'][0]['NonStdAddress']['NonStdAddressDetail'])->toBe('2/262 Marion Road');
+        expect($dto['Addresses']['Address'][0]['TownCity'])->toBe('Netley');
+        expect($dto['Addresses']['Address'][0]['State'])->toBe('SA');
+        expect($dto['Addresses']['Address'][0]['Postcode'])->toBe('5037');
+        expect($dto['Addresses']['Address'][0]['StartAndEndDates']['StartDate'])->toBe('1/2/2015');
+        expect($dto['Addresses']['Address'][0]['StartAndEndDates']['CurrentDate'])->toBe('Yes');
+    });
 
-            $this->assertValidUlid($dto['WorkPhone']['_attributes']['UniqueID']);
-            $this->assertSame('61', $dto['WorkPhone']['CountryCode']);
-            $this->assertSame('08', $dto['WorkPhone']['AreaCode']);
-            $this->assertSame('80000000', $dto['WorkPhone']['PhoneNumber']);
-            $this->assertSame('61', $dto['MobilePhone']['CountryCode']);
-            $this->assertSame('433333333', $dto['MobilePhone']['PhoneNumber']);
-            $this->assertSame('john.test+scenario1@nodifi.test', $dto['Email']['EmailAddress']);
-            $this->assertSame('2/262 Marion Road', $dto['Addresses']['Address'][0]['NonStdAddress']['NonStdAddressDetail']);
-            $this->assertSame('Netley', $dto['Addresses']['Address'][0]['TownCity']);
-            $this->assertSame('SA', $dto['Addresses']['Address'][0]['State']);
-            $this->assertSame('5037', $dto['Addresses']['Address'][0]['Postcode']);
-            $this->assertSame('1/2/2015', $dto['Addresses']['Address'][0]['StartAndEndDates']['StartDate']);
-            $this->assertSame('Yes', $dto['Addresses']['Address'][0]['StartAndEndDates']['CurrentDate']);
-        });
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+it('correctly maps sole trader contact details', function () {
+    $dto = ContactDetailsType::fromPerson(Person::first());
 
-    /** @test */
-    public function it_correctly_maps_sole_trader_contact_details()
-    {
-        $dto = ContactDetailsType::fromPerson(Person::first());
+    $this->assertValidUlid($dto->addresses->UniqueID);
+    expect($dto->addresses->address)->toHaveCount(1);
 
-        $this->assertValidUlid($dto->addresses->UniqueID);
-        $this->assertCount(1, $dto->addresses->address);
+    tap($dto->addresses->address[0], function (AddressType $address) {
+        $this->assertValidUlid($address->UniqueID);
+        expect($address->addressPurposeType)->toBe(Enum\Address\AddressPurposeType::Residential);
+        expect($address->residentialStatus)->toBe(Enum\Address\ResidentialStatus::LivesWithParents);
+        $this->assertValidUlid($address->nonStdAddress->UniqueID);
+        expect($address->nonStdAddress->nonStdAddressDetail)->toBe('Level 19, Unit 1, 123 Washington Drive');
+        expect($address->townCity)->toBe('Netley');
+        expect($address->state)->toBe(Enum\State::SA);
+        expect($address->postcode)->toBe('5000');
+        expect($address->country)->toBe(Enum\Country::AU);
+        $this->assertValidUlid($address->startAndEndDates->UniqueID);
+        expect(Date::parse('2016-01-01')->equalTo($address->startAndEndDates->startDate))->toBeTrue();
+    });
 
-        tap($dto->addresses->address[0], function (AddressType $address) {
-            $this->assertValidUlid($address->UniqueID);
-            $this->assertSame(Enum\Address\AddressPurposeType::Residential, $address->addressPurposeType);
-            $this->assertSame(Enum\Address\ResidentialStatus::LivesWithParents, $address->residentialStatus);
-            $this->assertValidUlid($address->nonStdAddress->UniqueID);
-            $this->assertSame('Level 19, Unit 1, 123 Washington Drive', $address->nonStdAddress->nonStdAddressDetail);
-            $this->assertSame('Netley', $address->townCity);
-            $this->assertSame(Enum\State::SA, $address->state);
-            $this->assertSame('5000', $address->postcode);
-            $this->assertSame(Enum\Country::AU, $address->country);
-            $this->assertValidUlid($address->startAndEndDates->UniqueID);
-            $this->assertTrue(Date::parse('2016-01-01')->equalTo($address->startAndEndDates->startDate));
-        });
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+it('correctly serialises sole trader contact details', function () {
+    tap(ContactDetailsType::fromPerson(Person::first())->toArray(), function (array $dto) {
+        $this->assertValidUlid($dto['Addresses']['_attributes']['UniqueID']);
+        expect($dto['Addresses']['Address'])->toHaveCount(1);
+        $this->assertValidUlid($dto['Addresses']['Address'][0]['_attributes']['UniqueID']);
+        expect($dto['Addresses']['Address'][0]['AddressPurposeType'])->toBe('Residential');
+        expect($dto['Addresses']['Address'][0]['ResidentialStatus'])->toBe('LivesWithParents');
+        $this->assertValidUlid($dto['Addresses']['Address'][0]['NonStdAddress']['_attributes']['UniqueID']);
+        expect($dto['Addresses']['Address'][0]['NonStdAddress']['NonStdAddressDetail'])->toBe('Level 19, Unit 1, 123 Washington Drive');
+        expect($dto['Addresses']['Address'][0]['TownCity'])->toBe('Netley');
+        expect($dto['Addresses']['Address'][0]['State'])->toBe('SA');
+        expect($dto['Addresses']['Address'][0]['Postcode'])->toBe('5000');
+        expect($dto['Addresses']['Address'][0]['Country'])->toBe('AU');
+        $this->assertValidUlid($dto['Addresses']['Address'][0]['StartAndEndDates']['_attributes']['UniqueID']);
+        expect($dto['Addresses']['Address'][0]['StartAndEndDates']['StartDate'])->toBe('1/1/2016');
+        $this->assertArrayNotHasKey('CurrentDate', $dto['Addresses']['Address'][0]['StartAndEndDates']);
+    });
+});
 
-    /** @test */
-    public function it_correctly_serialises_sole_trader_contact_details()
-    {
-        tap(ContactDetailsType::fromPerson(Person::first())->toArray(), function (array $dto) {
-            $this->assertValidUlid($dto['Addresses']['_attributes']['UniqueID']);
-            $this->assertCount(1, $dto['Addresses']['Address']);
-            $this->assertValidUlid($dto['Addresses']['Address'][0]['_attributes']['UniqueID']);
-            $this->assertSame('Residential', $dto['Addresses']['Address'][0]['AddressPurposeType']);
-            $this->assertSame('LivesWithParents', $dto['Addresses']['Address'][0]['ResidentialStatus']);
-            $this->assertValidUlid($dto['Addresses']['Address'][0]['NonStdAddress']['_attributes']['UniqueID']);
-            $this->assertSame('Level 19, Unit 1, 123 Washington Drive', $dto['Addresses']['Address'][0]['NonStdAddress']['NonStdAddressDetail']);
-            $this->assertSame('Netley', $dto['Addresses']['Address'][0]['TownCity']);
-            $this->assertSame('SA', $dto['Addresses']['Address'][0]['State']);
-            $this->assertSame('5000', $dto['Addresses']['Address'][0]['Postcode']);
-            $this->assertSame('AU', $dto['Addresses']['Address'][0]['Country']);
-            $this->assertValidUlid($dto['Addresses']['Address'][0]['StartAndEndDates']['_attributes']['UniqueID']);
-            $this->assertSame('1/1/2016', $dto['Addresses']['Address'][0]['StartAndEndDates']['StartDate']);
-            $this->assertArrayNotHasKey('CurrentDate', $dto['Addresses']['Address'][0]['StartAndEndDates']);
-        });
-    }
+it('correctly maps a business person', function () {
+    /** @var \App\Models\Application\Person */
+    $person = Person::factory()->create([
+        'mobile_phone' => '0488992185',
+        'other_phone' => '0877200526',
+        'email' => 'ari.goodwin@nodifi.test',
+    ]);
 
-    /** @test */
-    public function it_correctly_maps_a_business_person()
-    {
-        /** @var \App\Models\Application\Person */
-        $person = Person::factory()->create([
-            'mobile_phone' => '0488992185',
-            'other_phone' => '0877200526',
-            'email' => 'ari.goodwin@nodifi.test',
-        ]);
-
-        tap(ContactDetailsType::fromBusinessPerson($person)->toArray(), function (array $dto) {
-            $this->assertArrayNotHasKey('HomePhone', $dto);
-            $this->assertSame('61', $dto['MobilePhone']['CountryCode']);
-            $this->assertSame('488992185', $dto['MobilePhone']['PhoneNumber']);
-            $this->assertSame('61', $dto['WorkPhone']['CountryCode']);
-            $this->assertSame('08', $dto['WorkPhone']['AreaCode']);
-            $this->assertSame('77200526', $dto['WorkPhone']['PhoneNumber']);
-            $this->assertSame('ari.goodwin@nodifi.test', $dto['Email']['EmailAddress']);
-            $this->assertSame('ari.goodwin@nodifi.test', $dto['Email']['ConfirmEmailAddress']);
-        });
-    }
-}
+    tap(ContactDetailsType::fromBusinessPerson($person)->toArray(), function (array $dto) {
+        $this->assertArrayNotHasKey('HomePhone', $dto);
+        expect($dto['MobilePhone']['CountryCode'])->toBe('61');
+        expect($dto['MobilePhone']['PhoneNumber'])->toBe('488992185');
+        expect($dto['WorkPhone']['CountryCode'])->toBe('61');
+        expect($dto['WorkPhone']['AreaCode'])->toBe('08');
+        expect($dto['WorkPhone']['PhoneNumber'])->toBe('77200526');
+        expect($dto['Email']['EmailAddress'])->toBe('ari.goodwin@nodifi.test');
+        expect($dto['Email']['ConfirmEmailAddress'])->toBe('ari.goodwin@nodifi.test');
+    });
+});

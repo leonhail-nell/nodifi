@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Unit;
 
 use App\Enums\LenderSlug;
@@ -317,7 +319,7 @@ class CredentialsTest extends TenantedTestCase
         Credentials::forApplication($application);
     }
 
-    public function connectorTypeLenderProvider(): iterable
+    public static function connectorTypeLenderProvider(): iterable
     {
         yield 'Now Finance' => [
             'nowFinance',
@@ -371,7 +373,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertInstanceOf($credentialsClass, Connector::find($id)->settings);
     }
 
-    public function oldCredentialsProvider(): iterable
+    public static function oldCredentialsProvider(): iterable
     {
         yield 'Morris - Consolidated' => ['credentials/consolidated-morris', Morris::class];
         yield 'Morris - Secured' => ['credentials/old-morris-secured', Morris::class];
@@ -430,7 +432,7 @@ class CredentialsTest extends TenantedTestCase
         $this->assertEquals($credentialsWithPartnerCompanyId->partnerCompanyId, 'def456');
     }
 
-    public function connectorTypesProvider(): iterable
+    public static function connectorTypesProvider(): iterable
     {
         yield 'Now Finance' => [
             ConnectorType::NOW_FINANCE,
@@ -499,7 +501,7 @@ class CredentialsTest extends TenantedTestCase
         ];
     }
 
-    public function defaultCredentialsProvider(): iterable
+    public static function defaultCredentialsProvider(): iterable
     {
         yield 'Now Finance' => [
             LenderSlug::NowFinance,
@@ -606,7 +608,7 @@ class CredentialsTest extends TenantedTestCase
         ];
     }
 
-    public function financeOneAggregatorProvider(): iterable
+    public static function financeOneAggregatorProvider(): iterable
     {
         yield 'LMG' => ['lmg', 'lmg', 'lmg-token'];
         yield 'NODIFI' => ['nodifi', 'nodifi', 'nodifi-token'];

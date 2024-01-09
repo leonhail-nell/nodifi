@@ -1,196 +1,154 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\PrivacyDisclosure;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-PrivacyDisclosure
- */
-class PrivacyDisclosureTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_sets_privacy_disclosure_defaults()
-    {
-        Date::setTestNow('2023-08-09 11:00:00');
+uses(TenantedTestCase::class)
+    ->group('DocumentGeneration', 'DocumentGeneration-PrivacyDisclosure');
 
-        $disclosure = PrivacyDisclosure::factory()->create();
+it('sets privacy disclosure defaults', function () {
+    Date::setTestNow('2023-08-09 11:00:00');
 
-        $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
-        $this->assertSame('2023-09-07', $disclosure->expires_at->toDateString());
-    }
+    $disclosure = PrivacyDisclosure::factory()->create();
 
-    /** @test */
-    public function it_identfies_expired_privacy_disclosure_documents()
-    {
-        $privacy = PrivacyDisclosure::factory()->expired()->create();
+    $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
+    $this->assertSame('2023-09-07', $disclosure->expires_at->toDateString());
+});
 
-        $this->assertTrue($privacy->isExpired());
-        $this->assertFalse($privacy->isCurrent());
+it('identfies expired privacy disclosure documents', function () {
+    $privacy = PrivacyDisclosure::factory()->expired()->create();
 
-        $this->assertTrue($privacy->is(PrivacyDisclosure::expired()->first()));
-        $this->assertSame(0, PrivacyDisclosure::current()->count());
-    }
+    $this->assertTrue($privacy->isExpired());
+    $this->assertFalse($privacy->isCurrent());
 
-    /** @test */
-    public function it_identifies_expiration_to_date_not_second()
-    {
-        $this->assertTrue(PrivacyDisclosure::factory()->expired()->create()->isExpired());
-        $this->assertTrue(PrivacyDisclosure::expired()->exists());
-    }
+    $this->assertTrue($privacy->is(PrivacyDisclosure::expired()->first()));
+    $this->assertSame(0, PrivacyDisclosure::current()->count());
+});
 
-    /** @test */
-    public function it_identifies_current_privacy_disclosure_documents()
-    {
-        $privacy = PrivacyDisclosure::factory()->current()->create();
+it('identifies expiration to date not second', function () {
+    $this->assertTrue(PrivacyDisclosure::factory()->expired()->create()->isExpired());
+    $this->assertTrue(PrivacyDisclosure::expired()->exists());
+});
 
-        $this->assertTrue($privacy->isCurrent());
-        $this->assertFalse($privacy->isExpired());
+it('identifies current privacy disclosure documents', function () {
+    $privacy = PrivacyDisclosure::factory()->current()->create();
 
-        $this->assertTrue($privacy->is(PrivacyDisclosure::current()->first()));
-        $this->assertSame(0, PrivacyDisclosure::expired()->count());
-    }
+    $this->assertTrue($privacy->isCurrent());
+    $this->assertFalse($privacy->isExpired());
 
-    /** @test */
-    public function it_identifies_a_signed_privacy_disclosure_document()
-    {
-        $this->assertTrue(PrivacyDisclosure::factory()->signed()->make()->isSigned());
-        $this->assertFalse(PrivacyDisclosure::factory()->unsigned()->make()->isSigned());
-    }
+    $this->assertTrue($privacy->is(PrivacyDisclosure::current()->first()));
+    $this->assertSame(0, PrivacyDisclosure::expired()->count());
+});
 
-    /** @test */
-    public function it_can_identify_expiration()
-    {
-        Date::setTestNow('2023-08-08 12:11:00');
+it('identifies a signed privacy disclosure document', function () {
+    $this->assertTrue(PrivacyDisclosure::factory()->signed()->make()->isSigned());
+    $this->assertFalse(PrivacyDisclosure::factory()->unsigned()->make()->isSigned());
+});
 
-        $this->assertSame('2023-09-06', PrivacyDisclosure::factory()->create([
-            'created_at' => Date::now(),
-        ])->expiration->toDateString());
-    }
+it('can identify expiration', function () {
+    Date::setTestNow('2023-08-08 12:11:00');
 
-    /** @test */
-    public function it_returns_privacy_disclosure_name()
-    {
-        $this->assertSame('Privacy First', PrivacyDisclosure::factory()->make([
-            'first_name' => 'Privacy',
-            'last_name' => 'First',
-        ])->name);
-    }
+    $this->assertSame('2023-09-06', PrivacyDisclosure::factory()->create([
+        'created_at' => Date::now(),
+    ])->expiration->toDateString());
+});
 
-    /** @test */
-    public function it_can_void_a_privacy_disclosure()
-    {
-        $disclosure = PrivacyDisclosure::factory()->current()->create();
+it('returns privacy disclosure name', function () {
+    $this->assertSame('Privacy First', PrivacyDisclosure::factory()->make([
+        'first_name' => 'Privacy',
+        'last_name' => 'First',
+    ])->name);
+});
 
-        $disclosure->void();
+it('can void a privacy disclosure', function () {
+    $disclosure = PrivacyDisclosure::factory()->current()->create();
 
-        $this->assertSame(PrivacyDisclosureStatus::Void, $disclosure->fresh()->status);
-    }
+    $disclosure->void();
 
-    /** @test */
-    public function it_will_not_void_an_expired_privacy_disclosure()
-    {
-        $disclosure = PrivacyDisclosure::factory()->expired()->create();
+    $this->assertSame(PrivacyDisclosureStatus::Void, $disclosure->fresh()->status);
+});
 
-        $disclosure->void();
+it('will not void an expired privacy disclosure', function () {
+    $disclosure = PrivacyDisclosure::factory()->expired()->create();
 
-        $this->assertSame(PrivacyDisclosureStatus::Expired, $disclosure->fresh()->status);
-    }
+    $disclosure->void();
 
-    /** @test */
-    public function it_identifies_expiring_privacy_disclosures()
-    {
-        Date::setTestNow('2023-08-09 11:00:00');
+    $this->assertSame(PrivacyDisclosureStatus::Expired, $disclosure->fresh()->status);
+});
 
-        $disclosure = PrivacyDisclosure::factory()->expiring()->create();
+it('identifies expiring privacy disclosures', function () {
+    Date::setTestNow('2023-08-09 11:00:00');
 
-        $this->assertFalse($disclosure->isExpiring());
-        $this->assertTrue(PrivacyDisclosure::expiring()->where('id', $disclosure->id)->doesntExist());
+    $disclosure = PrivacyDisclosure::factory()->expiring()->create();
 
-        $this->travel(1)->day();
+    $this->assertFalse($disclosure->isExpiring());
+    $this->assertTrue(PrivacyDisclosure::expiring()->where('id', $disclosure->id)->doesntExist());
 
-        $this->assertTrue($disclosure->isExpiring());
-        $this->assertTrue(PrivacyDisclosure::expiring()->where('id', $disclosure->id)->exists());
-    }
+    $this->travel(1)->day();
 
-    /**
-     * @test
-     *
-     * @dataProvider willVoidProvider
-     */
-    public function it_determines_a_privacy_disclosure_will_be_void(array $changed)
-    {
-        $disclosure = PrivacyDisclosure::factory()->current()->make([
-            'first_name' => 'Disclosed',
-            'last_name' => 'Privacy',
-            'email' => 'disclosed.privacy@nodifi.test',
-            'phone' => '0498765432',
-        ]);
+    $this->assertTrue($disclosure->isExpiring());
+    $this->assertTrue(PrivacyDisclosure::expiring()->where('id', $disclosure->id)->exists());
+});
 
-        $this->assertTrue($disclosure->willBeVoid($changed));
-    }
+it('determines a privacy disclosure will be void', function (array $changed) {
+    $disclosure = PrivacyDisclosure::factory()->current()->make([
+        'first_name' => 'Disclosed',
+        'last_name' => 'Privacy',
+        'email' => 'disclosed.privacy@nodifi.test',
+        'phone' => '0498765432',
+    ]);
 
-    /** @test */
-    public function it_can_expire_a_privacy_disclosure()
-    {
-        $disclosure = PrivacyDisclosure::factory()->expiring()->create();
+    $this->assertTrue($disclosure->willBeVoid($changed));
+})->with('willVoidProvider');
 
-        $disclosure->expire();
+it('can expire a privacy disclosure', function () {
+    $disclosure = PrivacyDisclosure::factory()->expiring()->create();
 
-        $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
+    $disclosure->expire();
 
-        $this->travel(1)->day();
+    $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
 
-        $disclosure->expire();
+    $this->travel(1)->day();
 
-        $this->assertSame(PrivacyDisclosureStatus::Expired, $disclosure->status);
-    }
+    $disclosure->expire();
 
-    /**
-     * @test
-     *
-     * @dataProvider willNotExpireProvider
-     */
-    public function it_will_not_expire_privacy_disclosure_in_invalid_status(PrivacyDisclosureStatus $status)
-    {
-        $disclosure = PrivacyDisclosure::factory()->create([
-            'status' => $status,
-        ]);
+    $this->assertSame(PrivacyDisclosureStatus::Expired, $disclosure->status);
+});
 
-        $disclosure->expire();
+it('will not expire privacy disclosure in invalid status', function (PrivacyDisclosureStatus $status) {
+    $disclosure = PrivacyDisclosure::factory()->create([
+        'status' => $status,
+    ]);
 
-        $this->assertSame($status, $disclosure->status);
-    }
+    $disclosure->expire();
 
-    /** @test */
-    public function it_will_not_expire_privacy_disclosure_unless_it_is_expiring()
-    {
-        $disclosure = PrivacyDisclosure::factory()->current()->create();
+    $this->assertSame($status, $disclosure->status);
+})->with('willNotExpireProvider');
 
-        $disclosure->expire();
+it('will not expire privacy disclosure unless it is expiring', function () {
+    $disclosure = PrivacyDisclosure::factory()->current()->create();
 
-        $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
-    }
+    $disclosure->expire();
 
-    public function willVoidProvider(): array
-    {
-        return [
-            'First Name' => [['first_name' => 'Testing']],
-            'Last Name' => [['last_name' => 'Also-Testing']],
-            'Email' => [['email' => 'testy.test@nodifi.test']],
-            'Phone' => [['phone' => '0400123456']],
-        ];
-    }
+    $this->assertSame(PrivacyDisclosureStatus::Current, $disclosure->status);
+});
 
-    public function willNotExpireProvider(): array
-    {
-        return [
-            'Expired' => [PrivacyDisclosureStatus::Expired],
-            'Void' => [PrivacyDisclosureStatus::Void],
-        ];
-    }
-}
+dataset('willVoidProvider', function () {
+    return [
+        'First Name' => [['first_name' => 'Testing']],
+        'Last Name' => [['last_name' => 'Also-Testing']],
+        'Email' => [['email' => 'testy.test@nodifi.test']],
+        'Phone' => [['phone' => '0400123456']],
+    ];
+});
+
+dataset('willNotExpireProvider', function () {
+    return [
+        'Expired' => [PrivacyDisclosureStatus::Expired],
+        'Void' => [PrivacyDisclosureStatus::Void],
+    ];
+});

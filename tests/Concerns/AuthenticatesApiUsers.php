@@ -11,7 +11,7 @@ trait AuthenticatesApiUsers
 {
     use ResolvesTestingActors;
 
-    protected ?User $actor;
+    public ?User $actor;
 
     public function b2cUser(array $attributes = []): ?User
     {

@@ -29,7 +29,7 @@ class FeatureDataTest extends TestCase
         $this->assertEquals($expected['loginWithMyCrm'], $data->loginWithMyCrm);
     }
 
-    public function itBuildsFeatureDataFromConfigDataProvider(): iterable
+    public static function itBuildsFeatureDataFromConfigDataProvider(): iterable
     {
         yield 'false values' => [
             [

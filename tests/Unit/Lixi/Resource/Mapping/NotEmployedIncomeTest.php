@@ -63,7 +63,7 @@ class NotEmployedIncomeTest extends TestCase
         $this->assertSame(16900.00, $income->toAnnual());
     }
 
-    public function notEmployedIncomeProvider(): iterable
+    public static function notEmployedIncomeProvider(): iterable
     {
         yield 'Government benefits' => ['12-2', 'GovernmentBenefits'];
         yield 'Newstart' => ['12-10', 'NetNewstartAllowance'];

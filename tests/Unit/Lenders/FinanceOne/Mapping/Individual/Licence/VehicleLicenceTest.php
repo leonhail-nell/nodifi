@@ -1,26 +1,15 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Licence;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Licence\VehicleLicence;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class VehicleLicenceTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_vehicle_licence()
-    {
-        $this->assertMatchesJsonSnapshot(
-            VehicleLicence::fromPerson($this->application->primaryApplicant())->toArray()
-        );
-    }
-}
+it('correctly maps vehicle licence', function () {
+    expect(
+        VehicleLicence::fromPerson($this->application->primaryApplicant())->toArray()
+    )->toMatchSnapshot();
+});

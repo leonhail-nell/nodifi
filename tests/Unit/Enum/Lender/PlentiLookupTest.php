@@ -49,7 +49,7 @@ class PlentiLookupTest extends Lookup
         EnumAssertions::assertSameEnumValue(Purpose::fromNodifi('does not exist'), 'Other');
     }
 
-    public function lenderLookupProvider(): array
+    public static function lenderLookupProvider(): array
     {
         return [
             'debt_type' => ['debt_type', DebtType::class],

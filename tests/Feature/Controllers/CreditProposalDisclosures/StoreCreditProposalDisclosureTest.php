@@ -329,7 +329,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
         ]);
     }
 
-    public function permissionProvider(): array
+    public static function permissionProvider(): array
     {
         return [
             'Admin' => ['admin', Response::HTTP_CREATED],
@@ -339,7 +339,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
         ];
     }
 
-    public function creditProposalDisclosureChangeProvider(): array
+    public static function creditProposalDisclosureChangeProvider(): array
     {
         return [
             'Client lender preference' => [['client_lender_preference' => 'some other preference']],

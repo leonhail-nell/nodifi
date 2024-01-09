@@ -13,45 +13,38 @@ use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-/**
- * @group DocumentGeneration
- * @group DocumentGeneration-CreditProposalDisclosure
- */
-class DownloadCreditProposalDisclosureTest extends TenantedTestCase
-{
-    use WithFaker;
+uses(
+    TenantedTestCase::class,
+    WithFaker::class,
+)->group('Slow', 'DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
-    /** @test */
-    public function it_can_download_a_credit_proposal_disclosure()
-    {
-        $this->withoutExceptionHandling();
+it('can download a credit proposal disclosure', function () {
+    $this->withoutExceptionHandling();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $this->freezeTime();
-        Date::setTestNow('2023-11-01 09:30:11');
+    $this->freezeTime();
+    Date::setTestNow('2023-11-01 09:30:11');
 
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
-        $application->owner->update([
-            'username' => 'LMAF.070572',
-        ]);
+    /** @var \App\Models\Application\Application */
+    $application = Models\Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
+    $application->owner->update([
+        'username' => 'LMAF.070572',
+    ]);
 
-        $application->loan->forceFill([
-            'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
-        ])->save();
+    $application->loan->forceFill([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::Pepper)->value('id'),
+    ])->save();
 
-        $application->creditProposalDisclosures()->save(
-            Models\CreditProposalDisclosure::factory()->current()->make([
-                'lender_id' => $application->loan->actual_lender_id,
-                'fingerprint' => Loan::fromLoan($application->loan)->fingerprint(),
-                'priorities' => '[Loan Flexibility,Fast Settlement,Lowest Repayments,Low Early Payout Fees,Maximum Pre-Approval Limit]',
-            ])
-        );
+    $application->creditProposalDisclosures()->save(
+        Models\CreditProposalDisclosure::factory()->current()->make([
+            'lender_id' => $application->loan->actual_lender_id,
+            'fingerprint' => Loan::fromLoan($application->loan)->fingerprint(),
+            'priorities' => '[Loan Flexibility,Fast Settlement,Lowest Repayments,Low Early Payout Fees,Maximum Pre-Approval Limit]',
+        ])
+    );
 
-        $this->post(route('applications.credit-proposal-disclosures.generate', $application))
-            ->assertOk()
-            ->assertDownload();
-    }
-
-}
+    $this->post(route('applications.credit-proposal-disclosures.generate', $application))
+        ->assertOk()
+        ->assertDownload();
+});

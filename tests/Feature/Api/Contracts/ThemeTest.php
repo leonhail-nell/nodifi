@@ -7,38 +7,31 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class ThemeTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of themes', function (): void {
+    $this
+        ->withResourceType('themes')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/theme.index.json');
+});
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_themes(): void
-    {
-        $this
-            ->withResourceType('themes')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/theme.index.json');
-    }
+it('checks the schema format of a single theme', function (): void {
+    /** @var \App\Models\Application\Theme $theme */
+    $theme = Theme::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_theme(): void
-    {
-        /** @var \App\Models\Application\Theme $theme */
-        $theme = Theme::factory()->create();
-
-        $this
-            ->withResourceType('themes')
-            ->doRead($theme->getKey())
-            ->assertOk()
-            ->assertFetchedOne($theme)
-            ->assertJsonSchema('schemas/theme.show.json');
-    }
-}
+    $this
+        ->withResourceType('themes')
+        ->doRead($theme->getKey())
+        ->assertOk()
+        ->assertFetchedOne($theme)
+        ->assertJsonSchema('schemas/theme.show.json');
+});

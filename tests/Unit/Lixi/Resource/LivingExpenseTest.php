@@ -53,7 +53,7 @@ class LivingExpenseTest extends Mapping
         $this->assertSame(100.00, $livingExpense->toMonthly());
     }
 
-    public function livingExpenseProvider(): iterable
+    public static function livingExpenseProvider(): iterable
     {
         yield 'Daily internet' => [
             'Daily',
@@ -113,7 +113,7 @@ class LivingExpenseTest extends Mapping
         ];
     }
 
-    public function myCrmLivingExpenseProvider(): iterable
+    public static function myCrmLivingExpenseProvider(): iterable
     {
         yield 'bodyCorporate' => ['bodyCorporate'];
         yield 'buildingInsurance' => ['buildingInsurance'];

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
@@ -15,38 +15,30 @@ use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class LiabilityTypeTest extends TenantedTestCase
-{
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_a_liability()
-    {
-        $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
+it('correctly maps a liability', function () {
+    $application = $this->seedScenario(IndividualTrusteeWithYellowGoods::class, LenderSlug::Westpac);
 
-        $dto = LiabilityType::fromLiability(
-            $liability = Liability::query()->whereHas(
-                'application',
-                fn ($query) => $query->where('guid', $application->guid)
-            )->first(),
-        );
+    $dto = LiabilityType::fromLiability(
+        $liability = Liability::query()->whereHas(
+            'application',
+            fn ($query) => $query->where('guid', $application->guid)
+        )->first(),
+    );
 
-        $this->assertSame(ModelStore::get($liability), $dto->UniqueID);
-        $this->assertSame(YesNo::No, $dto->clearingFromThisLoan);
-        $this->assertSame('A simple car loan', $dto->description);
-        $this->assertSame(Enum\Liability\LiabilityType::Other, $dto->liabilityType);
-        $this->assertEquals(Money::make(28_500), $dto->unpaidBalance);
-        $this->assertEquals(Money::make(33_500), $dto->value);
+    expect($dto->UniqueID)->toBe(ModelStore::get($liability));
+    expect($dto->clearingFromThisLoan)->toBe(YesNo::No);
+    expect($dto->description)->toBe('A simple car loan');
+    expect($dto->liabilityType)->toBe(Enum\Liability\LiabilityType::Other);
+    expect($dto->unpaidBalance)->toEqual(Money::make(28_500));
+    expect($dto->value)->toEqual(Money::make(33_500));
 
-        $this->assertCount(1, $dto->expense);
-        $this->assertEquals(Money::make(545), $dto->expense[0]->value);
-        $this->assertEquals(Enum\PaymentPeriod\PeriodUnit::Monthly, $dto->expense[0]->periodUnit);
-        EnumAssertions::assertSameEnumLabel(Expense::carLoan(), $dto->expense[0]->expenseType);
-    }
-}
+    expect($dto->expense)->toHaveCount(1);
+    expect($dto->expense[0]->value)->toEqual(Money::make(545));
+    expect($dto->expense[0]->periodUnit)->toEqual(Enum\PaymentPeriod\PeriodUnit::Monthly);
+    EnumAssertions::assertSameEnumLabel(Expense::carLoan(), $dto->expense[0]->expenseType);
+});

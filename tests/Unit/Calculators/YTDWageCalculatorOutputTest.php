@@ -2,84 +2,60 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Calculators;
-
 use App\Calculators\Enum\Frequency;
+use Tests\Unit\Calculators\YTDWageCalculator;
 
-/**
- * @group Calculators
- */
-class YTDWageCalculatorOutputTest extends YTDWageCalculator
-{
-    /**
-     * @test
-     *
-     * @dataProvider amountPerCycleProvider
-     */
-    public function it_calculates_amount_per_cycle(
-        Frequency $frequency,
-        string $expected,
-    ) {
-        $this->wage->frequency = $frequency;
-        $this->assertSame($expected, $this->output->amountPerCycle()->toDecimal());
-    }
+uses(YTDWageCalculator::class)
+    ->group('Calculators');
 
-    /**
-     * @test
-     *
-     * @dataProvider annualisedAmountProvider
-     */
-    public function it_calculates_annualised_amount(
-        Frequency $frequency,
-        string $expected,
-    ) {
-        $this->wage->frequency = $frequency;
-        $this->assertSame($expected, $this->output->annualisedAmount()->toDecimal());
-    }
+it('calculates amount per cycle', function (Frequency $frequency, string $expected) {
+    $this->wage->frequency = $frequency;
+    expect($this->output->amountPerCycle()->toDecimal())->toBe($expected);
+})->with('amountPerCycleProvider');
 
-    /** @test */
-    public function it_calculates_ytd_amount()
-    {
-        $this->assertSame('12037.05', $this->output->ytdMonthly()->toDecimal());
-    }
+it('calculates annualised amount', function (Frequency $frequency, string $expected) {
+    $this->wage->frequency = $frequency;
+    expect($this->output->annualisedAmount()->toDecimal())->toBe($expected);
+})->with('annualisedAmountProvider');
 
-    public function amountPerCycleProvider(): iterable
-    {
-        yield 'Weekly' => [
-            Frequency::Weekly,
-            '2777.78',
-        ];
-        yield 'Fortnightly' => [
-            Frequency::Fortnightly,
-            '5555.56',
-        ];
-        yield 'Bi-Monthly' => [
-            Frequency::BiMonthly,
-            '5555.56',
-        ];
-        yield 'Monthly' => [
-            Frequency::Monthly,
-            '10000.00',
-        ];
-    }
+it('calculates ytd amount', function () {
+    expect($this->output->ytdMonthly()->toDecimal())->toBe('12037.05');
+});
 
-    public function annualisedAmountProvider(): iterable
-    {
-        yield 'Weekly' => [
-            Frequency::Weekly,
-            '144444.56',
-        ];
-        yield 'Fortnightly' => [
-            Frequency::Fortnightly,
-            '144444.56',
-        ];
-        yield 'Bi-Monthly' => [
-            Frequency::BiMonthly,
-            '133333.44',
-        ];
-        yield 'Monthly' => [
-            Frequency::Monthly,
-            '120000.00',
-        ];
-    }
-}
+dataset('amountPerCycleProvider', function () {
+    yield 'Weekly' => [
+        Frequency::Weekly,
+        '2777.78',
+    ];
+    yield 'Fortnightly' => [
+        Frequency::Fortnightly,
+        '5555.56',
+    ];
+    yield 'Bi-Monthly' => [
+        Frequency::BiMonthly,
+        '5555.56',
+    ];
+    yield 'Monthly' => [
+        Frequency::Monthly,
+        '10000.00',
+    ];
+});
+
+dataset('annualisedAmountProvider', function () {
+    yield 'Weekly' => [
+        Frequency::Weekly,
+        '144444.56',
+    ];
+    yield 'Fortnightly' => [
+        Frequency::Fortnightly,
+        '144444.56',
+    ];
+    yield 'Bi-Monthly' => [
+        Frequency::BiMonthly,
+        '133333.44',
+    ];
+    yield 'Monthly' => [
+        Frequency::Monthly,
+        '120000.00',
+    ];
+});

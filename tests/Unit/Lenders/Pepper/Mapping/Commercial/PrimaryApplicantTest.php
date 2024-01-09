@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping\Commercial;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Address as CommercialAddress;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Addresses;
@@ -14,173 +14,152 @@ use App\Models\Application\Application;
 use App\Models\Application\Income;
 use Illuminate\Support\Arr;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Pepper
- * @group Lenders-PepperCommercial
- */
-class PrimaryApplicantTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-    /** @test */
-    public function it_maps_primary_applicant_for_a_commercial_entity()
-    {
-        $app = Application::factory()->commercialEntity()->create();
-        $app->primaryBusiness()->update([
-            'abn_number' => '89105230019',
-            'acn_number' => '105230019',
-            'nature_of_business' => 'Financial aggregation services',
-            'lender' => [
-                'pepper' => [
-                    'industry' => (string) IndustryType::financialAndInsuranceServices(),
-                ],
+it('maps primary applicant for a commercial entity', function () {
+    $app = Application::factory()->commercialEntity()->create();
+    $app->primaryBusiness()->update([
+        'abn_number' => '89105230019',
+        'acn_number' => '105230019',
+        'nature_of_business' => 'Financial aggregation services',
+        'lender' => [
+            'pepper' => [
+                'industry' => (string) IndustryType::financialAndInsuranceServices(),
             ],
-        ]);
+        ],
+    ]);
 
-        $applicant = PrimaryApplicant::fromApplication($app);
+    $applicant = PrimaryApplicant::fromApplication($app);
 
-        $this->assertInstanceOf(AbnContinuity::class, $applicant->abnContinuity);
-        $this->assertSame('Financial aggregation services', $applicant->mainBusinessActivity);
-        $this->assertSame('89105230019', $applicant->abn);
-        $this->assertSame('105230019', $applicant->acn);
-        $this->assertNull($applicant->addresses);
-        $this->assertFalse($applicant->isAbnContinuityRequired);
+    expect($applicant->abnContinuity)->toBeInstanceOf(AbnContinuity::class);
+    expect($applicant->mainBusinessActivity)->toBe('Financial aggregation services');
+    expect($applicant->abn)->toBe('89105230019');
+    expect($applicant->acn)->toBe('105230019');
+    expect($applicant->addresses)->toBeNull();
+    expect($applicant->isAbnContinuityRequired)->toBeFalse();
 
-        EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
-        EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
+    EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
+    EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
 
-        $this->assertMatchesJsonSnapshot(Arr::except($applicant->toArray(), [
-            'applicantId', // This changes every time and will break the snapshot
-        ]));
-    }
+    expect(Arr::except($applicant->toArray(), [
+        'applicantId', // This changes every time and will break the snapshot
+    ]))->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_maps_registered_business_address_for_a_commercial_entity()
-    {
-        $app = Application::factory()->commercialEntity()->create();
-        $app->primaryBusiness()->update([
-            'abn_number' => '89105230019',
-            'acn_number' => '105230019',
-            'nature_of_business' => 'Financial aggregation services',
-            'lender' => [
-                'pepper' => [
-                    'industry' => (string) IndustryType::financialAndInsuranceServices(),
-                ],
+it('maps registered business address for a commercial entity', function () {
+    $app = Application::factory()->commercialEntity()->create();
+    $app->primaryBusiness()->update([
+        'abn_number' => '89105230019',
+        'acn_number' => '105230019',
+        'nature_of_business' => 'Financial aggregation services',
+        'lender' => [
+            'pepper' => [
+                'industry' => (string) IndustryType::financialAndInsuranceServices(),
             ],
-        ]);
-        $app->primaryBusiness()->addresses()->save(Address::factory()->for($app)->business()->create());
+        ],
+    ]);
+    $app->primaryBusiness()->addresses()->save(Address::factory()->for($app)->business()->create());
 
-        $applicant = PrimaryApplicant::fromApplication($app);
+    $applicant = PrimaryApplicant::fromApplication($app);
 
-        $this->assertInstanceOf(Addresses::class, $applicant->addresses);
-        $this->assertInstanceOf(CommercialAddress::class, $applicant->addresses->tradingAddress);
+    expect($applicant->addresses)->toBeInstanceOf(Addresses::class);
+    expect($applicant->addresses->tradingAddress)->toBeInstanceOf(CommercialAddress::class);
 
-        tap($applicant->addresses->tradingAddress, function (CommercialAddress $address) {
-            $this->assertTrue($address->postalAddressSameAsTrading);
-            $this->assertTrue($address->registeredAddressSameAsTrading);
+    tap($applicant->addresses->tradingAddress, function (CommercialAddress $address) {
+        expect($address->postalAddressSameAsTrading)->toBeTrue();
+        expect($address->registeredAddressSameAsTrading)->toBeTrue();
 
-            $this->assertSame('262 Marion Road', $address->addressLine1);
-            $this->assertSame('Netley', $address->suburb);
-            $this->assertSame('5037', $address->postcode);
+        expect($address->addressLine1)->toBe('262 Marion Road');
+        expect($address->suburb)->toBe('Netley');
+        expect($address->postcode)->toBe('5037');
 
-            $this->assertTrue($address->countryCode->is('AUS'));
+        expect($address->countryCode->is('AUS'))->toBeTrue();
 
-            EnumAssertions::assertSameEnum(State::SA(), $address->state);
-        });
-    }
+        EnumAssertions::assertSameEnum(State::SA(), $address->state);
+    });
+});
 
-    /** @test */
-    public function it_accepts_null_abn_and_acn_for_a_commercial_applicant()
-    {
-        $app = Application::factory()->commercialEntity()->create();
-        $app->primaryBusiness()->update([
-            'abn_number' => null,
-            'acn_number' => null,
-        ]);
+it('accepts null abn and acn for a commercial applicant', function () {
+    $app = Application::factory()->commercialEntity()->create();
+    $app->primaryBusiness()->update([
+        'abn_number' => null,
+        'acn_number' => null,
+    ]);
 
-        $applicant = PrimaryApplicant::fromApplication($app);
+    $applicant = PrimaryApplicant::fromApplication($app);
 
-        $this->assertNull($applicant->abn);
-        $this->assertNull($applicant->acn);
-    }
+    expect($applicant->abn)->toBeNull();
+    expect($applicant->acn)->toBeNull();
+});
 
-    /** @test */
-    public function it_maps_a_primary_applicant_for_a_self_employed_person()
-    {
-        $app = Application::factory()->commercialIndividual()->create();
-        $app->primaryApplicant()->incomes()->save(
-            Income::factory([
-                'abn' => '89105230019',
-                'nature_of_business' => 'Financial aggregation services',
-            ])->currentSelfEmployed()->for($app)->create()
-        );
+it('maps a primary applicant for a self employed person', function () {
+    $app = Application::factory()->commercialIndividual()->create();
+    $app->primaryApplicant()->incomes()->save(
+        Income::factory([
+            'abn' => '89105230019',
+            'nature_of_business' => 'Financial aggregation services',
+        ])->currentSelfEmployed()->for($app)->create()
+    );
 
-        $applicant = PrimaryApplicant::fromApplication($app);
+    $applicant = PrimaryApplicant::fromApplication($app);
 
-        $this->assertInstanceOf(AbnContinuity::class, $applicant->abnContinuity);
-        $this->assertSame('Financial aggregation services', $applicant->mainBusinessActivity);
-        $this->assertSame('89105230019', $applicant->abn);
-        $this->assertNull($applicant->addresses);
-        $this->assertNull($applicant->acn);
-        $this->assertFalse($applicant->isAbnContinuityRequired);
+    expect($applicant->abnContinuity)->toBeInstanceOf(AbnContinuity::class);
+    expect($applicant->mainBusinessActivity)->toBe('Financial aggregation services');
+    expect($applicant->abn)->toBe('89105230019');
+    expect($applicant->addresses)->toBeNull();
+    expect($applicant->acn)->toBeNull();
+    expect($applicant->isAbnContinuityRequired)->toBeFalse();
 
-        EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
-        EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
+    EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
+    EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
 
-        $this->assertMatchesJsonSnapshot(Arr::except($applicant->toArray(), [
-            'applicantId', // This changes every time and will break the snapshot
-        ]));
-    }
+    expect(Arr::except($applicant->toArray(), [
+        'applicantId', // This changes every time and will break the snapshot
+    ]))->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_maps_trading_address_for_a_self_employed_person()
-    {
-        $app = Application::factory()->commercialIndividual()->create();
-        $app->primaryApplicant()->incomes()->save(
-            Income::factory([
-                'abn' => '89105230019',
-                'nature_of_business' => 'Financial aggregation services',
-            ])->currentSelfEmployed()->for($app)
-                ->for(Address::factory()->business()->for($app))->create()
-        );
+it('maps trading address for a self employed person', function () {
+    $app = Application::factory()->commercialIndividual()->create();
+    $app->primaryApplicant()->incomes()->save(
+        Income::factory([
+            'abn' => '89105230019',
+            'nature_of_business' => 'Financial aggregation services',
+        ])->currentSelfEmployed()->for($app)
+            ->for(Address::factory()->business()->for($app))->create()
+    );
 
-        $applicant = PrimaryApplicant::fromApplication($app);
+    $applicant = PrimaryApplicant::fromApplication($app);
 
-        $this->assertInstanceOf(Addresses::class, $applicant->addresses);
-        $this->assertInstanceOf(CommercialAddress::class, $applicant->addresses->tradingAddress);
+    expect($applicant->addresses)->toBeInstanceOf(Addresses::class);
+    expect($applicant->addresses->tradingAddress)->toBeInstanceOf(CommercialAddress::class);
 
-        tap($applicant->addresses->tradingAddress, function (CommercialAddress $address) {
-            $this->assertTrue($address->postalAddressSameAsTrading);
-            $this->assertTrue($address->registeredAddressSameAsTrading);
+    tap($applicant->addresses->tradingAddress, function (CommercialAddress $address) {
+        expect($address->postalAddressSameAsTrading)->toBeTrue();
+        expect($address->registeredAddressSameAsTrading)->toBeTrue();
 
-            $this->assertSame('262 Marion Road', $address->addressLine1);
-            $this->assertSame('Netley', $address->suburb);
-            $this->assertSame('5037', $address->postcode);
+        expect($address->addressLine1)->toBe('262 Marion Road');
+        expect($address->suburb)->toBe('Netley');
+        expect($address->postcode)->toBe('5037');
 
-            $this->assertTrue($address->countryCode->is('AUS'));
+        expect($address->countryCode->is('AUS'))->toBeTrue();
 
-            EnumAssertions::assertSameEnum(State::SA(), $address->state);
-        });
-    }
+        EnumAssertions::assertSameEnum(State::SA(), $address->state);
+    });
+});
 
-    /** @test */
-    public function it_accepts_null_abn_and_acn_from_a_self_employed_person()
-    {
-        $app = Application::factory()->commercialIndividual()->create();
-        $app->primaryApplicant()->incomes()->save(
-            Income::factory([
-                'abn' => null,
-            ])->currentSelfEmployed()->for($app)->create()
-        );
+it('accepts null abn and acn from a self employed person', function () {
+    $app = Application::factory()->commercialIndividual()->create();
+    $app->primaryApplicant()->incomes()->save(
+        Income::factory([
+            'abn' => null,
+        ])->currentSelfEmployed()->for($app)->create()
+    );
 
-        $applicant = PrimaryApplicant::fromApplication($app);
+    $applicant = PrimaryApplicant::fromApplication($app);
 
-        $this->assertNull($applicant->abn);
-        $this->assertNull($applicant->acn);
-    }
-}
+    expect($applicant->abn)->toBeNull();
+    expect($applicant->acn)->toBeNull();
+});

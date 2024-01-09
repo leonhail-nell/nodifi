@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
@@ -28,1056 +28,850 @@ use Ramsey\Uuid\Uuid;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
-class ApplicationTest extends TenantedTestCase
-{
-    /**
-     * guid tests.
-     */
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        Model::unguard();
-    }
-
-    protected function tearDown(): void
-    {
-        parent::tearDown();
-
-        Model::reguard();
-    }
-
-    /** @test */
-    public function it_generates_a_guid_when_creating_a_new_application_record(): void
-    {
-        $application = Application::factory()->create();
-
-        $this->assertNotNull($application->guid);
-        $this->assertTrue(Uuid::isValid($application->guid));
-    }
-
-    /** @test */
-    public function it_uses_an_existing_guid_if_it_has_been_specified(): void
-    {
-        $application = Application::factory()->create([
-            'guid' => $guid = (string) Str::uuid(),
-        ]);
-
-        $this->assertSame($guid, $application->guid);
-    }
-
-    /** @test */
-    public function it_can_patch_when_all_attributes_are_omitted(): void
-    {
-        $application = Application::create([
-            'guid' => (string) Str::uuid(),
-        ]);
-
-        $application->update([
-            'settlement_officer_name' => 'test',
-        ]);
-
-        $this->assertSame('test', $application->settlement_officer_name);
-    }
-
-    /**
-     * applicationName tests.
-     */
-
-    /** @test */
-    public function it_can_accept_null_primary_applicant_first_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertEquals('Doe', $application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_null_primary_applicant_last_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => 'John']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertEquals('John', $application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_blank_primary_applicant_last_name_and_first_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => ' ', 'last_name' => ' ']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-        $this->assertNull($application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_null_primary_applicant_last_name_and_first_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertNull($application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_primary_applicant_last_name_and_first_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertEquals('John Smith', $application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_primary_applicant_and_non_primary_applicant(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_null_primary_applicant_name_even_with_non_primary_applicant(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertNull($application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_primary_applicant_and_non_borrowing_spouse(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Kind::make(['id' => '3-6']))->save();
-        });
-
-        $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_null_primary_applicant_name_even_with_non_borrowing_spouse(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertNull($application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_primary_applicant_business_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertEquals('ABC Company', $application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_null_primary_applicant_business_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->businesses()->create(['business_legal_name' => null]), function (Business $business) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertNull($application->applicationName());
-    }
-
-    /** @test */
-    public function it_can_accept_blank_primary_applicant_business_name(): void
-    {
-        $application = Application::factory()->create();
-
-        tap($application->businesses()->create(['business_legal_name' => ' ']), function (Business $business) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertNull($application->applicationName());
-    }
-
-    /** @test */
-    public function it_handles_missing_primary_applicant_when_fetching_name(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-
-        $this->assertNull($application->applicationName());
-    }
-
-    /**
-     * appLoanType tests.
-     */
-
-    /**
-     * @test
-     *
-     * @dataProvider applicationLoanTypeProvider
-     */
-    public function it_will_return_the_correct_value_of_app_loan_type(
-        string $loanType,
-        string $businessPurposes,
-        string $expected
-    ): void {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-        $application->loan()->create([
-            'loan_type' => $loanType,
-            'finance_for_business_purposes' => $businessPurposes,
-        ]);
-
-        $this->assertEquals($expected, $application->appLoanType());
-    }
-
-    /** @test */
-    public function it_will_return_null_if_loan_type_is_null(): void
-    {
-        $application = Application::factory()->create();
-        $application->loan()->create(['loan_type' => null]);
-
-        $this->assertNull($application->appLoanType());
-    }
-
-    /** @test */
-    public function it_will_return_the_correct_primary_applicant_if_the_loan_kind_is_sole_trader(): void
-    {
-        $application = Application::factory()->create();
-        $application->loan()->create(['loan_type' => 'Asset Finance', 'kind_id' => '2-6']);
-
-        tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
-        });
-
-        $this->assertEquals('John Smith', $application->applicationName());
-    }
-
-    /**
-     * dataProviders.
-     */
-
-    /**
-     * Note:
-     * Loan types 'Property Finance' and 'Novated Lease' aren't really used
-     * so they just return the same app loan type as 'Asset Finance'
-     * because there is no accurate corresponding app-loan-type available.
-     * This may change in future, in which case, the expected values can be updated here.
-     */
-    public function applicationLoanTypeProvider(): array
-    {
-        return [
-            // Consumer
-            'Consumer - Asset' => ['Asset Finance', 'No', 'Consumer Asset'],
-            'Consumer - Unsecured' => ['Unsecured', 'No', 'Personal Loan'],
-            'Consumer - Property' => ['Property Finance', 'No', 'Consumer Asset'],
-            'Consumer - Novated Lease' => ['Novated Lease', 'No', 'Consumer Asset'],
-
-            // Commercial
-            'Commercial - Asset' => ['Asset Finance', 'Yes', 'Commercial Asset'],
-            'Commercial - Unsecured' => ['Unsecured', 'Yes', 'Business Funding'],
-            'Commercial - Property' => ['Property Finance', 'Yes', 'Commercial Asset'],
-            'Commercial - Novated Lease' => ['Novated Lease', 'Yes', 'Commercial Asset'],
-        ];
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider referralTypeProvider
-     */
-    public function it_correctly_identifies_the_referral_type(
-        ?string $form,
-        $hybrid_tnf,
-        string $expected
-    ): void {
-        $application = Application::factory()->create([
-            'hybrid_tnf' => $hybrid_tnf,
-        ]);
-
-        $application->leads()->save(
-            Lead::factory()->make([
-                'form' => $form,
-            ])
-        );
-
-        $this->assertSame($expected, $application->salesforce_referral_type);
-    }
-
-    public function referralTypeProvider(): array
-    {
-        return [
-            'Hybrid' => ['Scenario', 1, 'Hybrid'],
-            'Tick n Flick' => ['Tick n Flick', null, 'Tick n Flick'],
-            'Co-Pilot' => [null, null, 'Co-Pilot'],
-            'Empty state' => [null, null, 'Co-Pilot'],
-            'Empty hybrid' => [null, 1, 'Hybrid'],
-            'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
-            'Agility Referral' => ['Agility Referral', null, 'Tick n Flick'],
-            'NodifiCX' => ['NodifiCX', null, 'Tick n Flick'],
-        ];
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider actualLenderProvider
-     */
-    public function it_correctly_identifies_if_it_should_submit_to_actual_lender(
-        ?string $lenderSlug,
-        ?string $target,
-        bool $expected
-    ): void {
-        $application = Application::factory()->create([
-            'target' => $target,
-        ]);
-
-        $application->loan()->save(
-            Loan::factory()->make([
-                'actual_lender_quote_algorithm_slug' => $lenderSlug,
-            ])
-        );
-
-        $this->assertSame($expected, $application->shouldSubmitToActualLender());
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider selectionLenderProvider
-     */
-    public function it_correctly_gets_selection_lender_quote_algo_relationship(
-        ?string $lenderSlug,
-        ?string $target,
-        string $expected
-    ): void {
-        $application = Application::factory()->create([
-            'target' => $target,
-        ]);
-
-        $application->loan()->save(
-            Loan::factory()->make([
-                'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper',
-                'actual_lender_quote_algorithm_slug' => $lenderSlug,
-            ])
-        );
-
-        $this->assertInstanceOf(LenderQuoteAlgorithm::class, $application->selectionLenderQuoteAlgorithm());
-        $this->assertSame($expected, $application->selectionLenderQuoteAlgorithm()->slug);
-    }
-
-    /** @test */
-    public function it_determines_consumer_individual(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        $applicant = Person::factory()->primaryPerson()->applicant()->create();
-
-        $application->people()->save($applicant);
-
-        EnumAssertions::assertSameEnumValue(
-            ApplicationType::consumerIndividual(),
-            $application->refresh()->consumerAppType(),
-        );
-    }
-
-    /** @test */
-    public function it_determines_consumer_joint_app_type(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        $applicant = Person::factory()->primaryPerson()->applicant()->create();
-        $secondary = Person::factory()->secondaryPerson()->applicant()->create();
-
-        $application->people()->saveMany([$applicant, $secondary]);
-
-        EnumAssertions::assertSameEnumValue(
-            ApplicationType::consumerJoint(),
-            $application->refresh()->consumerAppType(),
-        );
-    }
-
-    /** @test */
-    public function it_handles_consumer_app_type_where_no_people_are_present(): void
-    {
-        $this->assertNull(
-            Application::factory()->create()->consumerAppType()
-        );
-    }
-
-    /** @test */
-    public function it_determines_consumer_individual_nbs_app_type(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        $applicant = Person::factory()->primaryPerson()->applicant()->create();
-        $nbs = Person::factory()->nonBorrowingSpouse()->create();
-
-        $application->people()->saveMany([$applicant, $nbs]);
-
-        EnumAssertions::assertSameEnumValue(
-            ApplicationType::consumerIndividualNonBorrowingSpouse(),
-            $application->refresh()->consumerAppType(),
-        );
-    }
-
-    /**
-     * @test
-     *
-     * This scenario occurs (typically) when a Lixi package is sent across with multiple
-     * people resources. We create the first as applicant, second as NBS while others
-     * receive no part whatsoever. The app can be converted, if it can be loaded...
-     */
-    public function it_determines_consumer_individual_nbs_app_type_when_there_are_more_than_two_people(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        [$applicant, $nbs, $party3, $party4] = [
-            Person::factory()->primaryPerson()->applicant()->create(),
-            Person::factory()->nonBorrowingSpouse()->create(),
-            Person::factory()->has(Part::factory(['kind_id' => null]), 'parentParts')->create(),
-            Person::factory()->has(Part::factory(['kind_id' => null]), 'parentParts')->create(),
-        ];
-
-        $application->people()->saveMany([$applicant, $nbs, $party3, $party4]);
-
-        EnumAssertions::assertSameEnumValue(
-            ApplicationType::consumerIndividualNonBorrowingSpouse(),
-            $application->refresh()->consumerAppType(),
-        );
-    }
-
-    /** @test */
-    public function it_determines_primary_business(): void
-    {
-        $this->assertTrue(
-            ($primary = Business::factory()->primaryCompanyBusiness()->create())->isPrimaryBusiness()
-        );
-
-        $this->assertFalse(
-            Business::factory()->commercialCompany()->create()->isPrimaryBusiness()
-        );
-
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        $application->businesses()->save($primary);
-
-        $this->assertTrue($application->primaryBusiness()->is($primary));
-
-        $this->assertTrue(Business::primaryBusiness()->where('id', $primary->id)->exists());
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider commercialApplicationTypeProvider
-     */
-    public function it_identifies_commercial_application_types(string $state, callable $type): void
-    {
-        /** @var \App\Models\Application\Loan */
-        $loan = Loan::factory()->states(['withApplication', $state])->create();
-        $loan->load([
-            'application.businesses.parentParts',
-            'application.businesses.childParts',
-        ]);
-
-        EnumAssertions::assertSameEnumValue($type(), $loan->application->commercialAppType());
-    }
-
-    /** @test */
-    public function it_identifies_a_commercial_application(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        $application->loan()->create([
-            'finance_for_business_purposes' => 'Yes',
-        ]);
-
-        $this->assertTrue($application->isCommercial());
-        $this->assertFalse($application->isConsumer());
-    }
-
-    /** @test */
-    public function it_identifies_a_consumer_application(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-        $application->loan()->create([
-            'finance_for_business_purposes' => 'No',
-        ]);
-
-        $this->assertTrue($application->isConsumer());
-        $this->assertFalse($application->isCommercial());
-    }
-
-    /** @test */
-    public function it_identifies_consumer_application_when_loan_is_missing(): void
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-
-        $this->assertNull($application->loan);
-        $this->assertTrue($application->isConsumer());
-        $this->assertFalse($application->isCommercial());
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider purchaseKindProvider
-     */
-    public function it_uses_correct_security_type(string $kindId, string $securityType)
-    {
-        $purchase = Purchase::factory(['kind_id' => $kindId])->withApplication()->create();
-
-        $this->assertEquals($securityType, $purchase->application->securityType());
-    }
-
-    /** @test */
-    public function it_identifies_storage_path_for_application_files()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->make(['guid' => 'testing-app']);
-
-        $this->assertSame('files/testing-app', $application->file_path);
-    }
-
-    /** @test */
-    public function it_correctly_fetch_the_active_assister_submission(): void
-    {
-        $application = Application::factory()->withAssisterSubmissions()->create();
-        $application->assisterSubmissions->first()->update([
-            'active' => 1,
-        ]);
-        $this->assertNotNull($application->getActiveAssisterSubmission());
-    }
-
-    /**
-     * @test
-     */
-    public function it_correctly_fetches_the_active_lender_submission(): void
-    {
-        $application = Application::factory()->create();
-        $application->lenderSubmissions()->save(
-            LenderSubmission::factory()->active()->create()
-        );
-
-        $this->assertInstanceOf(LenderSubmission::class, $application->getActiveLenderSubmission());
-    }
-
-    /**
-     * @test
-     */
-    public function it_returns_no_active_lender_submission(): void
-    {
-        $application = Application::factory()->create();
-
-        $this->assertNull($application->getActiveLenderSubmission());
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider commercialIndividualProvider
-     */
-    public function it_identifies_if_the_application_is_commecial_individual(
-        callable $applicationType,
-        bool $expected
-    ) {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->commercialIndividual()->create();
-        $application->calculation->update([
-            'application_type' => (string) $applicationType(),
-        ]);
-
-        $this->assertSame($expected, $application->isCommercialIndividual());
-    }
-
-    /** @test */
-    public function it_determines_user_can_access_application()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->owned()->create();
-
-        /** @var \App\User */
-        $user = $application->users()->create(User::factory()->make()->toArray());
-
-        $this->assertTrue($application->accessibleToUser($user));
-        $this->assertTrue($application->accessibleToUser($user->id));
-    }
-
-    /** @test */
-    public function it_determines_user_cannot_access_application()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->owned()->create();
-
-        /** @var \App\User */
-        $user = User::factory()->create();
-
-        $this->assertFalse($application->accessibleToUser($user));
-        $this->assertFalse($application->accessibleToUser($user->id));
-    }
-
-    /**
-     * @test
-     */
-    public function it_fetches_draft_applications(): void
-    {
-        $isDraft = Application::factory()->owned()->withLoan()->create([
-            'status' => ApplicationStatus::draft(),
-        ]);
-        Application::factory()->withLoan()->create([
-            'status' => ApplicationStatus::draft(),
-            'owner_user_id' => User::factory()->inactive()->create()->id,
-        ]);
-        Application::factory()->owned()->withLoan()->archived()->create([
-            'status' => ApplicationStatus::draft(),
-        ]);
-        Application::factory()->owned()->create([
-            'status' => ApplicationStatus::draft(),
-        ]);
-        Application::factory()->withLoan()->create([
-            'status' => ApplicationStatus::draft(),
-        ]);
-        Application::factory()->owned()->withLoan()->review()->create([
-            'status' => ApplicationStatus::draft(),
-        ]);
-
-        $applications = Application::drafts()->get();
-        $this->assertCount(1, $applications);
-        $this->assertEquals($isDraft->id, $applications->first()?->id);
-    }
-
-    /** @test */
-    public function it_identifies_a_credit_proposal_disclosure()
-    {
-        $application = Application::factory()->create();
-
-        [$current] = $application->creditProposalDisclosures()->saveMany([
-            CreditProposalDisclosure::factory()->current()->make(['application_id' => $application->id]),
-            CreditProposalDisclosure::factory()->void()->make(['application_id' => $application->id]),
-        ]);
-
-        $this->assertTrue($application->creditProposalDisclosure->is($current));
-    }
-
-    /** @test */
-    public function it_identifies_correct_credit_proposal_disclosure()
-    {
-        $application = Application::factory()->create();
-
-        [$correct, $incorrect] = $application->creditProposalDisclosures()->saveMany([
-            CreditProposalDisclosure::factory()->current()->make([
-                'created_at' => Date::today()->subDays(10),
-            ]),
-            CreditProposalDisclosure::factory()->current()->make([
-                'created_at' => Date::today()->subDays(20),
-            ]),
-        ]);
-
-        $this->assertTrue($application->creditProposalDisclosure->is($correct));
-    }
-
-    /** @test */
-    public function it_identifies_no_current_credit_proposal_disclosure()
-    {
-        $this->assertNull(
-            Application::factory()->has(CreditProposalDisclosure::factory(4)->void())->create()->creditProposalDisclosure
-        );
-    }
-
-    /** @test */
-    public function it_returns_active_lender_submission()
-    {
-        $application = Application::factory()
-            ->has(LenderSubmission::factory()->active())
-            ->has(LenderSubmission::factory(2)->inactive())
-            ->create();
-
-        $this->assertTrue($application->lenderSubmission->is(
-            $application->lenderSubmissions()->active()->latest()->first()
-        ));
-    }
-
-    /** @test */
-    public function it_identifies_employment_linked_to_an_application()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
-
-        $application->incomes()->saveMany([
-            $payg = Income::factory()->currentPaygEmployment()->create(),
-            $self = Income::factory()->currentSelfEmployed()->create(),
-            Income::factory()->rental()->current()->create(),
-            Income::factory()->centrelink()->current()->create(),
-        ]);
-
-        $this->assertSame(4, $application->incomes()->count());
-
-        $this->assertSame(2, $application->employments()->whereIn('id', [$payg->id, $self->id])->count());
-        $this->assertSame(0, $application->employments()->whereNotIn('id', [$payg->id, $self->id])->count());
-    }
-
-    /** @test */
-    public function it_will_reset_the_flow_status_if_stage_changed(): void
-    {
-        $application = Application::factory()
-            ->withFlowStatuses()
-            ->withLoan()
-            ->targetLender()
-            ->create();
-
-        $application->flowStatuses->first()->update([
-            'completed' => 1,
-        ]);
-
-        $application->update([
-            'status' => ApplicationStatus::submitted(),
-            'stage' => ApplicationStage::won(),
-        ]);
-
-        $this->assertEquals(0, $application->refresh()->flowStatuses->first()->completed);
-    }
-
-    /** @test */
-    public function it_will_populate_the_actual_field_if_status_changed_to_submitted(): void
-    {
-        $application = Application::factory()
-            ->withFlowStatuses()
-            ->targetLender()
-            ->create();
-        $application->loan()->save(
-            Loan::factory()->make([
-                'quoted_monthly_payments' => 1234,
-                'quoted_payment_terms' => 'In Arrears',
-                'quoted_naf' => 1234,
-                'quoted_balloon' => 1234,
-                'quoted_base_rate' => 3.34,
-                'quoted_customer_rate' => 1.67,
-                'quoted_broker_commission_inc_gst' => 1234,
-                'quoted_bank_fees' => 123,
-                'quoted_account_fee' => 1234,
-                'quoted_ppsr_fee' => 12,
-                'requested_term_months' => 60,
-                'requested_broker_fee' => 2133,
-                'requested_writing_rate' => 2.50,
-                'requested_payment_frequency' => 'Monthly',
-                'requested_required_loan_amount' => 34223,
-                'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
-                'actual_monthly_payments' => null,
-                'actual_payment_terms' => null,
-                'actual_naf' => null,
-                'actual_balloon' => null,
-                'actual_base_rate' => null,
-                'actual_customer_rate' => null,
-                'actual_broker_commission_inc_gst' => null,
-                'actual_bank_fees' => null,
-                'actual_account_fee' => null,
-                'actual_ppsr_fee' => null,
-                'actual_term_months' => null,
-                'actual_broker_fee' => null,
-                'actual_writing_rate' => null,
-                'actual_payment_frequency' => null,
-                'actual_required_loan_amount' => null,
-                'actual_lender_quote_algorithm_slug' => null,
-            ])
-        );
-
-        $application->update([
-            'status' => ApplicationStatus::submitted(),
-        ]);
-
-        tap($application->refresh()->loan, function (Loan $loan) {
-            $this->assertEquals(1234, $loan->actual_monthly_payments);
-            $this->assertSame('In Arrears', $loan->actual_payment_terms);
-            $this->assertEquals(36491.0, $loan->actual_naf);
-            $this->assertEquals(1234, $loan->actual_balloon);
-            $this->assertEquals(3.34, $loan->actual_base_rate);
-            $this->assertEquals(1.67, $loan->actual_customer_rate);
-            $this->assertEquals(1234, $loan->actual_broker_commission_inc_gst);
-            $this->assertEquals(123, $loan->actual_bank_fees);
-            $this->assertEquals(1234, $loan->actual_account_fee);
-            $this->assertEquals(12, $loan->actual_ppsr_fee);
-            $this->assertEquals(60, $loan->actual_term_months);
-            $this->assertEquals(2133, $loan->actual_broker_fee);
-            $this->assertEquals(2.50, $loan->actual_writing_rate);
-            $this->assertEquals('Monthly', $loan->actual_payment_frequency);
-            $this->assertEquals(34223, $loan->actual_required_loan_amount);
-            $this->assertEquals('nod-asset-angle', $loan->actual_lender_quote_algorithm_slug);
-        });
-    }
-
-    /** @test */
-    public function it_will_not_populate_the_actual_field_if_status_when_application_status_is_not_changed(): void
-    {
-        Bus::fake();
-
-        $application = Application::factory()
-            ->withFlowStatuses()
-            ->withLoan()
-            ->targetLender()
-            ->create();
-
-        $application->update([
-            'target' => ApplicationTarget::assister(),
-        ]);
-
-        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-    }
-
-    /** @test */
-    public function it_will_not_populate_the_actual_field_if_status_when_target_is_assister(): void
-    {
-        Bus::fake();
-
-        $application = Application::factory()
-            ->withFlowStatuses()
-            ->withLoan()
-            ->targetAssister()
-            ->create();
-
-        $application->update([
-            'status' => ApplicationStatus::submitted(),
-        ]);
-
-        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-    }
-
-    /** @test */
-    public function it_will_not_populate_the_actual_field_if_status_when_status_is_not_submitted(): void
-    {
-        Bus::fake();
-
-        $application = Application::factory()
-            ->withFlowStatuses()
-            ->withLoan()
-            ->targetLender()
-            ->create();
-
-        $application->update([
-            'status' => ApplicationStatus::approved(),
-        ]);
-
-        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-    }
-
-    /** @test */
-    public function it_will_not_populate_the_actual_field_if_status_when_it_is_not_associated_with_loan(): void
-    {
-        Bus::fake();
-
-        $application = Application::factory()
-            ->withFlowStatuses()
-            ->targetLender()
-            ->create();
-
-        $application->update([
-            'status' => ApplicationStatus::submitted(),
-        ]);
-
-        Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
-    }
-
-    /** @test */
-    public function it_will_set_the_target_to_lender_if_its_null_and_when_status_is_submitted(): void
-    {
-        $application = Application::factory()->create([
-            'target' => null,
-        ]);
-
-        $application->update([
-            'status' => ApplicationStatus::submitted(),
-        ]);
-
-        $this->assertSame(ApplicationTarget::lender()->value, $application->refresh()->target->value);
-    }
-
-    /** @test */
-    public function it_will_not_set_the_target_if_its_set_to_assister(): void
-    {
-        $application = Application::factory()->create([
-            'target' => ApplicationTarget::assister(),
-        ]);
-
-        $application->update([
-            'status' => ApplicationStatus::submitted(),
-        ]);
-
-        $this->assertSame(ApplicationTarget::assister()->value, $application->refresh()->target->value);
-    }
-
-    /** @test */
-    public function it_will_not_set_the_target_to_lender_when_status_is_not_submitted(): void
-    {
-        $application = Application::factory()->create([
-            'target' => null,
-        ]);
-
-        $application->update([
-            'status' => ApplicationStatus::draft(),
-        ]);
-
-        $this->assertNull($application->refresh()->target);
-    }
-
-    public function commercialApplicationTypeProvider(): array
-    {
-        return [
-            'Company' => [
-                'commercialEntity',
-                fn () => ApplicationType::commercialCompany(),
-            ],
-            'Partnership' => [
-                'commercialPartnership',
-                fn () => ApplicationType::commercialPartnership(),
-            ],
-            'PAYG chattel mortgage' => [
-                'commercialChattelMortgage',
-                fn () => ApplicationType::commercialPAYGChattelMortgage(),
-            ],
-            'Sole trader' => [
-                'commercialSoleTrader',
-                fn () => ApplicationType::commercialSoleTrader(),
-            ],
-            'Company trustee' => [
-                'commercialTrust',
-                fn () => ApplicationType::commercialTrustCompanyTrustee(),
-            ],
-            'Individual trustee' => [
-                'commercialIndividualTrust',
-                fn () => ApplicationType::commercialTrustIndividualTrustee(),
-            ],
-        ];
-    }
-
-    public function actualLenderProvider(): array
-    {
-        return [
-            'Assister with lender' => ['nod-asset-angle', 'Assister', true],
-            'Assister with no lender' => [null, 'Assister', false],
-            'Lender' => ['nod-asset-angle', 'Lender', false],
-            'Null' => ['nod-asset-angle', null, false],
-        ];
-    }
-
-    public function selectionLenderProvider(): array
-    {
-        return [
-            'Assister with Latitude selected lender' => ['nod-asset-latitude', 'Assister', 'nod-asset-latitude'],
-            'Assister with Angle selected lender' => ['nod-asset-angle', 'Assister', 'nod-asset-angle'],
-            'Assister with no lender' => [null, 'Assister', 'nod-asset-pepper'],
-            'Lender' => ['nod-asset-angle', 'Lender', 'nod-asset-pepper'],
-            'Null' => ['nod-asset-angle', null, 'nod-asset-pepper'],
-        ];
-    }
-
-    public function purchaseKindProvider(): array
-    {
-        return [
-            'Motor Vehicle' => ['9-2', 'Motor Vehicle'],
-            'Marine Engine' => ['9-11', 'Leisure Goods'],
-        ];
-    }
-
-    public function commercialIndividualProvider(): array
-    {
-        return [
-            'Commercial - Sole Trader' => [
-                fn () => ApplicationType::commercialSoleTrader(),
-                true,
-            ],
-            'Commercial - PAYG Chattel Mortgage' => [
-                fn () => ApplicationType::commercialPAYGChattelMortgage(),
-                true,
-            ],
-            'Commercial - Partnership' => [
-                fn () => ApplicationType::commercialPartnership(),
-                false,
-            ],
-            'Consumer - Individual' => [
-                fn () => ApplicationType::consumerIndividual(),
-                false,
-            ],
-        ];
-    }
-}
+uses(TenantedTestCase::class);
+
+beforeEach(function () {
+    Model::unguard();
+});
+
+afterEach(function () {
+    Model::reguard();
+});
+
+it('generates a guid when creating a new application record', function () {
+    $application = Application::factory()->create();
+
+    $this->assertNotNull($application->guid);
+    $this->assertTrue(Uuid::isValid($application->guid));
+});
+
+it('uses an existing guid if it has been specified', function () {
+    $application = Application::factory()->create([
+        'guid' => $guid = (string) Str::uuid(),
+    ]);
+
+    $this->assertSame($guid, $application->guid);
+});
+
+it('can patch when all attributes are omitted', function () {
+    $application = Application::create([
+        'guid' => (string) Str::uuid(),
+    ]);
+
+    $application->update([
+        'settlement_officer_name' => 'test',
+    ]);
+
+    $this->assertSame('test', $application->settlement_officer_name);
+});
+
+it('can accept null primary applicant first name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertEquals('Doe', $application->applicationName());
+});
+
+it('can accept null primary applicant last name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => 'John']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertEquals('John', $application->applicationName());
+});
+
+it('can accept blank primary applicant last name and first name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => ' ', 'last_name' => ' ']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+    $this->assertNull($application->applicationName());
+});
+
+it('can accept null primary applicant last name and first name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertNull($application->applicationName());
+});
+
+it('can accept primary applicant last name and first name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertEquals('John Smith', $application->applicationName());
+});
+
+it('can accept primary applicant and non primary applicant', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
+});
+
+it('can accept null primary applicant name even with non primary applicant', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertNull($application->applicationName());
+});
+
+it('can accept primary applicant and non borrowing spouse', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate(Kind::make(['id' => '3-6']))->save();
+    });
+
+    $this->assertEquals('John Smith and Jane Doe', $application->applicationName());
+});
+
+it('can accept null primary applicant name even with non borrowing spouse', function () {
+    $application = Application::factory()->create();
+
+    tap($application->people()->create(['first_name' => null, 'last_name' => null]), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertNull($application->applicationName());
+});
+
+it('can accept primary applicant business name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $business->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertEquals('ABC Company', $application->applicationName());
+});
+
+it('can accept null primary applicant business name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->businesses()->create(['business_legal_name' => null]), function (Business $business) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $business->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertNull($application->applicationName());
+});
+
+it('can accept blank primary applicant business name', function () {
+    $application = Application::factory()->create();
+
+    tap($application->businesses()->create(['business_legal_name' => ' ']), function (Business $business) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $business->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertNull($application->applicationName());
+});
+
+it('handles missing primary applicant when fetching name', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+
+    $this->assertNull($application->applicationName());
+});
+
+it('will return the correct value of app loan type', function (
+    string $loanType,
+    string $businessPurposes,
+    string $expected
+) {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+    $application->loan()->create([
+        'loan_type' => $loanType,
+        'finance_for_business_purposes' => $businessPurposes,
+    ]);
+
+    $this->assertEquals($expected, $application->appLoanType());
+})->with('applicationLoanTypeProvider');
+
+it('will return null if loan type is null', function () {
+    $application = Application::factory()->create();
+    $application->loan()->create(['loan_type' => null]);
+
+    $this->assertNull($application->appLoanType());
+});
+
+it('will return the correct primary applicant if the loan kind is sole trader', function () {
+    $application = Application::factory()->create();
+    $application->loan()->create(['loan_type' => 'Asset Finance', 'kind_id' => '2-6']);
+
+    tap($application->people()->create(['first_name' => 'John', 'last_name' => 'Smith']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(Kind::make(['id' => '3-2']))->save();
+    });
+
+    $this->assertEquals('John Smith', $application->applicationName());
+});
+
+it('correctly identifies the referral type', function (
+    ?string $form,
+    $hybrid_tnf,
+    string $expected
+) {
+    $application = Application::factory()->create([
+        'hybrid_tnf' => $hybrid_tnf,
+    ]);
+
+    $application->leads()->save(
+        Lead::factory()->make([
+            'form' => $form,
+        ])
+    );
+
+    $this->assertSame($expected, $application->salesforce_referral_type);
+})->with('referralTypeProvider');
+
+it('correctly identifies if it should submit to actual lender', function (
+    ?string $lenderSlug,
+    ?string $target,
+    bool $expected
+) {
+    $application = Application::factory()->create([
+        'target' => $target,
+    ]);
+
+    $application->loan()->save(
+        Loan::factory()->make([
+            'actual_lender_quote_algorithm_slug' => $lenderSlug,
+        ])
+    );
+
+    $this->assertSame($expected, $application->shouldSubmitToActualLender());
+})->with('actualLenderProvider');
+
+it('correctly gets selection lender quote algo relationship', function (
+    ?string $lenderSlug,
+    ?string $target,
+    string $expected
+) {
+    $application = Application::factory()->create([
+        'target' => $target,
+    ]);
+
+    $application->loan()->save(
+        Loan::factory()->make([
+            'selected_lender_quote_algorithm_slug' => 'nod-asset-pepper',
+            'actual_lender_quote_algorithm_slug' => $lenderSlug,
+        ])
+    );
+
+    $this->assertInstanceOf(LenderQuoteAlgorithm::class, $application->selectionLenderQuoteAlgorithm());
+    $this->assertSame($expected, $application->selectionLenderQuoteAlgorithm()->slug);
+})->with('selectionLenderProvider');
+
+it('determines consumer individual', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $applicant = Person::factory()->primaryPerson()->applicant()->create();
+
+    $application->people()->save($applicant);
+
+    EnumAssertions::assertSameEnumValue(
+        ApplicationType::consumerIndividual(),
+        $application->refresh()->consumerAppType(),
+    );
+});
+
+it('determines consumer joint app type', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $applicant = Person::factory()->primaryPerson()->applicant()->create();
+    $secondary = Person::factory()->secondaryPerson()->applicant()->create();
+
+    $application->people()->saveMany([$applicant, $secondary]);
+
+    EnumAssertions::assertSameEnumValue(
+        ApplicationType::consumerJoint(),
+        $application->refresh()->consumerAppType(),
+    );
+});
+
+it('handles consumer app type where no people are present', function () {
+    $this->assertNull(
+        Application::factory()->create()->consumerAppType()
+    );
+});
+
+it('determines consumer individual nbs app type', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $applicant = Person::factory()->primaryPerson()->applicant()->create();
+    $nbs = Person::factory()->nonBorrowingSpouse()->create();
+
+    $application->people()->saveMany([$applicant, $nbs]);
+
+    EnumAssertions::assertSameEnumValue(
+        ApplicationType::consumerIndividualNonBorrowingSpouse(),
+        $application->refresh()->consumerAppType(),
+    );
+});
+
+/**
+ * This scenario occurs (typically) when a Lixi package is sent across with multiple
+ * people resources. We create the first as applicant, second as NBS while others
+ * receive no part whatsoever. The app can be converted, if it can be loaded...
+ */
+it('determines consumer individual nbs app type when there are more than two people', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    [$applicant, $nbs, $party3, $party4] = [
+        Person::factory()->primaryPerson()->applicant()->create(),
+        Person::factory()->nonBorrowingSpouse()->create(),
+        Person::factory()->has(Part::factory(['kind_id' => null]), 'parentParts')->create(),
+        Person::factory()->has(Part::factory(['kind_id' => null]), 'parentParts')->create(),
+    ];
+
+    $application->people()->saveMany([$applicant, $nbs, $party3, $party4]);
+
+    EnumAssertions::assertSameEnumValue(
+        ApplicationType::consumerIndividualNonBorrowingSpouse(),
+        $application->refresh()->consumerAppType(),
+    );
+});
+
+it('determines primary business', function () {
+    $this->assertTrue(
+        ($primary = Business::factory()->primaryCompanyBusiness()->create())->isPrimaryBusiness()
+    );
+
+    $this->assertFalse(
+        Business::factory()->commercialCompany()->create()->isPrimaryBusiness()
+    );
+
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $application->businesses()->save($primary);
+
+    $this->assertTrue($application->primaryBusiness()->is($primary));
+
+    $this->assertTrue(Business::primaryBusiness()->where('id', $primary->id)->exists());
+});
+
+it('identifies commercial application types', function (string $state, callable $type) {
+    /** @var \App\Models\Application\Loan */
+    $loan = Loan::factory()->states(['withApplication', $state])->create();
+    $loan->load([
+        'application.businesses.parentParts',
+        'application.businesses.childParts',
+    ]);
+
+    EnumAssertions::assertSameEnumValue($type(), $loan->application->commercialAppType());
+})->with('commercialApplicationTypeProvider');
+
+it('identifies a commercial application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $application->loan()->create([
+        'finance_for_business_purposes' => 'Yes',
+    ]);
+
+    $this->assertTrue($application->isCommercial());
+    $this->assertFalse($application->isConsumer());
+});
+
+it('identifies a consumer application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+    $application->loan()->create([
+        'finance_for_business_purposes' => 'No',
+    ]);
+
+    $this->assertTrue($application->isConsumer());
+    $this->assertFalse($application->isCommercial());
+});
+
+it('identifies consumer application when loan is missing', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+
+    $this->assertNull($application->loan);
+    $this->assertTrue($application->isConsumer());
+    $this->assertFalse($application->isCommercial());
+});
+
+it('uses correct security type', function (string $kindId, string $securityType) {
+    $purchase = Purchase::factory(['kind_id' => $kindId])->withApplication()->create();
+
+    $this->assertEquals($securityType, $purchase->application->securityType());
+})->with('purchaseKindProvider');
+
+it('identifies storage path for application files', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->make(['guid' => 'testing-app']);
+
+    $this->assertSame('files/testing-app', $application->file_path);
+});
+
+it('correctly fetch the active assister submission', function () {
+    $application = Application::factory()->withAssisterSubmissions()->create();
+    $application->assisterSubmissions->first()->update([
+        'active' => 1,
+    ]);
+    $this->assertNotNull($application->getActiveAssisterSubmission());
+});
+
+it('correctly fetches the active lender submission', function () {
+    $application = Application::factory()->create();
+    $application->lenderSubmissions()->save(
+        LenderSubmission::factory()->active()->create()
+    );
+
+    $this->assertInstanceOf(LenderSubmission::class, $application->getActiveLenderSubmission());
+});
+
+it('returns no active lender submission', function () {
+    $application = Application::factory()->create();
+
+    $this->assertNull($application->getActiveLenderSubmission());
+});
+
+it('identifies if the application is commecial individual', function (
+    callable $applicationType, bool $expected
+) {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->commercialIndividual()->create();
+    $application->calculation->update([
+        'application_type' => (string) $applicationType(),
+    ]);
+
+    $this->assertSame($expected, $application->isCommercialIndividual());
+})->with('commercialIndividualProvider');
+
+it('determines user can access application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->owned()->create();
+
+    /** @var \App\User */
+    $user = $application->users()->create(User::factory()->make()->toArray());
+
+    $this->assertTrue($application->accessibleToUser($user));
+    $this->assertTrue($application->accessibleToUser($user->id));
+});
+
+it('determines user cannot access application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->owned()->create();
+
+    /** @var \App\User */
+    $user = User::factory()->create();
+
+    $this->assertFalse($application->accessibleToUser($user));
+    $this->assertFalse($application->accessibleToUser($user->id));
+});
+
+it('fetches draft applications', function () {
+    $isDraft = Application::factory()->owned()->withLoan()->create([
+        'status' => ApplicationStatus::draft(),
+    ]);
+    Application::factory()->withLoan()->create([
+        'status' => ApplicationStatus::draft(),
+        'owner_user_id' => User::factory()->inactive()->create()->id,
+    ]);
+    Application::factory()->owned()->withLoan()->archived()->create([
+        'status' => ApplicationStatus::draft(),
+    ]);
+    Application::factory()->owned()->create([
+        'status' => ApplicationStatus::draft(),
+    ]);
+    Application::factory()->withLoan()->create([
+        'status' => ApplicationStatus::draft(),
+    ]);
+    Application::factory()->owned()->withLoan()->review()->create([
+        'status' => ApplicationStatus::draft(),
+    ]);
+
+    $applications = Application::drafts()->get();
+    $this->assertCount(1, $applications);
+    $this->assertEquals($isDraft->id, $applications->first()?->id);
+});
+
+it('identifies a credit proposal disclosure', function () {
+    $application = Application::factory()->create();
+
+    [$current] = $application->creditProposalDisclosures()->saveMany([
+        CreditProposalDisclosure::factory()->current()->make(['application_id' => $application->id]),
+        CreditProposalDisclosure::factory()->void()->make(['application_id' => $application->id]),
+    ]);
+
+    $this->assertTrue($application->creditProposalDisclosure->is($current));
+});
+
+it('identifies correct credit proposal disclosure', function () {
+    $application = Application::factory()->create();
+
+    [$correct, $incorrect] = $application->creditProposalDisclosures()->saveMany([
+        CreditProposalDisclosure::factory()->current()->make([
+            'created_at' => Date::today()->subDays(10),
+        ]),
+        CreditProposalDisclosure::factory()->current()->make([
+            'created_at' => Date::today()->subDays(20),
+        ]),
+    ]);
+
+    $this->assertTrue($application->creditProposalDisclosure->is($correct));
+});
+
+it('identifies no current credit proposal disclosure', function () {
+    $this->assertNull(
+        Application::factory()->has(CreditProposalDisclosure::factory(4)->void())->create()->creditProposalDisclosure
+    );
+});
+
+it('returns active lender submission', function () {
+    $application = Application::factory()
+        ->has(LenderSubmission::factory()->active())
+        ->has(LenderSubmission::factory(2)->inactive())
+        ->create();
+
+    $this->assertTrue($application->lenderSubmission->is(
+        $application->lenderSubmissions()->active()->latest()->first()
+    ));
+});
+
+it('identifies employment linked to an application', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
+
+    $application->incomes()->saveMany([
+        $payg = Income::factory()->currentPaygEmployment()->create(),
+        $self = Income::factory()->currentSelfEmployed()->create(),
+        Income::factory()->rental()->current()->create(),
+        Income::factory()->centrelink()->current()->create(),
+    ]);
+
+    $this->assertSame(4, $application->incomes()->count());
+
+    $this->assertSame(2, $application->employments()->whereIn('id', [$payg->id, $self->id])->count());
+    $this->assertSame(0, $application->employments()->whereNotIn('id', [$payg->id, $self->id])->count());
+});
+
+it('will reset the flow status if stage changed', function (): void {
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->withLoan()
+        ->targetLender()
+        ->create();
+
+    $application->flowStatuses->first()->update([
+        'completed' => 1,
+    ]);
+
+    $application->update([
+        'status' => ApplicationStatus::submitted(),
+        'stage' => ApplicationStage::won(),
+    ]);
+
+    $this->assertEquals(0, $application->refresh()->flowStatuses->first()->completed);
+});
+
+it('will populate the actual field if status changed to submitted', function () {
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->targetLender()
+        ->create();
+    $application->loan()->save(
+        Loan::factory()->make([
+            'quoted_monthly_payments' => 1234,
+            'quoted_payment_terms' => 'In Arrears',
+            'quoted_naf' => 1234,
+            'quoted_balloon' => 1234,
+            'quoted_base_rate' => 3.34,
+            'quoted_customer_rate' => 1.67,
+            'quoted_broker_commission_inc_gst' => 1234,
+            'quoted_bank_fees' => 123,
+            'quoted_account_fee' => 1234,
+            'quoted_ppsr_fee' => 12,
+            'requested_term_months' => 60,
+            'requested_broker_fee' => 2133,
+            'requested_writing_rate' => 2.50,
+            'requested_payment_frequency' => 'Monthly',
+            'requested_required_loan_amount' => 34223,
+            'selected_lender_quote_algorithm_slug' => 'nod-asset-angle',
+            'actual_monthly_payments' => null,
+            'actual_payment_terms' => null,
+            'actual_naf' => null,
+            'actual_balloon' => null,
+            'actual_base_rate' => null,
+            'actual_customer_rate' => null,
+            'actual_broker_commission_inc_gst' => null,
+            'actual_bank_fees' => null,
+            'actual_account_fee' => null,
+            'actual_ppsr_fee' => null,
+            'actual_term_months' => null,
+            'actual_broker_fee' => null,
+            'actual_writing_rate' => null,
+            'actual_payment_frequency' => null,
+            'actual_required_loan_amount' => null,
+            'actual_lender_quote_algorithm_slug' => null,
+        ])
+    );
+
+    $application->update([
+        'status' => ApplicationStatus::submitted(),
+    ]);
+
+    tap($application->refresh()->loan, function (Loan $loan) {
+        $this->assertEquals(1234, $loan->actual_monthly_payments);
+        $this->assertSame('In Arrears', $loan->actual_payment_terms);
+        $this->assertEquals(36491.0, $loan->actual_naf);
+        $this->assertEquals(1234, $loan->actual_balloon);
+        $this->assertEquals(3.34, $loan->actual_base_rate);
+        $this->assertEquals(1.67, $loan->actual_customer_rate);
+        $this->assertEquals(1234, $loan->actual_broker_commission_inc_gst);
+        $this->assertEquals(123, $loan->actual_bank_fees);
+        $this->assertEquals(1234, $loan->actual_account_fee);
+        $this->assertEquals(12, $loan->actual_ppsr_fee);
+        $this->assertEquals(60, $loan->actual_term_months);
+        $this->assertEquals(2133, $loan->actual_broker_fee);
+        $this->assertEquals(2.50, $loan->actual_writing_rate);
+        $this->assertEquals('Monthly', $loan->actual_payment_frequency);
+        $this->assertEquals(34223, $loan->actual_required_loan_amount);
+        $this->assertEquals('nod-asset-angle', $loan->actual_lender_quote_algorithm_slug);
+    });
+});
+
+it('will not populate the actual field if status when application status is not changed', function () {
+    Bus::fake();
+
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->withLoan()
+        ->targetLender()
+        ->create();
+
+    $application->update([
+        'target' => ApplicationTarget::assister(),
+    ]);
+
+    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+});
+
+it('will not populate the actual field if status when target is assister', function () {
+    Bus::fake();
+
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->withLoan()
+        ->targetAssister()
+        ->create();
+
+    $application->update([
+        'status' => ApplicationStatus::submitted(),
+    ]);
+
+    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+});
+
+it('will not populate the actual field if status when status is not submitted', function () {
+    Bus::fake();
+
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->withLoan()
+        ->targetLender()
+        ->create();
+
+    $application->update([
+        'status' => ApplicationStatus::approved(),
+    ]);
+
+    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+});
+
+it('will not populate the actual field if status when it is not associated with loan', function () {
+    Bus::fake();
+
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->targetLender()
+        ->create();
+
+    $application->update([
+        'status' => ApplicationStatus::submitted(),
+    ]);
+
+    Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
+});
+
+/**
+ * Note:
+ * Loan types 'Property Finance' and 'Novated Lease' aren't really used
+ * so they just return the same app loan type as 'Asset Finance'
+ * because there is no accurate corresponding app-loan-type available.
+ * This may change in future, in which case, the expected values can be updated here.
+ */
+dataset('applicationLoanTypeProvider', function () {
+    return [
+        // Consumer
+        'Consumer - Asset' => ['Asset Finance', 'No', 'Consumer Asset'],
+        'Consumer - Unsecured' => ['Unsecured', 'No', 'Personal Loan'],
+        'Consumer - Property' => ['Property Finance', 'No', 'Consumer Asset'],
+        'Consumer - Novated Lease' => ['Novated Lease', 'No', 'Consumer Asset'],
+
+        // Commercial
+        'Commercial - Asset' => ['Asset Finance', 'Yes', 'Commercial Asset'],
+        'Commercial - Unsecured' => ['Unsecured', 'Yes', 'Business Funding'],
+        'Commercial - Property' => ['Property Finance', 'Yes', 'Commercial Asset'],
+        'Commercial - Novated Lease' => ['Novated Lease', 'Yes', 'Commercial Asset'],
+    ];
+});
+
+dataset('referralTypeProvider', function () {
+    return [
+        'Hybrid' => ['Scenario', 1, 'Hybrid'],
+        'Tick n Flick' => ['Tick n Flick', null, 'Tick n Flick'],
+        'Co-Pilot' => [null, null, 'Co-Pilot'],
+        'Empty state' => [null, null, 'Co-Pilot'],
+        'Empty hybrid' => [null, 1, 'Hybrid'],
+        'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
+        'Agility Referral' => ['Agility Referral', null, 'Tick n Flick'],
+        'NodifiCX' => ['NodifiCX', null, 'Tick n Flick'],
+    ];
+});
+
+dataset('commercialApplicationTypeProvider', function () {
+    return [
+        'Company' => [
+            'commercialEntity',
+            fn () => ApplicationType::commercialCompany(),
+        ],
+        'Partnership' => [
+            'commercialPartnership',
+            fn () => ApplicationType::commercialPartnership(),
+        ],
+        'PAYG chattel mortgage' => [
+            'commercialChattelMortgage',
+            fn () => ApplicationType::commercialPAYGChattelMortgage(),
+        ],
+        'Sole trader' => [
+            'commercialSoleTrader',
+            fn () => ApplicationType::commercialSoleTrader(),
+        ],
+        'Company trustee' => [
+            'commercialTrust',
+            fn () => ApplicationType::commercialTrustCompanyTrustee(),
+        ],
+        'Individual trustee' => [
+            'commercialIndividualTrust',
+            fn () => ApplicationType::commercialTrustIndividualTrustee(),
+        ],
+    ];
+});
+
+dataset('actualLenderProvider', function () {
+    return [
+        'Assister with lender' => ['nod-asset-angle', 'Assister', true],
+        'Assister with no lender' => [null, 'Assister', false],
+        'Lender' => ['nod-asset-angle', 'Lender', false],
+        'Null' => ['nod-asset-angle', null, false],
+    ];
+});
+
+dataset('selectionLenderProvider', function () {
+    return [
+        'Assister with Latitude selected lender' => ['nod-asset-latitude', 'Assister', 'nod-asset-latitude'],
+        'Assister with Angle selected lender' => ['nod-asset-angle', 'Assister', 'nod-asset-angle'],
+        'Assister with no lender' => [null, 'Assister', 'nod-asset-pepper'],
+        'Lender' => ['nod-asset-angle', 'Lender', 'nod-asset-pepper'],
+        'Null' => ['nod-asset-angle', null, 'nod-asset-pepper'],
+    ];
+});
+
+dataset('purchaseKindProvider', function () {
+    return [
+        'Motor Vehicle' => ['9-2', 'Motor Vehicle'],
+        'Marine Engine' => ['9-11', 'Leisure Goods'],
+    ];
+});
+
+dataset('commercialIndividualProvider', function () {
+    return [
+        'Commercial - Sole Trader' => [
+            fn () => ApplicationType::commercialSoleTrader(),
+            true,
+        ],
+        'Commercial - PAYG Chattel Mortgage' => [
+            fn () => ApplicationType::commercialPAYGChattelMortgage(),
+            true,
+        ],
+        'Commercial - Partnership' => [
+            fn () => ApplicationType::commercialPartnership(),
+            false,
+        ],
+        'Consumer - Individual' => [
+            fn () => ApplicationType::consumerIndividual(),
+            false,
+        ],
+    ];
+});

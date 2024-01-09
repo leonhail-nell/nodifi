@@ -14,7 +14,7 @@ class BankStatementTest extends IndividualDocumentTest
 {
     protected static string $document = BankStatement::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

@@ -33,7 +33,7 @@ class CreditProposalDisclosure extends Model
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
-        'lender_id' => 'string',
+        'lender_id' => 'integer',
         'status' => CreditProposalDisclosureStatus::class,
         'tmd_client_fit' => 'boolean',
         'referral_payment' => 'boolean',

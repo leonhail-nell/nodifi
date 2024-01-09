@@ -1,32 +1,22 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Expense;
 use App\Models\Application\Expense as NodifiExpense;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class ExpenseTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_expenses()
-    {
-        $this->application->primaryApplicant()->expenses()->delete();
+it('correctly maps expenses', function () {
+    $this->application->primaryApplicant()->expenses()->delete();
 
-        $this->application->primaryApplicant()->expenses()->save(
-            NodifiExpense::factory()->mortgageInvestment()->create()
-        );
+    $this->application->primaryApplicant()->expenses()->save(
+        NodifiExpense::factory()->mortgageInvestment()->create()
+    );
 
-        $this->assertMatchesJsonSnapshot(Expense::fromExpense($this->application->primaryApplicant()->expenses()->first())->toArray());
-
-    }
-}
+    expect(
+        Expense::fromExpense($this->application->primaryApplicant()->expenses()->first())->toArray()
+    )->toMatchSnapshot();
+});

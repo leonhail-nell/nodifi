@@ -1,0 +1,16 @@
+{
+  "statusCode": 202,
+  "headers": {
+    "Content-Length": "0",
+    "Strict-Transport-Security": "max-age=2592000max-age=62536000; includeSubDomains; preload",
+    "Request-Context": "appId=",
+    "api-supported-versions": "2.0",
+    "X-WISR-Correlation-ID": "e6c5b494-25e2-48f3-9848-d894695c79e6",
+    "X-Cache": "CONFIG_NOCACHE",
+    "X-Azure-Ref": "0+LVuZQAAAACtC5iUOhcVSI6wMRl9hb0iU1lEMDNFREdFMTgxOAAyYmY1YWU1Zi1iNzYzLTQ5MGYtYjE4NC0yM2QwMzExM2ZhZjM=",
+    "X-APIM-Debug-RateLimit-RemainingCalls": "9",
+    "X-APIM-Debug-RateLimit-TotalCalls": "10",
+    "Date": "Tue, 05 Dec 2023 05:32:39 GMT"
+  },
+  "data": ""
+}

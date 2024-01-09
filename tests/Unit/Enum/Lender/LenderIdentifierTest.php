@@ -23,7 +23,7 @@ class LenderIdentifierTest extends TestCase
         $this->assertSame($hemsLender, $identifier->hemsLender());
     }
 
-    public function lenderIdentifierProvider(): iterable
+    public static function lenderIdentifierProvider(): iterable
     {
         yield 'ACL' => ['ACL', 'lender-logo-afs', Lender::MACQUARIE];
         yield 'AFS' => ['AFS', 'lender-logo-afs', Lender::MACQUARIE];

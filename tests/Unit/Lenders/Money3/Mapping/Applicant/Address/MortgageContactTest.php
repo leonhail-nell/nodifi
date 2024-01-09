@@ -1,55 +1,40 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping\Applicant\Address;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Address\MortgageContact;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class MortgageContactTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_mortgage_contact()
-    {
-        $occupancy = Occupancy::factory()
-            ->current()
-            ->ownerOccupied()
-            ->for(Person::factory()->has(Liability::factory()->mortgageOwner()))
-            ->create();
+it('correctly maps mortgage contact', function () {
+    $occupancy = Occupancy::factory()
+        ->current()
+        ->ownerOccupied()
+        ->for(Person::factory()->has(Liability::factory()->mortgageOwner()))
+        ->create();
 
-        $this->assertMatchesJsonSnapshot(MortgageContact::fromResidentialSituation($occupancy)->toArray());
-    }
+    expect(MortgageContact::fromResidentialSituation($occupancy)->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_returns_null_when_occupancy_is_not_mortgage_occupied()
-    {
-        $occupancy = Occupancy::factory()
-            ->current()
-            ->rentingAgent()
-            ->create();
+it('returns null when occupancy is not mortgage occupied', function () {
+    $occupancy = Occupancy::factory()
+        ->current()
+        ->rentingAgent()
+        ->create();
 
-        $this->assertNull(MortgageContact::fromResidentialSituation($occupancy));
-    }
+    expect(MortgageContact::fromResidentialSituation($occupancy))->toBeNull();
+});
 
-    /** @test */
-    public function it_returns_null_when_occupancy_is_not_current()
-    {
-        $occupancy = Occupancy::factory()
-            ->previous()
-            ->ownerOccupied()
-            ->create();
+it('returns null when occupancy is not current', function () {
+    $occupancy = Occupancy::factory()
+        ->previous()
+        ->ownerOccupied()
+        ->create();
 
-        $this->assertNull(MortgageContact::fromResidentialSituation($occupancy));
-    }
-}
+    expect(MortgageContact::fromResidentialSituation($occupancy))->toBeNull();
+});

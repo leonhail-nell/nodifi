@@ -212,10 +212,7 @@
     "data": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "type",
-        "output"
-      ],
+      "required": ["type", "output"],
       "properties": {
         "type": {
           "type": "string",
@@ -252,79 +249,49 @@
                   "additionalProperties": false,
                   "properties": {
                     "created-by-user-id": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "format": "int64",
                       "example": "1"
                     },
                     "active": {
                       "type": "integer",
-                      "enum": [
-                        1,
-                        0
-                      ]
+                      "enum": [1, 0]
                     },
                     "first-name": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "last-name": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "preferred-name": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "state": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "username": {
                       "type": "string"
                     },
                     "phone": {
-                      "type": [
-                        "string",
-                        "null"
-                      ]
+                      "type": ["string", "null"]
                     },
                     "email": {
                       "type": "string"
                     },
                     "email-verified-at": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "pattern": "\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}",
                       "example": "2023-05-05 23:59:59",
                       "readOnly": true
                     },
                     "default-group-id": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "format": "int64",
                       "example": "1"
                     },
                     "two-factor-confirmed": {
                       "type": "integer",
-                      "enum": [
-                        1,
-                        0
-                      ]
+                      "enum": [1, 0]
                     }
                   }
                 }
@@ -342,10 +309,7 @@
                 "data": {
                   "type": "array",
                   "items": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": ["object", "null"],
                     "additionalProperties": false,
                     "properties": {
                       "type": {
@@ -458,21 +422,11 @@
                       "type": "integer"
                     },
                     "can-select-integrations": {
-                      "type": [
-                        "integer",
-                        "null"
-                      ],
-                      "enum": [
-                        null,
-                        1,
-                        0
-                      ]
+                      "type": ["integer", "null"],
+                      "enum": [null, 1, 0]
                     },
                     "restrict-to-lightning-lenders": {
-                      "type": [
-                        "array",
-                        "null"
-                      ]
+                      "type": ["array", "null"]
                     }
                   }
                 }
@@ -490,10 +444,7 @@
                 "data": {
                   "type": "array",
                   "items": {
-                    "type": [
-                      "object",
-                      "null"
-                    ]
+                    "type": ["object", "null"]
                   }
                 }
               }
@@ -510,10 +461,7 @@
                 "data": {
                   "type": "array",
                   "items": {
-                    "type": [
-                      "object",
-                      "null"
-                    ],
+                    "type": ["object", "null"],
                     "additionalProperties": false,
                     "properties": {
                       "type": {
@@ -535,57 +483,36 @@
                             "type": "string"
                           },
                           "group-type": {
-                            "type": [
-                              "null",
-                              "string"
-                            ]
+                            "type": ["null", "string"]
                           },
                           "can-own-applications": {
                             "type": "integer"
                           },
                           "parent-id": {
-                            "type": [
-                              "string",
-                              "null"
-                            ],
+                            "type": ["string", "null"],
                             "format": "int64",
                             "example": "1"
                           },
                           "organisation-id": {
-                            "type": [
-                              "string",
-                              "null"
-                            ],
+                            "type": ["string", "null"],
                             "format": "int64",
                             "example": "1"
                           },
                           "active-theme-id": {
-                            "type": [
-                              "string",
-                              "null"
-                            ],
+                            "type": ["string", "null"],
                             "format": "int64",
                             "example": "1"
                           },
                           "active-email-theme-id": {
-                            "type": [
-                              "string",
-                              "null"
-                            ],
+                            "type": ["string", "null"],
                             "format": "int64",
                             "example": "1"
                           },
                           "settings": {
-                            "type": [
-                              "null",
-                              "object"
-                            ]
+                            "type": ["null", "object"]
                           },
                           "crm": {
-                            "type": [
-                              "null",
-                              "string"
-                            ]
+                            "type": ["null", "string"]
                           }
                         }
                       }
@@ -595,10 +522,7 @@
               }
             },
             "active-theme": {
-              "type": [
-                "object",
-                "null"
-              ],
+              "type": ["object", "null"],
               "additionalProperties": false,
               "properties": {
                 "type": {
@@ -614,10 +538,7 @@
                   "additionalProperties": false,
                   "properties": {
                     "organisation-id": {
-                      "type": [
-                        "string",
-                        "null"
-                      ],
+                      "type": ["string", "null"],
                       "format": "int64",
                       "example": "1"
                     },
@@ -636,8 +557,5 @@
       }
     }
   },
-  "required": [
-    "message",
-    "data"
-  ]
+  "required": ["message", "data"]
 }

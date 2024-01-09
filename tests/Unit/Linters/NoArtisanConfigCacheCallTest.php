@@ -65,7 +65,7 @@ class NoArtisanConfigCacheCallTest extends TestCase
         $this->assertSame($shouldPrompt, ! empty($lints));
     }
 
-    public function artisanCommandsProvider(): array
+    public static function artisanCommandsProvider(): array
     {
         return [
             'config:cache' => ["Artisan::call('config:cache');", true],

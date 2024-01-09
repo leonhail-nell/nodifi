@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Jobs\SimpleKyc;
 
 use App\Jobs\CheckSimpleKycApplicationStatus;
@@ -14,145 +16,127 @@ use Saloon;
 use Saloon\Http\Faking\MockResponse;
 use Tests\TenantedTestCase;
 
-class CheckSimpleKycApplicationStatusTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_handles_a_successful_lookup()
-    {
-        Bus::fake([
-            CheckSimpleKycApplicationStatus::class,
-        ]);
+uses(TenantedTestCase::class);
 
-        Saloon::fake([
-            // First execution
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-getApplicationData-rosa-veritas'), 200),
-        ]);
+it('handles a successful lookup', function () {
+    Bus::fake([
+        CheckSimpleKycApplicationStatus::class,
+    ]);
 
-        $kycLookup = KycLookup::factory()->inProgress()->create([
-            'entity' => 'ROSA VERITAS INC',
-            'abn' => '54007507002',
-            'acn' => null,
-        ]);
+    Saloon::fake([
+        // First execution
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-getApplicationData-rosa-veritas'), 200),
+    ]);
 
-        App::make(CheckSimpleKycApplicationStatus::class, [
-            'kycLookup' => $kycLookup,
-        ])->handle(App::make(Client::class));
+    $kycLookup = KycLookup::factory()->inProgress()->create([
+        'entity' => 'ROSA VERITAS INC',
+        'abn' => '54007507002',
+        'acn' => null,
+    ]);
 
-        tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
-            $this->assertTrue($kycLookup->isComplete());
-            $this->assertTrue($kycLookup->isFinalised());
+    App::make(CheckSimpleKycApplicationStatus::class, [
+        'kycLookup' => $kycLookup,
+    ])->handle(App::make(Client::class));
 
-            $this->assertSame('54007507002', $kycLookup->abn);
-            $this->assertSame('007507002', $kycLookup->acn);
-        });
+    tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
+        $this->assertTrue($kycLookup->isComplete());
+        $this->assertTrue($kycLookup->isFinalised());
 
-        Bus::assertNotDispatched(CheckSimpleKycApplicationStatus::class);
-    }
+        $this->assertSame('54007507002', $kycLookup->abn);
+        $this->assertSame('007507002', $kycLookup->acn);
+    });
 
-    /**
-     * @test
-     *
-     * @dataProvider finalisedLookupProvider
-     */
-    public function it_does_not_send_request_if_lookup_is_finalised(LookupStatus $status)
-    {
-        Saloon::fake([
-            '*' => MockResponse::make([], 200),
-        ]);
+    Bus::assertNotDispatched(CheckSimpleKycApplicationStatus::class);
+});
 
-        App::make(CheckSimpleKycApplicationStatus::class, [
-            'kycLookup' => KycLookup::factory()->make([
-                'status' => $status,
-            ]),
-        ])->handle(App::make(Client::class));
+it('does not send request if lookup is finalised', function (LookupStatus $status) {
+    Saloon::fake([
+        '*' => MockResponse::make([], 200),
+    ]);
 
-        Saloon::assertNothingSent();
-    }
+    App::make(CheckSimpleKycApplicationStatus::class, [
+        'kycLookup' => KycLookup::factory()->make([
+            'status' => $status,
+        ]),
+    ])->handle(App::make(Client::class));
 
-    /** @test */
-    public function it_expires_a_lookup_after_a_timeout()
-    {
-        Bus::fake([
-            CheckSimpleKycApplicationStatus::class,
-        ]);
+    Saloon::assertNothingSent();
+})->with([
+    'Complete' => [LookupStatus::Complete],
+    'Failed' => [LookupStatus::Failed],
+    'Expired' => [LookupStatus::Expired],
+]);
 
-        Carbon::setTestNow('2023-04-19 11:24:00');
+it('expires a lookup after a timeout', function () {
+    Bus::fake([
+        CheckSimpleKycApplicationStatus::class,
+    ]);
 
-        Saloon::fake([
-            // First execution
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
+    Carbon::setTestNow('2023-04-19 11:24:00');
 
-            // Second execution
-            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
-        ]);
+    Saloon::fake([
+        // First execution
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
 
-        $kycLookup = KycLookup::factory()->pending()->create();
+        // Second execution
+        new MockResponse($this->fixture('simplekyc-verify-api-response-invalid-incomplete'), 400),
+    ]);
 
-        App::make(CheckSimpleKycApplicationStatus::class, [
-            'kycLookup' => $kycLookup,
-        ])->handle(App::make(Client::class));
+    $kycLookup = KycLookup::factory()->pending()->create();
 
-        tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
-            $this->assertTrue($kycLookup->status === LookupStatus::InProgress);
-            $this->assertFalse($kycLookup->isFinalised());
-            $this->assertFalse($kycLookup->isComplete());
-            $this->assertFalse($kycLookup->shouldExpire());
-        });
+    App::make(CheckSimpleKycApplicationStatus::class, [
+        'kycLookup' => $kycLookup,
+    ])->handle(App::make(Client::class));
 
-        $this->travel((KycLookup::EXPIRE_IN_MINUTES * 60) + 1)->seconds();
+    tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
+        $this->assertTrue($kycLookup->status === LookupStatus::InProgress);
+        $this->assertFalse($kycLookup->isFinalised());
+        $this->assertFalse($kycLookup->isComplete());
+        $this->assertFalse($kycLookup->shouldExpire());
+    });
 
-        App::make(CheckSimpleKycApplicationStatus::class, [
-            'kycLookup' => $kycLookup,
-        ])->handle(App::make(Client::class));
+    $this->travel((KycLookup::EXPIRE_IN_MINUTES * 60) + 1)->seconds();
 
-        tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
-            $this->assertTrue($kycLookup->status === LookupStatus::Expired);
-            $this->assertTrue($kycLookup->isFinalised());
-            $this->assertFalse($kycLookup->isComplete());
-        });
+    App::make(CheckSimpleKycApplicationStatus::class, [
+        'kycLookup' => $kycLookup,
+    ])->handle(App::make(Client::class));
 
-        Bus::assertDispatchedTimes(function (CheckSimpleKycApplicationStatus $job) use ($kycLookup) {
-            return $job->kycLookup->is($kycLookup)
-                && $job->delay->equalTo(Date::parse('2023-04-19 11:24:15'));
-        }, 1);
-    }
+    tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
+        $this->assertTrue($kycLookup->status === LookupStatus::Expired);
+        $this->assertTrue($kycLookup->isFinalised());
+        $this->assertFalse($kycLookup->isComplete());
+    });
 
-    /** @test */
-    public function it_fails_the_lookup_on_error_response()
-    {
-        Bus::fake([
-            CheckSimpleKycApplicationStatus::class,
-        ]);
+    Bus::assertDispatchedTimes(function (CheckSimpleKycApplicationStatus $job) use ($kycLookup) {
+        return $job->kycLookup->is($kycLookup)
+            && $job->delay->equalTo(Date::parse('2023-04-19 11:24:15'));
+    }, 1);
+});
 
-        Saloon::fake([
-            // First execution
-            new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
-            new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
-        ]);
+it('fails the lookup on error response', function () {
+    Bus::fake([
+        CheckSimpleKycApplicationStatus::class,
+    ]);
 
-        $kycLookup = KycLookup::factory()->pending()->create();
+    Saloon::fake([
+        // First execution
+        new MockResponse($this->fixture('simplekyc-verify-api-response-login-ok'), 200),
+        new MockResponse($this->fixture('simplekyc-verify-api-response-invalid'), 400),
+    ]);
 
-        App::make(CheckSimpleKycApplicationStatus::class, [
-            'kycLookup' => $kycLookup,
-        ])->handle(App::make(Client::class));
+    $kycLookup = KycLookup::factory()->pending()->create();
 
-        tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
-            $this->assertTrue($kycLookup->status === LookupStatus::Failed);
-            $this->assertTrue($kycLookup->isFinalised());
-            $this->assertFalse($kycLookup->isComplete());
-        });
+    App::make(CheckSimpleKycApplicationStatus::class, [
+        'kycLookup' => $kycLookup,
+    ])->handle(App::make(Client::class));
 
-        Bus::assertNotDispatched(CheckSimpleKycApplicationStatus::class);
-    }
+    tap($kycLookup->refresh(), function (KycLookup $kycLookup) {
+        $this->assertTrue($kycLookup->status === LookupStatus::Failed);
+        $this->assertTrue($kycLookup->isFinalised());
+        $this->assertFalse($kycLookup->isComplete());
+    });
 
-    public function finalisedLookupProvider(): array
-    {
-        return [
-            'Complete' => [LookupStatus::Complete],
-            'Failed' => [LookupStatus::Failed],
-            'Expired' => [LookupStatus::Expired],
-        ];
-    }
-}
+    Bus::assertNotDispatched(CheckSimpleKycApplicationStatus::class);
+});

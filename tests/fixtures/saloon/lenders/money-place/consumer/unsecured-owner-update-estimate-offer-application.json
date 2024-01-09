@@ -1,0 +1,12 @@
+{
+  "statusCode": 500,
+  "headers": {
+    "Date": "Tue, 05 Dec 2023 23:16:26 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "nginx",
+    "Cache-Control": "no-cache, private"
+  },
+  "data": "{\"message\":\"Server error.\"}"
+}

@@ -18,7 +18,7 @@ class PlentiLookupTest extends HemsLookup
         return Plenti::class;
     }
 
-    public function hemsLookupProvider(): iterable
+    public static function hemsLookupProvider(): iterable
     {
         // ACT
         // Single

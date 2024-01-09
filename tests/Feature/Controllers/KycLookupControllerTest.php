@@ -509,7 +509,7 @@ class KycLookupControllerTest extends TenantedTestCase
         Bus::assertNotDispatched(CreateSimpleKycApplication::class);
     }
 
-    public function createKycLookupProvider(): array
+    public static function createKycLookupProvider(): array
     {
         return [
             'ABN only' => ['89 105 230 019', '89105230019', null, null],

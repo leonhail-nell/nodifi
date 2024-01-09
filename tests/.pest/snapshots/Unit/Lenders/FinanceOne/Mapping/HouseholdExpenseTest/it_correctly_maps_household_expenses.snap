@@ -1,0 +1,7 @@
+{
+    "livingExpenses": "1000.00",
+    "minorDependants": 0,
+    "adultDependants": 0,
+    "expensesIncludeDependants": true,
+    "sharesLivingExpenses": false
+}

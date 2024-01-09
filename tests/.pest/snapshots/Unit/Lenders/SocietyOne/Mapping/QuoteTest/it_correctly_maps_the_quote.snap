@@ -1,0 +1,8 @@
+{
+    "amount": 20000,
+    "applicationId": "test-quote-id",
+    "brokerServiceFee": 1100,
+    "loanType": "Unsecured",
+    "repaymentFrequency": "Monthly",
+    "term": 3
+}

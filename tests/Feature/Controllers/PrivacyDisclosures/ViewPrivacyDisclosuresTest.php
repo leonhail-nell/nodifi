@@ -175,7 +175,7 @@ class ViewPrivacyDisclosuresTest extends TenantedTestCase
             ->assertOk();
     }
 
-    public function permissionProvider(): array
+    public static function permissionProvider(): array
     {
         return [
             'Admin' => ['admin', Response::HTTP_OK],

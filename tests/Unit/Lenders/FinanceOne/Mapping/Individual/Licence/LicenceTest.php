@@ -1,82 +1,67 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Licence;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Licence;
 use App\Lenders\Integrations\FinanceOne\Enum\LicenceClass;
 use App\Lenders\Integrations\FinanceOne\Enum\LicenceType;
 use Illuminate\Support\Arr;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class LicenceTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_licence()
-    {
-        $licence = Licence::fromPerson($this->application->primaryApplicant())->toArray();
+it('correctly maps licence', function () {
+    $licence = Licence::fromPerson($this->application->primaryApplicant())->toArray();
 
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                $licence,
-                ['marineLicences']
-            )
-        );
-    }
+    expect(
+        Arr::except(
+            $licence,
+            ['marineLicences']
+        )
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_includes_special_restrictions_details_if_has_special_restrictions()
-    {
-        $this->application->primaryApplicant()->update([
-            'lender' => [
-                'financeOne' => [
-                    'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
-                    'driversLicenceHasSpecialRestriction' => true,
-                    'driversLicenceClass' => LicenceClass::personalWatercraft(),
-                    'driversLicenceType' => LicenceType::learner(),
-                    'otherHasCircumstancesChanging' => false,
-                    'otherChangeInformation' => 'Sample details',
-                    'creditHistory' => 'A brief history',
-                    'isExistingClient' => false,
-                ],
+it('includes special restrictions details if has special restrictions', function () {
+    $this->application->primaryApplicant()->update([
+        'lender' => [
+            'financeOne' => [
+                'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                'driversLicenceHasSpecialRestriction' => true,
+                'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                'driversLicenceType' => LicenceType::learner(),
+                'otherHasCircumstancesChanging' => false,
+                'otherChangeInformation' => 'Sample details',
+                'creditHistory' => 'A brief history',
+                'isExistingClient' => false,
             ],
-        ]);
+        ],
+    ]);
 
-        $licence = Licence::fromPerson($this->application->primaryApplicant())->toArray();
+    $licence = Licence::fromPerson($this->application->primaryApplicant())->toArray();
 
-        $this->assertTrue($licence['hasSpecialRestrictions']);
-        $this->assertArrayHasKey('specialRestrictionsDetails', $licence);
-    }
+    expect($licence['hasSpecialRestrictions'])->toBeTrue();
+    expect($licence)->toHaveKey('specialRestrictionsDetails');
+});
 
-    /** @test */
-    public function it_excludes_special_restrictions_details_if_has_no_special_restrictions()
-    {
-        $this->application->primaryApplicant()->update([
-            'lender' => [
-                'financeOne' => [
-                    'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
-                    'driversLicenceHasSpecialRestriction' => false,
-                    'driversLicenceClass' => LicenceClass::personalWatercraft(),
-                    'driversLicenceType' => LicenceType::learner(),
-                    'otherHasCircumstancesChanging' => false,
-                    'otherChangeInformation' => 'Sample details',
-                    'creditHistory' => 'A brief history',
-                    'isExistingClient' => false,
-                ],
+it('excludes special restrictions details if has no special restrictions', function () {
+    $this->application->primaryApplicant()->update([
+        'lender' => [
+            'financeOne' => [
+                'driversLicenceSpecialRestrictionDetails' => 'A brief detail',
+                'driversLicenceHasSpecialRestriction' => false,
+                'driversLicenceClass' => LicenceClass::personalWatercraft(),
+                'driversLicenceType' => LicenceType::learner(),
+                'otherHasCircumstancesChanging' => false,
+                'otherChangeInformation' => 'Sample details',
+                'creditHistory' => 'A brief history',
+                'isExistingClient' => false,
             ],
-        ]);
+        ],
+    ]);
 
-        $licence = Licence::fromPerson($this->application->primaryApplicant())->toArray();
+    $licence = Licence::fromPerson($this->application->primaryApplicant())->toArray();
 
-        $this->assertFalse($licence['hasSpecialRestrictions']);
-        $this->assertArrayNotHasKey('specialRestrictionsDetails', $licence);
-    }
-}
+    expect($licence['hasSpecialRestrictions'])->toBeFalse();
+    $this->assertArrayNotHasKey('specialRestrictionsDetails', $licence);
+});

@@ -7,38 +7,31 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class EventTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of events', function (): void {
+    $this
+        ->withResourceType('events')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/event.index.json');
+});
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_events(): void
-    {
-        $this
-            ->withResourceType('events')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/event.index.json');
-    }
+it('checks the schema format of a single event', function (): void {
+    /** @var \App\Models\Application\Event $event */
+    $event = Event::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_event(): void
-    {
-        /** @var \App\Models\Application\Event $event */
-        $event = Event::factory()->create();
-
-        $this
-            ->withResourceType('events')
-            ->doRead($event->getKey())
-            ->assertOk()
-            ->assertFetchedOne($event)
-            ->assertJsonSchema('schemas/event.show.json');
-    }
-}
+    $this
+        ->withResourceType('events')
+        ->doRead($event->getKey())
+        ->assertOk()
+        ->assertFetchedOne($event)
+        ->assertJsonSchema('schemas/event.show.json');
+});

@@ -71,16 +71,18 @@ class RegisterUserService extends Service
     {
         $data = $this->data('data');
         $username = TenantUserHelpers::createUsername($data['first-name'], $data['last-name']);
-        $id = Str::of($username)->afterLast('.')->toString();
 
         $this->user = tap(User::make()->forceFill([
-            'id' => $id,
+            // We need to override the snowflake value that would be generated so
+            // that the ID the username is suffixed with matches the models ID.
+            'id' => Str::of($username)->afterLast('.')->toString(),
             'username' => $username,
             'password' => Hash::make($data['password']),
             'email' => $data['email'],
             'active' => 1,
         ]), function (User $user) {
             $user->save();
+
             $user->roles()->sync(['5-1']); // Registered user role
 
             // Default user settings make this a B2C user

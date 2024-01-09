@@ -10647,11 +10647,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: tests/Feature/Lenders/SubmitApplicationTest.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: tests/Feature/MyCRM/ApplicationTransformTest.php
 
 		-
@@ -11742,16 +11737,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: tests/Unit/Lenders/FinanceOne/ApplicationSubmissionTest.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: tests/Unit/Lenders/FinanceOne/Commercial/ApplicationSubmissionTest.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: tests/Unit/Lenders/FinanceOne/Mapping/Commercial/CommercialEntityTest.php
 
 		-
@@ -11928,11 +11913,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: tests/Unit/Lenders/Money3/Actions/UploadMultipleDocumentTest.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: tests/Unit/Lenders/Money3/ApplicationSubmissionTest.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

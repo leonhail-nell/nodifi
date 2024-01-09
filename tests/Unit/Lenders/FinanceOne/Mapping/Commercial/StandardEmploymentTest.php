@@ -1,33 +1,21 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Commercial;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\StandardEmployment;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-class StandardEmploymentTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class);
 
-    /** @test */
-    public function it_correctly_maps_the_standard_employment()
-    {
-        $person = $this->application->getPrimaryPerson();
+it('correctly maps the standard employment', function () {
+    $person = $this->application->getPrimaryPerson();
 
-        $standard = StandardEmployment::fromPerson($person);
+    $standard = StandardEmployment::fromPerson($person);
 
-        $this->assertSame(142, $standard->guarantorEmployment->duration);
-        $this->assertEquals(142, $standard->standardEmployments->current->unemployed[0]->duration);
-        $this->assertIsObject($standard->standardEmployments->previous);
+    expect($standard->guarantorEmployment->duration)->toBe(142);
+    expect($standard->standardEmployments->current->unemployed[0]->duration)->toEqual(142);
+    expect($standard->standardEmployments->previous)->toBeObject();
 
-        $this->assertIsBool($standard->receivesPaygIncome);
-        $this->assertSame(false, $standard->receivesPaygIncome);
-    }
-}
+    expect($standard->receivesPaygIncome)->toBeBool();
+    expect($standard->receivesPaygIncome)->toBe(false);
+});

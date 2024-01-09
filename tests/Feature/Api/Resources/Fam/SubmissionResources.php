@@ -117,7 +117,7 @@ abstract class SubmissionResources extends TenantedTestCase
         $this->assertTrue(Resources::getModel($this->submissionResource)->active()->where('id', $inactive->id)->doesntExist());
     }
 
-    public function externalDataProvider()
+    public static function externalDataProvider()
     {
         return [
             'Array' => [['test' => '123'], 201, ['test' => '123']],

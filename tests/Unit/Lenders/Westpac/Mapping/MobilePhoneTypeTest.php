@@ -1,46 +1,36 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\MobilePhoneType;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class MobilePhoneTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_mobile_phone()
-    {
-        $dto = MobilePhoneType::fromPhone('0498765432');
+it('correctly maps mobile phone', function () {
+    $dto = MobilePhoneType::fromPhone('0498765432');
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertSame('61', $dto->countryCode);
-        $this->assertSame('498765432', $dto->phoneNumber);
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->countryCode)->toBe('61');
+    expect($dto->phoneNumber)->toBe('498765432');
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_serialises_mobile_phone()
-    {
-        $dto = MobilePhoneType::fromPhone('0498765432');
+it('correctly serialises mobile phone', function () {
+    $dto = MobilePhoneType::fromPhone('0498765432');
 
-        tap($dto->toArray(), function (array $dto) {
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertSame('61', $dto['CountryCode']);
-            $this->assertSame('498765432', $dto['PhoneNumber']);
-        });
-    }
-}
+    tap($dto->toArray(), function (array $dto) {
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['CountryCode'])->toBe('61');
+        expect($dto['PhoneNumber'])->toBe('498765432');
+    });
+});

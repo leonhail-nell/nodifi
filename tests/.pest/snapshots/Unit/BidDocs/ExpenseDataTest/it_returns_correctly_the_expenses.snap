@@ -1,0 +1,51 @@
+{
+    "0": {
+        "Type": "Food & Clothing",
+        "Amount": "$100.00"
+    },
+    "1": {
+        "Type": "Transport",
+        "Amount": "$100.00"
+    },
+    "2": {
+        "Type": "Utilities & Rates",
+        "Amount": "$100.00"
+    },
+    "3": {
+        "Type": "Lifestyle",
+        "Amount": "$100.00"
+    },
+    "4": {
+        "Type": "Tv & Communications",
+        "Amount": "$100.00"
+    },
+    "5": {
+        "Type": "Child Care Fees",
+        "Amount": "$100.00"
+    },
+    "6": {
+        "Type": "Family Maintenance",
+        "Amount": "$100.00"
+    },
+    "7": {
+        "Type": "Insurance",
+        "Amount": "$100.00"
+    },
+    "8": {
+        "Type": "Education",
+        "Amount": "$100.00"
+    },
+    "9": {
+        "Type": "Other Expenses",
+        "Amount": "$100.00"
+    },
+    "10": {
+        "Type": "Renter - Agent",
+        "Amount": "$1,733.33"
+    },
+    "11": {
+        "Type": "Fuel Card",
+        "Amount": "$5,860.00"
+    },
+    "Monthly Total": "$8,593.33"
+}

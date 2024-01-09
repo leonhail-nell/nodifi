@@ -1,0 +1,17 @@
+{
+    "duration": 54,
+    "basis": "full_time",
+    "occupation": "Manager",
+    "employerName": "Test Company",
+    "contact": {
+        "name": "Abbigail Casper",
+        "phone": "1300989493"
+    },
+    "address": {
+        "street": "6 Halton St",
+        "suburb": "Balcatta",
+        "state": "wa",
+        "postcode": "6021"
+    },
+    "endDate": "2021-02-01"
+}

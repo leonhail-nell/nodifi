@@ -117,6 +117,38 @@ class PurchaseFactory extends Factory
         ]);
     }
 
+    public function boatTrailered()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) Kinds\Purchase::boatTrailered(),
+            'purchase_price' => 88296,
+            'cash_deposit' => 10000,
+            'trade_in_amount' => 15000,
+            'trade_in_description' => 'Ford Ranger',
+            'payout_amount' => 2000,
+            'payout_to' => $this->faker->name(),
+            'required_loan_amount' => 63296,
+            'description' => $this->faker->sentence(),
+            'condition' => 'Used',
+            'year_of_manufacture' => '2019',
+            'make' => 'TESLA',
+            'model' => 'MODEL S',
+            'variant' => 'TESLA MODEL S PERFORMANCE MY19 UPDATE 5D SEDAN NOT APPLICABLE 0000 ELEC 1 SP AUTOMATIC',
+            'nvic' => '06E719',
+            'vendor_known' => 'Yes',
+            'vin' => 'LRWYHCEK4MCR00103',
+            'engine_number' => '1029384756',
+            'registration_number' => 'AA123Z',
+            'registration_state' => 'South Australia',
+            'compliance_date' => '2022-06-09',
+            'build_date' => '2021-06-20',
+            'colour' => 'white',
+            'odometer' => 5000,
+            'body_type' => 'sedan',
+            'purchase_known' => null,
+        ]);
+    }
+
     public function withApplication(Application $application = null)
     {
         return $this->state(fn () => [

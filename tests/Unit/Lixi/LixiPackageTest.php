@@ -155,7 +155,7 @@ class LixiPackageTest extends TestCase
         $this->assertTrue($package->has('content.application.personApplicant'));
     }
 
-    public function lixiPackageProvider(): iterable
+    public static function lixiPackageProvider(): iterable
     {
         yield '2521439' => ['lixi/package/mycrm-2521439'];
         yield '2521440' => ['lixi/package/mycrm-2521440'];

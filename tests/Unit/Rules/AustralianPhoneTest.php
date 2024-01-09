@@ -24,7 +24,7 @@ class AustralianPhoneTest extends TestsTestCase
         }
     }
 
-    public function australianPhoneProvider(): array
+    public static function australianPhoneProvider(): array
     {
         return [
             'Too short' => [

@@ -359,7 +359,7 @@ class LenderQuoteTest extends TenantedTestCase
             ->assertOk();
     }
 
-    public function incomeProvider(): iterable
+    public static function incomeProvider(): iterable
     {
         yield 'Unemployed - Centrelink' => [fn () => IncomeKind::childCareBenefit()];
         yield 'Unemployed - Investment' => [fn () => IncomeKind::otherInvestment()];
@@ -367,7 +367,7 @@ class LenderQuoteTest extends TenantedTestCase
         yield 'Unemployed - Other Income' => [fn () => IncomeKind::otherIncome()];
     }
 
-    public function lenderProvider(): iterable
+    public static function lenderProvider(): iterable
     {
         yield 'Money Place' => ['api-money-place', 'money-place-response-consumer-individual', [
             'base-rate' => 0,

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Serviceability\OtherExpense;
@@ -16,148 +16,128 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
-class ServiceabilityTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_omits_nbs_income_from_serviceability()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()
-            ->consumerIndividualNbs()
-            ->withLoanSelectedLenderPepperConsumer()
-            ->create();
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-        $applicant = $application->primaryApplicant();
-        $nbs = $application->people->firstWhere(fn ($person) => $person->parentParts->pluck('kind_id')->contains(Part::nonBorrowingSpouse()->value));
+it('omits nbs income from serviceability', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()
+        ->consumerIndividualNbs()
+        ->withLoanSelectedLenderPepperConsumer()
+        ->create();
 
-        /** @var \App\Models\Application\Income */
-        $applicantIncome = $applicant->incomes()->save(
-            Income::factory()->currentPaygEmployment()->make()
-        );
+    $applicant = $application->primaryApplicant();
+    $nbs = $application->people->firstWhere(fn ($person) => $person->parentParts->pluck('kind_id')->contains(Part::nonBorrowingSpouse()->value));
 
-        /** @var \App\Models\Application\Income */
-        $nbsIncome = $nbs->incomes()->save(
-            Income::factory()->currentPaygEmployment()->make()
-        );
+    /** @var \App\Models\Application\Income */
+    $applicantIncome = $applicant->incomes()->save(
+        Income::factory()->currentPaygEmployment()->make()
+    );
 
-        $applicantIncome->application()->associate($application)->save();
-        $nbsIncome->application()->associate($application)->save();
+    /** @var \App\Models\Application\Income */
+    $nbsIncome = $nbs->incomes()->save(
+        Income::factory()->currentPaygEmployment()->make()
+    );
 
-        $serviceability = Serviceability::fromModel($application->refresh());
+    $applicantIncome->application()->associate($application)->save();
+    $nbsIncome->application()->associate($application)->save();
 
-        tap(collect($serviceability->income), function (Collection $income) use ($applicantIncome, $nbsIncome) {
-            $this->assertTrue($income->contains('incomeId', $applicantIncome->id));
-            $this->assertFalse($income->contains('incomeId', $nbsIncome->id));
-        });
-    }
+    $serviceability = Serviceability::fromModel($application->refresh());
 
-    /**
-     * @test
-     *
-     * @dataProvider housingExpenseProvider
-     */
-    public function it_maps_housing_expenses(callable $kind)
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withLoanSelectedLenderPepperConsumer()
-            ->create();
+    tap(collect($serviceability->income), function (Collection $income) use ($applicantIncome, $nbsIncome) {
+        expect($income->contains('incomeId', $applicantIncome->id))->toBeTrue();
+        expect($income->contains('incomeId', $nbsIncome->id))->toBeFalse();
+    });
+});
 
-        $application->expenses()->save(
-            Expense::factory()->make([
-                'kind_id' => $kind = $kind(),
-                'payment_amount' => 1200.00,
-                'payment_frequency' => 'Annual',
-            ])
-        );
+it('maps housing expenses', function (callable $kind) {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withLoanSelectedLenderPepperConsumer()
+        ->create();
 
-        tap(
-            collect(Serviceability::fromModel($application)->otherExpenses),
-            function (Collection $expenses) {
-                $this->assertCount(1, $expenses->filter(function (OtherExpense $expense) {
-                    return $expense->frequency->equals(Frequency::monthly())
-                        && $expense->amount->isEqualTo(Money::make(100))
-                        && $expense->type->equals(OtherExpenseType::housing());
-                }));
-            }
-        );
-    }
+    $application->expenses()->save(
+        Expense::factory()->make([
+            'kind_id' => $kind = $kind(),
+            'payment_amount' => 1200.00,
+            'payment_frequency' => 'Annual',
+        ])
+    );
 
-    public function housingExpenseProvider(): iterable
-    {
-        yield 'Boarder' => [fn () => ExpenseKind::boarder()->value];
-        yield 'Employer provided' => [fn () => ExpenseKind::employerProvided()->value];
-        yield 'Living with parents' => [fn () => ExpenseKind::livingWithParents()->value];
-        yield 'Own outright' => [fn () => ExpenseKind::ownOutright()->value];
-        yield 'Renter - Agent' => [fn () => ExpenseKind::renterAgent()->value];
-        yield 'Renter - Private' => [fn () => ExpenseKind::renterPrivate()->value];
-    }
+    tap(
+        collect(Serviceability::fromModel($application)->otherExpenses),
+        function (Collection $expenses) {
+            expect($expenses->filter(function (OtherExpense $expense) {
+                return $expense->frequency->equals(Frequency::monthly())
+                    && $expense->amount->isEqualTo(Money::make(100))
+                    && $expense->type->equals(OtherExpenseType::housing());
+            }))->toHaveCount(1);
+        }
+    );
+})->with('housingExpenseProvider');
 
-    /** @test */
-    public function it_maps_education_loan_expenses()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withLoanSelectedLenderPepperConsumer()
-            ->create();
+dataset('housingExpenseProvider', function () {
+    yield 'Boarder' => [fn () => ExpenseKind::boarder()->value];
+    yield 'Employer provided' => [fn () => ExpenseKind::employerProvided()->value];
+    yield 'Living with parents' => [fn () => ExpenseKind::livingWithParents()->value];
+    yield 'Own outright' => [fn () => ExpenseKind::ownOutright()->value];
+    yield 'Renter - Agent' => [fn () => ExpenseKind::renterAgent()->value];
+    yield 'Renter - Private' => [fn () => ExpenseKind::renterPrivate()->value];
+});
 
-        $application->expenses()->save(
-            Expense::factory()->make([
-                'kind_id' => (string) ExpenseKind::HECSHelp(),
-                'payment_amount' => 50.00,
-                'payment_frequency' => (string) NodifiFrequency::weekly(),
-            ])
-        );
+it('maps education loan expenses', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withLoanSelectedLenderPepperConsumer()
+        ->create();
 
-        tap(
-            collect(Serviceability::fromModel($application)->otherExpenses),
-            function (Collection $expenses) {
-                $this->assertCount(1, $expenses->filter(function (OtherExpense $expense) {
-                    return $expense->frequency->equals(Frequency::monthly())
-                        && $expense->amount->isEqualTo(Money::make(216.67))
-                        && $expense->type->equals(OtherExpenseType::educationLoan());
-                }));
-            }
-        );
-    }
+    $application->expenses()->save(
+        Expense::factory()->make([
+            'kind_id' => (string) ExpenseKind::HECSHelp(),
+            'payment_amount' => 50.00,
+            'payment_frequency' => (string) NodifiFrequency::weekly(),
+        ])
+    );
 
-    /** @test */
-    public function it_maps_private_school_fees()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withLoanSelectedLenderPepperConsumer()
-            ->create();
+    tap(
+        collect(Serviceability::fromModel($application)->otherExpenses),
+        function (Collection $expenses) {
+            expect($expenses->filter(function (OtherExpense $expense) {
+                return $expense->frequency->equals(Frequency::monthly())
+                    && $expense->amount->isEqualTo(Money::make(216.67))
+                    && $expense->type->equals(OtherExpenseType::educationLoan());
+            }))->toHaveCount(1);
+        }
+    );
+});
 
-        $application->expenses->first->isLivingExpenses()->update([
-            'payment_frequency' => (string) NodifiFrequency::monthly(),
-            'lender' => [
-                'pepper' => [
-                    'privateSchoolFees' => 100.0,
-                ],
+it('maps private school fees', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withLoanSelectedLenderPepperConsumer()
+        ->create();
+
+    $application->expenses->first->isLivingExpenses()->update([
+        'payment_frequency' => (string) NodifiFrequency::monthly(),
+        'lender' => [
+            'pepper' => [
+                'privateSchoolFees' => 100.0,
             ],
-        ]
-        );
+        ],
+    ]
+    );
 
-        tap(
-            collect(Serviceability::fromModel($application)->otherExpenses),
-            function (Collection $expenses) {
-                $this->assertCount(1, $expenses->filter(function (OtherExpense $expense) {
-                    return $expense->frequency->equals(Frequency::monthly())
-                        && $expense->amount->isEqualTo(Money::make(100.0))
-                        && $expense->type->equals(OtherExpenseType::privateSchoolFees());
-                }));
-            }
-        );
-    }
-}
+    tap(
+        collect(Serviceability::fromModel($application)->otherExpenses),
+        function (Collection $expenses) {
+            expect($expenses->filter(function (OtherExpense $expense) {
+                return $expense->frequency->equals(Frequency::monthly())
+                    && $expense->amount->isEqualTo(Money::make(100.0))
+                    && $expense->type->equals(OtherExpenseType::privateSchoolFees());
+            }))->toHaveCount(1);
+        }
+    );
+});

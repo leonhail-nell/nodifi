@@ -10,6 +10,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Str;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
+use Tests\Concerns\PreventSaloonRequests;
 use Tests\TenantedTestCase;
 
 /**
@@ -19,6 +20,8 @@ use Tests\TenantedTestCase;
  */
 class ConnectorsTest extends TenantedTestCase
 {
+    use PreventSaloonRequests;
+
     protected const ACTOR_ID = '1';
 
     protected function setUp(): void
@@ -37,13 +40,17 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_creates_a_working_connector($connectorName, $settingsMap, ?string $request = null): void
     {
+        Saloon::fake([
+            '*' => MockResponse::fixture("create-connector-{$connectorName}"),
+        ]);
+
         $methodName = (string) Str::of($connectorName)->camel();
 
         // We do this to retrieve connector settings with valid UAT credentials.
         $connector = Connector::factory()->{$methodName}()->create();
         $connector->delete();
 
-        rescue(fn () => $this
+        $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => $connector->type->slug,
                 'settings' => $settingsMap($connector->settings),
@@ -57,10 +64,7 @@ class ConnectorsTest extends TenantedTestCase
                     'owner-user-id',
                 ],
             ])
-            ->assertJsonPath('data.type', $connector->type->slug),
-            fn () => $this->markTestSkipped("{$connectorName} is likely not responding at this time."),
-            report: false
-        );
+            ->assertJsonPath('data.type', $connector->type->slug);
 
         $this->assertEquals(1, Connector::count());
         $this->assertConnector(
@@ -79,7 +83,11 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_create_a_connector_that_doesnt_work($connectorTypeSlug, $settings, ?string $request = null): void
     {
-        rescue(fn () => $this
+        Saloon::fake([
+            '*' => MockResponse::fixture("connector-failure-{$connectorTypeSlug}"),
+        ]);
+
+        $this
             ->postJson(route('connectors.store'), [
                 'connector-type' => $connectorTypeSlug,
                 'settings' => $settings,
@@ -91,10 +99,7 @@ class ConnectorsTest extends TenantedTestCase
                 'status',
                 'message',
                 'fields',
-            ]),
-            fn () => $this->markTestSkipped("{$connectorTypeSlug} is likely not responding at this time."),
-            report: false
-        );
+            ]);
     }
 
     /**
@@ -292,6 +297,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_updates_a_working_connector($connectorName, $settings, $settingsMap, ?string $request = null): void
     {
+        Saloon::fake([
+            '*' => MockResponse::fixture("update-working-{$connectorName}"),
+        ]);
+
         $methodName = (string) Str::of($connectorName)->camel();
         // We do this to retrieve connector settings with valid UAT credentials.
         $connector = Connector::factory()->{$methodName}()->create();
@@ -303,14 +312,11 @@ class ConnectorsTest extends TenantedTestCase
             'owner_user_id' => static::ACTOR_ID,
         ]);
 
-        rescue(fn () => $this
+        $this
             ->patchJson(route('connectors.update', Connector::first()->id), [
                 'settings' => $settingsMap($connector->settings),
             ], $this->authenticateAsActor())
-            ->assertNoContent(Response::HTTP_OK),
-            fn () => $this->markTestSkipped("{$connectorName} is likely not responding at this time."),
-            report: false
-        );
+            ->assertNoContent(Response::HTTP_OK);
 
         $this->assertEquals(1, Connector::count());
         $this->assertConnector(
@@ -327,6 +333,10 @@ class ConnectorsTest extends TenantedTestCase
      */
     public function it_fails_to_update_connector_that_doesnt_work($connectorSlug, $settings, $updatedSettings, $expectedSettings): void
     {
+        Saloon::fake([
+            '*' => MockResponse::make([], 400),
+        ]);
+
         $connectorType = ConnectorType::firstWhere('slug', $connectorSlug);
 
         Connector::factory()->active()->create([
@@ -710,7 +720,7 @@ class ConnectorsTest extends TenantedTestCase
         $this->assertDatabaseCount(Connector::class, 1);
     }
 
-    public function createWorkingConnectorDataProvider(): iterable
+    public static function createWorkingConnectorDataProvider(): iterable
     {
         yield 'SimpleKYC' => [
             'simple-kyc',
@@ -754,7 +764,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
+    public static function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
     {
         yield 'Society One' => [
             'connector-submission-society-one',
@@ -777,7 +787,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function createConnectorDataProvider(): iterable
+    public static function createConnectorDataProvider(): iterable
     {
         yield 'Now Finance' => [
             'connector-submission-now-finance',
@@ -812,7 +822,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function createInvalidConnectorDataProvider(): iterable
+    public static function createInvalidConnectorDataProvider(): iterable
     {
         yield 'Society One - Invalid settings' => [
             [
@@ -869,7 +879,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function updatesWorkingConnectorDataProvider(): iterable
+    public static function updatesWorkingConnectorDataProvider(): iterable
     {
         yield 'Society One' => [
             'society-one',
@@ -919,7 +929,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
+    public static function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
     {
         yield 'Society One' => [
             'connector-submission-society-one',
@@ -950,7 +960,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function updateConnectorDataProvider(): iterable
+    public static function updateConnectorDataProvider(): iterable
     {
 
         yield 'Now Finance' => [
@@ -991,7 +1001,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function deleteConnectorDataProvider(): iterable
+    public static function deleteConnectorDataProvider(): iterable
     {
         yield 'Now Finance' => [
             'connector-submission-now-finance',
@@ -1019,7 +1029,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function updateInvalidConnectorDataProvider(): iterable
+    public static function updateInvalidConnectorDataProvider(): iterable
     {
         yield 'Now Finance' => [
             'connector-submission-now-finance',
@@ -1062,7 +1072,7 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function displayConnectorsInvalidRequestProvider(): iterable
+    public static function displayConnectorsInvalidRequestProvider(): iterable
     {
         yield 'Only one user allowed' => [
             ['users' => [1, 2]],
@@ -1095,13 +1105,13 @@ class ConnectorsTest extends TenantedTestCase
         ];
     }
 
-    public function unauthorisedUserProvider(): iterable
+    public static function unauthorisedUserProvider(): iterable
     {
         yield 'User cannot access admin' => ['user', 'admin'];
         yield 'User cannot access tenant app manager' => ['user', 'tenant_app_manager'];
     }
 
-    public function authorisedUserProvider(): iterable
+    public static function authorisedUserProvider(): iterable
     {
         yield 'User can access self' => ['user', 'user'];
         yield 'Admin can access user' => ['admin', 'user'];

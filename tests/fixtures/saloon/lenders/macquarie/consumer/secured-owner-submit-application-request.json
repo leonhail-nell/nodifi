@@ -1,0 +1,17 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Cache-Control": "no-cache, no-store",
+    "Content-Type": "application/json",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "X-Content-Type-Options": "nosniff",
+    "x-correlation-id": "ed9748cb-3438-4a6a-b0b9-6c8bb2d98425",
+    "x-request-id": "6fb16fc8-7ca8-4198-8fa3-6666d46294b1",
+    "Content-Length": "76",
+    "Date": "Tue, 05 Dec 2023 05:50:05 GMT",
+    "Connection": "keep-alive",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "{\"application_id\":\"ELN0098349\",\"message\":\"APPLICATION_SUCCESSFULLY_CREATED\"}"
+}

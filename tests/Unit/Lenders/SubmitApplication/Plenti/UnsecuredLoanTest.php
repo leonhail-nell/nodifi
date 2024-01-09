@@ -1,47 +1,38 @@
 <?php
 
-namespace Tests\Unit\Lenders\SubmitApplication\Plenti;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Plenti\DataTransferObjects\Loan\Unsecured;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- * @group SubmitApplication
- * @group SubmitApplicationDTO
- */
-class UnsecuredLoanTest extends TestCase
-{
-    /** @test */
-    public function it_correctly_formats_an_unsecured_loan(): void
-    {
-        tap((new Unsecured([
-            'amount' => 5000,
-            'purpose' => 'DebtConsolidation',
-            'term' => 36,
-            'purposeReason' => 'I will not be displayed',
-        ]))->toArray(), function (array $data) {
-            $this->assertArrayNotHasKey('purposeReason', $data);
+uses(TestCase::class)
+    ->group('Lenders', 'SubmitApplication', 'SubmitApplicationDTO');
 
-            $this->assertSame(5000, $data['amount']);
-            $this->assertSame('DebtConsolidation', $data['purpose']);
-            $this->assertSame('36', $data['term']);
-        });
-    }
+it('correctly formats an unsecured loan', function () {
+    tap((new Unsecured([
+        'amount' => 5000,
+        'purpose' => 'DebtConsolidation',
+        'term' => 36,
+        'purposeReason' => 'I will not be displayed',
+    ]))->toArray(), function (array $data) {
+        $this->assertArrayNotHasKey('purposeReason', $data);
 
-    /** @test */
-    public function it_correctly_formats_an_unsecured_loan_for_other_purpose(): void
-    {
-        tap((new Unsecured([
-            'amount' => 2001,
-            'purpose' => 'Other',
-            'term' => 12,
-            'purposeReason' => 'I will be displayed',
-        ]))->toArray(), function (array $data) {
-            $this->assertSame(2001, $data['amount']);
-            $this->assertSame('Other', $data['purpose']);
-            $this->assertSame('12', $data['term']);
-            $this->assertSame('I will be displayed', $data['purposeReason']);
-        });
-    }
-}
+        expect($data['amount'])->toBe(5000);
+        expect($data['purpose'])->toBe('DebtConsolidation');
+        expect($data['term'])->toBe('36');
+    });
+});
+
+it('correctly formats an unsecured loan for other purpose', function () {
+    tap((new Unsecured([
+        'amount' => 2001,
+        'purpose' => 'Other',
+        'term' => 12,
+        'purposeReason' => 'I will be displayed',
+    ]))->toArray(), function (array $data) {
+        expect($data['amount'])->toBe(2001);
+        expect($data['purpose'])->toBe('Other');
+        expect($data['term'])->toBe('12');
+        expect($data['purposeReason'])->toBe('I will be displayed');
+    });
+});

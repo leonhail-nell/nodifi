@@ -34,7 +34,7 @@ class ProxyHelpersTest extends TenantedTestCase
         $this->assertSame($american, $inputs['business']['creditAuthorityType']);
     }
 
-    public function britishAmericanProvider(): iterable
+    public static function britishAmericanProvider(): iterable
     {
         yield 'Australian Credit Licence' => ['Australian Credit License', 'Australian Credit Licence'];
         yield 'Authorised Credit Representative' => ['Authorised Credit Representative', 'Authorised Credit Representative'];
@@ -136,7 +136,7 @@ class ProxyHelpersTest extends TenantedTestCase
         $this->assertSame(0, ProxyHelpers::getTimeInPreviousEmploymentMonths($application->incomes));
     }
 
-    public function clientAgeProvider(): array
+    public static function clientAgeProvider(): array
     {
         return [
             'Date instance' => [Date::parse('2005-02-24'), 18],
@@ -145,7 +145,7 @@ class ProxyHelpersTest extends TenantedTestCase
         ];
     }
 
-    public function datesProvider(): array
+    public static function datesProvider(): array
     {
         return [
             'Over years' => ['2016-08-01', '2019-08-01', 36.5],

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\DriversLicenceType;
 use App\Lenders\Integrations\Westpac\Enum;
@@ -11,50 +11,40 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class DriversLicenceTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_drivers_licence()
-    {
-        $dto = DriversLicenceType::fromPerson(Person::factory()->make([
-            'drivers_licence_number' => '012345678',
-            'drivers_licence_state' => (string) State::southAustralia(),
-            'drivers_licence_expiry' => Date::parse('2033-12-31'),
-        ]));
+it('correctly maps drivers licence', function () {
+    $dto = DriversLicenceType::fromPerson(Person::factory()->make([
+        'drivers_licence_number' => '012345678',
+        'drivers_licence_state' => (string) State::southAustralia(),
+        'drivers_licence_expiry' => Date::parse('2033-12-31'),
+    ]));
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertSame('012345678', $dto->driversLicenceNumber);
-        $this->assertSame(Enum\State::SA, $dto->state);
-        $this->assertTrue(Date::parse('2033-12-31')->equalTo($dto->expiryDate));
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->driversLicenceNumber)->toBe('012345678');
+    expect($dto->state)->toBe(Enum\State::SA);
+    expect(Date::parse('2033-12-31')->equalTo($dto->expiryDate))->toBeTrue();
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_serialises_drivers_licence()
-    {
-        $dto = DriversLicenceType::fromPerson(Person::factory()->make([
-            'drivers_licence_number' => '012345678',
-            'drivers_licence_state' => (string) State::southAustralia(),
-            'drivers_licence_expiry' => Date::parse('2033-12-31'),
-        ]));
+it('correctly serialises drivers licence', function () {
+    $dto = DriversLicenceType::fromPerson(Person::factory()->make([
+        'drivers_licence_number' => '012345678',
+        'drivers_licence_state' => (string) State::southAustralia(),
+        'drivers_licence_expiry' => Date::parse('2033-12-31'),
+    ]));
 
-        tap($dto->toArray(), function (array $dto) {
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertSame('012345678', $dto['DriversLicenceNumber']);
-            $this->assertSame('SA', $dto['State']);
-            $this->assertSame('31/12/2033', $dto['ExpiryDate']);
-        });
-    }
-}
+    tap($dto->toArray(), function (array $dto) {
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['DriversLicenceNumber'])->toBe('012345678');
+        expect($dto['State'])->toBe('SA');
+        expect($dto['ExpiryDate'])->toBe('31/12/2033');
+    });
+});

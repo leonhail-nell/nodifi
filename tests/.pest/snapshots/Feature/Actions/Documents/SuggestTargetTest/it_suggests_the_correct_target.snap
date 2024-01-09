@@ -1,0 +1,218 @@
+[
+    {
+        "Brokerage-afs-consumer": "Customer",
+        "Brokerage-afs-commercial": "Customer"
+    },
+    {
+        "Origination-afs-consumer": "Customer",
+        "Origination-afs-commercial": "Customer"
+    },
+    {
+        "Brokerage-alex-bank-consumer": "Customer",
+        "Brokerage-alex-bank-commercial": "Customer"
+    },
+    {
+        "Origination-alex-bank-consumer": "Customer",
+        "Origination-alex-bank-commercial": "Customer"
+    },
+    {
+        "Brokerage-ammf-consumer": "Customer",
+        "Brokerage-ammf-commercial": "Customer"
+    },
+    {
+        "Origination-ammf-consumer": "Customer",
+        "Origination-ammf-commercial": "Customer"
+    },
+    {
+        "Brokerage-anz-consumer": "Lender",
+        "Brokerage-anz-commercial": "Lender"
+    },
+    {
+        "Origination-anz-consumer": "Customer",
+        "Origination-anz-commercial": "Customer"
+    },
+    {
+        "Brokerage-angle-consumer": "Lender",
+        "Brokerage-angle-commercial": "Lender"
+    },
+    {
+        "Origination-angle-consumer": "Lender",
+        "Origination-angle-commercial": "Lender"
+    },
+    {
+        "Brokerage-capital-consumer": "Lender",
+        "Brokerage-capital-commercial": "Lender"
+    },
+    {
+        "Origination-capital-consumer": "Lender",
+        "Origination-capital-commercial": "Lender"
+    },
+    {
+        "Brokerage-finance-one-consumer": "Customer",
+        "Brokerage-finance-one-commercial": "Customer"
+    },
+    {
+        "Origination-finance-one-consumer": "Customer",
+        "Origination-finance-one-commercial": "Customer"
+    },
+    {
+        "Brokerage-first-mac-consumer": "Lender",
+        "Brokerage-first-mac-commercial": "Lender"
+    },
+    {
+        "Origination-first-mac-consumer": "Lender",
+        "Origination-first-mac-commercial": "Lender"
+    },
+    {
+        "Brokerage-flexi-consumer": "Lender",
+        "Brokerage-flexi-commercial": "Lender"
+    },
+    {
+        "Origination-flexi-consumer": "Customer",
+        "Origination-flexi-commercial": "Customer"
+    },
+    {
+        "Brokerage-dynamoney-consumer": "Lender",
+        "Brokerage-dynamoney-commercial": "Lender"
+    },
+    {
+        "Origination-dynamoney-consumer": "Lender",
+        "Origination-dynamoney-commercial": "Lender"
+    },
+    {
+        "Brokerage-latitude-consumer": "Customer",
+        "Brokerage-latitude-commercial": "Customer"
+    },
+    {
+        "Origination-latitude-consumer": "Customer",
+        "Origination-latitude-commercial": "Customer"
+    },
+    {
+        "Brokerage-liberty-consumer": "Customer",
+        "Brokerage-liberty-commercial": "Customer"
+    },
+    {
+        "Origination-liberty-consumer": "Customer",
+        "Origination-liberty-commercial": "Customer"
+    },
+    {
+        "Brokerage-macquarie-consumer": "Customer",
+        "Brokerage-macquarie-commercial": "Lender"
+    },
+    {
+        "Origination-macquarie-consumer": "Customer",
+        "Origination-macquarie-commercial": "Lender"
+    },
+    {
+        "Brokerage-metro-consumer": "Lender",
+        "Brokerage-metro-commercial": "Lender"
+    },
+    {
+        "Origination-metro-consumer": "Lender",
+        "Origination-metro-commercial": "Lender"
+    },
+    {
+        "Brokerage-money-3-consumer": "Lender",
+        "Brokerage-money-3-commercial": "Lender"
+    },
+    {
+        "Origination-money-3-consumer": "Customer",
+        "Origination-money-3-commercial": "Customer"
+    },
+    {
+        "Brokerage-money-place-consumer": "Customer",
+        "Brokerage-money-place-commercial": "Customer"
+    },
+    {
+        "Origination-money-place-consumer": "Customer",
+        "Origination-money-place-commercial": "Customer"
+    },
+    {
+        "Brokerage-morris-consumer": "Lender",
+        "Brokerage-morris-commercial": "Lender"
+    },
+    {
+        "Origination-morris-consumer": "Customer",
+        "Origination-morris-commercial": "Customer"
+    },
+    {
+        "Brokerage-nab-consumer": "Customer",
+        "Brokerage-nab-commercial": "Customer"
+    },
+    {
+        "Origination-nab-consumer": "Customer",
+        "Origination-nab-commercial": "Customer"
+    },
+    {
+        "Brokerage-now-finance-consumer": "Customer",
+        "Brokerage-now-finance-commercial": "Customer"
+    },
+    {
+        "Origination-now-finance-consumer": "Customer",
+        "Origination-now-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-other-consumer": "Customer",
+        "Brokerage-other-commercial": "Customer"
+    },
+    {
+        "Origination-other-consumer": "Customer",
+        "Origination-other-commercial": "Customer"
+    },
+    {
+        "Brokerage-pepper-consumer": "Customer",
+        "Brokerage-pepper-commercial": "Customer"
+    },
+    {
+        "Origination-pepper-consumer": "Customer",
+        "Origination-pepper-commercial": "Customer"
+    },
+    {
+        "Brokerage-plenti-consumer": "Customer",
+        "Brokerage-plenti-commercial": "Customer"
+    },
+    {
+        "Origination-plenti-consumer": "Customer",
+        "Origination-plenti-commercial": "Customer"
+    },
+    {
+        "Brokerage-resimac-consumer": "Lender",
+        "Brokerage-resimac-commercial": "Lender"
+    },
+    {
+        "Origination-resimac-consumer": "Customer",
+        "Origination-resimac-commercial": "Customer"
+    },
+    {
+        "Brokerage-selfco-consumer": "Lender",
+        "Brokerage-selfco-commercial": "Lender"
+    },
+    {
+        "Origination-selfco-consumer": "Customer",
+        "Origination-selfco-commercial": "Customer"
+    },
+    {
+        "Brokerage-society-one-consumer": "Customer",
+        "Brokerage-society-one-commercial": "Customer"
+    },
+    {
+        "Origination-society-one-consumer": "Customer",
+        "Origination-society-one-commercial": "Customer"
+    },
+    {
+        "Brokerage-westpac-consumer": "Lender",
+        "Brokerage-westpac-commercial": "Lender"
+    },
+    {
+        "Origination-westpac-consumer": "Lender",
+        "Origination-westpac-commercial": "Lender"
+    },
+    {
+        "Brokerage-wisr-consumer": "Customer",
+        "Brokerage-wisr-commercial": "Customer"
+    },
+    {
+        "Origination-wisr-consumer": "Customer",
+        "Origination-wisr-commercial": "Customer"
+    }
+]

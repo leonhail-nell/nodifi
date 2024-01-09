@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Models\Application\KycLookup;
 use App\Nodifi\Enum\Kyc\LookupStatus;
@@ -9,96 +9,79 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-class KycLookupTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_will_set_a_guid_if_not_present()
-    {
-        $lookup = KycLookup::factory()->create();
+uses(TenantedTestCase::class);
 
-        $this->assertNotNull($lookup->guid);
-    }
+it('will set a guid if not present', function () {
+    $lookup = KycLookup::factory()->create();
 
-    /** @test */
-    public function it_preserves_guid_if_already_present()
-    {
-        $lookup = KycLookup::factory()->create([
-            'guid' => 'testing',
-        ]);
+    $this->assertNotNull($lookup->guid);
+});
 
-        $this->assertSame('testing', $lookup->guid);
-    }
+it('preserves guid if already present', function () {
+    $lookup = KycLookup::factory()->create([
+        'guid' => 'testing',
+    ]);
 
-    /** @test */
-    public function it_relates_a_lookup_owner()
-    {
-        $user = User::factory()->create();
+    $this->assertSame('testing', $lookup->guid);
+});
 
-        $lookup = $user->kycLookups()->save(
-            KycLookup::factory()->make()
-        );
+it('relates a lookup owner', function () {
+    $user = User::factory()->create();
 
-        $this->assertDatabaseHas(KycLookup::class, [
-            'user_id' => $user->id,
-        ]);
+    $lookup = $user->kycLookups()->save(
+        KycLookup::factory()->make()
+    );
 
-        $this->assertTrue($lookup->owner->is($user));
-    }
+    $this->assertDatabaseHas(KycLookup::class, [
+        'user_id' => $user->id,
+    ]);
 
-    /** @test */
-    public function it_determines_if_a_lookup_is_complete()
-    {
-        $this->assertTrue(
-            KycLookup::factory()->complete()->make()->isComplete()
-        );
+    $this->assertTrue($lookup->owner->is($user));
+});
 
-        $this->assertFalse(
-            KycLookup::factory()->inProgress()->make()->isComplete()
-        );
-    }
+it('determines if a lookup is complete', function () {
+    $this->assertTrue(
+        KycLookup::factory()->complete()->make()->isComplete()
+    );
 
-    /**
-     * @test
-     *
-     * @dataProvider lookupStatusProvider
-     */
-    public function it_determines_if_a_lookup_is_finalised(
-        LookupStatus $lookupStatus,
-        bool $isFinalised
-    ) {
-        $this->assertSame($isFinalised, KycLookup::factory()->make([
-            'status' => $lookupStatus,
-        ])->isFinalised());
-    }
+    $this->assertFalse(
+        KycLookup::factory()->inProgress()->make()->isComplete()
+    );
+});
 
-    /** @test */
-    public function it_determines_a_lookup_should_be_expired()
-    {
-        Carbon::setTestNow('2023-04-19 11:13:00');
+it('determines if a lookup is finalised', function (
+    LookupStatus $lookupStatus,
+    bool $isFinalised
+) {
+    $this->assertSame($isFinalised, KycLookup::factory()->make([
+        'status' => $lookupStatus,
+    ])->isFinalised());
+})->with('lookupStatusProvider');
 
-        $lookup = KycLookup::factory()->inProgress()->make([
-            'created_at' => Date::now(),
-        ]);
+it('determines a lookup should be expired', function () {
+    Carbon::setTestNow('2023-04-19 11:13:00');
 
-        $this->assertFalse($lookup->shouldExpire());
+    $lookup = KycLookup::factory()->inProgress()->make([
+        'created_at' => Date::now(),
+    ]);
 
-        $this->travel(KycLookup::EXPIRE_IN_MINUTES)->minutes();
+    $this->assertFalse($lookup->shouldExpire());
 
-        $this->assertFalse($lookup->shouldExpire());
+    $this->travel(KycLookup::EXPIRE_IN_MINUTES)->minutes();
 
-        $this->travel(1)->second();
+    $this->assertFalse($lookup->shouldExpire());
 
-        $this->assertTrue($lookup->shouldExpire());
-    }
+    $this->travel(1)->second();
 
-    public function lookupStatusProvider(): array
-    {
-        return [
-            'Pending' => [LookupStatus::Pending, false],
-            'InProgress' => [LookupStatus::InProgress, false],
-            'Complete' => [LookupStatus::Complete, true],
-            'Failed' => [LookupStatus::Failed, true],
-            'Expired' => [LookupStatus::Expired, true],
-        ];
-    }
-}
+    $this->assertTrue($lookup->shouldExpire());
+});
+
+dataset('lookupStatusProvider', function () {
+    return [
+        'Pending' => [LookupStatus::Pending, false],
+        'InProgress' => [LookupStatus::InProgress, false],
+        'Complete' => [LookupStatus::Complete, true],
+        'Failed' => [LookupStatus::Failed, true],
+        'Expired' => [LookupStatus::Expired, true],
+    ];
+});

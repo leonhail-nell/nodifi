@@ -50,7 +50,7 @@ abstract class Base extends TenantedTestCase
      *
      * i.e. yield ['username', 1, true];
      */
-    abstract public function userProvider(): iterable;
+    abstract public static function userProvider(): iterable;
 
     /**
      * @test

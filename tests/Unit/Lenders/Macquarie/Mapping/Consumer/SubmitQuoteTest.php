@@ -2,113 +2,87 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Consumer;
-
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\AuthenticateApplication;
 use App\Lenders\Integrations\Macquarie\Actions\ApplicationSubmission\SubmitQuote as SubmitQuoteAction;
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\SubmitQuote;
 use App\Lenders\Integrations\Macquarie\Enum\FinanceType;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
-use Spatie\Snapshots\MatchesSnapshots;
+use App\Lenders\Integrations\Macquarie\Requests\AuthenticateRequest;
+use App\Lenders\Integrations\Macquarie\Requests\SubmitQuoteRequest;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class SubmitQuoteTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_quote(): void
-    {
-        $this->assertMatchesJsonSnapshot(SubmitQuote::fromLoan($this->application->loan)->toArray());
-    }
+it('correctly maps the quote', function () {
+    expect(SubmitQuote::fromLoan($this->application->loan)->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_map_the_asset(): void
-    {
-        $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
+it('correctly map the asset', function () {
+    $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
 
-        $this->assertArrayHasKey('assets', $quote);
-        $this->assertEqualsCanonicalizing([
-            'year_of_manufacture' => '2019',
-            'nvic' => '06E719',
-            'odometer_reading' => '5000',
-        ], $quote['assets'][0]);
-    }
+    expect($quote)->toHaveKey('assets');
+    expect($quote['assets'][0])->toEqualCanonicalizing([
+        'year_of_manufacture' => '2019',
+        'nvic' => '06E719',
+        'odometer_reading' => '5000',
+    ]);
+});
 
-    /** @test */
-    public function it_correctly_map_the_asset_with_null_values(): void
-    {
-        $this->application->purchases->first()->update([
-            'nvic' => null,
-            'odometer' => null,
-        ]);
+it('correctly map the asset with null values', function () {
+    $this->application->purchases->first()->update([
+        'nvic' => null,
+        'odometer' => null,
+    ]);
 
-        $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
+    $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
 
-        $this->assertNull($this->application->loan->nvic);
-        $this->assertNull($this->application->loan->odometer);
+    expect($this->application->loan->nvic)->toBeNull();
+    expect($this->application->loan->odometer)->toBeNull();
 
-        $this->assertArrayHasKey('assets', $quote);
+    expect($quote)->toHaveKey('assets');
 
-        $this->assertEqualsCanonicalizing([
-            'year_of_manufacture' => '2019',
-            'nvic' => null,
-            'odometer_reading' => null,
-        ], $quote['assets'][0]);
-    }
+    expect($quote['assets'][0])->toEqualCanonicalizing([
+        'year_of_manufacture' => '2019',
+        'nvic' => null,
+        'odometer_reading' => null,
+    ]);
+});
 
-    /** @test */
-    public function it_handles_successful_submit_quote(): void
-    {
-        $this->invokeAction(AuthenticateApplication::class);
-        $this->invokeAction(SubmitQuoteAction::class);
+it('handles successful submit quote', function () {
+    Saloon::fake([
+        AuthenticateRequest::class => MockResponse::fixture('successful-macquarie-submit-authentication'),
+        SubmitQuoteRequest::class => MockResponse::fixture('successful-macquarie-submit-request'),
+    ]);
 
-        $response = $this->traveler->getMacquarieQuote()->toArray();
+    $this->invokeAction(AuthenticateApplication::class);
+    $this->invokeAction(SubmitQuoteAction::class);
 
-        $this->assertIsArray($response);
-        $this->assertNotEmpty($response);
-        $this->assertArrayHasKey('gross_payment', $response);
-    }
+    $response = $this->traveler->getMacquarieQuote()->toArray();
 
-    /** @test */
-    public function it_does_not_send_effective_rate_if_consumer_app(): void
-    {
-        $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
+    expect($response)->toBeArray();
+    expect($response)->not->toBeEmpty();
+    expect($response)->toHaveKey('gross_payment');
+});
 
-        $this->assertSame(FinanceType::consumerLoan(), FinanceType::fromNodifi($this->application->calculation->application_type));
-        $this->assertArrayNotHasKey('effective_rate', $quote);
-    }
+it('does not send effective rate if consumer app', function () {
+    $quote = SubmitQuote::fromLoan($this->application->loan)->toArray();
 
-    /**
-     * @test
-     *
-     * @dataProvider nvicProvider
-     */
-    public function it_maps_asset_known_correctly(
-        ?string $nvic,
-        string $expected
-    ): void {
-        $this->application->purchases->first()->update([
-            'nvic' => $nvic,
-        ]);
+    expect(FinanceType::fromNodifi($this->application->calculation->application_type))->toBe(FinanceType::consumerLoan());
+    $this->assertArrayNotHasKey('effective_rate', $quote);
+});
 
-        $this->assertSame($expected, (string) SubmitQuote::fromLoan($this->application->loan)->toArray()['asset_known']);
-    }
+it('maps asset known correctly', function (?string $nvic, string $expected) {
+    $this->application->purchases->first()->update([
+        'nvic' => $nvic,
+    ]);
 
-    public function nvicProvider(): array
-    {
-        return [
-            'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
-            'nvic is empty' => ['', (string) YesNo::no()],
-            'nvic is empty-ish' => ['  ', (string) YesNo::no()],
-            'nvic is null' => [null, (string) YesNo::no()],
-        ];
-    }
-}
+    expect((string) SubmitQuote::fromLoan($this->application->loan)->toArray()['asset_known'])->toBe($expected);
+})->with([
+    'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
+    'nvic is empty' => ['', (string) YesNo::no()],
+    'nvic is empty-ish' => ['  ', (string) YesNo::no()],
+    'nvic is null' => [null, (string) YesNo::no()],
+]);

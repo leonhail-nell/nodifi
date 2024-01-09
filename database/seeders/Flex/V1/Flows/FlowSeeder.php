@@ -149,6 +149,10 @@ class FlowSeeder extends Seeder
                                 'name' => $methodData['name'],
                             ]);
 
+                            if (! $methodType) {
+                                continue;
+                            }
+
                             $state->methods()->updateOrCreate(
                                 [
                                     'methodable_type' => 'states',

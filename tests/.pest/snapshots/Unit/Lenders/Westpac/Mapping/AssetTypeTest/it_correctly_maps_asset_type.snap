@@ -1,0 +1,5 @@
+<Asset UniqueID="abc123">
+  <AssetType>Vehicle</AssetType>
+  <Description>this is a test</Description>
+  <Value>60000.00</Value>
+</Asset>

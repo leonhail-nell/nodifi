@@ -1,0 +1,15 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Cache-Control": "no-cache, no-store",
+    "Content-Type": "application/json",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "Content-Length": "227",
+    "Date": "Tue, 05 Dec 2023 05:49:12 GMT",
+    "Connection": "keep-alive",
+    "Set-Cookie": "TS014f6e60=0134a7e895e6cf96c69dc0a7d66bd45406d9c5b434acbd1ff826e85da30e284a6e2e28da97aa8d8ee1e034e7393e18ea96bf5a42c9; Path=/; Domain=.macquarieleasing.io; Secure; HTTPOnly",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "\n            {\n            \"access_token\": \"thisisasecret\",\n            \"token_type\": \"BearerToken\",\n            \"expires_in\": \"779\",\n            \"scope\": \"leasing\",\n            \"state\": \"\"\n            }\n        "
+}

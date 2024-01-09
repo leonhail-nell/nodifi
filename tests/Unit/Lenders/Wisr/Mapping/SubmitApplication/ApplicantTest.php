@@ -1,61 +1,47 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Mapping\SubmitApplication;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication\Applicant;
 use App\Models\Application\Address;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Values\IncomeSituation;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Wisr
- * @group Lenders-Wisr-Mapping
- */
-final class ApplicantTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Wisr', 'Lenders-Wisr-Actions');
 
-    /** @test */
-    public function it_omits_previous_international_occupancy_history(): void
-    {
-        ($applicant = $this->traveler->getApplication()->primaryApplicant())->occupancies()->save(
-            Occupancy::factory()->previous()->create([
-                'address_id' => Address::factory()->newZealand(),
-            ])
-        );
+it('omits previous international occupancy history', function () {
+    ($applicant = $this->traveler->getApplication()->primaryApplicant())->occupancies()->save(
+        Occupancy::factory()->previous()->create([
+            'address_id' => Address::factory()->newZealand(),
+        ])
+    );
 
-        tap(Applicant::fromModel($applicant), function (Applicant $applicant) {
-            $this->assertCount(2, $applicant->addresses);
-            $this->assertTrue(collect($applicant->addresses)->where('state', 'Auckland')->isEmpty());
-        });
-    }
+    tap(Applicant::fromModel($applicant), function (Applicant $applicant) {
+        expect($applicant->addresses)->toHaveCount(2);
+        expect(collect($applicant->addresses)->where('state', 'Auckland')->isEmpty())->toBeTrue();
+    });
+});
 
-    /** @test */
-    public function it_omits_centrelink_secondary_income_in_employment(): void
-    {
-        ($applicant = $this->traveler->getApplication()->primaryApplicant())->incomes()->save(
-            Income::factory()->centrelink()->make([
-                'income_situation' => (string) IncomeSituation::secondary(),
-                'net_monthly_amount' => null,
-                'benefit_amount' => 1234.0,
-                'income_period' => 'Monthly',
-                'start_date' => '2016-08-01',
-                'end_date' => null,
-                'employer_name' => 'Temporary Employer Name',
-                'business_name' => null,
-                'employment_contact_phone' => null,
-                'contact_person_direct_mobile' => null,
-                'employment_job_status' => null,
-                'gross_annual_income' => null,
-            ])
-        )->application()->associate($this->traveler->getApplication());
+it('omits centrelink secondary income in employment', function () {
+    ($applicant = $this->traveler->getApplication()->primaryApplicant())->incomes()->save(
+        Income::factory()->centrelink()->make([
+            'income_situation' => (string) IncomeSituation::secondary(),
+            'net_monthly_amount' => null,
+            'benefit_amount' => 1234.0,
+            'income_period' => 'Monthly',
+            'start_date' => '2016-08-01',
+            'end_date' => null,
+            'employer_name' => 'Temporary Employer Name',
+            'business_name' => null,
+            'employment_contact_phone' => null,
+            'contact_person_direct_mobile' => null,
+            'employment_job_status' => null,
+            'gross_annual_income' => null,
+        ])
+    )->application()->associate($this->traveler->getApplication());
 
-        $this->assertCount(2, Applicant::fromModel($applicant)->employments);
-    }
-}
+    expect(Applicant::fromModel($applicant)->employments)->toHaveCount(2);
+});

@@ -1,92 +1,83 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Models\Application\Address;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Values\State;
 use Tests\TenantedTestCase;
 
-class OccupancyTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_identifies_the_current_occupancy(): void
-    {
-        /** @var \App\Models\Application\Occupancy $current */
-        $current = Occupancy::factory()->current()->create();
+uses(TenantedTestCase::class);
 
-        /** @var \App\Models\Application\Occupancy $other */
-        $previous = Occupancy::factory()->previous()->create();
+it('identifies the current occupancy', function (): void {
+    /** @var \App\Models\Application\Occupancy $current */
+    $current = Occupancy::factory()->current()->create();
 
-        $occupancies = Occupancy::current()->get();
+    /** @var \App\Models\Application\Occupancy $other */
+    $previous = Occupancy::factory()->previous()->create();
 
-        $this->assertTrue($occupancies->contains('id', $current->id));
-        $this->assertTrue($current->isCurrent());
+    $occupancies = Occupancy::current()->get();
 
-        $this->assertFalse($occupancies->contains('id', $previous->id));
-        $this->assertFalse($previous->isCurrent());
-    }
+    $this->assertTrue($occupancies->contains('id', $current->id));
+    $this->assertTrue($current->isCurrent());
 
-    /** @test */
-    public function it_identifies_the_previous_occupancy(): void
-    {
-        /** @var \App\Models\Application\Occupancy $current */
-        $current = Occupancy::factory()->current()->create();
+    $this->assertFalse($occupancies->contains('id', $previous->id));
+    $this->assertFalse($previous->isCurrent());
+});
 
-        /** @var \App\Models\Application\Occupancy $other */
-        $previous = Occupancy::factory()->previous()->create();
+it('identifies the previous occupancy', function (): void {
+    /** @var \App\Models\Application\Occupancy $current */
+    $current = Occupancy::factory()->current()->create();
 
-        $occupancies = Occupancy::previous()->get();
+    /** @var \App\Models\Application\Occupancy $other */
+    $previous = Occupancy::factory()->previous()->create();
 
-        $this->assertFalse($occupancies->contains('id', $current->id));
-        $this->assertFalse($current->isPrevious());
+    $occupancies = Occupancy::previous()->get();
 
-        $this->assertTrue($occupancies->contains('id', $previous->id));
-        $this->assertTrue($previous->isPrevious());
-    }
+    $this->assertFalse($occupancies->contains('id', $current->id));
+    $this->assertFalse($current->isPrevious());
 
-    /** @test */
-    public function it_correctly_identifies_rental_property(): void
-    {
-        tap(Occupancy::factory()->rentingAgent()->create(), function (Occupancy $occupancy) {
-            $this->assertTrue($occupancy->isRental());
-        });
+    $this->assertTrue($occupancies->contains('id', $previous->id));
+    $this->assertTrue($previous->isPrevious());
+});
 
-        tap(Occupancy::factory()->rentingPrivate()->create(), function (Occupancy $occupancy) {
-            $this->assertTrue($occupancy->isRental());
-        });
+it('correctly identifies rental property', function (): void {
+    tap(Occupancy::factory()->rentingAgent()->create(), function (Occupancy $occupancy) {
+        $this->assertTrue($occupancy->isRental());
+    });
 
-        $this->assertTrue(Occupancy::factory()->rentingAgent()->make()->isRental());
+    tap(Occupancy::factory()->rentingPrivate()->create(), function (Occupancy $occupancy) {
+        $this->assertTrue($occupancy->isRental());
+    });
 
-        tap(Occupancy::factory()->ownerOccupied()->create(), function (Occupancy $occupancy) {
-            $this->assertFalse($occupancy->isRental());
-        });
+    $this->assertTrue(Occupancy::factory()->rentingAgent()->make()->isRental());
 
-        tap(Occupancy::factory()->create([
-            'residential_category' => 'Owner Occupied',
-            'residential_situation' => 'Renter - Agent',
-        ]), function (Occupancy $occupancy) {
-            $this->assertTrue($occupancy->isRental());
-        });
+    tap(Occupancy::factory()->ownerOccupied()->create(), function (Occupancy $occupancy) {
+        $this->assertFalse($occupancy->isRental());
+    });
 
-        tap(Occupancy::factory()->create([
-            'residential_category' => null,
-            'residential_situation' => 'Renter - Agent',
-        ]), function (Occupancy $occupancy) {
-            $this->assertTrue($occupancy->isRental());
-        });
-    }
+    tap(Occupancy::factory()->create([
+        'residential_category' => 'Owner Occupied',
+        'residential_situation' => 'Renter - Agent',
+    ]), function (Occupancy $occupancy) {
+        $this->assertTrue($occupancy->isRental());
+    });
 
-    /** @test */
-    public function it_identifies_the_address_is_outside_australia()
-    {
-        /** @var \App\Models\Application\Occupancy $current */
-        $occupancy = Occupancy::factory()->current()->create();
+    tap(Occupancy::factory()->create([
+        'residential_category' => null,
+        'residential_situation' => 'Renter - Agent',
+    ]), function (Occupancy $occupancy) {
+        $this->assertTrue($occupancy->isRental());
+    });
+});
 
-        Address::factory()->create([
-            'state' => (string) State::outsideAustralia(),
-        ])->occupancies()->save($occupancy);
+it('identifies the address is outside australia', function () {
+    /** @var \App\Models\Application\Occupancy $current */
+    $occupancy = Occupancy::factory()->current()->create();
 
-        $this->assertTrue($occupancy->isOutsideAustalia());
-    }
-}
+    Address::factory()->create([
+        'state' => (string) State::outsideAustralia(),
+    ])->occupancies()->save($occupancy);
+
+    $this->assertTrue($occupancy->isOutsideAustalia());
+});

@@ -1,60 +1,41 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\PaymentDetails;
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
-use Spatie\Snapshots\MatchesSnapshots;
+use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
-final class PaymentDetailsTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seed(PepperSeeder::class);
 
-        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+    $this->application = Application::firstWhere('guid', PepperSeeder::APPLICATION_SECURED_PEPPER);
+});
 
-        $this->application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
-    }
+it('handles bsb', function () {
+    $details = (new PaymentDetails([
+        'bsb' => '123456',
+    ]));
 
-    /** @test */
-    public function it_handles_bsb(): void
-    {
-        $details = (new PaymentDetails([
-            'bsb' => '123456',
-        ]));
+    expect($details->toArray()['bsb'])->toBe('123-456');
+});
 
-        $this->assertSame('123-456', $details->toArray()['bsb']);
-    }
+it('handles empty bsb', function () {
+    $details = (new PaymentDetails([
+        'bsb' => null,
+    ]));
 
-    /** @test */
-    public function it_handles_empty_bsb(): void
-    {
-        $details = (new PaymentDetails([
-            'bsb' => null,
-        ]));
+    expect($details->toArray()['bsb'])->toBe('');
+});
 
-        $this->assertSame('', $details->toArray()['bsb']);
-    }
+it('handles incomplete bsb', function () {
+    $details = (new PaymentDetails([
+        'bsb' => '123',
+    ]));
 
-    /** @test */
-    public function it_handles_incomplete_bsb(): void
-    {
-        $details = (new PaymentDetails([
-            'bsb' => '123',
-        ]));
-
-        $this->assertSame('', $details->toArray()['bsb']);
-    }
-}
+    expect($details->toArray()['bsb'])->toBe('');
+});

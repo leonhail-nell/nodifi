@@ -1,0 +1,6 @@
+{
+    "type": "credit_card",
+    "balance": "10000.00",
+    "owedTo": "Resimac",
+    "creditLimit": "12345.00"
+}

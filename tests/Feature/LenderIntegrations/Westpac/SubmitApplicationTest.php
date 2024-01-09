@@ -73,7 +73,7 @@ class SubmitApplicationTest extends TenantedTestCase
         EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->fresh()->stage);
     }
 
-    public function submissionScenarioProvider(): array
+    public static function submissionScenarioProvider(): array
     {
         return [
             // Capital submissions

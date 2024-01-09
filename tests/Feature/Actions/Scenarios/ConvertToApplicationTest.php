@@ -92,7 +92,7 @@ class ConvertToApplicationTest extends TenantedTestCase
         ), $scenario);
     }
 
-    public function convertsAScenarioToAnActionDataProvider(): iterable
+    public static function convertsAScenarioToAnActionDataProvider(): iterable
     {
         yield 'Consumer Individual' => [
             [

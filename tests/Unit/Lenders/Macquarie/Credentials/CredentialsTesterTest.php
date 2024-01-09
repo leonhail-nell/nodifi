@@ -1,45 +1,32 @@
 <?php
 
-declare(strict_types=1);
-
-namespace Tests\Unit\Lenders\Macquarie\Credentials;
-
 use App\Lenders\Integrations\Macquarie\Credentials\CredentialsTester;
+use App\Lenders\Integrations\Macquarie\Requests\TestAuthRequest;
+use App\Lenders\Integrations\Macquarie\Requests\TestQuoteRequest;
 use App\Models\Application\ConnectorType;
 use Illuminate\Support\Facades\App;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Credentials
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Credentials
- */
-final class CredentialsTesterTest extends ApplicationSubmission
-{
-    /**
-     * @test
-     *
-     * @dataProvider accessTokenProvider
-     */
-    public function it_correctly_validates_the_access_token(
-        string $accessToken,
-        $expected
-    ): void {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::MACQUARIE);
-        $credentials = $connectorType->makeCredentials([
-            'access-token' => $accessToken,
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Credentials', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Credentials');
 
-        $this->assertSame($expected, App::make(CredentialsTester::class, [
-            'credentials' => $credentials,
-        ])->test());
-    }
+it('correctly validates the access token', function (string $accessToken, $expected) {
+    Saloon::fake([
+        TestAuthRequest::class => MockResponse::fixture("macquarie-credential-test-{$accessToken}"),
+        TestQuoteRequest::class => MockResponse::fixture("macquarie-credential-quote-test-{$accessToken}"),
+    ]);
 
-    public function accessTokenProvider(): iterable
-    {
-        yield 'Valid Access Token' => ['6e7-5347a3135b4a', true];
-        yield 'Invalid Access Token' => ['test-token', false];
-    }
-}
+    $connectorType = ConnectorType::firstWhere('slug', ConnectorType::MACQUARIE);
+    $credentials = $connectorType->makeCredentials([
+        'access-token' => $accessToken,
+    ]);
+
+    expect(App::make(CredentialsTester::class, [
+        'credentials' => $credentials,
+    ])->test())->toBe($expected);
+})->with([
+    'Valid Access Token' => ['6e7-5347a3135b4a', true],
+    'Invalid Access Token' => ['test-token', false],
+]);

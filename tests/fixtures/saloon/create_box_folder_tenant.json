@@ -1,1 +1,15 @@
-{"statusCode":409,"headers":{"Date":"Tue, 26 Sep 2023 06:34:50 GMT","Content-Type":"application\/json","Transfer-Encoding":"chunked","x-envoy-upstream-service-time":"747","box-request-id":"03aa37b9992b6c59304f106e147cff184","cache-control":"no-cache, no-store","strict-transport-security":"max-age=31536000","Via":"1.1 google","Alt-Svc":"h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"},"data":"{\"type\":\"error\",\"status\":409,\"code\":\"item_name_in_use\",\"context_info\":{\"conflicts\":[{\"type\":\"folder\",\"id\":\"202853009997\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"nodifi\"}]},\"help_url\":\"http:\\\/\\\/developers.box.com\\\/docs\\\/#errors\",\"message\":\"Item with the same name already exists\",\"request_id\":\"dt3a7phi9z38z6s3\"}"}
+{
+  "statusCode": 409,
+  "headers": {
+    "Date": "Tue, 26 Sep 2023 06:34:50 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "x-envoy-upstream-service-time": "747",
+    "box-request-id": "03aa37b9992b6c59304f106e147cff184",
+    "cache-control": "no-cache, no-store",
+    "strict-transport-security": "max-age=31536000",
+    "Via": "1.1 google",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000"
+  },
+  "data": "{\"type\":\"error\",\"status\":409,\"code\":\"item_name_in_use\",\"context_info\":{\"conflicts\":[{\"type\":\"folder\",\"id\":\"202853009997\",\"sequence_id\":\"0\",\"etag\":\"0\",\"name\":\"nodifi\"}]},\"help_url\":\"http:\\/\\/developers.box.com\\/docs\\/#errors\",\"message\":\"Item with the same name already exists\",\"request_id\":\"dt3a7phi9z38z6s3\"}"
+}

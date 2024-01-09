@@ -1,0 +1,29 @@
+<?php
+
+namespace Tests\Unit\Lenders\SocietyOne;
+
+use App\Models\Application\Application;
+use Database\Seeders\Tests\Applications\Consumer\SocietyOneSeeder;
+use Illuminate\Support\Carbon;
+use Tests\TenantedTestCase;
+
+/**
+ * @group Lenders
+ * @group Lenders-Submission
+ * @group Lenders-SocietyOne
+ */
+abstract class ApplicationSubmission extends TenantedTestCase
+{
+    protected Application $application;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        Carbon::setTestNow('2023-08-03');
+
+        $this->seed(SocietyOneSeeder::class);
+
+        $this->application = Application::firstWhere('guid', SocietyOneSeeder::APPLICATION_UNSECURED_SOCIETY_ONE);
+    }
+}

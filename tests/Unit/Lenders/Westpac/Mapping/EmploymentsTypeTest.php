@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\EmploymentsType;
@@ -14,80 +14,66 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class EmploymentsTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seedScenario(IndividualPartnershipWithPrivateToolsOfTradeSale::class, LenderSlug::Westpac);
+});
 
-        $this->seedScenario(IndividualPartnershipWithPrivateToolsOfTradeSale::class, LenderSlug::Westpac);
-    }
+it('correctly maps employments', function () {
+    $dto = EmploymentsType::fromPerson(
+        $person = Person::first()
+    );
 
-    /** @test */
-    public function it_correctly_maps_employments()
-    {
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->employment)->toHaveCount(1);
 
-        $dto = EmploymentsType::fromPerson(
-            $person = Person::first()
-        );
+    tap($dto->employment[0], function (EmploymentType $employment) use ($person) {
+        expect($employment->UniqueID)->toBe(ModelStore::get($person->incomes->first()));
+        expect($employment->employmentType)->toBe(Enum\EmploymentType::SelfEmployed);
+        expect($employment->employerName)->toBe('Jane Doe and John Doe');
+        expect($employment->employerABN)->toBeNull();
+        $this->assertValidUlid($employment->employerAddress->UniqueID);
+        expect($employment->employerAddress->addressPurposeType)->toBeNull();
+        $this->assertValidUlid($employment->employerAddress->nonStdAddress->UniqueID);
+        expect($employment->employerAddress->nonStdAddress->nonStdAddressDetail)->toBe('1/2A Marion Road');
+        expect($employment->employerAddress->townCity)->toBe('Netley');
+        expect($employment->employerAddress->state)->toBe(Enum\State::SA);
+        expect($employment->employerAddress->postcode)->toBe('5037');
+        expect($employment->employerAddress->country)->toBe(Enum\Country::AU);
+        expect($employment->employerAddress->startAndEndDates)->toBeNull();
+        expect(Date::parse('2020-01-01')->equalTo($employment->startAndEndDates->startDate))->toBeTrue();
+        expect($employment->startAndEndDates->endDate)->toBeNull();
+    });
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertCount(1, $dto->employment);
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-        tap($dto->employment[0], function (EmploymentType $employment) use ($person) {
-            $this->assertSame(ModelStore::get($person->incomes->first()), $employment->UniqueID);
-            $this->assertSame(Enum\EmploymentType::SelfEmployed, $employment->employmentType);
-            $this->assertSame('Jane Doe and John Doe', $employment->employerName);
-            $this->assertNull($employment->employerABN);
-            $this->assertValidUlid($employment->employerAddress->UniqueID);
-            $this->assertNull($employment->employerAddress->addressPurposeType);
-            $this->assertValidUlid($employment->employerAddress->nonStdAddress->UniqueID);
-            $this->assertSame('1/2A Marion Road', $employment->employerAddress->nonStdAddress->nonStdAddressDetail);
-            $this->assertSame('Netley', $employment->employerAddress->townCity);
-            $this->assertSame(Enum\State::SA, $employment->employerAddress->state);
-            $this->assertSame('5037', $employment->employerAddress->postcode);
-            $this->assertSame(Enum\Country::AU, $employment->employerAddress->country);
-            $this->assertNull($employment->employerAddress->startAndEndDates);
-            $this->assertTrue(Date::parse('2020-01-01')->equalTo($employment->startAndEndDates->startDate));
-            $this->assertNull($employment->startAndEndDates->endDate);
-        });
+it('correctly serialises employments', function () {
+    $person = Person::first();
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
-
-    /** @test */
-    public function it_correctly_serialises_employments()
-    {
-        $person = Person::first();
-
-        tap(EmploymentsType::fromPerson($person)->toArray(), function (array $dto) use ($person) {
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertCount(1, $dto['Employment']);
-            $this->assertSame(ModelStore::get($person->incomes->first()), $dto['Employment'][0]['_attributes']['UniqueID']);
-            $this->assertSame('SelfEmployed', $dto['Employment'][0]['EmploymentType']);
-            $this->assertSame('Jane Doe and John Doe', $dto['Employment'][0]['EmployerName']);
-            $this->assertArrayNotHasKey('EmployerABN', $dto['Employment'][0]);
-            $this->assertValidUlid($dto['Employment'][0]['EmployerAddress']['_attributes']['UniqueID']);
-            $this->assertValidUlid($dto['Employment'][0]['EmployerAddress']['NonStdAddress']['_attributes']['UniqueID']);
-            $this->assertValidUlid($dto['Employment'][0]['EmployerAddress']['NonStdAddress']['_attributes']['UniqueID']);
-            $this->assertSame('1/2A Marion Road', $dto['Employment'][0]['EmployerAddress']['NonStdAddress']['NonStdAddressDetail']);
-            $this->assertSame('Netley', $dto['Employment'][0]['EmployerAddress']['TownCity']);
-            $this->assertSame('SA', $dto['Employment'][0]['EmployerAddress']['State']);
-            $this->assertSame('5037', $dto['Employment'][0]['EmployerAddress']['Postcode']);
-            $this->assertSame('AU', $dto['Employment'][0]['EmployerAddress']['Country']);
-            $this->assertSame('1/1/2020', $dto['Employment'][0]['StartAndEndDates']['StartDate']);
-            $this->assertArrayNotHasKey('EndDate', $dto['Employment'][0]['StartAndEndDates']);
-        });
-    }
-}
+    tap(EmploymentsType::fromPerson($person)->toArray(), function (array $dto) use ($person) {
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['Employment'])->toHaveCount(1);
+        expect($dto['Employment'][0]['_attributes']['UniqueID'])->toBe(ModelStore::get($person->incomes->first()));
+        expect($dto['Employment'][0]['EmploymentType'])->toBe('SelfEmployed');
+        expect($dto['Employment'][0]['EmployerName'])->toBe('Jane Doe and John Doe');
+        $this->assertArrayNotHasKey('EmployerABN', $dto['Employment'][0]);
+        $this->assertValidUlid($dto['Employment'][0]['EmployerAddress']['_attributes']['UniqueID']);
+        $this->assertValidUlid($dto['Employment'][0]['EmployerAddress']['NonStdAddress']['_attributes']['UniqueID']);
+        $this->assertValidUlid($dto['Employment'][0]['EmployerAddress']['NonStdAddress']['_attributes']['UniqueID']);
+        expect($dto['Employment'][0]['EmployerAddress']['NonStdAddress']['NonStdAddressDetail'])->toBe('1/2A Marion Road');
+        expect($dto['Employment'][0]['EmployerAddress']['TownCity'])->toBe('Netley');
+        expect($dto['Employment'][0]['EmployerAddress']['State'])->toBe('SA');
+        expect($dto['Employment'][0]['EmployerAddress']['Postcode'])->toBe('5037');
+        expect($dto['Employment'][0]['EmployerAddress']['Country'])->toBe('AU');
+        expect($dto['Employment'][0]['StartAndEndDates']['StartDate'])->toBe('1/1/2020');
+        $this->assertArrayNotHasKey('EndDate', $dto['Employment'][0]['StartAndEndDates']);
+    });
+});

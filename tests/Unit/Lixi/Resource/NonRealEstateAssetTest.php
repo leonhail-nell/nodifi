@@ -328,7 +328,7 @@ class NonRealEstateAssetTest extends TestCase
         $this->assertNull($asset->resolveKind());
     }
 
-    public function assetTypeProvider(): iterable
+    public static function assetTypeProvider(): iterable
     {
         foreach (NonRealEstateAssetType::toArray() as $label => $value) {
             yield $value => [$label];

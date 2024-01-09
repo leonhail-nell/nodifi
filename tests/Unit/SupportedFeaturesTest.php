@@ -162,7 +162,7 @@ class SupportedFeaturesTest extends TenantedTestCase
         $this->assertSame($feature, ConnectorTypeFeature::fromApplication($application()));
     }
 
-    public function supportedFeatureProvider(): iterable
+    public static function supportedFeatureProvider(): iterable
     {
         foreach ([
             [Lender::class, LenderFeature::class],
@@ -182,7 +182,7 @@ class SupportedFeaturesTest extends TenantedTestCase
         }
     }
 
-    public function connectorTypeFeatureApplicationProvider(): iterable
+    public static function connectorTypeFeatureApplicationProvider(): iterable
     {
         yield 'Commercial - Secured' => [
             fn () => Application::factory()->has(Loan::factory(['finance_for_business_purposes' => 'Yes']))->create(),

@@ -18,7 +18,7 @@ class MacquarieLookupTest extends HemsLookup
         return Macquarie::class;
     }
 
-    public function hemsLookupProvider(): iterable
+    public static function hemsLookupProvider(): iterable
     {
         // Single
         yield 'Single, 0 dependants' => [1, 0, 'Single', 'SA', 2826];

@@ -1,27 +1,15 @@
 <?php
 
-namespace Tests\Unit\Lenders\Pepper\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\ApplicantNccp;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Pepper\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Pepper
- * @group Lenders-Pepper-Mapping
- */
-final class ApplicantNccpTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Pepper', 'Lenders-Pepper-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_an_address_for_primary_individual_applicant(): void
-    {
-        $this->assertMatchesJsonSnapshot(
-            ApplicantNccp::fromModel($this->application->getPrimaryPerson())->toArray()
-        );
-    }
-}
+it('correctly maps an address for primary individual applicant', function () {
+    expect(
+        ApplicantNccp::fromModel($this->application->getPrimaryPerson())->toArray()
+    )->toMatchSnapshot();
+});

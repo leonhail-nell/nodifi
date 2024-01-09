@@ -1,0 +1,18 @@
+{
+  "statusCode": 201,
+  "headers": {
+    "Cache-Control": "no-cache, private",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json; charset=utf-8",
+    "Vary": "Accept",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "deny",
+    "Link": "<http://brokerapi-qa.money3.com.au/api/docs.jsonld>; rel=\"http://www.w3.org/ns/hydra/core#apiDocumentation\"",
+    "Strict-Transport-Security": "max-age=15724800; includeSubDomains",
+    "X-Cache": "CONFIG_NOCACHE",
+    "X-Robots-Tag": "noindex",
+    "X-Azure-Ref": "0gRRwZQAAAACBCiRA47ISSr1w0qkPrOZOTUVMMDFFREdFMDkxMQAyYzNkM2JmYS00ODYxLTQ1MjEtYTc0MS0xZDBmMDkxMzFjNWY=",
+    "Date": "Wed, 06 Dec 2023 06:28:19 GMT"
+  },
+  "data": "{\"id\":\"91f79a22-5f8d-42a8-8a8b-c19fcd4d30f8\",\"loanId\":\"5887512\",\"file\":\"money-3_sample.docx\",\"documentType\":\"Supporting Document\",\"note\":\"Supporting Document\",\"byteSize\":20,\"createdAt\":\"2023-12-06T17:28:18+11:00\"}"
+}

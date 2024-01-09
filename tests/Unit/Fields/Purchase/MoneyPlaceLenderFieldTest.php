@@ -1,105 +1,91 @@
 <?php
 
-namespace Tests\Unit\Fields\Purchase;
+declare(strict_types=1);
 
 use App\DataTransferObjects\Lender\Purchase as LenderPurchase;
 use App\Models\Application\Purchase;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-class MoneyPlaceLenderFieldTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class);
 
-    /** @test */
-    public function it_handles_null_lender_field()
-    {
-        $purchase = Purchase::factory()->create([
-            'lender' => null,
-        ]);
+it('handles null lender field', function () {
+    $purchase = Purchase::factory()->create([
+        'lender' => null,
+    ]);
 
-        $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
-    }
+    $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
+});
 
-    /** @test */
-    public function it_can_access_lender_field_data()
-    {
-        /** @var \App\Models\Application\Purchase */
-        $purchase = Purchase::factory()->make([
-            'lender' => [
-                'moneyPlace' => [
-                    'assetSellerCompany' => 'Seller Company Test',
-                    'assetSellerEmail' => 'test.seller@notvalidemai.com',
-                ],
+it('can access lender field data', function () {
+    /** @var \App\Models\Application\Purchase */
+    $purchase = Purchase::factory()->make([
+        'lender' => [
+            'moneyPlace' => [
+                'assetSellerCompany' => 'Seller Company Test',
+                'assetSellerEmail' => 'test.seller@notvalidemai.com',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertSame('Seller Company Test', $purchase->lender->moneyPlace->assetSellerCompany);
+    $this->assertSame('Seller Company Test', $purchase->lender->moneyPlace->assetSellerCompany);
 
-        $this->assertMatchesJsonSnapshot($purchase->lender->moneyPlace->toArray());
-    }
+    expect($purchase->lender->moneyPlace->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_can_update_lender_field_data()
-    {
+it('can update lender field data', function () {
 
-        $purchase = Purchase::factory()->create([
-            'lender' => [
-                'moneyPlace' => [
-                    'assetSellerCompany' => 'Seller Company Test',
-                ],
+    $purchase = Purchase::factory()->create([
+        'lender' => [
+            'moneyPlace' => [
+                'assetSellerCompany' => 'Seller Company Test',
             ],
-        ]);
+        ],
+    ]);
 
-        $purchase->lender->moneyPlace->assetSellerCompany = 'Seller Another Company';
+    $purchase->lender->moneyPlace->assetSellerCompany = 'Seller Another Company';
 
-        $this->assertSame('Seller Another Company', $purchase->lender->moneyPlace->assetSellerCompany);
+    $this->assertSame('Seller Another Company', $purchase->lender->moneyPlace->assetSellerCompany);
 
-        $purchase->save();
+    $purchase->save();
 
-        $this->assertSame('Seller Another Company', $purchase->fresh()->lender->moneyPlace->assetSellerCompany);
-    }
+    $this->assertSame('Seller Another Company', $purchase->fresh()->lender->moneyPlace->assetSellerCompany);
+});
 
-    /** @test */
-    public function it_can_set_a_lender_field_null()
-    {
-        $purchase = Purchase::factory()->make([
-            'lender' => [
-                'moneyPlace' => [
-                    'assetSellerCompany' => 'Seller Company Test',
-                ],
+it('can set a lender field null', function () {
+    $purchase = Purchase::factory()->make([
+        'lender' => [
+            'moneyPlace' => [
+                'assetSellerCompany' => 'Seller Company Test',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
+    $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
 
-        $purchase->lender->moneyPlace->assetSellerCompany = null;
+    $purchase->lender->moneyPlace->assetSellerCompany = null;
 
-        $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
+    $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
 
-        $purchase->save();
+    $purchase->save();
 
-        $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
-    }
+    $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
+});
 
-    /** @test */
-    public function it_can_persist_a_lender_field_as_null()
-    {
-        $purchase = Purchase::factory()->create([
-            'lender' => [
-                'moneyPlace' => [
-                    'assetSellerCompany' => 'Seller Company Test',
-                ],
+it('can persist a lender field as null', function () {
+    $purchase = Purchase::factory()->create([
+        'lender' => [
+            'moneyPlace' => [
+                'assetSellerCompany' => 'Seller Company Test',
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
+    $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
 
-        $purchase->update([
-            'lender' => null,
-        ]);
+    $purchase->update([
+        'lender' => null,
+    ]);
 
-        $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
-        $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
-    }
-}
+    $this->assertInstanceOf(LenderPurchase::class, $purchase->lender);
+    $this->assertNull($purchase->lender->moneyPlace->assetSellerCompany);
+});

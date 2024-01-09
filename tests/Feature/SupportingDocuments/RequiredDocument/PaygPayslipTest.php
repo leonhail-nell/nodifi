@@ -12,7 +12,7 @@ class PaygPayslipTest extends IndividualDocumentTest
 {
     protected static string $document = PaygPayslip::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

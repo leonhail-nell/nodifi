@@ -2,64 +2,43 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Commercial\Applicant;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Commercial\Applicant\IndividualApplicant;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class IndividualApplicantTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_individual_applicant(): void
-    {
-        $this->assertMatchesJsonSnapshot(IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray());
-    }
+it('correctly maps the individual applicant', function () {
+    expect(IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray())
+        ->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_should_return_correct_bool_for_bo_flag_if_person_is_beneficial_owner(): void
-    {
-        $individual = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
-        $isBeneficialOwner = ($this->application->getPrimaryPerson()->first()->isBeneficialOwner()) ? YesNo::yes() : YesNo::no();
+it('should return correct bool for bo flag if person is beneficial owner', function () {
+    $individual = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
+    $isBeneficialOwner = ($this->application->getPrimaryPerson()->first()->isBeneficialOwner()) ? YesNo::yes() : YesNo::no();
 
-        $this->assertSame($individual['bo_flag'], (string) $isBeneficialOwner);
-    }
+    expect((string) $isBeneficialOwner)->toBe($individual['bo_flag']);
+});
 
-    /** @test */
-    public function it_returns_financial_statement(): void
-    {
-        $company = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
+it('returns financial statement', function () {
+    $company = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
 
-        $this->assertArrayHasKey('financial_statement', $company);
-    }
+    expect($company)->toHaveKey('financial_statement');
+});
 
-    /** @test */
-    public function it_should_not_return_employment_if_not_trustee_or_partner(): void
-    {
-        $director = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
+it('should not return employment if not trustee or partner', function () {
+    $director = IndividualApplicant::fromPerson($this->application->getPrimaryPerson())->toArray();
 
-        $this->assertTrue($this->application->getPrimaryPerson()->isDirector());
+    expect($this->application->getPrimaryPerson()->isDirector())->toBeTrue();
 
-        $this->assertArrayNotHasKey('employment', $director);
-    }
+    $this->assertArrayNotHasKey('employment', $director);
+});
 
-    /** @test */
-    public function it_should_return_employment_if_trustee_or_partner(): void
-    {
-        $trustee = IndividualApplicant::fromPerson($this->application->people->first->isTrustee())->toArray();
-        $partner = IndividualApplicant::fromPerson($this->application->people->first->isPartner())->toArray();
+it('should return employment if trustee or partner', function () {
+    $trustee = IndividualApplicant::fromPerson($this->application->people->first->isTrustee())->toArray();
+    $partner = IndividualApplicant::fromPerson($this->application->people->first->isPartner())->toArray();
 
-        $this->assertArrayHasKey('employment', $trustee);
-        $this->assertArrayHasKey('employment', $partner);
-    }
-}
+    expect($trustee)->toHaveKey('employment');
+    expect($partner)->toHaveKey('employment');
+});

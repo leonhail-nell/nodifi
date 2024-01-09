@@ -66,7 +66,7 @@ class RelationshipsTest extends TenantedTestCase
         );
     }
 
-    public function inverseRelationshipProvider(): array
+    public static function inverseRelationshipProvider(): array
     {
         return [
             'Flows and Steps' => [
@@ -96,9 +96,9 @@ class RelationshipsTest extends TenantedTestCase
         ];
     }
 
-    public function relationshipProvider(): array
+    public static function relationshipProvider(): array
     {
-        return array_merge($this->inverseRelationshipProvider(), [
+        return array_merge(static::inverseRelationshipProvider(), [
             'Layouts and Spaces' => [
                 ['layouts', 'name', Layout::class],
                 ['spaces', 'name', Space::class],

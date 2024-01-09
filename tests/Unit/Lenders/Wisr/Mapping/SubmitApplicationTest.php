@@ -1,49 +1,29 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\SubmitApplication;
 use App\Nodifi\Enum\Values\Lookups\Wisr\LoanPurpose;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Wisr
- * @group Lenders-Wisr-Mapping
- */
-final class SubmitApplicationTest extends ApplicationSubmission
-{
-    /**
-     * @test
-     *
-     * @dataProvider loanDataProvider
-     */
-    public function it_correctly_sets_loan_purpose(
-        string $loanType,
-        string $purpose,
-        string $expected
-    ): void {
-        $application = $this->traveler->getApplication();
-        $application->loan->update([
-            'loan_type' => $loanType,
-            'personal_loan_reason' => $purpose,
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Wisr', 'Lenders-Wisr-Actions');
 
-        $this->assertSame(
-            $expected,
-            SubmitApplication::forRateEstimateOffer('test-offer-id', $application)->toArray()['loanPurpose']
-        );
-    }
+it('correctly sets loan purpose', function (string $loanType, string $purpose, string $expected) {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'loan_type' => $loanType,
+        'personal_loan_reason' => $purpose,
+    ]);
 
-    public function loanDataProvider(): array
-    {
-        return [
-            'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', LoanPurpose::car()->value],
-            'Unsecured' => ['Unsecured', 'Home Improvements', LoanPurpose::homeImprovements()->value],
-            'Unsecured Travel' => ['Unsecured', 'Travel', LoanPurpose::holiday()->value],
-            'Unsecured Furniture and Appliances' => ['Unsecured', 'Furniture and Appliances', LoanPurpose::homeContents()->value],
-        ];
-    }
-}
+    expect(SubmitApplication::forRateEstimateOffer('test-offer-id', $application)->toArray()['loanPurpose'])->toBe($expected);
+})->with('loanDataProvider');
+
+dataset('loanDataProvider', function () {
+    return [
+        'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', LoanPurpose::car()->value],
+        'Unsecured' => ['Unsecured', 'Home Improvements', LoanPurpose::homeImprovements()->value],
+        'Unsecured Travel' => ['Unsecured', 'Travel', LoanPurpose::holiday()->value],
+        'Unsecured Furniture and Appliances' => ['Unsecured', 'Furniture and Appliances', LoanPurpose::homeContents()->value],
+    ];
+});

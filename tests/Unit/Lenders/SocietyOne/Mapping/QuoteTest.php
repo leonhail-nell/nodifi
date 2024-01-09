@@ -1,89 +1,48 @@
 <?php
 
-namespace Tests\Unit\Lenders\SocietyOne\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\SocietyOne\DataTransferObjects\Quote;
 use App\Lenders\Integrations\SocietyOne\Enum\RepaymentFrequency;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\SocietyOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\SocietyOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-SocietyOne
- * @group Lenders-SocietyOne-Mapping
- */
-final class QuoteTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-SocietyOne', 'Lenders-SocietyOne-Mapping');
 
-    /**
-     * @test
-     *
-     * @dataProvider frequencyProvider
-     */
-    public function it_correct_sets_quote_repayment_frequency(
-        string $frequency,
-    ): void {
+it('correct sets quote repayment frequency', function (string $frequency) {
+    $this->application->loan->update([
+        'requested_payment_frequency' => (string) Frequency::$frequency(),
+    ]);
 
-        $this->application->loan->update([
-            'requested_payment_frequency' => (string) Frequency::$frequency(),
-        ]);
+    $quote = Quote::fromModel($this->application->loan, 'test-application-id');
 
-        $quote = Quote::fromModel($this->application->loan, 'test-application-id');
+    expect($quote->repaymentFrequency)->toBeInstanceOf(RepaymentFrequency::class);
+    EnumAssertions::assertSameEnum(RepaymentFrequency::$frequency(), $quote->repaymentFrequency);
+})->with([
+    'Fortnightly' => ['fortnightly'],
+    'Monthly' => ['monthly'],
+]);
 
-        $this->assertInstanceOf(RepaymentFrequency::class, $quote->repaymentFrequency);
-        EnumAssertions::assertSameEnum(RepaymentFrequency::$frequency(), $quote->repaymentFrequency);
-    }
+it('correctly maps the quote', function () {
+    expect(Quote::fromModel($this->application->loan, 'test-quote-id')->toArray())->toMatchSnapshot();
+});
 
-    public function frequencyProvider(): array
-    {
-        return [
-            'Fortnightly' => ['fortnightly'],
-            'Monthly' => ['monthly'],
-        ];
-    }
+it('set the amount correctly', function (?string $target, int $amount) {
+    $this->application->forceFill([
+        'target' => $target,
+    ])->save();
 
-    /** @test */
-    public function it_correctly_maps_the_quote()
-    {
-        $this->assertMatchesJsonSnapshot(Quote::fromModel($this->application->loan, 'test-quote-id')->toArray());
-    }
+    $this->application->loan->update([
+        'requested_required_loan_amount' => 5000,
+        'actual_required_loan_amount' => 21000,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider applicationTargetProvider
-     */
-    public function it_set_the_amount_correctly(
-        ?string $target,
-        int $amount
-    ): void {
-
-        $this->application->forceFill([
-            'target' => $target,
-        ])->save();
-
-        $this->application->loan->update([
-            'requested_required_loan_amount' => 5000,
-            'actual_required_loan_amount' => 21000,
-        ]);
-
-        $this->assertEquals(
-            Money::make($amount),
-            Quote::fromModel($this->application->loan, 'test-quote-id')->amount
-        );
-    }
-
-    public function applicationTargetProvider(): array
-    {
-        return [
-            'Assister' => ['Assister', 21000],
-            'Lender' => ['Lender', 5000],
-            'Null' => [null, 5000],
-        ];
-    }
-}
+    expect(Quote::fromModel($this->application->loan, 'test-quote-id')->amount)->toEqual(Money::make($amount));
+})->with([
+    'Assister' => ['Assister', 21000],
+    'Lender' => ['Lender', 5000],
+    'Null' => [null, 5000],
+]);

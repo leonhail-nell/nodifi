@@ -250,7 +250,7 @@ class SelfEmployedTest extends TestCase
         ], $employment->income()->values()->all());
     }
 
-    public function previousIncomeProvider(): iterable
+    public static function previousIncomeProvider(): iterable
     {
         yield 'Business income year to date' => [
             'BusinessIncomeYearToDate',

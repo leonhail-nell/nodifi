@@ -77,7 +77,7 @@ class LenderApiConnectorServiceTest extends TenantedTestCase
             ->assertJsonSchema('schemas/connector.index.json');
     }
 
-    public function connectorTypeProvider(): iterable
+    public static function connectorTypeProvider(): iterable
     {
         yield 'Now Finance' => ['connector-submission-now-finance'];
         yield 'Plenti - Secured' => ['connector-submission-plenti-secured'];

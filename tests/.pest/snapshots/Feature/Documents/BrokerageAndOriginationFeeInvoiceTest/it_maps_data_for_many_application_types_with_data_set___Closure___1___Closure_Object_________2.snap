@@ -1,0 +1,15 @@
+{
+    "isDraft": false,
+    "invoiceToName": "Westpac",
+    "invoiceToAddress": "1 King Street, Concord West, New South Wales, Australia, 2138",
+    "invoiceToAbn": "",
+    "invoiceDate": "15\/06\/2017",
+    "referenceNumber": "#WES-123",
+    "lineItemDescription": "Brokerage Fee - Lender Invoice",
+    "totalExGst": "$11.70",
+    "totalGst": "$1.17",
+    "total": "$12.89",
+    "accountName": "TRUST OF THE TESTY TEST",
+    "accountBsb": "123 456",
+    "accountNumber": "1234 5678"
+}

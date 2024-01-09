@@ -1,45 +1,38 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Actions;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\Actions\ApplicationSubmission\SubmitLoanApplication;
 use App\Lenders\Integrations\Money3\Exceptions\LoanApplicationException;
 use Illuminate\Http\Response;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
-use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Money3\ApplicationSubmission;
 
-/**
- * @group Lenders-Money3-ActualSubmission
- */
-final class SubmitLoanApplicationTest extends ApplicationSubmissionTest
-{
-    /** @test */
-    public function it_handles_successful_loan_submit_application(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], Response::HTTP_ACCEPTED),
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders-Money3-ActualSubmission');
 
-        $this->traveler->setLoanId(12345);
+it('handles successful loan submit application', function () {
+    Saloon::fake([
+        MockResponse::make([], Response::HTTP_ACCEPTED),
+    ]);
 
-        $this->invokeAction(SubmitLoanApplication::class);
+    $this->traveler->setLoanId(12345);
 
-        $this->assertSame(12345, $this->traveler->getLoanId());
-    }
+    $this->invokeAction(SubmitLoanApplication::class);
 
-    /** @test */
-    public function it_handles_a_failed_draft_loan_application(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], Response::HTTP_BAD_REQUEST),
-        ]);
+    expect($this->traveler->getLoanId())->toBe(12345);
+});
 
-        $this->traveler->setLoanId(12345);
+it('handles a failed draft loan application', function () {
+    Saloon::fake([
+        MockResponse::make([], Response::HTTP_BAD_REQUEST),
+    ]);
 
-        $this->expectException(LoanApplicationException::class);
-        $this->expectExceptionMessageMatches('/^Unable to submit Money 3 loan application:/');
+    $this->traveler->setLoanId(12345);
 
-        $this->invokeAction(SubmitLoanApplication::class);
-    }
-}
+    $this->expectException(LoanApplicationException::class);
+    $this->expectExceptionMessageMatches('/^Unable to submit Money 3 loan application:/');
+
+    $this->invokeAction(SubmitLoanApplication::class);
+});

@@ -2,49 +2,31 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\FinancialStatement;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Applicant\FinancialStatement\FinancialIncome;
 use App\Nodifi\Enum\Values\ApplicationType;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class FinancialIncomeTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_income(): void
-    {
-        $this->assertMatchesJsonSnapshot(FinancialIncome::fromPerson($this->application->getPrimaryPerson())->toArray());
-    }
+it('correctly maps income', function () {
+    expect(FinancialIncome::fromPerson($this->application->getPrimaryPerson())->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_returns_spouse_income_for_spouse(): void
-    {
-        $this->application->calculation->forceFill([
-            'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
-        ])->save();
+it('returns spouse income for spouse', function () {
+    $this->application->calculation->forceFill([
+        'application_type' => (string) ApplicationType::consumerIndividualNonBorrowingSpouse(),
+    ])->save();
 
-        $financialIncome = FinancialIncome::fromPerson($this->application->getPrimaryPerson())->toArray();
+    $financialIncome = FinancialIncome::fromPerson($this->application->getPrimaryPerson())->toArray();
 
-        $this->assertNotNull($financialIncome['spouse_gross_income']);
-        $this->assertNotNull($financialIncome['spouse_net_income']);
-    }
+    expect($financialIncome['spouse_gross_income'])->not->toBeNull();
+    expect($financialIncome['spouse_net_income'])->not->toBeNull();
+});
 
-    /** @test */
-    public function it_returns_null_spouse_income_for_primary_applicant(): void
-    {
-        $financialIncome = FinancialIncome::fromPerson($this->application->getPrimaryPerson())->toArray();
+it('returns null spouse income for primary applicant', function () {
+    $financialIncome = FinancialIncome::fromPerson($this->application->getPrimaryPerson())->toArray();
 
-        $this->assertSame('0.00', $financialIncome['spouse_gross_income']);
-        $this->assertSame('0.00', $financialIncome['spouse_net_income']);
-    }
-}
+    expect($financialIncome['spouse_gross_income'])->toBe('0.00');
+    expect($financialIncome['spouse_net_income'])->toBe('0.00');
+});

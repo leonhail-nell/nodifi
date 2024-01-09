@@ -1,1 +1,12 @@
-{"statusCode":200,"headers":{"Content-Type":"application\/json","Content-Length":"228","Date":"Mon, 25 Sep 2023 03:05:03 GMT","Connection":"keep-alive","Set-Cookie":"RE=DACTED; Path=\/; Domain=.macquarieleasing.io; Secure; HTTPOnly","Strict-Transport-Security":"max-age=600"},"data":"\n            {\n            \"access_token\": \"REDACTED\",\n            \"token_type\": \"BearerToken\",\n            \"expires_in\": \"3479\",\n            \"scope\": \"leasing\",\n            \"state\": \"\"\n            }\n        "}
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "228",
+    "Date": "Mon, 25 Sep 2023 03:05:03 GMT",
+    "Connection": "keep-alive",
+    "Set-Cookie": "RE=DACTED; Path=/; Domain=.macquarieleasing.io; Secure; HTTPOnly",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "\n            {\n            \"access_token\": \"REDACTED\",\n            \"token_type\": \"BearerToken\",\n            \"expires_in\": \"3479\",\n            \"scope\": \"leasing\",\n            \"state\": \"\"\n            }\n        "
+}

@@ -19,7 +19,7 @@ class KindsTest extends TestCase
         $this->assertSame($expected, $kind()->label);
     }
 
-    public function kindsWithAmpersandProvider(): iterable
+    public static function kindsWithAmpersandProvider(): iterable
     {
         yield 'Card & Credit Payment' => [fn () => Expense::cardCreditPayment(), 'Card & Credit Payment'];
         yield 'Cards & Credit' => [fn () => Liability::cardsCredit(), 'Cards & Credit'];

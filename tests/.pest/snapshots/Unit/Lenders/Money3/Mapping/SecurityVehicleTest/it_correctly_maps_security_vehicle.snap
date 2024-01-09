@@ -1,0 +1,20 @@
+{
+    "bodyType": "SUV",
+    "color": "white",
+    "currentKms": 5000,
+    "depositTradeAmount": 0,
+    "engineNumber": "1029384756",
+    "fuelType": "Gasoline",
+    "glassValue": 0,
+    "isNewVehicle": false,
+    "make": "TESLA",
+    "model": "MODEL S",
+    "ppsrExpiryDate": "2022-11-01",
+    "purchaseAmount": 88296,
+    "registrationNumber": "AA123Z",
+    "regoRenewal": "2022-11-01",
+    "transmission": "Automatic",
+    "typeOfSecurity": "Motor Vehicle",
+    "vinNumber": "LRWYHCEK4MCR00103",
+    "year": 2019
+}

@@ -1,36 +1,24 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual\Residential;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Residential;
 use Illuminate\Support\Arr;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class ResidentialTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_residential()
-    {
-        $residential = Residential::fromPerson($this->application->primaryApplicant())->toArray();
+it('correctly maps residential', function () {
+    $residential = Residential::fromPerson($this->application->primaryApplicant())->toArray();
 
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                $residential,
-                ['postal.address']
-            )
-        );
+    expect(
+        Arr::except(
+            $residential,
+            ['postal.address']
+        )
+    )->toMatchSnapshot();
 
-        $this->assertIsObject($residential['postal']['address']);
-        $this->assertEmpty((array) $residential['postal']['address']);
-
-    }
-}
+    expect($residential['postal']['address'])->toBeObject();
+    expect((array) $residential['postal']['address'])->toBeEmpty();
+});

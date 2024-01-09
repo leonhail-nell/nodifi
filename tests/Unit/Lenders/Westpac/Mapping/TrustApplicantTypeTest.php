@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
@@ -10,57 +10,43 @@ use App\Lenders\Integrations\Westpac\Enum\ApplicantType;
 use App\Models\Application\Business;
 use App\Nodifi\ModelStore;
 use Database\Seeders\Scenarios\CompanyTrusteeApplicantWithAnIndustrialBendingMachine;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class TrustApplicantTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_trust_applicant_with_company_trustee()
-    {
-        $this->seedScenario(CompanyTrusteeApplicantWithAnIndustrialBendingMachine::class, LenderSlug::Capital);
+it('correctly maps trust applicant with company trustee', function () {
+    $this->seedScenario(CompanyTrusteeApplicantWithAnIndustrialBendingMachine::class, LenderSlug::Capital);
 
-        $dto = TrustApplicantType::fromBusiness($business = Business::first());
+    $dto = TrustApplicantType::fromBusiness($business = Business::first());
 
-        $this->assertSame(ModelStore::get($business), $dto->UniqueID);
-        $this->assertSame(ApplicantRole::Borrower, $dto->applicantRole);
-        $this->assertSame(ApplicantType::Trust, $dto->applicantType);
+    expect($dto->UniqueID)->toBe(ModelStore::get($business));
+    expect($dto->applicantRole)->toBe(ApplicantRole::Borrower);
+    expect($dto->applicantType)->toBe(ApplicantType::Trust);
 
-        $this->assertSame('The Trustee for Tank Inspection and Maintenance Services Unit Trust', $dto->trustName);
-        $this->assertSame('53464863211', $dto->companyNumber->ABN);
-        $this->assertNull($dto->companyNumber->ACN);
-        $this->assertSame('Tanklogix', $dto->companyName->companyFullName);
+    expect($dto->trustName)->toBe('The Trustee for Tank Inspection and Maintenance Services Unit Trust');
+    expect($dto->companyNumber->ABN)->toBe('53464863211');
+    expect($dto->companyNumber->ACN)->toBeNull();
+    expect($dto->companyName->companyFullName)->toBe('Tanklogix');
 
-        $this->assertSame('terrill.homenick@nodifi.test', $dto->contactDetails->email->emailAddress);
-        $this->assertSame('61', $dto->contactDetails->workPhone->countryCode);
-        $this->assertSame('07', $dto->contactDetails->workPhone->areaCode);
-        $this->assertSame('25730627', $dto->contactDetails->workPhone->phoneNumber);
+    expect($dto->contactDetails->email->emailAddress)->toBe('terrill.homenick@nodifi.test');
+    expect($dto->contactDetails->workPhone->countryCode)->toBe('61');
+    expect($dto->contactDetails->workPhone->areaCode)->toBe('07');
+    expect($dto->contactDetails->workPhone->phoneNumber)->toBe('25730627');
 
-        $this->assertSame('61', $dto->contactDetails->mobilePhone->countryCode);
-        $this->assertSame('431336493', $dto->contactDetails->mobilePhone->phoneNumber);
+    expect($dto->contactDetails->mobilePhone->countryCode)->toBe('61');
+    expect($dto->contactDetails->mobilePhone->phoneNumber)->toBe('431336493');
 
-        $this->assertSame('Director', $dto->contactJobPosition);
-        $this->assertSame('Terrill Homenick', $dto->contactName);
+    expect($dto->contactJobPosition)->toBe('Director');
+    expect($dto->contactName)->toBe('Terrill Homenick');
 
-        $this->assertSame(YesNo::Yes, $dto->hasAssetsLiabilities);
-        $this->assertSame(YesNo::No, $dto->hasFinancialAnalysis);
-        $this->assertSame(YesNo::Yes, $dto->primaryApplicant);
+    expect($dto->hasAssetsLiabilities)->toBe(YesNo::Yes);
+    expect($dto->hasFinancialAnalysis)->toBe(YesNo::No);
+    expect($dto->primaryApplicant)->toBe(YesNo::Yes);
 
-        $this->assertSame('water tank manufacturing', $dto->natureOfBusiness);
-        $this->assertSame(YesNo::No, $dto->ApraRegulated);
-        $this->assertSame(
-            ModelStore::get(Business::firstWhere('acn_number', '627554947')),
-            $dto->trustees->trustee[0]->references->reference[0]
-        );
+    expect($dto->natureOfBusiness)->toBe('water tank manufacturing');
+    expect($dto->ApraRegulated)->toBe(YesNo::No);
+    expect($dto->trustees->trustee[0]->references->reference[0])->toBe(ModelStore::get(Business::firstWhere('acn_number', '627554947')));
 
-        $this->assertSame(YesNo::No, $dto->verification->businessCustomer);
-    }
-}
+    expect($dto->verification->businessCustomer)->toBe(YesNo::No);
+});

@@ -17,7 +17,7 @@ class ResidentialSituationTest extends TestCase
         $this->assertEquals($expected, ResidentialSituation::from($enum)->isPropertyOwner());
     }
 
-    public function itCanCheckIfPropertyOwnerDataProvider(): iterable
+    public static function itCanCheckIfPropertyOwnerDataProvider(): iterable
     {
         yield [
             'Mortgage - Owner Occupied',

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+declare(strict_types=1);
 
 use App\Events\Application\Updated;
 use App\Events\Bid\GeneratedPdf;
@@ -18,107 +18,100 @@ use Tests\Concerns\MocksGuzzle;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- */
-class GenerateBidPdfServiceTest extends TenantedTestCase
-{
-    use AuthenticatesApiUsers;
-    use MocksGuzzle;
+uses(
+    TenantedTestCase::class,
+    AuthenticatesApiUsers::class,
+    MocksGuzzle::class,
+)->group('Services');
 
-    /** @test */
-    public function it_can_run_the_bid_pdf_service(): void
-    {
-        Event::fake([GeneratedPdf::class, Updated::class]);
+it('can run the bid pdf service', function () {
+    Event::fake([GeneratedPdf::class, Updated::class]);
 
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        /** @var \App\User $user */
-        Passport::actingAs($user = User::factory()->active()->create([
-            'username' => 'testing.bidbroker.065099',
-        ]));
+    /** @var \App\User $user */
+    Passport::actingAs($user = User::factory()->active()->create([
+        'username' => 'testing.bidbroker.065099',
+    ]));
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->consumerIndividual()->create([
-            'owner_user_id' => $user->id,
-        ]);
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $user->id,
+    ]);
 
-        $bid = $application->bid()->save(
-            Bid::factory()->make()->forceFill([
-                'application_id' => $application->id,
-            ])
-        );
-        $bid->bidLenders()->save(
-            BidLender::factory()->make([
-                'lender_name' => 'Plenti',
-            ])
-        );
-        $bid->bidLenders()->save(
-            BidLender::factory()->alternative()->make([
-                'lender_name' => 'Macquarie',
-            ])
-        );
+    $bid = $application->bid()->save(
+        Bid::factory()->make()->forceFill([
+            'application_id' => $application->id,
+        ])
+    );
+    $bid->bidLenders()->save(
+        BidLender::factory()->make([
+            'lender_name' => 'Plenti',
+        ])
+    );
+    $bid->bidLenders()->save(
+        BidLender::factory()->alternative()->make([
+            'lender_name' => 'Macquarie',
+        ])
+    );
 
-        $this
-            ->patchJson(route('api:v1:applications.update', [$application->id, 'run-bid', 'include' => 'bid']), [
-                'data' => [
-                    'type' => 'applications',
-                    'id' => (string) $application->id,
-                ],
-            ], $this->authenticateAs($user))
-            ->assertOk();
+    $this
+        ->patchJson(route('api:v1:applications.update', [$application->id, 'run-bid', 'include' => 'bid']), [
+            'data' => [
+                'type' => 'applications',
+                'id' => (string) $application->id,
+            ],
+        ], $this->authenticateAs($user))
+        ->assertOk();
 
-        Event::assertDispatched(GeneratedPdf::class, function (GeneratedPdf $event) {
-            return $event->eventName === 'run.bid';
-        });
-    }
+    Event::assertDispatched(GeneratedPdf::class, function (GeneratedPdf $event) {
+        return $event->eventName === 'run.bid';
+    });
+});
 
-    /** @test */
-    public function it_should_dispatch_application_bid_to_google_sheet_job(): void
-    {
-        Event::fake([Updated::class]);
+it('should dispatch application bid to google sheet job', function () {
+    Event::fake([Updated::class]);
 
-        Bus::fake();
+    Bus::fake();
 
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
-        /** @var \App\User $user */
-        Passport::actingAs($user = User::factory()->active()->create([
-            'username' => 'testing.bidbroker.065099',
-        ]));
+    /** @var \App\User $user */
+    Passport::actingAs($user = User::factory()->active()->create([
+        'username' => 'testing.bidbroker.065099',
+    ]));
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->consumerIndividual()->create([
-            'owner_user_id' => $user->id,
-        ]);
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->consumerIndividual()->create([
+        'owner_user_id' => $user->id,
+    ]);
 
-        $bid = $application->bid()->save(
-            Bid::factory()->make()->forceFill([
-                'application_id' => $application->id,
-            ])
-        );
-        $bid->bidLenders()->save(
-            BidLender::factory()->make([
-                'lender_name' => 'Plenti',
-            ])
-        );
-        $bid->bidLenders()->save(
-            BidLender::factory()->alternative()->make([
-                'lender_name' => 'Macquarie',
-            ])
-        );
+    $bid = $application->bid()->save(
+        Bid::factory()->make()->forceFill([
+            'application_id' => $application->id,
+        ])
+    );
+    $bid->bidLenders()->save(
+        BidLender::factory()->make([
+            'lender_name' => 'Plenti',
+        ])
+    );
+    $bid->bidLenders()->save(
+        BidLender::factory()->alternative()->make([
+            'lender_name' => 'Macquarie',
+        ])
+    );
 
-        $this
-            ->patchJson(route('api:v1:applications.update', [$application->id, 'run-bid', 'include' => 'bid']), [
-                'data' => [
-                    'type' => 'applications',
-                    'id' => (string) $application->id,
-                ],
-            ], $this->authenticateAs($user))
-            ->assertOk();
+    $this
+        ->patchJson(route('api:v1:applications.update', [$application->id, 'run-bid', 'include' => 'bid']), [
+            'data' => [
+                'type' => 'applications',
+                'id' => (string) $application->id,
+            ],
+        ], $this->authenticateAs($user))
+        ->assertOk();
 
-        Bus::assertDispatched(ApplicationBidToGoogleSheet::class, function (ApplicationBidToGoogleSheet $job) use ($application) {
-            return $job->application->is($application);
-        });
-    }
-}
+    Bus::assertDispatched(ApplicationBidToGoogleSheet::class, function (ApplicationBidToGoogleSheet $job) use ($application) {
+        return $job->application->is($application);
+    });
+});

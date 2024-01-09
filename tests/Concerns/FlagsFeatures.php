@@ -6,7 +6,7 @@ use Illuminate\Http\Response;
 
 trait FlagsFeatures
 {
-    public function featureFlagProvider(): iterable
+    public static function featureFlagProvider(): iterable
     {
         yield 'Enabled' => [true, Response::HTTP_OK];
         yield 'Disabled' => [false, Response::HTTP_NOT_FOUND];

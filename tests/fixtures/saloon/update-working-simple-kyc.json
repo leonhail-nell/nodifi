@@ -1,0 +1,19 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Cache-Control": "private, no-cache, no-store, proxy-revalidate, no-transform",
+    "Pragma": "no-cache",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json",
+    "Expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
+    "X-Remaining-Calls-Per-Subscription": "59",
+    "Request-Context": "appId=cid-v1:18e9bd83-bc3d-4cd0-b55e-07c37deb562f",
+    "Date": "Fri, 01 Dec 2023 02:32:29 GMT"
+  },
+  "data": "{\"response\":200,\"message\":\"Success login in\",\"token\":\"thisisasecret\"}"
+}

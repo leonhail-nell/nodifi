@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Resources\Fam;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -8,256 +8,206 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class PersonTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+);
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('cannot create a people resource with invalid credit score', function ($comprehensiveCreditScore) {
+    $this
+        ->withResourceType('people')
+        ->doCreate([
+            'type' => 'people',
+            'attributes' => [
+                'comprehensive_credit_score' => $comprehensiveCreditScore,
+            ],
+        ])
+        ->assertStatus(422);
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidCreditScoreDataProvider
-     */
-    public function it_cannot_create_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore): void
-    {
-        $this
-            ->withResourceType('people')
-            ->doCreate([
-                'type' => 'people',
-                'attributes' => [
-                    'comprehensive_credit_score' => $comprehensiveCreditScore,
-                ],
-            ])
-            ->assertStatus(422);
+    $this->assertDatabaseCount(Person::class, 0);
+})->with('invalidCreditScoreDataProvider');
 
-        $this->assertDatabaseCount(Person::class, 0);
-    }
+it('cannot update a people resource with invalid credit score', function ($comprehensiveCreditScore) {
+    /** @var \App\Models\Application\Person $person */
+    $person = Person::factory()->create([
+        'comprehensive_credit_score' => 800,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidCreditScoreDataProvider
-     */
-    public function it_cannot_update_a_people_resource_with_invalid_credit_score($comprehensiveCreditScore): void
-    {
-        /** @var \App\Models\Application\Person $person */
-        $person = Person::factory()->create([
-            'comprehensive_credit_score' => 800,
-        ]);
+    $this
+        ->withResourceType('people')
+        ->doUpdate([
+            'type' => 'people',
+            'id' => (string) $person->getKey(),
+            'attributes' => [
+                'comprehensive_credit_score' => $comprehensiveCreditScore,
+            ],
+        ])
+        ->assertStatus(422);
 
-        $this
-            ->withResourceType('people')
-            ->doUpdate([
-                'type' => 'people',
-                'id' => (string) $person->getKey(),
-                'attributes' => [
-                    'comprehensive_credit_score' => $comprehensiveCreditScore,
-                ],
-            ])
-            ->assertStatus(422);
+    expect($person->fresh()->comprehensive_credit_score)->toBe(800);
+})->with('invalidCreditScoreDataProvider');
 
-        $this->assertSame(800, $person->fresh()->comprehensive_credit_score);
-    }
+it('can create a people resource with valid credit score', function (?int $comprehensiveCreditScore) {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
 
-    /**
-     * @test
-     *
-     * @dataProvider validCreditScoreDataProvider
-     */
-    public function it_can_create_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        $this
-            ->withResourceType('people')
-            ->doCreate([
-                'type' => 'people',
-                'attributes' => [
-                    'first_name' => 'John',
-                    'middle_name' => 'Jonah',
-                    'last_name' => 'Jameson',
-                    'comprehensive_credit_score' => $comprehensiveCreditScore,
-                ],
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus(201);
-
-        $this->assertSame(
-            $comprehensiveCreditScore,
-            Person::where([
+    $this
+        ->withResourceType('people')
+        ->doCreate([
+            'type' => 'people',
+            'attributes' => [
                 'first_name' => 'John',
                 'middle_name' => 'Jonah',
                 'last_name' => 'Jameson',
-            ])->value('comprehensive_credit_score')
-        );
-    }
+                'comprehensive_credit_score' => $comprehensiveCreditScore,
+            ],
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
+                    ],
+                ],
+            ],
+        ])
+        ->assertStatus(201);
 
-    /**
-     * @test
-     *
-     * @dataProvider validCreditScoreDataProvider
-     */
-    public function it_can_update_a_people_resource_with_valid_credit_score(?int $comprehensiveCreditScore): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
+    expect(Person::where([
+        'first_name' => 'John',
+        'middle_name' => 'Jonah',
+        'last_name' => 'Jameson',
+    ])->value('comprehensive_credit_score'))->toBe($comprehensiveCreditScore);
+})->with('validCreditScoreDataProvider');
 
-        /** @var \App\Models\Application\Person $person */
-        $person = Person::factory()->create([
-            'application_id' => (string) $application->getKey(),
-            'comprehensive_credit_score' => 500,
+it('can update a people resource with valid credit score', function (?int $comprehensiveCreditScore) {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Person $person */
+    $person = Person::factory()->create([
+        'application_id' => (string) $application->getKey(),
+        'comprehensive_credit_score' => 500,
+    ]);
+
+    $this
+        ->withResourceType('people')
+        ->doUpdate([
+            'type' => 'people',
+            'id' => (string) $person->getKey(),
+            'attributes' => [
+                'comprehensive_credit_score' => $comprehensiveCreditScore,
+            ],
+        ])
+        ->assertStatus(200);
+
+    expect($person->fresh()->comprehensive_credit_score)->toBe($comprehensiveCreditScore);
+})->with('validCreditScoreDataProvider');
+
+it('will check the valid medicare colour of card enum values', function (?string $colour) {
+    /** @var \App\Models\Application\Person $people */
+    $people = Person::factory()->create([
+        'medicare_colour_of_card' => $colour,
+    ]);
+
+    $this
+        ->withResourceType('people')
+        ->doRead($people->getKey())
+        ->assertOk()
+        ->assertJson([
+            'data' => [
+                'attributes' => [
+                    'medicare-colour-of-card' => $colour,
+                ],
+            ],
         ]);
+})->with('medicareColourOfCardProvider');
 
-        $this
-            ->withResourceType('people')
-            ->doUpdate([
-                'type' => 'people',
-                'id' => (string) $person->getKey(),
-                'attributes' => [
-                    'comprehensive_credit_score' => $comprehensiveCreditScore,
-                ],
-            ])
-            ->assertStatus(200);
-
-        $this->assertSame($comprehensiveCreditScore, $person->fresh()->comprehensive_credit_score);
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider medicareColourOfCardProvider
-     */
-    public function it_will_check_the_valid_medicare_colour_of_card_enum_values(?string $colour): void
-    {
-        /** @var \App\Models\Application\Person $people */
-        $people = Person::factory()->create([
-            'medicare_colour_of_card' => $colour,
-        ]);
-
-        $this
-            ->withResourceType('people')
-            ->doRead($people->getKey())
-            ->assertOk()
-            ->assertJson([
-                'data' => [
-                    'attributes' => [
-                        'medicare-colour-of-card' => $colour,
+it('will check the valid country enum values', function (?string $country, int $status) {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+    $this
+        ->withResourceType('people')
+        ->doCreate([
+            'type' => 'people',
+            'attributes' => [
+                'first-name' => 'John',
+                'middle-name' => 'Jonah',
+                'last-name' => 'Jameson',
+                'passport-country-of-issue' => $country,
+            ],
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
                     ],
                 ],
-            ]);
-    }
+            ],
+        ])
+        ->assertStatus($status);
+})->with('validCountriesDataProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider validCountriesDataProvider
-     */
-    public function it_will_check_the_valid_country_enum_values(?string $country, int $status): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-        $this
-            ->withResourceType('people')
-            ->doCreate([
-                'type' => 'people',
-                'attributes' => [
-                    'first-name' => 'John',
-                    'middle-name' => 'Jonah',
-                    'last-name' => 'Jameson',
-                    'passport-country-of-issue' => $country,
-                ],
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus($status);
-    }
+it('can create a people resource with first name and last name only', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
 
-    /** @test */
-    public function it_can_create_a_people_resource_with_first_name_and_last_name_only(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        $this
-            ->withResourceType('people')
-            ->doCreate([
-                'type' => 'people',
-                'attributes' => [
-                    'first_name' => 'John',
-                    'last_name' => 'Jameson',
-                ],
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus(201);
-
-        $this->assertTrue(
-            Person::where([
+    $this
+        ->withResourceType('people')
+        ->doCreate([
+            'type' => 'people',
+            'attributes' => [
                 'first_name' => 'John',
                 'last_name' => 'Jameson',
-            ])->exists()
-        );
-    }
+            ],
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
+                    ],
+                ],
+            ],
+        ])
+        ->assertStatus(201);
 
-    public function invalidCreditScoreDataProvider(): iterable
-    {
-        yield 'Invalid Negative Integer' => [-1000];
-        yield 'Invalid Positive Integer' => [1201];
-        yield 'String' => ['Average'];
-        yield 'Float' => [1.20];
-    }
+    expect(Person::where([
+        'first_name' => 'John',
+        'last_name' => 'Jameson',
+    ])->exists())->toBeTrue();
+});
 
-    public function validCreditScoreDataProvider(): iterable
-    {
-        yield 'Negative Integer' => [-999];
-        yield 'Positive Integer' => [1200];
-        yield 'Value between -999 and 1200' => [850];
-        yield 'Null' => [null];
-    }
+dataset('invalidCreditScoreDataProvider', function () {
+    yield 'Invalid Negative Integer' => [-1000];
+    yield 'Invalid Positive Integer' => [1201];
+    yield 'String' => ['Average'];
+    yield 'Float' => [1.20];
+});
 
-    public function medicareColourOfCardProvider(): iterable
-    {
-        yield 'Green' => ['Green'];
-        yield 'Blue' => ['Blue'];
-        yield 'Yellow' => ['Yellow'];
-        yield 'Null' => [null];
-    }
+dataset('validCreditScoreDataProvider', function () {
+    yield 'Negative Integer' => [-999];
+    yield 'Positive Integer' => [1200];
+    yield 'Value between -999 and 1200' => [850];
+    yield 'Null' => [null];
+});
 
-    public function validCountriesDataProvider(): array
-    {
-        return [
-            'Australia' => ['Australia', 201],
-            'Indonesia' => ['Indonesia', 201],
-            'Philippines' => ['Philippines', 201],
-            'South Korea' => ['South Korea', 201],
-            'Invalid' => ['Invalid', 422],
-            'Null' => [null, 201],
-        ];
-    }
-}
+dataset('medicareColourOfCardProvider', function () {
+    yield 'Green' => ['Green'];
+    yield 'Blue' => ['Blue'];
+    yield 'Yellow' => ['Yellow'];
+    yield 'Null' => [null];
+});
+
+dataset('validCountriesDataProvider', function () {
+    return [
+        'Australia' => ['Australia', 201],
+        'Indonesia' => ['Indonesia', 201],
+        'Philippines' => ['Philippines', 201],
+        'South Korea' => ['South Korea', 201],
+        'Invalid' => ['Invalid', 422],
+        'Null' => [null, 201],
+    ];
+});

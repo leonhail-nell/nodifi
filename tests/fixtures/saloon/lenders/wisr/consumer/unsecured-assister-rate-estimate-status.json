@@ -1,0 +1,17 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json; charset=utf-8",
+    "Strict-Transport-Security": "max-age=2592000max-age=62536000; includeSubDomains; preload",
+    "Request-Context": "appId=",
+    "api-supported-versions": "2.0",
+    "X-WISR-Correlation-ID": "8a270093-bf5a-4d6a-9361-09ff8c0806b8",
+    "X-Cache": "CONFIG_NOCACHE",
+    "X-Azure-Ref": "0x7ZuZQAAAADVAgjQsmPSQblBsfQitf0dU1lEMDNFREdFMTgxOAAyYmY1YWU1Zi1iNzYzLTQ5MGYtYjE4NC0yM2QwMzExM2ZhZjM=",
+    "X-APIM-Debug-RateLimit-RemainingCalls": "8",
+    "X-APIM-Debug-RateLimit-TotalCalls": "10",
+    "Date": "Tue, 05 Dec 2023 05:36:07 GMT"
+  },
+  "data": "{\"wisrApplicationId\":\"2ee3346a-deab-4989-ac3d-8b2ac407ea1c\",\"loanId\":42412,\"status\":\"RateEstimateSuccessful\",\"allowApplication\":true,\"description\":\"A rate estimate was successfully generated\",\"disclaimer\":\"The information provided here does not constitute an offer for credit nor does it guarantee that an offer for any product will be made to you.\",\"importantInformation\":\"The indicative rate is an annualised interest rate that reflects the interest rate we generally provide to applicants based on the information provided and the applicant's credit rating. The actual loan interest rate will be determined based on our full assessment of the application and the information you provide. The actual interest rate, if the loan is approved, may vary from the indicative rate.\",\"rateEstimate\":{\"requestedLoanAmount\":30000.0,\"rateDiscount\":0.0,\"indicativeQuotes\":[{\"id\":\"6aeb681e-ee2e-4f92-bf2d-87b1d5f04798\",\"term\":3,\"isEligible\":true,\"rate\":13.24,\"monthlyRepayment\":1065.51,\"totalRepayment\":38358.36,\"eligibleLoanAmount\":53000.0,\"estimateLoanAmount\":30000.0,\"commissions\":{\"commissionPercent\":1.0,\"commissionAmount\":300.00}},{\"id\":\"3c60895e-f1d6-46ad-8e55-3289e692142f\",\"term\":5,\"isEligible\":true,\"rate\":13.24,\"monthlyRepayment\":720.94,\"totalRepayment\":43256.4,\"eligibleLoanAmount\":53000.0,\"estimateLoanAmount\":30000.0,\"commissions\":{\"commissionPercent\":1.0,\"commissionAmount\":300.00}},{\"id\":\"999da404-a9f3-424f-8762-3a5a719b430e\",\"term\":7,\"isEligible\":true,\"rate\":13.24,\"monthlyRepayment\":577.44,\"totalRepayment\":48504.96,\"eligibleLoanAmount\":53000.0,\"estimateLoanAmount\":30000.0,\"commissions\":{\"commissionPercent\":1.0,\"commissionAmount\":300.00}}],\"rateType\":\"Unsecured\",\"rateCardVersion\":\"unsecured_v18\",\"fees\":{\"totalEstablishmentFee\":525.0,\"establishmentFee\":525.0,\"brokerFee\":990.0,\"privateSaleFee\":0.0,\"ppsrFee\":0.0,\"monthlyAccountFee\":0.0},\"equifaxIdMatrixIndicator\":\"ACCEPT\",\"equifaxAccessSeekerReceived\":true,\"illionAccessSeekerReceived\":false,\"wisrCustomerId\":\"90f7c81e-721f-4d52-a9fd-0b2332fbe48e\",\"expiryDate\":\"2023-12-12T16:35:12.5048186+11:00\",\"rateEstimateId\":\"7b660999-2364-4190-a5fa-99d45f547705\"}}"
+}

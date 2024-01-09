@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+declare(strict_types=1);
 
 use App\Events\Services\TriggeredService;
 use App\Events\User\Registered;
@@ -11,239 +11,215 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- */
-class RegisterUserTest extends TenantedTestCase
-{
-    use AuthenticatesApiUsers;
-    use MocksSnowflakes;
+uses(
+    TenantedTestCase::class,
+    AuthenticatesApiUsers::class,
+    MocksSnowflakes::class,
+)->group('Services');
 
-    /** @test */
-    public function it_can_register_a_new_user(): void
-    {
-        $this->travelTo('2023-11-27 10:11:00');
+it('can register a new user', function () {
+    $this->setSnowflakeWorkerId(31);
 
-        Event::fake([TriggeredService::class, Registered::class]);
+    $this->travelTo('2023-11-27 10:11:00');
 
-        // We know that the next snowflake ID generated will be 139265
-        $username = 'hoity.otoity.853939574538379265';
+    Event::fake([TriggeredService::class, Registered::class]);
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Hoity',
-                    'last-name' => "O'Toity",
-                    'email' => 'hoity.otoity@nodifi.com.au',
-                    'password' => 'Secret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertCreated()
-            ->assertJsonStructure([
-                'message',
-                'data' => [
-                    'user-id',
-                    'user-username',
-                ],
-            ])
-            ->assertJsonMissing(['password']);
+    // We know what the next generated snowflake ID will be
+    $username = 'hoity.otoity.853939574538498049';
 
-        /** @var \App\User */
-        $user = User::with('groups', 'roles', 'userSetting')->firstWhere('username', $username);
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Hoity',
+                'last-name' => "O'Toity",
+                'email' => 'hoity.otoity@nodifi.com.au',
+                'password' => 'Secret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertCreated()
+        ->assertJsonStructure([
+            'message',
+            'data' => [
+                'user-id',
+                'user-username',
+            ],
+        ])
+        ->assertJsonMissing(['password']);
 
-        $this->assertInstanceOf(User::class, $user);
-        $this->assertTrue($user->groups->isEmpty());
-        $this->assertTrue($user->hasRole('registered'));
-        $this->assertTrue($user->userSetting->where([
-            'bid' => 0,
-            'b2b' => 0,
-        ])->exists());
+    /** @var \App\User */
+    $user = User::with('groups', 'roles', 'userSetting')->firstWhere('username', $username);
 
-        $this->assertTrue(Auth::guard('web')->attempt([
-            'username' => $username,
-            'password' => 'Secret123!',
-        ]));
+    expect($user)->toBeInstanceOf(User::class);
+    expect($user->groups->isEmpty())->toBeTrue();
+    expect($user->hasRole('registered'))->toBeTrue();
+    expect($user->userSetting->where([
+        'bid' => 0,
+        'b2b' => 0,
+    ])->exists())->toBeTrue();
 
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.registerUser'
-        );
+    expect(Auth::guard('web')->attempt([
+        'username' => $username,
+        'password' => 'Secret123!',
+    ]))->toBeTrue();
 
-        Event::assertDispatched(Registered::class, function (Registered $e) {
-            return $e->eventName === 'users.registered'
-                && $e->user instanceof User;
-        });
-    }
+    Event::assertDispatched(
+        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.registerUser'
+    );
 
-    /** @test */
-    public function it_requires_first_name_to_register_a_user(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertDispatched(Registered::class, function (Registered $e) {
+        return $e->eventName === 'users.registered'
+            && $e->user instanceof User;
+    });
+});
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'last-name' => 'Prince',
-                    'email' => 'prince.nofirstname@purple.com',
-                    'password' => 'Secret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('first-name');
+it('requires first name to register a user', function () {
+    Event::fake(TriggeredService::class);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'last-name' => 'Prince',
+                'email' => 'prince.nofirstname@purple.com',
+                'password' => 'Secret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors('first-name');
 
-    /** @test */
-    public function it_requires_last_name_to_register_a_user(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Michael',
-                    'email' => 'michael@nolastname.com',
-                    'password' => 'Secret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('last-name');
+it('requires last name to register a user', function () {
+    Event::fake(TriggeredService::class);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Michael',
+                'email' => 'michael@nolastname.com',
+                'password' => 'Secret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors('last-name');
 
-    /** @test */
-    public function it_requires_an_email_to_register_a_user(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Dave',
-                    'last-name' => 'Longbottom',
-                    'password' => 'Secret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('email');
+it('requires an email to register a user', function () {
+    Event::fake(TriggeredService::class);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Dave',
+                'last-name' => 'Longbottom',
+                'password' => 'Secret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors('email');
 
-    /** @test */
-    public function it_requires_a_valid_email_to_register_a_user(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Dave',
-                    'last-name' => 'Longbottom',
-                    'email' => 'dave.longbottom',
-                    'password' => 'Secret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('email');
+it('requires a valid email to register a user', function () {
+    Event::fake(TriggeredService::class);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Dave',
+                'last-name' => 'Longbottom',
+                'email' => 'dave.longbottom',
+                'password' => 'Secret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors('email');
 
-    /** @test */
-    public function it_requires_a_unique_email_to_register_a_user(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-        User::factory()->active()->create([
-            'email' => 'dave.longbottom@nodifi.com.au',
-        ]);
+it('requires a unique email to register a user', function () {
+    Event::fake(TriggeredService::class);
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Dave',
-                    'last-name' => 'Longbottom',
-                    'email' => 'dave.longbottom@nodifi.com.au',
-                    'password' => 'Secret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('email');
+    User::factory()->active()->create([
+        'email' => 'dave.longbottom@nodifi.com.au',
+    ]);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Dave',
+                'last-name' => 'Longbottom',
+                'email' => 'dave.longbottom@nodifi.com.au',
+                'password' => 'Secret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors('email');
 
-    /** @test */
-    public function it_can_reuse_an_email_address_if_the_account_is_inactive(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-        User::factory()->inactive()->create([
-            'email' => 'dave.longbottom@nodifi.com.au',
-        ]);
+it('can reuse an email address if the account is inactive', function () {
+    Event::fake(TriggeredService::class);
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Dave',
-                    'last-name' => 'Longbottom',
-                    'email' => 'dave.longbottom@nodifi.com.au',
-                    'password' => 'Seceret123!',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertCreated();
+    User::factory()->inactive()->create([
+        'email' => 'dave.longbottom@nodifi.com.au',
+    ]);
 
-        Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
-            return $event->eventName === 'run.registerUser';
-        });
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Dave',
+                'last-name' => 'Longbottom',
+                'email' => 'dave.longbottom@nodifi.com.au',
+                'password' => 'Seceret123!',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertCreated();
 
-    /** @test */
-    public function it_requires_a_password_to_register_a_user(): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertDispatched(TriggeredService::class, function (TriggeredService $event) {
+        return $event->eventName === 'run.registerUser';
+    });
+});
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Michael',
-                    'last-name' => 'Dyrynda',
-                    'email' => 'michael.dyrynda@nodifi.com.au',
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors('password');
+it('requires a password to register a user', function () {
+    Event::fake(TriggeredService::class);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Michael',
+                'last-name' => 'Dyrynda',
+                'email' => 'michael.dyrynda@nodifi.com.au',
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors('password');
 
-    /**
-     * @test
-     *
-     * @dataProvider invalidPasswordProvider
-     */
-    public function it_validates_password_complexity_to_register_a_user(string $password, string $error): void
-    {
-        Event::fake(TriggeredService::class);
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-        $this
-            ->post(route('run-service', 'register-user'), [
-                'data' => [
-                    'first-name' => 'Michael',
-                    'last-name' => 'Dyrynda',
-                    'email' => 'michael.dyrynda@nodifi.com.au',
-                    'password' => $password,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonValidationErrors(['password' => $error]);
+it('validates password complexity to register a user', function (string $password, string $error) {
+    Event::fake(TriggeredService::class);
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    $this
+        ->post(route('run-service', 'register-user'), [
+            'data' => [
+                'first-name' => 'Michael',
+                'last-name' => 'Dyrynda',
+                'email' => 'michael.dyrynda@nodifi.com.au',
+                'password' => $password,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonValidationErrors(['password' => $error]);
 
-    public function invalidPasswordProvider(): array
-    {
-        return [
-            'too short' => ['secrets', 'The password must be at least 8 characters.'],
-            'lowercase' => ['lowercase', 'The password must contain at least one uppercase and one lowercase letter.'],
-            'uppercase' => ['uppercase', 'The password must contain at least one uppercase and one lowercase letter.'],
-            'number' => ['Secrets!', 'The password must contain at least one number.'],
-            'symbol' => ['Secret123', 'The password must contain at least one symbol.'],
-        ];
-    }
-}
+    Event::assertNotDispatched(TriggeredService::class);
+})->with('invalidPasswordProvider');
+
+dataset('invalidPasswordProvider', function () {
+    return [
+        'too short' => ['secrets', 'The password must be at least 8 characters.'],
+        'lowercase' => ['lowercase', 'The password must contain at least one uppercase and one lowercase letter.'],
+        'uppercase' => ['uppercase', 'The password must contain at least one uppercase and one lowercase letter.'],
+        'number' => ['Secrets!', 'The password must contain at least one number.'],
+        'symbol' => ['Secret123', 'The password must contain at least one symbol.'],
+    ];
+});

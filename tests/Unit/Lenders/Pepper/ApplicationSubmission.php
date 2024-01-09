@@ -3,7 +3,7 @@
 namespace Tests\Unit\Lenders\Pepper;
 
 use App\Models\Application\Application;
-use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
@@ -24,8 +24,8 @@ abstract class ApplicationSubmission extends TenantedTestCase
 
         parent::setUp();
 
-        $this->seed(SubmittableConsumerApplicationsTestSeeder::class);
+        $this->seed(PepperSeeder::class);
 
-        $this->application = Application::firstWhere('guid', SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER);
+        $this->application = Application::firstWhere('guid', PepperSeeder::APPLICATION_SECURED_PEPPER);
     }
 }

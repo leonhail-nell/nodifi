@@ -304,14 +304,14 @@ class LenderTest extends TestCase
         $this->assertSame($expected, Lender::filterFor($filter)->where('id', $lender->id)->exists());
     }
 
-    public function loanCategoryProvider(): iterable
+    public static function loanCategoryProvider(): iterable
     {
         yield 'prime' => ['prime', 'isPrime'];
         yield 'midprime' => ['midprime', 'isMidPrime'];
         yield 'subprime' => ['subprime', 'isSubPrime'];
     }
 
-    public function filterForProvider(): array
+    public static function filterForProvider(): array
     {
         return [
             'Show - Knowledge' => ['show_in_knowledge', 'knowledge', true, true],

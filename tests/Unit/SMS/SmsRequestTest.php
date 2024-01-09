@@ -1,35 +1,26 @@
 <?php
 
-namespace Tests\Unit\SMS;
+declare(strict_types=1);
 
 use App\SMS\Requests\SendSMSRequest;
-use Saloon\Helpers\MockConfig;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TestCase;
 
-class SmsRequestTest extends TestCase
-{
-    use MatchesSnapshots;
+uses(TestCase::class);
 
-    /** @test */
-    public function it_sends_a_sms_message()
-    {
-        MockConfig::setFixturePath('tests/fixtures/saloon');
+it('sends a sms message', function () {
+    Saloon::fake([
+        SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
+    ]);
 
-        Saloon::fake([
-            SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
-        ]);
+    $request = new SendSMSRequest('0423350768', 'This is a test of the computers navigational systems.', 'Nodifi');
 
-        $request = new SendSMSRequest('0423350768', 'This is a test of the computers navigational systems.', 'Nodifi');
+    expect($request->body()->all())->toMatchSnapshot();
 
-        $this->assertMatchesSnapshot($request->body()->all());
+    $response = $request->send();
 
-        $response = $request->send();
+    $this->assertTrue($response->successful());
 
-        $this->assertTrue($response->successful());
-
-        $this->assertMatchesJsonSnapshot($response->json());
-    }
-}
+    expect($response->json())->toMatchSnapshot();
+});

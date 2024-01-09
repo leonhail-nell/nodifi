@@ -7,47 +7,35 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class AssisterTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of assiter', function (): void {
+    $this
+        ->withResourceType('assisters')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/assister.index.json');
+});
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_assiter(): void
-    {
-        $this
-            ->withResourceType('assisters')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/assister.index.json');
-    }
+it('sets valid assister slug enum values', function (?string $assisterSlug): void {
+    $assiter = Assister::firstWhere('slug', $assisterSlug);
 
-    /**
-     * @test
-     *
-     * @dataProvider assisterSlugProvider
-     */
-    public function it_sets_valid_assister_slug_enum_values(?string $assisterSlug): void
-    {
-        $assiter = Assister::firstWhere('slug', $assisterSlug);
+    $this
+        ->withResourceType('assisters')
+        ->doRead((string) $assiter->getKey())
+        ->assertOk()
+        ->assertFetchedOne($assiter)
+        ->assertJsonSchema('schemas/assister.show.json');
+})->with('assisterSlugProvider');
 
-        $this
-            ->withResourceType('assisters')
-            ->doRead((string) $assiter->getKey())
-            ->assertOk()
-            ->assertFetchedOne($assiter)
-            ->assertJsonSchema('schemas/assister.show.json');
-    }
-
-    public function assisterSlugProvider(): iterable
-    {
-        yield 'nodifi-referral-hub' => ['nodifi-referral-hub'];
-        yield 'nectar-referral-hub' => ['nectar-referral-hub'];
-    }
-}
+dataset('assisterSlugProvider', function () {
+    yield 'nodifi-referral-hub' => ['nodifi-referral-hub'];
+    yield 'nectar-referral-hub' => ['nectar-referral-hub'];
+});

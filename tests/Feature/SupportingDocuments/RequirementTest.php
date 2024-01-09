@@ -174,7 +174,7 @@ class RequirementTest extends TenantedTestCase
         });
     }
 
-    public function requiredPersonProvider(): iterable
+    public static function requiredPersonProvider(): iterable
     {
         // Bank statements
         yield 'Centrelink' => [
@@ -332,7 +332,7 @@ class RequirementTest extends TenantedTestCase
         ];
     }
 
-    public function requiredAssetProvider(): iterable
+    public static function requiredAssetProvider(): iterable
     {
         // Proof of property
         yield 'Owner Occupied' => [
@@ -350,7 +350,7 @@ class RequirementTest extends TenantedTestCase
         ];
     }
 
-    public function omissionPersonProvider(): iterable
+    public static function omissionPersonProvider(): iterable
     {
         // Bank statements
         yield 'Centrelink' => [
@@ -493,7 +493,7 @@ class RequirementTest extends TenantedTestCase
         ];
     }
 
-    public function omissionAssetProvider(): iterable
+    public static function omissionAssetProvider(): iterable
     {
         yield 'Owner occupied' => [
             ProofOfProperty::class,
@@ -502,7 +502,7 @@ class RequirementTest extends TenantedTestCase
         ];
     }
 
-    public function personRequirementCategoryProvider(): array
+    public static function personRequirementCategoryProvider(): array
     {
         return [
             'Bank Statements' => [
@@ -523,7 +523,7 @@ class RequirementTest extends TenantedTestCase
         ];
     }
 
-    public function assetRequirementCategoryProvider(): array
+    public static function assetRequirementCategoryProvider(): array
     {
         return [
             'Proof of Property' => [

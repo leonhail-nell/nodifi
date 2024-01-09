@@ -1,0 +1,17 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Cache-Control": "no-cache, no-store",
+    "Content-Type": "application/json",
+    "Expires": "-1",
+    "Pragma": "no-cache",
+    "X-Content-Type-Options": "nosniff",
+    "x-correlation-id": "62f346d4-82d6-411a-94c5-67f4e03691ba",
+    "x-request-id": "0dd55591-5021-4093-be32-b1a09cb542ca",
+    "Content-Length": "288",
+    "Date": "Tue, 05 Dec 2023 05:51:08 GMT",
+    "Connection": "keep-alive",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "{\"gross_payment\":1918.28,\"payment_frequency\":\"MONTHLY\",\"customer_rate\":5.05,\"message\":\"QUOTE_CALCULATED_SUCCESSFULLY\",\"rate_outcome\":\"Itemised commission\",\"customer_rate_floor\":5.05,\"customer_max_rate\":5.05,\"lvr_band\":\"BAND_A\",\"lvr\":65.62,\"brokerage_amount\":0.00,\"upfront_amount\":1264.18}"
+}

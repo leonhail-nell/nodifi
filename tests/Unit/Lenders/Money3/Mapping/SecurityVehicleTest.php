@@ -1,36 +1,23 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\SecurityVehicle;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Money3\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class SecurityVehicleTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_security_vehicle()
-    {
-        $this->assertMatchesJsonSnapshot(
-            SecurityVehicle::fromModel($this->application->purchases->first())->toArray()
-        );
-    }
+it('correctly maps security vehicle', function () {
+    expect(
+        SecurityVehicle::fromModel($this->application->purchases->first())->toArray()
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_sets_the_color_to_unknown_if_not_provided()
-    {
-        $this->application->purchases->first()->update([
-            'colour' => null,
-        ]);
-        $security = SecurityVehicle::fromModel($this->application->purchases->first())->toArray();
-        $this->assertSame('Unknown', $security['color']);
-    }
-}
+it('correctly sets the color to unknown if not provided', function () {
+    $this->application->purchases->first()->update([
+        'colour' => null,
+    ]);
+    $security = SecurityVehicle::fromModel($this->application->purchases->first())->toArray();
+    expect($security['color'])->toBe('Unknown');
+});

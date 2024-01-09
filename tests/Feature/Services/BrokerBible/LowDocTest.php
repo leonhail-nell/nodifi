@@ -1,108 +1,78 @@
 <?php
 
-namespace Tests\Feature\Services\BrokerBible;
+declare(strict_types=1);
 
 use App\Models\Central\Lender;
 use Database\Seeders\Tests\BrokerBibleLowDocTestSeeder;
 use Laravel\Passport\Passport;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Concerns\FlagsFeatures;
 use Tests\TenantedTestCase;
 
-/**
- * @group BrokerBible
- */
-class LowDocTest extends TenantedTestCase
-{
-    use FlagsFeatures;
-    use MatchesSnapshots;
+uses(TenantedTestCase::class)
+    ->group('BrokerBible');
 
-    protected $connectionsToTransact = [
-        'central',
-    ];
+beforeEach(function () {
+    config(['features.broker_bible.enabled' => true]);
+});
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+it('can load the other income service', function () {
+    Passport::actingAs($this->resolveActor('admin'));
 
-        config(['features.broker_bible.enabled' => true]);
-    }
+    $this
+        ->getJson(route('run-broker-bible', [
+            'appendix' => 'low-doc',
+        ]))
+        ->assertOk();
+});
 
-    /** @test */
-    public function it_can_load_the_other_income_service(): void
-    {
-        Passport::actingAs($this->resolveActor('admin'));
+it('disallows unauthenticated users', function () {
+    $this
+        ->getJson(route('run-broker-bible', [
+            'appendix' => 'low-doc',
+        ]))
+        ->assertUnauthorized();
+});
 
-        $this
-            ->getJson(route('run-broker-bible', [
-                'appendix' => 'low-doc',
-            ]))
-            ->assertOk();
-    }
+it('disallows guest users', function () {
+    $this
+        ->getJson(route('run-broker-bible', [
+            'appendix' => 'low-doc',
+        ]), $this->authenticateAsGuest())
+        ->assertForbidden();
+});
 
-    /** @test */
-    public function it_disallows_unauthenticated_users(): void
-    {
-        $this
-            ->getJson(route('run-broker-bible', [
-                'appendix' => 'low-doc',
-            ]))
-            ->assertUnauthorized();
-    }
+it('returns lenders with only other income facets', function () {
+    $this->seed(BrokerBibleLowDocTestSeeder::class);
 
-    /** @test */
-    public function it_disallows_guest_users(): void
-    {
-        $this
-            ->getJson(route('run-broker-bible', [
-                'appendix' => 'low-doc',
-            ]), $this->authenticateAsGuest())
-            ->assertForbidden();
-    }
+    Passport::actingAs($this->resolveActor('admin'));
 
-    /** @test */
-    public function it_returns_lenders_with_only_other_income_facets(): void
-    {
-        $this->seed(BrokerBibleLowDocTestSeeder::class);
+    $response = $this
+        ->getJson(route('run-broker-bible', [
+            'appendix' => 'low-doc',
+        ]))
+        ->assertOk();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    expect($response->json())->toMatchSnapshot();
 
-        $response = $this
-            ->getJson(route('run-broker-bible', [
-                'appendix' => 'low-doc',
-            ]))
-            ->assertOk();
+    expect(collect($response->json('data.0.facets.consumer.*.data'))->map(fn ($values) => array_keys($values))->flatten()->unique()->toArray())->toBe(['low-doc']);
+});
 
-        $this->assertMatchesJsonSnapshot($response->json());
+it('only returns lenders that have other income facets', function () {
+    $this->seed(BrokerBibleLowDocTestSeeder::class);
 
-        $this->assertSame(
-            ['low-doc'],
-            collect($response->json('data.0.facets.consumer.*.data'))->map(fn ($values) => array_keys($values))->flatten()->unique()->toArray()
-        );
-    }
+    /** @var \App\Models\Central\Lender $omitted */
+    $omitted = Lender::factory()->active()->create();
+    $omitted->facets()->create([
+        'applicant_type' => 'Consumer',
+        'loan_type' => 'Secured',
+    ]);
 
-    /** @test */
-    public function it_only_returns_lenders_that_have_other_income_facets(): void
-    {
-        $this->seed(BrokerBibleLowDocTestSeeder::class);
+    Passport::actingAs($this->resolveActor('admin'));
 
-        /** @var \App\Models\Central\Lender $omitted */
-        $omitted = Lender::factory()->active()->create();
-        $omitted->facets()->create([
-            'applicant_type' => 'Consumer',
-            'loan_type' => 'Secured',
-        ]);
+    $response = $this
+        ->getJson(route('run-broker-bible', [
+            'appendix' => 'low-doc',
+        ]))
+        ->assertOk();
 
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $response = $this
-            ->getJson(route('run-broker-bible', [
-                'appendix' => 'low-doc',
-            ]))
-            ->assertOk();
-
-        $this->assertTrue(
-            collect($response->json('data'))->where('name', $omitted->name)->isEmpty()
-        );
-    }
-}
+    expect(collect($response->json('data'))->where('name', $omitted->name)->isEmpty())->toBeTrue();
+});

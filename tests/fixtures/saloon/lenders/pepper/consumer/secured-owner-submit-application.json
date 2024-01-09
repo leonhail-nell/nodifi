@@ -1,0 +1,15 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Tue, 05 Dec 2023 05:44:37 GMT",
+    "Content-Type": "application/json; charset=ISO-8859-1",
+    "Content-Length": "97",
+    "Connection": "keep-alive",
+    "Strict-Transport-Security": "max-age=31536000; includeSubdomains;",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "section-io-id": "2a37c424adc5d8b318130ee725562f39"
+  },
+  "data": "{\"application\":{\"applicationNo\":\"AU-1083190\"},\"requestId\":\"5ff69460-9331-11ee-bcd6-06e2c0d92bbd\"}"
+}

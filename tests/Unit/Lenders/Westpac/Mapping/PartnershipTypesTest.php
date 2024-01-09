@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\PartnershipsType;
 use App\Models\Application\Application;
@@ -9,69 +9,59 @@ use App\Nodifi\Enum\Kinds;
 use Tests\Concerns\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class PartnershipTypesTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_partnerships_type()
-    {
-        $this->assertMatchesXmlSnapshot($this->xmlWithoutUniqueIdentifiers(
-            PartnershipsType::fromApplication(
-                Application::factory()->has(
-                    Business::factory([
-                        'kind_id' => Kinds\Business::partnership(),
-                        'business_legal_name' => 'A Test Business',
-                        'abn_number' => '89105230019',
-                        'acn_number' => '105230019',
-                        'date_registered_abn' => '2023-01-01',
-                        'gst_registered' => 'No',
-                    ])
-                )->create()
-            )->toArray()
-        ));
-    }
+it('correctly maps partnerships type', function () {
+    expect($this->xmlWithoutUniqueIdentifiers(
+        PartnershipsType::fromApplication(
+            Application::factory()->has(
+                Business::factory([
+                    'kind_id' => Kinds\Business::partnership(),
+                    'business_legal_name' => 'A Test Business',
+                    'abn_number' => '89105230019',
+                    'acn_number' => '105230019',
+                    'date_registered_abn' => '2023-01-01',
+                    'gst_registered' => 'No',
+                ])
+            )->create()
+        )->toArray()
+    ))->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_serialises_partnerships_type()
-    {
-        $dto = PartnershipsType::fromApplication(
-            Application::factory()
-                ->has(
-                    Business::factory([
-                        'kind_id' => Kinds\Business::partnership(),
-                        'business_legal_name' => 'A Test Partnership',
-                        'abn_number' => '89105230019',
-                        'acn_number' => '105230019',
-                        'date_registered_abn' => '2023-01-01',
-                        'gst_registered' => 'No',
-                    ])
-                )
-                ->has(
-                    Business::factory([
-                        'kind_id' => Kinds\Business::company(),
-                        'business_legal_name' => 'A Test Company',
-                        'abn_number' => '70671015857',
-                        'acn_number' => '671015857',
-                        'date_registered_abn' => '2022-01-01',
-                        'gst_registered' => 'No',
-                    ])
-                )
-                ->create()
-        )->toArray();
+it('correctly serialises partnerships type', function () {
+    $dto = PartnershipsType::fromApplication(
+        Application::factory()
+            ->has(
+                Business::factory([
+                    'kind_id' => Kinds\Business::partnership(),
+                    'business_legal_name' => 'A Test Partnership',
+                    'abn_number' => '89105230019',
+                    'acn_number' => '105230019',
+                    'date_registered_abn' => '2023-01-01',
+                    'gst_registered' => 'No',
+                ])
+            )
+            ->has(
+                Business::factory([
+                    'kind_id' => Kinds\Business::company(),
+                    'business_legal_name' => 'A Test Company',
+                    'abn_number' => '70671015857',
+                    'acn_number' => '671015857',
+                    'date_registered_abn' => '2022-01-01',
+                    'gst_registered' => 'No',
+                ])
+            )
+            ->create()
+    )->toArray();
 
-        $this->assertCount(1, $dto['Partnership']);
+    expect($dto['Partnership'])->toHaveCount(1);
 
-        $this->assertSame('A Test Partnership', $dto['Partnership'][0]['PartnershipName']);
-        $this->assertSame('89105230019', $dto['Partnership'][0]['CompanyNumber']['ABN']);
-        $this->assertSame('105230019', $dto['Partnership'][0]['CompanyNumber']['ACN']);
-        $this->assertSame('1/1/2023', $dto['Partnership'][0]['CompanyNumber']['DateABNRegistered']);
-        $this->assertSame('No', $dto['Partnership'][0]['OrgRegisteredForGST']);
-    }
-}
+    expect($dto['Partnership'][0]['PartnershipName'])->toBe('A Test Partnership');
+    expect($dto['Partnership'][0]['CompanyNumber']['ABN'])->toBe('89105230019');
+    expect($dto['Partnership'][0]['CompanyNumber']['ACN'])->toBe('105230019');
+    expect($dto['Partnership'][0]['CompanyNumber']['DateABNRegistered'])->toBe('1/1/2023');
+    expect($dto['Partnership'][0]['OrgRegisteredForGST'])->toBe('No');
+});

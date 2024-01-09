@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Resources\Fam;
+declare(strict_types=1);
 
 use App\Models\Application\Term;
 use App\Models\Application\TermGroup;
@@ -9,255 +9,216 @@ use Database\Seeders\Terms\TermSeeder;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class TermResourceTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+);
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('should be able to read all terms', function () {
+    $this->seed(TermSeeder::class);
 
-    /** @test */
-    public function it_should_be_able_to_read_all_terms(): void
-    {
-        $this->seed(TermSeeder::class);
+    $terms = $this
+        ->withResourceType('terms')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonFragment([
+            'slug' => 'plenti-balloon-001',
+            'description' => 'Plenti Asset where there is a balloon',
+            'content' => 'I have explained the operation of the balloon payment option to my client and confirm it meets their requirements and objectives',
+        ])
+        ->assertJsonFragment([
+            'slug' => 'now-discretionary-expenses-001',
+            'description' => '*single application',
+            'content' => 'I agree that my discretionary expenses may be reduced to accommodate the repayment of this personal loan',
+        ])
+        ->assertJsonSchema('schemas/term.index.json');
 
-        $terms = $this
-            ->withResourceType('terms')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonFragment([
-                'slug' => 'plenti-balloon-001',
-                'description' => 'Plenti Asset where there is a balloon',
-                'content' => 'I have explained the operation of the balloon payment option to my client and confirm it meets their requirements and objectives',
-            ])
-            ->assertJsonFragment([
-                'slug' => 'now-discretionary-expenses-001',
-                'description' => '*single application',
-                'content' => 'I agree that my discretionary expenses may be reduced to accommodate the repayment of this personal loan',
-            ])
-            ->assertJsonSchema('schemas/term.index.json');
+    expect(count($terms->json('data')))->toEqual($terms->json('meta.page.to'));
+});
 
-        $this->assertEquals($terms->json('meta.page.to'), count($terms->json('data')));
-    }
+it('should be able to create term group when creating a term', function () {
+    $termResource = $this
+        ->withResourceType('terms')
+        ->doCreate([
+            'type' => 'terms',
+            'attributes' => [
+                'content' => 'Content for term here',
+            ],
+        ]);
 
-    /** @test */
-    public function it_should_be_able_to_create_term_group_when_creating_a_term(): void
-    {
-        $termResource = $this
-            ->withResourceType('terms')
-            ->doCreate([
-                'type' => 'terms',
-                'attributes' => [
-                    'content' => 'Content for term here',
-                ],
-            ]);
+    expect($termResource->json('data.relationships.term-groups'))->not->toBeEmpty();
+});
 
-        $this->assertNotEmpty($termResource->json('data.relationships.term-groups'));
-    }
+it('should be able to read specific terms using id', function () {
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
 
-    /** @test */
-    public function it_should_be_able_to_read_specific_terms_using_id(): void
-    {
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('terms')
-            ->doRead($term->getKey())
-            ->assertOk()
-            ->assertFetchedOne($term)
-            ->assertJson([
-                'data' => [
-                    'id' => (string) $term->getKey(),
-                ],
-            ]);
-    }
-
-    /** @test */
-    public function it_should_be_able_to_read_specific_terms_using_group_term_slug(): void
-    {
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('terms')
-            ->doRead($term->getKey(), [
-                'key' => [
-                    'slug' => $term->getOriginal('slug'),
-                ],
-            ])
-            ->assertFetchedOne($term);
-    }
-
-    /** @test */
-    public function it_should_not_be_able_to_update_terms(): void
-    {
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('terms')
-            ->doUpdate([
-                'type' => 'terms',
+    $this
+        ->withResourceType('terms')
+        ->doRead($term->getKey())
+        ->assertOk()
+        ->assertFetchedOne($term)
+        ->assertJson([
+            'data' => [
                 'id' => (string) $term->getKey(),
-                'attributes' => [
-                    'content' => 'Update content for term here',
-                ],
-            ])
-            ->assertForbidden();
-    }
+            ],
+        ]);
+});
 
-    /** @test */
-    public function it_should_not_be_able_to_delete_terms(): void
-    {
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
+it('should be able to read specific terms using group term slug', function () {
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
 
-        $this
-            ->withResourceType('terms')
-            ->doDelete($term->getKey())
-            ->assertForbidden();
-    }
+    $this
+        ->withResourceType('terms')
+        ->doRead($term->getKey(), [
+            'key' => [
+                'slug' => $term->getOriginal('slug'),
+            ],
+        ])
+        ->assertFetchedOne($term);
+});
 
-    /** @test */
-    public function it_should_be_able_to_read_all_term_groups(): void
-    {
-        $termGroups = $this
-            ->withResourceType('term-groups')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonFragment([
+it('should not be able to update terms', function () {
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $this
+        ->withResourceType('terms')
+        ->doUpdate([
+            'type' => 'terms',
+            'id' => (string) $term->getKey(),
+            'attributes' => [
+                'content' => 'Update content for term here',
+            ],
+        ])
+        ->assertForbidden();
+});
+
+it('should not be able to delete terms', function () {
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $this
+        ->withResourceType('terms')
+        ->doDelete($term->getKey())
+        ->assertForbidden();
+});
+
+it('should be able to read all term groups', function () {
+    $termGroups = $this
+        ->withResourceType('term-groups')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonFragment([
+            'slug' => 'plenti-personal-submission',
+            'description' => 'Used for all Plenti Personal submissions',
+            'source' => 'seed',
+        ])
+        ->assertJsonFragment([
+            'slug' => 'society-pl-submission',
+            'description' => 'Used for Society One Personal Loan submission',
+            'source' => 'seed',
+        ])
+        ->assertJsonSchema('schemas/term-group.index.json');
+
+    expect(count($termGroups->json('data')))->toEqual($termGroups->json('meta.page.to'));
+});
+
+it('should be able to create term group', function () {
+    $this
+        ->withResourceType('term-groups')
+        ->doCreate([
+            'type' => 'term-groups',
+            'attributes' => [
+                'slug' => 'plenti-for-applicaton',
+            ],
+        ])
+        ->assertStatus(201);
+
+    $this->assertDatabaseHas(TermGroup::class, [
+        'slug' => 'plenti-for-applicaton',
+    ]);
+});
+
+it('should not be able to create term group with existing slug', function () {
+    $this
+        ->withResourceType('term-groups')
+        ->doCreate([
+            'type' => 'term-groups',
+            'attributes' => [
                 'slug' => 'plenti-personal-submission',
-                'description' => 'Used for all Plenti Personal submissions',
+            ],
+        ])
+        ->assertStatus(422);
+});
+
+it('should not be able to update term group with existing slug', function () {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->withoutSource()->create();
+
+    $this
+        ->withResourceType('term-groups')
+        ->doUpdate([
+            'type' => 'term-groups',
+            'id' => (string) $termGroup->getKey(),
+            'attributes' => [
+                'slug' => 'plenti-personal-submission',
                 'source' => 'seed',
-            ])
-            ->assertJsonFragment([
-                'slug' => 'society-pl-submission',
-                'description' => 'Used for Society One Personal Loan submission',
+            ],
+        ])
+        ->assertStatus(422);
+});
+
+it('should not be able to update term group source equals to seed', function () {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->create([
+        'source' => 'seed',
+    ]);
+
+    $this
+        ->withResourceType('term-groups')
+        ->doUpdate([
+            'type' => 'term-groups',
+            'id' => (string) $termGroup->getKey(),
+            'attributes' => [
+                'slug' => 'not so plenti',
                 'source' => 'seed',
-            ])
-            ->assertJsonSchema('schemas/term-group.index.json');
+            ],
+        ])
+        ->assertForbidden();
+});
 
-        $this->assertEquals($termGroups->json('meta.page.to'), count($termGroups->json('data')));
-    }
+it('should not be able to delete term group source equals to seed', function () {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->create([
+        'source' => 'seed',
+    ]);
 
-    /** @test */
-    public function it_should_be_able_to_create_term_group(): void
-    {
-        $this
-            ->withResourceType('term-groups')
-            ->doCreate([
-                'type' => 'term-groups',
-                'attributes' => [
-                    'slug' => 'plenti-for-applicaton',
-                ],
-            ])
-            ->assertStatus(201);
+    $this
+        ->withResourceType('term-groups')
+        ->doDelete($termGroup->getKey())
+        ->assertForbidden();
+});
 
-        $this->assertDatabaseHas(TermGroup::class, [
-            'slug' => 'plenti-for-applicaton',
-        ]);
-    }
+it('should be able associate terms to the term group', function () {
+    $this->seed(TermSeeder::class);
 
-    /** @test */
-    public function it_should_not_be_able_to_create_term_group_with_existing_slug(): void
-    {
-        $this
-            ->withResourceType('term-groups')
-            ->doCreate([
-                'type' => 'term-groups',
-                'attributes' => [
-                    'slug' => 'plenti-personal-submission',
-                ],
-            ])
-            ->assertStatus(422);
-    }
+    $term = Term::firstWhere('slug', 'b2c-summary-equifax-002');
 
-    /** @test */
-    public function it_should_not_be_able_to_update_term_group_with_existing_slug(): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->withoutSource()->create();
-
-        $this
-            ->withResourceType('term-groups')
-            ->doUpdate([
-                'type' => 'term-groups',
-                'id' => (string) $termGroup->getKey(),
-                'attributes' => [
-                    'slug' => 'plenti-personal-submission',
-                    'source' => 'seed',
-                ],
-            ])
-            ->assertStatus(422);
-    }
-
-    /** @test */
-    public function it_should_not_be_able_to_update_term_group_source_equals_to_seed(): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->create([
-            'source' => 'seed',
-        ]);
-
-        $this
-            ->withResourceType('term-groups')
-            ->doUpdate([
-                'type' => 'term-groups',
-                'id' => (string) $termGroup->getKey(),
-                'attributes' => [
-                    'slug' => 'not so plenti',
-                    'source' => 'seed',
-                ],
-            ])
-            ->assertForbidden();
-    }
-
-    /** @test */
-    public function it_should_not_be_able_to_delete_term_group_source_equals_to_seed(): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->create([
-            'source' => 'seed',
-        ]);
-
-        $this
-            ->withResourceType('term-groups')
-            ->doDelete($termGroup->getKey())
-            ->assertForbidden();
-    }
-
-    /** @test */
-    public function it_should_be_able_associate_terms_to_the_term_group(): void
-    {
-        $this->seed(TermSeeder::class);
-
-        $term = Term::firstWhere('slug', 'b2c-summary-equifax-002');
-
-        $termGroup = $this
-            ->withResourceType('term-groups')
-            ->doCreate([
-                'type' => 'term-groups',
-                'attributes' => [
-                    'slug' => 'plenti-submission-terms-1',
-                    'description' => 'Plenti Submission Terms',
-                ],
-                'relationships' => [
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                ],
-            ])
-            ->assertJsonFragment([
+    $termGroup = $this
+        ->withResourceType('term-groups')
+        ->doCreate([
+            'type' => 'term-groups',
+            'attributes' => [
+                'slug' => 'plenti-submission-terms-1',
+                'description' => 'Plenti Submission Terms',
+            ],
+            'relationships' => [
                 'terms' => [
                     'data' => [
                         [
@@ -266,153 +227,146 @@ class TermResourceTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ]);
-
-        $this->assertNotEmpty($termGroup->json('data.relationships.terms.data'));
-    }
-
-    /** @test */
-    public function it_should_not_duplicate_terms_when_running_the_seeder_multiple_times(): void
-    {
-        $this->seed(TermSeeder::class);
-        $term = Term::where('slug', 'b2c-summary-equifax-002')->get();
-        $initialCount = $term->count();
-
-        $this->seed(TermSeeder::class);
-        $term1 = Term::where('slug', 'b2c-summary-equifax-002')->get();
-        $finalCount = $term1->count();
-
-        $this->assertEquals($finalCount, $initialCount);
-    }
-
-    /** @test */
-    public function it_should_not_duplicate_term_group_when_running_the_seeder_multiple_times(): void
-    {
-        $this->seed(TermSeeder::class);
-
-        $termGroup = TermGroup::where('slug', 'plenti-personal-submission')->get();
-        $initialCount = $termGroup->count();
-
-        $this->seed(TermSeeder::class);
-        $termGroup1 = TermGroup::where('slug', 'plenti-personal-submission')->get();
-        $finalCount = $termGroup1->count();
-
-        $this->assertEquals($finalCount, $initialCount);
-    }
-
-    /** @test */
-    public function it_should_not_duplicate_term_group_relationship_to_terms_when_running_the_seeder_multiple_times(): void
-    {
-        $this->seed(TermSeeder::class);
-
-        $termGroup = TermGroup::firstWhere('slug', 'plenti-personal-submission');
-        $initialCount = $termGroup->terms->count();
-
-        $this->seed(TermSeeder::class);
-
-        $termGroup1 = TermGroup::firstWhere('slug', 'plenti-personal-submission');
-        $finalCount = $termGroup1->terms->count();
-
-        $this->assertEquals($finalCount, $initialCount);
-    }
-
-    /** @test */
-    public function it_should_be_able_remove_terms_to_the_term_group(): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->withoutSource()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $termGroup->terms()->sync([$term->getKey()]);
-
-        $termGroupUpdate = $this
-            ->withResourceType('term-groups')
-            ->doUpdate([
-                'type' => 'term-groups',
-                'id' => (string) $termGroup->getKey(),
-                'attributes' => [
-                    'source' => 'seed',
+            ],
+        ])
+        ->assertJsonFragment([
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
+                    ],
                 ],
-                'relationships' => [
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
+            ],
+        ]);
+
+    expect($termGroup->json('data.relationships.terms.data'))->not->toBeEmpty();
+});
+
+it('should not duplicate terms when running the seeder multiple times', function () {
+    $this->seed(TermSeeder::class);
+    $term = Term::where('slug', 'b2c-summary-equifax-002')->get();
+    $initialCount = $term->count();
+
+    $this->seed(TermSeeder::class);
+    $term1 = Term::where('slug', 'b2c-summary-equifax-002')->get();
+    $finalCount = $term1->count();
+
+    expect($initialCount)->toEqual($finalCount);
+});
+
+it('should not duplicate term group when running the seeder multiple times', function () {
+    $this->seed(TermSeeder::class);
+
+    $termGroup = TermGroup::where('slug', 'plenti-personal-submission')->get();
+    $initialCount = $termGroup->count();
+
+    $this->seed(TermSeeder::class);
+    $termGroup1 = TermGroup::where('slug', 'plenti-personal-submission')->get();
+    $finalCount = $termGroup1->count();
+
+    expect($initialCount)->toEqual($finalCount);
+});
+
+it('should not duplicate term group relationship to terms when running the seeder multiple times', function () {
+    $this->seed(TermSeeder::class);
+
+    $termGroup = TermGroup::firstWhere('slug', 'plenti-personal-submission');
+    $initialCount = $termGroup->terms->count();
+
+    $this->seed(TermSeeder::class);
+
+    $termGroup1 = TermGroup::firstWhere('slug', 'plenti-personal-submission');
+    $finalCount = $termGroup1->terms->count();
+
+    expect($initialCount)->toEqual($finalCount);
+});
+
+it('should be able remove terms to the term group', function () {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->withoutSource()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $termGroup->terms()->sync([$term->getKey()]);
+
+    $termGroupUpdate = $this
+        ->withResourceType('term-groups')
+        ->doUpdate([
+            'type' => 'term-groups',
+            'id' => (string) $termGroup->getKey(),
+            'attributes' => [
+                'source' => 'seed',
+            ],
+            'relationships' => [
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
+                            'id' => (string) $term->getKey(),
                         ],
-                        'meta' => [
-                            'strategy' => 'detach',
+                    ],
+                    'meta' => [
+                        'strategy' => 'detach',
+                    ],
+                ],
+            ],
+        ]);
+
+    expect($termGroupUpdate->json('data.relationships.terms.data'))->toBeEmpty();
+});
+
+it('should be able to add new terms to the term group', function () {
+    /** @var \App\Models\Application\TermGroup $termGroup */
+    $termGroup = TermGroup::factory()->withoutSource()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $termGroup->terms()->sync([$term->getKey()]);
+
+    $secondTerm = Term::firstWhere('slug', 'b2c-summary-equifax-002');
+
+    $this
+        ->withResourceType('term-groups')
+        ->doUpdate([
+            'type' => 'term-groups',
+            'id' => (string) $termGroup->getKey(),
+            'attributes' => [
+                'source' => 'seed',
+            ],
+            'relationships' => [
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
+                            'id' => (string) $secondTerm->getKey(),
                         ],
                     ],
                 ],
-            ]);
+            ],
+        ]);
 
-        $this->assertEmpty($termGroupUpdate->json('data.relationships.terms.data'));
-    }
+    expect($termGroup->terms->count())->toEqual(2);
+});
 
-    /** @test */
-    public function it_should_be_able_to_add_new_terms_to_the_term_group(): void
-    {
-        /** @var \App\Models\Application\TermGroup $termGroup */
-        $termGroup = TermGroup::factory()->withoutSource()->create();
+test('seeded term group should have seed value for source field', function (string $slug) {
+    $this->seed(TermSeeder::class);
 
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
+    $termGroup = TermGroup::firstWhere('slug', $slug);
 
-        $termGroup->terms()->sync([$term->getKey()]);
+    expect('seed')->toBe($termGroup->getOriginal('source'));
+})->with('termGroupProvider');
 
-        $secondTerm = Term::firstWhere('slug', 'b2c-summary-equifax-002');
-
-        $this
-            ->withResourceType('term-groups')
-            ->doUpdate([
-                'type' => 'term-groups',
-                'id' => (string) $termGroup->getKey(),
-                'attributes' => [
-                    'source' => 'seed',
-                ],
-                'relationships' => [
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $secondTerm->getKey(),
-                            ],
-                        ],
-                    ],
-                ],
-            ]);
-
-        $this->assertEquals(2, $termGroup->terms->count());
-    }
-
-    /**
-     * @test
-     *
-     * @dataProvider termGroupProvider
-     */
-    public function seeded_term_group_should_have_seed_value_for_source_field(string $slug): void
-    {
-        $this->seed(TermSeeder::class);
-
-        $termGroup = TermGroup::firstWhere('slug', $slug);
-
-        $this->assertSame($termGroup->getOriginal('source'), 'seed');
-    }
-
-    public function termGroupProvider(): iterable
-    {
-        yield 'term-group-test-1' => ['term-group-test-1'];
-        yield 'term-group-test-2' => ['term-group-test-2'];
-        yield 'plenti-asset-submission' => ['plenti-asset-submission'];
-        yield 'now-pl-submission-individual' => ['now-pl-submission-individual'];
-        yield 'now-pl-submission-joint' => ['now-pl-submission-joint'];
-        yield 'society-pl-submission' => ['society-pl-submission'];
-        yield 'b2c-summary-individual' => ['b2c-summary-individual'];
-        yield 'b2c-summary-joint' => ['b2c-summary-joint'];
-        yield 'plenti-personal-submission' => ['plenti-personal-submission'];
-    }
-}
+dataset('termGroupProvider', function () {
+    yield 'term-group-test-1' => ['term-group-test-1'];
+    yield 'term-group-test-2' => ['term-group-test-2'];
+    yield 'plenti-asset-submission' => ['plenti-asset-submission'];
+    yield 'now-pl-submission-individual' => ['now-pl-submission-individual'];
+    yield 'now-pl-submission-joint' => ['now-pl-submission-joint'];
+    yield 'society-pl-submission' => ['society-pl-submission'];
+    yield 'b2c-summary-individual' => ['b2c-summary-individual'];
+    yield 'b2c-summary-joint' => ['b2c-summary-joint'];
+    yield 'plenti-personal-submission' => ['plenti-personal-submission'];
+});

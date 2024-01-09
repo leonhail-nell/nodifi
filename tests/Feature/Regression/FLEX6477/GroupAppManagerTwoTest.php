@@ -60,7 +60,7 @@ final class GroupAppManagerTwoTest extends Base
         parent::it_can_initiate_an_application_flow_for_a_single_applicant_consumer_asset(...func_get_args());
     }
 
-    public function userProvider(): iterable
+    public static function userProvider(): iterable
     {
         // username, group to be used for app owner, whether or not the request succeeds
         yield 'u1_sf_tam1, group 1' => ['u1_sf_tam1', 1, false];

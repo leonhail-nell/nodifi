@@ -1,45 +1,38 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Enums\LenderFeature;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use Tests\TenantedTestCase;
 
-class LenderTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_identifies_a_lender_by_quote_algorithm_slug(): void
-    {
-        /** @var \App\Models\Application\Lender $lender */
-        $lender = Lender::factory()->create();
+uses(TenantedTestCase::class);
 
-        $lender->lenderQuoteAlgorithms()->save(
-            LenderQuoteAlgorithm::factory()->make([
-                'slug' => 'a-test-slug',
-            ])
-        );
+it('identifies a lender by quote algorithm slug', function (): void {
+    /** @var \App\Models\Application\Lender $lender */
+    $lender = Lender::factory()->create();
 
-        $this->assertTrue(Lender::fromQuoteAlgorithmSlug('a-test-slug')->is($lender));
-    }
+    $lender->lenderQuoteAlgorithms()->save(
+        LenderQuoteAlgorithm::factory()->make([
+            'slug' => 'a-test-slug',
+        ])
+    );
 
-    /** @test */
-    public function it_handles_non_existent_algorighm_slug(): void
-    {
-        $this->assertNull(Lender::fromQuoteAlgorithmSlug('non-existent'));
-    }
+    $this->assertTrue(Lender::fromQuoteAlgorithmSlug('a-test-slug')->is($lender));
+});
 
-    /** @test */
-    public function it_returns_supported_features_in_human_readable_format()
-    {
-        $lender = Lender::factory()->create([
-            'features' => LenderFeature::CommercialSecured->value | LenderFeature::ConsumerSecured->value,
-        ]);
+it('handles non existent algorighm slug', function (): void {
+    $this->assertNull(Lender::fromQuoteAlgorithmSlug('non-existent'));
+});
 
-        $this->assertEqualsCanonicalizing([
-            'CommercialSecured',
-            'ConsumerSecured',
-        ], $lender->features);
-    }
-}
+it('returns supported features in human readable format', function () {
+    $lender = Lender::factory()->create([
+        'features' => LenderFeature::CommercialSecured->value | LenderFeature::ConsumerSecured->value,
+    ]);
+
+    $this->assertEqualsCanonicalizing([
+        'CommercialSecured',
+        'ConsumerSecured',
+    ], $lender->features);
+});

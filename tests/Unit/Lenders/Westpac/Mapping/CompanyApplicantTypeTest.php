@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
@@ -15,60 +15,47 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class CompanyApplicantTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+});
 
-        $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
-    }
+it('correctly maps company applicant', function () {
+    $dto = CompanyApplicantType::fromBusiness($business = Business::first());
 
-    /** @test */
-    public function it_correctly_maps_company_applicant()
-    {
-        $dto = CompanyApplicantType::fromBusiness($business = Business::first());
+    expect($dto->UniqueID)->toBe(ModelStore::get($business));
+    expect($dto->applicantRole)->toBe(ApplicantRole::Borrower);
+    expect($dto->applicantType)->toBe(ApplicantType::Company);
+    expect($dto->hasAssetsLiabilities)->toBe(YesNo::No);
+    expect($dto->hasFinancialAnalysis)->toBe(YesNo::No);
+    expect($dto->ApraRegulated)->toBe(YesNo::No);
+    expect($dto->contactName)->toBe('John Scenarioone');
+    expect($dto->contactJobPosition)->toBe('Director');
 
-        $this->assertSame(ModelStore::get($business), $dto->UniqueID);
-        $this->assertSame(ApplicantRole::Borrower, $dto->applicantRole);
-        $this->assertSame(ApplicantType::Company, $dto->applicantType);
-        $this->assertSame(YesNo::No, $dto->hasAssetsLiabilities);
-        $this->assertSame(YesNo::No, $dto->hasFinancialAnalysis);
-        $this->assertSame(YesNo::No, $dto->ApraRegulated);
-        $this->assertSame('John Scenarioone', $dto->contactName);
-        $this->assertSame('Director', $dto->contactJobPosition);
+    expect($dto->company->companyTypeName)->toBe(CompanyTypeName::PtyLtd);
 
-        $this->assertSame(CompanyTypeName::PtyLtd, $dto->company->companyTypeName);
+    $this->assertValidUlid($dto->verification->UniqueID);
+    expect($dto->verification->businessCustomer)->toBe(YesNo::No);
+});
 
-        $this->assertValidUlid($dto->verification->UniqueID);
-        $this->assertSame(YesNo::No, $dto->verification->businessCustomer);
-    }
+it('correctly serialises company applicant', function () {
+    $dto = tap(CompanyApplicantType::fromBusiness($business = Business::first()), function (CompanyApplicantType $dto) use ($business) {
+        $dto = $dto->toArray();
 
-    /** @test */
-    public function it_correctly_serialises_company_applicant()
-    {
-        $dto = tap(CompanyApplicantType::fromBusiness($business = Business::first()), function (CompanyApplicantType $dto) use ($business) {
-            $dto = $dto->toArray();
+        expect($dto['_attributes']['UniqueID'])->toBe(ModelStore::get($business));
+        expect($dto['ApplicantRole'])->toBe('Borrower');
+        expect($dto['ApplicantType'])->toBe('Company');
+        expect($dto['Company']['CompanyTypeName'])->toBe('PtyLtd');
+        expect($dto['ContactDetails']['Addresses']['Address'][0]['StartAndEndDates']['StartDate'])->toBe('1/2/2015');
+        expect($dto['ContactDetails']['Addresses']['Address'][0]['StartAndEndDates']['CurrentDate'])->toBe('Yes');
+    });
 
-            $this->assertSame(ModelStore::get($business), $dto['_attributes']['UniqueID']);
-            $this->assertSame('Borrower', $dto['ApplicantRole']);
-            $this->assertSame('Company', $dto['ApplicantType']);
-            $this->assertSame('PtyLtd', $dto['Company']['CompanyTypeName']);
-            $this->assertSame('1/2/2015', $dto['ContactDetails']['Addresses']['Address'][0]['StartAndEndDates']['StartDate']);
-            $this->assertSame('Yes', $dto['ContactDetails']['Addresses']['Address'][0]['StartAndEndDates']['CurrentDate']);
-        });
-
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
-        );
-    }
-}
+    expect(
+        $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
+    )->toMatchSnapshot();
+});

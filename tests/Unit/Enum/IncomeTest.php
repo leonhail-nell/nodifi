@@ -28,7 +28,7 @@ class IncomeTest extends TestCase
         $this->assertEquals($expected(), Income::fromEmploymentJobStatus($employmentJobStatus()));
     }
 
-    public function constructsFromEmploymentJobStatusProvider(): iterable
+    public static function constructsFromEmploymentJobStatusProvider(): iterable
     {
         yield [
             fn () => Income::PAYGEmployment(),
@@ -81,7 +81,7 @@ class IncomeTest extends TestCase
         ];
     }
 
-    public function propertyIncomeProvider(): iterable
+    public static function propertyIncomeProvider(): iterable
     {
         yield 'Rental' => [fn () => Income::rentalIncome(), true];
         yield 'Investment' => [fn () => Income::investmentIncome(), true];

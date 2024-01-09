@@ -1,0 +1,12 @@
+{
+  "statusCode": 400,
+  "headers": {
+    "Date": "Fri, 01 Dec 2023 00:09:12 GMT",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Content-Length": "193",
+    "Connection": "keep-alive",
+    "Strict-Transport-Security": "max-age=31536000; includeSubdomains;",
+    "section-io-id": "0c72146f027aa0ef325c59dde878c047"
+  },
+  "data": "{\n  \"errorCode\": \"INVALID_REQUEST\",\n  \"errorMessage\": \"Error validating JSON. Error: Loan writer does not have access to the introducer\",\n  \"requestId\": \"db58d340-8fdd-11ee-9421-06e2c0d92bbd\"\n}"
+}

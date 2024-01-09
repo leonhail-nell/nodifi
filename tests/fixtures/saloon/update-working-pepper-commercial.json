@@ -1,0 +1,16 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Fri, 01 Dec 2023 02:32:30 GMT",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Content-Length": "1030",
+    "Connection": "keep-alive",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=31536000; includeSubdomains;",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "section-io-id": "88354892318ee9479c1e4bf6c78db747"
+  },
+  "data": "{\n  \"requestId\": \"e005a260-8ff1-11ee-9421-06e2c0d92bbd\",\n  \"interestRate\": 6.99,\n  \"netAmountFinanced\": 6455.0,\n  \"standardRepayment\": 127.79,\n  \"repayment\": \"Standard\",\n  \"commission\": 324.54,\n  \"disclaimer\": \"All applications for credit are subject to loan assessment and eligibility criteria. Terms, conditions, fees and charges apply. This pricing calculator gives you an estimate of what the customers loan repayment could be as well as potential commissions, based on the information you have provided in the calculator and is not intended to imply a recommendation about any financial product(s). The calculator may not take into account loan establishment, application fees or ongoing monthly administration fees, or government statutory or lender fees. It is to be used as a  guide only and does not constitute a quote, pre-qualification, approval for credit or an offer for credit and you should not enter into commitments based on it. Pepper Asset Finance Pty Limited ACN 165 183 317 Australian credit licence 458899\"\n}"
+}

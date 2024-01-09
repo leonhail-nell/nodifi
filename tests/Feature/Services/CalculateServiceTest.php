@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+declare(strict_types=1);
 
 use App\Events\Calculation\Calculate;
 use App\Models\Application\Application;
@@ -15,300 +15,253 @@ use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
-use Closure;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
-class CalculateServiceTest extends TenantedTestCase
-{
-    private Application $application;
+uses(TenantedTestCase::class)
+    ->group('Services');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Service::$routeName = 'calculate';
 
-        Service::$routeName = 'calculate';
+    $this->application = Application::factory()->commercialIndividual()->withLoan()->create();
+});
 
-        $this->application = Application::factory()->commercialIndividual()->withLoan()->create();
-    }
+test('should be able to accept application instance on application id field', function () {
+    $service = (new CalculateService([
+        'data' => [
+            'application-id' => $this->application,
+        ],
+    ], false))->run();
 
-    /** @test */
-    public function should_be_able_to_accept_application_instance_on_application_id_field(): void
-    {
-        $service = (new CalculateService([
-            'data' => [
-                'application-id' => $this->application,
-            ],
-        ], false))->run();
+    expect($service)->toBeTrue();
+});
 
-        $this->assertTrue($service);
-    }
+test('should be able to accept id on application id field', function () {
+    $service = (new CalculateService([
+        'data' => [
+            'application-id' => $this->application->getKey(),
+        ],
+    ], false))->run();
 
-    /** @test */
-    public function should_be_able_to_accept_id_on_application_id_field(): void
-    {
-        $service = (new CalculateService([
+    expect($service)->toBeTrue();
+});
+
+test('should be able to dispatch calculate event when calculate service is ran', function () {
+    Event::fake();
+
+    $this
+        ->postJson(route('run-service', 'calculate'), [
             'data' => [
                 'application-id' => $this->application->getKey(),
             ],
-        ], false))->run();
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
 
-        $this->assertTrue($service);
-    }
+    Event::assertDispatched(Calculate::class, function (Calculate $event) {
+        return $event->application->is($this->application);
+    });
+});
 
-    /** @test */
-    public function should_be_able_to_dispatch_calculate_event_when_calculate_service_is_ran(): void
-    {
-        Event::fake();
+test('should validate data attribute in payload', function () {
+    $this
+        ->postJson(route('run-service', 'calculate'), [], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonStructure([
+            'message',
+        ])
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => $this->application->getKey(),
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+test('should validate data application id in payload', function () {
+    $this
+        ->postJson(route('run-service', 'calculate'), [
+            'data' => [
+                'application-id' => null,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonStructure([
+            'message',
+        ])
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-        Event::assertDispatched(Calculate::class, function (Calculate $event) {
-            return $event->application->is($this->application);
-        });
-    }
+test('should validate existing application', function () {
+    $this
+        ->postJson(route('run-service', 'calculate'), [
+            'data' => [
+                'application-id' => 999999999,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertJsonStructure([
+            'message',
+        ])
+        ->assertStatus(Response::HTTP_BAD_REQUEST);
+});
 
-    /** @test */
-    public function should_validate_data_attribute_in_payload(): void
-    {
-        $this
-            ->postJson(route('run-service', 'calculate'), [], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonStructure([
-                'message',
-            ])
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+test('should able to delete existing calculation', function () {
+    $calculationId = null;
 
-    /** @test */
-    public function should_validate_data_application_id_in_payload(): void
-    {
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => null,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonStructure([
-                'message',
-            ])
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+    tap($this->application, function (Application $application) use (&$calculationId) {
+        $calculationId = $application->calculation->getKey();
+        expect($application->calculation()->exists())->toBeTrue();
+    });
 
-    /** @test */
-    public function should_validate_existing_application(): void
-    {
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => 999999999,
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertJsonStructure([
-                'message',
-            ])
-            ->assertStatus(Response::HTTP_BAD_REQUEST);
-    }
+    $this
+        ->postJson(route('run-service', 'calculate'), [
+            'data' => [
+                'application-id' => $this->application->getKey(),
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
 
-    /** @test */
-    public function should_able_to_delete_existing_calculation(): void
-    {
-        $calculationId = null;
+    tap($this->application->fresh(), function (Application $application) use ($calculationId) {
+        $this->assertNotEquals($calculationId, $application->calculation->getKey());
+        expect($application->calculation()->exists())->toBeTrue();
+    });
+});
 
-        tap($this->application, function (Application $application) use (&$calculationId) {
-            $calculationId = $application->calculation->getKey();
-            $this->assertTrue($application->calculation()->exists());
-        });
+test('should able to create calculation with related application type', function (Closure $arrange, string $applicationType) {
+    $application = $arrange();
 
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => $this->application->getKey(),
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+    $this
+        ->postJson(route('run-service', 'calculate'), [
+            'data' => [
+                'application-id' => $application->getKey(),
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
 
-        tap($this->application->fresh(), function (Application $application) use ($calculationId) {
-            $this->assertNotEquals($calculationId, $application->calculation->getKey());
-            $this->assertTrue($application->calculation()->exists());
-        });
-    }
+    tap($application->fresh()->calculation, function (Calculation $calculation) use ($applicationType) {
+        EnumAssertions::assertSameEnum(ApplicationType::from($applicationType), $calculation->application_type);
+    });
+})->with('calculateApplicationTypeProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider calculateApplicationTypeProvider
-     */
-    public function should_able_to_create_calculation_with_related_application_type(
-        Closure $arrange,
-        string $applicationType
-    ): void {
-        $application = $arrange();
+test('should able to create calculation with related commercial application loan type', function (string $loanType, string $expectedCommercialAppLoanType) {
+    $application = Application::factory()->commercialEntity()->withLoan()->create();
+    $application->loan()->update(['loan_type' => $loanType]);
 
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => $application->getKey(),
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+    $this
+        ->postJson(route('run-service', 'calculate'), [
+            'data' => [
+                'application-id' => $application->getKey(),
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
 
-        tap($application->fresh()->calculation, function (Calculation $calculation) use ($applicationType) {
-            EnumAssertions::assertSameEnum(ApplicationType::from($applicationType), $calculation->application_type);
-        });
-    }
+    tap($application->fresh()->calculation, function (Calculation $calculation) use ($expectedCommercialAppLoanType) {
+        EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedCommercialAppLoanType);
+    });
+})->with('calculateApplicationLoanTypeProvider');
 
-    /**
-     * @test
-     *
-     * @dataProvider calculateApplicationLoanTypeProvider
-     */
-    public function should_able_to_create_calculation_with_related_commercial_application_loan_type(
-        string $loanType,
-        string $expectedCommercialAppLoanType
-    ): void {
+test('should able to create calculation with related non commercial application loan type', function (string $loanType, string $expectedCommercialAppLoanType, string $expectedConsumerAppLoanType) {
+    $application = Application::factory()->consumerIndividual()->withLoan()->create();
+    $application->loan()->update(['loan_type' => $loanType]);
+
+    $this
+        ->postJson(route('run-service', 'calculate'), [
+            'data' => [
+                'application-id' => $application->getKey(),
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
+
+    tap($application->fresh()->calculation, function (Calculation $calculation) use ($expectedConsumerAppLoanType) {
+        EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedConsumerAppLoanType);
+    });
+})->with('calculateApplicationLoanTypeProvider');
+
+dataset('calculateApplicationTypeProvider', function () {
+    yield 'Commercial - Sole Trader' => [function () {
+        $application = Application::factory()->commercialIndividual()->withLoan()->create();
+
+        return $application;
+    }, 'Commercial - Sole Trader'];
+
+    yield 'Commercial - Company' => [function () {
         $application = Application::factory()->commercialEntity()->withLoan()->create();
-        $application->loan()->update(['loan_type' => $loanType]);
 
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => $application->getKey(),
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+        $application->loan->first()->kind()->associate(Kind::make()->forceFill([
+            'id' => LoanKind::company(),
+        ]))->save();
 
-        tap($application->fresh()->calculation, function (Calculation $calculation) use ($expectedCommercialAppLoanType) {
-            EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedCommercialAppLoanType);
-        });
-    }
+        return $application;
+    }, 'Commercial - Company'];
 
-    /**
-     * @test
-     *
-     * @dataProvider calculateApplicationLoanTypeProvider
-     */
-    public function should_able_to_create_calculation_with_related_non_commercial_application_loan_type(
-        string $loanType,
-        string $expectedCommercialAppLoanType,
-        string $expectedConsumerAppLoanType
-    ): void {
-        $application = Application::factory()->consumerIndividual()->withLoan()->create();
-        $application->loan()->update(['loan_type' => $loanType]);
+    yield 'Commercial - Partnership' => [function () {
+        $application = Application::factory()->commercialEntity()->create();
 
-        $this
-            ->postJson(route('run-service', 'calculate'), [
-                'data' => [
-                    'application-id' => $application->getKey(),
-                ],
-            ], $this->authenticateAs($this->resolveActor('admin')))
-            ->assertOk();
+        $application->loan()->delete();
+        $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-3']));
 
-        tap($application->fresh()->calculation, function (Calculation $calculation) use ($expectedConsumerAppLoanType) {
-            EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedConsumerAppLoanType);
-        });
-    }
+        return $application->fresh();
+    }, 'Commercial - Partnership'];
 
-    public function calculateApplicationTypeProvider(): iterable
-    {
-        yield 'Commercial - Sole Trader' => [function () {
-            $application = Application::factory()->commercialIndividual()->withLoan()->create();
+    yield 'Commercial - Trust - Individual Trustee' => [function () {
+        $application = Application::factory()->commercialEntity()->create();
 
-            return $application;
-        }, 'Commercial - Sole Trader'];
+        $application->loan()->delete();
+        $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-4']));
 
-        yield 'Commercial - Company' => [function () {
-            $application = Application::factory()->commercialEntity()->withLoan()->create();
+        return $application->fresh();
+    }, 'Commercial - Trust - Individual Trustee'];
 
-            $application->loan->first()->kind()->associate(Kind::make()->forceFill([
-                'id' => LoanKind::company(),
-            ]))->save();
+    yield 'Commercial - Trust - Company Trustee' => [function () {
+        $application = Application::factory()->commercialEntity()->create();
 
-            return $application;
-        }, 'Commercial - Company'];
+        $application->loan()->delete();
+        $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-4']));
 
-        yield 'Commercial - Partnership' => [function () {
-            $application = Application::factory()->commercialEntity()->create();
+        $business = Business::factory()->create(['kind_id' => (string) BusinessKind::company()]);
 
-            $application->loan()->delete();
-            $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-3']));
+        $applicationBusinessFirstChild = $application->primaryBusiness()->childParts()->first();
+        $applicationBusinessFirstChild->child()->associate($business);
+        $applicationBusinessFirstChild->save();
 
-            return $application->fresh();
-        }, 'Commercial - Partnership'];
+        return $application->fresh();
+    }, 'Commercial - Trust - Company Trustee'];
 
-        yield 'Commercial - Trust - Individual Trustee' => [function () {
-            $application = Application::factory()->commercialEntity()->create();
+    yield 'Commercial - PAYG Chattel Mortgage' => [function () {
+        $application = Application::factory()->commercialEntity()->create();
 
-            $application->loan()->delete();
-            $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-4']));
+        $application->loan()->delete();
+        $application->loan()->save(Loan::factory()->commercialEntity()->create([
+            'kind_id' => (string) LoanKind::individual(),
+        ]));
 
-            return $application->fresh();
-        }, 'Commercial - Trust - Individual Trustee'];
+        return $application->fresh();
+    }, 'Commercial - PAYG Chattel Mortgage'];
 
-        yield 'Commercial - Trust - Company Trustee' => [function () {
-            $application = Application::factory()->commercialEntity()->create();
+    yield 'Consumer - Individual - Non Borrowing Spouse' => [function () {
+        $application = Application::factory()->consumerIndividual()->create();
 
-            $application->loan()->delete();
-            $application->loan()->save(Loan::factory()->commercialEntity()->create(['kind_id' => '2-4']));
+        $spouse = Person::factory()->primaryPerson()->create();
+        $part = $spouse->parentParts()->create();
+        $part->kind()->associate(Kind::make()->forceFill(['id' => (string) Part::nonBorrowingSpouse()]));
+        $part->save();
 
-            $business = Business::factory()->create(['kind_id' => (string) BusinessKind::company()]);
+        $application->people()->save($spouse);
 
-            $applicationBusinessFirstChild = $application->primaryBusiness()->childParts()->first();
-            $applicationBusinessFirstChild->child()->associate($business);
-            $applicationBusinessFirstChild->save();
+        return $application->fresh();
+    }, 'Consumer - Individual - Non Borrowing Spouse'];
 
-            return $application->fresh();
-        }, 'Commercial - Trust - Company Trustee'];
+    yield 'Consumer - Joint' => [function () {
+        $application = Application::factory()->consumerJoint()->create();
 
-        yield 'Commercial - PAYG Chattel Mortgage' => [function () {
-            $application = Application::factory()->commercialEntity()->create();
+        return $application->fresh();
+    }, 'Consumer - Joint'];
 
-            $application->loan()->delete();
-            $application->loan()->save(Loan::factory()->commercialEntity()->create([
-                'kind_id' => (string) LoanKind::individual(),
-            ]));
+    yield 'Consumer - Individual' => [function () {
+        $application = Application::factory()->consumerIndividual()->create();
 
-            return $application->fresh();
-        }, 'Commercial - PAYG Chattel Mortgage'];
+        return $application->fresh();
+    }, 'Consumer - Individual'];
+});
 
-        yield 'Consumer - Individual - Non Borrowing Spouse' => [function () {
-            $application = Application::factory()->consumerIndividual()->create();
-
-            $spouse = Person::factory()->primaryPerson()->create();
-            $part = $spouse->parentParts()->create();
-            $part->kind()->associate(Kind::make()->forceFill(['id' => (string) Part::nonBorrowingSpouse()]));
-            $part->save();
-
-            $application->people()->save($spouse);
-
-            return $application->fresh();
-        }, 'Consumer - Individual - Non Borrowing Spouse'];
-
-        yield 'Consumer - Joint' => [function () {
-            $application = Application::factory()->consumerJoint()->create();
-
-            return $application->fresh();
-        }, 'Consumer - Joint'];
-
-        yield 'Consumer - Individual' => [function () {
-            $application = Application::factory()->consumerIndividual()->create();
-
-            return $application->fresh();
-        }, 'Consumer - Individual'];
-    }
-
-    public function calculateApplicationLoanTypeProvider(): iterable
-    {
-        yield 'Asset Finance' => ['Asset Finance', 'Commercial Asset', 'Consumer Asset'];
-        yield 'Novated Lease' => ['Novated Lease', 'Commercial Asset', 'Consumer Asset'];
-        yield 'Property Finance' => ['Property Finance', 'Commercial Asset', 'Consumer Asset'];
-        yield 'Unsecured' => ['Unsecured', 'Business Funding', 'Personal Loan'];
-    }
-}
+dataset('calculateApplicationLoanTypeProvider', function () {
+    yield 'Asset Finance' => ['Asset Finance', 'Commercial Asset', 'Consumer Asset'];
+    yield 'Novated Lease' => ['Novated Lease', 'Commercial Asset', 'Consumer Asset'];
+    yield 'Property Finance' => ['Property Finance', 'Commercial Asset', 'Consumer Asset'];
+    yield 'Unsecured' => ['Unsecured', 'Business Funding', 'Personal Loan'];
+});

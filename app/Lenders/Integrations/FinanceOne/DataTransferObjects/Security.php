@@ -51,13 +51,18 @@ final class Security extends DataTransferObject
             'watercraft' => $purchase->isWatercraft()
                 ? [Watercraft::fromPurchase($purchase)]
                 : [],
-            'allPAAP' => AllPAAP::fromModel()->toArray(),
-            'otherGoods' => ! $purchase->isMotorBike() &&
-                ! $purchase->isRecreational() &&
-                ! $purchase->isWatercraft() &&
-                ! $purchase->isMotorVehicle()
+            'allPAAP' => (new AllPAAP)->toArray(),
+            'otherGoods' => self::isOtherSecurity($purchase)
                 ? [OtherGoods::fromPurchase($purchase)]
                 : [],
         ]);
+    }
+
+    protected static function isOtherSecurity(Purchase $purchase): bool
+    {
+        return ! $purchase->isMotorBike()
+            && ! $purchase->isRecreational()
+            && ! $purchase->isWatercraft()
+            && ! $purchase->isMotorVehicle();
     }
 }

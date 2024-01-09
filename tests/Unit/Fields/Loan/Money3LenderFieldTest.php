@@ -1,109 +1,95 @@
 <?php
 
-namespace Tests\Unit\Fields\Loan;
+declare(strict_types=1);
 
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
 use App\Models\Application\Loan;
 use Spatie\Enum\Phpunit\EnumAssertions;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\TenantedTestCase;
 
-class Money3LenderFieldTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
+uses(TenantedTestCase::class);
 
-    /** @test */
-    public function it_handles_null_lender_field()
-    {
-        $loan = Loan::factory()->create([
-            'lender' => null,
-        ]);
+it('handles null lender field', function () {
+    $loan = Loan::factory()->create([
+        'lender' => null,
+    ]);
 
-        $this->assertNull($loan->lender->money3->loanType);
-    }
+    $this->assertNull($loan->lender->money3->loanType);
+});
 
-    /** @test */
-    public function it_can_access_lender_field_data()
-    {
-        $loan = Loan::factory()->make([
-            'lender' => [
-                'money3' => [
-                    'loanType' => LoanType::carPurchase(),
-                ],
+it('can access lender field data', function () {
+    $loan = Loan::factory()->make([
+        'lender' => [
+            'money3' => [
+                'loanType' => LoanType::carPurchase(),
             ],
-        ]);
+        ],
+    ]);
 
-        EnumAssertions::assertSameEnum(LoanType::carPurchase(), $loan->lender->money3->loanType);
+    EnumAssertions::assertSameEnum(LoanType::carPurchase(), $loan->lender->money3->loanType);
 
-        $this->assertMatchesJsonSnapshot($loan->lender->money3->toArray());
-    }
+    expect($loan->lender->money3->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_can_update_lender_field_data()
-    {
+it('can update lender field data', function () {
 
-        $loan = Loan::factory()->create([
-            'lender' => [
-                'money3' => [
-                    'loanType' => LoanType::carPurchase(),
-                ],
+    $loan = Loan::factory()->create([
+        'lender' => [
+            'money3' => [
+                'loanType' => LoanType::carPurchase(),
             ],
-        ]);
+        ],
+    ]);
 
-        $loan->lender->money3->loanType = LoanType::boatPurchase();
+    $loan->lender->money3->loanType = LoanType::boatPurchase();
 
+    EnumAssertions::assertSameEnum(LoanType::boatPurchase(), $loan->lender->money3->loanType);
+
+    $loan->save();
+
+    tap($loan->fresh(), function (Loan $loan) {
         EnumAssertions::assertSameEnum(LoanType::boatPurchase(), $loan->lender->money3->loanType);
+    });
+});
 
-        $loan->save();
-
-        tap($loan->fresh(), function (Loan $loan) {
-            EnumAssertions::assertSameEnum(LoanType::boatPurchase(), $loan->lender->money3->loanType);
-        });
-    }
-
-    /** @test */
-    public function it_can_set_a_lender_field_null()
-    {
-        $loan = Loan::factory()->create([
-            'lender' => [
-                'money3' => [
-                    'loanType' => LoanType::carPurchase(),
-                ],
+it('can set a lender field null', function () {
+    $loan = Loan::factory()->create([
+        'lender' => [
+            'money3' => [
+                'loanType' => LoanType::carPurchase(),
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertInstanceOf(LenderLoan::class, $loan->lender);
+    $this->assertInstanceOf(LenderLoan::class, $loan->lender);
 
-        EnumAssertions::assertSameEnum(LoanType::carPurchase(), $loan->lender->money3->loanType);
+    EnumAssertions::assertSameEnum(LoanType::carPurchase(), $loan->lender->money3->loanType);
 
-        $loan->lender->money3->loanType = null;
+    $loan->lender->money3->loanType = null;
 
-        $this->assertNull($loan->lender->money3->loanType);
+    $this->assertNull($loan->lender->money3->loanType);
 
-        $loan->save();
+    $loan->save();
 
-        $this->assertNull($loan->lender->money3->loanType);
-    }
+    $this->assertNull($loan->lender->money3->loanType);
+});
 
-    /** @test */
-    public function it_can_persist_a_lender_field_as_null()
-    {
-        $loan = Loan::factory()->create([
-            'lender' => [
-                'money3' => [
-                    'loanType' => LoanType::carPurchase(),
-                ],
+it('can persist a lender field as null', function () {
+    $loan = Loan::factory()->create([
+        'lender' => [
+            'money3' => [
+                'loanType' => LoanType::carPurchase(),
             ],
-        ]);
+        ],
+    ]);
 
-        $this->assertInstanceOf(LenderLoan::class, $loan->lender);
+    $this->assertInstanceOf(LenderLoan::class, $loan->lender);
 
-        $loan->update([
-            'lender' => null,
-        ]);
+    $loan->update([
+        'lender' => null,
+    ]);
 
-        $this->assertInstanceOf(LenderLoan::class, $loan->lender);
-        $this->assertNull($loan->lender->money3->loanType);
-    }
-}
+    $this->assertInstanceOf(LenderLoan::class, $loan->lender);
+    $this->assertNull($loan->lender->money3->loanType);
+});

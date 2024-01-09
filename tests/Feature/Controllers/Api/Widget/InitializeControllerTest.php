@@ -7,7 +7,7 @@ namespace Tests\Feature\Controllers\Api\Widget;
 /**
  * @group Widget
  */
-class InitializeControllerTest extends WidgetControllerTest
+class InitializeControllerTest extends WidgetController
 {
     protected string $routeName = 'widget.initialize';
 

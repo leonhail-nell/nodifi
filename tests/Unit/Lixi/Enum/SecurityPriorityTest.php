@@ -17,7 +17,7 @@ class SecurityPriorityTest extends TestCase
         $this->assertSame($isMortgage, $priority->isMortgage());
     }
 
-    public function securityPriorityProvider(): iterable
+    public static function securityPriorityProvider(): iterable
     {
         yield 'First Mortgage' => [SecurityPriority::firstMortgage(), true];
         yield 'Second Mortgage' => [SecurityPriority::secondMortgage(), true];

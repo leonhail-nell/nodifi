@@ -12,7 +12,7 @@ class RentalIncomeTest extends IndividualDocumentTest
 {
     protected static string $document = RentalIncome::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

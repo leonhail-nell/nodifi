@@ -1,38 +1,27 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\DataTransferObjects\Applicant\Identities\Passport;
 use Tests\TestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Wisr
- * @group Lenders-Wisr-Mapping
- */
-class PassportTest extends TestCase
-{
-    /** @test */
-    public function it_correctly_maps_passport_country(): void
-    {
-        $passport = new Passport([
-            'country' => 'Australia',
-            'number' => 'AB123456',
-        ]);
+uses(TestCase::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Wisr', 'Lenders-Wisr-Actions');
 
-        $this->assertSame('australia', $passport->toArray()['country']);
-    }
+it('correctly maps passport country', function () {
+    $passport = new Passport([
+        'country' => 'Australia',
+        'number' => 'AB123456',
+    ]);
 
-    /** @test */
-    public function it_correctly_maps_multi_word_passport_country(): void
-    {
-        $passport = new Passport([
-            'country' => 'New Zealand',
-            'number' => 'KI123456',
-        ]);
+    expect($passport->toArray()['country'])->toBe('australia');
+});
 
-        $this->assertSame('new-zealand', $passport->toArray()['country']);
-    }
-}
+it('correctly maps multi word passport country', function () {
+    $passport = new Passport([
+        'country' => 'New Zealand',
+        'number' => 'KI123456',
+    ]);
+
+    expect($passport->toArray()['country'])->toBe('new-zealand');
+});

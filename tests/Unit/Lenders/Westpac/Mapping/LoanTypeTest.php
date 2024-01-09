@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Enums\YesNo;
@@ -16,52 +16,44 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class LoanTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_financed_goods()
-    {
-        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+it('correctly maps financed goods', function () {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
 
-        $dto = LoanType::fromLoan($application->loan
-        );
+    $dto = LoanType::fromLoan($application->loan
+    );
 
-        $this->assertSame(ModelStore::get($application->loan), $dto->UniqueID);
-        $this->assertSame(FinanceType::CommercialLoan, $dto->financeType);
+    expect($dto->UniqueID)->toBe(ModelStore::get($application->loan));
+    expect($dto->financeType)->toBe(FinanceType::CommercialLoan);
 
-        $this->assertSame(60, $dto->totalLoanTerm->length);
+    expect($dto->totalLoanTerm->length)->toBe(60);
 
-        $this->assertNull($dto->interestRate->customerRate);
-        $this->assertNull($dto->interestRate->rate);
-        $this->assertSame(YesNo::Yes, $dto->interestRate->brokerageInputPattern);
-        $this->assertEquals(Money::make(1_090.91), $dto->interestRate->brokerageFeeAmount);
-        $this->assertEquals(Money::make(109.09), $dto->interestRate->brokerageFeeNetGST);
+    expect($dto->interestRate->customerRate)->toBeNull();
+    expect($dto->interestRate->rate)->toBeNull();
+    expect($dto->interestRate->brokerageInputPattern)->toBe(YesNo::Yes);
+    expect($dto->interestRate->brokerageFeeAmount)->toEqual(Money::make(1_090.91));
+    expect($dto->interestRate->brokerageFeeNetGST)->toEqual(Money::make(109.09));
 
-        $this->assertSame(PeriodUnit::Monthly, $dto->paymentPeriod->periodUnit);
-        $this->assertSame(RepaymentIn::Arrears, $dto->paymentPeriod->repaymentIn);
-        $this->assertSame(YesNo::No, $dto->paymentPeriod->paymentInAdvance);
+    expect($dto->paymentPeriod->periodUnit)->toBe(PeriodUnit::Monthly);
+    expect($dto->paymentPeriod->repaymentIn)->toBe(RepaymentIn::Arrears);
+    expect($dto->paymentPeriod->paymentInAdvance)->toBe(YesNo::No);
 
-        $this->assertEquals(Money::make(8_0000), $dto->summary->totalPurchasePrice);
-        $this->assertEquals(Money::make(5_000), $dto->summary->totalDeposit);
-        $this->assertEquals(Money::make(2_000), $dto->summary->totalNetTradeIn);
+    expect($dto->summary->totalPurchasePrice)->toEqual(Money::make(8_0000));
+    expect($dto->summary->totalDeposit)->toEqual(Money::make(5_000));
+    expect($dto->summary->totalNetTradeIn)->toEqual(Money::make(2_000));
 
-        $this->assertEquals(Money::make(1_333.33), $dto->summary->paymentsSummary->structuredPaymentsSummary->structurePaymentSummary[0]->amount);
-        $this->assertSame(PeriodUnit::Monthly, $dto->summary->paymentsSummary->structuredPaymentsSummary->structurePaymentSummary[0]->periodUnit);
+    expect($dto->summary->paymentsSummary->structuredPaymentsSummary->structurePaymentSummary[0]->amount)->toEqual(Money::make(1_333.33));
+    expect($dto->summary->paymentsSummary->structuredPaymentsSummary->structurePaymentSummary[0]->periodUnit)->toBe(PeriodUnit::Monthly);
 
-        $this->assertSame(FeesType::EstablishmentFee, $dto->feesList->fees[0]->feesType);
-        $this->assertEquals(Money::make(450), $dto->feesList->fees[0]->amount);
+    expect($dto->feesList->fees[0]->feesType)->toBe(FeesType::EstablishmentFee);
+    expect($dto->feesList->fees[0]->amount)->toEqual(Money::make(450));
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
-        );
-    }
-}
+    expect(
+        $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
+    )->toMatchSnapshot();
+});

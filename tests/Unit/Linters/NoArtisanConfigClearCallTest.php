@@ -65,7 +65,7 @@ class NoArtisanConfigClearCallTest extends TestCase
         $this->assertSame($shouldPrompt, ! empty($lints));
     }
 
-    public function artisanCommandsProvider(): array
+    public static function artisanCommandsProvider(): array
     {
         return [
             'config:clear' => ["Artisan::call('config:clear');", true],

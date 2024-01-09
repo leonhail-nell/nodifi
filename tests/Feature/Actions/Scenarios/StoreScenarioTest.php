@@ -65,7 +65,7 @@ class StoreScenarioTest extends TenantedTestCase
         Event::assertDispatched(fn (LeadCreated $event) => $event->lead->id === $lead->id);
     }
 
-    public function itStoresAScenarioFromRequestProvider(): iterable
+    public static function itStoresAScenarioFromRequestProvider(): iterable
     {
         yield 'Standard Consumer Payload' => [
             [

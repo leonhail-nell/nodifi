@@ -1,0 +1,20 @@
+{
+    "preApproval": false,
+    "motorVehicles": [
+        {
+            "motorVehicleType": "light_truck",
+            "make": "TESLA",
+            "model": "MODEL S",
+            "year": 2019,
+            "hasOdometer": true,
+            "odometer": null,
+            "isUnderFinance": true,
+            "nvic": "06E719"
+        }
+    ],
+    "motorbikes": [],
+    "recreationalAssets": [],
+    "watercraft": [],
+    "allPAAP": [],
+    "otherGoods": []
+}

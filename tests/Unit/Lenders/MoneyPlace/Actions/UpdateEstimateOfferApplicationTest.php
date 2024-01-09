@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\MoneyPlace\Actions;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\MoneyPlace\Actions\ApplicationSubmission\UpdateEstimateOfferApplication;
 use App\Lenders\Integrations\MoneyPlace\Exceptions\EstimateOfferException;
@@ -9,80 +9,66 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\MoneyPlace\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-MoneyPlace
- * @group Lenders-MoneyPlace-Actions
- */
-final class UpdateEstimateOfferApplicationTest extends ApplicationSubmission
-{
-    /** @test */
-    public function it_handles_successful_estimate_offer_application(): void
-    {
-        Saloon::fake([
-            MockResponse::make(
-                $this->fixture('payloads/lender-integrations/money-place/successful-update-estimate-offer-response'),
-                Response::HTTP_OK
-            ),
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-MoneyPlace', 'Lenders-MoneyPlace-Actions');
 
-        $this->traveler->setMoneyPlaceApplicationId('84084a63-1f60-48ac-a08f-7aa429931484');
+it('handles successful estimate offer application', function () {
+    Saloon::fake([
+        MockResponse::make(
+            $this->fixture('payloads/lender-integrations/money-place/successful-update-estimate-offer-response'),
+            Response::HTTP_OK
+        ),
+    ]);
 
-        $this->invokeAction(UpdateEstimateOfferApplication::class);
+    $this->traveler->setMoneyPlaceApplicationId('84084a63-1f60-48ac-a08f-7aa429931484');
 
-        $this->assertSame('84084a63-1f60-48ac-a08f-7aa429931484', $this->traveler->getMoneyPlaceApplicationId());
-    }
+    $this->invokeAction(UpdateEstimateOfferApplication::class);
 
-    /** @test */
-    public function it_handles_invalid_estimate_status(): void
-    {
-        Saloon::fake([
-            MockResponse::make(
-                $this->fixture('payloads/lender-integrations/money-place/successful-failed-invalid-estimate-status'),
-                Response::HTTP_OK
-            ),
-        ]);
+    expect($this->traveler->getMoneyPlaceApplicationId())->toBe('84084a63-1f60-48ac-a08f-7aa429931484');
+});
 
-        $this->traveler->setMoneyPlaceApplicationId('84084a63-1f60-48ac-a08f-7aa429931484');
+it('handles invalid estimate status', function () {
+    Saloon::fake([
+        MockResponse::make(
+            $this->fixture('payloads/lender-integrations/money-place/successful-failed-invalid-estimate-status'),
+            Response::HTTP_OK
+        ),
+    ]);
 
-        $this->expectException(EstimateOfferException::class);
-        $this->expectExceptionMessageMatches('/Money Place Invalid Estimate Status/');
+    $this->traveler->setMoneyPlaceApplicationId('84084a63-1f60-48ac-a08f-7aa429931484');
 
-        $this->invokeAction(UpdateEstimateOfferApplication::class);
-    }
+    $this->expectException(EstimateOfferException::class);
+    $this->expectExceptionMessageMatches('/Money Place Invalid Estimate Status/');
 
-    /** @test */
-    public function it_handles_a_failed_estimate_offer(): void
-    {
-        Saloon::fake([
-            MockResponse::make(
-                $this->fixture('payloads/lender-integrations/money-place/failed-validation-error-estimate-offer-response'),
-                Response::HTTP_BAD_REQUEST
-            ),
-        ]);
+    $this->invokeAction(UpdateEstimateOfferApplication::class);
+});
 
-        $this->traveler->setMoneyPlaceApplicationId('84084a63-1f60-48ac-a08f-7aa429931484');
+it('handles a failed estimate offer', function () {
+    Saloon::fake([
+        MockResponse::make(
+            $this->fixture('payloads/lender-integrations/money-place/failed-validation-error-estimate-offer-response'),
+            Response::HTTP_BAD_REQUEST
+        ),
+    ]);
 
-        $this->expectException(EstimateOfferException::class);
-        $this->expectExceptionMessageMatches('/Unable to estimate Money Place offer/');
+    $this->traveler->setMoneyPlaceApplicationId('84084a63-1f60-48ac-a08f-7aa429931484');
 
-        $this->invokeAction(UpdateEstimateOfferApplication::class);
-    }
+    $this->expectException(EstimateOfferException::class);
+    $this->expectExceptionMessageMatches('/Unable to estimate Money Place offer/');
 
-    /** @test */
-    public function it_handles_missing_estimate_id(): void
-    {
-        Saloon::fake([
-            MockResponse::make(
-                [],
-                Response::HTTP_BAD_REQUEST
-            ),
-        ]);
+    $this->invokeAction(UpdateEstimateOfferApplication::class);
+});
 
-        $this->expectException(EstimateOfferException::class);
-        $this->expectExceptionMessageMatches('/Unable reprocess estimate. `estimateId` is blank./');
+it('handles missing estimate id', function () {
+    Saloon::fake([
+        MockResponse::make(
+            [],
+            Response::HTTP_BAD_REQUEST
+        ),
+    ]);
 
-        $this->invokeAction(UpdateEstimateOfferApplication::class);
-    }
-}
+    $this->expectException(EstimateOfferException::class);
+    $this->expectExceptionMessageMatches('/Unable reprocess estimate. `estimateId` is blank./');
+
+    $this->invokeAction(UpdateEstimateOfferApplication::class);
+});

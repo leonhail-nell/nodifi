@@ -1,0 +1,15 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Cache-Control": "no-cache, private",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json",
+    "Link": "<http://brokerapi-qa.money3.com.au/api/docs.jsonld>; rel=\"http://www.w3.org/ns/hydra/core#apiDocumentation\"",
+    "Strict-Transport-Security": "max-age=15724800; includeSubDomains",
+    "X-Cache": "CONFIG_NOCACHE",
+    "X-Robots-Tag": "noindex",
+    "X-Azure-Ref": "0ZhRwZQAAAABFw56hnvE0SrifDPWna4UOTUVMMDFFREdFMDkxNwAyYzNkM2JmYS00ODYxLTQ1MjEtYTc0MS0xZDBmMDkxMzFjNWY=",
+    "Date": "Wed, 06 Dec 2023 06:28:17 GMT"
+  },
+  "data": "{\"loanId\":5887512,\"brokerReferenceLoanId\":\"135181-135223\",\"branch\":\"LOAN CENTRE\",\"broker\":\"Testing Admin\",\"submissionStatus\":\"Application Received\",\"note\":\"If you haven't already, please upload the required documents so that Money3 can assess this loan.\",\"createdAt\":\"2023-12-06T17:28:17+11:00\"}"
+}

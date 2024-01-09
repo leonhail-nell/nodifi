@@ -7,69 +7,55 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class FileNoteTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of file notes', function (): void {
+    /** @var \App\Models\Application\FileNote $fileNote */
+    $fileNote = FileNote::factory()->times(2)->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_file_notes(): void
-    {
-        /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = FileNote::factory()->times(2)->create();
+    $this
+        ->withResourceType('file-notes')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($fileNote)
+        ->assertJsonSchema('schemas/file-note.index.json');
+});
 
-        $this
-            ->withResourceType('file-notes')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($fileNote)
-            ->assertJsonSchema('schemas/file-note.index.json');
-    }
+it('checks the schema format of a single file note', function (): void {
+    /** @var \App\Models\Application\FileNote $fileNote */
+    $fileNote = FileNote::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_file_note(): void
-    {
-        /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = FileNote::factory()->create();
+    $this
+        ->withResourceType('file-notes')
+        ->doRead($fileNote->getKey())
+        ->assertOk()
+        ->assertFetchedOne($fileNote)
+        ->assertJsonSchema('schemas/file-note.show.json');
+});
 
-        $this
-            ->withResourceType('file-notes')
-            ->doRead($fileNote->getKey())
-            ->assertOk()
-            ->assertFetchedOne($fileNote)
-            ->assertJsonSchema('schemas/file-note.show.json');
-    }
+it('sets valid sf is published enum Values', function (?int $sfIsPublished): void {
+    /** @var \App\Models\Application\FileNote $fileNote */
+    $fileNote = FileNote::factory()->create([
+        'sf_is_published' => $sfIsPublished,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider sfIsPublisedDataProvider
-     */
-    public function it_sets_valid_sf_is_published_enum_Values(?int $sfIsPublished): void
-    {
-        /** @var \App\Models\Application\FileNote $fileNote */
-        $fileNote = FileNote::factory()->create([
-            'sf_is_published' => $sfIsPublished,
-        ]);
+    $this
+        ->withResourceType('file-notes')
+        ->doRead($fileNote->getKey())
+        ->assertOk()
+        ->assertFetchedOne($fileNote)
+        ->assertJsonSchema('schemas/file-note.show.json');
+})->with('sfIsPublishedDataProvider');
 
-        $this
-            ->withResourceType('file-notes')
-            ->doRead($fileNote->getKey())
-            ->assertOk()
-            ->assertFetchedOne($fileNote)
-            ->assertJsonSchema('schemas/file-note.show.json');
-    }
-
-    public function sfIsPublisedDataProvider(): iterable
-    {
-        yield 'Published' => [1];
-        yield 'Not published' => [0];
-        yield 'Null' => [null];
-    }
-}
+dataset('sfIsPublishedDataProvider', function () {
+    yield 'Published' => [1];
+    yield 'Not published' => [0];
+    yield 'Null' => [null];
+});

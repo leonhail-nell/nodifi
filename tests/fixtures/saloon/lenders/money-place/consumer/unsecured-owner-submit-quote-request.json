@@ -1,0 +1,15 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Tue, 05 Dec 2023 23:16:12 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Server": "nginx",
+    "Cache-Control": "no-cache, private",
+    "X-Frame-Options": ["SAMEORIGIN", "SAMEORIGIN"],
+    "X-XSS-Protection": ["1; mode=block", "1; mode=block"],
+    "X-Content-Type-Options": ["nosniff", "nosniff"]
+  },
+  "data": "{\"success\":true,\"result\":{\"id\":\"q-9ac78ac3-d3a4-4696-bd41-a3269f9a351e\",\"url\":\"https:\\/\\/qa.moneyplace.com.au\\/start\\/q-9ac78ac3-d3a4-4696-bd41-a3269f9a351e\",\"term\":3,\"amount\":20000,\"application_fee\":0,\"broker_fee\":452,\"funded_amount\":20452,\"rate\":8.99,\"comparison_rate\":9.64,\"repayment_monthly\":650.27,\"repayment_fortnightly\":325.14,\"repayment_weekly\":162.57},\"request\":{\"address_status\":\"home owner with mortgage\",\"amount\":20000,\"broker_fee\":452,\"channel\":\"broker\",\"credit_card_balance\":10000,\"dependants\":0,\"dob\":\"1945-03-22\",\"email\":\"trace.hjlfzweynj@nodifi.com.au\",\"employment\":\"full time\",\"employment_months\":88,\"equifax_score\":999,\"marital_status\":\"single\",\"mobile\":\"0413688492\",\"net_annual_income\":600000,\"partner_code\":\"Nodifi\",\"personal_loan_balance\":0,\"product\":\"unsecured\",\"purpose\":\"travel\",\"savings\":54321,\"term\":3,\"asset_purchase_type\":\"\"}}"
+}

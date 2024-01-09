@@ -1,0 +1,17 @@
+{
+  "statusCode": 403,
+  "headers": {
+    "Content-Type": "application/json",
+    "Content-Length": "24",
+    "Connection": "keep-alive",
+    "Date": "Fri, 01 Dec 2023 00:09:11 GMT",
+    "x-amzn-RequestId": "8cd7b1ef-49d4-4f53-b268-9805054d1e9e",
+    "x-amzn-ErrorType": "ForbiddenException",
+    "x-amz-apigw-id": "PPKWNG_zSwMEI5Q=",
+    "X-Cache": "Error from cloudfront",
+    "Via": "1.1 c2627cdc354470829b1110fd4d497760.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "MEL52-P1",
+    "X-Amz-Cf-Id": "UQiCTFlbsulbl8HJCrpmkZD-8uOX0QCE8gZn1h8foZcmwMdQMOM4WA=="
+  },
+  "data": "{\"message\":\"Forbidden\"}\n"
+}

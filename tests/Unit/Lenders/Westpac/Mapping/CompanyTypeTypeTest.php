@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Enums\LenderSlug;
 use App\Lenders\Integrations\Westpac\DataTransferObjects\CompanyTypeType;
@@ -11,45 +11,32 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class CompanyTypeTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+});
 
-        $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
-    }
+it('correctly maps company type', function () {
+    $dto = CompanyTypeType::fromBusiness(Business::first());
 
-    /** @test */
-    public function it_correctly_maps_company_type()
-    {
-        $dto = CompanyTypeType::fromBusiness($business = Business::first());
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->companyTypeName)->toBe(CompanyTypeName::PtyLtd);
+});
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertSame(CompanyTypeName::PtyLtd, $dto->companyTypeName);
-    }
+it('correctly serialises company applicant', function () {
+    $dto = tap(CompanyTypeType::fromBusiness($business = Business::first()), function (CompanyTypeType $dto) {
+        $dto = $dto->toArray();
 
-    /** @test */
-    public function it_correctly_serialises_company_applicant()
-    {
-        $dto = tap(CompanyTypeType::fromBusiness($business = Business::first()), function (CompanyTypeType $dto) {
-            $dto = $dto->toArray();
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['CompanyTypeName'])->toBe('PtyLtd');
+    });
 
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertSame('PtyLtd', $dto['CompanyTypeName']);
-        });
-
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
-        );
-    }
-}
+    expect(
+        $this->xmlWithoutKeys($dto->toArray(), ['UniqueID', 'Reference'])
+    )->toMatchSnapshot();
+});

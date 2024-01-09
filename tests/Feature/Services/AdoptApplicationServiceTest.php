@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Services;
+declare(strict_types=1);
 
 use App\Events\Application\Adopted;
 use App\Events\Services\TriggeredService;
@@ -10,136 +10,123 @@ use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksGuzzle;
 use Tests\TenantedTestCase;
 
-/**
- * @group Services
- */
-class AdoptApplicationServiceTest extends TenantedTestCase
-{
-    use AuthenticatesApiUsers;
-    use MocksGuzzle;
+uses(
+    TenantedTestCase::class,
+    AuthenticatesApiUsers::class,
+    MocksGuzzle::class,
+)->group('Services');
 
-    /** @test */
-    public function it_can_adopt_an_ownerless_application(): void
-    {
-        Event::fake([TriggeredService::class, Adopted::class]);
+it('can adopt an ownerless application', function () {
+    Event::fake([TriggeredService::class, Adopted::class]);
 
-        $user = $this->b2cUser();
+    $user = $this->b2cUser();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->guest()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->guest()->create();
 
-        $this
-            ->postJson(route('run-service', 'adopt'), [
-                'data' => [
-                    'application-guid' => $application->guid,
-                ],
-            ], $this->authenticateAs($user))
-            ->assertOk()
-            ->assertJsonFragment([
-                'application-id' => $application->id,
+    $this
+        ->postJson(route('run-service', 'adopt'), [
+            'data' => [
                 'application-guid' => $application->guid,
-            ]);
+            ],
+        ], $this->authenticateAs($user))
+        ->assertOk()
+        ->assertJsonFragment([
+            'application-id' => $application->id,
+            'application-guid' => $application->guid,
+        ]);
 
-        $this->assertTrue($application->fresh()->owner->is($user));
+    expect($application->fresh()->owner->is($user))->toBeTrue();
 
-        Event::assertDispatched(
-            TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.adopt'
-        );
+    Event::assertDispatched(
+        TriggeredService::class, fn (TriggeredService $e) => $e->eventName === 'run.adopt'
+    );
 
-        Event::assertDispatched(Adopted::class, function (Adopted $e) use ($application, $user) {
-            return $e->application->is($application)
-                && $e->user->is($user)
-                && $e->eventName === $application::EVENTS['adopted'];
-        });
-    }
+    Event::assertDispatched(Adopted::class, function (Adopted $e) use ($application, $user) {
+        return $e->application->is($application)
+            && $e->user->is($user)
+            && $e->eventName === $application::EVENTS['adopted'];
+    });
+});
 
-    /** @test */
-    public function it_disallows_b2b_users_from_adopting_application_services(): void
-    {
-        Event::fake(TriggeredService::class);
+it('disallows b2b users from adopting application services', function () {
+    Event::fake(TriggeredService::class);
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->guest()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->guest()->create();
 
-        $this
-            ->postJson(route('run-service', 'adopt'), [
-                'data' => [
-                    'application-guid' => $application->guid,
-                ],
-            ], $this->authenticateAs($this->resolveActor('group_app_manager')))
-            ->assertJsonFragment([
-                'message' => 'B2B users cannot adopt applications.',
-            ])
-            ->assertForbidden();
+    $this
+        ->postJson(route('run-service', 'adopt'), [
+            'data' => [
+                'application-guid' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('group_app_manager')))
+        ->assertJsonFragment([
+            'message' => 'B2B users cannot adopt applications.',
+        ])
+        ->assertForbidden();
 
-        $this->assertNull($application->fresh()->owner);
+    expect($application->fresh()->owner)->toBeNull();
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-    /** @test */
-    public function it_cannot_adopt_an_owned_application(): void
-    {
-        Event::fake(TriggeredService::class);
+it('cannot adopt an owned application', function () {
+    Event::fake(TriggeredService::class);
 
-        $user = $this->b2cUser();
+    $user = $this->b2cUser();
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->owned()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->owned()->create();
 
-        $owner = $application->owner;
+    $owner = $application->owner;
 
-        $this
-            ->postJson(route('run-service', 'adopt'), [
-                'data' => [
-                    'application-guid' => $application->guid,
-                ],
-            ], $this->authenticateAs($user))
-            ->assertJsonFragment([
-                'message' => 'Cannot adopt. Application already has an owner.',
-            ])
-            ->assertStatus(422);
+    $this
+        ->postJson(route('run-service', 'adopt'), [
+            'data' => [
+                'application-guid' => $application->guid,
+            ],
+        ], $this->authenticateAs($user))
+        ->assertJsonFragment([
+            'message' => 'Cannot adopt. Application already has an owner.',
+        ])
+        ->assertStatus(422);
 
-        tap($application->refresh(), function (Application $application) use ($user, $owner) {
-            $this->assertFalse($application->owner->is($user));
-            $this->assertTrue($application->owner->is($owner));
-        });
+    tap($application->refresh(), function (Application $application) use ($user, $owner) {
+        expect($application->owner->is($user))->toBeFalse();
+        expect($application->owner->is($owner))->toBeTrue();
+    });
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-    /** @test */
-    public function it_requires_a_valid_application_guid(): void
-    {
-        Event::fake(TriggeredService::class);
+it('requires a valid application guid', function () {
+    Event::fake(TriggeredService::class);
 
-        $this
-            ->postJson(route('run-service', 'adopt'), [
-                'data' => [
-                    'application-guid' => 'this-is-not-a-guid',
-                ],
-            ], $this->authenticateAs($this->b2cUser()))
-            ->assertJsonValidationErrors('application-guid');
+    $this
+        ->postJson(route('run-service', 'adopt'), [
+            'data' => [
+                'application-guid' => 'this-is-not-a-guid',
+            ],
+        ], $this->authenticateAs($this->b2cUser()))
+        ->assertJsonValidationErrors('application-guid');
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
+    Event::assertNotDispatched(TriggeredService::class);
+});
 
-    /** @test */
-    public function it_disallows_guest_access_to_adopt_applications(): void
-    {
-        Event::fake(TriggeredService::class);
+it('disallows guest access to adopt applications', function () {
+    Event::fake(TriggeredService::class);
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->guest()->create();
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->guest()->create();
 
-        $this
-            ->postJson(route('run-service', 'adopt'), [
-                'data' => [
-                    'application-guid' => $application->guid,
-                ],
-            ], $this->authenticateAsGuest())
-            ->assertForbidden();
+    $this
+        ->postJson(route('run-service', 'adopt'), [
+            'data' => [
+                'application-guid' => $application->guid,
+            ],
+        ], $this->authenticateAsGuest())
+        ->assertForbidden();
 
-        Event::assertNotDispatched(TriggeredService::class);
-    }
-}
+    Event::assertNotDispatched(TriggeredService::class);
+});

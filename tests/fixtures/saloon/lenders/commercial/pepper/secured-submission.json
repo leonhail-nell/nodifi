@@ -1,0 +1,16 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Date": "Mon, 04 Dec 2023 04:02:02 GMT",
+    "Content-Type": "application/json; charset=ISO-8859-1",
+    "Content-Length": "374",
+    "Connection": "keep-alive",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=31536000; includeSubdomains;",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "section-io-id": "1169afb3ea40ce4a2cabd96ac0127cbb"
+  },
+  "data": "{\"errorCode\":\"Submission Failed\",\"errorMessage\":\"Credit submission has failed because of following reasons. Please send corrected payload for submission.\",\"reasonsForSubmissionFailure\":[{\"applicationSection\":\"Customer Details \",\"errorMessage\":\"Invalid Party Relationship between Applicant Id -? and -?\",\"errorContext\":\"\"}],\"requestId\":\"df5ca740-9259-11ee-9421-06e2c0d92bbd\"}"
+}

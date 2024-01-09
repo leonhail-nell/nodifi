@@ -13,7 +13,7 @@ class CentrelinkStatementTest extends IndividualDocumentTest
 {
     protected static string $document = CentrelinkStatement::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

@@ -12,7 +12,7 @@ class RatesNoticeTest extends AssetDocumentTest
 {
     protected static string $document = RatesNotice::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required - Owner Occupied' => [

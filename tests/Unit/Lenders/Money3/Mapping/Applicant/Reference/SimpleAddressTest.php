@@ -1,43 +1,28 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping\Applicant\Reference;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Reference\SimpleAddress;
 use App\Models\Application\Address;
-use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
+use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class SimpleAddressTest extends ApplicationSubmissionTest
-{
-    /**
-     * @test
-     *
-     * @dataProvider stateProvider
-     */
-    public function it_returns_null_when_state_is_outside_australia(?string $state, bool $expected)
-    {
-        $this->assertSame($expected, is_null(SimpleAddress::fromModel(Address::factory()->create([
-            'state' => $state,
-        ]))));
-    }
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    public function stateProvider(): iterable
-    {
-        yield 'Australian Capital Territory' => ['Australian Capital Territory', false];
-        yield 'New South Wales' => ['New South Wales', false];
-        yield 'Northern Territory' => ['Northern Territory', false];
-        yield 'Queensland' => ['Queensland', false];
-        yield 'South Australia' => ['South Australia', false];
-        yield 'Tasmania' => ['Tasmania', false];
-        yield 'Victoria' => ['Victoria', false];
-        yield 'Western Australia' => ['Western Australia', false];
-        yield 'Outside Australia' => ['Outside Australia', true];
-        yield 'Florida' => ['Florida', true];
-        yield 'Null' => [null, true];
-    }
-}
+it('returns null when state is outside australia', function (?string $state, bool $expected) {
+    expect(is_null(SimpleAddress::fromModel(Address::factory()->create([
+        'state' => $state,
+    ]))))->toBe($expected);
+})->with([
+    'Australian Capital Territory' => ['Australian Capital Territory', false],
+    'New South Wales' => ['New South Wales', false],
+    'Northern Territory' => ['Northern Territory', false],
+    'Queensland' => ['Queensland', false],
+    'South Australia' => ['South Australia', false],
+    'Tasmania' => ['Tasmania', false],
+    'Victoria' => ['Victoria', false],
+    'Western Australia' => ['Western Australia', false],
+    'Outside Australia' => ['Outside Australia', true],
+    'Florida' => ['Florida', true],
+    'Null' => [null, true],
+]);

@@ -12,7 +12,7 @@ class DriversLicenceTest extends IndividualDocumentTest
 {
     protected static string $document = DriversLicence::class;
 
-    public function requirementProvider(): array
+    public static function requirementProvider(): array
     {
         return [
             'Required' => [

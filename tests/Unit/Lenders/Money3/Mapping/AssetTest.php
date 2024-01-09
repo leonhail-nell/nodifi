@@ -1,39 +1,26 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Asset;
 use Illuminate\Support\Arr;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Money3\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class AssetTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_asset()
-    {
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                Asset::fromModel($this->application->primaryApplicant()->assets->first())->toArray(),
-                ['owners']
-            )
+it('correctly maps asset', function () {
+    expect(
+        Arr::except(
+            Asset::fromModel($this->application->primaryApplicant()->assets->first())->toArray(),
+            ['owners']
+        )
 
-        );
-    }
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_links_to_owners()
-    {
-        $asset = Asset::fromModel($this->application->primaryApplicant()->assets->first())->toArray();
+it('links to owners', function () {
+    $asset = Asset::fromModel($this->application->primaryApplicant()->assets->first())->toArray();
 
-        $this->assertEquals(1, count($asset['owners']));
-    }
-}
+    expect(count($asset['owners']))->toEqual(1);
+});

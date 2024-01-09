@@ -1,0 +1,12 @@
+{
+    "monthly_rent_board": "0.00",
+    "general_living": "800.00",
+    "household_reason": "LIVING_WITH_FAMILY",
+    "all_household_expenses_declared": true,
+    "vehicle_running_cost": "100.00",
+    "all_vehicle_cost_declared": true,
+    "private_education_childcare": "100.00",
+    "other_expenses": "100.00",
+    "spouse_no_additional_expense_flag": false,
+    "all_liabilities_disclosed": true
+}

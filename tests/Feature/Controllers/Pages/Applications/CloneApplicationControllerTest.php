@@ -2,73 +2,56 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Pages\Applications;
-
 use App\Enums\LenderSlug;
 use App\Models\Application\Application;
 use Database\Seeders\Scenarios\CompanyWithPrivateMotorVehicleSale;
 use Inertia\Testing\AssertableInertia;
 use Tests\TenantedTestCase;
 
-/**
- * @group Applications
- */
-class CloneApplicationControllerTest extends TenantedTestCase
-{
-    /**
-     * @test
-     */
-    public function it_clones_an_application(): void
-    {
-        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+uses(TenantedTestCase::class)
+    ->group('Applications');
 
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->followingRedirects()
-            ->post(route('inertia.applications.clone', [
-                'application' => $application->guid,
-            ]))
-            ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Applications/LoanDetailsPage')
-            );
+it('clones an application', function () {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
 
-        $this->assertEquals(2, Application::count());
-    }
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->followingRedirects()
+        ->post(route('inertia.applications.clone', [
+            'application' => $application->guid,
+        ]))
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/LoanDetailsPage')
+        );
 
-    /**
-     * @test
-     */
-    public function it_doesnt_clone_an_application_when_unauthorized(): void
-    {
-        $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
-        $application->update([
-            'owner_user_id' => $this->resolveActor('admin')->id,
-        ]);
+    expect(Application::count())->toEqual(2);
+});
 
-        $this
-            ->actingAs($this->resolveActor('user'))
-            ->followingRedirects()
-            ->post(route('inertia.applications.clone', [
-                'application' => $application->guid,
-            ]))
-            ->assertForbidden();
+it('doesnt clone an application when unauthorized', function () {
+    $application = $this->seedScenario(CompanyWithPrivateMotorVehicleSale::class, LenderSlug::Westpac);
+    $application->update([
+        'owner_user_id' => $this->resolveActor('admin')->id,
+    ]);
 
-        $this->assertEquals(1, Application::count());
-    }
+    $this
+        ->actingAs($this->resolveActor('user'))
+        ->followingRedirects()
+        ->post(route('inertia.applications.clone', [
+            'application' => $application->guid,
+        ]))
+        ->assertForbidden();
 
-    /**
-     * @test
-     */
-    public function it_doesnt_clone_non_existent_application(): void
-    {
-        $this
-            ->actingAs($this->resolveActor('admin'))
-            ->followingRedirects()
-            ->post(route('inertia.applications.clone', [
-                'application' => 'life is empty and meaningless',
-            ]))
-            ->assertNotFound();
+    expect(Application::count())->toEqual(1);
+});
 
-        $this->assertEquals(0, Application::count());
-    }
-}
+it('doesnt clone non existent application', function () {
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->followingRedirects()
+        ->post(route('inertia.applications.clone', [
+            'application' => 'life is empty and meaningless',
+        ]))
+        ->assertNotFound();
+
+    expect(Application::count())->toEqual(0);
+});

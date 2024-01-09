@@ -60,7 +60,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         parent::it_updates_a_working_connector($connectorName, $settings, $settingsMap, $request);
     }
 
-    public function createWorkingConnectorDataProvider(): iterable
+    public static function createWorkingConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
             'plenti-secured',
@@ -81,7 +81,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
+    public static function failsToCreateConnectorThatDoesntWorkDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
             'connector-submission-plenti-secured',
@@ -96,7 +96,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function createConnectorDataProvider(): iterable
+    public static function createConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
             'connector-submission-plenti-secured',
@@ -111,7 +111,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function createInvalidConnectorDataProvider(): iterable
+    public static function createInvalidConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured - Invalid connector type' => [
             [
@@ -159,7 +159,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function updatesWorkingConnectorDataProvider(): iterable
+    public static function updatesWorkingConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
             'plenti-secured',
@@ -182,7 +182,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
+    public static function failsToUpdateConnectorThatDoesntWorkDataProvider(): iterable
     {
         yield 'Plenti - Unsecured' => [
             'connector-submission-plenti-unsecured',
@@ -199,7 +199,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function updateConnectorDataProvider(): iterable
+    public static function updateConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
             'connector-submission-plenti-secured',
@@ -216,7 +216,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function deleteConnectorDataProvider(): iterable
+    public static function deleteConnectorDataProvider(): iterable
     {
 
         yield 'Plenti - Secured' => [
@@ -230,7 +230,7 @@ class PlentiConnectorsTest extends ConnectorsTest
         ];
     }
 
-    public function updateInvalidConnectorDataProvider(): iterable
+    public static function updateInvalidConnectorDataProvider(): iterable
     {
         yield 'Plenti - Secured' => [
             'connector-submission-plenti-secured',

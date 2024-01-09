@@ -1,60 +1,45 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Individual;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Individual\Other;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-final class OtherTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_other()
-    {
-        $this->assertMatchesJsonSnapshot(
-            Other::fromPerson($this->application->primaryApplicant())->toArray()
-        );
-    }
+it('correctly maps other', function () {
+    expect(
+        Other::fromPerson($this->application->primaryApplicant())->toArray()
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_includes_change_information_if_circumstances_changes_is_true()
-    {
-        $this->application->primaryApplicant()->update([
-            'lender' => [
-                'financeOne' => [
-                    'otherHasCircumstancesChanging' => true,
-                ],
+it('includes change information if circumstances changes is true', function () {
+    $this->application->primaryApplicant()->update([
+        'lender' => [
+            'financeOne' => [
+                'otherHasCircumstancesChanging' => true,
             ],
-        ]);
+        ],
+    ]);
 
-        $other = Other::fromPerson($this->application->primaryApplicant())->toArray();
+    $other = Other::fromPerson($this->application->primaryApplicant())->toArray();
 
-        $this->assertTrue($other['circumstancesChanging']);
-        $this->assertArrayHasKey('changeInformation', $other);
-    }
+    expect($other['circumstancesChanging'])->toBeTrue();
+    expect($other)->toHaveKey('changeInformation');
+});
 
-    /** @test */
-    public function it_excludes_change_information_if_circumstances_changes_is_false()
-    {
-        $this->application->primaryApplicant()->update([
-            'lender' => [
-                'financeOne' => [
-                    'otherHasCircumstancesChanging' => false,
-                ],
+it('excludes change information if circumstances changes is false', function () {
+    $this->application->primaryApplicant()->update([
+        'lender' => [
+            'financeOne' => [
+                'otherHasCircumstancesChanging' => false,
             ],
-        ]);
+        ],
+    ]);
 
-        $other = Other::fromPerson($this->application->primaryApplicant())->toArray();
+    $other = Other::fromPerson($this->application->primaryApplicant())->toArray();
 
-        $this->assertFalse($other['circumstancesChanging']);
-        $this->assertArrayNotHasKey('changeInformation', $other);
-    }
-}
+    expect($other['circumstancesChanging'])->toBeFalse();
+    $this->assertArrayNotHasKey('changeInformation', $other);
+});

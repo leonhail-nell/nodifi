@@ -1,0 +1,413 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Lenders\Integrations\FinanceOne\Requests as FinanceOneRequests;
+use App\Lenders\Integrations\Macquarie\Requests as MacquarieRequests;
+use App\Lenders\Integrations\MoneyPlace\Requests as MoneyPlaceRequests;
+use App\Lenders\Integrations\Pepper\Requests\Consumer as PepperRequests;
+use App\Lenders\Integrations\Plenti\Requests as PlentiRequests;
+use App\Lenders\Integrations\Wisr\Requests as WisrRequests;
+use App\Models\Application\Application;
+use App\Models\Application\Connector;
+use App\Models\Application\ConnectorType;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\LenderSubmissionStatus;
+use Database\Seeders\Tests\Applications\Consumer\FinanceOneSeeder;
+use Database\Seeders\Tests\Applications\Consumer\MacquarieSeeder;
+use Database\Seeders\Tests\Applications\Consumer\MoneyPlaceSeeder;
+use Database\Seeders\Tests\Applications\Consumer\PepperSeeder;
+use Database\Seeders\Tests\Applications\Consumer\PlentiSeeder;
+use Database\Seeders\Tests\Applications\Consumer\SocietyOneSeeder;
+use Database\Seeders\Tests\Applications\Consumer\WisrSeeder;
+use Database\Seeders\Tests\SubmittableConsumerApplicationsTestSeeder;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
+use Spatie\Enum\Phpunit\EnumAssertions;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)->group(
+    'Slow',
+    'Lenders',
+    'Lenders-FinanceOne',
+    'Lenders-Macquarie',
+    'Lenders-Money3',
+    'Lenders-MoneyPlace',
+    'Lenders-Pepper',
+    'Lenders-SocietyOne',
+    'Lenders-Wisr',
+    'SubmitApplication',
+    'SubmitApplicationRequests',
+);
+
+/**
+ * These tests should NOT hit lender sandbox environments.
+ */
+beforeEach(function () {
+    $this->seed(WisrSeeder::class);
+    $this->seed(PepperSeeder::class);
+    $this->seed(MacquarieSeeder::class);
+    $this->seed(FinanceOneSeeder::class);
+    $this->seed(MoneyPlaceSeeder::class);
+    $this->seed(PlentiSeeder::class);
+    $this->seed(SocietyOneSeeder::class);
+
+    Storage::fake();
+});
+
+/**
+ * @param  (callable(): \App\Nodifi\Enum\Values\ApplicationTarget)  $target
+ */
+it('submits a consumer application', function (
+    string $applicationGuid,
+    string $connectorTypeSlug,
+    callable $target,
+    array $fixture,
+    ?string $fileName = null
+) {
+    Saloon::fake($fixture);
+
+    $application = Application::firstWhere('guid', $applicationGuid);
+
+    $isDirectSubmission = $target()->equals(ApplicationTarget::lender());
+
+    // When submitting to lender, we need to use the application owner's credentials.
+    // If submitting to assister, we need to use the credit officer's credentials.
+    // Removing the alternate ensures the correct owner details are being used.
+    $application->forceFill([
+        'target' => $target(),
+        'owner_user_id' => $isDirectSubmission ? $application->owner_user_id : null,
+        'credit_officer_user_id' => $isDirectSubmission ? null : $application->owner_user_id,
+    ])->save();
+
+    $application->lenderSubmissions()->delete();
+
+    if ($fileName) {
+        Storage::putFileAs("files/{$application->guid}", UploadedFile::fake()->create("$fileName.pdf", $fileName), "$fileName.pdf");
+    }
+
+    $response = $this
+        ->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('message');
+
+    // The run-service route doesn't do failure http codes so
+    // we have to check the message instead
+    $this->assertNotEquals('Lender Submission Failed', $response);
+
+    /** @var \App\Models\Application\LenderSubmission */
+    $submission = $application->lenderSubmissions()->latest()->first();
+
+    // The submission is recorded in the DB.
+    tap($application->fresh(), function (Application $application) use ($isDirectSubmission, $connectorTypeSlug, $submission) {
+        // Application status is only updated for lender-direct submissions
+        if ($isDirectSubmission) {
+            EnumAssertions::assertSameEnum(ApplicationStatus::submitted(), $application->status);
+            EnumAssertions::assertSameEnum(ApplicationStage::submittedToLender(), $application->stage);
+        }
+
+        EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+
+        $this->assertNotNull($application->submitted_to_lender_date);
+
+        // When application target is is assister, we need to look at the credit officer's credentials
+        $owner = $isDirectSubmission ? 'owner' : 'creditOfficer';
+
+        // Ensure that we have recorded the correct connector against the lender submission
+        $this->assertSame(
+            $application->{$owner}->ownedConnectors->first(
+                fn (Connector $connector) => $connector->type->slug === $connectorTypeSlug
+            )->id,
+            $submission->connector_id
+        );
+    });
+
+    $this->assertNotEmpty(Storage::files("traces/{$submission->external_identifier}/"));
+})->with('consumerLenderProvider');
+
+it('fails with invalid request', function (string $applicationGuid, string $validationError) {
+    $application = Application::firstWhere('guid', $applicationGuid);
+    $application->lenderSubmissions()->delete();
+    $application->getPrimaryPerson()->update([
+        'first_name' => '',
+    ]);
+
+    $this
+        ->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertStatus(422)
+        ->assertJsonStructure([
+            'errors' => [
+                $validationError,
+            ],
+        ]);
+
+    tap($application->fresh(), function (Application $application) {
+        EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
+        $this->assertNotEquals(LenderSubmissionStatus::lenderSubmissionSuccessful(), $application->lenderSubmissions->last()->status);
+        $this->assertNull($application->submitted_to_lender_date);
+    });
+})->with('invalidConsumerLenderProvider');
+
+/**
+ * @param  (callable(): \App\Nodifi\Enum\Values\ApplicationTarget)  $target
+ */
+it('fails when sent with invalid request', function (
+    string $applicationGuid,
+    string $connectorTypeSlug,
+    callable $target,
+    array $fixture,
+    ?string $fileName = null
+) {
+    $application = Application::firstWhere('guid', $applicationGuid);
+    $application->lenderSubmissions()->delete();
+
+    Saloon::fake([
+        '*' => MockResponse::make([], 400),
+    ]);
+
+    $response = $this
+        ->postJson(route('run-service', 'lender-submit'), [
+            'data' => [
+                'application' => $application->guid,
+            ],
+        ], array_merge($this->authenticateAs($this->resolveActor('admin')), [
+            'X-Request-ID' => 'test-trace-id',
+        ]))
+        ->assertOk()
+        ->json('message');
+
+    $this->assertEquals('Lender Submission Failed', $response);
+
+    tap($application->fresh(), function (Application $application) {
+        EnumAssertions::assertSameEnum(ApplicationTarget::lender(), $application->target);
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::submissionToTargetFailed(), $application->stage);
+        EnumAssertions::assertSameEnum(LenderSubmissionStatus::lenderSubmissionFailed(), $application->lenderSubmissions->last()->status);
+        $this->assertNull($application->submitted_to_lender_date);
+    });
+})->with('consumerLenderProvider');
+
+dataset('consumerLenderProvider', function () {
+    yield 'Wisr Secured - Direct - Owner' => [
+        WisrSeeder::APPLICATION_SECURED_WISR,
+        ConnectorType::WISR,
+        fn () => ApplicationTarget::lender(),
+        [
+            WisrRequests\RequestRateEstimateRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-owner-request-rate-estimate'),
+            WisrRequests\CheckRateEstimateStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-owner-rate-estimate-status'),
+            WisrRequests\DraftLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-owner-draft-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-owner-check-loan-application-status'),
+            WisrRequests\SubmitLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-owner-submit-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-owner-check-loan-application-status'),
+        ],
+    ];
+
+    yield 'Wisr Secured - Assister - Credit Officer' => [
+        WisrSeeder::APPLICATION_SECURED_WISR,
+        ConnectorType::WISR,
+        fn () => ApplicationTarget::assister(),
+        [
+            WisrRequests\RequestRateEstimateRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-assister-request-rate-estimate'),
+            WisrRequests\CheckRateEstimateStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-assister-rate-estimate-status'),
+            WisrRequests\DraftLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-assister-draft-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-assister-check-loan-application-status'),
+            WisrRequests\SubmitLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-assister-submit-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/secured-assister-check-loan-application-status'),
+        ],
+    ];
+
+    yield 'Wisr Unsecured - Direct - Owner' => [
+        WisrSeeder::APPLICATION_UNSECURED_WISR,
+        ConnectorType::WISR,
+        fn () => ApplicationTarget::lender(),
+        [
+            WisrRequests\RequestRateEstimateRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-owner-request-rate-estimate'),
+            WisrRequests\CheckRateEstimateStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-owner-rate-estimate-status'),
+            WisrRequests\DraftLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-owner-draft-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-owner-check-loan-application-status'),
+            WisrRequests\SubmitLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-owner-submit-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-owner-check-loan-application-status'),
+        ],
+    ];
+
+    yield 'Wisr Unsecured - Assister - Credit Officer' => [
+        WisrSeeder::APPLICATION_UNSECURED_WISR,
+        ConnectorType::WISR,
+        fn () => ApplicationTarget::assister(),
+        [
+            WisrRequests\RequestRateEstimateRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-assister-request-rate-estimate'),
+            WisrRequests\CheckRateEstimateStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-assister-rate-estimate-status'),
+            WisrRequests\DraftLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-assister-draft-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-assister-check-loan-application-status'),
+            WisrRequests\SubmitLoanApplicationRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-assister-submit-loan-application'),
+            WisrRequests\CheckLoanApplicationStatusRequest::class => MockResponse::fixture('lenders/wisr/consumer/unsecured-assister-check-loan-application-status'),
+        ],
+    ];
+
+    yield 'Pepper Consumer Secured - Direct - Owner' => [
+        SubmittableConsumerApplicationsTestSeeder::APPLICATION_SECURED_PEPPER,
+        ConnectorType::PEPPER,
+        fn () => ApplicationTarget::lender(),
+        [
+            PepperRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/pepper/consumer/secured-owner-submit-application'),
+        ],
+    ];
+
+    yield 'Pepper Consumer Secured - Assister - Credit Officer' => [
+        PepperSeeder::APPLICATION_SECURED_PEPPER,
+        ConnectorType::PEPPER,
+        fn () => ApplicationTarget::assister(),
+        [
+            PepperRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/pepper/consumer/secured-assister-submit-application'),
+        ],
+    ];
+
+    yield 'Macquarie Consumer - Direct - Owner' => [
+        MacquarieSeeder::APPLICATION_SECURED_MACQUARIE,
+        ConnectorType::MACQUARIE,
+        fn () => ApplicationTarget::lender(),
+        [
+            MacquarieRequests\AuthenticateRequest::class => MockResponse::fixture('lenders/macquarie/consumer/secured-owner-authenticate-request'),
+            MacquarieRequests\SubmitQuoteRequest::class => MockResponse::fixture('lenders/macquarie/consumer/secured-owner-submit-quote'),
+            MacquarieRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/macquarie/consumer/secured-owner-submit-application-request'),
+        ],
+    ];
+
+    yield 'Macquarie Consumer - Assister - Credit Officer' => [
+        MacquarieSeeder::APPLICATION_SECURED_MACQUARIE,
+        ConnectorType::MACQUARIE,
+        fn () => ApplicationTarget::assister(),
+        [
+            MacquarieRequests\AuthenticateRequest::class => MockResponse::fixture('lenders/macquarie/consumer/secured-assister-authenticate-request'),
+            MacquarieRequests\SubmitQuoteRequest::class => MockResponse::fixture('lenders/macquarie/consumer/secured-assister-submit-quote'),
+            MacquarieRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/macquarie/consumer/secured-assister-submit-application-request'),
+        ],
+    ];
+
+    yield 'Plenti Secured - Direct - Owner' => [
+        PlentiSeeder::APPLICATION_SECURED_PLENTI,
+        ConnectorType::PLENTI_SECURED,
+        fn () => ApplicationTarget::lender(),
+        [
+            PlentiRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/plenti/consumer/secured-owner-submit-application-request'),
+        ],
+    ];
+
+    yield 'Plenti Secured - Assister - Credit Officer' => [
+        PlentiSeeder::APPLICATION_SECURED_PLENTI,
+        ConnectorType::PLENTI_SECURED,
+        fn () => ApplicationTarget::assister(),
+        [
+            PlentiRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/plenti/consumer/secured-assister-submit-application-request'),
+        ],
+    ];
+
+    yield 'Plenti Unsecured - Direct - Owner' => [
+        PlentiSeeder::APPLICATION_UNSECURED_PLENTI,
+        ConnectorType::PLENTI_UNSECURED,
+        fn () => ApplicationTarget::lender(),
+        [
+            PlentiRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/plenti/consumer/unsecured-owner-submit-application-request'),
+        ],
+    ];
+
+    yield 'Plenti Unsecured - Assister - Credit Officer' => [
+        PlentiSeeder::APPLICATION_UNSECURED_PLENTI,
+        ConnectorType::PLENTI_UNSECURED,
+        fn () => ApplicationTarget::assister(),
+        [
+            PlentiRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/plenti/consumer/unsecured-assister-submit-application-request'),
+        ],
+    ];
+
+    yield 'Finance One Secured - Direct - Owner' => [
+        FinanceOneSeeder::APPLICATION_SECURED_FINANCE_ONE,
+        ConnectorType::FINANCE_ONE,
+        fn () => ApplicationTarget::lender(),
+        [
+            FinanceOneRequests\SubmitDocumentRequest::class => MockResponse::fixture('lenders/finance-one/consumer/secured-owner-submit-document-request'),
+            FinanceOneRequests\Consumer\SubmitApplicationRequest::class => MockResponse::fixture('lenders/finance-one/consumer/secured-owner-submit-application-request'),
+        ],
+        'finance-one_privacy_consent',
+    ];
+
+    yield 'Finance One Secured - Assister - Credit Officer' => [
+        FinanceOneSeeder::APPLICATION_SECURED_FINANCE_ONE,
+        ConnectorType::FINANCE_ONE,
+        fn () => ApplicationTarget::assister(),
+        [
+            FinanceOneRequests\SubmitDocumentRequest::class => MockResponse::fixture('lenders/finance-one/consumer/secured-assister-submit-document-request'),
+            FinanceOneRequests\Consumer\SubmitApplicationRequest::class => MockResponse::fixture('lenders/finance-one/consumer/secured-assister-submit-application-request'),
+        ],
+        'finance-one_privacy_consent',
+    ];
+
+    /*
+     * 2023-12-06 MD MoneyPlace currently sees fit to return a 500 for UpdateEstimateOfferApplication
+     */
+    /*    yield 'Money Place Unsecured - Direct - Owner' => [
+    *        MoneyPlaceSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
+    *        ConnectorType::MONEY_PLACE,
+    *        fn () => ApplicationTarget::lender(),
+    *        [
+    *            MoneyPlaceRequests\SubmitQuoteRequest::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-owner-submit-quote-request'),
+    *            MoneyPlaceRequests\EstimateOfferApplication::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-owner-estimate-offer-application'),
+    *            MoneyPlaceRequests\UpdateEstimateOfferApplication::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-owner-update-estimate-offer-application'),
+    *            MoneyPlaceRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-owner-submit-application-request'),
+    *        ],
+    *    ];
+    *
+    *    yield 'Money Place Unsecured - Assister - Credit Officer' => [
+    *        MoneyPlaceSeeder::APPLICATION_UNSECURED_MONEY_PLACE,
+    *        ConnectorType::MONEY_PLACE,
+    *        fn () => ApplicationTarget::assister(),
+    *        [
+    *            MoneyPlaceRequests\SubmitQuoteRequest::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-assister-submit-quote-request'),
+    *            MoneyPlaceRequests\EstimateOfferApplication::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-assister-estimate-offer-application'),
+    *            MoneyPlaceRequests\UpdateEstimateOfferApplication::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-assister-update-estimate-offer-application'),
+    *            MoneyPlaceRequests\SubmitApplicationRequest::class => MockResponse::fixture('lenders/money-place/consumer/unsecured-assister-submit-application-request'),
+    *        ],
+    *    ];
+    */
+});
+
+dataset('invalidConsumerLenderProvider', function () {
+    yield 'Society One Unsecured' => [
+        SocietyOneSeeder::APPLICATION_UNSECURED_SOCIETY_ONE,
+        'firstName',
+    ];
+
+    yield 'Wisr Secured' => [
+        WisrSeeder::APPLICATION_SECURED_WISR,
+        'firstName',
+    ];
+
+    yield 'Wisr Unsecured' => [
+        WisrSeeder::APPLICATION_UNSECURED_WISR,
+        'firstName',
+    ];
+
+    yield 'Plenti Unsecured' => [
+        PlentiSeeder::APPLICATION_UNSECURED_PLENTI,
+        'firstName',
+    ];
+
+    yield 'Plenti Secured' => [
+        PlentiSeeder::APPLICATION_SECURED_PLENTI,
+        'firstName',
+    ];
+});

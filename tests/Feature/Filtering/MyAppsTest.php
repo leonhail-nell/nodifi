@@ -49,7 +49,7 @@ class MyAppsTest extends TenantedTestCase
             ->assertFetchedMany($application);
     }
 
-    public function filterProvider(): array
+    public static function filterProvider(): array
     {
         return [
             'drafts' => [['draft', 'withLoan'], '[archived-at=null;sub.sf-lead=null;loan!=null;owner.active=1]', ['submitted', 'settled', 'lost', 'archive', 'scenario']],

@@ -2,35 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Data\Applications;
-
 use App\Data\Applications\RoleData;
 use App\Models\Application\Application;
 use Tests\TenantedTestCase;
 
-class RoleDataTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_creates_and_returns_the_correct_role_data_from_people()
-    {
-        $application = Application::factory()->commercialEntity()->create();
+uses(TenantedTestCase::class)
+    ->group('Data');
 
-        $person = $application->people->first();
+it('creates and returns the correct role data from people', function () {
+    $application = Application::factory()->commercialEntity()->create();
 
-        $roleTest = RoleData::from($person->parentParts()?->first());
+    $person = $application->people->first();
 
-        $this->assertInstanceOf(RoleData::class, $roleTest);
-    }
+    $roleTest = RoleData::from($person->parentParts()?->first());
 
-    /** @test */
-    public function it_creates_and_returns_the_correct_role_data_from_business()
-    {
-        $application = Application::factory()->commercialEntity()->create();
+    $this->assertInstanceOf(RoleData::class, $roleTest);
+});
 
-        $business = $application->businesses->first();
+it('creates and returns the correct role data from business', function () {
+    $application = Application::factory()->commercialEntity()->create();
 
-        $roleTest = RoleData::from($business->parentParts()?->first());
+    $business = $application->businesses->first();
 
-        $this->assertInstanceOf(RoleData::class, $roleTest);
-    }
-}
+    $roleTest = RoleData::from($business->parentParts()?->first());
+
+    $this->assertInstanceOf(RoleData::class, $roleTest);
+});

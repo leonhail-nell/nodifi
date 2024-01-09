@@ -2,62 +2,44 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Asset;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Asset\MotorVehicle;
 use App\Models\Application\Purchase;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class MotorVehicleTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_motor_vehicle_asset(): void
-    {
-        $this->assertMatchesJsonSnapshot(
-            MotorVehicle::fromPurchase($this->application->purchases->first())->toArray()
-        );
-    }
+it('correctly maps motor vehicle asset', function () {
+    expect(
+        MotorVehicle::fromPurchase($this->application->purchases->first())->toArray()
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_maps_purchase_with_empty_values(): void
-    {
-        $this->application->purchases()->delete();
+it('maps purchase with empty values', function () {
+    $this->application->purchases()->delete();
 
-        $this->application->purchases()->save(
-            Purchase::factory()->null()->make()
-        );
+    $this->application->purchases()->save(
+        Purchase::factory()->null()->make()
+    );
 
-        $motorVehicle = MotorVehicle::fromPurchase($this->application->purchases->first())->toArray();
+    $motorVehicle = MotorVehicle::fromPurchase($this->application->purchases->first())->toArray();
 
-        $this->assertIsNotString($motorVehicle['odometer_reading']);
+    $this->assertIsNotString($motorVehicle['odometer_reading']);
 
-        $this->assertEqualsCanonicalizing([
-            'body_type' => null,
-            'engine_num' => null,
-            'make' => null,
-            'model' => null,
-            'registration_num' => null,
-            'retail_value' => '0.00',
-            'nvic' => null,
-            'odometer_reading' => null,
-            'use_glasses_flag' => false,
-        ], $motorVehicle);
-    }
+    expect($motorVehicle)->toEqualCanonicalizing([
+        'body_type' => null,
+        'engine_num' => null,
+        'make' => null,
+        'model' => null,
+        'registration_num' => null,
+        'retail_value' => '0.00',
+        'nvic' => null,
+        'odometer_reading' => null,
+        'use_glasses_flag' => false,
+    ]);
+});
 
-    /** @test */
-    public function it_maps_glasses_guide_correctly(): void
-    {
-        $this->assertNotEmpty($this->application->purchases->first()->nvic);
-        $this->assertTrue(MotorVehicle::fromPurchase($this->application->purchases->first())->toArray()['use_glasses_flag']);
-    }
-}
+it('maps glasses guide correctly', function () {
+    expect($this->application->purchases->first()->nvic)->not->toBeEmpty();
+    expect(MotorVehicle::fromPurchase($this->application->purchases->first())->toArray()['use_glasses_flag'])->toBeTrue();
+});

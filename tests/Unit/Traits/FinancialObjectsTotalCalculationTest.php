@@ -24,7 +24,7 @@ class FinancialObjectsTotalCalculationTest extends TestCase
         $this->assertEquals($expected, $monthlyValue);
     }
 
-    public function monthlyFrequencyProvider(): iterable
+    public static function monthlyFrequencyProvider(): iterable
     {
         yield 'null monthly amount' => [null, 'Monthly', 0];
         yield 'monthly amount not empty' => [5000, 'Monthly', 5000];

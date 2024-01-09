@@ -7,125 +7,113 @@ use App\Models\Central\Lender;
 use App\Models\Central\LenderFacet;
 use App\Nodifi\BrokerBible\DocumentConfig;
 use App\Nodifi\BrokerBible\Parser;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Spatie\Snapshots\MatchesSnapshots;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Support\Facades\App;
 use Tests\TestCase;
 
-/**
- * @group BrokerBible
- */
-class LowDocParserTest extends TestCase
-{
-    use MatchesSnapshots;
-    use RefreshDatabase;
+uses(
+    TestCase::class,
+    DatabaseMigrations::class,
+)->group('Central', 'BrokerBible');
 
-    protected $connectionsToTransact = [
-        'central',
-    ];
-
-    /**
-     * @test
-     *
-     * @dataProvider commercialLowDocProvider
-     */
-    public function it_creates_lenders_from_the_commercial_low_doc_sheet(
-        string $name,
-        string $docType,
-        string $logo
-    ): void {
-        (new ParseProductBible(new DocumentConfig(
+it('creates lenders from the consumer other income sheet', function (
+    string $name,
+    string $docType,
+    string $logo
+): void {
+    App::make(ParseProductBible::class, [
+        'config' => new DocumentConfig(
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_LOW_DOC,
             path: base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
-        )))->handle();
+        ),
+    ])->handle();
 
-        $lender = Lender::with('facets')->firstWhere([
-            'name' => $name,
-            'logo' => $logo,
-        ]);
+    $lender = Lender::with('facets')->firstWhere([
+        'name' => $name,
+        'logo' => $logo,
+    ]);
 
-        $this->assertNotNull($lender->active_from);
+    $this->assertNotNull($lender->active_from);
 
-        // There are 11 facets in the commercial-low-doc fixture
-        $this->assertSame(11, $lender->facets->where('loan_type', $docType)->count());
-    }
+    // There are 11 facets in the commercial-low-doc fixture
+    $this->assertSame(11, $lender->facets->where('loan_type', $docType)->count());
+})->with('commercialLowDocProvider');
 
-    /** @test */
-    public function it_creates_facets_from_the_commercial_low_doc_sheet(): void
-    {
-        (new ParseProductBible(new DocumentConfig(
+it('creates facets from the consumer other income sheet', function (): void {
+    App::make(ParseProductBible::class, [
+        'config' => new DocumentConfig(
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_LOW_DOC,
             path: base_path('tests/fixtures/broker-bible/commercial-low-doc.csv'),
-        )))->handle();
+        ),
+    ])->handle();
 
-        $lender = Lender::with('facets')->firstWhere('name', 'Angle');
+    $lender = Lender::with('facets')->firstWhere('name', 'Angle');
 
-        $this->assertNotEmpty($lender->facets);
+    $this->assertNotEmpty($lender->facets);
 
-        $this->assertMatchesJsonSnapshot(
-            $lender
-                ->facets
-                ->map(fn (LenderFacet $facet) => [
-                    $facet->applicant_type,
-                    $facet->loan_type,
-                    $facet->name,
-                    $facet->type,
-                    $facet->label,
-                    $facet->summary,
-                ])
-                ->toArray()
-        );
+    expect(
+        $lender
+            ->facets
+            ->map(fn (LenderFacet $facet) => [
+                $facet->applicant_type,
+                $facet->loan_type,
+                $facet->name,
+                $facet->type,
+                $facet->label,
+                $facet->summary,
+            ])
+            ->toArray()
+    )->toMatchSnapshot();
 
-        // Low Doc is not a loan type, so we shouldn't set it on the lender
-        $this->assertEmpty($lender->fresh()->loan_types);
-    }
+    // Low Doc is not a loan type, so we shouldn't set it on the lender
+    $this->assertEmpty($lender->fresh()->loan_types);
+});
 
-    /** @test */
-    public function it_handles_the_same_lender_with_different_low_doc_requirements(): void
-    {
-        (new ParseProductBible(new DocumentConfig(
+it('handles the same lender with different low doc requirements', function (): void {
+    App::make(ParseProductBible::class, [
+        'config' => new DocumentConfig(
             documentId: 'abc123',
             sheetId: '1234',
             type: Parser::COMMERCIAL_LOW_DOC,
             path: base_path('tests/fixtures/broker-bible/commercial-low-doc-duplicates.csv'),
-        )))->handle();
+        ),
+    ])->handle();
 
-        $this->assertSame(1, Lender::where('name', 'RESIMAC')->count());
+    $this->assertSame(1, Lender::where('name', 'RESIMAC')->count());
 
-        $this->assertSame(0, Lender::where('name', 'RESIMAC')->withCount([
-            'facets' => fn ($q) => $q->forAppendices('Low Doc'),
-        ])->value('facets_count'));
+    $this->assertSame(11, Lender::where('name', 'RESIMAC')->withCount([
+        'facets' => fn ($q) => $q->forAppendices('Low Doc'),
+    ])->value('facets_count'));
 
-        $this->assertSame(22, Lender::where('name', 'RESIMAC')->withCount([
-            'facets' => fn ($q) => $q->forAppendices('No Doc'),
-        ])->value('facets_count'));
+    $this->assertSame(11, Lender::where('name', 'RESIMAC')->withCount([
+        'facets' => fn ($q) => $q->forAppendices('No Doc'),
+    ])->value('facets_count'));
 
-        $this->assertSame(1, Lender::where('name', 'GROW')->count());
+    $this->assertSame(1, Lender::where('name', 'GROW')->count());
 
-        $this->assertSame(0, Lender::where('name', 'GROW')->withCount([
-            'facets' => fn ($q) => $q->forAppendices('Low Doc'),
-        ])->value('facets_count'));
+    $this->assertSame(11, Lender::where('name', 'GROW')->withCount([
+        'facets' => fn ($q) => $q->forAppendices('Low Doc'),
+    ])->value('facets_count'));
 
-        $this->assertSame(22, Lender::where('name', 'GROW')->withCount([
-            'facets' => fn ($q) => $q->forAppendices('No Doc'),
-        ])->value('facets_count'));
-    }
+    $this->assertSame(11, Lender::where('name', 'GROW')->withCount([
+        'facets' => fn ($q) => $q->forAppendices('No Doc'),
+    ])->value('facets_count'));
+});
 
-    public function commercialLowDocProvider(): iterable
-    {
-        yield 'Angle' => [
-            'Angle',
-            'No Doc',
-            'lender-logo-angle',
-        ];
+dataset('commercialLowDocProvider', function () {
+    yield 'Angle' => [
+        'Angle',
+        'Low Doc',
+        'lender-logo-angle',
+    ];
 
-        yield 'Resimac' => [
-            'Resimac',
-            'No Doc',
-            'lender-logo-resimac',
-        ];
-    }
-}
+    yield 'Resimac' => [
+        'Resimac',
+        'No Doc',
+        'lender-logo-resimac',
+    ];
+});

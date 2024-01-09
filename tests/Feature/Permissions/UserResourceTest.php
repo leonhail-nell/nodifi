@@ -31,7 +31,7 @@ class UserResourceTest extends TenantedTestCase
             );
     }
 
-    public function userTypeProvider(): array
+    public static function userTypeProvider(): array
     {
         return [
             'regular user' => ['user', ['testing.user']],

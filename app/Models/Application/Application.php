@@ -1230,7 +1230,7 @@ class Application extends Model
         );
     }
 
-    public function accessibleToUser(User|int $user): bool
+    public function accessibleToUser(User|string $user): bool
     {
         $user = $user instanceof User ? $user : new User(['id' => $user]);
 

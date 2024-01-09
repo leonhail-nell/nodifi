@@ -61,7 +61,7 @@ class NormalisePaymentFrequencyTest extends TestCase
         );
     }
 
-    public function monthlyFrequencyProvider(): iterable
+    public static function monthlyFrequencyProvider(): iterable
     {
         yield 'Daily' => ['Daily', Money::make(1.00), Money::make(30.42)];
         yield 'Weekly' => ['Weekly', Money::make(7.00), Money::make(30.33)];
@@ -72,7 +72,7 @@ class NormalisePaymentFrequencyTest extends TestCase
         yield 'Annual' => ['Annual', Money::make(365.00), Money::make(30.42)];
     }
 
-    public function annualFrequencyProvider(): iterable
+    public static function annualFrequencyProvider(): iterable
     {
         yield 'Daily' => ['Daily', Money::make(1.00), Money::make(365.00)];
         yield 'Weekly' => ['Weekly', Money::make(7.00), Money::make(364.00)];

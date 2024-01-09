@@ -2,77 +2,70 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Models;
-
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use Tests\TenantedTestCase;
 
-class BidTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_identifies_the_bid_filename()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
+uses(TenantedTestCase::class);
 
-        /** @var \App\Models\Application\Person $primaryPerson */
-        $primaryPerson = $application->people()->save(
-            Person::factory()->primaryPerson()->make()
-        );
+it('identifies the bid filename', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
 
-        /** @var \App\Models\Application\Part $partPriorityOne */
-        $partPriorityOne = $application->parts()->save(
-            Part::factory()->individualPriority1()->make()
-        );
+    /** @var \App\Models\Application\Person $primaryPerson */
+    $primaryPerson = $application->people()->save(
+        Person::factory()->primaryPerson()->make()
+    );
 
-        $partPriorityOne->parent()->associate($application->loan);
-        $partPriorityOne->child()->associate($primaryPerson);
-        $partPriorityOne->save();
+    /** @var \App\Models\Application\Part $partPriorityOne */
+    $partPriorityOne = $application->parts()->save(
+        Part::factory()->individualPriority1()->make()
+    );
 
-        $application->bid()->save(
-            $bid = Bid::factory()->make([
-                'updated_at' => '2023-10-09 10:46:10',
-            ])
-        );
+    $partPriorityOne->parent()->associate($application->loan);
+    $partPriorityOne->child()->associate($primaryPerson);
+    $partPriorityOne->save();
 
-        $this->assertSame('Game Plan-Jane Smith-20231009104610.pdf', $bid->bidFilename);
-    }
+    $application->bid()->save(
+        $bid = Bid::factory()->make([
+            'updated_at' => '2023-10-09 10:46:10',
+        ])
+    );
 
-    /** @test */
-    public function it_identifies_bid_borrowers()
-    {
-        /** @var \App\Models\Application\Application */
-        $application = Application::factory()->create();
+    $this->assertSame('Game Plan-Jane Smith-20231009104610.pdf', $bid->bidFilename);
+});
 
-        /** @var \App\Models\Application\Person $primaryPerson */
-        $primaryPerson = $application->people()->save(
-            Person::factory()->primaryPerson()->make([
-                'first_name' => 'Jane',
-                'last_name' => 'Smith',
-                'email' => 'janesmith@test.com',
-            ])
-        );
+it('identifies bid borrowers', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->create();
 
-        /** @var \App\Models\Application\Part $part */
-        $part = $application->parts()->save(
-            Part::factory()->individualPriority1()->make()
-        );
+    /** @var \App\Models\Application\Person $primaryPerson */
+    $primaryPerson = $application->people()->save(
+        Person::factory()->primaryPerson()->make([
+            'first_name' => 'Jane',
+            'last_name' => 'Smith',
+            'email' => 'janesmith@test.com',
+        ])
+    );
 
-        $part->parent()->associate($application->loan);
-        $part->child()->associate($primaryPerson);
-        $part->save();
+    /** @var \App\Models\Application\Part $part */
+    $part = $application->parts()->save(
+        Part::factory()->individualPriority1()->make()
+    );
 
-        $application->bid()->save(
-            $bid = Bid::factory()->make()
-        );
+    $part->parent()->associate($application->loan);
+    $part->child()->associate($primaryPerson);
+    $part->save();
 
-        tap($bid->borrowers()->first(), function (Person $person) {
-            $this->assertSame('Jane', $person->first_name);
-            $this->assertSame('Smith', $person->last_name);
-            $this->assertSame('janesmith@test.com', $person->email);
-        });
-    }
-}
+    $application->bid()->save(
+        $bid = Bid::factory()->make()
+    );
+
+    tap($bid->borrowers()->first(), function (Person $person) {
+        $this->assertSame('Jane', $person->first_name);
+        $this->assertSame('Smith', $person->last_name);
+        $this->assertSame('janesmith@test.com', $person->email);
+    });
+});

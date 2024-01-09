@@ -1,0 +1,14 @@
+<root>
+  <AddressPurposeType>Residential</AddressPurposeType>
+  <ResidentialStatus>Mortgage</ResidentialStatus>
+  <NonStdAddress>
+    <NonStdAddressDetail>1A/262 Marion Road</NonStdAddressDetail>
+  </NonStdAddress>
+  <TownCity>Netley</TownCity>
+  <State>SA</State>
+  <Postcode>5037</Postcode>
+  <Country>AU</Country>
+  <StartAndEndDates>
+    <StartDate>5/7/2020</StartDate>
+  </StartAndEndDates>
+</root>

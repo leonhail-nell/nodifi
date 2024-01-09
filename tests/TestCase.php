@@ -10,10 +10,12 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\ParallelTesting;
 use Saloon\Helpers\MockConfig;
 use Tests\Concerns\CreatesApplication;
+use Tests\Concerns\PreventSaloonRequests;
 
 abstract class TestCase extends BaseTestCase
 {
     use CreatesApplication;
+    use PreventSaloonRequests;
 
     protected function setUp(): void
     {

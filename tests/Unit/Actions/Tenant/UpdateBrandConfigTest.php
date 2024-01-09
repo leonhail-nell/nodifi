@@ -50,7 +50,7 @@ class UpdateBrandConfigTest extends TenantedTestCase
         );
     }
 
-    public function itThrowsWhenInvalidProvider(): iterable
+    public static function itThrowsWhenInvalidProvider(): iterable
     {
         yield [
             'nodifi',

@@ -1,1 +1,15 @@
-{"statusCode":200,"headers":{"Content-Type":"application\/json","X-Content-Type-Options":"nosniff","x-correlation-id":"a7436935-3b78-4e1a-bc81-894c3f42a862","x-request-id":"47d09936-a5a9-463b-993c-7a8cfd111db9","Content-Length":"76","Date":"Mon, 25 Sep 2023 03:38:07 GMT","Connection":"keep-alive","Set-Cookie":"RE=DACTED; Path=\/; Domain=.macquarieleasing.io; Secure; HTTPOnly","Strict-Transport-Security":"max-age=600"},"data":"{\"application_id\":\"ELN0095403\",\"message\":\"APPLICATION_SUCCESSFULLY_CREATED\"}"}
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "X-Content-Type-Options": "nosniff",
+    "x-correlation-id": "a7436935-3b78-4e1a-bc81-894c3f42a862",
+    "x-request-id": "47d09936-a5a9-463b-993c-7a8cfd111db9",
+    "Content-Length": "76",
+    "Date": "Mon, 25 Sep 2023 03:38:07 GMT",
+    "Connection": "keep-alive",
+    "Set-Cookie": "RE=DACTED; Path=/; Domain=.macquarieleasing.io; Secure; HTTPOnly",
+    "Strict-Transport-Security": "max-age=600"
+  },
+  "data": "{\"application_id\":\"ELN0095403\",\"message\":\"APPLICATION_SUCCESSFULLY_CREATED\"}"
+}

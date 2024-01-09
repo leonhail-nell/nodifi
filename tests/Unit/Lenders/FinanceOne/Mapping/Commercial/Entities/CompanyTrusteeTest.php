@@ -1,59 +1,42 @@
 <?php
 
-namespace Tests\Unit\Lenders\FinanceOne\Mapping\Commercial\Entities;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\FinanceOne\DataTransferObjects\Commercial\Entities\CompanyTrustee;
 use Illuminate\Support\Arr;
-use Spatie\Snapshots\MatchesSnapshots;
-use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\FinanceOne\Commercial\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-FinanceOne
- * @group Lenders-FinanceOne-Mapping
- */
-class CompanyTrusteeTest extends ApplicationSubmissionTest
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-FinanceOne', 'Lenders-FinanceOne-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_company_trustee()
-    {
-        $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
+it('correctly maps the company trustee', function () {
+    $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness())->toArray();
 
-        $this->assertMatchesJsonSnapshot(
-            Arr::except(
-                $companyTrustee,
-                ['residential.postal.address']
-            )
-        );
-    }
+    expect(
+        Arr::except(
+            $companyTrustee,
+            ['residential.postal.address']
+        )
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_maps_the_company_credit_history()
-    {
-        $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness());
+it('correctly maps the company credit history', function () {
+    $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness());
 
-        $this->assertNotNull($companyTrustee->creditHistory->details);
-        $this->assertSame('A brief history', $companyTrustee->creditHistory->details);
-    }
+    expect($companyTrustee->creditHistory->details)->not->toBeNull();
+    expect($companyTrustee->creditHistory->details)->toBe('A brief history');
+});
 
-    /** @test */
-    public function it_set_the_address_to_object()
-    {
-        $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness());
+it('set the address to object', function () {
+    $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness());
 
-        $this->assertNotNull($companyTrustee->entity->address);
-        $this->assertIsObject($companyTrustee->entity->address);
-    }
+    expect($companyTrustee->entity->address)->not->toBeNull();
+    expect($companyTrustee->entity->address)->toBeObject();
+});
 
-    /** @test */
-    public function it_set_the_reference_to_object()
-    {
-        $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness());
+it('set the reference to object', function () {
+    $companyTrustee = CompanyTrustee::fromBusiness($this->application->primaryBusiness());
 
-        $this->assertNotNull($companyTrustee->entity->accountant);
-        $this->assertIsObject($companyTrustee->entity->accountant);
-    }
-}
+    expect($companyTrustee->entity->accountant)->not->toBeNull();
+    expect($companyTrustee->entity->accountant)->toBeObject();
+});

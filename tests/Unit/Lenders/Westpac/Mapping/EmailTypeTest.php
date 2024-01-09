@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\EmailType;
 use App\Models\Application\Person;
@@ -8,42 +8,32 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class EmailTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_email()
-    {
-        $dto = EmailType::fromPerson(Person::factory()->make([
-            'email' => 'john.doe@nodifi.test',
-        ]));
+it('correctly maps email', function () {
+    $dto = EmailType::fromPerson(Person::factory()->make([
+        'email' => 'john.doe@nodifi.test',
+    ]));
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertSame('john.doe@nodifi.test', $dto->emailAddress);
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->emailAddress)->toBe('john.doe@nodifi.test');
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_serialises_email()
-    {
-        $dto = EmailType::fromPerson(Person::factory()->make([
-            'email' => 'john.doe@nodifi.test',
-        ]));
+it('correctly serialises email', function () {
+    $dto = EmailType::fromPerson(Person::factory()->make([
+        'email' => 'john.doe@nodifi.test',
+    ]));
 
-        tap($dto->toArray(), function (array $dto) {
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertSame('john.doe@nodifi.test', $dto['EmailAddress']);
-        });
-    }
-}
+    tap($dto->toArray(), function (array $dto) {
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['EmailAddress'])->toBe('john.doe@nodifi.test');
+    });
+});

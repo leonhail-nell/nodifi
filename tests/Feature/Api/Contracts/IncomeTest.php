@@ -7,244 +7,188 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class IncomeTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('can list income resource', function (): void {
+    Income::factory()->times(20)->create();
 
-    /** @test */
-    public function it_can_list_income_resource(): void
-    {
-        Income::factory()->times(20)->create();
+    $this
+        ->withResourceType('incomes')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/income.index.json');
+});
 
-        $this
-            ->withResourceType('incomes')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/income.index.json');
-    }
+it('can show income resource', function (): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->create();
 
-    /** @test */
-    public function it_can_show_income_resource(): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->create();
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+});
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid employment job status enum values', function (?string $employmentJobStatus): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'employment_job_status' => $employmentJobStatus,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider employmentJobStatusDataProvider
-     */
-    public function it_sets_valid_employment_job_status_enum_values(?string $employmentJobStatus): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'employment_job_status' => $employmentJobStatus,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('employmentJobStatusDataProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid employment on probation enum values', function (?string $employmentOnProbation): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'employment_on_probation' => $employmentOnProbation,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider employmentOnProbationDataProvider
-     */
-    public function it_sets_valid_employment_on_probation_enum_values(?string $employmentOnProbation): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'employment_on_probation' => $employmentOnProbation,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('employmentOnProbationDataProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid income period enum values', function (?string $incomePeriod): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'income_period' => $incomePeriod,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider incomePeriodDataProvider
-     */
-    public function it_sets_valid_income_period_enum_values(?string $incomePeriod): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'income_period' => $incomePeriod,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('incomePeriodDataProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid income situation enum values', function (?string $incomeSituation): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'income_situation' => $incomeSituation,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider incomeSituationProvider
-     */
-    public function it_sets_valid_income_situation_enum_values(?string $incomeSituation): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'income_situation' => $incomeSituation,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('incomeSituationProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid no income reason enum values', function (?string $noIncomeReason): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'no_income_reason' => $noIncomeReason,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider noIncomeReasonDataProvider
-     */
-    public function it_sets_valid_no_income_reason_enum_values(?string $noIncomeReason): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'no_income_reason' => $noIncomeReason,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('noIncomeReasonDataProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid reporting period enum values', function (?string $reportingPeriod): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'reporting_period' => $reportingPeriod,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider reportingPeriodDataProvider
-     */
-    public function it_sets_valid_reporting_period_enum_values(?string $reportingPeriod): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'reporting_period' => $reportingPeriod,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('reportingPeriodDataProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+it('sets valid same industry enum values', function (?string $sameIndustry): void {
+    /** @var \App\Models\Application\Income */
+    $income = Income::factory()->withApplication()->create([
+        'same_industry' => $sameIndustry,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider sameIndustryDataProvider
-     */
-    public function it_sets_valid_same_industry_enum_values(?string $sameIndustry): void
-    {
-        /** @var \App\Models\Application\Income */
-        $income = Income::factory()->withApplication()->create([
-            'same_industry' => $sameIndustry,
-        ]);
+    $this
+        ->withResourceType('incomes')
+        ->doRead($income->getKey())
+        ->assertOk()
+        ->assertFetchedOne($income)
+        ->assertJsonSchema('schemas/income.show.json');
+})->with('sameIndustryDataProvider');
 
-        $this
-            ->withResourceType('incomes')
-            ->doRead($income->getKey())
-            ->assertOk()
-            ->assertFetchedOne($income)
-            ->assertJsonSchema('schemas/income.show.json');
-    }
+dataset('employmentJobStatusDataProvider', function () {
+    yield 'Full-Time' => ['Full-Time'];
+    yield 'Part-Time' => ['Part-Time'];
+    yield 'Casual' => ['Casual'];
+    yield 'Contract' => ['Contract'];
+    yield 'Self-Employed - Sole-Trader' => ['Self-Employed - Sole-Trader'];
+    yield 'Self-Employed - Company' => ['Self-Employed - Company'];
+    yield 'Self-Employed - Other' => ['Self-Employed - Other'];
+    yield 'Not Gainfully Employed' => ['Not Gainfully Employed'];
+    yield 'Other Income' => ['Other Income'];
+    yield 'Null' => [null];
+});
 
-    public function employmentJobStatusDataProvider(): iterable
-    {
-        yield 'Full-Time' => ['Full-Time'];
-        yield 'Part-Time' => ['Part-Time'];
-        yield 'Casual' => ['Casual'];
-        yield 'Contract' => ['Contract'];
-        yield 'Self-Employed - Sole-Trader' => ['Self-Employed - Sole-Trader'];
-        yield 'Self-Employed - Company' => ['Self-Employed - Company'];
-        yield 'Self-Employed - Other' => ['Self-Employed - Other'];
-        yield 'Not Gainfully Employed' => ['Not Gainfully Employed'];
-        yield 'Other Income' => ['Other Income'];
-        yield 'Null' => [null];
-    }
+dataset('employmentOnProbationDataProvider', function () {
+    yield 'Yes' => ['Yes'];
+    yield 'No' => ['No'];
+    yield 'Null' => [null];
+});
 
-    public function employmentOnProbationDataProvider(): iterable
-    {
-        yield 'Yes' => ['Yes'];
-        yield 'No' => ['No'];
-        yield 'Null' => [null];
-    }
+dataset('incomePeriodDataProvider', function () {
+    yield 'Weekly' => ['Weekly'];
+    yield 'Fortnightly' => ['Fortnightly'];
+    yield 'Monthly' => ['Monthly'];
+    yield 'Annual' => ['Annual'];
+    yield 'Null' => [null];
+});
 
-    public function incomePeriodDataProvider(): iterable
-    {
-        yield 'Weekly' => ['Weekly'];
-        yield 'Fortnightly' => ['Fortnightly'];
-        yield 'Monthly' => ['Monthly'];
-        yield 'Annual' => ['Annual'];
-        yield 'Null' => [null];
-    }
+dataset('incomeSituationProvider', function () {
+    yield 'Current' => ['Current'];
+    yield 'Secondary' => ['Secondary'];
+    yield 'Previous' => ['Previous'];
+    yield 'Null' => [null];
+});
 
-    public function incomeSituationProvider(): iterable
-    {
-        yield 'Current' => ['Current'];
-        yield 'Secondary' => ['Secondary'];
-        yield 'Previous' => ['Previous'];
-        yield 'Null' => [null];
-    }
+dataset('noIncomeReasonDataProvider', function () {
+    yield 'Student' => ['Student'];
+    yield 'Travel' => ['Travel'];
+    yield 'Illness' => ['Illness'];
+    yield 'Prison' => ['Prison'];
+    yield 'Unpaid Maternity Leave' => ['Unpaid Maternity Leave'];
+    yield 'Other Reason' => ['Other Reason'];
+    yield 'Null' => [null];
+});
 
-    public function noIncomeReasonDataProvider(): iterable
-    {
-        yield 'Student' => ['Student'];
-        yield 'Travel' => ['Travel'];
-        yield 'Illness' => ['Illness'];
-        yield 'Prison' => ['Prison'];
-        yield 'Unpaid Maternity Leave' => ['Unpaid Maternity Leave'];
-        yield 'Other Reason' => ['Other Reason'];
-        yield 'Null' => [null];
-    }
+dataset('reportingPeriodDataProvider', function () {
+    yield 'Previous FY' => ['Previous FY'];
+    yield 'Current FY YTD' => ['Current FY YTD'];
+    yield 'Projected' => ['Projected'];
+    yield 'Null' => [null];
+});
 
-    public function reportingPeriodDataProvider(): iterable
-    {
-        yield 'Previous FY' => ['Previous FY'];
-        yield 'Current FY YTD' => ['Current FY YTD'];
-        yield 'Projected' => ['Projected'];
-        yield 'Null' => [null];
-    }
-
-    public function sameIndustryDataProvider(): iterable
-    {
-        yield 'Yes' => ['Yes'];
-        yield 'No' => ['No'];
-        yield 'Null' => [null];
-    }
-}
+dataset('sameIndustryDataProvider', function () {
+    yield 'Yes' => ['Yes'];
+    yield 'No' => ['No'];
+    yield 'Null' => [null];
+});

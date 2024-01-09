@@ -92,7 +92,7 @@ class LiabilityTest extends Mapping
         $this->assertTrue($liability->isSecuredMortgage());
     }
 
-    public function liabilityTypeProvider(): iterable
+    public static function liabilityTypeProvider(): iterable
     {
         yield 'Credit Card' => [LiabilityType::creditCard(), 'credit_limit'];
         yield 'Line of Credit' => [LiabilityType::lineOfCredit(), 'credit_limit'];

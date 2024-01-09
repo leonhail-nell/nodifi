@@ -25,7 +25,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->setTenantDomain($originalDomain);
     }
 
-    public function leadChannelDataProvider(): iterable
+    public static function leadChannelDataProvider(): iterable
     {
         yield 'Online Loans' => ['onlineloans', 'OLOANS'];
         yield 'Loan Market' => ['loanmarket', 'LMAF'];
@@ -52,7 +52,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertNull(LeadRelatedDataHelpers::getRecordTypeId('lkjhsdf', 'sdkjh'));
     }
 
-    public function loanTypeProvider(): iterable
+    public static function loanTypeProvider(): iterable
     {
         yield 'Asset Finance' => ['Asset Finance', '0122e0000004Na2AAE'];
         yield 'Property Finance' => ['Property Finance', '0122e0000004Na3AAE'];
@@ -83,7 +83,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertSame($expected, LeadRelatedDataHelpers::setSubmissionType($application));
     }
 
-    public function submissionTypeProvider(): iterable
+    public static function submissionTypeProvider(): iterable
     {
         yield 'Lead Hybrid TnF' => ['Lead', 'Tick n Flick', ['hybrid-tnf' => 1, 'tnf' => 1]];
         yield 'Lead Hybrid TnF w/o form' => ['Lead', null, ['hybrid-tnf' => 1, 'tnf' => 0]];
@@ -112,7 +112,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
         $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
     }
 
-    public function childProvider(): array
+    public static function childProvider(): array
     {
         return [
             'ChildExists' => [

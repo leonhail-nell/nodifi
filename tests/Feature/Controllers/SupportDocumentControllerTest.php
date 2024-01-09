@@ -1,37 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Controllers;
 
 use App\Models\Application\Application;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-/**
- * @group SupportingDocuments
- */
-class SupportDocumentControllerTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_can_load_the_document_upload_endpoint()
-    {
-        Passport::actingAs($this->resolveActor('user'));
+uses(TenantedTestCase::class)
+    ->group('SupportingDocuments');
 
-        $application = Application::factory()->consumerIndividual()->create();
+it('can load the document upload endpoint', function () {
+    Passport::actingAs($this->resolveActor('user'));
 
-        $this
-            ->getJson(route('applications.supporting-documents', $application))
-            ->assertOk();
-    }
+    $application = Application::factory()->consumerIndividual()->create();
 
-    /** @test */
-    public function it_cannot_load_document_upload_for_an_application_that_is_inaccessible()
-    {
-        Passport::actingAs($this->resolveActor('user'));
+    $this
+        ->getJson(route('applications.supporting-documents', $application))
+        ->assertOk();
+});
 
-        $application = Application::factory()->consumerIndividual()->owned()->create();
+it('cannot load document upload for an application that is inaccessible', function () {
+    Passport::actingAs($this->resolveActor('user'));
 
-        $this
-            ->getJson(route('applications.supporting-documents', $application))
-            ->assertForbidden();
-    }
-}
+    $application = Application::factory()->consumerIndividual()->owned()->create();
+
+    $this
+        ->getJson(route('applications.supporting-documents', $application))
+        ->assertForbidden();
+});

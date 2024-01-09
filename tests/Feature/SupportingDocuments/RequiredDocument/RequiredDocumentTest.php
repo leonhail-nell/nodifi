@@ -13,7 +13,7 @@ abstract class RequiredDocumentTest extends TenantedTestCase
     /**
      * @return array<string, array<callable(): \App\Models\Application\Person|\App\Models\Application\Asset, bool>>
      */
-    abstract public function requirementProvider(): array;
+    abstract public static function requirementProvider(): array;
 
     public static function setUpBeforeClass(): void
     {

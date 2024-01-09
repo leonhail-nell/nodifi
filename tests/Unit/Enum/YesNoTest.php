@@ -24,7 +24,7 @@ class YesNoTest extends TestCase
         $this->assertFalse(YesNo::No->toBoolean());
     }
 
-    public function booleanYesNoProvider(): iterable
+    public static function booleanYesNoProvider(): iterable
     {
         yield 'True' => [YesNo::Yes, true];
         yield 'False' => [YesNo::No, false];

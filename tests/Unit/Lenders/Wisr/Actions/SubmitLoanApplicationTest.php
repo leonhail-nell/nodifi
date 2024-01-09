@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Wisr\Actions;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\SubmitLoanApplication;
 use App\Lenders\Integrations\Wisr\Exceptions\LoanApplicationException;
@@ -9,50 +9,38 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Unit\Lenders\Wisr\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Wisr
- * @group Lenders-Wisr-Actions
- */
-final class SubmitLoanApplicationTest extends ApplicationSubmission
-{
-    /** @test */
-    public function it_handles_successful_submit_loan_application(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], Response::HTTP_ACCEPTED),
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Wisr', 'Lenders-Wisr-Actions');
 
-        $this->traveler->setWisrApplicationId('successful-submit-loan-wisr-application-id');
-        $this->traveler->setWisrOfferId('successful-submit-loan-wisr-offer-id');
+it('handles successful submit loan application', function () {
+    Saloon::fake([
+        MockResponse::make([], Response::HTTP_ACCEPTED),
+    ]);
 
-        $this->invokeAction(SubmitLoanApplication::class);
+    $this->traveler->setWisrApplicationId('successful-submit-loan-wisr-application-id');
+    $this->traveler->setWisrOfferId('successful-submit-loan-wisr-offer-id');
 
-        $this->assertNull($this->traveler->getLastResponse()->dto());
-    }
+    $this->invokeAction(SubmitLoanApplication::class);
 
-    /** @test */
-    public function it_handles_missing_wisr_application_id(): void
-    {
-        $this->expectException(LoanApplicationException::class);
-        $this->expectExceptionMessageMatches('/`wisrApplicationId` is blank/');
+    expect($this->traveler->getLastResponse()->dto())->toBeNull();
+});
 
-        $this->invokeAction(SubmitLoanApplication::class);
-    }
+it('handles missing wisr application id', function () {
+    $this->expectException(LoanApplicationException::class);
+    $this->expectExceptionMessageMatches('/`wisrApplicationId` is blank/');
 
-    /** @test */
-    public function it_handles_a_failed_submit_loan_application(): void
-    {
-        Saloon::fake([
-            MockResponse::make([], Response::HTTP_BAD_REQUEST),
-        ]);
+    $this->invokeAction(SubmitLoanApplication::class);
+});
 
-        $this->traveler->setWisrApplicationId('failed-wisr-application-id');
+it('handles a failed submit loan application', function () {
+    Saloon::fake([
+        MockResponse::make([], Response::HTTP_BAD_REQUEST),
+    ]);
 
-        $this->expectException(LoanApplicationException::class);
-        $this->expectExceptionMessageMatches('/^Wisr loan application was unsuccessful/');
+    $this->traveler->setWisrApplicationId('failed-wisr-application-id');
 
-        $this->invokeAction(SubmitLoanApplication::class);
-    }
-}
+    $this->expectException(LoanApplicationException::class);
+    $this->expectExceptionMessageMatches('/^Wisr loan application was unsuccessful/');
+
+    $this->invokeAction(SubmitLoanApplication::class);
+});

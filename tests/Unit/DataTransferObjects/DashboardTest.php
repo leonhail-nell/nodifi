@@ -54,7 +54,7 @@ class DashboardTest extends TestCase
         $this->assertSame($serialised, $metric->toArray()['label']);
     }
 
-    public function intervalFormatProvider(): array
+    public static function intervalFormatProvider(): array
     {
         return [
             '0 days' => [0, 'days', '0 days', 'Days'],
@@ -67,7 +67,7 @@ class DashboardTest extends TestCase
         ];
     }
 
-    public function metricFormatProvider(): array
+    public static function metricFormatProvider(): array
     {
         return [
             'Integer' => [1, '1'],

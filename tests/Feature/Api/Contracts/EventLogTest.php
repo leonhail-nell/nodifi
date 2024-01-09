@@ -7,42 +7,35 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class EventLogTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of event logs', function (): void {
+    /** @var \App\Models\Application\EventLog $eventLog */
+    $eventLog = EventLog::factory()->times(2)->create();
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_event_logs(): void
-    {
-        /** @var \App\Models\Application\EventLog $eventLog */
-        $eventLog = EventLog::factory()->times(2)->create();
+    $this
+        ->withResourceType('event-logs')
+        ->doSearch()
+        ->assertOk()
+        ->assertFetchedMany($eventLog)
+        ->assertJsonSchema('schemas/event-log.index.json');
+});
 
-        $this
-            ->withResourceType('event-logs')
-            ->doSearch()
-            ->assertOk()
-            ->assertFetchedMany($eventLog)
-            ->assertJsonSchema('schemas/event-log.index.json');
-    }
+it('checks the schema format of a single event log', function (): void {
+    /** @var \App\Models\Application\EventLog $eventLog */
+    $eventLog = EventLog::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_event_log(): void
-    {
-        /** @var \App\Models\Application\EventLog $eventLog */
-        $eventLog = EventLog::factory()->create();
-
-        $this
-            ->withResourceType('event-logs')
-            ->doRead($eventLog->getKey())
-            ->assertOk()
-            ->assertFetchedOne($eventLog)
-            ->assertJsonSchema('schemas/event-log.show.json');
-    }
-}
+    $this
+        ->withResourceType('event-logs')
+        ->doRead($eventLog->getKey())
+        ->assertOk()
+        ->assertFetchedOne($eventLog)
+        ->assertJsonSchema('schemas/event-log.show.json');
+});

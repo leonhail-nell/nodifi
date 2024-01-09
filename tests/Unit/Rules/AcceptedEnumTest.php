@@ -14,7 +14,7 @@ class AcceptedEnumTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider validatorRuleProviders
+     * @dataProvider validatorRuleProvider
      */
     public function it_has_valid_field_within_country_list(string $rule): void
     {
@@ -40,7 +40,7 @@ class AcceptedEnumTest extends TenantedTestCase
     /**
      * @test
      *
-     * @dataProvider validatorRuleProviders
+     * @dataProvider validatorRuleProvider
      */
     public function it_has_invalid_field_within_country_list(string $rule): void
     {
@@ -116,7 +116,7 @@ class AcceptedEnumTest extends TenantedTestCase
         );
     }
 
-    public function validatorRuleProviders(): array
+    public static function validatorRuleProvider(): array
     {
         return [
             'class' => [Country::class],
@@ -124,7 +124,7 @@ class AcceptedEnumTest extends TenantedTestCase
         ];
     }
 
-    public function blankRuleProvider(): array
+    public static function blankRuleProvider(): array
     {
         return [
             'Empty' => [''],
@@ -133,7 +133,7 @@ class AcceptedEnumTest extends TenantedTestCase
         ];
     }
 
-    public function otherEnumValuesProvider(): array
+    public static function otherEnumValuesProvider(): array
     {
         return [
             'Gender values - invalid' => ['config:values.genders', 'Unacceptable', false],

@@ -1,0 +1,11 @@
+<root>
+  <NumberOfDependents>2</NumberOfDependents>
+  <DependentList>
+    <Dependent>
+      <Age>2</Age>
+    </Dependent>
+    <Dependent>
+      <Age>4</Age>
+    </Dependent>
+  </DependentList>
+</root>

@@ -19,7 +19,7 @@ class LookupStatusTest extends TestCase
         $this->assertSame($isFinal, $status->isFinal());
     }
 
-    public function lookupStatusProvider(): array
+    public static function lookupStatusProvider(): array
     {
         return [
             'Pending' => [LookupStatus::Pending, false],

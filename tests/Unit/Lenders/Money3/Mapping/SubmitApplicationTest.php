@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Money3\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\SubmitApplication;
 use App\Lenders\Integrations\Money3\Enum\LoanType;
@@ -10,175 +10,157 @@ use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\LoanType as NodifiLoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Enum\Values\State;
-use Tests\Unit\Lenders\Money3\ApplicationSubmissionTest;
+use Tests\Unit\Lenders\Money3\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Submission
- * @group Lenders-Money3
- * @group Lenders-Money3-Mapping
- */
-final class SubmitApplicationTest extends ApplicationSubmissionTest
-{
-    /** @test */
-    public function it_correctly_sets_broker_loan_reference_id()
-    {
-        $this->application->primaryApplicant()->update([
-            'first_name' => 'Nezuko',
-            'last_name' => 'Kamado',
-        ]);
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Submission', 'Lenders-Money3', 'Lenders-Money3-Mapping');
 
-        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+it('removes address if state outside australia', function () {
+    $asset = $this->application->primaryApplicant()->assets->first->isOwnerOccupied();
+    $asset->address->update([
+        'state' => (string) State::outsideAustralia(),
+    ]);
 
-        $this->assertSame($this->application->id.'-'.$this->application->lenderSubmission->id, $submitApp['brokerLoanReferenceId']);
-    }
+    expect(SubmitApplication::fromModel($this->application)->residentialAssets)->toBeEmpty();
+});
 
-    /** @test */
-    public function it_correctly_makes_purpose()
-    {
-        $this->application->purchases->first()->update([
-            'make' => 'Toyota',
-            'model' => 'Hatchback',
-            'year_of_manufacture' => '2023',
-        ]);
+it('correctly sets broker loan reference id', function () {
+    $this->application->primaryApplicant()->update([
+        'first_name' => 'Nezuko',
+        'last_name' => 'Kamado',
+    ]);
 
-        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+    $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-        $this->assertSame('To purchase 2023, Toyota, Hatchback', $submitApp['purpose']);
-    }
+    expect($submitApp['brokerLoanReferenceId'])->toBe($this->application->id.'-'.$this->application->lenderSubmission->id);
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider loanTypeProvider
-     */
-    public function it_correctly_sets_loan_type_if_other_is_not_selected(
-        callable $loanType,
-        LoanType $expected
-    ) {
-        $this->application->loan->update([
-            'loan_type' => $loanType(),
-            'personal_loan_reason' => PersonalLoanReason::homeImprovements()->value,
-        ]);
+it('correctly makes purpose', function () {
+    $this->application->purchases->first()->update([
+        'make' => 'Toyota',
+        'model' => 'Hatchback',
+        'year_of_manufacture' => '2023',
+    ]);
 
-        $this->application->purchases->first()->update([
-            'kind' => PurchaseKind::motorVehicle()->value,
-        ]);
+    $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-        $submitApp = SubmitApplication::fromModel($this->application);
+    expect($submitApp['purpose'])->toBe('To purchase 2023, Toyota, Hatchback');
+});
 
-        $this->assertTrue($submitApp->loanType->equals($expected));
-    }
+it('correctly sets loan type if other is not selected', function (callable $loanType, LoanType $expected) {
+    $this->application->loan->update([
+        'loan_type' => $loanType(),
+        'personal_loan_reason' => PersonalLoanReason::homeImprovements()->value,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider loanTypeOtherProvider
-     */
-    public function it_correctly_sets_loan_type_if_other_is_selected(
-        callable $loanType,
-        LoanType $expected
-    ) {
-        $this->application->loan->update([
-            'loan_type' => $loanType(),
-            'lender' => [
-                'money3' => [
-                    'loanType' => LoanType::emergencyExpenses(),
-                ],
+    $this->application->purchases->first()->update([
+        'kind' => PurchaseKind::motorVehicle()->value,
+    ]);
+
+    $submitApp = SubmitApplication::fromModel($this->application);
+
+    expect($submitApp->loanType->equals($expected))->toBeTrue();
+})->with([
+    'Secured' => [
+        fn () => NodifiLoanType::assetFinance()->value,
+        LoanType::carPurchase(),
+    ],
+    'Unsecured' => [
+        fn () => NodifiLoanType::unsecured()->value,
+        LoanType::repairsRenovations(),
+    ],
+]);
+
+it('correctly sets loan type if other is selected', function (callable $loanType, LoanType $expected) {
+    $this->application->loan->update([
+        'loan_type' => $loanType(),
+        'lender' => [
+            'money3' => [
+                'loanType' => LoanType::emergencyExpenses(),
             ],
-        ]);
+        ],
+    ]);
 
-        $submitApp = SubmitApplication::fromModel($this->application);
+    $submitApp = SubmitApplication::fromModel($this->application);
 
-        $this->assertTrue($submitApp->loanType->equals($expected));
-    }
+    expect($submitApp->loanType->equals($expected))->toBeTrue();
+})->with([
+    'Secured' => [
+        fn () => NodifiLoanType::assetFinance()->value,
+        LoanType::emergencyExpenses(),
+    ],
+    'Unsecured' => [
+        fn () => NodifiLoanType::unsecured()->value,
+        LoanType::emergencyExpenses(),
+    ],
+]);
 
-    /** @test */
-    public function it_removes_address_if_state_outside_australia()
-    {
-        $asset = $this->application->primaryApplicant()->assets->first->isOwnerOccupied();
-        $asset->address->update([
-            'state' => (string) State::outsideAustralia(),
-        ]);
+it('omits security when purchase is other equipment', function () {
+    $this->application->purchases->first()->forceFill([
+        'kind_id' => (string) PurchaseKind::computerHardware(),
+    ])->save();
 
-        $this->assertEmpty(SubmitApplication::fromModel($this->application)->residentialAssets);
-    }
+    $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-    /** @test */
-    public function it_omits_security_when_purchase_is_other_equipment()
-    {
-        $this->application->purchases->first()->forceFill([
-            'kind_id' => (string) PurchaseKind::computerHardware(),
-        ])->save();
+    $this->assertArrayNotHasKey('security', $submitApp);
+});
 
-        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+it('should return expenses even having living expenses only', function () {
+    $this->application->expenses()->delete();
 
-        $this->assertArrayNotHasKey('security', $submitApp);
-    }
+    $expense = $this->application->primaryApplicant()->expenses()->save(
+        Expense::factory()->livingExpenses()->create()
+    );
+    $this->application->expenses()->save($expense);
 
-    /** @test */
-    public function it_should_return_expenses_even_having_living_expenses_only()
-    {
-        $this->application->expenses()->delete();
+    $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-        $expense = $this->application->primaryApplicant()->expenses()->save(
-            Expense::factory()->livingExpenses()->create()
-        );
-        $this->application->expenses()->save($expense);
+    expect($submitApp['expenses'])->not->toBeEmpty();
+});
 
-        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+it('exclude own outright expenses', function () {
+    $this->application->expenses()->delete();
 
-        $this->assertNotEmpty($submitApp['expenses']);
-    }
+    $expense1 = $this->application->primaryApplicant()->expenses()->save(
+        Expense::factory()->livingExpenses()->create()
+    );
+    $this->application->expenses()->save($expense1);
 
-    /** @test */
-    public function it_exclude_own_outright_expenses()
-    {
-        $this->application->expenses()->delete();
+    $expense2 = $this->application->primaryApplicant()->expenses()->save(
+        Expense::factory()->make([
+            'kind_id' => (string) KindsExpense::ownOutright(),
+            'payment_frequency' => 'Monthly',
+            'payment_amount' => 2000,
+        ])
+    );
+    $this->application->expenses()->save($expense2);
 
-        $expense1 = $this->application->primaryApplicant()->expenses()->save(
-            Expense::factory()->livingExpenses()->create()
-        );
-        $this->application->expenses()->save($expense1);
-        // living expenses are 7 in default
+    $submitApp = SubmitApplication::fromModel($this->application)->toArray();
 
-        $expense2 = $this->application->primaryApplicant()->expenses()->save(
-            Expense::factory()->make([
-                'kind_id' => (string) KindsExpense::ownOutright(),
-                'payment_frequency' => 'Monthly',
-                'payment_amount' => 2000,
-            ])
-        );
-        $this->application->expenses()->save($expense2);
+    // living expenses are 7 in default
+    expect($submitApp['expenses'])->toHaveCount(7);
+});
 
-        $submitApp = SubmitApplication::fromModel($this->application)->toArray();
+dataset('loanTypeProvider', function () {
+    yield 'Secured' => [
+        fn () => NodifiLoanType::assetFinance()->value,
+        LoanType::carPurchase(),
+    ];
 
-        $this->assertEquals(7, count($submitApp['expenses']));
-    }
+    yield 'Unsecured' => [
+        fn () => NodifiLoanType::unsecured()->value,
+        LoanType::repairsRenovations(),
+    ];
+});
 
-    public function loanTypeProvider(): iterable
-    {
-        yield 'Secured' => [
-            fn () => NodifiLoanType::assetFinance()->value,
-            LoanType::carPurchase(),
-        ];
+dataset('loanTypeOtherProvider', function () {
+    yield 'Secured' => [
+        fn () => NodifiLoanType::assetFinance()->value,
+        LoanType::emergencyExpenses(),
+    ];
 
-        yield 'Unsecured' => [
-            fn () => NodifiLoanType::unsecured()->value,
-            LoanType::repairsRenovations(),
-        ];
-    }
-
-    public function loanTypeOtherProvider(): iterable
-    {
-        yield 'Secured' => [
-            fn () => NodifiLoanType::assetFinance()->value,
-            LoanType::emergencyExpenses(),
-        ];
-
-        yield 'Unsecured' => [
-            fn () => NodifiLoanType::unsecured()->value,
-            LoanType::emergencyExpenses(),
-        ];
-    }
-}
+    yield 'Unsecured' => [
+        fn () => NodifiLoanType::unsecured()->value,
+        LoanType::emergencyExpenses(),
+    ];
+});

@@ -1,0 +1,11 @@
+{
+  "statusCode": 401,
+  "headers": {
+    "Content-Length": "143",
+    "Content-Type": "application/json",
+    "Request-Context": "appId=cid-v1:18e9bd83-bc3d-4cd0-b55e-07c37deb562f",
+    "WWW-Authenticate": "AzureApiManagementKey realm=\"https://api-uat.simplekyc.com/nodifi/verify\",name=\"Ocp-Apim-Subscription-Key\",type=\"header\"",
+    "Date": "Fri, 01 Dec 2023 00:09:11 GMT"
+  },
+  "data": "{ \"statusCode\": 401, \"message\": \"Access denied due to invalid subscription key. Make sure to provide a valid key for an active subscription.\" }"
+}

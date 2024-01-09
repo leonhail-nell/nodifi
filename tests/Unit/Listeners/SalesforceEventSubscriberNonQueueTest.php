@@ -89,7 +89,7 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
             ->assertStatus(Response::HTTP_CREATED);
     }
 
-    public function sfExternalDataProvider(): iterable
+    public static function sfExternalDataProvider(): iterable
     {
         yield 'Oppurnity Id only' => [['sf-opportunity' => 'oppurnity-id']];
         yield 'Lead Id only' => [['sf-lead' => 'lead-id']];

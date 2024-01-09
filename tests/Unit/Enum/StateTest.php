@@ -31,7 +31,7 @@ class StateTest extends TestCase
         $this->assertNull(State::fromAbbreviation($abbreviation));
     }
 
-    public function stateAbbreviationProvider(): iterable
+    public static function stateAbbreviationProvider(): iterable
     {
         yield 'ACT' => ['ACT',  'Australian Capital Territory'];
         yield 'NSW' => ['NSW',  'New South Wales'];
@@ -43,7 +43,7 @@ class StateTest extends TestCase
         yield 'WA' => ['WA',  'Western Australia'];
     }
 
-    public function emptyStateAbbreviationProvider(): iterable
+    public static function emptyStateAbbreviationProvider(): iterable
     {
         yield 'Null' => [null];
         yield 'Empty' => [' '];

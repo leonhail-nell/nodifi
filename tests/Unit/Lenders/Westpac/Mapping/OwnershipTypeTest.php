@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\OwnershipType;
 use App\Models\Application\Application;
@@ -14,103 +14,89 @@ use App\Nodifi\ModelStore;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class OwnershipTypeTest extends TenantedTestCase
-{
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_ownership()
-    {
-        $ownership = collect([
-            $person1 = Person::factory()->create(),
-            $person2 = Person::factory()->create(),
-            $business1 = Business::factory()->create(),
-            $business2 = Business::factory()->create(),
-        ]);
+it('correctly maps ownership', function () {
+    $ownership = collect([
+        $person1 = Person::factory()->create(),
+        $person2 = Person::factory()->create(),
+        $business1 = Business::factory()->create(),
+        $business2 = Business::factory()->create(),
+    ]);
 
-        $dto = OwnershipType::fromOwnership($ownership);
+    $dto = OwnershipType::fromOwnership($ownership);
 
-        $this->assertCount(4, $dto->percentOwned);
+    expect($dto->percentOwned)->toHaveCount(4);
 
-        $this->assertValidUlid($dto->percentOwned[0]->UniqueID);
-        $this->assertValidUlid($dto->percentOwned[1]->UniqueID);
-        $this->assertValidUlid($dto->percentOwned[2]->UniqueID);
-        $this->assertValidUlid($dto->percentOwned[3]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[0]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[1]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[2]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[3]->UniqueID);
 
-        $this->assertSame(ModelStore::get($person1), $dto->percentOwned[0]->reference);
-        $this->assertSame(ModelStore::get($person2), $dto->percentOwned[1]->reference);
-        $this->assertSame(ModelStore::get($business1), $dto->percentOwned[2]->reference);
-        $this->assertSame(ModelStore::get($business2), $dto->percentOwned[3]->reference);
+    expect($dto->percentOwned[0]->reference)->toBe(ModelStore::get($person1));
+    expect($dto->percentOwned[1]->reference)->toBe(ModelStore::get($person2));
+    expect($dto->percentOwned[2]->reference)->toBe(ModelStore::get($business1));
+    expect($dto->percentOwned[3]->reference)->toBe(ModelStore::get($business2));
 
-        $this->assertSame(25.0, $dto->percentOwned[0]->percent);
-        $this->assertSame(25.0, $dto->percentOwned[1]->percent);
-        $this->assertSame(25.0, $dto->percentOwned[2]->percent);
-        $this->assertSame(25.0, $dto->percentOwned[3]->percent);
-    }
+    expect($dto->percentOwned[0]->percent)->toBe(25.0);
+    expect($dto->percentOwned[1]->percent)->toBe(25.0);
+    expect($dto->percentOwned[2]->percent)->toBe(25.0);
+    expect($dto->percentOwned[3]->percent)->toBe(25.0);
+});
 
-    /** @test */
-    public function it_correctly_maps_ownership_from_asset()
-    {
-        $asset = Asset::factory()
-            ->hasAttached(Person::factory())
-            ->hasAttached(Business::factory())
-            ->create();
+it('correctly maps ownership from asset', function () {
+    $asset = Asset::factory()
+        ->hasAttached(Person::factory())
+        ->hasAttached(Business::factory())
+        ->create();
 
-        $dto = OwnershipType::fromAsset($asset);
+    $dto = OwnershipType::fromAsset($asset);
 
-        $this->assertCount(2, $dto->percentOwned);
+    expect($dto->percentOwned)->toHaveCount(2);
 
-        $this->assertValidUlid($dto->percentOwned[0]->UniqueID);
-        $this->assertValidUlid($dto->percentOwned[1]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[0]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[1]->UniqueID);
 
-        $this->assertSame(ModelStore::get($asset->people->first()), $dto->percentOwned[0]->reference);
-        $this->assertSame(50.0, $dto->percentOwned[0]->percent);
+    expect($dto->percentOwned[0]->reference)->toBe(ModelStore::get($asset->people->first()));
+    expect($dto->percentOwned[0]->percent)->toBe(50.0);
 
-        $this->assertSame(ModelStore::get($asset->businesses->first()), $dto->percentOwned[1]->reference);
-        $this->assertSame(50.0, $dto->percentOwned[1]->percent);
-    }
+    expect($dto->percentOwned[1]->reference)->toBe(ModelStore::get($asset->businesses->first()));
+    expect($dto->percentOwned[1]->percent)->toBe(50.0);
+});
 
-    /** @test */
-    public function it_correctly_maps_ownership_from_liability()
-    {
-        $liability = Liability::factory()
-            ->hasAttached(Person::factory())
-            ->hasAttached(Business::factory())
-            ->create();
+it('correctly maps ownership from liability', function () {
+    $liability = Liability::factory()
+        ->hasAttached(Person::factory())
+        ->hasAttached(Business::factory())
+        ->create();
 
-        $dto = OwnershipType::fromLiability($liability);
+    $dto = OwnershipType::fromLiability($liability);
 
-        $this->assertCount(2, $dto->percentOwned);
+    expect($dto->percentOwned)->toHaveCount(2);
 
-        $this->assertValidUlid($dto->percentOwned[0]->UniqueID);
-        $this->assertValidUlid($dto->percentOwned[1]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[0]->UniqueID);
+    $this->assertValidUlid($dto->percentOwned[1]->UniqueID);
 
-        $this->assertSame(ModelStore::get($liability->people->first()), $dto->percentOwned[0]->reference);
-        $this->assertSame(50.0, $dto->percentOwned[0]->percent);
+    expect($dto->percentOwned[0]->reference)->toBe(ModelStore::get($liability->people->first()));
+    expect($dto->percentOwned[0]->percent)->toBe(50.0);
 
-        $this->assertSame(ModelStore::get($liability->businesses->first()), $dto->percentOwned[1]->reference);
-        $this->assertSame(50.0, $dto->percentOwned[1]->percent);
-    }
+    expect($dto->percentOwned[1]->reference)->toBe(ModelStore::get($liability->businesses->first()));
+    expect($dto->percentOwned[1]->percent)->toBe(50.0);
+});
 
-    /** @test */
-    public function it_correctly_maps_ownership_from_purchase()
-    {
-        $purchase = Purchase::factory()
-            ->for(Application::factory()
-                ->has(Loan::factory())
-            )
-            ->create();
+it('correctly maps ownership from purchase', function () {
+    $purchase = Purchase::factory()
+        ->for(Application::factory()
+            ->has(Loan::factory())
+        )
+        ->create();
 
-        $dto = OwnershipType::fromPurchase($purchase);
+    $dto = OwnershipType::fromPurchase($purchase);
 
-        $this->assertCount(1, $dto->percentOwned);
-        $this->assertSame(ModelStore::get($purchase->application->loan), $dto->percentOwned[0]->reference);
-        $this->assertSame(100.0, $dto->percentOwned[0]->percent);
-    }
-}
+    expect($dto->percentOwned)->toHaveCount(1);
+    expect($dto->percentOwned[0]->reference)->toBe(ModelStore::get($purchase->application->loan));
+    expect($dto->percentOwned[0]->percent)->toBe(100.0);
+});

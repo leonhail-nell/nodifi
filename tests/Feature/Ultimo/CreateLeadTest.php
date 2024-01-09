@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Ultimo;
 
 use App\Jobs\Ultimo\PushLeadToUltimo;
@@ -9,31 +11,25 @@ use App\Models\Ultimo\Lead as UltimoLead;
 use App\User;
 use Tests\TenantedTestCase;
 
-class CreateLeadTest extends TenantedTestCase
-{
-    /**
-     * @test
-     *
-     * @group SalesforceUltimo
-     * */
-    public function it_pushes_a_lead_into_salesforce()
-    {
-        $lead = Lead::factory()->withApplication()->create(['finance_for_business_purposes' => 'No']);
+uses(TenantedTestCase::class)
+    ->group('SalesforceUltimo');
 
-        $owner = User::factory()->create();
-        $ownerGroup = Group::factory()->create();
+it('pushes a lead into salesforce', function () {
+    $lead = Lead::factory()->withApplication()->create(['finance_for_business_purposes' => 'No']);
 
-        $salesforceGroup = Group::factory()->create(['id' => 2]);
+    $owner = User::factory()->create();
+    $ownerGroup = Group::factory()->create();
 
-        $lead->application->forceFill([
-            'owner_user_id' => $owner->id,
-            'group_id' => $ownerGroup->id,
-        ])->save();
+    $salesforceGroup = Group::factory()->create(['id' => 2]);
 
-        PushLeadToUltimo::dispatchSync($lead, $salesforceGroup);
+    $lead->application->forceFill([
+        'owner_user_id' => $owner->id,
+        'group_id' => $ownerGroup->id,
+    ])->save();
 
-        $this->assertNotNull($sfLead = UltimoLead::where('NodifiApplicationExternalID__c', $lead->application->guid)->first());
-        $this->assertEquals($owner->id, $sfLead->NodifiIntroducer__c);
-        $this->assertEquals($ownerGroup->id, $sfLead->NodifiIntroducerGroup__c);
-    }
-}
+    PushLeadToUltimo::dispatchSync($lead, $salesforceGroup);
+
+    $this->assertNotNull($sfLead = UltimoLead::where('NodifiApplicationExternalID__c', $lead->application->guid)->first());
+    $this->assertEquals($owner->id, $sfLead->NodifiIntroducer__c);
+    $this->assertEquals($ownerGroup->id, $sfLead->NodifiIntroducerGroup__c);
+})->skip(fn () => config('salesforce.api_disabled'));

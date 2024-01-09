@@ -7,65 +7,51 @@ use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class UserTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+)->group('Contract');
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    Passport::actingAs($this->resolveActor('admin'));
+});
 
-        Passport::actingAs($this->resolveActor('admin'));
-    }
+it('returns the paginated list of users', function (): void {
+    $this
+        ->withResourceType('users')
+        ->doSearch()
+        ->assertOk()
+        ->assertJsonSchema('schemas/user.index.json');
+});
 
-    /** @test */
-    public function it_returns_the_paginated_list_of_users(): void
-    {
-        $this
-            ->withResourceType('users')
-            ->doSearch()
-            ->assertOk()
-            ->assertJsonSchema('schemas/user.index.json');
-    }
+it('checks the schema format of a single user', function (): void {
+    /** @var \App\User $user */
+    $user = User::factory()->create();
 
-    /** @test */
-    public function it_checks_the_schema_format_of_a_single_user(): void
-    {
-        /** @var \App\User $user */
-        $user = User::factory()->create();
+    $this
+        ->withResourceType('users')
+        ->doRead($user->getKey())
+        ->assertOk()
+        ->assertFetchedOne($user)
+        ->assertJsonSchema('schemas/user.show.json');
+});
 
-        $this
-            ->withResourceType('users')
-            ->doRead($user->getKey())
-            ->assertOk()
-            ->assertFetchedOne($user)
-            ->assertJsonSchema('schemas/user.show.json');
-    }
+it('sets valid active enum values', function (?int $active): void {
+    /** @var \App\User $user */
+    $user = User::factory()->create([
+        'active' => $active,
+    ]);
 
-    /**
-     * @test
-     *
-     * @dataProvider activeDataProvider
-     */
-    public function it_sets_valid_active_enum_values(?int $active): void
-    {
-        /** @var \App\User $user */
-        $user = User::factory()->create([
-            'active' => $active,
-        ]);
+    $this
+        ->withResourceType('users')
+        ->doRead($user->getKey())
+        ->assertOk()
+        ->assertFetchedOne($user)
+        ->assertJsonSchema('schemas/user.show.json');
+})->with('activeDataProvider');
 
-        $this
-            ->withResourceType('users')
-            ->doRead($user->getKey())
-            ->assertOk()
-            ->assertFetchedOne($user)
-            ->assertJsonSchema('schemas/user.show.json');
-    }
-
-    public function activeDataProvider(): iterable
-    {
-        yield 'Active' => [1];
-        yield 'Inactive' => [0];
-        yield 'Null' => [null];
-    }
-}
+dataset('activeDataProvider', function () {
+    yield 'Active' => [1];
+    yield 'Inactive' => [0];
+    yield 'Null' => [null];
+});

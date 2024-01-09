@@ -17,7 +17,7 @@ class DataHelpersTest extends TestCase
         $this->assertEqualsCanonicalizing($expected, DataHelpers::removeEmptyItemsFromArray($input));
     }
 
-    public function emptyItemsArrayProvider(): iterable
+    public static function emptyItemsArrayProvider(): iterable
     {
         yield 'All empty items' => [
             ['first' => ' ', 'second' => '', 'third' => null],

@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\DependentsType;
 use App\Models\Application\Person;
@@ -8,82 +8,68 @@ use Tests\Concerns\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class DependentsTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_dependents()
-    {
-        $dto = DependentsType::fromPerson(Person::factory()->make([
-            'number_of_dependants' => 2,
-            'age_of_dependants' => '2,4',
-        ]));
+it('correctly maps dependents', function () {
+    $dto = DependentsType::fromPerson(Person::factory()->make([
+        'number_of_dependants' => 2,
+        'age_of_dependants' => '2,4',
+    ]));
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertEquals(2, $dto->numberOfDependents);
-        $this->assertCount(2, $dto->dependentList->dependent);
-        $this->assertSame(2, $dto->dependentList->dependent[0]->age);
-        $this->assertSame(4, $dto->dependentList->dependent[1]->age);
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->numberOfDependents)->toEqual(2);
+    expect($dto->dependentList->dependent)->toHaveCount(2);
+    expect($dto->dependentList->dependent[0]->age)->toBe(2);
+    expect($dto->dependentList->dependent[1]->age)->toBe(4);
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_serialises_dependents()
-    {
-        $dto = DependentsType::fromPerson(Person::factory()->make([
-            'number_of_dependants' => 2,
-            'age_of_dependants' => '2,4',
-        ]));
+it('correctly serialises dependents', function () {
+    $dto = DependentsType::fromPerson(Person::factory()->make([
+        'number_of_dependants' => 2,
+        'age_of_dependants' => '2,4',
+    ]));
 
-        tap($dto->toArray(), function (array $dto) {
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertSame(2, $dto['NumberOfDependents']);
-            $this->assertCount(2, $dto['DependentList']['Dependent']);
-            $this->assertSame(2, $dto['DependentList']['Dependent'][0]['Age']);
-            $this->assertSame(4, $dto['DependentList']['Dependent'][1]['Age']);
-        });
-    }
+    tap($dto->toArray(), function (array $dto) {
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['NumberOfDependents'])->toBe(2);
+        expect($dto['DependentList']['Dependent'])->toHaveCount(2);
+        expect($dto['DependentList']['Dependent'][0]['Age'])->toBe(2);
+        expect($dto['DependentList']['Dependent'][1]['Age'])->toBe(4);
+    });
+});
 
-    /** @test */
-    public function it_correctly_maps_dependents_when_there_are_none()
-    {
-        $dto = DependentsType::fromPerson(Person::factory()->make([
-            'number_of_dependants' => null,
-            'age_of_dependants' => null,
-        ]));
+it('correctly maps dependents when there are none', function () {
+    $dto = DependentsType::fromPerson(Person::factory()->make([
+        'number_of_dependants' => null,
+        'age_of_dependants' => null,
+    ]));
 
-        $this->assertValidUlid($dto->UniqueID);
-        $this->assertEquals(0, $dto->numberOfDependents);
-        $this->assertNull($dto->dependentList);
+    $this->assertValidUlid($dto->UniqueID);
+    expect($dto->numberOfDependents)->toEqual(0);
+    expect($dto->dependentList)->toBeNull();
 
-        $this->assertMatchesXmlSnapshot(
-            $this->xmlWithoutUniqueIdentifiers($dto->toArray())
-        );
-    }
+    expect(
+        $this->xmlWithoutUniqueIdentifiers($dto->toArray())
+    )->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_correctly_serialises_dependents_where_there_are_none()
-    {
-        $dto = DependentsType::fromPerson(Person::factory()->make([
-            'number_of_dependants' => null,
-            'age_of_dependants' => null,
-        ]));
+it('correctly serialises dependents where there are none', function () {
+    $dto = DependentsType::fromPerson(Person::factory()->make([
+        'number_of_dependants' => null,
+        'age_of_dependants' => null,
+    ]));
 
-        tap($dto->toArray(), function (array $dto) {
-            $this->assertValidUlid($dto['_attributes']['UniqueID']);
-            $this->assertSame(0, $dto['NumberOfDependents']);
-            $this->assertArrayNotHasKey('DependentList', $dto);
-        });
-    }
-}
+    tap($dto->toArray(), function (array $dto) {
+        $this->assertValidUlid($dto['_attributes']['UniqueID']);
+        expect($dto['NumberOfDependents'])->toBe(0);
+        $this->assertArrayNotHasKey('DependentList', $dto);
+    });
+});

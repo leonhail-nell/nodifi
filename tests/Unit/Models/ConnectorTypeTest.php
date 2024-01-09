@@ -1,83 +1,75 @@
 <?php
 
-namespace Tests\Unit\Models;
+declare(strict_types=1);
 
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\ConnectorType;
 use App\Models\Application\LenderQuoteAlgorithm;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-/**
- * @group LenderConnectors
- */
-class ConnectorTypeTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_returns_only_active_connector_types(): void
-    {
-        ConnectorType::factory()->active()->create([
-            'name' => 'The active one',
-        ]);
+uses(
+    TenantedTestCase::class,
+    MocksSnowflakes::class,
+)->group('LenderConnectors');
 
-        ConnectorType::factory()->inactive()->create([
-            'name' => 'The inactive one',
-        ]);
+it('returns only active connector types', function () {
+    ConnectorType::factory()->active()->create([
+        'name' => 'The active one',
+    ]);
 
-        $this->assertTrue(
-            ConnectorType::active()->where('name', 'The active one')->exists()
-        );
+    ConnectorType::factory()->inactive()->create([
+        'name' => 'The inactive one',
+    ]);
 
-        $this->assertTrue(
-            ConnectorType::active()->where('name', 'The inactive one')->doesntExist()
-        );
-    }
+    $this->assertTrue(
+        ConnectorType::active()->where('name', 'The active one')->exists()
+    );
 
-    /** @test */
-    public function it_identifies_a_connector_type_from_a_lender_quote_algorithm(): void
-    {
-        /** @var \App\Models\Application\ConnectorType $connectorType */
-        $connectorType = ConnectorType::factory()->active()->create([
-            'name' => 'The LQA connector type',
-        ]);
+    $this->assertTrue(
+        ConnectorType::active()->where('name', 'The inactive one')->doesntExist()
+    );
+});
 
-        /** @var \App\Models\Application\LenderQuoteAlgorithm $lenderQuoteAlgorithm */
-        $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create([
-            'slug' => 'the-lender-quote-algorithm',
-        ]);
-        $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
+it('identifies a connector type from a lender quote algorithm', function () {
+    /** @var \App\Models\Application\ConnectorType $connectorType */
+    $connectorType = ConnectorType::factory()->active()->create([
+        'name' => 'The LQA connector type',
+    ]);
 
-        $this->assertTrue(
-            ConnectorType::forLenderQuoteAlgorithm($lenderQuoteAlgorithm)->is($connectorType)
-        );
-    }
+    /** @var \App\Models\Application\LenderQuoteAlgorithm $lenderQuoteAlgorithm */
+    $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create([
+        'slug' => 'the-lender-quote-algorithm',
+    ]);
+    $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
 
-    /** @test */
-    public function it_identifies_a_connector_type_from_a_lender_quote_algorithm_slug_string(): void
-    {
-        /** @var \App\Models\Application\ConnectorType $connectorType */
-        $connectorType = ConnectorType::factory()->active()->create([
-            'name' => 'The LQA connector type',
-        ]);
+    $this->assertTrue(
+        ConnectorType::forLenderQuoteAlgorithm($lenderQuoteAlgorithm)->is($connectorType)
+    );
+});
 
-        $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create([
-            'slug' => 'the-lender-quote-algorithm',
-        ]);
-        $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
+it('identifies a connector type from a lender quote algorithm slug string', function () {
+    /** @var \App\Models\Application\ConnectorType $connectorType */
+    $connectorType = ConnectorType::factory()->active()->create([
+        'name' => 'The LQA connector type',
+    ]);
 
-        $this->assertTrue(
-            ConnectorType::forLenderQuoteAlgorithm('the-lender-quote-algorithm')->is($connectorType)
-        );
-    }
+    $lenderQuoteAlgorithm = LenderQuoteAlgorithm::factory()->create([
+        'slug' => 'the-lender-quote-algorithm',
+    ]);
+    $lenderQuoteAlgorithm->lenderSubmissionConnectorType()->associate($connectorType)->save();
 
-    /** @test */
-    public function it_makes_credentials(): void
-    {
-        $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
-        $credentials = $connectorType->makeCredentials([
-            'partner-id' => 'lorem',
-            'broker-email' => 'dolor@sit',
-        ]);
+    $this->assertTrue(
+        ConnectorType::forLenderQuoteAlgorithm('the-lender-quote-algorithm')->is($connectorType)
+    );
+});
 
-        $this->assertInstanceOf(Credentials::class, $credentials);
-    }
-}
+it('makes credentials', function () {
+    $connectorType = ConnectorType::firstWhere('slug', ConnectorType::PLENTI_SECURED);
+    $credentials = $connectorType->makeCredentials([
+        'partner-id' => 'lorem',
+        'broker-email' => 'dolor@sit',
+    ]);
+
+    $this->assertInstanceOf(Credentials::class, $credentials);
+});

@@ -23,7 +23,7 @@ class AbnTest extends TenantedTestCase
         );
     }
 
-    public function abnProvider(): array
+    public static function abnProvider(): array
     {
         return [
             'Too short' => ['123', false],

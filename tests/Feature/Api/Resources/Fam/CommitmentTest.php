@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Feature\Api\Resources\Fam;
+declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -16,59 +16,29 @@ use Database\Seeders\Terms\TermSeeder;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-class CommitmentTest extends TenantedTestCase
-{
-    use MakesJsonApiRequests;
+uses(
+    TenantedTestCase::class,
+    MakesJsonApiRequests::class,
+);
 
-    protected function setUp(): void
-    {
-        parent::setUp();
+beforeEach(function () {
+    $this->actor = $this->resolveActor('admin');
 
-        $this->actor = $this->resolveActor('admin');
+    Passport::actingAs($this->actor);
+});
 
-        Passport::actingAs($this->actor);
-    }
+it('can create commitment without specific committed data', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
 
-    /** @test */
-    public function it_can_create_commitment_without_specific_committed_data(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
 
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-users' => [
-                        'data' => [
-                            [
-                                'type' => 'users',
-                                'id' => (string) $this->actor->id,
-                            ],
-                        ],
-                    ],
-                ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -91,45 +61,49 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ]);
-
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->exists()
-        );
-    }
-
-    /** @test */
-    public function it_can_create_commitments_without_committed_people(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-users' => [
+                'data' => [
+                    [
+                        'type' => 'users',
+                        'id' => (string) $this->actor->id,
+                    ],
+                ],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('can create commitments without committed people', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -144,46 +118,44 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-                'committed-people' => [
-                    'data' => [],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
                 ],
-            ]);
-
-        $this->assertTrue(Commitment::where('application_id', $application->getKey())->exists());
-    }
-
-    /** @test */
-    public function it_can_create_commitments_without_committed_businesses(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-people' => [
+                'data' => [],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('can create commitments without committed businesses', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -198,46 +170,44 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-                'committed-businesses' => [
-                    'data' => [],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
                 ],
-            ]);
-
-        $this->assertTrue(Commitment::where('application_id', $application->getKey())->exists());
-    }
-
-    /** @test */
-    public function it_can_create_commitments_without_committed_users(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-businesses' => [
+                'data' => [],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('can create commitments without committed users', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -252,62 +222,52 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-                'committed-users' => [
-                    'data' => [],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
                 ],
-            ]);
-
-        $this->assertTrue(Commitment::where('application_id', $application->getKey())->exists());
-    }
-
-    /** @test */
-    public function it_should_be_able_to_create_commitment_for_one_application_with_one_people_entity(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(
-                Kind::make()->forceFill(['id' => (string) Part::applicant()])
-            )->save();
-        });
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-people' => [
-                        'data' => [
-                            [
-                                'type' => 'people',
-                                'id' => (string) $primary->getKey(),
-                            ],
-                        ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-users' => [
+                'data' => [],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('should be able to create commitment for one application with one people entity', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(
+            Kind::make()->forceFill(['id' => (string) Part::applicant()])
+        )->save();
+    });
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -330,73 +290,65 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ]);
-
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->exists()
-        );
-    }
-
-    /** @test */
-    public function it_should_be_able_to_create_commitment_for_one_application_with_more_than_one_people_entity(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $kind = Kind::make()->forceFill(['id' => Part::applicant()]);
-
-        /** @var \App\Models\Application\Lender $primary */
-        $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) use ($kind) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate($kind)->save();
-        });
-
-        /** @var \App\Models\Application\Lender $nonPrimary */
-        $nonPrimary = tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) use ($kind) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate($kind)->save();
-        });
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-people' => [
-                        'data' => [
-                            [
-                                'type' => 'people',
-                                'id' => (string) $primary->getKey(),
-                            ],
-                            [
-                                'type' => 'people',
-                                'id' => (string) $nonPrimary->getKey(),
-                            ],
-                        ],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-people' => [
+                'data' => [
+                    [
+                        'type' => 'people',
+                        'id' => (string) $primary->getKey(),
+                    ],
+                ],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('should be able to create commitment for one application with more than one people entity', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $kind = Kind::make()->forceFill(['id' => Part::applicant()]);
+
+    /** @var \App\Models\Application\Lender $primary */
+    $primary = tap($application->people()->create(['last_name' => 'Doe']), function (Person $person) use ($kind) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate($kind)->save();
+    });
+
+    /** @var \App\Models\Application\Lender $nonPrimary */
+    $nonPrimary = tap($application->people()->create(['first_name' => 'Jane', 'last_name' => 'Doe']), function (Person $person) use ($kind) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate($kind)->save();
+    });
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -423,62 +375,62 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ]);
-
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->exists()
-        );
-    }
-
-    /** @test */
-    public function it_should_be_able_to_create_commitment_for_business_entity(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        /** @var \App\Models\Application\Person $primary */
-        $primary = tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate(
-                Kind::make()->forceFill(['id' => Part::applicant()])
-            )->save();
-        });
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-businesses' => [
-                        'data' => [
-                            [
-                                'type' => 'businesses',
-                                'id' => (string) $primary->getKey(),
-                            ],
-                        ],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-people' => [
+                'data' => [
+                    [
+                        'type' => 'people',
+                        'id' => (string) $primary->getKey(),
+                    ],
+                    [
+                        'type' => 'people',
+                        'id' => (string) $nonPrimary->getKey(),
+                    ],
+                ],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('should be able to create commitment for business entity', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    /** @var \App\Models\Application\Person $primary */
+    $primary = tap($application->businesses()->create(['business_legal_name' => 'ABC Company']), function (Business $business) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $business->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate(
+            Kind::make()->forceFill(['id' => Part::applicant()])
+        )->save();
+    });
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -501,130 +453,94 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ]);
-
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->exists()
-        );
-    }
-
-    /** @test */
-    public function it_should_be_able_to_create_commitment_for_multilpe_entity_types(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term1 */
-        $term1 = Term::factory()->create();
-
-        /** @var \App\Models\Application\Term $term2 */
-        $term2 = Term::factory()->create();
-
-        /** @var \App\Models\Application\Kind $kind */
-        $kind = Kind::make()->forceFill(['id' => Part::applicant()]);
-
-        /** @var \App\Models\Application\Person $peoplePrimary */
-        $peoplePrimary = tap($application->people()->create([
-            'last_name' => 'Doe',
-        ]), function (Person $person) use ($kind) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate($kind)->save();
-        });
-
-        /** @var \App\Models\Application\Person $peopleNonPrimary */
-        $peopleNonPrimary = tap($application->people()->create([
-            'first_name' => 'Jane',
-            'last_name' => 'Doe',
-        ]), function (Person $person) use ($kind) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $person->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate($kind)->save();
-        });
-
-        /** @var \App\Models\Application\Business $businessPrimary */
-        $businessPrimary = tap($application->businesses()->create([
-            'business_legal_name' => 'ABC Company',
-        ]), function (Business $business) use ($kind) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $business->parentParts()->create(['priority' => 1]);
-            $part->kind()->associate($kind)->save();
-        });
-
-        /** @var \App\Models\Application\Business $businessNonPrimary */
-        $businessNonPrimary = tap($application->businesses()->create([
-            'business_legal_name' => 'ABC Company',
-        ]), function (Business $business) use ($kind) {
-            /** @var \App\Models\Application\Part $part */
-            $part = $business->parentParts()->create(['priority' => 2]);
-            $part->kind()->associate($kind)->save();
-        });
-
-        $user = User::max('id');
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term1->getKey(),
-                            ],
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term2->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-people' => [
-                        'data' => [
-                            [
-                                'type' => 'people',
-                                'id' => (string) $peoplePrimary->getKey(),
-                            ],
-                            [
-                                'type' => 'people',
-                                'id' => (string) $peopleNonPrimary->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-businesses' => [
-                        'data' => [
-                            [
-                                'type' => 'businesses',
-                                'id' => (string) $businessPrimary->getKey(),
-                            ],
-                            [
-                                'type' => 'businesses',
-                                'id' => (string) $businessNonPrimary->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-users' => [
-                        'data' => [
-                            [
-                                'type' => 'users',
-                                'id' => (string) $user,
-                            ],
-                            [
-                                'type' => 'users',
-                                'id' => (string) $this->actor->id,
-                            ],
-                        ],
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term->getKey(),
                     ],
                 ],
-            ])
-            ->assertStatus(201)
-            ->assertJsonFragment([
+            ],
+            'committed-businesses' => [
+                'data' => [
+                    [
+                        'type' => 'businesses',
+                        'id' => (string) $primary->getKey(),
+                    ],
+                ],
+            ],
+        ]);
+
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
+
+it('should be able to create commitment for multilpe entity types', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term1 */
+    $term1 = Term::factory()->create();
+
+    /** @var \App\Models\Application\Term $term2 */
+    $term2 = Term::factory()->create();
+
+    /** @var \App\Models\Application\Kind $kind */
+    $kind = Kind::make()->forceFill(['id' => Part::applicant()]);
+
+    /** @var \App\Models\Application\Person $peoplePrimary */
+    $peoplePrimary = tap($application->people()->create([
+        'last_name' => 'Doe',
+    ]), function (Person $person) use ($kind) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate($kind)->save();
+    });
+
+    /** @var \App\Models\Application\Person $peopleNonPrimary */
+    $peopleNonPrimary = tap($application->people()->create([
+        'first_name' => 'Jane',
+        'last_name' => 'Doe',
+    ]), function (Person $person) use ($kind) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $person->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate($kind)->save();
+    });
+
+    /** @var \App\Models\Application\Business $businessPrimary */
+    $businessPrimary = tap($application->businesses()->create([
+        'business_legal_name' => 'ABC Company',
+    ]), function (Business $business) use ($kind) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $business->parentParts()->create(['priority' => 1]);
+        $part->kind()->associate($kind)->save();
+    });
+
+    /** @var \App\Models\Application\Business $businessNonPrimary */
+    $businessNonPrimary = tap($application->businesses()->create([
+        'business_legal_name' => 'ABC Company',
+    ]), function (Business $business) use ($kind) {
+        /** @var \App\Models\Application\Part $part */
+        $part = $business->parentParts()->create(['priority' => 2]);
+        $part->kind()->associate($kind)->save();
+    });
+
+    $user = User::max('id');
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
                 'application' => [
                     'data' => [
                         'type' => 'applications',
@@ -679,289 +595,311 @@ class CommitmentTest extends TenantedTestCase
                         ],
                     ],
                 ],
-            ]);
+            ],
+        ])
+        ->assertStatus(201)
+        ->assertJsonFragment([
+            'application' => [
+                'data' => [
+                    'type' => 'applications',
+                    'id' => (string) $application->getKey(),
+                ],
+            ],
+            'terms' => [
+                'data' => [
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term1->getKey(),
+                    ],
+                    [
+                        'type' => 'terms',
+                        'id' => (string) $term2->getKey(),
+                    ],
+                ],
+            ],
+            'committed-people' => [
+                'data' => [
+                    [
+                        'type' => 'people',
+                        'id' => (string) $peoplePrimary->getKey(),
+                    ],
+                    [
+                        'type' => 'people',
+                        'id' => (string) $peopleNonPrimary->getKey(),
+                    ],
+                ],
+            ],
+            'committed-businesses' => [
+                'data' => [
+                    [
+                        'type' => 'businesses',
+                        'id' => (string) $businessPrimary->getKey(),
+                    ],
+                    [
+                        'type' => 'businesses',
+                        'id' => (string) $businessNonPrimary->getKey(),
+                    ],
+                ],
+            ],
+            'committed-users' => [
+                'data' => [
+                    [
+                        'type' => 'users',
+                        'id' => (string) $user,
+                    ],
+                    [
+                        'type' => 'users',
+                        'id' => (string) $this->actor->id,
+                    ],
+                ],
+            ],
+        ]);
 
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->exists()
-        );
-    }
+    expect(Commitment::where('application_id', $application->getKey())->exists())->toBeTrue();
+});
 
-    /** @test */
-    public function it_will_not_create_commitment_with_invalid_application(): void
-    {
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
+it('will not create commitment with invalid application', function () {
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
 
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => 'i-do-not-exist',
+                    ],
+                ],
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
+                            'id' => (string) $term->getKey(),
+                        ],
+                    ],
+                ],
+            ],
+        ])
+        ->assertNotFound();
+
+    expect(Commitment::where('application_id', 'i-do-not-exist')->doesntExist())->toBeTrue();
+});
+
+it('will not create commitment with invalid terms', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
+                    ],
+                ],
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
                             'id' => 'i-do-not-exist',
                         ],
                     ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
+                ],
+            ],
+        ])
+        ->assertNotFound();
+
+    expect(Commitment::where('application_id', $application->getKey())->doesntExist())->toBeTrue();
+});
+
+it('will not create commitment with invalid people entity', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
+
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
+
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
+                    ],
+                ],
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
+                            'id' => (string) $term->getKey(),
                         ],
                     ],
                 ],
-            ])
-            ->assertNotFound();
-
-        $this->assertTrue(
-            Commitment::where('application_id', 'i-do-not-exist')->doesntExist()
-        );
-    }
-
-    /** @test */
-    public function it_will_not_create_commitment_with_invalid_terms(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => 'i-do-not-exist',
-                            ],
+                'committed-people' => [
+                    'data' => [
+                        [
+                            'type' => 'people',
+                            'id' => 'i-do-not-exist',
                         ],
                     ],
                 ],
-            ])
-            ->assertNotFound();
+            ],
+        ])
+        ->assertNotFound();
 
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->doesntExist()
-        );
-    }
+    expect(Commitment::where('application_id', $application->getKey())->doesntExist())->toBeTrue();
+});
 
-    /** @test */
-    public function it_will_not_create_commitment_with_invalid_people_entity(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
+it('will not create commitment with invalid business entity', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
 
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
 
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
                     ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-people' => [
-                        'data' => [
-                            [
-                                'type' => 'people',
-                                'id' => 'i-do-not-exist',
-                            ],
+                ],
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
+                            'id' => (string) $term->getKey(),
                         ],
                     ],
                 ],
-            ])
-            ->assertNotFound();
-
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->doesntExist()
-        );
-    }
-
-    /** @test */
-    public function it_will_not_create_commitment_with_invalid_business_entity(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
-
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
-                    ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-businesses' => [
-                        'data' => [
-                            [
-                                'type' => 'businesses',
-                                'id' => 'i-do-not-exist',
-                            ],
+                'committed-businesses' => [
+                    'data' => [
+                        [
+                            'type' => 'businesses',
+                            'id' => 'i-do-not-exist',
                         ],
                     ],
                 ],
-            ])
-            ->assertNotFound();
+            ],
+        ])
+        ->assertNotFound();
 
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->doesntExist()
-        );
-    }
+    expect(Commitment::where('application_id', $application->getKey())->doesntExist())->toBeTrue();
+});
 
-    /** @test */
-    public function it_will_not_create_commitment_with_invalid_users_entity(): void
-    {
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->create();
+it('will not create commitment with invalid users entity', function () {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->create();
 
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::factory()->create();
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::factory()->create();
 
-        $this
-            ->withResourceType('commitments')
-            ->doCreate([
-                'type' => 'commitments',
-                'relationships' => [
-                    'application' => [
-                        'data' => [
-                            'type' => 'applications',
-                            'id' => (string) $application->getKey(),
-                        ],
+    $this
+        ->withResourceType('commitments')
+        ->doCreate([
+            'type' => 'commitments',
+            'relationships' => [
+                'application' => [
+                    'data' => [
+                        'type' => 'applications',
+                        'id' => (string) $application->getKey(),
                     ],
-                    'terms' => [
-                        'data' => [
-                            [
-                                'type' => 'terms',
-                                'id' => (string) $term->getKey(),
-                            ],
-                        ],
-                    ],
-                    'committed-users' => [
-                        'data' => [
-                            [
-                                'type' => 'users',
-                                'id' => 'i-do-not-exist',
-                            ],
+                ],
+                'terms' => [
+                    'data' => [
+                        [
+                            'type' => 'terms',
+                            'id' => (string) $term->getKey(),
                         ],
                     ],
                 ],
-            ])
-            ->assertNotFound();
-
-        $this->assertTrue(
-            Commitment::where('application_id', $application->getKey())->doesntExist()
-        );
-    }
-
-    /** @test */
-    public function it_should_not_be_able_to_update_any_commitment(): void
-    {
-        /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = Commitment::factory()->withTerms()->create();
-
-        $this
-            ->withResourceType('commitments')
-            ->doUpdate([
-                'type' => 'commitments',
-                'id' => (string) $commitment->getKey(),
-                'attributes' => [
-                    'committer_user_id' => (string) $this->actor->id,
+                'committed-users' => [
+                    'data' => [
+                        [
+                            'type' => 'users',
+                            'id' => 'i-do-not-exist',
+                        ],
+                    ],
                 ],
-            ])
-            ->assertForbidden();
-    }
+            ],
+        ])
+        ->assertNotFound();
 
-    /** @test */
-    public function it_should_not_be_able_to_delete_any_commitment(): void
-    {
-        /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = Commitment::factory()->withTerms()->create();
+    expect(Commitment::where('application_id', $application->getKey())->doesntExist())->toBeTrue();
+});
 
-        $this
-            ->withResourceType('commitments')
-            ->doDelete($commitment->getKey())
-            ->assertForbidden();
-    }
+it('should not be able to update any commitment', function () {
+    /** @var \App\Models\Application\Commitment $commitment */
+    $commitment = Commitment::factory()->withTerms()->create();
 
-    /**
-     * @test
-     *
-     * @dataProvider termAndTermGroupProvider
-     */
-    public function it_should_be_able_to_get_the_correct_committed_terms_of_the_user_in_the_application_using_term_group(
-        string $selectedLenderQuoteAlgorithmSlug,
-        string $termSlug
-    ): void {
-        $this->seed(TermSeeder::class);
+    $this
+        ->withResourceType('commitments')
+        ->doUpdate([
+            'type' => 'commitments',
+            'id' => (string) $commitment->getKey(),
+            'attributes' => [
+                'committer_user_id' => (string) $this->actor->id,
+            ],
+        ])
+        ->assertForbidden();
+});
 
-        /** @var \App\Models\Application\Application $application */
-        $application = Application::factory()->withLoan()->create([
-            'owner_user_id' => $this->actor->id,
-        ]);
+it('should not be able to delete any commitment', function () {
+    /** @var \App\Models\Application\Commitment $commitment */
+    $commitment = Commitment::factory()->withTerms()->create();
 
-        /** @var \App\Models\Application\Loan $loan */
-        $loan = Loan::firstWhere('application_id', $application->id);
-        $loan->update(['selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug]);
+    $this
+        ->withResourceType('commitments')
+        ->doDelete($commitment->getKey())
+        ->assertForbidden();
+});
 
-        /** @var \App\Models\Application\Term $term */
-        $term = Term::firstWhere('slug', $termSlug);
+it('should be able to get the correct committed terms of the user in the application using term group', function (string $selectedLenderQuoteAlgorithmSlug, string $termSlug) {
+    $this->seed(TermSeeder::class);
 
-        /** @var \App\Models\Application\Commitment $commitment */
-        $commitment = $application->commitments()->save(
-            Commitment::factory()->make([
-                'committer_user_id' => $application->owner_user_id,
-                'application_id' => $application->id,
-            ])
-        );
-        $commitment->terms()->sync([$term->getKey()]);
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
 
-        $commitment_data = $this
-            ->withResourceType('commitments')
-            ->doRead($commitment->getKey());
+    /** @var \App\Models\Application\Loan $loan */
+    $loan = Loan::firstWhere('application_id', $application->id);
+    $loan->update(['selected_lender_quote_algorithm_slug' => $selectedLenderQuoteAlgorithmSlug]);
 
-        $this->assertEquals($term->getKey(), $commitment_data->json('data.relationships.terms.data.0.id'));
-    }
+    /** @var \App\Models\Application\Term $term */
+    $term = Term::firstWhere('slug', $termSlug);
 
-    public function termAndTermGroupProvider(): iterable
-    {
-        yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
-        yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
-        yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
-    }
-}
+    /** @var \App\Models\Application\Commitment $commitment */
+    $commitment = $application->commitments()->save(
+        Commitment::factory()->make([
+            'committer_user_id' => $application->owner_user_id,
+            'application_id' => $application->id,
+        ])
+    );
+    $commitment->terms()->sync([$term->getKey()]);
+
+    $commitment_data = $this
+        ->withResourceType('commitments')
+        ->doRead($commitment->getKey());
+
+    expect($commitment_data->json('data.relationships.terms.data.0.id'))->toEqual($term->getKey());
+})->with('termAndTermGroupProvider');
+
+dataset('termAndTermGroupProvider', function () {
+    yield 'Now Finance' => ['api-personal-now-finance', 'now-accuracy-001'];
+    yield 'Society One' => ['api-personal-society-one', 'society-credit-check-001'];
+    yield 'Plenti' => ['api-personal-plenti', 'plenti-privacy-001'];
+});

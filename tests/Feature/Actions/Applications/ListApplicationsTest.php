@@ -330,7 +330,7 @@ class ListApplicationsTest extends TenantedTestCase
         $this->assertEquals(2, $applications->toArray()['meta']['last_page']);
     }
 
-    public function applicationListDataProvider(): iterable
+    public static function applicationListDataProvider(): iterable
     {
         yield 'Drafts' => [
             'drafts',

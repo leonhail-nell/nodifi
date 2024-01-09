@@ -2,63 +2,33 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Consumer;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Quotation;
 use App\Lenders\Integrations\Macquarie\Enum\YesNo;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class QuotationTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_the_quotation(): void
-    {
-        $this->assertMatchesJsonSnapshot(Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray());
-    }
+it('correctly maps the quotation', function () {
+    expect(Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray())->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_should_return_asset_cost_greater_than_zero(): void
-    {
-        $quotation = Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray();
+it('should return asset cost greater than zero', function () {
+    $quotation = Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray();
 
-        $this->assertGreaterThan(0, $quotation['asset_cost']);
-    }
+    expect($quotation['asset_cost'])->toBeGreaterThan(0);
+});
 
-    /**
-     * @test
-     *
-     * @dataProvider nvicProvider
-     */
-    public function it_maps_asset_known_correctly(
-        ?string $nvic,
-        string $expected
-    ): void {
-        $this->application->purchases->first()->update(
-            [
-                'nvic' => $nvic,
-            ]
-        );
+it('maps asset known correctly', function (?string $nvic, string $expected) {
+    $this->application->purchases->first()->update(
+        [
+            'nvic' => $nvic,
+        ]
+    );
 
-        $this->assertSame($expected, (string) Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray()['asset_known']);
-    }
-
-    public function nvicProvider(): array
-    {
-        return [
-            'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
-            'nvic not empty' => ['', (string) YesNo::no()],
-            'nvic is null' => [null, (string) YesNo::no()],
-        ];
-    }
-
-}
+    expect((string) Quotation::fromLoanQuote($this->application->loan, $this->quoteResponse())->toArray()['asset_known'])->toBe($expected);
+})->with([
+    'nvic is not empty' => ['0DCN23', (string) YesNo::yes()],
+    'nvic not empty' => ['', (string) YesNo::no()],
+    'nvic is null' => [null, (string) YesNo::no()],
+]);

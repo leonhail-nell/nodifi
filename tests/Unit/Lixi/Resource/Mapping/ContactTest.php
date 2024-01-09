@@ -53,7 +53,7 @@ class ContactTest extends TestCase
         $this->assertNull($contact->number());
     }
 
-    public function preferredContactProvider(): iterable
+    public static function preferredContactProvider(): iterable
     {
         yield 'Mobile' => ['mobile', '0498765432'];
         yield 'Work' => ['workPhone', '0881234567'];

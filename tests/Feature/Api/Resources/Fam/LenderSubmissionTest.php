@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Api\Resources\Fam;
 
 use App\Models\Application\Application;
@@ -114,7 +116,7 @@ final class LenderSubmissionTest extends SubmissionResources
             ->assertStatus($status);
     }
 
-    public function statusMessageProvider()
+    public static function statusMessageProvider()
     {
         return [
             'Lender Submission Successful' => ['Lender Submission Successful', 201],

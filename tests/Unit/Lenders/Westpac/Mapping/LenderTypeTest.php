@@ -1,6 +1,6 @@
 <?php
 
-namespace Tests\Unit\Lenders\Westpac\Mapping;
+declare(strict_types=1);
 
 use App\Lenders\Integrations\Westpac\DataTransferObjects\LenderType;
 use App\Lenders\Integrations\Westpac\Enum;
@@ -10,24 +10,16 @@ use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Concerns\ValidatesUlids;
 use Tests\TenantedTestCase;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Westpac
- * @group Lenders-Westpac-Mapping
- */
-class LenderTypeTest extends TenantedTestCase
-{
-    use MatchesSnapshots;
-    use ValidatesUlids;
+uses(
+    TenantedTestCase::class,
+    MatchesSnapshots::class,
+    ValidatesUlids::class,
+)->group('Lenders', 'Lenders-Mapping', 'Lenders-Westpac', 'Lenders-Westpac-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_lender_from_expense()
-    {
-        $dto = LenderType::fromExpense(Expense::factory()->create([
-            'financial_institution' => FinancialInstitution::bankOfSouthAustralia(),
-        ]));
+it('correctly maps lender from expense', function () {
+    $dto = LenderType::fromExpense(Expense::factory()->create([
+        'financial_institution' => FinancialInstitution::bankOfSouthAustralia(),
+    ]));
 
-        $this->assertSame(Enum\Lender\LenderName::BankSA, $dto->lenderName);
-    }
-}
+    expect($dto->lenderName)->toBe(Enum\Lender\LenderName::BankSA);
+});

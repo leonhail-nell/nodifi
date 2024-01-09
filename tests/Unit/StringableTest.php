@@ -132,7 +132,7 @@ class StringableTest extends TestCase
         $this->assertSame('', Str::of('cd105 ef 230 020g hi')->toAcn()->toString());
     }
 
-    public function phoneNumberProvider(): array
+    public static function phoneNumberProvider(): array
     {
         return [
             'ACT number' => ['02 9876 5432', '0298765432'],

@@ -27,7 +27,7 @@ class FrequencyTest extends TestCase
         $this->assertSame($multiplier, Frequency::from($frequency)->monthlyDividend());
     }
 
-    public function frequencyProvider(): array
+    public static function frequencyProvider(): array
     {
         return [
             'Daily' => ['Daily', 365],
@@ -40,7 +40,7 @@ class FrequencyTest extends TestCase
         ];
     }
 
-    public function monthlyFrequencyProvider(): array
+    public static function monthlyFrequencyProvider(): array
     {
         return [
             'Weekly' => ['Weekly', 4.333],

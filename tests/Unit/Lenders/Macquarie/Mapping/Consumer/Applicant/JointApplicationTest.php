@@ -2,68 +2,49 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Lenders\Macquarie\Mapping\Consumer\Applicant;
-
 use App\Lenders\Integrations\Macquarie\DataTransferObjects\Consumer\IndividualApplicant;
 use App\Lenders\Integrations\Macquarie\Enum\ApplicantType;
-use Spatie\Snapshots\MatchesSnapshots;
 use Tests\Unit\Lenders\Macquarie\ApplicationSubmission;
 
-/**
- * @group Lenders
- * @group Lenders-Mapping
- * @group Lenders-Submission
- * @group Lenders-Macquarie
- * @group Lenders-Macquarie-Mapping
- */
-final class JointApplicationTest extends ApplicationSubmission
-{
-    use MatchesSnapshots;
+uses(ApplicationSubmission::class)
+    ->group('Lenders', 'Lenders-Mapping', 'Lenders-Submission', 'Lenders-Macquarie', 'Lenders-Macquarie-Mapping');
 
-    /** @test */
-    public function it_correctly_maps_each_joint_individual_applicant(): void
-    {
-        $jointApplicants = collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
-            return IndividualApplicant::fromPerson($person)->toArray();
-        });
+it('correctly maps each joint individual applicant', function () {
+    $jointApplicants = collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
+        return IndividualApplicant::fromPerson($person)->toArray();
+    });
 
-        $this->assertMatchesJsonSnapshot($jointApplicants);
-    }
+    expect($jointApplicants)->toMatchSnapshot();
+});
 
-    /** @test */
-    public function it_returns_financial_income_only_if_non_primary_applicant(): void
-    {
-        collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
+it('returns financial income only if non primary applicant', function () {
+    collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
 
-            $applicant = IndividualApplicant::fromPerson($person)->toArray();
+        $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
-            if ($person->isNonPrimaryApplicant()) {
-                $this->assertNotNull($applicant['financial_statement']['financial_income']);
-                $this->assertNull($applicant['financial_statement']['financial_expense']);
-                $this->assertNull($applicant['financial_statement']['financial_assets']);
-                $this->assertNull($applicant['financial_statement']['financial_liabilities']);
-            } else {
-                $this->assertNotNull($applicant['financial_statement']['financial_income']);
-                $this->assertNotNull($applicant['financial_statement']['financial_expense']);
-                $this->assertNotNull($applicant['financial_statement']['financial_assets']);
-                $this->assertNotNull($applicant['financial_statement']['financial_liabilities']);
-            }
+        if ($person->isNonPrimaryApplicant()) {
+            expect($applicant['financial_statement']['financial_income'])->not->toBeNull();
+            expect($applicant['financial_statement']['financial_expense'])->toBeNull();
+            expect($applicant['financial_statement']['financial_assets'])->toBeNull();
+            expect($applicant['financial_statement']['financial_liabilities'])->toBeNull();
+        } else {
+            expect($applicant['financial_statement']['financial_income'])->not->toBeNull();
+            expect($applicant['financial_statement']['financial_expense'])->not->toBeNull();
+            expect($applicant['financial_statement']['financial_assets'])->not->toBeNull();
+            expect($applicant['financial_statement']['financial_liabilities'])->not->toBeNull();
+        }
 
-            return $applicant;
-        });
-    }
+        return $applicant;
+    });
+});
 
-    /** @test */
-    public function it_returns_correct_individual_applicant_type(): void
-    {
-        collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
+it('returns correct individual applicant type', function () {
+    collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
 
-            $applicant = IndividualApplicant::fromPerson($person)->toArray();
+        $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
-            $this->assertSame($applicant['individual_applicant_type'], ApplicantType::individual()->value);
+        expect(ApplicantType::individual()->value)->toBe($applicant['individual_applicant_type']);
 
-            return $applicant;
-        });
-    }
-
-}
+        return $applicant;
+    });
+});
