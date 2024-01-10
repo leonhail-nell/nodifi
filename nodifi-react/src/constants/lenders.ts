@@ -42,7 +42,6 @@ import lmg from '../../../public/assets/lender/img/lender-logo-lmg.png';
 import lmgaf from '../../../public/assets/lender/img/lender-logo-lmgaf.png';
 import loanmarket from '../../../public/assets/lender/img/lender-logo-loanmarket.png';
 import macquarie from '../../../public/assets/lender/img/lender-logo-macquarie.png';
-import medezi from '../../../public/assets/lender/img/lender-logo-medezi.png';
 import medfin from '../../../public/assets/lender/img/lender-logo-medfinfinance.png';
 import metro from '../../../public/assets/lender/img/lender-logo-metro.png';
 import metroWhite from '../../../public/assets/lender/img/lender-logo-metro_white.png';
@@ -54,7 +53,6 @@ import moulaWhite from '../../../public/assets/lender/img/lender-logo-moula_whit
 import multipli from '../../../public/assets/lender/img/lender-logo-multipli.png';
 import mycrm from '../../../public/assets/lender/img/lender-logo-mycrm.png';
 import nab from '../../../public/assets/lender/img/lender-logo-nab.png';
-import nectar from '../../../public/assets/lender/img/lender-logo-nectar.png';
 import nodifi from '../../../public/assets/lender/img/lender-logo-nodifi.png';
 import nowfinance from '../../../public/assets/lender/img/lender-logo-now-finance.png';
 import ondeck from '../../../public/assets/lender/img/lender-logo-ondeck.png';
@@ -227,7 +225,6 @@ export const LenderResultsLogo = {
   dynamoney: dynamoney,
   loanmarket: loanmarket,
   macquarie: macquarie,
-  medezi: medezi,
   metro: metro,
   metro_white: metroWhite,
   money3: money3,
@@ -238,7 +235,6 @@ export const LenderResultsLogo = {
   multipli: multipli,
   mycrm: mycrm,
   nab: nab,
-  nectar: nectar,
   nodifi: nodifi,
   nodifi_logo: nodifi,
   nodifi_white: nodifi,

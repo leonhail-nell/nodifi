@@ -37,5 +37,4 @@ it('sets valid assister slug enum values', function (?string $assisterSlug): voi
 
 dataset('assisterSlugProvider', function () {
     yield 'nodifi-referral-hub' => ['nodifi-referral-hub'];
-    yield 'nectar-referral-hub' => ['nectar-referral-hub'];
 });

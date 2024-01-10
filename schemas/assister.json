@@ -28,8 +28,7 @@
           "type": "string",
           "example": "nodifi-referral-hub",
           "enum": [
-            "nodifi-referral-hub",
-            "nectar-referral-hub"
+            "nodifi-referral-hub"
           ]
         },
         "created-at": {

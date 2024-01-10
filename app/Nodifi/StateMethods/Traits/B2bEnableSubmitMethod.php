@@ -22,7 +22,6 @@ trait B2bEnableSubmitMethod
             HybridOptionTenant::plan()->value,
             HybridOptionTenant::choice()->value,
             HybridOptionTenant::fast()->value,
-            HybridOptionTenant::nectar()->value,
             HybridOptionTenant::byob()->value,
             HybridOptionTenant::nodifi()->value,
         ]);

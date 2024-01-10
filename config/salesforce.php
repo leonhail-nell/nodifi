@@ -4,21 +4,6 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Nectar Referral Hub Salesforce credentials
-    |--------------------------------------------------------------------------
-    */
-
-    'nectar-referral-hub' => [
-        'url' => env('SALESFORCE_NECTAR_URL'),
-        'username' => env('SALESFORCE_NECTAR_USERNAME'),
-        'password' => env('SALESFORCE_NECTAR_PASSWORD'),
-        'recordtypes' => [
-            'opportunity' => env('SALESFORCE_NECTAR_OPP_RECORDTYPE'),
-        ],
-    ],
-
-    /*
-    |--------------------------------------------------------------------------
     | Nodifi Referral Hub Salesforce credentials
     |--------------------------------------------------------------------------
     */

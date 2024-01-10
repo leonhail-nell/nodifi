@@ -185,8 +185,8 @@ class GlobalHelpersTest extends TenantedTestCase
     /** @test */
     public function it_handles_getting_default_assister(): void
     {
-        config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
-        EnumAssertions::assertSameEnum(Assister::nectarReferralHub(), getDefaultAssister());
+        config(['tenants.nodifitestingtenant.assisters.default' => 'nodifi-referral-hub']);
+        EnumAssertions::assertSameEnum(Assister::nodifiReferralHub(), getDefaultAssister());
     }
 
     /** @test */

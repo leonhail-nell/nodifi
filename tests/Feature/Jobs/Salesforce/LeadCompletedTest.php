@@ -2,12 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Jobs\Salesforce;
-
 use App\Events\Lead\Created as LeadCreated;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\Salesforce\LeadCompleted;
-use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
@@ -483,7 +480,6 @@ dataset('leadFormSourceProvider', function () {
 
 dataset('assisterProvider', function () {
     return [
-        'Nectar Tick n Flick' => ['nectar-referral-hub', NectarLeadCompleted::class],
         'Nodifi Tick n Flick' => ['nodifi-referral-hub', LeadCompleted::class],
     ];
 });

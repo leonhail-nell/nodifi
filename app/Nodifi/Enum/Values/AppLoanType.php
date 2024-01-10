@@ -22,14 +22,4 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class AppLoanType extends Value
 {
-    public function toNectar(): ?string
-    {
-        return [
-            'Consumer Asset' => 'Consumer - Asset',
-            'Commercial Asset' => 'Commercial - Asset',
-            'No Doc' => 'Commercial - Asset Low Doc',
-            'Personal Loan' => 'Consumer - Personal Loan',
-            'Business Funding' => 'Commercial - Business Funding',
-        ][$this->label] ?? $this->value;
-    }
 }

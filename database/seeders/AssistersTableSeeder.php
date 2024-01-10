@@ -28,11 +28,6 @@ class AssistersTableSeeder extends Seeder
                 'name' => 'Nodifi Referral Hub',
                 'slug' => 'nodifi-referral-hub',
             ],
-            [
-                'id' => 2,
-                'name' => 'Nectar Referral Hub',
-                'slug' => 'nectar-referral-hub',
-            ],
         ];
     }
 }

@@ -42,16 +42,6 @@ return [
             'logo_url' => env('APP_URL').'/assets/pdf/logo.png',
         ],
     ],
-    'nectar' => [
-        'assisters' => [
-            'default' => 'nectar-referral-hub',
-        ],
-        'bid' => [
-            'document_name' => 'Game Plan',
-            'primary_color' => '#477C73',
-            'logo_url' => null,
-        ],
-    ],
     'nodifi' => [
         'assisters' => [
             'default' => 'nodifi-referral-hub',

@@ -3,7 +3,6 @@
 namespace App\Nodifi\Services;
 
 use App\Jobs\Salesforce\FlowCompleted;
-use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
@@ -152,7 +151,7 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function getJobClass()
     {
-        return $this->assister->isNectarReferralHub() ? NectarFlowCompleted::class : FlowCompleted::class;
+        return FlowCompleted::class;
     }
 
     private function isInviteFlow()

@@ -40,32 +40,10 @@ return [
 
         'b2c-consumer-personal' => [
             'default' => 'b2c-consumer-personal-4',
-            'medezi' => 'b2c-consumer-personal-5',
-        ],
-
-        'b2c-consumer-personal-people' => [
-            'medezi' => 'b2c-consumer-personal-5-people-1',
-        ],
-
-        'b2c-consumer-personal-finances' => [
-            'medezi' => 'b2c-consumer-personal-5-finances-1',
         ],
 
         'b2c-consumer-asset' => [
             'default' => 'b2c-consumer-asset-4',
-            'medezi' => 'b2c-consumer-asset-5',
-        ],
-
-        'b2c-consumer-asset-people' => [
-            'medezi' => 'b2c-consumer-asset-5-people-1',
-        ],
-
-        'b2c-consumer-asset-5-people-1' => [
-            'medezi' => 'b2c-consumer-asset-5-people-1',
-        ],
-
-        'b2c-consumer-asset-5' => [
-            'medezi' => 'b2c-consumer-asset-5',
         ],
 
         'b2c-consumer-asset-6' => [
@@ -85,12 +63,7 @@ return [
         ],
 
         'b2c-consumer-asset-finances' => [
-            'medezi' => 'b2c-consumer-asset-5-finances-1',
             'default' => 'b2c-consumer-asset-5-finances-1',
-        ],
-
-        'b2c-consumer-asset-5-finances-1' => [
-            'medezi' => 'b2c-consumer-asset-5-finances-1',
         ],
 
         'b2c-consumer-asset-6-finances-1' => [
@@ -143,18 +116,16 @@ return [
 
         'lender-submission-now-finance' => [
             'default' => 'lender-submission-now-finance-4',
-            'medezi' => 'lender-submission-now-finance-2',
         ],
 
         'lender-submission-society-one' => [
             'default' => 'lender-submission-society-one-3',
-            'medezi' => 'lender-submission-society-one-2',
         ],
 
         'lender-submission-plenti' => [
             'default' => 'lender-submission-plenti-3',
-            'medezi' => 'lender-submission-plenti-2',
         ],
+
         'lender-submission-pepper' => [
             'default' => 'lender-submission-pepper-4',
         ],

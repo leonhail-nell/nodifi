@@ -1027,12 +1027,10 @@ return [
         'loanmarket',
         'byob',
         'plan',
-        'nectar',
         'nodifi',
     ],
     'assisters' => [
         'nodifi-referral-hub',
-        'nectar-referral-hub',
     ],
     'medicare_colour_of_cards' => [
         'Green',

@@ -37,7 +37,6 @@
         <server name="TENANT_DATABASE_PREFIX" value="test_"/>
         <server name="TESTING_SHOULD_TRUNCATE_FLEX" value="false"/>
         <server name="TELESCOPE_ENABLED" value="false"/>
-        <server name="SALESFORCE_NECTAR_OPP_RECORDTYPE" value="nectar-opp-recordtype"/>
         <server name="SALESFORCE_API_DISABLED" value="true"/>
     </php>
 </phpunit>

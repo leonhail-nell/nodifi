@@ -63,34 +63,6 @@ it('will return the correct flow slug if the loan type is asset', function (stri
     expect($response->json('data.0.output.flow.data.attributes.slug'))->toBe($flowConfigSlug);
 })->with('defaultFlowProvider');
 
-it('will return the correct flow slug if the tenant is medezi', function (string $lenderSlug, string $flowConfigSlug) {
-    $originalDomains = tenant()->domains;
-
-    tenant()->clearDomains()->addDomains('medezi.localhost');
-
-    $this->app->make('url')->forceRootUrl('http://medezi.localhost');
-
-    $application = Application::factory()->consumerIndividual()->create();
-    prepFlowConfig($application, $flowConfigSlug);
-
-    $response = $this
-        ->postJson(route('run-service', 'init-data'), [
-            'data' => [
-                [
-                    'type' => 'init-flow',
-                    'input' => [
-                        'guid' => $application->guid,
-                        'slug' => $lenderSlug,
-                    ],
-                ],
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')));
-
-    expect($response->json('data.0.output.flow.data.attributes.slug'))->toBe($flowConfigSlug);
-
-    tenant()->clearDomains()->addDomains($originalDomains->pluck('domain')->toArray());
-})->with('medeziFlowProvider');
-
 it('will return the correct config', function () {
     $application = Application::factory()->consumerIndividual()->create();
     $flow = prepFlowConfig($application, config('nodifi-api-service-init-data.flow_group.b2b-consumer-personal.default'));
@@ -421,14 +393,6 @@ dataset('defaultFlowProvider', function () {
     yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-4'];
     yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-3'];
     yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-3'];
-    yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
-    yield 'Money 3' => ['lender-submission-money-3', 'lender-submission-money-3-1'];
-});
-
-dataset('medeziFlowProvider', function () {
-    yield 'Now Finance' => ['lender-submission-now-finance', 'lender-submission-now-finance-2'];
-    yield 'Plenti' => ['lender-submission-plenti', 'lender-submission-plenti-2'];
-    yield 'Society One' => ['lender-submission-society-one', 'lender-submission-society-one-2'];
     yield 'Wisr' => ['lender-submission-wisr', 'lender-submission-wisr-1'];
     yield 'Money 3' => ['lender-submission-money-3', 'lender-submission-money-3-1'];
 });

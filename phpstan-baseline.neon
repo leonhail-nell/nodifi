@@ -1048,16 +1048,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Jobs/Salesforce/Nectar/FlowCompleted.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Jobs/Salesforce/Nectar/LeadCompleted.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Jobs/Salesforce/ScenarioCompleted.php
 
 		-
@@ -7873,16 +7863,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Nodifi/Salesforce/DataTransferObjects/Nectar/SalesforceLead.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: app/Nodifi/Salesforce/DataTransferObjects/Nectar/SalesforceOpportunity.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Nodifi/Salesforce/Enum/SalesforceLoanType.php
 
 		-
@@ -9577,36 +9557,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: database/seeders/Tenant/Medezi/ClientSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Medezi/GroupsTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Medezi/MedeziDatabaseSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Medezi/OrganisationsTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Medezi/ThemesTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Medezi/UsersTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: database/seeders/Tenant/Money3/ClientSeeder.php
 
 		-
@@ -9633,36 +9583,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: database/seeders/Tenant/Money3/UsersTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Nectar/ClientSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Nectar/GroupsTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Nectar/NectarDatabaseSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Nectar/OrganisationsTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Nectar/ThemesTableSeeder.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: database/seeders/Tenant/Nectar/UsersTableSeeder.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

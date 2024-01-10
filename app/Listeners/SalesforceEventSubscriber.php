@@ -5,7 +5,6 @@ namespace App\Listeners;
 use App\Events\Lead\Created as LeadCreated;
 use App\Jobs\Salesforce\FlowCompleted;
 use App\Jobs\Salesforce\LeadCompleted;
-use App\Jobs\Salesforce\Nectar\LeadCompleted as NectarLeadCompleted;
 use App\Jobs\Salesforce\ScenarioCompleted;
 use App\Nodifi\Enum\Values\Form;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -80,12 +79,6 @@ class SalesforceEventSubscriber implements ShouldQueue
 
     public function sendLeadCreatedToSalesforce($event)
     {
-        if ($event->assister->isNectarReferralHub()) {
-            NectarLeadCompleted::dispatch($event);
-
-            return;
-        }
-
         switch ($event->lead->form) {
             case 'Tick n Flick':
             case 'Quick Quote':

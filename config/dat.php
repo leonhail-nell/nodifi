@@ -47,20 +47,6 @@ return [
         'dat_client_id' => env('ND_BYOB_API_CLIENT_ID'),
         'dat_client_secret' => env('ND_BYOB_API_CLIENT_SECRET'),
     ],
-    'medezi' => [
-        'dat_api_url' => env('ND_MEDEZI_API_URL'),
-        'dat_username' => env('ND_MEDEZI_API_USERNAME'),
-        'dat_password' => env('ND_MEDEZI_API_PASSWORD'),
-        'dat_client_id' => env('ND_MEDEZI_API_CLIENT_ID'),
-        'dat_client_secret' => env('ND_MEDEZI_API_CLIENT_SECRET'),
-    ],
-    'nectar' => [
-        'dat_api_url' => env('ND_NECTAR_API_URL'),
-        'dat_username' => env('ND_NECTAR_API_USERNAME'),
-        'dat_password' => env('ND_NECTAR_API_PASSWORD'),
-        'dat_client_id' => env('ND_NECTAR_API_CLIENT_ID'),
-        'dat_client_secret' => env('ND_NECTAR_API_CLIENT_SECRET'),
-    ],
     'nodifi' => [
         'dat_api_url' => env('ND_NODIFI_API_URL'),
         'dat_username' => env('ND_NODIFI_API_USERNAME'),

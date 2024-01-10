@@ -5,7 +5,6 @@ declare(strict_types=1);
 use App\Events\Services\TriggeredService;
 use App\Http\Controllers\SalesforceDataController;
 use App\Jobs\Salesforce\FlowCompleted;
-use App\Jobs\Salesforce\Nectar\FlowCompleted as NectarFlowCompleted;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Assister;
@@ -720,15 +719,6 @@ it('cannot set application target via set target only argument without authorisa
     EnumAssertions::assertSameEnum($application->fresh()->target, ApplicationTarget::lender());
 });
 
-dataset('invalidSetTargetOnlyProvider', function () {
-    return [
-        'Zero' => [0],
-        'Two' => [2],
-        'Null' => [null],
-        'String' => ['Not one'],
-    ];
-});
-
 it('can submit an application with flow group', function () {
     $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService($data));
     $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
@@ -771,47 +761,6 @@ it('can submit an application with flow group', function () {
     });
 });
 
-it('disallows submitting to assister with a non default assister hub', function () {
-    config(['tenants.nodifitestingtenant.assisters.default' => 'nodifi-referral-hub']);
-
-    Event::fake(TriggeredService::class);
-
-    $application = Application::factory()->withFlowStatuses()->create();
-
-    $this
-        ->postJson(route('run-service', 'assister-submit'), [
-            'data' => [
-                'application' => $application->guid,
-                'assister' => 'nectar-referral-hub',
-                'flow' => $application->flowStatuses->first()->flow->slug,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(422);
-
-    Event::assertNotDispatched(TriggeredService::class);
-});
-
-it('allows submitting to assister with a default assister hub', function () {
-    config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
-
-    Bus::fake(FlowCompleted::class);
-    Event::fake(TriggeredService::class);
-
-    $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
-
-    $this
-        ->postJson(route('run-service', 'assister-submit'), [
-            'data' => [
-                'application' => $application->guid,
-                'assister' => 'nectar-referral-hub',
-                'flow' => $application->flowStatuses->first()->flow->slug,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertStatus(200);
-
-    Event::assertDispatched(TriggeredService::class);
-});
-
 it('dispatches the correct job of assister', function (string $config, $jobClass) {
     config(['tenants.nodifitestingtenant.assisters.default' => $config]);
 
@@ -832,54 +781,6 @@ it('dispatches the correct job of assister', function (string $config, $jobClass
     Event::assertDispatched(TriggeredService::class);
     Bus::assertDispatched($jobClass);
 })->with('assisterProvider');
-
-dataset('assisterProvider', function () {
-    return [
-        'Nectar' => ['nectar-referral-hub', NectarFlowCompleted::class],
-        'Nodifi' => ['nodifi-referral-hub', FlowCompleted::class],
-    ];
-});
-
-it('can create opportunity record in salesforce if assister is nectar', function () {
-    config(['tenants.nodifitestingtenant.assisters.default' => 'nectar-referral-hub']);
-
-    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
-
-    Event::fake(TriggeredService::class);
-
-    $application = Application::factory()->withFlowStatuses()->consumerIndividual()->create();
-
-    $this
-        ->postJson(route('run-service', 'assister-submit'), [
-            'data' => [
-                'application' => $application->guid,
-                'flow' => $application->flowStatuses->first()->flow->slug,
-            ],
-        ], $this->authenticateAs($this->resolveActor('admin')))
-        ->assertOk();
-
-    expect($application->assisterSubmissions()->active()->count())->toEqual(1);
-
-    Event::assertDispatched(TriggeredService::class, function (TriggeredService $e) use ($application) {
-        return $e->eventName === 'run.assisterSubmit'
-            && $e->application->is($application);
-    });
-
-    tap($application->assisterSubmissions()->active()->first(), function (AssisterSubmission $assisterSubmission) {
-        expect($assisterSubmission->external_reference)->toBe('fake-sf-Opportunity-id');
-        expect($assisterSubmission->external_data)->toEqualCanonicalizing([
-            'sf-opportunity' => 'fake-sf-Opportunity-id',
-            'sf-application-number' => 'fake-opp-number',
-        ]);
-    });
-
-    tap($application->fresh(), function (Application $application) {
-        expect($application->submitted_to_assister_date->toDateString())->toEqual(now()->format('Y-m-d'));
-        EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
-        EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
-        EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
-    });
-});
 
 it('will catch error and send email before sending data to salesforce', function () {
     $this->app->bind(MappingService::class, fn ($app, $data) => new FakeMappingService(false));
@@ -939,4 +840,19 @@ it('will create two different lead for same applicant', function () {
 
     expect(Calculation::where('application_name', $application->calculation->application_name)->count())->toEqual(2);
     $this->assertNotEquals($application->assisterSubmissions()->active()->first()->external_reference, $application2->assisterSubmissions()->active()->first()->external_reference);
+});
+
+dataset('invalidSetTargetOnlyProvider', function () {
+    return [
+        'Zero' => [0],
+        'Two' => [2],
+        'Null' => [null],
+        'String' => ['Not one'],
+    ];
+});
+
+dataset('assisterProvider', function () {
+    return [
+        'Nodifi' => ['nodifi-referral-hub', FlowCompleted::class],
+    ];
 });

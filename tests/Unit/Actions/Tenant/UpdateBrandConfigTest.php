@@ -65,12 +65,5 @@ class UpdateBrandConfigTest extends TenantedTestCase
             'yeet',
             '#000000',
         ];
-
-        yield [
-            'medezi',
-            '#0000000',
-            '#000000',
-            '&^$%',
-        ];
     }
 }

@@ -36,7 +36,6 @@ const LogoList = {
   lmgaf: 'lmgaf',
   loanmarket: 'loanmarket',
   macquarie: 'macquarie',
-  medezi: 'medezi',
   metro: 'metro',
   metro_white: 'metro_white',
   'money-3': 'money3',
@@ -47,7 +46,6 @@ const LogoList = {
   multipli: 'multipli',
   mycrm: 'mycrm',
   nab: 'nab',
-  nectar: 'nectar',
   nodifi: 'nodifi',
   nodifi_logo: 'nodifi_logo',
   nodifi_white: 'nodifi_white',
@@ -86,12 +84,7 @@ function fromAssister(assister: App.Data.Applications.AssisterData): LogoType {
     return assister.slug;
   }
 
-  switch (assister.slug) {
-    case 'nectar-referral-hub':
-      return LogoList.nectar;
-    default:
-      return LogoList.nodifi_logo;
-  }
+  return LogoList.nodifi_logo;
 }
 
 function fromLenderSlug(slug: string): LogoType {
