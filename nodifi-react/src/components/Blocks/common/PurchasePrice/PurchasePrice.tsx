@@ -1,35 +1,17 @@
+import { CurrencyField, PurchasePriceSchemaType } from '@/components';
 import { formatCurrency } from '@/utils';
 import { Divider, FormHelperText, FormLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import currency from 'currency.js';
 import { useMemo } from 'react';
-import { useForm } from 'react-hook-form';
-import { CurrencyField } from '../../../Forms';
+import { useFormContext } from 'react-hook-form';
 
 export const PurchasePrice = () => {
-  const { control, register, watch } = useForm<{
-    purchasePrice: string;
-    cashDeposit: string;
-    tradeInAmount: string;
-    tradeInDescription: string;
-    payoutAmount: string;
-    payoutTo: string;
-    amountRequired: string;
-  }>({
-    defaultValues: {
-      purchasePrice: '',
-      cashDeposit: '',
-      tradeInAmount: '',
-      tradeInDescription: '',
-      payoutAmount: '',
-      payoutTo: '',
-      amountRequired: '',
-    },
-  });
+  const { control, register, watch } = useFormContext<{ purchasePrice: PurchasePriceSchemaType }>();
 
-  const purchasePrice = watch('purchasePrice');
-  const cashDeposit = watch('cashDeposit');
-  const tradeInAmount = watch('tradeInAmount');
-  const payoutAmount = watch('payoutAmount');
+  const purchasePrice = watch('purchasePrice.purchasePrice');
+  const cashDeposit = watch('purchasePrice.cashDeposit');
+  const tradeInAmount = watch('purchasePrice.tradeInAmount');
+  const payoutAmount = watch('purchasePrice.payoutAmount');
 
   const amountRequired = useMemo(
     () =>
@@ -53,18 +35,28 @@ export const PurchasePrice = () => {
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <FormLabel sx={{ flexShrink: 0, flexBasis: 130 }}>Purchase Price</FormLabel>
 
-          <CurrencyField id="purchasePrice" name="purchasePrice" control={control} sx={{ flexBasis: 270 }} />
+          <CurrencyField
+            id="purchasePrice"
+            name="purchasePrice.purchasePrice"
+            control={control}
+            sx={{ flexBasis: 270 }}
+          />
         </Stack>
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <FormLabel sx={{ flexShrink: 0, flexBasis: 130 }}>Cash Deposit</FormLabel>
 
-          <CurrencyField id="cashDeposit" name="cashDeposit" control={control} sx={{ flexBasis: 270 }} />
+          <CurrencyField id="cashDeposit" name="purchasePrice.cashDeposit" control={control} sx={{ flexBasis: 270 }} />
         </Stack>
         <Stack spacing={1}>
           <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
             <FormLabel sx={{ flexShrink: 0, flexBasis: 130 }}>Trade In Amount</FormLabel>
 
-            <CurrencyField id="tradeInAmount" name="tradeInAmount" control={control} sx={{ flexBasis: 270 }} />
+            <CurrencyField
+              id="tradeInAmount"
+              name="purchasePrice.tradeInAmount"
+              control={control}
+              sx={{ flexBasis: 270 }}
+            />
           </Stack>
 
           <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
@@ -74,7 +66,7 @@ export const PurchasePrice = () => {
                 startAdornment: <InputAdornment position="start">Trade In Description</InputAdornment>,
                 inputProps: { style: { textAlign: 'right' } },
               }}
-              {...register('tradeInDescription')}
+              {...register('purchasePrice.tradeInDescription')}
               sx={{ flexBasis: 560 }}
             />
           </Stack>
@@ -83,7 +75,12 @@ export const PurchasePrice = () => {
           <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
             <FormLabel sx={{ flexShrink: 0, flexBasis: 130 }}>Payout Amount</FormLabel>
 
-            <CurrencyField id="payoutAmount" name="payoutAmount" control={control} sx={{ flexBasis: 270 }} />
+            <CurrencyField
+              id="payoutAmount"
+              name="purchasePrice.payoutAmount"
+              control={control}
+              sx={{ flexBasis: 270 }}
+            />
           </Stack>
           <Stack direction={'row'} justifyContent={'flex-end'} alignItems={'center'}>
             <TextField
@@ -92,7 +89,7 @@ export const PurchasePrice = () => {
                 startAdornment: <InputAdornment position="start">Payout To</InputAdornment>,
                 inputProps: { style: { textAlign: 'right' } },
               }}
-              {...register('payoutTo')}
+              {...register('purchasePrice.payoutTo')}
               sx={{ flexBasis: 560 }}
             />
           </Stack>

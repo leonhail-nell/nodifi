@@ -28,7 +28,7 @@ export const AccordionSelector = <T,>({
   collapsed = false,
   noChildren = false,
 }: AccordionSelectorProps<T>) => {
-  const [openItems, setOpenItems] = useState<(string | number)[]>(collapsed ? [] : items.map((item) => item.id));
+  const [openItems, setOpenItems] = useState<string[]>(collapsed ? [] : items.map((item) => item.id));
 
   const itemIcon = useCallback(
     (item: AccordionSelectorItem<T>) => {

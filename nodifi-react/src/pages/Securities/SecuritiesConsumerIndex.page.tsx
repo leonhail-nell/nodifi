@@ -30,7 +30,7 @@ import {
 import { MouseEvent, ReactElement, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const SecuritiesIndex = () => {
+export const SecuritiesConsumerIndex = () => {
   const { application } = useParams();
   const {
     data: securities,
@@ -46,10 +46,10 @@ export const SecuritiesIndex = () => {
       {
         label: 'Security',
         icon: Add,
-        onClick: () => navigate('/securities/create'),
+        onClick: () => navigate(`/securities/${application}/create`),
       },
     ];
-  }, [navigate]);
+  }, [navigate, application]);
 
   const AdditionalInformation = (props: { security: App.Data.Applications.PurchaseData }) => {
     const { security } = props;

@@ -26,38 +26,62 @@ export const Default: Story = {
   args: {
     items: [
       {
-        id: 1,
+        id: '1',
         label: 'Motor Vehicle',
+        value: {
+          id: '1',
+        },
       },
       {
-        id: 2,
+        id: '2',
         label: 'Leisure Goods',
+        value: {
+          id: '2',
+        },
         children: [
           {
             id: '2-1',
             label: 'Boat Moored',
+            value: {
+              id: '2-1',
+            },
           },
           {
             id: '2-2',
             label: 'Jetski',
+            value: {
+              id: '2-2',
+            },
           },
         ],
       },
       {
-        id: 3,
+        id: '3',
         label: 'Agricultural Machinery',
+        value: {
+          id: '3',
+        },
       },
       {
-        id: 4,
+        id: '4',
         label: 'Heavy Vehicles',
+        value: {
+          id: '4',
+        },
         children: [
           {
             id: '4-1',
             label: 'Bus',
+            value: {
+              id: '4-1',
+            },
           },
           {
             id: '4-2',
             label: 'Prime Mover',
+            value: {
+              id: '4-2',
+            },
           },
         ],
       },

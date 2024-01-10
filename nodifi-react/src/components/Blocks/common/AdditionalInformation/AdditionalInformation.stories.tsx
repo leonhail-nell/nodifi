@@ -1,12 +1,10 @@
+import { AdditionalInformation, AdditionalInformationType, additionalInformationSchema } from '@/components';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
-import { SecuritiesFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@mui/material';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import z from 'zod';
-import { AdditionalInformation } from './AdditionalInformation.component';
-import { additionalInformationSchema } from './AdditionalInformation.schema';
 
 const additionalInformationStorySchema = z.object({
   additionalInformation: additionalInformationSchema,
@@ -16,6 +14,10 @@ const meta = {
   title: 'Components/Blocks/Common/Additional Information',
   component: AdditionalInformation,
   argTypes: {
+    kindId: {
+      options: NodifiEnumKindsPurchase,
+      control: { type: 'select' },
+    },
     parentKindId: {
       options: [NodifiEnumKindsPurchase.MotorVehicle, NodifiEnumKindsPurchase.HeavyVehicles],
       control: { type: 'select' },
@@ -24,7 +26,7 @@ const meta = {
   tags: ['components', 'securities', 'autodocs', 'blocks'],
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<AdditionalInformation>({
+      const methods = useForm<AdditionalInformationType>({
         resolver: zodResolver(additionalInformationStorySchema),
         defaultValues: {
           additionalInformation: {
@@ -63,7 +65,8 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    security: SecuritiesFactory.create(),
+    kindId: '9-2',
+    parentKindId: '9-2',
   },
   parameters: {
     design: {
@@ -75,14 +78,8 @@ export const Default: Story = {
 
 export const MotorVehicle: Story = {
   args: {
-    security: {
-      ...SecuritiesFactory.create(),
-      kind: {
-        id: '9-2',
-        name: 'Motor Vehicle',
-      },
-      parentKindId: '9-2',
-    },
+    kindId: '9-2',
+    parentKindId: '9-2',
   },
   parameters: {
     design: {
@@ -94,14 +91,8 @@ export const MotorVehicle: Story = {
 
 export const HeavyVehicles: Story = {
   args: {
-    security: {
-      ...SecuritiesFactory.create(),
-      kind: {
-        id: '9-16',
-        name: 'Heavy Vehicles',
-      },
-      parentKindId: '9-15',
-    },
+    kindId: '9-16',
+    parentKindId: '9-15',
   },
   parameters: {
     design: {
@@ -113,14 +104,8 @@ export const HeavyVehicles: Story = {
 
 export const AgriculturalMachinery: Story = {
   args: {
-    security: {
-      ...SecuritiesFactory.create(),
-      kind: {
-        id: '9-23',
-        name: 'Agricultural Machinery',
-      },
-      parentKindId: '9-22',
-    },
+    kindId: '9-23',
+    parentKindId: '9-22',
   },
   parameters: {
     design: {
@@ -132,14 +117,8 @@ export const AgriculturalMachinery: Story = {
 
 export const LeisureGoods: Story = {
   args: {
-    security: {
-      ...SecuritiesFactory.create(),
-      kind: {
-        id: '9-4',
-        name: 'Leisure Goods',
-      },
-      parentKindId: '9-3',
-    },
+    kindId: '9-4',
+    parentKindId: '9-3',
   },
   parameters: {
     design: {
@@ -151,14 +130,8 @@ export const LeisureGoods: Story = {
 
 export const OtherEquipment: Story = {
   args: {
-    security: {
-      ...SecuritiesFactory.create(),
-      kind: {
-        id: '9-26',
-        name: 'Other Equipment',
-      },
-      parentKindId: '9-25',
-    },
+    kindId: '9-26',
+    parentKindId: '9-25',
   },
   parameters: {
     design: {
@@ -170,14 +143,8 @@ export const OtherEquipment: Story = {
 
 export const YellowGoods: Story = {
   args: {
-    security: {
-      ...SecuritiesFactory.create(),
-      kind: {
-        id: '9-24',
-        name: 'Yellow Goods',
-      },
-      parentKindId: '9-24',
-    },
+    kindId: '9-24',
+    parentKindId: '9-24',
   },
   parameters: {
     design: {

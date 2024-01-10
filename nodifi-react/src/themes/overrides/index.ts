@@ -1,3 +1,4 @@
+export * from './AppBar';
 export * from './Autocomplete';
 export * from './Button';
 export * from './Chip';

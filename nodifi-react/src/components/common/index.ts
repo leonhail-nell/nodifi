@@ -1,4 +1,5 @@
 export * from './AccordionSelector';
+export * from './ActionBar';
 export * from './BaseDialog';
 export * from './BaseDrawer';
 export * from './Buttons';

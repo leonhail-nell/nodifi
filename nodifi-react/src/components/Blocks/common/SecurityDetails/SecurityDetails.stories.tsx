@@ -20,7 +20,7 @@ const securityDetailsStorySchema = z.object({
 });
 
 const meta = {
-  title: 'Components/Securities/Security Details',
+  title: 'Components/Blocks/Common/Security Details',
   component: SecurityDetails,
   decorators: [
     (Story: StoryFn) => {

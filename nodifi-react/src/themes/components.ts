@@ -1,4 +1,5 @@
 import {
+  AppBar,
   Autocomplete,
   Button,
   Chip,
@@ -31,6 +32,7 @@ export const componentsOverride = (theme: Theme) => {
     IconButton(),
     Chip(theme),
     Stack(),
-    TextField(theme)
+    TextField(theme),
+    AppBar()
   );
 };

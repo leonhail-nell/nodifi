@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { PurchasePrice } from './PurchasePrice';
 
 const meta = {
-  title: 'Components/Securities/Purchase Price',
+  title: 'Components/Blocks/Common/Purchase Price',
   component: PurchasePrice,
   decorators: [],
   tags: ['autodocs', 'blocks'],

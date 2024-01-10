@@ -6,8 +6,8 @@ export interface AccordionSelectorProps<T> {
 }
 
 export type AccordionSelectorItem<T> = {
-  id: string | number;
+  id: string;
   label: string;
-  value?: T;
+  value: T;
   children?: AccordionSelectorItem<T>[];
 };

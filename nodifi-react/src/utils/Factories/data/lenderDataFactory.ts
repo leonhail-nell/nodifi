@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker';
 class Factory extends BaseFactory<App.Data.LenderData> {
   protected override definition() {
     return {
-      id: faker.helpers.unique(faker.string.uuid),
+      id: faker.helpers.unique(faker.number.int),
       name: faker.company.name(),
       slug: faker.lorem.slug(),
       businessName: `${faker.company.name()} Pty Ltd`,

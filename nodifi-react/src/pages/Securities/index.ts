@@ -1,2 +1,2 @@
+export * from './SecuritiesConsumerIndex.page';
 export * from './SecuritiesEdit.page';
-export * from './SecuritiesIndex.page';

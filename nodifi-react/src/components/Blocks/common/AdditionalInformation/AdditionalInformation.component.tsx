@@ -1,5 +1,5 @@
 import {
-  AdditionalInformationSchemaType,
+  AdditionalInformationProps,
   AgriculturalMachinery,
   HeavyVehicles,
   LeisureGoods,
@@ -11,19 +11,13 @@ import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
 import { ReactElement } from 'react';
 
-export type AdditionalInformation = {
-  additionalInformation: AdditionalInformationSchemaType;
-};
-
-export const AdditionalInformation = (props: { security: App.Data.Applications.PurchaseData }) => {
-  const { security } = props;
-
+export const AdditionalInformation = ({ kindId, parentKindId }: AdditionalInformationProps) => {
   const InformationForms = new Map<string, ReactElement>([
     [NodifiEnumKindsPurchase.AgriculturalMachinery, <AgriculturalMachinery />],
     [NodifiEnumKindsPurchase.MotorVehicle, <MotorVehicle />],
-    [NodifiEnumKindsPurchase.HeavyVehicles, <HeavyVehicles kind={security.kind?.id} />],
+    [NodifiEnumKindsPurchase.HeavyVehicles, <HeavyVehicles kind={kindId} />],
     [NodifiEnumKindsPurchase.AgriculturalMachinery, <AgriculturalMachinery />],
-    [NodifiEnumKindsPurchase.LeisureGoods, <LeisureGoods kind={security.kind?.id} />],
+    [NodifiEnumKindsPurchase.LeisureGoods, <LeisureGoods kind={kindId} />],
     [NodifiEnumKindsPurchase.OtherEquipment, <OtherEquipment />],
     [NodifiEnumKindsPurchase.YellowGoods, <YellowGoods />],
   ]);
@@ -32,7 +26,7 @@ export const AdditionalInformation = (props: { security: App.Data.Applications.P
     <Stack spacing={2}>
       <Typography variant="h3">Additional Information</Typography>
 
-      {InformationForms.get(security.parentKindId) || null}
+      {InformationForms.get(parentKindId) || null}
     </Stack>
   );
 };

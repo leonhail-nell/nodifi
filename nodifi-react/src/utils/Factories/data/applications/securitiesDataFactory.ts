@@ -8,13 +8,14 @@ import {
 import { KindDataFactory, MoneyDataFactory } from '@/utils/Factories';
 import { Factory as BaseFactory } from '@/utils/Factories/factory';
 import { faker } from '@faker-js/faker';
+import { SecurityParentKindData } from './securityParentKindDataFactory';
 
 class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
   protected override definition() {
     return {
       id: faker.helpers.unique(faker.string.uuid),
       kind: KindDataFactory.create(),
-      parentKindId: '9-15',
+      parentKindId: SecurityParentKindData.create().id,
       condition: faker.helpers.objectValue(NodifiEnumValuesCondition),
       vendorKnown: faker.word.words(),
       vendorName: faker.company.name(),
