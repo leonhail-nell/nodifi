@@ -177,7 +177,7 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
                     ],
-                    'groups' => $groupIds['lmg-asset-finance'],
+                    'groups' => [$groupIds['lmg-asset-finance']],
                 ],
                 [
                     'active' => '1',
@@ -199,7 +199,7 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
                     ],
-                    'groups' => $groupIds['lmg-asset-finance'],
+                    'groups' => [$groupIds['lmg-asset-finance']],
                 ],
                 [
                     'active' => '1',
@@ -221,7 +221,7 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
                     ],
-                    'groups' => $groupIds['lmg-asset-finance'],
+                    'groups' => [$groupIds['lmg-asset-finance']],
                 ],
                 [
                     'active' => '1',
@@ -243,7 +243,7 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_created' => 0,
                         'attach_to_users_on_applications_updated' => 0,
                     ],
-                    'groups' => $groupIds['agile-finance-co'],
+                    'groups' => [$groupIds['agile-finance-co']],
                 ],
             ];
         }
