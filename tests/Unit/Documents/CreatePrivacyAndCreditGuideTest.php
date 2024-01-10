@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 /**
@@ -38,6 +39,7 @@ use Tests\TenantedTestCase;
  */
 class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 {
+    use MocksSnowflakes;
     use WithFaker;
 
     protected ?DocumentsPrivacyDisclosure $privacyDisclosure = null;
@@ -48,9 +50,9 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
     public function setUp(): void
     {
-        parent::setUp();
-
         $this->travelTo('2017-06-15');
+
+        parent::setUp();
 
         Storage::fake();
 

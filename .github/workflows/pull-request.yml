@@ -414,6 +414,7 @@ jobs:
     env:
       APP_ENV: browser-testing
       APP_URL: http://127.0.0.1:8000
+      BITS_EPOCH: "2017-06-15"
       DB_HOST: 127.0.0.1
       DB_USERNAME: root
       DB_PASSWORD: root
