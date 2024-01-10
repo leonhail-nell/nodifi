@@ -190,4 +190,11 @@ class Occupancy extends Model
     {
         return State::tryFrom($this->address?->state)?->value === State::outsideAustralia()->value;
     }
+
+    public function durationInMonths(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => (int) round(Date::parse($this->end_date)->floatDiffInMonths(Date::parse($this->start_date)))
+        );
+    }
 }

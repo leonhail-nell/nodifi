@@ -26,7 +26,7 @@ final class Previous extends BaseAddress
     {
         return new self([
             'address' => Address::fromAddress($occupancy->address),
-            'duration' => $occupancy->start_date->diffInMonths($occupancy->end_date),
+            'duration' => $occupancy->duration_in_months,
             'status' => ResidentialStatus::fromNodifi($occupancy->residential_situation),
             'endDate' => $occupancy->end_date,
         ]);

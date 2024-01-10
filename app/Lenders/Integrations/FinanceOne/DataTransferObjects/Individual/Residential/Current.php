@@ -20,7 +20,7 @@ final class Current extends BaseAddress
     {
         return new self([
             'address' => Address::fromAddress($occupancy->address),
-            'duration' => $occupancy->start_date->diffInMonths($occupancy->end_date),
+            'duration' => $occupancy->duration_in_months,
             'status' => ResidentialStatus::fromNodifi($occupancy->residential_situation),
             'numberOfIndividualsOnLease' => $occupancy->isRental() ? $occupancy->lender->financeOne->numberOfIndividualOnLease : 0,
             'contact' => PointOfContact::fromReference($occupancy->application?->references->first->isLandlord()),

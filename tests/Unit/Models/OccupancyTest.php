@@ -81,3 +81,14 @@ it('identifies the address is outside australia', function () {
 
     $this->assertTrue($occupancy->isOutsideAustalia());
 });
+
+it('rounds up duration in months', function () {
+    $this->travelTo('2023-09-30');
+
+    $income = Occupancy::factory()->current()->make([
+        'start_date' => '2021-01-01',
+        'end_date' => null,
+    ]);
+
+    $this->assertEquals(33, $income->duration_in_months);
+});
