@@ -22,7 +22,7 @@ it('correctly maps the general liability', function (string $standardLiability, 
     $business = $this->application->primaryBusiness();
 
     $business->liabilities()->save(
-        Liability::factory()->mortgageInvestment()->create([
+        Liability::factory()->create([
             'kind_id' => LiabilityKind::{$standardLiability}()->value,
             'interest_rate' => 3.75,
             'to_be_paid_out' => 'Yes',
@@ -47,10 +47,11 @@ it('correctly maps the general liability', function (string $standardLiability, 
     expect($liability->general[0]->monthlyPayment)->toEqual(Money::make(0));
 })->with('standardLiabilityProvider');
 
-it('correctly maps the credit facilities liability', function () {
+it('correctly maps the credit facilities liability', function (string $creditFacility, string $expected) {
     $business = $this->application->primaryBusiness();
     $business->liabilities()->save(
-        Liability::factory()->creditCard()->create([
+        Liability::factory()->create([
+            'kind_id' => LiabilityKind::{$creditFacility}()->value,
             'interest_rate' => 5,
             'to_be_paid_out' => 'No',
             'financial_institution' => 'Latitude',
@@ -68,10 +69,18 @@ it('correctly maps the credit facilities liability', function () {
         $this->application->primaryBusiness()
     );
 
-    expect($liability->creditFacilities[0]->type)->toBe(CreditFacility::creditCard());
+    expect($liability->creditFacilities[0]->type)->toBe(CreditFacility::{$expected}());
     expect($liability->creditFacilities[0]->creditLimit)->toEqual(Money::make(80000));
     expect($liability->creditFacilities[0]->balance)->toEqual(Money::make(1000));
     expect($liability->creditFacilities[0]->owedTo)->toBe('Latitude');
+})->with('creditCardProvider');
+
+dataset('creditCardProvider', function () {
+    return [
+        'Credit Card' => ['creditCard', 'creditCard'],
+        'Line of Credit Secured' => ['lineOfCreditUnsecured', 'creditCard'],
+        'Store Card' => ['storeCard', 'storeCard'],
+    ];
 });
 
 dataset('standardLiabilityProvider', function () {

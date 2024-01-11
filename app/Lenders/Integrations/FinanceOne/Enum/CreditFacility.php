@@ -28,6 +28,7 @@ class CreditFacility extends Enum implements Nodifiable
             Liability::overdraft()->value => static::overdraft()->value,
             Liability::fuelCard()->value => static::storeCard()->value,
             Liability::storeCard()->value => static::storeCard()->value,
+            Liability::lineOfCreditUnsecured()->value => static::creditCard()->value,
         ];
     }
 
