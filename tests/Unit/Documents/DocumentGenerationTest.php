@@ -11,42 +11,34 @@ use App\Documents\DataTransferObjects\ACL;
 use App\Documents\DataTransferObjects\Applicant;
 use App\Documents\DataTransferObjects\CPDD;
 use App\Documents\DataTransferObjects\CreditRepresentitive;
-use App\Documents\DataTransferObjects\IDR;
 use App\Documents\DataTransferObjects\Lender;
 use App\Documents\DataTransferObjects\Loan;
 use App\Documents\DataTransferObjects\Referrer;
 use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Documents;
-use App\Values\Abn;
+use App\Models\Application\Application;
+use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 use Illuminate\Support\Facades\Storage;
 use Ramsey\Uuid\Uuid;
-use RuntimeException;
-use SplFileInfo;
 use Symfony\Component\HttpKernel\Exception\HttpException;
-use Tests\TestCase;
+use Tests\TenantedTestCase;
 
-uses(TestCase::class)
+uses(TenantedTestCase::class)
     ->group('Slow', 'DocumentGeneration');
-
-it('handles file not yet generated', function () {
-    $document = createCreditGuideAndQuote();
-
-    $this->expectException(RuntimeException::class);
-
-    $document->file();
-});
 
 it('generates a credit guide and quote', function () {
     $creditGuideAndQuote = createCreditGuideAndQuote();
 
-    $filename = Uuid::uuid4().'.docx';
-    $creditGuideAndQuote->generate($filename);
+    $documents = app()->make(Documents::class);
 
-    $this->assertInstanceOf(SplFileInfo::class, $creditGuideAndQuote->file());
-    $this->assertFileExists($creditGuideAndQuote->file()->getRealPath());
-    $this->assertIsString($creditGuideAndQuote->contents());
+    $filename = Uuid::uuid4().'.pdf';
+    $documents->generatePdf($creditGuideAndQuote)->save($filename);
+    $contents = $documents->content();
 
-    $this->assertFileExists($filename);
+    Storage::assertExists($filename);
+    $this->assertIsString($contents);
+    $this->assertFileExists(Storage::path($filename));
 })->group('DocumentGeneration-CreditGuide');
 
 it('generates a credit proposal disclosure document', function () {
@@ -156,34 +148,82 @@ dataset('top6LendersProvider', function () {
 
 function createCreditGuideAndQuote(): CreditGuideAndQuote
 {
+    $relationship = Relationship::make([
+        'Id' => 'asdfqwerty',
+        'Partner__c' => 'asdfqwerty',
+        'Associated_Account__c' => 'asdfqwerty',
+        'Nodifi_Username__c' => '',
+        'Contact_Name__c' => 'Bob Lictest',
+        'Contact_Email__c' => 'elliot.bloem+lictest@nodifi.com.au',
+        'Contact_Email1__c' => 'elliot.bloem+lictest@nodifi.com.au',
+        'Contact_Mobile1__c' => '0412345678',
+        'ACR_Number__c' => '112233',
+        'Credit_Rep_or_Employee__c' => 'Authorised Credit Rep',
+        'Contractor_ABN__c' => '112233442211',
+        'rel_creditrep_lender1__c' => '1',
+        'rel_creditrep_lender2__c' => '2',
+        'rel_creditrep_lender3__c' => '3',
+        'rel_creditrep_lender4__c' => '4',
+        'rel_creditrep_lender5__c' => '5',
+        'rel_creditrep_lender6__c' => '6',
+        'CreatedDate' => '2023-10-17T02:36:33.000000Z',
+        'LastModifiedDate' => '2023-10-20T03:14:57.000000Z',
+        'IsDeleted' => false,
+    ]);
+
+    $partner = Partner::make([
+        'Id' => 'asdfqwerty',
+        'Name' => 'Bobs Asset Finance',
+        'Legal_Entity_Name__c' => 'asdfqwerty',
+        'Legal_Entity_Name_Text__c' => 'Bobs Finance House Pty Ltd',
+        'Partner_ABN1__c' => '22233445566',
+        'Full_Address__c' => '123 Main Street, ADELAIDE SA 5000 Australia',
+        'Partner_Phone__c' => '0400000000',
+        'Authorised_Officer_Email__c' => 'john@doe.com',
+        'Registered_Business_Name__c' => 'Bobs Asset Finance',
+        'Credit_Authority_Type__c' => 'Australian Credit Licence',
+        'Credit_Authority_Number__c' => '22334455',
+        'IDR_Contact_Email__c' => 'thisisidr@nodifi.com.au',
+        'IDR_Contact_Phone__c' => '0881234567',
+        'IDR_Full_Address__c' => '262 Marion Road, Netley, South Australia, 5037',
+        'Licensee__c' => 'a489p0000006G5JAAU',
+        'Licensee_ACL__c' => '43214321',
+        'CR_Licensee_Lender_1__c' => 'Pepper',
+        'CR_Licensee_Lender_2__c' => 'CBA',
+        'CR_Licensee_Lender_3__c' => 'NAB',
+        'CR_Licensee_Lender_4__c' => 'ANZ',
+        'CR_Licensee_Lender_5__c' => 'ING',
+        'CR_Licensee_Lender_6__c' => 'Bluestone',
+        'CR_Licensee_IDR_Phone__c' => '0400000000',
+        'CR_Licensee_IDR_Email__c' => 'licenseeidr@nodifi.com.au',
+        'Partner_Email__c' => null,
+        'InvTo_Address_L1__c' => '123 Main Street',
+        'InvTo_Address_L2__c' => 'ADELAIDE SA 5000',
+        'Top_6_Lender_1__c' => 'Pepper',
+        'Top_6_Lender_2__c' => 'CBA',
+        'Top_6_Lender_3__c' => 'NAB',
+        'Top_6_Lender_4__c' => 'ANZ',
+        'Top_6_Lender_5__c' => 'ING',
+        'Top_6_Lender_6__c' => 'Bluestone',
+        'Licensee_Top_6_1__c' => 'Pepper',
+        'Licensee_Top_6_2__c' => 'CBA',
+        'Licensee_Top_6_3__c' => 'NAB',
+        'Licensee_Top_6_4__c' => 'ANZ',
+        'Licensee_Top_6_5__c' => 'ING',
+        'Licensee_Top_6_6__c' => 'Bluestone',
+        'Licensee_Name__c' => 'Bobs Asset Finance',
+        'Licensee_ABN__c' => '22233445566',
+        'CreatedDate' => '2023-10-16T22:20:57.000000Z',
+        'LastModifiedDate' => '2023-10-17T01:32:58.000000Z',
+        'IsDeleted' => false,
+    ]);
+
+    $application = Application::factory()->consumerIndividual()->create();
+
     return new CreditGuideAndQuote(
-        broker: new CreditRepresentitive(
-            name: 'Sam Greenwood',
-            entityName: 'Sam\'s Loans',
-            address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
-            phone: '1300 000 000',
-            abn: Abn::make('83105221967')->toString(),
-            top6: Top6::forAssister(),
-            number: '112233',
-        ),
-        acl: new ACL(
-            number: '445566',
-            entityName: 'Big Dog ACL',
-            address: 'Level 1 / 262 Marion Road, Netley, SA 5037',
-            email: 'bigdog@lmg.broker',
-            abn: Abn::make('19619419028')->toString(),
-            top6: Top6::forAssister(),
-            phone: '0400000000',
-        ),
-        applicant: new Applicant(
-            name: 'Sam Greenwood',
-            phone: '0423350768',
-            email: 'sam@samgreenwood.me'
-        ),
-        idr: new IDR(
-            address: '1a/262 Marion Road Netley SA 5037',
-            email: 'idr@nodifi.com.au',
-            phone: '0400000000'
-        )
+        $application,
+        $application->primaryApplicant(),
+        $relationship,
+        $partner
     );
 }

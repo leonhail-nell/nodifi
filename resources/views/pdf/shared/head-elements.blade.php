@@ -51,7 +51,7 @@ h1 {
 }
 
 h2 {
-    font-size: 14px;
+    font-size: 12px;
     font-weight: bold;
 }
 
@@ -69,6 +69,12 @@ ul.list {
     color: #333333;
     padding-left: 16px;
     line-height: 0.9em;
+}
+
+ul.list > li {
+    font-size: 10px;
+    line-height: 13px;
+    margin-bottom: 0.2em;
 }
 
 .text-left {

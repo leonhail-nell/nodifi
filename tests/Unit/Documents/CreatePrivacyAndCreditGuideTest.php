@@ -11,18 +11,14 @@ use App\Box\Requests\UploadFile;
 use App\Documents\Actions\CreditGuideAndQuote as ActionsCreditGuideAndQuote;
 use App\Documents\Actions\PrivacyForApplicant;
 use App\Documents\CreditGuideAndQuote;
-use App\Documents\DataTransferObjects\ACL;
-use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\CreditRepresentitive;
-use App\Documents\DataTransferObjects\IDR;
-use App\Documents\DataTransferObjects\Lender;
-use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
 use App\Models\Application\Application;
 use App\Models\Application\PrivacyDisclosure;
+use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
@@ -56,50 +52,85 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         Storage::fake();
 
-        $top6 = new Top6(
-            new Lender('Lender 1'),
-            new Lender('Lender 2'),
-            new Lender('Lender 3'),
-            new Lender('Lender 4'),
-            new Lender('Lender 5'),
-            new Lender('Lender 6'),
-        );
+        $relationship = Relationship::make([
+            'Id' => 'asdfqwerty',
+            'Partner__c' => 'asdfqwerty',
+            'Associated_Account__c' => 'asdfqwerty',
+            'Nodifi_Username__c' => '',
+            'Contact_Name__c' => 'Bob Lictest',
+            'Contact_Email__c' => 'elliot.bloem+lictest@nodifi.com.au',
+            'Contact_Email1__c' => 'elliot.bloem+lictest@nodifi.com.au',
+            'Contact_Mobile1__c' => '0412345678',
+            'ACR_Number__c' => '112233',
+            'Credit_Rep_or_Employee__c' => 'Authorised Credit Rep',
+            'Contractor_ABN__c' => '112233442211',
+            'rel_creditrep_lender1__c' => '1',
+            'rel_creditrep_lender2__c' => '2',
+            'rel_creditrep_lender3__c' => '3',
+            'rel_creditrep_lender4__c' => '4',
+            'rel_creditrep_lender5__c' => '5',
+            'rel_creditrep_lender6__c' => '6',
+            'CreatedDate' => '2023-10-17T02:36:33.000000Z',
+            'LastModifiedDate' => '2023-10-20T03:14:57.000000Z',
+            'IsDeleted' => false,
+        ]);
 
-        $cr = new CreditRepresentitive(
-            name: 'Sam Greenwood',
-            entityName: 'Sam\'s Loans',
-            address: '1/262 Marion Road Netley SA 5037',
-            phone: '0400000000',
-            abn: '12345678900',
-            top6: $top6,
-            number: '123456'
-        );
-
-        $acl = new ACL(
-            number: '123456',
-            entityName: 'ACL Holder',
-            address: '1 King William St Adelaide SA 5000',
-            email: 'acl@holder.com.au',
-            abn: '98765432100',
-            phone: '0400000000',
-            top6: $top6
-        );
-
-        $applicant = new Applicant(
-            name: 'Elliot Bloem',
-            email: 'elliot@nodifi.com.au',
-            phone: '0400000000'
-        );
-
-        $idr = new IDR(
-            address: '123 Fake At, Adelaide, SA 5000',
-            email: 'complaints@idr.com.au',
-            phone: '0400000000'
-        );
+        $partner = Partner::make([
+            'Id' => 'asdfqwerty',
+            'Name' => 'Bobs Asset Finance',
+            'Legal_Entity_Name__c' => 'asdfqwerty',
+            'Legal_Entity_Name_Text__c' => 'Bobs Finance House Pty Ltd',
+            'Partner_ABN1__c' => '22233445566',
+            'Full_Address__c' => '123 Main Street, ADELAIDE SA 5000 Australia',
+            'Partner_Phone__c' => '0400000000',
+            'Authorised_Officer_Email__c' => 'john@doe.com',
+            'Registered_Business_Name__c' => 'Bobs Asset Finance',
+            'Credit_Authority_Type__c' => 'Australian Credit Licence',
+            'Credit_Authority_Number__c' => '22334455',
+            'IDR_Contact_Email__c' => 'thisisidr@nodifi.com.au',
+            'IDR_Contact_Phone__c' => '0881234567',
+            'IDR_Full_Address__c' => '262 Marion Road, Netley, South Australia, 5037',
+            'Licensee__c' => 'a489p0000006G5JAAU',
+            'Licensee_ACL__c' => '43214321',
+            'CR_Licensee_Lender_1__c' => 'Pepper',
+            'CR_Licensee_Lender_2__c' => 'CBA',
+            'CR_Licensee_Lender_3__c' => 'NAB',
+            'CR_Licensee_Lender_4__c' => 'ANZ',
+            'CR_Licensee_Lender_5__c' => 'ING',
+            'CR_Licensee_Lender_6__c' => 'Bluestone',
+            'CR_Licensee_IDR_Phone__c' => '0400000000',
+            'CR_Licensee_IDR_Email__c' => 'licenseeidr@nodifi.com.au',
+            'Partner_Email__c' => null,
+            'InvTo_Address_L1__c' => '123 Main Street',
+            'InvTo_Address_L2__c' => 'ADELAIDE SA 5000',
+            'Top_6_Lender_1__c' => 'Pepper',
+            'Top_6_Lender_2__c' => 'CBA',
+            'Top_6_Lender_3__c' => 'NAB',
+            'Top_6_Lender_4__c' => 'ANZ',
+            'Top_6_Lender_5__c' => 'ING',
+            'Top_6_Lender_6__c' => 'Bluestone',
+            'Licensee_Top_6_1__c' => 'Pepper',
+            'Licensee_Top_6_2__c' => 'CBA',
+            'Licensee_Top_6_3__c' => 'NAB',
+            'Licensee_Top_6_4__c' => 'ANZ',
+            'Licensee_Top_6_5__c' => 'ING',
+            'Licensee_Top_6_6__c' => 'Bluestone',
+            'Licensee_Name__c' => 'Bobs Asset Finance',
+            'Licensee_ABN__c' => '22233445566',
+            'CreatedDate' => '2023-10-16T22:20:57.000000Z',
+            'LastModifiedDate' => '2023-10-17T01:32:58.000000Z',
+            'IsDeleted' => false,
+        ]);
 
         $application = Application::factory()->consumerIndividual()->create();
 
-        $this->creditGuideAndQuote = new CreditGuideAndQuote($cr, $acl, $applicant, $idr);
+        $this->creditGuideAndQuote = new CreditGuideAndQuote(
+            $application,
+            $application->primaryApplicant(),
+            $relationship,
+            $partner
+        );
+
         $this->privacyDisclosure = new DocumentsPrivacyDisclosure(
             $application,
             $application->primaryApplicant(),
@@ -108,6 +139,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             '1 King William St Adelaide SA 5000',
             '0400000000',
         );
+
         $this->documentsService = app(Documents::class);
 
         $this->mock(ActionsCreditGuideAndQuote::class)->shouldReceive('__invoke')->andReturn($this->creditGuideAndQuote);
@@ -119,6 +151,16 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     {
         $this->documentsService
             ->generatePdf($this->privacyDisclosure)
+            ->save('test.pdf');
+
+        Storage::assertExists('test.pdf');
+    }
+
+    /** @test */
+    public function it_generates_a_credit_guide_pdf_document_from_object(): void
+    {
+        $this->documentsService
+            ->generatePdf($this->creditGuideAndQuote)
             ->save('test.pdf');
 
         Storage::assertExists('test.pdf');
@@ -146,7 +188,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         $this->mock(Box::class, function (MockInterface $mock) use ($application, $primaryApplicant, $signRequest, $privacyDisclosure) {
             $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"]));
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"]));
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"]));
             $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($application->primaryApplicant()->privacyDisclosure->email, ['privacy-file-id', 'pccg-file-id'])->andReturn($signRequest);
         });
 
@@ -162,7 +204,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         });
 
         $this->assertFileDoesNotExist(base_path("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"));
-        $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.docx"));
+        $this->assertFileDoesNotExist(base_path("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"));
     }
 
     /** @test */

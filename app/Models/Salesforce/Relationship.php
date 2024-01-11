@@ -15,8 +15,9 @@ class Relationship extends Model
         'Nodifi_Username__c',
         'Contact_Name__c',
         'Contact_Email__c',
+        'Contact_Email1__c',
         'Contact_Mobile1__c',
-        'ACR_number__c',
+        'ACR_Number__c',
         'Credit_Rep_or_Employee__c',
         'Contractor_ABN__c',
         'rel_creditrep_lender1__c',
@@ -29,11 +30,11 @@ class Relationship extends Model
 
     public function isEmployee(): bool
     {
-        return $this->attributes['Credit_Rep_or_Employee__c'] === 'Employee';
+        return $this->attributes['Credit_Rep_or_Employee__c'] === CreditRepOrEmployee::Employee->value;
     }
 
     public function isCreditRepresentitive(): bool
     {
-        return $this->$this->attributes['Credit_Rep_or_Employee__c'] === 'Authorised Credit Rep';
+        return $this->attributes['Credit_Rep_or_Employee__c'] === CreditRepOrEmployee::CreditRepresentative->value;
     }
 }

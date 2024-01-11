@@ -4,13 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Documents;
 
-use App\Documents\CreditGuideAndQuote;
-use App\Documents\DataTransferObjects\ACL;
-use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\CreditRepresentitive;
-use App\Documents\DataTransferObjects\IDR;
-use App\Documents\DataTransferObjects\Lender;
-use App\Documents\DataTransferObjects\Top6;
 use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\TaxInvoiceRequest;
@@ -46,60 +39,6 @@ it('generates a document and returns download response', function () {
     $this->assertEquals('attachment; filename="Tax Invoice Request for Application.pdf"', $response->headers->get('Content-Disposition'));
 });
 
-it('generates a docx document and returns download response', function () {
-    $document = new CreditGuideAndQuote(
-        broker: new CreditRepresentitive(
-            name: 'Sams Loans',
-            abn: '11 222 333 444',
-            address: 'Level 1, 262 Marion Road, Netley SA 5037',
-            phone: '1300 123 456',
-            entityName: 'Viancs Entityname',
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
-            ),
-            number: '555 666 777'
-        ),
-        acl: new ACL(
-            number: '12345678',
-            entityName: 'Viancs Company',
-            address: 'Level 1, 262 Marion Road, Netley SA 5037',
-            email: 'partner@contact.com.au',
-            phone: '1300 123 456',
-            abn: '11 222 333 444',
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
-            ),
-        ),
-        applicant: new Applicant(
-            name: 'Sam Greenwood',
-            phone: '0423350768',
-            email: 'sam@samgreenwood.me'
-        ),
-        idr: new IDR(
-            address: 'Vianca Aquino',
-            phone: '0484371494',
-            email: 'vianca@aquino.me'
-        )
-    );
-
-    /** @var \Illuminate\Http\Response */
-    $response = $this->documents->generateDocx($document)->download();
-
-    $this->assertEquals($this->documents->content(), $response->content());
-    $this->assertEquals('application/docx', $response->headers->get('Content-Type'));
-    $this->assertEquals('attachment; filename="CreditGuideAndQuote.docx"', $response->headers->get('Content-Disposition'));
-});
-
 it('generates a document and returns inline response', function () {
     $application = Application::factory()->create();
     $document = new TaxInvoiceRequest($application);
@@ -110,60 +49,6 @@ it('generates a document and returns inline response', function () {
     $this->assertEquals($this->documents->content(), $response->content());
     $this->assertEquals('application/pdf', $response->headers->get('Content-Type'));
     $this->assertEquals('inline; filename="Tax Invoice Request for Application.pdf"', $response->headers->get('Content-Disposition'));
-});
-
-it('generates a docx document and returns inline response', function () {
-    $document = new CreditGuideAndQuote(
-        broker: new CreditRepresentitive(
-            name: 'Sams Loans',
-            abn: '11 222 333 444',
-            address: 'Level 1, 262 Marion Road, Netley SA 5037',
-            phone: '1300 123 456',
-            entityName: 'Viancs Entityname',
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
-            ),
-            number: '555 666 777'
-        ),
-        acl: new ACL(
-            number: '12345678',
-            entityName: 'Viancs Company',
-            address: 'Level 1, 262 Marion Road, Netley SA 5037',
-            email: 'partner@contact.com.au',
-            phone: '1300 123 456',
-            abn: '11 222 333 444',
-            top6: new Top6(
-                lender1: new Lender('ANZ'),
-                lender2: new Lender('CBA'),
-                lender3: new Lender('Westpac'),
-                lender4: new Lender('Pepper'),
-                lender5: new Lender('Plenti'),
-                lender6: new Lender('Money3'),
-            ),
-        ),
-        applicant: new Applicant(
-            name: 'Sam Greenwood',
-            phone: '0423350768',
-            email: 'sam@samgreenwood.me'
-        ),
-        idr: new IDR(
-            address: 'Vianca Aquino',
-            phone: '0484371494',
-            email: 'vianca@aquino.me'
-        )
-    );
-
-    /** @var \Illuminate\Http\Response */
-    $response = $this->documents->generateDocx($document)->inline();
-
-    $this->assertEquals($this->documents->content(), $response->content());
-    $this->assertEquals('application/docx', $response->headers->get('Content-Type'));
-    $this->assertEquals('inline; filename="CreditGuideAndQuote.docx"', $response->headers->get('Content-Disposition'));
 });
 
 it('generates a document and saves', function () {

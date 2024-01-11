@@ -170,12 +170,12 @@
 
             <tr>
                 <td style="width: 33%"><p class="text-sm font-bold">Signature:</p></td>
-                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%;">&nbsp;</p></td>
+                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;[[s|1]]</p></td>
             </tr>
 
             <tr>
                 <td style="width: 33%"><p class="text-sm font-bold">Date Signed:</p></td>
-                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%">&nbsp;</p></td>
+                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;[[d|1]]</p></td>
             </tr>
         </table>
     </div>

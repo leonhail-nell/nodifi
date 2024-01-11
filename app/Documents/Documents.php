@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\Documents\Contracts\CanGenerateDocx;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Exceptions\DocumentGenerationFailed;
-use App\Documents\Generators\DocxGenerator;
 use App\Documents\Generators\SnappyGenerator;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
@@ -23,7 +21,6 @@ class Documents
 
     public function __construct(
         private SnappyGenerator $pdfGenerator,
-        private DocxGenerator $docxGenerator,
     ) {
     }
 
@@ -32,15 +29,6 @@ class Documents
         $this->contentType = 'application/pdf';
         $this->contentName = "{$document->name()}.pdf";
         $this->content = $this->pdfGenerator->generate($document);
-
-        return $this;
-    }
-
-    public function generateDocx(Document&CanGenerateDocx $document)
-    {
-        $this->contentType = 'application/docx';
-        $this->contentName = "{$document->name()}.docx";
-        $this->content = $this->docxGenerator->generate($document);
 
         return $this;
     }
