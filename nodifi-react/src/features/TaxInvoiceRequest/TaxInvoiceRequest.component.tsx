@@ -46,7 +46,7 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
             Setup
           </Typography>
         </Grid>
-        <Grid item sm={6}>
+        <Grid item xs={12} sm={6}>
           <FieldWrapper
             fieldId="taxInvoiceRequestAccessibleUserId"
             label="User"
@@ -61,8 +61,8 @@ export const TaxInvoiceRequest = ({ applicationGuid }: TaxInvoiceRequestProps): 
             )}
           />
         </Grid>
-        <Grid item sm={6}></Grid>
-        <Grid item sm={6}>
+        <Grid item xs={12} sm={6}></Grid>
+        <Grid item xs={12} sm={6}>
           <Typography marginBottom={1} variant="h4">
             Invoice To
           </Typography>

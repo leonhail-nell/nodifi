@@ -1,9 +1,11 @@
-export const FormLabel = () => {
+import { Theme } from '@mui/material/styles';
+
+export const FormLabel = (theme: Theme) => {
   return {
     MuiFormLabel: {
       styleOverrides: {
         root: {
-          fontWeight: 500,
+          fontWeight: theme.typography.fontWeightMedium,
         },
       },
     },
