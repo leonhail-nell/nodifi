@@ -5,6 +5,7 @@ import {
   LoanPurposeStep,
   LoanRequirementsForm,
   PageContainer,
+  PageHeader,
   PageTitle,
   QuoteCustomisationForm,
   QuoteResults,
@@ -256,8 +257,10 @@ export const QuoteWizardPage = () => {
   return (
     <FormProvider {...methods}>
       {!stepper.isCurrent(QuoteWizardSteps.quoteResults) ? (
-        <PageContainer halfWidth>
-          <PageTitle title="Quote Estimate" />
+        <PageContainer size="sm">
+          <PageHeader>
+            <PageTitle title="Quote Estimate" />
+          </PageHeader>
 
           <Stack spacing={4}>
             <Stack direction="row" justifyContent="space-between">

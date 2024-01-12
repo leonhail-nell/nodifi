@@ -14,7 +14,7 @@ export const BrokerHubCommercialFinancePage = () => {
   const { setApplicantType, setLoanType, setClassification, setLoanCategory } = useBrokerHubContext();
 
   return (
-    <PageContainer halfWidth>
+    <PageContainer size="md">
       <PageTitle title="LMG Commercial Finance Knowledge" />
 
       <Stack direction="column" spacing={2} useFlexGap>

@@ -1,12 +1,17 @@
 import {
   AccordionSelectorItem,
-  ActionBar,
+  DeleteDialog,
+  PageActions,
   PageContainer,
+  PageContent,
+  PageHeader,
   PageTitle,
   SecuritiesEditForm,
   SecuritiesTypeSelector,
   TypeSelectorValue,
 } from '@/components';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { PurchaseParentKind } from '@/types';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { getKindById } from '@/utils';
@@ -14,13 +19,16 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from './SecuritiesEditForm.schema';
 
 export const SecuritiesAdd = () => {
   const { application } = useParams();
   const [kind, setKind] = useState<App.Data.KindData>();
   const [parentKindId, setParentKindId] = useState<PurchaseParentKind>(NodifiEnumKindsPurchase.MotorVehicle);
+  const [open, close, isOpen] = useModal(Modal.DeleteDialog);
+  const { application: applicationId } = useParams();
+  const navigate = useNavigate();
 
   const methods = useForm<SecuritiesEditFormSchemaType, SecuritiesEditFormSchemaType>({
     resolver: zodResolver(securitiesEditFormSchema),
@@ -70,31 +78,63 @@ export const SecuritiesAdd = () => {
     mode: 'onChange',
   });
 
-  const handleTypeSelected = useCallback((item: AccordionSelectorItem<TypeSelectorValue>) => {
-    setKind({
-      id: item.value.kind,
-      name: getKindById(NodifiEnumKindsPurchase, item.value.kind).name,
-    });
+  const handleTypeSelected = useCallback(
+    (item: AccordionSelectorItem<TypeSelectorValue>) => {
+      methods.setValue('kind', item.value.kind);
+      methods.setValue('parentKindId', item.value.parentKind);
 
-    setParentKindId(item.value.parentKind as PurchaseParentKind);
-  }, []);
+      setKind({
+        id: item.value.kind,
+        name: getKindById(NodifiEnumKindsPurchase, item.value.kind).name,
+      });
+
+      setParentKindId(item.value.parentKind as PurchaseParentKind);
+    },
+    [methods]
+  );
+
+  const handleBack = () => {
+    navigate(`/securities/${applicationId}`);
+  };
+
+  console.log(methods.getValues('parentKindId'));
 
   return (
-    <PageContainer halfWidth={!methods.getValues('parentKindId')}>
-      <PageTitle title="Security Details" subtitle={kind?.name}></PageTitle>
+    <>
+      <DeleteDialog
+        title="Delete"
+        open={!!isOpen}
+        description="Are you sure you want to delete this security from the application?"
+        onDelete={() => {
+          // perform delete here
+          close();
+        }}
+        onClose={() => close()}
+        onCancel={() => close()}
+      />
 
-      {!kind ? (
-        <SecuritiesTypeSelector onSelected={handleTypeSelected} />
-      ) : (
-        <FormProvider {...methods}>
-          <SecuritiesEditForm parentKindId={parentKindId} kindId={kind?.id} />
+      <PageContainer size={methods.getValues('parentKindId') ? 'lg' : 'sm'}>
+        <PageHeader>
+          <PageTitle title="Security Details" subtitle={kind?.name}></PageTitle>
+        </PageHeader>
 
-          <ActionBar
+        <PageContent>
+          {!kind ? (
+            <SecuritiesTypeSelector onSelected={handleTypeSelected} />
+          ) : (
+            <FormProvider {...methods}>
+              <SecuritiesEditForm parentKindId={parentKindId} kindId={kind.id} />
+            </FormProvider>
+          )}
+        </PageContent>
+
+        {!!kind && (
+          <PageActions
             primaryAction={{ text: 'Save', onClick: methods.handleSubmit((data) => console.log(data, application)) }}
-            secondaryAction={{ text: 'Back', onClick: methods.handleSubmit((data) => console.log(data)) }}
+            secondaryAction={{ text: 'Back', onClick: handleBack }}
             tertiaryAction={{
               text: 'Delete',
-              onClick: methods.handleSubmit((data) => console.log(data)),
+              onClick: open,
               buttonProps: {
                 variant: 'text',
                 color: 'error',
@@ -102,8 +142,8 @@ export const SecuritiesAdd = () => {
               icon: Delete,
             }}
           />
-        </FormProvider>
-      )}
-    </PageContainer>
+        )}
+      </PageContainer>
+    </>
   );
 };

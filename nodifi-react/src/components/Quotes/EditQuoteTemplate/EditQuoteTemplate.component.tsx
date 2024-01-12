@@ -7,6 +7,7 @@ import {
   LoanRequirementsForm,
   NavigationCard,
   PageContainer,
+  PageHeader,
   PageTitle,
   QuoteCustomisationForm,
   TemplateDetailsForm,
@@ -150,14 +151,16 @@ export const EditQuoteTemplate = ({
   }, [isForBusiness]);
 
   return (
-    <PageContainer halfWidth>
-      <Stack direction="row" justifyContent="space-between" alignItems="start" flexWrap={{ xs: 'wrap', sm: 'nowrap' }}>
+    <PageContainer size="md">
+      <PageHeader>
         <PageTitle title="Edit Template" />
+      </PageHeader>
 
+      <Stack mb={4} flexWrap={{ xs: 'wrap', sm: 'nowrap' }}>
         <NavigationCard
           title={getValues('templateDetails.name') || 'Template Name'}
           description={getValues('templateDetails.description') || 'Template Description'}
-          sx={{ minWidth: 280, maxWidth: 400, pointerEvents: 'none' }}
+          sx={{ minWidth: 280, maxWidth: 300, pointerEvents: 'none' }}
           icon={isForBusiness ? Business : Person}
           noWrapText
         />

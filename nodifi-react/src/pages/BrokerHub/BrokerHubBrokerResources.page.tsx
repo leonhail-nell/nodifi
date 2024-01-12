@@ -1,4 +1,4 @@
-import { ContentExplorer, PageContainer, PageLoader, PageTitle } from '@/components';
+import { ContentExplorer, PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
 import { LENDER_RESOURCES_FOLDER_ID, LoadingStatus } from '@/constants';
 import { useBoxToken } from '@/hooks';
 import { useEffect, useState } from 'react';
@@ -24,7 +24,10 @@ export const BrokerHubBrokerResourcesPage = () => {
 
   return (
     <PageContainer>
-      <PageTitle title="Broker Resources" />
+      <PageHeader>
+        <PageTitle title="Broker Resources" />
+      </PageHeader>
+
       <PageLoader isLoading={!boxToken} />
       {boxToken && <ContentExplorer {...boxSettings} />}
     </PageContainer>

@@ -1,6 +1,7 @@
-import type { Preview, StoryFn } from '@storybook/react';
+import type { Preview, StoryContext, StoryFn } from '@storybook/react';
 import { BaseProvider } from '../src/providers';
 import { withMockService } from '../src/utils';
+import { addHeightStyles } from './utils';
 
 // augment the global import.meta type
 declare global {
@@ -23,11 +24,15 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story: StoryFn) => (
-      <BaseProvider baseUrl={'/'} token={''}>
-        <Story />
-      </BaseProvider>
-    ),
+    (Story: StoryFn, context: StoryContext) => {
+      addHeightStyles(context);
+
+      return (
+        <BaseProvider baseUrl={'/'} token={''}>
+          <Story />
+        </BaseProvider>
+      );
+    },
     withMockService,
   ],
 };

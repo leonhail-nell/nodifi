@@ -5,6 +5,7 @@ import {
   LenderResults,
   MonthlyCommitmentForm,
   PageContainer,
+  PageHeader,
   PageTitle,
 } from '@/components';
 import {
@@ -107,7 +108,9 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
 
     return (
       <PageContainer>
-        <PageTitle title="Servicing Calculator" />
+        <PageHeader>
+          <PageTitle title="Servicing Calculator" />
+        </PageHeader>
 
         <FormProvider {...methods}>
           <Stack

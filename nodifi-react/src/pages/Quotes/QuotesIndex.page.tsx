@@ -1,4 +1,4 @@
-import { DeleteQuoteDialog, PageContainer, PageTitle, SearchField } from '@/components';
+import { DeleteQuoteDialog, PageContainer, PageHeader, PageTitle, SearchField } from '@/components';
 import { DateFormat } from '@/constants';
 import { useDeleteQuote, useGetQuotes } from '@/hooks';
 import { Add, DeleteForever } from '@mui/icons-material';
@@ -53,7 +53,9 @@ export const QuotesIndex = () => {
 
   return (
     <PageContainer>
-      <PageTitle title="Quote Estimates" actions={pageActions} />
+      <PageHeader>
+        <PageTitle title="Quote Estimates" actions={pageActions} />
+      </PageHeader>
 
       <SearchField
         onSearch={(text) => setFilter(text)}

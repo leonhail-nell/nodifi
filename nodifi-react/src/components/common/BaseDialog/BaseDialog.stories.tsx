@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { BaseDialog } from './BaseDialog.component';
 
 const meta = {
-  title: 'Components/Common/Base Dialog',
+  title: 'Components/Common/Modals/Base Dialog',
   component: BaseDialog,
   parameters: {
     layout: 'centered',

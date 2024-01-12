@@ -1,10 +1,12 @@
-import { GlassGuide, PageContainer, PageTitle } from '@/components';
+import { GlassGuide, PageContainer, PageHeader, PageTitle } from '@/components';
 import { ReactElement } from 'react';
 
 export const GlassGuideFeature = (): ReactElement => {
   return (
-    <PageContainer halfWidth>
-      <PageTitle title="Glass Guide" />
+    <PageContainer size="md">
+      <PageHeader>
+        <PageTitle title="Glass Guide" />
+      </PageHeader>
 
       <GlassGuide />
     </PageContainer>

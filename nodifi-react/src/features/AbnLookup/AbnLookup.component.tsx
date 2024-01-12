@@ -4,6 +4,7 @@ import {
   AbnLookupTable,
   ActiveFilter,
   PageContainer,
+  PageHeader,
   PageLoader,
   PageTitle,
   SearchField,
@@ -64,7 +65,9 @@ export const AbnLookup = (): ReactElement => {
 
   return (
     <PageContainer>
-      <PageTitle title="ABN Lookup" />
+      <PageHeader>
+        <PageTitle title="ABN Lookup" />
+      </PageHeader>
 
       <Stack direction="row" spacing={2} justifyContent={'space-between'} useFlexGap flexWrap="wrap">
         <Stack spacing={1} sx={{ flex: 2, maxWidth: { sm: 'none', md: '60%' } }}>

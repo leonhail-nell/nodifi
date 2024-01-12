@@ -15,6 +15,7 @@ export const Motion = ({ children, value, direction, type, animate, ...rest }: M
   return (
     <AnimatePresence mode="wait">
       <motion.div
+        style={{ display: 'flex' }}
         custom={{ value, direction }}
         variants={MotionVariants}
         animate={animate ? variantType : undefined}

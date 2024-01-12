@@ -1,4 +1,12 @@
-import { DeleteQuoteDialog, EmptyCard, LayoutGrid, NavigationCard, PageContainer, PageTitle } from '@/components';
+import {
+  DeleteQuoteDialog,
+  EmptyCard,
+  LayoutGrid,
+  NavigationCard,
+  PageContainer,
+  PageHeader,
+  PageTitle,
+} from '@/components';
 import { useDeleteQuote, useGetQuotes } from '@/hooks';
 import { Delete, Edit, Person, Quiz } from '@mui/icons-material';
 import { Stack } from '@mui/material';
@@ -36,8 +44,10 @@ export const CreateQuote = () => {
   }, [navigate]);
 
   return (
-    <PageContainer halfWidth>
-      <PageTitle title="Quote Estimates" actions={pageActions} />
+    <PageContainer size="sm">
+      <PageHeader>
+        <PageTitle title="Quote Estimates" actions={pageActions} />
+      </PageHeader>
 
       <Stack spacing={2}>
         <Link to={'/quotes/wizard'}>

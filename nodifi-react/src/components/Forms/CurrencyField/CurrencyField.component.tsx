@@ -9,7 +9,7 @@ export const CurrencyField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
-  maxValue,
+  maxValue = 10000000,
   minValue,
   control,
   name,

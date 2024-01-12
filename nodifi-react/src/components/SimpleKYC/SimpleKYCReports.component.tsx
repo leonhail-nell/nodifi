@@ -1,4 +1,4 @@
-import { Motion, PageContainer, PageTitle, PageTitleProps, SearchField } from '@/components';
+import { Motion, PageContainer, PageHeader, PageTitle, PageTitleProps, SearchField } from '@/components';
 import { SimpleKYCMenu } from '@/components/SimpleKYC';
 import { LoadingStatus, SortOrder, TypeOfSortOrder } from '@/constants';
 import { SimpleKYCQuery, useSimpleKYC } from '@/hooks';
@@ -165,7 +165,9 @@ export const SimpleKYCReports = () => {
   if (!entities.length) {
     return (
       <PageContainer>
-        <PageTitle title="Simple KYC" actions={pageActions} />
+        <PageHeader>
+          <PageTitle title="Simple KYC" actions={pageActions} />
+        </PageHeader>
 
         <Stack spacing={2}>
           <TableContainer sx={{ width: '100%', margin: 'auto', maxHeight: 'calc(100vh - 290px)' }}>
@@ -187,7 +189,9 @@ export const SimpleKYCReports = () => {
 
   return (
     <PageContainer>
-      <PageTitle title="Simple KYC" actions={pageActions} />
+      <PageHeader>
+        <PageTitle title="Simple KYC" actions={pageActions} />
+      </PageHeader>
 
       <SearchField
         onSearch={handleChange}

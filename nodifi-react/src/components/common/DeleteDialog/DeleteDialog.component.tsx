@@ -1,0 +1,46 @@
+import { BaseDialog, BaseDialogProps } from '@/components';
+import { Typography } from '@mui/material';
+
+export interface DeleteDialogProps extends BaseDialogProps {
+  title: string;
+  description?: string;
+  onClose: () => void;
+  onDelete: () => void;
+  onCancel: () => void;
+}
+
+export const DeleteDialog = ({
+  title,
+  description,
+  onDelete,
+  onCancel,
+  actions,
+  onClose,
+  ...rest
+}: DeleteDialogProps) => {
+  return (
+    <BaseDialog
+      onClose={onClose}
+      title={title}
+      actions={actions}
+      primaryAction={{
+        text: 'Delete',
+        onClick: onDelete,
+        buttonProps: {
+          variant: 'text',
+          color: 'error',
+        },
+      }}
+      secondaryAction={{
+        text: 'Cancel',
+        onClick: onCancel,
+        buttonProps: {
+          variant: 'text',
+        },
+      }}
+      {...rest}
+    >
+      {description && <Typography>{description}</Typography>}
+    </BaseDialog>
+  );
+};

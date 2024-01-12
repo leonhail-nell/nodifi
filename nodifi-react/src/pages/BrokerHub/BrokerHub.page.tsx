@@ -1,4 +1,4 @@
-import { LayoutGrid, NavigationCard, PageContainer, PageTitle } from '@/components';
+import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
 import { BusinessCenter, CarRental, CollectionsBookmark, LocalLibrary } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 
@@ -7,7 +7,9 @@ export const BrokerHubPage = () => {
 
   return (
     <PageContainer>
-      <PageTitle title="Broker Hub" />
+      <PageHeader>
+        <PageTitle title="Broker Hub" />
+      </PageHeader>
 
       <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <NavigationCard

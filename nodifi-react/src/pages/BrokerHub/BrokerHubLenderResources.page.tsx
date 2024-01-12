@@ -1,4 +1,4 @@
-import { LayoutGrid, LenderResource, LenderResourcesSearch, PageContainer, PageTitle } from '@/components';
+import { LayoutGrid, LenderResource, LenderResourcesSearch, PageContainer, PageHeader, PageTitle } from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { KeyOfLenderLogos } from '@/types';
@@ -37,7 +37,9 @@ export const BrokerHubLenderResourcesPage = () => {
 
   return (
     <PageContainer>
-      <PageTitle title="Lender Resources" />
+      <PageHeader>
+        <PageTitle title="Lender Resources" />
+      </PageHeader>
 
       <LenderResourcesSearch
         onChange={handleChange}

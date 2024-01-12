@@ -3,6 +3,7 @@ import {
   IndividualContacts,
   LenderResource,
   PageContainer,
+  PageHeader,
   PageTitle,
   Resources,
 } from '@/components';
@@ -64,7 +65,9 @@ export const BrokerHubLenderResourcesSinglePage = () => {
 
   return (
     <PageContainer>
-      <PageTitle title={'Lender Resources' + (lender && ` - ${lender.name}`)} />
+      <PageHeader>
+        <PageTitle title={'Lender Resources' + (lender && ` - ${lender.name}`)} />
+      </PageHeader>
 
       {lender && (
         <Stack spacing={2}>

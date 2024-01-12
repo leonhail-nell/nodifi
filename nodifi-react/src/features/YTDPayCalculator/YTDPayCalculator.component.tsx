@@ -1,5 +1,6 @@
 import {
   PageContainer,
+  PageHeader,
   PageTitle,
   YTDPayCalculatorForm,
   YTDPayCalculatorFormSchema,
@@ -61,8 +62,10 @@ export const YTDPayCalculator = (): ReactElement => {
   }, [handleSubmit, onSubmit]);
 
   return (
-    <PageContainer halfWidth>
-      <PageTitle title="Year to Date Pay Calculator" />
+    <PageContainer size="md">
+      <PageHeader>
+        <PageTitle title="Year to Date Pay Calculator" />
+      </PageHeader>
 
       <Stack spacing={1}>
         <Typography variant="small">

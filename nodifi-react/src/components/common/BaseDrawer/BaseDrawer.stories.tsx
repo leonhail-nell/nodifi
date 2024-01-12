@@ -5,7 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { BaseDrawer } from './BaseDrawer.component';
 
 const meta = {
-  title: 'Components/Common/Base Drawer',
+  title: 'Components/Common/Modals/Base Drawer',
   component: BaseDrawer,
   parameters: {
     layout: 'centered',

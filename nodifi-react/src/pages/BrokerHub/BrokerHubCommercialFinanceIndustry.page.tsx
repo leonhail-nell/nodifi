@@ -13,7 +13,7 @@ export const BrokerHubCommercialFinanceIndustryPage = () => {
   }
 
   return (
-    <PageContainer halfWidth={!industry}>
+    <PageContainer size={industry ? 'xl' : 'sm'}>
       <Stack sx={{ height: '100%' }}>
         <PageTitle title="LMG Commercial Finance Knowledge" />
         {!industry ? (

@@ -1,7 +1,7 @@
-import { additionalInformationSchema } from '@/components/Blocks/common/AdditionalInformation';
-import { purchasePriceSchema } from '@/components/Blocks/common/PurchasePrice';
-import { securityDetailsSchema } from '@/components/Blocks/common/SecurityDetails';
-import { vendorDetailsSchema } from '@/components/Blocks/common/VendorDetails';
+import { additionalInformationSchema } from '@/components/Blocks/Securities/AdditionalInformation';
+import { purchasePriceSchema } from '@/components/Blocks/Securities/PurchasePrice';
+import { securityDetailsSchema } from '@/components/Blocks/Securities/SecurityDetails';
+import { vendorDetailsSchema } from '@/components/Blocks/Securities/VendorDetails';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { z } from 'zod';
 

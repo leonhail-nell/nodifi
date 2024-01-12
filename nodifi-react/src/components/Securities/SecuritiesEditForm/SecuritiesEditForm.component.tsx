@@ -11,7 +11,7 @@ export const SecuritiesEditForm = ({ kindId, parentKindId }: SecuritiesEditFormP
   return (
     <Stack spacing={2}>
       <VendorDetails />
-      <SecurityDetails />
+      <SecurityDetails kind={kindId} />
       <PurchasePrice />
       <AdditionalInformation parentKindId={parentKindId} kindId={kindId} />
     </Stack>

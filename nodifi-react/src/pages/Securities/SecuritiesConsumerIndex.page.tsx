@@ -1,165 +1,62 @@
-import {
-  AgriculturalMachineryInformation,
-  HeavyVehicleInformation,
-  LeisureGoodsInformation,
-  Motion,
-  MotorVehicleInformation,
-  OtherEquipmentInformation,
-  PageLoader,
-  PageTitle,
-  SecurityInformation,
-  VendorDetailsInformation,
-  YellowGoodsInformation,
-} from '@/components';
+import { PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
 import { useSecurities } from '@/hooks';
-import { NodifiEnumKindsPurchase } from '@/types/enums';
-import { Add, KeyboardArrowDown } from '@mui/icons-material';
-import {
-  Box,
-  Collapse,
-  IconButton,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
-import { MouseEvent, ReactElement, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Add } from '@mui/icons-material';
+import { Button, Divider, Stack, Typography } from '@mui/material';
+import { Link, useParams } from 'react-router-dom';
 
 export const SecuritiesConsumerIndex = () => {
   const { application } = useParams();
-  const {
-    data: securities,
-    isLoading: isSecuritiesLoading,
-    isSuccess: isSecuritiesSuccess,
-    isError: isSecuritiesError,
-  } = useSecurities(application || '');
+  const { data: securities, isSuccess: isSecuritiesSuccess } = useSecurities(application || '');
 
-  const navigate = useNavigate();
-
-  const pageActions = useMemo(() => {
-    return [
-      {
-        label: 'Security',
-        icon: Add,
-        onClick: () => navigate(`/securities/${application}/create`),
-      },
-    ];
-  }, [navigate, application]);
-
-  const AdditionalInformation = (props: { security: App.Data.Applications.PurchaseData }) => {
-    const { security } = props;
-
-    if (security.kind?.id === NodifiEnumKindsPurchase.MotorVehicle) {
-      security.parentKindId = NodifiEnumKindsPurchase.MotorVehicle;
-    }
-
-    const InformationComponents = new Map<string, ReactElement>([
-      [NodifiEnumKindsPurchase.MotorVehicle, <MotorVehicleInformation security={security} />],
-      [NodifiEnumKindsPurchase.HeavyVehicles, <HeavyVehicleInformation security={security} />],
-      [NodifiEnumKindsPurchase.YellowGoods, <YellowGoodsInformation security={security} />],
-      [NodifiEnumKindsPurchase.AgriculturalMachinery, <AgriculturalMachineryInformation security={security} />],
-      [NodifiEnumKindsPurchase.OtherEquipment, <OtherEquipmentInformation security={security} />],
-      [NodifiEnumKindsPurchase.LeisureGoods, <LeisureGoodsInformation security={security} />],
-    ]);
-
+  const NoSecurities = () => {
     return (
-      InformationComponents.get(security.parentKindId) && (
-        <Stack direction={'column'}>
-          <Box mb={1}>
-            <Typography variant="body2">Additional Information</Typography>
-          </Box>
-          {InformationComponents.get(security.parentKindId) || null}
-        </Stack>
-      )
-    );
-  };
-
-  const CollapsibleRow = (props: { row: App.Data.Applications.PurchaseData }) => {
-    const { row } = props;
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = (e: MouseEvent) => {
-      e.stopPropagation();
-      setOpen(!open);
-    };
-
-    return (
-      <>
-        <TableRow id={`security-${row.id}`} onClick={() => navigate(`/securities/${application}/${row.id}`)}>
-          <TableCell scope="row">
-            <Typography variant="body1">
-              {`${row.condition} ${row.buildDate} ${row.make} ${row.model} ${row.variant}`}
-            </Typography>
-          </TableCell>
-          <TableCell align="right">{row.purchasePrice?.currency}</TableCell>
-          <TableCell align="right">{row.requiredLoanAmount?.currency}</TableCell>
-          <TableCell align="right" size={'small'} width={10} onClick={(e: MouseEvent) => handleClickOpen(e)}>
-            <IconButton aria-label="expand row" size="small" disableTouchRipple>
-              <Motion key={row.id} type="rotate" animate={open}>
-                <KeyboardArrowDown fontSize="small" />
-              </Motion>
-            </IconButton>
-          </TableCell>
-        </TableRow>
-        <TableRow sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
-          <TableCell sx={{ paddingBottom: 0, paddingTop: 0 }} colSpan={4}>
-            <Collapse in={open} timeout="auto" unmountOnExit>
-              <Stack direction="column" spacing={2} sx={{ py: 2 }}>
-                <SecurityInformation security={row} />
-                <VendorDetailsInformation security={row} />
-                <AdditionalInformation security={row} />
-              </Stack>
-            </Collapse>
-          </TableCell>
-        </TableRow>
-      </>
+      <Stack spacing={1}>
+        <Typography variant={'h3'}>No Securities</Typography>
+        <Typography>Please add the securities being purchased for the asset loan.</Typography>
+      </Stack>
     );
   };
 
   return (
-    <Stack direction="column">
-      <PageTitle title="Securities" actions={pageActions} />
+    <PageContainer size="md">
+      <PageHeader>
+        <PageTitle title="Securities" />
+      </PageHeader>
 
-      <TableContainer>
-        <Table aria-label="collapsible table" id="securities-table">
-          <TableHead>
-            <TableRow>
-              <TableCell>Description</TableCell>
-              <TableCell align="right">Purchase Price</TableCell>
-              <TableCell align="right">Loan Amount</TableCell>
-              <TableCell />
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {isSecuritiesLoading && <PageLoader isLoading={true} />}
+      <PageContent>
+        <Stack spacing={2}>
+          {isSecuritiesSuccess && securities.length > 0 && (
+            <Typography>Please add the securities being purchased for the asset loan.</Typography>
+          )}
 
-            {isSecuritiesError && (
-              <TableRow>
-                <TableCell scope="row" colSpan={4} align="center">
-                  <Typography variant={'body1'}>Unable to fetch securities for this application</Typography>
-                </TableCell>
-              </TableRow>
+          <Stack spacing={2}>
+            {isSecuritiesSuccess && securities.length > 0 ? (
+              <Stack divider={<Divider />}>
+                {securities.map((security) => (
+                  <Link key={security.id} to={`/securities/${application}/${security.id}/consumer`}>
+                    <Stack padding={2} direction={'row'} justifyContent={'space-between'}>
+                      <Typography>
+                        {security.condition} {security.yearOfManufacture} {security.make} {security.model}
+                      </Typography>
+                      <Typography>{security.requiredLoanAmount?.currency}</Typography>
+                    </Stack>
+                  </Link>
+                ))}
+              </Stack>
+            ) : (
+              <NoSecurities />
             )}
+          </Stack>
 
-            {isSecuritiesSuccess && !securities?.length && (
-              <TableRow>
-                <TableCell scope="row" colSpan={4} align="center">
-                  <Typography variant={'body1'}>No securities found</Typography>
-                </TableCell>
-              </TableRow>
-            )}
-
-            {isSecuritiesSuccess &&
-              securities?.length &&
-              securities?.map((security) => <CollapsibleRow key={security.id} row={security} />)}
-          </TableBody>
-        </Table>
-      </TableContainer>
-    </Stack>
+          <Stack direction={'row'} paddingX={isSecuritiesSuccess && securities.length > 0 ? 2 : 0}>
+            <Link to={`/securities/${application}/consumer/wizard`}>
+              <Button variant={'contained'} startIcon={<Add />}>
+                Security
+              </Button>
+            </Link>
+          </Stack>
+        </Stack>
+      </PageContent>
+    </PageContainer>
   );
 };

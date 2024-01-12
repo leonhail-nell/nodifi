@@ -1,4 +1,4 @@
-import { PageContainer, PageTitle, PageTitleProps, SimpleKYCLoadingScreen } from '@/components';
+import { PageContainer, PageHeader, PageTitle, PageTitleProps, SimpleKYCLoadingScreen } from '@/components';
 
 import { useGetIndividualSimpleKYC } from '@/hooks';
 import { useSimpleKYCContext } from '@/providers';
@@ -66,7 +66,9 @@ export const SimpleKYCTreeViewPage = () => {
           display: showReport ? 'flex' : 'none',
         }}
       >
-        <PageTitle title="Simple KYC Report" subtitle={selectedEntity?.entity} actions={pageActions} />
+        <PageHeader>
+          <PageTitle title="Simple KYC Report" subtitle={selectedEntity?.entity} actions={pageActions} />
+        </PageHeader>
 
         <iframe
           id="tree-view-iframe"

@@ -8,6 +8,7 @@ import {
   EditLoanRequirementsDrawer,
   GenerateQuotePdfDrawer,
   LoanRequirementsCard,
+  PageHeader,
   PageTitle,
   PageTitleProps,
   QuoteResultsProps,
@@ -203,11 +204,13 @@ export const QuoteResults = ({
         {...generateQuotePdfDrawerProps}
       />
 
-      <PageTitle
-        title="Quote Estimate"
-        subtitle={quote?.id ? quote?.templateDetails.name || ' ' : ' '}
-        actions={pageActions}
-      />
+      <PageHeader>
+        <PageTitle
+          title="Quote Estimate"
+          subtitle={quote?.id ? quote?.templateDetails.name || ' ' : ' '}
+          actions={pageActions}
+        />
+      </PageHeader>
 
       <Stack direction={'row'} marginBottom={4}>
         <Box flex={1} paddingRight={2}>
