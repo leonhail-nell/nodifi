@@ -539,6 +539,53 @@ it('returns secondary income if previous income is null for centrelink', functio
     $this->assertSame('other', $result['previous_employment_status']);
 });
 
+it('correctly returns total number of debts to be paid out yes', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->primaryApplicant()->liabilities()->save(
+        NodifiLiability::factory()->mortgageOwner()->make([
+            'amount_owing' => 1000,
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+
+    $application->primaryApplicant()->liabilities()->save(
+        NodifiLiability::factory()->creditCard()->make([
+            'amount_owing' => 1000,
+            'to_be_paid_out' => 'No',
+        ])
+    );
+
+    $application->primaryApplicant()->liabilities()->save(
+        NodifiLiability::factory()->carLoan()->make([
+            'amount_owing' => 1500,
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+
+    $application->primaryApplicant()->liabilities()->save(
+        NodifiLiability::factory()->mortgageInvestment()->make([
+            'amount_owing' => 2800,
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+
+    $application->loan->update([
+        'personal_loan_reason' => 'Debt Consolidation',
+        'lender' => [
+            'nowFinance' => [
+                'additionalLoanAmount' => 5300,
+            ],
+        ],
+    ]);
+
+    $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
+    $payload = $accessSeeker->setPayload();
+
+    expect($payload['no_of_debts'])->toEqual(3);
+    expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(5300);
+});
+
 dataset('monthlyFrequencyValueProvider', function () {
     return [
         'Monthly' => ['Monthly', 12345.00, 12345.00],

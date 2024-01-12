@@ -82,7 +82,7 @@ trait NowFinance
     public function getNumberOfDebts($loan_purpose, $liabilities)
     {
         if ($loan_purpose == 'Debt Consolidation') {
-            return $liabilities->where('to_be_paid_out', 'Yes')->count();
+            return $liabilities->filter->isToBePaidOut()->count();
         }
 
         return 0;
@@ -328,9 +328,7 @@ trait NowFinance
 
     public function getAdditionalLoanPurpose($loan, $liabilities)
     {
-        $totalDebtAmount = collect($this->getDebtsDetails($liabilities))
-            ->take(2)
-            ->sum(fn ($value) => is_numeric($value) ? $value : 0);
+        $totalDebtAmount = collect($this->getDebtsDetails($liabilities))->sum(fn ($value) => is_numeric($value) ? $value : 0);
 
         if (
             $this->getNumberOfDebts($loan->personal_loan_reason, $liabilities) > 0
