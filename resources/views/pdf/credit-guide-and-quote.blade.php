@@ -12,7 +12,7 @@
 
 @section('content')
     <div class="page-with-header">
-        <p class="text-sm" style="margin-bottom: 12px;">References to the <span class="font-bold">licensee, we, our, us</span> in this document mean <span class="font-bold">{{ $licenseeName }} ABN {{ $licenseeAbn }}</span> and its related entities. References to <span class="font-bold">the broker</span> in this document mean the person or business who is providing credit assistance, either as a licensee, employee of the licensee, or as an authorised credit representative of the licensee.</p>
+        <p class="text-sm" style="margin-bottom: 12px;">References to the <span class="font-bold">licensee, we, our, us</span> in this document mean <span class="font-bold">{{ $licenseeName }} ABN {{ $licenseeAbn }}, {{ $licenseeAddress }}, Ph. {{ $licenseePhone }}</span> and its related entities. References to <span class="font-bold">the broker</span> in this document mean the person or business who is providing credit assistance, either as a licensee, employee of the licensee, or as an authorised credit representative of the licensee.</p>
 
         <h2 style="margin-bottom: 8px;">Overview</h2>
 
@@ -96,28 +96,20 @@
 
         <p class="text-sm" style="margin-bottom: 8px;">We always work hard to build strong and lasting relationships with our valued customers. By listening to your feedback, not only can we address any immediate concerns you may have, we will also continually improve our products and services.</p>
 
-        <p class="text-sm" style="margin-bottom: 8px;">If at any time you feel we have not met your expectations, or you have a complaint about our service, please contact the broker and speak to a manager so we can work towards a fair resolution.</p>
+        <p class="text-sm" style="margin-bottom: 8px;">If at any time you feel we have not met your expectations, or you have a complaint about the service you have received, please contact the broker who has provided the credit assistance and speak to a manager so they can work towards a fair resolution.</p>
 
-        <p class="text-sm" style="margin-bottom: 12px;">If you are not satisfied with the response you receive, you may formally lodge your complaint with a complaints officer in our Internal Dispute Resolution Team. We have three ways you can contact our complaints officers:</p>
+        <p class="text-sm" style="margin-bottom: 12px;">You may also formally lodge your complaint with a complaints officer in our Internal Dispute Resolution Team. We have two ways you can contact our complaints officers:</p>
 
         <ul class="list text-sm" style="margin-bottom: 8px">
             <li>Telephone: {{ $idrPhone }}; or</li>
-            <li>Email: {{ $idrEmail }}.</li>
+            <li>Email: {{ $idrEmail }}</li>
         </ul>
 
-        <p class="text-sm" style="margin-bottom: 8px;">If you choose to contact us by mail or email, please make sure you provide as much detail as possible about your complaint.</p>
-
-        <p class="text-sm" style="margin-bottom: 8px;">We will try to deal with your complaint on the spot. However, if this is not possible, we will write to you to acknowledge your complaint within 5 business days.</p>
-
-        <p class="text-sm" style="margin-bottom: 8px;">We will ensure we treat you fairly and will work to resolve your complaint as soon as possible. In the rare event we are still investigating your complaint after 45 days we will write to you to explain why and to let you know when we expect to have completed our investigation.</p>
-
-        <p class="text-sm" style="margin-bottom: 12px;">When we have completed our investigation we will write to let you know the outcome and the reasons for our decision.</p>
+        <p class="text-sm" style="margin-bottom: 8px;">If you choose to contact us by email, please make sure you provide as much detail as possible about your complaint.</p>
 
         <h2 style="margin-bottom: 8px;">Taking it further</h2>
 
-        <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if your concerns remain unresolved, or you have not heard from us within 45 days, then you can lodge a complaint with the Australian Financial
-
-        <p class="text-sm" style="margin-bottom: 8px;">Complaints Authority, or AFCA. AFCA provides fair and independent financial services complaint resolutions that are free to consumers. AFCA can be contacted by:
+        <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if you are not satisfied with the outcome, you may lodge a complaint with the Australian Financial Complaints Authority (AFCA). AFCA provides fair and independent financial services complaint resolutions that are free to consumers. AFCA can be contacted by:</p>
 
         <table>
             <tr>
@@ -236,11 +228,11 @@
 
                 <h2 style="margin-bottom: 8px">What if you are unhappy with our credit representative?</h2>
 
-                <p class="text-sm" style="margin-bottom: 8px;">Our credit representatives always work hard to build strong and lasting relationships with their valued customers. By listening to your feedback, not only can they address any immediate concerns you may have, they will also continually improve their products and services.</p>
+                <p class="text-sm" style="margin-bottom: 8px;">Our credit representatives always work hard to build strong and lasting relationships with their valued customers. By listening to your feedback, not only can they address any immediate concerns you may have, they will also continually improve our products and services.</p>
 
-                <p class="text-sm" style="margin-bottom: 8px;">If at any time you feel our credit representative has not met your expectations, or you have a complaint about the service you have received, please contact the credit representative who has provided the credit assistance and speak to a manager so they can work towards a fair resolution. </p>
+                <p class="text-sm" style="margin-bottom: 8px;">If at any time you feel our credit representative has not met your expectations, or you have a complaint about the service you have received, please contact the credit representative who has provided the credit assistance and speak to a manager so they can work towards a fair resolution.</p>
 
-                <p class="text-sm" style="margin-bottom: 8px;">If you are not satisfied with the response you receive, you may formally lodge your complaint with a complaints officer in the Internal Dispute Resolution Team of the licensee (us). We have three ways you can contact our complaints officers:</p>
+                <p class="text-sm" style="margin-bottom: 8px;">You may also formally lodge your complaint with a complaints officer in the Internal Dispute Resolution Team of the licensee (us). We have two ways you can contact our complaints officers:</p>
 
                 <ul class="list text-sm" style="margin-bottom: 8px;">
                     <li>Telephone: {{ $idrPhone }}; or</li>
@@ -249,17 +241,11 @@
 
                 <p class="text-sm" style="margin-bottom: 8px;">If you choose to contact us by email, please make sure you provide as much detail as possible about your complaint.</p>
 
-                <p class="text-sm" style="margin-bottom: 8px;">We will try to deal with your complaint on the spot. However, if this is not possible, we will write to you to acknowledge your complaint within 5 business days.</p>
-
-                <p class="text-sm" style="margin-bottom: 8px;">We will ensure we treat you fairly and will work to resolve your complaint as soon as possible. In the rare event we are still investigating your complaint after 45 days we will write to you to explain why and to let you know when we expect to have completed our investigation.</p>
-
-                <p class="text-sm" style="margin-bottom: 12px;">When we have completed our investigation we will write to let you know the outcome and the reasons for our decision.</p>
-
                 <h2 style="margin-bottom: 8px">Taking it further</h2>
 
                 <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if your concerns remain unresolved, or you have not heard from us within 45 days, then you can lodge a complaint with the Australian Financial</p>
 
-                <p class="text-sm" style="margin-bottom: 8px;">Complaints Authority, or AFCA. AFCA provides fair and independent financial services complaint resolutions that are free to consumers. AFCA can be contacted by:</p>
+                <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if you are not satisfied with the outcome, you may lodge a complaint with the Australian Financial Complaints Authority (AFCA). AFCA provides fair and independent financial services complaint resolutions that are free to consumers. AFCA can be contacted by:</p>
 
                 <ul class="text-sm list">
                     <li>Telephone: 1800 931 678</li>

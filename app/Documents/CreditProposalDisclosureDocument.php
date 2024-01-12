@@ -6,33 +6,23 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
-use App\Documents\DataTransferObjects\ACL;
-use App\Documents\DataTransferObjects\Applicant;
-use App\Documents\DataTransferObjects\CPDD;
-use App\Documents\DataTransferObjects\CreditRepresentitive;
-use App\Documents\DataTransferObjects\Lender;
-use App\Documents\DataTransferObjects\Loan;
-use App\Documents\DataTransferObjects\Referrer;
+use App\Documents\Exceptions\DocumentGenerationFailed;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
+use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
-use PhpOffice\PhpWord\IOFactory;
-use PhpOffice\PhpWord\Settings;
 
 class CreditProposalDisclosureDocument implements Document, CanGeneratePdf
 {
-    /**
-     * @param  Applicant[]  $applicants
-     */
     public function __construct(
-        public CreditRepresentitive $broker,
-        public ACL $acl,
-        public Applicant $applicant,
-        public ?Applicant $coApplicant,
-        public Lender $lender,
-        public Loan $loan,
-        public Referrer $referrer,
-        public CPDD $cpdd,
+        private Person $applicant,
+        private Application $application,
+        private Relationship $relationship,
+        private Partner $partner,
     ) {
+        $this->ensureRequiredInput();
     }
 
     public function name(): string
@@ -50,56 +40,79 @@ class CreditProposalDisclosureDocument implements Document, CanGeneratePdf
 
     public function data(): array
     {
+        $applicants = $this
+            ->application
+            ->people
+            ->filter->isApplicant()
+            ->take(2)
+            ->values();
+
+        $amountFinanced = Money::make($this->application->loan->quoted_naf);
+        $establishmentFee = Money::make($this->application->loan->quoted_bank_fees);
+        $riskFee = Money::make($this->application->loan->quoted_risk_fee);
+        $ppsrFee = Money::make($this->application->loan->quoted_ppsr_fee);
+
         return [
-            'customer.name' => $this->applicant->name,
-            'customer.address' => $this->applicant->address,
-            'acl.entityName' => $this->acl->entityName,
-            'acl.address' => $this->acl->address,
-            'acl.email' => $this->acl->email,
-            'acl.number' => $this->acl->number,
-            'acl.abn' => $this->acl->abn,
-            'broker.name' => $this->broker->name,
-            'broker.entityName' => $this->broker->entityName,
-            'broker.address' => $this->broker->address,
-            'broker.phone' => $this->broker->phone,
-            'broker.number' => $this->broker->number,
-            'broker.abn' => $this->broker->abn,
-            'coapplicant.name' => $this->coApplicant?->name,
-            'cpdd.looking_for' => $this->cpdd->lookingFor,
-            'cpdd.priorities' => $this->cpdd->priorities,
-            'cpdd.needs_objectives' => $this->cpdd->needsObjectives,
-            'cpdd.other_priorities' => $this->cpdd->otherPriorities,
-            'cpdd.recommendation_reasoning' => $this->cpdd->recommendationReasoning,
-            'cpdd.why_this_lender' => $this->cpdd->whyThisLender,
-            'cpdd.client_budgeted_monthly_repayment' => Money::make($this->loan->budgetedPaymentAmount)->toDollars(),
-            'cpdd.lender_preference' => $this->cpdd->clientLenderPreference,
-            'cpdd.client_additional_payments' => $this->cpdd->clientAdditionalPayments,
-            'cpdd.client_settlement' => $this->cpdd->clientSettlement,
-            'loan.requested_payment_frequency' => $this->loan->requestedPaymentFrequency,
-            'loan.requested_term_months' => $this->loan->requestedTerm,
-            'loan.requested_balloon' => Money::make($this->loan->requestedBalloon)->toDollars(),
-            'loan.sale_type' => $this->loan->saleType,
-            'loan.lender' => $this->lender->name,
-            'loan.term' => $this->loan->term,
-            'loan.amount_financed' => Money::make($this->loan->amountFinanced)->toDollars(),
-            'loan.balloon_amount' => Money::make($this->loan->balloonAmount)->toDollars(),
-            'loan.origination_fee' => Money::make($this->loan->originationFee)->toDollars(),
-            'total_commission_payable' => Money::make($this->loan->totalComission)->toDollars(),
-            'establishment_fee' => Money::make($this->loan->establishmentFee)->toDollars(),
-            'risk_fee' => Money::make($this->loan->riskFee)->toDollars(),
-            'ppsr_fee' => Money::make($this->loan->ppsrFee)->toDollars(),
-            'total_fees' => Money::make($this->loan->totalFees())->toDollars(),
-            'referral_partner_name' => $this->referrer->name,
-            'referral_commission' => Money::make($this->referrer->comissionPlanFee)->toDollars(),
-            'document_version_control' => 'LMGAF'.Date::now()->format('Ymd'),
+            'currentDate' => Date::now()->format('Y-m-d'),
+
+            'licenseeName' => $this->partner->licenseeName(),
+            'licenseeAbn' => $this->partner->licenseeAbn(),
+            'licenseeAcl' => $this->partner->licenseeAcl(),
+            'licenseePhone' => $this->partner->licenseePhone(),
+            'licenseeAddress' => $this->partner->licenseeFullAddress(),
+
+            'partnerName' => $this->partner->Legal_Entity_Name_Text__c,
+            'partnerCrn' => $this->partner->Credit_Authority_Number__c,
+            'partnerAddressLine1' => $this->partner->InvTo_Address_L1__c,
+            'partnerAddressLine2' => $this->partner->InvTo_Address_L2__c,
+            'partnerAbn' => $this->partner->Partner_ABN1__c,
+            'partnerPhone' => $this->partner->Partner_Phone__c,
+
+            'creditRepName' => $this->relationship->Contact_Name__c,
+            'creditRepCrn' => $this->relationship->ACR_Number__c,
+            'creditRepEmail' => $this->relationship->Contact_Email1__c,
+            'creditRepAbn' => $this->relationship->Contractor_ABN__c,
+            'creditRepPhone' => $this->relationship->Contact_Mobile1__c,
+
+            'applicants' => $applicants->map(fn ($applicant) => [
+                'name' => $applicant->name(),
+                'email' => $applicant->email,
+            ]),
+
+            'financier' => $this->application->loan->actualLender->name,
+            'financedAmount' => $amountFinanced->toDollars(),
+            'financeTerm' => $this->application->loan->quoted_term_months,
+            'balloon' => Money::make($this->application->loan->requested_balloon)->toDollars(),
+            'monthlyRepayment' => Money::make($this->application->loan->budgeted_payment_amount)->toDollars(),
+            'originationFee' => Money::make($this->application->loan->quoted_broker_fee)->toDollars(),
+            'establishmentFee' => $establishmentFee->toDollars(),
+            'riskFee' => $riskFee->toDollars(),
+            'ppsrFee' => $ppsrFee->toDollars(),
+            'totalBankFees' => $establishmentFee->add($riskFee, $ppsrFee)->toDollars(),
+            'creditAvailable' => $amountFinanced->minus($establishmentFee->add($riskFee)->add($ppsrFee))->toDollars(),
+
+            'referralPartner' => $this->application->creditProposalDisclosure?->referral_partner_name ?: 'N/A',
+            'feeEstimate' => $this->application->creditProposalDisclosure?->referral_partner_name
+                ? Money::make($this->application->creditProposalDisclosure?->referral_fee_estimate)->toDollars()
+                : '$0.00',
         ];
     }
 
-    public function convertToPDF(string $filename): void
+    private function ensureRequiredInput(): void
     {
-        Settings::setPdfRendererPath(base_path('vendor/dompdf/dompdf'));
-        Settings::setPdfRendererName(Settings::PDF_RENDERER_DOMPDF);
-        $content = IOFactory::load(storage_path("app/{$filename}.docx"));
-        $content->save(storage_path("app/{$filename}.pdf"), 'PDF');
+        throw_unless(
+            $this->application->loan,
+            DocumentGenerationFailed::missingData(static::class, 'Application is missing loan')
+        );
+
+        throw_unless(
+            $this->application->loan->actualLender,
+            DocumentGenerationFailed::missingData(static::class, 'Application is missing actual lender')
+        );
+
+        throw_unless(
+            $this->application->creditProposalDisclosure,
+            DocumentGenerationFailed::missingData(static::class, 'Application is missing cpd data')
+        );
     }
 }

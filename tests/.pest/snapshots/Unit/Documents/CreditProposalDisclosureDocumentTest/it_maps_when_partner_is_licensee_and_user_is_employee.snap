@@ -1,0 +1,42 @@
+{
+    "currentDate": "2024-01-10",
+    "licenseeName": "Janes Finance Pty Ltd",
+    "licenseeAbn": "9988778899",
+    "licenseeAcl": "321321",
+    "licenseePhone": "0400000000",
+    "licenseeAddress": "123 Fake Street, ADELAIDE SA 5000 Australia",
+    "partnerName": "Janes Finance Pty Ltd",
+    "partnerCrn": "321321",
+    "partnerAddressLine1": "123 Fake Street",
+    "partnerAddressLine2": "ADELAIDE SA 5000",
+    "partnerAbn": "9988778899",
+    "partnerPhone": "0400000000",
+    "creditRepName": "",
+    "creditRepCrn": "656565",
+    "creditRepEmail": "",
+    "creditRepAbn": "8877665599",
+    "creditRepPhone": "",
+    "applicants": [
+        {
+            "name": "Jane Smith",
+            "email": "johnsmith@emailaddress.com"
+        },
+        {
+            "name": "John Smith",
+            "email": "johnsmith@emailaddress.com"
+        }
+    ],
+    "financier": "Westpac",
+    "financedAmount": "$20,000.50",
+    "financeTerm": 36,
+    "balloon": "$5,000.00",
+    "monthlyRepayment": "$29,000.00",
+    "originationFee": "$452.20",
+    "establishmentFee": "$400.25",
+    "riskFee": "$245.24",
+    "ppsrFee": "$123.45",
+    "totalBankFees": "$768.94",
+    "creditAvailable": "$19,231.56",
+    "referralPartner": "N\/A",
+    "feeEstimate": "$0.00"
+}

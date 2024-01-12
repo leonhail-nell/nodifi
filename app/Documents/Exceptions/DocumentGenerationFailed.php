@@ -28,6 +28,8 @@ final class DocumentGenerationFailed extends RuntimeException
 
     public const NO_ACCOUNT = 9;
 
+    public const MISSING_DATA = 10;
+
     public static function noAccount(Models\Application $application): static
     {
         return new self("No account for application {$application->guid}", self::NO_ACCOUNT);
@@ -88,5 +90,16 @@ final class DocumentGenerationFailed extends RuntimeException
     public static function noDocumentGenerated(): self
     {
         return new static('A document has not been generated.', static::NO_DOCUMENT_GENERATED);
+    }
+
+    /**
+     * @param  class-string  $document
+     */
+    public static function missingData(string $document, string $message): self
+    {
+        return new static(
+            "The document {$document} could not be generated as it is missing data: {$message}",
+            static::MISSING_DATA
+        );
     }
 }

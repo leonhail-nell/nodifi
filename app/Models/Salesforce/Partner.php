@@ -25,6 +25,7 @@ class Partner extends Model
         'IDR_Full_Address__c',
         'Licensee__c',
         'Licensee_ACL__c',
+        'Licensee_Full_Address__c',
         'CR_Licensee_Lender_1__c',
         'CR_Licensee_Lender_2__c',
         'CR_Licensee_Lender_3__c',
@@ -95,6 +96,16 @@ class Partner extends Model
     public function licenseeAcl(): ?string
     {
         return $this->isCreditLicensee() ? $this->acl() : $this->attributes['Licensee_ACL__c'];
+    }
+
+    public function licenseeFullAddress(): ?string
+    {
+        return $this->isCreditLicensee() ? $this->attributes['Full_Address__c'] : $this->attributes['Licensee_Full_Address__c'];
+    }
+
+    public function licenseePhone(): ?string
+    {
+        return $this->isCreditLicensee() ? $this->attributes['Partner_Phone__c'] : $this->attributes['CR_Licensee_IDR_Phone__c'];
     }
 
     public function licenseeLender1(): ?string

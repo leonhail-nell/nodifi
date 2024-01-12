@@ -55,6 +55,8 @@ class CreditGuideAndQuote implements Document, CanGeneratePdf
             'licenseeName' => $this->partner->licenseeName(),
             'licenseeAbn' => $this->partner->licenseeAbn(),
             'licenseeAcl' => $this->partner->licenseeAcl(),
+            'licenseePhone' => $this->partner->licenseePhone(),
+            'licenseeAddress' => $this->partner->licenseeFullAddress(),
             'licenseeLender1' => $this->partner->licenseeLender1(),
             'licenseeLender2' => $this->partner->licenseeLender2(),
             'licenseeLender3' => $this->partner->licenseeLender3(),

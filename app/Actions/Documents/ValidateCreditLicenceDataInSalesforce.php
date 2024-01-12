@@ -69,6 +69,12 @@ class ValidateCreditLicenceDataInSalesforce
             'Licensee_ACL__c' => [
                 $this->partnerIsCreditRep($partner),
             ],
+            'Licensee_Full_Address__c' => [
+                $this->partnerIsCreditRep($partner),
+            ],
+            'Full_Address__c' => [
+                $this->partnerIsLicensee($partner),
+            ],
             'Top_6_Lender_1__c' => [
                 $this->partnerIsLicenseeOrUserIsCreditRep($partner, $relationship),
             ],

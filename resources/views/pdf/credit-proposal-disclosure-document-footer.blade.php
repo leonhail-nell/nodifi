@@ -1,11 +1,8 @@
 @extends('pdf.shared.footer-layout')
 
-@section('left')
-    <p>&nbsp;</p>
-@endsection
+@extends('pdf.shared.footer-layout')
 
 @section('right')
-    <p class="color-black font-bold text-right">Credit Proposal Disclosure Document</p>
-    <p class="color-black font-normal text-right">Version control: {{ $document_version_control }}</p>
-    <p class="color-black font-normal text-right">Page <span class="page"></span> of <span class="topage"></span></p>
+    <p class="color-black text-sm font-normal text-right">Page <span class="page"></span> of <span class="topage"></span></p>
+    <p class="color-black text-sm text-right">{{ $licenseeName }} | ABN {{ $licenseeAbn }} | {{ $currentDate }}</p>
 @endsection

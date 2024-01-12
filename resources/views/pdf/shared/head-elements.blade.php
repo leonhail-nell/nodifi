@@ -30,6 +30,10 @@ div.page-with-header {
     page-break-after: always;
 }
 
+div.no-page-break-after {
+    page-break-after: auto;
+}
+
 hr {
     border-top: 2px dotted #cccccc;
     border-bottom: none;
@@ -52,6 +56,11 @@ h1 {
 
 h2 {
     font-size: 12px;
+    font-weight: bold;
+}
+
+h3 {
+    font-size: 10px;
     font-weight: bold;
 }
 
@@ -137,7 +146,8 @@ ul.list > li {
     color: #333333;
 }
 
-.color-light-gray {
+.color-light-gray,
+p.color-light-gray {
     color: #666666;
 }
 
@@ -151,6 +161,15 @@ ul.list > li {
 
 .font-bold {
     font-weight: bold;
+}
+
+.text-xs,
+p.text-xs,
+h1.text-xs,
+h2.text-xs,
+ul.text-xs li {
+    font-size: 6px;
+    line-height: 9px;
 }
 
 .text-sm,
