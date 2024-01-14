@@ -36,8 +36,6 @@ class EloquentEntitySet extends BaseEloquentEntitySet
             throw new ForbiddenException('forbidden', 'This object is read-only');
         }
 
-        Gate::authorize('create', $this->getModel());
-
         return parent::create($propertyValues);
     }
 
