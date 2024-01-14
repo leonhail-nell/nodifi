@@ -117,14 +117,14 @@ Route::middleware([
         //Bid Docu Sign
         Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
 
-        // Calculators
-        Route::prefix('calculators')->group(function () {
-            Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
-        });
-
         // Proxies
         Route::middleware(['auth.token', 'auth:api,mycrm', 'nodifi.services', 'request.identify'])->group(function () {
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
+
+            // Calculators
+            Route::prefix('calculators')->group(function () {
+                Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
+            });
 
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API
