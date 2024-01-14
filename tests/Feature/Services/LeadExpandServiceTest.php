@@ -501,8 +501,6 @@ dataset('leadRequiredFieldsProvider', function () {
     yield 'Loan Type' => ['loan_type', 'loan-type'];
     yield 'Person 1 First Name' => ['person_1_first_name', 'person-1-first-name'];
     yield 'Person 1 Last Name' => ['person_1_last_name', 'person-1-last-name'];
-    yield 'Person 1 Part with Commercial Company Application Type' => ['person_1_part', 'person-1-part', 'Commercial - Company'];
-    yield 'Person 1 Part with Commercial Trust Company Trustee Application Type' => ['person_1_part', 'person-1-part', 'Commercial - Trust - Company Trustee'];
 });
 
 dataset('commercialApplicationTypesProvider', function () {

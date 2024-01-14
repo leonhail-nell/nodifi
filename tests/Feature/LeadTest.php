@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Kinds\Part;
 use Tests\TenantedTestCase;
 
 class LeadTest extends TenantedTestCase
@@ -35,5 +36,52 @@ class LeadTest extends TenantedTestCase
         $this->assertEquals(1, $lead->refresh()->expanded);
 
         $this->assertCount(0, $lead->application->people);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider defaultPartKindProvider
+     */
+    public function it_defaults_part_kind_for_commercial_applications($type, $kind)
+    {
+        $lead = Lead::factory()->create();
+        $lead->application_type = $type;
+        $lead->save();
+
+        $this->assertEquals($lead->person_1_part, $kind());
+    }
+
+    public function defaultPartKindProvider()
+    {
+        yield [
+            'type' => 'Commercial - Company',
+            'kind' => fn () => Part::director()->value,
+        ];
+
+        yield [
+            'type' => 'Commercial - Partnership',
+            'kind' => fn () => Part::partner()->value,
+        ];
+
+        yield [
+            'type' => 'Commercial - PAYG Chattel Mortgage',
+            'kind' => fn () => Part::applicant()->value,
+        ];
+
+        yield [
+            'type' => 'Commercial - Sole Trader',
+            'kind' => fn () => Part::applicant()->value,
+        ];
+
+        yield [
+            'type' => 'Commercial - Trust - Individual - Trustee',
+            'kind' => fn () => Part::trustee()->value,
+        ];
+
+        yield [
+            'type' => 'Commercial - Trust - Company - Trustee',
+            'kind' => fn () => Part::director()->value,
+        ];
     }
 }
