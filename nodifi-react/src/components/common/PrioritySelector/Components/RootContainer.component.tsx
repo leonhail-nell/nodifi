@@ -1,10 +1,9 @@
+import { CONTAINER_HEIGHT, ContainerProps } from '@/components';
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { Box, Stack } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import { ContainerProps } from '../PrioritySelector.types';
-import { BackgroundContainer } from './BackgroundContainer.component';
-import { SortableItem } from './SortableItem.component';
+import { BackgroundContainer, SortableItem } from './index';
 
 export const RootContainer = <T,>({ containerId, items, setItems, itemCount }: ContainerProps<T>) => {
   const { setNodeRef } = useDroppable({
@@ -12,7 +11,7 @@ export const RootContainer = <T,>({ containerId, items, setItems, itemCount }: C
   });
 
   return (
-    <Box position={'relative'} width={'100%'}>
+    <Box position={'relative'} width={'100%'} height={CONTAINER_HEIGHT}>
       <SortableContext id={containerId} items={items} strategy={verticalListSortingStrategy}>
         <BackgroundContainer itemCount={itemCount} />
 

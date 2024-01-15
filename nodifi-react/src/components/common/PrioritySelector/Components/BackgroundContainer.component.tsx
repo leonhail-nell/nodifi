@@ -1,6 +1,6 @@
+import { ITEM_HEIGHT } from '@/components';
 import { Box, Stack } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import { ITEM_HEIGHT } from './SortableItem.component';
 
 export const BackgroundContainer = ({ itemCount }: { itemCount: number }) => {
   return (

@@ -1,10 +1,8 @@
-import { ItemProps, SortableItemProps } from '@/components';
+import { ITEM_HEIGHT, ItemProps, SortableItemProps } from '@/components';
 import { useSortable } from '@dnd-kit/sortable';
 import { Box, FormLabel } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { useCallback, useMemo } from 'react';
-
-export const ITEM_HEIGHT = 54 as const;
 
 export const Item = ({ id, isActive, overlay = false }: ItemProps) => {
   const bgColor = useMemo(() => (isActive ? grey[400] : 'white'), [isActive]);

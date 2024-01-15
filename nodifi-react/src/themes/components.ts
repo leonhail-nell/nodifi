@@ -20,7 +20,7 @@ import { Theme } from '@mui/material/styles';
 export const componentsOverride = (theme: Theme) => {
   return Object.assign(
     ToggleButton(theme),
-    Typography(theme),
+    Typography(),
     Button(theme),
     Select(theme),
     FormLabel(theme),

@@ -1,5 +1,5 @@
-import { Items, itemKeys } from '@/components';
-import { DroppableContainer, Item, RootContainer } from '@/components/common/PrioritySelector/Components';
+import { Items, PrioritySelectorProps, itemKeys } from '@/components';
+import { DroppableContainer, RootContainer } from '@/components/common/PrioritySelector/Components';
 import type { DragOverEvent, DragStartEvent, UniqueIdentifier } from '@dnd-kit/core';
 import {
   DndContext,
@@ -11,10 +11,11 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
-import { Stack } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { Stack, Typography } from '@mui/material';
+import { useCallback, useEffect, useState } from 'react';
+import { Item } from './Components/SortableItem.component';
 
-export const PrioritySelector = <T,>({ options }: { options: Items<T> }) => {
+export const PrioritySelector = <T,>({ onChange, rootLabel, containerLabel, options }: PrioritySelectorProps<T>) => {
   const [itemCount] = useState(Object.keys(options.root).length);
   const [activeId, setActiveId] = useState<UniqueIdentifier | null>(null);
   const [items, setItems] = useState(options);
@@ -129,8 +130,14 @@ export const PrioritySelector = <T,>({ options }: { options: Items<T> }) => {
     [findContainer, items]
   );
 
+  useEffect(() => {
+    if (onChange) {
+      onChange(items.container);
+    }
+  }, [items, onChange]);
+
   return (
-    <Stack flexDirection={'row'} spacing={2} padding={2} justifyContent={'stretch'}>
+    <Stack flexDirection={'row'} spacing={3} justifyContent={'stretch'}>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCorners}
@@ -138,14 +145,22 @@ export const PrioritySelector = <T,>({ options }: { options: Items<T> }) => {
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
       >
-        <RootContainer containerId={'root'} items={items.root} setItems={setItems} itemCount={itemCount} />
+        <Stack width={1} spacing={1}>
+          {rootLabel && <Typography variant="label">{rootLabel}</Typography>}
 
-        <DroppableContainer
-          containerId={'container'}
-          items={items.container}
-          setItems={setItems}
-          itemCount={itemCount}
-        />
+          <RootContainer containerId={'root'} items={items.root} setItems={setItems} itemCount={itemCount} />
+        </Stack>
+
+        <Stack width={1} spacing={1}>
+          {containerLabel && <Typography variant="label">{containerLabel}</Typography>}
+
+          <DroppableContainer
+            containerId={'container'}
+            items={items.container}
+            setItems={setItems}
+            itemCount={itemCount}
+          />
+        </Stack>
 
         <DragOverlay>{activeId ? <Item id={String(activeId)} overlay /> : null}</DragOverlay>
       </DndContext>

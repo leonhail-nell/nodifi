@@ -20,6 +20,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
+    rootLabel: 'Options',
+    containerLabel: 'Customer Priorities',
     options: {
       root: [
         {

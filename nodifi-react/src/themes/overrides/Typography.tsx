@@ -1,23 +1,19 @@
-import { Theme } from '@mui/material/styles';
-
 declare module '@mui/material/Typography' {
   interface TypographyPropsVariantOverrides {
-    custom: true;
+    label: true;
     small: true;
   }
 }
 
-export const Typography = (theme: Theme) => {
+export const Typography = () => {
   return {
     MuiTypography: {
       variants: [
         {
-          props: { variant: 'custom' },
+          props: { variant: 'label' },
           style: {
             fontSize: '1rem',
-            fontWeight: theme.typography.fontWeightRegular,
-            lineHeight: '24px',
-            letterSpacing: '0.17px',
+            fontWeight: 500,
           },
         },
         {
