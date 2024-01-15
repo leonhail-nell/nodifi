@@ -170,7 +170,12 @@
 
             <tr>
                 <td style="width: 33%"><p class="text-sm font-bold">Signature:</p></td>
-                <td class="text-bottom" style="width: 66%"><p style="margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">&nbsp;[[s|1]]</p></td>
+                <td class="text-bottom" style="position: relative; width: 66%">
+                    <p style="position: relative; margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%;">
+                        &nbsp;
+                        <div style="position: absolute; top: -14px; left: 0px; font-size: 22px;">[[s|1]]</div>
+                    </p>
+                </td>
             </tr>
 
             <tr>
