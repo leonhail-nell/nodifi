@@ -223,28 +223,6 @@ class UsersTableSeeder extends UserSeeder
                     ],
                     'groups' => [$groupIds['lmg-asset-finance']],
                 ],
-                [
-                    'active' => '1',
-                    'first_name' => 'Luke',
-                    'last_name' => 'Caesar',
-                    'phone' => $faker->e164PhoneNumber(),
-                    'username' => 'luke.caesar',
-                    'email' => 'luke@agilefinanceco.com.au',
-                    'password' => 'eeteeleex4zaiyoexeisiethieweC3po',
-                    'roles' => ['5-1', '4-1'],
-                    'user_settings' => [
-                        'bid' => 0,
-                        'b2b' => 1,
-                        'assister' => 0,
-                        'can_submit_app_own' => 1,
-                        'can_submit_app_others' => 1,
-                        'can_select_app_owner_own' => 1,
-                        'can_select_app_owner_others' => 1,
-                        'attach_to_users_on_applications_created' => 0,
-                        'attach_to_users_on_applications_updated' => 0,
-                    ],
-                    'groups' => [$groupIds['agile-finance-co']],
-                ],
             ];
         }
     }

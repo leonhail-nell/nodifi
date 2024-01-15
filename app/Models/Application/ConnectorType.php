@@ -5,7 +5,6 @@ namespace App\Models\Application;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
-use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +13,6 @@ class ConnectorType extends Model
 {
     use HasFactory;
     use SupportsFeatures;
-    use HasSnowflakes;
 
     public const MORRIS = 'connector-submission-morris';
 
@@ -55,7 +53,7 @@ class ConnectorType extends Model
     ];
 
     protected $casts = [
-        'id' => 'string',
+        'id' => 'integer',
         'lender_id' => 'string',
         'name' => 'string',
         'description' => 'string',

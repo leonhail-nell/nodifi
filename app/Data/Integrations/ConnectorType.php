@@ -14,7 +14,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 class ConnectorType extends Data
 {
     public function __construct(
-        public string $id,
+        public int $id,
         public ?string $lenderSlug,
         public string $name,
         public string $description,

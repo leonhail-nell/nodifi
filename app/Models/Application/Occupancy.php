@@ -18,10 +18,10 @@ use Illuminate\Support\Facades\Date;
 
 class Occupancy extends Model
 {
+    use CalculatesAge;
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
-    use CalculatesAge;
 
     public const OCCUPANCY_CURRENT = 'Current';
 

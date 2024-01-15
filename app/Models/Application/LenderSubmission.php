@@ -34,8 +34,10 @@ use Illuminate\Support\Facades\Storage;
 ]
 class LenderSubmission extends Model
 {
-    use HasFactory, CastsEnums, PatchesJsonAttribute;
+    use CastsEnums;
+    use HasFactory;
     use HasSnowflakes;
+    use PatchesJsonAttribute;
 
     const EVENTS = [
         'submitted' => 'run.lenderSubmit',
