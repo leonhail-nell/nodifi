@@ -6,6 +6,7 @@ namespace App\Lodata;
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Application\Lender;
@@ -32,8 +33,14 @@ class EloquentEntitySet extends BaseEloquentEntitySet
 
     public function create(PropertyValues $propertyValues): Entity
     {
-        if ($this->getModel() instanceof LodataReadonly) {
+        $model = $this->getModel();
+
+        if ($model instanceof LodataReadonly) {
             throw new ForbiddenException('forbidden', 'This object is read-only');
+        }
+
+        if (! $this->canCreate($model, $propertyValues)) {
+            throw new ForbiddenException('forbidden', 'This action is unauthorized');
         }
 
         return parent::create($propertyValues);
@@ -109,5 +116,30 @@ class EloquentEntitySet extends BaseEloquentEntitySet
         }
 
         return $model;
+    }
+
+    protected function getApplicationFromFamResource(PropertyValues $propertyValues, FamResource&Model $model): Application
+    {
+        $key = $model->application()->getForeignKeyName();
+
+        $value = $propertyValues->get($key)->getPrimitiveValue();
+
+        return Application::findOrFail($value);
+    }
+
+    protected function canCreate(Model $model, PropertyValues $propertyValues): bool
+    {
+        return match (true) {
+            $model instanceof FamResource => Gate::check('create', [
+                $model::class,
+                $this->getApplicationFromFamResource($propertyValues, $model),
+            ]),
+            $model instanceof Application => Gate::check('create', [
+                $model::class,
+                User::findOrFail($propertyValues->get('user_id')->getPrimitiveValue()),
+                Group::findOrFail($propertyValues->get('group_id')->getPrimitiveValue()),
+            ]),
+            default => Gate::check('create', $model),
+        };
     }
 }
