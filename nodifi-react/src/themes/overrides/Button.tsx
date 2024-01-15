@@ -49,13 +49,15 @@ export const Button = (theme: Theme) => {
           textTransform: 'none',
         },
         sizeSmall: {
-          fontSize: '0.92rem',
+          fontSize: theme.typography.pxToRem(13),
+          padding: `${theme.spacing(0.625)} ${theme.spacing(1.5)}`,
         },
         sizeMedium: {
-          fontSize: '1rem',
+          padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
         },
         sizeLarge: {
-          fontSize: '1.14rem',
+          fontSize: theme.typography.pxToRem(16),
+          padding: `${theme.spacing(1.375)} ${theme.spacing(2.75)}`,
         },
       },
     },
