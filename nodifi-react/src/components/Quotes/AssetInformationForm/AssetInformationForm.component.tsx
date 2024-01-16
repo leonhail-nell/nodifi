@@ -119,7 +119,7 @@ export const AssetInformationForm = () => {
             render={({ field: { onChange, ...field } }) => (
               <ToggleButtonGroup {...field} onChange={(_e, v) => onChange(v)} exclusive fullWidth>
                 {vendorTypeOptions.map((option, idx) => (
-                  <ToggleButton key={idx} sx={{ flexGrow: 1 }} value={option.value}>
+                  <ToggleButton key={idx} sx={{ flex: option.value === 'Private Sale' ? 2 : 1 }} value={option.value}>
                     {option.label}
                   </ToggleButton>
                 ))}

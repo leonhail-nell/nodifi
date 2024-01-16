@@ -293,7 +293,6 @@ export const QuoteResults = ({
             Results
           </Typography>
           <QuoteResultsTable
-            maxHeight={650}
             results={results}
             loading={isLoading}
             onClickRow={(row) => {

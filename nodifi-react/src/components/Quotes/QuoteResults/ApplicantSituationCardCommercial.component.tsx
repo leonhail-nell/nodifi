@@ -1,5 +1,6 @@
 import { ApplicantSituationCommercialCardProps, KeyValue } from '@/components';
 import { DateFormat } from '@/constants';
+import { NodifiEnumValuesIncomeVerificationMethod } from '@/types/enums';
 import { Grid } from '@mui/material';
 import { format } from 'date-fns';
 
@@ -12,10 +13,16 @@ export function ApplicantSituationCardCommercial({
   previouslyBankrupt,
   creditScore,
 }: ApplicantSituationCommercialCardProps) {
+  // Self dec is displayed as 'No Doc' on the frontend
+  const incomeVerificationMethod =
+    verificationMethod === NodifiEnumValuesIncomeVerificationMethod.SelfDeclaration
+      ? NodifiEnumValuesIncomeVerificationMethod.NoDocumentation
+      : verificationMethod;
+
   return (
     <Grid container spacing={2}>
       <Grid item lg={4} md={6} xs={12}>
-        <KeyValue keyText={'Verification Method'} valueText={verificationMethod || '-'} />
+        <KeyValue keyText={'Verification Method'} valueText={incomeVerificationMethod || '-'} />
       </Grid>
       <Grid item lg={4} md={6} xs={12}>
         <KeyValue
