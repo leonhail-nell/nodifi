@@ -81,7 +81,10 @@ const applicationOwnerInitials = computed(() => {
       </div>
       <div class="flex items-center gap-x-2">
         <img
-          v-if="application.target === 'Lender' || application.target === 'Other'"
+          v-if="
+            (application.target === 'Lender' || application.target === 'Other') &&
+            Boolean(application.submittedToLenderAt)
+          "
           src="../../../img/icon/direct-icon.png"
           alt="sent icon"
         />
