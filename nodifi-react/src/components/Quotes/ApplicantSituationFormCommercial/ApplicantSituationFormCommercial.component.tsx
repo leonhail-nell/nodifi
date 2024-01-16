@@ -41,8 +41,8 @@ export const ApplicantSituationFormCommercial = () => {
                   <ToggleButton sx={{ flexGrow: 1 }} value={NodifiEnumValuesIncomeVerificationMethod.FullDocumentation}>
                     Full Doc
                   </ToggleButton>
-                  <ToggleButton sx={{ flexGrow: 1 }} value={NodifiEnumValuesIncomeVerificationMethod.NoDocumentation}>
-                    Self Doc
+                  <ToggleButton sx={{ flexGrow: 1 }} value={NodifiEnumValuesIncomeVerificationMethod.SelfDeclaration}>
+                    No Doc
                   </ToggleButton>
                   <ToggleButton sx={{ flexGrow: 1 }} value={NodifiEnumValuesIncomeVerificationMethod.LiteDocumentation}>
                     Lite Doc
