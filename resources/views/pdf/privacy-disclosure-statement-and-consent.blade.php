@@ -171,9 +171,9 @@
             <tr>
                 <td style="width: 33%"><p class="text-sm font-bold">Signature:</p></td>
                 <td class="text-bottom" style="position: relative; width: 66%">
-                    <p style="position: relative; margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%;">
+                    <p style="position: relative; margin-bottom: 24px; border-bottom: 1px solid #CCCCCC; height: 100%; color: white;">
                         &nbsp;
-                        <div style="position: absolute; top: -14px; left: 0px; font-size: 22px;">[[s|1]]</div>
+                        <div style="position: absolute; top: -19px; left: 0px; font-size: 33px; color: white; z-index: -1;">[[s|1]]</div>
                     </p>
                 </td>
             </tr>
