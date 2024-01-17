@@ -5,11 +5,18 @@ declare(strict_types=1);
 namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\Application as ApplicationModel;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nova\Group;
 use App\Nova\Resource;
+use App\Nova\User;
+use Laravel\Nova\Fields\BelongsTo;
 use Laravel\Nova\Fields\Code;
 use Laravel\Nova\Fields\Date;
 use Laravel\Nova\Fields\HasMany;
 use Laravel\Nova\Fields\ID;
+use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
@@ -55,10 +62,11 @@ class Application extends Resource
         return [
             ID::make()->sortable(),
             Text::make('GUID')->readonly()->filterable(),
-            Text::make('Owner', fn (ApplicationModel $a) => $a->owner?->name)->readonly()->filterable(),
-            Text::make('Group', fn (ApplicationModel $a) => $a->group?->name)->readonly()->filterable(),
-            Text::make('Status')->readonly()->filterable(),
-            Text::make('Target')->readonly()->filterable(),
+            BelongsTo::make('Owner', 'owner', User::class)->filterable(),
+            BelongsTo::make('Group', 'group', Group::class)->filterable(),
+            Select::make('Status')->options(ApplicationStatus::toArray())->readonly()->filterable(),
+            Select::make('Stage')->options(ApplicationStage::toArray())->readonly()->filterable(),
+            Select::make('Target')->options(ApplicationTarget::toArray())->readonly()->filterable(),
             Text::make('External Reference', 'source_external_reference')->readonly(),
             Text::make('Lead Source', fn (ApplicationModel $a) => $a->lead?->form),
             Code::make('Lixi', fn (ApplicationModel $a) => json_encode(json_decode($a->lixiPayload()), JSON_PRETTY_PRINT))->showOnDetail(fn () => ! is_null($this->resource->lixiId()))->readonly()->json(),

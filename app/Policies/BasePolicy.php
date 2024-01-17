@@ -18,6 +18,8 @@ abstract class BasePolicy
         'admin.developer@lmg.broker',
         'dave.longbottom@nodifi.com.au',
         'dave.longbottom@lmg.broker',
+        'developer@nodifi.com.au',
+        'developer@lmg.broker',
     ];
 
     /**

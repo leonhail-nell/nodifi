@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Policies;
 
 use App\Models\Application\Group;
+use App\Nodifi\Enum\RoleName;
 use App\User;
 
 class GroupPolicy
@@ -19,7 +20,7 @@ class GroupPolicy
 
     public function create(User $user, Group $group): bool
     {
-        return false;
+        return $user->hasRole(RoleName::TenantAppManager);
     }
 
     public function update(User $user, Group $group): bool
@@ -29,6 +30,6 @@ class GroupPolicy
 
     public function delete(User $user, Group $group): bool
     {
-        return true;
+        return $user->hasRole(RoleName::TenantAppManager);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Nova\Dashboards\Main;
+use App\Nova\Group;
 use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
@@ -45,14 +46,16 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             ];
 
             $tenant = [
-                MenuSection::resource(Application::class)->icon('cash'),
+                MenuSection::resource(User::class)->icon('user'),
+                MenuSection::resource(Group::class)->icon('user-group'),
+                MenuSection::resource(Application::class)->icon('clipboard-list'),
             ];
 
             $base = [
-                MenuSection::make('Docs', [
+                MenuSection::make('Documentation', [
                     MenuItem::make('Developer')->path('/docs/1.0/setup')->external()->openInNewTab(),
                     MenuItem::make('API')->path('https://nodifi.nodifidata.com/api/docs/v1/')->external()->openInNewTab(),
-                ])->icon('library'),
+                ])->icon('desktop-computer'),
             ];
 
             if (tenancy()->initialized) {

@@ -28,6 +28,13 @@ class User extends Resource
     public static $title = 'username';
 
     /**
+     * Indicates if the resource should be displayed in the sidebar.
+     *
+     * @var bool
+     */
+    public static $displayInNavigation = true;
+
+    /**
      * The columns that should be searched.
      *
      * @var array

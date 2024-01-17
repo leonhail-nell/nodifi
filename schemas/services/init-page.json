@@ -269,6 +269,9 @@
                     "state": {
                       "type": ["string", "null"]
                     },
+                    "title": {
+                      "type": ["string", "null"]
+                    },
                     "username": {
                       "type": "string"
                     },
@@ -425,6 +428,10 @@
                       "type": ["integer", "null"],
                       "enum": [null, 1, 0]
                     },
+                    "show-on-website": {
+                      "type": ["integer", "null"],
+                      "enum": [null, 1, 0]
+                    },
                     "restrict-to-lightning-lenders": {
                       "type": ["array", "null"]
                     }
@@ -512,6 +519,15 @@
                             "type": ["null", "object"]
                           },
                           "crm": {
+                            "type": ["null", "string"]
+                          },
+                          "address": {
+                            "type": ["null", "string"]
+                          },
+                          "suburb": {
+                            "type": ["null", "string"]
+                          },
+                          "state": {
                             "type": ["null", "string"]
                           }
                         }
