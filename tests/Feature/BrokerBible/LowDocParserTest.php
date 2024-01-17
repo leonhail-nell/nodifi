@@ -37,8 +37,8 @@ it('creates lenders from the consumer other income sheet', function (
 
     $this->assertNotNull($lender->active_from);
 
-    // There are 11 facets in the commercial-low-doc fixture
-    $this->assertSame(11, $lender->facets->where('loan_type', $docType)->count());
+    // There are 12 facets in the commercial-low-doc fixture
+    $this->assertSame(12, $lender->facets->where('loan_type', $docType)->count());
 })->with('commercialLowDocProvider');
 
 it('creates facets from the consumer other income sheet', function (): void {
@@ -69,7 +69,7 @@ it('creates facets from the consumer other income sheet', function (): void {
             ->toArray()
     )->toMatchSnapshot();
 
-    // Low Doc is not a loan type, so we shouldn't set it on the lender
+    // No Doc is not a loan type, so we shouldn't set it on the lender
     $this->assertEmpty($lender->fresh()->loan_types);
 });
 
@@ -85,21 +85,13 @@ it('handles the same lender with different low doc requirements', function (): v
 
     $this->assertSame(1, Lender::where('name', 'RESIMAC')->count());
 
-    $this->assertSame(11, Lender::where('name', 'RESIMAC')->withCount([
-        'facets' => fn ($q) => $q->forAppendices('Low Doc'),
-    ])->value('facets_count'));
-
-    $this->assertSame(11, Lender::where('name', 'RESIMAC')->withCount([
+    $this->assertSame(12, Lender::where('name', 'RESIMAC')->withCount([
         'facets' => fn ($q) => $q->forAppendices('No Doc'),
     ])->value('facets_count'));
 
     $this->assertSame(1, Lender::where('name', 'GROW')->count());
 
-    $this->assertSame(11, Lender::where('name', 'GROW')->withCount([
-        'facets' => fn ($q) => $q->forAppendices('Low Doc'),
-    ])->value('facets_count'));
-
-    $this->assertSame(11, Lender::where('name', 'GROW')->withCount([
+    $this->assertSame(12, Lender::where('name', 'GROW')->withCount([
         'facets' => fn ($q) => $q->forAppendices('No Doc'),
     ])->value('facets_count'));
 });
@@ -107,7 +99,7 @@ it('handles the same lender with different low doc requirements', function (): v
 dataset('commercialLowDocProvider', function () {
     yield 'Angle' => [
         'Angle',
-        'Low Doc',
+        'No Doc',
         'lender-logo-angle',
     ];
 

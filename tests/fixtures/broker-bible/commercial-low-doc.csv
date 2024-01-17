@@ -1,5 +1,5 @@
 "Lender","ANGLE ","RESIMAC"
-"Application Type","Low Doc","No Doc"
+"Application Type","No Doc","No Doc"
 "","",""
 "ABN length","2 Years","2 Years"
 "","• Applicant must have held their ABN for at least 2 years to be eligble for Low Doc applications","• Applicant must have held their ABN for at least 2 years to be eligble for No Doc applications"
@@ -21,7 +21,7 @@
 "Vendor type","Dealer or Private","Dealer or Private"
 "","• No limitations on private sales for low doc loans","• No limitations on private sales for no doc loans"
 "Defaults?","No","Paid Non-financial"
-"","• Applicant cannot have any defaults on file to be eligible for low doc loans","• Paid non-financial defaults considered, 
+"","• Applicant cannot have any defaults on file to be eligible for low doc loans","• Paid non-financial defaults considered,
 
 • Maximum 2 defaults
 • Up to $2000 total"
