@@ -65,9 +65,9 @@ abstract class SnowflakeMigrationCommand extends Command
 
     protected function recordMigration(string $id, int $snowflake): void
     {
-        Storage::append($this->auditPath(), implode(', ', [
+        Storage::append($this->auditPath(), implode(',', [
             $id,
             $snowflake,
-        ]).PHP_EOL);
+        ]));
     }
 }
