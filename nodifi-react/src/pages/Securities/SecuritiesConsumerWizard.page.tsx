@@ -13,19 +13,13 @@ import {
   VendorDetails,
 } from '@/components';
 import { useStepper } from '@/hooks';
+import { Step } from '@/types';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { getKindById } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from './SecuritiesEditForm.schema';
-
-type Step = {
-  isValid: () => boolean | Promise<boolean | undefined> | void;
-  back?: () => void;
-  onNext?: () => void;
-  nextLabel?: string;
-};
 
 export const SecuritiesWizardSteps = {
   kindSelection: 'kindSelection',

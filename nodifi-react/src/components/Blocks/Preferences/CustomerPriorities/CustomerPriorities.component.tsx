@@ -11,7 +11,7 @@ export const CustomerPriorities = () => {
     formState: { errors },
   } = useFormContext<CustomerPrioritiesSchemaType>();
 
-  register('customerPriorities.customerPriorities');
+  register('customerPriorities');
 
   return (
     <Stack spacing={3}>
@@ -29,24 +29,22 @@ export const CustomerPriorities = () => {
           rootLabel="Options"
           containerLabel="Customer Priorities"
           onChange={(options) =>
-            setValue('customerPriorities.customerPriorities', options?.map((option) => option.value) ?? [], {
+            setValue('customerPriorities', options?.map((option) => option.value) ?? [], {
               shouldDirty: true,
             })
           }
         />
-        <FormHelperText error={!!errors.customerPriorities?.customerPriorities}>
-          {errors.customerPriorities?.customerPriorities?.message}
-        </FormHelperText>
+        <FormHelperText error={!!errors.customerPriorities}>{errors.customerPriorities?.message}</FormHelperText>
       </Box>
 
       <FieldWrapper
         fieldId={'otherCustomerPriorities'}
         label="Other customer priorities"
-        error={!!errors.customerPriorities?.otherCustomerPriorities}
-        errorMessage={errors.customerPriorities?.otherCustomerPriorities?.message}
+        error={!!errors.otherCustomerPriorities}
+        errorMessage={errors.otherCustomerPriorities?.message}
         renderField={(error) => (
           <TextField
-            {...register('customerPriorities.otherCustomerPriorities')}
+            {...register('otherCustomerPriorities')}
             multiline
             minRows={6}
             maxRows={6}

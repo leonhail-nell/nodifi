@@ -200,6 +200,10 @@ Route::middleware([
             Route::get('{application:guid}', GetApplicationController::class)->name('application');
         });
 
+        Route::prefix('blocks')->name('blocks.')->group(function () {
+            Route::get('{application:guid}', [ApplicationsController::class, 'blocks'])->name('blocks');
+        });
+
         Route::prefix('securities')->name('securities.')->group(function () {
             Route::get('{application:guid}', SecuritiesController::class)->name('securities');
             Route::get('{application:guid}/{security}', [SecuritiesController::class, 'edit'])->name('edit');

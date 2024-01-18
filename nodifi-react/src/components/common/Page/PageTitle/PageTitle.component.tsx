@@ -1,6 +1,6 @@
 import { SvgIconComponent } from '@mui/icons-material';
 import { Button, ButtonProps, Stack, Typography } from '@mui/material';
-import { ReactElement } from 'react';
+import { ReactElement, ReactNode } from 'react';
 
 export interface PageTitleProps {
   title: string;
@@ -13,40 +13,51 @@ export interface PageTitleProps {
     component?: ButtonProps['component'];
     href?: string;
   }[];
+  subaction?: ReactNode;
 }
 
-export const PageTitle = ({ title, subtitle, actions }: PageTitleProps): ReactElement => {
+export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProps): ReactElement => {
   return (
-    <Stack>
-      <Stack direction="row" spacing={2} justifyContent="space-between" alignItems="center">
-        <Stack>
+    <Stack mb={4}>
+      <Stack>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" useFlexGap>
           <Typography variant="h2">{title}</Typography>
+
+          {actions && (
+            <Stack direction="row" spacing={1} alignItems="center" gap={1}>
+              {actions.map((action) => {
+                return (
+                  <Button
+                    key={action.label}
+                    href={action?.href}
+                    component={action?.component ?? 'button'}
+                    variant={action?.variant ?? 'contained'}
+                    sx={{ gap: 1 }}
+                    color="primary"
+                    onClick={action.onClick}
+                  >
+                    {action.icon && <action.icon fontSize="small" />}
+                    <Typography variant="button">{action.label}</Typography>
+                  </Button>
+                );
+              })}
+            </Stack>
+          )}
+        </Stack>
+
+        <Stack direction="row" justifyContent="space-between" alignItems="center" useFlexGap>
           {!!subtitle && (
             <Typography variant="h4" color={(theme) => theme.palette.text.disabled}>
               {subtitle}
             </Typography>
           )}
+
+          {subaction && (
+            <Stack direction="row" spacing={1} alignItems="center" useFlexGap>
+              {subaction}
+            </Stack>
+          )}
         </Stack>
-        {actions && (
-          <Stack direction="row" spacing={1} alignItems="center" gap={1}>
-            {actions.map((action) => {
-              return (
-                <Button
-                  key={action.label}
-                  href={action?.href}
-                  component={action?.component ?? 'button'}
-                  variant={action?.variant ?? 'contained'}
-                  sx={{ gap: 1 }}
-                  color="primary"
-                  onClick={action.onClick}
-                >
-                  {action.icon && <action.icon fontSize="small" />}
-                  <Typography variant="button">{action.label}</Typography>
-                </Button>
-              );
-            })}
-          </Stack>
-        )}
       </Stack>
     </Stack>
   );

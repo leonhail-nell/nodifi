@@ -41,7 +41,7 @@ export const PrioritySelector = <T,>({ onChange, rootLabel, containerLabel, opti
         return id as keyof Items<T>;
       }
 
-      return itemKeys(items).find((key) => items[key].some((item) => item.id === id));
+      return itemKeys(items).find((key) => typeof items[key] !== 'string' && items[key].some((item) => item.id === id));
     },
     [items]
   );

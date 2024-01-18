@@ -15,6 +15,7 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
             onClick={tertiaryAction.onClick}
             {...tertiaryAction.buttonProps}
             sx={{ marginRight: 'auto' }}
+            data-testid="tertiaryAction"
           >
             {tertiaryAction?.text}
           </Button>
@@ -26,6 +27,7 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
             {...(secondaryAction.icon && { startIcon: <secondaryAction.icon /> })}
             onClick={secondaryAction.onClick}
             {...secondaryAction.buttonProps}
+            data-testid="secondaryAction"
           >
             {secondaryAction?.text}
           </Button>
@@ -37,6 +39,7 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
             {...(primaryAction.icon && { startIcon: <primaryAction.icon /> })}
             onClick={primaryAction.onClick}
             {...primaryAction.buttonProps}
+            data-testid="primaryAction"
           >
             {primaryAction?.text}
           </LoadingButton>

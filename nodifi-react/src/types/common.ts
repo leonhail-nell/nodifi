@@ -3,6 +3,13 @@ import { LoadingStatus } from '@/constants';
 export type KeyOfTypeOfLoadingStatus = keyof typeof LoadingStatus;
 export type TypeOfLoadingStatus = (typeof LoadingStatus)[KeyOfTypeOfLoadingStatus];
 
+export type Step = {
+  isValid: () => boolean | Promise<boolean | undefined> | void;
+  back?: () => void;
+  onNext?: () => void;
+  nextLabel?: string;
+};
+
 export interface FormHandle<T> {
   isValid: () => boolean;
   validate: () => Promise<boolean>;

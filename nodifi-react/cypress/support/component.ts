@@ -40,13 +40,13 @@ declare global {
 
 Cypress.Commands.add('mount', mount);
 
-Cypress.Commands.add('mockEndpoint', (mocks: any) => {
-  MockService.startMockService();
+MockService.startMockService();
+MockService.mockEndpoint([
+  http.get('http://localhost/users/current-user', () => HttpResponse.json(UserDataFactory.testAdmin().create())),
+]);
 
-  MockService.mockEndpoint([
-    http.get('http://localhost/users/current-user', () => HttpResponse.json(UserDataFactory.testAdmin().create())),
-    ...mocks,
-  ]);
+Cypress.Commands.add('mockEndpoint', (mocks: any) => {
+  MockService.mockEndpoint(mocks);
 });
 
 Cypress.Commands.add('resetMockService', () => {

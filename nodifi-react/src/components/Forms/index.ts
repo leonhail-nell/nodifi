@@ -5,4 +5,5 @@ export * from './MaskedField';
 export * from './MaskedNumberField';
 export * from './PercentageField';
 export * from './SearchField';
+export * from './ToggleButtonField';
 export * from './YearField';

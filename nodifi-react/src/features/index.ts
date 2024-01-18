@@ -3,6 +3,7 @@ export * from './BrokerHub';
 export * from './BrokerageAndOriginationFeeInvoice';
 export * from './GlassGuide';
 export * from './ListDocuments';
+export * from './PreferencesAndPriorities';
 export * from './Quotes';
 export * from './Securities';
 export * from './ServiceabilityCalculator';

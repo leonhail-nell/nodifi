@@ -11,10 +11,8 @@ const meta = {
     (Story: StoryFn) => {
       const methods = useForm<CustomerPrioritiesSchemaType, CustomerPrioritiesSchemaType>({
         defaultValues: {
-          customerPriorities: {
-            customerPriorities: [],
-            otherCustomerPriorities: '',
-          },
+          customerPriorities: [],
+          otherCustomerPriorities: '',
         },
         resolver: zodResolver(customerPrioritiesFormSchema),
         mode: 'onBlur',
