@@ -1,0 +1,29 @@
+{
+    "quarterlyTotals": [
+        {
+            "endDate": "2022-06-30T00:00:00+00:00",
+            "totalSales": "0.00",
+            "gstOnSales": "0.00",
+            "salesNetOfGst": "0.00",
+            "totalPurchases": "0.00",
+            "gstOnPurchases": "0.00",
+            "purchasesNetOfGst": "0.00",
+            "adjustments": "0.00",
+            "salariesAndWages": "0.00",
+            "totalExpensesNetOfGst": "0.00",
+            "basProfit": "0.00"
+        }
+    ],
+    "totals": {
+        "totalSales": "0.00",
+        "gstOnSales": "0.00",
+        "salesNetOfGst": "0.00",
+        "totalPurchases": "0.00",
+        "gstOnPurchases": "0.00",
+        "purchasesNetOfGst": "0.00",
+        "adjustments": "0.00",
+        "salariesAndWages": "0.00",
+        "totalExpensesNetOfGst": "0.00",
+        "basProfit": "0.00"
+    }
+}

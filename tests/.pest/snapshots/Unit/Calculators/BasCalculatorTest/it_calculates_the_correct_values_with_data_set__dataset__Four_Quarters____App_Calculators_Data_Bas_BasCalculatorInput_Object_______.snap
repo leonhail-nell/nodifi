@@ -1,0 +1,68 @@
+{
+    "quarterlyTotals": [
+        {
+            "endDate": "2022-06-30T00:00:00+00:00",
+            "totalSales": "100000.00",
+            "gstOnSales": "9090.91",
+            "salesNetOfGst": "90909.10",
+            "totalPurchases": "50000.00",
+            "gstOnPurchases": "5000.00",
+            "purchasesNetOfGst": "50000.00",
+            "adjustments": "10000.00",
+            "salariesAndWages": "12000.00",
+            "totalExpensesNetOfGst": "72000.00",
+            "basProfit": "18909.10"
+        },
+        {
+            "endDate": "2022-06-30T00:00:00+00:00",
+            "totalSales": "100000.00",
+            "gstOnSales": "9090.91",
+            "salesNetOfGst": "90909.10",
+            "totalPurchases": "50000.00",
+            "gstOnPurchases": "5000.00",
+            "purchasesNetOfGst": "50000.00",
+            "adjustments": "10000.00",
+            "salariesAndWages": "12000.00",
+            "totalExpensesNetOfGst": "72000.00",
+            "basProfit": "18909.10"
+        },
+        {
+            "endDate": "2022-06-30T00:00:00+00:00",
+            "totalSales": "100000.00",
+            "gstOnSales": "9090.91",
+            "salesNetOfGst": "90909.10",
+            "totalPurchases": "50000.00",
+            "gstOnPurchases": "5000.00",
+            "purchasesNetOfGst": "50000.00",
+            "adjustments": "10000.00",
+            "salariesAndWages": "12000.00",
+            "totalExpensesNetOfGst": "72000.00",
+            "basProfit": "18909.10"
+        },
+        {
+            "endDate": "2022-06-30T00:00:00+00:00",
+            "totalSales": "100000.00",
+            "gstOnSales": "9090.91",
+            "salesNetOfGst": "90909.10",
+            "totalPurchases": "50000.00",
+            "gstOnPurchases": "5000.00",
+            "purchasesNetOfGst": "50000.00",
+            "adjustments": "10000.00",
+            "salariesAndWages": "12000.00",
+            "totalExpensesNetOfGst": "72000.00",
+            "basProfit": "18909.10"
+        }
+    ],
+    "totals": {
+        "totalSales": "400000.00",
+        "gstOnSales": "36363.64",
+        "salesNetOfGst": "363636.40",
+        "totalPurchases": "200000.00",
+        "gstOnPurchases": "20000.00",
+        "purchasesNetOfGst": "200000.00",
+        "adjustments": "40000.00",
+        "salariesAndWages": "48000.00",
+        "totalExpensesNetOfGst": "288000.00",
+        "basProfit": "75636.40"
+    }
+}

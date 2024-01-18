@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 #[
     LodataIdentifier('Groups'),
@@ -192,5 +193,12 @@ class Group extends Model implements LodataReadonly
     {
 
         return $this->crm === Crm::Ultimo;
+    }
+
+    public function logoPath(): ?string
+    {
+        return $this->settings?->theme?->logoPath
+            ? Storage::url($this->settings->theme->logoPath)
+            : null;
     }
 }

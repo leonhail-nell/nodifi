@@ -1,0 +1,29 @@
+{
+    "quarterlyTotals": [
+        {
+            "endDate": "2022-06-30T00:00:00+00:00",
+            "totalSales": "100000.00",
+            "gstOnSales": "10000.00",
+            "salesNetOfGst": "100000.00",
+            "totalPurchases": "50000.00",
+            "gstOnPurchases": "5000.00",
+            "purchasesNetOfGst": "50000.00",
+            "adjustments": "10000.00",
+            "salariesAndWages": "12000.00",
+            "totalExpensesNetOfGst": "72000.00",
+            "basProfit": "28000.00"
+        }
+    ],
+    "totals": {
+        "totalSales": "100000.00",
+        "gstOnSales": "10000.00",
+        "salesNetOfGst": "100000.00",
+        "totalPurchases": "50000.00",
+        "gstOnPurchases": "5000.00",
+        "purchasesNetOfGst": "50000.00",
+        "adjustments": "10000.00",
+        "salariesAndWages": "12000.00",
+        "totalExpensesNetOfGst": "72000.00",
+        "basProfit": "28000.00"
+    }
+}

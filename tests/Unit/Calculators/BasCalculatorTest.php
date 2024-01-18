@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Calculators;
+
+use App\Calculators\BasCalculator;
+use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\Data\Bas\FiscalQuarter;
+use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Date;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('Calculators');
+
+it('calculates the correct values', function (BasCalculatorInput $input) {
+    $calculator = app(BasCalculator::class);
+
+    expect($calculator($input))->toMatchSnapshot();
+})->with([
+    'One Quarter' => [new BasCalculatorInput(
+        fiscalQuarters: FiscalQuarter::collection([
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(100000),
+                totalSalesIncludesGst: true,
+                totalPurchases: Money::make(50000),
+                totalPurchasesIncludesGst: true,
+                adjustments: Money::make(10000),
+                salariesAndWages: Money::make(12000),
+            ),
+        ])
+    )],
+    'One Quarter Ex Gst' => [new BasCalculatorInput(
+        fiscalQuarters: FiscalQuarter::collection([
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(100000),
+                totalSalesIncludesGst: false,
+                totalPurchases: Money::make(50000),
+                totalPurchasesIncludesGst: false,
+                adjustments: Money::make(10000),
+                salariesAndWages: Money::make(12000),
+            ),
+        ])
+    )],
+    'Zeroes' => [new BasCalculatorInput(
+        fiscalQuarters: FiscalQuarter::collection([
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(0),
+                totalSalesIncludesGst: true,
+                totalPurchases: Money::make(0),
+                totalPurchasesIncludesGst: false,
+                adjustments: Money::make(0),
+                salariesAndWages: Money::make(0),
+            ),
+        ])
+    )],
+    'Four Quarters' => [new BasCalculatorInput(
+        fiscalQuarters: FiscalQuarter::collection([
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(100000),
+                totalSalesIncludesGst: true,
+                totalPurchases: Money::make(50000),
+                totalPurchasesIncludesGst: false,
+                adjustments: Money::make(10000),
+                salariesAndWages: Money::make(12000),
+            ),
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(100000),
+                totalSalesIncludesGst: true,
+                totalPurchases: Money::make(50000),
+                totalPurchasesIncludesGst: false,
+                adjustments: Money::make(10000),
+                salariesAndWages: Money::make(12000),
+            ),
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(100000),
+                totalSalesIncludesGst: true,
+                totalPurchases: Money::make(50000),
+                totalPurchasesIncludesGst: false,
+                adjustments: Money::make(10000),
+                salariesAndWages: Money::make(12000),
+            ),
+            new FiscalQuarter(
+                endDate: Date::parse('2022-06-30'),
+                totalSales: Money::make(100000),
+                totalSalesIncludesGst: true,
+                totalPurchases: Money::make(50000),
+                totalPurchasesIncludesGst: false,
+                adjustments: Money::make(10000),
+                salariesAndWages: Money::make(12000),
+            ),
+        ])
+    )],
+]);

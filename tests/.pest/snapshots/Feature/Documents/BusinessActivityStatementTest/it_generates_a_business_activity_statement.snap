@@ -1,0 +1,73 @@
+{
+    "logoPath": null,
+    "name": "Company Name Pty Ltd",
+    "description": "Description ... Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eu eros at urna consequat consectetur id vitae erat. Praesent eget diam non felis dignissim pellentesque vel nec tortor.",
+    "calculations": {
+        "quarterlyTotals": [
+            {
+                "endDate": "2024-01-01T00:00:00+00:00",
+                "totalSales": "100000.00",
+                "gstOnSales": "1000.00",
+                "salesNetOfGst": "99000.00",
+                "totalPurchases": "200000.00",
+                "gstOnPurchases": "2000.00",
+                "purchasesNetOfGst": "199000.00",
+                "adjustments": "2000.00",
+                "salariesAndWages": "40000.00",
+                "totalExpensesNetOfGst": "100000.00",
+                "basProfit": "99000.00"
+            },
+            {
+                "endDate": "2024-04-01T00:00:00+00:00",
+                "totalSales": "100000.00",
+                "gstOnSales": "1000.00",
+                "salesNetOfGst": "99000.00",
+                "totalPurchases": "200000.00",
+                "gstOnPurchases": "2000.00",
+                "purchasesNetOfGst": "199000.00",
+                "adjustments": "2000.00",
+                "salariesAndWages": "40000.00",
+                "totalExpensesNetOfGst": "100000.00",
+                "basProfit": "99000.00"
+            },
+            {
+                "endDate": "2024-01-01T00:00:00+00:00",
+                "totalSales": "100000.00",
+                "gstOnSales": "1000.00",
+                "salesNetOfGst": "99000.00",
+                "totalPurchases": "200000.00",
+                "gstOnPurchases": "2000.00",
+                "purchasesNetOfGst": "199000.00",
+                "adjustments": "2000.00",
+                "salariesAndWages": "40000.00",
+                "totalExpensesNetOfGst": "100000.00",
+                "basProfit": "99000.00"
+            },
+            {
+                "endDate": "2024-04-01T00:00:00+00:00",
+                "totalSales": "100000.00",
+                "gstOnSales": "1000.00",
+                "salesNetOfGst": "99000.00",
+                "totalPurchases": "200000.00",
+                "gstOnPurchases": "2000.00",
+                "purchasesNetOfGst": "199000.00",
+                "adjustments": "2000.00",
+                "salariesAndWages": "40000.00",
+                "totalExpensesNetOfGst": "100000.00",
+                "basProfit": "99000.00"
+            }
+        ],
+        "totals": {
+            "totalSales": "100000.00",
+            "gstOnSales": "1000.00",
+            "salesNetOfGst": "99000.00",
+            "totalPurchases": "200000.00",
+            "gstOnPurchases": "2000.00",
+            "purchasesNetOfGst": "199000.00",
+            "adjustments": "2000.00",
+            "salariesAndWages": "40000.00",
+            "totalExpensesNetOfGst": "100000.00",
+            "basProfit": "99000.00"
+        }
+    }
+}

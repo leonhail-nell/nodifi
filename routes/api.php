@@ -20,6 +20,8 @@ use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
+use App\Http\Controllers\Api\Calculators\CalculateBasController;
+use App\Http\Controllers\Api\Calculators\DownloadBasController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
@@ -120,11 +122,6 @@ Route::middleware([
         // Proxies
         Route::middleware(['auth.token', 'auth:api,mycrm', 'nodifi.services', 'request.identify'])->group(function () {
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
-
-            // Calculators
-            Route::prefix('calculators')->group(function () {
-                Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
-            });
 
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API
@@ -266,8 +263,13 @@ Route::middleware([
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
         Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
 
-        Route::prefix('calculators')->group(function () {
-            Route::post('ytd-wage', YTDWageCalculatorController::class)->name('calculators.ytd-wage');
+        Route::prefix('calculators')->name('calculators.')->group(function () {
+            Route::post('ytd-wage', YTDWageCalculatorController::class)
+                ->name('ytd-wage');
+            Route::post('business-activity-statement', CalculateBasController::class)
+                ->name('business-activity-statement');
+            Route::post('business-activity-statement/download', DownloadBasController::class)
+                ->name('business-activity-statement.download');
         });
 
         // Simple KYC Tool.
