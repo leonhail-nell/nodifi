@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { YTDPayCalculator } from './YTDPayCalculator.component';
 import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
@@ -21,11 +22,9 @@ export const Default: Story = {
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?node-id=1052%3A38510&mode=dev',
     },
     mocks: [
-      {
-        method: 'post',
-        endpoint: '/calculators/ytd-wage',
-        response: YTDPayCalculatorOutput,
-      },
+      http.post('/calculators/ytd-wage', () => {
+        return HttpResponse.json(YTDPayCalculatorOutput);
+      }),
     ],
   },
 };
