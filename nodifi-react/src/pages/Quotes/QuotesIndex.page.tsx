@@ -69,7 +69,7 @@ export const QuotesIndex = () => {
         }
       />
 
-      <Table>
+      <Table data-testid="quotes-table">
         <TableHead sx={{ backgroundColor: grey[100] }}>
           <TableRow>
             <TableCell>Name</TableCell>

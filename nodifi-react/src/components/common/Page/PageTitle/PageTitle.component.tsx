@@ -30,6 +30,7 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
                   <Button
                     key={action.label}
                     href={action?.href}
+                    data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
                     component={action?.component ?? 'button'}
                     variant={action?.variant ?? 'contained'}
                     sx={{ gap: 1 }}
