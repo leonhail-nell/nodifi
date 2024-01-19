@@ -45,7 +45,7 @@ it('calculates ytd monthly with zero days to date', function (Frequency $frequen
         'income' => 5000,
     ]);
 
-    expect($result->toResponse(request())->getData(assoc: true)['data']['ytdMonthly'])->toEqual($expected);
+    expect($result->toResponse(request())->getData(assoc: true)['data']['ytdMonthly']['value'])->toEqual($expected);
 })->with('zeroDaysProvider');
 
 it('calculates wage with no income', function (Frequency $frequency) {
@@ -57,7 +57,7 @@ it('calculates wage with no income', function (Frequency $frequency) {
         'income' => 0,
     ]);
 
-    expect($result->toResponse(request())->getData(assoc: true)['data']['ytdMonthly'])->toEqual('0.00');
+    expect($result->toResponse(request())->getData(assoc: true)['data']['ytdMonthly']['value'])->toEqual('0.00');
 })->with('frequencyProvider');
 
 it('calculates wage with max financial year', function (Frequency $frequency, string $expected) {
@@ -69,7 +69,7 @@ it('calculates wage with max financial year', function (Frequency $frequency, st
         'income' => 100000,
     ]);
 
-    expect($result->toResponse(request())->getData(assoc: true)['data']['ytdMonthly'])->toEqual($expected);
+    expect($result->toResponse(request())->getData(assoc: true)['data']['ytdMonthly']['value'])->toEqual($expected);
 })->with('maxYearProvider');
 
 it('calculates ytd amount with one days to date', function () {
@@ -82,9 +82,18 @@ it('calculates ytd amount with one days to date', function () {
     ]);
 
     expect($result->toResponse(request())->getData(assoc: true)['data'])->toBe([
-        'amountPerCycle' => '55000.00',
-        'annualisedAmount' => '660000.00',
-        'ytdMonthly' => '55000.00',
+        'amountPerCycle' => [
+            'value' => '55000.00',
+            'currency' => '$55,000.00',
+        ],
+        'annualisedAmount' => [
+            'value' => '660000.00',
+            'currency' => '$660,000.00',
+        ],
+        'ytdMonthly' => [
+            'value' => '55000.00',
+            'currency' => '$55,000.00',
+        ],
     ]);
 });
 

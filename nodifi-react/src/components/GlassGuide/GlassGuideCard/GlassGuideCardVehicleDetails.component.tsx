@@ -1,6 +1,5 @@
 import { KeyValue } from '@/components';
 import { Box, Stack } from '@mui/material';
-import currency from 'currency.js';
 import { ComponentPropsWithoutRef, useMemo } from 'react';
 
 export interface VehicleDetailsStackProps extends ComponentPropsWithoutRef<typeof Stack> {
@@ -9,10 +8,7 @@ export interface VehicleDetailsStackProps extends ComponentPropsWithoutRef<typeo
 }
 
 export const GlassGuideCardVehicleDetails = ({ selectedVehicle, vehicleSpec, ...rest }: VehicleDetailsStackProps) => {
-  const vehicleRrp = useMemo(
-    () => selectedVehicle && currency(selectedVehicle.rrp, { precision: 0 }).format(),
-    [selectedVehicle]
-  );
+  const vehicleRrp = useMemo(() => selectedVehicle && selectedVehicle.rrp.currency, [selectedVehicle]);
 
   return (
     <Stack {...rest}>

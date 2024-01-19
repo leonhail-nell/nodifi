@@ -11,7 +11,7 @@ export const GlassGuideVehicleSpecification = ({
     <Grid container spacing={1.5} overflow={'auto'} padding={3} borderColor={(theme) => theme.palette.grey[300]}>
       {Object.entries(vehicleSpecification).map(([key, value]) => (
         <Grid key={key} item xs={12} sm={6}>
-          <KeyValue keyText={startCase(key)} valueText={value} />
+          <KeyValue keyText={startCase(key)} valueText={typeof value === 'object' ? value.currency : value} />
         </Grid>
       ))}
     </Grid>

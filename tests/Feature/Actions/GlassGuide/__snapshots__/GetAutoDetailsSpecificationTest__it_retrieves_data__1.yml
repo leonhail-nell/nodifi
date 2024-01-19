@@ -23,11 +23,19 @@ engineName: 'MULTI POINT F/INJ'
 transmissionName: 'CONTINUOUS VARIABLE'
 modelName: 'TOYOTA CAMRY ASCENT HYBRID AXHV70R 4D SEDAN INLINE 4 2487 cc MPFI CONTINUOUS VARIABLE'
 nvic: 08XK22
-rrp: '33490.00'
+rrp:
+    value: '33490.00'
+    currency: '$33,490.00'
 year: '2022'
-tradeLow: '28800.00'
-trade: '34100.00'
-retail: '40100.00'
+tradeLow:
+    value: '28800.00'
+    currency: '$28,800.00'
+trade:
+    value: '34100.00'
+    currency: '$34,100.00'
+retail:
+    value: '40100.00'
+    currency: '$40,100.00'
 valveGearName: 'VARIABLE DOUBLE OVERHEAD CAM'
 numberOfValves: 16
 compressionRatio: '104'

@@ -12,16 +12,16 @@ export interface QuoteResultsTableHeaderProps {
 export interface QuoteResultsTableData {
   lender: string;
   lenderAlgoSlug: string;
-  repayments: number;
-  rate: number;
+  repayments: string;
+  rate: string;
   term: number;
-  balloon: number;
-  monthlyPayment: number;
-  monthlyAccountFee: number;
-  commission: number;
-  totalCommission: number;
-  amountFinanced: number;
-  loanAmount: number;
+  balloon: string;
+  monthlyPayment: string;
+  monthlyAccountFee: string;
+  commission: string;
+  totalCommission: string;
+  amountFinanced: string;
+  loanAmount: string;
   bankSetupFee: string;
   originationFee: string;
   customerRate: string;

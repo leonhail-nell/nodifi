@@ -1,5 +1,6 @@
 <?php
 
+use App\Data\MoneyData;
 use App\Nodifi\Money\Money;
 
 return [
@@ -43,7 +44,7 @@ return [
      */
 
     'default_type_replacements' => [
-        Money::class => 'string',
+        Money::class => MoneyData::class,
         DateTime::class => 'string',
         DateTimeImmutable::class => 'string',
         Carbon\CarbonImmutable::class => 'string',

@@ -6,68 +6,218 @@
         "quarterlyTotals": [
             {
                 "endDate": "2024-01-01T00:00:00+00:00",
-                "totalSales": "100000.00",
-                "gstOnSales": "1000.00",
-                "salesNetOfGst": "99000.00",
-                "totalPurchases": "200000.00",
-                "gstOnPurchases": "2000.00",
-                "purchasesNetOfGst": "199000.00",
-                "adjustments": "2000.00",
-                "salariesAndWages": "40000.00",
-                "totalExpensesNetOfGst": "100000.00",
-                "basProfit": "99000.00"
+                "totalSales": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "gstOnSales": {
+                    "value": "1000.00",
+                    "currency": "$1,000.00"
+                },
+                "salesNetOfGst": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                },
+                "totalPurchases": {
+                    "value": "200000.00",
+                    "currency": "$200,000.00"
+                },
+                "gstOnPurchases": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "purchasesNetOfGst": {
+                    "value": "199000.00",
+                    "currency": "$199,000.00"
+                },
+                "adjustments": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "salariesAndWages": {
+                    "value": "40000.00",
+                    "currency": "$40,000.00"
+                },
+                "totalExpensesNetOfGst": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "basProfit": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                }
             },
             {
                 "endDate": "2024-04-01T00:00:00+00:00",
-                "totalSales": "100000.00",
-                "gstOnSales": "1000.00",
-                "salesNetOfGst": "99000.00",
-                "totalPurchases": "200000.00",
-                "gstOnPurchases": "2000.00",
-                "purchasesNetOfGst": "199000.00",
-                "adjustments": "2000.00",
-                "salariesAndWages": "40000.00",
-                "totalExpensesNetOfGst": "100000.00",
-                "basProfit": "99000.00"
+                "totalSales": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "gstOnSales": {
+                    "value": "1000.00",
+                    "currency": "$1,000.00"
+                },
+                "salesNetOfGst": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                },
+                "totalPurchases": {
+                    "value": "200000.00",
+                    "currency": "$200,000.00"
+                },
+                "gstOnPurchases": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "purchasesNetOfGst": {
+                    "value": "199000.00",
+                    "currency": "$199,000.00"
+                },
+                "adjustments": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "salariesAndWages": {
+                    "value": "40000.00",
+                    "currency": "$40,000.00"
+                },
+                "totalExpensesNetOfGst": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "basProfit": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                }
             },
             {
                 "endDate": "2024-01-01T00:00:00+00:00",
-                "totalSales": "100000.00",
-                "gstOnSales": "1000.00",
-                "salesNetOfGst": "99000.00",
-                "totalPurchases": "200000.00",
-                "gstOnPurchases": "2000.00",
-                "purchasesNetOfGst": "199000.00",
-                "adjustments": "2000.00",
-                "salariesAndWages": "40000.00",
-                "totalExpensesNetOfGst": "100000.00",
-                "basProfit": "99000.00"
+                "totalSales": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "gstOnSales": {
+                    "value": "1000.00",
+                    "currency": "$1,000.00"
+                },
+                "salesNetOfGst": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                },
+                "totalPurchases": {
+                    "value": "200000.00",
+                    "currency": "$200,000.00"
+                },
+                "gstOnPurchases": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "purchasesNetOfGst": {
+                    "value": "199000.00",
+                    "currency": "$199,000.00"
+                },
+                "adjustments": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "salariesAndWages": {
+                    "value": "40000.00",
+                    "currency": "$40,000.00"
+                },
+                "totalExpensesNetOfGst": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "basProfit": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                }
             },
             {
                 "endDate": "2024-04-01T00:00:00+00:00",
-                "totalSales": "100000.00",
-                "gstOnSales": "1000.00",
-                "salesNetOfGst": "99000.00",
-                "totalPurchases": "200000.00",
-                "gstOnPurchases": "2000.00",
-                "purchasesNetOfGst": "199000.00",
-                "adjustments": "2000.00",
-                "salariesAndWages": "40000.00",
-                "totalExpensesNetOfGst": "100000.00",
-                "basProfit": "99000.00"
+                "totalSales": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "gstOnSales": {
+                    "value": "1000.00",
+                    "currency": "$1,000.00"
+                },
+                "salesNetOfGst": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                },
+                "totalPurchases": {
+                    "value": "200000.00",
+                    "currency": "$200,000.00"
+                },
+                "gstOnPurchases": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "purchasesNetOfGst": {
+                    "value": "199000.00",
+                    "currency": "$199,000.00"
+                },
+                "adjustments": {
+                    "value": "2000.00",
+                    "currency": "$2,000.00"
+                },
+                "salariesAndWages": {
+                    "value": "40000.00",
+                    "currency": "$40,000.00"
+                },
+                "totalExpensesNetOfGst": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "basProfit": {
+                    "value": "99000.00",
+                    "currency": "$99,000.00"
+                }
             }
         ],
         "totals": {
-            "totalSales": "100000.00",
-            "gstOnSales": "1000.00",
-            "salesNetOfGst": "99000.00",
-            "totalPurchases": "200000.00",
-            "gstOnPurchases": "2000.00",
-            "purchasesNetOfGst": "199000.00",
-            "adjustments": "2000.00",
-            "salariesAndWages": "40000.00",
-            "totalExpensesNetOfGst": "100000.00",
-            "basProfit": "99000.00"
+            "totalSales": {
+                "value": "100000.00",
+                "currency": "$100,000.00"
+            },
+            "gstOnSales": {
+                "value": "1000.00",
+                "currency": "$1,000.00"
+            },
+            "salesNetOfGst": {
+                "value": "99000.00",
+                "currency": "$99,000.00"
+            },
+            "totalPurchases": {
+                "value": "200000.00",
+                "currency": "$200,000.00"
+            },
+            "gstOnPurchases": {
+                "value": "2000.00",
+                "currency": "$2,000.00"
+            },
+            "purchasesNetOfGst": {
+                "value": "199000.00",
+                "currency": "$199,000.00"
+            },
+            "adjustments": {
+                "value": "2000.00",
+                "currency": "$2,000.00"
+            },
+            "salariesAndWages": {
+                "value": "40000.00",
+                "currency": "$40,000.00"
+            },
+            "totalExpensesNetOfGst": {
+                "value": "100000.00",
+                "currency": "$100,000.00"
+            },
+            "basProfit": {
+                "value": "99000.00",
+                "currency": "$99,000.00"
+            }
         }
     }
 }

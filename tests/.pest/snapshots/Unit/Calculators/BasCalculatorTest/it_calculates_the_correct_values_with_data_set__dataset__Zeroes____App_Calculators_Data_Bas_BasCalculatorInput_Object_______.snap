@@ -2,28 +2,88 @@
     "quarterlyTotals": [
         {
             "endDate": "2022-06-30T00:00:00+00:00",
-            "totalSales": "0.00",
-            "gstOnSales": "0.00",
-            "salesNetOfGst": "0.00",
-            "totalPurchases": "0.00",
-            "gstOnPurchases": "0.00",
-            "purchasesNetOfGst": "0.00",
-            "adjustments": "0.00",
-            "salariesAndWages": "0.00",
-            "totalExpensesNetOfGst": "0.00",
-            "basProfit": "0.00"
+            "totalSales": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "gstOnSales": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "salesNetOfGst": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "totalPurchases": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "gstOnPurchases": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "purchasesNetOfGst": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "adjustments": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "salariesAndWages": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "totalExpensesNetOfGst": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "basProfit": {
+                "value": "0.00",
+                "currency": "$0.00"
+            }
         }
     ],
     "totals": {
-        "totalSales": "0.00",
-        "gstOnSales": "0.00",
-        "salesNetOfGst": "0.00",
-        "totalPurchases": "0.00",
-        "gstOnPurchases": "0.00",
-        "purchasesNetOfGst": "0.00",
-        "adjustments": "0.00",
-        "salariesAndWages": "0.00",
-        "totalExpensesNetOfGst": "0.00",
-        "basProfit": "0.00"
+        "totalSales": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "gstOnSales": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "salesNetOfGst": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "totalPurchases": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "gstOnPurchases": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "purchasesNetOfGst": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "adjustments": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "salariesAndWages": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "totalExpensesNetOfGst": {
+            "value": "0.00",
+            "currency": "$0.00"
+        },
+        "basProfit": {
+            "value": "0.00",
+            "currency": "$0.00"
+        }
     }
 }

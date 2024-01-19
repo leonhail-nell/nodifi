@@ -11,7 +11,6 @@ import { useYTDPayCalculator } from '@/hooks';
 import { CalculatorsEnumFrequency, CalculatorsEnumType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import currency from 'currency.js';
 import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
@@ -96,7 +95,7 @@ export const YTDPayCalculator = (): ReactElement => {
                       </TableCell>
                       <TableCell align="right">
                         <Typography variant="body1">
-                          {!isDirty ? currency(ytdPayCalculatorData.data[header.field]).format() : '-'}
+                          {!isDirty ? ytdPayCalculatorData.data[header.field].currency : '-'}
                         </Typography>
                       </TableCell>
                     </TableRow>

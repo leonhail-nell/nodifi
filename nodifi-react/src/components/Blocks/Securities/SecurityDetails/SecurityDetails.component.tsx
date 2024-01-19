@@ -31,6 +31,10 @@ export const SecurityDetails = memo(({ kind }: { kind?: string }) => {
       setValue('securityDetails.nvic', vehicle.nvic);
       setValue('securityDetails.vehicle', {
         ...vehicle,
+        retail: vehicle.retail.value,
+        trade: vehicle.trade.value,
+        tradeLow: vehicle.tradeLow.value,
+        rrp: vehicle.rrp.value,
         adjustedKilometers: kilometers,
       });
       setVehicle(undefined);

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace App\Data\Transformers;
 
+use App\Data\MoneyData;
 use Spatie\LaravelData\Support\DataProperty;
 use Spatie\LaravelData\Transformers\Transformer;
 
 class MoneyTransformer implements Transformer
 {
-    public function transform(DataProperty $property, mixed $value): string
+    public function transform(DataProperty $property, mixed $value): mixed
     {
-        /** @var \App\Nodifi\Money\Money $value */
-        return $value->toDecimal();
+        return MoneyData::fromValue($value)->toArray();
     }
 }

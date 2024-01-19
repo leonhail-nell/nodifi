@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Actions\GlassGuide;
 
 use App\Actions\GlassGuide\GetAutoDetails;
+use App\Data\GlassGuide\AutoDetailsData;
 use App\Http\Requests\Pages\GlassGuidePageRequest;
 use Exception;
 use Illuminate\Support\Facades\Cache;
@@ -66,7 +67,7 @@ class GetAutoDetailsTest extends TestCase
         ]));
 
         Soap::assertSentCount(1);
-        $this->assertMatchesSnapshot(collect($result)->toArray());
+        $this->assertMatchesSnapshot(AutoDetailsData::collection($result)->toArray());
     }
 
     /** @test */
@@ -96,7 +97,7 @@ class GetAutoDetailsTest extends TestCase
         ]));
 
         Soap::assertSentCount(1);
-        $this->assertMatchesSnapshot(collect($result)->toArray());
+        $this->assertMatchesSnapshot(AutoDetailsData::collection($result)->toArray());
     }
 
     /** @test */

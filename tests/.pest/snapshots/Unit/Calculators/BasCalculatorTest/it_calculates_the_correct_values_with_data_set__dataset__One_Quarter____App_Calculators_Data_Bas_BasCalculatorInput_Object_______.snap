@@ -2,28 +2,88 @@
     "quarterlyTotals": [
         {
             "endDate": "2022-06-30T00:00:00+00:00",
-            "totalSales": "100000.00",
-            "gstOnSales": "9090.91",
-            "salesNetOfGst": "90909.10",
-            "totalPurchases": "50000.00",
-            "gstOnPurchases": "4545.45",
-            "purchasesNetOfGst": "45454.50",
-            "adjustments": "10000.00",
-            "salariesAndWages": "12000.00",
-            "totalExpensesNetOfGst": "67454.50",
-            "basProfit": "23454.60"
+            "totalSales": {
+                "value": "100000.00",
+                "currency": "$100,000.00"
+            },
+            "gstOnSales": {
+                "value": "9090.91",
+                "currency": "$9,090.91"
+            },
+            "salesNetOfGst": {
+                "value": "90909.10",
+                "currency": "$90,909.10"
+            },
+            "totalPurchases": {
+                "value": "50000.00",
+                "currency": "$50,000.00"
+            },
+            "gstOnPurchases": {
+                "value": "4545.45",
+                "currency": "$4,545.45"
+            },
+            "purchasesNetOfGst": {
+                "value": "45454.50",
+                "currency": "$45,454.50"
+            },
+            "adjustments": {
+                "value": "10000.00",
+                "currency": "$10,000.00"
+            },
+            "salariesAndWages": {
+                "value": "12000.00",
+                "currency": "$12,000.00"
+            },
+            "totalExpensesNetOfGst": {
+                "value": "67454.50",
+                "currency": "$67,454.50"
+            },
+            "basProfit": {
+                "value": "23454.60",
+                "currency": "$23,454.60"
+            }
         }
     ],
     "totals": {
-        "totalSales": "100000.00",
-        "gstOnSales": "9090.91",
-        "salesNetOfGst": "90909.10",
-        "totalPurchases": "50000.00",
-        "gstOnPurchases": "4545.45",
-        "purchasesNetOfGst": "45454.50",
-        "adjustments": "10000.00",
-        "salariesAndWages": "12000.00",
-        "totalExpensesNetOfGst": "67454.50",
-        "basProfit": "23454.60"
+        "totalSales": {
+            "value": "100000.00",
+            "currency": "$100,000.00"
+        },
+        "gstOnSales": {
+            "value": "9090.91",
+            "currency": "$9,090.91"
+        },
+        "salesNetOfGst": {
+            "value": "90909.10",
+            "currency": "$90,909.10"
+        },
+        "totalPurchases": {
+            "value": "50000.00",
+            "currency": "$50,000.00"
+        },
+        "gstOnPurchases": {
+            "value": "4545.45",
+            "currency": "$4,545.45"
+        },
+        "purchasesNetOfGst": {
+            "value": "45454.50",
+            "currency": "$45,454.50"
+        },
+        "adjustments": {
+            "value": "10000.00",
+            "currency": "$10,000.00"
+        },
+        "salariesAndWages": {
+            "value": "12000.00",
+            "currency": "$12,000.00"
+        },
+        "totalExpensesNetOfGst": {
+            "value": "67454.50",
+            "currency": "$67,454.50"
+        },
+        "basProfit": {
+            "value": "23454.60",
+            "currency": "$23,454.60"
+        }
     }
 }

@@ -16,9 +16,9 @@ export function getTradeValues(
     return [];
   }
 
-  const tradeLow = currency(autoDetail.tradeLow, { precision: 0 });
-  const trade = currency(autoDetail.trade, { precision: 0 });
-  const retail = currency(autoDetail.retail, { precision: 0 });
+  const tradeLow = currency(autoDetail.tradeLow.value, { precision: 0 });
+  const trade = currency(autoDetail.trade.value, { precision: 0 });
+  const retail = currency(autoDetail.retail.value, { precision: 0 });
   const adjustment = currency(kilometersAdjustment?.adjustmentAmount ?? 0, { precision: 0 });
 
   return [

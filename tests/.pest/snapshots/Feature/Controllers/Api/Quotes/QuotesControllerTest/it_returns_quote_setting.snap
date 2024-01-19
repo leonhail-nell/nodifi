@@ -38,127 +38,316 @@
             "lenderSlug": "macquarie",
             "lenderQuoteAlgorithmSlug": "nod-asset-macquarie",
             "name": "Macquarie",
-            "monthlyPayment": "520.99",
-            "monthlyAccountFee": "8.25",
+            "monthlyPayment": {
+                "value": "520.99",
+                "currency": "$520.99"
+            },
+            "monthlyAccountFee": {
+                "value": "8.25",
+                "currency": "$8.25"
+            },
             "termInMonths": 72,
             "interestRate": "7.00",
             "customerRate": "7.00",
             "comparisonRate": "7.36",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "250.00",
-            "amountFinanced": "30250.00",
-            "balloon": "0.00",
-            "commission": "0.00",
-            "totalCommission": "0.00"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "250.00",
+                "currency": "$250.00"
+            },
+            "amountFinanced": {
+                "value": "30250.00",
+                "currency": "$30,250.00"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "totalCommission": {
+                "value": "0.00",
+                "currency": "$0.00"
+            }
         },
         {
             "lenderSlug": "first-mac",
             "lenderQuoteAlgorithmSlug": "nod-asset-first-mac",
             "name": "First Mac",
-            "monthlyPayment": "560.50",
-            "monthlyAccountFee": "8.00",
+            "monthlyPayment": {
+                "value": "560.50",
+                "currency": "$560.50"
+            },
+            "monthlyAccountFee": {
+                "value": "8.00",
+                "currency": "$8.00"
+            },
             "termInMonths": 72,
             "interestRate": "7.59",
             "customerRate": "9.59",
             "comparisonRate": "9.82",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "400.00",
-            "amountFinanced": "30400.00",
-            "balloon": "0.00",
-            "commission": "1714.30",
-            "totalCommission": "1714.30"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "400.00",
+                "currency": "$400.00"
+            },
+            "amountFinanced": {
+                "value": "30400.00",
+                "currency": "$30,400.00"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "1714.30",
+                "currency": "$1,714.30"
+            },
+            "totalCommission": {
+                "value": "1714.30",
+                "currency": "$1,714.30"
+            }
         },
         {
             "lenderSlug": "plenti",
             "lenderQuoteAlgorithmSlug": "nod-asset-plenti",
             "name": "Plenti",
-            "monthlyPayment": "570.16",
-            "monthlyAccountFee": "9.90",
+            "monthlyPayment": {
+                "value": "570.16",
+                "currency": "$570.16"
+            },
+            "monthlyAccountFee": {
+                "value": "9.90",
+                "currency": "$9.90"
+            },
             "termInMonths": 72,
             "interestRate": "7.69",
             "customerRate": "9.69",
             "comparisonRate": "10.33",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "499.00",
-            "amountFinanced": "30499.00",
-            "balloon": "0.00",
-            "commission": "1524.95",
-            "totalCommission": "1524.95"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "499.00",
+                "currency": "$499.00"
+            },
+            "amountFinanced": {
+                "value": "30499.00",
+                "currency": "$30,499.00"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "1524.95",
+                "currency": "$1,524.95"
+            },
+            "totalCommission": {
+                "value": "1524.95",
+                "currency": "$1,524.95"
+            }
         },
         {
             "lenderSlug": "pepper",
             "lenderQuoteAlgorithmSlug": "nod-asset-pepper-consumer",
             "name": "Pepper Consumer",
-            "monthlyPayment": "554.12",
-            "monthlyAccountFee": "8.90",
+            "monthlyPayment": {
+                "value": "554.12",
+                "currency": "$554.12"
+            },
+            "monthlyAccountFee": {
+                "value": "8.90",
+                "currency": "$8.90"
+            },
             "termInMonths": 72,
             "interestRate": "6.69",
             "customerRate": "8.69",
             "comparisonRate": "9.28",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "507.00",
-            "amountFinanced": "30507.00",
-            "balloon": "0.00",
-            "commission": "1726.87",
-            "totalCommission": "1726.87"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "507.00",
+                "currency": "$507.00"
+            },
+            "amountFinanced": {
+                "value": "30507.00",
+                "currency": "$30,507.00"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "1726.87",
+                "currency": "$1,726.87"
+            },
+            "totalCommission": {
+                "value": "1726.87",
+                "currency": "$1,726.87"
+            }
         },
         {
             "lenderSlug": "afs",
             "lenderQuoteAlgorithmSlug": "nod-asset-afs",
             "name": "AFS",
-            "monthlyPayment": "551.11",
-            "monthlyAccountFee": "10.00",
+            "monthlyPayment": {
+                "value": "551.11",
+                "currency": "$551.11"
+            },
+            "monthlyAccountFee": {
+                "value": "10.00",
+                "currency": "$10.00"
+            },
             "termInMonths": 72,
             "interestRate": "6.67",
             "customerRate": "8.67",
             "comparisonRate": "9.07",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "512.60",
-            "amountFinanced": "30512.60",
-            "balloon": "0.00",
-            "commission": "1678.19",
-            "totalCommission": "1678.19"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "512.60",
+                "currency": "$512.60"
+            },
+            "amountFinanced": {
+                "value": "30512.60",
+                "currency": "$30,512.60"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "1678.19",
+                "currency": "$1,678.19"
+            },
+            "totalCommission": {
+                "value": "1678.19",
+                "currency": "$1,678.19"
+            }
         },
         {
             "lenderSlug": "wisr",
             "lenderQuoteAlgorithmSlug": "nod-asset-wisr-auto",
             "name": "Wisr Auto",
-            "monthlyPayment": "659.19",
-            "monthlyAccountFee": "0.00",
+            "monthlyPayment": {
+                "value": "659.19",
+                "currency": "$659.19"
+            },
+            "monthlyAccountFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
             "termInMonths": 60,
             "interestRate": "9.69",
             "customerRate": "10.69",
             "comparisonRate": "10.69",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "535.00",
-            "amountFinanced": "30535.00",
-            "balloon": "0.00",
-            "commission": "450.00",
-            "totalCommission": "450.00"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "535.00",
+                "currency": "$535.00"
+            },
+            "amountFinanced": {
+                "value": "30535.00",
+                "currency": "$30,535.00"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "450.00",
+                "currency": "$450.00"
+            },
+            "totalCommission": {
+                "value": "450.00",
+                "currency": "$450.00"
+            }
         },
         {
             "lenderSlug": "liberty",
             "lenderQuoteAlgorithmSlug": "nod-asset-liberty",
             "name": "Liberty",
-            "monthlyPayment": "513.94",
-            "monthlyAccountFee": "7.70",
+            "monthlyPayment": {
+                "value": "513.94",
+                "currency": "$513.94"
+            },
+            "monthlyAccountFee": {
+                "value": "7.70",
+                "currency": "$7.70"
+            },
             "termInMonths": 72,
             "interestRate": "3.99",
             "customerRate": "5.99",
             "comparisonRate": "6.52",
-            "loanAmount": "4000.00",
-            "originationFee": "0.00",
-            "bankSetupFee": "555.20",
-            "amountFinanced": "30555.20",
-            "balloon": "0.00",
-            "commission": "1176.37",
-            "totalCommission": "1176.37"
+            "loanAmount": {
+                "value": "4000.00",
+                "currency": "$4,000.00"
+            },
+            "originationFee": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "bankSetupFee": {
+                "value": "555.20",
+                "currency": "$555.20"
+            },
+            "amountFinanced": {
+                "value": "30555.20",
+                "currency": "$30,555.20"
+            },
+            "balloon": {
+                "value": "0.00",
+                "currency": "$0.00"
+            },
+            "commission": {
+                "value": "1176.37",
+                "currency": "$1,176.37"
+            },
+            "totalCommission": {
+                "value": "1176.37",
+                "currency": "$1,176.37"
+            }
         }
     ],
     "template": null,

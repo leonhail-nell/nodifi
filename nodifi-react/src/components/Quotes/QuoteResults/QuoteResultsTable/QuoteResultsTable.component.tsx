@@ -11,16 +11,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 function createData(
   lender: string,
   lenderAlgoSlug: string,
-  repayments: number,
-  rate: number,
+  repayments: string,
+  rate: string,
   term: number,
-  balloon: number,
-  monthlyPayment: number,
-  monthlyAccountFee: number,
-  commission: number,
-  totalCommission: number,
-  loanAmount: number,
-  amountFinanced: number,
+  balloon: string,
+  monthlyPayment: string,
+  monthlyAccountFee: string,
+  commission: string,
+  totalCommission: string,
+  loanAmount: string,
+  amountFinanced: string,
   bankSetupFee: string,
   originationFee: string,
   customerRate: string
@@ -88,18 +88,18 @@ export function QuoteResultsTable({
         return createData(
           row.lenderSlug,
           row.lenderQuoteAlgorithmSlug,
-          Number(row.monthlyPayment),
-          Number(row.interestRate),
+          row.monthlyPayment.currency,
+          row.interestRate,
           row.termInMonths,
-          Number(row.balloon),
-          Number(row.monthlyPayment),
-          Number(row.monthlyAccountFee),
-          Number(row.commission),
-          Number(row.totalCommission),
-          Number(row.loanAmount),
-          Number(row.amountFinanced),
-          row.bankSetupFee,
-          row.originationFee,
+          row.balloon.currency,
+          row.monthlyPayment.currency,
+          row.monthlyAccountFee.currency,
+          row.commission.currency,
+          row.totalCommission.currency,
+          row.loanAmount.currency,
+          row.amountFinanced.currency,
+          row.bankSetupFee.currency,
+          row.originationFee.currency,
           row.customerRate
         );
       }) ?? []
@@ -184,7 +184,7 @@ export function QuoteResultsTable({
                       />
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>${row.repayments.toFixed(2)} / month</Typography>
+                      <Typography variant={'body1'}>{row.repayments} / month</Typography>
                     </TableCell>
                     <TableCell align="right">
                       <Typography variant={'body1'}>{row.customerRate} %</Typography>
@@ -193,10 +193,10 @@ export function QuoteResultsTable({
                       <Typography variant={'body1'}>{row.term} months</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>${row.balloon.toFixed(2)}</Typography>
+                      <Typography variant={'body1'}>{row.balloon}</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>${row.totalCommission.toFixed(2)}</Typography>
+                      <Typography variant={'body1'}>{row.totalCommission}</Typography>
                     </TableCell>
                   </TableRow>
                 );

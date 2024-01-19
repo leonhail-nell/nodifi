@@ -1,15 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { getTradeValues } from '../common/getTradeValues';
 
-const autoDetail = {
+const autoDetail: App.Data.GlassGuide.AutoDetailsData = {
   nvic: 'test',
   model: 'test',
   name: 'test',
-  rrp: 'test',
+  rrp: {
+    value: '1000',
+    currency: '$1,000',
+  },
   year: '2024',
-  tradeLow: '1200',
-  trade: '1000',
-  retail: '2000',
+  tradeLow: {
+    value: '1000',
+    currency: '$1,000',
+  },
+  trade: {
+    value: '1000',
+    currency: '$1,000',
+  },
+  retail: {
+    value: '1000',
+    currency: '$1,000',
+  },
   classCode: '0',
   className: '0',
   releaseDate: '0',
@@ -17,7 +29,7 @@ const autoDetail = {
   averageKilometersFor: 0,
   averageKilometersThen: 0,
   calculatedKilometers: 0,
-} as App.Data.GlassGuide.AutoDetailsData;
+};
 
 const kilometersAdjustment = {
   adjustmentAmount: 100,
@@ -31,9 +43,9 @@ describe('getTradeValues function', () => {
       {
         id: 0,
         key: "Glass' value",
-        tradeLow: '$1,200',
+        tradeLow: '$1,000',
         trade: '$1,000',
-        retailValue: '$2,000',
+        retailValue: '$1,000',
       },
       {
         id: 1,
@@ -45,9 +57,9 @@ describe('getTradeValues function', () => {
       {
         id: 2,
         key: 'Adjusted Values',
-        tradeLow: '$1,233',
+        tradeLow: '$1,033',
         trade: '$1,050',
-        retailValue: '$2,100',
+        retailValue: '$1,100',
       },
     ]);
   });

@@ -1,7 +1,16 @@
 {
     "data": {
-        "amountPerCycle": "1186.44",
-        "annualisedAmount": "61694.88",
-        "ytdMonthly": "5141.24"
+        "amountPerCycle": {
+            "value": "1186.44",
+            "currency": "$1,186.44"
+        },
+        "annualisedAmount": {
+            "value": "61694.88",
+            "currency": "$61,694.88"
+        },
+        "ytdMonthly": {
+            "value": "5141.24",
+            "currency": "$5,141.24"
+        }
     }
 }
