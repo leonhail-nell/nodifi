@@ -6,13 +6,12 @@ import { UserDataFactory } from '../Factories';
 
 export const withMockService = (Story: FC, context: StoryContext): JSX.Element => {
   MockService.startMockService();
-
   MockService.resetHandlers();
 
   const mocks = (context.parameters?.mocks || []) as RequestHandler[] | [];
 
   MockService.mockEndpoint([
-    http.get(`/users/current-user`, () => HttpResponse.json(UserDataFactory.testAdmin().create())),
+    http.get(`/users/current-user`, () => HttpResponse.json(UserDataFactory.testAdmin().toolsAccess().create())),
     ...mocks,
   ]);
 

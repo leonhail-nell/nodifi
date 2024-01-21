@@ -28,7 +28,7 @@ export const NavigationCard = ({
   noWrapText = false,
   icon,
   actions,
-  isLink = false,
+  isListSelection = false,
   ...rest
 }: NavigationCardProps) => {
   const hasActions = actions?.length;
@@ -48,7 +48,7 @@ export const NavigationCard = ({
       return <NavigationCardMenu sx={{ order: 3 }} menuItems={actions} />;
     }
 
-    if (!hasActions && isLink) {
+    if (!hasActions && isListSelection) {
       return direction === 'forward' ? (
         <ChevronRight sx={(theme) => ({ color: theme.palette.primary.dark, order: 3, alignSelf: 'center' })} />
       ) : (

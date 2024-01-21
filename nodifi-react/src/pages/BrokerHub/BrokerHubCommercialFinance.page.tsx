@@ -19,11 +19,9 @@ export const BrokerHubCommercialFinancePage = () => {
 
       <Stack direction="column" spacing={2} useFlexGap>
         <Typography variant="body1">Please select a loan to view:</Typography>
-        <Link
-          id="healthCategoryLink"
-          to={'/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry'}
-        >
+        <Link to={'/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry'}>
           <NavigationCard
+            id="healthCategoryLink"
             title={NodifiBrokerBibleEnumsCategory.Health}
             icon={Healing}
             onClick={() => {
@@ -34,12 +32,9 @@ export const BrokerHubCommercialFinancePage = () => {
             }}
           />
         </Link>
-
-        <Link
-          id="professionalServicesCategoryLink"
-          to={'/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry'}
-        >
+        <Link to={'/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry'}>
           <NavigationCard
+            id="professionalServicesCategoryLink"
             title={NodifiBrokerBibleEnumsCategory.ProfessionalServices}
             icon={DesignServices}
             onClick={() => {

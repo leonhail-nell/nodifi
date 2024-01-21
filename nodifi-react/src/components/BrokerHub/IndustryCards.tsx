@@ -18,22 +18,22 @@ export const IndustryCards = () => {
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Medical]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Medical)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.AlliedHealth]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.AlliedHealth)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Pharmacy]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Pharmacy)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Specialist]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Specialist)}
-            isLink
+            isListSelection
           />
         </>
       ),
@@ -45,32 +45,32 @@ export const IndustryCards = () => {
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Accounting]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Accounting)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.FinancialPlanning]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.FinancialPlanning)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Legal]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Legal)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.InsuranceBroking]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.InsuranceBroking)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.FinanceBroking]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.FinanceBroking)}
-            isLink
+            isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.RealEstate]}
             onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.RealEstate)}
-            isLink
+            isListSelection
           />
         </>
       ),

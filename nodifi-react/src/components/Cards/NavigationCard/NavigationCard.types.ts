@@ -10,8 +10,7 @@ export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Car
   type?: 'horizontal' | 'vertical';
   direction?: 'forward' | 'reverse';
   actions?: NavigationCardMenuItem[];
-  route?: string;
-  isLink?: boolean;
+  isListSelection?: boolean;
 }
 
 export interface NavigationCardMenuProps extends BoxProps {

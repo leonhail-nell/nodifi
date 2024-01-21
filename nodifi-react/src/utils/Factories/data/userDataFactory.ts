@@ -57,6 +57,20 @@ class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.Te
       email: 'testing.admin@nodifi.com.au',
     }));
   }
+
+  public toolsAccess() {
+    return this.afterCreate((obj) => ({
+      ...obj,
+      userSettings: UserSettingDataFactory.toolsAccess(),
+      tenant: {
+        ...obj.tenant,
+        features: {
+          ...obj.tenant.features,
+          serviceabilityCalculator: true,
+        },
+      },
+    }));
+  }
 }
 
 export const UserDataFactory = new Factory();

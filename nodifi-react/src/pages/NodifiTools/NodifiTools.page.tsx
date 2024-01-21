@@ -1,0 +1,99 @@
+import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
+import { useFeatureAccess } from '@/hooks';
+import { AccountTree, Calculate, DirectionsCar, MapsHomeWork, RequestQuote, Search } from '@mui/icons-material';
+import { Stack, Typography } from '@mui/material';
+import { Link } from 'react-router-dom';
+
+export const NodifiToolsPage = () => {
+  const { isAccessible } = useFeatureAccess();
+
+  return (
+    <PageContainer>
+      <PageHeader>
+        <PageTitle title="Nodifi Tools" />
+      </PageHeader>
+
+      <Stack spacing={4}>
+        <Stack spacing={1}>
+          <Typography variant="h4">General Tools</Typography>
+          <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            <Link to={'/glass-guide'}>
+              <NavigationCard
+                id={'glassGuide'}
+                icon={DirectionsCar}
+                type="vertical"
+                title="Glass's Guide"
+                description="Get vehicle information and price guidelines"
+                sx={{ height: '100%' }}
+              />
+            </Link>
+            <Link to={'/abr/search/abn'}>
+              <NavigationCard
+                id={'abnLookup'}
+                icon={Search}
+                type="vertical"
+                title="ABN Lookup"
+                description="Search the Australian Business Register database to find ABN’s and their company details."
+                sx={{ height: '100%' }}
+              />
+            </Link>
+            {isAccessible('canSelectQuote') ? (
+              <Link to={'/quotes/create'}>
+                <NavigationCard
+                  id={'quoteTool'}
+                  icon={RequestQuote}
+                  type="vertical"
+                  title="Quote Tool"
+                  description="Run an instant quote for a scenario requiring minimal data."
+                  sx={{ height: '100%' }}
+                />
+              </Link>
+            ) : null}
+          </LayoutGrid>
+        </Stack>
+        <Stack spacing={1}>
+          <Typography variant="h4">Consumer Lending</Typography>
+          <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            {isAccessible('serviceabilityCalculator') ? (
+              <Link to={'/servicing-calculator'}>
+                <NavigationCard
+                  id={'servicingCalculator'}
+                  icon={Calculate}
+                  type="vertical"
+                  title="Servicing Calculator"
+                  description="Quickly identify lender options based on high level application information."
+                  sx={{ height: '100%' }}
+                />
+              </Link>
+            ) : null}
+            <Link to={'/ytd-calculator'}>
+              <NavigationCard
+                id={'payCalculator'}
+                icon={MapsHomeWork}
+                type="vertical"
+                title="Year to Date Pay Calculator"
+                description="Calculate the gross or net income for an individual based on a single payslip."
+                sx={{ height: '100%' }}
+              />
+            </Link>
+          </LayoutGrid>
+        </Stack>
+        <Stack spacing={1}>
+          <Typography variant="h4">Commercial Tools</Typography>
+          <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+            <Link to={'/simplekyc'}>
+              <NavigationCard
+                id={'simpleKyc'}
+                icon={AccountTree}
+                type="vertical"
+                title="Simple KYC"
+                description="Generate a real-time Ultimate Beneficial Ownership and Due Diligence report to address you AML/CTF obligations."
+                sx={{ height: '100%' }}
+              />
+            </Link>
+          </LayoutGrid>
+        </Stack>
+      </Stack>
+    </PageContainer>
+  );
+};

@@ -7,6 +7,7 @@ export * from './useContentExplorer';
 export * from './useCurrentUser';
 export * from './useDebounce';
 export * from './useDocuments';
+export * from './useFeatureAccess';
 export * from './useGlassesGuide';
 export * from './useLayoutContext';
 export * from './useLenders';

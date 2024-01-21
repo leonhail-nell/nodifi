@@ -28,6 +28,15 @@ class Factory extends BaseFactory<App.Data.UserSettingData> {
       assetBroker: faker.datatype.boolean(),
     };
   }
+
+  public toolsAccess() {
+    return this.afterCreate((obj) => {
+      return {
+        ...obj,
+        canSelectQuote: true,
+      };
+    });
+  }
 }
 
 export const UserSettingDataFactory = new Factory();

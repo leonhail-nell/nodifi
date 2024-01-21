@@ -30,6 +30,7 @@ use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
+use App\Http\Controllers\Pages\NodifiToolsController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
 use App\Http\Controllers\Pages\ServicingCalculatorController;
@@ -168,6 +169,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             });
 
             // Tools.
+            Route::get('tools', NodifiToolsController::class)->name('tools');
             Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');

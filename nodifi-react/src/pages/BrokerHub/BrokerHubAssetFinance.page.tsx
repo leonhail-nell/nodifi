@@ -32,7 +32,7 @@ export const BrokerHubAssetFinancePage = () => {
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.ConsumerAsset);
               }}
-              isLink={true}
+              isListSelection
             />
 
             <NavigationCard
@@ -44,7 +44,7 @@ export const BrokerHubAssetFinancePage = () => {
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.CommercialAsset);
               }}
-              isLink
+              isListSelection
             />
 
             <NavigationCard
@@ -56,7 +56,7 @@ export const BrokerHubAssetFinancePage = () => {
                 setLoanType(NodifiBrokerBibleEnumsLoanType.NoDoc);
                 setLoanCategory(NodifiBrokerBibleEnumsLoanType.NoDoc);
               }}
-              isLink
+              isListSelection
             />
 
             <NavigationCard
@@ -68,7 +68,7 @@ export const BrokerHubAssetFinancePage = () => {
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Unsecured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.PersonalLoan);
               }}
-              isLink={true}
+              isListSelection
             />
 
             <NavigationCard
@@ -80,7 +80,7 @@ export const BrokerHubAssetFinancePage = () => {
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Unsecured);
                 setLoanCategory(NodifiEnumValuesAppLoanType.BusinessFunding);
               }}
-              isLink
+              isListSelection
             />
 
             <Box paddingTop={1}>
