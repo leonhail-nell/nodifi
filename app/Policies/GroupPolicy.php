@@ -18,7 +18,7 @@ class GroupPolicy
             ->exists();
     }
 
-    public function create(User $user, Group $group): bool
+    public function create(User $user): bool
     {
         return $user->hasRole(RoleName::TenantAppManager);
     }

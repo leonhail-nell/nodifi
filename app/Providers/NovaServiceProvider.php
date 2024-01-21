@@ -4,10 +4,10 @@ namespace App\Providers;
 
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use App\Nova\Dashboards\Main;
-use App\Nova\Group;
 use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
+use App\Nova\Resources\Tenant\Group;
 use App\Nova\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;

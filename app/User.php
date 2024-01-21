@@ -32,6 +32,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
@@ -410,6 +411,15 @@ class User extends Authenticatable implements LodataReadonly
         );
     }
 
+    public function photoPath(): string
+    {
+        if (empty($this->photo)) {
+            return '';
+        }
+
+        return Storage::url($this->photo);
+    }
+
     public function canSelectForOwn(): bool
     {
         return $this->userSetting->can_select_app_owner_own === 1;
@@ -436,7 +446,7 @@ class User extends Authenticatable implements LodataReadonly
         return Str::of($this->email)->contains(['@nodifi.com.au', '@positivelendingsolutions.com.au']);
     }
 
-    public function scopeUsersForGroup(Builder $query, int $groupId)
+    public function scopeForGroup(Builder $query, int $groupId)
     {
         $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
     }

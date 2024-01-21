@@ -272,6 +272,12 @@
                     "title": {
                       "type": ["string", "null"]
                     },
+                    "address": {
+                      "type": ["string", "null"]
+                    },
+                    "photo": {
+                      "type": ["string", "null"]
+                    },
                     "username": {
                       "type": "string"
                     },

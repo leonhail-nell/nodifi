@@ -25,7 +25,7 @@ class GetAccessibleUsers
         }
 
         if (filled($groupId)) {
-            $query->usersForGroup($groupId);
+            $query->forGroup($groupId);
         }
 
         return UserListData::collection($query->get());

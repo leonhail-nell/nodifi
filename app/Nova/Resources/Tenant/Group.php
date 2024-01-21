@@ -2,9 +2,10 @@
 
 declare(strict_types=1);
 
-namespace App\Nova;
+namespace App\Nova\Resources\Tenant;
 
 use App\Models\Application\Group as ApplicationGroup;
+use App\Nova\Resource;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;

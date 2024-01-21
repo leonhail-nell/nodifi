@@ -41,6 +41,7 @@ use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\Api\User\CurrentUser;
+use App\Http\Controllers\Api\User\GetBrokerGroupMembersController;
 use App\Http\Controllers\Api\Widget\InitializeController;
 use App\Http\Controllers\Api\Widget\RunQuoteController;
 use App\Http\Controllers\Api\Widget\ServeScriptController;
@@ -212,6 +213,7 @@ Route::middleware([
         Route::prefix('users')->name('users.')->group(function () {
             Route::get('current-user', CurrentUser::class)->name('current-user');
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+            Route::get('broker-group-members', GetBrokerGroupMembersController::class)->name('broker-group-members');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

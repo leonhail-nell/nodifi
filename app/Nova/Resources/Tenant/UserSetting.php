@@ -67,7 +67,7 @@ class UserSetting extends Resource
             Boolean::make('Access Application Inspector', 'can_select_app_inspector')->help('Can this user access the app inspector?'),
             Boolean::make('Can Select Integrations', 'can_select_integrations')->help('Does this user have access to integrations?'),
             Boolean::make('Asset Broker', 'asset_broker')->help('Is the user an asset broker?'),
-
+            Boolean::make('Show on Websites', 'show_on_website')->help('Should this user to be displayed on broker websites?'),
         ];
     }
 

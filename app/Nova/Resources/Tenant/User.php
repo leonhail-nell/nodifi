@@ -6,9 +6,9 @@ namespace App\Nova\Resources\Tenant;
 
 use App\Nova\Resource;
 use App\User as UserModel;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
 use Laravel\Nova\Fields\BelongsToMany;
-use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\Email;
 use Laravel\Nova\Fields\Gravatar;
 use Laravel\Nova\Fields\HasOne;
@@ -70,16 +70,24 @@ class User extends Resource
             Text::make('Last name', 'last_name')
                 ->sortable(),
 
+            Text::make('Phone', 'phone')->onlyOnForms(),
+
             Text::make('Title', 'title')->onlyOnForms(),
 
-            Boolean::make('Show On Website')->onlyOnForms(),
-
-            Image::make('Photo')->onlyOnForms(),
+            Image::make('Photo', 'photo', config('filesystems.default'))
+                ->store(function (Request $request, $model) {
+                    return [
+                        'photo' => $request->photo->storePublicly("users/{$model->id}/photos") ?: null,
+                    ];
+                })
+                ->onlyOnForms(),
 
             Email::make('Email')
                 ->sortable()
                 ->creationRules('unique:users,email')
                 ->updateRules('unique:users,email,{{resourceId}}'),
+
+            Text::make('Address', 'address')->onlyOnForms(),
 
             Password::make('Password')
                 ->onlyOnForms()
