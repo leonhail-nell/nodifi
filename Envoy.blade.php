@@ -56,7 +56,7 @@ $servers = $environment === 'local'
   : array_map(fn ($server) => "{$user}@{$server}", $servers ?? []);
 
 # By default, the workers and servers are the same group, but allow separation
-$workers ??= array_filter($servers, fn($server) => str_contains($server, 'admin') === false);
+$workers ??= array_filter($servers, fn ($server) => str_contains($server, 'admin') === false);
 
 # For actions, such as migrations, that should always be run from one server
 $primaryServer = $servers[0];
@@ -77,8 +77,8 @@ $environmentPath = "{$persistence}/environment/.env.{$releaseName}";
 $supervised = [
   "{$application}-worker" => [
     'description' => "Run the default queue worker for {$application}",
-    'processes' => 1,
-    'command' => "{$PHP} artisan horizon"
+    'processes' => 2,
+    'command' => "{$PHP} artisan queue:work database --sleep=10 --tries=3 --stop-when-empty"
   ],
 ];
 
