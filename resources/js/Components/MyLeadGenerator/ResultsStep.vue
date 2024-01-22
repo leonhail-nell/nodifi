@@ -5,7 +5,6 @@ import { LoanTerms, StepNames } from '@/Types/MyLeadGenerator';
 import useVuelidate from '@vuelidate/core';
 import { between, helpers, required } from '@vuelidate/validators';
 import type { MaybeComputedElementRef } from '@vueuse/core';
-import currency from 'currency.js';
 import Button from 'primevue/button';
 import Carousel from 'primevue/carousel';
 import Dropdown from 'primevue/dropdown';
@@ -178,7 +177,7 @@ function onClickRecalculate() {
                 </div>
               </div>
               <div class="nd-m-2 nd-rounded-lg nd-bg-primary-100 nd-p-2 fixed">
-                <div class="nd-font-bold">${{ data.monthlyPayment }} per month</div>
+                <div class="nd-font-bold">{{ data.monthlyPayment.currency }} per month</div>
               </div>
               <div>
                 <div class="nd-my-4">
@@ -191,15 +190,15 @@ function onClickRecalculate() {
                 </div>
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Loan Amount</div>
-                  <div class="nd-mb-1 nd-font-light">{{ currency(data.loanAmount).format() }}</div>
+                  <div class="nd-mb-1 nd-font-light">{{ data.loanAmount.currency }}</div>
                 </div>
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Bank Setup Fees</div>
-                  <div class="nd-mb-1 nd-font-light">{{ currency(data.bankSetupFee).format() }}</div>
+                  <div class="nd-mb-1 nd-font-light">{{ data.bankSetupFee.currency }}</div>
                 </div>
                 <div class="nd-my-4">
                   <div class="nd-mb-1 nd-text-sm nd-font-thin nd-tracking-wide">Amount Financed</div>
-                  <div class="nd-mb-1 nd-font-light">{{ currency(data.amountFinanced).format() }}</div>
+                  <div class="nd-mb-1 nd-font-light">{{ data.amountFinanced.currency }}</div>
                 </div>
                 <div>
                   <Button severity="warning" class="!nd-justify-center">
