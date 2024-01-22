@@ -27,6 +27,7 @@ class SchemasWriter
         $referencedSchemas = $routes
             ->flatMap(fn ($route) => $route->schemas())
             ->flatMap(fn (Schema $schema) => $schema->getReferencedSchemaClasses())
+            ->filter(fn (Schema $schema) => ! $schema->isAnonymous())
             ->mapWithKeys(fn (Schema $schema) => [$schema->getName() => $this->schemaWriter->__invoke($schema)])
             ->toArray();
 

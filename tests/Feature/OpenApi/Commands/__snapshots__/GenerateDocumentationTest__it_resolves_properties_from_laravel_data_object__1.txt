@@ -70,6 +70,9 @@
                             99
                         ]
                     },
+                    "moneyValue": {
+                        "$ref": "#\/components\/schemas\/MoneyData"
+                    },
                     "dataValue": {
                         "$ref": "#\/components\/schemas\/DummyData"
                     },
@@ -110,6 +113,7 @@
                     "floatValue",
                     "backedEnumValue",
                     "backedEnumIntValue",
+                    "moneyValue",
                     "dataValue",
                     "spatieEnum",
                     "dataCollection",
@@ -124,6 +128,10 @@
                     "floatValue": 6.25,
                     "backedEnumValue": "foo",
                     "backedEnumIntValue": 42,
+                    "moneyValue": {
+                        "value": "123.45",
+                        "currency": "$123.45"
+                    },
                     "dataValue": {
                         "test": "foobarbaz"
                     },
@@ -141,6 +149,25 @@
                         "Lorem ipsum"
                     ],
                     "after": "foobarbaz"
+                }
+            },
+            "MoneyData": {
+                "type": "object",
+                "properties": {
+                    "value": {
+                        "type": "string"
+                    },
+                    "currency": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "value",
+                    "currency"
+                ],
+                "example": {
+                    "value": "123.45",
+                    "currency": "$123.45"
                 }
             },
             "DummyData": {

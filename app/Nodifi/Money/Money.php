@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Money;
 
+use App\Data\MoneyData;
 use App\Nodifi\Concerns\Makeable;
+use App\OpenApi\Contracts\HasOpenApiSchema;
+use App\OpenApi\Values\Schema;
 use Brick\Math\BigDecimal;
 use Brick\Math\BigNumber;
 use Brick\Math\RoundingMode;
@@ -16,7 +19,7 @@ use InvalidArgumentException;
 /**
  * @mixin \Brick\Money\Money
  */
-class Money extends AbstractMoney
+class Money extends AbstractMoney implements HasOpenApiSchema
 {
     use Makeable;
 
@@ -152,5 +155,10 @@ class Money extends AbstractMoney
             is_float($argument) => (string) $argument,
             default => $argument
         }, $arguments);
+    }
+
+    public static function openApiSchema(): Schema
+    {
+        return MoneyData::openApiSchema();
     }
 }

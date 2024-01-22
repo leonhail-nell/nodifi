@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Nodifi\Money\Money;
-use Spatie\LaravelData\Data;
+use App\OpenApi\Builders\PropertiesBuilder;
+use App\OpenApi\OpenApi;
+use App\OpenApi\Values\Schema;
 
 class MoneyData extends Data
 {
@@ -23,4 +25,14 @@ class MoneyData extends Data
         );
     }
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(
+            class_basename(static::class),
+            function (PropertiesBuilder $builder) {
+                $builder->body('value')->string()->example('123.45')->required();
+                $builder->body('currency')->string()->example('$123.45')->required();
+            }
+        );
+    }
 }

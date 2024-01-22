@@ -6,12 +6,16 @@ namespace App\Calculators\Requests;
 
 use App\Calculators\Enum\Frequency;
 use App\Calculators\Enum\Type;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rules\Enum;
 
-class YTDWageCalculatorRequest extends FormRequest
+class YTDWageCalculatorRequest extends FormRequest implements HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
+
     public function authorize(): bool
     {
         return true;

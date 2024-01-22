@@ -4,10 +4,17 @@ declare(strict_types=1);
 
 namespace App\Calculators\Requests;
 
+use App\OpenApi\Builders\PropertiesBuilder;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
+use App\OpenApi\OpenApi;
+use App\OpenApi\Values\Schema;
 use Illuminate\Foundation\Http\FormRequest;
 
-class BasCalculatorRequest extends FormRequest
+class BasCalculatorRequest extends FormRequest implements HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
+
     public function authorize(): bool
     {
         return true;
@@ -69,4 +76,24 @@ class BasCalculatorRequest extends FormRequest
         ];
     }
 
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(
+            class_basename(static::class),
+            function (PropertiesBuilder $builder) {
+                $builder->body('fiscalQuarters')->min(1)->max(4)->collection()->schema(
+                    OpenApi::schema('', function (PropertiesBuilder $builder) {
+                        $builder->body('endDate')->string()->example('2022-01-01')->required();
+                        $builder->body('totalSales')->string()->example('100000.00')->required();
+                        $builder->body('totalSalesIncludesGst')->bool()->example(true)->required();
+                        $builder->body('totalPurchases')->string()->example('50000.00')->required();
+                        $builder->body('totalPurchasesIncludesGst')->bool()->example(true)->required();
+                        $builder->body('adjustments')->string()->example('12000.00')->required();
+                        $builder->body('salariesAndWages')->string()->example('42000.00')->required();
+                    })
+                );
+                $builder->resolve(static::class);
+            }
+        );
+    }
 }

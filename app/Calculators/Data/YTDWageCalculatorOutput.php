@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data;
 
+use App\Data\Data;
 use App\Nodifi\Money\Money;
-use Spatie\LaravelData\Data;
 
 class YTDWageCalculatorOutput extends Data
 {

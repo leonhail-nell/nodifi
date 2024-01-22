@@ -144,7 +144,7 @@ class FormRequestSchemaResolver
     private function resolveArrayRule(string $name, array $rules, bool $required): ?Property
     {
         $arrayRule = collect($rules)->first(fn ($r) => Str::contains($r, 'array'));
-        $arrayRules = Str::of($arrayRule)->after(':')->explode(',')->toArray();
+        $arrayRules = Str::of($arrayRule)->after(':')->replace('array', '')->explode(',')->toArray();
 
         return $this->resolvePropertyFromRules($name, $arrayRules, $required, true);
     }
