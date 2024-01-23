@@ -31,6 +31,7 @@ use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest;
 use App\Http\Controllers\Api\FillApplicationRolesController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
+use App\Http\Controllers\Api\Groups\TeamMembersController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
@@ -41,7 +42,6 @@ use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
 use App\Http\Controllers\Api\User\CurrentUser;
-use App\Http\Controllers\Api\User\GetBrokerGroupMembersController;
 use App\Http\Controllers\Api\Widget\InitializeController;
 use App\Http\Controllers\Api\Widget\RunQuoteController;
 use App\Http\Controllers\Api\Widget\ServeScriptController;
@@ -213,7 +213,10 @@ Route::middleware([
         Route::prefix('users')->name('users.')->group(function () {
             Route::get('current-user', CurrentUser::class)->name('current-user');
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
-            Route::get('broker-group-members', GetBrokerGroupMembersController::class)->name('broker-group-members');
+        });
+
+        Route::prefix('groups')->name('groups.')->group(function () {
+            Route::get('{group:id}/team-members', TeamMembersController::class)->name('team-members');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {
@@ -278,7 +281,6 @@ Route::middleware([
                 ->name('business-activity-statement.download');
         });
 
-        // Simple KYC Tool.
         Route::prefix('kyc')->name('kyc.')->group(function () {
             Route::post('/search', KycSearchController::class)->name('search');
 

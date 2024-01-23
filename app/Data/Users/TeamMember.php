@@ -11,7 +11,7 @@ use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
 use App\User;
 
-class BrokerGroupMember extends Data
+class TeamMember extends Data
 {
     use ResolvesOpenApiSchema;
 
