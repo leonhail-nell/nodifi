@@ -38,6 +38,7 @@ class MigrateFamResourcesToSnowflakes extends SnowflakeMigrationCommand
         info('Migrating FAM resources...');
 
         foreach ([
+            Models\Purchase::class,
             Models\Address::class,
             Models\Asset::class,
             Models\AssisterSubmission::class,
@@ -58,7 +59,6 @@ class MigrateFamResourcesToSnowflakes extends SnowflakeMigrationCommand
             Models\Organisation::class,
             Models\Part::class,
             Models\PrivacyDisclosure::class,
-            Models\Purchase::class,
             Models\QuoteSetting::class,
             Models\Quote::class,
             Models\Reference::class,

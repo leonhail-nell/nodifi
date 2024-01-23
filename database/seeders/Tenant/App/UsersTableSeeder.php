@@ -223,6 +223,45 @@ class UsersTableSeeder extends UserSeeder
                     ],
                     'groups' => [$groupIds['lmg-asset-finance']],
                 ],
+                [
+                    'active' => '1',
+                    'username' => 'app.user1',
+                    'email' => 'app.user1@lmg.broker',
+                    'password' => 'suifea1Eeg3aeZi6ACh4aegh',
+                    'roles' => ['5-1', '2-1'], // tenant-app-manager
+                    'user_settings' => [
+                        'bid' => 1,
+                        'b2b' => 1,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'username' => 'app.user2',
+                    'email' => 'app.user2@lmg.broker',
+                    'password' => 'quif8aequ2eaCoh8emeiChae',
+                    'roles' => ['5-1'], // registered
+                    'user_settings' => [
+                        'bid' => 1,
+                        'b2b' => 1,
+                    ],
+                ],
+                [
+                    'active' => '1',
+                    'username' => 'bidbroker.user1',
+                    'email' => 'bidbroker@lmg.broker',
+                    'password' => 'ahGhahgoFuyohf4xiephieve',
+                    'roles' => ['5-1'], // registered
+                    'user_settings' => [
+                        'bid' => 1,
+                        'b2b' => 1,
+                        'can_submit_app_own' => 1,
+                        'can_submit_app_others' => 0,
+                        'can_select_app_owner_own' => 1,
+                        'can_select_app_owner_others' => 0,
+                        'attach_to_users_on_applications_created' => 0,
+                        'attach_to_users_on_applications_updated' => 0,
+                    ],
+                ],
             ];
         }
     }
