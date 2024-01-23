@@ -35,6 +35,7 @@ class PrivacyDisclosure extends Model implements FamResource
     protected $guarded = [];
 
     protected $casts = [
+        'id' => 'string',
         'application_id' => 'string',
         'person_id' => 'string',
         'status' => PrivacyDisclosureStatus::class,
