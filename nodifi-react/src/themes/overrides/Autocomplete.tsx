@@ -13,33 +13,17 @@ export const Autocomplete = (theme: Theme) => {
       styleOverrides: {
         root: {
           fontWeight: theme.typography.fontWeightRegular,
-          '& .MuiInputBase-root.MuiOutlinedInput-root': {
-            padding: theme.spacing(0),
+          '& .MuiInputBase-input.MuiAutocomplete-input': {
+            paddingTop: theme.spacing(0.12),
+            paddingBottom: theme.spacing(0.12),
           },
-          '& .MuiOutlinedInput-root .MuiAutocomplete-input': {
-            padding: theme.spacing(0),
+          '& .MuiInputBase-sizeSmall .MuiInputBase-input.MuiAutocomplete-input': {
+            paddingTop: theme.spacing(0.12),
+            paddingBottom: theme.spacing(0.12),
           },
-          '& .MuiTextField-root ': {
-            '& .MuiInputBase-root': {
-              '& .MuiInputBase-input.MuiAutocomplete-input': {
-                paddingTop: theme.spacing(1),
-                paddingBottom: theme.spacing(1),
-                paddingLeft: theme.spacing(1.75),
-                paddingRight: theme.spacing(1.75),
-              },
-            },
-            '& .MuiInputBase-root.MuiInputBase-sizeSmall': {
-              '& .MuiInputBase-input.MuiAutocomplete-input': {
-                paddingTop: theme.spacing(0.625),
-                paddingBottom: theme.spacing(0.625),
-              },
-            },
-            '& .MuiInputBase-root.MuiInputBase-sizeLarge': {
-              '& .MuiInputBase-input.MuiAutocomplete-input': {
-                paddingTop: theme.spacing(1.375),
-                paddingBottom: theme.spacing(1.375),
-              },
-            },
+          '& .MuiInputBase-sizeLarge .MuiInputBase-input.MuiAutocomplete-input': {
+            paddingTop: theme.spacing(0.495),
+            paddingBottom: theme.spacing(0.495),
           },
         },
       },

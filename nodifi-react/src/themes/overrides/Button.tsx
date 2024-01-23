@@ -12,35 +12,12 @@ export const Button = (theme: Theme) => {
     MuiButton: {
       variants: [
         {
-          props: { variant: 'column' },
-          style: {
-            maxWidth: 350,
-            borderRadius: '4px',
-            padding: 16,
-            fontWeight: 600,
-            border: '1px solid',
-            borderColor: theme.palette.grey[300],
-          },
-        },
-        {
-          props: { variant: 'row' },
-          style: {
-            maxWidth: 350,
-            borderRadius: '4px',
-            padding: 16,
-            fontWeight: 600,
-            border: '1px solid',
-            borderColor: theme.palette.grey[300],
-          },
-        },
-        {
           props: { variant: 'light' },
           style: {
             backgroundColor: theme.palette.primary.lighter,
             '&:hover': {
               backgroundColor: theme.palette.primary.light,
             },
-            fontWeight: 600,
           },
         },
       ],
@@ -49,15 +26,17 @@ export const Button = (theme: Theme) => {
           textTransform: 'none',
         },
         sizeSmall: {
-          fontSize: theme.typography.pxToRem(13),
-          padding: `${theme.spacing(0.625)} ${theme.spacing(1.5)}`,
+          paddingTop: theme.spacing(0.58),
+          paddingBottom: theme.spacing(0.58),
         },
         sizeMedium: {
-          padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
+          paddingTop: theme.spacing(0.846),
+          paddingBottom: theme.spacing(0.846),
         },
         sizeLarge: {
           fontSize: theme.typography.pxToRem(16),
-          padding: `${theme.spacing(1.375)} ${theme.spacing(2.75)}`,
+          paddingTop: theme.spacing(1),
+          paddingBottom: theme.spacing(1),
         },
       },
     },

@@ -14,26 +14,17 @@ export const TextField = (theme: Theme) => {
           '& .Mui-disabled': {
             background: theme.palette.grey[200],
           },
-          '& .MuiInputAdornment-positionStart': {
-            margin: theme.spacing(0),
-          },
-          '& .MuiInputAdornment-positionEnd': {
-            margin: theme.spacing(0),
-          },
-          '& .MuiInputBase-root': {
-            gap: theme.spacing(1.75),
-          },
           '& .MuiInputBase-input': {
-            paddingTop: theme.spacing(1),
-            paddingBottom: theme.spacing(1),
+            paddingTop: theme.spacing(1.243),
+            paddingBottom: theme.spacing(1.243),
           },
           '& .MuiInputBase-sizeSmall .MuiInputBase-input': {
-            paddingTop: theme.spacing(0.625),
-            paddingBottom: theme.spacing(0.625),
+            paddingTop: theme.spacing(0.868),
+            paddingBottom: theme.spacing(0.868),
           },
           '& .MuiInputBase-sizeLarge .MuiInputBase-input': {
-            paddingTop: theme.spacing(1.375),
-            paddingBottom: theme.spacing(1.375),
+            paddingTop: theme.spacing(1.618),
+            paddingBottom: theme.spacing(1.618),
           },
         },
       },

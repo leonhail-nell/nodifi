@@ -1,4 +1,4 @@
-import { ToggleButtons } from '@/components';
+import { FieldWrapper } from '@/components';
 import {
   filterEnumsAuStateFilter,
   filterMethod,
@@ -8,7 +8,18 @@ import {
 } from '@/constants';
 import { FilterEnumsAbrEntityStatus, FilterEnumsAuState, FilterMethod } from '@/types';
 import { FilterList } from '@mui/icons-material';
-import { Button, FormControl, MenuItem, Popover, Select, Stack, TextField, Typography } from '@mui/material';
+import {
+  Button,
+  FormControl,
+  MenuItem,
+  Popover,
+  Select,
+  Stack,
+  TextField,
+  ToggleButton,
+  ToggleButtonGroup,
+  Typography,
+} from '@mui/material';
 import { MouseEvent, ReactElement, useCallback, useMemo, useRef, useState } from 'react';
 import { ActiveFilterProps } from './ActiveFilter.types';
 
@@ -81,12 +92,27 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
       >
         <FormControl fullWidth>
           <Stack direction="column" spacing={2} sx={{ p: 4, width: 400 }}>
-            <ToggleButtons
-              id="ActiveFilterMethodSelect"
-              value={data.filterMethod.value}
+            <FieldWrapper
+              fieldId="ActiveFilterMethodSelect"
               label={'Location Filter Method'}
-              onChange={(_, value: FilterMethod) => handleChangeFilterMethod(value)}
-              items={filterMethodItems}
+              renderField={() => (
+                <ToggleButtonGroup
+                  fullWidth
+                  exclusive
+                  value={data.filterMethod.value}
+                  id="ActiveFilterMethodSelect"
+                  onChange={(_, value: FilterMethod) => {
+                    console.log('here', value);
+                    handleChangeFilterMethod(value);
+                  }}
+                >
+                  {filterMethodItems.map((status) => (
+                    <ToggleButton key={status.id} value={status.value}>
+                      {status.value}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
+              )}
             />
 
             {data.filterMethod.value === filterMethod.postcode ? (
@@ -135,20 +161,32 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
               </Stack>
             )}
 
-            <ToggleButtons
-              id="ActiveFilterStatusSelect"
-              value={data.status.value}
+            <FieldWrapper
+              fieldId="ActiveFilterStatusSelect"
               label={'Status'}
-              onChange={(_, value: FilterEnumsAbrEntityStatus) =>
-                onChange({
-                  ...data,
-                  status: {
-                    active: true,
-                    value: value,
-                  },
-                })
-              }
-              items={filterStatusItems}
+              renderField={() => (
+                <ToggleButtonGroup
+                  fullWidth
+                  value={data.status.value}
+                  exclusive
+                  id="ActiveFilterStatusSelect"
+                  onChange={(_, value: FilterEnumsAbrEntityStatus) => {
+                    onChange({
+                      ...data,
+                      status: {
+                        active: true,
+                        value: value,
+                      },
+                    });
+                  }}
+                >
+                  {filterStatusItems.map((status) => (
+                    <ToggleButton key={status.id} value={status.value}>
+                      {status.value}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
+              )}
             />
 
             <Stack direction="row" justifyContent="flex-end" alignItems="center" spacing={1}>

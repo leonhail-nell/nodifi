@@ -3,6 +3,7 @@ export * from './CurrencyField';
 export * from './FieldWrapper';
 export * from './MaskedField';
 export * from './MaskedNumberField';
+export * from './MonthYearField';
 export * from './PercentageField';
 export * from './SearchField';
 export * from './ToggleButtonField';

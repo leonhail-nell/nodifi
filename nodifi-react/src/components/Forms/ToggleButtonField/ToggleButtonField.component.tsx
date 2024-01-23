@@ -9,6 +9,7 @@ export const ToggleButtonField = <
   control,
   name,
   children,
+  ...rest
 }: ToggleButtonFieldProps<TFieldValues, TName>) => {
   return (
     <Controller
@@ -22,6 +23,8 @@ export const ToggleButtonField = <
           }}
           fullWidth
           exclusive
+          size="medium"
+          {...rest}
           {...field}
         >
           {children}

@@ -11,22 +11,21 @@ export const ToggleButton = (theme: Theme) => {
           transitionProperty: 'all',
           transitionDuration: `${theme.transitions.duration.short}ms`,
           transitionTimingFunction: theme.transitions.easing.easeInOut,
-
-          '&.MuiToggleButton-root': {
-            padding: `${theme.spacing(1)} ${theme.spacing(2)}`,
-            borderColor: theme.palette.grey[400],
-            textTransform: 'none',
-            '& .MuiTypography-root': {
-              fontWeight: theme.typography.fontWeightMedium,
-            },
-            '&.MuiToggleButton-sizeSmall': {
-              fontSize: theme.typography.pxToRem(13),
-              padding: `${theme.spacing(0.625)} ${theme.spacing(1.5)}`,
-            },
-            '&.MuiToggleButton-sizeLarge': {
-              fontSize: theme.typography.pxToRem(16),
-              padding: `${theme.spacing(1.375)} ${theme.spacing(2.75)}`,
-            },
+          paddingTop: theme.spacing(0.846),
+          paddingBottom: theme.spacing(0.846),
+          borderColor: theme.palette.grey[400],
+          textTransform: 'none',
+          '& .MuiTypography-root': {
+            fontWeight: theme.typography.fontWeightMedium,
+          },
+          '&.MuiToggleButton-sizeSmall': {
+            paddingTop: theme.spacing(0.58),
+            paddingBottom: theme.spacing(0.58),
+          },
+          '&.MuiToggleButton-sizeLarge': {
+            fontSize: theme.typography.pxToRem(16),
+            paddingTop: theme.spacing(1),
+            paddingBottom: theme.spacing(1),
           },
           '&.Mui-selected': {
             backgroundColor: theme.palette.primary.main,
