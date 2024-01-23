@@ -18,8 +18,8 @@ class WebhookNotification extends Model
     protected $guarded = [];
 
     protected $casts = [
-        'id' => 'integer',
-        'subscription_id' => 'integer',
+        'id' => 'string',
+        'subscription_id' => 'string',
         'payload' => AsArrayObject::class,
         'headers' => AsArrayObject::class,
         'meta' => AsArrayObject::class,

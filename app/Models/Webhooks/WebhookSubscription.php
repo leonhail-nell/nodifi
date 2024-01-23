@@ -25,8 +25,8 @@ class WebhookSubscription extends Model
     ];
 
     protected $casts = [
-        'id' => 'integer',
-        'user_id' => 'integer',
+        'id' => 'string',
+        'user_id' => 'string',
     ];
 
     public function scopeActive(Builder $query): void
