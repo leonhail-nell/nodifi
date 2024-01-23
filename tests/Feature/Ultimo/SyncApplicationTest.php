@@ -20,7 +20,7 @@ it('syncs application information to an opportunity', function () {
     $lender = Lender::firstWhere('slug', 'anz');
 
     $application = Application::factory()->consumerIndividual()->create([
-        'id' => 129,
+        'id' => 25,
         'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
     ]);
 
@@ -29,8 +29,9 @@ it('syncs application information to an opportunity', function () {
         'actual_lender_id' => $lender->id,
     ])->save();
 
-    $application->refresh();
-    $application->loan->refresh();
+    $application->group->forceFill([
+        'crm' => Crm::Ultimo,
+    ])->save();
 
     SyncApplicationToUltimo::dispatchSync($application);
 
@@ -39,7 +40,7 @@ it('syncs application information to an opportunity', function () {
     $this->assertEquals($application->loan->actual_naf, $opportunity->NetAmountFinanced__c);
     $this->assertEquals('ANZ', $opportunity->Lender__c);
     $this->assertEquals(5673.23, $opportunity->Amount);
-})->skip(fn () => config('salesforce.api_disabled'));
+});
 
 it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
     Bus::fake();

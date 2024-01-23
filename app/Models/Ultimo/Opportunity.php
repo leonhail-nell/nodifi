@@ -16,5 +16,7 @@ class Opportunity extends Model
         'Lender__c',
         'Amount',
         'NetAmountFinanced__c',
+        'StageName',
+        'SubStage__c',
     ];
 }

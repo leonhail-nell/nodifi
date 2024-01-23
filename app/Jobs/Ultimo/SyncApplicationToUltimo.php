@@ -45,8 +45,8 @@ class SyncApplicationToUltimo implements ShouldQueue
             'Lender__c' => $this->application->loan?->actualLender?->name,
             'Amount' => $this->application->loan?->actual_broker_commission_inc_gst,
             'NetAmountFinanced__c' => $this->application->loan?->actual_naf,
-            'Status' => $this->application->status,
-            'Statge' => $this->application->stage,
+            'StageName' => $this->application->status,
+            'SubStage__c' => $this->application->stage,
         ]);
     }
 }
