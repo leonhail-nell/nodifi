@@ -12,31 +12,31 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum LoanReason: string
 {
-    case debtConsolidation = 'Debt Consolidation';
+    case DebtConsolidation = 'Debt Consolidation';
 
-    case education = 'Education';
+    case Education = 'Education';
 
-    case funeralExpenses = 'Funeral Expenses';
+    case FuneralExpenses = 'Funeral Expenses';
 
-    case furnitureAndAppliances = 'Furniture and Appliances';
+    case FurnitureAndAppliances = 'Furniture and Appliances';
 
-    case homeImprovements = 'Home Improvements';
+    case HomeImprovements = 'Home Improvements';
 
-    case medicalExpenses = 'Medical Expenses';
+    case MedicalExpenses = 'Medical Expenses';
 
-    case motorLeisureVehicle = 'Motor or Leisure Vehicle';
+    case MotorLeisureVehicle = 'Motor or Leisure Vehicle';
 
-    case other = 'Other';
+    case Other = 'Other';
 
-    case solarEnergy = 'Solar Energy';
+    case SolarEnergy = 'Solar Energy';
 
-    case taxDebt = 'Tax Debt';
+    case TaxDebt = 'Tax Debt';
 
-    case travel = 'Travel';
+    case Travel = 'Travel';
 
-    case vehicleRepairs = 'Vehicle Repairs';
+    case VehicleRepairs = 'Vehicle Repairs';
 
-    case repairs = 'Repairs';
+    case Repairs = 'Repairs';
 
-    case wedding = 'Wedding';
+    case Wedding = 'Wedding';
 }

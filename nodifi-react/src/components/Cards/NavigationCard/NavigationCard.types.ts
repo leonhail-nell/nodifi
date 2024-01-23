@@ -1,3 +1,4 @@
+import { ActionsProps } from '@/components/common';
 import { SvgIconComponent } from '@mui/icons-material';
 import { BoxProps, Card } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
@@ -9,8 +10,10 @@ export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Car
   icon?: SvgIconComponent;
   type?: 'horizontal' | 'vertical';
   direction?: 'forward' | 'reverse';
-  actions?: NavigationCardMenuItem[];
   isListSelection?: boolean;
+  actions?: ActionsProps[];
+  route?: string;
+  isLink?: boolean;
 }
 
 export interface NavigationCardMenuProps extends BoxProps {

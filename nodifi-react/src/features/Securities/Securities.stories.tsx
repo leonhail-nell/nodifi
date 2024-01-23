@@ -10,6 +10,10 @@ const meta = {
   tags: ['autodocs', 'securities'],
   parameters: {
     layout: 'fullHeight',
+    design: {
+      type: 'figma',
+      url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=1493-339677&mode=dev',
+    },
   },
 } satisfies Meta<typeof Securities>;
 

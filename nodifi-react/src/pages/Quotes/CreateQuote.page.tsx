@@ -73,14 +73,14 @@ export const CreateQuote = () => {
                 actions={[
                   {
                     icon: Edit,
-                    text: 'Edit',
+                    title: 'Edit',
                     onClick: () => {
                       navigate(`/quotes/${template.id}/edit`);
                     },
                   },
                   {
                     icon: Delete,
-                    text: 'Delete',
+                    title: 'Delete',
                     onClick: () => {
                       handleClickOpen(template.id);
                     },

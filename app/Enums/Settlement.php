@@ -12,13 +12,13 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum Settlement: string
 {
-    case asap = 'ASAP';
+    case Asap = 'ASAP';
 
-    case days7 = '7 Days';
+    case Days7 = '7 Days';
 
-    case days14 = '14 Days';
+    case Days14 = '14 Days';
 
-    case days30 = '30 Days';
+    case Days30 = '30 Days';
 
-    case days30Plus = '30 Days Plus';
+    case Days30Plus = '30 Days Plus';
 }

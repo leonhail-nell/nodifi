@@ -30,12 +30,12 @@ export const WithMenu: Story = {
     actions: [
       {
         icon: Edit,
-        text: 'Edit',
+        title: 'Edit',
         onClick: () => undefined,
       },
       {
         icon: DeleteForever,
-        text: 'Delete',
+        title: 'Delete',
         onClick: () => undefined,
       },
     ],
@@ -49,12 +49,12 @@ export const WithMenuNoIcon: Story = {
     actions: [
       {
         icon: Edit,
-        text: 'Edit',
+        title: 'Edit',
         onClick: () => undefined,
       },
       {
         icon: DeleteForever,
-        text: 'Delete',
+        title: 'Delete',
         onClick: () => undefined,
       },
     ],

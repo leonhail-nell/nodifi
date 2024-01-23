@@ -17,7 +17,7 @@ const meta = {
   component: SimpleKYC,
   decorators: [
     (Story: StoryFn) => (
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/simplekyc']}>
         <Story />
       </MemoryRouter>
     ),

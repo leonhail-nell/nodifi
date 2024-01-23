@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self friend()
  * @method static self familyMember()
@@ -18,6 +22,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isTrade(int|string $value = null)
  * @method static bool isWorkColleague(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Relationship extends Value
 {
 }

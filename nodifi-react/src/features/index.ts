@@ -6,6 +6,7 @@ export * from './ListDocuments';
 export * from './NodifiTools';
 export * from './PreferencesAndPriorities';
 export * from './Quotes';
+export * from './References';
 export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';

@@ -1,7 +1,6 @@
-import { IconTile, NavigationCardProps } from '@/components';
+import { ActionsMenu, IconTile, NavigationCardProps } from '@/components';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Box, Card, CardContent, CardProps, GridDirection, Stack, Typography, alpha, styled } from '@mui/material';
-import { NavigationCardMenu } from './NavigationCardMenu.component';
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   transitionProperty: 'all',
@@ -45,7 +44,7 @@ export const NavigationCard = ({
 
   const cardActions = () => {
     if (hasActions) {
-      return <NavigationCardMenu sx={{ order: 3 }} menuItems={actions} />;
+      return <ActionsMenu sx={{ order: 3 }} size="large" actions={actions} />;
     }
 
     if (!hasActions && isListSelection) {

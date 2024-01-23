@@ -97,8 +97,6 @@ export const SecuritiesAdd = () => {
     navigate(`/securities/${applicationId}`);
   };
 
-  console.log(methods.getValues('parentKindId'));
-
   return (
     <>
       <DeleteDialog

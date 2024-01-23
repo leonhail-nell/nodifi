@@ -117,7 +117,6 @@ export const SecuritiesBrokerEdit = () => {
   }
 
   const handleBack = () => {
-    console.log('here', applicationId);
     navigate(`/securities/${applicationId}`);
   };
 

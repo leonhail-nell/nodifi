@@ -10,7 +10,7 @@ export const PageActions = ({ primaryAction, secondaryAction, tertiaryAction, ..
         {tertiaryAction && (
           <Button
             key={'stepper-tertiary-action'}
-            variant={'contained'}
+            variant={'light'}
             {...(tertiaryAction.icon && { startIcon: <tertiaryAction.icon /> })}
             onClick={tertiaryAction.onClick}
             {...tertiaryAction.buttonProps}
