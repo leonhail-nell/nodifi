@@ -113,6 +113,26 @@ export const ConsumerIndex: Story = {
   },
 };
 
+export const ConsumerIndexNoResults: Story = {
+  args: {
+    applicationGuid: 'd58653d2-96d8-3e74-b4d5-bb65e563d9a0',
+  },
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/securities/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/consumer']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    mocks: [
+      http.get('/securities/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+        return HttpResponse.json(SecuritiesFactory.createMany(0));
+      }),
+    ],
+  },
+};
+
 export const ConsumerWizard: Story = {
   args: {
     applicationGuid: 'd58653d2-96d8-3e74-b4d5-bb65e563d9a0',

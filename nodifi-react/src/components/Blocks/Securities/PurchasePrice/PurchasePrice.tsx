@@ -14,16 +14,12 @@ export const PurchasePrice = () => {
   const payoutAmount = watch('purchasePrice.payoutAmount');
 
   const amountRequired = useMemo(
-    () =>
-      Number(formatCurrency(purchasePrice)) -
-      Number(formatCurrency(cashDeposit)) -
-      Number(formatCurrency(tradeInAmount)) +
-      Number(formatCurrency(payoutAmount)),
+    () => currency(purchasePrice).subtract(cashDeposit).add(tradeInAmount).add(payoutAmount),
     [purchasePrice, cashDeposit, tradeInAmount, payoutAmount]
   );
 
   const amountRequiredError = useMemo(
-    () => (amountRequired < 0 ? 'Amount Required required cannot be negative' : ''),
+    () => (amountRequired.value < 0 ? 'Amount Required required cannot be negative' : ''),
     [amountRequired]
   );
 
@@ -116,7 +112,7 @@ export const PurchasePrice = () => {
 
           <Stack>
             <Typography id="amountRequired" variant={'body2'} textAlign={'right'}>
-              {currency(amountRequired).format()}
+              {formatCurrency(amountRequired)}
             </Typography>
 
             <FormHelperText error sx={{ textAlign: 'right' }}>

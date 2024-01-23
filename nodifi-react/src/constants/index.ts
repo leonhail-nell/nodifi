@@ -1,6 +1,7 @@
 export * from './YTDPayCalculator';
 export * from './abn';
 export * from './common';
+export * from './expenses';
 export * from './filter';
 export * from './lenders';
 export * from './loans';

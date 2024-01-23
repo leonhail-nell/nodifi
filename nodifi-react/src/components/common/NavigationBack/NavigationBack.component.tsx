@@ -1,3 +1,4 @@
+import { ChevronLeft } from '@mui/icons-material';
 import { Button, ButtonProps, Stack, StackProps } from '@mui/material';
 
 export interface NavigationBackProps extends StackProps {
@@ -7,7 +8,7 @@ export interface NavigationBackProps extends StackProps {
 export const NavigationBack = ({ buttonProps, ...rest }: NavigationBackProps) => {
   return (
     <Stack direction={'row'} {...rest}>
-      <Button variant="light" {...buttonProps}>
+      <Button variant="light" startIcon={<ChevronLeft />} {...buttonProps}>
         Back
       </Button>
     </Stack>

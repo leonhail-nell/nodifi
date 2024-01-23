@@ -1,3 +1,4 @@
+import { NodifiEnumKindsExpense } from '@/types/enums';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { z } from 'zod';
@@ -13,6 +14,13 @@ i18n.use(initReactI18next).init({
   resources: {
     en: {
       zod: translation,
+      kinds: {
+        [NodifiEnumKindsExpense.LivingWithParents]: 'Living With Parents',
+        [NodifiEnumKindsExpense.EmployerProvided]: 'Employer Provided',
+        [NodifiEnumKindsExpense.Boarder]: 'Boarder',
+        [NodifiEnumKindsExpense.RenterAgent]: 'Renter - Agent',
+        [NodifiEnumKindsExpense.RenterPrivate]: 'Renter - Private',
+      },
     },
   },
 });

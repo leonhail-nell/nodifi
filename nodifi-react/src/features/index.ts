@@ -1,6 +1,7 @@
 export * from './AbnLookup';
 export * from './BrokerHub';
 export * from './BrokerageAndOriginationFeeInvoice';
+export * from './Expenses';
 export * from './GlassGuide';
 export * from './ListDocuments';
 export * from './NodifiTools';

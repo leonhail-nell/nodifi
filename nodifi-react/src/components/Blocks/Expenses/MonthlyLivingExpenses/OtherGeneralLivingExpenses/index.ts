@@ -1,0 +1,1 @@
+export * from './OtherGeneralLivingExpenses.component';

@@ -2,7 +2,7 @@ import { Box, List, ListItem, Typography, alpha } from '@mui/material';
 
 export const Steps = ({ steps, index }: { steps: number; index: number }) => {
   return (
-    <Box display={'flex'} justifyContent={'center'} alignItems={'center'} aria-label="Progress">
+    <Box display={'flex'} justifyContent={'space-between'} alignItems={'center'} aria-label="Progress" flexGrow={1}>
       <Typography variant={'body2'}>
         Step {index + 1} of {steps}
       </Typography>

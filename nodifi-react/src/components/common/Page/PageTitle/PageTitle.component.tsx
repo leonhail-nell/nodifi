@@ -18,7 +18,7 @@ export interface PageTitleProps {
 
 export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProps): ReactElement => {
   return (
-    <Stack mb={4}>
+    <Stack>
       <Stack>
         <Stack direction="row" justifyContent="space-between" alignItems="center" useFlexGap>
           <Typography variant="h2">{title}</Typography>
@@ -45,20 +45,25 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
             </Stack>
           )}
         </Stack>
+      </Stack>
 
-        <Stack direction="row" justifyContent="space-between" alignItems="center" useFlexGap>
-          {!!subtitle && (
-            <Typography variant="h4" color={(theme) => theme.palette.text.disabled}>
-              {subtitle}
-            </Typography>
-          )}
+      <Stack
+        direction={{ xs: 'column', sm: 'row' }}
+        justifyContent="space-between"
+        alignItems={{ xs: 'left', sm: 'center' }}
+        useFlexGap
+      >
+        {!!subtitle && (
+          <Typography variant="h4" color={(theme) => theme.palette.text.secondary}>
+            {subtitle}
+          </Typography>
+        )}
 
-          {subaction && (
-            <Stack direction="row" spacing={1} alignItems="center" useFlexGap>
-              {subaction}
-            </Stack>
-          )}
-        </Stack>
+        {subaction && (
+          <Stack direction="row" spacing={1} alignItems="center" useFlexGap>
+            {subaction}
+          </Stack>
+        )}
       </Stack>
     </Stack>
   );

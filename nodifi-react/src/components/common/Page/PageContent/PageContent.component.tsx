@@ -7,7 +7,7 @@ export interface PageContentProps extends ComponentProps<typeof Stack> {
 
 export const PageContent = ({ children, ...rest }: { children: ReactNode }) => {
   return (
-    <Stack flexGrow={1} {...rest}>
+    <Stack flexGrow={1} mb={4} {...rest}>
       {children}
     </Stack>
   );

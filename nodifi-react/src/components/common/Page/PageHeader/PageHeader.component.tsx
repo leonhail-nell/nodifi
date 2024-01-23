@@ -1,9 +1,13 @@
 import { Stack } from '@mui/material';
-import { ReactNode } from 'react';
+import { ComponentProps, ReactNode } from 'react';
 
-export const PageHeader = ({ children }: { children: ReactNode }) => {
+export interface PageHeaderProps extends ComponentProps<typeof Stack> {
+  children: ReactNode;
+}
+
+export const PageHeader = ({ children, ...rest }: PageHeaderProps) => {
   return (
-    <Stack mt={4} mb={2} spacing={2}>
+    <Stack mt={4} mb={2} spacing={2} {...rest}>
       {children}
     </Stack>
   );
