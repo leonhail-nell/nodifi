@@ -32,7 +32,8 @@ class AppCloneService extends Service
         'Sub', 'MappingResult', 'FileNote',
         'Validation', 'Flow', 'Step',
         'FlowStatus', 'StepStatus',
-        'EventLog',
+        'EventLog', 'Commitment', 'Term', 'TermGroup',
+        'LenderSubmission', 'AssisterSubmission',
     ];
 
     protected $name = 'clone';

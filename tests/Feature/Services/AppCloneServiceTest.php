@@ -263,3 +263,47 @@ it('can clone application without duplicates', function () {
 
     expect($clonedApplication->people_count)->toBe(1);
 });
+
+it('excludes resources that should not be cloned between applications', function () {
+    Event::fake(Cloned::class);
+
+    $application = Application::factory()
+        ->grouped()->draft()
+        ->consumerIndividual()
+        ->withBox()
+        ->withBid()
+        ->withBidLenders()
+        ->withLeads()
+        ->withAssisterSubmissions()
+        ->withLenderSubmissions()
+        ->withCommitments()
+        ->withFlowStatuses()
+        ->withPurchases()
+        ->create();
+
+    $clonedAppId = $this
+        ->postJson(route('run-service', 'clone'), [
+            'data' => [
+                'source-application-id' => $application->id,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk()
+        ->json('data.clone-application-id');
+
+    Event::assertDispatched(Cloned::class, function (Cloned $e) use ($application) {
+        return $e->eventName === 'run.clone'
+            && $e->application->is($application);
+    });
+
+    tap(Application::find($clonedAppId), function (Application $clonedApplication) {
+        expect($clonedApplication->assisterSubmissions()->doesntExist())->toBeTrue();
+        expect($clonedApplication->lenderSubmissions()->doesntExist())->toBeTrue();
+        expect($clonedApplication->commitments()->doesntExist())->toBeTrue();
+        expect($clonedApplication->leads()->doesntExist())->toBeTrue();
+        expect($clonedApplication->bidLenders()->doesntExist())->toBeTrue();
+        expect($clonedApplication->bid()->doesntExist())->toBeTrue();
+        expect($clonedApplication->flowStatuses()->doesntExist())->toBeTrue();
+        expect($clonedApplication->purchases()->doesntExist())->toBeTrue();
+        expect($clonedApplication->box()->doesntExist())->toBeTrue();
+    });
+});
