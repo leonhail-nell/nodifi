@@ -5,7 +5,7 @@ import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
-  title: 'Features/Preferences & Priorities/Preferences & Priorities',
+  title: 'Application Steps/Preferences & Priorities/Preferences & Priorities',
   component: PreferencesAndPriorities,
   tags: ['autodocs', 'preferences-and-priorities'],
   parameters: {

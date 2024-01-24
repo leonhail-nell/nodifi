@@ -5,7 +5,7 @@ import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
-  title: 'Features/References/References',
+  title: 'Application Steps/References/References',
   component: References,
   tags: ['autodocs', 'securities'],
   parameters: {

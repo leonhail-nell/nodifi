@@ -1,4 +1,12 @@
-import { DeleteDialog, PageActions, PageContainer, PageContent, PageTitle, SecuritiesEditForm } from '@/components';
+import {
+  DeleteDialog,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  SecuritiesEditForm,
+} from '@/components';
 import { Modal } from '@/constants';
 import { useModal, useSecurity } from '@/hooks';
 import { PurchaseParentKind } from '@/types';
@@ -135,10 +143,12 @@ export const SecuritiesBrokerEdit = () => {
       />
 
       <PageContainer size="lg">
-        <PageTitle
-          title="Security Details"
-          subtitle={getKindById(NodifiEnumKindsPurchase, security.kind?.id).name || undefined}
-        ></PageTitle>
+        <PageHeader>
+          <PageTitle
+            title="Security Details"
+            subtitle={getKindById(NodifiEnumKindsPurchase, security.kind?.id).name || undefined}
+          ></PageTitle>
+        </PageHeader>
 
         <PageContent>
           <FormProvider {...methods}>

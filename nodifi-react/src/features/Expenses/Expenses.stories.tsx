@@ -3,7 +3,7 @@ import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
-  title: 'Features/Expenses/Expenses',
+  title: 'Application Steps/Expenses/Expenses',
   component: Expenses,
   tags: ['autodocs', 'expenses'],
   parameters: {

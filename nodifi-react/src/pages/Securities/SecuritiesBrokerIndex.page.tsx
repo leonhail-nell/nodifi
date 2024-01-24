@@ -11,6 +11,7 @@ import {
   PageLoader,
   PageTitle,
   SecurityInformation,
+  TableRowCollapse,
   VendorDetailsInformation,
   YellowGoodsInformation,
 } from '@/components';
@@ -19,7 +20,6 @@ import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { Add, KeyboardArrowDown } from '@mui/icons-material';
 import {
   Box,
-  Collapse,
   IconButton,
   Stack,
   Table,
@@ -82,7 +82,7 @@ export const SecuritiesBrokerIndex = () => {
     );
   };
 
-  const CollapsibleRow = (props: { row: App.Data.Applications.PurchaseData }) => {
+  const SecuritiesRow = (props: { row: App.Data.Applications.PurchaseData }) => {
     const { row } = props;
     const [open, setOpen] = useState(false);
 
@@ -109,17 +109,17 @@ export const SecuritiesBrokerIndex = () => {
             </IconButton>
           </TableCell>
         </TableRow>
-        <TableRow sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
-          <TableCell sx={{ paddingBottom: 0, paddingTop: 0 }} colSpan={4}>
-            <Collapse in={open} timeout="auto" unmountOnExit>
-              <Stack direction="column" spacing={2} sx={{ py: 2 }}>
-                <SecurityInformation security={row} />
-                <VendorDetailsInformation security={row} />
-                <AdditionalInformation security={row} />
-              </Stack>
-            </Collapse>
-          </TableCell>
-        </TableRow>
+        <TableRowCollapse
+          open={open}
+          tableRowProps={{ sx: (theme) => ({ backgroundColor: theme.palette.grey[100] }) }}
+          tableCellProps={{ colSpan: 4 }}
+        >
+          <Stack direction="column" spacing={2} sx={{ py: 2 }}>
+            <SecurityInformation security={row} />
+            <VendorDetailsInformation security={row} />
+            <AdditionalInformation security={row} />
+          </Stack>
+        </TableRowCollapse>
       </>
     );
   };
@@ -162,7 +162,7 @@ export const SecuritiesBrokerIndex = () => {
 
               {isSecuritiesSuccess &&
                 securities?.length &&
-                securities?.map((security) => <CollapsibleRow key={security.id} row={security} />)}
+                securities?.map((security) => <SecuritiesRow key={security.id} row={security} />)}
             </TableBody>
           </Table>
         </TableContainer>

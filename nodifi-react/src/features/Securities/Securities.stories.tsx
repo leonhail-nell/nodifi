@@ -5,7 +5,7 @@ import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
-  title: 'Features/Securities/Securities',
+  title: 'Application Steps/Securities/Securities',
   component: Securities,
   tags: ['autodocs', 'securities'],
   parameters: {
