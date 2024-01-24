@@ -63,7 +63,6 @@ class MigrateFamResourcesToSnowflakes extends SnowflakeMigrationCommand
             Models\QuoteSetting::class,
             Models\Quote::class,
             Models\Reference::class,
-            Models\Software::class,
             Models\Sub::class,
             Models\TermGroup::class,
             Models\Term::class,
