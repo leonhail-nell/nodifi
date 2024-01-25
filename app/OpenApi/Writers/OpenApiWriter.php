@@ -12,10 +12,6 @@ class OpenApiWriter
 
     private const UNTAGGED_OPERATIONS_TAG = 'Ungrouped Endpoints';
 
-    private const DOCS_TITLE = 'Nodifi API Documentation';
-
-    private const DOCS_DESCRIPTION = 'API documentation for the Nodifi platform.';
-
     private const DOCS_VERSION = '0.0.0';
 
     public function __construct(
@@ -28,25 +24,37 @@ class OpenApiWriter
     /**
      * @param  \Illuminate\Support\Collection<array-key, \App\OpenApi\Values\RouteMetadata>  $routes
      */
-    public function __invoke(Collection $routes): array
-    {
+    public function __invoke(
+        string $title,
+        string $description,
+        string $server,
+        array $auth,
+        Collection $routes
+    ): array {
         return [
             'openapi' => self::OPENAPI_VERSION,
             'info' => [
-                'title' => self::DOCS_TITLE,
-                'description' => self::DOCS_DESCRIPTION,
+                'title' => $title,
+                'description' => $description,
                 'version' => self::DOCS_VERSION,
             ],
             'servers' => [
                 [
-                    'url' => config('openapi.server.url'),
+                    'url' => $server,
                 ],
             ],
             'paths' => $this->operationsWriter->__invoke($routes, self::UNTAGGED_OPERATIONS_TAG),
             'components' => [
                 'schemas' => $this->schemasWriter->__invoke($routes),
+                'securitySchemes' => $auth,
             ],
             'tags' => $this->tagsWriter->__invoke($routes),
+            'security' => collect($auth)
+                ->map(fn ($security, $name) => [
+                    $name => [],
+                ])
+                ->values()
+                ->toArray(),
         ];
     }
 }

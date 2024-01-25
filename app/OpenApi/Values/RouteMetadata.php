@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\OpenApi\Values;
 
+use App\OpenApi\Attributes\Authentication;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -26,7 +27,8 @@ readonly class RouteMetadata
         public Operation $operation,
         public Collection $requests,
         public Collection $responses,
-        public ?Tag $tag = null
+        public ?Tag $tag = null,
+        public ?Authentication $authentication = null
     ) {
     }
 
@@ -43,6 +45,9 @@ readonly class RouteMetadata
         $reflectionTagAttributes = $reflectionMethod->getAttributes(Tag::class);
         $tagAttribute = count($reflectionTagAttributes) ? $reflectionTagAttributes[0]->newInstance() : null;
 
+        $reflectionAuthenticationAttributes = $reflectionMethod->getAttributes(Authentication::class);
+        $authenticationAttribute = count($reflectionAuthenticationAttributes) ? $reflectionAuthenticationAttributes[0]->newInstance() : null;
+
         $reflectionRepsonseAttributes = $reflectionMethod->getAttributes(Response::class);
         $responseAttributes = collect($reflectionRepsonseAttributes)->map(fn ($attribute) => $attribute->newInstance());
 
@@ -56,7 +61,8 @@ readonly class RouteMetadata
             $operationAttribute,
             $requestAttributes,
             $responseAttributes,
-            $tagAttribute
+            $tagAttribute,
+            $authenticationAttribute
         );
     }
 

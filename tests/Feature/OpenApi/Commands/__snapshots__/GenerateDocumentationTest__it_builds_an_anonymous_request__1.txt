@@ -1,13 +1,13 @@
 {
     "openapi": "3.0.3",
     "info": {
-        "title": "Nodifi API Documentation",
-        "description": "API documentation for the Nodifi platform.",
+        "title": "Nodifi API V2 Documentation",
+        "description": "API documentation for internal use by the LMGAF engineering team.",
         "version": "0.0.0"
     },
     "servers": [
         {
-            "url": "https:\/\/3nodifidata.com\/"
+            "url": "https:\/\/nodifi.3nodifidata.com\/"
         }
     ],
     "paths": {
@@ -189,7 +189,24 @@
                     "test": "foobarbaz"
                 }
             }
+        },
+        "securitySchemes": {
+            "OAuth2": {
+                "type": "oauth2",
+                "flows": {
+                    "password": {
+                        "tokenUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token",
+                        "refreshUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token\/refresh",
+                        "scopes": []
+                    }
+                }
+            }
         }
     },
-    "tags": []
+    "tags": [],
+    "security": [
+        {
+            "OAuth2": []
+        }
+    ]
 }

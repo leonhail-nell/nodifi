@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Tests\Feature\OpenApi\Commands;
 
 use App\Data\Data;
+use App\Enums\ClientApi\Scope;
 use App\Nodifi\Money\Money;
+use App\OpenApi\Attributes\Authentication;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -40,6 +42,8 @@ class GenerateDocumentationTest extends TestCase
 
         Storage::fake();
         Route::setRoutes(new RouteCollection());
+
+        config(['openapi.default.route_regex' => '|.*|']);
     }
 
     /** @test */
@@ -201,6 +205,43 @@ class GenerateDocumentationTest extends TestCase
         Route::post('test/route', [DummyController::class, 'paginatedResponse'])->name('test.route');
 
         $this->artisan('openapi:generate');
+
+        $this->assertMatchesTextSnapshot(Storage::get('docs/openapi.json'));
+    }
+
+    /** @test */
+    public function it_generates_authentication_with_scopes()
+    {
+        config(['openapi.client.route_regex' => '|.*|']);
+
+        Route::post('test/route', [DummyController::class, 'routeWithAuth'])->name('test.route');
+
+        $this->artisan('openapi:generate client');
+
+        $this->assertMatchesTextSnapshot(Storage::get('docs/openapi.json'));
+    }
+
+    /** @test */
+    public function it_filters_by_tag()
+    {
+        Route::post('test/route', [DummyController::class, 'hasPathAndTagAttribute'])->name('test.route');
+        Route::post('test/route2', [DummyController::class, 'hasPathAndTagAttribute2'])->name('test.route2');
+
+        $this->artisan('openapi:generate --tag="Tag Test 2"');
+
+        $this->assertMatchesTextSnapshot(Storage::get('docs/openapi.json'));
+    }
+
+    /** @test */
+    public function it_filters_by_api()
+    {
+        config(['openapi.default.route_regex' => '|^test/route$|']);
+        config(['openapi.client.route_regex' => '|^test/route2$|']);
+
+        Route::post('test/route', [DummyController::class, 'hasPathAndTagAttribute'])->name('test.route');
+        Route::post('test/route2', [DummyController::class, 'hasPathAndTagAttribute2'])->name('test.route2');
+
+        $this->artisan('openapi:generate client');
 
         $this->assertMatchesTextSnapshot(Storage::get('docs/openapi.json'));
     }
@@ -637,6 +678,13 @@ class DummyController
     #[Operation('Paginated Response')]
     #[Response(DummyData::class, isPaginated: true)]
     public function paginatedResponse()
+    {
+        return ['data' => 'testing...'];
+    }
+
+    #[Operation('Route with Auth')]
+    #[Authentication(scopes: [Scope::ReadTeamMembers->value])]
+    public function routeWithAuth()
     {
         return ['data' => 'testing...'];
     }

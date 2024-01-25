@@ -1,0 +1,56 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Nodifi API V2 Client Documentation",
+        "description": "API documentation for public routes available in the Nodifi platform. These routes are accessible by obtaining a scoped client credentials token.",
+        "version": "0.0.0"
+    },
+    "servers": [
+        {
+            "url": "https:\/\/nodifi.3nodifidata.com\/"
+        }
+    ],
+    "paths": {
+        "\/test\/route": {
+            "post": {
+                "summary": "Route with Auth",
+                "operationId": "test.route",
+                "description": "",
+                "parameters": [],
+                "requestBody": [],
+                "responses": [],
+                "tags": [
+                    "Ungrouped Endpoints"
+                ],
+                "security": {
+                    "OAuth2": [
+                        "read:team-members"
+                    ]
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": [],
+        "securitySchemes": {
+            "OAuth2": {
+                "type": "oauth2",
+                "flows": {
+                    "clientCredentials": {
+                        "tokenUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token",
+                        "refreshUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token\/refresh",
+                        "scopes": {
+                            "read:team-members": "Read team members for a broker group."
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [],
+    "security": [
+        {
+            "OAuth2": []
+        }
+    ]
+}

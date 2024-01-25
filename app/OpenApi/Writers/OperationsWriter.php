@@ -37,6 +37,12 @@ class OperationsWriter
                 'tags' => [$route->tag?->name ?: $defaultTag],
             ];
 
+            if ($route->authentication) {
+                $operation['security'] = [
+                    $route->authentication->name => $route->authentication->scopes,
+                ];
+            }
+
             data_set($acc, "{$key}.{$method}", $operation);
 
             return $acc;

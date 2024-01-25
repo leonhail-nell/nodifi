@@ -19,7 +19,7 @@ class GenerateDocumentation extends Command
 {
     private const STORAGE_PATH = 'docs/openapi.json';
 
-    protected $signature = 'openapi:generate';
+    protected $signature = 'openapi:generate {api=default} {--tag=*}';
 
     protected $description = 'Generate OpenAPI documentation for Nodifi.';
 
@@ -27,7 +27,15 @@ class GenerateDocumentation extends Command
     {
         $this->removeValidator();
 
-        $output = $openApiWriter($this->getRoutes());
+        $config = config('openapi.'.$this->argument('api'));
+
+        $output = $openApiWriter(
+            $config['title'] ?? '',
+            $config['description'] ?? '',
+            $config['server'] ?? '',
+            $config['auth'] ?? [],
+            $this->getRoutes($config['route_regex'] ?? '')
+        );
 
         Storage::put(self::STORAGE_PATH, json_encode($output, JSON_PRETTY_PRINT));
 
@@ -39,11 +47,13 @@ class GenerateDocumentation extends Command
     /**
      * @return \Illuminate\Support\Collection<array-key, \App\OpenApi\Values\RouteMetadata>
      */
-    private function getRoutes(): Collection
+    private function getRoutes(string $routeRegex = ''): Collection
     {
         return collect(Route::getRoutes()->getRoutes())
             ->filter(fn ($route) => $this->routeHasRequiredData($route) && $this->routeIsOpenApiOperation($route))
             ->map(fn ($route) => RouteMetadata::fromRoute($route))
+            ->filter(fn (RouteMetadata $route) => empty($tags = $this->option('tag')) || collect($tags)->contains($route->tag->name))
+            ->filter(fn (RouteMetadata $route) => empty($routeRegex) || preg_match($routeRegex, $route->route->uri))
             ->values();
     }
 
