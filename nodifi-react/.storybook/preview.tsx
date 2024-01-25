@@ -1,6 +1,6 @@
 import type { Preview, StoryContext, StoryFn } from '@storybook/react';
 import { BaseProvider } from '../src/providers';
-import { withMockService } from '../src/utils';
+import { withMockService } from '../src/utils/common/withMockService';
 import { addHeightStyles } from './utils';
 
 // augment the global import.meta type

@@ -9,4 +9,3 @@ export * from './parseLenders';
 export * from './pascalToSentence';
 export * from './transformNumberToCurrency';
 export * from './validation';
-export * from './withMockService';

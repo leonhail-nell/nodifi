@@ -8,15 +8,44 @@ export const ReferenceBaseTypes = {
   Personal: 'Personal',
 } as const;
 
-export const RelationshipOptions = new Map([
-  [ReferenceBaseTypes.Accountant, [t(NodifiEnumValuesRelationship.Accountant)]],
-  [ReferenceBaseTypes.Business, [t(NodifiEnumValuesRelationship.Trade), t(NodifiEnumValuesRelationship.WorkColleague)]],
-  [ReferenceBaseTypes.Personal, [t(NodifiEnumValuesRelationship.Friend), t(NodifiEnumValuesRelationship.FamilyMember)]],
-  [
-    ReferenceBaseTypes.Landlord,
-    [t(NodifiEnumValuesRelationship.LandlordREAgent), t(NodifiEnumValuesRelationship.LandlordPrivate)],
+export const RelationshipOptions = {
+  [ReferenceBaseTypes.Accountant]: [
+    {
+      label: t(NodifiEnumValuesRelationship.Accountant),
+      value: NodifiEnumValuesRelationship.Accountant,
+    },
   ],
-]);
+  [ReferenceBaseTypes.Business]: [
+    {
+      label: t(NodifiEnumValuesRelationship.Trade),
+      value: NodifiEnumValuesRelationship.Trade,
+    },
+    {
+      label: t(NodifiEnumValuesRelationship.WorkColleague),
+      value: NodifiEnumValuesRelationship.WorkColleague,
+    },
+  ],
+  [ReferenceBaseTypes.Personal]: [
+    {
+      label: t(NodifiEnumValuesRelationship.Friend),
+      value: NodifiEnumValuesRelationship.Friend,
+    },
+    {
+      label: t(NodifiEnumValuesRelationship.FamilyMember),
+      value: NodifiEnumValuesRelationship.FamilyMember,
+    },
+  ],
+  [ReferenceBaseTypes.Landlord]: [
+    {
+      label: t(NodifiEnumValuesRelationship.LandlordREAgent),
+      value: NodifiEnumValuesRelationship.LandlordREAgent,
+    },
+    {
+      label: t(NodifiEnumValuesRelationship.LandlordPrivate),
+      value: NodifiEnumValuesRelationship.LandlordPrivate,
+    },
+  ],
+};
 
 export const GroupedReferenceType = {
   [NodifiEnumValuesRelationship.Accountant]: 'Accountant',

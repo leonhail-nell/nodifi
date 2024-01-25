@@ -1,8 +1,8 @@
-import * as MockService from '@/utils';
 import type { StoryContext } from '@storybook/react';
 import { HttpResponse, RequestHandler, http } from 'msw';
 import { FC } from 'react';
 import { UserDataFactory } from '../Factories';
+import * as MockService from '../Services/mock.service';
 
 export const withMockService = (Story: FC, context: StoryContext): JSX.Element => {
   MockService.startMockService();
