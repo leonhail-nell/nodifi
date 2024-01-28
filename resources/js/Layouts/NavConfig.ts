@@ -183,6 +183,14 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '10',
+      href: route('inertia.bas-calculator'),
+      linkElement: Link,
+      label: 'BAS Calculator',
+      children: [],
+      icon: CalculatorIcon,
+    },
+    {
+      id: '11',
       href: route('inertia.simplekyc'),
       linkElement: Link,
       label: 'SimpleKYC',

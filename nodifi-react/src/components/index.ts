@@ -1,4 +1,5 @@
 export * from './AbnLookup';
+export * from './BASCalculator';
 export * from './Blocks';
 export * from './BrokerHub';
 export * from './Cards';

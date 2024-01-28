@@ -1,5 +1,6 @@
 export * from './YTDCalculator';
 export * from './abn';
+export * from './bas';
 export * from './common';
 export * from './filter';
 export * from './loans';

@@ -11,6 +11,7 @@ export interface PageTitleProps {
     variant?: ButtonProps['variant'];
     onClick?: () => void;
     component?: ButtonProps['component'];
+    disabled?: ButtonProps['disabled'];
     href?: string;
   }[];
   subaction?: ReactNode;
@@ -30,6 +31,7 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
                   <Button
                     key={action.label}
                     href={action?.href}
+                    disabled={action.disabled}
                     data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
                     component={action?.component ?? 'button'}
                     variant={action?.variant ?? 'contained'}

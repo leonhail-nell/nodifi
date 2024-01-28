@@ -23,6 +23,7 @@ use App\Http\Controllers\Pages\Applications\StatusStageController;
 use App\Http\Controllers\Pages\Applications\SubmitApplicationController;
 use App\Http\Controllers\Pages\Applications\UnarchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\WithdrawApplicationController;
+use App\Http\Controllers\Pages\BasCalculatorController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
@@ -176,6 +177,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
             Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
+            Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)

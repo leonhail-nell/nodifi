@@ -1,6 +1,7 @@
 export * from './createId';
 export * from './formatAbnAcn';
 export * from './formatCurrency';
+export * from './generateQuarters';
 export * from './getKindById';
 export * from './getTradeValues';
 export * from './isNumber';
