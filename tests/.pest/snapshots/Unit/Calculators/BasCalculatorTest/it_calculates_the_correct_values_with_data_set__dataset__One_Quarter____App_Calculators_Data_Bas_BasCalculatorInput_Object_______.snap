@@ -2,29 +2,29 @@
     "quarterlyTotals": [
         {
             "endDate": "2022-06-30T00:00:00+00:00",
-            "totalSales": {
+            "totalSalesExGst": {
                 "value": "100000.00",
                 "currency": "$100,000.00"
             },
             "gstOnSales": {
-                "value": "9090.91",
-                "currency": "$9,090.91"
+                "value": "10000.00",
+                "currency": "$10,000.00"
             },
-            "salesNetOfGst": {
-                "value": "90909.10",
-                "currency": "$90,909.10"
+            "salesIncGst": {
+                "value": "110000.00",
+                "currency": "$110,000.00"
             },
-            "totalPurchases": {
+            "totalPurchasesExGst": {
                 "value": "50000.00",
                 "currency": "$50,000.00"
             },
             "gstOnPurchases": {
-                "value": "4545.45",
-                "currency": "$4,545.45"
+                "value": "5000.00",
+                "currency": "$5,000.00"
             },
-            "purchasesNetOfGst": {
-                "value": "45454.50",
-                "currency": "$45,454.50"
+            "purchasesIncGst": {
+                "value": "55000.00",
+                "currency": "$55,000.00"
             },
             "adjustments": {
                 "value": "10000.00",
@@ -34,40 +34,40 @@
                 "value": "12000.00",
                 "currency": "$12,000.00"
             },
-            "totalExpensesNetOfGst": {
-                "value": "67454.50",
-                "currency": "$67,454.50"
+            "totalExpensesExGst": {
+                "value": "72000.00",
+                "currency": "$72,000.00"
             },
             "basProfit": {
-                "value": "23454.60",
-                "currency": "$23,454.60"
+                "value": "28000.00",
+                "currency": "$28,000.00"
             }
         }
     ],
     "totals": {
-        "totalSales": {
+        "totalSalesExGst": {
             "value": "100000.00",
             "currency": "$100,000.00"
         },
         "gstOnSales": {
-            "value": "9090.91",
-            "currency": "$9,090.91"
+            "value": "10000.00",
+            "currency": "$10,000.00"
         },
-        "salesNetOfGst": {
-            "value": "90909.10",
-            "currency": "$90,909.10"
+        "salesIncGst": {
+            "value": "110000.00",
+            "currency": "$110,000.00"
         },
-        "totalPurchases": {
+        "totalPurchasesExGst": {
             "value": "50000.00",
             "currency": "$50,000.00"
         },
         "gstOnPurchases": {
-            "value": "4545.45",
-            "currency": "$4,545.45"
+            "value": "5000.00",
+            "currency": "$5,000.00"
         },
-        "purchasesNetOfGst": {
-            "value": "45454.50",
-            "currency": "$45,454.50"
+        "purchasesIncGst": {
+            "value": "55000.00",
+            "currency": "$55,000.00"
         },
         "adjustments": {
             "value": "10000.00",
@@ -77,13 +77,13 @@
             "value": "12000.00",
             "currency": "$12,000.00"
         },
-        "totalExpensesNetOfGst": {
-            "value": "67454.50",
-            "currency": "$67,454.50"
+        "totalExpensesExGst": {
+            "value": "72000.00",
+            "currency": "$72,000.00"
         },
         "basProfit": {
-            "value": "23454.60",
-            "currency": "$23,454.60"
+            "value": "28000.00",
+            "currency": "$28,000.00"
         }
     }
 }

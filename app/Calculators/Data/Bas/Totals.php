@@ -10,15 +10,15 @@ use App\Nodifi\Money\Money;
 class Totals extends Data
 {
     public function __construct(
-        public Money $totalSales,
+        public Money $totalSalesExGst,
         public Money $gstOnSales,
-        public Money $salesNetOfGst,
-        public Money $totalPurchases,
+        public Money $salesIncGst,
+        public Money $totalPurchasesExGst,
         public Money $gstOnPurchases,
-        public Money $purchasesNetOfGst,
+        public Money $purchasesIncGst,
         public Money $adjustments,
         public Money $salariesAndWages,
-        public Money $totalExpensesNetOfGst,
+        public Money $totalExpensesExGst,
         public Money $basProfit,
     ) {
     }

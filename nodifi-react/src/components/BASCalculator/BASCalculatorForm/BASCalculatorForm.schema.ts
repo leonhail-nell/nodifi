@@ -2,10 +2,10 @@ import z from 'zod';
 
 export const BASCalculatorQuarterSchema = z.object({
   endDate: z.string(),
-  totalSales: z.string(),
-  totalSalesIncludesGst: z.boolean(),
-  totalPurchases: z.string(),
-  totalPurchasesIncludesGst: z.boolean(),
+  totalSalesExGst: z.string(),
+  gstOnSales: z.string(),
+  totalPurchasesExGst: z.string(),
+  gstOnPurchases: z.string(),
   adjustments: z.string(),
   salariesAndWages: z.string(),
 });

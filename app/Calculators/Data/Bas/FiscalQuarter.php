@@ -12,10 +12,10 @@ class FiscalQuarter extends Data
 {
     public function __construct(
         public DateTimeInterface $endDate,
-        public Money $totalSales,
-        public bool $totalSalesIncludesGst,
-        public Money $totalPurchases,
-        public bool $totalPurchasesIncludesGst,
+        public Money $totalSalesExGst,
+        public Money $gstOnSales,
+        public Money $totalPurchasesExGst,
+        public Money $gstOnPurchases,
         public Money $adjustments,
         public Money $salariesAndWages,
     ) {

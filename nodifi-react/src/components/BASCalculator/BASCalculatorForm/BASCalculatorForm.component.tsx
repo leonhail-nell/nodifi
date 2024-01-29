@@ -1,8 +1,6 @@
 import { CurrencyField, FieldWrapper, type BASCalculatorFormSchemaType } from '@/components';
 import { BASCalculatorQuarterOption } from '@/types';
 import {
-  MenuItem,
-  Select,
   Stack,
   Table,
   TableBody,
@@ -17,7 +15,7 @@ import {
 } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { format } from 'date-fns';
-import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { useFieldArray, useFormContext } from 'react-hook-form';
 
 const StyledTableCell = styled(TableCell)<TableCellProps>(({ theme }) => ({
   position: 'sticky',
@@ -40,7 +38,7 @@ export const BASCalculatorForm = ({ results, quarters }: BASCalculatorFormProps)
   });
 
   return (
-    <Stack>
+    <Stack mb={2}>
       <FieldWrapper
         fieldId="name"
         label="Name"
@@ -55,7 +53,7 @@ export const BASCalculatorForm = ({ results, quarters }: BASCalculatorFormProps)
         errorMessage={formState.errors.description?.message}
         renderField={(error) => <TextField {...register('description')} multiline rows={1} error={error} />}
       />
-      <TableContainer sx={{ width: '100%', margin: 'auto', maxHeight: 'calc(100vh - 390px)' }}>
+      <TableContainer sx={{ width: '100%', margin: 'auto' }}>
         <Table stickyHeader>
           <TableHead sx={{ backgroundColor: grey[100] }}>
             <TableRow>
@@ -63,17 +61,17 @@ export const BASCalculatorForm = ({ results, quarters }: BASCalculatorFormProps)
                 <Typography variant="body2">Item</Typography>
               </StyledTableCell>
               {quarters.map((quarter) => (
-                <TableCell key={`item-${quarter.endDate}`}>
+                <StyledTableCell key={`item-${quarter.endDate}`}>
                   <Typography variant="body2" align="right">
                     Quarter {quarter.quarter}
                   </Typography>
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell width={140}>
+              <StyledTableCell width={140}>
                 <Typography variant="body2" align="right">
                   Total
                 </Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -82,206 +80,161 @@ export const BASCalculatorForm = ({ results, quarters }: BASCalculatorFormProps)
                 <Typography>Period</Typography>
               </StyledTableCell>
               {quarters.map((quarter) => (
-                <TableCell key={`period-${quarter.endDate}`}>
+                <StyledTableCell key={`period-${quarter.endDate}`}>
                   <Typography align="right">
                     {format(quarter.startDate, 'MMM')} - {format(quarter.endDate, 'MMM')}{' '}
                     {format(quarter.startDate, 'yyyy')}
                   </Typography>
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell></TableCell>
+              <StyledTableCell></StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography variant="body2">BAS Item</Typography>
+                <Typography variant="body2">Item</Typography>
               </StyledTableCell>
-              <TableCell colSpan={5}></TableCell>
+              <StyledTableCell colSpan={5}></StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography>Total Sales</Typography>
+                <Typography>Total Sales Ex GST</Typography>
               </StyledTableCell>
               {fields.map((f, index) => (
-                <TableCell key={f.id} align="right">
+                <StyledTableCell key={f.id} align="right">
                   <CurrencyField
-                    id={`fiscalQuarters.${index}.totalSales`}
-                    name={`fiscalQuarters.${index}.totalSales`}
+                    id={`fiscalQuarters.${index}.totalSalesExGst`}
+                    name={`fiscalQuarters.${index}.totalSalesExGst`}
                     control={control}
+                    decimalScale={0}
+                    placeholder="0"
                     sx={{
                       width: '140px',
                       alignSelf: 'end',
                     }}
                   />
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
-                <Typography align="right">{results?.totals.totalSales.currency}</Typography>
-              </TableCell>
-            </TableRow>
-            <TableRow>
               <StyledTableCell>
-                <Typography>Total Sales Includes GST</Typography>
+                <Typography align="right">{results?.totals.totalSalesExGst.currency}</Typography>
               </StyledTableCell>
-              {fields.map((f, index) => (
-                <TableCell key={f.id} align="right">
-                  <Controller
-                    control={control}
-                    name={`fiscalQuarters.${index}.totalSalesIncludesGst`}
-                    render={({ field: { value, onChange, ...field } }) => (
-                      <Select
-                        id={`fiscalQuarters.${index}.totalSalesIncludesGst`}
-                        {...field}
-                        value={value ? 1 : 0}
-                        size="small"
-                        sx={{
-                          width: '140px',
-                          alignSelf: 'end',
-                        }}
-                        onChange={(event) => {
-                          onChange(!!event.target.value);
-                        }}
-                      >
-                        <MenuItem value={1}>
-                          <Typography align="left">Yes</Typography>
-                        </MenuItem>
-                        <MenuItem value={0}>
-                          <Typography align="left">No</Typography>
-                        </MenuItem>
-                      </Select>
-                    )}
-                  />
-                </TableCell>
-              ))}
-              <TableCell></TableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
                 <Typography>GST on Sales</Typography>
               </StyledTableCell>
-              {quarters.map((quarter, index) => (
-                <TableCell key={`gstOnSales-${quarter.endDate}`}>
-                  <Typography align="right">{results?.quarterlyTotals?.[index]?.gstOnSales.currency}</Typography>
-                </TableCell>
+              {fields.map((f, index) => (
+                <StyledTableCell key={f.id} align="right">
+                  <CurrencyField
+                    id={`fiscalQuarters.${index}.gstOnSales`}
+                    name={`fiscalQuarters.${index}.gstOnSales`}
+                    control={control}
+                    decimalScale={0}
+                    placeholder="0"
+                    sx={{
+                      width: '140px',
+                      alignSelf: 'end',
+                    }}
+                  />
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell>
                 <Typography align="right">{results?.totals.gstOnSales.currency}</Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography variant="body2">Sales Net of GST</Typography>
+                <Typography variant="body2">Sales Inc GST</Typography>
               </StyledTableCell>
               {quarters.map((quarter, index) => (
-                <TableCell key={`salesNetOfGst-${quarter.endDate}`} align="right">
-                  <Typography variant="body2">{results?.quarterlyTotals?.[index]?.salesNetOfGst.currency}</Typography>
-                </TableCell>
+                <StyledTableCell key={`gstOnSales-${quarter.endDate}`}>
+                  <Typography align="right" variant="body2">
+                    {results?.quarterlyTotals?.[index]?.salesIncGst.currency}
+                  </Typography>
+                </StyledTableCell>
               ))}
-              <TableCell>
-                <Typography variant="body2" align="right">
-                  {results?.totals.salesNetOfGst.currency}
+              <StyledTableCell>
+                <Typography align="right" variant="body2">
+                  {results?.totals.salesIncGst.currency}
                 </Typography>
-              </TableCell>
-            </TableRow>
-            <TableRow>
-              <StyledTableCell>
-                <Typography variant="body2">Less</Typography>
               </StyledTableCell>
-              <TableCell colSpan={5}></TableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography>Non-Capital / Capital Purchases</Typography>
+                <Typography variant="body2">Expenses</Typography>
+              </StyledTableCell>
+              <StyledTableCell colSpan={5}></StyledTableCell>
+            </TableRow>
+            <TableRow>
+              <StyledTableCell>
+                <Typography>Non-Capital / Capital Purchases ex GST</Typography>
               </StyledTableCell>
               {fields.map((f, index) => (
-                <TableCell key={f.id} align="right">
+                <StyledTableCell key={f.id} align="right">
                   <CurrencyField
-                    id={`fiscalQuarters.${index}.totalPurchases`}
-                    name={`fiscalQuarters.${index}.totalPurchases`}
+                    id={`fiscalQuarters.${index}.totalPurchasesExGst`}
+                    name={`fiscalQuarters.${index}.totalPurchasesExGst`}
                     fullWidth
                     sx={{
                       width: '140px',
                       alignSelf: 'end',
                     }}
                     control={control}
+                    decimalScale={0}
+                    placeholder="0"
                   />
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
-                <Typography align="right">{results?.totals.totalPurchases.currency}</Typography>
-              </TableCell>
-            </TableRow>
-            <TableRow>
               <StyledTableCell>
-                <Typography>Total Purchases Includes GST</Typography>
+                <Typography align="right">{results?.totals.totalPurchasesExGst.currency}</Typography>
               </StyledTableCell>
-              {fields.map((f, index) => (
-                <TableCell key={f.id} align="right">
-                  <Controller
-                    control={control}
-                    name={`fiscalQuarters.${index}.totalPurchasesIncludesGst`}
-                    render={({ field: { value, onChange, ...field } }) => (
-                      <Select
-                        id={`fiscalQuarters.${index}.totalPurchasesIncludesGst`}
-                        {...field}
-                        value={value ? 1 : 0}
-                        size="small"
-                        sx={{
-                          width: '140px',
-                          alignSelf: 'end',
-                        }}
-                        onChange={(event) => {
-                          onChange(!!event.target.value);
-                        }}
-                      >
-                        <MenuItem value={1}>
-                          <Typography align="left">Yes</Typography>
-                        </MenuItem>
-                        <MenuItem value={0}>
-                          <Typography align="left">No</Typography>
-                        </MenuItem>
-                      </Select>
-                    )}
-                  />
-                </TableCell>
-              ))}
-              <TableCell></TableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
                 <Typography>GST on Purchases</Typography>
               </StyledTableCell>
-              {quarters.map((quarter, index) => (
-                <TableCell key={`gstOnPurchases-${quarter.endDate}`}>
-                  <Typography align="right">{results?.quarterlyTotals?.[index]?.gstOnPurchases.currency}</Typography>
-                </TableCell>
+              {fields.map((f, index) => (
+                <StyledTableCell key={f.id} align="right">
+                  <CurrencyField
+                    id={`fiscalQuarters.${index}.gstOnPurchases`}
+                    name={`fiscalQuarters.${index}.gstOnPurchases`}
+                    fullWidth
+                    sx={{
+                      width: '140px',
+                      alignSelf: 'end',
+                    }}
+                    control={control}
+                    decimalScale={0}
+                    placeholder="0"
+                  />
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell>
                 <Typography align="right">{results?.totals.gstOnPurchases.currency}</Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography variant="body2">Purchases Net of GST</Typography>
+                <Typography variant="body2">Purchases Inc GST</Typography>
               </StyledTableCell>
               {quarters.map((quarter, index) => (
-                <TableCell key={`purchasesNetOfGst-${quarter.endDate}`}>
+                <StyledTableCell key={`purchasesNetOfGst-${quarter.endDate}`}>
                   <Typography variant="body2" align="right">
-                    {results?.quarterlyTotals?.[index]?.purchasesNetOfGst.currency}
+                    {results?.quarterlyTotals?.[index]?.purchasesIncGst.currency}
                   </Typography>
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell>
                 <Typography variant="body2" align="right">
-                  {results?.totals.purchasesNetOfGst.currency}
+                  {results?.totals.purchasesIncGst.currency}
                 </Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography>{`Adjustments (Net of GST)`}</Typography>
+                <Typography>{`Adjustments (Ex GST)`}</Typography>
               </StyledTableCell>
               {fields.map((f, index) => (
-                <TableCell key={f.id} align="right">
+                <StyledTableCell key={f.id} align="right">
                   <CurrencyField
                     id={`fiscalQuarters.${index}.adjustments`}
                     name={`fiscalQuarters.${index}.adjustments`}
@@ -291,19 +244,22 @@ export const BASCalculatorForm = ({ results, quarters }: BASCalculatorFormProps)
                       alignSelf: 'end',
                     }}
                     control={control}
+                    decimalScale={0}
+                    placeholder="0"
+                    allowNegative={true}
                   />
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell>
                 <Typography align="right">{results?.totals.adjustments.currency}</Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
                 <Typography>Salary & Wages</Typography>
               </StyledTableCell>
               {fields.map((f, index) => (
-                <TableCell key={f.id} align="right">
+                <StyledTableCell key={f.id} align="right">
                   <CurrencyField
                     id={`fiscalQuarters.${index}.salariesAndWages`}
                     name={`fiscalQuarters.${index}.salariesAndWages`}
@@ -313,46 +269,48 @@ export const BASCalculatorForm = ({ results, quarters }: BASCalculatorFormProps)
                       alignSelf: 'end',
                     }}
                     control={control}
+                    decimalScale={0}
+                    placeholder="0"
                   />
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell>
                 <Typography align="right">{results?.totals.salariesAndWages.currency}</Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
             <TableRow>
               <StyledTableCell>
-                <Typography variant="body2">Total Expenses Net of GST</Typography>
+                <Typography variant="body2">Total Expenses Ex GST</Typography>
               </StyledTableCell>
               {quarters.map((quarter, index) => (
-                <TableCell key={`totalExpensesNetOfGst-${quarter.endDate}`} align="right">
+                <StyledTableCell key={`totalExpensesNetOfGst-${quarter.endDate}`} align="right">
                   <Typography variant="body2">
-                    {results?.quarterlyTotals?.[index]?.totalExpensesNetOfGst.currency}
+                    {results?.quarterlyTotals?.[index]?.totalExpensesExGst.currency}
                   </Typography>
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell>
                 <Typography variant="body2" align="right">
-                  {results?.totals.totalExpensesNetOfGst.currency}
+                  {results?.totals.totalExpensesExGst.currency}
                 </Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
             <TableRow sx={{ backgroundColor: grey[100] }}>
               <StyledTableCell sx={{ backgroundColor: grey[100], zIndex: 10 }}>
                 <Typography variant="body2">BAS Profit</Typography>
               </StyledTableCell>
               {quarters.map((quarter, index) => (
-                <TableCell key={`basProfit-${quarter.endDate}`}>
+                <StyledTableCell key={`basProfit-${quarter.endDate}`} sx={{ backgroundColor: grey[100], zIndex: 10 }}>
                   <Typography variant="body2" align="right">
                     {results?.quarterlyTotals?.[index]?.basProfit.currency}
                   </Typography>
-                </TableCell>
+                </StyledTableCell>
               ))}
-              <TableCell>
+              <StyledTableCell sx={{ backgroundColor: grey[100], zIndex: 10 }}>
                 <Typography variant="body2" align="right">
                   {results?.totals.basProfit.currency}
                 </Typography>
-              </TableCell>
+              </StyledTableCell>
             </TableRow>
           </TableBody>
         </Table>

@@ -17,12 +17,12 @@ export const useBASCalculatorExport = () => {
           fiscalQuarters: formData?.fiscalQuarters.map((quarter) => {
             return {
               endDate: quarter.endDate,
-              totalSales: parseFloat(transformCurrencyToStringNumeric(quarter.totalSales)).toFixed(2),
-              totalSalesIncludesGst: quarter.totalSalesIncludesGst,
-              totalPurchases: parseFloat(transformCurrencyToStringNumeric(quarter.totalPurchases)).toFixed(2),
-              totalPurchasesIncludesGst: quarter.totalPurchasesIncludesGst,
-              adjustments: parseFloat(transformCurrencyToStringNumeric(quarter.adjustments)).toFixed(2),
-              salariesAndWages: parseFloat(transformCurrencyToStringNumeric(quarter.salariesAndWages)).toFixed(2),
+              totalSalesExGst: transformCurrencyToStringNumeric(quarter.totalSalesExGst || '0'),
+              gstOnSales: transformCurrencyToStringNumeric(quarter.gstOnSales || '0'),
+              totalPurchasesExGst: transformCurrencyToStringNumeric(quarter.totalPurchasesExGst || '0'),
+              gstOnPurchases: transformCurrencyToStringNumeric(quarter.gstOnPurchases || '0'),
+              adjustments: transformCurrencyToStringNumeric(quarter.adjustments || '0'),
+              salariesAndWages: transformCurrencyToStringNumeric(quarter.salariesAndWages || '0'),
             };
           }),
         },

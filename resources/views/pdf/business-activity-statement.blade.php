@@ -56,7 +56,7 @@
             </tr>
 
             <tr class="underlined-row bold-row">
-                <td>Bas Item</td>
+                <td>Income</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td></td>
@@ -66,13 +66,13 @@
             </tr>
 
             <tr class="underlined-row">
-                <td>Total Sales</td>
+                <td>Total Sales Ex Gst</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->totalSales->toDollars() }}</td>
+                    <td class="text-right">{{ $quarter->totalSalesExGst->toDollars() }}</td>
                 @endforeach
 
-                <td class="text-right">{{ $calculations->totals->totalSales->toDollars() }}</td>
+                <td class="text-right">{{ $calculations->totals->totalSalesExGst->toDollars() }}</td>
             </tr>
 
             <tr class="underlined-row">
@@ -86,17 +86,17 @@
             </tr>
 
             <tr class="underlined-row bold-row">
-                <td>Sales Net of GST</td>
+                <td>Sales Inc GST</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->salesNetOfGst->toDollars() }}</td>
+                    <td class="text-right">{{ $quarter->salesIncGst->toDollars() }}</td>
                 @endforeach
 
-                <td class="text-right">{{ $calculations->totals->salesNetOfGst->toDollars() }}</td>
+                <td class="text-right">{{ $calculations->totals->salesIncGst->toDollars() }}</td>
             </tr>
 
             <tr class="underlined-row bold-row">
-                <td>Less</td>
+                <td>Expenses</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right"></td>
@@ -109,10 +109,10 @@
                 <td>Non-Capital / Capital Purchases</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->totalPurchases->toDollars() }}</td>
+                    <td class="text-right">{{ $quarter->totalPurchasesExGst->toDollars() }}</td>
                 @endforeach
 
-                <td class="text-right">{{ $calculations->totals->totalPurchases->toDollars() }}</td>
+                <td class="text-right">{{ $calculations->totals->totalPurchasesExGst->toDollars() }}</td>
             </tr>
 
             <tr class="underlined-row">
@@ -126,17 +126,17 @@
             </tr>
 
             <tr class="underlined-row bold-row">
-                <td>Purchases Net of GST</td>
+                <td>Purchases Inc GST</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->purchasesNetOfGst->toDollars() }}</td>
+                    <td class="text-right">{{ $quarter->purchasesIncGst->toDollars() }}</td>
                 @endforeach
 
-                <td class="text-right">{{ $calculations->totals->purchasesNetOfGst->toDollars() }}</td>
+                <td class="text-right">{{ $calculations->totals->purchasesIncGst->toDollars() }}</td>
             </tr>
 
             <tr class="underlined-row">
-                <td>Adjustments (Net of GST)</td>
+                <td>Adjustments (Ex GST)</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->adjustments->toDollars() }}</td>
@@ -156,13 +156,13 @@
             </tr>
 
             <tr class="underlined-row bold-row">
-                <td>Total Expenses Net of GST</td>
+                <td>Total Expenses Ex GST</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->totalExpensesNetOfGst->toDollars() }}</td>
+                    <td class="text-right">{{ $quarter->totalExpensesExGst->toDollars() }}</td>
                 @endforeach
 
-                <td class="text-right">{{ $calculations->totals->totalExpensesNetOfGst->toDollars() }}</td>
+                <td class="text-right">{{ $calculations->totals->totalExpensesExGst->toDollars() }}</td>
             </tr>
 
             <tr class="underlined-row bold-row gray-row">

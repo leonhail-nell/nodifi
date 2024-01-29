@@ -23,49 +23,33 @@ describe('BASCalculator', () => {
   });
 
   it('it can can calculate GST on Sales and Sales Net of GST', () => {
-    // Intitial content of the page
     cy.contains('BAS Calculator').should('exist');
-    cy.contains('Total Sales Includes GST').should('exist');
+    cy.contains('Total Sales Ex GST').should('exist');
 
     cy.get('[name="name"]').type('Jane');
     cy.get('[name="description"]').type('Lorem ipsum doler sit amet.');
 
-    cy.get('[name="fiscalQuarters.0.totalSales"]').type('100000', { force: true });
-    cy.get('[name="fiscalQuarters.1.totalSales"]').type('100000', { force: true });
-    cy.get('[name="fiscalQuarters.2.totalSales"]').type('100000', { force: true });
-    cy.get('[name="fiscalQuarters.3.totalSales"]').type('100000', { force: true });
-    cy.get('div[id="fiscalQuarters.0.totalSalesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    cy.get('div[id="fiscalQuarters.1.totalSalesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    cy.get('div[id="fiscalQuarters.2.totalSalesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    cy.get('div[id="fiscalQuarters.3.totalSalesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
+    cy.get('[name="fiscalQuarters.0.totalSalesExGst"]').type('100000', { force: true });
+    cy.get('[name="fiscalQuarters.1.totalSalesExGst"]').type('100000', { force: true });
+    cy.get('[name="fiscalQuarters.2.totalSalesExGst"]').type('100000', { force: true });
+    cy.get('[name="fiscalQuarters.3.totalSalesExGst"]').type('100000', { force: true });
+    cy.get('[name="fiscalQuarters.0.gstOnSales"]').type('10000', { force: true });
+    cy.get('[name="fiscalQuarters.1.gstOnSales"]').type('10000', { force: true });
+    cy.get('[name="fiscalQuarters.2.gstOnSales"]').type('10000', { force: true });
+    cy.get('[name="fiscalQuarters.3.gstOnSales"]').type('10000', { force: true });
+    cy.contains('$110,000.00').should('exist');
+    cy.contains('$440,000.00').should('exist');
 
-    // GST on Sales Total
-    cy.contains('-$36,363.64').should('exist');
-    // Sales Net of GST Total
-    cy.contains('$363,636.36').should('exist');
-
-    cy.get('[name="fiscalQuarters.0.totalPurchases"]').type('50000', { force: true });
-    cy.get('[name="fiscalQuarters.1.totalPurchases"]').type('50000', { force: true });
-    cy.get('[name="fiscalQuarters.2.totalPurchases"]').type('50000', { force: true });
-    cy.get('[name="fiscalQuarters.3.totalPurchases"]').type('50000', { force: true });
-
-    cy.get('div[id="fiscalQuarters.0.totalPurchasesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    cy.get('div[id="fiscalQuarters.1.totalPurchasesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    cy.get('div[id="fiscalQuarters.2.totalPurchasesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    cy.get('div[id="fiscalQuarters.3.totalPurchasesIncludesGst"]').click({ force: true });
-    cy.get('li.MuiButtonBase-root').eq(0).click();
-    // GST on Purchases Total
-    cy.contains('-$18,181.80').should('exist');
-
-    // Purchases Net of GST Total
-    cy.contains('$181,818.20').should('exist');
+    cy.get('[name="fiscalQuarters.0.totalPurchasesExGst"]').type('50000', { force: true });
+    cy.get('[name="fiscalQuarters.1.totalPurchasesExGst"]').type('50000', { force: true });
+    cy.get('[name="fiscalQuarters.2.totalPurchasesExGst"]').type('50000', { force: true });
+    cy.get('[name="fiscalQuarters.3.totalPurchasesExGst"]').type('50000', { force: true });
+    cy.get('[name="fiscalQuarters.0.gstOnPurchases"]').type('5000', { force: true });
+    cy.get('[name="fiscalQuarters.1.gstOnPurchases"]').type('5000', { force: true });
+    cy.get('[name="fiscalQuarters.2.gstOnPurchases"]').type('5000', { force: true });
+    cy.get('[name="fiscalQuarters.3.gstOnPurchases"]').type('5000', { force: true });
+    cy.contains('$55,000.00').should('exist');
+    cy.contains('$220,000.00').should('exist');
 
     cy.get('[name="fiscalQuarters.0.adjustments"]').type('2000', { force: true });
     cy.get('[name="fiscalQuarters.1.adjustments"]').type('2000', { force: true });
@@ -77,12 +61,10 @@ describe('BASCalculator', () => {
     cy.get('[name="fiscalQuarters.2.salariesAndWages"]').type('12000', { force: true });
     cy.get('[name="fiscalQuarters.3.salariesAndWages"]').type('12000', { force: true });
 
-    // Total Expenses Net of GST
-    cy.contains('$237,818.20').should('exist');
+    // Total Expenses Ex GST
+    cy.contains('$256,000.00').should('exist');
 
-    // BAS Profit Total
-    cy.contains('$125,818.16').should('exist');
-
-    cy.wait(5);
+    // BAS Profit
+    cy.contains('$144,000.00').should('exist');
   });
 });

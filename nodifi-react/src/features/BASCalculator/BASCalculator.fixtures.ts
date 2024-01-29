@@ -1,37 +1,30 @@
 export const BASCalculatorOutput = {
   quarterlyTotals: [
     {
-      gstOnSales: {
-        value: '-9090.91',
-        currency: '-$9,090.91',
-      },
-      salesNetOfGst: {
-        value: '90909.09',
-        currency: '$90,909.09',
-      },
-      gstOnPurchases: {
-        value: '-4545.45',
-        currency: '-$4,545.45',
-      },
-      purchasesNetOfGst: {
-        value: '45454.55',
-        currency: '$45,454.55',
-      },
-      totalExpensesNetOfGst: {
-        value: '59454.55',
-        currency: '$59,454.55',
-      },
-      basProfit: {
-        value: '31454.54',
-        currency: '$31,454.54',
-      },
-      totalSales: {
+      endDate: '2023-06-30T00:00:00+00:00',
+      totalSalesExGst: {
         value: '100000.00',
         currency: '$100,000.00',
       },
-      totalPurchases: {
+      gstOnSales: {
+        value: '10000.00',
+        currency: '$10,000.00',
+      },
+      salesIncGst: {
+        value: '110000.00',
+        currency: '$110,000.00',
+      },
+      totalPurchasesExGst: {
         value: '50000.00',
         currency: '$50,000.00',
+      },
+      gstOnPurchases: {
+        value: '5000.00',
+        currency: '$5,000.00',
+      },
+      purchasesIncGst: {
+        value: '55000.00',
+        currency: '$55,000.00',
       },
       adjustments: {
         value: '2000.00',
@@ -41,40 +34,40 @@ export const BASCalculatorOutput = {
         value: '12000.00',
         currency: '$12,000.00',
       },
-      endDate: '30/09/2024',
+      totalExpensesExGst: {
+        value: '64000.00',
+        currency: '$64,000.00',
+      },
+      basProfit: {
+        value: '36000.00',
+        currency: '$36,000.00',
+      },
     },
     {
-      gstOnSales: {
-        value: '-9090.91',
-        currency: '-$9,090.91',
-      },
-      salesNetOfGst: {
-        value: '90909.09',
-        currency: '$90,909.09',
-      },
-      gstOnPurchases: {
-        value: '-4545.45',
-        currency: '-$4,545.45',
-      },
-      purchasesNetOfGst: {
-        value: '45454.55',
-        currency: '$45,454.55',
-      },
-      totalExpensesNetOfGst: {
-        value: '59454.55',
-        currency: '$59,454.55',
-      },
-      basProfit: {
-        value: '31454.54',
-        currency: '$31,454.54',
-      },
-      totalSales: {
+      endDate: '2023-09-30T00:00:00+00:00',
+      totalSalesExGst: {
         value: '100000.00',
         currency: '$100,000.00',
       },
-      totalPurchases: {
+      gstOnSales: {
+        value: '10000.00',
+        currency: '$10,000.00',
+      },
+      salesIncGst: {
+        value: '110000.00',
+        currency: '$110,000.00',
+      },
+      totalPurchasesExGst: {
         value: '50000.00',
         currency: '$50,000.00',
+      },
+      gstOnPurchases: {
+        value: '5000.00',
+        currency: '$5,000.00',
+      },
+      purchasesIncGst: {
+        value: '55000.00',
+        currency: '$55,000.00',
       },
       adjustments: {
         value: '2000.00',
@@ -84,40 +77,40 @@ export const BASCalculatorOutput = {
         value: '12000.00',
         currency: '$12,000.00',
       },
-      endDate: '31/12/2024',
+      totalExpensesExGst: {
+        value: '64000.00',
+        currency: '$64,000.00',
+      },
+      basProfit: {
+        value: '36000.00',
+        currency: '$36,000.00',
+      },
     },
     {
-      gstOnSales: {
-        value: '-9090.91',
-        currency: '-$9,090.91',
-      },
-      salesNetOfGst: {
-        value: '90909.09',
-        currency: '$90,909.09',
-      },
-      gstOnPurchases: {
-        value: '-4545.45',
-        currency: '-$4,545.45',
-      },
-      purchasesNetOfGst: {
-        value: '45454.55',
-        currency: '$45,454.55',
-      },
-      totalExpensesNetOfGst: {
-        value: '59454.55',
-        currency: '$59,454.55',
-      },
-      basProfit: {
-        value: '31454.54',
-        currency: '$31,454.54',
-      },
-      totalSales: {
+      endDate: '2023-12-31T00:00:00+00:00',
+      totalSalesExGst: {
         value: '100000.00',
         currency: '$100,000.00',
       },
-      totalPurchases: {
+      gstOnSales: {
+        value: '10000.00',
+        currency: '$10,000.00',
+      },
+      salesIncGst: {
+        value: '110000.00',
+        currency: '$110,000.00',
+      },
+      totalPurchasesExGst: {
         value: '50000.00',
         currency: '$50,000.00',
+      },
+      gstOnPurchases: {
+        value: '5000.00',
+        currency: '$5,000.00',
+      },
+      purchasesIncGst: {
+        value: '55000.00',
+        currency: '$55,000.00',
       },
       adjustments: {
         value: '2000.00',
@@ -127,40 +120,40 @@ export const BASCalculatorOutput = {
         value: '12000.00',
         currency: '$12,000.00',
       },
-      endDate: '31/03/2024',
+      totalExpensesExGst: {
+        value: '64000.00',
+        currency: '$64,000.00',
+      },
+      basProfit: {
+        value: '36000.00',
+        currency: '$36,000.00',
+      },
     },
     {
-      gstOnSales: {
-        value: '-9090.91',
-        currency: '-$9,090.91',
-      },
-      salesNetOfGst: {
-        value: '90909.09',
-        currency: '$90,909.09',
-      },
-      gstOnPurchases: {
-        value: '-4545.45',
-        currency: '-$4,545.45',
-      },
-      purchasesNetOfGst: {
-        value: '45454.55',
-        currency: '$45,454.55',
-      },
-      totalExpensesNetOfGst: {
-        value: '59454.55',
-        currency: '$59,454.55',
-      },
-      basProfit: {
-        value: '31454.54',
-        currency: '$31,454.54',
-      },
-      totalSales: {
+      endDate: '2024-03-31T00:00:00+00:00',
+      totalSalesExGst: {
         value: '100000.00',
         currency: '$100,000.00',
       },
-      totalPurchases: {
+      gstOnSales: {
+        value: '10000.00',
+        currency: '$10,000.00',
+      },
+      salesIncGst: {
+        value: '110000.00',
+        currency: '$110,000.00',
+      },
+      totalPurchasesExGst: {
         value: '50000.00',
         currency: '$50,000.00',
+      },
+      gstOnPurchases: {
+        value: '5000.00',
+        currency: '$5,000.00',
+      },
+      purchasesIncGst: {
+        value: '55000.00',
+        currency: '$55,000.00',
       },
       adjustments: {
         value: '2000.00',
@@ -170,53 +163,58 @@ export const BASCalculatorOutput = {
         value: '12000.00',
         currency: '$12,000.00',
       },
-      endDate: '30/06/2024',
+      totalExpensesExGst: {
+        value: '64000.00',
+        currency: '$64,000.00',
+      },
+      basProfit: {
+        value: '36000.00',
+        currency: '$36,000.00',
+      },
     },
   ],
   totals: {
+    totalSalesExGst: {
+      value: '400000.00',
+      currency: '$400,000.00',
+    },
+    gstOnSales: {
+      value: '40000.00',
+      currency: '$40,000.00',
+    },
+    salesIncGst: {
+      value: '440000.00',
+      currency: '$440,000.00',
+    },
+    totalPurchasesExGst: {
+      value: '200000.00',
+      currency: '$200,000.00',
+    },
+    gstOnPurchases: {
+      value: '20000.00',
+      currency: '$20,000.00',
+    },
+    purchasesIncGst: {
+      value: '220000.00',
+      currency: '$220,000.00',
+    },
     adjustments: {
       value: '8000.00',
       currency: '$8,000.00',
-    },
-    basProfit: {
-      value: 'xxxxx',
-      currency: '$125,818.16',
-    },
-    gstOnPurchases: {
-      value: '-18181.80',
-      currency: '-$18,181.80',
-    },
-    gstOnSales: {
-      value: '-36363.64',
-      currency: '-$36,363.64',
-    },
-    purchasesNetOfGst: {
-      value: '181818.20',
-      currency: '$181,818.20',
     },
     salariesAndWages: {
       value: '48000.00',
       currency: '$48,000.00',
     },
-    salesNetOfGst: {
-      value: '363636.36',
-      currency: '$363,636.36',
+    totalExpensesExGst: {
+      value: '256000.00',
+      currency: '$256,000.00',
     },
-    totalExpensesNetOfGst: {
-      value: '237818.20',
-      currency: '$237,818.20',
-    },
-    totalPurchases: {
-      value: '200000.00',
-      currency: '$200,000.00',
-    },
-    totalSales: {
-      value: '400000.00',
-      currency: '$400,000.00',
+    basProfit: {
+      value: '144000.00',
+      currency: '$144,000.00',
     },
   },
 };
 
-export const BASCalculatorPDF = {
-  document: 'Business Activity Statement for Applicant.pdf',
-};
+export const BASCalculatorPDF = 'blob response';

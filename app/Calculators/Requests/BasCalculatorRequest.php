@@ -41,35 +41,39 @@ class BasCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'date_format:Y-m-d',
             ],
-            'fiscalQuarters.*.totalSales' => [
+            'fiscalQuarters.*.totalSalesExGst' => [
                 'required',
-                'decimal:2',
+                'integer',
                 'min:0',
                 'max:10000000',
             ],
-            'fiscalQuarters.*.totalSalesIncludesGst' => [
+            'fiscalQuarters.*.gstOnSales' => [
                 'required',
-                'boolean',
-            ],
-            'fiscalQuarters.*.totalPurchases' => [
-                'required',
-                'decimal:2',
+                'integer',
                 'min:0',
                 'max:10000000',
             ],
-            'fiscalQuarters.*.totalPurchasesIncludesGst' => [
+            'fiscalQuarters.*.totalPurchasesExGst' => [
                 'required',
-                'boolean',
+                'integer',
+                'min:0',
+                'max:10000000',
+            ],
+            'fiscalQuarters.*.gstOnPurchases' => [
+                'required',
+                'integer',
+                'min:0',
+                'max:10000000',
             ],
             'fiscalQuarters.*.adjustments' => [
                 'required',
-                'decimal:2',
-                'min:0',
+                'integer',
+                'min:-10000000',
                 'max:10000000',
             ],
             'fiscalQuarters.*.salariesAndWages' => [
                 'required',
-                'decimal:2',
+                'integer',
                 'min:0',
                 'max:10000000',
             ],
@@ -84,12 +88,12 @@ class BasCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 $builder->body('fiscalQuarters')->min(1)->max(4)->collection()->schema(
                     OpenApi::schema('', function (PropertiesBuilder $builder) {
                         $builder->body('endDate')->string()->example('2022-01-01')->required();
-                        $builder->body('totalSales')->string()->example('100000.00')->required();
-                        $builder->body('totalSalesIncludesGst')->bool()->example(true)->required();
-                        $builder->body('totalPurchases')->string()->example('50000.00')->required();
-                        $builder->body('totalPurchasesIncludesGst')->bool()->example(true)->required();
-                        $builder->body('adjustments')->string()->example('12000.00')->required();
-                        $builder->body('salariesAndWages')->string()->example('42000.00')->required();
+                        $builder->body('totalSalesExGst')->string()->example('100000')->required();
+                        $builder->body('gstOnSales')->string()->example('10000')->required();
+                        $builder->body('totalPurchasesExGst')->string()->example('50000')->required();
+                        $builder->body('gstOnPurchases')->string()->example('5000')->required();
+                        $builder->body('adjustments')->string()->example('12000')->required();
+                        $builder->body('salariesAndWages')->string()->example('42000')->required();
                     })
                 );
                 $builder->resolve(static::class);

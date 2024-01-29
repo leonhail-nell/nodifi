@@ -35,12 +35,12 @@ export const BASCalculator = () => {
       fiscalQuarters: selectedQuarters.map((q) => {
         return {
           endDate: format(q.endDate, 'yyyy-MM-dd'),
-          totalSales: '0',
-          totalSalesIncludesGst: true,
-          totalPurchases: '0',
-          totalPurchasesIncludesGst: true,
-          adjustments: '0',
-          salariesAndWages: '0',
+          totalSalesExGst: '',
+          gstOnSales: '',
+          totalPurchasesExGst: '',
+          gstOnPurchases: '',
+          adjustments: '',
+          salariesAndWages: '',
         };
       }),
     },
@@ -59,7 +59,7 @@ export const BASCalculator = () => {
   });
   const calculatorExport = useBASCalculatorExport();
 
-  const downloadBlob = useDownloadBlob(blobFile, `bas-calculator-${format(new Date(), 'yyyyMMddss')}`, 'pdf');
+  const downloadBlob = useDownloadBlob(blobFile, `business-activity-statement-${format(new Date(), 'yyyyMMddss')}`);
 
   const handleSave = useCallback(
     (quarters: BASCalculatorQuarterOption[]) => {
@@ -72,12 +72,12 @@ export const BASCalculator = () => {
 
         return {
           endDate: format(q.endDate, 'yyyy-MM-dd'),
-          totalSales: existingQuarter?.totalSales ?? '0',
-          totalSalesIncludesGst: existingQuarter?.totalSalesIncludesGst ?? true,
-          totalPurchases: existingQuarter?.totalPurchases ?? '0',
-          totalPurchasesIncludesGst: existingQuarter?.totalPurchasesIncludesGst ?? true,
-          adjustments: existingQuarter?.adjustments ?? '0',
-          salariesAndWages: existingQuarter?.salariesAndWages ?? '0',
+          totalSalesExGst: existingQuarter?.totalSalesExGst ?? '',
+          gstOnSales: existingQuarter?.gstOnSales ?? '',
+          totalPurchasesExGst: existingQuarter?.totalPurchasesExGst ?? '',
+          gstOnPurchases: existingQuarter?.gstOnPurchases ?? '',
+          adjustments: existingQuarter?.adjustments ?? '',
+          salariesAndWages: existingQuarter?.salariesAndWages ?? '',
         };
       });
 

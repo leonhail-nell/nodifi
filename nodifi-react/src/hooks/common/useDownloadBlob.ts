@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type AllowedFormat = 'pdf' | 'docx';
 
-export const useDownloadBlob = (blob: string, name: string, format: AllowedFormat) => {
+export const useDownloadBlob = (blob: string, name: string, format: AllowedFormat = 'pdf') => {
   const [download, setDownload] = useState(false);
 
   if (!name && !format) {

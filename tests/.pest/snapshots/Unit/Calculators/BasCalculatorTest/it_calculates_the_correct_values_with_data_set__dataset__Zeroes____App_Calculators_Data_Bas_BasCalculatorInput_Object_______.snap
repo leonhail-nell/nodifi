@@ -2,7 +2,7 @@
     "quarterlyTotals": [
         {
             "endDate": "2022-06-30T00:00:00+00:00",
-            "totalSales": {
+            "totalSalesExGst": {
                 "value": "0.00",
                 "currency": "$0.00"
             },
@@ -10,11 +10,11 @@
                 "value": "0.00",
                 "currency": "$0.00"
             },
-            "salesNetOfGst": {
+            "salesIncGst": {
                 "value": "0.00",
                 "currency": "$0.00"
             },
-            "totalPurchases": {
+            "totalPurchasesExGst": {
                 "value": "0.00",
                 "currency": "$0.00"
             },
@@ -22,7 +22,7 @@
                 "value": "0.00",
                 "currency": "$0.00"
             },
-            "purchasesNetOfGst": {
+            "purchasesIncGst": {
                 "value": "0.00",
                 "currency": "$0.00"
             },
@@ -34,7 +34,7 @@
                 "value": "0.00",
                 "currency": "$0.00"
             },
-            "totalExpensesNetOfGst": {
+            "totalExpensesExGst": {
                 "value": "0.00",
                 "currency": "$0.00"
             },
@@ -45,7 +45,7 @@
         }
     ],
     "totals": {
-        "totalSales": {
+        "totalSalesExGst": {
             "value": "0.00",
             "currency": "$0.00"
         },
@@ -53,11 +53,11 @@
             "value": "0.00",
             "currency": "$0.00"
         },
-        "salesNetOfGst": {
+        "salesIncGst": {
             "value": "0.00",
             "currency": "$0.00"
         },
-        "totalPurchases": {
+        "totalPurchasesExGst": {
             "value": "0.00",
             "currency": "$0.00"
         },
@@ -65,7 +65,7 @@
             "value": "0.00",
             "currency": "$0.00"
         },
-        "purchasesNetOfGst": {
+        "purchasesIncGst": {
             "value": "0.00",
             "currency": "$0.00"
         },
@@ -77,7 +77,7 @@
             "value": "0.00",
             "currency": "$0.00"
         },
-        "totalExpensesNetOfGst": {
+        "totalExpensesExGst": {
             "value": "0.00",
             "currency": "$0.00"
         },

@@ -31,16 +31,16 @@ class BasCalculator
     private function totals(Collection $quarterlyTotals): Totals
     {
         return new Totals(
-            totalSales : Money::make(0)->add(...$quarterlyTotals->map->totalSales),
-            gstOnSales : Money::make(0)->add(...$quarterlyTotals->map->gstOnSales),
-            salesNetOfGst : Money::make(0)->add(...$quarterlyTotals->map->salesNetOfGst),
-            gstOnPurchases : Money::make(0)->add(...$quarterlyTotals->map->gstOnPurchases),
-            totalPurchases : Money::make(0)->add(...$quarterlyTotals->map->totalPurchases),
-            purchasesNetOfGst : Money::make(0)->add(...$quarterlyTotals->map->purchasesNetOfGst),
-            totalExpensesNetOfGst : Money::make(0)->add(...$quarterlyTotals->map->totalExpensesNetOfGst),
-            adjustments : Money::make(0)->add(...$quarterlyTotals->map->adjustments),
-            salariesAndWages : Money::make(0)->add(...$quarterlyTotals->map->salariesAndWages),
-            basProfit : Money::make(0)->add(...$quarterlyTotals->map->basProfit),
+            totalSalesExGst: Money::make(0)->add(...$quarterlyTotals->map->totalSalesExGst),
+            gstOnSales: Money::make(0)->add(...$quarterlyTotals->map->gstOnSales),
+            salesIncGst: Money::make(0)->add(...$quarterlyTotals->map->salesIncGst),
+            totalPurchasesExGst: Money::make(0)->add(...$quarterlyTotals->map->totalPurchasesExGst),
+            gstOnPurchases: Money::make(0)->add(...$quarterlyTotals->map->gstOnPurchases),
+            purchasesIncGst: Money::make(0)->add(...$quarterlyTotals->map->purchasesIncGst),
+            adjustments: Money::make(0)->add(...$quarterlyTotals->map->adjustments),
+            salariesAndWages: Money::make(0)->add(...$quarterlyTotals->map->salariesAndWages),
+            totalExpensesExGst: Money::make(0)->add(...$quarterlyTotals->map->totalExpensesExGst),
+            basProfit: Money::make(0)->add(...$quarterlyTotals->map->basProfit),
         );
     }
 
@@ -51,45 +51,21 @@ class BasCalculator
     private function calculateQuarterlyTotals(DataCollection $fiscalQuarters): DataCollection
     {
         return $fiscalQuarters->map(function (FiscalQuarter $quarter) {
-            $netSales = $this->netFromTotal($quarter->totalSales, $quarter->totalSalesIncludesGst);
-            $netPurchases = $this->netFromTotal($quarter->totalPurchases, $quarter->totalPurchasesIncludesGst);
-            $totalExpensesNetOfGst = $netPurchases->add($quarter->adjustments, $quarter->salariesAndWages);
+            $totalExpensesExGst = $quarter->totalPurchasesExGst->add($quarter->adjustments, $quarter->salariesAndWages);
 
             return new QuarterlyTotals(
                 endDate: $quarter->endDate,
-                totalSales: $quarter->totalSales,
-                gstOnSales: $this->gstFromTotal($quarter->totalSales, $quarter->totalSalesIncludesGst),
-                salesNetOfGst: $netSales,
-                totalPurchases: $quarter->totalPurchases,
-                gstOnPurchases: $this->gstFromTotal($quarter->totalPurchases, $quarter->totalPurchasesIncludesGst),
-                purchasesNetOfGst: $netPurchases,
+                totalSalesExGst: $quarter->totalSalesExGst,
+                gstOnSales: $quarter->gstOnSales,
+                salesIncGst: $quarter->totalSalesExGst->add($quarter->gstOnSales),
+                totalPurchasesExGst: $quarter->totalPurchasesExGst,
+                gstOnPurchases: $quarter->gstOnPurchases,
+                purchasesIncGst: $quarter->totalPurchasesExGst->add($quarter->gstOnPurchases),
                 adjustments: $quarter->adjustments,
                 salariesAndWages: $quarter->salariesAndWages,
-                totalExpensesNetOfGst: $totalExpensesNetOfGst,
-                basProfit: $netSales->minus($totalExpensesNetOfGst)
+                totalExpensesExGst: $totalExpensesExGst,
+                basProfit: $quarter->totalSalesExGst->minus($totalExpensesExGst),
             );
         });
-    }
-
-    private function gstFromTotal(Money $total, bool $totalIncludesGst): Money
-    {
-        if ($total->isZero()) {
-            return Money::make(0);
-        }
-
-        return ($totalIncludesGst)
-            ? $total->dividedBy(11)
-            : $total->dividedBy(10);
-    }
-
-    private function netFromTotal(Money $total, bool $totalIncludesGst): Money
-    {
-        if ($total->isZero()) {
-            return Money::make(0);
-        }
-
-        return ($totalIncludesGst)
-            ? $total->dividedBy(11)->multipliedBy(10)
-            : $total;
     }
 }

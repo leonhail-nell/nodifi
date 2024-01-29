@@ -25,10 +25,10 @@ class BasCalculatorInput extends Data
             'fiscalQuarters' => collect($request->fiscalQuarters)
                 ->map(fn ($quarter) => new FiscalQuarter(
                     endDate: Date::parse($quarter['endDate']),
-                    totalSales: Money::make($quarter['totalSales']),
-                    totalSalesIncludesGst: $quarter['totalSalesIncludesGst'],
-                    totalPurchases: Money::make($quarter['totalPurchases']),
-                    totalPurchasesIncludesGst: $quarter['totalPurchasesIncludesGst'],
+                    totalSalesExGst: Money::make($quarter['totalSalesExGst']),
+                    gstOnSales: Money::make($quarter['gstOnSales']),
+                    totalPurchasesExGst: Money::make($quarter['totalPurchasesExGst']),
+                    gstOnPurchases: Money::make($quarter['gstOnPurchases']),
                     adjustments: Money::make($quarter['adjustments']),
                     salariesAndWages: Money::make($quarter['salariesAndWages'])
                 )),
