@@ -114,13 +114,12 @@ class SalesforceUltimoCanvasTest extends TenantedTestCase
     }
 
     /** @test */
-    public function it_requires_a_valid_tool(): void
+    public function it_loads_tools(): void
     {
         $this->withoutExceptionHandling();
 
         $payload = $this->canvasPayload([
             'user_id' => User::factory()->active()->grouped()->create()->id,
-            'tool' => 'brokerhub',
         ]);
 
         $this
@@ -128,7 +127,7 @@ class SalesforceUltimoCanvasTest extends TenantedTestCase
             ->postJson(route('salesforce.canvas.tool', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertRedirectToRoute('inertia.broker-hub', ['path' => '/', 'embed' => 'salesforce']);
+            ->assertRedirectToRoute('inertia.tools');
     }
 
     private function signPayload(string $payload)
