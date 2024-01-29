@@ -177,6 +177,35 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
     }
 
     /** @test */
+    public function it_allows_creation_of_cpdd_with_very_long_input()
+    {
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->has(Models\Loan::factory())->create([
+            'owner_user_id' => $actor->id,
+        ]);
+
+        $this
+            ->postJson(route('applications.credit-proposal-disclosures.store', [
+                $application,
+            ]), [
+                'client_lender_preference' => 'Testing',
+                'why_this_lender' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                'looking_for' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                'priorities' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                'needs_objectives' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                'other_priorities' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                'client_additional_payments' => 'no thanks',
+                'client_settlement' => 'asap',
+                'client_budgeted_monthly_repayment' => '100.00',
+            ])
+            ->assertCreated();
+
+        $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);
+    }
+
+    /** @test */
     public function it_allows_application_user_to_create_credit_proposal_disclosure()
     {
         Passport::actingAs($actor = $this->resolveActor('user'));
