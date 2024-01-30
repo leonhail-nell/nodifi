@@ -1,8 +1,10 @@
+import { ReferenceBaseTypes } from '@/constants';
 import { NodifiEnumValuesRelationship } from '@/types/enums';
 import { businessNameRequiredAndExists, isValidAustralianPhoneNumber } from '@/utils';
 import { z } from 'zod';
 
 export const baseReferenceEditorSchema = z.object({
+  referenceType: z.nativeEnum(ReferenceBaseTypes),
   relationship: z.nativeEnum(NodifiEnumValuesRelationship),
   businessName: z.string().optional(),
   contactName: z.string().min(1),

@@ -23,7 +23,7 @@ export const ReferencesBrokerIndex = () => {
       {
         label: 'References',
         icon: Add,
-        onClick: () => navigate(`/references/${application}/new`),
+        onClick: () => navigate(`/references/${application}/create`),
       },
     ];
   }, [navigate, application]);

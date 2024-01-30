@@ -1,11 +1,13 @@
 import { NodifiEnumValuesRelationship } from '@/types/enums';
 import { Factory as BaseFactory } from '@/utils/Factories/factory';
 import { faker } from '@faker-js/faker';
+import { KindDataFactory } from '../kindDataFactory';
 
 class Factory extends BaseFactory<App.Data.Applications.ReferenceData> {
   protected override definition() {
     return {
       id: faker.helpers.unique(faker.string.uuid),
+      kind: KindDataFactory.create(),
       relationship: faker.helpers.objectValue(NodifiEnumValuesRelationship),
       name: faker.name.fullName(),
       businessName: faker.company.name(),

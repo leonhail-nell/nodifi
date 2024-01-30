@@ -1,2 +1,2 @@
 export * from './AccordionSelector.component';
-export * from './AccordionSelector.props';
+export * from './AccordionSelector.types';
