@@ -1,36 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
-use Closure;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Auth\Middleware\Authenticate as Auth;
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 
-class Authenticate extends Auth
+class AuthenticateWithGuest extends Auth
 {
-    /**
-     * Handle an incoming request.
-     *
-     * @param  string[]  ...$guards
-     * @return mixed
-     *
-     * @throws \Illuminate\Auth\AuthenticationException
-     */
-    public function handle($request, Closure $next, ...$guards): Response
-    {
-        if (! app()->isLocal() || in_array('api', $guards)) {
-            if (in_array($request->getHost(), config('tenancy.central_domains'))) {
-                config(['database.default' => 'central']);
-            }
-        }
-
-        $this->authenticate($request, $guards);
-
-        return $next($request);
-    }
-
     /**
      * * OVERWRITTEN to allow guest token
      * Determine if the user is logged in to any of the given guards.

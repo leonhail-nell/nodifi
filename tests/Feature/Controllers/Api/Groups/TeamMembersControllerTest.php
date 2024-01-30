@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api\Groups;
 
 use App\User;
-use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
@@ -14,13 +13,11 @@ uses(TenantedTestCase::class)
 
 describe('Team Members Endpoint', function () {
     it('authenticates the get broker group members endpoint', function () {
-        getJson(route('api.v2.groups.team-members', 1))
+        getJson(route('api.v2.client.groups.team-members', 1))
             ->assertUnauthorized();
     });
 
     it('returns team members in a broker group', function () {
-        Passport::actingAs($this->resolveActor('admin'));
-
         $user = User::factory()
             ->withDefaultGroup()
             ->create([
@@ -37,7 +34,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.groups.team-members', $user->defaultGroup))
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())->toEqualCanonicalizing([[
                 'name' => 'Foo Bar',
@@ -50,8 +47,6 @@ describe('Team Members Endpoint', function () {
     });
 
     it('returns team members in a broker group with a preferred name', function () {
-        Passport::actingAs($this->resolveActor('admin'));
-
         $user = User::factory()
             ->withDefaultGroup()
             ->create([
@@ -69,7 +64,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.groups.team-members', $user->defaultGroup))
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())->toEqualCanonicalizing([[
                 'name' => 'I Prefer This',
@@ -82,8 +77,6 @@ describe('Team Members Endpoint', function () {
     });
 
     it('returns team members with sensible defaults', function () {
-        Passport::actingAs($this->resolveActor('admin'));
-
         $user = User::factory()
             ->withDefaultGroup()
             ->create([
@@ -100,7 +93,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.groups.team-members', $user->defaultGroup))
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())->toEqualCanonicalizing([[
                 'name' => '',
@@ -113,13 +106,11 @@ describe('Team Members Endpoint', function () {
     });
 
     it('validates when an invalid group is provided', function () {
-        Passport::actingAs($this->resolveActor('user'));
-
-        getJson(route('api.v2.groups.team-members', '24536978'))
+        getJson(route('api.v2.client.groups.team-members', '24536978'), $this->authenticateAsGuest())
             ->assertNotFound();
     });
 
-    it('authenticates with guest auth', function () {
+    it('authenticates with client credentials', function () {
         $user = User::factory()
             ->withDefaultGroup()
             ->create([
@@ -136,7 +127,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
             ->assertOk();
     });
 });

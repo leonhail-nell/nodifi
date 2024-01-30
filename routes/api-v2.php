@@ -1,0 +1,116 @@
+<?php
+
+use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\Http\Controllers\Api\AbrSearchController;
+use App\Http\Controllers\Api\AccessibleUsersController;
+use App\Http\Controllers\Api\Application\GetApplicationController;
+use App\Http\Controllers\Api\Application\SecuritiesController;
+use App\Http\Controllers\Api\BrokerBibleController;
+use App\Http\Controllers\Api\Calculators\CalculateBasController;
+use App\Http\Controllers\Api\Calculators\DownloadBasController;
+use App\Http\Controllers\Api\ConnectorsController;
+use App\Http\Controllers\Api\ConnectorTypesController;
+use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTargetController;
+use App\Http\Controllers\Api\Document\GetLendersController;
+use App\Http\Controllers\Api\Document\ListDocumentsController;
+use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
+use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
+use App\Http\Controllers\Api\Groups\TeamMembersController;
+use App\Http\Controllers\Api\KycSearchController;
+use App\Http\Controllers\Api\Quotes\QuotesController;
+use App\Http\Controllers\Api\User\CurrentUser;
+use App\Http\Controllers\KycApplicationController;
+use App\Http\Controllers\KycLookupController;
+use App\Http\Controllers\LenderResourceFilesController;
+use App\Http\Controllers\YTDWageCalculatorController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware([
+    'request.identify',
+])->prefix('api/v2')->name('api.v2.')->group(function () {
+    // Client credentials routes.
+    Route::middleware('client')->prefix('client')->name('client.')->group(function () {
+        Route::prefix('groups')->name('groups.')->group(function () {
+            Route::get('{group:id}/team-members', TeamMembersController::class)->name('team-members');
+        });
+    });
+
+    // Authenticated routes.
+    Route::middleware('auth:mycrm,api')->group(function () {
+        Route::prefix('applications')->name('applications.')->group(function () {
+            Route::get('{application:guid}', GetApplicationController::class)->name('application');
+        });
+
+        Route::prefix('calculators')->name('calculators.')->group(function () {
+            Route::post('ytd-wage', YTDWageCalculatorController::class)
+                ->name('ytd-wage');
+            Route::post('business-activity-statement', CalculateBasController::class)
+                ->name('business-activity-statement');
+            Route::post('business-activity-statement/download', DownloadBasController::class)
+                ->name('business-activity-statement.download');
+        });
+
+        Route::prefix('documents')->name('documents.')->group(function () {
+            Route::get('/', ListDocumentsController::class)->name('index');
+            Route::get('lenders', GetLendersController::class)->name('lenders');
+
+            Route::get('tax-invoice-request/customer', GetCustomerController::class)
+                ->name('tax-invoice-request.customer');
+
+            Route::get('brokerage-and-origination-invoice/suggested-target', SuggestedTargetController::class)
+                ->name('brokerage-and-origination-invoice.suggested-target');
+        });
+
+        Route::prefix('glass-guide')->name('glass-guide.')->group(function () {
+            Route::get('/years', [GlassGuideController::class, 'years'])->name('years');
+            Route::get('/manufacturers', [GlassGuideController::class, 'manufacturers'])->name('manufacturers');
+            Route::get('/models', [GlassGuideController::class, 'models'])->name('models');
+            Route::get('/variants', [GlassGuideController::class, 'variants'])->name('variants');
+            Route::get('/auto-details', [GlassGuideController::class, 'autoDetails'])->name('auto-details');
+            Route::get('/vehicle-specification', [GlassGuideController::class, 'vehicleSpecification'])->name('vehicle-specification');
+            Route::get('/kilometer-adjustment', [GlassGuideController::class, 'kilometerAdjustment'])->name('kilometer-adjustment');
+        });
+
+        Route::prefix('kyc')->name('kyc.')->group(function () {
+            Route::post('/search', KycSearchController::class)->name('search');
+
+            Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
+            Route::post('/', [KycLookupController::class, 'store'])->name('lookups.store');
+            Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
+            Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
+        });
+
+        Route::prefix('lender-resources')->name('lender-resources.')->group(function () {
+            Route::get('box-token', LenderResourceFilesController::class)->name('box-token');
+
+            Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
+                Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
+            });
+        });
+
+        Route::prefix('quotes')->name('quotes.')->group(function () {
+            Route::get('/', [QuotesController::class, 'index'])->name('index');
+            Route::post('/', [QuotesController::class, 'store'])->name('store');
+            Route::post('/run', [QuotesController::class, 'run'])->name('run');
+            Route::get('/{quoteSetting}', [QuotesController::class, 'show'])->name('show');
+            Route::patch('/{quoteSetting}', [QuotesController::class, 'edit'])->name('edit');
+            Route::delete('/{quoteSetting}', [QuotesController::class, 'destroy'])->name('delete');
+            Route::post('/{quoteSetting}/generate-pdf', [QuotesController::class, 'generatePDF'])->name('pdf');
+        });
+
+        Route::prefix('securities')->name('securities.')->group(function () {
+            Route::get('{application:guid}', SecuritiesController::class)->name('securities');
+            Route::get('{application:guid}/{security}', [SecuritiesController::class, 'edit'])->name('edit');
+        });
+
+        Route::prefix('users')->name('users.')->group(function () {
+            Route::get('current-user', CurrentUser::class)->name('current-user');
+            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+        });
+
+        Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
+        Route::resource('connector-types', ConnectorTypesController::class)->only('index');
+        Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
+    });
+});

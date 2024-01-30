@@ -11,37 +11,23 @@
 |
 */
 
-use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\Csp\AutomaticPolicy;
 use App\Http\Controllers\Api\AbrSearchController;
-use App\Http\Controllers\Api\AccessibleUsersController;
-use App\Http\Controllers\Api\Application\GetApplicationController;
-use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\Auth\ForgotPasswordController;
 use App\Http\Controllers\Api\Auth\ResetPasswordController;
 use App\Http\Controllers\Api\BrokerBibleController;
-use App\Http\Controllers\Api\Calculators\CalculateBasController;
-use App\Http\Controllers\Api\Calculators\DownloadBasController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\DashboardController;
-use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice;
-use App\Http\Controllers\Api\Document\GetLendersController;
-use App\Http\Controllers\Api\Document\ListDocumentsController;
-use App\Http\Controllers\Api\Document\TaxInvoiceRequest;
 use App\Http\Controllers\Api\FillApplicationRolesController;
-use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
-use App\Http\Controllers\Api\Groups\TeamMembersController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\MyCrmApplicationController;
 use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Api\Proxies\Nodifi\AbnController;
 use App\Http\Controllers\Api\Proxies\Nodifi\GlassesGuideController;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
-use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\ServiceabilityCalculatorController;
 use App\Http\Controllers\Api\TransferApplicationController;
-use App\Http\Controllers\Api\User\CurrentUser;
 use App\Http\Controllers\Api\Widget\InitializeController;
 use App\Http\Controllers\Api\Widget\RunQuoteController;
 use App\Http\Controllers\Api\Widget\ServeScriptController;
@@ -58,7 +44,6 @@ use App\Http\Controllers\JsonApiController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LeadsController;
-use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\NodifiCxController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\QuoteSettingsController;
@@ -67,7 +52,6 @@ use App\Http\Controllers\SimpleKycTreeReport;
 use App\Http\Controllers\SupportingDocumentsController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\ValidCreditLicenseController;
-use App\Http\Controllers\YTDWageCalculatorController;
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
@@ -98,6 +82,8 @@ Route::middleware([
     PreventAccessFromCentralDomains::class,
     'throttle:tenant',
 ])->group(function () {
+    require __DIR__.'/api-v2.php';
+
     Route::middleware(['internal.only'])->group(function () {
         Route::get('/api/docs/v1/', [ApiDocsController::class, 'index']);
         Route::get('/api/docs/v1/{page}', [ApiDocsController::class, 'page']);
@@ -112,7 +98,7 @@ Route::middleware([
 
     Route::prefix('api/v1')->group(function () {
         // Auth : Forgot Password
-        Route::prefix('password')->middleware(['auth.token', 'auth:api'])->group(function () {
+        Route::prefix('password')->middleware(['auth.token', 'auth.guest:api'])->group(function () {
             Route::post('forgot-password', [ForgotPasswordController::class, 'forgotPassword']);
             Route::post('reset', [ResetPasswordController::class, 'resetPassword']);
         });
@@ -121,7 +107,7 @@ Route::middleware([
         Route::post('bid/{application:guid}/sign', BidPdfSignController::class)->name('bid-sign');
 
         // Proxies
-        Route::middleware(['auth.token', 'auth:api,mycrm', 'nodifi.services', 'request.identify'])->group(function () {
+        Route::middleware(['auth.token', 'auth.guest:api', 'nodifi.services', 'request.identify'])->group(function () {
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
 
             Route::prefix('run')->group(function () {
@@ -190,109 +176,6 @@ Route::middleware([
                 Route::get('{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('valid-credit-license');
             });
         });
-    });
-
-    Route::middleware([
-        'auth.token',
-        'auth:api,mycrm',
-        'request.identify',
-    ])->prefix('api/v2')->name('api.v2.')->group(function () {
-        Route::prefix('applications')->name('applications.')->group(function () {
-            Route::get('{application:guid}', GetApplicationController::class)->name('application');
-        });
-
-        Route::prefix('blocks')->name('blocks.')->group(function () {
-            Route::get('{application:guid}', [ApplicationsController::class, 'blocks'])->name('blocks');
-        });
-
-        Route::prefix('securities')->name('securities.')->group(function () {
-            Route::get('{application:guid}', SecuritiesController::class)->name('securities');
-            Route::get('{application:guid}/{security}', [SecuritiesController::class, 'edit'])->name('edit');
-        });
-
-        Route::prefix('users')->name('users.')->group(function () {
-            Route::get('current-user', CurrentUser::class)->name('current-user');
-            Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
-        });
-
-        Route::prefix('groups')->name('groups.')->group(function () {
-            Route::get('{group:id}/team-members', TeamMembersController::class)->name('team-members');
-        });
-
-        Route::prefix('documents')->name('documents.')->group(function () {
-            Route::get('/', ListDocumentsController::class)->name('index');
-            Route::get('lenders', GetLendersController::class)->name('lenders');
-
-            Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)
-                ->name('tax-invoice-request.customer');
-
-            Route::get('brokerage-and-origination-invoice/suggested-target', BrokerageAndOriginationInvoice\SuggestedTargetController::class)
-                ->name('brokerage-and-origination-invoice.suggested-target');
-        });
-
-        Route::prefix('quotes')->name('quotes.')->group(function () {
-            Route::get('/', [QuotesController::class, 'index'])->name('index');
-            Route::post('/', [QuotesController::class, 'store'])->name('store');
-            Route::post('/run', [QuotesController::class, 'run'])->name('run');
-            Route::get('/{quoteSetting}', [QuotesController::class, 'show'])->name('show');
-            Route::patch('/{quoteSetting}', [QuotesController::class, 'edit'])->name('edit');
-            Route::delete('/{quoteSetting}', [QuotesController::class, 'destroy'])->name('delete');
-            Route::post('/{quoteSetting}/generate-pdf', [QuotesController::class, 'generatePDF'])->name('pdf');
-        });
-
-        Route::prefix('glass-guide')->name('glass-guide.')->group(function () {
-            Route::get('/years', [GlassGuideController::class, 'years'])->name('years');
-            Route::get('/manufacturers', [GlassGuideController::class, 'manufacturers'])->name('manufacturers');
-            Route::get('/models', [GlassGuideController::class, 'models'])->name('models');
-            Route::get('/variants', [GlassGuideController::class, 'variants'])->name('variants');
-            Route::get('/auto-details', [GlassGuideController::class, 'autoDetails'])->name('auto-details');
-            Route::get('/vehicle-specification', [GlassGuideController::class, 'vehicleSpecification'])->name('vehicle-specification');
-            Route::get('/kilometer-adjustment', [GlassGuideController::class, 'kilometerAdjustment'])->name('kilometer-adjustment');
-        });
-
-        Route::prefix('lender-resources')->name('lender-resources.')->group(function () {
-            Route::get('box-token', LenderResourceFilesController::class)->name('box-token');
-
-            Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
-                Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
-            });
-        });
-
-        Route::prefix('documents')->name('documents.')->group(function () {
-            Route::get('/', ListDocumentsController::class)->name('index');
-            Route::get('lenders', GetLendersController::class)->name('lenders');
-
-            Route::get('tax-invoice-request/customer', TaxInvoiceRequest\GetCustomerController::class)
-                ->name('tax-invoice-request.customer');
-
-            Route::get('brokerage-and-origination-invoice/suggested-target', BrokerageAndOriginationInvoice\SuggestedTargetController::class)
-                ->name('brokerage-and-origination-invoice.suggested-target');
-        });
-
-        Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
-        Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');
-
-        Route::prefix('calculators')->name('calculators.')->group(function () {
-            Route::post('ytd-wage', YTDWageCalculatorController::class)
-                ->name('ytd-wage');
-            Route::post('business-activity-statement', CalculateBasController::class)
-                ->name('business-activity-statement');
-            Route::post('business-activity-statement/download', DownloadBasController::class)
-                ->name('business-activity-statement.download');
-        });
-
-        Route::prefix('kyc')->name('kyc.')->group(function () {
-            Route::post('/search', KycSearchController::class)->name('search');
-
-            Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
-            Route::post('/', [KycLookupController::class, 'store'])->name('lookups.store');
-            Route::post('/{lookup}/applications', KycApplicationController::class)->name('lookups.applications.store');
-            Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
-        });
-
-        Route::resource('connector-types', ConnectorTypesController::class)->only('index');
-        Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
-
     });
 
     Route::middleware([
