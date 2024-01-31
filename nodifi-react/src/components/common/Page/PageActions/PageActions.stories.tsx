@@ -7,6 +7,7 @@ const meta = {
   component: PageActions,
   decorators: [],
   parameters: {
+    layout: 'none',
     design: {
       type: 'figma',
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=173-87890&mode=design&t=SunljwMh8tAJVcy5-0 ',
