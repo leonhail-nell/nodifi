@@ -19,6 +19,7 @@ use App\Lenders\Integrations\Macquarie\Enum\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Money\Money;
+use Brick\Math\RoundingMode;
 use Spatie\DataTransferObject\DataTransferObject;
 
 abstract class Quote extends DataTransferObject
@@ -84,7 +85,7 @@ abstract class Quote extends DataTransferObject
     {
         parent::__construct(array_merge($parameters, [
             'assetCost' => Money::make($parameters['assetCost']),
-            'assetCostGst' => Money::make($parameters['assetCostGst']),
+            'assetCostGst' => Money::make($parameters['assetCostGst'], RoundingMode::DOWN),
             'originationFee' => Money::make($parameters['originationFee']),
             'cashDeposit' => Money::make($parameters['cashDeposit']),
             'effectiveRate' => Money::make($parameters['effectiveRate']),

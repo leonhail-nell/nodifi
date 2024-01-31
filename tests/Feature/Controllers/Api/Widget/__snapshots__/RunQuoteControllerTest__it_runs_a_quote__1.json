@@ -4,8 +4,8 @@
         "lenderQuoteAlgorithmSlug": "nod-personal-wisr",
         "name": "Wisr PL",
         "monthlyPayment": {
-            "value": "1346.53",
-            "currency": "$1,346.53"
+            "value": "1346.54",
+            "currency": "$1,346.54"
         },
         "monthlyAccountFee": {
             "value": "0.00",

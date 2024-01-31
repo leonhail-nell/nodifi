@@ -341,12 +341,12 @@
                 "currency": "$0.00"
             },
             "commission": {
-                "value": "1176.37",
-                "currency": "$1,176.37"
+                "value": "1176.38",
+                "currency": "$1,176.38"
             },
             "totalCommission": {
-                "value": "1176.37",
-                "currency": "$1,176.37"
+                "value": "1176.38",
+                "currency": "$1,176.38"
             }
         }
     ],

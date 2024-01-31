@@ -6,6 +6,7 @@ namespace App\Nodifi\Money;
 
 use App\Data\MoneyData;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Money\Concerns\DecoratesMoney;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\Values\Schema;
 use Brick\Math\BigDecimal;
@@ -18,9 +19,13 @@ use InvalidArgumentException;
 
 /**
  * @mixin \Brick\Money\Money
+ *
+ * @method static \App\Nodifi\Money\Money make(\App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null $amount, $roundingMode = RoundingMode::HALF_EVEN)
  */
 class Money extends AbstractMoney implements HasOpenApiSchema
 {
+    use DecoratesMoney;
+
     use Makeable;
 
     private BaseMoney $money;
@@ -28,7 +33,7 @@ class Money extends AbstractMoney implements HasOpenApiSchema
     /**
      * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null  $amount
      */
-    public function __construct($amount)
+    public function __construct($amount, $roundingMode = RoundingMode::HALF_EVEN)
     {
         $amount = BigNumber::of(match (true) {
             is_null($amount) => 0,
@@ -37,7 +42,7 @@ class Money extends AbstractMoney implements HasOpenApiSchema
             default => $amount
         });
 
-        $this->money = BaseMoney::of($amount, Currency::of('AUD'), roundingMode: RoundingMode::DOWN);
+        $this->money = BaseMoney::of($amount, Currency::of('AUD'), roundingMode: $roundingMode);
     }
 
     public function add(Money ...$addends): Money
@@ -51,7 +56,7 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         }, $this->getAmount()));
     }
 
-    public function dividedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_UP): Money
+    public function dividedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): Money
     {
         return static::make($this->money->dividedBy($that, $roundingMode));
     }
@@ -61,17 +66,12 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         return $this->money->getAmount();
     }
 
-    public function getCurrency(): Currency
-    {
-        return $this->money->getCurrency();
-    }
-
     public function getMoney(): BaseMoney
     {
         return $this->money;
     }
 
-    public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_UP): Money
+    public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): Money
     {
         return static::make($this->money->multipliedBy($that, $roundingMode));
     }
@@ -111,50 +111,9 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         return (int) $this->getAmount()->toBigDecimal()->getIntegralPart();
     }
 
-    public function __call($name, $arguments)
+    public function toRational(): RationalMoney
     {
-        // Because the Money library requires passing of Money instances to its
-        // various methods we need to ensure we pass the underlying instance.
-        $arguments = static::normaliseArguments($arguments);
-
-        $result = $this->money->{$name}(...$arguments);
-
-        // But given our app code will always want an instance of Nodifi\Money,
-        // which is responsible for always using AUD, convert the other way.
-        if ($result instanceof BaseMoney) {
-            $result = new static($result);
-        }
-
-        return $result;
-    }
-
-    public function __toString(): string
-    {
-        return $this->money->__toString();
-    }
-
-    public static function __callStatic($name, $arguments)
-    {
-        $arguments = static::normaliseArguments($arguments);
-
-        $result = BaseMoney::{$name}(...$arguments);
-
-        // Given our app code will always want an instance of Nodifi\Money,
-        // which is responsible for always using AUD, convert Money back.
-        if ($result instanceof BaseMoney) {
-            $result = new static($result);
-        }
-
-        return $result;
-    }
-
-    private static function normaliseArguments(array $arguments = []): array
-    {
-        return array_map(fn ($argument) => match (true) {
-            $argument instanceof Money => $argument->getMoney(),
-            is_float($argument) => (string) $argument,
-            default => $argument
-        }, $arguments);
+        return new RationalMoney($this);
     }
 
     public static function openApiSchema(): Schema

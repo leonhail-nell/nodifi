@@ -59,4 +59,13 @@ class MoneyTest extends TestCase
             Money::make($money->jsonSerialize())
         );
     }
+
+    /** @test */
+    public function it_can_call_static_methods_on_base_class(): void
+    {
+        $this->assertEquals(
+            '8.00',
+            Money::min(Money::make(10), Money::make(8))->toDecimal()
+        );
+    }
 }

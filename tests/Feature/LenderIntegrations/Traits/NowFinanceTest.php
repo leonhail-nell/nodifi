@@ -186,7 +186,7 @@ it('correctly sets debts to be paid out yes', function () {
     $this->assertSame('Credit Card', $nfDebts['debt_payee_2']);
     $this->assertSame('123456.10', $nfDebts['debt_amount_2']);
     $this->assertSame('Credit Card', $nfDebts['debt_payee_3']);
-    $this->assertSame('123456.12', $nfDebts['debt_amount_3']);
+    $this->assertSame('123456.13', $nfDebts['debt_amount_3']);
 });
 
 it('returns current months only for length residence', function () {
