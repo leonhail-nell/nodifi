@@ -33,7 +33,7 @@ export const Steps = ({ steps, index }: { steps: number; index: number }) => {
                   height={'10px'}
                   width={'10px'}
                   borderRadius={'8px'}
-                  bgcolor={'gray'}
+                  bgcolor={(theme) => theme.palette.grey[300]}
                 />
               )}
             </ListItem>

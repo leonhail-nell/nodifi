@@ -232,5 +232,5 @@ export const SecuritiesTypeSelector = ({ onSelected }: SecuritiesTypeSelectorPro
     },
   ] as AccordionSelectorItem<TypeSelectorValue>[];
 
-  return <AccordionSelector items={securityTypes} onClick={onSelected} />;
+  return <AccordionSelector items={securityTypes} onClick={onSelected} collapsed />;
 };

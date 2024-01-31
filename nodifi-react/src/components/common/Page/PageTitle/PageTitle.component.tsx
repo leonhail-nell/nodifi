@@ -56,7 +56,7 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
         useFlexGap
       >
         {!!subtitle && (
-          <Typography variant="h4" color={(theme) => theme.palette.text.secondary}>
+          <Typography variant="h3" color={(theme) => theme.palette.text.secondary}>
             {subtitle}
           </Typography>
         )}
