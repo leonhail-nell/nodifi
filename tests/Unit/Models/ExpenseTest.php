@@ -35,6 +35,29 @@ it('identifies living expenses', function (callable $kind, bool $assertion): voi
     $this->assertSame($assertion, Expense::make(['kind_id' => $kind()])->isLivingExpenses());
 })->with('livingExpensesProvider');
 
+it('gets expense shared payment amount', function (?int $amount, float $expected) {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->creditCard()->create([
+        'payment_amount' => $amount,
+    ]);
+
+    $expense->people()->save(
+        Person::factory()->make()
+    );
+
+    $expense->people()->save(
+        Person::factory()->make()
+    );
+
+    expect($expense->isShared())->toBeTrue();
+    expect($expense->shared_payment_amount)->toBe($expected);
+})->with([
+    'Null' => [null, 0.0],
+    '$0' => [0, 0.0],
+    '$2000' => [2000, 1000.0],
+    '$123' => [123, 61.5],
+]);
+
 dataset('livingExpensesProvider', function () {
     return [
         'Living Expenses' => [fn () => KindsExpense::livingExpenses(), true],

@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
+use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -299,5 +300,16 @@ class Expense extends Model
     public function isOwnOutright(): bool
     {
         return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::ownOutright()) ?: false;
+    }
+
+    protected function sharedPaymentAmount(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make($this->payment_amount)
+                ->toRational()
+                ->dividedBy($this->people->count())
+                ->toMoney()
+                ->toFloat()
+        );
     }
 }

@@ -362,7 +362,7 @@ class Loan extends Model
             ($resource->expenses->bcsum(
                 fn (Expense $expense) => NormalisePaymentFrequency::make(
                     Frequency::tryFrom($expense->payment_frequency),
-                    $expense->payment_amount ?: 0,
+                    $expense->shared_payment_amount,
                 )->toMonthly()
             ));
     }
