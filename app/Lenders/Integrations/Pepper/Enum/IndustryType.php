@@ -64,11 +64,11 @@ class IndustryType extends Enum
             'manufacturing' => 'MANUFACTURING',
             'mining' => 'MINING',
             'otherServices' => 'OTHER SERVICES',
-            'professionalScientificAndTechnicalServices' => 'PROFESSIONAL SCIENTIFIC AND TECHNICAL SERVICES',
+            'professionalScientificAndTechnicalServices' => 'PROFESSIONAL, SCIENTIFIC AND TECHNICAL SERVICES',
             'publicAdministrationAndSafety' => 'PUBLIC ADMINISTRATION AND SAFETY',
             'rentalHiringAndRealEstateServices' => 'RENTAL HIRING AND REAL ESTATE SERVICES',
             'retailTrade' => 'RETAIL TRADE',
-            'transportPostalAndWarehousing' => 'TRANSPORT POSTAL AND WAREHOUSING',
+            'transportPostalAndWarehousing' => 'TRANSPORT, POSTAL AND WAREHOUSING',
             'wholesaleTrade' => 'WHOLESALE TRADE',
         ];
     }
