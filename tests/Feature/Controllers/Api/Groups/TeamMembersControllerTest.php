@@ -136,4 +136,4 @@ describe('Team Members Endpoint', function () {
         getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertOk();
     });
-})->only();
+});
