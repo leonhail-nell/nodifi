@@ -35,7 +35,7 @@
                         "tokenUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token",
                         "refreshUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token\/refresh",
                         "scopes": {
-                            "read:team-members": "Read team members for a broker group."
+                            "groups:team-members.read": "Read team members for a broker group."
                         }
                     }
                 }

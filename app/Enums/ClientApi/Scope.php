@@ -6,5 +6,5 @@ namespace App\Enums\ClientApi;
 
 enum Scope: string
 {
-    case ReadTeamMembers = 'read:team-members';
+    case ReadTeamMembers = 'groups:team-members.read';
 }

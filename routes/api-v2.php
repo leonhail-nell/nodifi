@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
@@ -31,7 +32,9 @@ Route::middleware([
     // Client credentials routes.
     Route::middleware('client')->prefix('client')->name('client.')->group(function () {
         Route::prefix('groups')->name('groups.')->group(function () {
-            Route::get('{group:id}/team-members', TeamMembersController::class)->name('team-members');
+            Route::get('{group:id}/team-members', TeamMembersController::class)
+                ->name('team-members')
+                ->middleware('client:'.Scope::ReadTeamMembers->value);
         });
     });
 

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Auth\MyCrmGuard;
+use App\Enums\ClientApi\Scope;
 use App\Policies\TenantPolicy;
 use App\Policies\UserPolicy;
 use App\Tenant;
@@ -42,6 +43,10 @@ class AuthServiceProvider extends ServiceProvider
 
         // expiry
         Passport::tokensExpireIn(now()->addMinutes(5));
+
+        Passport::tokensCan([
+            Scope::ReadTeamMembers->value => 'Read broker team members in a group.',
+        ]);
 
         Route::group([
             'as' => 'passport.',

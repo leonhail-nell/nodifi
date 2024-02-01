@@ -2,6 +2,7 @@
 
 namespace Tests\Concerns;
 
+use App\Enums\ClientApi\Scope;
 use App\User;
 use Illuminate\Support\Facades\App;
 use Laravel\Passport\Client;
@@ -34,7 +35,7 @@ trait AuthenticatesApiUsers
      * @param  \Laravel\Passport\Client  $client  If no client provided, a new one will be created
      * @return array<string, string>
      */
-    public function authenticateAsGuest(Client $client = null): array
+    public function authenticateAsGuest(Client $client = null, ?Scope $scope = null): array
     {
         $client ??= $this->createClient();
 
@@ -43,6 +44,7 @@ trait AuthenticatesApiUsers
                 'client_id' => $client->id,
                 'client_secret' => $client->secret,
                 'grant_type' => 'client_credentials',
+                'scope' => $scope?->value ?: '',
             ])
             ->json('access_token');
 

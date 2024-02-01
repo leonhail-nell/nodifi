@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Authentication;
 
+use App\Enums\ClientApi\Scope;
 use App\Models\Application\Group;
 use App\User;
 use Firebase\JWT\JWT;
@@ -53,9 +54,9 @@ describe('V2 API Authentication', function () {
             ->assertOk();
     });
 
-    it('allows a Passport token to access a client credentials v2 endpoint', function () {
+    it('disallows a Passport token to access a client credentials v2 endpoint', function () {
         getJson(route('api.v2.client.groups.team-members', Group::first()), $this->authenticateAs($this->resolveActor('user')))
-            ->assertOk();
+            ->assertForbidden();
     });
 
     it('disallows a client credentials user to access a v2 endpoint', function () {
@@ -69,7 +70,7 @@ describe('V2 API Authentication', function () {
     });
 
     it('allows a client credentials user to access a client credentials endpoint', function () {
-        getJson(route('api.v2.client.groups.team-members', Group::first()), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', Group::first()), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertOk();
     });
 

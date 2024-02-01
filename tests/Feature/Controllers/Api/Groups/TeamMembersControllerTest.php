@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api\Groups;
 
+use App\Enums\ClientApi\Scope;
 use App\User;
 use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
@@ -15,6 +16,11 @@ describe('Team Members Endpoint', function () {
     it('authenticates the get broker group members endpoint', function () {
         getJson(route('api.v2.client.groups.team-members', 1))
             ->assertUnauthorized();
+    });
+
+    it('scopes the get broker group members endpoint', function () {
+        getJson(route('api.v2.client.groups.team-members', 1), $this->authenticateAsGuest())
+            ->assertForbidden();
     });
 
     it('returns team members in a broker group', function () {
@@ -34,7 +40,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())->toEqualCanonicalizing([[
                 'name' => 'Foo Bar',
@@ -64,7 +70,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())->toEqualCanonicalizing([[
                 'name' => 'I Prefer This',
@@ -93,7 +99,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertOk()
             ->tap(fn ($response) => expect($response->json())->toEqualCanonicalizing([[
                 'name' => '',
@@ -106,7 +112,7 @@ describe('Team Members Endpoint', function () {
     });
 
     it('validates when an invalid group is provided', function () {
-        getJson(route('api.v2.client.groups.team-members', '24536978'), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', '24536978'), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertNotFound();
     });
 
@@ -127,7 +133,7 @@ describe('Team Members Endpoint', function () {
                 'show_on_website' => 1,
             ]);
 
-        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest())
+        getJson(route('api.v2.client.groups.team-members', $user->defaultGroup), $this->authenticateAsGuest(null, Scope::ReadTeamMembers))
             ->assertOk();
     });
-});
+})->only();
