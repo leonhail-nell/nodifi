@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Lenders\Integrations\Money3\DataTransferObjects\Applicant\Employment;
 use App\Lenders\Integrations\Money3\Enum\IndustryType;
+use App\Lenders\Integrations\Money3\Enum\Occupation;
 use App\Lenders\Integrations\Money3\Enum\ProfitType;
 use App\Models\Application\Income;
 use Illuminate\Support\Arr;
@@ -130,5 +131,54 @@ it('correctly sets se industry type', function () {
     EnumAssertions::assertSameEnum(IndustryType::designDirectionAndCreativeManagement(), $employment->seIndustryType);
 });
 
+it('correctly maps occupation enum', function (
+    callable $occupation,
+    string $expected
+) {
+    $this->application->primaryApplicant()->incomes()->delete();
+    $income = $this->application->primaryApplicant()->incomes()->save(
+        Income::factory()->for($this->application)->currentPaygEmployment()->make([
+            'lender' => [
+                'money3' => [
+                    'industry' => 'Design, Direction and Creative Management',
+                    'occupation' => $occupation(),
+                ],
+            ],
+        ])
+    );
+
+    $employment = Employment::fromModel($income);
+
+    expect((string) $employment->occupation)->toBe($expected);
+
+})->with('occupationProvider');
+
 dataset('employerNameProvider', function () {
+});
+
+dataset('occupationProvider', function () {
+    yield 'Security Guard: Armed' => [
+        fn () => Occupation::securityGuardArmed(),
+        'Security Guard: Armed',
+    ];
+
+    yield 'Security Guard: Unarmed' => [
+        fn () => Occupation::securityGuardUnarmed(),
+        'Security Guard: Unarmed',
+    ];
+
+    yield 'Gymnasium: Instructor - Full-Time' => [
+        fn () => Occupation::gymnasiumInstructorFullTime(),
+        'Gymnasium: Instructor - Full-Time',
+    ];
+
+    yield 'Funeral Parlour: Director/Undertaker' => [
+        fn () => Occupation::funeralParlourDirectorUndertaker(),
+        'Funeral Parlour: Director/Undertaker',
+    ];
+
+    yield 'Funeral Parlour: Driver/Pallbearer' => [
+        fn () => Occupation::funeralParlourDriverPallbearer(),
+        'Funeral Parlour: Driver/Pallbearer',
+    ];
 });
