@@ -12,3 +12,4 @@ export * from './quotes';
 export * from './references';
 export * from './securities';
 export * from './simplekyc';
+export * from './textEditorField';
