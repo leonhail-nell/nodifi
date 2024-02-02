@@ -1,6 +1,6 @@
 import { YTDPayCalculatorFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
-import { formatCurrency } from '@/utils';
+import { transformCurrencyToStringNumeric } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
 
@@ -12,7 +12,7 @@ export const useYTDPayCalculator = (formData?: YTDPayCalculatorFormSchemaType) =
     type: formData?.type,
     financial_year_start: formData?.financialYearStart,
     paid_to_date: formData?.paidToDate ? format(formData.paidToDate, 'yyyy-MM-dd') : null,
-    income: formatCurrency(formData?.income || ''),
+    income: transformCurrencyToStringNumeric(formData?.income || '0'),
   };
 
   return useQuery<{ data: App.Calculators.Data.YTDWageCalculatorOutput }>({
