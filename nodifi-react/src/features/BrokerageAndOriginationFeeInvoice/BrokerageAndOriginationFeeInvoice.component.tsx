@@ -63,7 +63,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
     (newInvoiceType: TypeOfEnumsDocumentsBrokerageAndOriginationInvoiceType) => {
       const newPrice =
         newInvoiceType === EnumsDocumentsBrokerageAndOriginationInvoiceType.Brokerage
-          ? application?.loan?.actualBrokerFee.value
+          ? application?.loan?.actualBrokerCommission.value
           : application?.loan?.originationFee.value;
 
       setValue('invoiceType', newInvoiceType);

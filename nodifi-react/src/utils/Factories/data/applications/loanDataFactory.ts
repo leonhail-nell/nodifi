@@ -59,7 +59,7 @@ class Factory extends BaseFactory<App.Data.Applications.LoanData> {
   public withOriginationAndBrokerage(): this {
     return this.afterCreate((loan) => ({
       ...loan,
-      actualBrokerFee: MoneyDataFactory.create({
+      actualBrokerCommission: MoneyDataFactory.create({
         value: '110.00',
         currency: '$110.00',
       }),
