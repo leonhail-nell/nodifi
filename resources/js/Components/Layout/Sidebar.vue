@@ -5,6 +5,7 @@ import { navConfig, toolConfig } from '@/Layouts/NavConfig';
 import { PowerIcon } from '@heroicons/vue/20/solid';
 import { XMarkIcon } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
+import { isBoolean } from 'lodash';
 import Button from 'primevue/button';
 import { ref } from 'vue';
 
@@ -52,6 +53,7 @@ const selectedNavItem = ref<string | null>(null);
                     v-for="item in navConfig(user)"
                     :key="item.label"
                     :selected="selectedNavItem"
+                    v-show="isBoolean(item.visible) ? item.visible : true"
                   />
                 </div>
               </ul>

@@ -205,6 +205,10 @@ it('can store quote setting', function (): void {
 it('returns quote setting', function (): void {
     $user = $this->resolveActor('user');
 
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
     $quote = QuoteSetting::factory()->withQuote()->forJetski()->create(['id' => 1, 'user_id' => $user->id]);
 
     $this
@@ -265,6 +269,10 @@ it('can edit quote setting', function (): void {
 
     $user = $this->resolveActor('user');
 
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
     $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
         'id' => 1,
         'user_id' => $user->id,
@@ -319,6 +327,10 @@ it('returns 403 when deleting quote setting', function (): void {
 it('can delete quote setting', function (): void {
     $user = $this->resolveActor('user');
 
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
     $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
         'id' => 1,
         'user_id' => $user->id,
@@ -356,6 +368,10 @@ it('can generate a pdf', function (): void {
     Storage::fake();
 
     $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
 
     $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
         'id' => 1,

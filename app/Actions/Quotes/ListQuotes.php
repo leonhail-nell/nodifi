@@ -16,7 +16,7 @@ class ListQuotes
     public function __invoke(ListApplicationsRequest $request, int $template = 0)
     {
         $quotes = QuoteSetting::with('owner')
-            ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()))
+            ->accessible($request->user())
             ->where(fn ($query) => $query
                 ->when($template,
                     fn ($query, $template) => $query->where('template', $template),

@@ -6,6 +6,7 @@ use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
@@ -214,5 +215,13 @@ class QuoteSetting extends Model
         })->get());
 
         return $records;
+    }
+
+    public function scopeAccessible(Builder $query, User $user)
+    {
+        $query->whereHas(
+            'owner',
+            fn ($query) => $query->active()->accessible($user)
+        );
     }
 }

@@ -17,6 +17,7 @@ use App\Data\Quotes\ResultData;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\TermRequested;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Quotes\EditQuoteRequest;
 use App\Http\Requests\Api\Quotes\GenerateQuotePDFRequest;
 use App\Http\Requests\Api\Quotes\ListQuotesRequest;
@@ -35,10 +36,9 @@ use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
 use Illuminate\Http\Response as HttpResponse;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
-class QuotesController
+class QuotesController extends Controller
 {
     #[Operation('Read Quotes')]
     #[Tag('Quotes')]
@@ -46,6 +46,8 @@ class QuotesController
     #[Response(QuoteSettingData::class, isPaginated: true)]
     public function index(ListQuotesRequest $request, ListQuotes $listQuotes)
     {
+        $this->authorize('viewAny', QuoteSetting::class);
+
         return $listQuotes($request, $request->integer('template'));
     }
 
@@ -77,15 +79,7 @@ class QuotesController
     #[Response(QuoteSettingDetailedData::class)]
     public function show(QuoteSetting $quoteSetting, GetAccessibleUsers $getAccessibleUsers)
     {
-        abort_unless(
-            Auth::user()->id === $quoteSetting->user_id ||
-            $getAccessibleUsers
-                ->__invoke(Auth::user())
-                ->toCollection()
-                ->pluck('id')
-                ->contains($quoteSetting->user_id),
-            403
-        );
+        $this->authorize('view', $quoteSetting);
 
         return QuoteSettingDetailedData::fromQuoteSetting($quoteSetting);
     }
@@ -96,15 +90,7 @@ class QuotesController
     #[Response(QuoteSettingDetailedData::class)]
     public function edit(QuoteSetting $quoteSetting, EditQuoteRequest $request, EditQuote $editQuote, GetAccessibleUsers $getAccessibleUsers, QuoteController $proxy)
     {
-        abort_unless(
-            Auth::user()->id === $quoteSetting->user_id ||
-            $getAccessibleUsers
-                ->__invoke(Auth::user())
-                ->toCollection()
-                ->pluck('id')
-                ->contains($quoteSetting->user_id),
-            403
-        );
+        $this->authorize('update', $quoteSetting);
 
         /** @var QuoteSetting $newQuoteSetting */
         $newQuoteSetting = $editQuote(
@@ -158,15 +144,7 @@ class QuotesController
     ])]
     public function generatePDF(QuoteSetting $quoteSetting, GenerateQuotePDF $generateQuotePDF, GenerateQuotePDFRequest $request, GetAccessibleUsers $getAccessibleUsers)
     {
-        abort_unless(
-            Auth::user()->id === $quoteSetting->user_id ||
-            $getAccessibleUsers
-                ->__invoke(Auth::user())
-                ->toCollection()
-                ->pluck('id')
-                ->contains($quoteSetting->user_id),
-            403
-        );
+        $this->authorize('view', $quoteSetting);
 
         return $generateQuotePDF($quoteSetting->id, $request->input('lenders'));
     }
@@ -176,6 +154,8 @@ class QuotesController
     #[Response(description: 'Returns an empty 200 response on success.')]
     public function destroy(QuoteSetting $quoteSetting, DeleteQuote $deleteQuote)
     {
+        $this->authorize('delete', $quoteSetting);
+
         return $deleteQuote($quoteSetting);
     }
 }

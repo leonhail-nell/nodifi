@@ -25,7 +25,15 @@ import { route } from 'momentum-trail';
 function navConfig(user: App.Data.UserData): NavItemType[] {
   return [
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
-    { id: '1', href: '/quotes', linkElement: Link, label: 'Quotes', children: [], icon: ChatBubbleLeftEllipsisIcon },
+    {
+      id: '1',
+      href: '/quotes',
+      linkElement: Link,
+      label: 'Quotes',
+      children: [],
+      icon: ChatBubbleLeftEllipsisIcon,
+      visible: features.selectQuote(user),
+    },
     {
       id: '2',
       href: '#',
