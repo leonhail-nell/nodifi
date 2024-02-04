@@ -136,8 +136,12 @@ export const SecuritiesBrokerIndex = () => {
             <TableHead>
               <TableRow>
                 <TableCell>Description</TableCell>
-                <TableCell align="right">Purchase Price</TableCell>
-                <TableCell align="right">Loan Amount</TableCell>
+                <TableCell align="right" width={180}>
+                  Purchase Price
+                </TableCell>
+                <TableCell align="right" width={180}>
+                  Loan Amount
+                </TableCell>
                 <TableCell />
               </TableRow>
             </TableHead>
