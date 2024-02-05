@@ -56,7 +56,7 @@ class RunQuote
             'loan_product' => $request->loanProduct()->value,
             'name' => $request->name(),
             'nvic' => $request->nvic(),
-            'payment_terms' => $request->paymentTerms()?->value,
+            'payment_terms' => $request->paymentTerms()->value,
             'payout_amount' => $request->payoutAmount(),
             'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
             'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value

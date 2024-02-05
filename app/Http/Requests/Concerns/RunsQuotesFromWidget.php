@@ -169,9 +169,9 @@ trait RunsQuotesFromWidget
         return 0;
     }
 
-    public function paymentTerms(): ?PaymentTerm
+    public function paymentTerms(): PaymentTerm
     {
-        return null;
+        return PaymentTerm::inArrears();
     }
 
     public function vehicleKnown(): ?bool

@@ -11,9 +11,11 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\LoanProduct;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
+use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
@@ -74,10 +76,21 @@ it('lists quotes', function (): void {
 });
 
 it('can run quote', function (): void {
-    $this->mockGuzzle([
-        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
-        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
-    ]);
+    $this->mockGuzzle(
+        responses: [
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+        ],
+        middleware: [
+            Middleware::tap(before: function (RequestInterface $request) {
+                if ($request->getUri()->getPath() === '/v1/quotes/run') {
+                    parse_str((string) $request->getBody(), $body);
+
+                    expect($body)->toMatchSnapshot();
+                }
+            }),
+        ],
+    );
 
     $user = $this->resolveActor('admin');
 
@@ -143,10 +156,23 @@ it('can run quote', function (): void {
 });
 
 it('can store quote setting', function (): void {
-    $this->mockGuzzle([
-        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
-        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
-    ]);
+    $this->mockGuzzle(
+        responses: [
+            new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+            new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+        ],
+        middleware: [
+            Middleware::tap(before: function (RequestInterface $request) {
+                if ($request->getUri()->getPath() === '/v1/quotes/run') {
+                    parse_str((string) $request->getBody(), $body);
+
+                    unset($body['guid']);
+
+                    expect($body)->toMatchSnapshot();
+                }
+            }),
+        ],
+    );
 
     $user = $this->resolveActor('admin');
 

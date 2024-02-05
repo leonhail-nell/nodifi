@@ -122,9 +122,9 @@ trait CreatesQuote
         return boolval($this->input('nvic'));
     }
 
-    public function paymentTerms(): ?PaymentTerm
+    public function paymentTerms(): PaymentTerm
     {
-        return $this->input('paymentTerms') ? PaymentTerm::from($this->input('paymentTerms')) : null;
+        return PaymentTerm::tryFrom($this->input('paymentTerms')) ?: PaymentTerm::inArrears();
     }
 
     public function nvic(): ?string

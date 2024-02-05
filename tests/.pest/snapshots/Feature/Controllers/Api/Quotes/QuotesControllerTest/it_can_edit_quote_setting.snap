@@ -17,7 +17,7 @@
     "amountRequired": 10000,
     "balloonRequested": 0,
     "termRequested": "12",
-    "paymentTerms": "",
+    "paymentTerms": "In Arrears",
     "dateOfBirth": "2020-01-01",
     "employmentType": "Full-Time",
     "residentialStatus": "Boarder",

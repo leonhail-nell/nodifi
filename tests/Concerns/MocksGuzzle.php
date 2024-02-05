@@ -10,13 +10,19 @@ trait MocksGuzzle
 {
     /**
      * @param  \GuzzleHttp\Psr7\Response[]  $responses
+     * @param  \GuzzleHttp\Middleware[]  $middleware
      */
-    public function mockGuzzle(array $responses = []): void
+    public function mockGuzzle(array $responses = [], array $middleware = []): void
     {
         $mock = new MockHandler($responses);
 
-        $handler = HandlerStack::create($mock);
-        $client = new Client(['handler' => $handler]);
+        $stack = HandlerStack::create($mock);
+
+        foreach ($middleware as $m) {
+            $stack->push($m);
+        }
+
+        $client = new Client(['handler' => $stack]);
 
         $this->app->instance(Client::class, $client);
     }

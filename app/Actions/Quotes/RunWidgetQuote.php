@@ -42,6 +42,7 @@ class RunWidgetQuote
             'employment_type' => $request->employmentStatus()->value,
             'term_current_employment' => $request->termCurrentEmployment(),
             'credit_history' => $request->creditStatus()->value,
+            'payment_terms' => $request->paymentTerms()->value,
             'property_owner' => YesNo::fromBooleanValue($request->residentialStatus()->isPropertyOwner())->value,
             'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
             'vehicle_purchase_price' => $request->amountRequired(),

@@ -119,9 +119,7 @@ class QuotesController extends Controller
             businessIncomeVerificationMethod: $request->businessIncomeVerificationMethod
                 ? IncomeVerificationMethod::from($request->businessIncomeVerificationMethod)
                 : null,
-            paymentTerms: $request->paymentTerms
-                ? PaymentTerm::from($request->paymentTerms)
-                : null,
+            paymentTerms: PaymentTerm::tryFrom($request->input('paymentTerms')) ?: PaymentTerm::inArrears(),
             creditScoreRange: $request->creditScoreRange,
             dateOfBirth: Date::parse($request->dateOfBirth),
             customerDiscountRate: $request->customerDiscountRate,

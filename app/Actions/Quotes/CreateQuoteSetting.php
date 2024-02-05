@@ -58,7 +58,7 @@ class CreateQuoteSetting
             'requested_writing_rate' => $request->preferredRate(),
             'customer_discount_rate' => $this->customerDiscountPercentage($request),
             'requested_broker_fee' => $request->requestedBrokerFee() ?: 0,
-            'payment_terms' => $request->paymentTerms()?->value,
+            'payment_terms' => $request->paymentTerms()->value,
             'nvic' => $request->nvic(),
             'business_income_verification_method' => $request->businessIncomeVerificationMethod()?->value,
             'trade_value' => $request->tradeInValue(),

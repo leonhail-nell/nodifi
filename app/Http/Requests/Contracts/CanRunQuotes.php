@@ -69,7 +69,7 @@ interface CanRunQuotes
 
     public function tradeInValue(): int;
 
-    public function paymentTerms(): ?PaymentTerm;
+    public function paymentTerms(): PaymentTerm;
 
     public function vehicleKnown(): ?bool;
 
