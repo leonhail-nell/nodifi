@@ -7,7 +7,6 @@ use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
 use App\Listeners\EventLogEventSubscriber;
 use App\Listeners\FlowEventSubscriber;
-use App\Listeners\GroupEventSubscriber;
 use App\Listeners\QuoteSettingEventSubscriber;
 use App\Listeners\SalesforceEventSubscriber;
 use App\Listeners\SalesforceEventSubscriberNonQueue;
@@ -56,7 +55,6 @@ class EventServiceProvider extends ServiceProvider
         ApplicationEventSubscriber::class,
         PriceMyCarEventSubscriber::class,
         StepEventSubscriber::class,
-        GroupEventSubscriber::class,
         QuoteSettingEventSubscriber::class,
         CommitmentEventSubscriber::class,
         CarBuyersEventSubscriber::class,

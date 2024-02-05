@@ -23,3 +23,21 @@ it('returns a null logo for a group when there is no logo', function () {
 
     expect($group->logoPath())->toBeNull();
 });
+
+it('sets the default group slug to the group id', function () {
+    $group = Group::create([
+        'name' => 'Testing',
+    ]);
+
+    expect($group)->slug->toBe($group->id);
+});
+
+it('uses the slug when specified', function () {
+    // Slug is not fillable, so this would be an explicit execution
+    $group = Group::forceCreate([
+        'name' => 'Testing',
+        'slug' => 'some-testing',
+    ]);
+
+    expect($group)->slug->toBe('some-testing');
+});
