@@ -8,6 +8,7 @@ use App\Models\Application as Models;
 use App\Models\Webhooks\WebhookNotification;
 use App\Models\Webhooks\WebhookSubscription;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Prompts\Progress;
 use function Laravel\Prompts\info;
@@ -101,6 +102,16 @@ class MigrateFamResourcesToSnowflakes extends SnowflakeMigrationCommand
                             $snowflake = $model->newUniqueId();
 
                             $model->forceFill(['id' => $snowflake])->save();
+
+                            // Loans are linked to applicants on the parts table
+                            if ($model instanceof Models\Loan) {
+                                DB::table('parts')->where([
+                                    'parent_partable_id' => $id,
+                                    'parent_partable_type' => 'loans',
+                                ])->update([
+                                    'parent_partable_id' => $snowflake,
+                                ]);
+                            }
 
                             $this->recordMigration($id, $snowflake);
 
