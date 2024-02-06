@@ -3,11 +3,10 @@
 declare(strict_types=1);
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\Title;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\YesNo;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
-use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -34,8 +33,8 @@ it('can access lender field data', function () {
         'nature_of_business' => 'testing things',
         'lender' => [
             'pepper' => [
-                'industry' => IndustryType::financialAndInsuranceServices(),
-                'previousIndustry' => IndustryType::accommodationAndFoodServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
+                'previousIndustry' => IndustryType::AccommodationAndFoodServices->value,
                 'title' => Title::director,
                 'firstName' => 'The First Name',
                 'lastName' => 'The Last Name',
@@ -54,9 +53,8 @@ it('can access lender field data', function () {
     $this->assertSame(YesNo::yes->value, $business->lender->pepper->isAuthorisedSignatory->value);
     $this->assertSame(Title::director->value, $business->lender->pepper->title->value);
 
-    EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
-    EnumAssertions::assertSameEnum(IndustryType::accommodationAndFoodServices(), $business->lender->pepper->previousIndustry);
-
+    expect($business->lender->pepper->industry)->toBe(IndustryType::FinancialAndInsuranceServices);
+    expect($business->lender->pepper->previousIndustry)->toBe(IndustryType::AccommodationAndFoodServices);
     expect($business->lender->pepper->toArray())->toMatchSnapshot();
 });
 
@@ -66,8 +64,8 @@ it('can update lender field data', function () {
         'nature_of_business' => 'testing things',
         'lender' => [
             'pepper' => [
-                'industry' => IndustryType::financialAndInsuranceServices(),
-                'previousIndustry' => IndustryType::accommodationAndFoodServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
+                'previousIndustry' => IndustryType::AccommodationAndFoodServices->value,
                 'title' => Title::director,
                 'firstName' => 'The First Name',
                 'lastName' => 'The Last Name',
@@ -79,8 +77,8 @@ it('can update lender field data', function () {
     ]);
 
     $business->nature_of_business = 'testing different things';
-    $business->lender->pepper->industry = IndustryType::mining();
-    $business->lender->pepper->previousIndustry = IndustryType::manufacturing();
+    $business->lender->pepper->industry = IndustryType::Mining;
+    $business->lender->pepper->previousIndustry = IndustryType::Manufacturing;
     $business->lender->pepper->title = Title::secretary;
     $business->lender->pepper->firstName = 'First Name';
     $business->lender->pepper->lastName = 'Last Name';
@@ -88,8 +86,8 @@ it('can update lender field data', function () {
     $business->lender->pepper->email = 'the.email.again@test.com';
     $business->lender->pepper->isAuthorisedSignatory = YesNo::no;
 
-    EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
-    EnumAssertions::assertSameEnum(IndustryType::manufacturing(), $business->lender->pepper->previousIndustry);
+    expect($business->lender->pepper->industry)->toBe(IndustryType::Mining);
+    expect($business->lender->pepper->previousIndustry)->toBe(IndustryType::Manufacturing);
 
     $this->assertSame('testing different things', $business->lender->pepper->mainBusinessActivity);
     $this->assertSame('First Name', $business->lender->pepper->firstName);
@@ -101,8 +99,8 @@ it('can update lender field data', function () {
 
     $business->save();
 
-    EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
-    EnumAssertions::assertSameEnum(IndustryType::manufacturing(), $business->lender->pepper->previousIndustry);
+    expect($business->lender->pepper->industry)->toBe(IndustryType::Mining);
+    expect($business->lender->pepper->previousIndustry)->toBe(IndustryType::Manufacturing);
 
     $this->assertSame('testing different things', $business->fresh()->lender->pepper->mainBusinessActivity);
 });
@@ -112,8 +110,8 @@ it('can set a lender field null', function () {
         'nature_of_business' => 'testing things',
         'lender' => [
             'pepper' => [
-                'industry' => IndustryType::financialAndInsuranceServices(),
-                'previousIndustry' => IndustryType::accommodationAndFoodServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
+                'previousIndustry' => IndustryType::AccommodationAndFoodServices->value,
                 'title' => Title::director,
                 'firstName' => 'The First Name',
                 'lastName' => 'The Last Name',
@@ -126,8 +124,8 @@ it('can set a lender field null', function () {
 
     $this->assertInstanceOf(LenderBusiness::class, $business->lender);
 
-    EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
-    EnumAssertions::assertSameEnum(IndustryType::accommodationAndFoodServices(), $business->lender->pepper->previousIndustry);
+    expect($business->lender->pepper->industry)->toBe(IndustryType::FinancialAndInsuranceServices);
+    expect($business->lender->pepper->previousIndustry)->toBe(IndustryType::AccommodationAndFoodServices);
 
     $this->assertSame('The First Name', $business->lender->pepper->firstName);
     $this->assertSame('The Last Name', $business->lender->pepper->lastName);
@@ -172,8 +170,8 @@ it('can persist a lender field as null', function () {
         'nature_of_business' => 'testing things',
         'lender' => [
             'pepper' => [
-                'industry' => IndustryType::financialAndInsuranceServices(),
-                'previousIndustry' => IndustryType::accommodationAndFoodServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
+                'previousIndustry' => IndustryType::AccommodationAndFoodServices->value,
                 'title' => Title::director,
                 'firstName' => 'The First Name',
                 'lastName' => 'The Last Name',

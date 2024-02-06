@@ -3,14 +3,13 @@
 declare(strict_types=1);
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use CloudCreativity\LaravelJsonApi\Testing\MakesJsonApiRequests;
 use Illuminate\Http\Response;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
-use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
 uses(
@@ -63,7 +62,7 @@ it('can display lender fields', function () {
             'nature_of_business' => 'testing things',
             'lender' => [
                 'pepper' => [
-                    'industry' => IndustryType::financialAndInsuranceServices(),
+                    'industry' => IndustryType::FinancialAndInsuranceServices->value,
                 ],
             ],
         ]);
@@ -73,7 +72,7 @@ it('can display lender fields', function () {
         ->doRead($business->id)
         ->tap(function (TestResponse $r) {
             expect($r->json('data.attributes.lender.pepper.mainBusinessActivity'))->toBe('testing things');
-            expect($r->json('data.attributes.lender.pepper.industry'))->toBe(IndustryType::financialAndInsuranceServices()->value);
+            expect($r->json('data.attributes.lender.pepper.industry'))->toBe(IndustryType::FinancialAndInsuranceServices->value);
         })
         ->assertStatus(Response::HTTP_OK);
 });
@@ -90,7 +89,7 @@ it('can set lender fields', function () {
                 'nature_of_business' => 'testing things',
                 'lender' => [
                     'pepper' => [
-                        'industry' => (string) IndustryType::financialAndInsuranceServices(),
+                        'industry' => IndustryType::FinancialAndInsuranceServices->value,
                     ],
                 ],
             ],
@@ -105,7 +104,7 @@ it('can set lender fields', function () {
         ])
         ->tap(function (TestResponse $r) {
             expect($r->json('data.attributes.lender.pepper.mainBusinessActivity'))->toBe('testing things');
-            expect($r->json('data.attributes.lender.pepper.industry'))->toBe(IndustryType::financialAndInsuranceServices()->value);
+            expect($r->json('data.attributes.lender.pepper.industry'))->toBe(IndustryType::FinancialAndInsuranceServices->value);
         })
         ->assertStatus(Response::HTTP_CREATED);
 
@@ -113,7 +112,7 @@ it('can set lender fields', function () {
         expect($business->lender)->toBeInstanceOf(LenderBusiness::class);
 
         expect($business->lender->pepper->mainBusinessActivity)->toBe('testing things');
-        EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $business->lender->pepper->industry);
+        expect($business->lender->pepper->industry)->toBe(IndustryType::FinancialAndInsuranceServices);
     });
 });
 
@@ -124,7 +123,7 @@ it('can update lender field data', function () {
             'nature_of_business' => 'testing things',
             'lender' => [
                 'pepper' => [
-                    'industry' => IndustryType::financialAndInsuranceServices(),
+                    'industry' => IndustryType::FinancialAndInsuranceServices->value,
                 ],
             ],
         ]);
@@ -138,21 +137,20 @@ it('can update lender field data', function () {
                 'nature_of_business' => 'businessy things',
                 'lender' => [
                     'pepper' => [
-                        'industry' => (string) IndustryType::mining(),
+                        'industry' => IndustryType::Mining->value,
                     ],
                 ],
             ],
         ])
         ->tap(function (TestResponse $r) {
             expect($r->json('data.attributes.lender.pepper.mainBusinessActivity'))->toBe('businessy things');
-            expect($r->json('data.attributes.lender.pepper.industry'))->toBe(IndustryType::mining()->value);
+            expect($r->json('data.attributes.lender.pepper.industry'))->toBe(IndustryType::Mining->value);
         })
         ->assertStatus(Response::HTTP_OK);
 
     tap($business->fresh(), function (Business $business) {
         expect($business->lender->pepper->mainBusinessActivity)->toBe('businessy things');
-
-        EnumAssertions::assertSameEnum(IndustryType::mining(), $business->lender->pepper->industry);
+        expect($business->lender->pepper->industry)->toBe(IndustryType::Mining);
     });
 });
 

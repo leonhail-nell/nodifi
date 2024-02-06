@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\AdditionalApplicants\OrganisationDetail;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\Title;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\YesNo;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use Tests\TenantedTestCase;
@@ -24,8 +24,8 @@ it('correctly maps organisation details', function () {
         'date_registered_abn' => '2010-10-02',
         'lender' => [
             'pepper' => [
-                'industry' => IndustryType::financialAndInsuranceServices(),
-                'previousIndustry' => IndustryType::accommodationAndFoodServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
+                'previousIndustry' => IndustryType::AccommodationAndFoodServices->value,
                 'title' => Title::director,
                 'firstName' => 'The First Name',
                 'lastName' => 'The Last Name',
@@ -52,8 +52,8 @@ it('ommits authorised signatory details to null if not authorised', function () 
         'date_registered_abn' => '2010-10-02',
         'lender' => [
             'pepper' => [
-                'industry' => IndustryType::financialAndInsuranceServices(),
-                'previousIndustry' => IndustryType::accommodationAndFoodServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
+                'previousIndustry' => IndustryType::AccommodationAndFoodServices->value,
                 'title' => Title::director,
                 'firstName' => 'The First Name',
                 'lastName' => 'The Last Name',

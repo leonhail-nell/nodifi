@@ -6,7 +6,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Additio
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\AdditionalApplicants\OrganisationDetail\AuthorisedSignatoryDetail;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Models\Application\Business;
 
 class OrganisationDetail extends DataTransferObject

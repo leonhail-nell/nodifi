@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields;
 
 use App\DataTransferObjects\Lender\Contracts\BuildsFromAttributes;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\Title;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\YesNo;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Business extends DataTransferObject implements BuildsFromAttributes
@@ -33,9 +33,9 @@ class Business extends DataTransferObject implements BuildsFromAttributes
     public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
-            'industry' => IndustryType::tryFrom($lender['industry'] ?? null),
+            'industry' => IndustryType::tryFrom($lender['industry'] ?? ''),
             'mainBusinessActivity' => $parameters['nature_of_business'] ?? null,
-            'previousIndustry' => IndustryType::tryFrom($lender['previousIndustry'] ?? null),
+            'previousIndustry' => IndustryType::tryFrom($lender['previousIndustry'] ?? ''),
             'isAuthorisedSignatory' => ($lender['isAuthorisedSignatory'] ?? null) ? YesNo::tryFrom($lender['isAuthorisedSignatory']) : null,
             'title' => ($lender['title'] ?? null) ? Title::tryFrom($lender['title']) : null,
             'firstName' => $lender['firstName'] ?? null,
@@ -53,8 +53,8 @@ class Business extends DataTransferObject implements BuildsFromAttributes
     {
         return [
             'isAuthorisedSignatory' => $this->isAuthorisedSignatory->value,
-            'industry' => (string) $this->industry,
-            'previousIndustry' => (string) $this->previousIndustry,
+            'industry' => $this->industry->value,
+            'previousIndustry' => $this->previousIndustry->value,
             'title' => $this->title->value,
         ];
     }

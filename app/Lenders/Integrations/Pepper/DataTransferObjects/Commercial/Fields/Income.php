@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Fields;
 
 use App\DataTransferObjects\Lender\Contracts\BuildsFromAttributes;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use Spatie\DataTransferObject\DataTransferObject;
 
 class Income extends DataTransferObject implements BuildsFromAttributes
@@ -19,9 +19,9 @@ class Income extends DataTransferObject implements BuildsFromAttributes
     public static function fromAttribute(mixed $lender, array $parameters): self
     {
         return new static([
-            'industry' => IndustryType::tryFrom($lender['industry'] ?? null),
+            'industry' => IndustryType::tryFrom($lender['industry'] ?? ''),
             'mainBusinessActivity' => $parameters['nature_of_business'] ?? null,
-            'previousIndustry' => IndustryType::tryFrom($lender['previousIndustry'] ?? null),
+            'previousIndustry' => IndustryType::tryFrom($lender['previousIndustry'] ?? ''),
         ]);
     }
 

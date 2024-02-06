@@ -7,7 +7,7 @@ namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant\AbnContinuity;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Models\Application\Business;
 use App\Models\Application\Income;
 

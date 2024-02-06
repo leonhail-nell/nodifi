@@ -7,7 +7,7 @@ use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\Addresses;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant;
 use App\Lenders\Integrations\Pepper\DataTransferObjects\Commercial\PrimaryApplicant\AbnContinuity;
 use App\Lenders\Integrations\Pepper\Enum\Commercial\ApplicantType;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Commercial\IndustryType;
 use App\Lenders\Integrations\Pepper\Enum\State;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -27,7 +27,7 @@ it('maps primary applicant for a commercial entity', function () {
         'nature_of_business' => 'Financial aggregation services',
         'lender' => [
             'pepper' => [
-                'industry' => (string) IndustryType::financialAndInsuranceServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
             ],
         ],
     ]);
@@ -40,8 +40,8 @@ it('maps primary applicant for a commercial entity', function () {
     expect($applicant->acn)->toBe('105230019');
     expect($applicant->addresses)->toBeNull();
     expect($applicant->isAbnContinuityRequired)->toBeFalse();
+    expect($applicant->industry)->toBe(IndustryType::FinancialAndInsuranceServices);
 
-    EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
     EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
 
     expect(Arr::except($applicant->toArray(), [
@@ -57,7 +57,7 @@ it('maps registered business address for a commercial entity', function () {
         'nature_of_business' => 'Financial aggregation services',
         'lender' => [
             'pepper' => [
-                'industry' => (string) IndustryType::financialAndInsuranceServices(),
+                'industry' => IndustryType::FinancialAndInsuranceServices->value,
             ],
         ],
     ]);
@@ -112,8 +112,8 @@ it('maps a primary applicant for a self employed person', function () {
     expect($applicant->addresses)->toBeNull();
     expect($applicant->acn)->toBeNull();
     expect($applicant->isAbnContinuityRequired)->toBeFalse();
+    expect($applicant->industry)->toBe(IndustryType::FinancialAndInsuranceServices);
 
-    EnumAssertions::assertSameEnum(IndustryType::financialAndInsuranceServices(), $applicant->industry);
     EnumAssertions::assertSameEnum(ApplicantType::entity(), $applicant->applicantType);
 
     expect(Arr::except($applicant->toArray(), [
@@ -162,4 +162,41 @@ it('accepts null abn and acn from a self employed person', function () {
 
     expect($applicant->abn)->toBeNull();
     expect($applicant->acn)->toBeNull();
+});
+
+it('handles invalid industry', function () {
+    $app = Application::factory()->commercialEntity()->create();
+    $app->primaryBusiness()->update([
+        'abn_number' => '89105230019',
+        'acn_number' => '105230019',
+        'nature_of_business' => 'Financial aggregation services',
+        'lender' => [
+            'pepper' => [
+                'industry' => 'this is a test',
+            ],
+        ],
+    ]);
+
+    $applicant = PrimaryApplicant::fromApplication($app);
+
+    expect($applicant->industry)->toBeNull();
+
+});
+
+it('correctly maps pepper industry', function () {
+    $app = Application::factory()->commercialEntity()->create();
+    $app->primaryBusiness()->update([
+        'abn_number' => '89105230019',
+        'acn_number' => '105230019',
+        'nature_of_business' => 'Financial aggregation services',
+        'lender' => [
+            'pepper' => [
+                'industry' => 'FINANCIAL AND INSURANCE SERVICES',
+            ],
+        ],
+    ]);
+
+    $applicant = PrimaryApplicant::fromApplication($app);
+
+    expect($applicant->industry)->toBe(IndustryType::FinancialAndInsuranceServices);
 });

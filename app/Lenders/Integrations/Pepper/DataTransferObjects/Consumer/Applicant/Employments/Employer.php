@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Lenders\Integrations\Pepper\DataTransferObjects\Consumer\Applicant\Employments;
 
 use App\Lenders\Integrations\Pepper\DataTransferObjects\DataTransferObject;
-use App\Lenders\Integrations\Pepper\Enum\IndustryType;
+use App\Lenders\Integrations\Pepper\Enum\Consumer\IndustryType;
 use App\Models\Application\Income;
 use Illuminate\Support\Str;
 use Illuminate\Support\Stringable;
@@ -29,7 +29,7 @@ final class Employer extends DataTransferObject
     public function __construct(array $parameters = [])
     {
         parent::__construct(array_merge($parameters, [
-            'industry' => IndustryType::tryFrom($parameters['industry']),
+            'industry' => IndustryType::tryFrom($parameters['industry'] ?? ''),
             'mobile' => Str::of($parameters['mobile'])->toMobileNumber(),
             'phone' => Str::of($parameters['phone'])->toAustralianPhoneNumber(),
         ]));
