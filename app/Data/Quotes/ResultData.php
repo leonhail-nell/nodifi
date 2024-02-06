@@ -76,12 +76,12 @@ class ResultData extends Data implements HasOpenApiSchema
         return new self(
             $lenderSlug,
             $lenderQuoteAlgorithmSlug,
-            Arr::get($quoteResultLender, 'name'),
+            Arr::get($quoteResultLender, 'name') ?: '',
             Money::make(Arr::get($quoteResultLender, 'actual-payment.monthly-payment')),
             Money::make(Arr::get($quoteResultLender, 'variables.monthly-account-fee')),
             intval(Arr::get($quoteResultLender, 'actual-payment.term-in-months'), 0),
-            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.base-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
-            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.customer-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.base-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP)),
+            strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.customer-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP)),
             static::getComparisonRate($quoteResultLender),
             Money::make($amountRequired),
             Money::make(Arr::get($quoteResultLender, 'actual-payment.broker-fee')),
@@ -101,9 +101,9 @@ class ResultData extends Data implements HasOpenApiSchema
     private static function getComparisonRate(array $quoteResultLender)
     {
         if (Arr::get($quoteResultLender, 'comparison-rate.customer-rate')) {
-            return strval(BigDecimal::of(Arr::get($quoteResultLender, 'comparison-rate.customer-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP));
+            return strval(BigDecimal::of(Arr::get($quoteResultLender, 'comparison-rate.customer-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP));
         }
 
-        return strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.comparison-rate'))->dividedBy(1, 2, RoundingMode::HALF_UP));
+        return strval(BigDecimal::of(Arr::get($quoteResultLender, 'actual-payment.comparison-rate') ?: 0)->dividedBy(1, 2, RoundingMode::HALF_UP));
     }
 }

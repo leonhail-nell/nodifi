@@ -61,33 +61,31 @@ export const CreateQuote = () => {
 
         <LayoutGrid spacing={3} breakPoints={{ sm: 6 }}>
           {quotes.data?.data.map((template) => (
-            <Link to={`/quotes/${template.id}`}>
-              <NavigationCard
-                key={template.id}
-                title={template.name}
-                description={template.description}
-                type={'vertical'}
-                icon={Person}
-                sx={{ minHeight: '140px' }}
-                noWrapText
-                actions={[
-                  {
-                    icon: Edit,
-                    title: 'Edit',
-                    onClick: () => {
-                      navigate(`/quotes/${template.id}/edit`);
-                    },
+            <NavigationCard
+              onClick={() => navigate(`/quotes/${template.id}`)}
+              key={template.id}
+              title={template.name}
+              description={template.description}
+              type={'vertical'}
+              icon={Person}
+              noWrapText
+              actions={[
+                {
+                  icon: Edit,
+                  title: 'Edit',
+                  onClick: () => {
+                    navigate(`/quotes/${template.id}/edit`);
                   },
-                  {
-                    icon: Delete,
-                    title: 'Delete',
-                    onClick: () => {
-                      handleClickOpen(template.id);
-                    },
+                },
+                {
+                  icon: Delete,
+                  title: 'Delete',
+                  onClick: () => {
+                    handleClickOpen(template.id);
                   },
-                ]}
-              />
-            </Link>
+                },
+              ]}
+            />
           ))}
 
           {quotes.data?.data && quotes.data?.data.length < 8 && (

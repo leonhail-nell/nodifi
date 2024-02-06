@@ -97,7 +97,7 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
           ></FieldWrapper>
         </Box>
       )}
-      <QuoteResultsTable maxHeight={550} selectable results={results} onChange={setSelectedLenders} />
+      <QuoteResultsTable selectable results={results} onChange={setSelectedLenders} />
     </BaseDrawer>
   );
 }

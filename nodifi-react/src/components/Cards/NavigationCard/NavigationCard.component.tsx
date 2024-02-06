@@ -44,7 +44,7 @@ export const NavigationCard = ({
 
   const cardActions = () => {
     if (hasActions) {
-      return <ActionsMenu sx={{ order: 3 }} size="large" actions={actions} />;
+      return <ActionsMenu sx={{ order: 3 }} size={2.5} actions={actions} />;
     }
 
     if (!hasActions && isListSelection) {
@@ -69,7 +69,7 @@ export const NavigationCard = ({
           width={'100%'}
         >
           {isVertical && (
-            <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+            <Stack direction="row" spacing={2} alignItems="start" justifyContent="space-between">
               {icon && <IconTile icon={icon} />}
               {cardActions()}
             </Stack>
@@ -88,9 +88,11 @@ export const NavigationCard = ({
             <Typography variant="h6" noWrap={noWrapText}>
               {title}
             </Typography>
-            <Typography variant="body1" noWrap={noWrapText}>
-              {description}
-            </Typography>
+            {description && (
+              <Typography variant="body1" noWrap={noWrapText}>
+                {description}
+              </Typography>
+            )}
           </Box>
         </Stack>
       </CardContent>

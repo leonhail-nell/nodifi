@@ -59,7 +59,7 @@ const LogoList = {
   plenti_white: 'plenti_white',
   prospa: 'prospa',
   resimac: 'resimac',
-  selco: 'selco',
+  selfco: 'selfco',
   shift: 'shift',
   shift_white: 'shift_white',
   'society-one': 'society-one',

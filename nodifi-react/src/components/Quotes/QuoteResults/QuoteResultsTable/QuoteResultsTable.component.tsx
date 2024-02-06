@@ -175,7 +175,7 @@ export function QuoteResultsTable({
                     <TableCell component="th" scope="row">
                       <Box
                         component="img"
-                        maxWidth={70}
+                        maxWidth={60}
                         maxHeight={30}
                         justifySelf={'center'}
                         src={LenderLogosFromSlug[row.lender as KeyOfLenderLogosFromSlug]}
@@ -184,13 +184,18 @@ export function QuoteResultsTable({
                       />
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>{row.repayments} / month</Typography>
+                      <Typography variant={'body1'} noWrap>
+                        {row.repayments} /<Typography variant="small">month</Typography>
+                      </Typography>
                     </TableCell>
                     <TableCell align="right">
                       <Typography variant={'body1'}>{row.customerRate} %</Typography>
                     </TableCell>
                     <TableCell align="right">
-                      <Typography variant={'body1'}>{row.term} months</Typography>
+                      <Typography variant={'body1'} noWrap>
+                        {row.term}&nbsp;
+                        <Typography variant="small">months</Typography>
+                      </Typography>
                     </TableCell>
                     <TableCell align="right">
                       <Typography variant={'body1'}>{row.balloon}</Typography>

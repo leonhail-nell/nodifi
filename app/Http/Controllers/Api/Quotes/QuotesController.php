@@ -77,7 +77,7 @@ class QuotesController extends Controller
     #[Operation('Read Quote')]
     #[Tag('Quotes')]
     #[Response(QuoteSettingDetailedData::class)]
-    public function show(QuoteSetting $quoteSetting, GetAccessibleUsers $getAccessibleUsers)
+    public function show(QuoteSetting $quoteSetting)
     {
         $this->authorize('view', $quoteSetting);
 

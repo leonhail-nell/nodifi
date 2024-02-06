@@ -82,9 +82,7 @@ export const ApplicantSituationForm = () => {
                 id="residentialStatus"
                 onChange={(_, data) => {
                   if (data?.value === 'Mortgage - Owner Occupied' || data?.value === 'Own Outright') {
-                    setValue('applicantSituation.hasInvestmentProperty', true);
-                  } else {
-                    setValue('applicantSituation.hasInvestmentProperty', false);
+                    setValue('applicantSituation.hasInvestmentProperty', undefined);
                   }
                   onChange(data?.value);
                 }}

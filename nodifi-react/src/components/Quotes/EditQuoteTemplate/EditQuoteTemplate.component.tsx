@@ -2,6 +2,7 @@ import {
   ApplicantSituationForm,
   ApplicantSituationFormCommercial,
   AssetInformationForm,
+  DeleteQuoteDialog,
   FieldWrapper,
   LayoutGrid,
   LoanRequirementsForm,
@@ -13,11 +14,11 @@ import {
   TemplateDetailsForm,
 } from '@/components';
 import { BrokerageMethods, loanPurposeOptions } from '@/constants';
-import { useCreateQuote, useEditQuote } from '@/hooks';
+import { useCreateQuote, useDeleteQuote, useEditQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
 import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Add, Business, Person } from '@mui/icons-material';
+import { Business, DeleteOutline, Person } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -34,8 +35,10 @@ export const EditQuoteTemplate = ({
   const navigate = useNavigate();
   const createQuote = useCreateQuote();
   const editQuote = useEditQuote();
+  const deleteQuote = useDeleteQuote();
   const [loanPurpose, setLoanPurpose] = useState<'personal' | 'business'>('personal');
   const [isForBusiness, setIsForBusiness] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const methods = useForm<QuoteFormSchemaType, QuoteFormSchemaType>({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
@@ -132,18 +135,19 @@ export const EditQuoteTemplate = ({
     handleSubmit(saveTemplate, (errors) => console.log(errors))();
   };
 
-  const saveTemplate = async (data: QuoteFormSchemaType) => {
-    let id;
+  const handleDelete = useCallback(async () => {
+    deleteQuote.mutateAsync(quoteTemplate?.id);
+    navigate(`/quotes`);
+  }, [quoteTemplate, deleteQuote, navigate]);
 
+  const saveTemplate = async (data: QuoteFormSchemaType) => {
     if (isNewTemplate) {
-      const response = await createQuote.mutateAsync(transformQuoteForMutation(data, true));
-      id = response.id;
+      await createQuote.mutateAsync(transformQuoteForMutation(data, true));
     } else {
-      const response = await editQuote.mutateAsync(transformQuoteForMutation(data, true));
-      id = response.id;
+      await editQuote.mutateAsync(transformQuoteForMutation(data, true));
     }
 
-    navigate(`/quotes/${id}`);
+    navigate(`/quotes`);
   };
 
   const ApplicantSituation = useMemo(() => {
@@ -222,11 +226,27 @@ export const EditQuoteTemplate = ({
             <QuoteCustomisationForm />
           </Stack>
 
-          <Stack direction="row" justifyContent="flex-end" mb={2}>
+          <Stack
+            direction="row"
+            alignItems="flex-end"
+            justifyContent={isNewTemplate ? 'flex-end' : 'space-between'}
+            mb={2}
+          >
+            {!isNewTemplate && (
+              <LoadingButton
+                loading={deleteQuote.isLoading}
+                color="error"
+                startIcon={<DeleteOutline />}
+                variant="text"
+                onClick={() => setIsDeleteDialogOpen(true)}
+                sx={{ flowDirection: 'row-reverse' }}
+              >
+                Delete Template
+              </LoadingButton>
+            )}
+
             <LoadingButton
-              loading={createQuote.isLoading}
-              loadingPosition="start"
-              startIcon={<Add />}
+              loading={createQuote.isLoading || editQuote.isLoading}
               variant="contained"
               onClick={handleSave}
               sx={{ flowDirection: 'row-reverse' }}
@@ -236,6 +256,13 @@ export const EditQuoteTemplate = ({
           </Stack>
         </Stack>
       </FormProvider>
+
+      <DeleteQuoteDialog
+        open={isDeleteDialogOpen}
+        handleCancel={() => setIsDeleteDialogOpen(false)}
+        handleDelete={handleDelete}
+        isTemplate
+      />
     </PageContainer>
   );
 };

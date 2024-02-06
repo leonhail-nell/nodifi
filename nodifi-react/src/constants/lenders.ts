@@ -28,7 +28,7 @@ import financeone from '../../../public/assets/lender/img/lender-logo-finance-on
 import financeoneWhite from '../../../public/assets/lender/img/lender-logo-financeone_white.png';
 import firstmac from '../../../public/assets/lender/img/lender-logo-first-mac.png';
 import firstmacWhite from '../../../public/assets/lender/img/lender-logo-firstmac_white.png';
-import flexi from '../../../public/assets/lender/img/lender-logo-flexi.png';
+import flexi from '../../../public/assets/lender/img/lender-logo-flexicomm.png';
 import gedda from '../../../public/assets/lender/img/lender-logo-gedda.png';
 import geddamoney from '../../../public/assets/lender/img/lender-logo-geddamoney.png';
 import greenlight from '../../../public/assets/lender/img/lender-logo-greenlight.png';
@@ -65,7 +65,7 @@ import plentiWhite from '../../../public/assets/lender/img/lender-logo-plenti_wh
 import prospa from '../../../public/assets/lender/img/lender-logo-prospa.png';
 import resimac from '../../../public/assets/lender/img/lender-logo-resimac.png';
 import scotpac from '../../../public/assets/lender/img/lender-logo-scotpac.png';
-import selco from '../../../public/assets/lender/img/lender-logo-selco.png';
+import selfco from '../../../public/assets/lender/img/lender-logo-selfco.png';
 import shift from '../../../public/assets/lender/img/lender-logo-shift.png';
 import shiftWhite from '../../../public/assets/lender/img/lender-logo-shift_white.png';
 import simplekyc from '../../../public/assets/lender/img/lender-logo-simplekyc.png';
@@ -125,7 +125,7 @@ export const LenderLogos = {
   PROSPA: prospa,
   RESIMAC: resimac,
   Scotpac: scotpac,
-  SELFCO: selco,
+  SELFCO: selfco,
   SHIFT: shift,
   'Society One': societyone,
   THORN: thornmoney,
@@ -176,7 +176,7 @@ export const LenderLogosFromSlug = {
   prospa: prospa,
   resimac: resimac,
   scotpac: scotpac,
-  selfco: selco,
+  selfco: selfco,
   shift: shift,
   'society-one': societyone,
   thorn: thornmoney,
@@ -248,7 +248,7 @@ export const LenderResultsLogo = {
   plenti_white: plentiWhite,
   prospa: prospa,
   resimac: resimac,
-  selco: selco,
+  selfco: selfco,
   shift: shift,
   shift_white: shiftWhite,
   simplekyc: simplekyc,

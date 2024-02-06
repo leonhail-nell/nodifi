@@ -105,13 +105,13 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
                 'required',
                 'integer',
                 'min:0',
-                'max:8000',
+                'max:10000000',
             ],
             'payoutAmount' => [
                 'required',
                 'integer',
                 'min:0',
-                'max:8000',
+                'max:10000000',
             ],
             'termRequested' => [
                 'required',
@@ -122,7 +122,7 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
                 'required',
                 'int',
                 'min:0',
-                'max:8000',
+                'max:10000000',
             ],
             'paymentTerms' => [
                 'sometimes',

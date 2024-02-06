@@ -1,0 +1,45 @@
+{
+    "lenderSlug": "lender-slug",
+    "lenderQuoteAlgorithmSlug": "lender-algorithm-slug",
+    "name": "ANZ Edge",
+    "monthlyPayment": {
+        "value": "1079.96",
+        "currency": "$1,079.96"
+    },
+    "monthlyAccountFee": {
+        "value": "19.24",
+        "currency": "$19.24"
+    },
+    "termInMonths": 60,
+    "interestRate": "8.85",
+    "customerRate": "10.38",
+    "comparisonRate": "10.38",
+    "loanAmount": {
+        "value": "0.00",
+        "currency": "$0.00"
+    },
+    "originationFee": {
+        "value": "182.73",
+        "currency": "$182.73"
+    },
+    "bankSetupFee": {
+        "value": "381.00",
+        "currency": "$381.00"
+    },
+    "amountFinanced": {
+        "value": "50381.00",
+        "currency": "$50,381.00"
+    },
+    "balloon": {
+        "value": "2349.79",
+        "currency": "$2,349.79"
+    },
+    "commission": {
+        "value": "1939.67",
+        "currency": "$1,939.67"
+    },
+    "totalCommission": {
+        "value": "2122.40",
+        "currency": "$2,122.40"
+    }
+}

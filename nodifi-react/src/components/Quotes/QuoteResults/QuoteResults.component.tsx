@@ -212,8 +212,18 @@ export const QuoteResults = ({
         />
       </PageHeader>
 
-      <Stack direction={'row'} marginBottom={4}>
-        <Box flex={1} paddingRight={2}>
+      <Stack
+        direction={{
+          xs: 'column-reverse',
+          xl: 'row',
+        }}
+        marginBottom={4}
+        spacing={{
+          xs: 4,
+          xl: 0,
+        }}
+      >
+        <Box paddingRight={2} minWidth={300}>
           <Typography variant={'h4'} marginBottom={2}>
             Quote Customisation
           </Typography>
@@ -288,7 +298,7 @@ export const QuoteResults = ({
             </Typography>
           </Stack>
         </Box>
-        <Box flex={1}>
+        <Box>
           <Typography variant={'h4'} marginBottom={2}>
             Results
           </Typography>

@@ -20,7 +20,7 @@ export interface ActionsProps {
 
 export interface ActionsMenuProps extends BoxProps {
   actions?: ActionsProps[];
-  size?: SvgIconProps['fontSize'];
+  size?: SvgIconProps['fontSize'] | number;
 }
 
 export const ActionsMenu = memo(({ actions, size = 'small', ...rest }: ActionsMenuProps) => {
@@ -48,7 +48,11 @@ export const ActionsMenu = memo(({ actions, size = 'small', ...rest }: ActionsMe
     <Box {...rest}>
       <Box display="flex">
         <IconButton onClick={handleOpenMenu} size="small">
-          <MoreVert fontSize={size} />
+          <MoreVert
+            fontSize={typeof size !== 'number' ? size : 'inherit'}
+            width={typeof size === 'number' ? size : undefined}
+            height={typeof size === 'number' ? size : undefined}
+          />
         </IconButton>
       </Box>
 

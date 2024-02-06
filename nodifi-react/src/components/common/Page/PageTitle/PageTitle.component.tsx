@@ -21,11 +21,34 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
   return (
     <Stack>
       <Stack>
-        <Stack direction="row" justifyContent="space-between" alignItems="center" useFlexGap>
+        <Stack
+          direction={{
+            md: 'row',
+            xs: 'column',
+          }}
+          justifyContent="space-between"
+          alignItems="start"
+          useFlexGap
+        >
           <Typography variant="h2">{title}</Typography>
 
           {actions && (
-            <Stack direction="row" spacing={1} alignItems="center" gap={1}>
+            <Stack
+              direction={{
+                xs: 'column',
+                sm: 'row',
+              }}
+              spacing={1}
+              alignItems={{
+                xs: 'start',
+                sm: 'center',
+              }}
+              mt={{
+                xs: 2,
+                md: 0,
+              }}
+              gap={1}
+            >
               {actions.map((action) => {
                 return (
                   <Button
@@ -56,13 +79,29 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
         useFlexGap
       >
         {!!subtitle && (
-          <Typography variant="h3" color={(theme) => theme.palette.text.secondary}>
+          <Typography
+            mt={{
+              xs: 2,
+              md: 0,
+            }}
+            variant="h3"
+            color={(theme) => theme.palette.text.secondary}
+          >
             {subtitle}
           </Typography>
         )}
 
         {subaction && (
-          <Stack direction="row" spacing={1} alignItems="center" useFlexGap>
+          <Stack
+            mt={{
+              xs: 2,
+              md: 0,
+            }}
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            useFlexGap
+          >
             {subaction}
           </Stack>
         )}

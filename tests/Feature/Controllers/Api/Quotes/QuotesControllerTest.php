@@ -19,6 +19,8 @@ use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
+use function Pest\Laravel\patchJson;
+use function Pest\Laravel\postJson;
 
 uses(
     TenantedTestCase::class,
@@ -413,4 +415,73 @@ it('can generate a pdf', function (): void {
         )->assertOk();
 
     Storage::assertExists(Str::after($response['file-url'], 'assets/'));
+});
+
+it('validates updating a quote', function ($payload, $fields) {
+    $user = $this->resolveActor('admin');
+
+    $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
+        'id' => 1,
+        'user_id' => $user->id,
+        'loan_product' => LoanProduct::commercialAsset()->value,
+    ]);
+
+    patchJson(
+        route('api.v2.quotes.edit', $quote->id),
+        $payload(),
+        $this->authenticateAs($user)
+    )
+        ->assertBadRequest()
+        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
+})->with('modifyQuotesProvider');
+
+it('validates the creation of a quote', function ($payload, $fields) {
+    postJson(
+        route('api.v2.quotes.store'),
+        $payload(),
+        $this->authenticateAs($this->resolveActor('admin'))
+    )
+        ->assertBadRequest()
+        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
+})->with('modifyQuotesProvider');
+
+dataset('modifyQuotesProvider', function () {
+    yield 'all bad values' => [
+        fn () => [
+            'loanProduct' => 'Consumer Assets',
+            'assetType' => AssetType::MotorVehicle->value.'asdf',
+            'saleType' => SaleType::dealer()->value.'adsf',
+            'assetCondition' => Condition::new()->value.'asdf',
+            'purchasePrice' => -100,
+            'amountRequired' => -1,
+            'deposit' => 10000001,
+            'tradeInValue' => 10000001,
+            'payoutAmount' => 10000001,
+            'termRequested' => TermRequested::TERM_12_MONTHS->value.'asdf',
+            'balloonRequested' => 10000001,
+            'employmentStatus' => EmploymentJobStatus::fullTime()->value.'asdf',
+            'residentialStatus' => ResidentialSituation::boarder()->value.'asdf',
+            'previouslyBankrupt' => 'not a boolean',
+            'propertyOwner' => 'not a boolean',
+            'creditStatus' => CreditStatus::noInfringements()->value.'adsf',
+        ],
+        [
+            'loanProduct',
+            'assetType',
+            'saleType',
+            'assetCondition',
+            'purchasePrice',
+            'amountRequired',
+            'deposit',
+            'tradeInValue',
+            'payoutAmount',
+            'termRequested',
+            'balloonRequested',
+            'employmentStatus',
+            'residentialStatus',
+            'previouslyBankrupt',
+            'propertyOwner',
+            'creditStatus',
+        ],
+    ];
 });

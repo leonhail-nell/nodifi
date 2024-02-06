@@ -101,13 +101,13 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
                 'sometimes',
                 'integer',
                 'min:0',
-                'max:8000',
+                'max:10000000',
             ],
             'payoutAmount' => [
                 'sometimes',
                 'integer',
                 'min:0',
-                'max:8000',
+                'max:10000000',
             ],
             'termRequested' => [
                 'sometimes',
@@ -118,7 +118,7 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
                 'sometimes',
                 'int',
                 'min:0',
-                'max:8000',
+                'max:10000000',
             ],
             'paymentTerms' => [
                 'sometimes',

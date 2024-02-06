@@ -21,7 +21,7 @@ import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '@/
 import { QuoteFormSchemaType, QuoteWizardStepper, QuoteWizardSteps, quoteFormSchema } from '@/pages';
 import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Stack, Typography } from '@mui/material';
+import { Box, Button, Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -53,12 +53,12 @@ export const QuoteWizardPage = () => {
       },
       loanRequirements: {
         purchasePrice: '',
-        cashDeposit: '0',
-        tradeInValue: '0',
-        payoutAmount: '0',
+        cashDeposit: '',
+        tradeInValue: '',
+        payoutAmount: '',
         requiredLoanAmount: '',
         balloonMethod: '$',
-        balloon: '0',
+        balloon: '',
         preferredLoanTerm: undefined,
         paymentTerms: undefined,
       },
@@ -258,39 +258,59 @@ export const QuoteWizardPage = () => {
     <FormProvider {...methods}>
       {!stepper.isCurrent(QuoteWizardSteps.quoteResults) ? (
         <PageContainer size="sm">
-          <PageHeader>
-            <PageTitle title="Quote Estimate" />
-          </PageHeader>
+          <Stack height="100%">
+            <Stack flex={1}>
+              <PageHeader spacing={0}>
+                <PageTitle title="Quote Estimate" />
 
-          <Stack spacing={4}>
-            <Stack direction="row" justifyContent="space-between">
-              <Stack>
-                <Typography variant={'h4'}>{stepper.current.name}</Typography>
-                <Typography variant={'body1'}>{stepper.current.description}</Typography>
+                <Stack direction="row" justifyContent="space-between" alignItems="center">
+                  <Typography variant={'h3'} color={(theme) => theme.palette.text.secondary}>
+                    {stepper.current.name}
+                  </Typography>
+                  <Box width={220}>
+                    <Steps steps={5} index={stepper.index} />
+                  </Box>
+                </Stack>
+                <Typography mt={2} variant={'body1'}>
+                  {stepper.current.description}
+                </Typography>
+              </PageHeader>
+
+              <Stack spacing={4}>
+                {stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
+                  <LoanPurposeStep onClickPersonal={handleClickPersonal} onClickBusiness={handleClickBusiness} />
+                )}
+
+                {stepper.isCurrent(QuoteWizardSteps.assetInformation) && <AssetInformationForm />}
+
+                {stepper.isCurrent(QuoteWizardSteps.loanRequirements) && <LoanRequirementsForm />}
+
+                {stepper.isCurrent(QuoteWizardSteps.applicantSituation) && <ApplicantSituationStep />}
+
+                {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && <QuoteCustomisationForm />}
               </Stack>
-              <Steps steps={5} index={stepper.index} />
             </Stack>
 
-            {stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
-              <LoanPurposeStep onClickPersonal={handleClickPersonal} onClickBusiness={handleClickBusiness} />
+            {!stepper.isCurrent(QuoteWizardSteps.loanPurpose) && (
+              <Stack
+                sx={{
+                  borderTop: 1,
+                  borderColor: 'divider',
+                }}
+                mt={2}
+                pt={2}
+                display="flex"
+                direction="row"
+                justifyContent="space-between"
+              >
+                <Button onClick={handleBack} variant={'contained'}>
+                  Back
+                </Button>
+                <Button onClick={handleNext} variant={'contained'}>
+                  Next
+                </Button>
+              </Stack>
             )}
-
-            {stepper.isCurrent(QuoteWizardSteps.assetInformation) && <AssetInformationForm />}
-
-            {stepper.isCurrent(QuoteWizardSteps.loanRequirements) && <LoanRequirementsForm />}
-
-            {stepper.isCurrent(QuoteWizardSteps.applicantSituation) && <ApplicantSituationStep />}
-
-            {stepper.isCurrent(QuoteWizardSteps.quoteCustomisation) && <QuoteCustomisationForm />}
-
-            <Stack display="flex" direction="row" justifyContent="space-between">
-              <Button onClick={handleBack} variant={'contained'}>
-                Back
-              </Button>
-              <Button onClick={handleNext} variant={'contained'}>
-                Next
-              </Button>
-            </Stack>
           </Stack>
         </PageContainer>
       ) : (

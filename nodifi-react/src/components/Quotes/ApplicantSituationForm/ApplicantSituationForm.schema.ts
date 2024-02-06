@@ -16,9 +16,11 @@ export const applicantSituationFormSchema = z
     residentialStatus: z.nativeEnum(NodifiEnumValuesResidentialSituation, {
       required_error: 'Residential Status required',
     }),
-    hasInvestmentProperty: z.boolean({
-      required_error: 'Investment Property required',
-    }),
+    hasInvestmentProperty: z
+      .boolean({
+        required_error: 'Investment Property required',
+      })
+      .optional(),
     creditDefaults: z.nativeEnum(NodifiEnumValuesCreditStatus, {
       required_error: 'Credit Defaults required',
     }),
@@ -31,6 +33,17 @@ export const applicantSituationFormSchema = z
     creditScore: z.string().optional(),
   })
   .superRefine((value, ctx) => {
+    if (
+      !(value.residentialStatus === 'Mortgage - Owner Occupied' || value.residentialStatus === 'Own Outright') &&
+      value.hasInvestmentProperty === undefined
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Has investment property is required.',
+        path: ['hasInvestmentProperty'],
+      });
+    }
+
     if (value.hasCreditScore && !value.creditScore) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

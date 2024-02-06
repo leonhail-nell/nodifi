@@ -1,4 +1,4 @@
-import { FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
+import { BaseDrawer, FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
 import { assetConditionOptions, assetTypeOptions, subtypeOptions, vendorTypeOptions } from '@/constants';
 import { QuoteFormSchemaType } from '@/pages';
 import {
@@ -8,7 +8,7 @@ import {
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@/types/enums';
 import { Search } from '@mui/icons-material';
-import { Autocomplete, Box, Button, Drawer, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -28,6 +28,7 @@ export const AssetInformationForm = () => {
     setValue,
   } = useFormContext<QuoteFormSchemaType>();
   const [glassGuideOpen, setGlassGuideOpen] = useState(false);
+  const [glassGuideAutoDetails, setGlassGuideAutoDetails] = useState<App.Data.GlassGuide.AutoDetailsData>();
   const vehicleKnown = watch('assetInformation.vehicleKnown');
   const assetType = watch('assetInformation.assetType');
   const isMotorVehicleAsset = assetType === EnumsQuoteAssetType.MotorVehicle;
@@ -220,11 +221,24 @@ export const AssetInformationForm = () => {
         />
       )}
 
-      <Drawer open={glassGuideOpen} anchor={'right'} ModalProps={{ onClose: () => setGlassGuideOpen(!glassGuideOpen) }}>
-        <Box sx={{ maxWidth: 900, minWidth: 900, paddingX: 4, paddingY: 2 }}>
-          <GlassGuide onSelected={(autoDetails) => handleSelectNvic(autoDetails)} />
-        </Box>
-      </Drawer>
+      <BaseDrawer
+        open={glassGuideOpen}
+        title="Glass's Guide"
+        onClose={() => setGlassGuideOpen(false)}
+        primaryAction={{
+          text: 'Use Selected',
+          onClick: () => glassGuideAutoDetails && handleSelectNvic(glassGuideAutoDetails),
+          buttonProps: {
+            disabled: !glassGuideAutoDetails,
+          },
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => setGlassGuideOpen(false),
+        }}
+      >
+        <GlassGuide onSelected={(autoDetails) => setGlassGuideAutoDetails(autoDetails)} />
+      </BaseDrawer>
     </LayoutGrid>
   );
 };

@@ -1,6 +1,7 @@
 import { heavyVehicleSubtypeOptions, leisureGoodsSubtypeOptions, otherEquipmentSubtypeOptions } from '@/constants';
 import { EnumsQuoteAssetType, NodifiEnumValuesCondition, NodifiEnumValuesSaleType } from '@/types/enums';
-import { find } from 'lodash';
+import { addYears } from 'date-fns';
+import { find, parseInt } from 'lodash';
 import z from 'zod';
 
 export const assetInformationFormSchema = z
@@ -34,9 +35,18 @@ export const assetInformationFormSchema = z
       .optional(),
     yearOfManufacture: z
       .string({
-        required_error: 'Year Of Manufacture required',
+        required_error: 'Year of manufacture is required.',
       })
-      .length(4, 'Year Of Manufacture not valid')
+      .superRefine((value, ctx) => {
+        const year = parseInt(value);
+
+        if (year <= 1900 || year >= addYears(new Date(), 2).getFullYear()) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: `Year of manufacture must be after 1900 and before ${addYears(new Date(), 2).getFullYear()}.`,
+          });
+        }
+      })
       .optional(),
   })
   .superRefine((value, ctx) => {

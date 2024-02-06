@@ -211,7 +211,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       dateOfBirth: data.applicantSituation.dateOfBirth,
       employmentStatus: data.applicantSituation.employmentType,
       residentialStatus: data.applicantSituation.residentialStatus,
-      propertyOwner: data.applicantSituation.hasInvestmentProperty,
+      propertyOwner: data.applicantSituation.hasInvestmentProperty ?? false,
       creditStatus: data.applicantSituation.creditDefaults,
       previouslyBankrupt: data.applicantSituation.bankruptcyClaimed,
       creditScore: data.applicantSituation.creditScore || undefined,
