@@ -1,15 +1,13 @@
 <script setup lang="tsx">
 import { ActivePipelineChart, InformationDisplayBlock, PageContainer, StatCard } from '@/Components';
 import { Title } from '@/Components/Common/Page';
-import { useSharedData } from '@/Composables';
 import { DefaultLayout } from '@/Layouts';
 import { CheckBadgeIcon, DocumentTextIcon } from '@heroicons/vue/24/outline';
 import { ChatBubbleLeftEllipsisIcon } from '@heroicons/vue/24/solid';
 import { Head, router } from '@inertiajs/vue3';
+import { route } from 'momentum-trail';
 import Dropdown from 'primevue/dropdown';
 import { computed, ref } from 'vue';
-
-const { tenant } = useSharedData();
 
 const props = defineProps<{ dashboard: App.Data.Dashboard.Dashboard }>();
 
@@ -61,11 +59,11 @@ function onChange(event: Period) {
 }
 
 function onClickRunQuote() {
-  window.location.assign(`${tenant.nodifiCloudUrl}/quote`);
+  router.visit('/quotes/create');
 }
 
 function onClickStartApp() {
-  window.location.assign(`${tenant.nodifiCloudUrl}/startapp`);
+  router.visit(route('inertia.applications.create'));
 }
 </script>
 
@@ -105,7 +103,7 @@ function onClickStartApp() {
         <ActivePipelineChart :data="graphData" />
       </div>
     </div>
-    <div class="flex w-full flex-col gap-y-10 md:col-span-6 md:flex-row md:gap-x-6 md:gap-y-0">
+    <div class="flex w-full flex-col gap-y-10 pb-10 md:col-span-6 md:flex-row md:gap-x-6 md:gap-y-0">
       <InformationDisplayBlock
         class="basis-1/2"
         title="Run a quote"
