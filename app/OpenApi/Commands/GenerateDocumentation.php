@@ -12,6 +12,7 @@ use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Factory;
 use ReflectionClass;
 
@@ -64,6 +65,10 @@ class GenerateDocumentation extends Command
 
     private function routeIsOpenApiOperation(RoutingRoute $route): bool
     {
+        if (Str::of($route->action['uses'])->contains('UnsignedSerializableClosure')) {
+            return false;
+        }
+
         [$class, $method] = explode('@', $route->action['uses']);
 
         $reflectionClass = new ReflectionClass($class);

@@ -10,7 +10,6 @@ use App\Providers\IntegrationsProvider;
 use App\Providers\LodataServiceProvider;
 use App\Providers\ModelObserverProvider;
 use App\Providers\PennantServiceProvider;
-use App\Providers\SnowflakeServiceProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
 use App\Providers\TenantEncryptionProvider;

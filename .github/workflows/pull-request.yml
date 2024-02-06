@@ -284,6 +284,7 @@ jobs:
           BOX_WEBHOOK_CLIENT_SECRET: "testing"
           ABR_API_BASE_URL: ${{secrets.ABR_API_BASE_URL}}
           ABR_API_AUTH_GUID: ${{secrets.ABR_API_AUTH_GUID}}
+          GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
         run: |
           sudo apt-get update
           sudo apt-get install wkhtmltopdf -y
@@ -482,6 +483,7 @@ jobs:
       SALESFORCE_PASSWORD: "${{secrets.SALESFORCE_PASSWORD}}"
       SALESFORCE_API_CLIENT_ID: "${{secrets.SALESFORCE_API_CLIENT_ID}}"
       SALESFORCE_API_CLIENT_SECRET: ${{secrets.SALESFORCE_API_CLIENT_SECRET}}
+      GOOGLE_MAPS_API_KEY: ${{secrets.GOOGLE_MAPS_API_KEY}}
     steps:
       - name: Checkout
         uses: actions/checkout@v3

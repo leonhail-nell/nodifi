@@ -16,6 +16,8 @@ use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
+use App\Http\Controllers\Api\Google\AddressDetailsController;
+use App\Http\Controllers\Api\Google\AutocompleteController;
 use App\Http\Controllers\Api\Groups\TeamMembersController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
@@ -40,6 +42,11 @@ Route::middleware([
 
     // Authenticated routes.
     Route::middleware('auth:mycrm,api')->group(function () {
+        Route::prefix('address-search')->name('address-search.')->group(function () {
+            Route::get('/address-detail', AddressDetailsController::class)->name('address-details');
+            Route::get('/autocomplete', AutocompleteController::class)->name('autocomplete');
+        });
+
         Route::prefix('applications')->name('applications.')->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('application');
         });
