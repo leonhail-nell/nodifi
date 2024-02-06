@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { useHttp } from '@/Composables';
+import { useHttp, useSharedData } from '@/Composables';
 import { camelCase, debounce } from 'lodash';
 import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
 import { onMounted, ref } from 'vue';
+
+const { user: userData } = useSharedData();
 
 const props = withDefaults(
   defineProps<{
@@ -39,7 +41,12 @@ const handleUpdate = (group?: App.Data.Groups.GroupListData) => {
   emits('update:modelValue', group);
 };
 
-onMounted(() => getGroups());
+onMounted(() => {
+  if (userData?.defaultGroup) {
+    handleUpdate({ id: userData.defaultGroup.id, name: userData.defaultGroup.name, slug: userData.defaultGroup.slug });
+  }
+  getGroups();
+});
 
 const onFilterGroups = debounce(() => getGroups(), 300);
 </script>
