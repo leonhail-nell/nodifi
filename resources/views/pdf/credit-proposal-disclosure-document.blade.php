@@ -258,7 +258,7 @@
 
         <p class="text-sm" style="margin-bottom: 12px;">Some lenders will make you pay a penalty or early termination fee if you pay off your loan ahead of schedule. This would be in addition to any applicable Break Fee. This is to compensate them for the interest payments they don't get to collect. Details of the early termination fee will be disclosed on your loan contract in most circumstances. The amount is usually a combination of a small set amount plus an amount that is prorated over the life of the loan.</p>
 
-        <h3 style="margin-bottom: 8px;">What is an early termination fee?</h3>
+        <h3 style="margin-bottom: 8px;">What is a monthly account keeping fee?</h3>
 
         <p class="text-sm">A monthly account keeping fee is a fee some lenders may charge each month the loan is active to cover the ongoing administrative costs associated with your loan.</p>
     </div>
