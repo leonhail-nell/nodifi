@@ -1,4 +1,9 @@
-import { NodifiEnumKindsLoan, NodifiEnumKindsPurchase } from '@/types/enums';
+import {
+  NodifiEnumKindsBusiness,
+  NodifiEnumKindsLoan,
+  NodifiEnumKindsPart,
+  NodifiEnumKindsPurchase,
+} from '@/types/enums';
 import { Factory as BaseFactory } from '@/utils/Factories';
 import { faker } from '@faker-js/faker';
 
@@ -15,6 +20,30 @@ class Factory extends BaseFactory<App.Data.KindData> {
       id,
       name,
     };
+  }
+
+  public scopePart() {
+    const partKinds = {
+      ...NodifiEnumKindsPart,
+    };
+    const [name, id] = faker.helpers.objectEntry(partKinds);
+
+    return this.afterCreate(() => ({
+      id,
+      name,
+    }));
+  }
+
+  public scopeBusiness() {
+    const businessKinds = {
+      ...NodifiEnumKindsBusiness,
+    };
+    const [name, id] = faker.helpers.objectEntry(businessKinds);
+
+    return this.afterCreate(() => ({
+      id,
+      name,
+    }));
   }
 }
 
