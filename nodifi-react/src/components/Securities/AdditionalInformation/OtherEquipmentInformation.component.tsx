@@ -5,7 +5,7 @@ export const OtherEquipmentInformation = memo((props: { security: App.Data.Appli
   const { security } = props;
 
   return (
-    <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 2 }}>
+    <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 4, md: 3, lg: 2 }}>
       <KeyValue keyText="Serial Number" valueText={security.serialNumber} />
       <KeyValue keyText="Build Date" valueText={security.buildDate} />
       <KeyValue keyText="Hours" valueText={security.hours} />
