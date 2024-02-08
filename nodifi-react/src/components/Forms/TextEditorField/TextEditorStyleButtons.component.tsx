@@ -1,11 +1,11 @@
+import { useTextEditorFieldContext } from '@/components';
 import { TextEditorActionButtonOptions } from '@/types';
 import { FormatBold, FormatItalic, FormatUnderlined } from '@mui/icons-material';
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
-import { useCurrentEditor } from '@tiptap/react';
 import { useMemo } from 'react';
 
 export const TextEditorStyleButtons = () => {
-  const { editor } = useCurrentEditor();
+  const { editor } = useTextEditorFieldContext();
 
   const StyleOptions: TextEditorActionButtonOptions[] = useMemo(
     () => [

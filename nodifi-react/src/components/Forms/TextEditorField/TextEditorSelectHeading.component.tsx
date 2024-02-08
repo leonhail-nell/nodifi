@@ -1,12 +1,13 @@
 import { TextEditorHeadings, TIPTAP_HEADINGS_DEFAULT } from '@/constants';
 import { MenuItem, Select, SelectChangeEvent, Tooltip } from '@mui/material';
 import { Level } from '@tiptap/extension-heading';
-import { useCurrentEditor } from '@tiptap/react';
 import { useCallback, useState } from 'react';
+import { useTextEditorFieldContext } from './TextEditorFieldProvider.component';
 
 export const TextEditorSelectHeading = () => {
   const [tooltipOpen, setTooltipOpen] = useState(false);
-  const { editor } = useCurrentEditor();
+
+  const { editor } = useTextEditorFieldContext();
 
   const handleChange = useCallback(
     (event: SelectChangeEvent) => {

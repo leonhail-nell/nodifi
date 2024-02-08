@@ -1,13 +1,14 @@
+import { useTextEditorFieldContext } from '@/components';
 import { TextEditorAlignmentOptions } from '@/constants';
 import { TextEditorActionButtonOptions } from '@/types';
 import { FormatListBulleted, FormatListNumbered } from '@mui/icons-material';
 import { Menu, MenuItem, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
-import { useCurrentEditor } from '@tiptap/react';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
 
 export const TextEditorFormattingButtons = () => {
-  const { editor } = useCurrentEditor();
   const [textAlignAnchorEl, setTextALignAnchorEl] = useState<null | HTMLElement>(null);
+
+  const { editor } = useTextEditorFieldContext();
 
   const openTextAlignMenu = useMemo(() => Boolean(textAlignAnchorEl), [textAlignAnchorEl]);
 

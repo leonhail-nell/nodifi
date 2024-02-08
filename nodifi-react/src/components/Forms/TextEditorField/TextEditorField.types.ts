@@ -1,7 +1,10 @@
-import { Editor } from '@tiptap/core';
+import { Ref } from 'react';
 
-export type TextEditorFieldProps = {
-  content: string;
-  editable: boolean;
-  onChange?: (editor: Editor) => void;
-};
+export interface TextEditorFieldProps {
+  ref?: Ref<HTMLDivElement>;
+  error?: boolean;
+  editable?: boolean;
+  value?: string;
+  onChange?: (value: string) => void;
+  onBlur?: () => void;
+}

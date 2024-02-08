@@ -1,13 +1,13 @@
-import { LinkMenuState, TextEditorLinkMenu } from '@/components';
+import { LinkMenuState, TextEditorLinkMenu, useTextEditorFieldContext } from '@/components';
 import { TextEditorActionButtonOptions } from '@/types';
 import { Link } from '@mui/icons-material';
 import { ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
-import { useCurrentEditor } from '@tiptap/react';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
 export const TextEditorLinkButtons = () => {
-  const { editor } = useCurrentEditor();
   const [linkAnchorEl, setLinkAnchorEl] = useState<null | HTMLElement>(null);
+
+  const { editor } = useTextEditorFieldContext();
 
   const storage = useMemo(() => editor?.storage.linkMenuHandler, [editor?.storage.linkMenuHandler]);
   const menuState = useMemo(() => storage?.state, [storage.state]);

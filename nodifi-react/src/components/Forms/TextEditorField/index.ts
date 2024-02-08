@@ -2,6 +2,8 @@ export * from './TextEditorActionButtons.component';
 export * from './TextEditorCustomExtensions';
 export * from './TextEditorField.component';
 export * from './TextEditorField.types';
+export * from './TextEditorFieldContent.component';
+export * from './TextEditorFieldProvider.component';
 export * from './TextEditorFormattingButtons.component';
 export * from './TextEditorLinkButtons.component';
 export * from './TextEditorLinkMenu.component';

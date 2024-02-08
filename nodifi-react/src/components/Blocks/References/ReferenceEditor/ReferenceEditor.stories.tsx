@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import z from 'zod';
@@ -37,6 +38,7 @@ const meta = {
       return (
         <FormProvider {...methods}>
           <Story />
+          <Button onClick={() => methods.trigger('referenceEditor')}>Validate</Button>
         </FormProvider>
       );
     },

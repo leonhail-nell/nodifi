@@ -19,7 +19,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     editable: true,
-    content: 'Text Editor Field',
     onChange: () => null,
   },
   render: (args) => (
