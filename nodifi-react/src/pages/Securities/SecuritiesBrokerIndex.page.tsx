@@ -150,7 +150,7 @@ export const SecuritiesBrokerIndex = () => {
 
               {isSecuritiesError && (
                 <TableRow>
-                  <TableCell scope="row" colSpan={4} align="center">
+                  <TableCell colSpan={4} align="center">
                     <Typography variant={'body1'}>Unable to fetch securities for this application</Typography>
                   </TableCell>
                 </TableRow>
@@ -158,7 +158,7 @@ export const SecuritiesBrokerIndex = () => {
 
               {isSecuritiesSuccess && !securities?.length && (
                 <TableRow>
-                  <TableCell scope="row" colSpan={4} align="center">
+                  <TableCell colSpan={4} align="center">
                     <Typography variant={'body1'}>No securities found</Typography>
                   </TableCell>
                 </TableRow>

@@ -5,6 +5,7 @@ export * from './groups';
 export * from './kindDataFactory';
 export * from './lenderDataFactory';
 export * from './moneyDataFactory';
+export * from './roleDataFactory';
 export * from './serviceabilityCalculator';
 export * from './userDataFactory';
 export * from './userListDataFactory';

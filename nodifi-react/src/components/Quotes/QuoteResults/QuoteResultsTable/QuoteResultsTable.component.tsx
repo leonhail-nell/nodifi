@@ -172,7 +172,7 @@ export function QuoteResultsTable({
                         <Checkbox color="primary" checked={isSelected} />
                       </TableCell>
                     )}
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th">
                       <Box
                         component="img"
                         maxWidth={60}

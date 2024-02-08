@@ -16,6 +16,7 @@ export const DeleteDialog = ({
   onCancel,
   actions,
   onClose,
+  children,
   ...rest
 }: DeleteDialogProps) => {
   return (
@@ -36,11 +37,13 @@ export const DeleteDialog = ({
         onClick: onCancel,
         buttonProps: {
           variant: 'text',
+          color: 'inherit',
         },
       }}
       {...rest}
     >
       {description && <Typography>{description}</Typography>}
+      {children}
     </BaseDialog>
   );
 };
