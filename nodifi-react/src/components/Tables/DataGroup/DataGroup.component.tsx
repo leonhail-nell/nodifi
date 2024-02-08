@@ -1,6 +1,7 @@
 import { Close } from '@mui/icons-material';
 import { Box, Button, Card, Stack } from '@mui/material';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { DataGroupProps, GroupItem } from './DataGroup.types';
 import { DataGroupItem } from './DataGroupItem.component';
 
@@ -9,6 +10,7 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
   const [hiddenData, setHiddenData] = useState<GroupItem[]>([]);
   const [expandedItem, setExpandedItem] = useState('');
   const [expandedHeight, setExpandedHeight] = useState(0);
+  const navigate = useNavigate();
 
   const DEFAULT_WIDTH = 350;
 
@@ -152,12 +154,14 @@ export const DataGroup = ({ keys, data, filter }: DataGroupProps) => {
                   </Box>
                   <Card
                     variant="outlined"
+                    onClick={() => navigate(`/broker-hub/lender-resources/${data.name}`)}
                     sx={{
                       bgcolor: 'white',
                       zIndex: 1,
                       display: 'flex',
                       justifyContent: 'center',
                       alignItems: 'center',
+                      cursor: 'pointer',
                       p: 3.7,
                       borderBottomLeftRadius: 0,
                       borderBottomRightRadius: 0,

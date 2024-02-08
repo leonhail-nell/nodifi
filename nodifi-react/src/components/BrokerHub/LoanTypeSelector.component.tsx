@@ -20,7 +20,9 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
+import { kebabCase } from 'lodash';
 import { MouseEvent, useCallback, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
   const {
@@ -35,6 +37,7 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
   } = useBrokerHubContext();
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const navigate = useNavigate();
   const toggleOptionsOpen = Boolean(anchorEl);
 
   const isCommercialFinance = useMemo(() => !!classification, [classification]);
@@ -57,9 +60,12 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
         setLoanType(ApplicantTypeMap[type]?.loanType as TypeOfLoanType);
       } else {
         setIndustry(type as TypeOfNodifiBrokerBibleEnumsIndustry);
+        navigate(`/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry/${kebabCase(type)}`, {
+          replace: true,
+        });
       }
     },
-    [setLoanCategory, setApplicantType, setLoanType, setIndustry, isCommercialFinance]
+    [setLoanCategory, setApplicantType, setLoanType, setIndustry, navigate, isCommercialFinance]
   );
 
   return (

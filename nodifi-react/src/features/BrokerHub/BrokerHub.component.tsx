@@ -22,6 +22,10 @@ export const BrokerHub = (): ReactElement => {
           path="/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry"
           element={<BrokerHubCommercialFinanceIndustryPage />}
         />
+        <Route
+          path="/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry/:industry"
+          element={<BrokerHubCommercialFinanceIndustryPage />}
+        />
         <Route path="/broker-hub/lender-resources" element={<BrokerHubLenderResourcesPage />} />
         <Route path="/broker-hub/lender-resources/:lender" element={<BrokerHubLenderResourcesSinglePage />} />
         <Route path="/broker-hub/broker-resources" element={<BrokerHubBrokerResourcesPage />} />

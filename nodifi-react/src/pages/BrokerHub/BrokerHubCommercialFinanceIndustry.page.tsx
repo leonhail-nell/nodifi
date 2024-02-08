@@ -1,22 +1,45 @@
-import { DataGroup, IndustryCards, LoanTypeSelector, PageContainer, PageTitle } from '@/components';
+import {
+  DataGroup,
+  IndustryCards,
+  LoanTypeSelector,
+  NavigationBack,
+  PageContainer,
+  PageHeader,
+  PageTitle,
+} from '@/components';
 import { DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import { Stack, Typography } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const BrokerHubCommercialFinanceIndustryPage = () => {
   const navigate = useNavigate();
-  const { parsedLenders, classification, industry } = useBrokerHubContext();
+  const { industry: industryParam } = useParams();
+  const { parsedLenders, classification, industry, setLoanType, setIndustry, setClassification } =
+    useBrokerHubContext();
 
   if (!classification) {
     navigate('/broker-hub/lmg-commercial-finance-knowledge');
   }
 
+  const handleNavigateBack = useCallback(() => {
+    setLoanType(null);
+    setIndustry(null);
+    setClassification(null);
+    navigate(`/broker-hub`);
+  }, [setLoanType, setIndustry, setClassification, navigate]);
+
   return (
     <PageContainer size={industry ? 'xl' : 'sm'}>
       <Stack sx={{ height: '100%' }}>
-        <PageTitle title="LMG Commercial Finance Knowledge" />
-        {!industry ? (
+        <PageHeader>
+          {industryParam && <NavigationBack label="Broker Hub" buttonProps={{ onClick: handleNavigateBack }} />}
+
+          <PageTitle title="LMG Commercial Finance Knowledge" />
+        </PageHeader>
+
+        {!industryParam ? (
           <Stack direction="column" spacing={2} useFlexGap>
             <Typography variant="body1">Please select a loan to view:</Typography>
 

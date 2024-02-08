@@ -1,4 +1,12 @@
-import { DataGroup, LoanTypeSelector, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
+import {
+  DataGroup,
+  LoanTypeSelector,
+  NavigationBack,
+  NavigationCard,
+  PageContainer,
+  PageHeader,
+  PageTitle,
+} from '@/components';
 import { AppLoanTypeNameMap, DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import {
@@ -8,14 +16,17 @@ import {
 } from '@/types/enums';
 import { Business, CarRental, Note, Person, Work } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
+import { useNavigate } from 'react-router-dom';
 
 export const BrokerHubAssetFinancePage = () => {
   const { parsedLenders, loanType, setApplicantType, setLoanType, setLoanCategory } = useBrokerHubContext();
+  const navigate = useNavigate();
 
   return (
     <PageContainer size={loanType ? 'xl' : 'sm'}>
       <Stack sx={{ height: '100%' }}>
         <PageHeader>
+          {loanType && <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />}
           <PageTitle title="LMG Asset Finance Knowledge" />
         </PageHeader>
 

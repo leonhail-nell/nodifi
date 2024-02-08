@@ -5,10 +5,23 @@ import {
   NodifiBrokerBibleEnumsCategory,
   NodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiBrokerBibleEnumsCategory,
+  TypeOfNodifiBrokerBibleEnumsIndustry,
 } from '@/types/enums';
+import { kebabCase } from 'lodash';
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const IndustryCards = () => {
   const { classification, setIndustry } = useBrokerHubContext();
+  const navigate = useNavigate();
+
+  const handleClick = useCallback(
+    (industry: TypeOfNodifiBrokerBibleEnumsIndustry) => {
+      setIndustry(industry);
+      navigate(`/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry/${kebabCase(industry)}`);
+    },
+    [navigate, setIndustry]
+  );
 
   const IndustryCardMap = new Map([
     [
@@ -17,22 +30,22 @@ export const IndustryCards = () => {
         <>
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Medical]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Medical)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.Medical)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.AlliedHealth]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.AlliedHealth)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.AlliedHealth)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Pharmacy]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Pharmacy)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.Pharmacy)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Specialist]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Specialist)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.Specialist)}
             isListSelection
           />
         </>
@@ -44,32 +57,32 @@ export const IndustryCards = () => {
         <>
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Accounting]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Accounting)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.Accounting)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.FinancialPlanning]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.FinancialPlanning)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.FinancialPlanning)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Legal]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.Legal)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.Legal)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.InsuranceBroking]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.InsuranceBroking)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.InsuranceBroking)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.FinanceBroking]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.FinanceBroking)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.FinanceBroking)}
             isListSelection
           />
           <NavigationCard
             title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.RealEstate]}
-            onClick={() => setIndustry(NodifiBrokerBibleEnumsIndustry.RealEstate)}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.RealEstate)}
             isListSelection
           />
         </>

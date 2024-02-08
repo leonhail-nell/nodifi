@@ -18,10 +18,10 @@ interface BrokerHubContextInterface {
   industry?: TypeOfNodifiBrokerBibleEnumsIndustry | null;
   parsedLenders: GroupItem[];
   loanCategory?: string | null;
-  setLoanType: (loanType: TypeOfNodifiBrokerBibleEnumsLoanType) => void;
+  setLoanType: (loanType: TypeOfNodifiBrokerBibleEnumsLoanType | null) => void;
   setApplicantType: (applicantType: TypeOfNodifiBrokerBibleEnumsApplicantType) => void;
-  setClassification: (classification: TypeOfNodifiBrokerBibleEnumsCategory) => void;
-  setIndustry: (industry: TypeOfNodifiBrokerBibleEnumsIndustry) => void;
+  setClassification: (classification: TypeOfNodifiBrokerBibleEnumsCategory | null) => void;
+  setIndustry: (industry: TypeOfNodifiBrokerBibleEnumsIndustry | null) => void;
   setLoanCategory: (loanCategory: TypeOfNodifiEnumValuesAppLoanType | TypeOfNodifiBrokerBibleEnumsLoanType) => void;
 }
 
