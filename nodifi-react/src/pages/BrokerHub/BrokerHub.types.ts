@@ -15,19 +15,12 @@ export interface ResourcesProps {
   boxFolderId: string;
 }
 
-export interface LenderResourcesSearchProps {
-  onChange: (term: string) => void;
-  resultCount: number;
-  sx?: object;
-}
-
 export interface IndividualContactsData {
   [key: string]: Contact[];
 }
 
 export interface IndividualContactsProps {
-  keys: string[];
-  data: IndividualContactsData;
+  contacts: IndividualContactsData;
 }
 
 export interface BusinessContactsProps {

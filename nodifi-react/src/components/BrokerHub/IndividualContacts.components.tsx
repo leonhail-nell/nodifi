@@ -1,88 +1,87 @@
-import { Contact, LayoutGrid, LenderResourcesSearch } from '@/components';
+import { Contact, LayoutGrid, SearchField } from '@/components';
 import { IndividualContactsData, IndividualContactsProps } from '@/pages';
 import { EmailOutlined, LocalPhoneOutlined } from '@mui/icons-material';
-import { Box, Stack, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { Divider, Stack, Typography } from '@mui/material';
+import { useCallback, useMemo, useState } from 'react';
 
-export const IndividualContacts = ({ keys, data }: IndividualContactsProps) => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [contactsData, setContactsData] = useState<IndividualContactsData>(data);
-  const [filteredContacts, setFilteredContacts] = useState<IndividualContactsData>({});
+export const IndividualContacts = ({ contacts }: IndividualContactsProps) => {
+  const [filteredContacts, setFilteredContacts] = useState<IndividualContactsData>(contacts);
 
-  function handleChange(text: string): void {
-    setSearchTerm(text);
-  }
+  const handleChange = useCallback(
+    (text: string) => {
+      const keyword = text.toLocaleLowerCase().trim();
 
-  useEffect(() => {
-    setContactsData(data);
-  }, [data]);
+      if (keyword.length === 0) {
+        setFilteredContacts(contacts);
+      }
 
-  useEffect(() => {
-    const keyword = searchTerm.toLocaleLowerCase().trim();
+      const filtered: IndividualContactsData = {};
 
-    if (keyword.length === 0) {
-      setFilteredContacts(contactsData);
-    }
+      Object.keys(contacts).forEach((key) => {
+        const searches = contacts[key]?.filter((contact: Contact) => {
+          return (
+            contact.name.toLocaleLowerCase().includes(keyword) || contact.email.toLocaleLowerCase().includes(keyword)
+          );
+        });
 
-    const filtered: IndividualContactsData = {};
-
-    keys.forEach((key) => {
-      const temp = contactsData[key]?.filter((contact: Contact) => {
-        return (
-          contact.name.toLocaleLowerCase().includes(keyword) || contact.email.toLocaleLowerCase().includes(keyword)
-        );
+        if (searches && searches.length > 0) {
+          filtered[key] = searches;
+        }
       });
 
-      if (temp && temp.length > 0) {
-        filtered[key] = temp;
-      }
-    });
+      setFilteredContacts(filtered);
+    },
+    [contacts, setFilteredContacts]
+  );
 
-    setFilteredContacts(filtered);
-  }, [searchTerm, contactsData, keys]);
+  const resultCount = useMemo(() => {
+    return Object.keys(filteredContacts).reduce((acc, name) => {
+      return acc + (filteredContacts[name]?.length ?? 0);
+    }, 0);
+  }, [filteredContacts]);
 
   return (
-    <Stack spacing={4}>
-      <LenderResourcesSearch
-        onChange={handleChange}
-        resultCount={3}
-        sx={{
-          pb: 2,
-        }}
+    <Stack spacing={2}>
+      <SearchField
+        onSearch={handleChange}
+        size="large"
+        endInputAdornment={
+          <Typography variant="small" sx={(theme) => ({ color: theme.palette.text.secondary })} noWrap>
+            {resultCount} {resultCount === 1 ? ' Result' : ' Results'}
+          </Typography>
+        }
       />
-
-      {keys.map((name) => {
+      {Object.keys(filteredContacts).map((name) => {
         return (
-          <Stack key={name} spacing={1}>
-            <Typography variant="h5">{name}</Typography>
+          <Stack key={name} spacing={2} className="state">
+            <Typography variant="h4">{name}</Typography>
 
-            <LayoutGrid spacing={{ xs: 2, sm: 2 }} breakPoints={{ xs: 12, md: 6 }}>
+            <LayoutGrid spacing={{ xs: 2, sm: 4 }} breakPoints={{ xs: 12, md: 6 }}>
               {filteredContacts[name]?.map((item: Contact) => {
                 return (
                   <Stack spacing={2}>
                     <Stack direction="row" spacing={2}>
-                      <Box sx={{ flex: 1 }}>
-                        <Typography fontWeight={700}>{item.name}</Typography>
+                      <Stack sx={{ flex: 1 }} spacing={1}>
+                        <Typography variant="body2">{item.name}</Typography>
                         <Typography>{item.position}</Typography>
-                      </Box>
+                      </Stack>
 
-                      <Box sx={{ flex: 2 }}>
+                      <Stack sx={{ flex: 2 }} spacing={1}>
                         {item.phone && (
-                          <Stack direction="row" spacing={1} alignItems="center">
+                          <Stack direction="row" spacing={2} alignItems="center">
                             <LocalPhoneOutlined fontSize="small" />
                             <Typography>{item.phone}</Typography>
                           </Stack>
                         )}
                         {item.email && (
-                          <Stack direction="row" spacing={1} alignItems="center">
+                          <Stack direction="row" spacing={2} alignItems="center">
                             <EmailOutlined fontSize="small" />
-                            <Typography fontSize={14} sx={{ wordBreak: 'break-word' }}>
-                              {item.email}
-                            </Typography>
+                            <Typography sx={{ wordBreak: 'break-word' }}>{item.email}</Typography>
                           </Stack>
                         )}
-                      </Box>
+                      </Stack>
                     </Stack>
+                    <Divider />
                   </Stack>
                 );
               })}

@@ -31,9 +31,12 @@ export const SearchField = ({ onSearch, endInputAdornment, ...rest }: SearchFiel
             endAdornment: <InputAdornment position="end">{endInputAdornment}</InputAdornment>,
             sx: (theme) => ({
               bgcolor: 'transparent',
+              paddingY: '8px',
               ':before': { borderBottomColor: theme.palette.grey[300] },
-              '&::placeholder': {
-                color: 'red',
+              input: {
+                '&::placeholder': {
+                  opacity: 0.6,
+                },
               },
             }),
           }}

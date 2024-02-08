@@ -2,7 +2,9 @@ import {
   BusinessContacts,
   IndividualContacts,
   LenderResource,
+  NavigationBack,
   PageContainer,
+  PageContent,
   PageHeader,
   PageTitle,
   Resources,
@@ -14,18 +16,18 @@ import { KeyOfLenderLogos } from '@/types';
 import { Business, FolderOutlined, LocalOfferOutlined, PeopleAltOutlined } from '@mui/icons-material';
 import { Box, Chip, Stack, Tab, Tabs } from '@mui/material';
 import { SyntheticEvent, useCallback, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const BrokerHubLenderResourcesSinglePage = () => {
-  const params = useParams();
-  const { data, status } = useLenderResources({ type: 'knowledge' });
-
   const [lender, setLender] = useState<LenderResource | null>(null);
   const [businessContacts, setBusinessContacts] = useState<BusinessContactsProps | null>(null);
   const [value, setValue] = useState(0);
   const [individualContacts, setIndividualContacts] = useState<IndividualContactsData>({});
-  const [individualContactKeys, setIndividualContactKeys] = useState<string[]>([]);
   const [tags, setTags] = useState<string[]>([]);
+
+  const params = useParams();
+  const navigate = useNavigate();
+  const { data, status } = useLenderResources({ type: 'knowledge' });
 
   const handleChange = useCallback((_: SyntheticEvent, newValue: number) => {
     setValue(newValue);
@@ -58,7 +60,6 @@ export const BrokerHubLenderResourcesSinglePage = () => {
       });
 
       setIndividualContacts(lenderData.contacts['Individual']);
-      setIndividualContactKeys(Object.keys(lenderData.contacts['Individual']));
       setTags(lenderData.tags);
     }
   }, [status, data, params]);
@@ -66,35 +67,38 @@ export const BrokerHubLenderResourcesSinglePage = () => {
   return (
     <PageContainer>
       <PageHeader>
-        <PageTitle title={'Lender Resources' + (lender && ` - ${lender.name}`)} />
+        <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(`/broker-hub/lender-resources`) }} />
+
+        <PageTitle title={`${lender?.name ?? ''} Resources`} />
       </PageHeader>
-
       {lender && (
-        <Stack spacing={2}>
-          <Stack direction="row" spacing={4}>
-            <Box
-              component="img"
-              sx={{
-                maxWidth: '150px',
-                maxHeight: '40px',
-                justifySelf: 'center',
-              }}
-              src={LenderLogos[lender.name as KeyOfLenderLogos]}
-              alt={lender.name}
-            />
-            <Stack direction="row" spacing={1}>
-              {tags &&
-                tags.map((tag) => <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />)}
+        <PageContent>
+          <Stack spacing={4}>
+            <Stack direction="row" spacing={4}>
+              <Box
+                component="img"
+                sx={{
+                  maxWidth: '150px',
+                  maxHeight: '40px',
+                  justifySelf: 'center',
+                }}
+                src={LenderLogos[lender.name as KeyOfLenderLogos]}
+                alt={lender.name}
+              />
+              <Stack direction="row" spacing={1}>
+                {tags &&
+                  tags.map((tag) => (
+                    <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />
+                  ))}
+              </Stack>
             </Stack>
-          </Stack>
 
-          <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
             <Tabs value={value} onChange={handleChange}>
               <Tab icon={<Business />} iconPosition="start" label="Business Contacts" />
               <Tab icon={<PeopleAltOutlined />} iconPosition="start" label="Individual Contacts" />
               <Tab icon={<FolderOutlined />} iconPosition="start" label="Resources" />
             </Tabs>
-          </Box>
+          </Stack>
 
           <TabPanel value={value} index={0}>
             {businessContacts && (
@@ -108,13 +112,13 @@ export const BrokerHubLenderResourcesSinglePage = () => {
           </TabPanel>
 
           <TabPanel value={value} index={1}>
-            <IndividualContacts keys={individualContactKeys} data={individualContacts} />
+            <IndividualContacts contacts={individualContacts} />
           </TabPanel>
 
           <TabPanel value={value} index={2}>
             {lender && <Resources boxFolderId={lender['box-folder-id']} />}
           </TabPanel>
-        </Stack>
+        </PageContent>
       )}
     </PageContainer>
   );

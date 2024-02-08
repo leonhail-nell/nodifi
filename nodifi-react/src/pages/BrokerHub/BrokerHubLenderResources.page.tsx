@@ -1,16 +1,26 @@
-import { LayoutGrid, LenderResource, LenderResourcesSearch, PageContainer, PageHeader, PageTitle } from '@/components';
+import {
+  LayoutGrid,
+  LenderResource,
+  NavigationBack,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  SearchField,
+} from '@/components';
 import { LenderLogos, LoadingStatus } from '@/constants';
 import { useLenderResources } from '@/hooks';
 import { KeyOfLenderLogos } from '@/types';
-import { Box } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export const BrokerHubLenderResourcesPage = () => {
-  const { data, status } = useLenderResources({ type: 'lender_hub' });
-
   const [lenders, setLenders] = useState<LenderResource[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+
+  const { data, status } = useLenderResources({ type: 'lender_hub' });
+  const navigate = useNavigate();
 
   const handleChange = useCallback((text: string) => {
     setSearchTerm(text);
@@ -38,48 +48,55 @@ export const BrokerHubLenderResourcesPage = () => {
   return (
     <PageContainer>
       <PageHeader>
+        <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />
+
         <PageTitle title="Lender Resources" />
       </PageHeader>
-
-      <LenderResourcesSearch
-        onChange={handleChange}
-        resultCount={filteredLenders(searchTerm).length}
-        sx={{
-          mb: 4.5,
-        }}
-      />
-
-      <LayoutGrid container spacing={{ xs: 1, sm: 2, md: 3 }} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-        {filteredLenders(searchTerm).map((lender: LenderResource) => (
-          <Box
-            key={lender.name}
-            component={Link}
-            to={`/broker-hub/lender-resources/${lender.name}`}
-            sx={(theme) => ({
-              display: 'flex',
-              borderRadius: 2,
-              borderWidth: 2,
-              borderColor: theme.palette.grey[300],
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: '130px',
-              width: '100%',
-            })}
-          >
+      <PageContent spacing={{ xs: 1, sm: 2, md: 3 }}>
+        <SearchField
+          onSearch={handleChange}
+          size="large"
+          endInputAdornment={
+            <Typography variant="small" sx={(theme) => ({ color: theme.palette.text.secondary })} noWrap>
+              {filteredLenders(searchTerm).length}
+              {filteredLenders(searchTerm).length === 1 ? ' Result' : ' Results'}
+            </Typography>
+          }
+        />
+        <LayoutGrid container spacing={{ xs: 1, sm: 2, md: 3 }} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+          {filteredLenders(searchTerm).map((lender: LenderResource) => (
             <Box
-              component="img"
-              sx={{
-                maxWidth: '140px',
-                maxHeight: '100px',
-                justifySelf: 'center',
-              }}
-              src={LenderLogos[lender.name as KeyOfLenderLogos]}
-              alt={lender.name}
-              loading="lazy"
-            />
-          </Box>
-        ))}
-      </LayoutGrid>
+              key={lender.name}
+              className="lender-logo"
+              component={Link}
+              to={`/broker-hub/lender-resources/${lender.name}`}
+              sx={(theme) => ({
+                display: 'flex',
+                borderRadius: 1,
+                borderWidth: 1,
+                borderStyle: 'solid',
+                borderColor: theme.palette.grey[300],
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '130px',
+                width: '100%',
+              })}
+            >
+              <Box
+                component="img"
+                sx={{
+                  maxWidth: '140px',
+                  maxHeight: '100px',
+                  justifySelf: 'center',
+                }}
+                src={LenderLogos[lender.name as KeyOfLenderLogos]}
+                alt={lender.name}
+                loading="lazy"
+              />
+            </Box>
+          ))}
+        </LayoutGrid>
+      </PageContent>
     </PageContainer>
   );
 };

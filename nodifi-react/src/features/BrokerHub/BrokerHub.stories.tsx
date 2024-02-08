@@ -3,7 +3,7 @@ import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { BrokerHub } from './BrokerHub.component';
-import { commercialResources, consumerResources } from './BrokerHub.fixtures';
+import { data } from './BrokerHub.fixtures';
 
 const meta = {
   title: 'Features/Broker Hub/Broker Hub',
@@ -33,7 +33,7 @@ export const BrokerHubLanding: Story = {
     },
     mocks: [
       http.get(`/lender-resources/broker-bible`, () => {
-        return HttpResponse.json({ data: [...consumerResources, ...commercialResources] });
+        return HttpResponse.json({ data });
       }),
     ],
   },

@@ -32,6 +32,7 @@ export const BrokerHubPage = () => {
         </Link>
         <Link to={'/broker-hub/lender-resources'}>
           <NavigationCard
+            data-testid={'lenderResoucesLink'}
             icon={LocalLibrary}
             type="vertical"
             title="Lender Resources"
