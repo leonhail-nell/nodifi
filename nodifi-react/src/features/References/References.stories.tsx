@@ -40,3 +40,63 @@ export const Default: Story = {
     ],
   },
 };
+
+export const ConsumerIndex: Story = {
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/consumer']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    mocks: [
+      http.get('/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+        return HttpResponse.json(ReferencesFactory.createMany(5));
+      }),
+      http.get('/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/*', () => {
+        return HttpResponse.json(ReferencesFactory.create());
+      }),
+    ],
+  },
+};
+
+export const ConsumerEdit: Story = {
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/:abc/consumer']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    mocks: [
+      http.get('/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+        return HttpResponse.json(ReferencesFactory.createMany(5));
+      }),
+      http.get('/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/*', () => {
+        return HttpResponse.json(ReferencesFactory.create());
+      }),
+    ],
+  },
+};
+
+export const ConsumerWizard: Story = {
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/consumer/wizard']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    mocks: [
+      http.get('/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+        return HttpResponse.json(ReferencesFactory.createMany(5));
+      }),
+      http.get('/references/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/*', () => {
+        return HttpResponse.json(ReferencesFactory.create());
+      }),
+    ],
+  },
+};
