@@ -8,12 +8,11 @@ use App\Nova\Resource;
 use App\User as UserModel;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
+use Laravel\Nova\Fields\Avatar;
 use Laravel\Nova\Fields\BelongsToMany;
 use Laravel\Nova\Fields\Email;
-use Laravel\Nova\Fields\Gravatar;
 use Laravel\Nova\Fields\HasOne;
 use Laravel\Nova\Fields\ID;
-use Laravel\Nova\Fields\Image;
 use Laravel\Nova\Fields\Password;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Http\Requests\NovaRequest;
@@ -58,7 +57,12 @@ class User extends Resource
         return [
             ID::make()->sortable(),
 
-            Gravatar::make()->maxWidth(50),
+            Avatar::make('Photo')
+                ->store(function (Request $request, $model) {
+                    return [
+                        'photo' => $request->photo->storePublicly("users/{$model->id}/photos") ?: null,
+                    ];
+                }),
 
             Text::make('Username')
                 ->sortable()
@@ -73,14 +77,6 @@ class User extends Resource
             Text::make('Phone', 'phone')->onlyOnForms(),
 
             Text::make('Title', 'title')->onlyOnForms(),
-
-            Image::make('Photo', 'photo', config('filesystems.default'))
-                ->store(function (Request $request, $model) {
-                    return [
-                        'photo' => $request->photo->storePublicly("users/{$model->id}/photos") ?: null,
-                    ];
-                })
-                ->onlyOnForms(),
 
             Email::make('Email')
                 ->sortable()
