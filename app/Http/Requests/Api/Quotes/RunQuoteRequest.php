@@ -72,10 +72,22 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
                 'required',
                 new AcceptedEnum(Condition::class),
             ],
-            'nvic' => [
+            'assetNvic' => [
                 'sometimes',
                 'nullable',
                 'string',
+            ],
+            'assetRetailValue' => [
+                'sometimes',
+                'integer',
+                'min:0',
+                'max:10000000',
+            ],
+            'assetDealerValue' => [
+                'sometimes',
+                'integer',
+                'min:0',
+                'max:10000000',
             ],
             'assetYear' => [
                 'sometimes',
@@ -144,7 +156,7 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
             'dateOfBirth' => [
                 'sometimes',
                 'nullable',
-                'date:Y-m-d',
+                'date',
             ],
             'employmentStatus' => [
                 'required',

@@ -45,6 +45,10 @@ interface CanRunQuotes
 
     public function assetYear(): int;
 
+    public function assetRetailValue(): int;
+
+    public function assetDealerValue(): ?int;
+
     public function nvic(): ?string;
 
     public function saleType(): SaleType;
@@ -75,7 +79,7 @@ interface CanRunQuotes
 
     public function preferredRate(): ?string;
 
-    public function payoutAmount(): ?int;
+    public function payoutAmount(): int;
 
     public function creditScore(): ?string;
 

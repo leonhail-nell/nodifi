@@ -39,7 +39,7 @@ trait CreatesQuote
 
     public function description(): ?string
     {
-        return $this->input('description');
+        return $this->input('description') ?: null;
     }
 
     public function vehiclePurchasePrice(): ?float
@@ -47,9 +47,9 @@ trait CreatesQuote
         return $this->input('purchasePrice');
     }
 
-    public function payoutAmount(): null
+    public function payoutAmount(): int
     {
-        return $this->input('payoutAmnount');
+        return $this->integer('payoutAmount');
     }
 
     public function deposit(): ?int
@@ -112,6 +112,16 @@ trait CreatesQuote
         return $this->integer('assetYear');
     }
 
+    public function assetRetailValue(): int
+    {
+        return $this->integer('assetRetailValue');
+    }
+
+    public function assetDealerValue(): ?int
+    {
+        return $this->integer('assetDealerValue') ?: null;
+    }
+
     public function tradeInValue(): int
     {
         return $this->integer('tradeInValue');
@@ -119,7 +129,7 @@ trait CreatesQuote
 
     public function vehicleKnown(): ?bool
     {
-        return boolval($this->input('nvic'));
+        return filled($this->input('assetNvic'));
     }
 
     public function paymentTerms(): PaymentTerm
@@ -129,7 +139,7 @@ trait CreatesQuote
 
     public function nvic(): ?string
     {
-        return $this->input('nvic');
+        return $this->input('assetNvic') ?: null;
     }
 
     public function saleType(): SaleType
@@ -204,7 +214,7 @@ trait CreatesQuote
 
     public function brokerageAmount(): ?float
     {
-        return $this->input('brokerageAmount');
+        return $this->float('brokerageAmount') ?: null;
     }
 
     public function brokerageMethod(): ?BrokerageMethod

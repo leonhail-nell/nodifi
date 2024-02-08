@@ -150,9 +150,9 @@ class MockCanRunQuotes implements CanRunQuotes
         return null;
     }
 
-    public function payoutAmount(): null
+    public function payoutAmount(): int
     {
-        return null;
+        return 0;
     }
 
     public function deposit(): null
@@ -213,6 +213,16 @@ class MockCanRunQuotes implements CanRunQuotes
     public function assetYear(): int
     {
         return $this->params['asset_year'];
+    }
+
+    public function assetDealerValue(): ?int
+    {
+        return $this->params['asset_dealer_value'] ?? null;
+    }
+
+    public function assetRetailValue(): int
+    {
+        return $this->params['asset_retail_value'] ?? 0;
     }
 
     public function saleType(): SaleType

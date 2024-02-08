@@ -48,7 +48,7 @@ export const QuoteWizardPage = () => {
         vendorType: undefined,
         assetCondition: undefined,
         vehicleKnown: undefined,
-        nvic: undefined,
+        assetNvic: undefined,
         yearOfManufacture: undefined,
       },
       loanRequirements: {
@@ -303,7 +303,7 @@ export const QuoteWizardPage = () => {
                 direction="row"
                 justifyContent="space-between"
               >
-                <Button onClick={handleBack} variant={'contained'}>
+                <Button tabIndex={-1} onClick={handleBack} variant={'contained'}>
                   Back
                 </Button>
                 <Button onClick={handleNext} variant={'contained'}>

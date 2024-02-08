@@ -14,9 +14,9 @@ class BoxFactory extends Factory
     public function definition(): array
     {
         return [
-            'folder' => $this->faker->randomNumber(),
+            'folder' => $this->faker->randomNumber(4, true),
             // no folder relationship yet
-            'b2c_folder' => $this->faker->randomNumber(),
+            'b2c_folder' => $this->faker->randomNumber(4, true),
         ];
     }
 

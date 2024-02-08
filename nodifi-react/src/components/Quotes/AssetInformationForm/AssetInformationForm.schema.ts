@@ -28,11 +28,13 @@ export const assetInformationFormSchema = z
         required_error: 'Vehicle Known required',
       })
       .optional(),
-    nvic: z
+    assetNvic: z
       .string({
         required_error: 'NVIC required',
       })
       .optional(),
+    assetRetailValue: z.string().optional(),
+    assetDealerValue: z.string().optional(),
     yearOfManufacture: z
       .string({
         required_error: 'Year of manufacture is required.',
@@ -83,7 +85,7 @@ export const assetInformationFormSchema = z
       });
     }
 
-    if (value.assetType === EnumsQuoteAssetType.MotorVehicle && value.vehicleKnown === true && !value.nvic) {
+    if (value.assetType === EnumsQuoteAssetType.MotorVehicle && value.vehicleKnown === true && !value.assetNvic) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: 'NVIC required',

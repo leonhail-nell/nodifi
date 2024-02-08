@@ -49,7 +49,7 @@ export const QuoteResults = ({
         vendorType: undefined,
         assetCondition: undefined,
         vehicleKnown: undefined,
-        nvic: undefined,
+        assetNvic: undefined,
         yearOfManufacture: undefined,
       },
       loanRequirements: {
@@ -244,7 +244,7 @@ export const QuoteResults = ({
                 vendorType={quote?.assetInformation.vendorType}
                 assetCondition={quote?.assetInformation.assetCondition}
                 assetYear={quote?.assetInformation.yearOfManufacture}
-                nvic={quote?.assetInformation.nvic}
+                nvic={quote?.assetInformation.assetNvic}
               />
             </Box>
             <Box>

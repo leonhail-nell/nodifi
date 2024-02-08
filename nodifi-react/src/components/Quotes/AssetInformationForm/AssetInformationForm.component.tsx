@@ -43,7 +43,10 @@ export const AssetInformationForm = () => {
 
   const handleSelectNvic = useCallback(
     (selectedVehicle: App.Data.GlassGuide.AutoDetailsData) => {
-      setValue('assetInformation.nvic', selectedVehicle.nvic);
+      setValue('assetInformation.assetNvic', selectedVehicle.nvic);
+      setValue('assetInformation.assetRetailValue', selectedVehicle.rrp.value);
+      setValue('assetInformation.assetDealerValue', selectedVehicle.retail.value);
+      setValue('assetInformation.yearOfManufacture', selectedVehicle.year);
       setGlassGuideOpen(false);
     },
     [setValue]
@@ -171,7 +174,11 @@ export const AssetInformationForm = () => {
                   >
                     Yes
                   </ToggleButton>
-                  <ToggleButton sx={{ flexGrow: 1 }} value={false} onClick={() => resetField('assetInformation.nvic')}>
+                  <ToggleButton
+                    sx={{ flexGrow: 1 }}
+                    value={false}
+                    onClick={() => resetField('assetInformation.assetNvic')}
+                  >
                     No
                   </ToggleButton>
                 </ToggleButtonGroup>
@@ -185,19 +192,19 @@ export const AssetInformationForm = () => {
         <FieldWrapper
           fieldId="nvicLabel"
           label="NVIC"
-          error={!!errors.assetInformation?.nvic}
-          errorMessage={errors.assetInformation?.nvic?.message}
+          error={!!errors.assetInformation?.assetNvic}
+          errorMessage={errors.assetInformation?.assetNvic?.message}
           renderField={() => (
             <Stack display={'flex'} flexDirection={'row'} gap={2}>
               <TextField
                 disabled
                 id="nvic"
                 sx={{ flexGrow: 1 }}
-                {...register('assetInformation.nvic')}
-                error={!!errors.assetInformation?.nvic}
+                {...register('assetInformation.assetNvic')}
+                error={!!errors.assetInformation?.assetNvic}
               />
               <Button startIcon={<Search />} variant={'contained'} onClick={handleSearchNvic}>
-                {getValues('assetInformation.nvic') ? 'Edit' : 'Search'}
+                {getValues('assetInformation.assetNvic') ? 'Edit' : 'Search'}
               </Button>
             </Stack>
           )}

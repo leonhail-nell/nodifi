@@ -28,7 +28,7 @@ export const QuoteResultsPage = () => {
         vendorType: undefined,
         assetCondition: undefined,
         vehicleKnown: undefined,
-        nvic: undefined,
+        assetNvic: undefined,
         yearOfManufacture: undefined,
       },
       loanRequirements: {

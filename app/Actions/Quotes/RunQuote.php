@@ -8,7 +8,6 @@ use App\Data\Quotes\ResultData;
 use App\Enums\Quote\BrokerageMethod;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
-use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Http\Requests\Contracts\CanRunQuotes;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -16,6 +15,7 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Date;
 
 class RunQuote
 {
@@ -32,7 +32,7 @@ class RunQuote
     ) {
         $request->replace([
             'abn_registered_term' => $request->abnRegisteredTerm()
-                ? floatval(ProxyHelpers::diff_in_days_from_now($request->abnRegisteredTerm())) / 365
+                ? floatval(Date::now()->diffInDays($request->abnRegisteredTerm())) / 365
                 : null,
             'active' => 1,
             'amount_required' => (string) $request->amountRequired(),
@@ -45,32 +45,32 @@ class RunQuote
             'credit_history' => $request->creditStatus()->value,
             'credit_score_range' => $request->creditScore(),
             'customer_discount_rate' => $request->customerDiscountRate(),
-            'date_of_birth' => $request->dateOfBirth(),
+            'date_of_birth' => $request->dateOfBirth()?->format('Y-m-d'),
             'deposit' => $request->deposit(),
             'description' => $request->description(),
-            'employment_type' => $this->getEmploymentStatus($request->employmentStatus()),
+            'employment_type' => $this->employmentStatus($request->employmentStatus()),
             'gap_between_jobs' => null,
             'gst_registered_term' => $request->gstRegisteredTerm
-                ? floatval(ProxyHelpers::diff_in_days_from_now($request->gstRegisteredTerm())) / 365
-                : null,
+                ? floatval(Date::now()->diffInDays($request->gstRegisteredTerm())) / 365
+                : 0,
             'loan_product' => $request->loanProduct()->value,
             'name' => $request->name(),
             'nvic' => $request->nvic(),
             'payment_terms' => $request->paymentTerms()->value,
             'payout_amount' => $request->payoutAmount(),
-            'previous_bankrupt' => YesNo::fromBooleanValue($request->previouslyBankrupt())->value,
+            'previous_bankrupt' => filled($request->previouslyBankrupt()) ? YesNo::fromBooleanValue($request->previouslyBankrupt())?->value : null,
             'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value
                 ? floatval(bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
                 : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
-            'requested_writing_rate' => $request->preferredRate() ?? 0,
-            'residential_status' => $request->residentialStatus()->value,
-            'retail_value' => null,
-            'dealer_retail' => null,
+            'requested_writing_rate' => $request->preferredRate(),
+            'residential_status' => $this->residentialSituation($request->residentialStatus()),
+            'retail_value' => $request->assetRetailValue(),
+            'dealer_retail' => $request->assetDealerValue(),
             'status' => null,
             'sub_asset_type' => $request->subAssetType()?->value,
-            'term_current_employment' => $request->termCurrentEmployment(),
-            'term_current_residential' => $request->termCurrentResidential(),
+            'term_current_employment' => $request->termCurrentEmployment()?->format('Y-m-d H:i:s'),
+            'term_current_residential' => $request->termCurrentResidential()?->format('Y-m-d H:i:s'),
             'term_previous_employment' => null,
             'term_previous_residential' => null,
             'term_requested' => (string) $request->termRequestedInMonths()->value,
@@ -91,9 +91,8 @@ class RunQuote
             'vehicle_transmission' => null,
             'vehicle_variant' => null,
             'vehicle_year' => (string) $request->assetYear(),
-            'vendor_type' => $request->saleType()->value,
+            'vendor_type' => $this->saleType($request->saleType()),
             'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())?->value,
-            'vehicle_known' => YesNo::fromBooleanValue($request->vehicleKnown())?->value,
             'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
             'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
             'use_defaults' => 'No',
@@ -114,7 +113,7 @@ class RunQuote
             ->values();
     }
 
-    public function getEmploymentStatus(EmploymentJobStatus $status): string
+    public function employmentStatus(EmploymentJobStatus $status): string
     {
         return match ($status) {
             EmploymentJobStatus::fullTime() => 'Full Time',
@@ -127,7 +126,7 @@ class RunQuote
         };
     }
 
-    public function getSaleType(SaleType $saleType): string
+    public function saleType(SaleType $saleType): string
     {
         return match ($saleType) {
             SaleType::saleBuyback() => 'Sale & Buy Back',
@@ -135,7 +134,7 @@ class RunQuote
         };
     }
 
-    public function getResidentialSituation(ResidentialSituation $residentialSituation): string
+    public function residentialSituation(ResidentialSituation $residentialSituation): string
     {
         return match ($residentialSituation) {
             ResidentialSituation::livingWithParents() => 'Living with Parents',

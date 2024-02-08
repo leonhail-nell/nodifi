@@ -139,7 +139,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       type: QuoteType.personal,
       templateDetails: {
         name: data.name ?? 'Quote',
-        description: data.description || 'Quote description unset',
+        description: data.description || '',
       },
       applicantSituation: {
         dateOfBirth: data.dateOfBirth ? new Date(data.dateOfBirth) : new Date(),
@@ -158,7 +158,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       type: QuoteType.business,
       templateDetails: {
         name: data.name ?? 'Quote',
-        description: data.description || 'Quote description unset',
+        description: data.description || '',
       },
       applicantSituationCommercial: {
         employmentType: data.employmentType,
@@ -189,7 +189,11 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       subAssetType: data.assetInformation.assetSubtype,
       saleType: data.assetInformation.vendorType,
       assetCondition: data.assetInformation.assetCondition,
-      nvic: data.assetInformation.nvic || '',
+      assetNvic: data.assetInformation.assetNvic || '',
+      assetRetailValue: parseInt(data.assetInformation.assetRetailValue || '0'),
+      assetDealerValue: data.assetInformation.assetDealerValue
+        ? parseInt(data.assetInformation.assetDealerValue)
+        : undefined,
       assetYear: data.assetInformation.yearOfManufacture,
       purchasePrice: data.loanRequirements.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
       deposit: data.loanRequirements.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
@@ -230,7 +234,11 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     subAssetType: data.assetInformation.assetSubtype,
     saleType: data.assetInformation.vendorType,
     assetCondition: data.assetInformation.assetCondition,
-    nvic: data.assetInformation.nvic || '',
+    assetNvic: data.assetInformation.assetNvic || '',
+    assetRetailValue: parseInt(data.assetInformation.assetRetailValue || '0'),
+    assetDealerValue: data.assetInformation.assetDealerValue
+      ? parseInt(data.assetInformation.assetDealerValue)
+      : undefined,
     assetYear: data.assetInformation.yearOfManufacture,
     businessIncomeVerificationMethod: data.applicantSituationCommercial.incomeVerificationMethod,
     abnRegisteredTerm: data.applicantSituationCommercial.abnRegisteredDate,

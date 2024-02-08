@@ -53,7 +53,7 @@ export const EditQuoteTemplate = ({
         vendorType: undefined,
         assetCondition: undefined,
         vehicleKnown: undefined,
-        nvic: undefined,
+        assetNvic: undefined,
         yearOfManufacture: undefined,
       },
       loanRequirements: {

@@ -48,9 +48,9 @@ trait RunsQuotesFromWidget
         return null;
     }
 
-    public function payoutAmount(): null
+    public function payoutAmount(): int
     {
-        return null;
+        return 0;
     }
 
     public function deposit(): null
@@ -107,6 +107,16 @@ trait RunsQuotesFromWidget
     public function assetYear(): int
     {
         return $this->integer('asset_year');
+    }
+
+    public function assetRetailValue(): int
+    {
+        return 0;
+    }
+
+    public function assetDealerValue(): ?int
+    {
+        return null;
     }
 
     public function saleType(): SaleType
