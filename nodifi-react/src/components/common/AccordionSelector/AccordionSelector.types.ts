@@ -3,6 +3,7 @@ export interface AccordionSelectorProps<T> {
   onClick?: (item: AccordionSelectorItem<T>) => void;
   collapsed?: boolean;
   noChildren?: boolean;
+  search?: boolean;
 }
 
 export type AccordionSelectorItem<T> = {

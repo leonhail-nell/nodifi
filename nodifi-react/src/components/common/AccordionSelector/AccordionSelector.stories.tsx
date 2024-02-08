@@ -102,3 +102,10 @@ export const SingleDepth: Story = {
     noChildren: true,
   },
 };
+
+export const Search: Story = {
+  args: {
+    ...Default.args,
+    search: true,
+  },
+};

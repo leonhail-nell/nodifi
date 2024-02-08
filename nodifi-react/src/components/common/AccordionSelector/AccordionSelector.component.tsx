@@ -1,4 +1,5 @@
-import { AccordionSelectorItem, AccordionSelectorProps, Motion } from '@/components';
+import { AccordionSelectorItem, AccordionSelectorProps, ItemSelector, Motion } from '@/components';
+import { filterAccordionItems } from '@/utils';
 import { ChevronRight, ExpandMore } from '@mui/icons-material';
 import {
   Box,
@@ -11,7 +12,8 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
+import { AccordionSelectorSearch } from './AccordionSelectorSearch.component';
 
 const StyledListItem = styled(ListItem, {
   shouldForwardProp: (prop) => prop !== 'noChildren',
@@ -25,10 +27,12 @@ const StyledListItem = styled(ListItem, {
 export const AccordionSelector = <T,>({
   items,
   onClick,
+  search = true,
   collapsed = false,
   noChildren = false,
 }: AccordionSelectorProps<T>) => {
   const [openItems, setOpenItems] = useState<string[]>(collapsed ? [] : items.map((item) => item.id));
+  const [filter, setFilter] = useState<string>('');
 
   const itemIcon = useCallback(
     (item: AccordionSelectorItem<T>) => {
@@ -70,42 +74,61 @@ export const AccordionSelector = <T,>({
     [onClick]
   );
 
+  const filteredItems = useMemo(() => filterAccordionItems(items, filter), [items, filter]);
+
+  const SearchResults = memo(({ filteredItems }: { filteredItems: AccordionSelectorItem<T>[] }) => {
+    return filteredItems.length > 0 ? (
+      <ItemSelector items={filteredItems} />
+    ) : (
+      <Box paddingX={2} paddingY={1.5}>
+        <Typography>No results to display</Typography>
+      </Box>
+    );
+  });
+
   return (
-    <List>
-      {items.map((item) => (
-        <Box key={item.id} marginBottom={1.5}>
-          <StyledListItem disablePadding noChildren={noChildren}>
-            <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickParent(item)}>
-              <ListItemText>
-                <Typography lineHeight={1} variant={'body2'}>
-                  {item.label}
-                </Typography>
-              </ListItemText>
-              <ListItemIcon sx={{ justifyContent: 'flex-end' }}>{itemIcon(item)}</ListItemIcon>
-            </ListItemButton>
-          </StyledListItem>
-          {item.children && !noChildren && (
-            <Collapse in={openItems.includes(item.id)} timeout={500}>
-              <List component="div" disablePadding>
-                {item.children?.map((child) => (
-                  <StyledListItem key={child.id} disablePadding noChildren>
-                    <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickChild(child)}>
-                      <ListItemText>
-                        <Typography lineHeight={1} variant={'body1'}>
-                          {child.label}
-                        </Typography>
-                      </ListItemText>
-                      <ListItemIcon sx={{ justifyContent: 'flex-end' }}>
-                        <ChevronRight />
-                      </ListItemIcon>
-                    </ListItemButton>
-                  </StyledListItem>
-                ))}
-              </List>
-            </Collapse>
-          )}
-        </Box>
-      ))}
-    </List>
+    <>
+      {search && <AccordionSelectorSearch onChange={(e) => setFilter(e.target.value)} />}
+      {filter.length > 0 ? (
+        <SearchResults filteredItems={filteredItems} />
+      ) : (
+        <List>
+          {filteredItems.map((item) => (
+            <Box key={item.id} marginBottom={1.5}>
+              <StyledListItem disablePadding noChildren={noChildren}>
+                <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickParent(item)}>
+                  <ListItemText>
+                    <Typography lineHeight={1} variant={'body2'}>
+                      {item.label}
+                    </Typography>
+                  </ListItemText>
+                  <ListItemIcon sx={{ justifyContent: 'flex-end' }}>{itemIcon(item)}</ListItemIcon>
+                </ListItemButton>
+              </StyledListItem>
+              {item.children && !noChildren && (
+                <Collapse in={openItems.includes(item.id)} timeout={500}>
+                  <List component="div" disablePadding>
+                    {item.children?.map((child) => (
+                      <StyledListItem key={child.id} disablePadding noChildren>
+                        <ListItemButton sx={{ padding: 1.5 }} onClick={() => handleClickChild(child)}>
+                          <ListItemText>
+                            <Typography lineHeight={1} variant={'body1'}>
+                              {child.label}
+                            </Typography>
+                          </ListItemText>
+                          <ListItemIcon sx={{ justifyContent: 'flex-end' }}>
+                            <ChevronRight />
+                          </ListItemIcon>
+                        </ListItemButton>
+                      </StyledListItem>
+                    ))}
+                  </List>
+                </Collapse>
+              )}
+            </Box>
+          ))}
+        </List>
+      )}
+    </>
   );
 };
