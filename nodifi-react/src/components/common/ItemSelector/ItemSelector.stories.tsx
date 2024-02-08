@@ -1,5 +1,5 @@
-import { ItemSelector } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
+import { ItemSelector } from './ItemSelector.component';
 
 const meta = {
   title: 'Components/Common/Item Selector',

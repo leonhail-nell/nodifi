@@ -45,7 +45,7 @@ export const ReferencesBrokerIndex = () => {
     }, [row.id]);
 
     return (
-      <TableRow>
+      <TableRow id={`reference-${row.id}`} onClick={() => navigate(`/references/${application}/${row.id}/edit`)}>
         <TableCell scope="row">
           <Typography>{GroupedReferenceType[row.relationship as TypeOfNodifiEnumValuesRelationship]}</Typography>
         </TableCell>

@@ -7,7 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 const meta = {
   title: 'Application Steps/References/References',
   component: References,
-  tags: ['autodocs', 'securities'],
+  tags: ['autodocs', 'references'],
   parameters: {
     layout: 'fullHeight',
     design: {

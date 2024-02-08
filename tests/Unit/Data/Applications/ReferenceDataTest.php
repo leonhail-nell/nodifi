@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
     ->group('Data');
 
 it('creates and returns the correct reference data', function () {
-    $reference = Reference::factory()->withApplication()->create([
+    $reference = Reference::factory()->accountant()->withApplication()->create([
         'address_id' => null,
         'relationship' => null,
         'business_name' => null,

@@ -1,7 +1,7 @@
-import { ItemSelectorItem, ItemSelectorProps } from '@/components';
 import { ChevronRight } from '@mui/icons-material';
 import { Box, Divider, ListItem, ListItemButton, ListItemIcon, ListItemText, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
+import { ItemSelectorItem, ItemSelectorProps } from './ItemSelector.types';
 
 export const ItemSelector = <T,>({ items, onClick }: ItemSelectorProps<T>) => {
   const handleClickItem = useCallback(

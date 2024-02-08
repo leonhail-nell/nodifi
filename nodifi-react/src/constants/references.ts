@@ -1,4 +1,4 @@
-import { NodifiEnumValuesRelationship } from '@/types/enums';
+import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@/types/enums';
 import { t } from 'i18next';
 
 export const ReferenceBaseTypes = {
@@ -6,6 +6,13 @@ export const ReferenceBaseTypes = {
   Business: 'Business',
   Landlord: 'Landlord',
   Personal: 'Personal',
+} as const;
+
+export const ReferenceBaseTypeKinds = {
+  Accountant: NodifiEnumKindsReference.Accountant,
+  Business: NodifiEnumKindsReference.Business,
+  Landlord: NodifiEnumKindsReference.Landlord,
+  Personal: NodifiEnumKindsReference.Personal,
 } as const;
 
 export const RelationshipOptions = {

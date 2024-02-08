@@ -22,7 +22,6 @@ export const SecuritiesBrokerEdit = () => {
   const { application, security: id } = useParams();
   const { data: security, isSuccess: isSecuritySuccess } = useSecurity(application, id);
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
-  const { application: applicationId } = useParams();
   const navigate = useNavigate();
 
   const methods = useForm<SecuritiesEditFormSchemaType, SecuritiesEditFormSchemaType>({
@@ -125,7 +124,7 @@ export const SecuritiesBrokerEdit = () => {
   }
 
   const handleBack = () => {
-    navigate(`/securities/${applicationId}`);
+    navigate(`/securities/${application}`);
   };
 
   return (

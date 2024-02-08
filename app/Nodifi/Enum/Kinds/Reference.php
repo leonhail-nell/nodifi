@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self accountant()
  * @method static self business()
@@ -12,6 +16,8 @@ namespace App\Nodifi\Enum\Kinds;
  * @method static bool isLandlord(int|string $value = null)
  * @method static bool isPersonal(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Reference extends Kind
 {
     //

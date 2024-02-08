@@ -1,8 +1,12 @@
-import { DevTool } from '@hookform/devtools';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { ReferenceEditor, ReferenceEditorForm, referenceEditorFormSchema } from '.';
+import z from 'zod';
+import { ReferenceEditor, referenceEditorFormSchema } from '.';
+
+const referenceEditorStorySchema = z.object({
+  referenceEditor: referenceEditorFormSchema,
+});
 
 const meta = {
   title: 'Components/Blocks/References/Reference Editor',
@@ -17,8 +21,8 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<ReferenceEditorForm, ReferenceEditorForm>({
-        resolver: zodResolver(referenceEditorFormSchema),
+      const methods = useForm<ReferenceEditor>({
+        resolver: zodResolver(referenceEditorStorySchema),
         defaultValues: {
           referenceEditor: {
             relationship: undefined,
@@ -32,7 +36,6 @@ const meta = {
       });
       return (
         <FormProvider {...methods}>
-          <DevTool control={methods.control} />
           <Story />
         </FormProvider>
       );

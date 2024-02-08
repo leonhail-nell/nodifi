@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\KindData;
 use App\Models\Application\Reference;
+use App\Nodifi\Enum\Values\Relationship;
 use Spatie\LaravelData\Data;
 
 class ReferenceData extends Data
 {
     public function __construct(
         public string $id,
-        public string $relationship,
+        public ?KindData $kind,
+        public ?Relationship $relationship,
         public string $name,
         public string $businessName,
         public string $address,
@@ -24,7 +27,8 @@ class ReferenceData extends Data
     {
         return new self(
             $reference->id,
-            $reference->relationship ?: '',
+            KindData::tryFrom($reference->kind) ?: null,
+            Relationship::tryFrom($reference->relationship ?: ''),
             $reference->name ?: '',
             $reference->business_name ?: '',
             $reference->address?->fullAddress() ?: '',

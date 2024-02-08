@@ -10,6 +10,7 @@ import {
   ReferencesTypeSelector,
 } from '@/components';
 import { ReferenceEditorSchemaType } from '@/components/Blocks/References/ReferenceEditor/ReferenceEditor.schema';
+import { ReferenceBaseTypeKinds } from '@/constants';
 import { TypeOfReferenceBaseTypes } from '@/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -45,7 +46,7 @@ export const ReferencesBrokerAdd = () => {
 
   const handleSelectReferenceType = useCallback(
     (item: AccordionSelectorItem<TypeOfReferenceBaseTypes>) => {
-      methods.setValue('referenceType', item.value);
+      methods.setValue('referenceType', ReferenceBaseTypeKinds[item.value]);
 
       setReferenceType(item.value);
     },

@@ -6,13 +6,17 @@ import { NodifiEnumValuesRelationship } from '@/types/enums';
  * @param businessName - The business name value (optional).
  * @returns A boolean indicating if the business name is required and exists.
  */
-export const businessNameRequiredAndExists = (relationship: string, businessName?: string) => {
+export const businessNameRequiredAndExists = (relationship?: string, businessName?: string) => {
   const businessNameRequiredRelationships: string[] = [
     NodifiEnumValuesRelationship.Trade,
     NodifiEnumValuesRelationship.WorkColleague,
     NodifiEnumValuesRelationship.LandlordREAgent,
     NodifiEnumValuesRelationship.Accountant,
   ];
+
+  if (!relationship) {
+    return false;
+  }
 
   if (!businessNameRequiredRelationships.includes(relationship)) {
     return true;

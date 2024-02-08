@@ -1,10 +1,9 @@
-import { ReferenceBaseTypes } from '@/constants';
-import { NodifiEnumValuesRelationship } from '@/types/enums';
+import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@/types/enums';
 import { businessNameRequiredAndExists, isValidAustralianPhoneNumber } from '@/utils';
 import { z } from 'zod';
 
 export const baseReferenceEditorSchema = z.object({
-  referenceType: z.nativeEnum(ReferenceBaseTypes),
+  referenceType: z.nativeEnum(NodifiEnumKindsReference),
   relationship: z.nativeEnum(NodifiEnumValuesRelationship),
   businessName: z.string().optional(),
   contactName: z.string().min(1),
@@ -13,9 +12,9 @@ export const baseReferenceEditorSchema = z.object({
   address: z.string().min(1),
 });
 
-export const referenceEditorSchema = baseReferenceEditorSchema.refine(
+export const referenceEditorFormSchema = baseReferenceEditorSchema.refine(
   ({ relationship, businessName }) => businessNameRequiredAndExists(relationship, businessName),
   { message: 'Business name is required for the selected relationship', path: ['businessName'] }
 );
 
-export type ReferenceEditorSchemaType = z.infer<typeof referenceEditorSchema>;
+export type ReferenceEditorSchemaType = z.infer<typeof referenceEditorFormSchema>;
