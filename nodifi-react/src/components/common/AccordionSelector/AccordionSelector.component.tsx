@@ -1,4 +1,4 @@
-import { AccordionSelectorItem, AccordionSelectorProps, ItemSelector, Motion } from '@/components';
+import { AccordionSelectorItem, AccordionSelectorProps, ItemSelector, ItemSelectorProps, Motion } from '@/components';
 import { filterAccordionItems } from '@/utils';
 import { ChevronRight, ExpandMore } from '@mui/icons-material';
 import {
@@ -76,9 +76,9 @@ export const AccordionSelector = <T,>({
 
   const filteredItems = useMemo(() => filterAccordionItems(items, filter), [items, filter]);
 
-  const SearchResults = memo(({ filteredItems }: { filteredItems: AccordionSelectorItem<T>[] }) => {
-    return filteredItems.length > 0 ? (
-      <ItemSelector items={filteredItems} />
+  const SearchResults = memo(({ items, onClick }: ItemSelectorProps<T>) => {
+    return items.length > 0 ? (
+      <ItemSelector items={items} onClick={onClick} />
     ) : (
       <Box paddingX={2} paddingY={1.5}>
         <Typography>No results to display</Typography>
@@ -90,7 +90,7 @@ export const AccordionSelector = <T,>({
     <>
       {search && <AccordionSelectorSearch onChange={(e) => setFilter(e.target.value)} />}
       {filter.length > 0 ? (
-        <SearchResults filteredItems={filteredItems} />
+        <SearchResults items={filteredItems} onClick={onClick} />
       ) : (
         <List>
           {filteredItems.map((item) => (
