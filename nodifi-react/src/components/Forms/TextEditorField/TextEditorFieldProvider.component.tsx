@@ -1,6 +1,6 @@
 import { TextEditorExtensions } from '@/constants';
 import { Editor, EditorEvents, useEditor } from '@tiptap/react';
-import { ReactNode, createContext, useCallback, useContext, useMemo } from 'react';
+import { ReactNode, createContext, useCallback, useContext } from 'react';
 import { TextEditorFieldProps } from './TextEditorField.types';
 
 interface TextEditorFieldContextInterface {
@@ -39,14 +39,7 @@ export const TextEditorFieldProvider = ({
     onBlur: handleBlur,
   });
 
-  const contextValue = useMemo(
-    () => ({
-      editor,
-    }),
-    [editor]
-  );
-
-  return <TextEditorFieldContext.Provider value={contextValue}>{children}</TextEditorFieldContext.Provider>;
+  return <TextEditorFieldContext.Provider value={{ editor }}>{children}</TextEditorFieldContext.Provider>;
 };
 
 export const useTextEditorFieldContext = () => {

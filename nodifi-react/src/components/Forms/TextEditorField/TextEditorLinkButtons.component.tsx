@@ -9,8 +9,7 @@ export const TextEditorLinkButtons = () => {
 
   const { editor } = useTextEditorFieldContext();
 
-  const storage = useMemo(() => editor?.storage.linkMenuHandler, [editor?.storage.linkMenuHandler]);
-  const menuState = useMemo(() => storage?.state, [storage.state]);
+  const menuState = useMemo(() => editor?.storage.linkMenuHandler.state, [editor?.storage.linkMenuHandler.state]);
 
   const handleClickLink = useCallback(
     (event?: MouseEvent<HTMLElement>) => {
