@@ -1,11 +1,12 @@
 import { TextEditorActionButtons, useTextEditorFieldContext } from '@/components';
-import { Box, styled } from '@mui/material';
+import { Box, SxProps, Theme, styled } from '@mui/material';
 import { EditorContent } from '@tiptap/react';
 import { ForwardedRef } from 'react';
 
 const TextEditorContainer = styled(Box, {
-  shouldForwardProp: (prop) => prop !== 'error',
-})<{ error?: boolean }>(({ theme, error }) => ({
+  shouldForwardProp: (prop) => prop !== 'error' && prop !== 'sx',
+})<{ error?: boolean; sx?: SxProps<Theme> }>(({ theme, error, sx }) => ({
+  ...{ sx },
   border: '1px solid',
   borderRadius: theme.spacing(0.625),
   paddingLeft: theme.spacing(1.5),
@@ -49,11 +50,11 @@ interface TextEditorFieldContentProps {
   error?: boolean;
 }
 
-export const TextEditorFieldContent = ({ error, ref }: TextEditorFieldContentProps) => {
+export const TextEditorFieldContent = ({ error, ref, ...rest }: TextEditorFieldContentProps) => {
   const { editor } = useTextEditorFieldContext();
 
   return (
-    <TextEditorContainer error={error}>
+    <TextEditorContainer error={error} {...rest}>
       {editor && <TextEditorActionButtons />}
 
       <EditorContent innerRef={ref} editor={editor} />

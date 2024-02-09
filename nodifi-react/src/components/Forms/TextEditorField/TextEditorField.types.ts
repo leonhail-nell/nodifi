@@ -1,10 +1,11 @@
+import { BoxProps } from '@mui/material';
 import { Ref } from 'react';
 
-export interface TextEditorFieldProps {
-  ref?: Ref<HTMLDivElement>;
-  error?: boolean;
+export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   editable?: boolean;
-  value?: string;
-  onChange?: (value: string) => void;
+  error?: boolean;
   onBlur?: () => void;
+  onChange?: (value: string) => void;
+  ref?: Ref<HTMLDivElement>;
+  value?: string;
 }
