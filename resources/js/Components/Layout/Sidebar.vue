@@ -25,7 +25,7 @@ const selectedNavItem = ref<string | null>(null);
 <template>
   <div
     id="sideBar"
-    class="overflow-hiden fixed z-50 h-full max-w-[256px] border-r-2 transition-all ease-in-out md:relative"
+    class="overflow-hiden fixed z-50 h-full max-w-[256px] transition-all ease-in-out md:relative"
     :class="[open ? 'w-full' : 'w-0']"
   >
     <div class="absolute h-full w-full bg-sidebar-500" :class="[open ? 'overflow-auto' : 'overflow-hidden']">

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { RadioButtonSelection } from '@/Components';
 import { OwnerAssignment } from '@/Components/Common';
-import FlexAppIFrame from '@/Components/Common/FlexAppIFrame.vue';
 import { useSharedData } from '@/Composables';
 import { BusinessApplicantType, ConsumerApplicantType, loanTypes } from '@/Constants/Applications/createApplication';
 import type { Option } from '@/Types';
@@ -78,7 +77,7 @@ function handleSubmit() {
   <div class="h-full">
     <Head title="Create Application" />
 
-    <div class="mx-auto mt-6 max-w-3xl p-6" v-if="!application.guid">
+    <div class="mx-auto mt-6 max-w-3xl p-6">
       <div class="text-4xl font-bold text-neutral-800">New Application</div>
       <div class="mt-9 flex flex-col space-y-9">
         <div>
@@ -143,9 +142,6 @@ function handleSubmit() {
           >
         </div>
       </div>
-    </div>
-    <div class="h-full" v-if="application.guid">
-      <FlexAppIFrame :token="nodifiCloudAccessToken" :source="`/applications/b2b-landing?app=${application.guid}`" />
     </div>
   </div>
 </template>

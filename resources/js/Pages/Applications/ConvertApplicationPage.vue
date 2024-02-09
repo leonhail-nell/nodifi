@@ -10,6 +10,7 @@ defineProps<{
 
 <template>
   <Head title="Start Application" />
-
-  <FlexAppIFrame :token="nodifiCloudAccessToken" :source="`/startapp/${quoteSettingId}`" />
+  <div class="-m-6 grow">
+    <FlexAppIFrame class="h-full" :token="nodifiCloudAccessToken" :source="`/startapp/${quoteSettingId}`" />
+  </div>
 </template>

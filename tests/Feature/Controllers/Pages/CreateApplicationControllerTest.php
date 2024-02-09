@@ -48,7 +48,7 @@ it('renders create application page', function () {
         );
 });
 
-it('creates application with permissions', function () {
+it('creates application with permissions and redirect to application page', function () {
     $user = $this->resolveActor('create.application.gam');
 
     $this->actingAs($user)
@@ -60,7 +60,7 @@ it('creates application with permissions', function () {
             'template' => ApplicationType::consumerIndividual(),
         ])
         ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/CreateApplicationPage')
+            ->component('Applications/ApplicationPage')
         );
 
     expect($user->applications)->toHaveCount(1);
