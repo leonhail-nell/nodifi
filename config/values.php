@@ -662,6 +662,7 @@ return [
         'Leadify',
         'Agility Referral',
         'NodifiCX',
+        'Nodifi CRM',
     ],
     'loan_products' => [
         'Consumer Asset',

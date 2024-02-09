@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Observers\Application;
 
 use App\Models\Application\Lead;
+use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Services\LeadExpandService;
 
@@ -30,6 +31,11 @@ class LeadObserver
                 data: $lead->application,
                 isQueryService: false,
             ))->expandTo($lead);
+
+            $lead->application->setRelation(
+                'calculation',
+                CalculationEngine::calculateValuesInApplication($lead->application),
+            );
         }
 
     }
