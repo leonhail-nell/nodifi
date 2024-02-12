@@ -29,7 +29,7 @@ const mountedSource = computed(() => {
 </script>
 
 <template>
-  <div class="flex h-full w-full grow items-stretch overflow-hidden">
+  <div class="flex h-full w-full grow items-stretch overflow-hidden h-screen">
     <iframe class="w-full" :src="mountedSource" />
   </div>
 </template>
