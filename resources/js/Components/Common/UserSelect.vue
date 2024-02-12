@@ -10,6 +10,7 @@ type User = App.Data.UserData | App.Data.UserListData;
 const props = defineProps<{
   modelValue?: User;
   group?: App.Data.Groups.GroupListData;
+  noAutoselect?: boolean;
 }>();
 
 const emits = defineEmits<{
@@ -25,7 +26,7 @@ const usersFilter = ref('');
 async function getUsers() {
   loading.value = true;
   users.value = await getAccessibleUsers(usersFilter.value ?? undefined, props.group?.id ?? undefined);
-  if (users.value.length === 1) {
+  if (users.value.length === 1 && !props.noAutoselect) {
     emits('update:modelValue', users.value[0]);
   }
   loading.value = false;
@@ -45,8 +46,9 @@ const onFilterUsers = debounce(() => getUsers(), 300);
   <div>
     <Dropdown
       :loading="loading"
+      show-clear
       class="user-select-input w-full"
-      :disabled="loading || users.length === 1"
+      :disabled="loading"
       :options="users"
       option-label="username"
       aria-describedby="select-user-error"

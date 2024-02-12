@@ -63,9 +63,7 @@ function onClearFilter() {
       >
         <template #header>
           <Filters
-            :users="users"
             :default-name-filter="data.filter"
-            :default-user-filter="data.user"
             @filtered-name="onFilterName"
             @filtered-user="onFilterUser"
             @filters-cleared="onClearFilter"

@@ -118,9 +118,7 @@ function onLoadMore(column: 'review' | 'submitted' | 'approved' | 'committed') {
 
     <div class="flex h-full flex-col">
       <Filters
-        :users="users"
         :default-name-filter="data.filter"
-        :default-user-filter="data.user"
         @filtered-name="onFilterName"
         @filtered-user="onFilterUser"
         @filters-cleared="onClearFilter"

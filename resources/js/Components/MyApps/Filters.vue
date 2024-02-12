@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { debounce } from 'lodash';
 import Button from 'primevue/button';
-import Dropdown, { type DropdownChangeEvent } from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
 import { ref } from 'vue';
+import { UserSelect } from '../Common';
 
 const props = defineProps<{
   defaultNameFilter?: string;
-  defaultUserFilter?: string;
-  users: Array<App.Data.UserListData>;
 }>();
 
 const emits = defineEmits<{
@@ -18,48 +16,36 @@ const emits = defineEmits<{
 }>();
 
 const nameFilter = ref(props.defaultNameFilter ?? '');
-const userFilter = ref<string | undefined>(props.defaultUserFilter);
+const user = ref<App.Data.UserListData>();
 
 const onFilterNameDebounced = debounce(() => {
   emits('filtered-name', nameFilter.value);
 }, 400);
 
-function onFilterUser(ev: DropdownChangeEvent) {
-  emits('filtered-user', ev.value ? ev.value.id : undefined);
+function onFilterUser(user?: App.Data.UserListData) {
+  emits('filtered-user', user ? user.id : undefined);
 }
 
 function onClearFilter() {
   nameFilter.value = '';
-  userFilter.value = undefined;
+  user.value = undefined;
   emits('filters-cleared');
 }
 </script>
 
 <template>
-  <div class="border-y border-gray-200 bg-gray-50 p-4">
-    <div class="flex flex-col justify-between md:flex-row">
-      <div class="flex flex-col items-center md:flex-row">
-        <div class="mb-2 md:mb-0">
-          <Dropdown
-            show-clear
-            filter
-            input-class="w-32"
-            placeholder="Filter users..."
-            v-model="userFilter"
-            :options="users"
-            option-label="username"
-            class="md:mr-1"
-            @change="onFilterUser"
-          />
-        </div>
-        <div class="mb-2 md:mb-0">
-          <InputText class="h-full" @keyup="onFilterNameDebounced" v-model="nameFilter" placeholder="Filter name..." />
-        </div>
+  <div class="flex flex-col justify-between md:flex-row">
+    <div class="flex flex-col items-center md:flex-row">
+      <div class="mb-2 mr-2 md:mb-0">
+        <UserSelect v-model="user" @update:model-value="onFilterUser" no-autoselect />
       </div>
-      <div class="flex flex-col items-center md:flex-row">
-        <div class="mb-2 md:mb-0">
-          <Button label="Clear Filters" severity="secondary" rounded raised size="small" @click="onClearFilter()" />
-        </div>
+      <div class="mb-2 md:mb-0">
+        <InputText class="h-full" @keyup="onFilterNameDebounced" v-model="nameFilter" placeholder="Filter name..." />
+      </div>
+    </div>
+    <div class="flex flex-col items-center md:flex-row">
+      <div class="mb-2 md:mb-0">
+        <Button label="Clear Filters" severity="secondary" rounded raised size="small" @click="onClearFilter()" />
       </div>
     </div>
   </div>
