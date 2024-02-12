@@ -29,8 +29,15 @@ const isOwnSubmission = computed(() => submissionOption?.value?.id === true);
 async function onChangeOwnerSubmission(option: Option) {
   submissionOption.value = option;
   emit('update:selectedGroup', undefined);
-  if (option.value) {
+  if (option.id) {
     assignUser(user);
+    if (user.defaultGroup) {
+      handleSelectGroup({
+        id: user.defaultGroup.id,
+        name: user.defaultGroup.name,
+        slug: user.defaultGroup.slug,
+      });
+    }
   }
 }
 
@@ -49,6 +56,13 @@ function setInitialState() {
   if (features.selectAppOwnerOwn(user)) {
     submissionOption.value = submissionOptions.value.find((o) => o.id === true);
     assignUser(user);
+    if (user.defaultGroup) {
+      handleSelectGroup({
+        id: user.defaultGroup.id,
+        name: user.defaultGroup.name,
+        slug: user.defaultGroup.slug,
+      });
+    }
   } else if (features.selectAppOwnerOthers(user)) {
     submissionOption.value = submissionOptions.value.find((o) => o.id === false);
     assignUser(undefined);
