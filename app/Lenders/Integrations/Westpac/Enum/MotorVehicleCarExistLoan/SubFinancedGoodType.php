@@ -61,6 +61,7 @@ enum SubFinancedGoodType: string implements HasLabel, Nodifiable, SubFinancedGoo
             Purchase::trailBikeUnregistered()->value => self::Motorcycle->value,
             Purchase::bus()->value => self::BusCoachOrSpecialPurpose->value,
             Purchase::trailerTruck()->value => self::Truck->value,
+            Purchase::rigidTruck45t()->value => self::Truck->value,
         ];
     }
 

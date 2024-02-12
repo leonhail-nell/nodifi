@@ -378,13 +378,14 @@
     </Liability>
   </Liabilities>
   <FinancedGoods>
-    <EarthMovingFinancedGoods>
-      <EarthMovingFinancedGood>
-        <SubFinancedGoodType>OffHighwayTruck</SubFinancedGoodType>
+    <MotorVehicles>
+      <MotorVehicle>
+        <SubFinancedGoodType>Truck</SubFinancedGoodType>
         <Condition>Used</Condition>
         <Deposit>14850.00</Deposit>
-        <FinancedGoodType>EarthMovingMiningAndConstruction</FinancedGoodType>
+        <FinancedGoodType>MotorVehicleAndTransport</FinancedGoodType>
         <GST>4500.00</GST>
+        <GSTInclusive>Yes</GSTInclusive>
         <Make>Baykal</Make>
         <Model>APHS</Model>
         <Ownership>
@@ -392,12 +393,16 @@
             <Percent>100</Percent>
           </PercentOwned>
         </Ownership>
+        <PriceExcludeGst>45000.00</PriceExcludeGst>
+        <PriceIncludeGst>49500.00</PriceIncludeGst>
         <Quantity>1</Quantity>
+        <SupplierName>Big Bendy Machinery</SupplierName>
         <SupplierType>OtherUnknown</SupplierType>
         <TradeIn>0.00</TradeIn>
         <Value>49500.00</Value>
-      </EarthMovingFinancedGood>
-    </EarthMovingFinancedGoods>
+        <Year>2011</Year>
+      </MotorVehicle>
+    </MotorVehicles>
   </FinancedGoods>
   <Partnerships/>
   <LoanDetail>

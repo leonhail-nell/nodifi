@@ -170,6 +170,13 @@ class PurchaseFactory extends Factory
         ]);
     }
 
+    public function rigidTruck45t()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::rigidTruck45t(),
+        ]);
+    }
+
     public function agriculturalMachinery()
     {
         return $this->state([

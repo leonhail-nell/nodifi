@@ -60,6 +60,12 @@ dataset('financedGoodsTypeProvider', function () {
             'motorVehicle',
             MotorVehicleType::class,
         ],
+        'Motor Vehicle - Rigid Truck' => [
+            fn () => Models\Purchase::factory()->rigidTruck45t(),
+            'motorVehicles',
+            'motorVehicle',
+            MotorVehicleType::class,
+        ],
         'Materials, Handling, and Lifting' => [
             fn () => Models\Purchase::factory()->crane(),
             'materialHandlingFinancedGoods',

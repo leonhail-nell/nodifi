@@ -62,7 +62,7 @@ enum FinancedGoodType: string implements HasLabel, Nodifiable
             Purchase::bus()->value => self::MotorVehicleAndTransport->value,
             Purchase::crane()->value => self::MaterialsHandlingAndLifting->value,
             Purchase::primeMover()->value => self::EarthMovingMiningAndConstruction->value,
-            Purchase::rigidTruck45t()->value => self::EarthMovingMiningAndConstruction->value,
+            Purchase::rigidTruck45t()->value => self::MotorVehicleAndTransport->value,
             Purchase::trailerTruck()->value => self::MotorVehicleAndTransport->value,
             Purchase::agriculturalMachinery()->value => self::Agricultural->value,
             Purchase::yellowGoods()->value => self::EarthMovingMiningAndConstruction->value,
