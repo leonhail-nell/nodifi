@@ -1,5 +1,6 @@
 export * from './CommercialLending';
 export * from './Expenses';
+export * from './People';
 export * from './Preferences';
 export * from './References';
 export * from './Securities';
