@@ -81,7 +81,12 @@ it('can ingest a lixi package', function () {
     Str::createUuidsNormally();
 });
 
-it('sets the target correctly', function (callable $destructor, ?string $target, array $applicationFields) {
+it('sets the target correctly', function (
+    string $fixture,
+    callable $destructor,
+    ?string $target,
+    array $applicationFields,
+) {
     Storage::fake();
     Event::fake(TriggeredService::class);
 
@@ -100,7 +105,7 @@ it('sets the target correctly', function (callable $destructor, ?string $target,
         'email' => 'chris.sims@introducer.test',
     ]), fn (User $user) => $user->groups()->attach($actor->groups->firstWhere('name', 'My Group')));
 
-    $lixi = $destructor($this->fixture('lixi/package/mycrm-2521439-tnf-company'));
+    $lixi = $destructor($this->fixture($fixture));
 
     $this
         ->postJson(route('run-service', 'lixi-transaction'), [
@@ -364,7 +369,7 @@ it('creates an application resource for a valid package', function () {
     Storage::assertExists("lixi-request-{$response->headers->get('X-Request-ID')}");
 });
 
-it('identfies a tick n flick application', function () {
+it('identifies a tick n flick application', function () {
     Storage::fake();
     Event::fake([
         TriggeredService::class,
@@ -884,6 +889,7 @@ dataset('missingCompanyApplicantLeadDetailsProvider', function () {
 
 dataset('sourceExternalReferenceProvider', function () {
     yield 'Engagement Asset Referral' => [
+        'lixi/package/mycrm-2521439-tnf-company',
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinanceReferral');
         }),
@@ -891,15 +897,19 @@ dataset('sourceExternalReferenceProvider', function () {
         ['hybrid_tnf' => null, 'tnf' => 1],
     ];
     yield 'Engagement Asset Deal' => [
+        'lixi/package/mycrm-2521439-company-applicant',
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.UniqueID', 'Engagement-1029-AssetFinance');
+            Arr::set($lixi, 'Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email', 'chris.sims@introducer.test');
         }),
         'Lender',
         ['hybrid_tnf' => null, 'tnf' => null],
     ];
     yield 'Scenario' => [
+        'lixi/package/mycrm-2521439',
         fn ($lixi) => tap($lixi, function (&$lixi) {
             Arr::set($lixi, 'Package.Content.Application.UniqueID', 'LoanScenario-5170396-');
+            Arr::set($lixi, 'Package.Content.Application.SalesChannel.LoanWriter.Contact.@Email', 'chris.sims@introducer.test');
         }),
         null,
         ['hybrid_tnf' => null, 'tnf' => null],

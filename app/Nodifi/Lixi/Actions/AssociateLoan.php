@@ -10,11 +10,13 @@ class AssociateLoan extends LixiAction
 {
     public function execute(): void
     {
+        $isCompanyApplicant = isset($this->getPackage()->application()->companyApplicant);
+
         $this->getApplication()->loan()->save(ApplicationLoan::make()->forceFill([
-            'kind_id' => $this->request->input('loans.kind') ?: Loan::individual()->value,
+            'kind_id' => $this->request->input('loans.kind') ?: ($isCompanyApplicant ? Loan::company() : Loan::individual())->value,
             'loan_type' => $this->request->input('loans.type') ?: LoanType::assetFinance()->value,
             'lead_purpose' => $this->request->input('loans.product'),
-            'finance_for_business_purposes' => isset($this->getPackage()->application()->companyApplicant) ? 'Yes' : 'No',
+            'finance_for_business_purposes' => $isCompanyApplicant ? 'Yes' : 'No',
         ]));
     }
 }
