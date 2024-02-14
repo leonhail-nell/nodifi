@@ -18,7 +18,7 @@ class WisrPartnerController extends Controller
                     partnerCompanyId: $partnerCompanyId,
                     email: $request->get('email')
                 ))->send()->dto())
-                ->flatten()
+                ->flatten(1)
                 ->filter()
                 ->values()
         );
