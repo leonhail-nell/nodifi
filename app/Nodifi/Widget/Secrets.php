@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nodifi\Widget;
 
+use App\Actions\MapIdToSnowflake;
 use App\Data\Groups\GroupWidgetData;
 use App\Models\Application\Group;
 use App\Nodifi\Concerns\Makeable;
@@ -69,6 +70,8 @@ final class Secrets
             'User in widget secrets is accessed before tenant initialization.'
         ));
 
+        $this->ensureIdsAreSnowflakes();
+
         return $this->user?->load('userSetting') ?: tap(
             User::with('userSetting')->findOrFail($this->userId),
             fn ($user) => $this->user = $user
@@ -80,6 +83,8 @@ final class Secrets
         throw_unless(tenant(), new RuntimeException(
             'Group in widget secrets is accessed before tenant initialization.'
         ));
+
+        $this->ensureIdsAreSnowflakes();
 
         return $this->group ?: tap(
             Group::findOrFail($this->groupId),
@@ -93,5 +98,16 @@ final class Secrets
             ->group()
             ->settings
             ->widget;
+    }
+
+    private function ensureIdsAreSnowflakes(): void
+    {
+        // Some widget secrets use old IDs from before we migrated to snowflake
+        // IDs. Here we ensure the IDs in this value object are the correct
+        // snowflake IDs.
+        tap(new MapIdToSnowflake, function ($mapToSnowflake) {
+            $this->userId = $mapToSnowflake('user', $this->userId);
+            $this->groupId = $mapToSnowflake('group', $this->groupId);
+        });
     }
 }

@@ -3,7 +3,11 @@
 declare(strict_types=1);
 
 use App\Http\Middleware\InitializeTenancyByWidgetSecret;
+use App\User;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+use Stancl\Tenancy\Facades\Tenancy;
 use Tests\TenantedTestCase;
 
 class InitializeTenantsByWidgetSecretTest extends TenantedTestCase
@@ -30,5 +34,48 @@ class InitializeTenantsByWidgetSecretTest extends TenantedTestCase
                 'Authorization' => 'Bearer '.$secret,
             ])->assertOk();
         });
+    }
+
+    /**
+     * @test
+     */
+    public function it_decrypts_a_user_with_old_ids(): void
+    {
+        Storage::fake();
+
+        $user = User::factory()
+            ->active()
+            ->withDefaultGroup()
+            ->create();
+
+        $oldUserId = 12;
+        $oldGroupId = 14;
+
+        Storage::put('snowflakes/users.csv', '
+'.$oldUserId.','.$user->id.'
+13,882042895140065280
+356,882042915377582080',
+        );
+
+        Storage::put('snowflakes/groups.csv', '
+13,882042895140065280
+'.$oldGroupId.','.$user->defaultGroup->id.'
+356,882042915377582080');
+
+        $secret = Crypt::encryptString(implode('.', [
+            tenant()->id,
+            $oldGroupId,
+            $oldUserId,
+        ]));
+
+        Route::post('initialize-tenancy-by-widget-secret-test', function () {
+            return response('ok', 200);
+        })
+            ->middleware(InitializeTenancyByWidgetSecret::class)
+            ->name('test-route');
+
+        $this->postJson('initialize-tenancy-by-widget-secret-test', [], [
+            'Authorization' => 'Bearer '.$secret,
+        ])->assertOk();
     }
 }
