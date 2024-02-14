@@ -21,6 +21,12 @@ i18n.use(initReactI18next).init({
         [NodifiEnumKindsExpense.RenterAgent]: 'Renter - Agent',
         [NodifiEnumKindsExpense.RenterPrivate]: 'Renter - Private',
       },
+      fields: {
+        date: {
+          over18: 'You must be over 18 years old',
+          invalid: 'Date is not valid',
+        },
+      },
     },
   },
 });

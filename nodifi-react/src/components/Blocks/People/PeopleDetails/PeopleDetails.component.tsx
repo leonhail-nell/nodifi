@@ -1,8 +1,10 @@
 import { FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { DateFormat, GenderOptions, MartialStatusOptions } from '@/constants';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { DateValidationError, DesktopDatePicker } from '@mui/x-date-pickers';
 import { sub } from 'date-fns';
+import { t } from 'i18next';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { PeopleDetailsSchemaType } from './PeopleDetails.schema';
 
@@ -15,7 +17,30 @@ export const PeopleDetails = () => {
     formState: { errors },
     register,
     control,
+    setError: setFieldError,
+    clearErrors,
   } = useFormContext<{ peopleDetails: PeopleDetailsSchemaType }>();
+
+  const handleSetError = useCallback(
+    (error: DateValidationError | null) => {
+      switch (error) {
+        case 'maxDate': {
+          setFieldError('peopleDetails.dateOfBirth', { message: t('date.over18', { ns: 'fields' }) });
+          break;
+        }
+
+        case 'invalidDate': {
+          setFieldError('peopleDetails.dateOfBirth', { message: t('date.invalid', { ns: 'fields' }) });
+          break;
+        }
+
+        default: {
+          clearErrors('peopleDetails.dateOfBirth');
+        }
+      }
+    },
+    [setFieldError, clearErrors]
+  );
 
   return (
     <Stack spacing={2}>
@@ -64,6 +89,7 @@ export const PeopleDetails = () => {
                   onChange={(value) => {
                     onChange(value);
                   }}
+                  onError={(newError) => handleSetError(newError)}
                   maxDate={sub(new Date(), { years: 18 })}
                   {...field}
                   sx={{ width: '100%' }}
