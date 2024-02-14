@@ -18,8 +18,25 @@ const meta = {
       control: { type: 'select' },
     },
     parentKindId: {
-      options: [NodifiEnumKindsPurchase.MotorVehicle, NodifiEnumKindsPurchase.HeavyVehicles],
-      control: { type: 'select' },
+      options: [
+        NodifiEnumKindsPurchase.MotorVehicle,
+        NodifiEnumKindsPurchase.LeisureGoods,
+        NodifiEnumKindsPurchase.HeavyVehicles,
+        NodifiEnumKindsPurchase.AgriculturalMachinery,
+        NodifiEnumKindsPurchase.YellowGoods,
+        NodifiEnumKindsPurchase.OtherEquipment,
+      ],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.MotorVehicle]: 'Motor Vehicle',
+          [NodifiEnumKindsPurchase.LeisureGoods]: 'Leisure Goods',
+          [NodifiEnumKindsPurchase.HeavyVehicles]: 'Heavy Vehicles',
+          [NodifiEnumKindsPurchase.AgriculturalMachinery]: 'Agricultural Machinery',
+          [NodifiEnumKindsPurchase.YellowGoods]: 'Yellow Goods',
+          [NodifiEnumKindsPurchase.OtherEquipment]: 'Other Equipment',
+        },
+      },
     },
   },
   tags: ['components', 'securities', 'autodocs', 'blocks'],
@@ -63,8 +80,8 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    kindId: '9-2',
-    parentKindId: '9-2',
+    kindId: NodifiEnumKindsPurchase.MotorVehicle,
+    parentKindId: NodifiEnumKindsPurchase.MotorVehicle,
   },
   parameters: {
     design: {
@@ -76,8 +93,28 @@ export const Default: Story = {
 
 export const MotorVehicle: Story = {
   args: {
-    kindId: '9-2',
-    parentKindId: '9-2',
+    kindId: NodifiEnumKindsPurchase.MotorVehicle,
+    parentKindId: NodifiEnumKindsPurchase.MotorVehicle,
+  },
+  argTypes: {
+    kindId: {
+      options: [NodifiEnumKindsPurchase.MotorVehicle],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.MotorVehicle]: 'Motor Vehicle',
+        },
+      },
+    },
+    parentKindId: {
+      options: [NodifiEnumKindsPurchase.MotorVehicle],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.MotorVehicle]: 'Motor Vehicle',
+        },
+      },
+    },
   },
   parameters: {
     design: {
@@ -89,8 +126,38 @@ export const MotorVehicle: Story = {
 
 export const HeavyVehicles: Story = {
   args: {
-    kindId: '9-16',
-    parentKindId: '9-15',
+    kindId: NodifiEnumKindsPurchase.Bus,
+    parentKindId: NodifiEnumKindsPurchase.HeavyVehicles,
+  },
+  argTypes: {
+    kindId: {
+      options: [
+        NodifiEnumKindsPurchase.Bus,
+        NodifiEnumKindsPurchase.Crane,
+        NodifiEnumKindsPurchase.PrimeMover,
+        NodifiEnumKindsPurchase.RigidTruck45t,
+        NodifiEnumKindsPurchase.TrailerTruck,
+      ],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.Bus]: 'Bus',
+          [NodifiEnumKindsPurchase.Crane]: 'Crane',
+          [NodifiEnumKindsPurchase.PrimeMover]: 'Prime Mover',
+          [NodifiEnumKindsPurchase.RigidTruck45t]: 'Rigid Truck (> 4.5t)',
+          [NodifiEnumKindsPurchase.TrailerTruck]: 'Trailer (Truck)',
+        },
+      },
+    },
+    parentKindId: {
+      options: [NodifiEnumKindsPurchase.HeavyVehicles],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.HeavyVehicles]: 'Heavy Vehicles',
+        },
+      },
+    },
   },
   parameters: {
     design: {
@@ -102,8 +169,28 @@ export const HeavyVehicles: Story = {
 
 export const AgriculturalMachinery: Story = {
   args: {
-    kindId: '9-23',
-    parentKindId: '9-22',
+    kindId: NodifiEnumKindsPurchase.AgriculturalMachinery,
+    parentKindId: NodifiEnumKindsPurchase.AgriculturalMachinery,
+  },
+  argTypes: {
+    kindId: {
+      options: [NodifiEnumKindsPurchase.AgriculturalMachinery],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.AgriculturalMachinery]: 'Agricultural Machinery',
+        },
+      },
+    },
+    parentKindId: {
+      options: [NodifiEnumKindsPurchase.AgriculturalMachinery],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.AgriculturalMachinery]: 'Agricultural Machinery',
+        },
+      },
+    },
   },
   parameters: {
     design: {
@@ -115,8 +202,50 @@ export const AgriculturalMachinery: Story = {
 
 export const LeisureGoods: Story = {
   args: {
-    kindId: '9-4',
-    parentKindId: '9-3',
+    kindId: NodifiEnumKindsPurchase.BoatMoared,
+    parentKindId: NodifiEnumKindsPurchase.LeisureGoods,
+  },
+  argTypes: {
+    kindId: {
+      options: [
+        NodifiEnumKindsPurchase.BoatMoared,
+        NodifiEnumKindsPurchase.BoatTrailered,
+        NodifiEnumKindsPurchase.CamperTrailer,
+        NodifiEnumKindsPurchase.Caravan,
+        NodifiEnumKindsPurchase.HorseFloat,
+        NodifiEnumKindsPurchase.Jetski,
+        NodifiEnumKindsPurchase.LightTrailer,
+        NodifiEnumKindsPurchase.MarineEngine,
+        NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
+        NodifiEnumKindsPurchase.Motorhome,
+        NodifiEnumKindsPurchase.TrailBikeUnregistered,
+      ],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.BoatMoared]: 'Boat (Moared)',
+          [NodifiEnumKindsPurchase.BoatTrailered]: 'Boat (Trailered)',
+          [NodifiEnumKindsPurchase.CamperTrailer]: 'Camper Trailer',
+          [NodifiEnumKindsPurchase.Caravan]: 'Caravan',
+          [NodifiEnumKindsPurchase.HorseFloat]: 'Horse Float',
+          [NodifiEnumKindsPurchase.Jetski]: 'Jetski',
+          [NodifiEnumKindsPurchase.LightTrailer]: 'Light Trailer',
+          [NodifiEnumKindsPurchase.MarineEngine]: 'Marine Engine',
+          [NodifiEnumKindsPurchase.MotorbikeRoadRegistered]: 'Motorbike (Road Registered)',
+          [NodifiEnumKindsPurchase.Motorhome]: 'Motorhome',
+          [NodifiEnumKindsPurchase.TrailBikeUnregistered]: 'Trail Bike (Unregistered)',
+        },
+      },
+    },
+    parentKindId: {
+      options: [NodifiEnumKindsPurchase.LeisureGoods],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.LeisureGoods]: 'Leisure Goods',
+        },
+      },
+    },
   },
   parameters: {
     design: {
@@ -128,8 +257,44 @@ export const LeisureGoods: Story = {
 
 export const OtherEquipment: Story = {
   args: {
-    kindId: '9-26',
-    parentKindId: '9-25',
+    kindId: NodifiEnumKindsPurchase.ComputerHardware,
+    parentKindId: NodifiEnumKindsPurchase.OtherEquipment,
+  },
+  argTypes: {
+    kindId: {
+      options: [
+        NodifiEnumKindsPurchase.ComputerHardware,
+        NodifiEnumKindsPurchase.IndustrialPlantLathesEtc,
+        NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc,
+        NodifiEnumKindsPurchase.MedicalEquipment,
+        NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc,
+        NodifiEnumKindsPurchase.OtherNotListed,
+        NodifiEnumKindsPurchase.POSSystems,
+        NodifiEnumKindsPurchase.SolarEquipment,
+      ],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.ComputerHardware]: 'Computer Hardware',
+          [NodifiEnumKindsPurchase.IndustrialPlantLathesEtc]: 'Industrial Plant (Lathes etc)',
+          [NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc]: 'Material Handling (Fork Lifts etc)',
+          [NodifiEnumKindsPurchase.MedicalEquipment]: 'Medical Equipment',
+          [NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc]: 'Office Equipment (Copiers etc)',
+          [NodifiEnumKindsPurchase.OtherNotListed]: 'Other (Not Listed)',
+          [NodifiEnumKindsPurchase.POSSystems]: 'POS Systems',
+          [NodifiEnumKindsPurchase.SolarEquipment]: 'Solar Equipment',
+        },
+      },
+    },
+    parentKindId: {
+      options: [NodifiEnumKindsPurchase.OtherEquipment],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.OtherEquipment]: 'Other Equipment',
+        },
+      },
+    },
   },
   parameters: {
     design: {
@@ -141,8 +306,28 @@ export const OtherEquipment: Story = {
 
 export const YellowGoods: Story = {
   args: {
-    kindId: '9-24',
-    parentKindId: '9-24',
+    kindId: NodifiEnumKindsPurchase.YellowGoods,
+    parentKindId: NodifiEnumKindsPurchase.YellowGoods,
+  },
+  argTypes: {
+    kindId: {
+      options: [NodifiEnumKindsPurchase.YellowGoods],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.YellowGoods]: 'Yellow Goods',
+        },
+      },
+    },
+    parentKindId: {
+      options: [NodifiEnumKindsPurchase.YellowGoods],
+      control: {
+        type: 'select',
+        labels: {
+          [NodifiEnumKindsPurchase.YellowGoods]: 'Yellow Goods',
+        },
+      },
+    },
   },
   parameters: {
     design: {

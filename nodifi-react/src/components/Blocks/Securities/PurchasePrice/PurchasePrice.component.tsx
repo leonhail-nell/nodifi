@@ -5,6 +5,10 @@ import currency from 'currency.js';
 import { useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
+export type PurchasePrice = {
+  purchasePrice: PurchasePriceSchemaType;
+};
+
 export const PurchasePrice = () => {
   const { control, register, watch, setValue } = useFormContext<{ purchasePrice: PurchasePriceSchemaType }>();
 
