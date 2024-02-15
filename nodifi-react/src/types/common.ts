@@ -44,7 +44,7 @@ export interface PaginatorMeta {
   first_page_url: string;
   from: number | null;
   last_page: number;
-  last_page_url: string;
+  last_page_url: string | null | undefined;
   next_page_url: string | null | undefined;
   path: string;
   per_page: number;

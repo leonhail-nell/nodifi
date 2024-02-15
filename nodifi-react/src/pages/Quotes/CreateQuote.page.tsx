@@ -20,6 +20,8 @@ export const CreateQuote = () => {
   const [open, setOpen] = useState(false);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
 
+  const templates = useMemo(() => quotes.data?.pages.at(0)?.data ?? [], [quotes.data]);
+
   const handleClickOpen = useCallback(
     (id: string) => {
       setSelectedQuoteId(id);
@@ -60,7 +62,7 @@ export const CreateQuote = () => {
         </Link>
 
         <LayoutGrid spacing={3} breakPoints={{ sm: 6 }}>
-          {quotes.data?.data.map((template) => (
+          {templates.map((template) => (
             <NavigationCard
               onClick={() => navigate(`/quotes/${template.id}`)}
               key={template.id}
@@ -88,7 +90,7 @@ export const CreateQuote = () => {
             />
           ))}
 
-          {quotes.data?.data && quotes.data?.data.length < 8 && (
+          {templates.length < 8 && (
             <EmptyCard
               sx={{ minHeight: '140px' }}
               title={'Add New Template'}

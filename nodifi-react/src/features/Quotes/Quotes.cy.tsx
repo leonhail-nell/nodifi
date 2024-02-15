@@ -1,5 +1,6 @@
-import { GeneratePdf, GetQuote, ListQuotes, Quotes, RunQuote } from '@/features';
+import { GeneratePdf, GetQuote, ListQuotesPage1, ListQuotesPage2, ListTemplates, Quotes, RunQuote } from '@/features';
 import { BaseProvider } from '@/providers';
+import { Paginator } from '@/types';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
@@ -12,10 +13,20 @@ describe('Quotes', () => {
 
   before(() => {
     cy.mockEndpoint([
-      http.get('http://localhost/quotes', () => {
-        return HttpResponse.json(ListQuotes);
+      http.get('http://localhost/quotes', ({ request }) => {
+        const url = new URL(request.url);
+
+        if (url.searchParams.get('template') === '1') {
+          return HttpResponse.json<Paginator<App.Data.Quotes.QuoteSettingData>>(ListTemplates);
+        }
+
+        if (url.searchParams.get('page') === '1') {
+          return HttpResponse.json<Paginator<App.Data.Quotes.QuoteSettingData>>(ListQuotesPage1);
+        }
+
+        return HttpResponse.json<Paginator<App.Data.Quotes.QuoteSettingData>>(ListQuotesPage2);
       }),
-      http.get('http://localhost/quotes/85', () => {
+      http.get('http://localhost/quotes/:id', () => {
         return HttpResponse.json(GetQuote);
       }),
       http.post('http://localhost/quotes/85/generate-pdf', () => {
@@ -39,7 +50,11 @@ describe('Quotes', () => {
     cy.get('[data-testid="quotes-table"]').should('exist');
     cy.contains('Quote Estimates').should('exist');
     cy.contains('Quote').should('exist');
-    cy.get('[data-testid="quotes-table"]').find('tbody').find('tr').should('have.length.greaterThan', 0);
+    cy.get('[data-testid="quotes-table"]').find('tbody').find('tr').should('have.length', 10);
+    cy.contains('Named Quote').should('exist');
+    cy.scrollTo('bottom');
+    cy.get('[data-testid="quotes-table"]').find('tbody').find('tr').should('have.length', 13);
+    cy.contains('The Last Quote on Page Two').should('exist');
   });
 
   it('redirects to create quotes page', () => {
@@ -52,7 +67,7 @@ describe('Quotes', () => {
   });
 
   it('redirects to edit quote page', () => {
-    cy.get('[data-testid="quotes-table"]').find('tbody').find('tr').first().click();
+    cy.get('[data-testid="quotes-table"]').find('tbody').find('tr').first().scrollIntoView().click();
     cy.contains('Quote Estimate').should('exist');
     cy.contains('Quote Customisation').should('exist');
     cy.contains('Quote Estimate').should('exist');
