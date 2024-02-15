@@ -110,13 +110,17 @@ export const AbnLookup = (): ReactElement => {
         </Stack>
 
         {searchBusinessEntityData && (
-          <Stack spacing={2} sx={{ flex: 1, mt: -4.7 }}>
-            <Typography variant="h4">Business Details</Typography>
+          <Stack spacing={2} sx={(theme) => ({ flex: 1, mt: { sx: 0, md: theme.spacing(-4.2) } })}>
+            <Typography variant="h4" color={'text.primary'}>
+              Business Details
+            </Typography>
 
             {businessEntityIsFetching && <PageLoader isLoading={true} />}
 
             {!businessEntityIsFetching && !searchBusinessEntityData && (
-              <Typography variant="h6">No ABN Selected.</Typography>
+              <Typography variant="h6" color={'text.secondary'}>
+                No ABN Selected.
+              </Typography>
             )}
 
             {!businessEntityIsFetching && searchBusinessEntityData && (

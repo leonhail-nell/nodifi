@@ -7,7 +7,7 @@ class Factory extends BaseFactory<App.Nodifi.Abr.Data.OrganisationName> {
       effectiveFrom: faker.date.past({ years: 10 }).toString(),
       effectiveTo: faker.helpers.arrayElement([faker.date.past({ years: 6 }).toString(), null]),
       effectiveToBlank: null,
-      organisationName: null,
+      organisationName: faker.company.name(),
     };
   }
 }

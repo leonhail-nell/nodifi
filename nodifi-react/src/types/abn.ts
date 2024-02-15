@@ -28,8 +28,8 @@ export type TableValue =
 
 export type TabHeader = {
   text: string;
-  dataKey: string;
-  dataField: string;
+  dataKey?: keyof App.Nodifi.Abr.Data.BusinessEntity;
+  dataField?: keyof BusinessEntityData;
 };
 
 export type BusinessEntityData = App.Nodifi.Abr.Data.Identifier &

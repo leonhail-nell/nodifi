@@ -42,7 +42,7 @@ export const headers: TableHeaders[] = [
 
 export const tabHeaders: TabHeader[] = [
   { text: 'ABN', dataField: 'identifierValue', dataKey: 'ABN' },
-  { text: 'ACN', dataField: '', dataKey: 'ASICNumber' },
+  { text: 'ACN', dataField: undefined, dataKey: 'ASICNumber' },
   {
     text: 'Entity Name',
     dataField: 'organisationName',
@@ -63,7 +63,7 @@ export const tabHeaders: TabHeader[] = [
   { text: 'Goods and Services Tax (GST)', dataField: 'effectiveFrom', dataKey: 'goodsAndServicesTax' },
   {
     text: 'Main Business Location',
-    dataField: 'stateCode|postcode',
+    dataField: undefined,
     dataKey: 'mainBusinessPhysicalAddress',
   },
 ];

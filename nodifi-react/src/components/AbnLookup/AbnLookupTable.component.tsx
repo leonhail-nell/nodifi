@@ -1,15 +1,4 @@
-import {
-  Box,
-  Chip,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Box, Chip, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { ReactElement } from 'react';
 import { AbnLookupTableProps } from './AbnLookupTable.types';
 
@@ -20,6 +9,7 @@ export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTab
         <TableHead>
           <TableRow>
             <TableCell>ABN</TableCell>
+            <TableCell />
             <TableCell>Name</TableCell>
             <TableCell>Location</TableCell>
           </TableRow>
@@ -36,15 +26,23 @@ export const AbnLookupTable = ({ nameResults, selected, onSelect }: AbnLookupTab
                   sx={{ cursor: 'pointer' }}
                   onClick={() => onSelect(result.abn)}
                 >
-                  <TableCell>
-                    <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
-                      <Typography sx={{ minWidth: 110 }}>{result.abn}</Typography>
-                      <Chip color={result.status === 'Cancelled' ? 'error' : 'primary'} label={result.status} />
-                    </Stack>
+                  <TableCell width={120} sx={{ textWrap: 'nowrap' }}>
+                    <Typography>{result.abn}</Typography>
+                  </TableCell>
+                  <TableCell sx={{ paddingLeft: 0 }}>
+                    <Chip
+                      size="small"
+                      sx={(theme) => ({
+                        backgroundColor:
+                          result.status === 'Cancelled' ? theme.palette.error.lighter : theme.palette.primary.lighter,
+                        color: result.status === 'Cancelled' ? theme.palette.error.main : theme.palette.primary.main,
+                      })}
+                      label={result.status}
+                    />
                   </TableCell>
                   <TableCell>{result.name}</TableCell>
-                  <TableCell>
-                    {result.state}, {result.postcode}
+                  <TableCell sx={{ textWrap: 'nowrap' }}>
+                    {result.state} {result.postcode}
                   </TableCell>
                 </TableRow>
               );

@@ -1,8 +1,8 @@
 import { tabHeaders } from '@/constants';
-import { BusinessEntityData, TabItemsValue } from '@/types';
+import { BusinessEntityData, TabHeader, TabItemsValue } from '@/types';
 import { type TypeOfEnumsAbrEntityStatus, type TypeOfEnumsAuState } from '@/types/enums';
 import { formatAbnAcn } from '@/utils';
-import moment from 'moment';
+import { format } from 'date-fns';
 
 export interface ParseNameSearchResultsInterface {
   name: string;
@@ -49,8 +49,8 @@ export const parseAbnCurrentResult = <T extends App.Nodifi.Abr.Data.BusinessEnti
   data: T
 ): TabItemsValue[] => {
   return tabHeaders
-    .map((header) => {
-      const tempData = data[header.dataKey as keyof T];
+    .map((header: TabHeader): TabItemsValue | TabItemsValue[] => {
+      const tempData = header.dataKey ? data[header.dataKey] : null;
       if (Array.isArray(tempData) && tempData.length !== 0) {
         if (header.dataKey === 'ABN') {
           return {
@@ -60,7 +60,7 @@ export const parseAbnCurrentResult = <T extends App.Nodifi.Abr.Data.BusinessEnti
               value: false,
             },
             value: getTabItemsValue(tempData[0], header.dataKey, header.dataField),
-          } as TabItemsValue;
+          };
         } else {
           return tempData
             .filter((df: TB) => 'effectiveTo' in df && df.effectiveTo === null)
@@ -71,8 +71,8 @@ export const parseAbnCurrentResult = <T extends App.Nodifi.Abr.Data.BusinessEnti
                   id: `${header.dataField}${header.dataKey}Current${index}`,
                   value: false,
                 },
-                value: d ? getTabItemsValue(d, header.dataKey as keyof T, header.dataField as keyof TB) : '',
-              } as TabItemsValue;
+                value: d ? getTabItemsValue(d, header.dataKey, header.dataField) : '',
+              };
             });
         }
       } else {
@@ -82,74 +82,77 @@ export const parseAbnCurrentResult = <T extends App.Nodifi.Abr.Data.BusinessEnti
             id: `${header.dataField}${header.dataKey}Current`,
             value: false,
           },
-          value: tempData
-            ? getTabItemsValue(tempData as TB, header.dataKey as keyof T, header.dataField as keyof TB)
-            : '',
-        } as TabItemsValue;
+          value:
+            tempData && !Array.isArray(tempData) ? getTabItemsValue(tempData, header.dataKey, header.dataField) : '',
+        };
       }
     })
-    .flat(1) as TabItemsValue[];
+    .flat(1);
 };
 
 export const parseAbnHistoricalResult = <T extends App.Nodifi.Abr.Data.BusinessEntity, TB extends BusinessEntityData>(
   data: T
 ): TabItemsValue[] => {
   return tabHeaders
-    .map((header) => {
-      const tempData = data[header.dataKey as keyof T];
-      return (
-        Array.isArray(tempData) &&
-        tempData.length > 1 &&
-        tempData
-          .filter((df: TB) => 'effectiveTo' in df && df.effectiveTo !== null)
-          .map((d: TB, index: number) => {
-            return {
-              text: header.text,
-              isCopied: {
-                id: `${header.dataField}${header.dataKey}Historical${index}`,
-                value: false,
-              },
-              value: d
-                ? `${getTabItemsValue(d, header.dataKey as keyof T, header.dataField as keyof TB)}|Cancelled: ${moment(
-                    d.effectiveTo
-                  ).format('DD MMMM YYYY')}`
-                : '',
-            } as TabItemsValue;
-          })
-      );
+    .map((header: TabHeader): TabItemsValue | TabItemsValue[] => {
+      const tempData = header.dataKey ? data[header.dataKey] : null;
+      if (Array.isArray(tempData) && tempData.length > 0 && header.dataKey !== 'ABN') {
+        return tempData.map((d: TB, index: number) => {
+          return {
+            text: header.text,
+            isCopied: {
+              id: `${header.dataField}${header.dataKey}Historical${index}`,
+              value: false,
+            },
+            value: d
+              ? `${getTabItemsValue(d, header.dataKey, header.dataField)}|${
+                  d?.effectiveTo ? 'Cancelled: ' + format(new Date(d.effectiveTo), 'dd MMM yyyy') : `(current)`
+                }`
+              : '',
+          };
+        });
+      } else {
+        return {
+          text: header.text,
+          isCopied: {
+            id: `${header.dataField}${header.dataKey}Historical`,
+            value: false,
+          },
+          value:
+            tempData && !Array.isArray(tempData) ? getTabItemsValue(tempData, header.dataKey, header.dataField) : '',
+        };
+      }
     })
-    .flat(1)
-    .filter((item) => item !== false) as TabItemsValue[];
+    .flat(1);
 };
 
-const formatTabValue = (data: string, field: string) => {
+const formatTabValue = (data?: string, field?: string) => {
   switch (field) {
     case 'identifierValue':
-      return formatAbnAcn(data);
+      return data ? formatAbnAcn(data) : '';
     case 'ASICNumber':
-      return formatAbnAcn(data);
+      return data ? formatAbnAcn(data) : '';
     case 'effectiveFrom':
-      return `Active from ${moment(data).format('DD MMMM YYYY')}`;
+      return data ? `Active from ${format(new Date(data), 'dd MMM yyyy')}` : '';
     default:
       return data;
   }
 };
 
-const formatAddress = <T extends BusinessEntityData>(data: T, field: string) => {
-  const fieldKeys = field.split('|');
-  return fieldKeys.map((key) => data[key as keyof T]).join(' ');
+const formatAddress = <T extends BusinessEntityData>(data: T) => {
+  return `${data['stateCode']} ${data['postcode']}`;
 };
 
 const getTabItemsValue = <TB extends BusinessEntityData, T extends App.Nodifi.Abr.Data.BusinessEntity>(
   data: TB,
-  dataKey: keyof T,
-  fieldKey: keyof TB
+  dataKey?: keyof T,
+  fieldKey?: keyof TB
 ): string => {
   if (typeof data === 'object') {
-    return dataKey === 'mainBusinessPhysicalAddress'
-      ? formatAddress(data, fieldKey as string)
-      : formatTabValue(data[fieldKey] as string, fieldKey as string);
+    const value = data && fieldKey ? formatTabValue(data[fieldKey] as string, fieldKey as string) : undefined;
+    return dataKey === 'mainBusinessPhysicalAddress' ? formatAddress(data) : value ? value : '';
   } else {
-    return formatTabValue(data, 'ASICNumber');
+    const value = formatTabValue(data as string, 'ASICNumber');
+    return value ? value : '';
   }
 };

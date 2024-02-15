@@ -124,7 +124,12 @@ export const AbnLookupTab = ({ businessEntity }: AbnLookupTabProps): ReactElemen
                               placement="top"
                             >
                               <ListItem
-                                secondaryAction={<ContentCopyIcon />}
+                                secondaryAction={
+                                  <ContentCopyIcon
+                                    fontSize="small"
+                                    sx={(theme) => ({ color: theme.palette.text.secondary })}
+                                  />
+                                }
                                 onClick={() => handleCopyTab(key as keyof TabValue, tabs.isCopied.id)}
                                 disablePadding
                               >
@@ -133,17 +138,18 @@ export const AbnLookupTab = ({ businessEntity }: AbnLookupTabProps): ReactElemen
                                     id={tabs.isCopied.id}
                                     primary={tabs.text}
                                     secondary={tabListSecondary(tabs.value)}
-                                    sx={{
+                                    sx={(theme) => ({
                                       '.MuiListItemText-primary': {
                                         fontSize: '14px',
                                         fontWeight: 400,
+                                        color: theme.palette.text.secondary,
                                       },
                                       '.MuiListItemText-secondary': {
                                         fontSize: '14px',
                                         fontWeight: 600,
-                                        color: 'black',
+                                        color: theme.palette.text.primary,
                                       },
-                                    }}
+                                    })}
                                   />
                                 </ListItemButton>
                               </ListItem>
