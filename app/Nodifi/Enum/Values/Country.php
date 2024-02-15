@@ -2,6 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self australia()
  * @method static self newZealand()
@@ -544,6 +548,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isUnknownorInvalidRegion(int|string $value = null)
  * @method static bool isUnlistedCountry(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Country extends Value
 {
     public static function outsideAustralia(Country|string|null $country): bool

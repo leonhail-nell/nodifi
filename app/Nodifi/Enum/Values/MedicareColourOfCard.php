@@ -2,7 +2,9 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self green()
@@ -13,6 +15,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
  * @method static bool isYellow(int|string $value = null)
  */
 #[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class MedicareColourOfCard extends Value
 {
 }

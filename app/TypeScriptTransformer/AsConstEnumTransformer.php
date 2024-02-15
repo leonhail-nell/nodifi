@@ -34,7 +34,7 @@ class AsConstEnumTransformer implements Transformer
         $definition = $class->getMethod('resolveDefinition')->invoke(null);
 
         $options = array_map(
-            fn ($key, $value) => sprintf("'%s': '%s'", $this->formatKey($key), $value->value),
+            fn ($key, $value) => sprintf("'%s': '%s'", $this->formatKey($key), addslashes($value->value)),
             array_keys($definition),
             array_values($definition)
         );

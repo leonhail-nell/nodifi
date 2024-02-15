@@ -78,7 +78,7 @@ enum TestEnum
 
 enum TestBackedEnum: string
 {
-    case Foo = 'Foo is a Str';
+    case Foo = "Foo's is a Str";
 
     case Bar = 'Bar IS A Str';
 }
