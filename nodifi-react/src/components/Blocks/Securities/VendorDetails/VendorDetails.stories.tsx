@@ -20,7 +20,10 @@ const meta = {
         resolver: zodResolver(vendorDetailsStorySchema),
         defaultValues: {
           vendorDetails: {
-            vendorFound: undefined,
+            vendorFound: true,
+            vendorType: undefined,
+            vendorBusiness: '',
+            vendorAddress: '',
             name: '',
             phone: '',
             email: '',

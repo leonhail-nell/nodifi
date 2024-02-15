@@ -1,4 +1,5 @@
 import {
+  EnumsPurchasesVendorType,
   NodifiEnumValuesCondition,
   TypeOfNodifiEnumBodyType,
   TypeOfNodifiEnumFuelType,
@@ -21,6 +22,9 @@ class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
       vendorName: faker.company.name(),
       vendorPhone: faker.phone.number(),
       vendorEmail: faker.internet.email(),
+      vendorType: faker.helpers.objectValue(EnumsPurchasesVendorType),
+      vendorBusiness: faker.vehicle.manufacturer(),
+      vendorAddress: faker.location.streetAddress(),
       nvic: faker.lorem.word(),
       yearOfManufacture: faker.datatype.number({
         min: 1990,
@@ -39,7 +43,7 @@ class Factory extends BaseFactory<App.Data.Applications.PurchaseData> {
       vin: faker.vehicle.vin(),
       engineNumber: faker.vehicle.vin(),
       registrationNumber: faker.vehicle.vin(),
-      registrationState: faker.address.state() as TypeOfNodifiEnumValuesState,
+      registrationState: faker.location.state() as TypeOfNodifiEnumValuesState,
       buildDate: faker.datatype
         .number({
           min: 1990,

@@ -31,6 +31,9 @@ export const SecuritiesBrokerEdit = () => {
       parentKindId: security?.parentKindId as PurchaseParentKind,
       vendorDetails: {
         vendorFound: Boolean(security?.vendorKnown) || undefined,
+        vendorType: security?.vendorType || undefined,
+        vendorBusiness: security?.vendorBusiness,
+        vendorAddress: security?.vendorAddress,
         name: security?.vendorName,
         phone: security?.vendorPhone,
         email: security?.vendorEmail,
@@ -76,6 +79,9 @@ export const SecuritiesBrokerEdit = () => {
             parentKindId: security?.parentKindId as PurchaseParentKind,
             vendorDetails: {
               vendorFound: Boolean(security?.vendorKnown) || undefined,
+              vendorType: security.vendorType || undefined,
+              vendorBusiness: security.vendorBusiness,
+              vendorAddress: security.vendorAddress,
               name: security.vendorName,
               phone: security.vendorPhone,
               email: security.vendorEmail,

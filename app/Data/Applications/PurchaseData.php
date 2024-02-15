@@ -6,6 +6,7 @@ namespace App\Data\Applications;
 
 use App\Data\KindData;
 use App\Data\MoneyData;
+use App\Enums\Purchases\VendorType;
 use App\Models\Application\Purchase;
 use App\Nodifi\Enum\BodyType;
 use App\Nodifi\Enum\FuelType;
@@ -26,6 +27,9 @@ class PurchaseData extends Data
         public string $vendorName,
         public string $vendorPhone,
         public string $vendorEmail,
+        public ?VendorType $vendorType,
+        public string $vendorBusiness,
+        public string $vendorAddress,
         public string $nvic,
         public ?int $yearOfManufacture,
         public string $make,
@@ -66,6 +70,9 @@ class PurchaseData extends Data
             $purchase->vendor_name ?: '',
             $purchase->vendor_phone ?: '',
             $purchase->vendor_email ?: '',
+            VendorType::tryFrom($purchase->vendor_type ?: ''),
+            $purchase->vendor_business ?: '',
+            $purchase->vendor_address ?: '',
             $purchase->nvic ?: '',
             $purchase->year_of_manufacture ?: null,
             $purchase->make ?: '',
