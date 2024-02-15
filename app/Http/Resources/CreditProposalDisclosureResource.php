@@ -38,6 +38,7 @@ class CreditProposalDisclosureResource extends JsonResource
             'client_additional_payments' => $this->client_additional_payments,
             'client_settlement' => $this->client_settlement,
             'sent_at' => $this->sent_at?->toJSON(),
+            'lender_name' => $this->lender?->name ?: $this->lender_name,
         ];
     }
 }

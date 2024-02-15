@@ -32,6 +32,7 @@ class UpdateCreditProposalDisclosureTest extends TenantedTestCase
                 'referral_payment' => null,
                 'referral_partner_name' => null,
                 'referral_fee_estimate' => null,
+                'lender_name' => null,
             ])->current())
             ->create();
         $application->owner->update([

@@ -74,6 +74,10 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
                 'required',
                 'string',
             ],
+            'lender_name' => [
+                'string',
+                'nullable',
+            ],
         ];
     }
 }

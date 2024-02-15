@@ -40,6 +40,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
                 'client_additional_payments' => 'no thanks',
                 'client_settlement' => 'asap',
                 'client_budgeted_monthly_repayment' => '100.00',
+                'lender_name' => 'This is the lender',
             ])
             ->assertCreated();
 
@@ -55,6 +56,7 @@ class StoreCreditProposalDisclosureTest extends TenantedTestCase
             'client_additional_payments' => 'no thanks',
             'client_settlement' => 'asap',
             'client_budgeted_monthly_repayment' => 100,
+            'lender_name' => 'This is the lender',
         ]);
 
         $this->assertDatabaseCount(Models\CreditProposalDisclosure::class, 1);

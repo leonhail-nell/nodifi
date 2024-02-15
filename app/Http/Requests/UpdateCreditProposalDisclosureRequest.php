@@ -81,6 +81,10 @@ class UpdateCreditProposalDisclosureRequest extends FormRequest
                 'sometimes',
                 'string',
             ],
+            'lender_name' => [
+                'nullable',
+                'string',
+            ],
         ];
     }
 }

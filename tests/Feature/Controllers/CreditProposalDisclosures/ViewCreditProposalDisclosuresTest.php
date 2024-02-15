@@ -4,6 +4,7 @@ namespace Tests\Feature\Controllers\CreditProposalDisclosures;
 
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
+use App\Enums\LenderSlug;
 use App\Models\Application as Models;
 use Illuminate\Http\Response;
 use Laravel\Passport\Passport;
@@ -56,6 +57,8 @@ class ViewCreditProposalDisclosuresTest extends TenantedTestCase
         $this->assertSame(CreditProposalDisclosureStatus::Void->name, $response->json('data.2.status'));
         $this->assertTrue($response->json('data.2.tmd_client_fit'));
         $this->assertArrayNotHasKey('referral', $response->json('data.2'));
+
+        $this->assertSame(LenderSlug::Pepper->name, $response->json('data.0.lender_name'));
     }
 
     /**
@@ -150,6 +153,29 @@ class ViewCreditProposalDisclosuresTest extends TenantedTestCase
         $this
             ->getJson(route('applications.credit-proposal-disclosures.index', $application))
             ->assertOk();
+    }
+
+    /** @test */
+    public function it_populates_the_lender_name()
+    {
+        Passport::actingAs($actor = $this->resolveActor('user'));
+
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->has(Models\Loan::factory()->pepper())->create();
+
+        $application->users()->attach($actor);
+
+        $application->creditProposalDisclosures()->save(
+            Models\CreditProposalDisclosure::factory()->current()->make([
+                'lender_id' => $application->loan->actual_lender_id,
+            ])
+        );
+
+        $response = $this
+            ->getJson(route('applications.credit-proposal-disclosures.index', $application))
+            ->assertOk();
+
+        $this->assertSame(LenderSlug::Pepper->name, $response->json('data.0.lender_name'));
     }
 
     public static function permissionProvider(): array

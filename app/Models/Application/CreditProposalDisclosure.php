@@ -48,6 +48,7 @@ class CreditProposalDisclosure extends Model
         'client_settlement' => 'string',
         'needs_objectives' => 'string',
         'sent_at' => 'datetime',
+        'lender_name' => 'string',
     ];
 
     public function application(): BelongsTo
