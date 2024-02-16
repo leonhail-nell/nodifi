@@ -16,4 +16,5 @@ export * from './PageLoader';
 export * from './Popups';
 export * from './PrioritySelector';
 export * from './ReactWrapper';
+export * from './SortableTableHead';
 export * from './Steps';

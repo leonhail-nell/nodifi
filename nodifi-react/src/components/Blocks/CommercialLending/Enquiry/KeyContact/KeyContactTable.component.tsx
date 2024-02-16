@@ -1,25 +1,46 @@
-import { ActionsMenu, DeleteDialog, PageLoader } from '@/components';
+import { ActionsMenu, DeleteDialog, Order, PageLoader, SortableHeadCell, SortableTableHead } from '@/components';
 import { Modal } from '@/constants';
-import { useDeleteKeyContact, useKeyContact, useModal } from '@/hooks';
+import { useDeleteKeyContact, useModal } from '@/hooks';
+import { PropertyPath } from '@/types';
 import { Add, Delete, Edit } from '@mui/icons-material';
-import { Button, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { Button, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
+import { orderBy } from 'lodash';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const KeyContactTable = () => {
+export interface KeyContactTableProps {
+  keyContacts: App.Data.Applications.RoleData[];
+  isKeyContactsLoading?: boolean;
+  isKeyContactsError?: boolean;
+  isKeyContactsSuccess?: boolean;
+}
+
+export const KeyContactTable = ({
+  keyContacts,
+  isKeyContactsError,
+  isKeyContactsLoading,
+  isKeyContactsSuccess,
+}: KeyContactTableProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const [setOpen, setClose, isOpen] = useModal(Modal.KeyContactDeleteDialog);
-  const [selectedKeyContact, setSelectedKeyContact] = useState<App.Data.Applications.RoleData>();
-  const {
-    data: keyContacts,
-    isLoading: isKeyContactsLoading,
-    isSuccess: isKeyContactsSuccess,
-    isError: isKeyContactsError,
-  } = useKeyContact(application);
+
+  const [selectedKeyContact, setSelectedKeyContact] = useState<Omit<App.Data.Applications.RoleData, 'children'>>();
+  const [order, setOrder] = useState<Order>('asc');
+  const [orderKey, setOrderKey] = useState<PropertyPath<Omit<App.Data.Applications.RoleData, 'children'>>>('title');
+
   const deleteKeyContact = useDeleteKeyContact();
 
-  const handleClickOpen = (contact: App.Data.Applications.RoleData) => {
+  const handleRequestSort = (
+    _event: React.MouseEvent<unknown>,
+    property: PropertyPath<Omit<App.Data.Applications.RoleData, 'children'>>
+  ) => {
+    const isAsc = orderKey === property && order === 'asc';
+    setOrder(isAsc ? 'desc' : 'asc');
+    setOrderKey(property);
+  };
+
+  const handleClickOpen = (contact: Omit<App.Data.Applications.RoleData, 'children'>) => {
     setSelectedKeyContact(contact);
     setOpen();
   };
@@ -30,7 +51,31 @@ export const KeyContactTable = () => {
     setClose();
   }, [setClose, setSelectedKeyContact, selectedKeyContact, deleteKeyContact]);
 
-  const KeyContactRow = memo(({ row }: { row: App.Data.Applications.RoleData }) => {
+  const headCells: SortableHeadCell<Omit<App.Data.Applications.RoleData, 'children'>>[] = [
+    {
+      id: 'kind.name',
+      label: 'Role',
+    },
+    {
+      id: 'title',
+      label: 'Name',
+    },
+    {
+      id: 'primaryDetail',
+      label: 'Mobile',
+    },
+    {
+      id: 'secondaryDetail',
+      label: 'Email',
+    },
+    {
+      label: '',
+    },
+  ];
+
+  const sortedRows = useMemo(() => orderBy(keyContacts, orderKey, order), [keyContacts, orderKey, order]);
+
+  const KeyContactRow = memo(({ row }: { row: Omit<App.Data.Applications.RoleData, 'children'> }) => {
     const referenceActions = useMemo(() => {
       return [
         {
@@ -60,7 +105,7 @@ export const KeyContactTable = () => {
         <TableCell>
           <Typography>{row.secondaryDetail}</Typography>
         </TableCell>
-        <TableCell size="small" width={60}>
+        <TableCell size={'small'} width={60}>
           <ActionsMenu actions={referenceActions} />
         </TableCell>
       </TableRow>
@@ -69,34 +114,32 @@ export const KeyContactTable = () => {
 
   return (
     <>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" mb={4}>
-        <Typography variant="h4">Key Contacts</Typography>
+      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
+        <Typography variant={'h4'}>Key Contacts</Typography>
         <Button
-          key="Contact"
-          data-testid="page-contact-button"
-          variant="light"
-          color="primary"
-          startIcon={<Add fontSize="small" />}
+          key={'Contact'}
+          data-testid={'page-contact-button'}
+          variant={'light'}
+          color={'primary'}
+          startIcon={<Add fontSize={'small'} />}
           onClick={() => navigate(`/enquiry/${application}/key-contact/create`)}
         >
           Contact
         </Button>
       </Stack>
 
-      <Table data-testid="key-contacts-table">
-        <TableHead>
-          <TableRow>
-            <TableCell>Role</TableCell>
-            <TableCell>Name</TableCell>
-            <TableCell>Mobile</TableCell>
-            <TableCell>Email</TableCell>
-            <TableCell></TableCell>
-          </TableRow>
-        </TableHead>
+      <Table data-testid={'key-contacts-table'}>
+        <SortableTableHead
+          order={order}
+          orderKey={orderKey}
+          onRequestSort={handleRequestSort}
+          headCells={headCells}
+          selectable={false}
+        />
         <TableBody>
           {isKeyContactsLoading && (
             <TableRow>
-              <TableCell colSpan={12} align="center">
+              <TableCell colSpan={12} align={'center'}>
                 <PageLoader isLoading />
               </TableCell>
             </TableRow>
@@ -104,7 +147,7 @@ export const KeyContactTable = () => {
 
           {isKeyContactsError && (
             <TableRow>
-              <TableCell colSpan={12} align="center">
+              <TableCell colSpan={12} align={'center'}>
                 <Typography>Unable to fetch key contacts at this time</Typography>
               </TableCell>
             </TableRow>
@@ -118,13 +161,11 @@ export const KeyContactTable = () => {
             </TableRow>
           )}
 
-          {isKeyContactsSuccess &&
-            !!keyContacts.length &&
-            keyContacts.map((contact) => <KeyContactRow row={contact} />)}
+          {isKeyContactsSuccess && !!keyContacts.length && sortedRows.map((contact) => <KeyContactRow row={contact} />)}
         </TableBody>
       </Table>
       <DeleteDialog
-        title="Delete Key Contact"
+        title={'Delete Key Contact'}
         onCancel={() => setClose()}
         onClose={() => setClose()}
         onDelete={handleDelete}

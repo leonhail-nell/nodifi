@@ -1,6 +1,5 @@
 import { RoleDataFactory } from '@/utils/Factories';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
-import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { KeyContactTable } from './KeyContactTable.component';
 
@@ -27,23 +26,16 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {},
-  parameters: {
-    mocks: [
-      http.get('/key-contacts', () => {
-        return HttpResponse.json([]);
-      }),
-    ],
+export const WithoutData: Story = {
+  args: {
+    keyContacts: [],
+    isKeyContactsSuccess: true,
   },
 };
 
 export const WithData: Story = {
-  parameters: {
-    mocks: [
-      http.get('/key-contacts', () => {
-        return HttpResponse.json(RoleDataFactory.examplePerson().createMany(5));
-      }),
-    ],
+  args: {
+    keyContacts: RoleDataFactory.examplePerson().createMany(5),
+    isKeyContactsSuccess: true,
   },
 };
