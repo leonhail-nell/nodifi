@@ -1,4 +1,6 @@
+export * from './Enquiry.schema';
 export * from './KeyContact';
-export * from './LendersBankingForm';
+export * from './LendersBanking';
+export * from './PersonalDetails';
 export * from './PrimaryBorrower';
 export * from './QuestionnaireBlock';

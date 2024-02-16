@@ -1,14 +1,13 @@
+import { LendersBanking, LendersBankingFormSchemaType, lendersBankingFormSchema } from '@/components';
 import { LenderDataFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
-import { LendersBankingForm } from './LendersBankingForm.component';
-import { LendersBankingFormSchemaType, lendersBankingFormSchema } from './LendersBankingForm.schema';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Lenders and Banking',
-  component: LendersBankingForm,
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Lenders and Banking',
+  component: LendersBanking,
   decorators: [
     (Story: StoryFn) => {
       const methods = useForm<LendersBankingFormSchemaType, LendersBankingFormSchemaType>({
@@ -36,7 +35,7 @@ const meta = {
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=5048-207820&mode=design&t=Rynh8nqPWmdMI52N-0',
     },
   },
-} satisfies Meta<typeof LendersBankingForm>;
+} satisfies Meta<typeof LendersBanking>;
 
 export default meta;
 

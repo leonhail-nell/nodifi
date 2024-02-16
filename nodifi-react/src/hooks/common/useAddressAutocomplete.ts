@@ -1,0 +1,11 @@
+import { useHttpClientContext } from '@/providers';
+import { useQuery } from '@tanstack/react-query';
+
+export const useAddressAutocomplete = (addressFragment: string) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery<Array<App.Google.Data.SimpleAddress>>({
+    queryKey: ['autocomplete', addressFragment],
+    queryFn: () => client.get('address-search/autocomplete', { addressFragment }),
+  });
+};

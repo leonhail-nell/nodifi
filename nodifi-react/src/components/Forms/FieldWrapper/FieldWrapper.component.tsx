@@ -10,9 +10,9 @@ export const FieldWrapper = ({
   helpText,
   tooltip,
   renderField,
+  disableHelperText = false,
   error = false,
   counter = false,
-  length = 0,
   maxLength = 0,
   ...rest
 }: FieldWrapperProps) => {
@@ -30,9 +30,11 @@ export const FieldWrapper = ({
         )}
       </Stack>
       {renderField && renderField(error)}
-      <FormHelperText id={`${fieldId}Helper`} error={error} sx={{ marginTop: 0.5, mx: 0 }}>
-        {errorMessage || helpText || ' '}
-      </FormHelperText>
+      {!disableHelperText && (
+        <FormHelperText id={`${fieldId}Helper`} error={error} sx={{ marginTop: 0.5, mx: 0 }}>
+          {errorMessage || helpText || ' '}
+        </FormHelperText>
+      )}
     </FormControl>
   );
 };

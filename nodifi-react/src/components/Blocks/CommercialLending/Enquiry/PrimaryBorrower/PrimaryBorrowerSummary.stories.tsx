@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { PrimaryBorrowerSummary } from './PrimaryBorrowerSummary.component';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Primary Borrower Summary',
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Primary Borrower Summary',
   component: PrimaryBorrowerSummary,
   decorators: [
     (Story: StoryFn) => (

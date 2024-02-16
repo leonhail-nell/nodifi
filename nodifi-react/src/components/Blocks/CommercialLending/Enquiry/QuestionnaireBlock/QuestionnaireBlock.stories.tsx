@@ -5,7 +5,7 @@ import { QuestionnaireBlock } from './QuestionnaireBlock.component';
 import { QuestionnaireBlockSchemaType, questionnaireBlockSchema } from './QuestionnaireBlock.schema';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Enquiry Question Editor',
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Questionnaire Block',
   component: QuestionnaireBlock,
   decorators: [
     (Story: StoryFn) => {

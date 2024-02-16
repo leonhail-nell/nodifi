@@ -12,4 +12,5 @@ export interface FieldWrapperProps extends FormControlProps {
   length?: number;
   maxLength?: number;
   tooltip?: string;
+  disableHelperText?: boolean;
 }

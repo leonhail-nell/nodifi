@@ -1,13 +1,18 @@
-import { FieldWrapper, LayoutGrid, LayoutGridItem, MaskedNumberField } from '@/components';
+import {
+  FieldWrapper,
+  LayoutGrid,
+  LayoutGridItem,
+  LenderOptionType,
+  LendersBankingFormSchemaType,
+  MaskedNumberField,
+} from '@/components';
 import { conductRatingOptions } from '@/constants';
 import { useLenders } from '@/hooks';
 import { Autocomplete, FilterOptionsState, Stack, TextField, Typography, createFilterOptions } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { LendersBankingFormSchemaType } from './LendersBankingForm.schema';
-import { LenderOptionType } from './LendersBankingForm.type';
 
-export const LendersBankingForm = () => {
+export const LendersBanking = () => {
   const {
     formState: { errors },
     control,

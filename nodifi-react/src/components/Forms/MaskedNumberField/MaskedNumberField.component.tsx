@@ -16,6 +16,8 @@ export const MaskedNumberField = <
   decimalScale = 0,
   thousandSeparator = ',',
   allowNegative = false,
+  allowLeadingZeros = false,
+  leftAligned = false,
   ...rest
 }: MaskedNumberFieldProps<TFieldValues, TName>) => {
   const isAllowed = useCallback(
@@ -47,8 +49,9 @@ export const MaskedNumberField = <
           thousandSeparator={thousandSeparator}
           allowNegative={allowNegative}
           isAllowed={isAllowed}
+          allowLeadingZeros={allowLeadingZeros}
           {...field}
-          inputProps={{ style: { textAlign: 'right' } }}
+          inputProps={{ style: { textAlign: leftAligned ? 'left' : 'right' } }}
           InputProps={{
             ref,
           }}

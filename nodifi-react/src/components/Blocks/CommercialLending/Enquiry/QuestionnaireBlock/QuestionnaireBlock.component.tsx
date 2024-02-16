@@ -91,13 +91,7 @@ export const QuestionnaireBlock = () => {
             error={!!errors?.numberOfEmployees}
             errorMessage={errors.numberOfEmployees?.message}
             renderField={(error) => (
-              <MaskedNumberField
-                id={'numberOfEmployees'}
-                name={'numberOfEmployees'}
-                control={control}
-                error={error}
-                sx={{ flexGrow: 1 }}
-              />
+              <MaskedNumberField id={'numberOfEmployees'} name={'numberOfEmployees'} control={control} error={error} />
             )}
           />
         </Grid>

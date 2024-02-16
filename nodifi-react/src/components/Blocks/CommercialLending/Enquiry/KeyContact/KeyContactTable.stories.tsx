@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { KeyContactTable } from './KeyContactTable.component';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Key Contacts Table',
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Key Contacts Table',
   component: KeyContactTable,
   decorators: [
     (Story: StoryFn) => (

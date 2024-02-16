@@ -6,6 +6,7 @@ export interface MaskedNumberFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > extends NumericFormatProps<TextFieldProps> {
+  leftAligned?: boolean;
   maxValue?: number;
   minValue?: number;
   name: TName;

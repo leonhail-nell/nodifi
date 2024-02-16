@@ -46,3 +46,11 @@ export const WithoutLabel: Story = {
     helpText: 'Field helper text displayed here',
   },
 };
+
+export const WithoutHelperText: Story = {
+  args: {
+    fieldId: 'fieldId',
+    renderField: () => <TextField id="fieldId" />,
+    disableHelperText: true,
+  },
+};
