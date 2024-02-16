@@ -22,6 +22,11 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
+    options: {
+      storySort: {
+        order: ['Components', 'Features', 'Application Steps', 'Equifax'],
+      },
+    },
   },
   decorators: [
     (Story: StoryFn, context: StoryContext) => {
