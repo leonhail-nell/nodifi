@@ -1,9 +1,10 @@
 import { SvgIconComponent } from '@mui/icons-material';
-import { Button, ButtonProps, Stack, Typography } from '@mui/material';
-import { ReactElement, ReactNode } from 'react';
+import { Box, BoxProps, Button, ButtonProps, Stack, Typography } from '@mui/material';
+import { ElementType, ReactElement, ReactNode } from 'react';
 
 export interface PageTitleProps {
-  title: string;
+  title?: string;
+  logo?: Pick<BoxProps<ElementType<HTMLImageElement>>, 'sx' | 'src' | 'alt'>;
   subtitle?: string;
   actions?: {
     label: string;
@@ -17,7 +18,7 @@ export interface PageTitleProps {
   subaction?: ReactNode;
 }
 
-export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProps): ReactElement => {
+export const PageTitle = ({ title, logo, subtitle, actions, subaction }: PageTitleProps): ReactElement => {
   return (
     <Stack>
       <Stack>
@@ -30,8 +31,8 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
           alignItems="start"
           useFlexGap
         >
-          <Typography variant="h2">{title}</Typography>
-
+          {title && <Typography variant="h2">{title}</Typography>}
+          {logo && !title && <Box component={'img'} src={logo.src} alt={logo.alt} sx={logo.sx} maxHeight={'40px'} />}
           {actions && (
             <Stack
               direction={{
@@ -72,40 +73,44 @@ export const PageTitle = ({ title, subtitle, actions, subaction }: PageTitleProp
         </Stack>
       </Stack>
 
-      <Stack
-        direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
-        alignItems={{ xs: 'left', sm: 'center' }}
-        useFlexGap
-      >
-        {!!subtitle && (
-          <Typography
-            mt={{
-              xs: 2,
-              md: 0,
-            }}
-            variant="h3"
-            color={(theme) => theme.palette.text.secondary}
-          >
-            {subtitle}
-          </Typography>
-        )}
-
-        {subaction && (
-          <Stack
-            mt={{
-              xs: 2,
-              md: 0,
-            }}
-            direction="row"
-            spacing={1}
-            alignItems="center"
-            useFlexGap
-          >
-            {subaction}
+      {!logo && (
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          justifyContent="space-between"
+          alignItems={{ xs: 'left', sm: 'center' }}
+          useFlexGap
+        >
+          <Stack>
+            {!!subtitle && (
+              <Typography
+                mt={{
+                  xs: 2,
+                  md: 0,
+                }}
+                variant="h3"
+                alignSelf={'start'}
+                color={(theme) => theme.palette.text.secondary}
+              >
+                {subtitle}
+              </Typography>
+            )}
           </Stack>
-        )}
-      </Stack>
+          {subaction && (
+            <Stack
+              mt={{
+                xs: 2,
+                md: 0,
+              }}
+              direction="row"
+              spacing={1}
+              alignItems="center"
+              useFlexGap
+            >
+              {subaction}
+            </Stack>
+          )}
+        </Stack>
+      )}
     </Stack>
   );
 };

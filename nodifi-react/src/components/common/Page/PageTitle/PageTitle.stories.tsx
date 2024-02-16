@@ -1,4 +1,5 @@
 import { PageTitle, Steps } from '@/components';
+import { LenderResultsLogo } from '@/constants';
 import { Add } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/react';
 
@@ -28,5 +29,19 @@ export const Default: Story = {
       },
     ],
     subaction: <Steps steps={2} index={0} />,
+  },
+};
+
+export const Logo: Story = {
+  args: {
+    logo: {
+      src: LenderResultsLogo.nodifi,
+      alt: 'Equifax',
+    },
+    actions: [
+      {
+        label: 'Button',
+      },
+    ],
   },
 };

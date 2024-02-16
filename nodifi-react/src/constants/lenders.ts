@@ -1,4 +1,5 @@
 import { NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
+import equifax from '../../../public/assets/lender/img/equifax.svg';
 import acl from '../../../public/assets/lender/img/lender-logo-acl.png';
 import afs from '../../../public/assets/lender/img/lender-logo-afs.png';
 import afsWhite from '../../../public/assets/lender/img/lender-logo-afs_white.png';
@@ -206,6 +207,7 @@ export const LenderResultsLogo = {
   choice: choice,
   earlypay: earlypay,
   earlypay_white: earlypayWhite,
+  equifax: equifax,
   fast: fast,
   finance1: financeone,
   financeone_white: financeoneWhite,
