@@ -92,7 +92,6 @@ export const PeopleDetails = () => {
                   onError={(newError) => handleSetError(newError)}
                   maxDate={sub(new Date(), { years: 18 })}
                   {...field}
-                  sx={{ width: '100%' }}
                   slotProps={{ textField: { error: !!errors.peopleDetails?.dateOfBirth, id: 'dateOfBirth' } }}
                 />
               )}

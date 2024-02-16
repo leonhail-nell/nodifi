@@ -35,7 +35,7 @@ const meta = {
   parameters: {
     design: {
       type: 'figma',
-      url: '',
+      url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=1627-85278&mode=design&t=7wDZXVtPTtqoXh3w-0',
     },
   },
 };

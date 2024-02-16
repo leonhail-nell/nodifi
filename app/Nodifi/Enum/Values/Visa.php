@@ -2,7 +2,10 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\Enum\Enum;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 /**
  * @method static self visa10()
@@ -266,6 +269,8 @@ use Spatie\Enum\Enum;
  * @method static bool isVisa977(int|string $value = null)
  * @method static bool isVisa988(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Visa extends Enum
 {
     /**

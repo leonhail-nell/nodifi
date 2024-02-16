@@ -23,7 +23,8 @@ i18n.use(initReactI18next).init({
       },
       fields: {
         date: {
-          over18: 'You must be over 18 years old',
+          over18: 'Must be over 18 years old',
+          future: 'Must be a date in the future',
           invalid: 'Date is not valid',
         },
       },
