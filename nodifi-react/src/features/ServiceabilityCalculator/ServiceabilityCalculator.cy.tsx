@@ -30,18 +30,18 @@ describe('ServiceabilityCalculatorFormWrapper', () => {
     cy.contains('Credit Card Limit').should('exist');
     cy.contains('Other Monthly Liabilities').should('exist');
     cy.contains('Monthly General Living').should('exist');
-    cy.contains('Net Monthly (primary applicant)').should('exist');
+    cy.contains('Net Monthly (Primary Applicant)').should('exist');
     cy.contains('New Payment Estimate').should('exist');
 
-    cy.contains('Net Monthly (secondary applicant)').should('not.exist');
+    cy.contains('Net Monthly (Secondary Applicant)').should('not.exist');
     cy.contains('Mortgage Balance').should('not.exist');
   });
   it('toggles secondary applicant field', () => {
     cy.viewport(1280, 768);
     cy.get('#multipleApplicant').click();
-    cy.contains('Net Monthly (secondary applicant)').should('exist');
+    cy.contains('Net Monthly (Secondary Applicant)').should('exist');
     cy.get('#singleApplicant').click();
-    cy.contains('Net Monthly (secondary applicant)').should('not.exist');
+    cy.contains('Net Monthly (Secondary Applicant)').should('not.exist');
   });
   it('toggles mortgage field', () => {
     cy.viewport(1280, 768);

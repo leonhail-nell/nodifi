@@ -35,7 +35,7 @@ export const MonthlyCommitmentForm = () => {
                 <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
                   <Typography variant="body1">New Payment Estimate</Typography>
                   <Tooltip placement="top" title="This is an estimate of the monthly repayment of the new loan.">
-                    <InfoOutlined color="info" />
+                    <InfoOutlined color="info" fontSize="small" />
                   </Tooltip>
                 </Stack>
 

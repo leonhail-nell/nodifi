@@ -2,6 +2,7 @@ export * from './AccessibleUsersField';
 export * from './AddressField';
 export * from './CurrencyField';
 export * from './FieldWrapper';
+export * from './IncrementorField';
 export * from './MaskedField';
 export * from './MaskedNumberField';
 export * from './MonthYearField';

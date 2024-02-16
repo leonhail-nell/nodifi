@@ -26,19 +26,21 @@ export const LenderResults = ({ lenders }: { lenders: App.Data.ServicingCalculat
     id: 'lender' | 'serviceable' | 'surplus';
     label: string;
     minWidth?: number;
-    align?: 'right';
+    align?: 'right' | 'left';
     format?: (value: number | Surplus) => string;
   };
 
   const columns: readonly Column[] = [
-    { id: 'lender', label: 'Lender' },
+    { id: 'lender', label: 'Lender', align: 'left' },
     {
       id: 'serviceable',
       label: 'Result',
+      align: 'left',
     },
     {
       id: 'surplus',
       label: 'Surplus',
+      align: 'right',
     },
   ];
 

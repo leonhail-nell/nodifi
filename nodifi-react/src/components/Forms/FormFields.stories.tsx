@@ -1,6 +1,7 @@
 import {
   CurrencyField,
   FieldWrapper,
+  IncrementorField,
   MonthYearField,
   PercentageField,
   ToggleButtonField,
@@ -206,6 +207,20 @@ export const Default: Story = {
                 renderField={() => (
                   <MonthYearField slotProps={{ textField: { size: args.size } }} name={''} control={methods.control} />
                 )}
+              />
+            </Box>
+          </Box>
+
+          <Box border={1} borderColor={grey[300]} boxShadow={3}>
+            <Box bgcolor={grey[100]} padding={1}>
+              <Typography variant="body2">Incrementor Field</Typography>
+            </Box>
+
+            <Box padding={1} maxWidth={300}>
+              <FieldWrapper
+                fieldId="id"
+                label="Incrementor Field"
+                renderField={() => <IncrementorField name={''} control={methods.control} />}
               />
             </Box>
           </Box>

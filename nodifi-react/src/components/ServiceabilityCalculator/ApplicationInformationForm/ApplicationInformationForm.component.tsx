@@ -1,5 +1,4 @@
-import { FieldWrapper } from '@/components';
-import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
+import { FieldWrapper, IncrementorField, LayoutGrid } from '@/components';
 import { ServiceabilityCalculatorSchemaType } from '@/features';
 import {
   EnumsAuState,
@@ -7,16 +6,7 @@ import {
   NodifiServiceabilityEnumResidentialStatus,
 } from '@/types/enums';
 import { InfoOutlined } from '@mui/icons-material';
-import {
-  Autocomplete,
-  Box,
-  Stack,
-  TextField,
-  ToggleButton,
-  ToggleButtonGroup,
-  Tooltip,
-  Typography,
-} from '@mui/material';
+import { Autocomplete, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const ApplicationInformationForm = () => {
@@ -28,15 +18,7 @@ export const ApplicationInformationForm = () => {
   return (
     <Stack direction="column" mb={2}>
       <Typography variant="h4">Application Information</Typography>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="end"
-        spacing={2}
-        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
-        useFlexGap
-      >
+      <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6 }}>
         <FieldWrapper
           fieldId="applicants"
           error={!!errors.applicants}
@@ -62,10 +44,10 @@ export const ApplicationInformationForm = () => {
                     fullWidth
                     {...field}
                   >
-                    <ToggleButton sx={{ flexGrow: 1, paddingBlock: 2 }} value={'1'} id="singleApplicant">
+                    <ToggleButton value={'1'} id="singleApplicant">
                       1
                     </ToggleButton>
-                    <ToggleButton sx={{ flexGrow: 1, paddingBlock: 2 }} value={'2'} id="multipleApplicant">
+                    <ToggleButton value={'2'} id="multipleApplicant">
                       2
                     </ToggleButton>
                   </ToggleButtonGroup>
@@ -74,7 +56,6 @@ export const ApplicationInformationForm = () => {
             </Stack>
           )}
         ></FieldWrapper>
-
         <FieldWrapper
           fieldId="relationshipStatus"
           error={!!errors.relationshipStatus}
@@ -101,16 +82,10 @@ export const ApplicationInformationForm = () => {
                     fullWidth
                     {...field}
                   >
-                    <ToggleButton
-                      sx={{ flexGrow: 1, paddingBlock: 2 }}
-                      value={NodifiServiceabilityEnumRelationshipStatus.Partnered}
-                    >
+                    <ToggleButton value={NodifiServiceabilityEnumRelationshipStatus.Partnered}>
                       {NodifiServiceabilityEnumRelationshipStatus.Partnered}
                     </ToggleButton>
-                    <ToggleButton
-                      sx={{ flexGrow: 1, paddingBlock: 2 }}
-                      value={NodifiServiceabilityEnumRelationshipStatus.Single}
-                    >
+                    <ToggleButton value={NodifiServiceabilityEnumRelationshipStatus.Single}>
                       {NodifiServiceabilityEnumRelationshipStatus.Single}
                     </ToggleButton>
                   </ToggleButtonGroup>
@@ -119,21 +94,11 @@ export const ApplicationInformationForm = () => {
             </Stack>
           )}
         ></FieldWrapper>
-      </Stack>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="end"
-        spacing={2}
-        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
-        useFlexGap
-      >
         <FieldWrapper
           fieldId="dependantCount"
           error={!!errors.dependantCount}
           errorMessage={errors.dependantCount?.message}
-          renderField={(error) => (
+          renderField={() => (
             <Stack direction="column" spacing={1}>
               <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
                 <Typography variant="body1">Number of Dependants</Typography>
@@ -145,20 +110,10 @@ export const ApplicationInformationForm = () => {
                   <InfoOutlined color="info" fontSize="small" />
                 </Tooltip>
               </Stack>
-              <MaskedNumberField
-                fullWidth
-                control={control}
-                error={error}
-                id={'dependantCountField'}
-                name={'dependantCount'}
-                size={'small'}
-                maxValue={5}
-                sx={{ flexGrow: 1 }}
-              />
+              <IncrementorField control={control} maxValue={5} minValue={0} placeholder="0" name={'dependantCount'} />
             </Stack>
           )}
         ></FieldWrapper>
-
         <FieldWrapper
           fieldId="residentialStatus"
           error={!!errors.residentialStatus}
@@ -193,47 +148,35 @@ export const ApplicationInformationForm = () => {
             </Stack>
           )}
         ></FieldWrapper>
-      </Stack>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="end"
-        spacing={2}
-        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
-        useFlexGap
-      >
-        <Box sx={{ width: { sm: '50%', xs: '100%' } }} pr={{ xs: 0, sm: 1 }}>
-          <FieldWrapper
-            fieldId="state"
-            error={!!errors.state}
-            errorMessage={errors.state?.message}
-            renderField={() => (
-              <Stack direction="column" spacing={1}>
-                <Typography variant="body1">State</Typography>
-                <Controller
-                  control={control}
-                  name="state"
-                  render={({ field: { value, ref, onChange, ...field } }) => (
-                    <Autocomplete
-                      id="stateField"
-                      onChange={(_, data) => {
-                        onChange(data);
-                      }}
-                      autoSelect
-                      disableClearable
-                      value={value ?? null}
-                      isOptionEqualToValue={(option, value) => option === value}
-                      options={Object.values(EnumsAuState)}
-                      renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
-                    />
-                  )}
-                />
-              </Stack>
-            )}
-          ></FieldWrapper>
-        </Box>
-      </Stack>
+        <FieldWrapper
+          fieldId="state"
+          error={!!errors.state}
+          errorMessage={errors.state?.message}
+          renderField={() => (
+            <Stack direction="column" spacing={1}>
+              <Typography variant="body1">State</Typography>
+              <Controller
+                control={control}
+                name="state"
+                render={({ field: { value, ref, onChange, ...field } }) => (
+                  <Autocomplete
+                    id="stateField"
+                    onChange={(_, data) => {
+                      onChange(data);
+                    }}
+                    autoSelect
+                    disableClearable
+                    value={value ?? null}
+                    isOptionEqualToValue={(option, value) => option === value}
+                    options={Object.values(EnumsAuState)}
+                    renderInput={(params) => <TextField {...params} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            </Stack>
+          )}
+        ></FieldWrapper>
+      </LayoutGrid>
     </Stack>
   );
 };

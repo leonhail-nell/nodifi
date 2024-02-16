@@ -1,7 +1,7 @@
-import { CurrencyField, FieldWrapper } from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
 import { ServiceabilityCalculatorSchemaType } from '@/features';
 import { InfoOutlined } from '@mui/icons-material';
-import { Stack, Tooltip, Typography } from '@mui/material';
+import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
 export const IncomeForm = ({
@@ -21,15 +21,7 @@ export const IncomeForm = ({
       <Typography gutterBottom variant="h4" component="h4">
         Income
       </Typography>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="end"
-        spacing={2}
-        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
-        useFlexGap
-      >
+      <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6 }}>
         <FieldWrapper
           fieldId="netMonthlyTotalIncomePrimaryApplicant"
           label=""
@@ -37,7 +29,12 @@ export const IncomeForm = ({
           errorMessage={errors.netMonthlyTotalIncomePrimaryApplicant?.message}
           renderField={(error) => (
             <Stack direction="column" spacing={1}>
-              <Typography variant="body1">Net Monthly (primary applicant)</Typography>
+              <Typography variant="body1">
+                Net Monthly (Primary Applicant)
+                <Box component="span" sx={(theme) => ({ color: theme.palette.error.main })}>
+                  *
+                </Box>
+              </Typography>
               <CurrencyField
                 id="netMonthlyTotalIncomePrimaryApplicantField"
                 fullWidth
@@ -50,7 +47,6 @@ export const IncomeForm = ({
             </Stack>
           )}
         ></FieldWrapper>
-
         {hasSecondApplicant && (
           <FieldWrapper
             fieldId="netMonthlyTotalIncomeSecondaryApplicant"
@@ -58,7 +54,7 @@ export const IncomeForm = ({
             errorMessage={errors.netMonthlyTotalIncomeSecondaryApplicant?.message}
             renderField={(error) => (
               <Stack direction="column" spacing={1}>
-                <Typography variant="body1">Net Monthly (secondary applicant)</Typography>
+                <Typography variant="body1">Net Monthly (Secondary Applicant)</Typography>
                 <CurrencyField
                   id="netMonthlyTotalIncomeSecondaryApplicantField"
                   fullWidth
@@ -72,7 +68,6 @@ export const IncomeForm = ({
             )}
           ></FieldWrapper>
         )}
-
         {hasNonBorrowingSpouse && (
           <FieldWrapper
             fieldId="netMonthlyTotalIncomeNonBorrowingSpouse"
@@ -81,7 +76,7 @@ export const IncomeForm = ({
             renderField={(error) => (
               <Stack direction="column" spacing={1}>
                 <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
-                  <Typography variant="body1">Net Monthly (non-borrowing spouse)</Typography>
+                  <Typography variant="body1">Net Monthly (Non-Borrowing Spouse)</Typography>
                   <Tooltip placement="top" title="The combined after-tax monthly income for the non-borrowing spouse">
                     <InfoOutlined color="info" fontSize="small" />
                   </Tooltip>
@@ -99,7 +94,7 @@ export const IncomeForm = ({
             )}
           ></FieldWrapper>
         )}
-      </Stack>
+      </LayoutGrid>
     </Stack>
   );
 };

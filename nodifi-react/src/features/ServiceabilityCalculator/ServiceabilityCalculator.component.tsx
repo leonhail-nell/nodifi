@@ -6,6 +6,7 @@ import {
   MonthlyCommitmentForm,
   PageContainer,
   PageHeader,
+  PageLoader,
   PageTitle,
 } from '@/components';
 import {
@@ -35,19 +36,19 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
         applicants: '1',
         relationshipStatus:
           NodifiServiceabilityEnumRelationshipStatus.Single as TypeOfNodifiServiceabilityEnumRelationshipStatus,
-        dependantCount: '0',
+        dependantCount: undefined,
         residentialStatus:
           NodifiServiceabilityEnumResidentialStatus.EmployerProvided as TypeOfNodifiServiceabilityEnumResidentialStatus,
         state: EnumsAuState.SA,
-        ownerOccupiedMortgageBalance: '0',
-        accommodationExpense: '0',
-        creditCardLimit: '0',
-        otherLiabilityExpenses: '0',
-        generalLivingDeclared: '0',
-        netMonthlyTotalIncomePrimaryApplicant: '0',
-        netMonthlyTotalIncomeSecondaryApplicant: '0',
-        netMonthlyTotalIncomeNonBorrowingSpouse: '0',
-        newCommitmentMonthlyPayment: '0',
+        ownerOccupiedMortgageBalance: undefined,
+        accommodationExpense: undefined,
+        creditCardLimit: undefined,
+        otherLiabilityExpenses: undefined,
+        generalLivingDeclared: undefined,
+        netMonthlyTotalIncomePrimaryApplicant: undefined,
+        netMonthlyTotalIncomeSecondaryApplicant: undefined,
+        netMonthlyTotalIncomeNonBorrowingSpouse: undefined,
+        newCommitmentMonthlyPayment: undefined,
       },
       mode: 'onChange',
     });
@@ -72,22 +73,22 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
       newCommitmentMonthlyPayment,
     } = getValues();
 
-    const { data } = useServiceabilityCalculator(
+    const { data, isFetching } = useServiceabilityCalculator(
       {
         applicants,
         relationship_status: relationshipStatus,
-        dependant_count: dependantCount,
+        dependant_count: dependantCount || '0',
         residential_status: residentialStatus,
         state,
-        accommodation_expense: accommodationExpense,
-        owner_occupied_mortgage_balance: ownerOccupiedMortgageBalance,
-        credit_card_limit: creditCardLimit,
-        other_liability_expenses: otherLiabilityExpenses,
-        general_living_declared: generalLivingDeclared,
+        accommodation_expense: accommodationExpense || '0',
+        owner_occupied_mortgage_balance: ownerOccupiedMortgageBalance || '0',
+        credit_card_limit: creditCardLimit || '0',
+        other_liability_expenses: otherLiabilityExpenses || '0',
+        general_living_declared: generalLivingDeclared || '0',
         net_monthly_total_income_primary_applicant: netMonthlyTotalIncomePrimaryApplicant || '0',
         net_monthly_total_income_secondary_applicant: netMonthlyTotalIncomeSecondaryApplicant || '0',
         net_monthly_total_income_non_borrowing_spouse: netMonthlyTotalIncomeNonBorrowingSpouse || '0',
-        new_commitment_monthly_payment: newCommitmentMonthlyPayment,
+        new_commitment_monthly_payment: newCommitmentMonthlyPayment || '0',
       },
       hasChange
     );
@@ -138,8 +139,10 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
 
               <MonthlyCommitmentForm />
 
-              <Typography variant="h6">Disclaimer</Typography>
-              <Typography variant="caption">
+              <Typography variant="h6" color={'text.secondary'}>
+                Disclaimer
+              </Typography>
+              <Typography variant="caption" color={'text.secondary'}>
                 The information provided on this website is provided for general education purposes, it should not be
                 relied upon for the purpose of entering into any legal or financial commitments. While we have made
                 every attempt to ensure that the information contained in this Site has been obtained from reliable
@@ -152,7 +155,7 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
                 taken in reliance on the information in this Site or for any consequential, special or similar damages.
               </Typography>
             </Stack>
-
+            {isFetching && <PageLoader isLoading={true} />}
             <Stack direction="column" spacing={1} flex={1}>
               <LenderResults lenders={data || []} />
             </Stack>

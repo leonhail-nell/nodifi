@@ -1,4 +1,4 @@
-import { CurrencyField, FieldWrapper } from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
 import { ServiceabilityCalculatorSchemaType } from '@/features';
 import { InfoOutlined } from '@mui/icons-material';
 import { Stack, Tooltip, Typography } from '@mui/material';
@@ -15,15 +15,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
       <Typography gutterBottom variant="h4">
         Expenses
       </Typography>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="end"
-        spacing={2}
-        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
-        useFlexGap
-      >
+      <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6 }}>
         <FieldWrapper
           fieldId="accommodationExpense"
           error={!!errors.accommodationExpense}
@@ -73,16 +65,6 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
             </Stack>
           )}
         ></FieldWrapper>
-      </Stack>
-
-      <Stack
-        direction="row"
-        justifyContent="space-between"
-        alignItems="end"
-        spacing={2}
-        flexWrap={{ xs: 'wrap', sm: 'nowrap' }}
-        useFlexGap
-      >
         <FieldWrapper
           fieldId="otherLiabilityExpenses"
           error={!!errors.otherLiabilityExpenses}
@@ -110,7 +92,6 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
             </Stack>
           )}
         ></FieldWrapper>
-
         <FieldWrapper
           fieldId="generalLivingDeclared"
           error={!!errors.generalLivingDeclared}
@@ -138,34 +119,36 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
             </Stack>
           )}
         ></FieldWrapper>
-      </Stack>
-
-      {isMortgage && (
-        <FieldWrapper
-          fieldId="ownerOccupiedMortgageBalance"
-          error={!!errors.ownerOccupiedMortgageBalance}
-          errorMessage={errors.ownerOccupiedMortgageBalance?.message}
-          renderField={(error) => (
-            <Stack direction="column" spacing={1}>
-              <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
-                <Typography variant="body1">Mortgage Balance</Typography>
-                <Tooltip placement="top" title="The outstanding balance of the owner occupied mortgage, if applicable.">
-                  <InfoOutlined color="info" fontSize="small" />
-                </Tooltip>
+        {isMortgage && (
+          <FieldWrapper
+            fieldId="ownerOccupiedMortgageBalance"
+            error={!!errors.ownerOccupiedMortgageBalance}
+            errorMessage={errors.ownerOccupiedMortgageBalance?.message}
+            renderField={(error) => (
+              <Stack direction="column" spacing={1}>
+                <Stack direction="row" spacing={1} justifyContent="space-between" alignItems="center">
+                  <Typography variant="body1">Mortgage Balance</Typography>
+                  <Tooltip
+                    placement="top"
+                    title="The outstanding balance of the owner occupied mortgage, if applicable."
+                  >
+                    <InfoOutlined color="info" fontSize="small" />
+                  </Tooltip>
+                </Stack>
+                <CurrencyField
+                  id="ownerOccupiedMortgageBalance"
+                  fullWidth
+                  sx={{ flexGrow: 1 }}
+                  control={control}
+                  name={'ownerOccupiedMortgageBalance'}
+                  error={error}
+                  thousandSeparator={''}
+                />
               </Stack>
-              <CurrencyField
-                id="ownerOccupiedMortgageBalance"
-                fullWidth
-                sx={{ flexGrow: 1 }}
-                control={control}
-                name={'ownerOccupiedMortgageBalance'}
-                error={error}
-                thousandSeparator={''}
-              />
-            </Stack>
-          )}
-        ></FieldWrapper>
-      )}
+            )}
+          ></FieldWrapper>
+        )}
+      </LayoutGrid>
     </Stack>
   );
 };
