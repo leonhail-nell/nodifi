@@ -12,7 +12,7 @@ import {
 import { ReactNode, useCallback, useMemo } from 'react';
 import '../globals.css';
 
-type ThemeMode = 'light' | 'dark';
+export type ThemeMode = 'light' | 'dark';
 
 interface ThemeProps {
   children: ReactNode;
