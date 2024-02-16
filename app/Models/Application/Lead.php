@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Values\LeadType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Salesforce\Enum\SalesforceLoanType;
 use App\Nodifi\Salesforce\Enum\SalesforceOppLoanType;
+use App\Observers\Application\LeadObserver;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
@@ -18,6 +19,7 @@ use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -67,6 +69,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
+#[ObservedBy(LeadObserver::class)]
 class Lead extends Model implements FamResource
 {
     use CastsEnums;

@@ -7,7 +7,9 @@ namespace App\Models\Application;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Model;
+use App\Observers\Application\PrivacyDisclosureObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,6 +23,7 @@ use Illuminate\Support\Str;
  * @property-read \Carbon\CarbonInterface $expiration
  * @property-read string|null $name
  */
+#[ObservedBy(PrivacyDisclosureObserver::class)]
 class PrivacyDisclosure extends Model implements FamResource
 {
     use HasFactory;

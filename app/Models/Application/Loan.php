@@ -10,14 +10,17 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Support\NormalisePaymentFrequency;
+use App\Observers\Application\LoanObserver;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
+#[ObservedBy(LoanObserver::class)]
 class Loan extends Model
 {
     use HasFactory;

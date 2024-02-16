@@ -12,12 +12,14 @@ use App\Models\Application\Group;
 use App\Models\Application\KycLookup;
 use App\Models\Application\QuoteSetting;
 use App\Models\Application\UserSetting;
+use App\Observers\UserObserver;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -52,6 +54,7 @@ use Visanduma\NovaTwoFactor\ProtectWith2FA;
     LodataString(name: 'username', source: 'username'),
     LodataString(name: 'email', source: 'email'),
 ]
+#[ObservedBy(UserObserver::class)]
 class User extends Authenticatable implements LodataReadonly
 {
     use HasFactory;

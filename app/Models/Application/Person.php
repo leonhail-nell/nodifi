@@ -16,6 +16,7 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\OccupancySituation;
+use App\Observers\Application\PersonObserver;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
@@ -23,6 +24,7 @@ use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -48,6 +50,7 @@ use Illuminate\Support\Str;
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
+#[ObservedBy(PersonObserver::class)]
 class Person extends Model implements Nameable, FamResource
 {
     use CastsEnums;

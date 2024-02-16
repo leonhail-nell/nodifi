@@ -7,13 +7,16 @@ namespace App\Models\Application;
 use App\Documents\DataTransferObjects\Loan;
 use App\Enums\CreditProposalDisclosureStatus;
 use App\Models\Model;
+use App\Observers\Application\CreditProposalDisclosureObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
+#[ObservedBy(CreditProposalDisclosureObserver::class)]
 class CreditProposalDisclosure extends Model
 {
     use HasFactory;

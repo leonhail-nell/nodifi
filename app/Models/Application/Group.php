@@ -7,6 +7,7 @@ use App\Enums\Crm;
 use App\Lodata\LodataReadonly;
 use App\Models\Model;
 use App\Nodifi\Enum\RoleName;
+use App\Observers\Application\GroupObserver;
 use App\User;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
@@ -15,6 +16,7 @@ use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -31,6 +33,7 @@ use Illuminate\Support\Facades\Storage;
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
 ]
+#[ObservedBy(GroupObserver::class)]
 class Group extends Model implements LodataReadonly
 {
     use HasFactory;

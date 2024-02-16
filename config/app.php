@@ -8,7 +8,6 @@ use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
 use App\Providers\LodataServiceProvider;
-use App\Providers\ModelObserverProvider;
 use App\Providers\PennantServiceProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
@@ -249,7 +248,6 @@ return [
         TenantEncryptionProvider::class,
         GoogleDriveServiceProvider::class,
         BoxApiServiceProvider::class,
-        ModelObserverProvider::class,
         StringableServiceProvider::class,
         IntegrationsProvider::class,
         BladeDirectivesProvider::class,

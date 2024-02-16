@@ -8,7 +8,9 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Purchase as PurchaseKind;
 use App\Nodifi\Enum\Values\Condition;
+use App\Observers\Application\PurchaseObserver;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +20,7 @@ use Illuminate\Support\Str;
 /**
  * @property \App\DataTransferObjects\Lender\Purchase $lender
  */
+#[ObservedBy(PurchaseObserver::class)]
 class Purchase extends Model
 {
     use ExternallyIdentifiable;
