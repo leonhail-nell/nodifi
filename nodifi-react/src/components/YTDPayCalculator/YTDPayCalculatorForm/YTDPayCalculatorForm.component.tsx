@@ -128,8 +128,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
           )}
           sx={{ width: '33.333333%', pr: 1 }}
         />
-
-        <LoadingButton variant="contained" loading={loading} size="large" onClick={onCalculate}>
+        <LoadingButton variant="contained" loading={loading} onClick={onCalculate} sx={{ mt: 1 }}>
           Calculate
         </LoadingButton>
       </Stack>

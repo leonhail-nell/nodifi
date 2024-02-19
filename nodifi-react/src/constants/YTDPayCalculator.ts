@@ -8,7 +8,7 @@ export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculato
 ];
 
 export const ytdPayCalculatorFinancialYear: string[] = Array.from({ length: 7 }, (_, index) =>
-  (new Date().getFullYear() + index).toString()
+  (new Date().getFullYear() - 1 + index).toString()
 );
 
 export const ytdPayCalculatorFrequency = [
