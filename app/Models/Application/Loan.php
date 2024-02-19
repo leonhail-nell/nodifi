@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Loan as LenderLoan;
+use App\Enums\YesNo;
 use App\Models\Model;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
@@ -297,12 +298,12 @@ class Loan extends Model
 
     public function isCommercial(): bool
     {
-        return filter_var($this->finance_for_business_purposes, FILTER_VALIDATE_BOOLEAN);
+        return YesNo::fromBooleanValue($this->finance_for_business_purposes)?->toBoolean() ?: false;
     }
 
     public function isConsumer(): bool
     {
-        return ! $this->isCommercial();
+        return $this->isCommercial() === false;
     }
 
     public function isUnsecured(): bool

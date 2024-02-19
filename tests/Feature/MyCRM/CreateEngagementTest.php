@@ -1,0 +1,168 @@
+<?php
+
+use App\Events\Application;
+use App\Models\Application as Models;
+use App\Models\Application\Group;
+use App\MyCRM\Listeners\CreateEngagementForApplication;
+use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Queue;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
+use Saloon\Laravel\Saloon;
+use Tests\Concerns\MocksForrest;
+use Tests\Fakes\Fixtures\ClientCredentialsTokenFixture;
+use Tests\TenantedTestCase;
+
+uses(
+    TenantedTestCase::class,
+    MocksForrest::class
+)->group('MyCRM', 'AssetFinance-Engagement');
+
+describe('Create engagement for application', function () {
+    it('handles no partner from salesforce', function (array $mock) {
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
+                'engagementId' => '1234',
+            ]),
+        ]);
+
+        $this->mockForrest(fn ($m) => $m->shouldReceive('sobjects')->once()->andReturn($mock));
+
+        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        );
+
+        (new CreateEngagementForApplication)->handle(
+            event: new Application\Created($application)
+        );
+
+        Saloon::assertNothingSent(CreateIndividualAssetFinanceEngagement::class);
+
+        expect($application->fresh())->source_external_reference->toBeNull();
+    })->throws(RuntimeException::class)->with([
+        'Empty response' => [[]],
+        'Null partner reference' => [['Partner_Contact_Reference_Number1__c' => null]],
+    ]);
+
+    it('handles failure creating asset finance engagement', function () {
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            CreateIndividualAssetFinanceEngagement::class => new MockResponse(status: 400),
+        ]);
+
+        $this->mockForrest(fn ($m) => $m->shouldReceive('sobjects')->once()->andReturn([
+            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
+        ]));
+
+        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+
+        /** @var \App\Models\Application\Group */
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        );
+
+        (new CreateEngagementForApplication)->handle(
+            event: new Application\Created($application)
+        );
+
+        Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
+
+        expect($application->fresh())->source_external_reference->toBeNull();
+    })->throws(RuntimeException::class);
+
+    it('handles empty engagement id', function () {
+        Saloon::fake([
+            GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
+            CreateIndividualAssetFinanceEngagement::class => new MockResponse([
+                'engagementId' => null,
+            ]),
+        ]);
+
+        $this->mockForrest(fn ($m) => $m->shouldReceive('sobjects')->once()->andReturn([
+            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
+        ]));
+
+        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+
+        /** @var \App\Models\Application\Group */
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        );
+
+        (new CreateEngagementForApplication)->handle(
+            event: new Application\Created($application)
+        );
+
+        Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
+
+        expect($application->fresh())->source_external_reference->toBeNull();
+    })->throws(RuntimeException::class);
+
+    // This asserts the listener dispatches a job, not that the job was executed
+    it('dispatches job when an application is created', function ($application) {
+        Event::fake();
+
+        /** @var \App\Models\Application\Application */
+        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+
+        event(new Application\Created($application));
+
+        Event::assertListening(Application\Created::class, CreateEngagementForApplication::class);
+    })->with([
+        'Individual' => [
+            fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
+        ],
+        'Company' => [
+            fn () => Models\Application::factory()->owned()->withCompanyApplicant()->create(),
+        ],
+        'Trust' => [
+            fn () => Models\Application::factory()->owned()->withTrustApplicant()->create(),
+        ],
+        'Partnership' => [
+            fn () => Models\Application::factory()->owned()->withPartnershipApplicant()->create(),
+        ],
+    ]);
+
+    it('does not queue job if owner group is not enabled', function () {
+        Queue::fake();
+
+        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldNotCreateEngagements()->create()
+        );
+
+        event(new Application\Created($application));
+
+        Queue::assertNotPushed(CreateEngagementForApplication::class);
+    });
+
+    it('does not create engagement if the owner group is not enabled', function (Models\Application $application) {
+        $application->group()->associate(
+            Group::factory()->canOwnApplications()->shouldNotCreateEngagements()->create()
+        );
+
+        (new CreateEngagementForApplication)->handle(
+            event: new Application\Created($application)
+        );
+
+        expect($application->fresh())->source_external_reference->toBeNull();
+
+        Saloon::assertNothingSent();
+    })->with([
+        'Individual' => [
+            fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
+        ],
+        'Company' => [
+            fn () => Models\Application::factory()->owned()->withCompanyApplicant()->create(),
+        ],
+        'Trust' => [
+            fn () => Models\Application::factory()->owned()->withTrustApplicant()->create(),
+        ],
+        'Partnership' => [
+            fn () => Models\Application::factory()->owned()->withPartnershipApplicant()->create(),
+        ],
+    ]);
+});

@@ -1,0 +1,19 @@
+{
+    "Title": "Consumer - Individual - Leopold McGarry",
+    "NodifiApplicationId": "880331743933931520",
+    "NodifiApplicationGuid": "ec91cdc0-c63a-4aed-82e0-66e0468fcfc9",
+    "ContactGroup": {
+        "Persons": [
+            {
+                "Email": "leo.mcgarry@westwing.test",
+                "Gender": "Male",
+                "Firstname": "Leopold",
+                "LastName": "McGarry",
+                "MobilePhone": "0400123456",
+                "PreferredName": "Leopold McGarry",
+                "DateOfBirth": "1948-02-05",
+                "Title": "Mr"
+            }
+        ]
+    }
+}

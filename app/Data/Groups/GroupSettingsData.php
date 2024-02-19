@@ -14,6 +14,7 @@ class GroupSettingsData extends Data implements Castable
         public GroupThemeData $theme,
         public GroupLenderData $lenders,
         public GroupWidgetData $widget,
+        public bool $shouldCreateEngagement,
     ) {
     }
 
@@ -22,7 +23,8 @@ class GroupSettingsData extends Data implements Castable
         return new self(
             GroupThemeData::fromArray($parameters['theme'] ?? []),
             GroupLenderData::fromArray($parameters['lenders'] ?? []),
-            GroupWidgetData::fromArray($parameters['widget'] ?? [])
+            GroupWidgetData::fromArray($parameters['widget'] ?? []),
+            $parameters['should_create_engagement'] ?? false,
         );
     }
 

@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Enums\LenderSlug;
+use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -30,6 +31,7 @@ use App\Models\Application\Term;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
 use App\Nodifi\CalculationEngine;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -37,6 +39,7 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
@@ -639,6 +642,86 @@ class ApplicationFactory extends Factory
         return $this->state(fn () => [
             'credit_officer_user_id' => User::factory()->active(),
         ]);
+    }
+
+    public function withPrimaryIndividualApplicant(array $person = [])
+    {
+        return $this->afterCreating(function (Application $application) use ($person) {
+            /** @var \App\Models\Application\Person */
+            $person = $application->people()->create([
+                'email' => $person['email'] ?? 'leo.mcgarry@westwing.test',
+                'gender' => $person['gender'] ?? 'Male',
+                'first_name' => $person['first_name'] ?? 'Leopold',
+                'last_name' => $person['last_name'] ?? 'McGarry',
+                'mobile_phone' => $person['mobile_phone'] ?? '0400123456',
+                'preferred_name' => $person['preferred_name'] ?? 'Leo',
+                'date_of_birth' => $person['date_of_birth'] ?? '1948-02-05',
+                'title' => $person['title'] ?? 'Mr',
+            ]);
+
+            $application->loan()->save(Loan::factory()->consumerIndividual()->make());
+
+            AddApplicationPart::make($application)
+                ->add($person)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save();
+        });
+    }
+
+    public function withCommercialApplicant(Kinds\Business $kind, array $business = [])
+    {
+        return $this->afterCreating(function (Application $application) use ($kind, $business) {
+            /** @var \App\Models\Application\Business */
+            $business = $application->businesses()->create([
+                'kind_id' => $kind->value,
+                'business_legal_name' => $business['business_legal_name'] ?? 'Collier Mills',
+                'abn_number' => $business['abn_number'] ?? '00002249998',
+                'acn_number' => $business['acn_number'] ?? '002249998',
+                'business_phone_number' => $business['business_phone_number'] ?? null,
+                'registered_business_name' => $business['registered_business_name'] ?? null,
+                'nature_of_business' => $business['nature_of_business'] ?? null,
+                'gst_registered' => $business['gst_registered'] ?? null,
+            ]);
+
+            $loan = $application->loan()->forceCreate([
+                'kind_id' => match (true) {
+                    $kind->isCompany() => Kinds\Loan::company(),
+                    $kind->isTrust() => Kinds\Loan::trust(),
+                    $kind->isPartnership() => Kinds\Loan::partnership(),
+                },
+                'finance_for_business_purposes' => YesNo::Yes->value,
+            ]);
+
+            AddApplicationPart::make($application)
+                ->add($business)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save();
+
+            if ($kind->isTrust()) {
+                AddApplicationPart::make($application)
+                    ->add($application->businesses()->save(Business::factory()->companyTrustee()->make()))
+                    ->to($business)
+                    ->as(Kinds\Part::trustee())
+                    ->save();
+            }
+        });
+    }
+
+    public function withCompanyApplicant(array $company = [])
+    {
+        return $this->withCommercialApplicant(Kinds\Business::company(), $company);
+    }
+
+    public function withTrustApplicant(array $trust = [])
+    {
+        return $this->withCommercialApplicant(Kinds\Business::trust(), $trust);
+    }
+
+    public function withPartnershipApplicant(array $partnership = [])
+    {
+        return $this->withCommercialApplicant(Kinds\Business::partnership(), $partnership);
     }
 
     public function consumerIndividual()

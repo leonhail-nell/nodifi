@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\Enums\MyCRM\Engagement\EntityPartyType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -18,4 +19,12 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Business extends Kind
 {
+    public function toMyCRM(): EntityPartyType
+    {
+        return match (true) {
+            $this->isCompany() => EntityPartyType::Company,
+            $this->isTrust() => EntityPartyType::Trust,
+            default => EntityPartyType::Unknown,
+        };
+    }
 }

@@ -45,6 +45,17 @@ return [
         ],
     ],
 
+    'mycrm' => [
+        'auth' => [
+            'url' => env('MYCRM_AUTH_URL') ?: 'https://auth.mycrm.test',
+        ],
+        'nodifi' => [
+            'url' => env('MYCRM_NODIFI_URL') ?: 'https://api.mycrm.test',
+            'client_id' => env('MYCRM_NODIFI_CLIENT_ID') ?: 'nodifi-client-id',
+            'client_secret' => env('MYCRM_NODIFI_CLIENT_SECRET') ?: 'nodifi-client-secret',
+        ],
+    ],
+
     'simplekyc' => [
         'ocp_apim_subscription_key' => env('SIMPLEKYC_OCP_APIM_SUBSCRIPTION_KEY'),
         'polling_attempts' => env('SIMPLEKYC_POLLING_ATTEMPTS', 6),

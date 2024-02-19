@@ -668,7 +668,7 @@ class Application extends Model
 
     public function isConsumer(): bool
     {
-        return ! $this->isCommercial();
+        return $this->isCommercial() === false;
     }
 
     public function consumerAppType(): ?string

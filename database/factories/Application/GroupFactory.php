@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Data\Groups\GroupSettingsData;
 use App\Models\Application\Theme;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -31,6 +32,24 @@ class GroupFactory extends Factory
     {
         return $this->state(fn () => [
             'can_own_applications' => 0,
+        ]);
+    }
+
+    public function shouldCreateEngagements()
+    {
+        return $this->state(fn () => [
+            'settings' => GroupSettingsData::fromArray([
+                'should_create_engagement' => true,
+            ]),
+        ]);
+    }
+
+    public function shouldNotCreateEngagements()
+    {
+        return $this->state(fn () => [
+            'settings' => GroupSettingsData::fromArray([
+                'should_create_engagement' => false,
+            ]),
         ]);
     }
 
