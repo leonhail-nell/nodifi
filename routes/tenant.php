@@ -47,8 +47,10 @@ use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\Pages\YTDPayCalculatorController;
 use App\Http\Controllers\PrivacyController;
+use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\Salesforce\SalesforceApplicationController;
 use App\Http\Controllers\Salesforce\SalesforceToolController;
+use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\SalesforceCanvasMiddleware;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
@@ -194,6 +196,9 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
             Route::get('application-status-map', ApplicationStatusController::class)->name('application-status-map');
             Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
+            Route::post('applications/{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('applications.valid-credit-license');
+            Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
+
         })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

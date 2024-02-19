@@ -11,6 +11,8 @@ import Dialog from 'primevue/dialog';
 import Divider from 'primevue/divider';
 import Dropdown from 'primevue/dropdown';
 import InputText from 'primevue/inputtext';
+import SplitButton from 'primevue/splitbutton';
+import { useToast } from 'primevue/usetoast';
 import { computed, onMounted, reactive, ref } from 'vue';
 
 interface ButtonProps {
@@ -18,15 +20,23 @@ interface ButtonProps {
   route: string;
   callback: () => void;
   disabled?: boolean;
+  tooltip?: string;
 }
 
+const toast = useToast();
+
 const props = defineProps<{
+  people?: Array<App.Data.Applications.PersonData>;
   application: App.Data.Applications.ApplicationData;
 }>();
+
+const DEFAULT_INDEX = 0;
+const SUCCESS_PRIVACY_STATUS = 200;
 
 const statusMap = ref();
 const showInviteModal = ref(false);
 const showStatusModal = ref(false);
+const showSendPrivacyModal = ref(false);
 const statusOptions = ref([
   { id: NodifiEnumValuesApplicationStatus.Draft, value: 'Draft' },
   { id: NodifiEnumValuesApplicationStatus.Review, value: 'Review' },
@@ -36,8 +46,9 @@ const statusOptions = ref([
   { id: NodifiEnumValuesApplicationStatus.ClosedLost, value: 'Closed - Lost' },
   { id: NodifiEnumValuesApplicationStatus.ClosedWon, value: 'Closed - Won' },
 ]);
+const selectedPersonId = ref(props.people?.[DEFAULT_INDEX]?.id);
 
-const { getApplicationStatuses } = useHttp();
+const { getApplicationStatuses, getApplicationPrivacy, sedPrivacyDisclosure } = useHttp();
 
 const form = reactive({
   email: '',
@@ -77,16 +88,17 @@ const stageOptions = computed(() => {
   return applicableStages?.stages?.map((i: string) => ({ id: i, value: i })) || [];
 });
 
+const selectedPersonData = computed(() => {
+  return props?.people?.find((p) => p.id === selectedPersonId.value);
+});
+
 const ApplicationActionMap: Record<string, ButtonProps> = {
-  [ApplicationActions.Status]: {
-    label: ApplicationPages.Status,
-    route: ApplicationInertia.Status,
-    callback: () => (showStatusModal.value = true),
-  },
-  [ApplicationActions.Invite]: {
-    label: ApplicationPages.Invite,
-    route: ApplicationInertia.Invite,
-    callback: () => (showInviteModal.value = true),
+  [ApplicationActions.SubmitToLender]: {
+    label: ApplicationPages.SubmitToLender,
+    route: ApplicationInertia.SubmitToLender,
+    callback: () => {},
+    disabled: true,
+    tooltip: 'Coming Soon',
   },
   [ApplicationActions.Edit]: {
     label: ApplicationPages.Edit,
@@ -94,6 +106,22 @@ const ApplicationActionMap: Record<string, ButtonProps> = {
     callback: () => router.visit(route(ApplicationInertia.Edit, { application: props.application.guid })),
   },
 };
+
+const ApplicationMoreActionsMap = ref([
+  {
+    label: ApplicationPages.Invite,
+    command: () => (showInviteModal.value = true),
+  },
+  {
+    label: ApplicationPages.SendPrivacy,
+    disabled: true,
+    command: () => (showSendPrivacyModal.value = true),
+  },
+  {
+    label: ApplicationPages.Status,
+    command: () => (showStatusModal.value = true),
+  },
+]);
 
 async function handleSubmit() {
   if (await v.value.$validate()) {
@@ -127,23 +155,58 @@ async function handleStatusSubmit() {
   }
 }
 
+async function handlePrivacySubmit() {
+  const privacy = await sedPrivacyDisclosure(props.application.guid, selectedPersonId.value ?? '', {
+    first_name: selectedPersonData?.value?.firstname,
+    last_name: selectedPersonData?.value?.lastname,
+    email: selectedPersonData?.value?.email,
+    phone: selectedPersonData?.value?.mobileNumber,
+  });
+
+  const privacySent = privacy?.status === SUCCESS_PRIVACY_STATUS;
+
+  toast.add({
+    severity: privacySent ? 'success' : 'error',
+    summary: privacySent ? 'Privacy Sent' : 'Unable to generate Privacy',
+    detail: privacySent ? `To: ${selectedPersonData?.value?.fullname}` : 'Please contact your account manager',
+    life: 3000,
+  });
+
+  showSendPrivacyModal.value = false;
+}
+
 onMounted(async () => {
   const response = await getApplicationStatuses();
   statusMap.value = response;
+  const privacy = await getApplicationPrivacy(props.application.guid);
+
+  ApplicationMoreActionsMap.value = ApplicationMoreActionsMap.value.map((action) => {
+    if (action.label === ApplicationPages.SendPrivacy) {
+      return {
+        label: ApplicationPages.SendPrivacy,
+        disabled: !(privacy?.status === SUCCESS_PRIVACY_STATUS),
+        command: () => (showSendPrivacyModal.value = true),
+      };
+    }
+    return action;
+  });
 });
 </script>
 
 <template>
   <div id="applicationActions" class="flex items-center justify-end">
-    <Button
-      v-for="action in Object.keys(ApplicationActionMap)"
-      :key="action"
-      :id="action"
-      class="!mx-1"
-      :label="ApplicationActionMap[action]?.label"
-      @click="ApplicationActionMap[action]?.callback"
-      :disabled="ApplicationActionMap[action]?.disabled"
-    />
+    <template v-for="action in Object.keys(ApplicationActionMap)" :key="action">
+      <div v-tooltip.bottom="ApplicationActionMap[action]?.tooltip">
+        <Button
+          :id="action"
+          class="!mx-1"
+          :label="ApplicationActionMap[action]?.label"
+          @click="ApplicationActionMap[action]?.callback"
+          :disabled="ApplicationActionMap[action]?.disabled"
+        />
+      </div>
+    </template>
+    <SplitButton label="More" :model="ApplicationMoreActionsMap" class="!mx-1" />
   </div>
 
   <Dialog v-model:visible="showStatusModal" modal class="!m-0 w-4/12 bg-white !p-0" :pt="{ footer: { class: '!p-0' } }">
@@ -212,5 +275,35 @@ onMounted(async () => {
         <Button class="!w-32" label="Cancel" outlined @click="() => (showInviteModal = false)" />
         <Button class="!w-32" label="Submit" @click="handleSubmit" /></div
     ></template>
+  </Dialog>
+
+  <Dialog
+    v-model:visible="showSendPrivacyModal"
+    modal
+    class="!m-0 w-4/12 bg-white !p-0"
+    :pt="{ footer: { class: '!p-0' } }"
+  >
+    <template #header>
+      <p class="mr-10 text-2xl font-bold">Send Privacy and Credit Guide & Quote</p>
+    </template>
+    <div class="flex w-full grow flex-col">
+      <div class="my-4">
+        <p class="text-lg font-bold">Select Person</p>
+        <Dropdown
+          v-model="selectedPersonId"
+          class="w-full"
+          :options="people"
+          option-label="fullname"
+          option-value="id"
+        />
+      </div>
+    </div>
+    <template #footer>
+      <Divider unstyled />
+      <div class="flex w-full items-center justify-end p-4 pb-6 pt-0">
+        <Button class="!w-32" label="Cancel" outlined @click="() => (showSendPrivacyModal = false)" />
+        <Button class="!w-32" label="Submit" @click="handlePrivacySubmit" />
+      </div>
+    </template>
   </Dialog>
 </template>

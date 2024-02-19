@@ -55,7 +55,7 @@ const selectedPerson = ref(props.people[DEFAULT_INDEX]);
   <PageContainer>
     <Title :page="ApplicationPages.MyApp" :sub-page="application.name">
       <template #actions>
-        <ApplicationActions :application="application" />
+        <ApplicationActions :application="application" :people="people" />
       </template>
     </Title>
 

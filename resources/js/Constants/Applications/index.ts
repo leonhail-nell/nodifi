@@ -4,16 +4,18 @@ export const ApplicationActions = {
   Status: 'Status',
   Invite: 'Invite',
   Edit: 'Edit',
+  More: 'More',
   SubmitToHub: 'SubmitToHub',
   SubmitToLender: 'SubmitToLender',
+  SendPrivacy: 'SendPrivacy',
 } as const;
 
 export const ApplicationPages = {
-  Status: 'Status',
+  Status: 'Change Status',
   MyApp: 'MyAPP',
   View: 'View',
   Edit: 'Edit Application',
-  Invite: 'Invite',
+  Invite: 'Send Fact Find',
   SubmitToHub: 'Submit to Hub',
   SubmitToLender: 'Submit to Lender',
   Roles: 'Roles',
@@ -27,6 +29,7 @@ export const ApplicationPages = {
   Notes: 'Notes',
   EditLoanDetails: 'Edit Loan Details',
   Documents: 'Documents',
+  SendPrivacy: 'Send Privacy Policy and CG&Q',
 } as const;
 
 export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof RouterGlobal['routes']> = {
@@ -48,6 +51,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   Status: 'inertia.applications.statusstage',
   EditLoanDetails: 'inertia.applications.loanspecificdetails',
   Documents: 'inertia.applications.documents',
+  SendPrivacy: 'api.v2.people.privacy-disclosures.store',
 };
 
 export * from './asset';

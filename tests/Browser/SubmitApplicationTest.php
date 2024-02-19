@@ -20,7 +20,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
     /**
      * @test
      */
-    public function it_does_not_show_submit_to_hub_and_submit_to_lender_buttons_for_users(): void
+    public function it_does_not_show_submit_to_hub_button_for_users(): void
     {
         $user = $this->resolveActor('user');
         $application = Application::factory()->consumerJoint()->targetAssister()->create();
@@ -31,14 +31,14 @@ class SubmitApplicationTest extends TenantedDuskTestCase
                 ->visit(new ApplicationPeoplePage($application))
                 ->within(new ApplicationActions, fn (Browser $browser) => $browser
                     ->assertSubmitToHubNotVisible()
-                    ->assertSubmitToLenderNotVisible());
+                    ->assertSubmitToLenderVisible());
         });
     }
 
     /**
      * @test
      */
-    public function it_does_not_show_submit_to_hub_and_submit_to_lender_buttons_for_commercial(): void
+    public function it_does_not_show_submit_to_hub_button_for_commercial(): void
     {
         $user = $this->resolveActor('user');
         $application = Application::factory()->commercialIndividual()->targetLender()->create();
@@ -49,7 +49,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
                 ->visit(new ApplicationRolesPage($application))
                 ->within(new ApplicationActions, fn (Browser $browser) => $browser
                     ->assertSubmitToHubNotVisible()
-                    ->assertSubmitToLenderNotVisible());
+                    ->assertSubmitToLenderVisible());
         });
     }
 
@@ -71,7 +71,7 @@ class SubmitApplicationTest extends TenantedDuskTestCase
                 ->visit(new ApplicationPeoplePage($application))
                 ->within(new ApplicationActions, fn (Browser $browser) => $browser
                     ->assertSubmitToHubNotVisible()
-                    ->assertSubmitToLenderNotVisible());
+                    ->assertSubmitToLenderVisible());
         });
     }
 }
