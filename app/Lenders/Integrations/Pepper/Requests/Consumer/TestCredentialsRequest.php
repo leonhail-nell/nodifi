@@ -6,6 +6,7 @@ namespace App\Lenders\Integrations\Pepper\Requests\Consumer;
 
 use App\Lenders\Integrations\Pepper\Connectors\PepperConnector;
 use App\Lenders\Requests\TestCredentialsRequest as BaseTestCredentialsRequest;
+use Illuminate\Support\Facades\Date;
 use Saloon\Contracts\Authenticator;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
@@ -55,7 +56,7 @@ class TestCredentialsRequest extends BaseTestCredentialsRequest implements HasBo
                 'deposit' => 0,
                 'totalAssetCost' => 6000,
                 'type' => 'MOTORVEHICLE',
-                'year' => '2022',
+                'year' => Date::now()->format('Y'),
                 'tradeIn' => [
                     'payoutAmount' => 0,
                     'value' => 0,
