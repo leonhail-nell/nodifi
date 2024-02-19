@@ -29,6 +29,7 @@ return [
         '*.onlineloans.com.au',
         '*.4nodificloud.com',
     ])->unless(env('APP_ENV') === 'production', fn (Collection $origins) => $origins->merge([
+        '*localhost:6006', // storybook
         '*.localhost:3000',
         '*.dev-nodifi.cloud',
         '*.dev-nodificloud.com',

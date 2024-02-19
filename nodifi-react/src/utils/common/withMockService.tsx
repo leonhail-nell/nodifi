@@ -5,6 +5,10 @@ import { UserDataFactory } from '../Factories';
 import * as MockService from '../Services/mock.service';
 
 export const withMockService = (Story: FC, context: StoryContext): JSX.Element => {
+  if (context.parameters?.disableMocks && context.parameters.allowDisableMocks) {
+    return <Story />;
+  }
+
   MockService.startMockService();
   MockService.resetHandlers();
 

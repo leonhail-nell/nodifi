@@ -17,6 +17,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {},
   parameters: {
+    disableMocks: true,
     design: {
       type: 'figma',
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?node-id=1221%3A82222&mode=dev',
