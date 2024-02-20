@@ -2,9 +2,7 @@ import { FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
 import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
-import { DateValidationError, DesktopDatePicker } from '@mui/x-date-pickers';
-import { t } from 'i18next';
-import { useCallback } from 'react';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 import { CitizenshipInformationSchemaType } from './CitizenshipInformation.schema';
 
@@ -12,9 +10,7 @@ export const CitizenshipInformation = () => {
   const {
     control,
     formState: { errors },
-    setError,
     watch,
-    clearErrors,
   } = useFormContext<{ citizenshipInformation: CitizenshipInformationSchemaType }>();
 
   const primaryCountryOfCitizenship = watch('citizenshipInformation.primaryCountryOfCitizenship');
@@ -22,31 +18,6 @@ export const CitizenshipInformation = () => {
   const visaFreeCountries: string[] = [NodifiEnumValuesCountry.Australia, NodifiEnumValuesCountry.NewZealand, ''];
 
   const visaNotRequired = visaFreeCountries.includes(primaryCountryOfCitizenship || '');
-
-  const handleSetError = useCallback(
-    (error: DateValidationError | null) => {
-      switch (error) {
-        case 'minDate': {
-          setError('citizenshipInformation.visaExpiryDate', {
-            message: t('date.future', { ns: 'fields' }),
-          });
-          break;
-        }
-
-        case 'invalidDate': {
-          setError('citizenshipInformation.visaExpiryDate', {
-            message: t('date.invalid', { ns: 'fields' }),
-          });
-          break;
-        }
-
-        default: {
-          clearErrors('citizenshipInformation.visaExpiryDate');
-        }
-      }
-    },
-    [setError, clearErrors]
-  );
 
   return (
     <Box>
@@ -147,7 +118,6 @@ export const CitizenshipInformation = () => {
                       onChange(value);
                     }}
                     minDate={new Date()}
-                    onError={handleSetError}
                     {...field}
                     slotProps={{
                       textField: { error, id: 'visaExpiryDate' },

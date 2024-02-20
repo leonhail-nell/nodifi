@@ -19,13 +19,13 @@ const meta = {
         resolver: zodResolver(citizenshipInformationStorySchema),
         defaultValues: {
           citizenshipInformation: {
-            primaryCountryOfCitizenship: '',
-            secondaryCountryOfCitizenship: '',
-            visa: '',
-            visaExpiryDate: undefined,
+            primaryCountryOfCitizenship: null,
+            secondaryCountryOfCitizenship: null,
+            visa: null,
+            visaExpiryDate: null,
           },
         },
-        mode: 'onBlur',
+        mode: 'onChange',
       });
       return (
         <FormProvider {...methods}>

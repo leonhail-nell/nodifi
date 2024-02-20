@@ -1,0 +1,226 @@
+import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
+import { BankruptcyPart9Options, BankruptcyStatusOptions, CreditDefaultOptions, DateFormat } from '@/constants';
+import { EnumsApplicationsBankruptcyStatus } from '@/types/enums';
+import { Box, Stack, ToggleButton, Typography } from '@mui/material';
+import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { useMemo } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { CreditInformationSchemaType } from './CreditInformation.schema';
+
+export type CreditInformation = {
+  creditInformation: CreditInformationSchemaType;
+};
+
+export const CreditInformation = () => {
+  const {
+    formState: { errors },
+    control,
+    watch,
+  } = useFormContext<{ creditInformation: CreditInformationSchemaType }>();
+
+  const bankruptcyClaimed = watch('creditInformation.bankruptcyClaimed');
+  const bankruptcyDeclaredDate = watch('creditInformation.bankruptcyDeclaredDate');
+
+  const showBankruptcyFields = useMemo(
+    () =>
+      bankruptcyClaimed === EnumsApplicationsBankruptcyStatus.Current ||
+      bankruptcyClaimed === EnumsApplicationsBankruptcyStatus.Discharged,
+    [bankruptcyClaimed]
+  );
+
+  return (
+    <Stack spacing={2}>
+      <Typography variant="h3">People Details</Typography>
+
+      <Box>
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+          <FieldWrapper
+            fieldId={'comprehensiveCreditScore'}
+            label={'Equifax - Comprehensive Credit Score'}
+            error={!!errors.creditInformation?.comprehensiveCreditScore}
+            errorMessage={errors.creditInformation?.comprehensiveCreditScore?.message}
+            renderField={(error) => (
+              <MaskedNumberField
+                id={'comprehensiveCreditScore'}
+                control={control}
+                name={'creditInformation.comprehensiveCreditScore'}
+                error={error}
+                allowNegative
+              />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'oneScore'}
+            label={'Equifax - One Score'}
+            error={!!errors.creditInformation?.oneScore}
+            errorMessage={errors.creditInformation?.oneScore?.message}
+            renderField={(error) => (
+              <MaskedNumberField
+                id={'oneScore'}
+                control={control}
+                name={'creditInformation.oneScore'}
+                error={error}
+                allowNegative
+              />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'negativeDataScore'}
+            label={'Equifax - Negative Data Score'}
+            error={!!errors.creditInformation?.negativeDataScore}
+            errorMessage={errors.creditInformation?.negativeDataScore?.message}
+            renderField={(error) => (
+              <MaskedNumberField
+                id={'negativeDataScore'}
+                control={control}
+                name={'creditInformation.negativeDataScore'}
+                error={error}
+                allowNegative
+              />
+            )}
+          />
+
+          <FieldWrapper
+            fieldId={'vedaScore'}
+            label={'Equifax - 1.1 Score'}
+            error={!!errors.creditInformation?.vedaScore}
+            errorMessage={errors.creditInformation?.vedaScore?.message}
+            renderField={(error) => (
+              <MaskedNumberField
+                id={'vedaScore'}
+                control={control}
+                name={'creditInformation.vedaScore'}
+                error={error}
+                allowNegative
+              />
+            )}
+          />
+        </LayoutGrid>
+
+        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+          <FieldWrapper
+            fieldId={'creditDefault'}
+            label={'Credit Defaults'}
+            error={!!errors.creditInformation?.creditDefault}
+            errorMessage={errors.creditInformation?.creditDefault?.message}
+            renderField={() => (
+              <ToggleButtonField id="gender" name="creditInformation.creditDefault" control={control}>
+                {CreditDefaultOptions.map((option, idx) => (
+                  <ToggleButton key={idx} value={option.value}>
+                    {option.label}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonField>
+            )}
+          />
+        </LayoutGrid>
+
+        <Grid2 container columnSpacing={3}>
+          <Grid2 xs={12} sm={6} md={3}>
+            <FieldWrapper
+              fieldId={'bankruptcyClaimed'}
+              label={'Bankruptcy Claimed In Past'}
+              error={!!errors.creditInformation?.bankruptcyClaimed}
+              errorMessage={errors.creditInformation?.bankruptcyClaimed?.message}
+              renderField={() => (
+                <ToggleButtonField id="gender" name="creditInformation.bankruptcyClaimed" control={control}>
+                  {BankruptcyStatusOptions.map((option, idx) => (
+                    <ToggleButton key={idx} value={option.value}>
+                      {option.label}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonField>
+              )}
+            />
+          </Grid2>
+
+          {showBankruptcyFields && (
+            <>
+              <Grid2 xs={12} sm={6} md={3}>
+                <FieldWrapper
+                  fieldId={'bankruptcyPart9'}
+                  label={'Was it a Part 9 Bankruptcy?'}
+                  error={!!errors.creditInformation?.bankruptcyPart9}
+                  errorMessage={errors.creditInformation?.bankruptcyPart9?.message}
+                  renderField={() => (
+                    <ToggleButtonField id="gender" name="creditInformation.bankruptcyPart9" control={control}>
+                      {BankruptcyPart9Options.map((option, idx) => (
+                        <ToggleButton key={idx} value={option.value}>
+                          {option.label}
+                        </ToggleButton>
+                      ))}
+                    </ToggleButtonField>
+                  )}
+                />
+              </Grid2>
+
+              <Grid2 xs={12} sm={6} md={3}>
+                <FieldWrapper
+                  fieldId="bankruptcyDeclaredDate"
+                  label="Bankruptcy Declared Date"
+                  error={!!errors.creditInformation?.bankruptcyDeclaredDate}
+                  errorMessage={errors.creditInformation?.bankruptcyDeclaredDate?.message}
+                  renderField={(error) => (
+                    <Controller
+                      control={control}
+                      name="creditInformation.bankruptcyDeclaredDate"
+                      render={({ field: { value, onChange, ...field } }) => (
+                        <DesktopDatePicker
+                          format={DateFormat.DAY_MONTH_YEAR}
+                          value={value ?? null}
+                          onChange={(value) => {
+                            onChange(value);
+                          }}
+                          maxDate={new Date()}
+                          {...field}
+                          slotProps={{
+                            textField: {
+                              error,
+                              id: 'bankruptcyDeclaredDate',
+                            },
+                          }}
+                        />
+                      )}
+                    />
+                  )}
+                />
+              </Grid2>
+
+              {bankruptcyClaimed === EnumsApplicationsBankruptcyStatus.Discharged && (
+                <Grid2 xs={12} sm={6} md={3}>
+                  <FieldWrapper
+                    fieldId="bankruptcyDischargedDate"
+                    label="Bankruptcy Discharged Date"
+                    error={!!errors.creditInformation?.bankruptcyDischargedDate}
+                    errorMessage={errors.creditInformation?.bankruptcyDischargedDate?.message}
+                    renderField={(error) => (
+                      <Controller
+                        control={control}
+                        name="creditInformation.bankruptcyDischargedDate"
+                        render={({ field: { value, onChange, ...field } }) => (
+                          <DesktopDatePicker
+                            format={DateFormat.DAY_MONTH_YEAR}
+                            value={value ?? null}
+                            onChange={(value) => {
+                              onChange(value);
+                            }}
+                            minDate={bankruptcyDeclaredDate}
+                            {...field}
+                            slotProps={{ textField: { error, id: 'bankruptcyDischargedDate' } }}
+                          />
+                        )}
+                      />
+                    )}
+                  />
+                </Grid2>
+              )}
+            </>
+          )}
+        </Grid2>
+      </Box>
+    </Stack>
+  );
+};

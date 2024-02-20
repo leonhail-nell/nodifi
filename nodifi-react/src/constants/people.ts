@@ -1,4 +1,9 @@
-import { NodifiEnumValuesGender, NodifiEnumValuesMaritalStatus } from '@/types/enums';
+import {
+  EnumsApplicationsBankruptcyStatus,
+  NodifiEnumValuesCreditStatus,
+  NodifiEnumValuesGender,
+  NodifiEnumValuesMaritalStatus,
+} from '@/types/enums';
 
 export const MartialStatusOptions = [
   {
@@ -30,4 +35,21 @@ export const GenderOptions = [
     label: 'Other',
     value: NodifiEnumValuesGender.Other,
   },
+] as const;
+
+export const CreditDefaultOptions = [
+  { label: 'None', value: NodifiEnumValuesCreditStatus.NoInfringements },
+  { label: 'Paid', value: NodifiEnumValuesCreditStatus.PaidInfringements },
+  { label: 'Unpaid', value: NodifiEnumValuesCreditStatus.UnpaidInfringements },
+] as const;
+
+export const BankruptcyStatusOptions = [
+  { label: 'None', value: EnumsApplicationsBankruptcyStatus.Never },
+  { label: 'Current', value: EnumsApplicationsBankruptcyStatus.Current },
+  { label: 'Discharged', value: EnumsApplicationsBankruptcyStatus.Discharged },
+] as const;
+
+export const BankruptcyPart9Options = [
+  { label: 'Yes', value: true },
+  { label: 'No', value: false },
 ] as const;

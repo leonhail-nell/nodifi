@@ -25,7 +25,9 @@ i18n.use(initReactI18next).init({
         date: {
           over18: 'Must be over 18 years old',
           future: 'Must be a date in the future',
+          past: 'Must be a date in the past',
           invalid: 'Date is not valid',
+          after: 'Date must be after {{date}}',
         },
       },
     },
