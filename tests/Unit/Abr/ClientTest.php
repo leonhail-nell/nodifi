@@ -44,7 +44,6 @@ class ClientTest extends AbrTestCase
         $response = $this->client->searchByAbn('19619419028');
 
         $this->assertMatchesSnapshot($response);
-
     }
 
     /** @test */
@@ -57,7 +56,6 @@ class ClientTest extends AbrTestCase
         $response = $this->client->searchByAcn('619419028');
 
         $this->assertMatchesSnapshot($response);
-
     }
 
     /** @test */

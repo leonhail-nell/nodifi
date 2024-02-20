@@ -19,6 +19,5 @@ class AppTenantSeeder extends Seeder
         $this->call(GroupsTableSeeder::class);
         $this->call(UsersTableSeeder::class);
         $this->call(ScenarioSeeder::class);
-
     }
 }

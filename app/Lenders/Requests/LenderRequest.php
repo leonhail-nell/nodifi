@@ -28,7 +28,7 @@ abstract class LenderRequest extends Request
     protected FilesystemAdapter $filesystem;
 
     public function __construct(
-        protected LenderSubmission $submission
+        protected LenderSubmission $submission,
     ) {
         $this->application = $this->submission->application;
 

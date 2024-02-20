@@ -33,7 +33,6 @@ it('returns dashboard greeting correctly', function (): void {
         ]))
         ->get(route('inertia.home'))
         ->assertInertia(fn (Assert $page) => $page->where('dashboard.greeting', 'Welcome Basil!'));
-
 });
 
 it('returns application metrics correctly', function (): void {

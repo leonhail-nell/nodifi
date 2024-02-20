@@ -27,7 +27,7 @@ class QuoteSettingData extends Data implements HasOpenApiSchema
         #[DataCollectionOf(ResultData::class)]
         public DataCollection $results,
         public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt
+        public DateTimeImmutable $updatedAt,
     ) {
     }
 

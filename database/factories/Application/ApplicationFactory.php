@@ -1733,5 +1733,4 @@ class ApplicationFactory extends Factory
             ], false))->run();
         });
     }
-
 }

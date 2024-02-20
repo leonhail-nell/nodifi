@@ -12,15 +12,13 @@ class LenderResourceFilesController extends Controller
 {
     public function __invoke(
         Request $request,
-        Box $boxClient
+        Box $boxClient,
     ) {
-
         $folderId = (string) $request->input('folderId');
 
         return response()->json(['boxToken' => $folderId ? $boxClient->scopedToken($folderId, [
             BoxScope::BaseExplorer,
             BoxScope::ItemPreview,
         ]) : '']);
-
     }
 }

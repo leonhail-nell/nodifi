@@ -182,7 +182,6 @@ abstract class SalesforcePush
             'assisterSub' => $this->assisterSub,
             'lead' => $this->lead ?? null,
             'flow' => $this->flow ?? null,
-
         ])->mapData();
 
         if (blank($feSubmissionData)) {

@@ -17,6 +17,5 @@ class NodifiCxController extends Controller
             'name' => config('widget.name'),
             'src' => "{$url['scheme']}://{$url['host']}/widget/nodificx-widget.js",
         ]);
-
     }
 }

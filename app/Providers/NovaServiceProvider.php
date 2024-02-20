@@ -27,7 +27,6 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
         parent::boot();
 
         Nova::mainMenu(function () {
-
             $admin = [
                 MenuSection::dashboard(Main::class)->icon('chart-bar'),
 

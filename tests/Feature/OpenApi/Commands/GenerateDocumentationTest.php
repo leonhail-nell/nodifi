@@ -304,7 +304,7 @@ class DummyResolvedData extends Data implements HasOpenApiSchema
         public DummySpatieEnum $spatieEnum,
         #[DataCollectionOf(DummyData::class)]
         public DataCollection $dataCollection,
-        public array $arrayValue
+        public array $arrayValue,
     ) {
     }
 

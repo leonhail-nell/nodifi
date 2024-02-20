@@ -66,7 +66,7 @@ final class CheckRateEstimateStatus extends ApplicationSubmission
      * @param  \App\Lenders\Integrations\Wisr\Travelers\SubmissionTraveler  $this->traveler
      */
     protected function getApplicableOffer(
-        CheckRateEstimateStatusResponse $response
+        CheckRateEstimateStatusResponse $response,
     ): ?string {
         if (! $this->status->isSuccess()) {
             return null;

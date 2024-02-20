@@ -208,5 +208,4 @@ class SoleTraderWithDealerMotorVehicleSale extends SubmissionScenarioSeeder
         $personalLoan->people()->attach($person);
         $personalLoan->expenses->each(fn (Models\Expense $expense) => $expense->people()->attach($person));
     }
-
 }

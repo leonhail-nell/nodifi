@@ -43,7 +43,6 @@ class SendEmailToApplicationOwner implements ShouldQueue
         }
 
         if (! Arr::exists($this->application->getActiveAssisterSubmission()?->external_data ?? [], 'sf-opportunity')) {
-
             Log::info('Lead is not yet converted to Opportunity', [
                 'application' => $this->application->guid,
                 'flow' => $this->flow->slug,

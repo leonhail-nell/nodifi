@@ -27,7 +27,7 @@ final class SubmitDocumentRequest extends LenderRequest implements ShouldTraceRe
     public function __construct(
         LenderSubmission $submission,
         protected string $path,
-        protected int $loanId
+        protected int $loanId,
     ) {
         parent::__construct($submission);
 

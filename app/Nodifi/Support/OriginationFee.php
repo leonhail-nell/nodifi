@@ -28,7 +28,7 @@ class OriginationFee
         $loanAmount = 0,
         $requestedBrokerFee = 0,
         $minimumOriginationFee = 3000,
-        $percentageOfLoanAmount = 0.10
+        $percentageOfLoanAmount = 0.10,
     ) {
         $this->loanAmount = (float) ($loanAmount ?: static::DEFAULT_LOAN_AMOUNT);
         $this->requestedBrokerFee = (float) ($requestedBrokerFee ?: static::DEFAULT_REQUESTED_BROKER_FEE);

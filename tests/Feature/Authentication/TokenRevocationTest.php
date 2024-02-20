@@ -30,7 +30,6 @@ class TokenRevocationTest extends TenantedTestCase
 
         $this->assertTrue(($token = Token::firstWhere('user_id', $user->id))->revoked);
         $this->assertTrue(RefreshToken::firstWhere('access_token_id', $token->id)->revoked);
-
     }
 
     /** @test */

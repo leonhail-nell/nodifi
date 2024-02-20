@@ -12,7 +12,7 @@ trait CalculatesAverageKilometers
         string $year,
         int $averageKilometers,
         int $averageKilometersFor,
-        int $averageKilometersThen
+        int $averageKilometersThen,
     ): int {
         $age = Date::now()
             ->addSecond()

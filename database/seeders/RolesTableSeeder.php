@@ -59,7 +59,6 @@ class RolesTableSeeder extends Seeder
          */
 
         return [
-
             // ! For Nodifi developers only. Highest level access. Can CRUD all apps. Can CRUD all users.
 
             [
@@ -141,7 +140,6 @@ class RolesTableSeeder extends Seeder
                 'name' => 'base',
                 'permissions' => $this->base(),
             ],
-
         ];
     }
 
@@ -172,7 +170,6 @@ class RolesTableSeeder extends Seeder
             $this->permissions::search(self::CRUD, 'all', $crudResources),
             $this->permissions::search('read', 'all', 'calculations'),
             $this->permissions::search(['create', 'read'], 'all', 'terms'),
-
         ]);
 
         return $permissions;

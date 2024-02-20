@@ -42,5 +42,4 @@ class TestAuthRequest extends BaseTestCredentialsRequest implements HasBody
     {
         return '/macquarie/v1/oauth20/token';
     }
-
 }

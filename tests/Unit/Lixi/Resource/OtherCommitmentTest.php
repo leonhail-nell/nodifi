@@ -19,7 +19,7 @@ class OtherCommitmentTest extends TestCase
     public function it_calculates_monthly_payment_frequency(
         string $frequency,
         float $amount,
-        float $monthly
+        float $monthly,
     ): void {
         $repayment = new OtherCommitment([
             '@Frequency' => $frequency,

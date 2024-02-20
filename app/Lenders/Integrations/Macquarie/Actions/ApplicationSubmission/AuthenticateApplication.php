@@ -17,7 +17,6 @@ final class AuthenticateApplication extends ApplicationSubmission
         $response = $this->traveler->sendRequest(AuthenticateRequest::make());
 
         if (($error = $this->traveler->getLastResponse())->failed()) {
-
             Log::error('Validation errors encountered when authenticating to Macquarie', [
                 'message' => $error->json('message'),
                 'errors' => $error->json('error'),

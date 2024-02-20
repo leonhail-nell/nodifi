@@ -27,7 +27,7 @@ final class DraftLoanApplicationRequest extends AuthenticatedLenderRequest imple
     public function __construct(
         LenderSubmission $submission,
         protected string $wisrApplicationId,
-        protected string $offerId
+        protected string $offerId,
     ) {
         parent::__construct($submission);
     }

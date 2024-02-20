@@ -315,5 +315,4 @@ class Purchase extends Model
             get: fn ($value) => ($this->purchase_price + $this->payout_amount) - ($this->cash_deposit + $this->trade_in_amount)
         );
     }
-
 }

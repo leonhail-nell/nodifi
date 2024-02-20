@@ -14,7 +14,7 @@ class LookupStatusTest extends TestCase
      */
     public function it_identifies_final_lookup_status(
         LookupStatus $status,
-        bool $isFinal
+        bool $isFinal,
     ) {
         $this->assertSame($isFinal, $status->isFinal());
     }

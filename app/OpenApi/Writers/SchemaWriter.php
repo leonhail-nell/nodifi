@@ -52,7 +52,6 @@ class SchemaWriter
                 ->mapWithKeys(fn ($property) => [$property->name => $property->example()])
                 ->toArray(),
         ];
-
     }
 
     private function writePrimitiveSchema(Property $property, bool $withReferences = false): array

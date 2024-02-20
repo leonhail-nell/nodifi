@@ -37,5 +37,4 @@ trait Sortable
     {
         return $this->integer($this->sortOrderParameter, 0) > 0 ? 'asc' : 'desc';
     }
-
 }

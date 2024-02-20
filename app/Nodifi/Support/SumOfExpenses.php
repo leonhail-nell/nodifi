@@ -46,7 +46,6 @@ class SumOfExpenses
             ExpenseKind::renterPrivate(),
             ExpenseKind::livingExpenses(),
         ]);
-
     }
 
     public function monthlyLivingExpenses()
@@ -130,7 +129,6 @@ class SumOfExpenses
             ExpenseKind::HECSHelp(),
             ExpenseKind::otherExpense(),
             ExpenseKind::outstandingTaxation(),
-
         ]);
     }
 
@@ -169,12 +167,10 @@ class SumOfExpenses
 
     private function toMonthly(array $expenseKinds): float
     {
-
         return $this->expenses->filter(fn (Expense $expense) => in_array($expense->kind_id, $expenseKinds)
         )->bcsum(fn (Expense $expense) => NormalisePaymentFrequency::make(
             Frequency::tryFrom($expense->payment_frequency),
             $expense->payment_amount ?: 0,
         )->toMonthly());
     }
-
 }

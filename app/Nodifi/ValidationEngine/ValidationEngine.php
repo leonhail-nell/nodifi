@@ -256,7 +256,7 @@ abstract class ValidationEngine
     private static function deleteValidations(
         Application $application,
         string $resource = '',
-        int $resourceId = 0
+        int $resourceId = 0,
     ): void {
         if (! $resource && ! $resourceId) {
             Validation::where('application_id', $application->id)->delete();

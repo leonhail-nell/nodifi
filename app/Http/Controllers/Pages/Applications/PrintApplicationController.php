@@ -13,7 +13,7 @@ class PrintApplicationController extends Controller
 {
     public function __invoke(
         Application $application,
-        ConvertToFile $convertToFile
+        ConvertToFile $convertToFile,
     ) {
         $this->authorize('view', $application);
 

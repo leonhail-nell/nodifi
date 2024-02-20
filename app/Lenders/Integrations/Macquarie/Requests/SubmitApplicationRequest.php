@@ -30,7 +30,7 @@ final class SubmitApplicationRequest extends AuthenticatedLenderRequest implemen
     public function __construct(
         LenderSubmission $submission,
         protected string $accessToken,
-        protected Quote $quote
+        protected Quote $quote,
     ) {
         parent::__construct($submission);
     }

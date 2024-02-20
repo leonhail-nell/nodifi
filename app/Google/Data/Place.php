@@ -17,7 +17,7 @@ class Place extends Data
         public string $id,
         public string $formattedAddress,
         #[DataCollectionOf(AddressComponent::class)]
-        public DataCollection $addressComponents
+        public DataCollection $addressComponents,
     ) {
     }
 

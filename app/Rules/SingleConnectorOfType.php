@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 class SingleConnectorOfType implements ValidationRule
 {
     public function __construct(
-        protected Request $request
+        protected Request $request,
     ) {
     }
 

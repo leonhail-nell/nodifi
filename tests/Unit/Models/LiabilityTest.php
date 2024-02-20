@@ -24,7 +24,7 @@ it('identifies if its to be paid out', function (): void {
 it('identifies financial institution correctly', function (
     ?string $financialInst,
     ?string $otherInst,
-    string $expected
+    string $expected,
 ): void {
     $this->assertSame($expected, Liability::factory()->make([
         'financial_institution' => $financialInst,

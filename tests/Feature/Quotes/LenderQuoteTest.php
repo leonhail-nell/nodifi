@@ -197,7 +197,6 @@ class LenderQuoteTest extends TenantedTestCase
     /** @test */
     public function its_not_quotable_when_the_result_is_no_offer_for_money_place(): void
     {
-
         Saloon::fake([
             MockResponse::make($this->fixture('money-place-response-no-offer'), 200),
         ]);
@@ -267,7 +266,6 @@ class LenderQuoteTest extends TenantedTestCase
                 );
 
                 $this->assertSame('No', data_get($json, 'quotable'));
-
             })
             ->assertOk();
     }
@@ -279,7 +277,6 @@ class LenderQuoteTest extends TenantedTestCase
      */
     public function its_not_quotable_when_applicant_is_unemployed_for_money_place(callable $kind): void
     {
-
         Saloon::fake([
             MockResponse::make($this->fixture('money-place-response-no-offer'), 200),
         ]);
@@ -354,7 +351,6 @@ class LenderQuoteTest extends TenantedTestCase
                 );
 
                 $this->assertSame('No', data_get($json, 'quotable'));
-
             })
             ->assertOk();
     }

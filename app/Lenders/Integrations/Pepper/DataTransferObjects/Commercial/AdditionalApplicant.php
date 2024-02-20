@@ -70,7 +70,6 @@ class AdditionalApplicant extends DataTransferObject
             'applicantAssets' => static::getApplicantAssets($business),
             'liabilities' => static::getLiabilities($business),
             'addresses' => Addresses::fromBusiness($business),
-
         ]);
     }
 

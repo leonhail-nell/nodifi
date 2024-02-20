@@ -123,7 +123,7 @@ class SelfEmployedTest extends TestCase
         string $field,
         string $status,
         string $start,
-        string $end
+        string $end,
     ): void {
         Carbon::setTestNow('2022-05-25');
 

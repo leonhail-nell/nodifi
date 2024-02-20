@@ -70,7 +70,7 @@ class TermsAndCommitmentsTest extends TenantedTestCase
         string $groupSlug,
         array $expectedCommitedTerms,
         array $termSlugs,
-        array $expectedResult
+        array $expectedResult,
     ): void {
         $application = Application::factory()->create();
 

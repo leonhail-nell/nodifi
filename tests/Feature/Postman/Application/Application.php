@@ -151,7 +151,7 @@ abstract class Application extends TenantedTestCase
         Applicant $applicant,
         string $peopleKindId = '4-2',
         string $partKindId = '3-4',
-        ?string $incomeKindId = '12-26'
+        ?string $incomeKindId = '12-26',
     ): void {
         if ($incomeKindId) {
             $incomeId = $this->makeResource('incomes', 'income', [

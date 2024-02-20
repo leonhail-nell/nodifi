@@ -218,7 +218,6 @@ class PlentiConnectorsTest extends ConnectorsTest
 
     public static function deleteConnectorDataProvider(): iterable
     {
-
         yield 'Plenti - Secured' => [
             'connector-submission-plenti-secured',
             ['partner-id' => 'test_id', 'broker-email' => 'test@nodifi.com.au'],
@@ -239,6 +238,5 @@ class PlentiConnectorsTest extends ConnectorsTest
             ['partner_id' => 'test_id', 'experience' => 'Standard', 'broker_email' => 'test@nodifi.com.au'],
             ['partner-id'],
         ];
-
     }
 }

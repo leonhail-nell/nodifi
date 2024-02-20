@@ -28,12 +28,12 @@ class CreateApplicationTemplate
         private CreateCommercialPaygChattelMortgageApplication $createCommercialPaygChattelMortgageApplication,
         private CreateCommercialSoleTraderApplication $createCommercialSoleTraderApplication,
         private CreateCommercialTrustCompanyTrusteeApplication $createCommercialTrustCompanyTrusteeApplication,
-        private CreateCommercialTrustIndividualTrusteeApplication $createCommercialTrustIndividualTrusteeApplication
+        private CreateCommercialTrustIndividualTrusteeApplication $createCommercialTrustIndividualTrusteeApplication,
     ) {
     }
 
     public function __invoke(
-        CreateApplicationTemplateRequest $request
+        CreateApplicationTemplateRequest $request,
     ): Application {
         return match (ApplicationType::from($request->template)) {
             ApplicationType::consumerIndividual() => $this->createConsumerIndividualApplication->__invoke($request),

@@ -60,7 +60,7 @@ class QuoteSettingDetailedData extends Data implements HasOpenApiSchema
         public DataCollection $results,
         public ?int $template,
         public DateTimeImmutable $createdAt,
-        public DateTimeImmutable $updatedAt
+        public DateTimeImmutable $updatedAt,
     ) {
     }
 

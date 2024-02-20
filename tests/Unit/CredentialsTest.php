@@ -47,7 +47,7 @@ class CredentialsTest extends TenantedTestCase
         string $connectorType,
         string $credentialClass,
         array $settings,
-        array $expected
+        array $expected,
     ): void {
         /** @var \App\Models\Application\Connector $connector */
         $connector = Connector::factory()->create([
@@ -169,7 +169,7 @@ class CredentialsTest extends TenantedTestCase
     public function it_requires_valid_lender_credentials(
         string $connectorType,
         string $credentialClass,
-        array $credentials
+        array $credentials,
     ): void {
         try {
             call_user_func([$credentialClass, 'make'], []);
@@ -196,7 +196,7 @@ class CredentialsTest extends TenantedTestCase
         string $credentialClass,
         string $lender,
         array $config,
-        array $defaults
+        array $defaults,
     ): void {
         config(["services.{$lender}" => $config]);
 
@@ -364,7 +364,7 @@ class CredentialsTest extends TenantedTestCase
      */
     public function it_remaps_old_lender_credentials_to_new_classes(
         string $fixture,
-        string $credentialsClass
+        string $credentialsClass,
     ): void {
         $id = DB::table('connectors')->insertGetId([
             'settings' => $this->app->make(Encrypter::class)->encrypt($this->fixture($fixture)),

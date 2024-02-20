@@ -123,7 +123,6 @@ it('redirects to enablement pages when specified', function () {
         ->assertRedirectToRoute('inertia.applications.show', ['application' => $application, 'embed' => 'salesforce']);
 
     $this->assertAuthenticatedAs($user);
-
 });
 
 it('only authorises an active user', function () {
@@ -396,7 +395,7 @@ it('resolves the correct redirect target for the experience salesforce organisat
  */
 it('resolves the correct redirect target for the main salesforce organisation', function (
     string $subdomain,
-    string $target
+    string $target,
 ) {
     config([
         'salesforce.organisations.levin' => $organisation = Str::random(),

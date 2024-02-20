@@ -58,7 +58,7 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
         User $user,
         string $guid,
         LenderSlug $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $this->travel(1)->second();
 
@@ -290,7 +290,6 @@ class FinanceOneConsumerApplicationTestSeeder extends Seeder
                 'job_title' => 'Manager',
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
-
             ])
         )->application()->associate($application)->save();
 

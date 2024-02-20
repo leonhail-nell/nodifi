@@ -36,7 +36,7 @@ class SimpleKycVerifyClient implements Client
         string $subscriptionKey,
         private string $username,
         private string $password,
-        private int $tokenTimeout
+        private int $tokenTimeout,
     ) {
         $this->connector = Connector::make(
             $baseUrl,
@@ -64,7 +64,7 @@ class SimpleKycVerifyClient implements Client
         string $abn,
         string $acn,
         ApplicationResponseType $type = ApplicationResponseType::Simple,
-        ?string $pcn = null
+        ?string $pcn = null,
     ): CreateApplicationApiResponse {
         return $this->request(
             CreateApplicationRequest::make($abn, $acn, $type, $pcn)->setToken($this->token())

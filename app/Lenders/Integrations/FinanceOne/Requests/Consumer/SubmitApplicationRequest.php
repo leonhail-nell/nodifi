@@ -23,7 +23,7 @@ final class SubmitApplicationRequest extends FinanceOneRequest implements Should
 
     public function __construct(
         LenderSubmission $submission,
-        protected string $documentId
+        protected string $documentId,
     ) {
         parent::__construct($submission);
     }

@@ -20,7 +20,7 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 class InitializeTenancyByWidgetSecret
 {
     public function __construct(
-        private Tenancy $tenancy
+        private Tenancy $tenancy,
     ) {
     }
 

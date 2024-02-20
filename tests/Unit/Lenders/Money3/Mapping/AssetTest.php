@@ -15,7 +15,6 @@ it('correctly maps asset', function () {
             Asset::fromModel($this->application->primaryApplicant()->assets->first())->toArray(),
             ['owners']
         )
-
     )->toMatchSnapshot();
 });
 

@@ -35,5 +35,4 @@ class AbnTest extends TenantedTestCase
             'Valid' => ['69974629773', true],
         ];
     }
-
 }

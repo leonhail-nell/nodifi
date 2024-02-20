@@ -20,7 +20,7 @@ class PrivacyDisclosureController
     public function index(
         ViewPrivacyDisclosuresRequest $request,
         Application $application,
-        Person $person
+        Person $person,
     ) {
         return PrivacyDisclosureResource::collection(
             $person->privacyDisclosures()->latest()->get()
@@ -30,7 +30,7 @@ class PrivacyDisclosureController
     public function show(
         ShowPrivacyDisclosureRequest $request,
         Application $application,
-        Person $person
+        Person $person,
     ) {
         return PrivacyDisclosureResource::make(
             $person->privacyDisclosure
@@ -40,7 +40,7 @@ class PrivacyDisclosureController
     public function store(
         StorePrivacyDisclosureRequest $request,
         Application $application,
-        Person $person
+        Person $person,
     ) {
         if ($person->privacyDisclosure?->willBeVoid($request->validated())) {
             $person->privacyDisclosure->void();
@@ -68,5 +68,4 @@ class PrivacyDisclosureController
 
         return PrivacyDisclosureResource::make($disclosure);
     }
-
 }

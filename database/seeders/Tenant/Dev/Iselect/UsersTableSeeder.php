@@ -14,7 +14,6 @@ class UsersTableSeeder extends UserSeeder
             return [];
         } else {
             return [
-
                 [
                     'active' => '1',
                     'username' => 'iselect1.user1',

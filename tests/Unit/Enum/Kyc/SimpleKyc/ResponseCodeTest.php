@@ -17,7 +17,7 @@ class ResponseCodeTest extends TestCase
      */
     public function it_resolves_enum_from_response_code_string(
         string $responseCode,
-        ?ResponseCode $enum
+        ?ResponseCode $enum,
     ) {
         $this->assertSame($enum, ResponseCode::fromResponseCode($responseCode));
     }

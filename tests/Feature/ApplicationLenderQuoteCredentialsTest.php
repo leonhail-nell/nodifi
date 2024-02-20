@@ -19,7 +19,7 @@ it('correctly gets default lender quote credentials', function (
     array $defaults,
     string $credentialsClass,
     array $resolved,
-    string $connectorSlug
+    string $connectorSlug,
 ): void {
     config(["services.{$lender}" => $defaults]);
 
@@ -43,7 +43,7 @@ it('correctly gets app owner lender quote credentials', function (
     array $defaults,
     string $credentialsClass,
     array $resolved,
-    string $connectorSlug
+    string $connectorSlug,
 ): void {
     /** @var \App\User $owner */
     $owner = User::factory()->create();
@@ -85,7 +85,7 @@ it('correctly gets app credit officer lender quote credentials', function (
     array $defaults,
     string $credentialsClass,
     array $resolved,
-    string $connectorSlug
+    string $connectorSlug,
 ): void {
     /** @var \App\User $creditOfficer */
     $creditOfficer = User::factory()->create();

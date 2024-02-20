@@ -23,7 +23,7 @@ class SupportingDocumentsTest extends TenantedTestCase
      * @dataProvider personDocumentTypeProvider
      */
     public function it_omits_person_requirement_types_when_not_required(
-        string $documentType
+        string $documentType,
     ) {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
             ->for(Application::factory()->has(Loan::factory()))
@@ -43,7 +43,7 @@ class SupportingDocumentsTest extends TenantedTestCase
      * @dataProvider assetDocumentTypeProvider
      */
     public function it_omits_asset_requirement_types_when_not_required(
-        string $documentType
+        string $documentType,
     ) {
         $person = Person::factory()->withoutDriversLicence()->withoutMedicare()->withoutPassport()
             ->for(
@@ -71,7 +71,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         string $documentGroup,
         string $documentPrefix,
         string $documentCategory,
-        string $documentType
+        string $documentType,
     ) {
         Storage::fake();
 
@@ -117,7 +117,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         string $documentGroup,
         string $documentPrefix,
         string $documentCategory,
-        string $documentType
+        string $documentType,
     ) {
         Storage::fake();
 
@@ -150,7 +150,7 @@ class SupportingDocumentsTest extends TenantedTestCase
         string $documentGroup,
         string $documentPrefix,
         string $documentCategory,
-        string $documentType
+        string $documentType,
     ) {
         Storage::fake();
 

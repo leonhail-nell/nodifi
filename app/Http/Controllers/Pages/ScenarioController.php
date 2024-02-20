@@ -22,7 +22,7 @@ class ScenarioController
     public function index(
         ListScenariosRequest $request,
         ListScenarios $listScenarios,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Scenarios/ListScenariosPage', [
             'scenarios' => fn () => $listScenarios($request),
@@ -37,7 +37,7 @@ class ScenarioController
 
     public function store(
         StoreScenarioRequest $request,
-        StoreScenario $storeScenario
+        StoreScenario $storeScenario,
     ) {
         return back()->withNotification(
             NotificationType::Success,
@@ -56,7 +56,7 @@ class ScenarioController
     public function convert(
         ConvertToApplicationRequest $request,
         Application $application,
-        ConvertToApplication $convertToApplication
+        ConvertToApplication $convertToApplication,
     ) {
         return redirect(route('inertia.applications.drafts'))->withNotification(
             NotificationType::Success,

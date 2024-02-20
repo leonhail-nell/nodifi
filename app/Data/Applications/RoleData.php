@@ -24,7 +24,7 @@ class RoleData extends Data
         public ?string $primaryDetail,
         public ?string $secondaryDetail,
         #[DataCollectionOf(RoleData::class)]
-        public DataCollection $children
+        public DataCollection $children,
     ) {
     }
 

@@ -25,7 +25,7 @@ readonly class Loan
         public int $requestedTerm,
         public string $requestedPaymentFrequency,
         public string $saleType,
-        public int $budgetedPaymentAmount
+        public int $budgetedPaymentAmount,
     ) {
     }
 

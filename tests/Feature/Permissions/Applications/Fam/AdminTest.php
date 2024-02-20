@@ -39,7 +39,7 @@ final class AdminTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_read_a_resource(...func_get_args());
     }
@@ -55,7 +55,7 @@ final class AdminTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_update_a_resource(...func_get_args());
     }
@@ -71,7 +71,7 @@ final class AdminTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_delete_a_resource(...func_get_args());
     }

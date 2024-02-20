@@ -25,7 +25,7 @@ class BusinessIncomeTest extends TestCase
         bool $isCurrent,
         bool $isPrevious,
         ?string $reportingPeriod,
-        string $incomeSituation
+        string $incomeSituation,
     ): void {
         Carbon::setTestNow('2022-05-24');
 

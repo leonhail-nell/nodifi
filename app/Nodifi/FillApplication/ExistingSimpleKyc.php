@@ -22,7 +22,7 @@ class ExistingSimpleKyc extends SimpleKyc
     public function __construct(
         Client $client,
         protected string $applicationGuid,
-        array $parameters
+        array $parameters,
     ) {
         $this->kycLookup = KycLookup::with([
             'owner' => fn (Builder $query) => $query->with('groups:id'),

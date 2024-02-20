@@ -38,7 +38,6 @@ it('creates and returns the correct total income data', function () {
     $this->assertEquals($primaryApplicantTest->totalPrimaryIncome->currency, '$119,442.00');
     $this->assertEquals($primaryApplicantTest->totalSecondaryIncome->currency, '$266.50');
     $this->assertEquals($primaryApplicantTest->totalIncome->currency, '$119,708.50');
-
 });
 
 it('creates and returns the correct total income data with split income', function () {

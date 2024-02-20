@@ -16,7 +16,6 @@ it('correctly maps liability', function () {
             Liability::fromModel($this->application->primaryApplicant()->liabilities->first())->toArray(),
             ['owners', 'expenseId']
         )
-
     )->toMatchSnapshot();
 });
 

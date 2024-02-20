@@ -12,7 +12,7 @@ class FeatureData extends Data
         public bool $brokerBible,
         public bool $serviceabilityCalculator,
         public bool $fillApplication,
-        public bool $loginWithMyCrm
+        public bool $loginWithMyCrm,
     ) {
     }
 

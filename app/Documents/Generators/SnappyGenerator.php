@@ -14,7 +14,7 @@ class SnappyGenerator
 {
     public function __construct(
         private PdfWrapper $snappyPdf,
-        private Factory $view
+        private Factory $view,
     ) {
     }
 

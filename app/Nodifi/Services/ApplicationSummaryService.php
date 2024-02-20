@@ -59,7 +59,6 @@ class ApplicationSummaryService extends ApplicationInfoService
                 'application' => $this->application->getKey(),
                 'loan' => $this->loan->getKey(),
             ]),
-
         ];
 
         if ($this->application->isConsumer()) {

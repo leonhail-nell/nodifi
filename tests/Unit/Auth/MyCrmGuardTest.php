@@ -28,7 +28,6 @@ it('validates mycrm tokens', function () {
     $guard = new MyCrmGuard($this->token);
 
     $this->assertSame($user->email, $guard->user()->email);
-
 });
 
 it('rejects inactive users with valid tokens', function () {

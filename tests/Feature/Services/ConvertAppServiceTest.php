@@ -544,7 +544,6 @@ dataset('consumerIndividualProvider', function () {
 
 dataset('commercialEntityPartnershipProvider', function () {
     return [
-
         // Consumer Individual - Secured
         'Consumer - Individual converted to Commercial - Company' => ['consumerIndividual', 'Commercial - Company', 'Asset Finance'],
         'Consumer - Individual converted to Commercial - Partnership' => ['consumerIndividual', 'Commercial - Partnership', 'Asset Finance'],
@@ -577,7 +576,6 @@ dataset('commercialEntityPartnershipProvider', function () {
 
 dataset('commercialIndividualTrusteeProvider', function () {
     return [
-
         // Consumer Individual - Secured
         'Consumer - Individual converted to Commercial - Trust - Individual Trustee' => ['consumerIndividual', 'Commercial - Trust - Individual Trustee', 'Asset Finance'],
 
@@ -606,7 +604,6 @@ dataset('commercialIndividualTrusteeProvider', function () {
 
 dataset('commercialCompanyTrusteeProvider', function () {
     return [
-
         // Consumer Individual - Secured
         'Consumer - Individual converted to Commercial - Trust - Company Trustee' => ['consumerIndividual', 'Commercial - Trust - Company Trustee', 'Asset Finance'],
 
@@ -635,7 +632,6 @@ dataset('commercialCompanyTrusteeProvider', function () {
 
 dataset('consumerIndividualNbsProvider', function () {
     return [
-
         // Consumer Individual - Secured
         'Consumer - Individual converted to Consumer - Individual - Non Borrowing Spouse' => ['consumerIndividual', 'Consumer - Individual - Non Borrowing Spouse', 'Asset Finance'],
 
@@ -664,7 +660,6 @@ dataset('consumerIndividualNbsProvider', function () {
 
 dataset('consumerJointAppProvider', function () {
     return [
-
         // Consumer Individual - Secured
         'Consumer - Individual converted to Consumer - Joint' => ['consumerIndividual', 'Consumer - Joint', 'Asset Finance'],
 

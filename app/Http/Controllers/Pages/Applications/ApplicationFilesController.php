@@ -16,7 +16,7 @@ class ApplicationFilesController extends Controller
 {
     public function __invoke(
         Application $application,
-        Box $boxClient
+        Box $boxClient,
     ) {
         $this->authorize('view', $application);
 

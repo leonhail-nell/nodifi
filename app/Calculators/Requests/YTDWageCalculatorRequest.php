@@ -50,5 +50,4 @@ class YTDWageCalculatorRequest extends FormRequest implements HasOpenApiSchema
             ],
         ];
     }
-
 }

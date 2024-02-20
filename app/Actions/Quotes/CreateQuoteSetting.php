@@ -13,7 +13,7 @@ use App\Models\Application\QuoteSetting;
 class CreateQuoteSetting
 {
     public function __construct(
-        private readonly QuoteController $proxy
+        private readonly QuoteController $proxy,
     ) {
     }
 

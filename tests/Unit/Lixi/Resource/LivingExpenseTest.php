@@ -21,7 +21,7 @@ class LivingExpenseTest extends Mapping
         LivingExpenseCategory $category,
         float $amount,
         string $expectedColumn,
-        float $expectedValue
+        float $expectedValue,
     ): void {
         $livingExpense = new LivingExpense([
             '@Amount' => $amount,

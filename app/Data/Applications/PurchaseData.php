@@ -55,7 +55,7 @@ class PurchaseData extends Data
         public ?int $hours,
         public ?FuelType $fuelType,
         public ?Transmission $transmission,
-        public string $serialNumber
+        public string $serialNumber,
     ) {
     }
 

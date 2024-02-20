@@ -21,7 +21,7 @@ class DashboardTest extends TestCase
         int $interval,
         string $unit,
         string $serialisedLabel,
-        string $serialisedUnit
+        string $serialisedUnit,
     ): void {
         $interval = new Interval([
             'interval' => $interval,

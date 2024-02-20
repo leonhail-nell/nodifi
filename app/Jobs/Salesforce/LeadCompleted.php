@@ -122,7 +122,6 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
     public function leadData()
     {
         $finalJSONList = [
-
             'Finance_For_Business_Purposes__c' => $this->lead->finance_for_business_purposes ?? null,
             'Loan_Type__c' => $this->lead->salesforce_loan_type,
             'Bypass_Dupecheck__c' => true,

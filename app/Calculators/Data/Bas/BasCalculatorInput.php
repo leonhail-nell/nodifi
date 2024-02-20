@@ -15,7 +15,7 @@ class BasCalculatorInput extends Data
 {
     public function __construct(
         #[DataCollectionOf(FiscalQuarter::class)]
-        public DataCollection $fiscalQuarters
+        public DataCollection $fiscalQuarters,
     ) {
     }
 

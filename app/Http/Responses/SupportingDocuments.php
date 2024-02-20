@@ -89,7 +89,6 @@ class SupportingDocuments implements Responsable
 
     protected function applicationRequirements(): Collection
     {
-
         return collect([
             "application_{$this->application->id}" => [
                 'name' => $this->application->applicationName(),

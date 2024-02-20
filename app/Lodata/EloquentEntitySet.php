@@ -112,7 +112,6 @@ class EloquentEntitySet extends BaseEloquentEntitySet
                 $propertyName,
                 $propertyValue->getPrimitive()->toMixed()
             );
-
         }
 
         return $model;

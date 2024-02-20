@@ -19,7 +19,7 @@ trait ResolvesEnum
      */
     public function toEnum(
         BackedEnum|UnitEnum|Enum|string|null $enum,
-        string $type
+        string $type,
     ): BackedEnum|UnitEnum|Enum|null {
         return match (true) {
             is_string($enum) => $this->toEnumOfType($enum, $type),

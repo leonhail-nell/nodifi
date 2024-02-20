@@ -16,7 +16,7 @@ class CloseApplicationController extends Controller
     public function __invoke(
         CloseApplicationRequest $request,
         Application $application,
-        Close $close
+        Close $close,
     ) {
         $this->authorize('update', $application);
 

@@ -10,7 +10,7 @@ use Illuminate\Support\Collection;
 class SchemasWriter
 {
     public function __construct(
-        private SchemaWriter $schemaWriter
+        private SchemaWriter $schemaWriter,
     ) {
     }
 

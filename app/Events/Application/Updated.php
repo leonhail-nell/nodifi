@@ -13,7 +13,7 @@ class Updated
 
     public function __construct(
         public Application $application,
-        public ?array $data = null
+        public ?array $data = null,
     ) {
         $this->eventName = $application::EVENTS['updated'] ?? null;
     }

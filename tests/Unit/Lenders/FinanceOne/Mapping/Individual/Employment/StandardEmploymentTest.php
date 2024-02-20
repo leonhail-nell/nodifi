@@ -118,7 +118,7 @@ it('returns sanitize emploment contact phone', function (string $incomeSituation
 
 it('returns valid employment contact phone', function (
     string $phone,
-    string $expected
+    string $expected,
 ) {
     $income = Income::factory()->currentPaygEmployment()->make([
         'employment_contact_phone' => $phone,

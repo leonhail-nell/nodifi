@@ -125,7 +125,7 @@ it('identifies employer contact phone', function (
 it('computes correctly the employment active ages', function (
     string $start,
     string $end,
-    int $expectedMonths
+    int $expectedMonths,
 ) {
     Date::setTestNow('2023-06-08');
 

@@ -37,7 +37,7 @@ beforeEach(function () {
 
 it('will push to salesforce if lead is created', function (
     string $formType,
-    ?string $target
+    ?string $target,
 ) {
     $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -309,7 +309,7 @@ it('will send sms from specific lead form', function (string $leadForm) {
 
 it('dispatches the job based on default assister', function (
     string $config,
-    $jobClass
+    $jobClass,
 ) {
     $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
@@ -348,7 +348,7 @@ it('dispatches the job based on default assister', function (
 
 it('will expand the lead types except scenario after submitting to salesforce', function (
     string $leadType,
-    int $expandedValue
+    int $expandedValue,
 ) {
     SmsSender::fake();
     Mail::fake();

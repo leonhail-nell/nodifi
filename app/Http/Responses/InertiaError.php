@@ -17,7 +17,7 @@ class InertiaError implements Responsable
     use Makeable;
 
     public function __construct(
-        private Response $response
+        private Response $response,
     ) {
     }
 

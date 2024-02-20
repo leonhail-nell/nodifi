@@ -14,7 +14,7 @@ class LenderData extends Data
         public string $name,
         public string $slug,
         public string $businessName,
-        public ?AddressData $address
+        public ?AddressData $address,
     ) {
     }
 

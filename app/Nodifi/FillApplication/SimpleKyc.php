@@ -42,7 +42,7 @@ class SimpleKyc extends FillApplicationStrategy
     public function __construct(
         protected Client $client,
         string $applicationGuid,
-        array $parameters
+        array $parameters,
     ) {
         parent::__construct($applicationGuid, $parameters);
     }

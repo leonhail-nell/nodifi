@@ -11,7 +11,7 @@ use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
 class ConfirmTwoFactor
 {
     public function __construct(
-        private TwoFactorAuthenticationProvider $twoFactorAuthenticationProvider
+        private TwoFactorAuthenticationProvider $twoFactorAuthenticationProvider,
     ) {
     }
 

@@ -108,7 +108,7 @@ class ServiceabilityInputTest extends TestCase
      */
     public function it_determines_if_non_borrowing_spouse_income_is_entered(
         array $inputs,
-        ?bool $nonBorrowingSpouseIncomeEntered
+        ?bool $nonBorrowingSpouseIncomeEntered,
     ): void {
         $inputs = $this->serviceabilityInput($inputs);
 

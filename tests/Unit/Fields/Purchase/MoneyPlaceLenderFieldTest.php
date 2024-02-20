@@ -33,7 +33,6 @@ it('can access lender field data', function () {
 });
 
 it('can update lender field data', function () {
-
     $purchase = Purchase::factory()->create([
         'lender' => [
             'moneyPlace' => [

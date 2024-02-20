@@ -30,7 +30,7 @@ class UploadSupportingDocuments implements ShouldQueue
     protected ?Person $primaryPerson;
 
     public function __construct(
-        public Application $application
+        public Application $application,
     ) {
     }
 

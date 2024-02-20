@@ -23,7 +23,7 @@ final class SubmitApplicationRequest extends LenderRequest implements ShouldTrac
 
     public function __construct(
         LenderSubmission $submission,
-        protected string $estimateOfferId
+        protected string $estimateOfferId,
     ) {
         parent::__construct($submission);
     }

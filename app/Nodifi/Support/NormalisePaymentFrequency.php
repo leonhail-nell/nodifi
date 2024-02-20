@@ -19,7 +19,7 @@ class NormalisePaymentFrequency
 
     public function __construct(
         private ?AnnualisedFrequency $frequency = null,
-        Money|float|null $amount = 0.0
+        Money|float|null $amount = 0.0,
     ) {
         $this->amount = match (true) {
             $amount instanceof Money => $amount->toFloat(),

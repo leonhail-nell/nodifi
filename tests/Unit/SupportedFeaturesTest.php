@@ -157,7 +157,7 @@ class SupportedFeaturesTest extends TenantedTestCase
      */
     public function it_can_resolve_a_connector_type_feature_for_an_application(
         callable $application,
-        ConnectorTypeFeature $feature
+        ConnectorTypeFeature $feature,
     ) {
         $this->assertSame($feature, ConnectorTypeFeature::fromApplication($application()));
     }

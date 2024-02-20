@@ -31,7 +31,7 @@ class RequirementTest extends TenantedTestCase
     public function it_correctly_resolves_person_requirement_name_category_and_prefix(
         string $requirement,
         string $name,
-        string $category
+        string $category,
     ) {
         $person = Person::factory()
             ->withoutIdentification()
@@ -55,7 +55,7 @@ class RequirementTest extends TenantedTestCase
     public function it_correctly_resolves_asset_requirement_name_and_category(
         string $requirement,
         string $name,
-        string $category
+        string $category,
     ) {
         $asset = Asset::factory()->create();
 
@@ -77,7 +77,7 @@ class RequirementTest extends TenantedTestCase
         string $requirement,
         callable $person,
         string $languageKey,
-        string $prefix
+        string $prefix,
     ) {
         $person = $person();
 
@@ -111,7 +111,7 @@ class RequirementTest extends TenantedTestCase
         string $requirement,
         callable $asset,
         string $languageKey,
-        string $prefix
+        string $prefix,
     ) {
         $asset = $asset();
 
@@ -142,7 +142,7 @@ class RequirementTest extends TenantedTestCase
     public function it_omits_keys_when_person_documents_are_not_required(
         string $requirement,
         callable $person,
-        string $languageKey
+        string $languageKey,
     ) {
         $label = __("supportingDocuments.label.{$languageKey}");
 
@@ -163,7 +163,7 @@ class RequirementTest extends TenantedTestCase
     public function it_omits_keys_when_asset_documents_are_not_required(
         string $requirement,
         callable $asset,
-        string $languageKey
+        string $languageKey,
     ) {
         $label = __("supportingDocuments.label.{$languageKey}");
 

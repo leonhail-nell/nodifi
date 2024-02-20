@@ -20,7 +20,7 @@ class SimpleKycRequestSent
         public Application $application,
         public array $parameters,
         public string $skycApplicationId,
-        public bool $success
+        public bool $success,
     ) {
         $this->eventName = static::NAME;
     }

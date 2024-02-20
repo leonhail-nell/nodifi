@@ -47,7 +47,6 @@ it('can access lender field data', function () {
 });
 
 it('can update lender field data', function () {
-
     $liability = Liability::factory()->create([
         'lender' => [
             'moneyPlace' => [

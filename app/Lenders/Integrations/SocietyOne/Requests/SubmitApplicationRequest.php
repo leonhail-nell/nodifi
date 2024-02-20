@@ -27,7 +27,7 @@ class SubmitApplicationRequest extends AuthenticatedLenderRequest implements Sho
 
     public function __construct(
         LenderSubmission $submission,
-        protected string $applicationQuoteId
+        protected string $applicationQuoteId,
     ) {
         parent::__construct($submission);
     }

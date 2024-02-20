@@ -19,7 +19,6 @@ it('correctly maps each joint individual applicant', function () {
 
 it('returns financial income only if non primary applicant', function () {
     collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
-
         $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
         if ($person->isNonPrimaryApplicant()) {
@@ -40,7 +39,6 @@ it('returns financial income only if non primary applicant', function () {
 
 it('returns correct individual applicant type', function () {
     collect($this->application->people->reject->isNonBorrower())->map(function ($person) {
-
         $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
         expect(ApplicantType::individual()->value)->toBe($applicant['individual_applicant_type']);

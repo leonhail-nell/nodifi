@@ -41,7 +41,7 @@ abstract class HemsLookup extends TestCase
         int $dependants,
         string $relationshipStatus,
         string $state,
-        float $applicableHems
+        float $applicableHems,
     ): void {
         $this->assertSameAmount(
             $applicableHems,

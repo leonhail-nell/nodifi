@@ -39,7 +39,6 @@ it('can access lender field data', function () {
 });
 
 it('can update lender field data', function () {
-
     $income = Income::factory()->create([
         'nature_of_business' => 'testing things',
         'lender' => [

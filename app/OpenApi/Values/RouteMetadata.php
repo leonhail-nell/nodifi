@@ -28,7 +28,7 @@ readonly class RouteMetadata
         public Collection $requests,
         public Collection $responses,
         public ?Tag $tag = null,
-        public ?Authentication $authentication = null
+        public ?Authentication $authentication = null,
     ) {
     }
 

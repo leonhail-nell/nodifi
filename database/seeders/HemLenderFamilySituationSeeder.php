@@ -141,7 +141,6 @@ class HemLenderFamilySituationSeeder extends Seeder
             ['id' => 68, 'lender_id' => Lender::WISR, 'hem_family_situation_id' => HemFamilySituation::PARTNERED_6_DEPENDANTS, 'created_at' => Date::now(), 'updated_at' => Date::now()],
             ['id' => 69, 'lender_id' => Lender::WISR, 'hem_family_situation_id' => HemFamilySituation::PARTNERED_7_DEPENDANTS, 'created_at' => Date::now(), 'updated_at' => Date::now()],
             ['id' => 70, 'lender_id' => Lender::WISR, 'hem_family_situation_id' => HemFamilySituation::PARTNERED_8_DEPENDANTS, 'created_at' => Date::now(), 'updated_at' => Date::now()],
-
         ]);
     }
 }

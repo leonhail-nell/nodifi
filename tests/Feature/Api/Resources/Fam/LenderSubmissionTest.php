@@ -22,7 +22,7 @@ final class LenderSubmissionTest extends SubmissionResources
     public function it_requires_an_external_data_in_array_format_when_creating(
         ?array $externalData,
         int $status,
-        ?array $returnedExternalData
+        ?array $returnedExternalData,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->create();

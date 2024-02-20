@@ -39,7 +39,7 @@ class GlassGuideClient implements Client
     public function __construct(
         private string $baseUrl,
         private string $username,
-        private string $password
+        private string $password,
     ) {
     }
 

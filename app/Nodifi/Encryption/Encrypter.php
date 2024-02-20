@@ -16,7 +16,7 @@ class Encrypter extends BaseEncrypter
 
     public function __construct(
         protected Repository $config,
-        protected Tenancy $tenancy
+        protected Tenancy $tenancy,
     ) {
         $this->tenant = $this->tenancy->tenant;
 

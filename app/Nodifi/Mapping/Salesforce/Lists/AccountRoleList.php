@@ -158,7 +158,6 @@ class AccountRoleList
             'Date_Registered_ABN__c' => $attributes['date-registered-abn'],
             'Date_Registered_GST__c' => $attributes['date-registered-gst'],
             'GST_Registered__c' => ($attributes['gst-registered'] == 'Yes') ? true : false,
-
         ];
     }
 
@@ -234,7 +233,6 @@ class AccountRoleList
             'Nature_of_Business1__c' => $attributes['nature-of-business'],
             'Date_Registered_ABN__c' => $attributes['date-registered-abn'],
             'Date_Registered_GST__c' => $attributes['date-registered-gst'],
-
         ];
     }
 }

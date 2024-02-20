@@ -20,7 +20,7 @@ class FinancialAccountTest extends TestCase
     public function it_maps_the_financial_institution_name(
         string $financialInstitution,
         ?string $financialInstitutionOther,
-        ?string $expected
+        ?string $expected,
     ): void {
         $this->assertSame($expected, (new FinancialAccount([
             '@FinancialInstitution' => $financialInstitution,

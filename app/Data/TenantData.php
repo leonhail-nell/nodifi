@@ -15,7 +15,7 @@ class TenantData extends Data
         public string $nodifiCloudUrl,
         public string $nodifiDataUrl,
         public ThemeData $theme,
-        public FeatureData $features
+        public FeatureData $features,
     ) {
     }
 

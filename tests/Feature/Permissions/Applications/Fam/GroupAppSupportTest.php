@@ -39,7 +39,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_read_a_resource(...func_get_args());
     }
@@ -55,7 +55,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_update_a_resource(...func_get_args());
     }
@@ -71,7 +71,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_delete_a_resource(...func_get_args());
     }
@@ -87,7 +87,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::cannot_read_resources_in_a_group_they_are_not_in(...func_get_args());
     }
@@ -103,7 +103,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::cannot_create_resources_in_a_group_they_are_not_in(...func_get_args());
     }
@@ -119,7 +119,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::cannot_update_resources_in_a_group_they_are_not_in(...func_get_args());
     }
@@ -135,7 +135,7 @@ final class GroupAppSupportTest extends GroupApp
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::cannot_delete_resources_in_a_group_they_are_not_in(...func_get_args());
     }

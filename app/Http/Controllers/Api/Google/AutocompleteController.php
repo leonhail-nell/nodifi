@@ -20,7 +20,7 @@ class AutocompleteController
     #[Response(SimpleAddress::class, isCollection: true)]
     public function __invoke(
         AutocompleteRequest $request,
-        GetAutocomplete $getAutocomplete
+        GetAutocomplete $getAutocomplete,
     ) {
         return $getAutocomplete($request->input('addressFragment'));
     }

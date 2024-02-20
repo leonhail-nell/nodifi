@@ -60,7 +60,6 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
     public function it_will_create_file_note(
         array $assisterSubmission,
     ): void {
-
         $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
 
         $application = Application::factory()->create();
@@ -94,5 +93,4 @@ class SalesforceEventSubscriberNonQueueTest extends TenantedTestCase
         yield 'Oppurnity Id only' => [['sf-opportunity' => 'oppurnity-id']];
         yield 'Lead Id only' => [['sf-lead' => 'lead-id']];
     }
-
 }

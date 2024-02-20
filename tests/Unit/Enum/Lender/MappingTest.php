@@ -75,7 +75,7 @@ class MappingTest extends TestCase
      */
     public function it_maps_a_native_enumeration(
         TestBasicFrequency|TestBackedFrequency $nodifi,
-        callable $lender
+        callable $lender,
     ) {
         EnumAssertions::assertSameEnum(
             $lender(),
@@ -90,7 +90,7 @@ class MappingTest extends TestCase
      */
     public function it_maps_from_a_native_enumeration(
         callable $lender,
-        TestBasicFrequency|TestBackedFrequency $nodifi
+        TestBasicFrequency|TestBackedFrequency $nodifi,
     ) {
         $this->assertSame($nodifi, $lender()->toNodifi());
     }

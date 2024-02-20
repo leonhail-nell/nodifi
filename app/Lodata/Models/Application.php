@@ -128,5 +128,4 @@ class Application extends NodifiApplication
     {
         return parent::group();
     }
-
 }

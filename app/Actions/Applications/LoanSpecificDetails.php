@@ -14,7 +14,6 @@ class LoanSpecificDetails
 
     public function __invoke(Application $application, LoanSpecificDetailsRequest $request)
     {
-
         $application->loan->forceFill(array_filter($request->only([
             'actual_lender_id',
             'actual_lender_reference',

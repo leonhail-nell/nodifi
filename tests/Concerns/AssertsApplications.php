@@ -18,7 +18,7 @@ trait AssertsApplications
         string $childType,
         string $childId,
         Part $kind,
-        ?int $priority = null
+        ?int $priority = null,
     ): void {
         $this->assertInstanceOf(ApplicationPart::class, $part);
         $this->assertEquals($childType, $part->child_partable_type);

@@ -15,7 +15,7 @@ class SimpleKycTreeReport
     use AuthorizesRequests;
 
     public function __construct(
-        private Client $client
+        private Client $client,
     ) {
     }
 

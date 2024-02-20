@@ -20,7 +20,7 @@ it('creates lenders from the consumer secured sheet', function (
     string $name,
     array $categories,
     array $assetTypes,
-    string $logo
+    string $logo,
 ) {
     App::make(ParseProductBible::class, [
         'config' => new DocumentConfig(
@@ -54,7 +54,7 @@ it('creates lenders from the consumer secured sheet', function (
 it('creates lenders from the consumer unsecured sheet', function (
     string $name,
     array $categories,
-    string $logo
+    string $logo,
 ) {
     App::make(ParseProductBible::class, [
         'config' => new DocumentConfig(

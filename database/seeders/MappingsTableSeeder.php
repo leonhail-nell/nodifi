@@ -39,7 +39,6 @@ class MappingsTableSeeder extends Seeder
         // Prefix the Mappings with the id of the Software the belong to
 
         return [
-
             // 1-*
             // salesforce-nodifi
 

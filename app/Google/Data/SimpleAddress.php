@@ -18,7 +18,7 @@ class SimpleAddress extends Data
     public function __construct(
         #[MapInputName('place_id')]
         public string $placeId,
-        public string $description
+        public string $description,
     ) {
     }
 

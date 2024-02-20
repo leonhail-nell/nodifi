@@ -19,7 +19,7 @@ it('returns full address', function (Address $address, string $expected): void {
 it('splits unit number and street number', function (
     Address $address,
     ?string $expectedUnitNumber,
-    ?string $expectedStreetNumber
+    ?string $expectedStreetNumber,
 ) {
     $this->assertSame($expectedUnitNumber, $address->unit_number);
     $this->assertSame($expectedStreetNumber, $address->street_number);
@@ -52,7 +52,7 @@ it('handles no street number for line one', function () {
 it('identifies outside australia', function (
     ?string $state,
     ?string $country,
-    bool $expected
+    bool $expected,
 ): void {
     $this->assertSame($expected, Address::make([
         'state' => $state,
@@ -115,7 +115,6 @@ dataset('itReturnsFullAddressProvider', function () {
             'state' => 'SA',
             'country' => 'Australia',
             'postcode' => '5000',
-
         ]),
         '266 Marion Road, Netley, SA, Australia, 5000',
     ];
@@ -127,7 +126,6 @@ dataset('itReturnsFullAddressProvider', function () {
             'state' => 'SA',
             'country' => 'Australia',
             'postcode' => '5000',
-
         ]),
         '266, Netley, SA, Australia, 5000',
     ];

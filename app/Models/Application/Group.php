@@ -197,7 +197,6 @@ class Group extends Model implements LodataReadonly
 
     public function usesUltimoCrm(): bool
     {
-
         return $this->crm === Crm::Ultimo;
     }
 

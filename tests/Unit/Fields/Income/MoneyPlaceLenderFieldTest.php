@@ -46,7 +46,6 @@ it('can access lender field data', function () {
 });
 
 it('can update lender field data', function () {
-
     $income = Income::factory()->create([
         'lender' => [
             'moneyPlace' => [

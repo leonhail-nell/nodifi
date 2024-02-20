@@ -16,49 +16,49 @@ use App\Http\Requests\Pages\GlassGuidePageRequest;
 class GlassGuideController
 {
     public function years(
-        GetYears $getYears
+        GetYears $getYears,
     ) {
         return $getYears();
     }
 
     public function manufacturers(
         GlassGuidePageRequest $request,
-        GetManufacturers $getManufacturers
+        GetManufacturers $getManufacturers,
     ) {
         return $getManufacturers($request);
     }
 
     public function models(
         GlassGuidePageRequest $request,
-        GetModels $getModels
+        GetModels $getModels,
     ) {
         return $getModels($request);
     }
 
     public function variants(
         GlassGuidePageRequest $request,
-        GetVariants $getVariants
+        GetVariants $getVariants,
     ) {
         return $getVariants($request);
     }
 
     public function autoDetails(
         GlassGuidePageRequest $request,
-        GetAutoDetails $getAutoDetails
+        GetAutoDetails $getAutoDetails,
     ) {
         return $getAutoDetails($request);
     }
 
     public function vehicleSpecification(
         GlassGuidePageRequest $request,
-        GetAutoDetailsSpecification $getAutoDetailsSpecification
+        GetAutoDetailsSpecification $getAutoDetailsSpecification,
     ) {
         return $getAutoDetailsSpecification($request);
     }
 
     public function kilometerAdjustment(
         GlassGuidePageRequest $request,
-        GetKilometersAdjustment $getKilometersAdjustment
+        GetKilometersAdjustment $getKilometersAdjustment,
     ) {
         return $getKilometersAdjustment($request);
     }

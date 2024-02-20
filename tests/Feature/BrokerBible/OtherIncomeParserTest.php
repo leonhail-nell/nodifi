@@ -19,7 +19,7 @@ uses(
 it('creates lenders from the consumer other income sheet', function (
     string $name,
     array $categories,
-    string $logo
+    string $logo,
 ): void {
     App::make(ParseProductBible::class, [
         'config' => new DocumentConfig(

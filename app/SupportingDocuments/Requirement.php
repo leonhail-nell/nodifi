@@ -20,7 +20,7 @@ abstract class Requirement implements Arrayable
     public function __construct(
         public readonly Application|Asset|Person $owner,
         public readonly ?Collection $documents = new Collection,
-        public readonly ?Person $primaryPerson = new Person
+        public readonly ?Person $primaryPerson = new Person,
     ) {
     }
 

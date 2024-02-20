@@ -98,6 +98,5 @@ class MyCrmApplicationController
         CalculationEngine::calculateValuesInApplication($application);
 
         return ApplicationResource::make($application->refresh());
-
     }
 }

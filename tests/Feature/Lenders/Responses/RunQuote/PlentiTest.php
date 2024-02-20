@@ -96,7 +96,7 @@ class PlentiTest extends TestCase
      * @dataProvider lessThanOneRatePlentiProvider
      */
     public function it_transforms_run_quote_request_from_plenti_but_returns_not_quotable(
-        string $fixture
+        string $fixture,
     ): void {
         $dto = RunQuoteResponse::fromPlenti(
             $this->fixture($fixture)

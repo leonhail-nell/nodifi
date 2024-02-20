@@ -47,7 +47,7 @@ class Money3ActualApplicationSubmissionTest extends Seeder
     private function seedApplication(
         User $user,
         string $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $loanType ??= LoanType::unsecured();
 

@@ -12,7 +12,7 @@ class Created implements ShouldSendWebhooks
 
     public function __construct(
         public EventLog $eventLog,
-        public string $eventName = 'eventlog.created'
+        public string $eventName = 'eventlog.created',
     ) {
     }
 }

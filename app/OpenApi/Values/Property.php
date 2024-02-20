@@ -19,7 +19,7 @@ readonly class Property
         public array $enum = [],
         public ?Schema $schema = null,
         public float|int|string|null $minimum = null,
-        public float|int|string|null $maximum = null
+        public float|int|string|null $maximum = null,
     ) {
     }
 

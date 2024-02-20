@@ -13,7 +13,7 @@ class CertificateAuthenticator implements Authenticator
      * @param  string  $certificate  Absolute path to PEM-formatted certificate.
      */
     public function __construct(
-        private string $certificate
+        private string $certificate,
     ) {
     }
 

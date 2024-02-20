@@ -9,7 +9,7 @@ use Laravel\Dusk\Page;
 class WithdrawApplicationPage extends Page
 {
     public function __construct(
-        private Application $application
+        private Application $application,
     ) {
     }
 

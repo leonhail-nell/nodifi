@@ -81,7 +81,7 @@ trait AuthorizesUsers
         string $action,
         string $resource,
         Collection $entityGroups,
-        Collection $entityUsers
+        Collection $entityUsers,
     ): bool {
         $level = $this->getPermissionLevel($user, $action, $resource);
 

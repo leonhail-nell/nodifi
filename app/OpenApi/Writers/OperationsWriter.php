@@ -13,7 +13,7 @@ class OperationsWriter
     public function __construct(
         private ParametersWriter $parametersWriter,
         private RequestBodyWriter $requestBodyWriter,
-        private ResponsesWriter $responsesWriter
+        private ResponsesWriter $responsesWriter,
     ) {
     }
 

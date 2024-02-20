@@ -9,7 +9,7 @@ use Monolog\LogRecord;
 class RequestTraceContextFormatter
 {
     public function __construct(
-        protected Request $request
+        protected Request $request,
     ) {
     }
 

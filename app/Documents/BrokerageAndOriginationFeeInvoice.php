@@ -36,7 +36,7 @@ class BrokerageAndOriginationFeeInvoice implements Document, CanGeneratePdf
         private string $accountName,
         private string $accountBsb,
         private string $accountNumber,
-        private bool $isDraft = false
+        private bool $isDraft = false,
     ) {
         $this->primaryApplicant = $application->primaryApplicantType() === ApplicantType::business()->value
             ? $application->primaryBusiness()

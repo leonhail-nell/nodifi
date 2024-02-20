@@ -52,7 +52,6 @@ class CreateSignRequest extends BoxRequest implements HasBody
         ];
 
         return $data;
-
     }
 
     private function signers(): Collection

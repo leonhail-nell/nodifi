@@ -64,7 +64,6 @@ final class UploadMultipleDocument extends ApplicationSubmission
 
             throw LoanApplicationException::unableToUploadDocument($error);
         }
-
     }
 
     protected function collectFiles(): Collection

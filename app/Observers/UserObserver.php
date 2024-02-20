@@ -15,6 +15,5 @@ class UserObserver
             $user->isDirty('active') && $user->active === 0,
             $user
         );
-
     }
 }

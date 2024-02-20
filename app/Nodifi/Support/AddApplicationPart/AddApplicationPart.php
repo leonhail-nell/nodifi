@@ -30,7 +30,7 @@ class AddApplicationPart
     protected ?int $priority = null;
 
     public function __construct(
-        protected Application $application
+        protected Application $application,
     ) {
         throw_if(
             is_null($application->loan),

@@ -43,7 +43,6 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 $this->lenderSubmission,
                 $traveler->getMoneyPlaceApplicationId()
             );
-
         } catch (Throwable $e) {
             if ($e instanceof ValidationException) {
                 // A ValidationException here means that we failed to create a DTO before

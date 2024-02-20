@@ -13,7 +13,7 @@ class GetReport extends Request
     public function __construct(
         private string $applicationId,
         private string $hash,
-        private ReportType $type
+        private ReportType $type,
     ) {
     }
 

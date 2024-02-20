@@ -22,7 +22,7 @@ class UpdateBrandConfig
         string $logo,
         string $primaryColour,
         string $secondaryColour,
-        string $tertiaryColour
+        string $tertiaryColour,
     ): void {
         throw_unless(
             $this->validateColours($primaryColour, $secondaryColour, $tertiaryColour),

@@ -44,7 +44,7 @@ abstract class BaseCreateApplication
         Models\Application $application,
         Kinds\Loan $kind,
         bool $forBusinessPurposes,
-        LoanType $loanType
+        LoanType $loanType,
     ): Loan|null {
         return $application->loan()->save(Loan::make()->forceFill([
             'kind_id' => (string) $kind,
@@ -55,7 +55,7 @@ abstract class BaseCreateApplication
 
     protected function attachPerson(
         Models\Application $application,
-        Kinds\Person $person
+        Kinds\Person $person,
     ): Models\Person|null {
         return tap(Models\Person::make([
             'kind_id' => (string) $person,
@@ -64,7 +64,7 @@ abstract class BaseCreateApplication
 
     protected function attachBusiness(
         Models\Application $application,
-        Kinds\Business $kind
+        Kinds\Business $kind,
     ): Models\Business|null {
         return tap(Models\Business::make([
             'kind_id' => (string) $kind,

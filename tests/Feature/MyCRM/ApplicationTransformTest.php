@@ -300,7 +300,6 @@ class ApplicationTransformTest extends TenantedTestCase
             ->assertSuccessful();
 
         $this->assertEquals('Motor Vehicle', $response->json('data.security-type'));
-
     }
 
     /** @test */

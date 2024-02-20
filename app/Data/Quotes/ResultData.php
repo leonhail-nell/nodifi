@@ -71,7 +71,7 @@ class ResultData extends Data implements HasOpenApiSchema
         string $lenderQuoteAlgorithmSlug,
         string $lenderSlug,
         float $amountRequired,
-        array $quoteResultLender
+        array $quoteResultLender,
     ): ResultData {
         return new self(
             $lenderSlug,

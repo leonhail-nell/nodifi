@@ -14,7 +14,7 @@ class ComparisonRate
         private int $termInMonths,
         private Money $monthlyPayment,
         private Money $loanAmount,
-        private float $balloon = 0
+        private float $balloon = 0,
     ) {
     }
 

@@ -149,7 +149,6 @@ class Bid extends Model
 
     public function bidFilename(): Attribute
     {
-
         return Attribute::make(
             get: function ($value) {
                 $borrowers = $this->borrowers()->first();
@@ -162,7 +161,6 @@ class Bid extends Model
                 ]);
             }
         );
-
     }
 
     public function borrowers(): Collection

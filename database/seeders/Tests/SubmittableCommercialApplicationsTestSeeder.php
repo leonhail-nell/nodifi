@@ -56,7 +56,7 @@ class SubmittableCommercialApplicationsTestSeeder extends Seeder
     protected function seedApplication(
         string $guid,
         LenderSlug $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $loanType ??= LoanType::assetFinance();
         $purchasePrice = 88296;

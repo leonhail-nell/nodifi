@@ -141,7 +141,6 @@ class LeadDataList
             'GST_Registered__c' => ($attributes['gst-registered'] == 'Yes') ? true : false,
             'Last_Income_Tax_Return_Available__c' => $attributes['last-tax-return-available'],
             'Nature_of_Business__c' => $attributes['nature-of-business'],
-
         ];
     }
 
@@ -154,7 +153,6 @@ class LeadDataList
         $number_of_dependants = (! empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
-
             'Email' => $attributes['email'],
             'FirstName' => $attributes['first-name'],
             'LastName' => $attributes['last-name'],
@@ -183,7 +181,6 @@ class LeadDataList
             'Primary_Employment_Start_Date__c' => $this->primary_income['attributes']['start-date'] ?? null,
             'Primary_Employment_Situation__c' => $this->primary_income['attributes']['income-situation'] ?? null,
             'Referral_Type__c' => $this->app->salesforce_referral_type,
-
         ];
     }
 
@@ -196,7 +193,6 @@ class LeadDataList
         $number_of_dependants = (! empty($attributes['number-of-dependants'])) ? $attributes['number-of-dependants'] : 0;
 
         return [
-
             'Secondary_Email__c' => $attributes['email'],
             'Secondary_First_Name__c' => $attributes['first-name'],
             'Secondary_Last_Name__c' => $attributes['last-name'],
@@ -219,7 +215,6 @@ class LeadDataList
             'Secondary_Visa_Sub_Class__c' => Helpers::getVisa($attributes['visa']),
             'Secondary_Employment_Start_Date__c' => ($this->secondary_income != null) ? $this->secondary_income['attributes']['start-date'] : null,
             'Secondary_Employment_Situation__c' => ($this->secondary_income != null) ? $this->secondary_income['attributes']['income-situation'] : null,
-
         ];
     }
 
@@ -242,7 +237,6 @@ class LeadDataList
         $terms = $this->formatTermsAndCommitments($commitments);
 
         return [
-
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
             'Loan_Type__c' => $loan_type,
             'Bypass_Dupecheck__c' => true,
@@ -275,7 +269,6 @@ class LeadDataList
             'Scenario__c' => data_get($this->sub?->external_data, 'sf-case'),
             'LeadSource' => $otherLeadSource,
             'Accepted_Nodifi_Terms__c' => $terms,
-
         ];
     }
 

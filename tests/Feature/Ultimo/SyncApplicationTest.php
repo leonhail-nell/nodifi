@@ -63,7 +63,6 @@ it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
     $application->update(['status' => ApplicationStatus::approved()]);
 
     $sync ? Bus::assertDispatched(SyncApplicationToUltimo::class) : Bus::assertNotDispatched(SyncApplicationToUltimo::class);
-
 })->with('crmDataProvider');
 
 dataset('crmDataProvider', function () {
@@ -76,5 +75,4 @@ dataset('crmDataProvider', function () {
         'crm' => Crm::Ultimo,
         'sync' => true,
     ];
-
 });

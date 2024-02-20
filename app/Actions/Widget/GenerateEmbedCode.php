@@ -14,7 +14,7 @@ use RuntimeException;
 class GenerateEmbedCode
 {
     public function __construct(
-        private ConfigRepository $config
+        private ConfigRepository $config,
     ) {
     }
 

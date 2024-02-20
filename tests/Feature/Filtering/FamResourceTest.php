@@ -38,7 +38,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create();
 
@@ -57,7 +57,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create();
 
@@ -77,7 +77,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create();
 
@@ -106,7 +106,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create();
 
@@ -135,7 +135,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create();
 
@@ -163,7 +163,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create();
 
@@ -191,7 +191,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create(['id' => '123']);
 
@@ -210,7 +210,7 @@ final class FamResourceTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $entity = $model::factory()->create(['id' => '123']);
 

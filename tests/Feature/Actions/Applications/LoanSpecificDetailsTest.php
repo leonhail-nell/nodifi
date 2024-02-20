@@ -32,5 +32,4 @@ it('updates loan specific details', function (): void {
     $application = $loan->application;
 
     $this->assertEquals(2, $application->loan->actual_lender_id);
-
 });

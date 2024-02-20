@@ -29,7 +29,7 @@ class AutoDetailsData extends Data
         public int $averageKilometers = 0,
         public int $averageKilometersFor = 0,
         public int $averageKilometersThen = 0,
-        public int $calculatedKilometers = 0
+        public int $calculatedKilometers = 0,
     ) {
     }
 

@@ -17,7 +17,7 @@ class OpenApiWriter
     public function __construct(
         private OperationsWriter $operationsWriter,
         private SchemasWriter $schemasWriter,
-        private TagsWriter $tagsWriter
+        private TagsWriter $tagsWriter,
     ) {
     }
 
@@ -29,7 +29,7 @@ class OpenApiWriter
         string $description,
         string $server,
         array $auth,
-        Collection $routes
+        Collection $routes,
     ): array {
         return [
             'openapi' => self::OPENAPI_VERSION,

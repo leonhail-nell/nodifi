@@ -13,7 +13,7 @@ abstract class AuthenticatedLenderRequest extends LenderRequest
 
     public function __construct(
         LenderSubmission $submission,
-        ?Credentials $credentials = null
+        ?Credentials $credentials = null,
     ) {
         $this->credentials = $credentials ?: Credentials::forApplication($submission->application);
 

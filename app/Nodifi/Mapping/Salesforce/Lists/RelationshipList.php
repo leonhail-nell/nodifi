@@ -119,7 +119,6 @@ class RelationshipList
             'Relationship_Type__c' => $this->transformRelationshipType($role_type, $role_record_type_id),
             'Master_Account__c' => $related_parent_account,
             'Associated_Account__c' => $related_child_account,
-
         ];
     }
 

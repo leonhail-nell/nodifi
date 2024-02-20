@@ -60,7 +60,7 @@ abstract class BaseApi
         ?string $lenderSlug = null,
         protected ?Encrypter $encrypter = null,
         protected ?User $authenticatedUser = null,
-        protected ?LenderSubmission $lenderSubmission = null
+        protected ?LenderSubmission $lenderSubmission = null,
     ) {
         $this->encrypter ??= App::make(Encrypter::class);
 

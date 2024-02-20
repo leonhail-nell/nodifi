@@ -41,7 +41,7 @@ class StateMethodTest extends TenantedTestCase
     private function stateMethodRequest(
         Application $application,
         string $method,
-        bool $expected
+        bool $expected,
     ) {
         $stateMethod = new StateMethod($application, currentStep: 1, currentStatus: 'Valid');
 

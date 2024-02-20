@@ -26,7 +26,7 @@ class DownloadBasController
     public function __invoke(
         BasCalculatorRequest $request,
         BasCalculator $basCalculator,
-        Documents $documents
+        Documents $documents,
     ) {
         return $documents
             ->generatePdf(new BusinessActivityStatement(

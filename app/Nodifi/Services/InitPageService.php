@@ -75,7 +75,7 @@ class InitPageService extends Service
         Model $resource,
         array $exceptFields = [],
         ?string $resourceType = null,
-        ?string $customType = null
+        ?string $customType = null,
     ): array {
         if (! $resource) {
             return [];

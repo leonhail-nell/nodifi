@@ -17,7 +17,7 @@ class FinancialObjectsTotalCalculationTest extends TestCase
     public function it_handles_monthly_value_and_frequency_for_expenses(
         ?float $amount,
         ?string $frequency,
-        float $expected
+        float $expected,
     ): void {
         $monthlyValue = $this->getMonthlyValue($amount, $frequency);
 

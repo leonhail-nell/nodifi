@@ -42,7 +42,7 @@ class AssociateLiabilities extends LixiAction
     private function associateLiability(
         LixiLiability $lixiLiability,
         Expense $expense,
-        Liability $liability
+        Liability $liability,
     ): void {
         [$people, $businesses] = $lixiLiability->ownership()->keys()
             ->filter(fn ($party) => $this->hasFamResource($party))

@@ -10,7 +10,7 @@ use Spatie\LaravelData\Data;
 class VariantData extends Data
 {
     public function __construct(
-        public string $name
+        public string $name,
     ) {
     }
 

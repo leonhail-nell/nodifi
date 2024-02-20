@@ -29,7 +29,7 @@ final class SubmitQuoteRequest extends AuthenticatedLenderRequest implements Sho
 
     public function __construct(
         LenderSubmission $submission,
-        protected string $accessToken
+        protected string $accessToken,
     ) {
         parent::__construct($submission);
     }

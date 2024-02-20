@@ -18,7 +18,6 @@ it('correctly maps income', function () {
             Income::fromModel($this->application->primaryApplicant()->incomes->first())->toArray(),
             ['owners', 'employmentId']
         )
-
     )->toMatchSnapshot();
 });
 

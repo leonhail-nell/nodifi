@@ -14,7 +14,7 @@ class CustomerData extends Data
     public function __construct(
         public string $name,
         public ?AddressData $address,
-        public string $abn = ''
+        public string $abn = '',
     ) {
     }
 

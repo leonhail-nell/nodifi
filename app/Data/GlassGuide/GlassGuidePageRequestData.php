@@ -14,7 +14,7 @@ class GlassGuidePageRequestData extends Data
         public Optional|string $manufacturer,
         public Optional|string $model,
         public Optional|string $variant,
-        public Optional|string $nvic
+        public Optional|string $nvic,
     ) {
     }
 }

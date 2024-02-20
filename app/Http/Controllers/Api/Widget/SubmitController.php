@@ -19,7 +19,7 @@ class SubmitController extends Controller
         SubmitRequest $request,
         Secrets $secrets,
         ConvertToApplication $convertToApplication,
-        UpdateLeadFromTarget $updateLeadFromTarget
+        UpdateLeadFromTarget $updateLeadFromTarget,
     ) {
         $application = $convertToApplication(
             $request->quoteSetting(),

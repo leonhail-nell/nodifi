@@ -299,9 +299,7 @@ class EquifaxService extends Service
         $isProduction = config('equifax.mode') == 'production';
 
         return [
-
             'soapenv:Header' => [
-
                 '@attributes' => [
                     'xmlns:wsa' => 'http://www.w3.org/2005/08/addressing',
                 ],
@@ -314,28 +312,22 @@ class EquifaxService extends Service
                         'wsse:Username' => config('equifax.username'),
                         'wsse:Password' => config('equifax.password'),
                     ],
-
                 ],
                 'wsa:To' => 'https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0',
                 'wsa:Action' => 'http://vedaxml.com/score-seeker/EnquiryRequest',
             ],
 
             'soapenv:Body' => [
-
                 'scor:request' => [
-
                     'scor:enquiry-header' => [
-
                         'scor:client-reference' => $isProduction ? $this->application->guid : 'my-ref-101',
                         'scor:operator-id' => $isProduction ? '00590000000GR15' : 'I1N3',
                         'scor:operator-name' => $isProduction ? 'Luke Caesar' : 'Adam Hills',
                         'scor:permission-type-code' => 'XY',
                         'scor:product-data-level-code' => 'C',
-
                     ],
 
                     'scor:score-type' => [
-
                         'scor:what-if' => [
                             'scor:requested-scores' => [
                                 'scor:scorecard-id' => 'EA_2.0_XY_CR_SCSK',
@@ -355,16 +347,13 @@ class EquifaxService extends Service
                     ],
 
                     'scor:subject-identity' => [
-
                         'scor:current-name' => [
                             'scor:family-name' => $isProduction ? $this->person->last_name : 'Hunt',
                             'scor:first-given-name' => $isProduction ? $this->person->first_name : 'Matthew',
                         ],
 
                         'scor:addresses' => [
-
                             $isProduction ? $this->addressArr() : $this->testaddressArr(),
-
                         ],
 
                         'scor:drivers-licence' => [
@@ -375,14 +364,11 @@ class EquifaxService extends Service
                         'scor:date-of-birth' => $isProduction ? $this->person?->date_of_birth?->format('Y-m-d') : '1970-01-26',
 
                         'scor:employment' => [
-
                             'scor:employer' => [
-
                                 '@attributes' => [
                                     'type' => 'C',
                                 ],
                                 'scor:name' => $isProduction ? $this->employerName : 'DATA FISH PTY LTD',
-
                             ],
                         ],
                     ],

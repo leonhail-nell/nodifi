@@ -22,7 +22,7 @@ class WsSecurityHeaders extends DataTransferObject
     public const TYPE_PASSWORD_DIGEST = 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest';
 
     public function __construct(
-        public readonly PasswordDigest $digest
+        public readonly PasswordDigest $digest,
     ) {
     }
 

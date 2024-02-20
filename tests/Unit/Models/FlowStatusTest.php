@@ -42,5 +42,4 @@ class FlowStatusTest extends TenantedTestCase
         $this->assertSame('b2c-consumer-asset-4', $application->flowStatuses->first()->flow->slug);
         $this->assertCount(0, FlowStatus::notb2c()->get());
     }
-
 }

@@ -45,7 +45,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         Box $box,
         Documents $documents,
         PrivacyForApplicant $privacyForApplicant,
-        ActionsCreditGuideAndQuote $creditGuideAndQuote
+        ActionsCreditGuideAndQuote $creditGuideAndQuote,
     ) {
         throw_if(
             is_null($this->privacyDisclosure),

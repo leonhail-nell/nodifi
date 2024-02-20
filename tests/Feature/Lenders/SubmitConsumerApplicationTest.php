@@ -67,7 +67,7 @@ it('submits a consumer application', function (
     string $connectorTypeSlug,
     callable $target,
     array $fixture,
-    ?string $fileName = null
+    ?string $fileName = null,
 ) {
     Saloon::fake($fixture);
 
@@ -170,7 +170,7 @@ it('fails when sent with invalid request', function (
     string $connectorTypeSlug,
     callable $target,
     array $fixture,
-    ?string $fileName = null
+    ?string $fileName = null,
 ) {
     $application = Application::firstWhere('guid', $applicationGuid);
     $application->lenderSubmissions()->delete();

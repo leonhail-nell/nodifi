@@ -243,7 +243,7 @@ class KycApplicationControllerTest extends TenantedTestCase
      * @dataProvider invalidCreateStatusProvider
      */
     public function it_cannot_create_an_application_for_an_incomplete_app(
-        LookupStatus $status
+        LookupStatus $status,
     ) {
         Passport::actingAs($actor = $this->resolveActor('user'));
 

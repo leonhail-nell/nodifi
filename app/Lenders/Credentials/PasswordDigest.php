@@ -28,7 +28,7 @@ final readonly class PasswordDigest
     public function __construct(
         public string $username,
         string $password,
-        ?callable $generator = null
+        ?callable $generator = null,
     ) {
         $this->nonce = $generator ? $generator() : (new Secure)->generate();
         $this->timestamp = $this->generateCreatedTimestamp();

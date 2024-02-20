@@ -15,7 +15,6 @@ it('correctly maps residential asset', function () {
             ResidentialAsset::fromModel($this->application->primaryApplicant()->assets->first->isOwnerOccupied())->toArray(),
             ['owners']
         )
-
     )->toMatchSnapshot();
 });
 

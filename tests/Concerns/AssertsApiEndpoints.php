@@ -27,7 +27,7 @@ trait AssertsApiEndpoints
         string $route,
         User $userToAuthenticate,
         array $payload,
-        array $errorFields
+        array $errorFields,
     ) {
         $this
             ->json($method, $route, $payload, $this->authenticateAs($userToAuthenticate))

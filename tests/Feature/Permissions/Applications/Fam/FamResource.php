@@ -118,7 +118,7 @@ abstract class FamResource extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
@@ -137,7 +137,7 @@ abstract class FamResource extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 
@@ -171,7 +171,7 @@ abstract class FamResource extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $related = $this->attachRelationship($resource, $method, application: null, model: $model);
 

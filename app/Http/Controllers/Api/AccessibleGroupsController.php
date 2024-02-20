@@ -11,7 +11,7 @@ class AccessibleGroupsController
 {
     public function __invoke(
         Request $request,
-        GetAccessibleGroups $getAccessibleGroups
+        GetAccessibleGroups $getAccessibleGroups,
     ) {
         return $getAccessibleGroups(
             $request->user(),

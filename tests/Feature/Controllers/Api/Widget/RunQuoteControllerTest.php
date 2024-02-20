@@ -443,7 +443,6 @@ class RunQuoteControllerTest extends WidgetController
         ];
 
         yield 'Residential Move in Date is not Date' => [
-
             array_merge(static::$params, [
                 'residential_move_in_date' => '2022/10',
             ]),

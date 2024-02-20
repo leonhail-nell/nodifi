@@ -17,7 +17,7 @@ class CreateApplication extends Request
         private string $abn,
         private string $acn,
         private ApplicationResponseType $responseType = ApplicationResponseType::Verbose,
-        private ?string $pcn = null
+        private ?string $pcn = null,
     ) {
     }
 

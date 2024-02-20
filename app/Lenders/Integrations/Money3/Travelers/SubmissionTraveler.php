@@ -26,7 +26,7 @@ final class SubmissionTraveler
     protected ?string $lastFile = null;
 
     public function __construct(
-        protected LenderSubmission $submission
+        protected LenderSubmission $submission,
     ) {
         $this->application = $submission->application;
     }

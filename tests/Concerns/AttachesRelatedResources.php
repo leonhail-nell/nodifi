@@ -28,7 +28,7 @@ trait AttachesRelatedResources
         string $resource,
         string $relationship,
         ?Application $application,
-        string $model
+        string $model,
     ): Model {
         $application ??= $this->application;
         $override = 'attach'.Str::studly($relationship);

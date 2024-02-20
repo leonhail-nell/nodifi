@@ -21,7 +21,7 @@ class Request
         public string|array $schema = [],
         public string $description = '',
         public string $type = 'application/json',
-        public bool $isCollection = false
+        public bool $isCollection = false,
     ) {
         throw_if(
             is_string($schema) && ! is_a($schema, HasOpenApiSchema::class, true),

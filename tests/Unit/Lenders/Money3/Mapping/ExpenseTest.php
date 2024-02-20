@@ -23,7 +23,6 @@ it('correctly maps expense', function () {
             Expense::fromModel($expense)->toArray(),
             ['owners', 'id']
         )
-
     )->toMatchSnapshot();
 });
 

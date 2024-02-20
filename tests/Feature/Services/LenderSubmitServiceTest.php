@@ -848,7 +848,7 @@ it('will send an email if has an error in pre load api', function (
     string $lender,
     string $withLender,
     string $applicationType,
-    $lenderClass
+    $lenderClass,
 ): void {
     $this->mockGuzzle([
         new Response(200),

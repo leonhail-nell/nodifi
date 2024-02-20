@@ -91,7 +91,7 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
         string $guid,
         string $lenderSlug,
         LenderSlug $lender,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         // Advance time slightly on each call to avoid snowflake collisions
         $this->travel(1)->second();
@@ -701,7 +701,6 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
                 'end_date' => null,
                 'gross_annual_income' => 100000,
                 'net_monthly_amount' => $netMonthlyAmount,
-
             ])
         );
         $primaryBusiness->incomes()->save(
@@ -738,7 +737,6 @@ abstract class SubmittableConsumerApplicationsTestSeeder extends Seeder
 
         //for finance one application
         if ($lenderSlug == 'api-finance-one') {
-
             //Reference
             $application->references()->save(
                 Reference::factory()->accountant()->create()

@@ -17,7 +17,6 @@ class UsersTableSeeder extends UserSeeder
              */
 
             return [
-
                 // ON PRODUCTION !!! - we will only ever seed the 1 admin user.
 
                 // We will then use that user to add other uses via the API (either via Postman or integration)
@@ -50,7 +49,6 @@ class UsersTableSeeder extends UserSeeder
              */
 
             return [
-
                 // nodifi data admin user (for making calls to this API from the codebase)
 
                 [

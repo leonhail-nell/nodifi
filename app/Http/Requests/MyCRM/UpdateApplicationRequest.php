@@ -30,6 +30,5 @@ class UpdateApplicationRequest extends FormRequest
         }
 
         return [];
-
     }
 }

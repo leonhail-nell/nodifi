@@ -48,7 +48,6 @@ it('updates the privacy disclosure once signed', function () {
     ])->assertOk();
 
     $this->assertEquals(Date::now(), $privacyDisclosure->refresh()->signed_at);
-
 });
 
 function signBoxWebhookContent(string $content = '', string $timestamp = '2020-01-01'): string

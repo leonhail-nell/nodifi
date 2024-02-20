@@ -28,7 +28,7 @@ it('can handle the different known cases of streetNumber values', function (Data
 it('can handle the different known cases of streetName and streetType values', function (
     AddressComponent $component,
     string $expectedName,
-    string $expectedType
+    string $expectedType,
 ) {
     $place = Place::from([
         'id' => 'Place ID Hash String',

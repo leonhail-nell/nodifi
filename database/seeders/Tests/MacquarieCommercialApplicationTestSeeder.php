@@ -64,7 +64,7 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
         User $user,
         string $guid,
         string $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $loanType ??= LoanType::assetFinance();
 
@@ -439,7 +439,6 @@ class MacquarieCommercialApplicationTestSeeder extends Seeder
                 'financial_institution' => 'AMP',
                 'end_date' => '2009-08-06',
             ])
-
         );
 
         $liability3 = $trusteePerson->liabilities()->save(

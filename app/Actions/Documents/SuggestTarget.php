@@ -14,7 +14,7 @@ class SuggestTarget
     public function __invoke(
         BrokerageAndOriginationInvoiceType $invoiceType,
         LenderSlug $lender,
-        Application $application
+        Application $application,
     ): BrokerageAndOriginationInvoiceTarget {
         return match ($invoiceType) {
             BrokerageAndOriginationInvoiceType::Brokerage => $this->targetForBrokerageInvoice($lender, $application),

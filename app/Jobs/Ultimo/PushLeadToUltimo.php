@@ -32,7 +32,6 @@ class PushLeadToUltimo implements ShouldQueue
         config()->set('forrest.credentials', $config);
 
         $this->application = $lead->application;
-
     }
 
     public function handle(): void

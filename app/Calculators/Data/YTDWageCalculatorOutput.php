@@ -12,7 +12,7 @@ class YTDWageCalculatorOutput extends Data
     public function __construct(
         public Money $amountPerCycle,
         public Money $annualisedAmount,
-        public Money $ytdMonthly
+        public Money $ytdMonthly,
     ) {
     }
 }

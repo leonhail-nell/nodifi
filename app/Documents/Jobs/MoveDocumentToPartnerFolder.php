@@ -28,6 +28,5 @@ class MoveDocumentToPartnerFolder implements ShouldQueue
         // dwonload sign log
         // merge
         // upload to partner folder
-
     }
 }

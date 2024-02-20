@@ -51,7 +51,7 @@ it('determines if a lookup is complete', function () {
 
 it('determines if a lookup is finalised', function (
     LookupStatus $lookupStatus,
-    bool $isFinalised
+    bool $isFinalised,
 ) {
     $this->assertSame($isFinalised, KycLookup::factory()->make([
         'status' => $lookupStatus,

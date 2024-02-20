@@ -17,6 +17,5 @@ class NovaTwoFa extends TwoFa
         }
 
         return parent::handle($request, $next);
-
     }
 }

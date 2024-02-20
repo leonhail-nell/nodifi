@@ -28,10 +28,8 @@ class LeadToRelatedData extends ApplicationData
         }
 
         $finalJSONList = [
-
             [
                 'application' => [
-
                     'attributes' => [
                         'type' => 'Application__c',
                     ],
@@ -42,7 +40,6 @@ class LeadToRelatedData extends ApplicationData
             [
                 'accountList' => [
                     [
-
                         'attributes' => [
                             'type' => 'Account',
                         ],
@@ -59,7 +56,6 @@ class LeadToRelatedData extends ApplicationData
             [
                 'roleList' => [
                     [
-
                         'attributes' => [
                             'type' => 'Role__c',
                         ],
@@ -76,7 +72,6 @@ class LeadToRelatedData extends ApplicationData
                     ],
                 ],
             ],
-
         ];
 
         return json_encode($finalJSONList);

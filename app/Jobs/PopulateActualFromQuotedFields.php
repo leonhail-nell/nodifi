@@ -17,7 +17,7 @@ class PopulateActualFromQuotedFields implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
-        public Loan $loan
+        public Loan $loan,
     ) {
     }
 

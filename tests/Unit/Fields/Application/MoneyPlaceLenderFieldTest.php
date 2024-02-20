@@ -35,7 +35,6 @@ it('can access lender field data', function () {
 });
 
 it('can update lender field data', function () {
-
     $application = Application::factory()->create([
         'lender' => [
             'moneyPlace' => [

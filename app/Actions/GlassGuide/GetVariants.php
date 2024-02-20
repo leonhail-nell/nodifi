@@ -15,7 +15,7 @@ class GetVariants
     public function __construct(
         private Client $client,
         private CacheRepository $cache,
-        private ConfigRepository $config
+        private ConfigRepository $config,
     ) {
     }
 

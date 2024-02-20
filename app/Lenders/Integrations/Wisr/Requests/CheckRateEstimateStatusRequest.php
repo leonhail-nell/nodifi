@@ -23,7 +23,7 @@ final class CheckRateEstimateStatusRequest extends AuthenticatedLenderRequest
 
     public function __construct(
         LenderSubmission $submission,
-        protected string $wisrApplicationId
+        protected string $wisrApplicationId,
     ) {
         parent::__construct($submission);
     }

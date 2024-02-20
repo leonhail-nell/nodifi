@@ -10,7 +10,7 @@ use function DDTrace\current_context; // @phpstan-ignore-line
 class DataDogContextFormatter
 {
     public function __construct(
-        protected Application $application
+        protected Application $application,
     ) {
     }
 

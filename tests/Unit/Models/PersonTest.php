@@ -431,7 +431,7 @@ it('identifies three years employment', function (
     string $currentStartDate,
     string $previousStartDate,
     string $endDate,
-    bool $expected
+    bool $expected,
 ): void {
     Date::setTestNow('2023-10-26');
     $person = Person::factory()->create();

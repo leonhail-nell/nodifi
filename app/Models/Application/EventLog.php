@@ -107,7 +107,6 @@ class EventLog extends Model
 
     public static function log(string $eventName, array $metadata): void
     {
-
         if (! ($event = Event::firstWhere('name', $eventName))) {
             return;
         }

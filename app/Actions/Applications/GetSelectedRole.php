@@ -22,7 +22,6 @@ class GetSelectedRole
 {
     public function __invoke(RolesPageRequest $request, Application $application): ?Collection
     {
-
         if ($request->missing('selected.type') || $request->missing('selected.id')) {
             return null;
         }
@@ -59,7 +58,6 @@ class GetSelectedRole
                 ->put('people', PersonData::collection($expense->people))
             ))
             ->put('totalExpenses', TotalExpensesData::from($person->expenses));
-
     }
 
     private function fromBusinessData(Application $application, int $id): ?Collection

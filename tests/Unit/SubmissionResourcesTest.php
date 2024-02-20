@@ -42,7 +42,7 @@ class SubmissionResourcesTest extends TenantedTestCase
      */
     public function it_can_update_a_single_property_in_nested_object_in_external_data(
         ?string $submissionResource,
-        string $model
+        string $model,
     ): void {
         $submission = $model::factory()->create([
             'external_data' => [

@@ -188,7 +188,6 @@ trait AppPDF
     public static function mapAsetsLiabilities($asset, $liability, $resource, $ownerType, $model = 'Asset'): array
     {
         return [
-
             'Id' => $resource->id ?? null,
             'Type' => Helpers::getKindName($model, $resource->kind->id ?? null),
             'Owners' => self::getOwners($resource, $ownerType),
@@ -199,7 +198,6 @@ trait AppPDF
             'Monthly Payment' => self::getLiabilityMonthlyPayment($liability) ?? 0,
             'Credit Limit' => $liability->credit_limit ?? 0,
             'Year Make Model' => self::getCarDetails($asset ?? null),
-
         ];
     }
 
@@ -590,7 +588,6 @@ trait AppPDF
     public static function getRoleDetailedInfoToMap()
     {
         return [
-
             'Personal' => [
                 'first_name' => 'string',
                 'middle_name' => 'string',
@@ -622,7 +619,6 @@ trait AppPDF
                 'bankruptcy_declared_date' => 'date',
                 'bankruptcy_discharged_date' => 'date',
             ],
-
         ];
     }
 

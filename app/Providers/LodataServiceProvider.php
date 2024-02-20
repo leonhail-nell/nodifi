@@ -29,6 +29,5 @@ class LodataServiceProvider extends ServiceProvider
             (new EloquentEntitySet(User::class))->discover();
             (new EloquentEntitySet(Group::class))->discover();
         });
-
     }
 }

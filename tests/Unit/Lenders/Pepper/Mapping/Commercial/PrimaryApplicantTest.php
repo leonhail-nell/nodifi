@@ -180,7 +180,6 @@ it('handles invalid industry', function () {
     $applicant = PrimaryApplicant::fromApplication($app);
 
     expect($applicant->industry)->toBeNull();
-
 });
 
 it('correctly maps pepper industry', function () {

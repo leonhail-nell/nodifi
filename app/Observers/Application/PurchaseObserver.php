@@ -11,7 +11,6 @@ class PurchaseObserver
     public function updated(Purchase $purchase): void
     {
         if ($purchase->isDirty()) {
-
             $purchase->required_loan_amount = $purchase->recalculated_required_loan_amount;
 
             $purchase->application?->loan?->update([

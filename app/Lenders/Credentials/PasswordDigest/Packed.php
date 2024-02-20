@@ -13,7 +13,7 @@ readonly class Packed
     public function __construct(
         string $nonce,
         string $timestamp,
-        string $password
+        string $password,
     ) {
         $this->nonce = pack('Z*', $nonce);
         $this->timestamp = pack('a*', $timestamp);

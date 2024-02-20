@@ -11,7 +11,7 @@ class AccessibleUsersController
 {
     public function __invoke(
         Request $request,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return $getAccessibleUsers(
             $request->user(),

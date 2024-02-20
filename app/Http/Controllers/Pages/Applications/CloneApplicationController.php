@@ -13,7 +13,7 @@ class CloneApplicationController extends Controller
 {
     public function __invoke(
         Application $application,
-        CloneApplication $cloneApplication
+        CloneApplication $cloneApplication,
     ) {
         $this->authorize('update', $application);
 

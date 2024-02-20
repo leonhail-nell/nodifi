@@ -24,7 +24,7 @@ class Response
         public string $description = '',
         public string $type = 'application/json',
         public bool $isCollection = false,
-        public bool $isPaginated = false
+        public bool $isPaginated = false,
     ) {
         throw_if(
             is_string($schema) && ! is_a($schema, HasOpenApiSchema::class, true),

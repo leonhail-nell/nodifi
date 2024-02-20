@@ -26,7 +26,6 @@ it('correctly maps nbs application', function () {
 
 it('returns financial income only if non primary applicant', function () {
     collect($this->application->people->reject->isSecondaryApplicant())->map(function ($person) {
-
         $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
         if ($person->isNonBorrower()) {
@@ -47,7 +46,6 @@ it('returns financial income only if non primary applicant', function () {
 
 it('returns correct individual applicant type', function () {
     collect($this->application->people->reject->isSecondaryApplicant())->map(function ($person) {
-
         $applicant = IndividualApplicant::fromPerson($person)->toArray();
 
         if ($person->isNonBorrower()) {

@@ -10,7 +10,7 @@ trait CreatesTenants
     public function createTenant(
         array $data = [],
         ?string $domain = null,
-        bool $createDatabase = false
+        bool $createDatabase = false,
     ): Tenant {
         $tenant = with(Tenant::firstOrNew(array_merge([
             'id' => TenantDatabaseState::id(),

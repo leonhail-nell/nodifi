@@ -33,7 +33,7 @@ it('builds request from application personal', function (): void {
 
 it('correctly set housing ownership status for run quote request', function (
     callable $residentialSituation,
-    string $expected
+    string $expected,
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_UNSECURED_PLENTI);
     $application->primaryApplicant()->occupancies->first->isCurrent()->update([

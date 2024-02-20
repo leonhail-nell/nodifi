@@ -124,7 +124,6 @@ abstract class Quote extends DataTransferObject
             'customerRateDiscount',
             'bureauScore',
         ]), [
-
             'effectiveRate' => $this->effectiveRate->toDecimal(),
             'cashDeposit' => $this->cashDeposit->toDecimal(),
             'assetCost' => $this->assetCost->toDecimal(),
@@ -135,7 +134,6 @@ abstract class Quote extends DataTransferObject
             'residualValue' => $this->residualValue->toDecimal(),
             'payoutAmount' => $this->payoutAmount->toDecimal(),
             'customerRateDiscount' => $this->customerRateDiscount->toDecimal(),
-
         ]), 'snake');
     }
 

@@ -20,7 +20,6 @@ namespace Database\Seeders\Terms;
 class TermsBaseData
 {
     public const TERMS = [
-
         /*
          *
          *  test

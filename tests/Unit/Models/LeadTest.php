@@ -16,7 +16,7 @@ uses(TenantedTestCase::class);
 it('correctly identifies the loan type', function (
     ?string $loanType,
     ?string $forBusinessPurposes,
-    string $expected
+    string $expected,
 ): void {
     $this->assertSame($expected, Lead::factory()->make([
         'loan_type' => $loanType,
@@ -44,7 +44,7 @@ it('handles empty form state', function (): void {
 it('correctly identifies the opportunity loan type', function (
     ?string $loanType,
     ?string $forBusinessPurposes,
-    string $expected
+    string $expected,
 ): void {
     $this->assertSame($expected, Lead::factory()->make([
         'loan_type' => $loanType,
@@ -72,7 +72,7 @@ it('identifies bad credit lead type', function (): void {
 
 it('correctly identifies the lead type', function (
     ?string $leadType,
-    ?string $actual
+    ?string $actual,
 ): void {
     $lead = Lead::factory()->create([
         'lead_type' => $actual,

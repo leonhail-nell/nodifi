@@ -11,7 +11,7 @@ class ApplicationStatusData extends Data
 {
     public function __construct(
         public ApplicationStatus $status,
-        public array $stages
+        public array $stages,
     ) {
     }
 

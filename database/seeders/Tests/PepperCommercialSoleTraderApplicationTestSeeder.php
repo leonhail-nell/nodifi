@@ -52,7 +52,7 @@ class PepperCommercialSoleTraderApplicationTestSeeder extends Seeder
         User $user,
         string $guid,
         string $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $loanType ??= LoanType::assetFinance();
 

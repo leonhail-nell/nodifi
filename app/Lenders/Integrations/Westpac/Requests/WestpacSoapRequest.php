@@ -29,7 +29,7 @@ abstract class WestpacSoapRequest extends AuthenticatedLenderRequest implements 
     protected Method $method = Method::POST;
 
     public function __construct(
-        LenderSubmission $submission
+        LenderSubmission $submission,
     ) {
         $this->header = WsSecurityHeaders::fromCredentials(
             config('services.westpac.api_key'),

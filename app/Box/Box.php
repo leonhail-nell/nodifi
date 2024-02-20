@@ -63,7 +63,7 @@ class Box
         string $path,
         int $destinationFolderId,
         string $disk = null,
-        ?string $destinationFilename = null
+        ?string $destinationFilename = null,
     ): ?File {
         return rescue(
             fn () => UploadFile::make(
@@ -83,7 +83,7 @@ class Box
     public function uploadFromContent(
         string $filename,
         string $content,
-        int $destinationFolderId
+        int $destinationFolderId,
     ): ?File {
         return rescue(
             fn () => UploadFile::make(

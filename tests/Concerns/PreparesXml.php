@@ -24,7 +24,7 @@ trait PreparesXml
     public function xmlWithoutKeys(
         array $actual,
         array $identifiers,
-        ?string $rootElement = ''
+        ?string $rootElement = '',
     ) {
         return (new ArrayToXml(Arr::forgetRecursive($actual, $identifiers), $rootElement))
             ->dropXmlDeclaration()

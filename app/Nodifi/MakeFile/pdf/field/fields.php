@@ -4,9 +4,7 @@ return
 
 [
     'Quote PDF' => [
-
         'Preferred Loan Requirements' => [
-
             'loan_product' => [
                 'type' => 'string',
                 'label' => 'Loan Type',
@@ -38,7 +36,6 @@ return
         ],
 
         'Purchase Details' => [
-
             'asset_type' => [
                 'type' => 'string',
                 'label' => 'Asset Type',
@@ -103,7 +100,6 @@ return
                 'label' => 'Est. Comp Credit Score',
             ],
         ],
-
     ],
 
     'Application PDF' => [
@@ -351,7 +347,5 @@ return
                 'label' => 'Phone Number',
             ],
         ],
-
     ],
-
 ];

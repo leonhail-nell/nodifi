@@ -48,7 +48,7 @@ class AssociateRealEstateAssets extends LixiAction
 
     private function createLiabilityResource(
         RealEstateAsset $realEstateAsset,
-        ?LixiLiability $lixiLiability
+        ?LixiLiability $lixiLiability,
     ): ?Liability {
         if (! $lixiLiability) {
             return null;
@@ -65,7 +65,7 @@ class AssociateRealEstateAssets extends LixiAction
 
     private function createExpenseResource(
         RealEstateAsset $realEstateAsset,
-        ?LixiLiability $lixiLiability
+        ?LixiLiability $lixiLiability,
     ): ?Expense {
         if (! $lixiLiability) {
             return null;

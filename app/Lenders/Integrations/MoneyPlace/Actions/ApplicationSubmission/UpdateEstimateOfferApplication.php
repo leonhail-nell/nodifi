@@ -55,6 +55,5 @@ final class UpdateEstimateOfferApplication extends ApplicationSubmission
 
             throw EstimateOfferException::invalidEstimateStatus($error);
         }
-
     }
 }

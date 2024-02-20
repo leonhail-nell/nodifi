@@ -17,7 +17,7 @@ class SubmitApplicationController extends Controller
         Request $request,
         Application $application,
         SubmitToLender $submitToLender,
-        SubmitToAssister $submitToAssister
+        SubmitToAssister $submitToAssister,
     ) {
         $this->authorize('update', $application);
 

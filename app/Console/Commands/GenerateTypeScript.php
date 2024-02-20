@@ -36,7 +36,6 @@ class GenerateTypeScript extends Command
         $config->outputFile(resource_path('../nodifi-react/src/types/enums.ts'));
         $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
         $this->runTransformer($config);
-
     }
 
     private function runTransformer(TypeScriptTransformerConfig $config): void

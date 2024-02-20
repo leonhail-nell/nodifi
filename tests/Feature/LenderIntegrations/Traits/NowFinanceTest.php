@@ -240,7 +240,7 @@ it('defaults current length residence month into one', function () {
 it('correctly set loan purpose description as personal loan reason when its not being set', function (
     string $personalLoanReason,
     string $expectedMapping,
-    string $expectedLoanDescription
+    string $expectedLoanDescription,
 ) {
     $this->travelTo('2023-06-20');
 

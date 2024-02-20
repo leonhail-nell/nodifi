@@ -17,7 +17,7 @@ class ValidCreditLicenseController extends Controller
 {
     public function __invoke(
         Application $application,
-        ValidateCreditLicenceDataInSalesforce $validate
+        ValidateCreditLicenceDataInSalesforce $validate,
     ) {
         try {
             $relationship = Relationship::firstWhere('Nodifi_Username__c', $application->owner?->username);

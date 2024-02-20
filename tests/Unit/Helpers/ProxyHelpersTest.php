@@ -106,7 +106,7 @@ class ProxyHelpersTest extends TenantedTestCase
     public function it_correctly_returns_term_previous_employment(
         string $startDate,
         string $endDate,
-        float $expected
+        float $expected,
     ): void {
         $application = Application::factory()->create();
 

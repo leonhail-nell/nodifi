@@ -375,7 +375,7 @@ class ConnectorsTest extends TenantedTestCase
         $settings,
         $updatedSettings,
         $expectedSettings,
-        $testerResponse = []
+        $testerResponse = [],
     ): void {
         Saloon::fake([
             MockResponse::make($testerResponse, 200),
@@ -412,7 +412,7 @@ class ConnectorsTest extends TenantedTestCase
         $settings,
         $updatedSettings,
         $expectedSettings,
-        $errorKeys
+        $errorKeys,
     ): void {
         Saloon::fake([
             MockResponse::make([], 200),
@@ -962,7 +962,6 @@ class ConnectorsTest extends TenantedTestCase
 
     public static function updateConnectorDataProvider(): iterable
     {
-
         yield 'Now Finance' => [
             'connector-submission-now-finance',
             ['token-key' => 'test_key'],

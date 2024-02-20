@@ -17,7 +17,7 @@ class CreateEntityAssetFinanceEngagement extends CreateAssetFinanceEngagementReq
         string $applicationGuid,
         private string $entityName,
         private EntityPartyType $entityPartyType,
-        ?string $userId = null
+        ?string $userId = null,
     ) {
         parent::__construct(
             applicationTitle: $applicationTitle,

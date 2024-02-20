@@ -12,7 +12,7 @@ use Carbon\Carbon;
 class YTDWageCalculator
 {
     public function __construct(
-        protected YTDWage $wage
+        protected YTDWage $wage,
     ) {
     }
 
@@ -77,5 +77,4 @@ class YTDWageCalculator
             default => $this->monthly(),
         };
     }
-
 }

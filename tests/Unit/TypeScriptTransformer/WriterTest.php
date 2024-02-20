@@ -56,7 +56,7 @@ class TestData extends Data
         public string $foo,
         public int $bar,
         public TestSpatieEnum $testSpatieEnum,
-        public TestBackedEnum $testBackedEnum
+        public TestBackedEnum $testBackedEnum,
     ) {
     }
 }

@@ -36,7 +36,7 @@ abstract class SubmissionResources extends TenantedTestCase
     abstract public function it_requires_an_external_data_in_array_format_when_creating(
         ?array $externalData,
         int $status,
-        ?array $returnedExternalData
+        ?array $returnedExternalData,
     );
 
     /** @test */

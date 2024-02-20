@@ -27,7 +27,7 @@ final class UserManagerTest extends IncludeRelatedResource
     public function it_includes_the_requested_related_resource(
         string $resource,
         string $relationship,
-        string $relationshipName
+        string $relationshipName,
     ): void {
         $state = sprintf('with%s', Str::ucfirst($relationship));
 

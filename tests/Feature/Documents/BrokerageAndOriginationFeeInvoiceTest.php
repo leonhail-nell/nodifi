@@ -60,7 +60,6 @@ it('maps data for many application types', function (
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
-
     );
 
     $originationForCustomerDocument = new BrokerageAndOriginationFeeInvoice(
@@ -75,7 +74,6 @@ it('maps data for many application types', function (
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
-
     );
 
     $originationForLenderDocument = new BrokerageAndOriginationFeeInvoice(
@@ -90,7 +88,6 @@ it('maps data for many application types', function (
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
-
     );
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $brokerageForCustomerDocument);
@@ -120,7 +117,6 @@ it('handles null applicant', function () {
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
-
     );
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $document);
@@ -142,7 +138,6 @@ it('creates drafts', function () {
         accountName: 'TRUST OF THE TESTY TEST',
         accountBsb: '123 456',
         accountNumber: '1234 5678'
-
     );
 
     $this->assertInstanceOf(BrokerageAndOriginationFeeInvoice::class, $document);

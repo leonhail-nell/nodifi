@@ -30,7 +30,6 @@ it('returns benefit amount if centrelink', function () {
             'kind_id' => IncomeKind::agePension(),
             'benefit_amount' => 4000,
             'net_monthly_amount' => 5000,
-
         ])
     );
 
@@ -47,7 +46,6 @@ it('returns net monthly amount if centrelink', function () {
             'kind_id' => IncomeKind::businessIncome(),
             'benefit_amount' => 4000,
             'net_monthly_amount' => 5000,
-
         ])
     );
 

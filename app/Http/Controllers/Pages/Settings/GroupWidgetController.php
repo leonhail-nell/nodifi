@@ -15,7 +15,7 @@ class GroupWidgetController extends Controller
     public function update(
         UpdateGroupWidgetRequest $request,
         Group $group,
-        UpdateGroupWidget $updateGroupWidget
+        UpdateGroupWidget $updateGroupWidget,
     ) {
         $this->authorize('update', $group);
 

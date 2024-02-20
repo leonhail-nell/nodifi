@@ -58,7 +58,7 @@ class ApplicationController extends Controller
         ListSubmissionsRequest $request,
         GetSubmissions $getSubmissions,
         GetTotalSubmissions $getTotalSubmissions,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListSubmissionsPage', [
             'reviewApplications' => fn () => $getSubmissions($request, ApplicationStatus::review(), $request->integer('review', 10)),
@@ -76,7 +76,7 @@ class ApplicationController extends Controller
     public function drafts(
         ListDraftsRequest $request,
         ListApplications $listApplications,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListDraftsPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::drafts),
@@ -87,7 +87,7 @@ class ApplicationController extends Controller
     public function settled(
         ListSettledRequest $request,
         ListApplications $listApplications,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListSettledPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::settled),
@@ -98,7 +98,7 @@ class ApplicationController extends Controller
     public function lost(
         ListLostRequest $request,
         ListApplications $listApplications,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListLostPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::lost),
@@ -109,7 +109,7 @@ class ApplicationController extends Controller
     public function archived(
         ListArchivedRequest $request,
         ListApplications $listApplications,
-        GetAccessibleUsers $getAccessibleUsers
+        GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListArchivedPage', [
             'applications' => fn () => $listApplications($request, ApplicationList::archived),
@@ -277,7 +277,6 @@ class ApplicationController extends Controller
             'people.incomes.kind',
             'expenses.kind',
             'expenses.people',
-
         ]);
 
         $expenses = $application->expenses()->whereNotOrphaned()->get();

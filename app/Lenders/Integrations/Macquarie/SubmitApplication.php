@@ -43,9 +43,7 @@ class SubmitApplication extends BaseSubmitApplication implements SubmitsApplicat
                 $traveler->getMacquarieAccessTokenId(),
                 $traveler->getMacquarieQuote(),
             );
-
         } catch (Throwable $e) {
-
             $this->payload = [
                 'headers' => $traveler->getLastRequest()?->headers()->all(),
                 'query' => $traveler->getLastRequest()?->query()->all(),

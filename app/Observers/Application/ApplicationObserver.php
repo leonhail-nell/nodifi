@@ -17,7 +17,6 @@ class ApplicationObserver
             $application->target?->isLender() &&
             $application->status?->isSubmitted()
         ) {
-
             $application->flowStatuses()->completed()->notb2c()->update([
                 'completed' => 0,
             ]);

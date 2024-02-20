@@ -38,5 +38,4 @@ class NodifiConnector extends Connector
             ->setDefaultScopes(['nodifi.integrations.api'])
             ->setTokenEndpoint(config('services.mycrm.auth.url'));
     }
-
 }

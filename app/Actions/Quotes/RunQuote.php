@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Date;
 class RunQuote
 {
     public function __construct(
-        private readonly QuoteController $proxy
+        private readonly QuoteController $proxy,
     ) {
     }
 

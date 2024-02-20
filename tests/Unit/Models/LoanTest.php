@@ -248,7 +248,7 @@ it('handles loan without parent application when setting selected lender quote a
 it('correctly identifies loan purpose', function (
     callable $loanType,
     callable $personalLoanReason,
-    ?string $expected
+    ?string $expected,
 ): void {
     $loan = Loan::make([
         'loan_type' => (string) $loanType(),

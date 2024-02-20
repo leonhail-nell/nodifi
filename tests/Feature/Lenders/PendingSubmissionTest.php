@@ -31,7 +31,7 @@ class PendingSubmissionTest extends TenantedTestCase
         LenderSlug $lender,
         string $applicantType,
         string $loanType,
-        string $submissionClass
+        string $submissionClass,
     ) {
         $application = Application::factory()
             ->targetLender()

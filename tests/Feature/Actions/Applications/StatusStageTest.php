@@ -22,7 +22,6 @@ class StatusStageTest extends TenantedTestCase
 
         $this->assertEquals(ApplicationStatus::closedWon(), $application->status);
         $this->assertEquals(ApplicationStage::closedWon(), $application->stage);
-
     }
 
     /** @test */
@@ -52,6 +51,5 @@ class StatusStageTest extends TenantedTestCase
 
         $this->post(route('inertia.applications.statusstage', $application), [
         ])->assertSessionHasErrors(['status', 'stage']);
-
     }
 }

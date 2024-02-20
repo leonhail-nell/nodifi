@@ -26,7 +26,6 @@ final class Residential extends DataTransferObject
             'current' => Current::fromOccupancy($person->current_occupancy),
             'previous' => self::previousAddresses($person),
             'postal' => Postal::fromModel(),
-
         ]);
     }
 

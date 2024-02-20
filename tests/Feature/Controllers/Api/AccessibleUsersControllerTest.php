@@ -52,7 +52,6 @@ it('can filter accessible users', function () {
 });
 
 it('can filter accessible users by group', function () {
-
     $user = $this->resolveActor('admin');
 
     $group = Group::factory()->create([
@@ -135,7 +134,6 @@ it('can filter accessible users with multiple groups', function () {
 });
 
 it('returns empty users for invalid group filter', function () {
-
     $user = $this->resolveActor('user');
 
     $group = Group::factory()->create([

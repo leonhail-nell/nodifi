@@ -208,7 +208,6 @@ trait NowFinance
             'transport_insurance' => 0,
             'other_living_expenses' => 0,
             'monthly_rental_repayments' => 0,
-
         ];
 
         foreach ($expenses as $expense) {
@@ -334,7 +333,6 @@ trait NowFinance
             $this->getNumberOfDebts($loan->personal_loan_reason, $liabilities) > 0
             && $totalDebtAmount < $loan->lender_submission_fields->requiredLoanAmount->toInteger()
         ) {
-
             return [
                 'loan_amount' => $loan->lender->nowFinance->additionalLoanAmount->toInteger(),
                 'loan_purpose' => $loan->lender->nowFinance->additionalLoanPurpose,

@@ -13,7 +13,7 @@ class RequestBodyWriter
     use InteractsWithSchemaClassStrings;
 
     public function __construct(
-        private SchemaWriter $schemaWriter
+        private SchemaWriter $schemaWriter,
     ) {
     }
 

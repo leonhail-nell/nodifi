@@ -48,7 +48,7 @@ final class AddressType extends DataTransferObject
         Address $address,
         ?Enum\Address\AddressPurposeType $addressPurpose = null,
         ?Enum\Address\ResidentialStatus $residentialStatus = null,
-        ?StartAndEndDatesType $startAndEndDates = null
+        ?StartAndEndDatesType $startAndEndDates = null,
     ): static {
         return new self([
             'addressPurposeType' => $address->lender?->westpac->addressType ?: $addressPurpose,

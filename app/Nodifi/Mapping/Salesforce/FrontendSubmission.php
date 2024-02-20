@@ -24,7 +24,7 @@ class FrontendSubmission
         ?Application $application,
         ?AssisterSubmission $assisterSub,
         ?Lead $lead = null,
-        ?Flow $flow = null
+        ?Flow $flow = null,
     ) {
         $this->application = $application;
         $this->flow = $flow;

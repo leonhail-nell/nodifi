@@ -21,7 +21,7 @@ class CreateSimpleKycApplication implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     public function __construct(
-        public KycLookup $kycLookup
+        public KycLookup $kycLookup,
     ) {
     }
 

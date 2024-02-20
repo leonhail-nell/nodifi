@@ -14,7 +14,6 @@ class LeadObserver
     public function saving(Lead $lead): void
     {
         if (! $lead->person_1_part) {
-
             $lead->person_1_part = match ($lead->application_type) {
                 'Commercial - Company' => Part::director()->value,
                 'Commercial - Partnership' => Part::partner()->value,
@@ -37,7 +36,5 @@ class LeadObserver
                 CalculationEngine::calculateValuesInApplication($lead->application),
             );
         }
-
     }
-
 }

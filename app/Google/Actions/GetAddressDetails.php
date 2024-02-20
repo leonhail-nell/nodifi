@@ -14,7 +14,7 @@ class GetAddressDetails
 {
     public function __construct(
         private CacheRepository $cache,
-        private ConfigRepository $config
+        private ConfigRepository $config,
     ) {
     }
 

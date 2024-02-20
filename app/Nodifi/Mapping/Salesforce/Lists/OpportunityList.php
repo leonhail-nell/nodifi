@@ -93,7 +93,6 @@ class OpportunityList
                 'Bank_Account_Number__c' => $attributes['bank-account-number'],
                 'Personal_Loan_Reason__c' => $attributes['personal-loan-reason'],
                 'Scenario__c' => data_get($this->sub?->external_data, 'sf-case'),
-
             ],
         ];
     }

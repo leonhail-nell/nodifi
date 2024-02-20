@@ -25,7 +25,7 @@ final class UpdateEstimateOfferApplication extends LenderRequest implements Shou
 
     public function __construct(
         LenderSubmission $submission,
-        protected string $moneyApplicationId
+        protected string $moneyApplicationId,
     ) {
         parent::__construct($submission);
     }

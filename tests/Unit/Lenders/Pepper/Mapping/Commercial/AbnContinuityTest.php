@@ -45,7 +45,7 @@ it('maps abn continuity from income', function () {
 
 it('correctly maps industry enum', function (
     IndustryType $industry,
-    string $expected
+    string $expected,
 ) {
     $continuity = AbnContinuity::fromIncome(
         Income::factory()->make([
@@ -60,7 +60,6 @@ it('correctly maps industry enum', function (
     );
 
     expect($continuity->industry->value)->toBe($expected);
-
 })->with('industryProvider');
 
 dataset('industryProvider', function () {

@@ -21,7 +21,7 @@ class CreateFoldersForApplication implements ShouldQueue
 
     public function __construct(
         protected Application $application,
-        protected ?int $parentFolderId = null
+        protected ?int $parentFolderId = null,
     ) {
         $this->parentFolderId ??= (int) config('boxapi.folder_id');
     }

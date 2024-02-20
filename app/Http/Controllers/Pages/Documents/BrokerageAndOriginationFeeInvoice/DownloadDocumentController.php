@@ -13,7 +13,7 @@ class DownloadDocumentController extends Controller
 {
     public function __invoke(
         DownloadDocumentRequest $request,
-        Documents $documents
+        Documents $documents,
     ) {
         $application = Application::firstWhere('guid', $request->applicationGuid);
 

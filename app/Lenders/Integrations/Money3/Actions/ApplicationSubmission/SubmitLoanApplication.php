@@ -44,6 +44,5 @@ final class SubmitLoanApplication extends ApplicationSubmission
         if ($loanId = ($response->loanId)) {
             $this->traveler->setLoanId($loanId);
         }
-
     }
 }

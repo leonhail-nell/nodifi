@@ -15,7 +15,7 @@ class GroupTopSixLendersController extends Controller
     public function __invoke(
         UpdateGroupTopSixLendersRequest $request,
         Group $group,
-        UpdateTopSixLenders $updateTopSixLenders
+        UpdateTopSixLenders $updateTopSixLenders,
     ) {
         $this->authorize('update', $group);
 

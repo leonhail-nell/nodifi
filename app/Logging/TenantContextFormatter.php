@@ -11,7 +11,7 @@ class TenantContextFormatter
 {
     public function __construct(
         protected Request $request,
-        protected Tenancy $tenancy
+        protected Tenancy $tenancy,
     ) {
     }
 

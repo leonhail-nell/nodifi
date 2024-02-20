@@ -19,7 +19,7 @@ abstract class Lookup
     public function __construct(
         Money $combinedNetIncome,
         State $state,
-        ?array $criteria = []
+        ?array $criteria = [],
     ) {
         $this->combinedNetIncome = $combinedNetIncome;
         $this->state = $state;

@@ -16,7 +16,7 @@ use Saloon\Contracts\Response as SaloonResponse;
 class AbrClient
 {
     public function __construct(
-        private readonly AbrConnector $connector
+        private readonly AbrConnector $connector,
     ) {
     }
 

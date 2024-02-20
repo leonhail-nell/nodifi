@@ -15,7 +15,7 @@ class Connector extends BaseConnector
 
     public function __construct(
         private string $baseUrl,
-        private string $subscriptionKey
+        private string $subscriptionKey,
     ) {
     }
 

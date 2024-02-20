@@ -43,7 +43,7 @@ class PendingSubmission
     protected ?User $user;
 
     public function __construct(
-        private Application $application
+        private Application $application,
     ) {
         $this->loan = $this->application->loan;
         $this->lender = $this->loan->actualLender;

@@ -46,7 +46,7 @@ class FinanceOneCommercialApplicationTestSeeder extends Seeder
         User $user,
         string $guid,
         LenderSlug $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $loanType ??= LoanType::assetFinance();
 

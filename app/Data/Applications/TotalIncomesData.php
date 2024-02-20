@@ -15,14 +15,13 @@ class TotalIncomesData extends Data
     public function __construct(
         public ?MoneyData $totalPrimaryIncome,
         public ?MoneyData $totalSecondaryIncome,
-        public MoneyData $totalIncome
+        public MoneyData $totalIncome,
     ) {
     }
 
     public static function fromPerson(
-        Person $person
+        Person $person,
     ): TotalIncomesData {
-
         $incomes = $person->incomes;
 
         $primaryIncome = $incomes->first(fn ($income) => $income->isCurrent())?->net_monthly_amount;

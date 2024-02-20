@@ -64,7 +64,6 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
     public function leadData()
     {
         $finalJSONList = [
-
             'Finance_For_Business_Purposes__c' => $this->lead->finance_for_business_purposes ?? null,
             'Additional_Information__c' => $this->lead->notes,
             'Subject' => 'Scenario - '.DataHelpers::sanitizeNames($this->lead->name),
@@ -77,7 +76,6 @@ class ScenarioCompleted extends SalesforcePush implements ShouldQueue
             'Partition__c' => $this->partition,
             'Channel__c' => $this->channel,
             'RecordTypeID' => config('salesforce.recordtypes.scenario'),
-
         ];
 
         // * Set Introducer / Introducer Support -------------------------

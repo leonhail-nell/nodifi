@@ -18,7 +18,6 @@ abstract class FamResourcePolicy
 {
     public function __construct(protected ApplicationPolicy $applicationPolicy)
     {
-
     }
 
     public function before(User $user, string $ability): bool|null

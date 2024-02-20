@@ -66,7 +66,7 @@ class CreateScenarioPage extends Page
         string $description,
         string $strengths,
         string $concerns,
-        string $notes
+        string $notes,
     ) {
         $browser
             ->type('@name', $name)
@@ -89,7 +89,7 @@ class CreateScenarioPage extends Page
         string $description,
         string $strengths,
         string $concerns,
-        string $notes
+        string $notes,
     ) {
         $browser
             ->type('@name', $name)

@@ -184,7 +184,7 @@ it('sets the bank details to null if its not provided for unsecured', function (
 
 it('correctly set housing ownership status with no mortgage investment', function (
     callable $residentialSituation,
-    string $expected
+    string $expected,
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->primaryApplicant()->liabilities()->delete();
@@ -200,7 +200,7 @@ it('correctly set housing ownership status with no mortgage investment', functio
 
 it('correctly set housing ownership status with mortgage investment', function (
     callable $residentialSituation,
-    string $expected
+    string $expected,
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->primaryApplicant()->liabilities()->delete();
@@ -271,7 +271,7 @@ it('correctly sets balloon payment percentage', function (
     int $termMonths,
     ?int $actualBalloon,
     int $loanAmount,
-    int $expected
+    int $expected,
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->loan->update([
@@ -370,7 +370,7 @@ it('omits monthly mortgage and monthly rent when residential situation is living
 
 it('correctly sets spouse income based on marital status', function (
     string $maritalStatus,
-    string $value
+    string $value,
 ): void {
     $application = Application::firstWhere('guid', PlentiSeeder::APPLICATION_SECURED_PLENTI);
     $application->getPrimaryPerson()->update([

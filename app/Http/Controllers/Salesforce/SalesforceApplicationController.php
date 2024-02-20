@@ -28,7 +28,6 @@ class SalesforceApplicationController extends Controller
             'application' => $this->application,
             'embed' => 'salesforce',
         ]);
-
     }
 
     /**

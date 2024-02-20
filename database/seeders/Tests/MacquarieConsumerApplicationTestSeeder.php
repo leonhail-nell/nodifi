@@ -60,7 +60,7 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
         User $user,
         string $guid,
         string $lenderSlug,
-        ?LoanType $loanType = null
+        ?LoanType $loanType = null,
     ): void {
         $loanType ??= LoanType::unsecured();
 
@@ -354,7 +354,6 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
                 'job_title' => 'Manager',
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
-
             ])
         )->application()->associate($application)->save();
 
@@ -398,7 +397,6 @@ class MacquarieConsumerApplicationTestSeeder extends Seeder
                 'job_title' => 'Manager',
                 'estimated_term_in_months' => null,
                 'start_date' => '2018-02-21',
-
             ])
         )->application()->associate($application)->save();
 

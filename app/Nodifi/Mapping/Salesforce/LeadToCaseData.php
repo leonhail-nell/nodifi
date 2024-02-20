@@ -28,7 +28,6 @@ class LeadToCaseData extends ApplicationData
         }
 
         $finalJSONList = [
-
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
             'Additional_Information__c' => $attributes['notes'],
             'Subject' => 'Scenario - '.$attributes['name'],
@@ -41,7 +40,6 @@ class LeadToCaseData extends ApplicationData
             'Partition__c' => self::$partition,
             'Channel__c' => self::$channel,
             'RecordTypeID' => config('app.env') == 'production' ? '0128w0000004HV2AAM' : '0122O000000sSPO',
-
         ];
 
         // * Set Introducer / Introducer Support -------------------------

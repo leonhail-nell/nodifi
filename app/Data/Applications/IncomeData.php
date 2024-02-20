@@ -55,7 +55,7 @@ class IncomeData extends Data
         public ?MoneyData $revenue,
         public ?MoneyData $depreciation,
         public ?MoneyData $profitBeforeTaxAnnual,
-        public ?int $primaryIncomeSplit
+        public ?int $primaryIncomeSplit,
     ) {
     }
 

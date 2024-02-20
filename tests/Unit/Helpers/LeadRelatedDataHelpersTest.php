@@ -107,7 +107,7 @@ class LeadRelatedDataHelpersTest extends TenantedTestCase
     public function it_should_return_related_relationship_id(
         int $partID,
         array $resource,
-        $response
+        $response,
     ) {
         $this->assertSame($response, LeadRelatedDataHelpers::getRelatedRelationshipId($partID, 'child', $resource));
     }

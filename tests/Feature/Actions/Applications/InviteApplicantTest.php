@@ -41,7 +41,6 @@ class InviteApplicantTest extends TenantedTestCase
             return $mail
                 ->assertSeeInHtml('Please click the button below to get started. The link will expire in 48 hours.')
                 ->assertSeeInHtml($application->guid);
-
         });
 
         SmsSender::assertNothingSent();

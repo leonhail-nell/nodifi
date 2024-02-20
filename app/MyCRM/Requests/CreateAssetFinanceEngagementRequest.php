@@ -26,7 +26,7 @@ abstract class CreateAssetFinanceEngagementRequest extends Request implements Ha
         protected string $applicationTitle,
         protected string $applicationId,
         protected string $applicationGuid,
-        protected ?string $userId = null
+        protected ?string $userId = null,
     ) {
     }
 

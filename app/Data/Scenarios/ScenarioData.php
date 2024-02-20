@@ -18,7 +18,7 @@ class ScenarioData extends Data
         public string $name,
         public bool $financeForBusinessPurposes,
         public ?DateTimeImmutable $createdAt,
-        public ?DateTimeImmutable $updatedAt
+        public ?DateTimeImmutable $updatedAt,
     ) {
     }
 

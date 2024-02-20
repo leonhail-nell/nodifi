@@ -27,6 +27,5 @@ abstract class ApplicationSubmission extends TenantedTestCase
         $this->seed(FinanceOneCommercialApplicationTestSeeder::class);
 
         $this->application = Application::firstWhere('guid', FinanceOneCommercialApplicationTestSeeder::APPLICATION_SECURED_FINANCE_ONE);
-
     }
 }

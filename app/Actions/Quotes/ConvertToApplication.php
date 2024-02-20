@@ -28,7 +28,7 @@ class ConvertToApplication
      */
     public function __invoke(
         QuoteSetting $quoteSetting,
-        string $selectedLenderName
+        string $selectedLenderName,
     ): Application {
         $quoteResult = $this->getLenderResultFromQuote($quoteSetting, $selectedLenderName);
 

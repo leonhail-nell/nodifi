@@ -24,7 +24,7 @@ it('can resolve default credentials for an assister application', function (
     array $defaults,
     string $applicationState,
     string $credentialsClass,
-    array $resolved
+    array $resolved,
 ): void {
     config(["services.{$lender}" => $defaults]);
 
@@ -51,7 +51,7 @@ it('can resolve the connector credentials for a lender application', function (
     string $applicationState,
     string $credentialsClass,
     array $resolved,
-    string $connectorSlug
+    string $connectorSlug,
 ): void {
     /** @var \App\User $owner */
     $owner = User::factory()->create();
@@ -81,7 +81,7 @@ it('errors when there are no active connectors for the selected lender', functio
     string $applicationState,
     string $credentialsClass,
     array $resolved,
-    string $connectorSlug
+    string $connectorSlug,
 ): void {
     /** @var \App\User $owner */
     $owner = User::factory()->create();

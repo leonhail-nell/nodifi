@@ -242,7 +242,7 @@ it('handles missing primary applicant when fetching name', function () {
 it('will return the correct value of app loan type', function (
     string $loanType,
     string $businessPurposes,
-    string $expected
+    string $expected,
 ) {
     /** @var \App\Models\Application\Application $application */
     $application = Application::factory()->create();
@@ -277,7 +277,7 @@ it('will return the correct primary applicant if the loan kind is sole trader', 
 it('correctly identifies the referral type', function (
     ?string $form,
     $hybrid_tnf,
-    string $expected
+    string $expected,
 ) {
     $application = Application::factory()->create([
         'hybrid_tnf' => $hybrid_tnf,
@@ -295,7 +295,7 @@ it('correctly identifies the referral type', function (
 it('correctly identifies if it should submit to actual lender', function (
     ?string $lenderSlug,
     ?string $target,
-    bool $expected
+    bool $expected,
 ) {
     $application = Application::factory()->create([
         'target' => $target,
@@ -313,7 +313,7 @@ it('correctly identifies if it should submit to actual lender', function (
 it('correctly gets selection lender quote algo relationship', function (
     ?string $lenderSlug,
     ?string $target,
-    string $expected
+    string $expected,
 ) {
     $application = Application::factory()->create([
         'target' => $target,
@@ -497,7 +497,7 @@ it('returns no active lender submission', function () {
 });
 
 it('identifies if the application is commecial individual', function (
-    callable $applicationType, bool $expected
+    callable $applicationType, bool $expected,
 ) {
     /** @var \App\Models\Application\Application */
     $application = Application::factory()->commercialIndividual()->create();

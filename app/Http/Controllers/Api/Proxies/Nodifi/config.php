@@ -4,7 +4,6 @@
  * This configuration is for the mapping of columns from DAT to NOD.
  */
 $quotes = [
-
     // loan
     'loan_product' => [
         'resource' => 'loan',
@@ -218,11 +217,9 @@ $quotes = [
         'field' => null,
         'function' => 'setAssetBroker',
     ],
-
 ];
 
 $glassesGuides = [
-
     'GetListOfYears' => [
         'model-type-code' => 'ModelTypeCode',
     ],
@@ -276,13 +273,11 @@ $glassesGuides = [
         'average-km' => 'AverageKM',
         'nvic' => 'NVIC',
     ],
-
 ];
 
 // LIST DOWN ONLY THE FIELDS AND VALUES THAT NEEDS MAPPING TO NOD : DAT (KEY) | NOD (VALUE)
 
 $dropdown = [
-
     'employment_type' => [
         'Full-Time' => 'Full Time',
         'Part-Time' => 'Part Time',

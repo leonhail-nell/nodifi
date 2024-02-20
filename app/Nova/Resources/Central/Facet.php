@@ -61,7 +61,6 @@ class Facet extends Resource
             Select::make('Type')->options(Facet::pluck('type')->unique()->mapWithKeys(fn ($value) => [$value => Str::title(Str::replace('-', ' ', $value))]))->displayUsingLabels(),
             Text::make('Label'),
             Trix::make('Summary'),
-
         ];
     }
 

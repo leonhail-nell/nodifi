@@ -12,7 +12,7 @@ class AddressComponent extends Data
         public string $longText,
         public string $shortText,
         public array $types,
-        public string $languageCode
+        public string $languageCode,
     ) {
     }
 

@@ -79,7 +79,7 @@ class NullFieldsTest extends TenantedTestCase
         string $resourceType,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $resource = $model::factory()->withApplication()->create();
         $attributes = collect($resource->getAttributes())

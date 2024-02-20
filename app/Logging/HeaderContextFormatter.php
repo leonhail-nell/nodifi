@@ -8,7 +8,7 @@ use Illuminate\Log\Logger;
 class HeaderContextFormatter
 {
     public function __construct(
-        protected Request $request
+        protected Request $request,
     ) {
     }
 

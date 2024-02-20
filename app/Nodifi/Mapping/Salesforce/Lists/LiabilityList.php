@@ -32,7 +32,6 @@ class LiabilityList
                     $accounts[] = [$relationships['businesses']['data'], $relationships['people']['data']];
 
                     $liability_list[$value['id']] = [
-
                         'attributes' => [
                             'type' => 'Liability1__c',
                         ],
@@ -55,7 +54,6 @@ class LiabilityList
                         'h_FO_Share_Role_IDs__c' => Helpers::getRoleBelongsToFO($accounts, $role_list),
                         'Application1__c' => "levin-$levin-Application__c-0",
                         'h_Auto_Create_FO_Share__c' => true,
-
                     ];
 
                     $count++;

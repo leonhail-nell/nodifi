@@ -24,7 +24,6 @@ final class SubmitDocument extends ApplicationSubmission
         );
 
         if (($error = $this->traveler->getLastResponse())->failed()) {
-
             Log::error('Validation errors encountered when estimating offer with Macquarie', [
                 'reference' => $error->json('traceId'), // Not to be confused with our internal trace ID
                 'message' => $error->json('title'),

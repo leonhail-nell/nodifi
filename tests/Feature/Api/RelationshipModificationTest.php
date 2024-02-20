@@ -85,7 +85,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         $this->createValidationRule($resource);
 
@@ -123,7 +123,7 @@ class RelationshipModificationTest extends TenantedTestCase
         string $resource,
         string $relationshipMethod,
         string $relationshipName,
-        string $model
+        string $model,
     ): void {
         $application = Application::factory()->create();
         $related = $this->attachRelationship($resource, $relationshipMethod, $application, $model);
@@ -150,7 +150,7 @@ class RelationshipModificationTest extends TenantedTestCase
         int $status,
         string $resource,
         string $relationshipMethod,
-        string $relationshipName
+        string $relationshipName,
     ): void {
         $this->createValidationRule($resource);
 
@@ -178,7 +178,7 @@ class RelationshipModificationTest extends TenantedTestCase
         int $status,
         string $resource,
         string $relationshipMethod,
-        string $relationshipName
+        string $relationshipName,
     ): void {
         $this->createValidationRule($resource);
 

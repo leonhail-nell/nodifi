@@ -133,7 +133,7 @@ it('correctly sets se industry type', function () {
 
 it('correctly maps occupation enum', function (
     callable $occupation,
-    string $expected
+    string $expected,
 ) {
     $this->application->primaryApplicant()->incomes()->delete();
     $income = $this->application->primaryApplicant()->incomes()->save(
@@ -150,7 +150,6 @@ it('correctly maps occupation enum', function (
     $employment = Employment::fromModel($income);
 
     expect((string) $employment->occupation)->toBe($expected);
-
 })->with('occupationProvider');
 
 dataset('employerNameProvider', function () {

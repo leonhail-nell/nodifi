@@ -22,7 +22,7 @@ class ConnectorType extends Data
         #[TypeScriptType('string[]')]
         public array $fields,
         #[TypeScriptType('string[]')]
-        public array $features
+        public array $features,
     ) {
     }
 

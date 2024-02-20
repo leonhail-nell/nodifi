@@ -13,7 +13,7 @@ class BasCalculatorOutput extends Data
     public function __construct(
         #[DataCollectionOf(QuarterlyTotals::class)]
         public DataCollection $quarterlyTotals,
-        public Totals $totals
+        public Totals $totals,
     ) {
     }
 }

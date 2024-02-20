@@ -22,7 +22,7 @@ class SendSMSRequest extends Request implements HasBody
     public function __construct(
         private readonly string $to,
         private readonly string $message,
-        private readonly string $senderId = 'Nodifi'
+        private readonly string $senderId = 'Nodifi',
     ) {
     }
 

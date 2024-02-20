@@ -20,7 +20,7 @@ class AddressDetailsController
     #[Response(AutocompleteAddress::class)]
     public function __invoke(
         AddressDetailsRequest $request,
-        GetAddressDetails $getAddressDetails
+        GetAddressDetails $getAddressDetails,
     ) {
         return AutocompleteAddress::fromPlace(
             $getAddressDetails($request->input('placeId'))

@@ -19,7 +19,6 @@ beforeEach(function () {
 });
 
 it('can handle address details from a multitude of places and will cache the id for subsequent calls', function (array $place) {
-
     Saloon::fake([
         PlacesRequest::class => MockResponse::fixture(
             "google-places/places-successful-request-{$place['id']}"

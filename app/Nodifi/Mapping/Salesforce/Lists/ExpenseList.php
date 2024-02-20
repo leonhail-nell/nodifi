@@ -41,7 +41,6 @@ class ExpenseList
                     }
 
                     $expenses_list[$value['id']] = [
-
                         'attributes' => [
                             'type' => 'Expense1__c',
                         ],
@@ -70,7 +69,6 @@ class ExpenseList
                         'Living_Other_Living_Expense__c' => $attributes['living-other-living-expenses'],
                         'h_FO_Share_Role_IDs__c' => Helpers::getRoleBelongsToFO($accounts, $role_list),
                         'h_Auto_Create_FO_Share__c' => true,
-
                     ];
 
                     $count++;

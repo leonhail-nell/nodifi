@@ -41,7 +41,7 @@ final class RegisteredUserTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_read_a_resource(...func_get_args());
     }
@@ -57,7 +57,7 @@ final class RegisteredUserTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_update_a_resource(...func_get_args());
     }
@@ -73,7 +73,7 @@ final class RegisteredUserTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         parent::can_delete_a_resource(...func_get_args());
     }
@@ -87,7 +87,7 @@ final class RegisteredUserTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -109,7 +109,7 @@ final class RegisteredUserTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -150,7 +150,7 @@ final class RegisteredUserTest extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();

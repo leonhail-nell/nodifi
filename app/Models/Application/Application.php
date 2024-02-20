@@ -881,7 +881,6 @@ class Application extends Model
                 $query->orWhere('id', $user->id);
             }
         });
-
     }
 
     public function scopeGuestApps($query)

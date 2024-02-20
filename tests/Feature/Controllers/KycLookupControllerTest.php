@@ -408,7 +408,7 @@ class KycLookupControllerTest extends TenantedTestCase
         ?string $abn,
         ?string $storedAbn,
         ?string $acn,
-        ?string $storedAcn
+        ?string $storedAcn,
     ) {
         Bus::fake(CreateSimpleKycApplication::class);
 

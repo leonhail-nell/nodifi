@@ -120,7 +120,6 @@ class InitStatusesSeeder extends Seeder
             'application_id' => $app->id,
             'occupancy_situation' => 'Current',
             // 'residential_category' => 'Renting', // or Owner Occupied
-
         ]);
 
         // * primary applicant current income

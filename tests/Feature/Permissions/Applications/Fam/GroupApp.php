@@ -28,7 +28,7 @@ abstract class GroupApp extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -50,7 +50,7 @@ abstract class GroupApp extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -87,7 +87,7 @@ abstract class GroupApp extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();
@@ -128,7 +128,7 @@ abstract class GroupApp extends FamResource
         string $resource,
         string $method,
         string $relationship,
-        string $model
+        string $model,
     ): void {
         /** @var \App\Models\Application\Application $application */
         $application = Application::factory()->owned()->create();

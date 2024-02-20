@@ -14,7 +14,7 @@ class BusinessActivityStatement implements Document, CanGeneratePdf
     public function __construct(
         private string $name,
         private string $description,
-        private BasCalculatorOutput $calculations
+        private BasCalculatorOutput $calculations,
     ) {
     }
 

@@ -36,7 +36,7 @@ it('wont expand an already expanded lead', function () {
 
 it('defaults part kind for commercial applications', function (
     string $type,
-    callable $kind
+    callable $kind,
 ) {
     $lead = Lead::factory()->create();
     $lead->application_type = $type;

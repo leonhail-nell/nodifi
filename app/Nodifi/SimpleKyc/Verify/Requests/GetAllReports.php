@@ -10,7 +10,7 @@ use Saloon\Contracts\Response;
 class GetAllReports extends Request
 {
     public function __construct(
-        private string $applicationId
+        private string $applicationId,
     ) {
     }
 

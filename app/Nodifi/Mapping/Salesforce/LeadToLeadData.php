@@ -30,7 +30,6 @@ class LeadToLeadData extends ApplicationData
         }
 
         $finalJSONList = [
-
             'Finance_For_Business_Purposes__c' => $attributes['finance-for-business-purposes'],
             'Loan_Type__c' => $attributes['loan-type'],
             'Bypass_Dupecheck__c' => true,
@@ -52,7 +51,6 @@ class LeadToLeadData extends ApplicationData
             'Channel__c' => self::$channel,
             'Partition__c' => self::$partition,
             'NODIFI_Submission_Type__c' => 'Lead',
-
         ];
 
         //get introducer

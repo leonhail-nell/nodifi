@@ -13,7 +13,7 @@ class Address extends Data
         public string $suburb,
         public string $state,
         public string $country,
-        public string $postcode
+        public string $postcode,
     ) {
     }
 

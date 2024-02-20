@@ -23,7 +23,7 @@ class HandleEmbedding
         private Tenancy $tenancy,
         private Repository $config,
         private Guard $auth,
-        private Request $request
+        private Request $request,
     ) {
     }
 

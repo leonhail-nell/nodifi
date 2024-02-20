@@ -14,7 +14,7 @@ class GroupThemeData extends Data
         public ?string $tertiaryColour,
         public ?string $logoPath,
         public ?string $sidebarColour,
-        public ?string $sidebarTextColour
+        public ?string $sidebarTextColour,
     ) {
     }
 

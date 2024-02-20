@@ -28,7 +28,7 @@ final class Secrets
     public function __construct(
         private string $tenantId,
         private int $groupId,
-        private int $userId
+        private int $userId,
     ) {
     }
 

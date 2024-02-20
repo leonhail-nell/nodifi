@@ -17,7 +17,7 @@ class WithdrawApplicationController extends Controller
     public function __invoke(
         WithdrawApplicationRequest $request,
         Application $application,
-        Withdraw $withdraw
+        Withdraw $withdraw,
     ) {
         $this->authorize('update', $application);
 
