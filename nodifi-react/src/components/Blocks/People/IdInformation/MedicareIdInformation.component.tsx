@@ -1,4 +1,4 @@
-import { FieldWrapper, LayoutGrid, MaskedField, MaskedNumberField, ToggleButtonField } from '@/components';
+import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
 import { DateFormat } from '@/constants';
 import { NodifiEnumValuesMedicareColourOfCard } from '@/types/enums';
 import { Box, ToggleButton, Typography } from '@mui/material';
@@ -25,12 +25,14 @@ export const MedicareIdInformation = () => {
           error={!!errors.idInformation?.medicare?.number}
           errorMessage={errors.idInformation?.medicare?.number?.message}
           renderField={(error) => (
-            <MaskedField
-              format="##########"
+            <MaskedNumberField
               id={'medicareNumber'}
               control={control}
               name="idInformation.medicare.number"
               error={error}
+              thousandSeparator={false}
+              allowLeadingZeros
+              maxAllowedLength={10}
             />
           )}
         />

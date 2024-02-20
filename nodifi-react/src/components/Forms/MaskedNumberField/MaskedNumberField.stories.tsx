@@ -51,3 +51,22 @@ export const Kilometers: Story = {
     },
   ],
 };
+
+export const MaxLength: Story = {
+  decorators: [
+    () => {
+      const { control } = useForm<{ maskedValue: string }>();
+
+      return (
+        <MaskedNumberField
+          control={control}
+          name={'maskedValue'}
+          maxAllowedLength={5}
+          InputProps={{
+            endAdornment: <InputAdornment position="end">Kms</InputAdornment>,
+          }}
+        />
+      );
+    },
+  ],
+};

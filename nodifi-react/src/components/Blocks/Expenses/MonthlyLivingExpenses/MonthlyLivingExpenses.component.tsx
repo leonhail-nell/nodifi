@@ -38,7 +38,7 @@ export const MonthlyLivingExpenses = ({ hideHeaderTotal = false }: { hideHeaderT
               }, currency(0))
             )
           ),
-        currency(0)
+        currency(0, { precision: 0 })
       )
     );
   }, [values]);

@@ -5,17 +5,14 @@ import {
   ProofOfAgeIdInformation,
 } from '@/components';
 import { Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
-import { useState } from 'react';
-import { useFormContext } from 'react-hook-form';
 import { IdInformationSchemaType } from './IdInformation.schema';
+import { IdInformationProps } from './IdInformation.types';
 
-export const IdInformation = () => {
-  const { resetField } = useFormContext<{ idInformation: IdInformationSchemaType }>();
-  const [driversLicense, setDriversLicense] = useState(true);
-  const [medicare, setMedicare] = useState(true);
-  const [passport, setPassport] = useState(true);
-  const [proofOfAge, setProofOfAge] = useState(true);
+export type IdInformation = {
+  idInformation: IdInformationSchemaType;
+};
 
+export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
   return (
     <>
       <Stack spacing={2} marginBottom={1}>
@@ -25,10 +22,9 @@ export const IdInformation = () => {
           <FormControlLabel
             control={
               <Checkbox
-                checked={driversLicense}
+                checked={state.driversLicense}
                 onChange={(e) => {
-                  resetField('idInformation.driversLicense');
-                  setDriversLicense(e.target.checked);
+                  stateSetter({ ...state, driversLicense: e.target.checked });
                 }}
                 name="driversLicense"
               />
@@ -38,10 +34,9 @@ export const IdInformation = () => {
           <FormControlLabel
             control={
               <Checkbox
-                checked={medicare}
+                checked={state.medicare}
                 onChange={(e) => {
-                  resetField('idInformation.medicare');
-                  setMedicare(e.target.checked);
+                  stateSetter({ ...state, medicare: e.target.checked });
                 }}
                 name="medicare"
               />
@@ -51,10 +46,9 @@ export const IdInformation = () => {
           <FormControlLabel
             control={
               <Checkbox
-                checked={passport}
+                checked={state.passport}
                 onChange={(e) => {
-                  resetField('idInformation.passport');
-                  setPassport(e.target.checked);
+                  stateSetter({ ...state, passport: e.target.checked });
                 }}
                 name="passport"
               />
@@ -64,10 +58,9 @@ export const IdInformation = () => {
           <FormControlLabel
             control={
               <Checkbox
-                checked={proofOfAge}
+                checked={state.proofOfAge}
                 onChange={(e) => {
-                  resetField('idInformation.proofOfAge');
-                  setProofOfAge(e.target.checked);
+                  stateSetter({ ...state, proofOfAge: e.target.checked });
                 }}
                 name="proofOfAge"
               />
@@ -77,13 +70,13 @@ export const IdInformation = () => {
         </FormGroup>
       </Stack>
 
-      {driversLicense && <DriversLicenseIdInformation />}
+      {state.driversLicense && <DriversLicenseIdInformation />}
 
-      {medicare && <MedicareIdInformation />}
+      {state.medicare && <MedicareIdInformation />}
 
-      {passport && <PassportIdInformation />}
+      {state.passport && <PassportIdInformation />}
 
-      {proofOfAge && <ProofOfAgeIdInformation />}
+      {state.proofOfAge && <ProofOfAgeIdInformation />}
     </>
   );
 };

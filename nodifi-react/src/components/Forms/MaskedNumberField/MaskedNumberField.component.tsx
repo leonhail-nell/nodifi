@@ -12,6 +12,7 @@ export const MaskedNumberField = <
   maxValue,
   minValue,
   control,
+  maxAllowedLength,
   name,
   decimalScale = 0,
   thousandSeparator = ',',
@@ -22,7 +23,7 @@ export const MaskedNumberField = <
 }: MaskedNumberFieldProps<TFieldValues, TName>) => {
   const isAllowed = useCallback(
     (values: NumberFormatValues) => {
-      const { floatValue } = values;
+      const { floatValue, value } = values;
       const result = [];
 
       if (isNumber(maxValue) && typeof floatValue === 'number') {
@@ -33,9 +34,13 @@ export const MaskedNumberField = <
         result.push(floatValue >= minValue);
       }
 
+      if (isNumber(maxAllowedLength) && typeof floatValue === 'number') {
+        result.push(value.length <= maxAllowedLength);
+      }
+
       return result.every(Boolean);
     },
-    [maxValue, minValue]
+    [maxValue, minValue, maxAllowedLength]
   );
 
   return (

@@ -9,6 +9,7 @@ export interface MaskedNumberFieldProps<
   leftAligned?: boolean;
   maxValue?: number;
   minValue?: number;
+  maxAllowedLength?: number;
   name: TName;
   control: Control<TFieldValues>;
   rules?: Omit<RegisterOptions<TFieldValues, TName>, 'valueAsNumber' | 'valueAsDate' | 'setValueAs' | 'disabled'>;

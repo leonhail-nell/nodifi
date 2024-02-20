@@ -29,6 +29,9 @@ i18n.use(initReactI18next).init({
           invalid: 'Date is not valid',
           after: 'Date must be after {{date}}',
         },
+        maskedNumber: {
+          medicare: 'Medicare number must be 10 digits',
+        },
       },
     },
   },

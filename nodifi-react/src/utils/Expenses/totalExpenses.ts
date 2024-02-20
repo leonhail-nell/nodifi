@@ -8,9 +8,12 @@ import currency from 'currency.js';
  * @returns The formatted total expenses as a string.
  */
 export const totalExpenses = (expenseValues: string[]) => {
-  const total = expenseValues.reduce((acc, curr) => {
-    return acc.add(currency(curr));
-  }, currency(0));
+  const total = expenseValues.reduce(
+    (acc, curr) => {
+      return acc.add(currency(curr));
+    },
+    currency(0, { precision: 0 })
+  );
 
   return formatCurrency(total);
 };

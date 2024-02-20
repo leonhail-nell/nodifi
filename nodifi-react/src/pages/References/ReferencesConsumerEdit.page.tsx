@@ -10,7 +10,7 @@ import {
 } from '@/components';
 import { ReferenceEditorSchemaType } from '@/components/Blocks/References/ReferenceEditor/ReferenceEditor.schema';
 import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useModal, useReference } from '@/hooks';
 import { DeleteForever } from '@mui/icons-material';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -18,7 +18,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const ReferencesConsumerEdit = () => {
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const navigate = useNavigate();
-  const { application } = useParams();
+  const { application, reference } = useParams();
+
+  const { data } = useReference(reference || '');
 
   const methods = useForm<ReferenceEditorSchemaType, ReferenceEditorSchemaType>({
     defaultValues: {
@@ -42,7 +44,8 @@ export const ReferencesConsumerEdit = () => {
       <DeleteDialog
         title="Delete Reference?"
         open={!!isOpen}
-        description="Are you sure you want to delete this reference ${contact-name} from the application?"
+        // TODO: Remove the name bob jane when data exists
+        description={`Are you sure you want to delete this reference ${data?.name || 'Bob Jane'} from the application?`}
         onDelete={() => {
           // perform delete here
           close();

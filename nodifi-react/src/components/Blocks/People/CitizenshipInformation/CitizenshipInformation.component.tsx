@@ -3,6 +3,7 @@ import { DateFormat } from '@/constants';
 import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { CitizenshipInformationSchemaType } from './CitizenshipInformation.schema';
 
@@ -14,10 +15,21 @@ export const CitizenshipInformation = () => {
   } = useFormContext<{ citizenshipInformation: CitizenshipInformationSchemaType }>();
 
   const primaryCountryOfCitizenship = watch('citizenshipInformation.primaryCountryOfCitizenship');
+  const secondaryCountryOfCitizenship = watch('citizenshipInformation.secondaryCountryOfCitizenship');
 
-  const visaFreeCountries: string[] = [NodifiEnumValuesCountry.Australia, NodifiEnumValuesCountry.NewZealand, ''];
+  const showVisaField = useMemo(() => {
+    const selectedCountries = [primaryCountryOfCitizenship, secondaryCountryOfCitizenship];
 
-  const visaNotRequired = visaFreeCountries.includes(primaryCountryOfCitizenship || '');
+    if (
+      (!primaryCountryOfCitizenship && !secondaryCountryOfCitizenship) ||
+      selectedCountries.includes(NodifiEnumValuesCountry.Australia) ||
+      selectedCountries.includes(NodifiEnumValuesCountry.NewZealand)
+    ) {
+      return false;
+    }
+
+    return true;
+  }, [primaryCountryOfCitizenship, secondaryCountryOfCitizenship]);
 
   return (
     <Box>
@@ -74,7 +86,7 @@ export const CitizenshipInformation = () => {
           )}
         />
 
-        {!visaNotRequired && (
+        {showVisaField && (
           <FieldWrapper
             fieldId={'visa'}
             label={'Visa'}
@@ -100,7 +112,7 @@ export const CitizenshipInformation = () => {
           />
         )}
 
-        {!visaNotRequired && (
+        {showVisaField && (
           <FieldWrapper
             fieldId={'visaExpiryDate'}
             label={'Visa Expiry Date'}

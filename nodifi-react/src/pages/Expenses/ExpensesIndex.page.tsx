@@ -9,11 +9,11 @@ import {
   PageTitle,
 } from '@/components';
 import { ExpensesSchemaType } from '@/components/Blocks/Expenses/Expenses.schema';
+import { useExpenses } from '@/hooks';
 import { Map } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useParams } from 'react-router-dom';
-import { expenses } from './Expenses.fixture';
 
 export const ExpensesIndex = () => {
   const methods = useForm<ExpensesSchemaType>({
@@ -69,6 +69,7 @@ export const ExpensesIndex = () => {
     },
   });
   const { application } = useParams();
+  const { data, isSuccess } = useExpenses(application || '');
 
   return (
     <PageContainer size={'lg'}>
@@ -83,7 +84,7 @@ export const ExpensesIndex = () => {
           <Stack spacing={2}>
             <Typography variant="h4">Accommodation Expenses</Typography>
 
-            <AccommodationExpenses expenses={expenses} />
+            {isSuccess && <AccommodationExpenses expenses={data} />}
 
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography variant="h4">Monthly Household Living Expenses</Typography>

@@ -73,6 +73,7 @@ export const PassportIdInformation = () => {
                   onChange={(value) => {
                     onChange(value);
                   }}
+                  maxDate={new Date()}
                   {...field}
                   slotProps={{
                     textField: { error, id: 'passportIssueDate' },

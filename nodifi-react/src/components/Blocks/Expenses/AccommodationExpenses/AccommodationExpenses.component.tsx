@@ -34,7 +34,7 @@ export const AccommodationExpenses = ({
                 <TableCell align="right">{expense.monthlyAmount}</TableCell>
                 <TableCell align="center">
                   <IconButton size="small">
-                    <Edit />
+                    <Edit fontSize="small" />
                   </IconButton>
                 </TableCell>
               </TableRow>

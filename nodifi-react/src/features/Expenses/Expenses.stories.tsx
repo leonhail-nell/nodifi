@@ -1,5 +1,7 @@
 import { Expenses } from '@/features';
+import { expenses } from '@/pages/Expenses/Expenses.fixture';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
@@ -69,6 +71,33 @@ export const BrokerIndex: Story = {
       </MemoryRouter>
     ),
   ],
+  parameters: {
+    mocks: [
+      http.get('/expenses/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+        return HttpResponse.json(expenses);
+      }),
+    ],
+  },
+};
+
+export const BrokerIndexNoEntries: Story = {
+  args: {
+    applicationGuid: 'd58653d2-96d8-3e74-b4d5-bb65e563d9a0',
+  },
+  decorators: [
+    (Story: StoryFn) => (
+      <MemoryRouter initialEntries={['/expenses/d58653d2-96d8-3e74-b4d5-bb65e563d9a0']}>
+        <Story />
+      </MemoryRouter>
+    ),
+  ],
+  parameters: {
+    mocks: [
+      http.get('/expenses/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+        return HttpResponse.json([]);
+      }),
+    ],
+  },
 };
 
 export const ConsumerIndex: Story = {
