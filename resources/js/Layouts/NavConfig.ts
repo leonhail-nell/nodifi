@@ -199,7 +199,7 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '11',
-      href: route('inertia.simplekyc'),
+      href: '/simplekyc',
       linkElement: Link,
       label: 'SimpleKYC',
       children: [],

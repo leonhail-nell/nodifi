@@ -3,16 +3,20 @@ import { PageContainer, PageHeader, PageTitle, PageTitleProps, SimpleKYCLoadingS
 import { useGetIndividualSimpleKYC } from '@/hooks';
 import { useSimpleKYCContext } from '@/providers';
 import { Download } from '@mui/icons-material';
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 export const SimpleKYCTreeViewPage = () => {
   const { selectedEntity, setSelectedEntity, setGroupsDialog } = useSimpleKYCContext();
 
   const [showReport, setShowReport] = useState(false);
   const [hasTreeView, setHasTreeView] = useState(true);
+  const { id } = useParams();
 
-  const individualSKYCResponse = useGetIndividualSimpleKYC(String(selectedEntity?.id), !hasTreeView);
+  const entityId = useMemo(() => selectedEntity?.id || id, [selectedEntity, id]);
+
+  const individualSKYCResponse = useGetIndividualSimpleKYC(String(entityId), !hasTreeView);
 
   useEffect(() => {
     if (selectedEntity?.links?.tree) return;
@@ -69,17 +73,15 @@ export const SimpleKYCTreeViewPage = () => {
         <PageHeader>
           <PageTitle title="Simple KYC Report" subtitle={selectedEntity?.entity} actions={pageActions} />
         </PageHeader>
-
-        <iframe
-          id="tree-view-iframe"
-          src={selectedEntity?.links.tree}
-          width="100%"
-          style={{
-            flexGrow: 1,
-            marginBottom: '-1.5rem',
-          }}
-          onLoad={iframeLoaded}
-        ></iframe>
+        <Box sx={{ margin: -1.5, flexGrow: 1 }}>
+          <iframe
+            id="tree-view-iframe"
+            src={selectedEntity?.links.tree}
+            width="100%"
+            height="100%"
+            onLoad={iframeLoaded}
+          ></iframe>
+        </Box>
       </Stack>
     </PageContainer>
   );

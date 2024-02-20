@@ -73,6 +73,7 @@ describe('SimpleKYC', () => {
   it('Renders new report page and can search businesses', () => {
     cy.contains('Report').click();
     cy.contains('New Simple KYC Report').should('exist');
+    cy.contains('No Results Found').should('exist');
     cy.get('[placeholder="Search"]').type('AUSTRALIA');
     cy.contains('TESTAR AUSTRALIA PTY LTD').should('exist');
     cy.contains('TESTAR AUSTRALIA PTY LTD').click();

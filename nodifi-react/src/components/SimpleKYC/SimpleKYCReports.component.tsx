@@ -132,7 +132,7 @@ export const SimpleKYCReports = () => {
           navigate(`/simplekyc/new`);
         },
         icon: Add,
-        variant: 'light',
+        variant: 'contained',
       },
     ];
   }, [navigate]);
@@ -149,10 +149,10 @@ export const SimpleKYCReports = () => {
           <TableCell size="small">
             <Typography fontWeight="600">Entity</Typography>
           </TableCell>
-          <TableCell size="small">
+          <TableCell size="small" width={120}>
             <Typography fontWeight="600">Created</Typography>
           </TableCell>
-          <TableCell size="small">
+          <TableCell size="small" width={200}>
             <Typography fontWeight="600">Reference</Typography>
           </TableCell>
           <TableCell size="small"></TableCell>
@@ -193,82 +193,84 @@ export const SimpleKYCReports = () => {
         <PageTitle title="Simple KYC" actions={pageActions} />
       </PageHeader>
 
-      <SearchField
-        onSearch={handleChange}
-        endInputAdornment={
-          <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
-            <Typography variant="small" sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
-              {filteredEntities(searchTerm).length}
-              {filteredEntities(searchTerm).length === 1 ? ' Result' : ' Results'}
-            </Typography>
-            <Button
-              onClick={toggleOrder}
-              size="small"
-              variant="text"
-              startIcon={order === SortOrder.asc ? <ArrowDownward /> : <ArrowUpward />}
-            >
-              Entity
-            </Button>
-          </Stack>
-        }
-      />
-
-      <Stack spacing={2}>
-        <TableContainer sx={{ width: '100%', margin: 'auto', maxHeight: 'calc(100vh - 290px)' }}>
-          <Table stickyHeader>
-            {TableHeader}
-            <TableBody>
-              {filteredEntities(searchTerm).map((entity) => (
-                <TableRow key={entity.id}>
-                  <TableCell size="small">
-                    <Stack direction="row" spacing={2} alignItems={'center'}>
-                      <Typography variant="body1">{entity.entity}</Typography>
-                      {!entity.status.final && (
-                        <Chip
-                          variant="light"
-                          icon={
-                            <Motion type="spin" animate={true}>
-                              <Sync color="primary" sx={{ display: 'block' }} />
-                            </Motion>
-                          }
-                          size="small"
-                          label="Running"
-                        />
-                      )}
-                    </Stack>
-                  </TableCell>
-                  <TableCell size="small">
-                    <Typography variant="body1">{formatDate(entity.created_at)}</Typography>
-                  </TableCell>
-                  <TableCell size="small">
-                    <Typography variant="body1">{entity.external_reference}</Typography>
-                  </TableCell>
-                  <TableCell size="small" align="right">
-                    <SimpleKYCMenu data={entity} onGenerate={openGroupsModal} />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
-        <TablePagination
-          count={getCount}
-          page={page}
-          component="div"
-          onPageChange={handleChangePage}
-          rowsPerPage={20}
-          rowsPerPageOptions={[]}
-          slotProps={{
-            actions: {
-              nextButton: {
-                disabled: !tableMeta?.next_cursor,
-              },
-              previousButton: {
-                disabled: !tableMeta?.prev_cursor,
-              },
-            },
-          }}
+      <Stack direction="column" spacing={1}>
+        <SearchField
+          onSearch={handleChange}
+          endInputAdornment={
+            <Stack direction="row" spacing={2} alignItems="center" justifyContent="space-between">
+              <Typography variant="small" sx={(theme) => ({ color: theme.palette.grey[500] })} noWrap>
+                {filteredEntities(searchTerm).length}
+                {filteredEntities(searchTerm).length === 1 ? ' Result' : ' Results'}
+              </Typography>
+              <Button
+                onClick={toggleOrder}
+                size="small"
+                variant="text"
+                startIcon={order === SortOrder.asc ? <ArrowDownward /> : <ArrowUpward />}
+              >
+                Entity
+              </Button>
+            </Stack>
+          }
         />
+
+        <Stack spacing={2}>
+          <TableContainer sx={{ width: '100%', margin: 'auto', maxHeight: 'calc(100vh - 290px)' }}>
+            <Table stickyHeader>
+              {TableHeader}
+              <TableBody>
+                {filteredEntities(searchTerm).map((entity) => (
+                  <TableRow key={entity.id}>
+                    <TableCell size="small">
+                      <Stack direction="row" spacing={2} alignItems={'center'}>
+                        <Typography variant="body1">{entity.entity}</Typography>
+                        {!entity.status.final && (
+                          <Chip
+                            variant="light"
+                            icon={
+                              <Motion type="spin" animate={true}>
+                                <Sync color="primary" sx={{ display: 'block' }} />
+                              </Motion>
+                            }
+                            size="small"
+                            label="Running"
+                          />
+                        )}
+                      </Stack>
+                    </TableCell>
+                    <TableCell size="small">
+                      <Typography variant="body1">{formatDate(entity.created_at)}</Typography>
+                    </TableCell>
+                    <TableCell size="small">
+                      <Typography variant="body1">{entity.external_reference}</Typography>
+                    </TableCell>
+                    <TableCell size="small" align="right" onClick={(e: MouseEvent) => e.stopPropagation()}>
+                      <SimpleKYCMenu data={entity} onGenerate={openGroupsModal} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <TablePagination
+            count={getCount}
+            page={page}
+            component="div"
+            onPageChange={handleChangePage}
+            rowsPerPage={20}
+            rowsPerPageOptions={[]}
+            slotProps={{
+              actions: {
+                nextButton: {
+                  disabled: !tableMeta?.next_cursor,
+                },
+                previousButton: {
+                  disabled: !tableMeta?.prev_cursor,
+                },
+              },
+            }}
+          />
+        </Stack>
       </Stack>
     </PageContainer>
   );

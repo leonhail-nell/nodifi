@@ -177,7 +177,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
-            Route::get('simplekyc', SimpleKycController::class)->name('simplekyc');
+            Route::get('simplekyc{path}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
             Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
             Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
 

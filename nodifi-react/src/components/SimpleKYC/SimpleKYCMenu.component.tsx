@@ -42,7 +42,7 @@ export const SimpleKYCMenu = ({ data, onGenerate }: SimpleKYCMenuProps) => {
   return (
     <>
       <Box>
-        <IconButton onClick={handleClick} size="small">
+        <IconButton sx={{ p: 0 }} onClick={handleClick} size="small">
           <MoreVert />
         </IconButton>
       </Box>
