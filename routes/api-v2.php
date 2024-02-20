@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\Calculators\CalculateBasController;
+use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
@@ -58,6 +59,8 @@ Route::middleware([
                 ->name('business-activity-statement');
             Route::post('business-activity-statement/download', DownloadBasController::class)
                 ->name('business-activity-statement.download');
+            Route::post('statement-of-position', CalculateStatementOfPositionController::class)
+                ->name('statement-of-position');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

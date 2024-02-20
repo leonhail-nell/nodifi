@@ -1,0 +1,59 @@
+{
+    "applicants": [
+        {
+            "name": "Sam Greenwood",
+            "applicantType": "People",
+            "identifier": null
+        }
+    ],
+    "assets": [
+        {
+            "category": "Property",
+            "description": "123 Fake Street Adelaide SA 5000",
+            "amount": {
+                "value": "1000000.00",
+                "currency": "$1,000,000.00"
+            }
+        }
+    ],
+    "liabilities": [
+        {
+            "category": "Mortgages",
+            "description": "Mortgage for 123 Fake Street Adelaide SA 5000",
+            "amount": {
+                "value": "400000.00",
+                "currency": "$400,000.00"
+            }
+        }
+    ],
+    "assetTotals": [
+        {
+            "category": "Property",
+            "amount": {
+                "value": "1000000.00",
+                "currency": "$1,000,000.00"
+            }
+        }
+    ],
+    "liabilityTotals": [
+        {
+            "category": "Mortgages",
+            "amount": {
+                "value": "400000.00",
+                "currency": "$400,000.00"
+            }
+        }
+    ],
+    "netPosition": {
+        "value": "600000.00",
+        "currency": "$600,000.00"
+    },
+    "assetsAmount": {
+        "value": "1000000.00",
+        "currency": "$1,000,000.00"
+    },
+    "liabilitiesAmount": {
+        "value": "400000.00",
+        "currency": "$400,000.00"
+    }
+}
