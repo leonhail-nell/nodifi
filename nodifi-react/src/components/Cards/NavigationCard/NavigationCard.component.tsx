@@ -1,6 +1,17 @@
 import { ActionsMenu, IconTile, NavigationCardProps } from '@/components';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
-import { Box, Card, CardContent, CardProps, GridDirection, Stack, Typography, alpha, styled } from '@mui/material';
+import {
+  Box,
+  Card,
+  CardContent,
+  CardProps,
+  Chip,
+  GridDirection,
+  Stack,
+  Typography,
+  alpha,
+  styled,
+} from '@mui/material';
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   transitionProperty: 'all',
@@ -28,6 +39,9 @@ export const NavigationCard = ({
   icon,
   actions,
   isListSelection = false,
+  chip,
+  disabled = false,
+  sx,
   ...rest
 }: NavigationCardProps) => {
   const hasActions = actions?.length;
@@ -57,7 +71,14 @@ export const NavigationCard = ({
   };
 
   return (
-    <StyledCard variant={variant} {...(rest as typeof Card)}>
+    <StyledCard
+      variant={variant}
+      {...rest}
+      sx={{
+        ...sx,
+        pointerEvents: disabled ? 'none' : 'auto',
+      }}
+    >
       <CardContent>
         <Stack
           display="flex"
@@ -70,14 +91,16 @@ export const NavigationCard = ({
         >
           {isVertical && (
             <Stack direction="row" spacing={2} alignItems="start" justifyContent="space-between">
-              {icon && <IconTile icon={icon} />}
+              {icon && <IconTile icon={icon} bgColour={disabled ? 'grey.300' : 'primary.main'} />}
               {cardActions()}
+              {chip && !hasActions && <Chip color={chip.color} label={chip.label} />}
             </Stack>
           )}
 
-          {!isVertical && icon && <IconTile sx={{ order: 1 }} icon={icon} />}
+          {!isVertical && icon && (
+            <IconTile sx={{ order: 1 }} icon={icon} bgColour={disabled ? 'grey.300' : 'primary.main'} />
+          )}
           {!isVertical && cardActions()}
-
           <Box
             sx={{ flexGrow: 1, order: icon && type === 'vertical' ? 3 : hasActions ? 2 : 1 }}
             flexDirection={'column'}
@@ -85,11 +108,11 @@ export const NavigationCard = ({
             minWidth={0}
             width={'100%'}
           >
-            <Typography variant="h6" noWrap={noWrapText}>
+            <Typography variant="h6" noWrap={noWrapText} color={disabled ? 'text.secondary' : 'text.primary'}>
               {title}
             </Typography>
             {description && (
-              <Typography variant="body1" noWrap={noWrapText}>
+              <Typography variant="body1" noWrap={noWrapText} color={disabled ? 'text.secondary' : 'text.primary'}>
                 {description}
               </Typography>
             )}

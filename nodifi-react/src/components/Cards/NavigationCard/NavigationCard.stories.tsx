@@ -60,3 +60,28 @@ export const WithMenuNoIcon: Story = {
     ],
   },
 };
+
+export const WithChip: Story = {
+  args: {
+    title: 'Card Title',
+    type: 'vertical',
+    description: 'Card description',
+    icon: Person,
+    chip: {
+      label: 'Card Chip',
+    },
+  },
+};
+
+export const Disabled: Story = {
+  args: {
+    title: 'Card Title',
+    type: 'vertical',
+    description: 'Card description',
+    disabled: true,
+    icon: Person,
+    chip: {
+      label: 'Card Chip',
+    },
+  },
+};

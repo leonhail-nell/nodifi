@@ -1,7 +1,7 @@
 import { ActionsProps } from '@/components/common';
 import { SvgIconComponent } from '@mui/icons-material';
-import { BoxProps, Card } from '@mui/material';
-import { ComponentPropsWithoutRef } from 'react';
+import { BoxProps, Card, ChipProps } from '@mui/material';
+import { ComponentPropsWithoutRef, ElementType } from 'react';
 
 export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Card> {
   title: string;
@@ -14,6 +14,8 @@ export interface NavigationCardProps extends ComponentPropsWithoutRef<typeof Car
   actions?: ActionsProps[];
   route?: string;
   isLink?: boolean;
+  disabled?: boolean;
+  chip?: Pick<ChipProps<ElementType<HTMLDivElement>>, 'sx' | 'label' | 'color'>;
 }
 
 export interface NavigationCardMenuProps extends BoxProps {
