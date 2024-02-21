@@ -84,8 +84,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
         id={'brokerageAmount'}
         control={control}
         name={'quoteCustomisation.brokerageAmount'}
-        decimalScale={0}
-        maxValue={50}
+        decimalScale={2}
         disabled={isLoading}
         error={!!commercialErrors?.brokerageAmount}
       />
@@ -142,7 +141,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
                 name={'quoteCustomisation.customerRateReduction'}
                 error={error}
                 disabled={isLoading}
-                maxValue={10}
+                decimalScale={2}
               />
             )}
           />
@@ -197,7 +196,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
                     id={'preferredRate'}
                     control={control}
                     name={'quoteCustomisation.preferredRate'}
-                    maxValue={10}
+                    decimalScale={2}
                     error={error}
                     disabled={isLoading}
                   />
