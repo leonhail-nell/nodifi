@@ -225,6 +225,7 @@ it('returns ok and renders assets page on initial load', function () {
             ->component('Applications/AssetsPage')
             ->has('people')
             ->has('application')
+            ->has('application.people')
         );
 });
 
@@ -239,6 +240,7 @@ it('returns ok and renders expenses page on initial load', function () {
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Applications/ExpensesPage')
             ->has('application')
+            ->has('application.people')
         );
 });
 
@@ -254,6 +256,7 @@ it('returns ok and renders purchases page on initial load', function () {
             ->component('Applications/PurchasesPage')
             ->has('purchases')
             ->has('application')
+            ->has('application.people')
         );
 });
 
@@ -268,6 +271,7 @@ it('returns ok and renders references page on initial load', function () {
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Applications/ReferencesPage')
             ->has('application')
+            ->has('application.people')
             ->has('application.references'));
 });
 
@@ -283,6 +287,7 @@ it('returns ok and renders services page on initial load', function () {
             ->component('Applications/ServicesPage')
             ->has('application')
             ->has('application.expenses')
+            ->has('application.people')
             ->has('application.totalExpenses')
             ->has('people')
         );
@@ -300,6 +305,7 @@ it('returns ok and renders loan details page on initial load', function () {
             ->component('Applications/LoanDetailsPage')
             ->has('application')
             ->has('application.loan')
+            ->has('application.people')
         );
 });
 

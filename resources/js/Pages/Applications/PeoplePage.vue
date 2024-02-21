@@ -22,7 +22,9 @@ const props = defineProps<{
       occupancies: App.Data.Applications.OccupancyData[];
     }
   >;
-  application: App.Data.Applications.ApplicationData;
+  application: App.Data.Applications.ApplicationData & {
+    people: Array<App.Data.Applications.PersonData>;
+  };
 }>();
 
 const DEFAULT_INDEX = 0;

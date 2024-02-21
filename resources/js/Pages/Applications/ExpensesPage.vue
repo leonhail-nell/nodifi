@@ -13,6 +13,7 @@ const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
     expenses: App.Data.Applications.ExpenseData[];
     totalExpenses: App.Data.Applications.TotalExpensesData;
+    people: Array<App.Data.Applications.PersonData>;
   };
 }>();
 

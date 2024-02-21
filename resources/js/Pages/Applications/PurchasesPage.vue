@@ -13,7 +13,9 @@ import { ref } from 'vue';
 
 const props = defineProps<{
   purchases: App.Data.Applications.PurchaseData[];
-  application: App.Data.Applications.ApplicationData;
+  application: App.Data.Applications.ApplicationData & {
+    people: Array<App.Data.Applications.PersonData>;
+  };
 }>();
 
 const { applicationTabs, selectedTab } = useApplicationTabs(props.application);

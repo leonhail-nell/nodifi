@@ -133,7 +133,8 @@ class ApplicationController extends Controller
                 ->put('incomes', IncomeData::collection($person->incomes))
                 ->put('occupancies', OccupancyData::collection($person->occupancies))
             ),
-            'application' => ApplicationData::from($application),
+            'application' => collect(ApplicationData::from($application))
+                ->put('people', PersonData::collection($people)),
         ]);
     }
 
@@ -226,7 +227,8 @@ class ApplicationController extends Controller
                 ))
                 ->put('expenses', $expenses->map(fn ($expense) => collect(ExpenseData::from($expense))
                     ->put('people', PersonData::collection($expense->people))
-                )),
+                ))
+                ->put('people', PersonData::collection($people)),
         ]);
     }
 
@@ -234,14 +236,17 @@ class ApplicationController extends Controller
     {
         $application->load([
             'expenses.kind',
+            'people.kind',
         ]);
 
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
         $expenses = $application->expenses()->whereNotOrphaned()->get();
 
         return Inertia::render('Applications/ExpensesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($expenses))
-                ->put('totalExpenses', TotalExpensesData::from($expenses)),
+                ->put('totalExpenses', TotalExpensesData::from($expenses))
+                ->put('people', PersonData::collection($people)),
         ]);
     }
 
@@ -249,11 +254,15 @@ class ApplicationController extends Controller
     {
         $application->load([
             'purchases.kind',
+            'people.kind',
         ]);
+
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
 
         return Inertia::render('Applications/PurchasesPage', [
             'purchases' => PurchaseData::collection($application->purchases),
-            'application' => ApplicationData::from($application),
+            'application' => collect(ApplicationData::from($application))
+                ->put('people', PersonData::collection($people)),
         ]);
     }
 
@@ -261,11 +270,15 @@ class ApplicationController extends Controller
     {
         $application->load([
             'references.address',
+            'people.kind',
         ]);
+
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
 
         return Inertia::render('Applications/ReferencesPage', [
             'application' => collect(ApplicationData::from($application))
-                ->put('references', ReferenceData::collection($application->references)),
+                ->put('references', ReferenceData::collection($application->references))
+                ->put('people', PersonData::collection($people)),
         ]);
     }
 
@@ -279,14 +292,16 @@ class ApplicationController extends Controller
             'expenses.people',
         ]);
 
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
         $expenses = $application->expenses()->whereNotOrphaned()->get();
 
         return Inertia::render('Applications/ServicesPage', [
             'application' => collect(ApplicationData::from($application))
                 ->put('expenses', ExpenseData::collection($expenses))
                 ->put('totalExpenses', TotalExpensesData::from($expenses))
-                ->put('loan', LoanData::from($application->loan)),
-            'people' => $application->people->filter(fn ($person) => ! $person->isOrphan())->values()->map(fn ($person) => collect(PersonData::from($person))
+                ->put('loan', LoanData::from($application->loan))
+                ->put('people', PersonData::collection($people)),
+            'people' => $people->map(fn ($person) => collect(PersonData::from($person))
                 ->put('incomes', IncomeData::collection($person->incomes))
                 ->put('totalIncomes', TotalIncomesData::fromPerson($person))
             ),
@@ -297,11 +312,15 @@ class ApplicationController extends Controller
     {
         $application->load([
             'loan.kind',
+            'people.kind',
         ]);
+
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
 
         return Inertia::render('Applications/LoanDetailsPage', [
             'application' => collect(ApplicationData::from($application))
-                ->put('loan', LoanData::from($application->loan)),
+                ->put('loan', LoanData::from($application->loan))
+                ->put('people', PersonData::collection($people)),
         ]);
     }
 
@@ -309,15 +328,21 @@ class ApplicationController extends Controller
     {
         $this->authorize('view', $application);
 
+        $application->load([
+            'people.kind',
+        ]);
+
         if (is_null($application->box)) {
             CreateFoldersForApplication::dispatch($application);
         }
 
         $folderId = (string) $application->box?->folder ?: '';
+        $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
 
         return Inertia::render('Applications/DocumentsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
-            'application' => collect(ApplicationData::from($application)),
+            'application' => collect(ApplicationData::from($application))
+                ->put('people', PersonData::collection($people)),
             'boxReady' => filled($folderId),
             'boxFolder' => $folderId,
             'boxToken' => $folderId ? $boxClient->scopedToken($folderId, [

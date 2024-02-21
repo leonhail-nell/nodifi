@@ -26,8 +26,9 @@ interface ButtonProps {
 const toast = useToast();
 
 const props = defineProps<{
-  people?: Array<App.Data.Applications.PersonData>;
-  application: App.Data.Applications.ApplicationData;
+  application: App.Data.Applications.ApplicationData & {
+    people: Array<App.Data.Applications.PersonData>;
+  };
 }>();
 
 const DEFAULT_INDEX = 0;
@@ -46,7 +47,7 @@ const statusOptions = ref([
   { id: NodifiEnumValuesApplicationStatus.ClosedLost, value: 'Closed - Lost' },
   { id: NodifiEnumValuesApplicationStatus.ClosedWon, value: 'Closed - Won' },
 ]);
-const selectedPersonId = ref(props.people?.[DEFAULT_INDEX]?.id);
+const selectedPersonId = ref(props.application.people?.[DEFAULT_INDEX]?.id);
 
 const { getApplicationStatuses, getApplicationPrivacy, sedPrivacyDisclosure } = useHttp();
 
@@ -89,7 +90,7 @@ const stageOptions = computed(() => {
 });
 
 const selectedPersonData = computed(() => {
-  return props?.people?.find((p) => p.id === selectedPersonId.value);
+  return props.application.people.find((p) => p.id === selectedPersonId.value);
 });
 
 const ApplicationActionMap: Record<string, ButtonProps> = {
@@ -292,7 +293,7 @@ onMounted(async () => {
         <Dropdown
           v-model="selectedPersonId"
           class="w-full"
-          :options="people"
+          :options="application.people"
           option-label="fullname"
           option-value="id"
         />

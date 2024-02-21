@@ -15,6 +15,7 @@ const props = defineProps<{
     expenses: App.Data.Applications.ExpenseData[];
     totalExpenses: App.Data.Applications.TotalExpensesData;
     loan: App.Data.Applications.LoanData;
+    people: Array<App.Data.Applications.PersonData>;
   };
   people: Array<
     App.Data.Applications.PersonData & {

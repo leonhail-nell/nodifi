@@ -11,7 +11,9 @@ import { ref } from 'vue';
 
 const props = defineProps<{
   token: string;
-  application: App.Data.Applications.ApplicationData;
+  application: App.Data.Applications.ApplicationData & {
+    people: Array<App.Data.Applications.PersonData>;
+  };
   boxToken: string;
   boxFolder: string;
   boxReady: boolean;

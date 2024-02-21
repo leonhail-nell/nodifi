@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
 
 it('returns the correct page data', function () {
     $this->actingAs($this->resolveActor('admin'))
-        ->get(route('inertia.simplekyc'))
+        ->get(route('inertia.simplekyc', ''))
         ->assertOk()
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('SimpleKycPage')

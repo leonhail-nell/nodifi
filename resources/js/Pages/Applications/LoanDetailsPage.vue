@@ -19,6 +19,7 @@ import { computed, ref, toRefs } from 'vue';
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
     loan: App.Data.Applications.LoanData;
+    people: Array<App.Data.Applications.PersonData>;
   };
 }>();
 

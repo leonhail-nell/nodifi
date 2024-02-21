@@ -10,6 +10,7 @@ import DataTable from 'primevue/datatable';
 const props = defineProps<{
   application: App.Data.Applications.ApplicationData & {
     references: App.Data.Applications.ReferenceData[];
+    people: Array<App.Data.Applications.PersonData>;
   };
 }>();
 

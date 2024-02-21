@@ -17,6 +17,7 @@ export type ApplicationData = App.Data.Applications.ApplicationData & {
   assets: App.Data.Applications.AssetData[];
   liabilities: App.Data.Applications.LiabilityData[];
   expenses: App.Data.Applications.ExpenseData[];
+  people: Array<App.Data.Applications.PersonData>;
 };
 
 const props = defineProps<{

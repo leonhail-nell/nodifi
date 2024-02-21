@@ -9,7 +9,9 @@ import Editor from 'primevue/editor';
 import { ref, toRefs } from 'vue';
 
 const props = defineProps<{
-  application: App.Data.Applications.ApplicationData;
+  application: App.Data.Applications.ApplicationData & {
+    people: Array<App.Data.Applications.PersonData>;
+  };
 }>();
 
 const { application } = toRefs(props);
