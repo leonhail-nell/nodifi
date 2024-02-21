@@ -4,10 +4,13 @@ namespace Tests\Feature\Api\Contracts\Services;
 
 use Illuminate\Support\Facades\Storage;
 use Laravel\Passport\Passport;
+use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
 class TemplateServiceTest extends TenantedTestCase
 {
+    use MocksForrest;
+
     protected function setUp(): void
     {
         parent::setUp();

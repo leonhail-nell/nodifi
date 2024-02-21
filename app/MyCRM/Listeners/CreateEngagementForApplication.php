@@ -14,20 +14,18 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Omniphx\Forrest\Client;
 use RuntimeException;
 
 class CreateEngagementForApplication implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    /** @var \Omniphx\Forrest\Client */
-    private $salesforce;
-
     public Application $application;
 
-    public function __construct()
-    {
-        $this->salesforce = app('forrest');
+    public function __construct(
+        private Client $salesforce,
+    ) {
     }
 
     public function shouldQueue(Created $event): bool

@@ -40,12 +40,7 @@ it('submits a commercial application', function (
     string $applicationGuid,
     array $fixture,
     ?string $fileName = null,
-    ?bool $shouldSkip = false,
-): void {
-    if ($shouldSkip) {
-        $this->markTestSkipped("This test has been marked as skipped, likely due to errors with the lender's test environment");
-    }
-
+) {
     Saloon::fake($fixture);
 
     if (is_subclass_of($applicationGuid, SubmissionScenarioSeeder::class)) {
@@ -126,6 +121,5 @@ it('submits a commercial application', function (
             FinanceOne\Commercial\SubmitApplicationRequest::class => MockResponse::fixture('lenders/commmercial/finance-one/secured-submission'),
         ],
         'finance-one_privacy_consent',
-        true,
     ],
 ]);

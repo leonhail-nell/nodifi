@@ -16,6 +16,7 @@ use Tests\Concerns\CleansUpTenants;
 use Tests\Concerns\CreatesTenants;
 use Tests\Concerns\HasPayloads;
 use Tests\Concerns\ManagesViteAssets;
+use Tests\Concerns\MocksForrest;
 
 abstract class TenantedTestCase extends TestCase
 {
@@ -25,6 +26,7 @@ abstract class TenantedTestCase extends TestCase
     use DatabaseTransactions;
     use HasPayloads;
     use ManagesViteAssets;
+    use MocksForrest;
 
     /** @var class-string[] */
     protected array $seeders = [];
@@ -42,6 +44,11 @@ abstract class TenantedTestCase extends TestCase
         $this->withoutMiddleware([
             ThrottleRequests::class,
         ]);
+
+        // Don't send any SalesForce requests by default. Subsequent calls will override the default mock.
+        $this->mockForrest(binding: 'forrest');
+        $this->mockForrest(binding: 'forrest.levin');
+        $this->mockForrest(binding: 'forrest.ultimo');
 
         $this->beforeInitialisingUniversalTenant();
 

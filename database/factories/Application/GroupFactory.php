@@ -3,6 +3,7 @@
 namespace Database\Factories\Application;
 
 use App\Data\Groups\GroupSettingsData;
+use App\Enums\Crm;
 use App\Models\Application\Theme;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -50,6 +51,13 @@ class GroupFactory extends Factory
             'settings' => GroupSettingsData::fromArray([
                 'should_create_engagement' => false,
             ]),
+        ]);
+    }
+
+    public function ultimoCrm()
+    {
+        return $this->state(fn () => [
+            'crm' => Crm::Ultimo,
         ]);
     }
 

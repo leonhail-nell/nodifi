@@ -20,8 +20,8 @@ class ValidCreditLicenseController extends Controller
         ValidateCreditLicenceDataInSalesforce $validate,
     ) {
         try {
-            $relationship = Relationship::firstWhere('Nodifi_Username__c', $application->owner?->username);
-            $partner = Partner::find($relationship?->Partner__c);
+            $relationship = Relationship::findByNodifiUsername($application->owner->username);
+            $partner = Partner::find($relationship->Partner__c);
 
             throw_if(
                 is_null($relationship) || is_null($partner),

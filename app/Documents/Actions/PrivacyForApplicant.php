@@ -14,7 +14,7 @@ class PrivacyForApplicant
 {
     public function __invoke(Person $person): PrivacyDisclosure
     {
-        $relationship = Relationship::firstWhere('Nodifi_Username__c', $person->application->owner?->username);
+        $relationship = Relationship::findByNodifiUsername($person->application->owner?->username);
 
         $partner = Partner::find($relationship?->Partner__c);
         throw_if(is_null($partner), DocumentGenerationFailed::noPartner($person->application));

@@ -4,16 +4,52 @@ declare(strict_types=1);
 
 namespace Tests\Concerns;
 
-use Omniphx\Forrest\Providers\Laravel\Facades\Forrest;
-use Tests\Fakes\FakeForrestClient;
+use Mockery\MockInterface;
+use Omniphx\Forrest\Client;
 
 trait MocksForrest
 {
     /**
      * @param (callable($mock): void) $callback
      */
-    public function mockForrest(?callable $callback = null): void
+    public function mockForrest(?callable $callback = null, ?string $binding = 'forrest.ultimo'): void
     {
-        Forrest::swap($this->mock(FakeForrestClient::class, $callback ?: fn () => true));
+        $callback ??= fn () => true;
+
+        $this->app->bind(
+            $binding,
+            fn () => mock(Client::class, function (MockInterface $mock) use ($callback) {
+                $mock->shouldReceive('setCredentials')->withAnyArgs();
+
+                $callback($mock);
+            })
+        );
+    }
+
+    public function mockPartnerLookup(
+        string $key,
+        string $username,
+        string $relationshipId,
+        string $partnerId,
+        ?string $binding = 'forrest',
+    ): void {
+        $this->mockForrest(function (MockInterface $mock) use ($key, $username, $relationshipId, $partnerId) {
+            $mock
+                ->shouldReceive('query')
+                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = '{$username}'")
+                ->andReturn($this->fixture("salesforce/{$key}/relationship_query"));
+
+            // https://positive-group--uat.sandbox.lightning.force.com/lightning/r/Relationship__c/$relationshipId/
+            $mock
+                ->shouldReceive('sobjects')
+                ->with("Relationship__c/{$relationshipId}")
+                ->andReturn($this->fixture("salesforce/{$key}/relationship__c"));
+
+            // https://positive-group--uat.sandbox.lightning.force.com/lightning/r/Partner__c/$partnerId/
+            $mock
+                ->shouldReceive('sobjects')
+                ->with("Partner__c/{$partnerId}")
+                ->andReturn($this->fixture("salesforce/{$key}/partner__c"));
+        }, $binding);
     }
 }

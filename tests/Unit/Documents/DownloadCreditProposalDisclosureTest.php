@@ -11,14 +11,18 @@ use App\Models\Application\Lender;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
+use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class,
     WithFaker::class,
+    MocksForrest::class,
 )->group('Slow', 'DocumentGeneration', 'DocumentGeneration-CreditProposalDisclosure');
 
 it('can download a credit proposal disclosure', function () {
+    $this->mockPartnerLookup('credit_proposal_disclosure', 'LMAF.070572', 'a4F9p00000bYCHgEAO', 'a482e00000044S8AAI');
+
     $this->withoutExceptionHandling();
 
     Passport::actingAs($this->resolveActor('admin'));

@@ -9,9 +9,9 @@ use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
-use App\Models\Salesforce\Lead;
 use App\Nodifi\Salesforce\SalesforceException;
 use Illuminate\Foundation\Testing\WithFaker;
+use Mockery\MockInterface;
 use RuntimeException;
 use Tests\TenantedTestCase;
 
@@ -20,23 +20,27 @@ uses(
     WithFaker::class,
 );
 
-beforeEach(function () {
-    if (config('salesforce.api_disabled') === true) {
-        $this->markTestSkipped('SalesForce API is disabled');
-    }
-});
-
 it('will update salesforce fields', function () {
-    $lead = Lead::create([
-        'FirstName' => $this->faker()->firstName(),
-        'LastName' => $this->faker()->lastName(),
-    ]);
+    $this->travelTo('2024-02-21 15:57:00');
+
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('sobjects')->with('Lead/l113o00000018S0XYB', [
+            'method' => 'PUT',
+            'body' => [
+                'B2C_Flow_Name__c' => 'b2c-test-flow',
+                'Current_Flow_Step__c' => 1,
+                'Max_Flow_Step__c' => 7,
+                'Flow_Completed__c' => 0,
+                'Updated_At__c' => '2024-02-21 15:57:00',
+            ],
+        ])->once();
+    }, 'forrest.levin');
 
     $flowStatus = FlowStatus::factory()
         ->for(Flow::factory(['slug' => 'b2c-test-flow']))
         ->for(
             Application::factory()->has(
-                AssisterSubmission::factory(['external_reference' => $leadID = $lead->Id])->active()
+                AssisterSubmission::factory(['external_reference' => 'l113o00000018S0XYB'])->active()
             )
         )
         ->create([
@@ -45,17 +49,6 @@ it('will update salesforce fields', function () {
         ]);
 
     UpdateSalesforceLeadFields::dispatch($flowStatus);
-
-    $lead->refresh();
-
-    $this->assertSame('b2c-test-flow', $lead->B2C_Flow_Name__c);
-    $this->assertSame('1', $lead->Current_Flow_Step__c);
-    $this->assertSame('7', $lead->Max_Flow_Step__c);
-    $this->assertNotEmpty($lead->Updated_At__c);
-
-    $lead->delete();
-
-    $this->assertEmpty(Lead::find($leadID));
 });
 
 it('will error if there is no created lead', function () {

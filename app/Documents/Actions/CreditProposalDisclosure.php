@@ -14,7 +14,7 @@ class CreditProposalDisclosure
 {
     public function __invoke(CPD $cpd): CreditProposalDisclosureDocument
     {
-        $relationship = Relationship::firstWhere('Nodifi_Username__c', $cpd->application->owner?->username);
+        $relationship = Relationship::findByNodifiUsername($cpd->application->owner?->username);
 
         $partner = Partner::find($relationship?->Partner__c);
         throw_if(is_null($partner), DocumentGenerationFailed::noPartner($cpd->application));

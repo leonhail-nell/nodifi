@@ -8,7 +8,6 @@ use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead as NodifiLead;
-use App\Models\Ultimo\Lead;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -16,25 +15,20 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use Omniphx\Forrest\Client;
 
-class PushLeadToUltimo implements ShouldQueue
+class PushLeadToUltimo extends UltimoJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     private Application $application;
 
-    public function __construct(private NodifiLead $lead, private Group $group)
+    public function __construct(public NodifiLead $lead, public Group $group)
     {
-        $config = config('database.connections.ultimo');
-
-        config()->set('database.connections.soql', $config);
-        config()->set('eloquent_sf.forrest.credentials', $config);
-        config()->set('forrest.credentials', $config);
-
         $this->application = $lead->application;
     }
 
-    public function handle(): void
+    public function handle(Client $salesforce): void
     {
         if (! $this->application->group->usesUltimoCrm()) {
             return;
@@ -68,7 +62,10 @@ class PushLeadToUltimo implements ShouldQueue
         ];
 
         try {
-            Lead::create($data);
+            $salesforce->sobjects('Lead', [
+                'method' => 'POST',
+                'body' => $data,
+            ]);
         } catch (Exception $e) {
             Log::error('Error pushing lead into Ultimo', [
                 'data' => $data,

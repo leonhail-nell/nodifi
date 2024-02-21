@@ -177,7 +177,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
-        (new CreateEngagementForApplication)->handle(
+        app(CreateEngagementForApplication::class)->handle(
             event: new Application\Created($application)
         );
 
@@ -202,7 +202,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
-        (new CreateEngagementForApplication)->handle(
+        app(CreateEngagementForApplication::class)->handle(
             event: new Application\Created($application)
         );
 
@@ -227,7 +227,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
-        (new CreateEngagementForApplication)->handle(
+        app(CreateEngagementForApplication::class)->handle(
             event: new Application\Created($application)
         );
 

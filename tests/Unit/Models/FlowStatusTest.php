@@ -35,6 +35,8 @@ class FlowStatusTest extends TenantedTestCase
     /** @test */
     public function it_identifies_not_b2c_scope_with_b2c_flow(): void
     {
+        $this->withoutEvents();
+
         $application = Application::factory()
             ->withFlowStatusesInviteFlowTag()
             ->create();

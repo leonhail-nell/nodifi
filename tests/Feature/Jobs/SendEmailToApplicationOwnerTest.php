@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Tests\Feature\Jobs;
 
 use App\Http\Controllers\SalesforceDataController;
@@ -13,163 +15,150 @@ use Laravel\Passport\Passport;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 use Tests\TenantedTestCase;
 
-class SendEmailToApplicationOwnerTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_will_send_notification_to_app_owner_if_target_is_null()
-    {
-        Mail::fake();
+uses(TenantedTestCase::class);
 
-        Passport::actingAs($this->resolveActor('admin'));
+it('will send notification to app owner if target is null', function () {
+    Mail::fake();
 
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withFlowStatusesInviteFlowTag()
-            ->withSetOpportunityIdActiveAssisterSubmissions()
-            ->owned()
-            ->create();
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $application->owner->update([
-            'email' => 'joy.tapar@test.com',
-        ]);
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withFlowStatusesInviteFlowTag()
+        ->withSetOpportunityIdActiveAssisterSubmissions()
+        ->owned()
+        ->create();
 
-        $application->users()->attach($application->owner->id);
+    $application->owner->update([
+        'email' => 'joy.tapar@test.com',
+    ]);
 
-        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+    $application->users()->attach($application->owner->id);
 
-        $this->assertNull($application->target);
+    SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-        $applicantName = $application->getPrimaryPerson()->name();
-        $authUser = Auth::user();
+    $this->assertNull($application->target);
 
-        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
-            return $mail->hasTo('joy.tapar@test.com')
-            && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
-            && $mail->data->body['name'] === $applicantName
+    $applicantName = $application->getPrimaryPerson()->name();
+    $authUser = Auth::user();
+
+    Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
+        return $mail->hasTo('joy.tapar@test.com')
+        && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
+        && $mail->data->body['name'] === $applicantName
+        && $mail->data->body['username'] === $authUser->username
+            && $mail->data->body['owner'] === $application->owner->name
+            && Str::endsWith($mail->data->body['url'], $application->guid);
+    });
+});
+
+it('will send notification to sf app owner if target is assister', function () {
+    $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+
+    Mail::fake();
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->targetAssister()
+        ->owned()
+        ->withFlowStatusesInviteFlowTag()
+        ->withSetOpportunityIdActiveAssisterSubmissions()
+        ->create();
+
+    SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+
+    $applicantName = $application->getPrimaryPerson()->name();
+    $authUser = Auth::user();
+
+    Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
+        return $mail->hasTo('Oppowner@pgatest.com')
+        && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
+        && $mail->data->body['name'] === $applicantName
             && $mail->data->body['username'] === $authUser->username
-                && $mail->data->body['owner'] === $application->owner->name
-                && Str::endsWith($mail->data->body['url'], $application->guid);
-        });
-    }
+            && $mail->data->body['owner'] === $application->owner->name
+            && Str::endsWith($mail->data->body['url'], $application->guid);
+    });
 
-    /** @test */
-    public function it_will_send_notification_to_sf_app_owner_if_target_is_assister()
-    {
-        $this->app->bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+    Mail::assertSent(SendMail::class);
+});
 
-        Mail::fake();
+it('will send an email if application has tick n flick', function () {
+    Mail::fake();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    Passport::actingAs($this->resolveActor('admin'));
 
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->targetAssister()
-            ->owned()
-            ->withFlowStatusesInviteFlowTag()
-            ->withSetOpportunityIdActiveAssisterSubmissions()
-            ->create();
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withFlowStatusesInviteFlowTag()
+        ->withSetOpportunityIdActiveAssisterSubmissions()
+        ->withTickNFlick()
+        ->owned()
+        ->create();
 
-        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+    SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-        $applicantName = $application->getPrimaryPerson()->name();
-        $authUser = Auth::user();
+    Mail::assertSent(SendMail::class);
+});
 
-        Mail::assertSent(SendMail::class, function (SendMail $mail) use ($application, $applicantName, $authUser) {
-            return $mail->hasTo('Oppowner@pgatest.com')
-            && $mail->data->body['tenant'] === 'Nodifi Testing Tenant'
-            && $mail->data->body['name'] === $applicantName
-                && $mail->data->body['username'] === $authUser->username
-                && $mail->data->body['owner'] === $application->owner->name
-                && Str::endsWith($mail->data->body['url'], $application->guid);
-        });
+it('will not send an email if application has no tag invite', function () {
+    Mail::fake();
 
-        Mail::assertSent(SendMail::class);
-    }
+    Passport::actingAs($this->resolveActor('admin'));
 
-    /** @test */
-    public function it_will_send_an_email_if_application_has_tick_n_flick()
-    {
-        Mail::fake();
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withFlowStatusesMarketingFlow()
+        ->owned()
+        ->create();
 
-        Passport::actingAs($this->resolveActor('admin'));
+    SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withFlowStatusesInviteFlowTag()
-            ->withSetOpportunityIdActiveAssisterSubmissions()
-            ->withTickNFlick()
-            ->owned()
-            ->create();
+    $this->assertFalse($application->flowStatuses->first()->flow->hasInviteTag());
 
-        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+    Mail::assertNotSent(SendMail::class);
+});
 
-        Mail::assertSent(SendMail::class);
-    }
+it('will not send an email if lead has no opportunity', function () {
+    Mail::fake();
 
-    /** @test */
-    public function it_will_not_send_an_email_if_application_has_no_tag_invite()
-    {
-        Mail::fake();
+    Passport::actingAs($this->resolveActor('admin'));
 
-        Passport::actingAs($this->resolveActor('admin'));
+    $application = Application::factory()
+        ->withFlowStatusesInviteFlowTag()
+        ->withAssisterSubmissions()
+        ->owned()
+        ->create();
 
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withFlowStatusesMarketingFlow()
-            ->owned()
-            ->create();
+    $application->assisterSubmissions->first()->update([
+        'external_data' => [
+            'sf-case' => 'xxxx',
+            'sf-frontend-submission' => 'xxxx',
+            'sf-application-number' => 'xxxx',
+        ],
+    ]);
 
-        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
+    SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-        $this->assertFalse($application->flowStatuses->first()->flow->hasInviteTag());
+    Mail::assertNotSent(SendMail::class);
+});
 
-        Mail::assertNotSent(SendMail::class);
-    }
+it('will not send an email if lead has opportunity', function () {
+    Mail::fake();
 
-    /** @test */
-    public function it_will_not_send_an_email_if_lead_has_no_opportunity()
-    {
-        Mail::fake();
+    Passport::actingAs($this->resolveActor('admin'));
 
-        Passport::actingAs($this->resolveActor('admin'));
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->withFlowStatusesInviteFlowTag()
+        ->withSetOpportunityIdActiveAssisterSubmissions()
+        ->owned()
+        ->create();
 
-        $application = Application::factory()
-            ->withFlowStatusesInviteFlowTag()
-            ->withAssisterSubmissions()
-            ->owned()
-            ->create();
+    SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
 
-        $application->assisterSubmissions->first()->update([
-            'external_data' => [
-                'sf-case' => 'xxxx',
-                'sf-frontend-submission' => 'xxxx',
-                'sf-application-number' => 'xxxx',
-            ],
-        ]);
+    $this->assertSame('alreadyset', $application->assisterSubmissions->first()->external_data['sf-opportunity']);
 
-        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
-
-        Mail::assertNotSent(SendMail::class);
-    }
-
-    /** @test */
-    public function it_will_not_send_an_email_if_lead_has_opportunity()
-    {
-        Mail::fake();
-
-        Passport::actingAs($this->resolveActor('admin'));
-
-        $application = Application::factory()
-            ->consumerIndividual()
-            ->withFlowStatusesInviteFlowTag()
-            ->withSetOpportunityIdActiveAssisterSubmissions()
-            ->owned()
-            ->create();
-
-        SendEmailToApplicationOwner::dispatch($application, $application->flowStatuses->first()->flow, Auth::user());
-
-        $this->assertSame('alreadyset', $application->assisterSubmissions->first()->external_data['sf-opportunity']);
-
-        Mail::assertSent(SendMail::class);
-    }
-}
+    Mail::assertSent(SendMail::class);
+});

@@ -7,10 +7,13 @@ namespace Tests\Unit\Documents;
 use App\Documents\Actions\PrivacyForApplicant;
 use App\Models\Application\Application;
 use App\User;
+use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class)
-    ->group('Slow');
+uses(
+    TenantedTestCase::class,
+    MocksForrest::class,
+)->group('Slow');
 
 /**
  * These tests interact with SalesForce with "live" (test) data that
@@ -19,9 +22,11 @@ uses(TenantedTestCase::class)
  */
 beforeEach(function () {
     $this->travelTo('2017-06-15');
-})->skip(fn () => config('salesforce.api_disabled'));
+});
 
 it('maps partner that is a credit licensee', function () {
+    $this->mockPartnerLookup('partner_credit_rep', 'PLAN.070543', 'a4F9p00000b7kqQEAQ', 'a489p0000006G8XAAU');
+
     $application = User::factory()->create(['username' => 'PLAN.070543'])->ownedApplications()->save(
         Application::factory()->consumerIndividual()->create()
     );
@@ -35,12 +40,14 @@ it('maps partner that is a credit licensee', function () {
         'partnerAbn' => '9988778899',
         'customerName' => 'Jane Smith',
         'partnerLegalEntityName' => 'Janes Finance Pty Ltd',
-        'partnerPhone' => 'N/A',
-        'partnerFullAddress' => 'N/A',
+        'partnerPhone' => '0400000000',
+        'partnerFullAddress' => '123 Fake Street, ADELAIDE SA 5000 Australia',
     ]);
 });
 
 it('maps an introducer that is a credit rep of a license', function () {
+    $this->mockPartnerLookup('introducer_credit_rep_of_licensee', 'PLAN.070541', 'a4F9p00000b7fh8EAA', 'a489p0000006FyrAAE');
+
     $user = User::factory()->create(['username' => 'PLAN.070541']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 
@@ -59,6 +66,8 @@ it('maps an introducer that is a credit rep of a license', function () {
 });
 
 it('maps an introducer that is an employee of a credit license', function () {
+    $this->mockPartnerLookup('introducer_employee_of_licensee', 'PLAN.070545', 'a4F9p00000b7k4DEAQ', 'a489p0000006FyrAAE');
+
     $user = User::factory()->create(['username' => 'PLAN.070545']);
     $application = Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
 

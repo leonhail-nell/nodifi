@@ -8,15 +8,35 @@ use App\Enums\Crm;
 use App\Jobs\Ultimo\SyncApplicationToUltimo;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
-use App\Models\Ultimo\Opportunity;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\Bus;
+use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class)
+uses(
+    TenantedTestCase::class,
+    MocksForrest::class,
+)
     ->group('SalesforceUltimo');
 
 it('syncs application information to an opportunity', function () {
+    $this->mockForrest(function ($mock) {
+        $mock->shouldReceive('sobjects')->with('Opportunity/NodifiApplicationExternalID__c/25')->andReturn([
+            'Id' => '7385783',
+        ])->once();
+
+        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
+            'method' => 'PATCH',
+            'body' => [
+                'Lender__c' => 'ANZ',
+                'Amount' => 5673.23,
+                'NetAmountFinanced__c' => 36113.0,
+                'StageName' => 'Draft',
+                'SubStage__c' => 'Active',
+            ],
+        ])->once();
+    });
+
     $lender = Lender::firstWhere('slug', 'anz');
 
     $application = Application::factory()->consumerIndividual()->create([
@@ -33,13 +53,9 @@ it('syncs application information to an opportunity', function () {
         'crm' => Crm::Ultimo,
     ])->save();
 
-    SyncApplicationToUltimo::dispatchSync($application);
+    $application->group->forceFill(['crm' => Crm::Ultimo])->save();
 
-    $opportunity = Opportunity::firstWhere('NodifiApplicationExternalID__c', (string) $application->id);
-
-    $this->assertEquals($application->loan->actual_naf, $opportunity->NetAmountFinanced__c);
-    $this->assertEquals('ANZ', $opportunity->Lender__c);
-    $this->assertEquals(5673.23, $opportunity->Amount);
+    SyncApplicationToUltimo::dispatch($application);
 });
 
 it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
@@ -48,7 +64,7 @@ it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
     $lender = Lender::firstWhere('slug', 'anz');
 
     $application = Application::factory()->consumerIndividual()->create([
-        'id' => 129,
+        'id' => 25,
         'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
     ]);
 
@@ -63,9 +79,7 @@ it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
     $application->update(['status' => ApplicationStatus::approved()]);
 
     $sync ? Bus::assertDispatched(SyncApplicationToUltimo::class) : Bus::assertNotDispatched(SyncApplicationToUltimo::class);
-})->with('crmDataProvider');
-
-dataset('crmDataProvider', function () {
+})->with(function () {
     yield [
         'crm' => Crm::MyCRM,
         'sync' => false,

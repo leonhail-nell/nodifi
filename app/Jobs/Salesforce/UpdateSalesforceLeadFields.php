@@ -7,7 +7,6 @@ namespace App\Jobs\Salesforce;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\FlowStatus;
-use App\Models\Salesforce\Lead;
 use App\Nodifi\Salesforce\SalesforceException;
 use Exception;
 use Illuminate\Bus\Queueable;
@@ -34,6 +33,8 @@ class UpdateSalesforceLeadFields implements ShouldQueue
      */
     public function handle(): void
     {
+        $salesforce = app('forrest.levin');
+
         if (is_null($this->assisterSubmission)) {
             return;
         }
@@ -43,14 +44,16 @@ class UpdateSalesforceLeadFields implements ShouldQueue
         ));
 
         try {
-            Lead::findOrFail($leadId)
-                ->update([
+            $salesforce->sobjects("Lead/{$leadId}", [
+                'method' => 'PUT',
+                'body' => [
                     'B2C_Flow_Name__c' => $this->flowStatus->flow->slug,
                     'Current_Flow_Step__c' => $this->flowStatus->current_step,
                     'Max_Flow_Step__c' => $this->flowStatus->highest_step,
                     'Flow_Completed__c' => $this->flowStatus->completed,
-                    'Updated_At__c' => Date::parse($this->flowStatus->updated_at),
-                ]);
+                    'Updated_At__c' => Date::parse($this->flowStatus->updated_at)->toDateTimeString(),
+                ],
+            ]);
         } catch (Exception $e) {
             throw SalesforceException::unableToUpdateLead(
                 $e->getMessage(), $leadId, $this->assisterSubmission->application

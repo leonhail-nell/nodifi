@@ -14,6 +14,7 @@ use Database\Seeders\Tests\TickFlickTestSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
 use Tests\Concerns\InvokesActions;
+use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
 /**
@@ -22,6 +23,7 @@ use Tests\TenantedTestCase;
 class CreateTickFlickTest extends TenantedTestCase
 {
     use InvokesActions;
+    use MocksForrest;
 
     private CreateTickFlick $action;
 

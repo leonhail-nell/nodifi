@@ -5,7 +5,6 @@ namespace App\Providers;
 use App\Http\Controllers\EmailController;
 use App\Nodifi\NodifiData;
 use App\Nodifi\SMS\SendSMS;
-use App\SObjects;
 use Carbon\CarbonImmutable;
 use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
@@ -14,11 +13,11 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
-use Queue;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -115,10 +114,6 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        $this->app->bind('sobjects', function () {
-            return new SObjects();
-        });
-
         Arr::macro('forgetRecursive', function (array &$array, array|string $unwanted) {
             $unwanted = Arr::wrap($unwanted);
 
@@ -133,16 +128,6 @@ class AppServiceProvider extends ServiceProvider
             return $array;
         });
     }
-
-    /*
-     *
-     * setModelsConfig
-     *
-     * Private function only (do not change)
-     *
-     * After the AppServiceProvider boots you can access these values like any other Laravel config e.g. config('models');
-     *
-     */
 
     private function getDataForQueueFailing($event)
     {
