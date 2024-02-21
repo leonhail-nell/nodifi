@@ -144,9 +144,9 @@ export const QuoteCustomisationForm = () => {
                 renderField={(error) => (
                   <PercentageField
                     fullWidth
-                    id={'brokerageAmount'}
+                    id={'preferredRate'}
                     control={control}
-                    name={'quoteCustomisation.brokerageAmount'}
+                    name={'quoteCustomisation.preferredRate'}
                     decimalScale={0}
                     error={error}
                   />

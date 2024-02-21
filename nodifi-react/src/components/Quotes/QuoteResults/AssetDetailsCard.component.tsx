@@ -11,22 +11,22 @@ export function AssetDetailsCard({
 }: AssetDetailsCardProps) {
   return (
     <Grid container spacing={2}>
-      <Grid item lg={4} md={6} xs={12}>
+      <Grid item md={6} xs={12}>
         <KeyValue keyText={'Asset Type'} valueText={assetType || '-'} />
       </Grid>
-      <Grid item lg={4} md={6} xs={12}>
+      <Grid item md={6} xs={12}>
         <KeyValue keyText={'Sub-Type'} valueText={assetSubType || '-'} />
       </Grid>
-      <Grid item lg={4} md={6} xs={12}>
+      <Grid item md={6} xs={12}>
         <KeyValue keyText={'Vendor Type'} valueText={vendorType || '-'} />
       </Grid>
-      <Grid item lg={4} md={6} xs={12}>
+      <Grid item md={6} xs={12}>
         <KeyValue keyText={'Asset Condition'} valueText={assetCondition || '-'} />
       </Grid>
-      <Grid item lg={4} md={6} xs={12}>
+      <Grid item md={6} xs={12}>
         <KeyValue keyText={'Asset Year'} valueText={assetYear || '-'} />
       </Grid>
-      <Grid item lg={4} md={6} xs={12}>
+      <Grid item md={6} xs={12}>
         <KeyValue keyText={'NVIC'} valueText={nvic?.toUpperCase() || '-'} />
       </Grid>
     </Grid>

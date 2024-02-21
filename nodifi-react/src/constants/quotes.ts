@@ -240,6 +240,10 @@ export const residentialStatusOptions = [
     value: NodifiEnumValuesResidentialSituation.RenterAgent,
     label: NodifiEnumValuesResidentialSituation.RenterAgent,
   },
+  {
+    value: NodifiEnumValuesResidentialSituation.RenterPrivate,
+    label: NodifiEnumValuesResidentialSituation.RenterPrivate,
+  },
 ];
 
 export const creditHistoryOptions = [

@@ -88,18 +88,18 @@ export function QuoteResultsTable({
         return createData(
           row.lenderSlug,
           row.lenderQuoteAlgorithmSlug,
-          row.monthlyPayment.currency,
+          row?.monthlyPayment?.currency || '$0.00',
           row.interestRate,
           row.termInMonths,
-          row.balloon.currency,
-          row.monthlyPayment.currency,
-          row.monthlyAccountFee.currency,
-          row.commission.currency,
-          row.totalCommission.currency,
-          row.loanAmount.currency,
-          row.amountFinanced.currency,
-          row.bankSetupFee.currency,
-          row.originationFee.currency,
+          row?.balloon?.currency || '$0.00',
+          row?.monthlyPayment?.currency || '$0.00',
+          row?.monthlyAccountFee?.currency || '$0.00',
+          row?.commission?.currency || '$0.00',
+          row?.totalCommission?.currency || '$0.00',
+          row?.loanAmount?.currency || '$0.00',
+          row?.amountFinanced?.currency || '$0.00',
+          row?.bankSetupFee?.currency || '$0.00',
+          row?.originationFee?.currency || '$0.00',
           row.customerRate
         );
       }) ?? []

@@ -215,7 +215,7 @@ export const QuoteResults = ({
       <Stack
         direction={{
           xs: 'column-reverse',
-          xl: 'row',
+          sm: 'row',
         }}
         marginBottom={4}
         spacing={{

@@ -194,7 +194,7 @@ export const QuoteResultsQuoteCustomisation = ({ isLoading = false }: { isLoadin
                 renderField={(error) => (
                   <PercentageField
                     fullWidth
-                    id={'brokerageAmount'}
+                    id={'preferredRate'}
                     control={control}
                     name={'quoteCustomisation.preferredRate'}
                     maxValue={10}

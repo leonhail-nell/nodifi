@@ -147,7 +147,7 @@ export const EditQuoteTemplate = ({
       await editQuote.mutateAsync(transformQuoteForMutation(data, true));
     }
 
-    navigate(`/quotes`);
+    navigate(`/quotes/create`);
   };
 
   const ApplicantSituation = useMemo(() => {

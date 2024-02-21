@@ -2,20 +2,22 @@ import {
   DeleteQuoteDialog,
   EmptyCard,
   LayoutGrid,
+  NavigationBack,
   NavigationCard,
   PageContainer,
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useDeleteQuote, useGetQuotes } from '@/hooks';
+import { useCurrentUser, useDeleteQuote, useGetQuotes } from '@/hooks';
 import { Delete, Edit, Person, Quiz } from '@mui/icons-material';
 import { Stack } from '@mui/material';
 import { useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 export const CreateQuote = () => {
+  const { data: currentUser } = useCurrentUser();
   const navigate = useNavigate();
-  const quotes = useGetQuotes({ template: 1, rowsPerPage: 8 });
+  const quotes = useGetQuotes({ template: 1, user: currentUser?.user?.id, rowsPerPage: 8 });
   const deleteQuote = useDeleteQuote();
   const [open, setOpen] = useState(false);
   const [selectedQuoteId, setSelectedQuoteId] = useState<string | undefined>();
@@ -36,19 +38,11 @@ export const CreateQuote = () => {
     setOpen(false);
   }, [setOpen, setSelectedQuoteId, selectedQuoteId, deleteQuote]);
 
-  const pageActions = useMemo(() => {
-    return [
-      {
-        label: 'Back',
-        onClick: () => navigate('/quotes'),
-      },
-    ];
-  }, [navigate]);
-
   return (
     <PageContainer size="sm">
       <PageHeader>
-        <PageTitle title="Quote Estimates" actions={pageActions} />
+        <NavigationBack label="Back" data-testid="create-quote-back-button" onClick={() => navigate('/quotes')} />
+        <PageTitle title="Quote Estimates" />
       </PageHeader>
 
       <Stack spacing={2}>
@@ -71,6 +65,7 @@ export const CreateQuote = () => {
               type={'vertical'}
               icon={Person}
               noWrapText
+              sx={{ height: '100%' }}
               actions={[
                 {
                   icon: Edit,
@@ -92,9 +87,9 @@ export const CreateQuote = () => {
 
           {templates.length < 8 && (
             <EmptyCard
-              sx={{ minHeight: '140px' }}
               title={'Add New Template'}
               onClick={() => navigate('/quotes/create/template')}
+              sx={{ minHeight: '121px', height: '100%' }}
             />
           )}
         </LayoutGrid>

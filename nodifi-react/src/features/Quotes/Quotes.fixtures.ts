@@ -240,7 +240,7 @@ export const ListTemplates = {
       id: '2',
       user: 'testing.user',
       name: 'Consumer Pepper Test',
-      description: '',
+      description: 'Consumer Description',
       amountRequired: '43415',
       assetType: 'Motor Vehicle',
       type: 'Consumer Asset',
