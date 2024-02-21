@@ -1,5 +1,5 @@
 import z from 'zod';
-import { addressFieldFormSchema } from '../../../Forms/AddressField/AddressField.schema';
+import { addressFieldFormSchema } from '../../../../Forms/AddressField/AddressField.schema';
 
 export const personalDetailsFormSchema = z.object({
   firstName: z.string(),
@@ -11,8 +11,4 @@ export const personalDetailsFormSchema = z.object({
   address: addressFieldFormSchema,
 });
 
-export const enquirySchema = z.object({
-  personalDetails: personalDetailsFormSchema,
-});
-
-export type EnquiryFormSchemaType = z.infer<typeof enquirySchema>;
+export type PersonalDetailsSchemaType = z.infer<typeof personalDetailsFormSchema>;

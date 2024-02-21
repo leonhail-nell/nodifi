@@ -3,7 +3,7 @@ import {
   LayoutGrid,
   LayoutGridItem,
   LenderOptionType,
-  LendersBankingFormSchemaType,
+  LendersBankingSchemaType,
   MaskedNumberField,
 } from '@/components';
 import { conductRatingOptions } from '@/constants';
@@ -16,7 +16,7 @@ export const LendersBanking = () => {
   const {
     formState: { errors },
     control,
-  } = useFormContext<LendersBankingFormSchemaType>();
+  } = useFormContext<LendersBankingSchemaType>();
   const { data: lenders } = useLenders();
 
   const lenderOptions = useMemo(() => lenders?.map((l) => ({ label: l.name, value: l.slug })) ?? [], [lenders]);
@@ -45,6 +45,7 @@ export const LendersBanking = () => {
       <LayoutGrid container columnSpacing={2} breakPoints={{ xs: 12, md: 6 }}>
         <LayoutGridItem xs={12} md={8}>
           <FieldWrapper
+            data-testid={'lenders-primary-bank'}
             fieldId={'primaryBank'}
             label={'Primary Bank'}
             tooltip={'Nominate the lender(s) where the client has their main business trading accounts and facilities.'}
@@ -95,6 +96,7 @@ export const LendersBanking = () => {
 
         <LayoutGridItem xs={12}>
           <FieldWrapper
+            data-testid={'lenders-other-lenders-multi'}
             fieldId={'otherLenders'}
             label={'Other Lenders'}
             tooltip={'Nominate any other lenders for the business outside their primary lender.'}

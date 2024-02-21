@@ -19,4 +19,5 @@ export interface BaseDrawerProps extends ComponentPropsWithoutRef<typeof Drawer>
   primaryAction?: Action & { buttonProps?: LoadingButtonProps };
   secondaryAction?: Action & { buttonProps?: ButtonProps };
   tertiaryAction?: Action & { buttonProps?: ButtonProps };
+  disableContentPadding?: boolean;
 }

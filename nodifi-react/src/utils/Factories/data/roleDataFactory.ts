@@ -30,13 +30,13 @@ class Factory extends BaseFactory<App.Data.Applications.RoleData> {
     }));
   }
 
-  public examplePerson() {
+  public examplePerson(name?: string | undefined) {
     return this.afterCreate((obj) => ({
       ...obj,
       type: EnumsApplicationsRoleType.Person,
       kind: KindDataFactory.scopePart().create(),
       parentKind: null,
-      title: faker.person.fullName(),
+      title: name ?? faker.person.fullName(),
       primaryDetail: faker.phone.number(),
       secondaryDetail: faker.internet.email(),
     }));

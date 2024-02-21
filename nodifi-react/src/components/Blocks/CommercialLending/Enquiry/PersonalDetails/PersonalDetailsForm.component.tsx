@@ -1,12 +1,16 @@
-import { AddressField, EnquiryFormSchemaType, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, PersonalDetailsSchemaType } from '@/components';
 import { Stack, TextField } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
+
+export type PersonalDetailsForm = {
+  personalDetails: PersonalDetailsSchemaType;
+};
 
 export const PersonalDetailsForm = () => {
   const {
     formState: { errors },
     register,
-  } = useFormContext<EnquiryFormSchemaType>();
+  } = useFormContext<{ personalDetails: PersonalDetailsSchemaType }>();
 
   return (
     <Stack>

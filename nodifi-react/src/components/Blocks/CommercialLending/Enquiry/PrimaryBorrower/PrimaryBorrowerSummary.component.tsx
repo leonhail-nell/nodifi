@@ -1,47 +1,46 @@
-import { KeyValue } from '@/components';
+import { CommercialEntitySchemaType, KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { Edit, Shuffle } from '@mui/icons-material';
-import { Button, Grid, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export interface PrimaryBorrowerProps {
-  activeBorrower?: App.Data.Applications.BusinessData;
+export interface PrimaryBorrowerSummaryProps {
+  openModal: () => void;
+  activeBorrower: CommercialEntitySchemaType;
 }
 
-export const PrimaryBorrowerSummary = ({ activeBorrower }: PrimaryBorrowerProps) => {
+export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBorrowerSummaryProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
 
   return (
     <>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
-        <Typography variant="h4">Primary Borrower</Typography>
+      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+        <Typography variant={'h4'}>Primary Borrower</Typography>
 
-        {!activeBorrower && (
+        {!activeBorrower.id && (
           <Button
-            data-testid="page-borrower-button-set"
-            variant="contained"
-            color="primary"
+            data-testid={'page-borrower-button-set'}
+            variant={'contained'}
             onClick={() => navigate(`/enquiry/${application}/primary-borrower/create`)}
           >
             Set Primary Borrower
           </Button>
         )}
 
-        {activeBorrower && (
+        {activeBorrower.id && (
           <Button
-            data-testid="page-borrower-button-change"
-            variant="text"
-            color="info"
-            startIcon={<Shuffle fontSize="small" />}
-            onClick={() => navigate(`/enquiry/${application}/primary-borrower/change`)}
+            data-testid={'page-borrower-button-change'}
+            color={'info'}
+            startIcon={<Shuffle fontSize={'small'} />}
+            onClick={openModal}
           >
             Change
           </Button>
         )}
       </Stack>
 
-      {activeBorrower && (
-        <Grid
+      {activeBorrower.id && (
+        <LayoutGrid
           container
           rowGap={1}
           padding={2}
@@ -49,51 +48,51 @@ export const PrimaryBorrowerSummary = ({ activeBorrower }: PrimaryBorrowerProps)
             bgcolor: theme.palette.grey['100'],
             borderRadius: 1,
           })}
+          breakPoints={{ xs: 12, md: 6 }}
         >
-          <Grid item xs={12}>
-            <Stack direction="row" justifyContent="space-between" alignItems="center">
-              <Typography variant="body2">{activeBorrower.registeredBusinessName}</Typography>
+          <LayoutGridItem xs={12}>
+            <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
+              <Typography data-testid={'primary-borrower-business-name'} variant={'body2'}>
+                {activeBorrower.legalEntityName}
+              </Typography>
 
               <Button
-                key="Borrower"
-                data-testid="page-borrower-button-edit"
-                variant="text"
-                color="info"
-                startIcon={<Edit fontSize="small" />}
+                key={'Borrower'}
+                data-testid={'page-borrower-button-edit'}
+                variant={'text'}
+                color={'info'}
+                startIcon={<Edit fontSize={'small'} />}
                 onClick={() => navigate(`/enquiry/${application}/primary-borrower/edit`)}
               >
                 Edit
               </Button>
             </Stack>
-          </Grid>
-          <Grid item xs={12} sm={6} md={3}>
-            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.kind?.name} />
-          </Grid>
+          </LayoutGridItem>
 
-          <Grid item xs={6} sm={3}>
-            <KeyValue keyText={'ABN'} valueText={activeBorrower.abnNumber} />
-          </Grid>
+          <LayoutGridItem xs={12} sm={6} md={3}>
+            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType} />
+          </LayoutGridItem>
 
-          <Grid item xs={6} sm={3}>
-            <KeyValue keyText={'ACN'} valueText={activeBorrower.acnNumber} />
-          </Grid>
+          <LayoutGridItem xs={6} sm={3}>
+            <KeyValue keyText={'ABN'} valueText={activeBorrower.abn} />
+          </LayoutGridItem>
 
-          <Grid item xs={12} md={3}>
-            <KeyValue keyText={'Industry'} valueText={activeBorrower.natureOfBusiness} />
-          </Grid>
+          <LayoutGridItem xs={6} sm={3}>
+            <KeyValue keyText={'ACN'} valueText={activeBorrower.acn} />
+          </LayoutGridItem>
 
-          <Grid item xs={12} md={6}>
-            <KeyValue keyText={'Business Name'} valueText={activeBorrower.registeredBusinessName} />
-          </Grid>
+          <LayoutGridItem xs={12} md={3}>
+            <KeyValue keyText={'Industry'} valueText={activeBorrower.industry} />
+          </LayoutGridItem>
 
-          <Grid item xs={12} md={6}>
-            <KeyValue keyText={'Website'} valueText={activeBorrower.id} />
-          </Grid>
+          <KeyValue keyText={'Business Name'} valueText={activeBorrower.businessName} />
 
-          <Grid item xs={12}>
-            <KeyValue keyText={'Primary Business Location'} valueText={activeBorrower.address} />
-          </Grid>
-        </Grid>
+          <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
+
+          <LayoutGridItem xs={12}>
+            <KeyValue keyText={'Primary Business Location'} valueText={activeBorrower?.address.fullAddress} />
+          </LayoutGridItem>
+        </LayoutGrid>
       )}
     </>
   );

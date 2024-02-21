@@ -4,26 +4,25 @@ import { memo, useMemo, useState } from 'react';
 
 export interface EntitySearchProps {
   entities?: App.Data.Applications.BusinessData[];
+  onClick: (business: App.Data.Applications.BusinessData) => void;
 }
 
-export const EntitySearch = ({ entities }: EntitySearchProps) => {
+export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
   const [filter, setFilter] = useState('');
 
   const EntityRow = memo(({ row }: { row: App.Data.Applications.BusinessData }) => {
     return (
       <ListItem disablePadding>
-        <ListItemButton>
-          <ListItemText
-            primary={row.registeredBusinessName}
-            primaryTypographyProps={{
-              variant: 'body2',
-            }}
-            secondary={`${row.kind?.name} • Abn: ${row.abnNumber}`}
-            secondaryTypographyProps={{
-              variant: 'body1',
-            }}
-          />
-        </ListItemButton>
+        <ListItemText
+          primary={row.registeredBusinessName}
+          primaryTypographyProps={{
+            variant: 'body2',
+          }}
+          secondary={`${row.kind?.name} • Abn: ${row.abnNumber}`}
+          secondaryTypographyProps={{
+            variant: 'body1',
+          }}
+        />
       </ListItem>
     );
   });
@@ -47,6 +46,7 @@ export const EntitySearch = ({ entities }: EntitySearchProps) => {
       <FieldWrapper
         fieldId={'search'}
         label={'Search'}
+        sx={{ paddingX: 3 }}
         renderField={() => <TextField onChange={(event) => setFilter(event.target?.value)} />}
       />
 
@@ -61,7 +61,12 @@ export const EntitySearch = ({ entities }: EntitySearchProps) => {
         </ListItem>
       )}
 
-      {!!filterEntities.length && filterEntities.map((entity) => <EntityRow row={entity} />)}
+      {!!filterEntities.length &&
+        filterEntities.map((entity) => (
+          <ListItemButton onClick={() => onClick(entity)}>
+            <EntityRow row={entity} />
+          </ListItemButton>
+        ))}
     </Stack>
   );
 };

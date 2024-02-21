@@ -6,6 +6,7 @@ import z from 'zod';
 import { addressFieldFormSchema } from '../../../../Forms/AddressField/AddressField.schema';
 
 export const commercialEntityFormSchema = z.object({
+  id: z.string(),
   entityType: z.nativeEnum(NodifiEnumKindsBusiness, { required_error: 'Entity type is required' }),
   abn: z
     .string()

@@ -6,7 +6,7 @@ export const lenderInfoSchema = z.object({
   value: z.string(),
 });
 
-export const lendersBankingFormSchema = z.object({
+export const lendersBankingSchema = z.object({
   primaryBank: lenderInfoSchema.nullable(),
   otherLenders: z.array(lenderInfoSchema),
   tenureWithPrimaryBank: z.string(),
@@ -14,4 +14,4 @@ export const lendersBankingFormSchema = z.object({
   atoConduct: z.nativeEnum(EnumsCommercialLendingConductRating).or(z.undefined()),
 });
 
-export type LendersBankingFormSchemaType = z.infer<typeof lendersBankingFormSchema>;
+export type LendersBankingSchemaType = z.infer<typeof lendersBankingSchema>;

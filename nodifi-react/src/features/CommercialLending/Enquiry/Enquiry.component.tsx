@@ -5,7 +5,7 @@ import { Route, Routes } from 'react-router-dom';
 export const Enquiry = (): ReactElement => {
   return (
     <Routes>
-      <Route path="/enquiry/:application" element={<EnquiryIndex />} />
+      <Route path={'/enquiry/:application'} element={<EnquiryIndex />} />
     </Routes>
   );
 };

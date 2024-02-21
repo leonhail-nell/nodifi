@@ -1,18 +1,23 @@
-import { EnquiryFormSchemaType, enquirySchema } from '@/components';
+import { PersonalDetailsSchemaType, personalDetailsFormSchema } from '@/components';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
+import { z } from 'zod';
 import { PersonalDetailsForm } from './PersonalDetailsForm.component';
+
+const personalDetailsStorySchema = z.object({
+  personalDetails: personalDetailsFormSchema,
+});
 
 const meta = {
   title: 'Components/Blocks/Commercial Lending/Enquiry/Personal Details',
   component: PersonalDetailsForm,
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<EnquiryFormSchemaType, EnquiryFormSchemaType>({
-        resolver: zodResolver(enquirySchema),
+      const methods = useForm<PersonalDetailsSchemaType, PersonalDetailsSchemaType>({
+        resolver: zodResolver(personalDetailsStorySchema),
         mode: 'onBlur',
       });
       return (

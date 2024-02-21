@@ -114,7 +114,7 @@ export const KeyContactTable = ({
 
   return (
     <>
-      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'} mb={4}>
+      <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Key Contacts</Typography>
         <Button
           key={'Contact'}

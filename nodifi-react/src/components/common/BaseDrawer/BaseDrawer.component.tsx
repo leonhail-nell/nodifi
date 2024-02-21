@@ -10,6 +10,7 @@ export const BaseDrawer = ({
   primaryAction,
   secondaryAction,
   tertiaryAction,
+  disableContentPadding = false,
   ...rest
 }: BaseDrawerProps) => {
   const hasAction = primaryAction || secondaryAction || tertiaryAction;
@@ -25,7 +26,7 @@ export const BaseDrawer = ({
     >
       <Stack height={'100%'} direction={'column'}>
         <BaseDrawerHeader title={title} onClose={onClose} />
-        <Box flex={1} overflow={'auto'} paddingX={3}>
+        <Box flex={1} overflow={'auto'} paddingX={disableContentPadding ? 0 : 3}>
           {children}
         </Box>
         {hasAction && (

@@ -13,6 +13,7 @@ export const QuestionnaireBlock = () => {
     <PageContainer>
       <Grid container>
         <FieldWrapper
+          data-testid={'questionnaire-initial-requirements'}
           fieldId={'initialRequirements'}
           label={'Initial Requirements'}
           renderField={(error) => (
@@ -37,6 +38,7 @@ export const QuestionnaireBlock = () => {
         />
 
         <FieldWrapper
+          data-testid={'questionnaire-customer-background'}
           fieldId={'customerBackground'}
           label={'Customer Background'}
           renderField={(error) => (
@@ -61,6 +63,7 @@ export const QuestionnaireBlock = () => {
         />
 
         <FieldWrapper
+          data-testid={'questionnaire-business-strategy'}
           fieldId={'businessStrategy'}
           label={'Business Strategy'}
           renderField={(error) => (
@@ -86,6 +89,7 @@ export const QuestionnaireBlock = () => {
 
         <Grid item xs={4}>
           <FieldWrapper
+            data-testid={'questionnaire-number-of-employees'}
             fieldId={'numberOfEmployees'}
             label={'Number of Employees'}
             error={!!errors?.numberOfEmployees}

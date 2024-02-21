@@ -12,4 +12,5 @@ export const Modal = {
   QuoteResultsSaveAsQuote: 'quote-results-save-as-quote-drawer',
   QuoteResultsGenerateQuotePdf: 'quote-results-generate-quote-pdf-drawer',
   BASCalculatorQuarters: 'bas-calculator-quarters-drawer',
+  ExistingEntitiesDrawer: 'existing-entities-drawer',
 } as const;

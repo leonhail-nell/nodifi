@@ -1,4 +1,4 @@
-import { LendersBanking, LendersBankingFormSchemaType, lendersBankingFormSchema } from '@/components';
+import { LendersBanking, LendersBankingSchemaType, lendersBankingSchema } from '@/components';
 import { LenderDataFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -10,7 +10,7 @@ const meta = {
   component: LendersBanking,
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<LendersBankingFormSchemaType, LendersBankingFormSchemaType>({
+      const methods = useForm<LendersBankingSchemaType, LendersBankingSchemaType>({
         defaultValues: {
           primaryBank: null,
           otherLenders: [],
@@ -18,7 +18,7 @@ const meta = {
           financialConduct: undefined,
           atoConduct: undefined,
         },
-        resolver: zodResolver(lendersBankingFormSchema),
+        resolver: zodResolver(lendersBankingSchema),
         mode: 'onBlur',
       });
       return (

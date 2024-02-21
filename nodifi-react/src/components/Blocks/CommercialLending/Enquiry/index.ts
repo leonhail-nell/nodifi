@@ -1,6 +1,5 @@
 export * from './CommercialEntity';
-export * from './Enquiry.schema';
-export * from './EntitySearch';
+export * from './EntitySearchDrawer';
 export * from './KeyContact';
 export * from './LendersBanking';
 export * from './PersonalDetails';

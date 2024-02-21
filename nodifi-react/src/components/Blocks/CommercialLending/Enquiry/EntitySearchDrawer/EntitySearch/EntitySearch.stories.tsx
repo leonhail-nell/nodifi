@@ -29,11 +29,13 @@ type Story = StoryObj<typeof meta>;
 export const WithoutData: Story = {
   args: {
     entities: [],
+    onClick: () => {},
   },
 };
 
 export const WithData: Story = {
   args: {
     entities: BusinessDataFactory.createMany(5),
+    onClick: () => {},
   },
 };
