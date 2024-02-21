@@ -50,7 +50,7 @@ export const QuoteCustomisationForm = () => {
         id={'brokerageAmount'}
         control={control}
         name={'quoteCustomisation.brokerageAmount'}
-        decimalScale={0}
+        decimalScale={2}
         error={!!commercialErrors?.brokerageAmount}
       />
     );
@@ -89,7 +89,7 @@ export const QuoteCustomisationForm = () => {
                 id={'customerRateReduction'}
                 control={control}
                 name={'quoteCustomisation.customerRateReduction'}
-                decimalScale={0}
+                decimalScale={2}
                 error={error}
               />
             )}
@@ -147,7 +147,7 @@ export const QuoteCustomisationForm = () => {
                     id={'preferredRate'}
                     control={control}
                     name={'quoteCustomisation.preferredRate'}
-                    decimalScale={0}
+                    decimalScale={2}
                     error={error}
                   />
                 )}
