@@ -60,7 +60,7 @@ export const PersonalDetailsForm = () => {
         </LayoutGridItem>
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <AddressField />
+          <AddressField fieldId={'address'} label={'Current Address'} />
         </LayoutGridItem>
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>

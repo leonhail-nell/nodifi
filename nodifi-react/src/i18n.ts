@@ -31,6 +31,11 @@ i18n.use(initReactI18next).init({
         },
         maskedNumber: {
           medicare: 'Medicare number must be 10 digits',
+          abn: 'Must be a valid ABN number',
+          acn: 'Must be a valid ACN number',
+        },
+        string: {
+          url: 'Valid website URL is required, including prefix (https://)',
         },
       },
     },

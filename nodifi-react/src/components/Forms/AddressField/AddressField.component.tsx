@@ -1,4 +1,10 @@
-import { AddressAutocomplete, AddressFieldFormSchemaType, FieldWrapper, ManualAddressForm } from '@/components';
+import {
+  AddressAutocomplete,
+  AddressFieldFormSchemaType,
+  FieldWrapper,
+  FieldWrapperProps,
+  ManualAddressForm,
+} from '@/components';
 import { Button, FormHelperText } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -7,7 +13,7 @@ export type AddressField = {
   address: AddressFieldFormSchemaType;
 };
 
-export const AddressField = () => {
+export const AddressField = ({ label = 'Address', ...rest }: FieldWrapperProps) => {
   const [manualEntry, setManualEntry] = useState(false);
   const { watch, setValue } = useFormContext<{ address: AddressFieldFormSchemaType }>();
 
@@ -30,7 +36,8 @@ export const AddressField = () => {
 
   return (
     <FieldWrapper
-      fieldId={'addressField'}
+      label={manualEntry ? '' : label}
+      {...rest}
       disableHelperText
       renderField={() => (
         <>

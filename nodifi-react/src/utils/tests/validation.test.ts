@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isNonFutureDate, isValidAustralianPhoneNumber, isValidVIN } from '../common/validation';
+import { isNonFutureDate, isValidABN, isValidACN, isValidAustralianPhoneNumber, isValidVIN } from '../common';
 
 describe('isValidAustralianPhoneNumber function', () => {
   it('should check if number is a valid AU phone number', () => {
@@ -21,4 +21,33 @@ describe('isNonFutureDate function', () => {
     expect(isNonFutureDate(new Date(2021, 6, 1))).toBe(true);
     expect(isNonFutureDate(new Date(2024, 6, 1))).toBe(false);
   });
+});
+
+describe('isValidABN function', () => {
+  it.each(['51824753556', '51 824 753 556'])('should return true for valid ABNs', (abn) => {
+    expect(isValidABN(abn)).toBe(true);
+  });
+
+  it.each(['19 619 419 018', '98 853 373 80a', '60-605-304-596', '01 824 753 557'])(
+    'should return false for invalid ABNs',
+    (abn) => {
+      expect(isValidABN(abn)).toBe(false);
+    }
+  );
+});
+
+describe('isValidACN function', () => {
+  it.each(['002 249 998', '002249998', '006 249 976', '010 249 966', '008 749 979', '003 249 992'])(
+    'should return true for valid ACNs',
+    (abn) => {
+      expect(isValidACN(abn)).toBe(true);
+    }
+  );
+
+  it.each(['51 824 753 556', '51824753556', 'dasdasd', '006 249 977'])(
+    'should return false for invalid ACNs',
+    (abn) => {
+      expect(isValidACN(abn)).toBe(false);
+    }
+  );
 });
