@@ -303,7 +303,7 @@ export const QuoteWizardPage = () => {
                 direction="row"
                 justifyContent="space-between"
               >
-                <Button tabIndex={-1} onClick={handleBack} variant={'contained'}>
+                <Button tabIndex={-1} onClick={handleBack} variant={'light'}>
                   Back
                 </Button>
                 <Button onClick={handleNext} variant={'contained'}>
