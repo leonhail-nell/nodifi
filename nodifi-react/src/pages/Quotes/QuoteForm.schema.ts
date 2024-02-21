@@ -21,7 +21,7 @@ export const quoteFormSchema = z.discriminatedUnion('type', [
     results: z.any(),
     templateDetails: z.object({
       name: z.string().min(1, { message: 'Name is required' }),
-      description: z.string().min(1, { message: 'Description is required' }),
+      description: z.string(),
     }),
     assetInformation: assetInformationFormSchema,
     loanRequirements: loanRequirementsFormSchema,
@@ -35,7 +35,7 @@ export const quoteFormSchema = z.discriminatedUnion('type', [
     results: z.any(),
     templateDetails: z.object({
       name: z.string().min(1, { message: 'Name is required' }),
-      description: z.string().min(1, { message: 'Description is required' }),
+      description: z.string(),
     }),
     assetInformation: assetInformationFormSchema,
     loanRequirements: loanRequirementsCommercialFormSchema,

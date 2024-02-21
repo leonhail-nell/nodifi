@@ -42,7 +42,6 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
                 'between:0,32',
             ],
             'description' => [
-                'sometimes',
                 'nullable',
                 'string',
                 'between:0,64',

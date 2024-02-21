@@ -38,7 +38,6 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
                 'between:0,32',
             ],
             'description' => [
-                'sometimes',
                 'string',
                 'nullable',
                 'between:0,64',
@@ -201,6 +200,7 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
                 Rule::in([
                     '$',
                     '%',
+                    'preferredRate',
                 ]),
             ],
         ];
