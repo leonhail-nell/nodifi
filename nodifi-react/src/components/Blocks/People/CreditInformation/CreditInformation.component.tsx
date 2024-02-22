@@ -84,15 +84,15 @@ export const CreditInformation = () => {
           />
 
           <FieldWrapper
-            fieldId={'vedaScore'}
+            fieldId={'oneToOneScore'}
             label={'Equifax - 1.1 Score'}
-            error={!!errors.creditInformation?.vedaScore}
-            errorMessage={errors.creditInformation?.vedaScore?.message}
+            error={!!errors.creditInformation?.oneToOneScore}
+            errorMessage={errors.creditInformation?.oneToOneScore?.message}
             renderField={(error) => (
               <MaskedNumberField
-                id={'vedaScore'}
+                id={'oneToOneScore'}
                 control={control}
-                name={'creditInformation.vedaScore'}
+                name={'creditInformation.oneToOneScore'}
                 error={error}
                 allowNegative
               />

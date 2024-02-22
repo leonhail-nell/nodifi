@@ -7,6 +7,12 @@ declare module '@mui/material/Button' {
   }
 }
 
+declare module '@mui/material/ButtonGroup' {
+  interface ButtonGroupPropsVariantOverrides {
+    light: true;
+  }
+}
+
 export const Button = (theme: Theme) => {
   return {
     MuiButton: {

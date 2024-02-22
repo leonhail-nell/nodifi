@@ -4,7 +4,7 @@ import { faker, fakerEN_AU } from '@faker-js/faker';
 class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
   protected override definition() {
     return {
-      id: faker.datatype.uuid(),
+      id: faker.string.uuid(),
       streetNumber: faker.string.numeric(2),
       streetName: faker.location.street(),
       streetType: faker.helpers.arrayElement(['Street', 'Road', 'Avenue']),
@@ -18,7 +18,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
 
   public oneTwoThreeFakeStreet() {
     return this.afterCreate(() => ({
-      id: faker.datatype.uuid(),
+      id: faker.string.uuid(),
       streetNumber: '123',
       streetName: 'Fake',
       streetType: 'Street',
@@ -32,7 +32,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
 
   public netley() {
     return this.afterCreate(() => ({
-      id: faker.datatype.uuid(),
+      id: faker.string.uuid(),
       streetNumber: 'Level 1a/262',
       streetName: 'Marion',
       streetType: 'Road',

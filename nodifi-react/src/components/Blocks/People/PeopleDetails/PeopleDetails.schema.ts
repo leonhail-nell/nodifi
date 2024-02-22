@@ -12,16 +12,16 @@ export const peopleDetailsSchema = z.object({
   email: z.string().email().or(z.literal('')),
   gender: z
     .union([
-      z.literal(NodifiEnumValuesMaritalStatus.Single),
-      z.literal(NodifiEnumValuesMaritalStatus.DeFacto),
-      z.literal(NodifiEnumValuesMaritalStatus.Single),
+      z.literal(NodifiEnumValuesGender.Male),
+      z.literal(NodifiEnumValuesGender.Female),
+      z.literal(NodifiEnumValuesGender.Other),
     ])
     .or(z.undefined()),
   maritalStatus: z
     .union([
-      z.literal(NodifiEnumValuesGender.Male),
-      z.literal(NodifiEnumValuesGender.Female),
-      z.literal(NodifiEnumValuesGender.Other),
+      z.literal(NodifiEnumValuesMaritalStatus.Single),
+      z.literal(NodifiEnumValuesMaritalStatus.DeFacto),
+      z.literal(NodifiEnumValuesMaritalStatus.Single),
     ])
     .or(z.undefined()),
 });

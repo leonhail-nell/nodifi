@@ -22,7 +22,7 @@ const meta = {
             comprehensiveCreditScore: '',
             oneScore: '',
             negativeDataScore: '',
-            vedaScore: '',
+            oneToOneScore: '',
             creditDefault: undefined,
             bankruptcyClaimed: undefined,
             bankruptcyPart9: undefined,

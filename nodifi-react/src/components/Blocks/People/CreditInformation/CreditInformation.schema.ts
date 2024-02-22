@@ -8,7 +8,7 @@ export const creditInformationSchema = z
     comprehensiveCreditScore: z.string(),
     oneScore: z.string(),
     negativeDataScore: z.string(),
-    vedaScore: z.string(),
+    oneToOneScore: z.string(),
     creditDefault: z
       .union([
         z.literal(NodifiEnumValuesCreditStatus.NoInfringements),

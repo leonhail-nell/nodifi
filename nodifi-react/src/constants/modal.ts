@@ -13,4 +13,8 @@ export const Modal = {
   QuoteResultsGenerateQuotePdf: 'quote-results-generate-quote-pdf-drawer',
   BASCalculatorQuarters: 'bas-calculator-quarters-drawer',
   ExistingEntitiesDrawer: 'existing-entities-drawer',
+  PeopleAddAddress: 'people-add-address-drawer',
+  PeopleEditAddress: 'people-edit-address-drawer',
+  PeopleCopyExistingAddress: 'people-copy-existing-address-drawer',
+  PeopleCopyApplicantAddressHistory: 'people-copy-applicant-address-history-drawer',
 } as const;

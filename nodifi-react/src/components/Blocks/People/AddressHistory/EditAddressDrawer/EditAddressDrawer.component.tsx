@@ -1,0 +1,341 @@
+import { AddressField, BaseDrawer, CurrencyField, FieldWrapper } from '@/components';
+import { DateFormat, Modal } from '@/constants';
+import { useModal } from '@/hooks';
+import {
+  NodifiEnumValuesFinancialInstitution,
+  NodifiEnumValuesOccupancySituation,
+  NodifiEnumValuesResidentialSituation,
+} from '@/types/enums';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { Controller, useForm } from 'react-hook-form';
+import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from './EditAddressDrawer.schema';
+
+export const EditAddressDrawer = ({ addAddress = false }: { addAddress?: boolean }) => {
+  const [, close, isOpen] = useModal(addAddress ? Modal.PeopleAddAddress : Modal.PeopleEditAddress);
+  const {
+    control,
+    watch,
+    register,
+    reset,
+    formState: { errors },
+  } = useForm<EditAddressDrawerSchemaType>({
+    resolver: zodResolver(editAddressDrawerSchema),
+    defaultValues: {
+      type: null,
+      situation: null,
+      address: {
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        postcode: '',
+        state: '',
+        fullAddress: '',
+        placeId: '',
+      },
+      startDate: null,
+      endDate: null,
+      expenseDetails: {
+        paymentAmount: '',
+        paymentFrequency: null,
+      },
+      assetDetails: {
+        assetValue: '',
+      },
+      liabilityDetails: {
+        financialInstitution: null,
+        otherInstitution: '',
+        amountOwing: '',
+        amountFinanced: '',
+      },
+    },
+    mode: 'onChange',
+  });
+
+  const type = watch('type');
+  const situation = watch('situation');
+  const financialInstitution = watch('liabilityDetails.financialInstitution');
+  const startDate = watch('startDate');
+
+  const showAssetDetails =
+    type === NodifiEnumValuesOccupancySituation.Current &&
+    (situation === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+      situation === NodifiEnumValuesResidentialSituation.OwnOutright);
+
+  const showLiabilityDetails =
+    type === NodifiEnumValuesOccupancySituation.Current &&
+    (situation === NodifiEnumValuesResidentialSituation.MortgageOwnerOccupied ||
+      situation === NodifiEnumValuesResidentialSituation.OwnOutright);
+
+  const showExpenseDetails =
+    type === NodifiEnumValuesOccupancySituation.Current &&
+    situation !== NodifiEnumValuesResidentialSituation.OwnOutright;
+
+  const showOtherInstitution = financialInstitution === NodifiEnumValuesFinancialInstitution.Other;
+
+  const handleSave = () => {
+    // TODO: perform mutation here
+  };
+
+  const handleCancel = () => {
+    reset();
+    close();
+  };
+
+  return (
+    <BaseDrawer
+      title={`${addAddress ? 'Add' : 'Edit'} Address`}
+      open={isOpen}
+      onClose={handleCancel}
+      primaryAction={{
+        text: 'Save',
+        onClick: handleSave,
+      }}
+      secondaryAction={{
+        text: 'Cancel',
+        onClick: handleCancel,
+      }}
+    >
+      <Stack spacing={1}>
+        <Stack>
+          <FieldWrapper
+            label="Type"
+            fieldId="type"
+            error={!!errors.type}
+            errorMessage={errors.type?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name="type"
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id="type"
+                    onChange={(_, data) => {
+                      onChange(data);
+                    }}
+                    value={value ?? null}
+                    options={Object.values(NodifiEnumValuesOccupancySituation)}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+
+          <AddressField fieldId={'address'} />
+
+          <FieldWrapper
+            label="Situation"
+            fieldId="situation"
+            error={!!errors.situation}
+            errorMessage={errors.situation?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name="situation"
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id="situation"
+                    onChange={(_, data) => {
+                      onChange(data);
+                    }}
+                    value={value ?? null}
+                    options={Object.values(NodifiEnumValuesResidentialSituation)}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+
+          <FieldWrapper
+            label="Start Date"
+            fieldId="startDate"
+            error={!!errors.startDate}
+            errorMessage={errors.startDate?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name="startDate"
+                render={({ field: { value, onChange, ...field } }) => (
+                  <DesktopDatePicker
+                    format={DateFormat.DAY_MONTH_YEAR}
+                    value={value ?? null}
+                    onChange={(value) => {
+                      onChange(value);
+                    }}
+                    {...field}
+                    slotProps={{
+                      textField: { error, id: 'startDate' },
+                    }}
+                  />
+                )}
+              />
+            )}
+          />
+
+          <FieldWrapper
+            label="End Date"
+            fieldId="endDate"
+            error={!!errors.endDate}
+            errorMessage={errors.endDate?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name="endDate"
+                render={({ field: { value, onChange, ...field } }) => (
+                  <DesktopDatePicker
+                    format={DateFormat.DAY_MONTH_YEAR}
+                    value={value ?? null}
+                    onChange={(value) => {
+                      onChange(value);
+                    }}
+                    minDate={startDate}
+                    {...field}
+                    slotProps={{
+                      textField: { error, id: 'endDate' },
+                    }}
+                  />
+                )}
+              />
+            )}
+          />
+
+          <Divider sx={{ marginTop: 1, marginBottom: 2 }} />
+        </Stack>
+
+        {showExpenseDetails && (
+          <Stack spacing={1}>
+            <Typography variant="h4" color="text.secondary">
+              Expense Details
+            </Typography>
+
+            <Stack>
+              <FieldWrapper
+                label="Payment Amount"
+                fieldId="paymentAmount"
+                error={!!errors.expenseDetails?.paymentAmount}
+                errorMessage={errors.expenseDetails?.paymentAmount?.message}
+                renderField={(error) => (
+                  <CurrencyField control={control} name="expenseDetails.paymentAmount" error={error} />
+                )}
+              />
+
+              <FieldWrapper
+                label="Payment Frequency"
+                fieldId="paymentFrequency"
+                error={!!errors.expenseDetails?.paymentFrequency}
+                errorMessage={errors.expenseDetails?.paymentFrequency?.message}
+                renderField={(error) => (
+                  <Controller
+                    control={control}
+                    name="expenseDetails.paymentFrequency"
+                    render={({ field: { ref, onChange, value, ...field } }) => (
+                      <Autocomplete
+                        id="paymentFrequency"
+                        onChange={(_, data) => {
+                          onChange(data);
+                        }}
+                        value={value ?? null}
+                        options={['weekly', 'fortnightly']}
+                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                      />
+                    )}
+                  />
+                )}
+              />
+            </Stack>
+          </Stack>
+        )}
+
+        {showAssetDetails && (
+          <Stack spacing={1}>
+            <Typography variant="h4" color="text.secondary">
+              Asset Details
+            </Typography>
+
+            <FieldWrapper
+              label="Asset Value"
+              fieldId="type"
+              error={!!errors.assetDetails?.assetValue}
+              errorMessage={errors.assetDetails?.assetValue?.message}
+              renderField={(error) => <CurrencyField control={control} name="assetDetails.assetValue" error={error} />}
+            />
+          </Stack>
+        )}
+
+        {showLiabilityDetails && (
+          <Stack spacing={1}>
+            <Typography variant="h4" color="text.secondary">
+              Liability Details
+            </Typography>
+
+            <Stack>
+              <FieldWrapper
+                label="Financial Institution"
+                fieldId="financialInstitution"
+                error={!!errors.liabilityDetails?.financialInstitution}
+                errorMessage={errors.liabilityDetails?.financialInstitution?.message}
+                renderField={(error) => (
+                  <Controller
+                    control={control}
+                    name="liabilityDetails.financialInstitution"
+                    render={({ field: { ref, onChange, value, ...field } }) => (
+                      <Autocomplete
+                        id="type"
+                        onChange={(_, data) => {
+                          onChange(data);
+                        }}
+                        value={value ?? null}
+                        options={Object.values(NodifiEnumValuesFinancialInstitution)}
+                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                      />
+                    )}
+                  />
+                )}
+              />
+
+              {showOtherInstitution && (
+                <FieldWrapper
+                  label="Other Institution"
+                  fieldId="otherInstitution"
+                  error={!!errors.liabilityDetails?.otherInstitution}
+                  errorMessage={errors.liabilityDetails?.otherInstitution?.message}
+                  renderField={(error) => (
+                    <TextField
+                      id={'otherInstitution'}
+                      {...register('liabilityDetails.otherInstitution')}
+                      error={error}
+                    />
+                  )}
+                />
+              )}
+
+              <FieldWrapper
+                label="Amount Owing"
+                fieldId="amountOwing"
+                error={!!errors.liabilityDetails?.amountOwing}
+                errorMessage={errors.liabilityDetails?.amountOwing?.message}
+                renderField={(error) => (
+                  <CurrencyField control={control} name={'liabilityDetails.amountOwing'} error={error} />
+                )}
+              />
+
+              <FieldWrapper
+                label="Amount Financed"
+                fieldId="amountFinanced"
+                error={!!errors.liabilityDetails?.amountFinanced}
+                errorMessage={errors.liabilityDetails?.amountFinanced?.message}
+                renderField={(error) => (
+                  <CurrencyField control={control} name={'liabilityDetails.amountFinanced'} error={error} />
+                )}
+              />
+            </Stack>
+          </Stack>
+        )}
+      </Stack>
+    </BaseDrawer>
+  );
+};
