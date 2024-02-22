@@ -22,7 +22,7 @@ uses(
 )->group('MyCRM', 'AssetFinance-Engagement');
 
 describe('Create engagement for application', function () {
-    it('handles no partner from salesforce', function (array $query, array $partner) {
+    it('handles no partner from salesforce', function (array $query) {
         Saloon::fake([
             GetClientCredentialsTokenRequest::class => new ClientCredentialsTokenFixture('mycrm/nodifi/auth_request'),
             CreateIndividualAssetFinanceEngagement::class => new MockResponse([
@@ -30,19 +30,15 @@ describe('Create engagement for application', function () {
             ]),
         ]);
 
-        $this->mockForrest(function (MockInterface $mock) use ($query, $partner) {
+        $this->mockForrest(function (MockInterface $mock) use ($query) {
             $mock
                 ->shouldReceive('query')
-                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'testing.user'")
+                ->with("SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
                 ->andReturn($query);
-
-            $mock
-                ->shouldReceive('sobjects')->with('Partner__c/a result')
-                ->andReturn($partner);
-        });
+        }, 'forrest.levin');
 
         $application = Models\Application::factory()->owned(
-            User::factory()->create(['username' => 'testing.user'])
+            User::factory()->create(['username' => 'test.broker'])
         )->withPrimaryIndividualApplicant()->create();
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
@@ -62,12 +58,11 @@ describe('Create engagement for application', function () {
                 [
                     'records' => [
                         [
-                            'Id' => 'a result',
+                            'Partner_Contact_Reference_Number1__c' => 'a result',
                         ],
                     ],
                 ],
             ],
-            [],
         ],
         'Null partner reference' => [
             [
@@ -75,30 +70,24 @@ describe('Create engagement for application', function () {
                 [
                     'records' => [
                         [
-                            [
-                                'Id' => 'a result',
-                            ],
+                            'Partner_Contact_Reference_Number1__c' => 'a result',
                         ],
                     ],
                 ],
             ],
-            ['Partner_Contact_Reference_Number1__c' => null],
         ],
         'No query response' => [
-            [],
             [],
         ],
         'No query results' => [
             [
                 'totalSize' => 0,
             ],
-            [],
         ],
         'Too many query results' => [
             [
                 'totalSize' => 2,
             ],
-            [],
         ],
     ]);
 

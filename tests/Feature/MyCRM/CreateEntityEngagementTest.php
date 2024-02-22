@@ -174,23 +174,15 @@ describe('Create entity applicant engagement', function () {
         $this->mockForrest(function (MockInterface $mock) {
             $mock
                 ->shouldReceive('query')
-                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
+                ->with("SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
                 ->andReturn([
                     'totalSize' => 1,
                     'records' => [
                         [
-                            'Id' => 'relationship-id',
+                            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
                         ],
                     ],
                 ]);
-
-            $mock->shouldReceive('sobjects')->with('Relationship__c/relationship-id')->andReturn([
-                'Partner__c' => 'partner-id',
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
-                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-            ]);
         }, 'forrest.levin');
 
         ($application = Models\Application::factory()->owned(
@@ -219,23 +211,15 @@ describe('Create entity applicant engagement', function () {
         $this->mockForrest(function (MockInterface $mock) {
             $mock
                 ->shouldReceive('query')
-                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
+                ->with("SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
                 ->andReturn([
                     'totalSize' => 1,
                     'records' => [
                         [
-                            'Id' => 'relationship-id',
+                            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
                         ],
                     ],
                 ]);
-
-            $mock->shouldReceive('sobjects')->with('Relationship__c/relationship-id')->andReturn([
-                'Partner__c' => 'partner-id',
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
-                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-            ]);
         }, 'forrest.levin');
 
         ($application = Models\Application::factory()->owned(
@@ -264,23 +248,15 @@ describe('Create entity applicant engagement', function () {
         $this->mockForrest(function (MockInterface $mock) {
             $mock
                 ->shouldReceive('query')
-                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
+                ->with("SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
                 ->andReturn([
                     'totalSize' => 1,
                     'records' => [
                         [
-                            'Id' => 'relationship-id',
+                            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
                         ],
                     ],
                 ]);
-
-            $mock->shouldReceive('sobjects')->with('Relationship__c/relationship-id')->andReturn([
-                'Partner__c' => 'partner-id',
-            ]);
-
-            $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
-                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-            ]);
         }, 'forrest.levin');
 
         ($application = Models\Application::factory()->owned(

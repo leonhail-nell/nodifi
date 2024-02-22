@@ -7,8 +7,6 @@ namespace App\MyCRM\Listeners;
 use App\Events\Application\Created;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use Illuminate\Bus\Queueable;
@@ -51,41 +49,12 @@ class CreateEngagementForApplication implements ShouldQueue
     }
 
     /**
-     * This will be replaced with a field lookup on the user model in the future.
-     *
-     * @throws \RuntimeException
-     */
-    private function fetchPartnerRecord(): string
-    {
-        $relationship = Relationship::findByNodifiUsername($this->application->owner->username);
-
-        throw_if(
-            empty($relationship),
-            new RuntimeException("Unable to find account for `{$this->application->owner->username}`.")
-        );
-
-        $partner = Partner::find($relationship->Partner__c);
-
-        throw_if(
-            empty($partner),
-            new RuntimeException("Unable to find partner for user `{$this->application->owner->username}`."),
-        );
-
-        throw_if(
-            is_null($reference = $partner->Partner_Contact_Reference_Number1__c),
-            new RuntimeException("Unable to identify partner reference for `{$this->application->owner->username}`.")
-        );
-
-        return (string) $reference;
-    }
-
-    /**
      * @throws \RuntimeException
      */
     private function createAssetFinanceEngagement(): string
     {
         $response = $this->resolveEngagementRequest()::fromApplication($this->application)->asUser(
-            $this->fetchPartnerRecord()
+            $this->fetchContactReference()
         )->send();
 
         throw_if(
@@ -113,5 +82,28 @@ class CreateEngagementForApplication implements ShouldQueue
             $this->application->isCommercial() => CreateEntityAssetFinanceEngagement::class,
             default => throw new RuntimeException("Unable to determine asset finance engagement type for {$this->application->guid}")
         };
+    }
+
+    /**
+     * This will be replaced with a field lookup on the user model in the future.
+     */
+    private function fetchContactReference(): string
+    {
+        $relationship = $this->salesforce->query(sprintf(
+            "SELECT Partner_Contact_Reference_Number1__c FROM Relationship__c WHERE Nodifi_Username__c = '%s'",
+            $this->application->owner->username
+        ));
+
+        throw_if(
+            empty($relationship) || $relationship['totalSize'] !== 1,
+            new RuntimeException("Unable to identify partner contact reference for {$this->application->owner->username}.")
+        );
+
+        throw_if(
+            is_null($reference = $relationship['records'][0]['Partner_Contact_Reference_Number1__c'] ?? null),
+            new RuntimeException("Partner was located but no contact reference exists for {$this->application->owner->username}.")
+        );
+
+        return $reference;
     }
 }

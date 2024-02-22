@@ -37,19 +37,19 @@ class SalesforceServiceProvider extends ServiceProvider
             return $forrest;
         });
 
-        $this->contextuallyBindUltimo();
+        $this->contextuallyBindForrest();
     }
 
-    private function contextuallyBindUltimo(): void
+    private function contextuallyBindForrest(): void
     {
         foreach ([
-            SyncApplicationToUltimo::class,
-            PushLeadToUltimo::class,
-            CreateEngagementForApplication::class,
-        ] as $concrete) {
+            SyncApplicationToUltimo::class => 'forrest.ultimo',
+            PushLeadToUltimo::class => 'forrest.ultimo',
+            CreateEngagementForApplication::class => 'forrest.levin',
+        ] as $concrete => $binding) {
             $this->app->when($concrete)
                 ->needs(Client::class)
-                ->give('forrest.ultimo');
+                ->give($binding);
         }
     }
 }
