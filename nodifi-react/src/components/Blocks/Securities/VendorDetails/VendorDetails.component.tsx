@@ -126,17 +126,17 @@ export const VendorDetails = () => {
             />
           </LayoutGridItem>
         )}
-        {vendorFound && (
+      </LayoutGrid>
+      {vendorFound && (
+        <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 3 }}>
           <FieldWrapper
             fieldId={'name'}
-            label={'Name'}
+            label={'Contact Name'}
             data-testid="security-name"
             error={!!errors.vendorDetails?.name}
             errorMessage={errors.vendorDetails?.name?.message}
             renderField={(error) => <TextField id={'name'} error={error} {...register('vendorDetails.name')} />}
           />
-        )}
-        {vendorFound && (
           <FieldWrapper
             fieldId={'phone'}
             label={'Phone'}
@@ -145,8 +145,6 @@ export const VendorDetails = () => {
             errorMessage={errors.vendorDetails?.phone?.message}
             renderField={(error) => <TextField id={'phone'} error={error} {...register('vendorDetails.phone')} />}
           />
-        )}
-        {vendorFound && (
           <LayoutGridItem xs={12} sm={6}>
             <FieldWrapper
               fieldId={'email'}
@@ -157,8 +155,6 @@ export const VendorDetails = () => {
               renderField={(error) => <TextField id={'email'} error={error} {...register('vendorDetails.email')} />}
             />
           </LayoutGridItem>
-        )}
-        {vendorFound && (
           <LayoutGridItem xs={12}>
             <FieldWrapper
               fieldId={'vendorAddress'}
@@ -171,8 +167,8 @@ export const VendorDetails = () => {
               )}
             />
           </LayoutGridItem>
-        )}
-      </LayoutGrid>
+        </LayoutGrid>
+      )}
     </Stack>
   );
 };
