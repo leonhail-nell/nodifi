@@ -40,7 +40,7 @@ class GroupFactory extends Factory
     {
         return $this->state(fn () => [
             'settings' => GroupSettingsData::fromArray([
-                'should_create_engagement' => true,
+                'shouldCreateEngagement' => true,
             ]),
         ]);
     }
@@ -49,7 +49,7 @@ class GroupFactory extends Factory
     {
         return $this->state(fn () => [
             'settings' => GroupSettingsData::fromArray([
-                'should_create_engagement' => false,
+                'shouldCreateEngagement' => false,
             ]),
         ]);
     }

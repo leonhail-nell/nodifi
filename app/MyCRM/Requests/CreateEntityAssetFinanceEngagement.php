@@ -37,7 +37,7 @@ class CreateEntityAssetFinanceEngagement extends CreateAssetFinanceEngagementReq
                 : '',
             applicationId: $application->id,
             applicationGuid: $application->guid,
-            entityName: $business->name,
+            entityName: $business->name ?: '',
             entityPartyType: Kinds\Business::tryFrom($business->kind_id)?->toMyCRM() ?: EntityPartyType::Unknown,
         );
     }

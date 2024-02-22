@@ -46,7 +46,7 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
             mobilePhone: $application->primaryApplicant()?->mobile_phone ?: '',
             preferredName: $application->primaryApplicant()?->name ?: '',
             dateOfBirth: $application->primaryApplicant()?->date_of_birth?->format('Y-m-d') ?: '',
-            applicantTitle: $application->primaryApplicant()?->title
+            applicantTitle: $application->primaryApplicant()?->title ?: '',
         );
     }
 

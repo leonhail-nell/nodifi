@@ -24,7 +24,7 @@ class GroupSettingsData extends Data implements Castable
             GroupThemeData::fromArray($parameters['theme'] ?? []),
             GroupLenderData::fromArray($parameters['lenders'] ?? []),
             GroupWidgetData::fromArray($parameters['widget'] ?? []),
-            $parameters['should_create_engagement'] ?? false,
+            $parameters['shouldCreateEngagement'] ?? false,
         );
     }
 
