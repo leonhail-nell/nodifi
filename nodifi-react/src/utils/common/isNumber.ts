@@ -1,6 +1,8 @@
 /**
  * Checks if a given value is a number and type narrows appropriately
  *
+ * BOOP
+ *
  * Notes:
  * - NaN is not number
  * - undefined

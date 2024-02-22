@@ -8,6 +8,8 @@ use App\Http\Controllers\SalesforceDataController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Dusk\Browser;
+use Mockery\MockInterface;
+use Omniphx\Forrest\Client;
 use Tests\Fakes\Nodifi\Salesforce\FakeSalesforceController;
 
 class DuskServiceProvider extends ServiceProvider
@@ -23,6 +25,18 @@ class DuskServiceProvider extends ServiceProvider
     {
         if (App::environment(self::DUSK_ENVIRONMENT)) {
             App::bind(SalesforceDataController::class, fn () => new FakeSalesforceController(true));
+            App::bind('forrest', fn () => mock(Client::class, function (MockInterface $mock) {
+                $mock->shouldReceive('setCredentials')->withAnyArgs();
+                $mock->shouldIgnoreMissing();
+            }));
+            App::bind('forrest.levin', fn () => mock(Client::class, function (MockInterface $mock) {
+                $mock->shouldReceive('setCredentials')->withAnyArgs();
+                $mock->shouldIgnoreMissing();
+            }));
+            App::bind('forrest.utlimo', fn () => mock(Client::class, function (MockInterface $mock) {
+                $mock->shouldReceive('setCredentials')->withAnyArgs();
+                $mock->shouldIgnoreMissing();
+            }));
         }
 
         Browser::macro('waitForInertia', function ($seconds = 5): Browser {
