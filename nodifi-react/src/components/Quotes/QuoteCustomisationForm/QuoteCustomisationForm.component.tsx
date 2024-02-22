@@ -112,22 +112,23 @@ export const QuoteCustomisationForm = () => {
                   control={control}
                   name="quoteCustomisation.brokerageMethod"
                   render={({ field }) => (
-                    <ToggleButtonGroup fullWidth {...field} exclusive id="brokerageMethod">
+                    <ToggleButtonGroup
+                      fullWidth
+                      {...field}
+                      exclusive
+                      id="brokerageMethod"
+                      onClick={() => {
+                        setValue('quoteCustomisation.brokerageAmount', '');
+                        setValue('quoteCustomisation.preferredRate', '');
+                      }}
+                    >
                       <ToggleButton sx={{ flex: 1 }} value={'$'}>
                         $
                       </ToggleButton>
-                      <ToggleButton
-                        sx={{ flex: 1 }}
-                        value={'%'}
-                        onClick={() => setValue('quoteCustomisation.brokerageMethod', '%')}
-                      >
+                      <ToggleButton sx={{ flex: 1 }} value={'%'}>
                         %
                       </ToggleButton>
-                      <ToggleButton
-                        sx={{ flex: 2 }}
-                        value={'preferredRate'}
-                        onClick={() => setValue('quoteCustomisation.brokerageMethod', '%')}
-                      >
+                      <ToggleButton sx={{ flex: 2 }} value={'preferredRate'}>
                         Preferred Rate
                       </ToggleButton>
                     </ToggleButtonGroup>

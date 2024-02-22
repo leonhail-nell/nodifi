@@ -63,7 +63,7 @@ class EditQuote
         ?IncomeVerificationMethod $businessIncomeVerificationMethod = null,
         ?PaymentTerm $paymentTerms = null,
         ?float $tradeInValue = null,
-        ?float $preferredRate = null,
+        ?string $preferredRate = null,
     ) {
         $quoteSetting->forceFill([
             'name' => $name,

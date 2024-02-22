@@ -89,7 +89,7 @@ export const QuoteResults = ({
       quoteCustomisation: {
         originationFee: '',
         customerRateReduction: '',
-        preferredRate: '',
+        preferredRate: '0',
         brokerageMethod: BrokerageMethods.dollar,
         brokerageAmount: '',
       },

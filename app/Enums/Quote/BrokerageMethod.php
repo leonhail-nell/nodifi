@@ -9,4 +9,6 @@ enum BrokerageMethod: string
     case Percentage = '%';
 
     case Dollar = '$';
+
+    case PreferredRate = 'preferredRate';
 }

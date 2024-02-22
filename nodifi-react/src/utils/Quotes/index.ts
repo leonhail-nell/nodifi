@@ -127,9 +127,12 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
       isForBusiness: data.loanProduct === NodifiEnumValuesAppLoanType.CommercialAsset,
       originationFee: data.requestedBrokerFee,
       customerRateReduction: data.customerRateReduction,
-      preferredRate: data.requestedWritingRate,
-      brokerageMethod: brokerageMethod(data.brokerageMethod, data.requestedWritingRate),
-      brokerageAmount: data.brokerageAmount ? String(data.brokerageAmount) : '',
+      preferredRate: data.brokerageMethod === BrokerageMethods.preferredRate ? data.requestedWritingRate : '',
+      brokerageMethod: brokerageMethod(data.brokerageMethod),
+      brokerageAmount:
+        data.brokerageMethod !== BrokerageMethods.preferredRate && data.brokerageAmount
+          ? String(data.brokerageAmount)
+          : '',
     },
   } as const;
 
@@ -270,10 +273,15 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     previouslyBankrupt: data.applicantSituationCommercial.bankruptcyClaimed,
     creditScore: data.applicantSituationCommercial.creditScore || undefined,
     requestedBrokerFee: transformCurrencyToStringNumeric(data.quoteCustomisation.originationFee),
-    preferredRate: data.quoteCustomisation.preferredRate,
-    brokerageAmount: data.quoteCustomisation.brokerageAmount
-      ? maskitoParseNumber(data.quoteCustomisation.brokerageAmount)
-      : 0,
+    preferredRate:
+      data.quoteCustomisation.brokerageMethod === BrokerageMethods.preferredRate
+        ? data.quoteCustomisation.preferredRate
+        : '',
+    brokerageAmount:
+      data.quoteCustomisation.brokerageMethod !== BrokerageMethods.preferredRate &&
+      data.quoteCustomisation.brokerageAmount
+        ? maskitoParseNumber(data.quoteCustomisation.brokerageAmount)
+        : 0,
     customerDiscountRate: '0',
     template: isTemplate,
   };
@@ -283,14 +291,14 @@ const calculateBalloonFromPercentage = (requiredLoanAmount: number, balloonAmoun
   return requiredLoanAmount * (balloonAmount / 100);
 };
 
-const brokerageMethod = (method?: string | null, preferredRate?: string) => {
-  if (preferredRate) {
-    return BrokerageMethods.preferredRate;
+const brokerageMethod = (method?: string | null) => {
+  switch (method) {
+    case BrokerageMethods.preferredRate:
+      return BrokerageMethods.preferredRate;
+    case BrokerageMethods.percent:
+      return BrokerageMethods.percent;
+    case BrokerageMethods.dollar:
+    default:
+      return BrokerageMethods.dollar;
   }
-
-  if (method === BrokerageMethods.percent) {
-    return BrokerageMethods.percent;
-  }
-
-  return BrokerageMethods.dollar;
 };

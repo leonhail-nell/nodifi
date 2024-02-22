@@ -128,6 +128,7 @@ class QuotesController extends Controller
             brokerageMethod: $request->brokerageMethod,
             abnRegisteredTerm: $request->abnRegisteredTerm,
             gstRegisteredTerm: $request->gstRegisteredTerm,
+            preferredRate: $request->preferredRate,
         );
 
         $proxy->runQuoteSetting($newQuoteSetting);
