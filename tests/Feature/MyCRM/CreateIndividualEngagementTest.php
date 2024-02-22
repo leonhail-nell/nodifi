@@ -112,7 +112,7 @@ describe('Create individual applicant engagement', function () {
             $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
                 'Partner_Contact_Reference_Number1__c' => 'partner-reference',
             ]);
-        }, 'forrest');
+        }, 'forrest.levin');
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])

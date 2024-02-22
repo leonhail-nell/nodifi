@@ -19,7 +19,7 @@ abstract class Model
     public static function find(string $id): ?static
     {
         $table = static::$table;
-        $data = app('forrest')->sobjects("{$table}/{$id}");
+        $data = app('forrest.levin')->sobjects("{$table}/{$id}");
 
         if (! $data) {
             return null;

@@ -31,7 +31,7 @@ trait MocksForrest
         string $username,
         string $relationshipId,
         string $partnerId,
-        ?string $binding = 'forrest',
+        ?string $binding = 'forrest.levin',
     ): void {
         $this->mockForrest(function (MockInterface $mock) use ($key, $username, $relationshipId, $partnerId) {
             $mock

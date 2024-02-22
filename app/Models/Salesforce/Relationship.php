@@ -8,7 +8,7 @@ class Relationship extends Model
 
     public static function findByNodifiUsername(string $username): ?self
     {
-        $data = app('forrest')->query(sprintf("SELECT Id FROM %s WHERE Nodifi_Username__c = '%s'", static::$table, $username));
+        $data = app('forrest.levin')->query(sprintf("SELECT Id FROM %s WHERE Nodifi_Username__c = '%s'", static::$table, $username));
 
         if (empty($data) || $data['totalSize'] !== 1) {
             return null;

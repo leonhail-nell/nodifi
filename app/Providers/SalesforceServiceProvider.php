@@ -22,6 +22,7 @@ class SalesforceServiceProvider extends ServiceProvider
         $this->app->bind('forrest.levin', function (Application $app) {
             /** @var \Omniphx\Forrest\Client */
             $forrest = $app->make('forrest');
+            $forrest->setCredentials($app['config']->get('forrest.credentials'));
             $forrest->authenticate(null);
 
             return $forrest;
