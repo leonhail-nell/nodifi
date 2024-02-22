@@ -7,6 +7,8 @@ use App\Models\Application\Group;
 use App\MyCRM\Listeners\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\Nodifi\CalculationEngine;
+use App\User;
+use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
 use Saloon\Laravel\Saloon;
@@ -169,11 +171,31 @@ describe('Create entity applicant engagement', function () {
             ]),
         ]);
 
-        $this->mockForrest(fn ($m) => $m->shouldReceive('sobjects')->once()->andReturn([
-            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-        ]));
+        $this->mockForrest(function (MockInterface $mock) {
+            $mock
+                ->shouldReceive('query')
+                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
+                ->andReturn([
+                    'totalSize' => 1,
+                    'records' => [
+                        [
+                            'Id' => 'relationship-id',
+                        ],
+                    ],
+                ]);
 
-        ($application = Models\Application::factory()->owned()->withCompanyApplicant()->create())->group()->associate(
+            $mock->shouldReceive('sobjects')->with('Relationship__c/relationship-id')->andReturn([
+                'Partner__c' => 'partner-id',
+            ]);
+
+            $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
+                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
+            ]);
+        }, 'forrest');
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withCompanyApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
@@ -194,11 +216,31 @@ describe('Create entity applicant engagement', function () {
             ]),
         ]);
 
-        $this->mockForrest(fn ($m) => $m->shouldReceive('sobjects')->once()->andReturn([
-            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-        ]));
+        $this->mockForrest(function (MockInterface $mock) {
+            $mock
+                ->shouldReceive('query')
+                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
+                ->andReturn([
+                    'totalSize' => 1,
+                    'records' => [
+                        [
+                            'Id' => 'relationship-id',
+                        ],
+                    ],
+                ]);
 
-        ($application = Models\Application::factory()->owned()->withTrustApplicant()->create())->group()->associate(
+            $mock->shouldReceive('sobjects')->with('Relationship__c/relationship-id')->andReturn([
+                'Partner__c' => 'partner-id',
+            ]);
+
+            $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
+                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
+            ]);
+        }, 'forrest');
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withTrustApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
@@ -219,11 +261,31 @@ describe('Create entity applicant engagement', function () {
             ]),
         ]);
 
-        $this->mockForrest(fn ($m) => $m->shouldReceive('sobjects')->once()->andReturn([
-            'Partner_Contact_Reference_Number1__c' => 'partner-reference',
-        ]));
+        $this->mockForrest(function (MockInterface $mock) {
+            $mock
+                ->shouldReceive('query')
+                ->with("SELECT Id FROM Relationship__c WHERE Nodifi_Username__c = 'test.broker'")
+                ->andReturn([
+                    'totalSize' => 1,
+                    'records' => [
+                        [
+                            'Id' => 'relationship-id',
+                        ],
+                    ],
+                ]);
 
-        ($application = Models\Application::factory()->owned()->withPartnershipApplicant()->create())->group()->associate(
+            $mock->shouldReceive('sobjects')->with('Relationship__c/relationship-id')->andReturn([
+                'Partner__c' => 'partner-id',
+            ]);
+
+            $mock->shouldReceive('sobjects')->with('Partner__c/partner-id')->andReturn([
+                'Partner_Contact_Reference_Number1__c' => 'partner-reference',
+            ]);
+        }, 'forrest');
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withPartnershipApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 

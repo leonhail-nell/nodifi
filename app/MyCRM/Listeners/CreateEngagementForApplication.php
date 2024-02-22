@@ -7,6 +7,8 @@ namespace App\MyCRM\Listeners;
 use App\Events\Application\Created;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
+use App\Models\Salesforce\Partner;
+use App\Models\Salesforce\Relationship;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use Illuminate\Bus\Queueable;
@@ -55,7 +57,14 @@ class CreateEngagementForApplication implements ShouldQueue
      */
     private function fetchPartnerRecord(): string
     {
-        $partner = $this->salesforce->sobjects("Relationship__c/Nodifi_Username__c/{$this->application->owner->username}");
+        $relationship = Relationship::findByNodifiUsername($this->application->owner->username);
+
+        throw_if(
+            empty($relationship),
+            new RuntimeException("Unable to find account for `{$this->application->owner->username}`.")
+        );
+
+        $partner = Partner::find($relationship->Partner__c);
 
         throw_if(
             empty($partner),
@@ -63,7 +72,7 @@ class CreateEngagementForApplication implements ShouldQueue
         );
 
         throw_if(
-            is_null($reference = $partner['Partner_Contact_Reference_Number1__c'] ?? null),
+            is_null($reference = $partner->Partner_Contact_Reference_Number1__c),
             new RuntimeException("Unable to identify partner reference for `{$this->application->owner->username}`.")
         );
 
