@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\TermRequested;
+use App\Models\Application\Quote;
 use App\Models\Application\QuoteSetting;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
@@ -19,6 +20,8 @@ use Psr\Http\Message\RequestInterface;
 use Tests\Concerns\MocksGuzzle;
 use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\assertDatabaseCount;
 use function Pest\Laravel\patchJson;
 use function Pest\Laravel\postJson;
 
@@ -243,6 +246,29 @@ it('returns quote setting', function (): void {
         ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
+});
+
+it('returns template with fresh data', function (): void {
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+    ]);
+
+    $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+    ]);
+
+    $quote = QuoteSetting::factory()->withQuote()->forJetski()->create(['id' => 1, 'user_id' => $user->id, 'template' => 1]);
+
+    $this
+        ->getJson(route('api.v2.quotes.show', $quote->id), $this->authenticateAs($user))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
+
+    assertDatabaseCount(Quote::class, 1);
+    expect(Quote::first()->results)->not->toBeNull();
 });
 
 it('returns 403 for quote setting', function (): void {

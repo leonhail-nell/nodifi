@@ -77,9 +77,13 @@ class QuotesController extends Controller
     #[Operation('Read Quote')]
     #[Tag('Quotes')]
     #[Response(QuoteSettingDetailedData::class)]
-    public function show(QuoteSetting $quoteSetting)
+    public function show(QuoteSetting $quoteSetting, QuoteController $proxy)
     {
         $this->authorize('view', $quoteSetting);
+
+        if ($quoteSetting->template) {
+            $proxy->runQuoteSetting($quoteSetting);
+        }
 
         return QuoteSettingDetailedData::fromQuoteSetting($quoteSetting);
     }
@@ -88,7 +92,7 @@ class QuotesController extends Controller
     #[Tag('Quotes')]
     #[Request(EditQuoteRequest::class)]
     #[Response(QuoteSettingDetailedData::class)]
-    public function edit(QuoteSetting $quoteSetting, EditQuoteRequest $request, EditQuote $editQuote, GetAccessibleUsers $getAccessibleUsers, QuoteController $proxy)
+    public function edit(QuoteSetting $quoteSetting, EditQuoteRequest $request, EditQuote $editQuote, QuoteController $proxy)
     {
         $this->authorize('update', $quoteSetting);
 
