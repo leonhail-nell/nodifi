@@ -3,7 +3,6 @@
 use Illuminate\Support\Collection;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Cross-Origin Resource Sharing (CORS) Configuration
@@ -28,6 +27,7 @@ return [
         '*.positivelendingsolutions.com.au',
         '*.onlineloans.com.au',
         '*.4nodificloud.com',
+        '*.mycrm.finance',
     ])->unless(env('APP_ENV') === 'production', fn (Collection $origins) => $origins->merge([
         '*localhost:6006', // storybook
         '*.localhost:3000',
