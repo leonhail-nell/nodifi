@@ -39,7 +39,7 @@ class TenantDatabaseState
     {
         $token = (string) ParallelTesting::token();
 
-        return sprintf('tenant%s', $token ? "_{$token}" : '');
+        return $token ? "tenant_{$token}" : static::UNIVERSAL_TENANT_ID;
     }
 
     public static function name(): string
