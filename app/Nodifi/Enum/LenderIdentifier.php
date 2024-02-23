@@ -11,7 +11,6 @@ use Spatie\Enum\Enum;
  * @method static self ammf()
  * @method static self finance1()
  * @method static self firstMac()
- * @method static self gedda()
  * @method static self gla()
  * @method static self latitude()
  * @method static self liberty()
@@ -28,7 +27,6 @@ use Spatie\Enum\Enum;
  * @method static bool isAmmf(int|string $value = null)
  * @method static bool isFinance1(int|string $value = null)
  * @method static bool isFirstMac(int|string $value = null)
- * @method static bool isGedda(int|string $value = null)
  * @method static bool isGla(int|string $value = null)
  * @method static bool isLatitude(int|string $value = null)
  * @method static bool isLiberty(int|string $value = null)
@@ -51,7 +49,6 @@ class LenderIdentifier extends Enum
             'ammf' => 'AMMF',
             'finance1' => 'Finance1',
             'firstMac' => 'First Mac',
-            'gedda' => 'Gedda',
             'gla' => 'Gla',
             'latitude' => 'Latitude',
             'liberty' => 'Liberty',

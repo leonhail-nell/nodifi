@@ -11,7 +11,6 @@ use App\Nodifi\Serviceability\Calculator\Afs;
 use App\Nodifi\Serviceability\Calculator\Ammf;
 use App\Nodifi\Serviceability\Calculator\Finance1;
 use App\Nodifi\Serviceability\Calculator\FirstMac;
-use App\Nodifi\Serviceability\Calculator\Gedda;
 use App\Nodifi\Serviceability\Calculator\Gla;
 use App\Nodifi\Serviceability\Calculator\Latitude;
 use App\Nodifi\Serviceability\Calculator\Liberty;
@@ -33,7 +32,6 @@ class CalculateServiceability
         Ammf::class,
         Finance1::class,
         FirstMac::class,
-        Gedda::class,
         Gla::class,
         Latitude::class,
         Liberty::class,

@@ -24,7 +24,6 @@ const LogoList = {
   'first-mac': 'first-mac',
   firstmac_white: 'firstmac_white',
   flexi: 'flexi',
-  gedda: 'gedda',
   geddamoney: 'geddamoney',
   greenlight: 'greenlight',
   greenlight_white: 'greenlight_white',

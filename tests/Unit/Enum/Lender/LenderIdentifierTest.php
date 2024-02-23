@@ -30,7 +30,6 @@ class LenderIdentifierTest extends TestCase
         yield 'AMMF' => ['AMMF', 'lender-logo-yamaha', Lender::MACQUARIE];
         yield 'Finance1' => ['Finance1', 'lender-logo-finance1', null];
         yield 'FirstMac' => ['First Mac', 'lender-logo-first-mac', Lender::MACQUARIE];
-        yield 'Gedda' => ['Gedda', 'lender-logo-gedda', null];
         yield 'GLA' => ['Gla', 'lender-logo-gla', null];
         yield 'Latitude' => ['Latitude', 'lender-logo-latitude', Lender::LATITUDE];
         yield 'Liberty' => ['Liberty', 'lender-logo-liberty', null];

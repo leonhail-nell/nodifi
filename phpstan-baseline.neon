@@ -7943,11 +7943,6 @@ parameters:
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
-			path: app/Nodifi/Serviceability/Calculator/Gedda.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
 			path: app/Nodifi/Serviceability/Calculator/Gla.php
 
 		-
@@ -11093,11 +11088,6 @@ parameters:
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
 			count: 1
 			path: tests/Feature/Services/ServiceabilityCalculator/Calculators/FirstMacTest.php
-
-		-
-			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"
-			count: 1
-			path: tests/Feature/Services/ServiceabilityCalculator/Calculators/GeddaTest.php
 
 		-
 			message: "#^File is missing a \"declare\\(strict_types\\=1\\)\" declaration\\.$#"

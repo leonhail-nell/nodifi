@@ -10,7 +10,6 @@ use App\Nodifi\Serviceability\Calculator\Ammf;
 use App\Nodifi\Serviceability\Calculator\Calculator as BaseCalculator;
 use App\Nodifi\Serviceability\Calculator\Finance1;
 use App\Nodifi\Serviceability\Calculator\FirstMac;
-use App\Nodifi\Serviceability\Calculator\Gedda;
 use App\Nodifi\Serviceability\Calculator\Gla;
 use App\Nodifi\Serviceability\Calculator\Latitude;
 use App\Nodifi\Serviceability\Calculator\Liberty;
@@ -396,7 +395,6 @@ class ServiceabilityCalculatorTest extends TestCase
         yield 'AMMF' => [Ammf::class, LenderIdentifier::ammf()];
         yield 'Finance1' => [Finance1::class, LenderIdentifier::finance1()];
         yield 'FirstMac' => [FirstMac::class, LenderIdentifier::firstMac()];
-        yield 'Gedda' => [Gedda::class, LenderIdentifier::gedda()];
         yield 'GLA' => [Gla::class, LenderIdentifier::gla()];
         yield 'Latitude' => [Latitude::class, LenderIdentifier::latitude()];
         yield 'Liberty' => [Liberty::class, LenderIdentifier::liberty()];

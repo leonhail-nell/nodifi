@@ -30,7 +30,6 @@ import financeoneWhite from '../../../public/assets/lender/img/lender-logo-finan
 import firstmac from '../../../public/assets/lender/img/lender-logo-first-mac.png';
 import firstmacWhite from '../../../public/assets/lender/img/lender-logo-firstmac_white.png';
 import flexi from '../../../public/assets/lender/img/lender-logo-flexicomm.png';
-import gedda from '../../../public/assets/lender/img/lender-logo-gedda.png';
 import geddamoney from '../../../public/assets/lender/img/lender-logo-geddamoney.png';
 import greenlight from '../../../public/assets/lender/img/lender-logo-greenlight.png';
 import greenlightWhite from '../../../public/assets/lender/img/lender-logo-greenlight_white.png';
@@ -103,7 +102,6 @@ export const LenderLogos = {
   'Finance 1': financeone,
   Firstmac: firstmac,
   FLEXI: flexi,
-  Gedda: gedda,
   'Green Light Auto': greenlight,
   GROW: grow,
   Dynamoney: dynamoney,
@@ -154,7 +152,6 @@ export const LenderLogosFromSlug = {
   'finance-one': financeone,
   'first-mac': firstmac,
   flexi: flexi,
-  gedda: gedda,
   greenlightauto: greenlight,
   grow: grow,
   judobank: judobank,
@@ -214,7 +211,6 @@ export const LenderResultsLogo = {
   'first-mac': firstmac,
   firstmac_white: firstmacWhite,
   flexi: flexi,
-  gedda: gedda,
   geddamoney: geddamoney,
   gla: greenlight,
   greenlight_white: greenlightWhite,

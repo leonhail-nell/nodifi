@@ -165,10 +165,4 @@ dataset('consumerUnsecuredLenderProvider', function () {
         ['isPrime' => true, 'isMidPrime' => false, 'isSubPrime' => false],
         'lender-logo-latitude',
     ];
-
-    yield 'Gedda' => [
-        'Gedda',
-        ['isPrime' => false, 'isMidPrime' => false, 'isSubPrime' => true],
-        'lender-logo-gedda',
-    ];
 });

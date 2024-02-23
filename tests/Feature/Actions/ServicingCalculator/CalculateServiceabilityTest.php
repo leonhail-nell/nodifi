@@ -30,7 +30,7 @@ class CalculateServiceabilityTest extends TenantedTestCase
         $request = $this->app->get(LoanServiceabilityRequest::class);
         $results = $this->app->get(CalculateServiceability::class)->__invoke($request);
         $this->assertInstanceOf(DataCollection::class, $results);
-        $this->assertEquals(17, $results->count());
+        $this->assertEquals(16, $results->count());
         $this->assertContainsOnlyInstancesOf(LenderData::class, $results);
     }
 
