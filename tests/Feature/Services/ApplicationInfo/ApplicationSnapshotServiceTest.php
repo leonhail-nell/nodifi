@@ -246,6 +246,32 @@ final class ApplicationSnapshotServiceTest extends ApplicationInfoService
         $this->assertSame('Jane Smith', $primaryApplicant);
     }
 
+    /** @test */
+    public function it_displays_correctly_the_primary_applicant_when_its_deleted_on_parts(): void
+    {
+        /** @var \App\Models\Application\Application $application */
+        $application = Application::factory()
+            ->grouped()
+            ->consumerJoint()
+            ->appSummary()
+            ->create();
+
+        $application->parts->firstWhere('priority', 2)->delete();
+
+        $this->assertSame(1, $application->refresh()->parts->count());
+
+        $people = $this
+            ->postJson(route('run-service', $this->summariseService), [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ], $this->authenticateAs($this->resolveActor('admin')))
+            ->assertOk()
+            ->json('data.finance-position.servicing.total-income');
+
+        $this->assertSame(1, count($people));
+    }
+
     public static function commercialIndividualAppTypeProvider()
     {
         return [

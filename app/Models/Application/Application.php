@@ -1259,4 +1259,9 @@ class Application extends Model
             ''
         );
     }
+
+    public function relatedPeople(): HasMany
+    {
+        return $this->people()->has('parentParts');
+    }
 }

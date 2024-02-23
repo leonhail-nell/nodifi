@@ -764,6 +764,51 @@ it('will not populate the actual field if status when it is not associated with 
     Bus::assertNotDispatched(PopulateActualFromQuotedFields::class);
 });
 
+it('will get related people parent parts', function (): void {
+    $application = Application::factory()->create();
+    $loan = $application->loan()->save(
+        Loan::factory()->commercialEntity()->make()
+    );
+
+    $business1 = $application->businesses()->save(
+        Business::factory()->primaryCompanyBusiness()->make()
+    );
+
+    $part1 = $application->parts()->save(
+        Part::factory()->individualPriority1()->make()
+    );
+
+    $part1->parent()->associate($loan);
+    $part1->child()->associate($business1);
+    $part1->save();
+
+    $person1 = $application->people()->save(
+        Person::factory()->make()
+    );
+
+    $part2 = $application->parts()->save(
+        Part::factory()->director()->make()
+    );
+
+    $part2->parent()->associate($business1);
+    $part2->child()->associate($person1);
+    $part2->save();
+
+    $person2 = $application->people()->save(
+        Person::factory()->make()
+    );
+
+    $part3 = $application->parts()->save(
+        Part::factory()->director()->make()
+    );
+
+    $part3->parent()->associate($business1);
+    $part3->child()->associate($person2);
+    $part3->save();
+
+    $this->assertEquals(2, $application->relatedPeople()->get()->count());
+});
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used

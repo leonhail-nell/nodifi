@@ -89,7 +89,7 @@ abstract class ApplicationInfoService extends Service
 
     public function getFinancePosition(): array
     {
-        $totalIncome = $this->application->people()->get()->mapWithKeys(function ($item) {
+        $totalIncome = $this->application->relatedPeople()->get()->mapWithKeys(function ($item) {
             $income = $this->getTotalMonthlyIncome($item->incomes()->has('kind')->get());
 
             return [$item->first_name.' '.$item->last_name => bcmul(1, $income, 2)];
