@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\Applications\BankruptcyStatus;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Occupancy;
@@ -12,6 +13,7 @@ use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\CreditStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Enum\Values\Visa;
 use App\Nodifi\Lixi\Enum\Gender;
 use App\Nodifi\Lixi\Enum\MaritalStatus;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -40,7 +42,7 @@ class PersonFactory extends Factory
             'secondary_country_of_citizenship' => (string) Country::newZealand(),
             'visa_expiry_date' => $this->faker->date(),
             'previous_bankrupt' => $this->faker->randomElement(config('values.boolean')),
-            'bankruptcy_status' => $this->faker->randomElement(['n/a', 'in progress']),
+            'bankruptcy_status' => $this->faker->randomElement(BankruptcyStatus::cases())->value,
             'bankruptcy_declared_date' => $this->faker->date(),
             'bankruptcy_discharge_date' => $this->faker->date(),
             'medicare_number' => $this->faker->ean13(),
@@ -55,10 +57,15 @@ class PersonFactory extends Factory
             'passport_expiry' => $this->faker->date(),
             'passport_issue_date' => $this->faker->date(),
             'passport_country_of_issue' => Country::australia(),
+            'proof_of_age_card_number' => $this->faker->isbn13(),
+            'proof_of_age_card_state' => $this->faker->randomElement(State::toValues()),
             'gender' => $this->faker->randomElement(config('values.genders')),
             'credit_status' => (string) CreditStatus::noInfringements(),
-            'visa' => '010',
+            'visa' => Visa::visa10()->value,
             'comprehensive_credit_score' => 800,
+            'one_score' => $this->faker->numberBetween(-999, 1200),
+            'one_to_one_score' => $this->faker->numberBetween(-999, 1200),
+            'negative_data_score' => $this->faker->numberBetween(-999, 1200),
             'lender_plenti_forsee_repayment' => $this->faker->randomElement([0, 1]),
             'other_first_name' => $this->faker->firstName(),
             'other_middle_name' => $this->faker->lastName(),

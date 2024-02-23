@@ -114,7 +114,7 @@ final class Applicant extends DataTransferObject
             'workPhone' => $person->work_phone,
             'mobile' => $person->mobile_phone,
             'email' => $person->email,
-            'bankruptcyStatus' => $person->bankruptcy_status,
+            'bankruptcyStatus' => $person->bankruptcy_status?->value,
             'dateEnterBankruptcy' => $person->bankruptcy_declared_date,
             'spouse' => Spouse::fromModel($person->application),
             'identifications' => self::mapIdentifications($person),

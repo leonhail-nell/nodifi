@@ -26,6 +26,14 @@ expect()->extend('toBeOne', function () {
     return $this->toBe(1);
 });
 
+expect()->extend('toHaveDataStructure', function (string $dataClass) {
+    return $this->value->assertJsonStructure($dataClass::structure());
+});
+
+expect()->extend('toHaveDataStructureInCollection', function (string $dataClass) {
+    return $this->value->assertJsonStructure([$dataClass::structure()]);
+});
+
 /*
 |--------------------------------------------------------------------------
 | Functions

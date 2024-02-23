@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Concerns\Enum\MakeWhenFilled;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -84,4 +85,5 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class FinancialInstitution extends Value
 {
+    use MakeWhenFilled;
 }

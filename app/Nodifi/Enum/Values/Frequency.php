@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Concerns\Enum\MakeWhenFilled;
 use App\Nodifi\Contracts\AnnualisedFrequency;
 use App\Nodifi\Contracts\MonthlyFrequency;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
@@ -28,6 +29,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Frequency extends Value implements AnnualisedFrequency, MonthlyFrequency
 {
+    use MakeWhenFilled;
+
     public function annualMultiplier(): int
     {
         return [

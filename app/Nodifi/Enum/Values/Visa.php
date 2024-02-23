@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Concerns\Enum\MakeWhenFilled;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\Enum\Enum;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -273,19 +274,21 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Visa extends Enum
 {
+    use MakeWhenFilled;
+
     /**
      * @return array<string, string>
      */
     protected static function values(): array
     {
         return [
-            'visa10' => '10',
-            'visa20' => '20',
-            'visa30' => '30',
-            'visa40' => '40',
-            'visa41' => '41',
-            'visa50' => '50',
-            'visa51' => '51',
+            'visa10' => '010',
+            'visa20' => '020',
+            'visa30' => '030',
+            'visa40' => '040',
+            'visa41' => '041',
+            'visa50' => '050',
+            'visa51' => '051',
             'visa100' => '100',
             'visa101' => '101',
             'visa102' => '102',

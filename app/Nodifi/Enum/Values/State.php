@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Concerns\Enum\MakeWhenFilled;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use InvalidArgumentException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -31,6 +32,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class State extends Value
 {
+    use MakeWhenFilled;
+
     /**
      * @throws \InvalidArgumentException
      */

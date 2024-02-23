@@ -1,4 +1,4 @@
-import { EnumsApplicationsBankruptcyStatus, NodifiEnumValuesCreditStatus } from '@/types/enums';
+import { EnumsApplicationsBankruptcyClaimed, NodifiEnumValuesCreditStatus } from '@/types/enums';
 import { isAfter, isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -18,9 +18,9 @@ export const creditInformationSchema = z
       .or(z.undefined()),
     bankruptcyClaimed: z
       .union([
-        z.literal(EnumsApplicationsBankruptcyStatus.Current),
-        z.literal(EnumsApplicationsBankruptcyStatus.Discharged),
-        z.literal(EnumsApplicationsBankruptcyStatus.Never),
+        z.literal(EnumsApplicationsBankruptcyClaimed.Current),
+        z.literal(EnumsApplicationsBankruptcyClaimed.Discharged),
+        z.literal(EnumsApplicationsBankruptcyClaimed.Never),
       ])
       .or(z.undefined()),
     bankruptcyPart9: z.boolean().or(z.undefined()),

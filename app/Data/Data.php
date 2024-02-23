@@ -16,4 +16,11 @@ abstract class Data extends LaravelData implements HasOpenApiSchema
     {
         return is_null($value) ? null : static::from($value);
     }
+
+    public static function structure(array $input = null): array
+    {
+        return collect($input ?? static::empty())
+            ->map(fn ($value, $key) => is_array($value) ? static::structure($value) : $key)
+            ->toArray();
+    }
 }

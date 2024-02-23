@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Concerns\Enum\MakeWhenFilled;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -552,6 +553,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Country extends Value
 {
+    use MakeWhenFilled;
+
     public static function outsideAustralia(Country|string|null $country): bool
     {
         // null is typically the default country value used, so we assume this to be Australia

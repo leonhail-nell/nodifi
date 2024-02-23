@@ -1,5 +1,5 @@
 import {
-  EnumsApplicationsBankruptcyStatus,
+  EnumsApplicationsBankruptcyClaimed,
   NodifiEnumValuesCreditStatus,
   NodifiEnumValuesGender,
   NodifiEnumValuesMaritalStatus,
@@ -44,9 +44,9 @@ export const CreditDefaultOptions = [
 ] as const;
 
 export const BankruptcyStatusOptions = [
-  { label: 'None', value: EnumsApplicationsBankruptcyStatus.Never },
-  { label: 'Current', value: EnumsApplicationsBankruptcyStatus.Current },
-  { label: 'Discharged', value: EnumsApplicationsBankruptcyStatus.Discharged },
+  { label: 'None', value: EnumsApplicationsBankruptcyClaimed.Never },
+  { label: 'Current', value: EnumsApplicationsBankruptcyClaimed.Current },
+  { label: 'Discharged', value: EnumsApplicationsBankruptcyClaimed.Discharged },
 ] as const;
 
 export const BankruptcyPart9Options = [

@@ -4,17 +4,37 @@ declare(strict_types=1);
 
 namespace App\Enums\Applications;
 
-use App\TypeScriptTransformer\AsConstEnumTransformer;
-use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
-
-#[TypeScript]
-#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum BankruptcyStatus: string
 {
-    case Never = 'Never';
+    case DischargedBankrupt = 'Discharged Bankrupt';
 
-    case Current = 'Current';
+    case DischargedPart9 = 'Discharged Part 9';
 
-    case Discharged = 'Discharged';
+    case CurrentlyBankrupt = 'Currently Bankrupt';
+
+    case CurrentlyPart9 = 'Currently in Part 9';
+
+    public function isPart9(): bool
+    {
+        return in_array($this, [
+            self::DischargedPart9,
+            self::CurrentlyPart9,
+        ]);
+    }
+
+    public function isDischarged(): bool
+    {
+        return in_array($this, [
+            self::DischargedPart9,
+            self::DischargedBankrupt,
+        ]);
+    }
+
+    public function isCurrent(): bool
+    {
+        return in_array($this, [
+            self::CurrentlyPart9,
+            self::CurrentlyBankrupt,
+        ]);
+    }
 }

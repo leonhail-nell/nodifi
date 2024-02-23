@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Applications\BankruptcyStatus;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Gender;
 /*
@@ -10,6 +11,7 @@ use App\Nodifi\Enum\Values\Gender;
 
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Rules\AcceptedEnum;
+use Illuminate\Validation\Rules\Enum;
 
 $resource = 'people';
 
@@ -927,27 +929,15 @@ return [
         ],
     ],
     [
-        'id' => '64',
-        'resource' => "$resource",
-        'active' => 1,
-        'strict' => '1',
-        'level' => 'field',
-        'field_id' => '4-15', // bankruptcy_status"
-        'validator' => 'Laravel',
-        'data' => [
-            'rule' => 'string',
-        ],
-    ],
-    [
         'id' => '65',
         'resource' => "$resource",
         'active' => 1,
         'strict' => '1',
         'level' => 'field',
         'field_id' => '4-15', // bankruptcy_status"
-        'validator' => 'Laravel',
+        'validator' => 'Rule',
         'data' => [
-            'rule' => 'max:255',
+            'rule' => [Enum::class, BankruptcyStatus::class],
         ],
     ],
     [

@@ -1,6 +1,6 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
 import { BankruptcyPart9Options, BankruptcyStatusOptions, CreditDefaultOptions, DateFormat } from '@/constants';
-import { EnumsApplicationsBankruptcyStatus } from '@/types/enums';
+import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
 import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
@@ -24,8 +24,8 @@ export const CreditInformation = () => {
 
   const showBankruptcyFields = useMemo(
     () =>
-      bankruptcyClaimed === EnumsApplicationsBankruptcyStatus.Current ||
-      bankruptcyClaimed === EnumsApplicationsBankruptcyStatus.Discharged,
+      bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Current ||
+      bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged,
     [bankruptcyClaimed]
   );
 
@@ -189,7 +189,7 @@ export const CreditInformation = () => {
                 />
               </Grid2>
 
-              {bankruptcyClaimed === EnumsApplicationsBankruptcyStatus.Discharged && (
+              {bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged && (
                 <Grid2 xs={12} sm={6} md={3}>
                   <FieldWrapper
                     fieldId="bankruptcyDischargedDate"

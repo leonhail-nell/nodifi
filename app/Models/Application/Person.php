@@ -4,7 +4,10 @@ namespace App\Models\Application;
 
 use App\Contracts\Nameable;
 use App\DataTransferObjects\Lender\Person as LenderPerson;
+use App\Enums\Applications\BankruptcyClaimed;
+use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\Person\Title;
+use App\Enums\YesNo;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
@@ -98,10 +101,15 @@ class Person extends Model implements Nameable, FamResource
         'passport_expiry',
         'passport_issue_date',
         'passport_country_of_issue',
+        'proof_of_age_card_number',
+        'proof_of_age_card_state',
         'gender',
         'credit_status',
         'visa',
         'comprehensive_credit_score',
+        'one_score',
+        'one_to_one_score',
+        'negative_data_score',
         'lender',
         'lender_plenti_residency',
         'lender_plenti_forsee_repayment',
@@ -158,7 +166,7 @@ class Person extends Model implements Nameable, FamResource
         'secondary_country_of_citizenship' => 'string',
         'visa_expiry_date' => 'datetime:Y-m-d',
         'previous_bankrupt' => 'string',
-        'bankruptcy_status' => 'string',
+        'bankruptcy_status' => BankruptcyStatus::class,
         'bankruptcy_declared_date' => 'datetime:Y-m-d',
         'bankruptcy_discharge_date' => 'datetime:Y-m-d',
         'medicare_number' => 'string',
@@ -642,5 +650,32 @@ class Person extends Model implements Nameable, FamResource
         return $this->incomes
             ->filter->isEmployed()
             ->sum(fn ($income) => $income->years) >= 3;
+    }
+
+    protected function bankruptcyClaimed(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                if (is_null($this->previous_bankrupt)) {
+                    return null;
+                }
+
+                $previousBankrupt = YesNo::from($this->previous_bankrupt)->toBoolean();
+
+                return match (true) {
+                    ! $previousBankrupt => BankruptcyClaimed::Never,
+                    $this->bankruptcy_status?->isDischarged() => BankruptcyClaimed::Discharged,
+                    $this->bankruptcy_status?->isCurrent() => BankruptcyClaimed::Current,
+                    default => null
+                };
+            },
+        );
+    }
+
+    protected function bankruptcyIsPart9(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->previous_bankrupt === YesNo::Yes->value && $this->bankruptcy_status?->isPart9(),
+        );
     }
 }

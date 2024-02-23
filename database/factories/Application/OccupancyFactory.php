@@ -4,6 +4,9 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
 use Carbon\CarbonInterface;
@@ -94,6 +97,27 @@ class OccupancyFactory extends Factory
         return $this->state(fn () => [
             'person_id' => Person::factory(),
         ]);
+    }
+
+    public function withInvestmentPropertyFinancials()
+    {
+        return $this
+            ->state(fn () => [
+                'address_id' => Address::factory()->create(),
+            ])
+            ->afterCreating(function (Occupancy $occupancy) {
+                $occupancy->address->assets()->save(
+                    Asset::factory()->investmentProperty()->create()
+                );
+
+                $occupancy->address->assets()->first()->expenses()->save(
+                    Expense::factory()->mortgageInvestment()->create()
+                );
+
+                $occupancy->address->assets()->first()->liabilities()->save(
+                    Liability::factory()->mortgageInvestment()->create()
+                );
+            });
     }
 
     public function null()

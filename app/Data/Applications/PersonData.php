@@ -108,7 +108,7 @@ class PersonData extends Data
             $person->credit_status ?: '',
             $person->comprehensive_credit_score ?: 0,
             $person->previous_bankrupt ?: '',
-            $person->bankruptcy_status ?: '',
+            $person->bankruptcy_status?->value ?: '',
             $person->bankruptcy_declared_date ?: null,
             $person->bankruptcy_discharge_date ?: null,
             $occupancies->sum('estimated_term_in_months'),

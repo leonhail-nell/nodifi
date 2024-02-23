@@ -2,7 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\Applications\BankruptcyClaimed;
+use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\Person\Title;
+use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
@@ -448,6 +451,13 @@ it('identifies three years employment', function (
     $this->assertSame($expected, $person->hasThreeYearsEmployment());
 })->with('employmentDateProvider');
 
+it('gets bankruptcy attributes', function ($data, $expectedClaimed, $expectedPart9) {
+    $person = Person::factory()->make($data);
+
+    expect($person->bankruptcy_claimed)->toBe($expectedClaimed);
+    expect($person->bankruptcy_is_part_9)->toBe($expectedPart9);
+})->with('bankruptcyAttributesProvider');
+
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [
         [
@@ -535,5 +545,61 @@ dataset('employmentDateProvider', function () {
         '3 years Current & 0 year Previous' => ['2020-10-24', '2020-09-01', '2020-10-25', true],
         '1 year Current & 1 year Previous' => ['2022-10-24', '2021-10-23', '2022-10-23', false],
         '1 year Current & 0 year Previous' => ['2022-10-26', '2022-10-01', '2022-10-25', false],
+    ];
+});
+
+dataset('bankruptcyAttributesProvider', function () {
+    yield 'null' => [
+        [
+            'previous_bankrupt' => null,
+            'bankruptcy_status' => null,
+        ],
+        null,
+        false,
+    ];
+
+    yield 'never bankrupt' => [
+        [
+            'previous_bankrupt' => YesNo::No->value,
+            'bankruptcy_status' => null,
+        ],
+        BankruptcyClaimed::Never,
+        false,
+    ];
+
+    yield 'previously discharged from part 9 bankruptcy' => [
+        [
+            'previous_bankrupt' => YesNo::Yes->value,
+            'bankruptcy_status' => BankruptcyStatus::DischargedPart9->value,
+        ],
+        BankruptcyClaimed::Discharged,
+        true,
+    ];
+
+    yield 'previously discharged from bankruptcy' => [
+        [
+            'previous_bankrupt' => YesNo::Yes->value,
+            'bankruptcy_status' => BankruptcyStatus::DischargedBankrupt->value,
+        ],
+        BankruptcyClaimed::Discharged,
+        false,
+    ];
+
+    yield 'currently in a part 9 bankruptcy' => [
+        [
+            'previous_bankrupt' => YesNo::Yes->value,
+            'bankruptcy_status' => BankruptcyStatus::CurrentlyPart9->value,
+        ],
+        BankruptcyClaimed::Current,
+        true,
+    ];
+
+    yield 'currently bankrupt' => [
+        [
+            'previous_bankrupt' => YesNo::Yes->value,
+            'bankruptcy_status' => BankruptcyStatus::CurrentlyBankrupt->value,
+        ],
+        BankruptcyClaimed::Current,
+        false,
     ];
 });
