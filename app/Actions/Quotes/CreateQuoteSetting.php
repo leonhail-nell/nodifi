@@ -48,7 +48,7 @@ class CreateQuoteSetting
             'deposit' => $request->deposit(),
             'payout_amount' => $request->payoutAmount(),
             'credit_score_range' => $request->creditScore(),
-            'asset_broker' => $this->assetBroker($request),
+            'asset_broker' => YesNo::fromBooleanValue($this->assetBroker($request))->value,
             'brokerage_amount' => $request->brokerageAmount(),
             'brokerage_method' => $request->brokerageMethod()?->value,
             'gst_registered_term' => $request->gstRegisteredTerm(),
