@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <Head title="Glass Guide" />
+  <Head title="Glass's Guide" />
 
   <ReactWrapper :token="nodifiCloudAccessToken" :component="GlassGuideFeature" />
 </template>

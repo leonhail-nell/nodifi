@@ -153,7 +153,7 @@ function toolConfig(): NavItemType[] {
       id: '5',
       href: route('inertia.glass-guide'),
       linkElement: Link,
-      label: 'Glass Guide',
+      label: "Glass's Guide",
       children: [],
       icon: NewspaperIcon,
     },
