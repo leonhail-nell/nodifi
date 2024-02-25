@@ -5,7 +5,6 @@ use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Listeners\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
-use App\Nodifi\CalculationEngine;
 use App\User;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
@@ -23,30 +22,28 @@ uses(
 describe('Create individual applicant engagement', function () {
     it('transforms an individual application to create engagement request', function () {
         /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->withPrimaryIndividualApplicant()->create([
+        $application = Models\Application::factory()->withIndividualLead()->create([
             'id' => '880331743933931520',
             'guid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
         ]);
 
-        CalculationEngine::calculateValuesInApplication($application);
-
         expect(CreateIndividualAssetFinanceEngagement::fromApplication($application)->defaultBody())
             ->toMatchSnapshot()
             ->toMatchArray([
-                'Title' => 'Consumer - Individual - Leopold McGarry',
+                'Title' => 'Consumer - Individual - Asset Finance',
                 'NodifiApplicationId' => '880331743933931520',
                 'NodifiApplicationGuid' => 'ec91cdc0-c63a-4aed-82e0-66e0468fcfc9',
                 'ContactGroup' => [
                     'Persons' => [
                         [
                             'Email' => 'leo.mcgarry@westwing.test',
-                            'Gender' => 'Male',
+                            'Gender' => '',
                             'Firstname' => 'Leopold',
                             'LastName' => 'McGarry',
                             'MobilePhone' => '0400123456',
                             'PreferredName' => 'Leopold McGarry',
-                            'DateOfBirth' => '1948-02-05',
-                            'Title' => 'Mr',
+                            'DateOfBirth' => '',
+                            'Title' => '',
                         ],
                     ],
                 ],
@@ -108,7 +105,7 @@ describe('Create individual applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withPrimaryIndividualApplicant()->create())->group()->associate(
+        )->withIndividualLead()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 

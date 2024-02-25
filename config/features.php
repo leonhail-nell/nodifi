@@ -20,4 +20,10 @@ return [
     'login_with_mycrm' => [
         'enabled' => env('FEATURE_LOGIN_WITH_MYCRM_ENABLED', true),
     ],
+
+    'create_engagement' => [
+        'entity' => [
+            'enabled' => env('FEATURE_CREATE_ENGAGEMENT_FOR_ENTITY_ENABLED', false),
+        ],
+    ],
 ];

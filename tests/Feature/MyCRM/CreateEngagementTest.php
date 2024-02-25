@@ -7,7 +7,6 @@ use App\MyCRM\Listeners\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use App\User;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Facades\Queue;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -39,7 +38,7 @@ describe('Create engagement for application', function () {
 
         $application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withPrimaryIndividualApplicant()->create();
+        )->withIndividualLead()->create();
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
@@ -210,22 +209,36 @@ describe('Create engagement for application', function () {
         ],
     ]);
 
-    it('does not queue job if owner group is not enabled', function () {
-        Queue::fake();
-
-        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+    it('does not create engagement if the owner group is not enabled', function (Models\Application $application) {
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldNotCreateEngagements()->create()
         );
 
-        event(new Application\Created($application));
+        app(CreateEngagementForApplication::class)->handle(
+            event: new Application\Created($application)
+        );
 
-        Queue::assertNotPushed(CreateEngagementForApplication::class);
-    });
+        expect($application->fresh())->source_external_reference->toBeNull();
 
-    it('does not create engagement if the owner group is not enabled', function (Models\Application $application) {
+        Saloon::assertNothingSent();
+    })->with([
+        'Individual' => [
+            fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
+        ],
+        'Company' => [
+            fn () => Models\Application::factory()->owned()->withCompanyApplicant()->create(),
+        ],
+        'Trust' => [
+            fn () => Models\Application::factory()->owned()->withTrustApplicant()->create(),
+        ],
+        'Partnership' => [
+            fn () => Models\Application::factory()->owned()->withPartnershipApplicant()->create(),
+        ],
+    ]);
+
+    it('does not create engagement if there is no lead', function (Models\Application $application) {
         $application->group()->associate(
-            Group::factory()->canOwnApplications()->shouldNotCreateEngagements()->create()
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
         app(CreateEngagementForApplication::class)->handle(

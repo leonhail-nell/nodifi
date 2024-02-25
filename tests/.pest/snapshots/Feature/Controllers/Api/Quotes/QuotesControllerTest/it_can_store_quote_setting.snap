@@ -15,7 +15,7 @@
     "vehicle_purchase_price": "10000",
     "deposit": "0",
     "payout_amount": "0",
-    "asset_broker": "0",
+    "asset_broker": "No",
     "gst_registered_term": "0",
     "template": "0",
     "customer_discount_rate": "0",

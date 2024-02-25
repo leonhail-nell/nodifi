@@ -45,8 +45,8 @@ class CreateTickFlickTest extends TenantedTestCase
         $this->app->bind('request', fn () => Request::create('/', 'POST', [
             'group_id' => $this->user->groups->first()->id,
             'owner_user_id' => $this->user->id,
-            'loan_type' => 'secured',
-            'application_type' => 'consumer',
+            'loan_type' => 'Asset Finance',
+            'application_type' => 'Consumer - Individual',
             'finance_for_business_purposes' => 'No',
             'person_1_first_name' => 'Basil',
             'person_1_last_name' => 'Fawlty',
@@ -70,8 +70,8 @@ class CreateTickFlickTest extends TenantedTestCase
         $this->assertEquals($this->user->groups->first()->id, $application->group->id);
         $this->assertEquals($this->user->id, $application->owner->id);
         $this->assertEquals($application->id, $lead->application_id);
-        $this->assertEquals('consumer', $lead->application_type);
-        $this->assertEquals('secured', $lead->loan_type);
+        $this->assertEquals('Consumer - Individual', $lead->application_type);
+        $this->assertEquals('Asset Finance', $lead->loan_type);
         $this->assertEquals('Tick n Flick', $lead->form);
         $this->assertEquals(1, $lead->form_version);
         $this->assertEquals('No', $lead->finance_for_business_purposes);

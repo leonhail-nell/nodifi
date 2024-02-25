@@ -30,4 +30,24 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ApplicationType extends Value
 {
+    public function isCommercial(): bool
+    {
+        return in_array($this, [
+            static::commercialCompany(),
+            static::commercialPartnership(),
+            static::commercialPAYGChattelMortgage(),
+            static::commercialSoleTrader(),
+            static::commercialTrustIndividualTrustee(),
+            static::commercialTrustCompanyTrustee(),
+        ]);
+    }
+
+    public function isConsumer(): bool
+    {
+        return in_array($this, [
+            static::consumerIndividual(),
+            static::consumerIndividualNonBorrowingSpouse(),
+            static::consumerJoint(),
+        ]);
+    }
 }

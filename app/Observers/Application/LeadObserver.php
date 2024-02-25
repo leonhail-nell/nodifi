@@ -13,14 +13,14 @@ class LeadObserver
 {
     public function saving(Lead $lead): void
     {
-        if (! $lead->person_1_part) {
-            $lead->person_1_part = match ($lead->application_type) {
-                'Commercial - Company' => Part::director()->value,
-                'Commercial - Partnership' => Part::partner()->value,
-                'Commercial - PAYG Chattel Mortgage' => Part::applicant()->value,
-                'Commercial - Sole Trader' => Part::applicant()->value,
-                'Commercial - Trust - Individual - Trustee' => Part::trustee()->value,
-                'Commercial - Trust - Company - Trustee' => Part::director()->value,
+        if (! $lead->person_1_part && $lead->application_type) {
+            $lead->person_1_part = match (true) {
+                $lead->application_type->isCommercialCompany() => Part::director()->value,
+                $lead->application_type->isCommercialPartnership() => Part::partner()->value,
+                $lead->application_type->isCommercialPAYGChattelMortgage() => Part::applicant()->value,
+                $lead->application_type->isCommercialSoleTrader() => Part::applicant()->value,
+                $lead->application_type->isCommercialTrustIndividualTrustee() => Part::trustee()->value,
+                $lead->application_type->isCommercialTrustCompanyTrustee() => Part::director()->value,
                 default => null
             };
         }

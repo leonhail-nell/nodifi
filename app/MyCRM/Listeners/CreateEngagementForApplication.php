@@ -41,6 +41,14 @@ class CreateEngagementForApplication implements ShouldQueue
             return;
         }
 
+        if (! $this->application->lead) {
+            return;
+        }
+
+        if ($this->application->lead->application_type?->isCommercial() && ! config('features.create_engagement.entity.enabled')) {
+            return;
+        }
+
         $engagement = $this->createAssetFinanceEngagement();
 
         $this->application->update([

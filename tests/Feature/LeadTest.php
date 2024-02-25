@@ -76,12 +76,12 @@ dataset('defaultPartKindProvider', function () {
     ];
 
     yield [
-        'type' => 'Commercial - Trust - Individual - Trustee',
+        'type' => 'Commercial - Trust - Individual Trustee',
         'kind' => fn () => Part::trustee()->value,
     ];
 
     yield [
-        'type' => 'Commercial - Trust - Company - Trustee',
+        'type' => 'Commercial - Trust - Company Trustee',
         'kind' => fn () => Part::director()->value,
     ];
 });

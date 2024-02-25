@@ -22,6 +22,8 @@ uses(
 )->group('MyCRM', 'AssetFinance-Engagement');
 
 describe('Create entity applicant engagement', function () {
+    beforeEach(fn () => config(['features.create_engagement.entity.enabled' => true]));
+
     it('transforms a company application to create engagement request', function () {
         /** @var \App\Models\Application\Application */
         $application = Models\Application::factory()->withCompanyApplicant()->create([
@@ -187,7 +189,7 @@ describe('Create entity applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withCompanyApplicant()->create())->group()->associate(
+        )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
@@ -224,7 +226,7 @@ describe('Create entity applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withTrustApplicant()->create())->group()->associate(
+        )->withTrustLead()->withTrustApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
@@ -261,7 +263,7 @@ describe('Create entity applicant engagement', function () {
 
         ($application = Models\Application::factory()->owned(
             User::factory()->create(['username' => 'test.broker'])
-        )->withPartnershipApplicant()->create())->group()->associate(
+        )->withPartnershipLead()->withPartnershipApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         );
 
@@ -272,5 +274,27 @@ describe('Create entity applicant engagement', function () {
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
 
         expect($application->fresh())->source_external_reference->toBe('Engagement-1234-AssetFinance');
+    });
+
+    it('creates entity engagements only if enabled to do so', function () {
+        config(['features.create_engagement.entity.enabled' => false]);
+
+        Saloon::fake([
+            '*' => MockResponse::make(status: 500),
+        ]);
+
+        ($application = Models\Application::factory()->owned(
+            User::factory()->create(['username' => 'test.broker'])
+        )->withCompanyLead()->create())->group()->associate(
+            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
+        );
+
+        app(CreateEngagementForApplication::class)->handle(
+            event: new Application\Created($application)
+        );
+
+        Saloon::assertNothingSent();
+
+        expect($application->fresh())->source_external_reference->toBeNull();
     });
 });

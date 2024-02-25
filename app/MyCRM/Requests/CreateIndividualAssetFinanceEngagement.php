@@ -34,19 +34,17 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
     public static function fromApplication(Application $application): static
     {
         return new static(
-            applicationTitle: $application->calculation
-                ? "{$application->calculation->application_type} - {$application->calculation->application_name}"
-                : '',
+            applicationTitle: "{$application->lead->application_type} - {$application->lead->loan_type}",
             applicationId: $application->id,
             applicationGuid: $application->guid,
-            email: $application->primaryApplicant()?->email ?: '',
-            gender: $application->primaryApplicant()?->gender ?: '',
-            firstName: $application->primaryApplicant()?->first_name ?: '',
-            lastName: $application->primaryApplicant()?->last_name ?: '',
-            mobilePhone: $application->primaryApplicant()?->mobile_phone ?: '',
-            preferredName: $application->primaryApplicant()?->name ?: '',
-            dateOfBirth: $application->primaryApplicant()?->date_of_birth?->format('Y-m-d') ?: '',
-            applicantTitle: $application->primaryApplicant()?->title ?: '',
+            email: $application->lead->person_1_email ?: '',
+            gender: '',
+            firstName: $application->lead->person_1_first_name ?: '',
+            lastName: $application->lead->person_1_last_name ?: '',
+            mobilePhone: $application->lead->person_1_mobile ?: '',
+            preferredName: $application->lead->leadName ?: '',
+            dateOfBirth: '',
+            applicantTitle: '',
         );
     }
 

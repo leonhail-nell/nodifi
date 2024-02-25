@@ -5,6 +5,7 @@ namespace App\Models\Application;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LeadType;
 use App\Nodifi\Enum\Values\LoanType;
@@ -266,6 +267,11 @@ class Lead extends Model implements FamResource
     public function getLeadTypeAttribute(): ?LeadType
     {
         return $this->getEnum(LeadType::class, data_get($this->attributes, 'lead_type'));
+    }
+
+    public function getApplicationTypeAttribute(): ?ApplicationType
+    {
+        return $this->getEnum(ApplicationType::class, data_get($this->attributes, 'application_type'));
     }
 
     public function leadName(): Attribute
