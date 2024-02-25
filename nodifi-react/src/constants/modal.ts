@@ -17,4 +17,5 @@ export const Modal = {
   PeopleEditAddress: 'people-edit-address-drawer',
   PeopleCopyExistingAddress: 'people-copy-existing-address-drawer',
   PeopleCopyApplicantAddressHistory: 'people-copy-applicant-address-history-drawer',
+  EquifaxReportFilterPopover: 'equifax-report-filter-popup',
 } as const;

@@ -4,6 +4,7 @@ export * from './Blocks';
 export * from './BrokerHub';
 export * from './Cards';
 export * from './Documents';
+export * from './Equifax';
 export * from './Forms';
 export * from './GlassGuide';
 export * from './Quotes';
