@@ -71,7 +71,7 @@ class CreateQuoteSetting
 
     private function customerDiscountPercentage(CanRunQuotes $request): ?string
     {
-        return $request->quoteUser()->userSetting?->locked_discount
+        return (string) $request->quoteUser()->userSetting?->locked_discount
             ?: $request->customerDiscountRate();
     }
 
