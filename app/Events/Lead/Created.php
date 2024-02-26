@@ -34,7 +34,7 @@ class Created
     {
         $this->application = $lead->application;
         $this->lead = $lead;
-        $this->user = (! $lead->application->isGuest()) ? Auth::user() : null;
+        $this->user = (! $lead->application?->isGuest()) ? Auth::user() : null;
         $this->eventName = $lead::EVENTS['created'];
         $this->ip = request()->server('REMOTE_ADDR');
         $this->assister = getDefaultAssister();

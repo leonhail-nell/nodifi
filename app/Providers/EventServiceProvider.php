@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Events\Application;
+use App\Events\Lead;
 use App\Listeners\ApplicationEventSubscriber;
 use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
@@ -39,7 +39,7 @@ class EventServiceProvider extends ServiceProvider
             // add your listeners (aka providers) here
             OktaExtendSocialite::class.'@handle',
         ],
-        Application\Created::class => [
+        Lead\Created::class => [
             CreateEngagementForApplication::class,
         ],
     ];

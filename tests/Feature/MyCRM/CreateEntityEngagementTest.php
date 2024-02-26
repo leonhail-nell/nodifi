@@ -1,7 +1,7 @@
 <?php
 
 use App\Enums\MyCRM\Engagement\EntityPartyType;
-use App\Events\Application;
+use App\Events\Lead;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Listeners\CreateEngagementForApplication;
@@ -191,10 +191,10 @@ describe('Create entity applicant engagement', function () {
             User::factory()->create(['username' => 'test.broker'])
         )->withCompanyLead()->withCompanyApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
@@ -228,10 +228,10 @@ describe('Create entity applicant engagement', function () {
             User::factory()->create(['username' => 'test.broker'])
         )->withTrustLead()->withTrustApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
@@ -265,10 +265,10 @@ describe('Create entity applicant engagement', function () {
             User::factory()->create(['username' => 'test.broker'])
         )->withPartnershipLead()->withPartnershipApplicant()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
@@ -287,10 +287,10 @@ describe('Create entity applicant engagement', function () {
             User::factory()->create(['username' => 'test.broker'])
         )->withCompanyLead()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertNothingSent();

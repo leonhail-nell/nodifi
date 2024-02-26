@@ -1,6 +1,6 @@
 <?php
 
-use App\Events\Application;
+use App\Events\Lead;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Listeners\CreateEngagementForApplication;
@@ -41,10 +41,10 @@ describe('Create engagement for application', function () {
         )->withIndividualLead()->create();
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertNothingSent(CreateIndividualAssetFinanceEngagement::class);
@@ -125,10 +125,10 @@ describe('Create engagement for application', function () {
         /** @var \App\Models\Application\Group */
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
@@ -173,10 +173,10 @@ describe('Create engagement for application', function () {
         /** @var \App\Models\Application\Group */
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
@@ -189,11 +189,11 @@ describe('Create engagement for application', function () {
         Event::fake();
 
         /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create();
+        $application = Models\Application::factory()->owned()->withIndividualLead()->create();
 
-        event(new Application\Created($application));
+        event(new Lead\Created($application->lead));
 
-        Event::assertListening(Application\Created::class, CreateEngagementForApplication::class);
+        Event::assertListening(Lead\Created::class, CreateEngagementForApplication::class);
     })->with([
         'Individual' => [
             fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
@@ -215,7 +215,7 @@ describe('Create engagement for application', function () {
         );
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         expect($application->fresh())->source_external_reference->toBeNull();
@@ -223,43 +223,40 @@ describe('Create engagement for application', function () {
         Saloon::assertNothingSent();
     })->with([
         'Individual' => [
-            fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
+            fn () => Models\Application::factory()->owned()->withIndividualLead()->create(),
         ],
         'Company' => [
-            fn () => Models\Application::factory()->owned()->withCompanyApplicant()->create(),
+            fn () => Models\Application::factory()->owned()->withCompanyLead()->create(),
         ],
         'Trust' => [
-            fn () => Models\Application::factory()->owned()->withTrustApplicant()->create(),
+            fn () => Models\Application::factory()->owned()->withTrustLead()->create(),
         ],
         'Partnership' => [
-            fn () => Models\Application::factory()->owned()->withPartnershipApplicant()->create(),
+            fn () => Models\Application::factory()->owned()->withPartnershipLead()->create(),
         ],
     ]);
 
-    it('does not create engagement if there is no lead', function (Models\Application $application) {
-        $application->group()->associate(
-            Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
-
+    it('does not create engagement if there is no application', function (Models\Lead $lead) {
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($lead)
         );
-
-        expect($application->fresh())->source_external_reference->toBeNull();
 
         Saloon::assertNothingSent();
     })->with([
         'Individual' => [
-            fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
+            fn () => Models\Lead::factory()->withoutApplication()->consumerIndividual()->create(),
         ],
         'Company' => [
-            fn () => Models\Application::factory()->owned()->withCompanyApplicant()->create(),
+            fn () => Models\Lead::factory()->withoutApplication()->commercialCompany()->create(),
         ],
-        'Trust' => [
-            fn () => Models\Application::factory()->owned()->withTrustApplicant()->create(),
+        'Trust - Individual' => [
+            fn () => Models\Lead::factory()->withoutApplication()->commercialTrustIndividualTrustee()->create(),
+        ],
+        'Trust - Company' => [
+            fn () => Models\Lead::factory()->withoutApplication()->commercialTrustCompanyTrustee()->create(),
         ],
         'Partnership' => [
-            fn () => Models\Application::factory()->owned()->withPartnershipApplicant()->create(),
+            fn () => Models\Lead::factory()->withoutApplication()->commercialPartnership()->create(),
         ],
     ]);
 });

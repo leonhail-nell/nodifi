@@ -35,10 +35,8 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
-use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
@@ -1739,64 +1737,36 @@ class ApplicationFactory extends Factory
     public function withIndividualLead(array $attributes = [])
     {
         return $this->afterCreating(function (Application $application) use ($attributes) {
-            $application->lead()->save(Lead::make(array_merge([
-                'application_type' => ApplicationType::consumerIndividual()->value,
-                'loan_type' => LoanType::assetFinance(),
-                'finance_for_business_purposes' => YesNo::No->value,
-                'person_1_first_name' => 'Leopold',
-                'person_1_middle_name' => null,
-                'person_1_last_name' => 'McGarry',
-                'person_1_email' => 'leo.mcgarry@westwing.test',
-                'person_1_mobile' => '0400123456',
-            ], $attributes)));
+            $application->lead()->save(
+                Lead::factory()->consumerIndividual($attributes)->make()
+            );
         });
     }
 
     public function withCompanyLead(array $attributes = [])
     {
         return $this->afterCreating(function (Application $application) use ($attributes) {
-            $application->lead()->save(Lead::make(array_merge([
-                'application_type' => ApplicationType::commercialCompany()->value,
-                'loan_type' => LoanType::assetFinance(),
-                'finance_for_business_purposes' => YesNo::Yes->value,
-                'person_1_first_name' => 'Lawrence',
-                'person_1_middle_name' => null,
-                'person_1_last_name' => 'Collier',
-                'person_1_email' => 'lawrence.collier@colliermills.test',
-                'person_1_mobile' => '0412345678',
-            ], $attributes)));
+            $application->lead()->save(
+                Lead::factory()->commercialCompany($attributes)->make()
+            );
         });
     }
 
     public function withTrustLead(array $attributes = [])
     {
         return $this->afterCreating(function (Application $application) use ($attributes) {
-            $application->lead()->save(Lead::make(array_merge([
-                'application_type' => ApplicationType::commercialTrustIndividualTrustee()->value,
-                'loan_type' => LoanType::assetFinance(),
-                'finance_for_business_purposes' => YesNo::Yes->value,
-                'person_1_first_name' => 'Lawrence',
-                'person_1_middle_name' => null,
-                'person_1_last_name' => 'Collier',
-                'person_1_email' => 'lawrence.collier@colliermills.test',
-                'person_1_mobile' => '0412345678',
-            ], $attributes)));
+            $application->lead()->save(
+                Lead::factory()->commercialTrustIndividualTrustee($attributes)->make()
+            );
         });
     }
 
     public function withPartnershipLead(array $attributes = [])
     {
         return $this->afterCreating(function (Application $application) use ($attributes) {
-            $application->lead()->save(Lead::make(array_merge([
-                'application_type' => ApplicationType::commercialPartnership()->value,
-                'loan_type' => LoanType::assetFinance(),
-                'finance_for_business_purposes' => YesNo::Yes->value,
-                'person_1_first_name' => 'Lawrence',
-                'person_1_middle_name' => null,
-                'person_1_last_name' => 'Collier',
-                'person_1_email' => 'lawrence.collier@colliermills.test',
-                'person_1_mobile' => '0412345678',
-            ], $attributes)));
+            $application->lead()->save(
+                Lead::factory()->commercialPartnership($attributes)->make()
+            );
         });
     }
 }

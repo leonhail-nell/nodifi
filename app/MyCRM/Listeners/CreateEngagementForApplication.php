@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\MyCRM\Listeners;
 
-use App\Events\Application\Created;
+use App\Events\Lead\Created;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
@@ -35,17 +35,17 @@ class CreateEngagementForApplication implements ShouldQueue
 
     public function handle(Created $event)
     {
+        if (! $event->application) {
+            return;
+        }
+
         $this->application = $event->application;
 
         if (! $this->application->group->settings->shouldCreateEngagement) {
             return;
         }
 
-        if (! $this->application->lead) {
-            return;
-        }
-
-        if ($this->application->lead->application_type?->isCommercial() && ! config('features.create_engagement.entity.enabled')) {
+        if ($event->lead->application_type?->isCommercial() && ! config('features.create_engagement.entity.enabled')) {
             return;
         }
 

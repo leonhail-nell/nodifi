@@ -2,9 +2,12 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\LoanType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class LeadFactory extends Factory
@@ -114,6 +117,83 @@ class LeadFactory extends Factory
             'purchase_1_make' => 'Test',
             'purchase_1_model' => 'Test',
             'purchase_1_variant' => 'Test',
+        ]);
+    }
+
+    public function consumerIndividual(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::consumerIndividual()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::No->value,
+            'person_1_first_name' => 'Leopold',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'McGarry',
+            'person_1_email' => 'leo.mcgarry@westwing.test',
+            'person_1_mobile' => '0400123456',
+        ], $attributes));
+    }
+
+    public function commercialCompany(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::commercialCompany()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'person_1_first_name' => 'Lawrence',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Collier',
+            'person_1_email' => 'lawrence.collier@colliermills.test',
+            'person_1_mobile' => '0412345678',
+        ], $attributes));
+    }
+
+    public function commercialTrustIndividualTrustee(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::commercialTrustIndividualTrustee()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'person_1_first_name' => 'Lawrence',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Collier',
+            'person_1_email' => 'lawrence.collier@colliermills.test',
+            'person_1_mobile' => '0412345678',
+        ]), $attributes);
+    }
+
+    public function commercialTrustCompanyTrustee(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::commercialTrustCompanyTrustee()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'person_1_first_name' => 'Lawrence',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Collier',
+            'person_1_email' => 'lawrence.collier@colliermills.test',
+            'person_1_mobile' => '0412345678',
+        ]), $attributes);
+    }
+
+    public function commercialPartnership(array $attributes = [])
+    {
+        return $this->state(array_merge([
+            'application_type' => ApplicationType::commercialPartnership()->value,
+            'loan_type' => LoanType::assetFinance(),
+            'finance_for_business_purposes' => YesNo::Yes->value,
+            'person_1_first_name' => 'Lawrence',
+            'person_1_middle_name' => null,
+            'person_1_last_name' => 'Collier',
+            'person_1_email' => 'lawrence.collier@colliermills.test',
+            'person_1_mobile' => '0412345678',
+        ]), $attributes);
+    }
+
+    public function withoutApplication()
+    {
+        return $this->state([
+            'application_id' => null,
         ]);
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-use App\Events\Application;
+use App\Events\Lead;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
 use App\MyCRM\Listeners\CreateEngagementForApplication;
@@ -107,10 +107,10 @@ describe('Create individual applicant engagement', function () {
             User::factory()->create(['username' => 'test.broker'])
         )->withIndividualLead()->create())->group()->associate(
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
-        );
+        )->save();
 
         app(CreateEngagementForApplication::class)->handle(
-            event: new Application\Created($application)
+            event: new Lead\Created($application->lead)
         );
 
         Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
