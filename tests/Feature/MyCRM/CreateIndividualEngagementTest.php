@@ -37,12 +37,12 @@ describe('Create individual applicant engagement', function () {
                     'Persons' => [
                         [
                             'Email' => 'leo.mcgarry@westwing.test',
-                            'Gender' => '',
+                            'Gender' => 'Unknown',
                             'Firstname' => 'Leopold',
                             'LastName' => 'McGarry',
                             'MobilePhone' => '0400123456',
                             'PreferredName' => 'Leopold McGarry',
-                            'DateOfBirth' => '',
+                            'DateOfBirth' => '1970-01-01',
                             'Title' => '',
                         ],
                     ],

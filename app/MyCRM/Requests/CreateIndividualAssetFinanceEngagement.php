@@ -38,12 +38,12 @@ class CreateIndividualAssetFinanceEngagement extends CreateAssetFinanceEngagemen
             applicationId: $application->id,
             applicationGuid: $application->guid,
             email: $application->lead->person_1_email ?: '',
-            gender: '',
+            gender: 'Unknown',
             firstName: $application->lead->person_1_first_name ?: '',
             lastName: $application->lead->person_1_last_name ?: '',
             mobilePhone: $application->lead->person_1_mobile ?: '',
             preferredName: $application->lead->leadName ?: '',
-            dateOfBirth: '',
+            dateOfBirth: '1970-01-01',
             applicantTitle: '',
         );
     }
