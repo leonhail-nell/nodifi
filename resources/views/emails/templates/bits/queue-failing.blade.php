@@ -16,7 +16,7 @@
 			@else
 				<h4>Summary</h4>
 				<p>
-					message: {{ $body['data']['error_message']  }}<br>
+					message: {{ $body['data']['error_message'] ?? 'N/A'  }}<br>
 					tenant: {{ $body['data']['domain'] }}
 				</p>
 				<h4>Application</h4>
