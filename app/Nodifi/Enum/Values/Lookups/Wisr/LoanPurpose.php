@@ -80,6 +80,7 @@ class LoanPurpose extends Enum implements Nodifiable
             PersonalLoanReason::repairs()->value => static::homeImprovements()->value,
             PersonalLoanReason::wedding()->value => static::wedding()->value,
             PersonalLoanReason::motorOrLeisureVehicle()->value => static::car()->value,
+            PersonalLoanReason::vehicleRepairs()->value => static::car()->value,
         ];
     }
 

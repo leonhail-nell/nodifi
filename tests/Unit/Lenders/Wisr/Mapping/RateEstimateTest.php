@@ -31,5 +31,6 @@ dataset('loanDataProvider', function () {
     return [
         'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', 'car'],
         'Unsecured' => ['Unsecured', 'Home Improvements', 'home-improvements'],
+        'Unsecured - Vehicle Repairs' => ['Unsecured', 'Vehicle Repairs', 'car'],
     ];
 });

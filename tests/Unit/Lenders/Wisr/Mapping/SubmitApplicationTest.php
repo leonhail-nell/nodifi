@@ -25,5 +25,6 @@ dataset('loanDataProvider', function () {
         'Unsecured' => ['Unsecured', 'Home Improvements', LoanPurpose::homeImprovements()->value],
         'Unsecured Travel' => ['Unsecured', 'Travel', LoanPurpose::holiday()->value],
         'Unsecured Furniture and Appliances' => ['Unsecured', 'Furniture and Appliances', LoanPurpose::homeContents()->value],
+        'Unsecured Vehicle Repairs' => ['Unsecured', 'Vehicle Repairs', LoanPurpose::car()->value],
     ];
 });
