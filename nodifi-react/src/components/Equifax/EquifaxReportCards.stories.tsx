@@ -1,6 +1,6 @@
 import { LayoutGrid, NavigationCard, NavigationCardProps } from '@/components';
 import { EquifaxThemeProvider } from '@/themes';
-import { CarCrash, LocationCity, Star } from '@mui/icons-material';
+import { BusinessOutlined, DirectionsCarOutlined, Star } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -26,7 +26,7 @@ const meta = {
           title: 'Equifax Apply',
           type: 'vertical',
           description: 'In depth report of an individuals credit history.',
-          icon: CarCrash,
+          icon: DirectionsCarOutlined,
           chip: {
             label: '$7.50',
           },
@@ -35,7 +35,7 @@ const meta = {
           title: 'Equifax Commercial Apply',
           type: 'vertical',
           description: 'In depth credit report optimised for commercial customers.',
-          icon: LocationCity,
+          icon: BusinessOutlined,
           chip: {
             label: '$7.50',
           },
