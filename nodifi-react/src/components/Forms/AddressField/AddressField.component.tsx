@@ -13,22 +13,28 @@ export type AddressField = {
   address: AddressFieldFormSchemaType;
 };
 
-export const AddressField = ({ label = 'Address', ...rest }: FieldWrapperProps) => {
+const ADDRESS_FIELD_DEFAULT = 'address';
+
+interface AddressFieldProps extends FieldWrapperProps {
+  name?: string;
+}
+
+export const AddressField = ({ name = ADDRESS_FIELD_DEFAULT, label = 'Address', ...rest }: AddressFieldProps) => {
   const [manualEntry, setManualEntry] = useState(false);
-  const { watch, setValue } = useFormContext<{ address: AddressFieldFormSchemaType }>();
+  const { watch, setValue } = useFormContext<{ [key: string]: AddressFieldFormSchemaType }>();
 
   const addressUpdate = useCallback(
     (addressDetails: App.Google.Data.AutocompleteAddress | undefined) => {
-      setValue('address.streetNumber', addressDetails?.streetNumber ?? '');
-      setValue('address.streetName', addressDetails?.streetName ?? '');
-      setValue('address.streetType', addressDetails?.streetType ?? '');
-      setValue('address.suburb', addressDetails?.suburb ?? '');
-      setValue('address.postcode', addressDetails?.postcode ?? '');
-      setValue('address.state', addressDetails?.state ?? '');
-      setValue('address.fullAddress', addressDetails?.fullAddress ?? '');
-      setValue('address.placeId', addressDetails?.id ?? '');
+      setValue(`${name}.streetNumber`, addressDetails?.streetNumber ?? '');
+      setValue(`${name}.streetName`, addressDetails?.streetName ?? '');
+      setValue(`${name}.streetType`, addressDetails?.streetType ?? '');
+      setValue(`${name}.suburb`, addressDetails?.suburb ?? '');
+      setValue(`${name}.postcode`, addressDetails?.postcode ?? '');
+      setValue(`${name}.state`, addressDetails?.state ?? '');
+      setValue(`${name}.fullAddress`, addressDetails?.fullAddress ?? '');
+      setValue(`${name}.placeId`, addressDetails?.id ?? '');
     },
-    [setValue]
+    [setValue, name]
   );
 
   const currentSelectionId = watch('address.placeId', '') ?? '';
@@ -37,12 +43,12 @@ export const AddressField = ({ label = 'Address', ...rest }: FieldWrapperProps) 
   return (
     <FieldWrapper
       label={manualEntry ? '' : label}
-      {...rest}
       disableHelperText
+      {...rest}
       renderField={() => (
         <>
           {manualEntry ? (
-            <ManualAddressForm />
+            <ManualAddressForm name={name} />
           ) : (
             <AddressAutocomplete
               addressUpdate={addressUpdate}

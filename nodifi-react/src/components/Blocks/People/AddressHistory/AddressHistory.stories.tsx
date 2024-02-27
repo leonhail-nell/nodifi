@@ -9,7 +9,6 @@ import { useModal } from '@/hooks';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { FormProvider, useForm } from 'react-hook-form';
 
 const meta = {
   title: 'Components/Blocks/People/Address History',
@@ -58,12 +57,9 @@ export const WithData: Story = {
     const [openAddAddress] = useModal(Modal.PeopleAddAddress);
     const [openCopyApplicantDrawer] = useModal(Modal.PeopleCopyApplicantAddressHistory);
     const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
-    const methods = useForm({
-      mode: 'onChange',
-    });
 
     return (
-      <FormProvider {...methods}>
+      <>
         <EditAddressDrawer />
         <EditAddressDrawer addAddress />
         <CopyExistingAddressDrawer />
@@ -76,7 +72,7 @@ export const WithData: Story = {
           onCopyExistingAddress={openCopyExistingDrawer}
           onCopyApplicantAddressHistory={openCopyApplicantDrawer}
         />
-      </FormProvider>
+      </>
     );
   },
 };

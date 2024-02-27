@@ -1,21 +1,13 @@
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import { z } from 'zod';
+import { addressFieldFormSchema } from '../../../../Forms/AddressField/AddressField.schema';
 
 export const copyExistingAddressDrawerSchema = z
   .object({
     type: z.string().or(z.null()),
     situation: z.string().or(z.null()),
-    address: z.object({
-      streetNumber: z.string(),
-      streetName: z.string(),
-      streetType: z.string(),
-      suburb: z.string(),
-      postcode: z.string(),
-      state: z.string(),
-      fullAddress: z.string(),
-      placeId: z.string(),
-    }),
+    address: addressFieldFormSchema,
     startDate: z.date().or(z.null()),
     endDate: z.date().or(z.null()),
   })

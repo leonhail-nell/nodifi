@@ -102,7 +102,6 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                   value={data.filterMethod.value}
                   id="ActiveFilterMethodSelect"
                   onChange={(_, value: FilterMethod) => {
-                    console.log('here', value);
                     handleChangeFilterMethod(value);
                   }}
                 >

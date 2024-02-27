@@ -1,91 +1,95 @@
 import { AddressFieldFormSchemaType, FieldWrapper, MaskedNumberField } from '@/components';
 import { stateOptions } from '@/constants';
 import { Autocomplete, Grid, TextField } from '@mui/material';
-import { useCallback } from 'react';
+import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const ManualAddressForm = () => {
+export const ManualAddressForm = ({ name }: { name: string }) => {
   const {
-    formState: { errors, isDirty },
+    formState: { errors },
     control,
     register,
+    watch,
     setValue,
-  } = useFormContext<{ address: AddressFieldFormSchemaType }>();
+  } = useFormContext<{ [key: string]: AddressFieldFormSchemaType }>();
 
-  const checkDirty = useCallback(() => {
-    if (isDirty) {
-      setValue('address.placeId', '');
-      setValue('address.fullAddress', '');
-    }
-  }, [isDirty, setValue]);
+  useEffect(() => {
+    const subscription = watch((_, { name, type }) => {
+      const addressField = [
+        `${name}.streetNumber`,
+        `${name}.streetName`,
+        `${name}.streetType`,
+        `${name}.suburb`,
+        `${name}.state`,
+        `${name}.postcode`,
+      ];
+
+      if (addressField.includes(name || '') && type === 'change') {
+        setValue(`${name}.fullAddress`, '');
+        setValue(`${name}.placeId`, '');
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, setValue]);
 
   return (
     <Grid container columnSpacing={3} rowSpacing={1}>
-      <Grid item xs={12} sm={6} md={3} sx={{ containerType: 'inline-size' }}>
+      <Grid item xs={12} sm={6} md={3}>
         <FieldWrapper
           fieldId={'streetNumber'}
           label={'Street Number'}
-          error={!!errors.address?.streetNumber}
-          errorMessage={errors.address?.streetNumber?.message}
-          renderField={(error) => (
-            <TextField id={'streetNumber'} {...register('address.streetNumber')} onBlur={checkDirty} error={error} />
-          )}
+          error={!!errors[name]?.streetNumber}
+          errorMessage={errors[name]?.streetNumber?.message}
+          renderField={(error) => <TextField id={'streetNumber'} {...register(`${name}.streetNumber`)} error={error} />}
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3} sx={{ containerType: 'inline-size' }}>
+      <Grid item xs={12} sm={6} md={3}>
         <FieldWrapper
           fieldId={'streetName'}
           label={'Street Name'}
-          error={!!errors.address?.streetName}
-          errorMessage={errors.address?.streetName?.message}
-          renderField={(error) => (
-            <TextField id={'streetName'} {...register('address.streetName')} onBlur={checkDirty} error={error} />
-          )}
+          error={!!errors[name]?.streetName}
+          errorMessage={errors[name]?.streetName?.message}
+          renderField={(error) => <TextField id={'streetName'} {...register(`${name}.streetName`)} error={error} />}
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3} sx={{ containerType: 'inline-size' }}>
+      <Grid item xs={12} sm={6} md={3}>
         <FieldWrapper
           fieldId={'streetType'}
           label={'Street Type'}
-          error={!!errors.address?.streetType}
-          errorMessage={errors.address?.streetType?.message}
-          renderField={(error) => (
-            <TextField id={'streetType'} {...register('address.streetType')} onBlur={checkDirty} error={error} />
-          )}
+          error={!!errors[name]?.streetType}
+          errorMessage={errors[name]?.streetType?.message}
+          renderField={(error) => <TextField id={'streetType'} {...register(`${name}.streetType`)} error={error} />}
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3} sx={{ containerType: 'inline-size' }}>
+      <Grid item xs={12} sm={6} md={3}>
         <FieldWrapper
           fieldId={'suburb'}
           label={'Suburb'}
-          error={!!errors.address?.state}
-          errorMessage={errors.address?.state?.message}
-          renderField={(error) => (
-            <TextField id={'suburb'} {...register('address.suburb')} onBlur={checkDirty} error={error} />
-          )}
+          error={!!errors[name]?.suburb}
+          errorMessage={errors[name]?.suburb?.message}
+          renderField={(error) => <TextField id={'suburb'} {...register(`${name}.suburb`)} error={error} />}
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3} sx={{ containerType: 'inline-size' }}>
+      <Grid item xs={12} sm={6} md={3}>
         <FieldWrapper
           fieldId={'state'}
           label={'State'}
-          error={!!errors.address?.state}
-          errorMessage={errors.address?.state?.message}
+          error={!!errors[name]?.state}
+          errorMessage={errors[name]?.state?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'address.state'}
+              name={`${name}.state`}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'state'}
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  onBlur={checkDirty}
                   value={stateOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
                   options={stateOptions}
@@ -97,23 +101,22 @@ export const ManualAddressForm = () => {
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3} sx={{ containerType: 'inline-size' }}>
+      <Grid item xs={12} sm={6} md={3}>
         <FieldWrapper
           fieldId={'postcode'}
           label={'Postcode'}
-          error={!!errors.address?.postcode}
-          errorMessage={errors.address?.postcode?.message}
+          error={!!errors[name]?.postcode}
+          errorMessage={errors[name]?.postcode?.message}
           renderField={(error) => (
             <MaskedNumberField
               id={'postcode'}
-              name={'address.postcode'}
+              name={`${name}.postcode`}
               control={control}
               error={error}
               maxValue={9999}
               thousandSeparator={''}
               allowLeadingZeros
               leftAligned
-              onBlur={checkDirty}
             />
           )}
         />
