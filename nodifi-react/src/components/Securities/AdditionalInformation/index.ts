@@ -1,3 +1,4 @@
+export * from './AdditionalInformationKeyValue.component';
 export * from './AgriculturalMachineryInformation.component';
 export * from './HeavyVehicleInformation.component';
 export * from './LeisureGoodsInformation.component';
