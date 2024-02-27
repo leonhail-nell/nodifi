@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Models\Application\Expense;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense as KindsExpense;
 use Tests\TenantedTestCase;
@@ -57,6 +58,17 @@ it('gets expense shared payment amount', function (?int $amount, float $expected
     '$2000' => [2000, 1000.0],
     '$123' => [123, 61.5],
 ]);
+
+it('identifies if an expense has no related liability', function (): void {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->create();
+
+    $expense->liabilities()->save(
+        Liability::factory()->make()
+    );
+
+    expect($expense->doesntHaveLiability())->toBeFalse();
+});
 
 dataset('livingExpensesProvider', function () {
     return [

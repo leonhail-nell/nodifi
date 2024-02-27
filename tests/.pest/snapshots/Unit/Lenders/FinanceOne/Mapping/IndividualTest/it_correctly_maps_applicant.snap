@@ -175,11 +175,6 @@
     "expenses": [
         {
             "type": "other_expense",
-            "value": "2000.00",
-            "frequency": "weekly"
-        },
-        {
-            "type": "other_expense",
             "value": "5860.00",
             "frequency": "monthly"
         },
@@ -187,11 +182,6 @@
             "type": "rent",
             "value": "800.00",
             "frequency": "fortnightly"
-        },
-        {
-            "type": "rent",
-            "value": "2000.00",
-            "frequency": "weekly"
         }
     ],
     "other": {

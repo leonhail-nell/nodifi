@@ -68,6 +68,7 @@ final class Individual extends DataTransferObject
     {
         return $person->expenses
             ->reject->isLivingExpenses()
+            ->filter->doesntHaveLiability()
             ->map(fn (NodifiExpense $expense) => Expense::fromExpense($expense))
             ->values()
             ->toArray();

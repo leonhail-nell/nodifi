@@ -312,4 +312,9 @@ class Expense extends Model
                 ->toFloat()
         );
     }
+
+    public function doesntHaveLiability(): bool
+    {
+        return $this->liabilities->isEmpty();
+    }
 }
