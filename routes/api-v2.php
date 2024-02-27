@@ -1,11 +1,11 @@
 <?php
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
-use App\ApplicationForms\Controllers\Addresses\GetAddressController;
-use App\ApplicationForms\Controllers\Applications\GetAddressesController;
-use App\ApplicationForms\Controllers\Applications\GetPeopleController;
-use App\ApplicationForms\Controllers\People\GetAddressesForPersonController;
-use App\ApplicationForms\Controllers\People\GetPersonController;
+use App\ApplicationForms\People\Controllers\GetAddressController;
+use App\ApplicationForms\People\Controllers\GetAddressesController;
+use App\ApplicationForms\People\Controllers\GetAddressesForPersonController;
+use App\ApplicationForms\People\Controllers\GetPeopleController;
+use App\ApplicationForms\People\Controllers\GetPersonController;
 use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
@@ -48,19 +48,27 @@ Route::middleware([
 
     // Authenticated routes.
     Route::middleware('auth:mycrm,api')->group(function () {
-        Route::prefix('addresses')->name('addresses.')->group(function () {
-            Route::get('{occupancy:id}', GetAddressController::class)->name('address');
-        });
-
         Route::prefix('address-search')->name('address-search.')->group(function () {
             Route::get('/address-detail', AddressDetailsController::class)->name('address-details');
             Route::get('/autocomplete', AutocompleteController::class)->name('autocomplete');
         });
 
         Route::prefix('applications')->name('applications.')->group(function () {
-            Route::get('{application:guid}', GetApplicationController::class)->name('application');
-            Route::get('{application:guid}/people', GetPeopleController::class)->name('people');
-            Route::get('{application:guid}/addresses', GetAddressesController::class)->name('addresses');
+            Route::get('{application:guid}', GetApplicationController::class)->name('index');
+
+            Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
+                Route::prefix('enquiry')->name('enquiry.')->group(function () {
+                    // Route::get('/', GetEnquiryController::class)->name('index');
+                });
+
+                Route::prefix('people')->name('people.')->group(function () {
+                    Route::get('/', GetPeopleController::class)->name('index');
+                    Route::get('/addresses', GetAddressesController::class)->name('addresses');
+                    Route::get('/addresses/{occupancy:id}', GetAddressController::class)->name('address');
+                    Route::get('{person:id}', GetPersonController::class)->name('person');
+                    Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('person.addresses');
+                });
+            });
         });
 
         Route::prefix('calculators')->name('calculators.')->group(function () {
@@ -110,11 +118,6 @@ Route::middleware([
             Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
                 Route::get('/{appendix?}/{for?}', BrokerBibleController::class)->name('run-broker-bible');
             });
-        });
-
-        Route::prefix('people')->name('people.')->group(function () {
-            Route::get('{person:id}', GetPersonController::class)->name('person');
-            Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('addresses');
         });
 
         Route::prefix('quotes')->name('quotes.')->group(function () {
