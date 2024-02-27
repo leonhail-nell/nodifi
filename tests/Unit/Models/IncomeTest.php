@@ -183,23 +183,23 @@ it('returns correct value if centrelink', function (
 ) {
     $this->assertSame($expected, Income::make([
         'kind_id' => $incomeKind(),
-        'gross_annual_income' => 100,
+        'net_monthly_amount' => 100,
         'benefit_amount' => 200,
     ])->income_amount);
 })->with('incomeAmountProvider');
 
-it('returns zero if benefit and gross are 0', function () {
+it('returns zero if benefit and net are 0', function () {
     $this->assertSame(0, Income::make([
         'kind_id' => IncomeKind::PAYGEmployment(),
-        'gross_annual_income' => 0,
+        'net_monthly_amount' => 0,
         'benefit_amount' => 0,
     ])->income_amount);
 });
 
-it('returns zero if benefit and gross are null', function () {
+it('returns zero if benefit and net are null', function () {
     $this->assertSame(0, Income::make([
         'kind_id' => IncomeKind::PAYGEmployment(),
-        'gross_annual_income' => null,
+        'net_monthly_amount' => null,
         'benefit_amount' => null,
     ])->income_amount);
 });

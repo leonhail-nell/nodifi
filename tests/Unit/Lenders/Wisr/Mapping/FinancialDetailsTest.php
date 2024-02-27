@@ -37,12 +37,12 @@ it('excludes centrelink for taxable income', function () {
     );
     $person->incomes()->save(
         Income::factory()->currentSelfEmployed()->make([
-            'gross_annual_income' => 654321.0,
+            'net_monthly_amount' => 654321.0,
         ])
     );
     $person->incomes()->save(
         Income::factory()->secondaryAgePension()->make([
-            'gross_annual_income' => 123456.0,
+            'net_monthly_amount' => 123456.0,
         ])
     );
 
@@ -57,7 +57,7 @@ it('handles non taxable income details', function () {
     $person = $this->traveler->getApplication()->getPrimaryPerson();
     $person->incomes()->save(
         Income::factory()->secondaryAgePension()->make([
-            'gross_annual_income' => 123456.0,
+            'net_monthly_amount' => 123456.0,
             'benefit_amount' => 25000,
         ])
     );
@@ -73,13 +73,13 @@ it('includes centrelink for non taxable income', function () {
     );
     $person->incomes()->save(
         Income::factory()->currentSelfEmployed()->make([
-            'gross_annual_income' => 654321.0,
+            'net_monthly_amount' => 654321.0,
             'benefit_amount' => 21000,
         ])
     );
     $person->incomes()->save(
         Income::factory()->secondaryAgePension()->make([
-            'gross_annual_income' => 123456.0,
+            'net_monthly_amount' => 123456.0,
             'benefit_amount' => 22500,
         ])
     );
@@ -170,7 +170,7 @@ it('normalises non monthly repayment amount for other income', function () {
     $income = $this->traveler->getApplication()->getPrimaryPerson()->incomes->first->isSecondary();
     $income->update([
         'kind_id' => IncomeKind::agePension(),
-        'gross_annual_income' => 130.00,
+        'net_monthly_amount' => 130.00,
         'benefit_amount' => 120.00,
     ]);
 
@@ -213,7 +213,7 @@ it('returns benefit amount if gross annual income is null for other income', fun
     $person->incomes()->delete();
     $person->incomes()->save(
         Income::factory()->secondaryAgePension()->make([
-            'gross_annual_income' => 0,
+            'net_monthly_amount' => 0,
             'benefit_amount' => 500,
         ])
     );
@@ -226,7 +226,7 @@ it('returns benefit amount if gross annual income is null for non taxable income
     $person->incomes()->delete();
     $person->incomes()->save(
         Income::factory()->centrelink()->make([
-            'gross_annual_income' => 0,
+            'net_monthly_amount' => 0,
             'benefit_amount' => 500,
         ])
     );

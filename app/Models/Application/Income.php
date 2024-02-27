@@ -408,7 +408,7 @@ class Income extends Model
     public function incomeAmount(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ($this->isCentrelink() ? $this->benefit_amount : $this->gross_annual_income) ?: 0
+            get: fn ($value) => ($this->isCentrelink() ? $this->benefit_amount : $this->net_monthly_amount) ?: 0
         );
     }
 }
