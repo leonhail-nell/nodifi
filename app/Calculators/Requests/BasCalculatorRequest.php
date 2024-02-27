@@ -29,6 +29,7 @@ class BasCalculatorRequest extends FormRequest implements HasOpenApiSchema
             ],
             'description' => [
                 'string',
+                'nullable',
                 'max:200',
             ],
             'fiscalQuarters' => [

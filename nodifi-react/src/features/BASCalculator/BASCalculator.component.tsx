@@ -1,5 +1,4 @@
 import {
-  BASCalculatorDrawer,
   BASCalculatorForm,
   BASCalculatorFormSchema,
   PageContainer,
@@ -10,39 +9,45 @@ import {
   type BASCalculatorFormSchemaType,
   type BASCalculatorQuarterSchemaType,
 } from '@/components';
-import { Modal } from '@/constants';
-import { useBASCalculator, useBASCalculatorExport, useDownloadBlob, useModal } from '@/hooks';
-import { BASCalculatorQuarterOption } from '@/types';
+import { useBASCalculator, useBASCalculatorExport, useDownloadBlob } from '@/hooks';
+import { BASCalculatorQuarterOption, BASCalculatorSelectedQuartersOption } from '@/types';
 import { generateQuarters } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { EditOutlined } from '@mui/icons-material';
 import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
 
 export const BASCalculator = () => {
   const defaultQuarters = useMemo(() => generateQuarters(new Date(), -4).reverse(), []);
-  const [selectedQuarters, setSelectedQuarters] = useState<BASCalculatorQuarterOption[]>(defaultQuarters);
+  const selectedQuarter = useMemo(() => (defaultQuarters[0] ? defaultQuarters[0] : undefined), [defaultQuarters]);
+  const defaultEndDate = useMemo(
+    () => (selectedQuarter ? format(selectedQuarter.endDate, 'yyyy-MM-dd') : ''),
+    [selectedQuarter]
+  );
+  const [addedQuarters, setAddedQuarters] = useState<BASCalculatorSelectedQuartersOption[]>([
+    {
+      selected: selectedQuarter,
+      quarters: defaultQuarters,
+    },
+  ]);
   const [blobFile, setBlobFile] = useState('');
-
-  const [open] = useModal(Modal.BASCalculatorQuarters);
 
   const methods = useForm<BASCalculatorFormSchemaType>({
     resolver: zodResolver(BASCalculatorFormSchema),
     defaultValues: {
       name: '',
       description: '',
-      fiscalQuarters: selectedQuarters.map((q) => {
-        return {
-          endDate: format(q.endDate, 'yyyy-MM-dd'),
+      fiscalQuarters: [
+        {
+          endDate: defaultEndDate,
           totalSalesExGst: '',
           gstOnSales: '',
           totalPurchasesExGst: '',
           gstOnPurchases: '',
           adjustments: '',
           salariesAndWages: '',
-        };
-      }),
+        },
+      ],
     },
     mode: 'onChange',
   });
@@ -61,31 +66,44 @@ export const BASCalculator = () => {
 
   const downloadBlob = useDownloadBlob(blobFile, `business-activity-statement-${format(new Date(), 'yyyyMMddss')}`);
 
-  const handleSave = useCallback(
-    (quarters: BASCalculatorQuarterOption[]) => {
-      setSelectedQuarters(quarters);
+  const handleAdd = useCallback(() => {
+    setAddedQuarters((prevState) => {
+      const selected = defaultQuarters[addedQuarters.length] ? defaultQuarters[addedQuarters.length] : undefined;
+      const newData = [{ selected: selected, quarters: defaultQuarters }];
+      return [...prevState, ...newData];
+    });
+  }, [setAddedQuarters, addedQuarters, defaultQuarters]);
 
-      const newFiscalQuarters: BASCalculatorQuarterSchemaType[] = quarters.map((q) => {
-        const existingQuarter = getValues('fiscalQuarters').find(
-          (quarter) => quarter.endDate === format(q.endDate, 'yyyy-MM-dd')
-        );
-
-        return {
-          endDate: format(q.endDate, 'yyyy-MM-dd'),
-          totalSalesExGst: existingQuarter?.totalSalesExGst ?? '',
-          gstOnSales: existingQuarter?.gstOnSales ?? '',
-          totalPurchasesExGst: existingQuarter?.totalPurchasesExGst ?? '',
-          gstOnPurchases: existingQuarter?.gstOnPurchases ?? '',
-          adjustments: existingQuarter?.adjustments ?? '',
-          salariesAndWages: existingQuarter?.salariesAndWages ?? '',
-        };
+  const handleUpdate = useCallback(
+    (value?: BASCalculatorQuarterOption, selectedIndex?: number) => {
+      const newQuarters = addedQuarters.map((quarters, index) => {
+        if (index === selectedIndex && value) {
+          return { ...quarters, selected: value };
+        }
+        return quarters;
       });
-
-      replace(newFiscalQuarters);
-      setValue('fiscalQuarters', newFiscalQuarters);
+      setAddedQuarters(newQuarters);
     },
-    [setSelectedQuarters, getValues, replace, setValue]
+    [setAddedQuarters, addedQuarters]
   );
+
+  useEffect(() => {
+    const newFiscalQuarters: BASCalculatorQuarterSchemaType[] = addedQuarters.map((q) => {
+      const selectedEndDate = q.selected?.endDate ? format(q.selected?.endDate, 'yyyy-MM-dd') : '';
+      const existingQuarter = getValues('fiscalQuarters').find((quarter) => quarter.endDate === selectedEndDate);
+      return {
+        endDate: existingQuarter?.endDate ? existingQuarter.endDate : selectedEndDate,
+        totalSalesExGst: existingQuarter?.totalSalesExGst ?? '',
+        gstOnSales: existingQuarter?.gstOnSales ?? '',
+        totalPurchasesExGst: existingQuarter?.totalPurchasesExGst ?? '',
+        gstOnPurchases: existingQuarter?.gstOnPurchases ?? '',
+        adjustments: existingQuarter?.adjustments ?? '',
+        salariesAndWages: existingQuarter?.salariesAndWages ?? '',
+      };
+    });
+    replace(newFiscalQuarters);
+    setValue('fiscalQuarters', newFiscalQuarters);
+  }, [addedQuarters, replace, setValue, getValues]);
 
   const handleExport = useCallback(async () => {
     const file = await calculatorExport.mutateAsync({
@@ -106,13 +124,8 @@ export const BASCalculator = () => {
         variant: 'light',
         disabled: !getValues('name'),
       },
-      {
-        label: 'Quarters',
-        onClick: open,
-        icon: EditOutlined,
-      },
     ];
-  }, [handleExport, open, getValues]);
+  }, [handleExport, getValues]);
 
   watch();
 
@@ -123,10 +136,17 @@ export const BASCalculator = () => {
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
-          <BASCalculatorForm results={basCalculatorData} quarters={selectedQuarters} />
+          <BASCalculatorForm
+            results={basCalculatorData}
+            quarters={addedQuarters}
+            addQuarter={handleAdd}
+            updateQuarter={handleUpdate}
+            removeQuarter={(selectedIndex) =>
+              setAddedQuarters(addedQuarters.filter((_, index) => selectedIndex !== index))
+            }
+          />
         </FormProvider>
       </PageContent>
-      <BASCalculatorDrawer onSave={handleSave} />
     </PageContainer>
   );
 };

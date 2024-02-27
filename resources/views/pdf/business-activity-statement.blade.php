@@ -3,7 +3,7 @@
 @section('head')
     <style>
         .bas-table td {
-            padding: 6px;
+            padding: 8px;
         }
 
         .gray-row {
@@ -16,6 +16,9 @@
 
         .underlined-row {
             border-bottom: 1px solid #e0e0e0;
+        }
+        .indent {
+            padding-left: 6px;
         }
     </style>
 @endsection
@@ -35,21 +38,23 @@
         <div class="color-gray" style="font-size: 7px; margin-bottom: 16px;">{{ $description }}</div>
 
         <table class="bas-table color-gray" style="font-size: 7px; width: 100%;">
-            <tr class="gray-row underlined-row bold-row">
-                <td>Item</td>
+            <tr class="gray-row bold-row">
+                <td></td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">Quarter {{ $i + 1 }}</td>
+                    <td class="text-right">Quarter</td>
                 @endforeach
 
                 <td class="text-right">Total</td>
             </tr>
 
-            <tr class="underlined-row">
-                <td>End Date</td>
+            <tr>
+                <td></td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->endDate->format('d/m/Y') }}</td>
+                    <td class="text-right">
+                        {{ ['Jan - Mar', 'Apr - Jun', 'Jul - Sep', 'Oct - Dec'][\Illuminate\Support\Facades\Date::parse($quarter->endDate)->quarter - 1] }}
+                    </td>
                 @endforeach
 
                 <td></td>
@@ -85,8 +90,12 @@
                 <td class="text-right">{{ $calculations->totals->gstOnSales->toDollars() }}</td>
             </tr>
 
-            <tr class="underlined-row bold-row">
-                <td>Sales Inc GST</td>
+            <tr class="bold-row">
+                <td>
+                    <div class="indent">
+                        Sales Inc GST
+                    </div>
+                </td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->salesIncGst->toDollars() }}</td>
@@ -126,7 +135,11 @@
             </tr>
 
             <tr class="underlined-row bold-row">
-                <td>Purchases Inc GST</td>
+                <td>
+                    <div class="indent">
+                        Purchases Inc GST
+                    </div>
+                </td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->purchasesIncGst->toDollars() }}</td>
@@ -155,7 +168,7 @@
                 <td class="text-right">{{ $calculations->totals->salariesAndWages->toDollars() }}</td>
             </tr>
 
-            <tr class="underlined-row bold-row">
+            <tr class="bold-row">
                 <td>Total Expenses Ex GST</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
@@ -165,7 +178,7 @@
                 <td class="text-right">{{ $calculations->totals->totalExpensesExGst->toDollars() }}</td>
             </tr>
 
-            <tr class="underlined-row bold-row gray-row">
+            <tr class="bold-row gray-row">
                 <td>BAS Profit</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)

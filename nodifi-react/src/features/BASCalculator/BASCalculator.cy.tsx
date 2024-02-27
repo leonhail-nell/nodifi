@@ -29,6 +29,55 @@ describe('BASCalculator', () => {
     cy.get('[name="name"]').type('Jane');
     cy.get('[name="description"]').type('Lorem ipsum doler sit amet.');
 
+    cy.get('[data-testid="bas-form-add-button"]').should('exist');
+    cy.get('[name="fiscalQuarters.0.totalSalesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.0.gstOnSales"]').should('exist');
+    cy.get('[name="fiscalQuarters.0.gstOnPurchases"]').should('exist');
+    cy.get('[name="fiscalQuarters.0.totalPurchasesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.0.adjustments"]').should('exist');
+    cy.get('[name="fiscalQuarters.0.salariesAndWages"]').should('exist');
+
+    cy.get('[data-testid="bas-form-add-button"]').click();
+    cy.get('[name="fiscalQuarters.1.totalSalesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.1.gstOnSales"]').should('exist');
+    cy.get('[name="fiscalQuarters.1.gstOnPurchases"]').should('exist');
+    cy.get('[name="fiscalQuarters.1.totalPurchasesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.1.adjustments"]').should('exist');
+    cy.get('[name="fiscalQuarters.1.salariesAndWages"]').should('exist');
+
+    cy.get('[data-testid="bas-form-add-button"]').click();
+    cy.get('[name="fiscalQuarters.2.totalSalesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.2.gstOnSales"]').should('exist');
+    cy.get('[name="fiscalQuarters.2.gstOnPurchases"]').should('exist');
+    cy.get('[name="fiscalQuarters.2.totalPurchasesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.2.adjustments"]').should('exist');
+    cy.get('[name="fiscalQuarters.2.salariesAndWages"]').should('exist');
+
+    cy.get('[data-testid="bas-form-add-button"]').click();
+    cy.get('[name="fiscalQuarters.3.totalSalesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.gstOnSales"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.gstOnPurchases"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.totalPurchasesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.adjustments"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.salariesAndWages"]').should('exist');
+
+    cy.get('[data-testid="bas-form-remove-button"]').should('exist');
+    cy.get('[data-testid="bas-form-remove-button"]').click();
+    cy.get('[name="fiscalQuarters.3.totalSalesExGst"]').should('not.exist');
+    cy.get('[name="fiscalQuarters.3.gstOnSales"]').should('not.exist');
+    cy.get('[name="fiscalQuarters.3.gstOnPurchases"]').should('not.exist');
+    cy.get('[name="fiscalQuarters.3.totalPurchasesExGst"]').should('not.exist');
+    cy.get('[name="fiscalQuarters.3.adjustments"]').should('not.exist');
+    cy.get('[name="fiscalQuarters.3.salariesAndWages"]').should('not.exist');
+
+    cy.get('[data-testid="bas-form-add-button"]').click();
+    cy.get('[name="fiscalQuarters.3.totalSalesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.gstOnSales"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.gstOnPurchases"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.totalPurchasesExGst"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.adjustments"]').should('exist');
+    cy.get('[name="fiscalQuarters.3.salariesAndWages"]').should('exist');
+
     cy.get('[name="fiscalQuarters.0.totalSalesExGst"]').type('100000', { force: true });
     cy.get('[name="fiscalQuarters.1.totalSalesExGst"]').type('100000', { force: true });
     cy.get('[name="fiscalQuarters.2.totalSalesExGst"]').type('100000', { force: true });
