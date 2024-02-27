@@ -12,19 +12,15 @@ import { Autocomplete, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export type CommercialEntityForm = {
-  commercialEntity: CommercialEntitySchemaType;
-};
-
 export const CommercialEntityForm = () => {
   const {
     formState: { errors },
     control,
     watch,
     register,
-  } = useFormContext<{ commercialEntity: CommercialEntitySchemaType }>();
+  } = useFormContext<CommercialEntitySchemaType>();
 
-  const entityType = watch('commercialEntity.entityType');
+  const entityType = watch('entityType');
 
   return (
     <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -32,12 +28,12 @@ export const CommercialEntityForm = () => {
         <FieldWrapper
           fieldId={'entityType'}
           label={'Entity Type'}
-          error={!!errors.commercialEntity?.entityType}
-          errorMessage={errors.commercialEntity?.entityType?.message}
+          error={!!errors.entityType}
+          errorMessage={errors.entityType?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'commercialEntity.entityType'}
+              name={'entityType'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'entityType'}
@@ -61,13 +57,13 @@ export const CommercialEntityForm = () => {
         <FieldWrapper
           fieldId={'abn'}
           label={'ABN'}
-          error={!!errors.commercialEntity?.abn}
-          errorMessage={errors.commercialEntity?.abn?.message}
+          error={!!errors.abn}
+          errorMessage={errors.abn?.message}
           renderField={(error) => (
             <MaskedNumberField
               id={'abn'}
               control={control}
-              name={'commercialEntity.abn'}
+              name={'abn'}
               error={error}
               thousandSeparator={false}
               allowLeadingZeros
@@ -83,13 +79,13 @@ export const CommercialEntityForm = () => {
           <FieldWrapper
             fieldId={'acn'}
             label={'ACN'}
-            error={!!errors.commercialEntity?.acn}
-            errorMessage={errors.commercialEntity?.acn?.message}
+            error={!!errors.acn}
+            errorMessage={errors.acn?.message}
             renderField={(error) => (
               <MaskedNumberField
                 id={'acn'}
                 control={control}
-                name={'commercialEntity.acn'}
+                name={'acn'}
                 error={error}
                 thousandSeparator={false}
                 allowLeadingZeros
@@ -104,32 +100,28 @@ export const CommercialEntityForm = () => {
       <FieldWrapper
         fieldId={'legalEntityName'}
         label={'Legal Entity Name'}
-        error={!!errors.commercialEntity?.legalEntityName}
-        errorMessage={errors.commercialEntity?.legalEntityName?.message}
-        renderField={(error) => (
-          <TextField id={'legalEntityName'} {...register('commercialEntity.legalEntityName')} error={error} />
-        )}
+        error={!!errors.legalEntityName}
+        errorMessage={errors.legalEntityName?.message}
+        renderField={(error) => <TextField id={'legalEntityName'} {...register('legalEntityName')} error={error} />}
       />
 
       <FieldWrapper
         fieldId={'businessName'}
         label={'Business Name'}
-        error={!!errors.commercialEntity?.businessName}
-        errorMessage={errors.commercialEntity?.businessName?.message}
-        renderField={(error) => (
-          <TextField id={'businessName'} {...register('commercialEntity.businessName')} error={error} />
-        )}
+        error={!!errors.businessName}
+        errorMessage={errors.businessName?.message}
+        renderField={(error) => <TextField id={'businessName'} {...register('businessName')} error={error} />}
       />
 
       <FieldWrapper
         fieldId={'industry'}
         label={'Industry'}
-        error={!!errors.commercialEntity?.industry}
-        errorMessage={errors.commercialEntity?.industry?.message}
+        error={!!errors.industry}
+        errorMessage={errors.industry?.message}
         renderField={(error) => (
           <Controller
             control={control}
-            name={'commercialEntity.industry'}
+            name={'industry'}
             render={({ field: { ref, onChange, value, ...field } }) => (
               <Autocomplete
                 id={'industry'}
@@ -151,21 +143,21 @@ export const CommercialEntityForm = () => {
       <FieldWrapper
         fieldId={'website'}
         label={'Website'}
-        error={!!errors.commercialEntity?.website}
-        errorMessage={errors.commercialEntity?.website?.message}
-        renderField={(error) => <TextField id={'website'} {...register('commercialEntity.website')} error={error} />}
+        error={!!errors.website}
+        errorMessage={errors.website?.message}
+        renderField={(error) => <TextField id={'website'} {...register('website')} error={error} />}
       />
 
       <LayoutGridItem breakPoints={{ xs: 12, sm: 4 }}>
         <FieldWrapper
           fieldId={'abnRegistrationDate'}
           label={'ABN Registration Date'}
-          error={!!errors.commercialEntity?.abnRegistrationDate}
-          errorMessage={errors.commercialEntity?.abnRegistrationDate?.message}
+          error={!!errors.abnRegistrationDate}
+          errorMessage={errors.abnRegistrationDate?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'commercialEntity.abnRegistrationDate'}
+              name={'abnRegistrationDate'}
               render={({ field: { value, onChange, ...field } }) => (
                 <DesktopDatePicker
                   format={DateFormat.DAY_MONTH_YEAR}
@@ -192,12 +184,12 @@ export const CommercialEntityForm = () => {
         <FieldWrapper
           fieldId={'gstRegistrationDate'}
           label={'GST Registration Date'}
-          error={!!errors.commercialEntity?.gstRegistrationDate}
-          errorMessage={errors.commercialEntity?.gstRegistrationDate?.message}
+          error={!!errors.gstRegistrationDate}
+          errorMessage={errors.gstRegistrationDate?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'commercialEntity.gstRegistrationDate'}
+              name={'gstRegistrationDate'}
               render={({ field: { value, onChange, ...field } }) => (
                 <DesktopDatePicker
                   format={DateFormat.DAY_MONTH_YEAR}
@@ -223,16 +215,10 @@ export const CommercialEntityForm = () => {
       <FieldWrapper
         fieldId={'businessNotes'}
         label={'Business Notes'}
-        error={!!errors.commercialEntity?.businessNotes}
-        errorMessage={errors.commercialEntity?.businessNotes?.message}
+        error={!!errors.businessNotes}
+        errorMessage={errors.businessNotes?.message}
         renderField={(error) => (
-          <TextField
-            multiline
-            id={'businessNotes'}
-            {...register('commercialEntity.businessNotes')}
-            error={error}
-            rows={4}
-          />
+          <TextField multiline id={'businessNotes'} {...register('businessNotes')} error={error} rows={4} />
         )}
       />
     </LayoutGrid>

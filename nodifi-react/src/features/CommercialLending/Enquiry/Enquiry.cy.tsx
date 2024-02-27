@@ -124,16 +124,17 @@ describe('Enquiry', () => {
     });
   });
 
-  it('shows the button to add a primary borrower if not provided', () => {
-    cy.get('[data-testid="page-borrower-button-set"]').should('exist').contains('Set Primary Borrower');
-
+  it('shows the button to add a primary borrower if not provided which can be navigated too', () => {
     cy.get('[data-testid="page-borrower-button-change"]').should('not.exist');
+    cy.get('[data-testid="page-borrower-button-set"]').should('exist').click();
+
+    cy.contains('Add Primary Borrower');
   });
 
   describe('With Primary Borrower Selected', () => {
     before(() => {
       cy.mockEndpoint([
-        http.get(`http://localhost/primary-borrower/${application}`, () => {
+        http.get(`http://localhost/primary-borrower/${application}/undefined`, () => {
           return HttpResponse.json(BusinessDataFactory.create());
         }),
         http.get('http://localhost/entities', () => {
@@ -157,7 +158,7 @@ describe('Enquiry', () => {
       cy.get('[data-testid="entity-search-drawer"]').should('not.exist');
     });
 
-    it.only('shows the updated borrower information once option selected in side bar', () => {
+    it('shows the updated borrower information once option selected in side bar', () => {
       cy.get('[data-testid="page-borrower-button-change"]').should('exist').contains('Change').click();
 
       cy.get('[data-testid="entity-search-drawer"]')
@@ -173,6 +174,12 @@ describe('Enquiry', () => {
           cy.get('[data-testid="entity-search-drawer"]').should('not.exist');
           cy.get('[data-testid="primary-borrower-business-name"]').should('exist').contains(businessName);
         });
+    });
+
+    it('can navigate to the edit borrower view', () => {
+      cy.get('[data-testid="page-borrower-button-edit"]').should('exist').click();
+
+      cy.contains('Edit Primary Borrower');
     });
   });
 

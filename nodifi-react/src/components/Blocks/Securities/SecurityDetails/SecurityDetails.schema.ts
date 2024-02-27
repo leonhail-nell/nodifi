@@ -28,8 +28,7 @@ export const securityDetailsSchema = z
         averageKilometersThen: z.number(),
         calculatedKilometers: z.number(),
       })
-      .partial()
-      .optional(),
+      .partial(),
   })
   .partial();
 

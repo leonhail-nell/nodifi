@@ -1,3 +1,4 @@
+export * from './useCreatePrimaryBorrower';
 export * from './useDeleteKeyContact';
 export * from './useEntities';
 export * from './useKeyContact';

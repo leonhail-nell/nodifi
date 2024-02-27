@@ -1,11 +1,11 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const usePrimaryBorrower = (application?: string) => {
+export const usePrimaryBorrower = (application?: string, id?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Data.Applications.BusinessData>({
-    queryKey: ['getPrimaryBorrower', application],
-    queryFn: () => client.get(`primary-borrower/${application}`),
+    queryKey: ['getPrimaryBorrower', application, id],
+    queryFn: () => client.get(`primary-borrower/${application}/${id}`),
   });
 };

@@ -1,4 +1,4 @@
-import { CommercialEntityForm, commercialEntityFormSchema } from '@/components';
+import { CommercialEntityForm, CommercialEntitySchemaType, commercialEntityFormSchema } from '@/components';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -15,30 +15,29 @@ const meta = {
   component: CommercialEntityForm,
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<CommercialEntityForm>({
+      const methods = useForm<CommercialEntitySchemaType>({
         defaultValues: {
-          commercialEntity: {
-            entityType: undefined,
-            abn: '',
-            acn: '',
-            legalEntityName: '',
-            businessName: '',
-            industry: null,
-            address: {
-              placeId: undefined,
-              streetNumber: '',
-              streetName: '',
-              streetType: '',
-              suburb: '',
-              state: '',
-              postcode: '',
-              fullAddress: undefined,
-            },
-            website: '',
-            abnRegistrationDate: null,
-            gstRegistrationDate: null,
-            businessNotes: '',
+          id: '',
+          entityType: undefined,
+          abn: '',
+          acn: '',
+          legalEntityName: '',
+          businessName: '',
+          industry: null,
+          address: {
+            placeId: undefined,
+            streetNumber: '',
+            streetName: '',
+            streetType: '',
+            suburb: '',
+            state: '',
+            postcode: '',
+            fullAddress: undefined,
           },
+          website: '',
+          abnRegistrationDate: null,
+          gstRegistrationDate: null,
+          businessNotes: '',
         },
         resolver: zodResolver(commercialDetailsStorySchema),
         mode: 'onChange',

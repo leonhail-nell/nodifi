@@ -7,9 +7,9 @@ import z from 'zod';
 
 export const enquirySchema = z.object({
   activeBorrower: commercialEntityFormSchema,
-  lendersBanking: lendersBankingSchema,
-  personalDetails: personalDetailsFormSchema,
-  questionBlock: questionnaireBlockSchema,
+  lendersBanking: lendersBankingSchema.optional(),
+  personalDetails: personalDetailsFormSchema.optional(),
+  questionBlock: questionnaireBlockSchema.optional(),
 });
 
 export type EnquiryFormSchemaType = z.infer<typeof enquirySchema>;

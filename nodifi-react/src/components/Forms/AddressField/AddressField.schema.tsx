@@ -2,7 +2,7 @@ import z from 'zod';
 
 export const addressFieldFormSchema = z.object({
   placeId: z.string().optional(),
-  streetNumber: z.string(),
+  streetNumber: z.string().optional(),
   streetName: z.string(),
   streetType: z.string(),
   suburb: z.string(),

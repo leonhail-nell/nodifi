@@ -1,5 +1,4 @@
 import { NodifiBrokerBibleEnumsIndustry, NodifiEnumKindsBusiness } from '@/types/enums';
-import { isValidABN, isValidACN } from '@/utils';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -10,18 +9,17 @@ export const commercialEntityFormSchema = z.object({
   entityType: z.nativeEnum(NodifiEnumKindsBusiness, { required_error: 'Entity type is required' }),
   abn: z
     .string()
-    .refine((value) => (value ? isValidABN(value) : true), { message: t('maskedNumber.abn', { ns: 'fields' }) }),
+    .min(11, { message: t('maskedNumber.abn', { ns: 'fields' }) })
+    .or(z.literal('')),
   acn: z
     .string()
-    .refine((value) => (value ? isValidACN(value) : true), { message: t('maskedNumber.acn', { ns: 'fields' }) }),
+    .min(9, { message: t('maskedNumber.acn', { ns: 'fields' }) })
+    .or(z.literal('')),
   legalEntityName: z.string(),
   businessName: z.string(),
   industry: z.nativeEnum(NodifiBrokerBibleEnumsIndustry).nullable(),
-  address: addressFieldFormSchema,
-  website: z
-    .string()
-    .url(t('string.url', { ns: 'fields' }))
-    .or(z.literal('')),
+  address: addressFieldFormSchema.partial(),
+  website: z.string(),
   abnRegistrationDate: z
     .date()
     .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })

@@ -33,12 +33,12 @@ export const EnquiryIndex = () => {
     resolver: zodResolver(enquirySchema),
     defaultValues: {
       activeBorrower: {
-        id: primaryBorrower?.id,
+        id: primaryBorrower?.id ?? '',
         entityType: NodifiEnumKindsBusiness.Company,
-        abn: primaryBorrower?.abnNumber,
-        acn: primaryBorrower?.acnNumber,
-        legalEntityName: primaryBorrower?.registeredBusinessName,
-        businessName: primaryBorrower?.registeredBusinessName,
+        abn: primaryBorrower?.abnNumber ?? '',
+        acn: primaryBorrower?.acnNumber ?? '',
+        legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
+        businessName: primaryBorrower?.registeredBusinessName ?? '',
         industry: NodifiBrokerBibleEnumsIndustry.Accounting,
         address: {
           placeId: undefined,
@@ -50,10 +50,10 @@ export const EnquiryIndex = () => {
           postcode: undefined,
           fullAddress: primaryBorrower?.address,
         },
-        website: primaryBorrower?.id,
+        website: primaryBorrower?.id ?? '',
         abnRegistrationDate: null,
         gstRegistrationDate: null,
-        businessNotes: undefined,
+        businessNotes: '',
       },
       lendersBanking: {
         primaryBank: null,
@@ -91,12 +91,12 @@ export const EnquiryIndex = () => {
       ? {
           values: {
             activeBorrower: {
-              id: primaryBorrower?.id,
+              id: primaryBorrower?.id ?? '',
               entityType: NodifiEnumKindsBusiness.Company,
-              abn: primaryBorrower?.abnNumber,
-              acn: primaryBorrower?.acnNumber,
-              legalEntityName: primaryBorrower?.registeredBusinessName,
-              businessName: primaryBorrower?.registeredBusinessName,
+              abn: primaryBorrower?.abnNumber ?? '',
+              acn: primaryBorrower?.acnNumber ?? '',
+              legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
+              businessName: primaryBorrower?.registeredBusinessName ?? '',
               industry: NodifiBrokerBibleEnumsIndustry.Accounting,
               address: {
                 placeId: undefined,
@@ -108,7 +108,7 @@ export const EnquiryIndex = () => {
                 postcode: '',
                 fullAddress: primaryBorrower?.address,
               },
-              website: primaryBorrower?.id,
+              website: primaryBorrower?.id ?? '',
               abnRegistrationDate: null,
               gstRegistrationDate: null,
               businessNotes: '',

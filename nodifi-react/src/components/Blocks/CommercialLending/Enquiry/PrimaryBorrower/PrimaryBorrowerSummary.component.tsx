@@ -62,7 +62,7 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
                 variant={'text'}
                 color={'info'}
                 startIcon={<Edit fontSize={'small'} />}
-                onClick={() => navigate(`/enquiry/${application}/primary-borrower/edit`)}
+                onClick={() => navigate(`/enquiry/${application}/primary-borrower/${activeBorrower.id}/edit`)}
               >
                 Edit
               </Button>
@@ -90,7 +90,7 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
           <KeyValue keyText={'Website'} valueText={activeBorrower.website} />
 
           <LayoutGridItem xs={12}>
-            <KeyValue keyText={'Primary Business Location'} valueText={activeBorrower?.address.fullAddress} />
+            <KeyValue keyText={'Primary Business Location'} valueText={activeBorrower.address?.fullAddress} />
           </LayoutGridItem>
         </LayoutGrid>
       )}
