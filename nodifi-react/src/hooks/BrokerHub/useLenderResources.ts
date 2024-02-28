@@ -26,7 +26,7 @@ export const useLenderResources = ({
   const { client } = useHttpClientContext();
 
   return useQuery<{ data: LenderResource[] }>({
-    queryKey: ['getLenderResources', applicantType, loanType, classification, industry],
+    queryKey: ['getLenderResources', type, applicantType, loanType, classification, industry],
     queryFn: () =>
       client.get('lender-resources/broker-bible', {
         for: type,
