@@ -24,6 +24,7 @@ class DependantsData extends Data
             ageOfDependants: Str::of($person->age_of_dependants)
                 ->replace(' ', '')
                 ->explode(',')
+                ->filter(fn ($str) => filled($str))
                 ->toArray()
         );
     }

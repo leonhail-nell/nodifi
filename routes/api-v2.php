@@ -6,6 +6,7 @@ use App\ApplicationForms\People\Controllers\GetAddressesController;
 use App\ApplicationForms\People\Controllers\GetAddressesForPersonController;
 use App\ApplicationForms\People\Controllers\GetPeopleController;
 use App\ApplicationForms\People\Controllers\GetPersonController;
+use App\ApplicationForms\People\Controllers\UpdatePersonController;
 use App\Enums\ClientApi\Scope;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
@@ -66,6 +67,7 @@ Route::middleware([
                     Route::get('/addresses', GetAddressesController::class)->name('addresses');
                     Route::get('/addresses/{occupancy:id}', GetAddressController::class)->name('address');
                     Route::get('{person:id}', GetPersonController::class)->name('person');
+                    Route::patch('{person:id}', UpdatePersonController::class)->name('person.edit');
                     Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('person.addresses');
                 });
             });

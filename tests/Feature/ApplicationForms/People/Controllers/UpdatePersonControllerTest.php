@@ -1,0 +1,295 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\ApplicationForms\People\Controllers;
+
+use App\ApplicationForms\People\Data\Responses\PersonData;
+use App\Enums\Applications\BankruptcyClaimed;
+use App\Models\Application\Application;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Income;
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Enum\Values\CreditStatus;
+use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\Gender;
+use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Enum\Values\MaritalStatus;
+use App\Nodifi\Enum\Values\MedicareColourOfCard;
+use App\Nodifi\Enum\Values\State;
+use App\Nodifi\Enum\Values\Visa;
+use Illuminate\Support\Facades\Date;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\patchJson;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    Date::setTestNow('2019-06-24');
+
+    $this->actor = $this->resolveActor('admin');
+
+    $this->application = Application::factory()->create([
+        'guid' => 'abcd-efgh',
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $this->application->people()->save(
+        $this->person = Person::factory()->withPaygIncome()->create([
+            'id' => 5678,
+        ])
+    );
+});
+
+describe('the update person controller endpoint', function () {
+    it('authenticates the endpoint', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]))
+            ->assertUnauthorized();
+    });
+
+    it('authorises the endpoint', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [], $this->authenticateAs($this->resolveActor('user')))
+            ->assertForbidden();
+    });
+
+    it('fails when the person id is invalid', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => 'not-an-id',
+        ]), [], $this->authenticateAsActor())
+            ->assertNotFound();
+    });
+
+    it('updates a field on the person record and returns the updated record', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'firstName' => 'Haydn',
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(PersonData::class);
+                expect($response->json('personalDetails.firstName'))->toBe('Haydn');
+                expect(Person::value('first_name'))->toBe('Haydn');
+            });
+    });
+
+    it('updates a field on the person record to null and returns the updated record', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'firstName' => null,
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(PersonData::class);
+                expect($response->json('personalDetails.firstName'))->toBe('');
+                expect(Person::value('first_name'))->toBe(null);
+            });
+    });
+
+    it('does not update a field on the person record if its not supplied in the request', function () {
+        $this->person->update([
+            'first_name' => 'James',
+        ]);
+
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(PersonData::class);
+                expect($response->json('personalDetails.firstName'))->toBe('James');
+                expect(Person::value('first_name'))->toBe('James');
+            });
+    });
+
+    it('updates all fields on the person record', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'firstName' => 'Foo',
+                'middleName' => 'Bar',
+                'lastName' => 'Baz',
+                'dateOfBirth' => '1994-06-24',
+                'phone' => '0411 222 333',
+                'otherPhone' => '0422 333 444',
+                'email' => 'foo@barbaz.com',
+                'gender' => Gender::male()->value,
+                'maritalStatus' => MaritalStatus::married()->value,
+                'employmentType' => Income::centrelink()->value,
+                'employmentStartDate' => '2020-06-30',
+                'employmentJobStatus' => EmploymentJobStatus::fullTime()->value,
+            ],
+            'dependants' => [
+                'numberOfDependants' => 3,
+                'ageOfDependants' => [
+                    2,
+                    5,
+                    12,
+                ],
+            ],
+            'citizenshipInformation' => [
+                'primaryCountryOfCitizenship' => Country::newZealand()->value,
+                'secondaryCountryOfCitizenship' => Country::australia()->value,
+                'visaExpiryDate' => '2026-01-28',
+                'visaType' => Visa::visa494()->value,
+            ],
+            'idInformation' => [
+                'driversLicence' => [
+                    'licenceNumber' => 'CT1111',
+                    'expiryDate' => '2023-06-17',
+                    'issuingState' => State::southAustralia()->value,
+                    'cardNumber' => '11223344 55667788',
+                ],
+                'medicare' => [
+                    'number' => '1234 5678',
+                    'expiryDate' => '2024-02-29',
+                    'position' => '4',
+                    'cardType' => MedicareColourOfCard::blue()->value,
+                ],
+                'passport' => [
+                    'number' => '1234 1234',
+                    'countryOfIssue' => Country::germany()->value,
+                    'issueDate' => '2022-08-11',
+                    'expiryDate' => '2032-08-11',
+                ],
+                'proofOfAge' => [
+                    'number' => '987654',
+                    'issuingState' => State::westernAustralia()->value,
+                ],
+            ],
+            'creditInformation' => [
+                'comprehensiveCreditScore' => 1100,
+                'oneScore' => 700,
+                'oneToOneScore' => 350,
+                'negativeDataScore' => 895,
+                'creditDefaults' => CreditStatus::paidInfringements()->value,
+                'bankruptcyClaimed' => BankruptcyClaimed::Discharged->value,
+                'bankruptcyPart9' => true,
+                'bankruptcyDeclaredDate' => '2021-01-01',
+                'bankruptcyDischargedDate' => '2022-01-01',
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toMatchSnapshot()
+                    ->toHaveDataStructure(PersonData::class);
+            });
+    });
+
+    it('updates income fields with no income present', function () {
+        $this->person->incomes()->delete();
+
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'employmentType' => Income::centrelink()->value,
+                'employmentStartDate' => '2020-06-30',
+                'employmentJobStatus' => EmploymentJobStatus::fullTime()->value,
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(PersonData::class);
+                expect(Person::query()->first()->currentIncome())
+                    ->kind_id->toBe(Income::centrelink()->value)
+                    ->start_date->timestamp->toBe(Date::make('2020-06-30')->timestamp)
+                    ->employment_job_status->toBe(EmploymentJobStatus::fullTime()->value)
+                    ->income_situation->toBe(IncomeSituation::current()->value);
+            });
+    });
+
+    it('sets all fields on the person record to null', function () {
+        patchJson(route('api.v2.applications.forms.people.person.edit', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'personalDetails' => [
+                'firstName' => null,
+                'middleName' => null,
+                'lastName' => null,
+                'dateOfBirth' => null,
+                'phone' => null,
+                'otherPhone' => null,
+                'email' => null,
+                'gender' => null,
+                'maritalStatus' => null,
+                'employmentType' => null,
+                'employmentStartDate' => null,
+                'employmentJobStatus' => null,
+            ],
+            'dependants' => [
+                'numberOfDependants' => null,
+                'ageOfDependants' => null,
+            ],
+            'citizenshipInformation' => [
+                'primaryCountryOfCitizenship' => null,
+                'secondaryCountryOfCitizenship' => null,
+                'visaExpiryDate' => null,
+                'visaType' => null,
+            ],
+            'idInformation' => [
+                'driversLicence' => [
+                    'licenceNumber' => null,
+                    'expiryDate' => null,
+                    'issuingState' => null,
+                    'cardNumber' => null,
+                ],
+                'medicare' => [
+                    'number' => null,
+                    'expiryDate' => null,
+                    'position' => null,
+                    'cardType' => null,
+                ],
+                'passport' => [
+                    'number' => null,
+                    'countryOfIssue' => null,
+                    'issueDate' => null,
+                    'expiryDate' => null,
+                ],
+                'proofOfAge' => [
+                    'number' => null,
+                    'issuingState' => null,
+                ],
+            ],
+            'creditInformation' => [
+                'comprehensiveCreditScore' => null,
+                'oneScore' => null,
+                'oneToOneScore' => null,
+                'negativeDataScore' => null,
+                'creditDefaults' => null,
+                'bankruptcyClaimed' => null,
+                'bankruptcyPart9' => null,
+                'bankruptcyDeclaredDate' => null,
+                'bankruptcyDischargedDate' => null,
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toMatchSnapshot();
+            });
+    });
+});

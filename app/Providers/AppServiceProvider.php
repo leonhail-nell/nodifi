@@ -10,6 +10,7 @@ use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
@@ -18,6 +19,7 @@ use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
+use Spatie\LaravelData\Optional;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -59,6 +61,11 @@ class AppServiceProvider extends ServiceProvider
             }
 
             return URL::signedRoute($name, $parameters, $expiration, $absolute);
+        });
+
+        Request::macro('optional', function (string $key) {
+            /** @var \Illuminate\Http\Request $this */
+            return $this->has($key) ? $this->input($key) : Optional::create();
         });
 
         $this->app->register(ParallelTestingProvider::class);
