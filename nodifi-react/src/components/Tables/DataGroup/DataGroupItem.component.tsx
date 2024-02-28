@@ -1,5 +1,6 @@
 import { ExpandMore } from '@mui/icons-material';
 import { Box, BoxProps, Divider, Stack, Typography } from '@mui/material';
+import { marked } from 'marked';
 import { Ref, memo } from 'react';
 
 interface DataCardsItemProps extends BoxProps {
@@ -30,9 +31,10 @@ export const DataGroupItem = memo(
           <Box ref={refProp}>
             <Divider />
             {summary && (
-              <Typography variant="body1" sx={{ p: 2 }}>
-                {summary}
-              </Typography>
+              <Box
+                dangerouslySetInnerHTML={{ __html: marked.parse(summary) }}
+                sx={{ p: 2, whiteSpace: 'break-spaces' }}
+              />
             )}
           </Box>
         </Box>
