@@ -34,6 +34,9 @@ i18n.use(initReactI18next).init({
           abn: 'ABN number must be 11 digits',
           acn: 'ACN number must be 9 digits',
         },
+        string: {
+          phone: 'Invalid phone number',
+        },
       },
     },
   },

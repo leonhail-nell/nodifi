@@ -6,6 +6,6 @@ export const useRelatedEntities = (application?: string) => {
 
   return useQuery<App.Data.Applications.BusinessData[]>({
     queryKey: ['getRelatedEntities', application],
-    queryFn: () => client.get(`related-entities`),
+    queryFn: () => client.get(`applications/${application}/enquiry/related-entities`),
   });
 };

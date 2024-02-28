@@ -21,7 +21,7 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
           <Button
             data-testid={'page-borrower-button-set'}
             variant={'contained'}
-            onClick={() => navigate(`/enquiry/${application}/primary-borrower/create`)}
+            onClick={() => navigate(`/application/${application}/enquiry/primary-borrower/create`)}
           >
             Set Primary Borrower
           </Button>
@@ -62,7 +62,9 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
                 variant={'text'}
                 color={'info'}
                 startIcon={<Edit fontSize={'small'} />}
-                onClick={() => navigate(`/enquiry/${application}/primary-borrower/${activeBorrower.id}/edit`)}
+                onClick={() =>
+                  navigate(`/application/${application}/enquiry/primary-borrower/${activeBorrower.id}/edit`)
+                }
               >
                 Edit
               </Button>

@@ -11,7 +11,7 @@ import {
   QuestionnaireBlock,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useKeyContact, useModal, usePrimaryBorrower } from '@/hooks';
+import { useKeyContacts, useModal, usePrimaryBorrower } from '@/hooks';
 import { EnquiryFormSchemaType, enquirySchema } from '@/pages';
 import { NodifiBrokerBibleEnumsIndustry, NodifiEnumKindsBusiness } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -26,12 +26,13 @@ export const EnquiryIndex = () => {
     isLoading: isKeyContactsLoading,
     isSuccess: isKeyContactsSuccess,
     isError: isKeyContactsError,
-  } = useKeyContact(application);
+  } = useKeyContacts(application);
   const { data: primaryBorrower, isSuccess: isPrimaryBorrowerSuccess } = usePrimaryBorrower(application);
 
   const methods = useForm<EnquiryFormSchemaType, EnquiryFormSchemaType>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
+      keyContacts: [],
       activeBorrower: {
         id: primaryBorrower?.id ?? '',
         entityType: NodifiEnumKindsBusiness.Company,
@@ -62,24 +63,6 @@ export const EnquiryIndex = () => {
         financialConduct: undefined,
         atoConduct: undefined,
       },
-      personalDetails: {
-        firstName: '',
-        middleName: '',
-        lastName: '',
-        contactNumber: '',
-        email: '',
-        role: '',
-        address: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          fullAddress: '',
-        },
-      },
       questionBlock: {
         initialRequirements: '',
         customerBackground: '',
@@ -90,6 +73,7 @@ export const EnquiryIndex = () => {
     ...(isPrimaryBorrowerSuccess && primaryBorrower
       ? {
           values: {
+            keyContacts: [],
             activeBorrower: {
               id: primaryBorrower?.id ?? '',
               entityType: NodifiEnumKindsBusiness.Company,
@@ -119,24 +103,6 @@ export const EnquiryIndex = () => {
               tenureWithPrimaryBank: '',
               financialConduct: undefined,
               atoConduct: undefined,
-            },
-            personalDetails: {
-              firstName: '',
-              middleName: '',
-              lastName: '',
-              contactNumber: '',
-              email: '',
-              role: '',
-              address: {
-                placeId: '',
-                streetNumber: '',
-                streetName: '',
-                streetType: '',
-                suburb: '',
-                state: '',
-                postcode: '',
-                fullAddress: '',
-              },
             },
             questionBlock: {
               initialRequirements: '',

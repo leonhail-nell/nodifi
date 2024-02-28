@@ -8,7 +8,7 @@ const meta = {
   component: KeyContactTable,
   decorators: [
     (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/enquiry/:application']}>
+      <MemoryRouter initialEntries={['/application/:application/enquiry']}>
         <Story />
       </MemoryRouter>
     ),

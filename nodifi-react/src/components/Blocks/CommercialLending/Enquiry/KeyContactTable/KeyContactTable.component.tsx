@@ -29,7 +29,7 @@ export const KeyContactTable = ({
   const [order, setOrder] = useState<Order>('asc');
   const [orderKey, setOrderKey] = useState<PropertyPath<Omit<App.Data.Applications.RoleData, 'children'>>>('title');
 
-  const deleteKeyContact = useDeleteKeyContact();
+  const deleteKeyContact = useDeleteKeyContact(application);
 
   const handleRequestSort = (
     _event: React.MouseEvent<unknown>,
@@ -81,7 +81,7 @@ export const KeyContactTable = ({
         {
           icon: Edit,
           title: 'Edit',
-          onClick: () => navigate(`/enquiry/${application}/key-contact/${row.key}/edit`),
+          onClick: () => navigate(`/application/${application}/enquiry/key-contacts/${row.key}/edit`),
         },
         {
           icon: Delete,
@@ -122,7 +122,7 @@ export const KeyContactTable = ({
           variant={'light'}
           color={'primary'}
           startIcon={<Add fontSize={'small'} />}
-          onClick={() => navigate(`/enquiry/${application}/key-contact/create`)}
+          onClick={() => navigate(`/application/${application}/enquiry/key-contacts/create`)}
         >
           Contact
         </Button>

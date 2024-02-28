@@ -18,7 +18,7 @@ const meta = {
   component: Enquiry,
   decorators: [
     (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/enquiry/d58653d2-96d8-3e74-b4d5-bb65e563d9a0']}>
+      <MemoryRouter initialEntries={['/application/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry']}>
         <Story />
       </MemoryRouter>
     ),
@@ -37,16 +37,16 @@ export default meta;
 export const WithoutInitialState: Story = {
   parameters: {
     mocks: [
-      http.get('/key-contacts', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts', () => {
         return HttpResponse.json([]);
       }),
       http.get('/documents/lenders', () => {
         return HttpResponse.json(LenderDataFactory.createMany(8));
       }),
-      http.get('/entities', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/entities', () => {
         return HttpResponse.json(BusinessDataFactory.createMany(6));
       }),
-      http.get('/primary-borrower/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/primary-borrower', () => {
         return HttpResponse.json(null);
       }),
       http.get('/address-search/address-details', () => {
@@ -62,19 +62,22 @@ export const WithoutInitialState: Story = {
 export const WithInitialState: Story = {
   parameters: {
     mocks: [
-      http.get('/key-contacts', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts', () => {
         return HttpResponse.json(RoleDataFactory.examplePerson().createMany(5));
       }),
-      http.delete('/key-contacts/*', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts/*', () => {
+        return HttpResponse.json(RoleDataFactory.examplePerson().create());
+      }),
+      http.delete('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts/*', () => {
         return HttpResponse.json([]);
       }),
       http.get('/documents/lenders', () => {
         return HttpResponse.json(LenderDataFactory.createMany(8));
       }),
-      http.get('/entities', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/entities', () => {
         return HttpResponse.json(BusinessDataFactory.createMany(6));
       }),
-      http.get('/primary-borrower/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/*', () => {
+      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/primary-borrower/*', () => {
         return HttpResponse.json(BusinessDataFactory.create());
       }),
       http.get('/address-search/address-details', () => {

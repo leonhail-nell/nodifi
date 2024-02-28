@@ -19,13 +19,13 @@ describe('Enquiry', () => {
 
   before(() => {
     cy.mockEndpoint([
-      http.get('http://localhost/key-contacts', () => {
+      http.get(`http://localhost/applications/${application}/enquiry/key-contacts`, () => {
         return HttpResponse.json(keyContacts);
       }),
       http.get('http://localhost/documents/lenders', () => {
         return HttpResponse.json(lenders);
       }),
-      http.get('http://localhost/entities', () => {
+      http.get(`http://localhost/applications/${application}/enquiry/entities`, () => {
         return HttpResponse.json(BusinessDataFactory.createMany(6));
       }),
     ]);
@@ -33,7 +33,7 @@ describe('Enquiry', () => {
 
   beforeEach(() =>
     cy.mount(
-      <MemoryRouter initialEntries={[`/enquiry/${application}`]}>
+      <MemoryRouter initialEntries={[`/application/${application}/enquiry`]}>
         <WrappedComponent />
       </MemoryRouter>
     )
@@ -86,7 +86,7 @@ describe('Enquiry', () => {
 
     before(() => {
       cy.mockEndpoint([
-        http.get('http://localhost/key-contacts', () => {
+        http.get(`http://localhost/applications/${application}/enquiry/key-contacts`, () => {
           return HttpResponse.json([RoleDataFactory.examplePerson(name).create()]);
         }),
         http.get('http://localhost/documents/lenders', () => {
@@ -134,10 +134,10 @@ describe('Enquiry', () => {
   describe('With Primary Borrower Selected', () => {
     before(() => {
       cy.mockEndpoint([
-        http.get(`http://localhost/primary-borrower/${application}/undefined`, () => {
+        http.get(`http://localhost/applications/${application}/enquiry/primary-borrower/undefined`, () => {
           return HttpResponse.json(BusinessDataFactory.create());
         }),
-        http.get('http://localhost/entities', () => {
+        http.get(`http://localhost/applications/${application}/enquiry/entities`, () => {
           return HttpResponse.json(BusinessDataFactory.createMany(6));
         }),
       ]);

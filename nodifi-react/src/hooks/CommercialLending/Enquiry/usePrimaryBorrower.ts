@@ -6,6 +6,6 @@ export const usePrimaryBorrower = (application?: string, id?: string) => {
 
   return useQuery<App.Data.Applications.BusinessData>({
     queryKey: ['getPrimaryBorrower', application, id],
-    queryFn: () => client.get(`primary-borrower/${application}/${id}`),
+    queryFn: () => client.get(`applications/${application}/enquiry/primary-borrower/${id}`),
   });
 };

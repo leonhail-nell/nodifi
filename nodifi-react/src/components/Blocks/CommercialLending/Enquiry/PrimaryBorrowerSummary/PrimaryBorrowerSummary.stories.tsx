@@ -49,7 +49,7 @@ export const WithoutData: Story = {
   decorators: [
     (Story: StoryFn) => {
       return (
-        <MemoryRouter initialEntries={['/enquiry/:application']}>
+        <MemoryRouter initialEntries={['/application/:application/enquiry']}>
           <Story />
         </MemoryRouter>
       );
@@ -87,7 +87,7 @@ export const WithData: Story = {
   decorators: [
     (Story: StoryFn) => {
       return (
-        <MemoryRouter initialEntries={['/enquiry/:application']}>
+        <MemoryRouter initialEntries={['/application/:application/enquiry']}>
           <Story />
         </MemoryRouter>
       );

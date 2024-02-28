@@ -1,2 +1,2 @@
-export * from './PersonalDetailsForm.component';
-export * from './PersonalDetailsForm.schema';
+export * from './PersonalDetails.component';
+export * from './PersonalDetails.schema';

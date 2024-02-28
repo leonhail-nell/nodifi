@@ -2,11 +2,11 @@ import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, PersonalDetails
 import { Stack, TextField } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
-export type PersonalDetailsForm = {
+export type PersonalDetails = {
   personalDetails: PersonalDetailsSchemaType;
 };
 
-export const PersonalDetailsForm = () => {
+export const PersonalDetails = () => {
   const {
     formState: { errors },
     register,
@@ -65,16 +65,6 @@ export const PersonalDetailsForm = () => {
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <AddressField fieldId={'address'} label={'Current Address'} />
-        </LayoutGridItem>
-
-        <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <FieldWrapper
-            fieldId={'role'}
-            label={'Role'}
-            error={!!errors.personalDetails?.role}
-            errorMessage={errors.personalDetails?.role?.message}
-            renderField={(error) => <TextField id={'role'} {...register('personalDetails.role')} error={error} />}
-          />
         </LayoutGridItem>
       </LayoutGrid>
     </Stack>
