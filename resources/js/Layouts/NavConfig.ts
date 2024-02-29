@@ -193,7 +193,7 @@ function toolConfig(): NavItemType[] {
       id: '10',
       href: route('inertia.bas-calculator'),
       linkElement: Link,
-      label: 'BAS Calculator',
+      label: 'BAS Profit Calculator',
       children: [],
       icon: CalculatorIcon,
     },

@@ -71,7 +71,7 @@ export const BASCalculatorDrawer = ({ onSave }: BASCalculatorDrawerProps) => {
       PaperProps={{ sx: { maxWidth: 440 } }}
     >
       <Stack spacing={2}>
-        <Typography>Please select up to four consecutive quarters to run the BAS calculator against.</Typography>
+        <Typography>Please select up to four consecutive quarters to run the BAS Profit Calculator against.</Typography>
         <FieldWrapper
           fieldId="quarterFrom"
           label="Quarter from"

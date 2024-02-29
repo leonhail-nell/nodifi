@@ -4,7 +4,7 @@ import { BASCalculator } from './BASCalculator.component';
 import { BASCalculatorOutput, BASCalculatorPDF } from './BASCalculator.fixtures';
 
 const meta = {
-  title: 'Features/BAS Calculator/BAS Calculator',
+  title: 'Features/BAS Profit Calculator/BAS Profit Calculator',
   component: BASCalculator,
   decorators: [],
   tags: ['features', 'autodocs'],

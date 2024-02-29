@@ -31,7 +31,7 @@
 
         <div style="height: 0;">&nbsp;</div>
 
-        <div class="font-bold" style="font-size: 20px; margin-bottom: 8px;">Business Activity Statement Calculator</div>
+        <div class="font-bold" style="font-size: 20px; margin-bottom: 8px;">BAS Profit Calculator</div>
 
         <div class="font-bold color-light-gray" style="font-size: 14px; margin-bottom: 16px;">{{ $name }}</div>
 
@@ -70,38 +70,14 @@
                 <td></td>
             </tr>
 
-            <tr class="underlined-row">
-                <td>Total Sales Ex Gst</td>
+            <tr class="underlined-row bold-row">
+                <td>Total Sales (ex GST)</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->totalSalesExGst->toDollars() }}</td>
                 @endforeach
 
                 <td class="text-right">{{ $calculations->totals->totalSalesExGst->toDollars() }}</td>
-            </tr>
-
-            <tr class="underlined-row">
-                <td>GST on Sales</td>
-
-                @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->gstOnSales->toDollars() }}</td>
-                @endforeach
-
-                <td class="text-right">{{ $calculations->totals->gstOnSales->toDollars() }}</td>
-            </tr>
-
-            <tr class="bold-row">
-                <td>
-                    <div class="indent">
-                        Sales Inc GST
-                    </div>
-                </td>
-
-                @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->salesIncGst->toDollars() }}</td>
-                @endforeach
-
-                <td class="text-right">{{ $calculations->totals->salesIncGst->toDollars() }}</td>
             </tr>
 
             <tr class="underlined-row bold-row">
@@ -115,7 +91,7 @@
             </tr>
 
             <tr class="underlined-row">
-                <td>Non-Capital / Capital Purchases</td>
+                <td>Non-Capital / Capital Purchases (ex GST)</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->totalPurchasesExGst->toDollars() }}</td>
@@ -125,31 +101,7 @@
             </tr>
 
             <tr class="underlined-row">
-                <td>GST on Purchases</td>
-
-                @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->gstOnPurchases->toDollars() }}</td>
-                @endforeach
-
-                <td class="text-right">{{ $calculations->totals->gstOnPurchases->toDollars() }}</td>
-            </tr>
-
-            <tr class="underlined-row bold-row">
-                <td>
-                    <div class="indent">
-                        Purchases Inc GST
-                    </div>
-                </td>
-
-                @foreach($calculations->quarterlyTotals as $i => $quarter)
-                    <td class="text-right">{{ $quarter->purchasesIncGst->toDollars() }}</td>
-                @endforeach
-
-                <td class="text-right">{{ $calculations->totals->purchasesIncGst->toDollars() }}</td>
-            </tr>
-
-            <tr class="underlined-row">
-                <td>Adjustments (Ex GST)</td>
+                <td>Adjustments (ex GST)</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->adjustments->toDollars() }}</td>
@@ -169,7 +121,7 @@
             </tr>
 
             <tr class="bold-row">
-                <td>Total Expenses Ex GST</td>
+                <td>Total Expenses (ex GST)</td>
 
                 @foreach($calculations->quarterlyTotals as $i => $quarter)
                     <td class="text-right">{{ $quarter->totalExpensesExGst->toDollars() }}</td>

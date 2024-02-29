@@ -78,7 +78,7 @@ export const BASCalculatorForm = ({
         <Table stickyHeader>
           <TableHead sx={{ backgroundColor: grey[100] }}>
             <TableRow>
-              <StickyTableCell sx={{ minWidth: 280 }} />
+              <StickyTableCell sx={{ minWidth: 320 }} />
               {quarters.map((q, index) => (
                 <StyledTableCell
                   width="100%"
@@ -101,7 +101,7 @@ export const BASCalculatorForm = ({
                   </Stack>
                 </StyledTableCell>
               ))}
-              <StyledTableCell sx={{ minWidth: 140 }} />
+              <StyledTableCell />
               <StyledTableCell sx={{ minWidth: 160 }}>
                 <Typography variant="body2" align="right">
                   Total
@@ -160,11 +160,12 @@ export const BASCalculatorForm = ({
             </TableRow>
             <TableRow>
               <StickyTableCell>
-                <Typography>Total Sales Ex GST</Typography>
+                <Typography variant="body2">{'Total Sales (ex GST)'}</Typography>
               </StickyTableCell>
               {fields.map((f, index) => (
                 <StyledTableCell key={f.id} align="right">
                   <CurrencyField
+                    maxValue={999999999}
                     id={`fiscalQuarters.${index}.totalSalesExGst`}
                     name={`fiscalQuarters.${index}.totalSalesExGst`}
                     control={control}
@@ -183,59 +184,18 @@ export const BASCalculatorForm = ({
             </TableRow>
             <TableRow>
               <StickyTableCell>
-                <Typography>GST on Sales</Typography>
-              </StickyTableCell>
-              {fields.map((f, index) => (
-                <StyledTableCell key={f.id} align="right">
-                  <CurrencyField
-                    id={`fiscalQuarters.${index}.gstOnSales`}
-                    name={`fiscalQuarters.${index}.gstOnSales`}
-                    control={control}
-                    decimalScale={0}
-                    placeholder="0"
-                    sx={{
-                      width: '140px',
-                      alignSelf: 'end',
-                    }}
-                  />
-                </StyledTableCell>
-              ))}
-              <StyledTableCell colSpan={4}>
-                <Typography align="right">{results?.totals.gstOnSales.currency}</Typography>
-              </StyledTableCell>
-            </TableRow>
-            <TableRow>
-              <StickyTableCell sx={{ borderBottom: 0 }}>
-                <Typography variant="body2" sx={{ paddingLeft: 2, paddingBottom: 2 }}>
-                  Sales Inc GST
-                </Typography>
-              </StickyTableCell>
-              {quarters.map((quarter, index) => (
-                <StyledTableCell sx={{ borderBottom: 0 }} key={`gstOnSales-${quarter.selected?.endDate}-${index}`}>
-                  <Typography align="right" variant="body2">
-                    {results?.quarterlyTotals?.[index]?.salesIncGst.currency}
-                  </Typography>
-                </StyledTableCell>
-              ))}
-              <StyledTableCell sx={{ borderBottom: 0 }} colSpan={4}>
-                <Typography align="right" variant="body2">
-                  {results?.totals.salesIncGst.currency}
-                </Typography>
-              </StyledTableCell>
-            </TableRow>
-            <TableRow>
-              <StickyTableCell>
                 <Typography variant="body2">Expenses</Typography>
               </StickyTableCell>
               <StyledTableCell colSpan={12} />
             </TableRow>
             <TableRow>
               <StickyTableCell>
-                <Typography>Non-Capital / Capital Purchases ex GST</Typography>
+                <Typography>{'Non-Capital / Capital Purchases (ex GST)'}</Typography>
               </StickyTableCell>
               {fields.map((f, index) => (
                 <StyledTableCell key={f.id} align="right">
                   <CurrencyField
+                    maxValue={999999999}
                     id={`fiscalQuarters.${index}.totalPurchasesExGst`}
                     name={`fiscalQuarters.${index}.totalPurchasesExGst`}
                     fullWidth
@@ -255,54 +215,12 @@ export const BASCalculatorForm = ({
             </TableRow>
             <TableRow>
               <StickyTableCell>
-                <Typography>GST on Purchases</Typography>
-              </StickyTableCell>
-              {fields.map((f, index) => (
-                <StyledTableCell key={f.id} align="right">
-                  <CurrencyField
-                    id={`fiscalQuarters.${index}.gstOnPurchases`}
-                    name={`fiscalQuarters.${index}.gstOnPurchases`}
-                    fullWidth
-                    sx={{
-                      width: '140px',
-                      alignSelf: 'end',
-                    }}
-                    control={control}
-                    decimalScale={0}
-                    placeholder="0"
-                  />
-                </StyledTableCell>
-              ))}
-              <StyledTableCell colSpan={4}>
-                <Typography align="right">{results?.totals.gstOnPurchases.currency}</Typography>
-              </StyledTableCell>
-            </TableRow>
-            <TableRow>
-              <StickyTableCell>
-                <Typography variant="body2" sx={{ paddingLeft: 2 }}>
-                  Purchases Inc GST
-                </Typography>
-              </StickyTableCell>
-              {quarters.map((quarter, index) => (
-                <StyledTableCell key={`purchasesNetOfGst-${quarter.selected?.endDate}-${index}`}>
-                  <Typography variant="body2" align="right">
-                    {results?.quarterlyTotals?.[index]?.purchasesIncGst.currency}
-                  </Typography>
-                </StyledTableCell>
-              ))}
-              <StyledTableCell colSpan={4}>
-                <Typography variant="body2" align="right">
-                  {results?.totals.purchasesIncGst.currency}
-                </Typography>
-              </StyledTableCell>
-            </TableRow>
-            <TableRow>
-              <StickyTableCell>
                 <Typography>{`Adjustments (Ex GST)`}</Typography>
               </StickyTableCell>
               {fields.map((f, index) => (
                 <StyledTableCell key={f.id} align="right">
                   <CurrencyField
+                    maxValue={999999999}
                     id={`fiscalQuarters.${index}.adjustments`}
                     name={`fiscalQuarters.${index}.adjustments`}
                     fullWidth
@@ -328,6 +246,7 @@ export const BASCalculatorForm = ({
               {fields.map((f, index) => (
                 <StyledTableCell key={f.id} align="right">
                   <CurrencyField
+                    maxValue={999999999}
                     id={`fiscalQuarters.${index}.salariesAndWages`}
                     name={`fiscalQuarters.${index}.salariesAndWages`}
                     fullWidth
@@ -347,7 +266,7 @@ export const BASCalculatorForm = ({
             </TableRow>
             <TableRow>
               <StickyTableCell>
-                <Typography variant="body2">Total Expenses Ex GST</Typography>
+                <Typography variant="body2">{'Total Expenses (ex GST)'}</Typography>
               </StickyTableCell>
               {quarters.map((quarter, index) => (
                 <StyledTableCell key={`totalExpensesNetOfGst-${quarter.selected?.endDate}-${index}`} align="right">

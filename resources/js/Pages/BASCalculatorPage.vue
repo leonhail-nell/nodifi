@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <Head title="BAS Calculator" />
+  <Head title="BAS Profit Calculator" />
 
   <ReactWrapper :token="nodifiCloudAccessToken" :component="BASCalculator" />
 </template>

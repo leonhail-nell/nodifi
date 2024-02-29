@@ -132,7 +132,7 @@ export const BASCalculator = () => {
   return (
     <PageContainer>
       <PageHeader>
-        <PageTitle title="BAS Calculator" actions={pageTitleActions} />
+        <PageTitle title="BAS Profit Calculator" actions={pageTitleActions} />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
