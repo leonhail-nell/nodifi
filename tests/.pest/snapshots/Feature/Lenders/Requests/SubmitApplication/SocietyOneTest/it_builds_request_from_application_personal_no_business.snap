@@ -17,26 +17,6 @@
             "repaymentAmount": 1000,
             "repaymentFrequency": "Monthly",
             "type": "Mortgage"
-        },
-        {
-            "amountOwing": 10000,
-            "consolidate": false,
-            "financialInstitution": "Latitude",
-            "jointMortgage": false,
-            "limit": 12345,
-            "repaymentAmount": 2000,
-            "repaymentFrequency": "Weekly",
-            "type": "Credit Card\/Overdraft"
-        },
-        {
-            "amountOwing": 99000,
-            "consolidate": true,
-            "financialInstitution": "Resimac",
-            "jointMortgage": false,
-            "limit": 12345,
-            "repaymentAmount": 2000,
-            "repaymentFrequency": "Weekly",
-            "type": "Mortgage"
         }
     ],
     "expenses": {

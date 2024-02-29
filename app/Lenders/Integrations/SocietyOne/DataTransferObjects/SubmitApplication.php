@@ -63,6 +63,7 @@ class SubmitApplication extends SubmitApplicationRequest
             ->filter(fn (Liability $liability) => ! blank(DebtType::fromNodifi(
                 LeadRelatedDataHelpers::getMostParentKindName('Liability', data_get($liability, 'kind.id')))
             ))
+            ->filter->isToBePaidOut()
             ->map(fn (Liability $liability) => Debt::fromModel($liability))
             ->values()
             ->toArray();
