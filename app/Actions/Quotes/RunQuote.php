@@ -63,7 +63,7 @@ class RunQuote
                 ? floatval(bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
                 : $request->brokerageAmount(),
             'requested_broker_fee' => $request->requestedBrokerFee(),
-            'requested_writing_rate' => $request->preferredRate(),
+            'requested_writing_rate' => $request->preferredRate() ?? '0',
             'residential_status' => $this->residentialSituation($request->residentialStatus()),
             'retail_value' => $request->assetRetailValue(),
             'dealer_retail' => $request->assetDealerValue(),

@@ -55,7 +55,7 @@ class CreateQuoteSetting
             'abn_registered_term' => $request->abnRegisteredTerm(),
             'template' => $request->template(),
             'date_of_birth' => $request->dateOfBirth(),
-            'requested_writing_rate' => $request->preferredRate(),
+            'requested_writing_rate' => $request->preferredRate() ?? '0',
             'customer_discount_rate' => $this->customerDiscountPercentage($request),
             'requested_broker_fee' => $request->requestedBrokerFee() ?: 0,
             'payment_terms' => $request->paymentTerms()->value,
