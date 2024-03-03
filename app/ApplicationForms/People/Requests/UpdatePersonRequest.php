@@ -19,6 +19,7 @@ use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use App\Rules\MobilePhone;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rules\Enum;
 
 class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
@@ -27,6 +28,8 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
 
     public function rules()
     {
+        $now = Date::now()->timestamp;
+
         return [
             'personalDetails.firstName' => [
                 'nullable',
@@ -106,7 +109,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'citizenshipInformation.visaExpiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d'),
+                'after:'.date('Y-m-d', $now),
             ],
             'citizenshipInformation.visaType' => [
                 'nullable',
@@ -117,10 +120,10 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
                 'string',
                 'max:255',
             ],
-            'idInformation.driversLicence.expiry' => [
+            'idInformation.driversLicence.expiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d'),
+                'after:'.date('Y-m-d', $now),
             ],
             'idInformation.driversLicence.issuingState' => [
                 'nullable',
@@ -139,7 +142,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.medicare.expiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d'),
+                'after:'.date('Y-m-d', $now),
             ],
             'idInformation.medicare.position' => [
                 'nullable',
@@ -166,7 +169,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.passport.expiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d'),
+                'after:'.date('Y-m-d', $now),
             ],
             'idInformation.proofOfAge.number' => [
                 'nullable',
