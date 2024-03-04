@@ -635,6 +635,24 @@ it('will reset the flow status if stage changed', function (): void {
     $this->assertEquals(0, $application->refresh()->flowStatuses->first()->completed);
 });
 
+it('will reset the flow status if status changed', function (): void {
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->withLoan()
+        ->targetLender()
+        ->create();
+
+    $application->flowStatuses->first()->update([
+        'completed' => 1,
+    ]);
+
+    $application->update([
+        'status' => ApplicationStatus::submitted(),
+    ]);
+
+    expect($application->refresh()->flowStatuses->first()->completed)->toBe(0);
+});
+
 it('will populate the actual field if status changed to submitted', function () {
     $application = Application::factory()
         ->withFlowStatuses()
