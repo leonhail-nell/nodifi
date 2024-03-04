@@ -15,6 +15,8 @@ enum LenderSlug: string
 {
     use Options;
 
+    case AffordableCarLoans = 'affordable-car-loans';
+
     case AFS = 'afs';
 
     case AlexBank = 'alex-bank';
@@ -25,7 +27,19 @@ enum LenderSlug: string
 
     case Angle = 'angle';
 
+    case Azora = 'azora';
+
+    case Banjo = 'banjo';
+
+    case BankOfQueensland = 'boq';
+
+    case Bizcap = 'bizcap';
+
     case Capital = 'capital';
+
+    case CommonwealthBank = 'cba';
+
+    case Earlypay = 'earlypay';
 
     case FinanceOne = 'finance-one';
 
@@ -33,13 +47,19 @@ enum LenderSlug: string
 
     case FlexiCommercial = 'flexi';
 
+    case GreenLightAuto = 'green-light-auto';
+
     case Dynamoney = 'dynamoney';
+
+    case JudoBank = 'judo-bank';
 
     case Latitude = 'latitude';
 
     case Liberty = 'liberty';
 
     case Macquarie = 'macquarie';
+
+    case Medfin = 'medfin';
 
     case Metro = 'metro';
 
@@ -49,9 +69,15 @@ enum LenderSlug: string
 
     case Morris = 'morris';
 
+    case Moula = 'moula';
+
+    case Multipli = 'multipli';
+
     case NAB = 'nab';
 
     case NowFinance = 'now-finance';
+
+    case OnDeck = 'ondeck';
 
     case Other = 'other';
 
@@ -59,9 +85,15 @@ enum LenderSlug: string
 
     case Plenti = 'plenti';
 
+    case Prospa = 'prospa';
+
     case Resimac = 'resimac';
 
+    case Scotpac = 'scotpac';
+
     case SelfcoLeasing = 'selfco';
+
+    case Shift = 'shift';
 
     case SocietyOne = 'society-one';
 

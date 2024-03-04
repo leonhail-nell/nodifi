@@ -1,5 +1,13 @@
 [
     {
+        "Brokerage-affordable-car-loans-consumer": "Customer",
+        "Brokerage-affordable-car-loans-commercial": "Customer"
+    },
+    {
+        "Origination-affordable-car-loans-consumer": "Customer",
+        "Origination-affordable-car-loans-commercial": "Customer"
+    },
+    {
         "Brokerage-afs-consumer": "Customer",
         "Brokerage-afs-commercial": "Customer"
     },
@@ -40,12 +48,60 @@
         "Origination-angle-commercial": "Lender"
     },
     {
+        "Brokerage-azora-consumer": "Customer",
+        "Brokerage-azora-commercial": "Customer"
+    },
+    {
+        "Origination-azora-consumer": "Customer",
+        "Origination-azora-commercial": "Customer"
+    },
+    {
+        "Brokerage-banjo-consumer": "Customer",
+        "Brokerage-banjo-commercial": "Customer"
+    },
+    {
+        "Origination-banjo-consumer": "Customer",
+        "Origination-banjo-commercial": "Customer"
+    },
+    {
+        "Brokerage-boq-consumer": "Customer",
+        "Brokerage-boq-commercial": "Customer"
+    },
+    {
+        "Origination-boq-consumer": "Customer",
+        "Origination-boq-commercial": "Customer"
+    },
+    {
+        "Brokerage-bizcap-consumer": "Customer",
+        "Brokerage-bizcap-commercial": "Customer"
+    },
+    {
+        "Origination-bizcap-consumer": "Customer",
+        "Origination-bizcap-commercial": "Customer"
+    },
+    {
         "Brokerage-capital-consumer": "Lender",
         "Brokerage-capital-commercial": "Lender"
     },
     {
         "Origination-capital-consumer": "Lender",
         "Origination-capital-commercial": "Lender"
+    },
+    {
+        "Brokerage-cba-consumer": "Customer",
+        "Brokerage-cba-commercial": "Customer"
+    },
+    {
+        "Origination-cba-consumer": "Customer",
+        "Origination-cba-commercial": "Customer"
+    },
+    {
+        "Brokerage-earlypay-consumer": "Customer",
+        "Brokerage-earlypay-commercial": "Customer"
+    },
+    {
+        "Origination-earlypay-consumer": "Customer",
+        "Origination-earlypay-commercial": "Customer"
     },
     {
         "Brokerage-finance-one-consumer": "Customer",
@@ -72,12 +128,28 @@
         "Origination-flexi-commercial": "Customer"
     },
     {
+        "Brokerage-green-light-auto-consumer": "Customer",
+        "Brokerage-green-light-auto-commercial": "Customer"
+    },
+    {
+        "Origination-green-light-auto-consumer": "Customer",
+        "Origination-green-light-auto-commercial": "Customer"
+    },
+    {
         "Brokerage-dynamoney-consumer": "Lender",
         "Brokerage-dynamoney-commercial": "Lender"
     },
     {
         "Origination-dynamoney-consumer": "Lender",
         "Origination-dynamoney-commercial": "Lender"
+    },
+    {
+        "Brokerage-judo-bank-consumer": "Customer",
+        "Brokerage-judo-bank-commercial": "Customer"
+    },
+    {
+        "Origination-judo-bank-consumer": "Customer",
+        "Origination-judo-bank-commercial": "Customer"
     },
     {
         "Brokerage-latitude-consumer": "Customer",
@@ -102,6 +174,14 @@
     {
         "Origination-macquarie-consumer": "Customer",
         "Origination-macquarie-commercial": "Lender"
+    },
+    {
+        "Brokerage-medfin-consumer": "Customer",
+        "Brokerage-medfin-commercial": "Customer"
+    },
+    {
+        "Origination-medfin-consumer": "Customer",
+        "Origination-medfin-commercial": "Customer"
     },
     {
         "Brokerage-metro-consumer": "Lender",
@@ -136,6 +216,22 @@
         "Origination-morris-commercial": "Customer"
     },
     {
+        "Brokerage-moula-consumer": "Customer",
+        "Brokerage-moula-commercial": "Customer"
+    },
+    {
+        "Origination-moula-consumer": "Customer",
+        "Origination-moula-commercial": "Customer"
+    },
+    {
+        "Brokerage-multipli-consumer": "Customer",
+        "Brokerage-multipli-commercial": "Customer"
+    },
+    {
+        "Origination-multipli-consumer": "Customer",
+        "Origination-multipli-commercial": "Customer"
+    },
+    {
         "Brokerage-nab-consumer": "Customer",
         "Brokerage-nab-commercial": "Customer"
     },
@@ -150,6 +246,14 @@
     {
         "Origination-now-finance-consumer": "Customer",
         "Origination-now-finance-commercial": "Customer"
+    },
+    {
+        "Brokerage-ondeck-consumer": "Customer",
+        "Brokerage-ondeck-commercial": "Customer"
+    },
+    {
+        "Origination-ondeck-consumer": "Customer",
+        "Origination-ondeck-commercial": "Customer"
     },
     {
         "Brokerage-other-consumer": "Customer",
@@ -176,6 +280,14 @@
         "Origination-plenti-commercial": "Customer"
     },
     {
+        "Brokerage-prospa-consumer": "Customer",
+        "Brokerage-prospa-commercial": "Customer"
+    },
+    {
+        "Origination-prospa-consumer": "Customer",
+        "Origination-prospa-commercial": "Customer"
+    },
+    {
         "Brokerage-resimac-consumer": "Lender",
         "Brokerage-resimac-commercial": "Lender"
     },
@@ -184,12 +296,28 @@
         "Origination-resimac-commercial": "Customer"
     },
     {
+        "Brokerage-scotpac-consumer": "Customer",
+        "Brokerage-scotpac-commercial": "Customer"
+    },
+    {
+        "Origination-scotpac-consumer": "Customer",
+        "Origination-scotpac-commercial": "Customer"
+    },
+    {
         "Brokerage-selfco-consumer": "Lender",
         "Brokerage-selfco-commercial": "Lender"
     },
     {
         "Origination-selfco-consumer": "Customer",
         "Origination-selfco-commercial": "Customer"
+    },
+    {
+        "Brokerage-shift-consumer": "Customer",
+        "Brokerage-shift-commercial": "Customer"
+    },
+    {
+        "Origination-shift-consumer": "Customer",
+        "Origination-shift-commercial": "Customer"
     },
     {
         "Brokerage-society-one-consumer": "Customer",

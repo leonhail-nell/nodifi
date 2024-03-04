@@ -149,7 +149,7 @@ abstract class BaseApi
      */
     protected function setApiUrl(): void
     {
-        if (blank($this->url = Config::get('services.'.strtolower(str_replace(' ', '-', $this->lender->name)).'.url'))) {
+        if (blank($this->url = Config::get("services.{$this->lender->slug}.url"))) {
             $this->failed('API URL is not yet configured.');
 
             throw new RuntimeException(
