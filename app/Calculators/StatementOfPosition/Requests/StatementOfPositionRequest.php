@@ -32,7 +32,6 @@ class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
                 'string',
             ],
             'assets' => [
-                'required',
                 'array',
             ],
             'assets.*.description' => [
@@ -49,7 +48,6 @@ class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
                 'min:0',
             ],
             'liabilities' => [
-                'required',
                 'array',
             ],
             'liabilities.*.description' => [

@@ -12,6 +12,7 @@ export * from './References';
 export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';
+export * from './StatementOfPosition';
 export * from './Tables';
 export * from './TaxInvoiceRequest';
 export * from './YTDPayCalculator';
