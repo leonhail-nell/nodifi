@@ -10,6 +10,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Date;
 use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
@@ -33,6 +34,7 @@ it('syncs application information to an opportunity', function () {
                 'NetAmountFinanced__c' => 36113.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
+                'SettlementDate__c' => '2024-02-28',
             ],
         ])->once();
     });
@@ -42,6 +44,7 @@ it('syncs application information to an opportunity', function () {
     $application = Application::factory()->consumerIndividual()->create([
         'id' => 25,
         'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+        'settlement_date' => Date::create('2024-02-28'),
     ]);
 
     $application->loan->forceFill([
@@ -89,4 +92,45 @@ it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
         'crm' => Crm::Ultimo,
         'sync' => true,
     ];
+});
+
+it('syncs application information to an opportunity with no settlement date', function () {
+    $this->mockForrest(function ($mock) {
+        $mock->shouldReceive('sobjects')->with('Opportunity/NodifiApplicationExternalID__c/25')->andReturn([
+            'Id' => '7385783',
+        ])->once();
+
+        $mock->shouldReceive('sobjects')->with('Opportunity/7385783', [
+            'method' => 'PATCH',
+            'body' => [
+                'Lender__c' => 'ANZ',
+                'Amount' => 5673.23,
+                'NetAmountFinanced__c' => 36113.0,
+                'StageName' => 'Draft',
+                'SubStage__c' => 'Active',
+                'SettlementDate__c' => null,
+            ],
+        ])->once();
+    });
+
+    $lender = Lender::firstWhere('slug', 'anz');
+
+    $application = Application::factory()->consumerIndividual()->create([
+        'id' => 25,
+        'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
+        'settlement_date' => null,
+    ]);
+
+    $application->loan->forceFill([
+        'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_lender_id' => $lender->id,
+    ])->save();
+
+    $application->group->forceFill([
+        'crm' => Crm::Ultimo,
+    ])->save();
+
+    $application->group->forceFill(['crm' => Crm::Ultimo])->save();
+
+    SyncApplicationToUltimo::dispatch($application);
 });
