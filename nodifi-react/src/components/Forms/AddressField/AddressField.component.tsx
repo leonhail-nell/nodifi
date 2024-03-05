@@ -15,7 +15,7 @@ export type AddressField = {
 
 const ADDRESS_FIELD_DEFAULT = 'address';
 
-interface AddressFieldProps extends FieldWrapperProps {
+export interface AddressFieldProps extends FieldWrapperProps {
   name?: string;
 }
 

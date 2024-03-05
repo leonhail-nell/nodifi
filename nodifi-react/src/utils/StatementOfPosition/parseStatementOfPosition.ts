@@ -22,6 +22,11 @@ export const parseStatementOfPosition = (data?: StatementOfPositionFormSchemaTyp
         description: item.description,
         amount: currency(item.amount).value,
       })),
+      ...data.assets.vehiclesAndEquipment.map((item) => ({
+        category: item.category,
+        description: item.description,
+        amount: currency(item.amount).value,
+      })),
       ...data.assets.businessInvestments.map((item) => ({
         category: item.category,
         description: item.description,

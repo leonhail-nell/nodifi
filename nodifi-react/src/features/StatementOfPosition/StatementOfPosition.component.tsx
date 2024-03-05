@@ -97,11 +97,12 @@ export const StatementOfPosition = () => {
 
           <CashInBankTable
             assetsTotals={
-              data?.assets.find((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank)
-                ?.amount.currency
+              data?.assetTotals.find(
+                (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank
+              )?.amount.currency
             }
             liabilitiesTotals={
-              data?.liabilities.find(
+              data?.liabilityTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
               )?.amount.currency
             }
@@ -109,11 +110,12 @@ export const StatementOfPosition = () => {
 
           <PropertyTable
             assetsTotals={
-              data?.assets.find((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.Property)
-                ?.amount.currency
+              data?.assetTotals.find(
+                (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.Property
+              )?.amount.currency
             }
             liabilitiesTotals={
-              data?.liabilities.find(
+              data?.liabilityTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages
               )?.amount.currency
             }
@@ -121,12 +123,12 @@ export const StatementOfPosition = () => {
 
           <InvestmentsAndSuperannuationTable
             assetsTotals={
-              data?.assets.find(
+              data?.assetTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper
               )?.amount.currency
             }
             liabilitiesTotals={
-              data?.liabilities.find(
+              data?.liabilityTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans
               )?.amount.currency
             }
@@ -134,12 +136,12 @@ export const StatementOfPosition = () => {
 
           <VehiclesAndEquipmentTable
             assetsTotals={
-              data?.assets.find(
+              data?.assetTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment
               )?.amount.currency
             }
             liabilitiesTotals={
-              data?.liabilities.find(
+              data?.liabilityTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans
               )?.amount.currency
             }
@@ -147,12 +149,12 @@ export const StatementOfPosition = () => {
 
           <BusinessInvestmentsTable
             assetsTotals={
-              data?.assets.find(
+              data?.assetTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments
               )?.amount.currency
             }
             liabilitiesTotals={
-              data?.liabilities.find(
+              data?.liabilityTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans
               )?.amount.currency
             }
@@ -160,11 +162,12 @@ export const StatementOfPosition = () => {
 
           <OtherAssetsTable
             assetsTotals={
-              data?.assets.find((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.OtherAssets)
-                ?.amount.currency
+              data?.assetTotals.find(
+                (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.OtherAssets
+              )?.amount.currency
             }
             liabilitiesTotals={
-              data?.liabilities.find(
+              data?.liabilityTotals.find(
                 (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans
               )?.amount.currency
             }

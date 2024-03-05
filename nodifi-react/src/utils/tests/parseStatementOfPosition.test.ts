@@ -33,6 +33,13 @@ describe('parseStatementOfPosition function', () => {
             amount: '3000',
           },
         ],
+        vehiclesAndEquipment: [
+          {
+            category: 'Vehicles and Equipment',
+            description: 'Investment 1',
+            amount: '3000',
+          },
+        ],
         businessInvestments: [
           {
             category: 'Business Investments',
@@ -110,6 +117,11 @@ describe('parseStatementOfPosition function', () => {
         },
         {
           category: 'Investments and Superannuation',
+          description: 'Investment 1',
+          amount: 3000,
+        },
+        {
+          category: 'Vehicles and Equipment',
           description: 'Investment 1',
           amount: 3000,
         },

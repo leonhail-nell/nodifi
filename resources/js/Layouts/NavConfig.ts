@@ -199,6 +199,14 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '11',
+      href: route('inertia.statement-of-position'),
+      linkElement: Link,
+      label: 'Statement Of Position',
+      children: [],
+      icon: CalculatorIcon,
+    },
+    {
+      id: '12',
       href: '/simplekyc',
       linkElement: Link,
       label: 'SimpleKYC',

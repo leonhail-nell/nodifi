@@ -44,6 +44,7 @@ use App\Http\Controllers\Pages\Settings\TwoFactorPageController;
 use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
 use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\SimpleKycController;
+use App\Http\Controllers\Pages\StatementOfPositionController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\Pages\YTDPayCalculatorController;
 use App\Http\Controllers\PrivacyController;
@@ -180,6 +181,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
             Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
             Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
+            Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
