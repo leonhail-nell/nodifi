@@ -1,0 +1,86 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Enums\CommercialLending\ConductRating;
+use App\Models\Concerns\CastsEnums;
+use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Collection;
+
+class CommercialEnquiry extends Model
+{
+    use CastsEnums;
+    use HasFactory;
+    use HasSnowflakes;
+
+    protected $touches = ['application'];
+
+    protected $fillable = [
+        'initial_requirements',
+        'customer_background',
+        'business_strategy',
+        'number_of_employees',
+        'tenure_with_primary_bank',
+        'ato_conduct',
+        'financial_conduct',
+        'primary_bank_id',
+        'other_bank',
+        'other_lenders',
+    ];
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id' => 'string',
+        'application_id' => 'string',
+        'primary_bank_id' => 'string',
+        'initial_requirements' => 'string',
+        'customer_background' => 'string',
+        'business_strategy' => 'string',
+        'number_of_employees' => 'integer',
+        'tenure_with_primary_bank' => 'integer',
+        'ato_conduct' => ConductRating::class,
+        'financial_conduct' => ConductRating::class,
+        'other_bank' => 'string',
+        'other_lenders' => 'array',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
+
+    public function primaryBank(): BelongsTo
+    {
+        return $this->belongsTo(Lender::class);
+    }
+
+    public function alternativeLenders(): BelongsToMany
+    {
+        return $this->belongsToMany(Lender::class);
+    }
+
+    public function allOtherLenders(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value, array $attributes) => $this->alternativeLenders
+                ->when(json_decode($attributes['other_lenders'] ?: ''), function (Collection $lenders, array $otherLenders) {
+                    return collect($otherLenders)->map(fn ($lender) => Lender::make([
+                        'name' => $lender,
+                    ]))->merge($lenders);
+                })
+        );
+    }
+}

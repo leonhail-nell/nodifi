@@ -20,6 +20,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self referenceLandlord()
  * @method static self referencePersonal()
  * @method static self trustee()
+ * @method static self keyContact()
  * @method static bool isPart(int|string $value = null)
  * @method static bool isApplicant(int|string $value = null)
  * @method static bool isBeneficialOwner(int|string $value = null)
@@ -33,6 +34,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isReferenceLandlord(int|string $value = null)
  * @method static bool isReferencePersonal(int|string $value = null)
  * @method static bool isTrustee(int|string $value = null)
+ * @method static bool isKeyContact(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
@@ -54,6 +56,7 @@ class Part extends Kind
             'referenceLandlord' => '3-11',
             'referencePersonal' => '3-12',
             'trustee' => '3-13',
+            'keyContact' => '3-14',
         ];
     }
 }

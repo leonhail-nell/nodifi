@@ -91,6 +91,13 @@ class PartFactory extends Factory
         ]);
     }
 
+    public function keyContact()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) PartKind::keyContact(),
+        ]);
+    }
+
     public function withApplication()
     {
         return $this->state(fn () => [

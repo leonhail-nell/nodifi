@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
+use App\Enums\CommercialLending\AnzsicCode;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CalculatesAge;
@@ -82,6 +83,9 @@ class Business extends Model implements FamResource
         'last_tax_return_available',
         'cash_flow_forecast_available',
         'lender',
+        'anzsic_code',
+        'website',
+        'notes',
     ];
 
     /**
@@ -109,6 +113,9 @@ class Business extends Model implements FamResource
         'registered_business_name' => 'string',
         'updated_at' => 'datetime',
         'lender' => 'array',
+        'anzsic_code' => AnzsicCode::class,
+        'website' => 'string',
+        'notes' => 'string',
     ];
 
     /*

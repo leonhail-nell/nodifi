@@ -12,6 +12,7 @@ use App\Models\Application\Bid;
 use App\Models\Application\BidLender;
 use App\Models\Application\Box;
 use App\Models\Application\Business;
+use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\Commitment;
 use App\Models\Application\Expense;
 use App\Models\Application\Group;
@@ -387,6 +388,15 @@ class ApplicationFactory extends Factory
         return $this->afterCreating(function (Application $application) {
             $application->lenderSubmissions()->save(
                 LenderSubmission::factory()->make()
+            );
+        });
+    }
+
+    public function withCommercialEnquiry()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->commercialEnquiry()->save(
+                CommercialEnquiry::factory()->make()
             );
         });
     }

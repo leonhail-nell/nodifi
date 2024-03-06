@@ -141,6 +141,7 @@ class Person extends Model implements Nameable, FamResource
         'lender_wisr_expense_increase_long_term',
         'lender_wisr_income_decrease_short_term',
         'lender_wisr_income_decrease_long_term',
+        'commercial_role',
     ];
 
     /**
@@ -219,6 +220,7 @@ class Person extends Model implements Nameable, FamResource
         'lender_wisr_income_decrease_long_term' => 'boolean',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'commercial_role' => 'string',
     ];
 
     /*
@@ -424,6 +426,11 @@ class Person extends Model implements Nameable, FamResource
     public function isApplicant(): bool
     {
         return $this->parentParts->contains('kind_id', Kinds\Part::applicant());
+    }
+
+    public function isKeyContact(): bool
+    {
+        return $this->parentParts->contains('kind_id', Kinds\Part::keyContact());
     }
 
     public function scopePrimaryApplicant($query)

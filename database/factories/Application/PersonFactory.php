@@ -165,6 +165,15 @@ class PersonFactory extends Factory
         });
     }
 
+    public function keyContact()
+    {
+        return $this->afterCreating(function (Person $person) {
+            $person->parentParts()->save(
+                Part::factory()->keyContact()->make()
+            );
+        });
+    }
+
     public function individualTrustee()
     {
         return $this->state(fn () => [

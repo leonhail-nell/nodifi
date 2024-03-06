@@ -1264,4 +1264,9 @@ class Application extends Model
     {
         return $this->people()->has('parentParts');
     }
+
+    public function commercialEnquiry(): HasOne
+    {
+        return $this->hasOne(CommercialEnquiry::class);
+    }
 }

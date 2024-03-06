@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
 use App\ApplicationForms\People\Controllers\GetAddressController;
 use App\ApplicationForms\People\Controllers\GetAddressesController;
 use App\ApplicationForms\People\Controllers\GetAddressesForPersonController;
@@ -59,7 +60,7 @@ Route::middleware([
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
-                    // Route::get('/', GetEnquiryController::class)->name('index');
+                    Route::get('/', GetEnquiryController::class)->name('index');
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {
