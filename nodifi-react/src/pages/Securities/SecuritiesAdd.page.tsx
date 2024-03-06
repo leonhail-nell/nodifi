@@ -111,7 +111,7 @@ export const SecuritiesAdd = () => {
         onCancel={() => close()}
       />
 
-      <PageContainer size={methods.getValues('parentKindId') ? 'lg' : 'sm'}>
+      <PageContainer size={methods.getValues('parentKindId') ? 'lg' : 'md'}>
         <PageHeader>
           <PageTitle title="Security Details" subtitle={kind?.name}></PageTitle>
         </PageHeader>
