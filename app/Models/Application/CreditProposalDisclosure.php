@@ -45,7 +45,6 @@ class CreditProposalDisclosure extends Model
         'client_lender_preference' => 'string',
         'why_this_lender' => 'string',
         'priorities' => 'string',
-        'looking_for' => 'string',
         'other_priorities' => 'string',
         'client_additional_payments' => 'string',
         'client_settlement' => 'string',

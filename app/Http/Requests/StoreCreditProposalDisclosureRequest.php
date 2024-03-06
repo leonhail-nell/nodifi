@@ -26,7 +26,6 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
         return [
             'needs_objectives' => 'immediate goals and objectives',
             'other_priorities' => 'other customer priorities',
-            'looking_for' => 'client looking to do',
         ];
     }
 
@@ -43,10 +42,6 @@ class StoreCreditProposalDisclosureRequest extends FormRequest
                 'string',
             ],
             'why_this_lender' => [
-                'required',
-                'string',
-            ],
-            'looking_for' => [
                 'required',
                 'string',
             ],

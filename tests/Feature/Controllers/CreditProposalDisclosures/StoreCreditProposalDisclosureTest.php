@@ -30,7 +30,6 @@ it('can create a credit proposal disclosure for a person', function () {
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -46,7 +45,6 @@ it('can create a credit proposal disclosure for a person', function () {
         'status' => CreditProposalDisclosureStatus::Current->name,
         'client_lender_preference' => 'Testing',
         'why_this_lender' => 'Why not?',
-        'looking_for' => 'money to buy a thing',
         'priorities' => 'first, second, and third',
         'needs_objectives' => 'i cannot tell you',
         'other_priorities' => 'i cannot tell you',
@@ -71,7 +69,6 @@ it('ensures user has access to create disclosure', function (string $user, int $
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -96,7 +93,6 @@ it('allows group app manager with access', function () {
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -123,7 +119,6 @@ it('disallows regular group user', function () {
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -150,7 +145,6 @@ it('allows application owner to create credit proposal disclosure', function () 
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -177,7 +171,6 @@ it('allows creation of cpdd with very long input', function () {
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
-            'looking_for' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
             'priorities' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
             'needs_objectives' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
             'other_priorities' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
@@ -203,7 +196,6 @@ it('allows application user to create credit proposal disclosure', function () {
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -228,7 +220,6 @@ test('a user cannot create credit proposal disclosure for another application', 
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -252,7 +243,6 @@ it('does not duplicate a current credit disclosure', function () {
         Models\CreditProposalDisclosure::factory([
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -269,7 +259,6 @@ it('does not duplicate a current credit disclosure', function () {
         ]), [
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => 'i cannot tell you',
             'other_priorities' => 'i cannot tell you',
@@ -290,7 +279,6 @@ it('voids existing and creates new credit proposal disclosure if details change'
         ->has(CreditProposalDisclosure::factory([
             'client_lender_preference' => 'Testing',
             'why_this_lender' => 'Why not?',
-            'looking_for' => 'money to buy a thing',
             'priorities' => 'first, second, and third',
             'needs_objectives' => "what's it to you?",
             'other_priorities' => 'i cannot tell you',
@@ -310,7 +298,6 @@ it('voids existing and creates new credit proposal disclosure if details change'
             $changed = array_merge($disclosure->only([
                 'client_lender_preference',
                 'why_this_lender',
-                'looking_for',
                 'priorities',
                 'needs_objectives',
                 'other_priorities',
@@ -339,7 +326,6 @@ dataset('permissionProvider', [
 dataset('creditProposalDisclosureChangeProvider', [
     'Client lender preference' => [['client_lender_preference' => 'some other preference']],
     'Why this lender' => [['why_this_lender' => 'they seem nice']],
-    'Looking for' => [['looking_for' => 'a good loan']],
     'Priorities' => [['priorities' => 'low repayments']],
     'Needs objectives' => [['needs_objectives' => 'none at all']],
     'Other priorities' => [['other_priorities' => 'none at all']],
