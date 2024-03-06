@@ -8,6 +8,7 @@ export * from './IconTile';
 export * from './ItemSelector';
 export * from './KeyValue';
 export * from './LayoutGrid';
+export * from './MasterScaleRange';
 export * from './Motion';
 export * from './NavigationBack';
 export * from './NavigationMobile';

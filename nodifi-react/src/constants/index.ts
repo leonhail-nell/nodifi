@@ -6,6 +6,7 @@ export * from './expenses';
 export * from './filter';
 export * from './lenders';
 export * from './loans';
+export * from './masterscaleRange';
 export * from './modal';
 export * from './motion';
 export * from './people';
