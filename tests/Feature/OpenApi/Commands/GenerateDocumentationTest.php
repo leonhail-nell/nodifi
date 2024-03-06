@@ -410,7 +410,7 @@ class DummyResolvedRequest extends FormRequest implements HasOpenApiSchema
                 'date',
             ],
             'dummyFormattedDate' => [
-                'date:Y-m-d',
+                'date_format:Y-m-d',
             ],
             'dummyMinimumValue' => [
                 'integer',
@@ -430,9 +430,29 @@ class DummyResolvedRequest extends FormRequest implements HasOpenApiSchema
                 'min:0.8',
                 'max:2.7',
             ],
-            'dummy.dot.notation.is.unsupported' => [
+            'dummy.dot' => [
                 'required',
                 'decimal',
+            ],
+            'dummy.dot2' => [
+                'required',
+                'decimal',
+            ],
+            'dummy.dot3.foo' => [
+                'required',
+                'decimal',
+            ],
+            'dummyNestedArray.*.foo' => [
+                'required',
+                'string',
+            ],
+            'dummyNestedArray.*.bar' => [
+                'required',
+                'string',
+            ],
+            'dummyNestedArrayPrimitive.*' => [
+                'required',
+                'string',
             ],
             'dummyBackedEnum' => [
                 new Enum(DummyBackedEnum::class),
@@ -515,7 +535,7 @@ class DummyResolvedQueryRequest extends FormRequest implements HasOpenApiSchema
                 'min:0.8',
                 'max:2.7',
             ],
-            'dummy.dot.notation.is.unsupported' => [
+            'dummy.dot.notation.is.supported' => [
                 'required',
                 'decimal',
             ],

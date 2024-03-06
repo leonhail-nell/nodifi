@@ -7,6 +7,7 @@ namespace App\OpenApi\Builders;
 use App\OpenApi\Enums\PropertyType;
 use App\OpenApi\SchemaResolvers\FormRequestSchemaResolver;
 use App\OpenApi\SchemaResolvers\LaravelDataSchemaResolver;
+use App\OpenApi\Values\Property;
 
 class PropertiesBuilder
 {
@@ -46,6 +47,11 @@ class PropertiesBuilder
         return $this
             ->saveCurrentProperty()
             ->newPropertyBuilder($name, PropertyType::Body);
+    }
+
+    public function property(Property $property)
+    {
+        $this->properties[] = $property;
     }
 
     /**

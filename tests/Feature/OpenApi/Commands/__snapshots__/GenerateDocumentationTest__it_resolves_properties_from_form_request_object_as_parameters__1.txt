@@ -251,6 +251,22 @@
                                 "bar"
                             ]
                         }
+                    },
+                    {
+                        "name": "dummy",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "example": {
+                            "dot": {
+                                "notation": {
+                                    "is": {
+                                        "supported": 6.25
+                                    }
+                                }
+                            }
+                        },
+                        "schema": []
                     }
                 ],
                 "requestBody": [],

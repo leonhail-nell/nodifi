@@ -49,6 +49,20 @@ class PropertyBuilder
         return $this;
     }
 
+    public function fromProperty(Property $property)
+    {
+        $this->dataType = $property->dataType;
+        $this->example = $property->example;
+        $this->required = $property->required;
+        $this->collection = $property->collection;
+        $this->enum = $property->enum;
+        $this->schema = $property->schema;
+        $this->minimum = $property->minimum;
+        $this->maximum = $property->maximum;
+
+        return $this;
+    }
+
     public function string(): self
     {
         $this->dataType = DataType::String;

@@ -6,18 +6,16 @@ namespace App\OpenApi\SchemaResolvers;
 
 use App\OpenApi\Builders\PropertyBuilder;
 use App\OpenApi\Enums\PropertyType;
+use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Property;
+use App\OpenApi\Values\Schema;
 use App\Rules\AcceptedEnum;
-use Illuminate\Contracts\Translation\Translator;
-use Illuminate\Contracts\Validation\InvokableRule;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
-use Illuminate\Validation\InvokableValidationRule;
 use Illuminate\Validation\Rules\Enum;
-use Illuminate\Validation\Validator;
+use Illuminate\Validation\Rules\In;
 use ReflectionEnum;
 use ReflectionObject;
 
@@ -45,9 +43,11 @@ class FormRequestSchemaResolver
     {
         $this->propertyType = $this->getPropertyTypeFromRequestClass($class);
 
-        return $this
+        $properties = $this
             ->getRulesFromRequestClass($class)
-            ->map(fn ($rules, $name) => $this->resolvePropertyFromRules($name, $rules))
+            ->map(fn ($rules, $name) => $this->resolvePropertyFromRules($name, $rules));
+
+        return $this->mergeNestedProperties($properties)
             ->filter(fn ($property) => $property)
             ->values()
             ->toArray();
@@ -58,11 +58,10 @@ class FormRequestSchemaResolver
      */
     private function getRulesFromRequestClass(string $class): Collection
     {
-        // Rely on Laravel's validator to parse the rules object.
         $request = app($class);
-        $validator = new Validator(app(Translator::class), [], $request->rules());
 
-        return collect($validator->getRules());
+        return collect($request->rules())
+            ->map(fn ($value) => (is_string($value)) ? explode('|', $value) : $value);
     }
 
     /**
@@ -73,16 +72,64 @@ class FormRequestSchemaResolver
         return $class::$propertyType ?? PropertyType::Body;
     }
 
+    public function mergeNestedProperties(Collection $properties, int $level = 0): Collection
+    {
+        // Here we handle parsing rules in nested rules. We do this by finding
+        // rules that are nested then iterating over their children and
+        // converting them to schema properties.
+
+        // We only want to modify the nested properties.
+        $nestedProperties = $properties
+            ->filter(fn ($value, $key) => Str::contains($key, '.'))
+            ->mapToGroups(fn ($value, $key) => match (true) {
+                // Array of an object.
+                Str::isMatch('/^[a-zA-Z]+\.\*.+/', $key) => [
+                    Str::before($key, '*').'*' => [trim(Str::after($key, '.*'), '.') => $value],
+                ],
+                // Array of a primitive.
+                Str::isMatch('/^[a-zA-Z]+\.\*/', $key) => [
+                    Str::before($key, '*').'*' => ['*' => $value],
+                ],
+                // Nested object.
+                default => [
+                    Str::before($key, '.') => [Str::after($key, '.') => $value],
+                ]
+            })
+            ->map->collapse()
+            ->map(fn ($value) => $this->mergeNestedProperties($value))
+            ->map(fn ($value, $key) => match (true) {
+                // Converts the nested collections into a schema property.
+                $value->keys()->first() === '*' => (new PropertyBuilder(trim($key, '.*'), $this->propertyType))
+                    ->fromProperty($value->first())
+                    ->collection(Str::contains($key, '*'))
+                    ->property(),
+                default => (new PropertyBuilder(trim($key, '.*'), $this->propertyType))
+                    ->collection(Str::contains($key, '*'))
+                    ->schema(OpenApi::schema('', function ($builder) use ($value) {
+                        $value->each(fn ($property, $name) => match (true) {
+                            $property instanceof Schema => $builder->property(
+                                (new PropertyBuilder($name, $this->propertyType))
+                                    ->schema($property)
+                                    ->property()
+                            ),
+                            $property instanceof Property => $builder->property($property),
+                            default => null
+                        });
+                    }))->property()
+            });
+
+        // Add the nested properties back into the list.
+        return $properties
+            ->filter(fn ($value, $key) => ! Str::contains($key, '.'))
+            ->merge($nestedProperties);
+    }
+
     private function resolvePropertyFromRules(string $name, array $rules, bool $required = null, bool $collection = false): ?Property
     {
         $required = is_null($required) ? $this->rulesContains($rules, ['required']) : $required || $this->rulesContains($rules, ['required']);
 
-        if (Str::contains($name, '.')) {
-            // Dot notation is unsupported.
-            return null;
-        }
-
         return match (true) {
+            $this->isNestedRule($name) => $this->resolveNestedRule($name, $rules),
             $this->isArrayRule($rules) => $this->resolveArrayRule($name, $rules, $required),
             $this->isInRule($rules) => $this->resolveInRule($name, $rules, $required, $collection),
             $this->isEnumRule($rules) => $this->resolveEnumRule($name, $rules, $required, $collection),
@@ -96,6 +143,11 @@ class FormRequestSchemaResolver
         };
     }
 
+    private function isNestedRule(string $name): bool
+    {
+        return Str::contains($name, '.');
+    }
+
     private function isArrayRule(array $rules): bool
     {
         return $this->rulesContains($rules, ['array']);
@@ -103,12 +155,12 @@ class FormRequestSchemaResolver
 
     private function isInRule(array $rules): bool
     {
-        return $this->rulesContains($rules, ['in']);
+        return $this->rulesContains($rules, ['in', In::class]);
     }
 
     private function isDateRule(array $rules): bool
     {
-        return $this->rulesContains($rules, ['date']);
+        return $this->rulesContains($rules, ['date', 'date_format']);
     }
 
     private function isIntegerRule(array $rules): bool
@@ -141,6 +193,18 @@ class FormRequestSchemaResolver
         return $this->rulesContains($rules, [AcceptedEnum::class]);
     }
 
+    public function resolveNestedRule(string $name, array $rules): ?Property
+    {
+        $nestedName = Str::after($name, '.');
+        $isCollection = Str::startsWith($nestedName, '*');
+
+        if ($isCollection) {
+            $nestedName = Str::after($nestedName, '.');
+        }
+
+        return $this->resolvePropertyFromRules($nestedName, $rules);
+    }
+
     private function resolveArrayRule(string $name, array $rules, bool $required): ?Property
     {
         $arrayRule = collect($rules)->first(fn ($r) => Str::contains($r, 'array'));
@@ -162,7 +226,7 @@ class FormRequestSchemaResolver
 
     private function resolveDateRule(string $name, array $rules, bool $required, bool $collection): Property
     {
-        $dateRule = collect($rules)->first(fn ($r) => Str::contains($r, 'date:'));
+        $dateRule = collect($rules)->first(fn ($r) => Str::contains($r, 'date:') || Str::contains($r, 'date_format:'));
         $dateFormat = Str::after($dateRule, ':');
 
         return (new PropertyBuilder($name, $this->propertyType))
@@ -233,8 +297,7 @@ class FormRequestSchemaResolver
 
     private function resolveAcceptedEnumRule(string $name, array $rules, bool $required, bool $collection): Property
     {
-        $rule = collect($rules)->first(fn ($r) => $this->normaliseRule($r) === AcceptedEnum::class);
-        $acceptedEnumObject = $this->getInvokableRule($rule);
+        $acceptedEnumObject = collect($rules)->first(fn ($r) => $this->normaliseRule($r) === AcceptedEnum::class);
         $reflectionObject = new ReflectionObject($acceptedEnumObject);
         $reflectionProperty = $reflectionObject->getProperty('enum');
         $enum = $reflectionProperty->getValue($acceptedEnumObject);
@@ -307,21 +370,10 @@ class FormRequestSchemaResolver
 
     private function normaliseRule(mixed $rule)
     {
-        if ($rule instanceof InvokableValidationRule) {
-            return $this->getInvokableRule($rule)::class;
-        }
-
         if (is_object($rule)) {
             return $rule::class;
         }
 
         return strtolower(Str::before($rule, ':'));
-    }
-
-    private function getInvokableRule(InvokableValidationRule $rule): ValidationRule|InvokableRule
-    {
-        $reflectionProperty = (new ReflectionObject($rule))->getProperty('invokable');
-
-        return $reflectionProperty->getValue($rule);
     }
 }

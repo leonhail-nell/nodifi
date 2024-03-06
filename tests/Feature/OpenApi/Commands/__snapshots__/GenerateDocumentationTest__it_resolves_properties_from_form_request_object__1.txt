@@ -132,13 +132,81 @@
                             "foo",
                             "bar"
                         ]
+                    },
+                    "dummy": {
+                        "type": "object",
+                        "properties": {
+                            "dot": {
+                                "type": "number"
+                            },
+                            "dot2": {
+                                "type": "number"
+                            },
+                            "dot3": {
+                                "type": "object",
+                                "properties": {
+                                    "foo": {
+                                        "type": "number"
+                                    }
+                                },
+                                "required": [
+                                    "foo"
+                                ],
+                                "example": {
+                                    "foo": 6.25
+                                }
+                            }
+                        },
+                        "required": [
+                            "dot",
+                            "dot2",
+                            "dot3"
+                        ],
+                        "example": {
+                            "dot": 6.25,
+                            "dot2": 6.25,
+                            "dot3": {
+                                "foo": 6.25
+                            }
+                        }
+                    },
+                    "dummyNestedArray": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "foo": {
+                                    "type": "string"
+                                },
+                                "bar": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "foo",
+                                "bar"
+                            ],
+                            "example": {
+                                "foo": "Lorem ipsum",
+                                "bar": "Lorem ipsum"
+                            }
+                        }
+                    },
+                    "dummyNestedArrayPrimitive": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
                     }
                 },
                 "required": [
                     "dummyInteger",
                     "dummyArray",
                     "dummyArrayInteger",
-                    "dummyArrayString"
+                    "dummyArrayString",
+                    "dummy",
+                    "dummyNestedArray",
+                    "dummyNestedArrayPrimitive"
                 ],
                 "example": {
                     "dummyInteger": 6,
@@ -167,7 +235,23 @@
                     "dummyMaximumValue": 1,
                     "dummyMaximumValueFloat": 1.25,
                     "dummyBackedEnum": "foo",
-                    "dummySpatieEnum": "foo"
+                    "dummySpatieEnum": "foo",
+                    "dummy": {
+                        "dot": 6.25,
+                        "dot2": 6.25,
+                        "dot3": {
+                            "foo": 6.25
+                        }
+                    },
+                    "dummyNestedArray": [
+                        {
+                            "foo": "Lorem ipsum",
+                            "bar": "Lorem ipsum"
+                        }
+                    ],
+                    "dummyNestedArrayPrimitive": [
+                        "Lorem ipsum"
+                    ]
                 }
             }
         },
