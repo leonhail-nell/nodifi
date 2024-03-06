@@ -62,8 +62,6 @@ describe('Quotes', () => {
     cy.get('[data-testid="page-quote-button"]').click();
     cy.contains('Quote Wizard').should('exist');
     cy.contains('Add New Template').should('exist');
-    cy.get('[data-testid="create-quote-back-button"]').should('exist');
-    cy.get('[data-testid="create-quote-back-button"]').click();
   });
 
   it('redirects to edit quote page', () => {
