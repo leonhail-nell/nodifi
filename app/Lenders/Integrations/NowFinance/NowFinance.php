@@ -334,7 +334,7 @@ trait NowFinance
             && $totalDebtAmount < $loan->lender_submission_fields->requiredLoanAmount->toInteger()
         ) {
             return [
-                'loan_amount' => $loan->lender->nowFinance->additionalLoanAmount->toInteger(),
+                'loan_amount' => $loan->lender->nowFinance->additionalLoanAmount->toFloat(),
                 'loan_purpose' => $loan->lender->nowFinance->additionalLoanPurpose,
                 'description' => $loan->lender->nowFinance->additionalDescription,
             ];

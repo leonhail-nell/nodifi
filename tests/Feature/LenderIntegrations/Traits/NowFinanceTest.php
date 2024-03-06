@@ -368,7 +368,7 @@ it('correctly returns value of lender specific field', function () {
     $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
     $payload = $accessSeeker->setPayload();
 
-    $this->assertSame(5000, $payload['additional_loan_purpose']['loan_amount']);
+    $this->assertSame(5000.0, $payload['additional_loan_purpose']['loan_amount']);
     $this->assertSame(AdditionalLoanPurpose::Other, $payload['additional_loan_purpose']['loan_purpose']);
     $this->assertSame('Education', $payload['additional_loan_purpose']['description']);
     $this->assertSame('Renovation', $payload['loan_purpose_description']);
@@ -432,7 +432,7 @@ it('correctly returns additional loan purpose', function () {
     $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
     $payload = $accessSeeker->setPayload();
 
-    $this->assertSame(5000, $payload['additional_loan_purpose']['loan_amount']);
+    $this->assertSame(5000.0, $payload['additional_loan_purpose']['loan_amount']);
     $this->assertSame(AdditionalLoanPurpose::Other, $payload['additional_loan_purpose']['loan_purpose']);
     $this->assertSame('Education', $payload['additional_loan_purpose']['description']);
 });
@@ -583,7 +583,45 @@ it('correctly returns total number of debts to be paid out yes', function () {
     $payload = $accessSeeker->setPayload();
 
     expect($payload['no_of_debts'])->toEqual(3);
-    expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(5300);
+    expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(5300.0);
+});
+
+it('correctly returns additional loan amount with decimal', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+
+    $application->loan->update([
+        'requested_required_loan_amount' => 10000,
+        'actual_required_loan_amount' => 10000,
+    ]);
+
+    $application->primaryApplicant()->liabilities()->save(
+        NodifiLiability::factory()->mortgageOwner()->make([
+            'amount_owing' => 541.45,
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+
+    $application->primaryApplicant()->liabilities()->save(
+        NodifiLiability::factory()->creditCard()->make([
+            'amount_owing' => 809.90,
+            'to_be_paid_out' => 'Yes',
+        ])
+    );
+
+    $application->loan->update([
+        'personal_loan_reason' => 'Debt Consolidation',
+        'lender' => [
+            'nowFinance' => [
+                'additionalLoanAmount' => 8648.65,
+            ],
+        ],
+    ]);
+
+    $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
+    $payload = $accessSeeker->setPayload();
+
+    expect($payload['no_of_debts'])->toEqual(2);
+    expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(8648.65);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {
