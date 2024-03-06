@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
@@ -36,7 +37,7 @@ it('identifies living expenses', function (callable $kind, bool $assertion): voi
     $this->assertSame($assertion, Expense::make(['kind_id' => $kind()])->isLivingExpenses());
 })->with('livingExpensesProvider');
 
-it('gets expense shared payment amount', function (?int $amount, float $expected) {
+it('gets people expense shared payment amount', function (?int $amount, float $expected) {
     /** @var \App\Models\Application\Expense $expense */
     $expense = Expense::factory()->creditCard()->create([
         'payment_amount' => $amount,
@@ -69,6 +70,93 @@ it('identifies if an expense has no related liability', function (): void {
 
     expect($expense->doesntHaveLiability())->toBeFalse();
 });
+
+it('gets people expense without shared payment amount', function (?int $amount, float $expected) {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->creditCard()->create([
+        'payment_amount' => $amount,
+    ]);
+
+    $expense->people()->save(
+        Person::factory()->make()
+    );
+
+    expect($expense->isShared())->toBeFalse();
+    expect($expense->shared_payment_amount)->toBe($expected);
+})->with([
+    'Null' => [null, 0.0],
+    '$0' => [0, 0.0],
+    '$2000' => [2000, 2000.0],
+    '$123' => [123, 123.0],
+]);
+
+it('gets business expense shared payment amount', function (?int $amount, float $expected) {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->creditCard()->create([
+        'payment_amount' => $amount,
+    ]);
+
+    $expense->businesses()->save(
+        Business::factory()->make()
+    );
+
+    $expense->businesses()->save(
+        Business::factory()->make()
+    );
+
+    expect($expense->businesses->count())->toBe(2);
+    expect($expense->shared_payment_amount)->toBe($expected);
+})->with([
+    'Null' => [null, 0.0],
+    '$0' => [0, 0.0],
+    '$2000' => [2000, 1000.0],
+    '$123' => [123, 61.5],
+]);
+
+it('gets business expense without shared payment amount', function (?int $amount, float $expected) {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->creditCard()->create([
+        'payment_amount' => $amount,
+    ]);
+
+    $expense->businesses()->save(
+        Business::factory()->make()
+    );
+
+    expect($expense->businesses->count())->toBe(1);
+    expect($expense->shared_payment_amount)->toBe($expected);
+})->with([
+    'Null' => [null, 0.0],
+    '$0' => [0, 0.0],
+    '$2000' => [2000, 2000.0],
+    '$123' => [123, 123.0],
+]);
+
+it('does split shared payment amount to the sum of related businesses and people', function (?int $amount, float $expected) {
+    /** @var \App\Models\Application\Expense $expense */
+    $expense = Expense::factory()->creditCard()->create([
+        'payment_amount' => $amount,
+    ]);
+
+    $expense->businesses()->saveMany([
+        Business::factory()->make(),
+        Business::factory()->make(),
+    ]);
+
+    $expense->people()->saveMany([
+        Person::factory()->make(),
+        Person::factory()->make(),
+    ]);
+
+    expect($expense->isShared())->toBeTrue();
+    expect($expense->businesses->count())->toBe(2);
+    expect($expense->shared_payment_amount)->toBe($expected);
+})->with([
+    'Null' => [null, 0.0],
+    '$0' => [0, 0.0],
+    '$2000' => [4000, 1000.0],
+    '$123' => [123, 30.75],
+]);
 
 dataset('livingExpensesProvider', function () {
     return [

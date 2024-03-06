@@ -307,7 +307,7 @@ class Expense extends Model
         return Attribute::make(
             get: fn () => Money::make($this->payment_amount)
                 ->toRational()
-                ->dividedBy($this->people->count())
+                ->dividedBy($this->people->count() + $this->businesses->count())
                 ->toMoney()
                 ->toFloat()
         );
