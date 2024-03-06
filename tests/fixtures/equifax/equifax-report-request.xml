@@ -1,0 +1,73 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-10.xsd" xmlns:scor="http://vedaxml.com/vxml2/score-seeker-v1-0.xsd">
+    <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
+        <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+            <wsse:UsernameToken>
+                <wsse:Username>dummy_user</wsse:Username>
+                <wsse:Password>dummy123!</wsse:Password>
+            </wsse:UsernameToken>
+        </wsse:Security>
+        <wsa:To>https://vedaxml.corp.dmz/sys2/soap11/score-seeker-v1-0</wsa:To>
+        <wsa:Action>http://vedaxml.com/score-seeker/EnquiryRequest</wsa:Action>
+    </soapenv:Header>
+    <soapenv:Body>
+        <scor:request>
+            <scor:enquiry-header>
+                <scor:client-reference>my-ref-101</scor:client-reference>
+                <scor:operator-id>I1N3</scor:operator-id>
+                <scor:operator-name>Adam Hills</scor:operator-name>
+                <scor:permission-type-code>XY</scor:permission-type-code>
+                <scor:product-data-level-code>C</scor:product-data-level-code>
+            </scor:enquiry-header>
+            <scor:score-type>
+                <scor:behavioural>
+                    <scor:requested-scores>
+                        <scor:scorecard-id>EM_2.0_XY_CR_B2C</scor:scorecard-id>
+                        <scor:scorecard-id>ONE_1.0_XY_CR_B2C</scor:scorecard-id>
+                    </scor:requested-scores>
+                    <scor:file-access>
+                        <scor:file-access-client-reference>SBehRef01</scor:file-access-client-reference>
+                    </scor:file-access>
+                </scor:behavioural>
+            </scor:score-type>
+            <scor:subject-identity>
+                <scor:current-name>
+                    <scor:family-name>Hunt</scor:family-name>
+                    <scor:first-given-name>Matthew</scor:first-given-name>
+                    <scor:other-given-name>Eales</scor:other-given-name>
+                </scor:current-name>
+                <scor:addresses>
+                    <scor:address type="C">
+                        <scor:unit-number>12</scor:unit-number>
+                        <scor:street-number>4</scor:street-number>
+                        <scor:street-name>Hunstman</scor:street-name>
+                        <scor:street-type>CTR</scor:street-type>
+                        <scor:suburb>Pyrmont</scor:suburb>
+                        <scor:state>NSW</scor:state>
+                        <scor:postcode>2011</scor:postcode>
+                        <scor:country-code>AUS</scor:country-code>
+                    </scor:address>
+                    <scor:address type="P">
+                        <scor:unit-number>1</scor:unit-number>
+                        <scor:street-number>85</scor:street-number>
+                        <scor:street-name>Walker</scor:street-name>
+                        <scor:street-type>ACCS</scor:street-type>
+                        <scor:suburb>Ultimo</scor:suburb>
+                        <scor:state>NSW</scor:state>
+                        <scor:postcode>2031</scor:postcode>
+                        <scor:country-code>AUS</scor:country-code>
+                    </scor:address>
+                </scor:addresses>
+                <scor:drivers-licence>
+                    <scor:number>758811G</scor:number>
+                </scor:drivers-licence>
+                <scor:gender-code>M</scor:gender-code>
+                <scor:date-of-birth>1970-01-26</scor:date-of-birth>
+                <scor:employment>
+                    <scor:employer type="C">
+                        <scor:name>DATA FISH PTY LTD</scor:name>
+                    </scor:employer>
+                </scor:employment>
+            </scor:subject-identity>
+        </scor:request>
+    </soapenv:Body>
+</soapenv:Envelope>

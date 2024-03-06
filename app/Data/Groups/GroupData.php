@@ -36,6 +36,7 @@ class GroupData extends Data
         #[DataCollectionOf(LenderData::class)]
         public readonly DataCollection $topSixLenders,
         public readonly ?GroupWidgetData $widget,
+        public readonly bool $canUseEquifax,
     ) {
     }
 
@@ -56,7 +57,8 @@ class GroupData extends Data
             $group->settings->theme->sidebarTextColour,
             self::getLogoUrl($group->settings->theme->logoPath),
             self::getLendersOrdered($group->settings->lenders->topSix),
-            $group->settings->widget
+            $group->settings->widget,
+            $group->settings->canUseEquifax
         );
     }
 

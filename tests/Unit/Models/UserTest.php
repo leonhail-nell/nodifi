@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Lenders\Integrations\NowFinance\Credentials\NowFinance;
 use App\Models\Application\Connector;
 use App\Models\Application\ConnectorType;
+use App\Models\Application\Group;
 use App\Nodifi\Enum\RoleName;
 use App\Role;
 use App\User;
@@ -137,6 +138,26 @@ it('correctly returns a users', function (
 
     $this->assertSame($expected, $user->name);
 })->with('usernameDataProvider');
+
+it('returns group id for equifax enabled user group', function () {
+    $user = User::factory()->create();
+
+    tap($group = Group::factory()->canUseEquifax()->create(), function ($group) use ($user) {
+        $user->groups()->attach($group);
+    });
+
+    expect($user->equifaxEnabledGroup())->toBe($group->id);
+});
+
+it('returns null if user has no equifax enabled group', function () {
+    $user = User::factory()->create();
+
+    tap($group = Group::factory()->cannotUseEquifax()->create(), function ($group) use ($user) {
+        $user->groups()->attach($group);
+    });
+
+    expect($user->equifaxEnabledGroup())->toBeNull();
+});
 
 dataset('usernameDataProvider', function () {
     yield 'All null' => [null, null, null, 'michael.scott'];

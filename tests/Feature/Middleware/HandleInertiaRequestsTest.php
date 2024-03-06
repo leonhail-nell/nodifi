@@ -149,6 +149,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                             'customerDiscountRate' => null,
                             'target' => null,
                         ],
+                        'canUseEquifax' => null,
                     ])
                     ->where('userSettings', [
                         'assetBroker' => null,

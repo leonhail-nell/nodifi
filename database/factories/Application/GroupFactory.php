@@ -61,6 +61,24 @@ class GroupFactory extends Factory
         ]);
     }
 
+    public function canUseEquifax()
+    {
+        return $this->state(fn () => [
+            'settings' => GroupSettingsData::fromArray([
+                'canUseEquifax' => true,
+            ]),
+        ]);
+    }
+
+    public function cannotUseEquifax()
+    {
+        return $this->state(fn () => [
+            'settings' => GroupSettingsData::fromArray([
+                'canUseEquifax' => false,
+            ]),
+        ]);
+    }
+
     public function withEmailTheme()
     {
         return $this->state(fn () => [

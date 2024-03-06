@@ -163,6 +163,11 @@ class Group extends Model implements LodataReadonly
         return $this->belongsTo(Theme::class);
     }
 
+    public function equifaxReports(): HasMany
+    {
+        return $this->hasMany(EquifaxReport::class);
+    }
+
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;
@@ -205,5 +210,10 @@ class Group extends Model implements LodataReadonly
         return $this->settings?->theme?->logoPath
             ? Storage::url($this->settings->theme->logoPath)
             : null;
+    }
+
+    public function isEquifaxEnabled(): bool
+    {
+        return $this->settings->canUseEquifax ?? false;
     }
 }

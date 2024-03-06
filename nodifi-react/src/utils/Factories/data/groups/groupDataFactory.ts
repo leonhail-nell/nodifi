@@ -19,6 +19,7 @@ class Factory extends BaseFactory<App.Data.Groups.GroupData> {
       logoUrl: '',
       topSixLenders: [],
       widget: null,
+      canUseEquifax: faker.datatype.boolean(),
     };
   }
 }

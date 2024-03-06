@@ -15,6 +15,7 @@ class GroupSettingsData extends Data implements Castable
         public GroupLenderData $lenders,
         public GroupWidgetData $widget,
         public bool $shouldCreateEngagement,
+        public bool $canUseEquifax,
     ) {
     }
 
@@ -25,6 +26,7 @@ class GroupSettingsData extends Data implements Castable
             GroupLenderData::fromArray($parameters['lenders'] ?? []),
             GroupWidgetData::fromArray($parameters['widget'] ?? []),
             $parameters['shouldCreateEngagement'] ?? false,
+            $parameters['canUseEquifax'] ?? false,
         );
     }
 

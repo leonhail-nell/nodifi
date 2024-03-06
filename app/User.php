@@ -7,6 +7,7 @@ use App\Lodata\LodataReadonly;
 use App\Models\Application\Application;
 use App\Models\Application\Commitment;
 use App\Models\Application\Connector;
+use App\Models\Application\EquifaxReport;
 use App\Models\Application\EventLog;
 use App\Models\Application\Group;
 use App\Models\Application\KycLookup;
@@ -223,6 +224,11 @@ class User extends Authenticatable implements LodataReadonly
     public function defaultGroup(): BelongsTo
     {
         return $this->belongsTo(Group::class);
+    }
+
+    public function equifaxReports(): HasMany
+    {
+        return $this->hasMany(EquifaxReport::class);
     }
 
     public static function foreignKeyName()
@@ -452,5 +458,10 @@ class User extends Authenticatable implements LodataReadonly
     public function scopeForGroup(Builder $query, int $groupId)
     {
         $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
+    }
+
+    public function equifaxEnabledGroup(): ?string
+    {
+        return $this->groups->first->isEquifaxEnabled()?->id;
     }
 }

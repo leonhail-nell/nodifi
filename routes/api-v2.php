@@ -9,6 +9,7 @@ use App\ApplicationForms\People\Controllers\GetPeopleController;
 use App\ApplicationForms\People\Controllers\GetPersonController;
 use App\ApplicationForms\People\Controllers\UpdatePersonController;
 use App\Enums\ClientApi\Scope;
+use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTa
 use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
+use App\Equifax\Controllers\EquifaxReportController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
@@ -35,6 +37,7 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\Http\Controllers\YTDWageCalculatorController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 Route::middleware([
     'request.identify',
@@ -94,6 +97,11 @@ Route::middleware([
 
             Route::get('brokerage-and-origination-invoice/suggested-target', SuggestedTargetController::class)
                 ->name('brokerage-and-origination-invoice.suggested-target');
+        });
+
+        Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->prefix('equifax')->name('equifax-reports.')->group(function () {
+            Route::resource('/', EquifaxReportController::class)
+                ->only(['index', 'store']);
         });
 
         Route::prefix('glass-guide')->name('glass-guide.')->group(function () {
