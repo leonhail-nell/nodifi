@@ -10,7 +10,7 @@ enum Status: string
 
     case Running = 'Running';
 
-    case Completed = 'Completed';
+    case Complete = 'Complete';
 
     case Failed = 'Failed';
 }

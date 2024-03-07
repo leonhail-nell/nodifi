@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers;
 
-use App\Equifax\Enums\FormRequest\ReportType;
+use App\Equifax\Enums\ReportType;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Group;
 use App\User;
@@ -72,7 +72,7 @@ it('can request for new seeker report', function () {
 
     $response = $this
         ->postJson(route('api.v2.equifax-reports.store'), [
-            'report_type' => ReportType::WhatIf,
+            'report_type' => ReportType::ScoreSeeker,
             'description' => 'I have made this',
         ])
         ->assertCreated();

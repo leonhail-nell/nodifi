@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Requests;
 
-use App\Equifax\Enums\FormRequest\ReportType;
+use App\Equifax\Enums\ReportType;
 use App\Models\Application\EquifaxReport;
 use App\OpenApi\Builders\PropertiesBuilder;
 use App\OpenApi\Contracts\HasOpenApiSchema;
@@ -39,7 +39,7 @@ class StoreEquifaxReportRequest extends FormRequest implements HasOpenApiSchema
         return OpenApi::schema(
             class_basename(static::class),
             function (PropertiesBuilder $builder) {
-                $builder->body('report_type')->string()->example(ReportType::WhatIf->value)->required();
+                $builder->body('report_type')->string()->example(ReportType::ScoreSeeker->value)->required();
                 $builder->body('description')->string()->example('This is a sample description');
             }
         );

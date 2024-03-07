@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Equifax\Enums\FormRequest;
+namespace App\Equifax\Enums;
 
-enum ReportType: string
+enum ScoreSeekerReportType: string
 {
     case WhatIf = 'What If';
 

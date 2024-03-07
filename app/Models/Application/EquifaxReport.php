@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Equifax\Enums\FormRequest\ReportType;
+use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Model;
 use App\User;
