@@ -9,6 +9,7 @@ export * from './loans';
 export * from './masterscaleRange';
 export * from './modal';
 export * from './motion';
+export * from './navigation';
 export * from './people';
 export * from './preferences';
 export * from './quotes';

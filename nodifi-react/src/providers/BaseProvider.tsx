@@ -1,4 +1,4 @@
-import { HttpClientProvider } from '@/providers';
+import { HttpClientProvider, LayoutProvider } from '@/providers';
 import { ThemeProvider } from '@/themes';
 import { NodifiClient } from '@/utils';
 import '@fontsource/inter/100.css';
@@ -16,7 +16,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { ReactNode, createContext, useState } from 'react';
 import '../i18n';
-import { LayoutProvider } from './LayoutProvider';
 
 interface BaseProvidersInterface {
   baseUrl: string;

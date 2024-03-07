@@ -27,7 +27,10 @@ export const Company: Story = {
       id: '5-2',
       name: 'Company',
     },
-    partKindName: 'Trustee',
+    partKind: {
+      id: '3-13',
+      name: 'Trustee',
+    },
   },
 };
 
@@ -39,7 +42,10 @@ export const Partnership: Story = {
       id: '5-3',
       name: 'Partnership',
     },
-    partKindName: 'Primary Borrower',
+    partKind: {
+      id: '3-2',
+      name: 'Primary Borrower',
+    },
   },
 };
 
@@ -51,7 +57,10 @@ export const Trust: Story = {
       id: '5-4',
       name: 'Trust',
     },
-    partKindName: 'Trustee',
+    partKind: {
+      id: '3-13',
+      name: 'Trustee',
+    },
   },
 };
 
@@ -64,7 +73,10 @@ export const Individual: Story = {
       id: '5-1',
       name: 'Individual',
     },
-    partKindName: 'Director',
+    partKind: {
+      id: '3-4',
+      name: 'Director',
+    },
   },
 };
 

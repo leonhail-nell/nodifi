@@ -8,5 +8,5 @@ export interface NavBarNodeProps extends StackProps {
   email?: string;
   mobileNumber?: string;
   kind?: App.Data.KindData;
-  partKindName?: string;
+  partKind?: App.Data.KindData;
 }

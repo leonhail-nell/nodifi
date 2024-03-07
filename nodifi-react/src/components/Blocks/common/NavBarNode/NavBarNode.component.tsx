@@ -28,7 +28,7 @@ export const NavBarNode = ({
   mobileNumber,
   email,
   kind,
-  partKindName,
+  partKind,
   heading = false,
   ...rest
 }: NavBarNodeProps) => {
@@ -110,7 +110,7 @@ export const NavBarNode = ({
                 color: theme.palette.primary.contrastText,
               })}
             >
-              {partKindName}
+              {partKind?.name}
             </Typography>
           </Stack>
         )}

@@ -1,5 +1,6 @@
+import { LoanTypeWithCommercial } from '@/constants';
 import { PreferencesAndPriorities } from '@/features';
-import { SecuritiesFactory } from '@/utils/Factories';
+import { ApplicationDataFactory } from '@/utils/Factories';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
@@ -31,7 +32,7 @@ export const Default: Story = {
   parameters: {
     mocks: [
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
-        return HttpResponse.json(SecuritiesFactory.createMany(5));
+        return HttpResponse.json({ ...ApplicationDataFactory.create(), type: LoanTypeWithCommercial.ConsumerAsset });
       }),
     ],
   },
