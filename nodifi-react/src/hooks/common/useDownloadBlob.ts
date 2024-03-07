@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export type AllowedFormat = 'pdf' | 'docx';
 
-export const useDownloadBlob = (blob: string, name: string, format: AllowedFormat = 'pdf') => {
+export const useDownloadBlob = (blob: string | Blob, name: string, format: AllowedFormat = 'pdf') => {
   const [download, setDownload] = useState(false);
 
   if (!name && !format) {
@@ -14,8 +14,8 @@ export const useDownloadBlob = (blob: string, name: string, format: AllowedForma
   }, []);
 
   useEffect(() => {
+    const url = window.URL.createObjectURL(new Blob([blob]));
     if (download) {
-      const url = window.URL.createObjectURL(new Blob([blob]));
       const link = document.createElement('a');
       link.href = url;
       link.setAttribute('download', `${name}.${format}`);
@@ -24,12 +24,7 @@ export const useDownloadBlob = (blob: string, name: string, format: AllowedForma
       document.body.removeChild(link);
       setDownload(false);
     }
-
-    return () => {
-      if (blob) {
-        return window.URL.revokeObjectURL(blob);
-      }
-    };
+    return () => window.URL.revokeObjectURL(url);
   }, [blob, name, format, download, setDownload]);
 
   return generate;

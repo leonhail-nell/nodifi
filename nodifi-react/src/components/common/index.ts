@@ -16,6 +16,7 @@ export * from './NavigationMobile';
 export * from './NavigationSidebar';
 export * from './Page';
 export * from './PageLoader';
+export * from './PdfEmbed';
 export * from './Popups';
 export * from './PrioritySelector';
 export * from './ReactWrapper';
