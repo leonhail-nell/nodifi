@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\RoleTree\Data\Responses;
+
+use App\Data\Data;
+use App\Data\KindData;
+use App\Models\Application\Person;
+
+class PersonEntityData extends Data
+{
+    public function __construct(
+        public string $id,
+        public KindData $kind,
+        public string $name,
+        public string $phone,
+        public string $email,
+    ) {
+    }
+
+    public static function fromPerson(Person $person): self
+    {
+        return new static(
+            id: (string) $person->id,
+            kind: KindData::from($person->kind),
+            name: $person->name ?: '',
+            phone: $person->mobile_phone ?: $person->other_phone ?: '',
+            email: $person->email ?: ''
+        );
+    }
+}

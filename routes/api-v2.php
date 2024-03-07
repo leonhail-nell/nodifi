@@ -13,6 +13,7 @@ use App\ApplicationForms\People\Controllers\GetPeopleController;
 use App\ApplicationForms\People\Controllers\GetPersonController;
 use App\ApplicationForms\People\Controllers\UpdateAddressController;
 use App\ApplicationForms\People\Controllers\UpdatePersonController;
+use App\ApplicationForms\RoleTree\Controllers\GetRoleTreeController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\EquifaxReportController;
 use App\Features\Equifax;
@@ -90,6 +91,10 @@ Route::middleware([
                     Route::post('{person:id}/addresses', CreateAddressController::class)->name('addresses.store');
                     Route::patch('{person:id}/addresses/{occupancy:id}', UpdateAddressController::class)->name('addresses.update');
                     Route::delete('{person:id}/addresses/{occupancy:id}', DeleteAddressController::class)->name('addresses.destroy');
+                });
+
+                Route::prefix('role-tree')->name('role-tree.')->group(function () {
+                    Route::get('/', GetRoleTreeController::class)->name('index');
                 });
             });
         });

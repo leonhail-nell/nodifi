@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     'resource' => 'parts',
 
     // Head
@@ -18,4 +17,6 @@ return [
     ['id' => '11', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Reference - Landlord'],
     ['id' => '12', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Reference - Personal'],
     ['id' => '13', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Trustee'],
+    ['id' => '14', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Key Contact'],
+    ['id' => '15', 	'active' => 1, 	'parent_kind_id' => '1', 	'name' => 'Special Purpose Vehicle'],
 ];

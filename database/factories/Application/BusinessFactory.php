@@ -97,6 +97,13 @@ class BusinessFactory extends Factory
         );
     }
 
+    public function trust()
+    {
+        return $this->state(fn () => [
+            'kind_id' => (string) BusinessKind::trust(),
+        ]);
+    }
+
     public function lmgaf()
     {
         return $this->state(fn () => [
