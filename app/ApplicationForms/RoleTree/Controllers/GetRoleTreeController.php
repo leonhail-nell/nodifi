@@ -14,7 +14,7 @@ use App\OpenApi\Attributes\Tag;
 class GetRoleTreeController extends Controller
 {
     #[Operation('Get Role Tree')]
-    #[Tag('Application Forms')]
+    #[Tag('Application Steps')]
     #[Response(RoleTreeData::class)]
     public function __invoke(Application $application)
     {

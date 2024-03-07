@@ -16,7 +16,7 @@ use Illuminate\Http\Response as HttpResponse;
 class DeleteAddressController extends Controller
 {
     #[Operation('Delete Address')]
-    #[Tag('Application Forms')]
+    #[Tag('Application Steps')]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Person $person, Occupancy $occupancy)
     {

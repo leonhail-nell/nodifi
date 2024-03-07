@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\Data\Addresses;
 
 use App\ApplicationForms\People\Data\Responses\OccupancyData;
-use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
@@ -22,7 +21,6 @@ use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
-use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class)
     ->group('ApplicationForms');
@@ -66,8 +64,6 @@ describe('the update address for application form endpoint', function () {
     });
 
     it('updates an address', function () {
-        withoutExceptionHandling();
-
         patchJson(
             uri: route('api.v2.applications.forms.people.addresses.update', [
                 'application' => $this->application->guid,
@@ -100,12 +96,11 @@ describe('the update address for application form endpoint', function () {
                 expect($response->json('expenseDetails.paymentAmount.value'))->toBe('125.46');
                 expect($response->json('liabilityDetails.amountOwing.value'))->toBe('126.45');
 
-                expect($address = Address::first())
+                expect($address = $this->occupancy->refresh()->address)
                     ->street_number->toBe('1234');
 
                 expect(Occupancy::first())
                     ->application_id->toBe($this->application->id)
-                    ->address_id->toBe($address->id)
                     ->person_id->toBe($this->person->id)
                     ->occupancy_situation->toBe(OccupancySituation::current()->value);
 
@@ -180,7 +175,7 @@ describe('the update address for application form endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response->json('address.streetNumber'))->toBe('');
-                expect(Address::first())->street_number->toBeNull();
+                expect($this->occupancy->address)->street_number->toBeNull();
             });
     });
 });

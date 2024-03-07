@@ -20,7 +20,7 @@ use Illuminate\Http\Response as HttpResponse;
 class UpdateAddressController extends Controller
 {
     #[Operation('Update Address')]
-    #[Tag('Application Forms')]
+    #[Tag('Application Steps')]
     #[Request(UpdateAddressRequest::class)]
     #[Response(OccupancyData::class)]
     public function __invoke(

@@ -19,7 +19,7 @@ use Illuminate\Http\Response as HttpResponse;
 class CreateAddressController extends Controller
 {
     #[Operation('Create Address')]
-    #[Tag('Application Forms')]
+    #[Tag('Application Steps')]
     #[Request(UpdateAddressRequest::class)]
     #[Response(OccupancyData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(
