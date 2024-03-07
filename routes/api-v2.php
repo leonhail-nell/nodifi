@@ -2,11 +2,14 @@
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
+use App\ApplicationForms\People\Controllers\CreateAddressController;
+use App\ApplicationForms\People\Controllers\DeleteAddressController;
 use App\ApplicationForms\People\Controllers\GetAddressController;
 use App\ApplicationForms\People\Controllers\GetAddressesController;
 use App\ApplicationForms\People\Controllers\GetAddressesForPersonController;
 use App\ApplicationForms\People\Controllers\GetPeopleController;
 use App\ApplicationForms\People\Controllers\GetPersonController;
+use App\ApplicationForms\People\Controllers\UpdateAddressController;
 use App\ApplicationForms\People\Controllers\UpdatePersonController;
 use App\Enums\ClientApi\Scope;
 use App\Features\Equifax;
@@ -70,9 +73,13 @@ Route::middleware([
                     Route::get('/', GetPeopleController::class)->name('index');
                     Route::get('/addresses', GetAddressesController::class)->name('addresses');
                     Route::get('/addresses/{occupancy:id}', GetAddressController::class)->name('address');
-                    Route::get('{person:id}', GetPersonController::class)->name('person');
-                    Route::patch('{person:id}', UpdatePersonController::class)->name('person.edit');
-                    Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('person.addresses');
+
+                    Route::get('{person:id}', GetPersonController::class)->name('show');
+                    Route::patch('{person:id}', UpdatePersonController::class)->name('store');
+                    Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('addresses.index');
+                    Route::patch('{person:id}/addresses', CreateAddressController::class)->name('addresses.store');
+                    Route::post('{person:id}/addresses/{occupancy:id}', UpdateAddressController::class)->name('addresses.update');
+                    Route::delete('{person:id}/addresses/{occupancy:id}', DeleteAddressController::class)->name('addresses.destroy');
                 });
             });
         });

@@ -55,6 +55,8 @@ class Occupancy extends Model
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
+        'person_id' => 'string',
+        'address_id' => 'string',
         'start_date' => 'datetime:Y-m-d',
         'end_date' => 'datetime:Y-m-d',
         'residential_situation' => 'string',

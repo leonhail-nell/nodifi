@@ -11,9 +11,9 @@ use Spatie\LaravelData\Optional;
 class UpdateIncomeData extends Data
 {
     public function __construct(
-        public string|null|Optional $kind_id,
-        public string|null|Optional $start_date,
-        public string|null|Optional $employment_job_status,
+        public Optional|string|null $kind_id,
+        public Optional|string|null $start_date,
+        public Optional|string|null $employment_job_status,
     ) {
     }
 

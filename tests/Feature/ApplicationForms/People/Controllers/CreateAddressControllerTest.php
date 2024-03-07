@@ -1,0 +1,157 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\ApplicationForms\Data\Addresses;
+
+use App\ApplicationForms\People\Data\Responses\OccupancyData;
+use App\Models\Application\Address;
+use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
+use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Enum\Values\Frequency;
+use App\Nodifi\Enum\Values\OccupancySituation;
+use App\Nodifi\Enum\Values\ResidentialSituation;
+use App\Nodifi\Enum\Values\State;
+use Illuminate\Support\Facades\Date;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\patchJson;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    Date::setTestNow('2023-08-02');
+
+    $this->actor = $this->resolveActor('admin');
+
+    $this->application = Application::factory()->create([
+        'guid' => 'abcd-efgh',
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    $this->application->people()->save(
+        $this->person = Person::factory()->withPaygIncome()->create([
+            'id' => 5678,
+        ])
+    );
+});
+
+describe('the create address for application form endpoint', function () {
+    it('authenticates the endpoint', function () {
+        patchJson(route('api.v2.applications.forms.people.addresses.store', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]))
+            ->assertUnauthorized();
+    });
+
+    it('authorises the endpoint', function () {
+        patchJson(route('api.v2.applications.forms.people.addresses.store', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [], $this->authenticateAs($this->resolveActor('user')))
+            ->assertForbidden();
+    });
+
+    it('creates an address', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'address' => [
+                    'streetNumber' => '1234',
+                ],
+                'assetDetails' => [
+                    'assetValue' => '124.455',
+                ],
+                'expenseDetails' => [
+                    'paymentAmount' => '125.465',
+                ],
+                'liabilityDetails' => [
+                    'amountOwing' => '126.45',
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response->json('type'))->toBe(OccupancySituation::current()->value);
+                expect($response->json('situation'))->toBe(ResidentialSituation::mortgageOwnerOccupied()->value);
+                expect($response->json('address.streetNumber'))->toBe('1234');
+                expect($response->json('assetDetails.assetValue.value'))->toBe('124.46');
+                expect($response->json('expenseDetails.paymentAmount.value'))->toBe('125.46');
+                expect($response->json('liabilityDetails.amountOwing.value'))->toBe('126.45');
+
+                expect($address = Address::first())
+                    ->street_number->toBe('1234');
+
+                expect(Occupancy::first())
+                    ->application_id->toBe($this->application->id)
+                    ->address_id->toBe($address->id)
+                    ->person_id->toBe($this->person->id)
+                    ->occupancy_situation->toBe(OccupancySituation::current()->value);
+
+                expect(Asset::first())
+                    ->asset_value->toBe(124.46);
+
+                expect(Expense::first())
+                    ->payment_amount->toBe(125.46);
+
+                expect(Liability::first())
+                    ->amount_owing->toBe(126.45);
+            });
+    });
+
+    it('creates an address with every field', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => OccupancySituation::current()->value,
+                'situation' => ResidentialSituation::mortgageOwnerOccupied()->value,
+                'startDate' => '2020-06-24',
+                'endDate' => '2022-06-24',
+                'address' => [
+                    'streetNumber' => '123',
+                    'streetName' => 'Fake',
+                    'streetType' => 'Street',
+                    'suburb' => 'Springfield',
+                    'postcode' => '0000',
+                    'state' => State::southAustralia()->value,
+                    'country' => Country::australia()->value,
+                ],
+                'assetDetails' => [
+                    'assetValue' => '124.455',
+                ],
+                'expenseDetails' => [
+                    'paymentAmount' => '125.465',
+                    'paymentFrequency' => Frequency::weekly()->value,
+                ],
+                'liabilityDetails' => [
+                    'financialInstitution' => FinancialInstitution::AMS()->value,
+                    'otherInstitution' => 'Foobar',
+                    'amountOwing' => '126.45',
+                    'amountFinanced' => '800.01',
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(OccupancyData::class);
+            });
+    });
+});

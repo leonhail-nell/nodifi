@@ -63,9 +63,11 @@ class AppServiceProvider extends ServiceProvider
             return URL::signedRoute($name, $parameters, $expiration, $absolute);
         });
 
-        Request::macro('optional', function (string $key) {
+        Request::macro('optional', function (string $key, callable $mappingFn = null) {
+            $mappingFn = $mappingFn ?: fn ($value) => $value;
+
             /** @var \Illuminate\Http\Request $this */
-            return $this->has($key) ? $this->input($key) : Optional::create();
+            return $this->has($key) ? $mappingFn($this->input($key)) : Optional::create();
         });
 
         $this->app->register(ParallelTestingProvider::class);

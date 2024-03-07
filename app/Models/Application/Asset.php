@@ -293,6 +293,14 @@ class Asset extends Model implements Nameable
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
 
+    public function scopeForPersonAndAddress(Builder $query, Person $person, Address $address)
+    {
+        $query
+            ->where('address_id', $address->id)
+            ->where('application_id', $address->application_id)
+            ->whereHas('people', fn ($query) => $query->where('id', $person->id));
+    }
+
     protected function description(): Attribute
     {
         return Attribute::make(

@@ -45,7 +45,7 @@ beforeEach(function () {
 
 describe('the update person controller endpoint', function () {
     it('authenticates the endpoint', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]))
@@ -53,7 +53,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('authorises the endpoint', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [], $this->authenticateAs($this->resolveActor('user')))
@@ -61,7 +61,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('fails when the person id is invalid', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => 'not-an-id',
         ]), [], $this->authenticateAsActor())
@@ -69,7 +69,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates a field on the person record and returns the updated record', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -86,7 +86,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates a field on the person record to null and returns the updated record', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -107,7 +107,7 @@ describe('the update person controller endpoint', function () {
             'first_name' => 'James',
         ]);
 
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -122,7 +122,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates all fields on the person record', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -201,7 +201,7 @@ describe('the update person controller endpoint', function () {
     it('updates income fields with no income present', function () {
         $this->person->incomes()->delete();
 
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -223,7 +223,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('sets all fields on the person record to null', function () {
-        patchJson(route('api.v2.applications.forms.people.person.edit', [
+        patchJson(route('api.v2.applications.forms.people.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [

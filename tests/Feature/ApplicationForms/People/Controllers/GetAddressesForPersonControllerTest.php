@@ -30,7 +30,7 @@ beforeEach(function () {
 
 describe('the get addresses for person controller endpoint', function () {
     it('authenticates the endpoint', function () {
-        getJson(route('api.v2.applications.forms.people.person.addresses', [
+        getJson(route('api.v2.applications.forms.people.addresses.index', [
             'application' => $this->application->guid,
             'person' => $this->application->people->first()->id,
         ]))
@@ -39,7 +39,7 @@ describe('the get addresses for person controller endpoint', function () {
 
     it('authorises the endpoint', function () {
         getJson(
-            route('api.v2.applications.forms.people.person.addresses', [
+            route('api.v2.applications.forms.people.addresses.index', [
                 'application' => $this->application->guid,
                 'person' => $this->application->people->first()->id,
             ]),
@@ -50,7 +50,7 @@ describe('the get addresses for person controller endpoint', function () {
 
     it('handles missing person', function () {
         getJson(
-            route('api.v2.applications.forms.people.person.addresses', [
+            route('api.v2.applications.forms.people.addresses.index', [
                 'application' => $this->application->guid,
                 'person' => 'bleh',
             ]),
@@ -61,7 +61,7 @@ describe('the get addresses for person controller endpoint', function () {
 
     it('returns people data in the correct format', function () {
         getJson(
-            route('api.v2.applications.forms.people.person.addresses', [
+            route('api.v2.applications.forms.people.addresses.index', [
                 'application' => $this->application->guid,
                 'person' => $this->application->people->first()->id,
             ]),

@@ -246,4 +246,12 @@ class Liability extends Model
     {
         $query->where(fn ($query) => $query->whereHas('people', fn ($query) => $query->has('parentParts')));
     }
+
+    public function scopeForPersonAndAsset(Builder $query, Person $person, Asset $asset)
+    {
+        $query
+            ->where('application_id', $person->application_id)
+            ->whereHas('people', fn ($query) => $query->where('id', $person->id))
+            ->whereHas('assets', fn ($query) => $query->where('id', $asset?->id));
+    }
 }

@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\Data\Models;
+
+use App\ApplicationForms\People\Requests\UpdateAddressRequest;
+use App\Data\Data;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
+use Spatie\LaravelData\Optional;
+
+class UpdateOccupancyData extends Data
+{
+    public function __construct(
+        public Optional|string|null $occupancy_situation,
+        public Optional|string|null $residential_situation,
+        public CarbonInterface|Optional|null $start_date,
+        public CarbonInterface|Optional|null $end_date,
+    ) {
+    }
+
+    public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
+    {
+        return new static(
+            occupancy_situation: $request->optional('type'),
+            residential_situation: $request->optional('situation'),
+            start_date: $request->optional(
+                'startDate',
+                fn ($value) => Date::parse($value)
+            ),
+            end_date: $request->optional(
+                'endDate',
+                fn ($value) => Date::parse($value)
+            )
+        );
+    }
+}

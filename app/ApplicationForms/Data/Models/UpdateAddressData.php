@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\Data\Models;
+
+use App\ApplicationForms\People\Requests\UpdateAddressRequest;
+use App\Data\Data;
+use Spatie\LaravelData\Optional;
+
+class UpdateAddressData extends Data
+{
+    public function __construct(
+        public Optional|string|null $street_number,
+        public Optional|string|null $street_name,
+        public Optional|string|null $street_type,
+        public Optional|string|null $suburb,
+        public Optional|string|null $state,
+        public Optional|string|null $postcode,
+        public Optional|string|null $country,
+    ) {
+    }
+
+    public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
+    {
+        return new static(
+            street_number: $request->optional('address.streetNumber'),
+            street_name: $request->optional('address.streetName'),
+            street_type: $request->optional('address.streetType'),
+            suburb: $request->optional('address.suburb'),
+            postcode: $request->optional('address.postcode'),
+            state: $request->optional('address.state'),
+            country: $request->optional('address.country')
+        );
+    }
+}
