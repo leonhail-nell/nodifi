@@ -37,8 +37,8 @@ export const AddressField = ({ name = ADDRESS_FIELD_DEFAULT, label = 'Address', 
     [setValue, name]
   );
 
-  const currentSelectionId = watch('address.placeId', '') ?? '';
-  const currentSelectionFull = watch('address.fullAddress', '') ?? '';
+  const currentSelectionId = watch(`${name}.placeId`, '') ?? '';
+  const currentSelectionFull = watch(`${name}.fullAddress`, '') ?? '';
 
   return (
     <FieldWrapper

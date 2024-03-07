@@ -2,6 +2,7 @@ export * from './YTDCalculator';
 export * from './abn';
 export * from './bas';
 export * from './common';
+export * from './equifax';
 export * from './filter';
 export * from './loans';
 export * from './logos';
