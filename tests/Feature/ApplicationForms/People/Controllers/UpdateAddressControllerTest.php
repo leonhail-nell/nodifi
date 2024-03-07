@@ -21,7 +21,7 @@ use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-use function Pest\Laravel\postJson;
+use function Pest\Laravel\patchJson;
 use function Pest\Laravel\withoutExceptionHandling;
 
 uses(TenantedTestCase::class)
@@ -45,7 +45,7 @@ beforeEach(function () {
 
 describe('the update address for application form endpoint', function () {
     it('authenticates the endpoint', function () {
-        postJson(route('api.v2.applications.forms.people.addresses.update', [
+        patchJson(route('api.v2.applications.forms.people.addresses.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
             'occupancy' => $this->occupancy->id,
@@ -54,18 +54,21 @@ describe('the update address for application form endpoint', function () {
     });
 
     it('authorises the endpoint', function () {
-        postJson(route('api.v2.applications.forms.people.addresses.update', [
-            'application' => $this->application->guid,
-            'person' => $this->person->id,
-            'occupancy' => $this->occupancy->id,
-        ]), [], $this->authenticateAs($this->resolveActor('user')))
+        patchJson(
+            uri: route('api.v2.applications.forms.people.addresses.update', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+                'occupancy' => $this->occupancy->id,
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user'))
+        )
             ->assertForbidden();
     });
 
     it('updates an address', function () {
         withoutExceptionHandling();
 
-        postJson(
+        patchJson(
             uri: route('api.v2.applications.forms.people.addresses.update', [
                 'application' => $this->application->guid,
                 'person' => $this->person->id,
@@ -118,7 +121,7 @@ describe('the update address for application form endpoint', function () {
     });
 
     it('updates an address with every field', function () {
-        postJson(
+        patchJson(
             uri: route('api.v2.applications.forms.people.addresses.update', [
                 'application' => $this->application->guid,
                 'person' => $this->person->id,
@@ -161,7 +164,7 @@ describe('the update address for application form endpoint', function () {
     });
 
     it('updates an address with a null value', function () {
-        postJson(
+        patchJson(
             uri: route('api.v2.applications.forms.people.addresses.update', [
                 'application' => $this->application->guid,
                 'person' => $this->person->id,

@@ -87,8 +87,8 @@ Route::middleware([
                     Route::get('{person:id}', GetPersonController::class)->name('show');
                     Route::patch('{person:id}', UpdatePersonController::class)->name('store');
                     Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('addresses.index');
-                    Route::patch('{person:id}/addresses', CreateAddressController::class)->name('addresses.store');
-                    Route::post('{person:id}/addresses/{occupancy:id}', UpdateAddressController::class)->name('addresses.update');
+                    Route::post('{person:id}/addresses', CreateAddressController::class)->name('addresses.store');
+                    Route::patch('{person:id}/addresses/{occupancy:id}', UpdateAddressController::class)->name('addresses.update');
                     Route::delete('{person:id}/addresses/{occupancy:id}', DeleteAddressController::class)->name('addresses.destroy');
                 });
             });

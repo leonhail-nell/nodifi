@@ -21,7 +21,7 @@ use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
-use function Pest\Laravel\patchJson;
+use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
     ->group('ApplicationForms');
@@ -45,7 +45,7 @@ beforeEach(function () {
 
 describe('the create address for application form endpoint', function () {
     it('authenticates the endpoint', function () {
-        patchJson(route('api.v2.applications.forms.people.addresses.store', [
+        postJson(route('api.v2.applications.forms.people.addresses.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]))
@@ -53,15 +53,18 @@ describe('the create address for application form endpoint', function () {
     });
 
     it('authorises the endpoint', function () {
-        patchJson(route('api.v2.applications.forms.people.addresses.store', [
-            'application' => $this->application->guid,
-            'person' => $this->person->id,
-        ]), [], $this->authenticateAs($this->resolveActor('user')))
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            headers: $this->authenticateAs($this->resolveActor('user'))
+        )
             ->assertForbidden();
     });
 
     it('creates an address', function () {
-        patchJson(
+        postJson(
             uri: route('api.v2.applications.forms.people.addresses.store', [
                 'application' => $this->application->guid,
                 'person' => $this->person->id,
@@ -114,7 +117,7 @@ describe('the create address for application form endpoint', function () {
     });
 
     it('creates an address with every field', function () {
-        patchJson(
+        postJson(
             uri: route('api.v2.applications.forms.people.addresses.store', [
                 'application' => $this->application->guid,
                 'person' => $this->person->id,
