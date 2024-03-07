@@ -3,6 +3,7 @@
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
 use App\ApplicationForms\People\Controllers\CreateAddressController;
 use App\ApplicationForms\People\Controllers\DeleteAddressController;
 use App\ApplicationForms\People\Controllers\GetAddressController;
@@ -71,6 +72,10 @@ Route::middleware([
 
                     Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
                         Route::delete('{person:id}', DeleteKeyContactController::class)->name('destroy');
+                    });
+
+                    Route::prefix('business')->name('business.')->group(function () {
+                        Route::patch('{business:id}/make-primary', ChangePrimaryBorrowerController::class)->name('make-primary');
                     });
                 });
 
