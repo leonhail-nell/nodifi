@@ -2,6 +2,7 @@
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
+use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
 use App\ApplicationForms\People\Controllers\CreateAddressController;
 use App\ApplicationForms\People\Controllers\DeleteAddressController;
 use App\ApplicationForms\People\Controllers\GetAddressController;
@@ -12,6 +13,7 @@ use App\ApplicationForms\People\Controllers\GetPersonController;
 use App\ApplicationForms\People\Controllers\UpdateAddressController;
 use App\ApplicationForms\People\Controllers\UpdatePersonController;
 use App\Enums\ClientApi\Scope;
+use App\Equifax\Controllers\EquifaxReportController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
@@ -27,7 +29,6 @@ use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTa
 use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
-use App\Equifax\Controllers\EquifaxReportController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
@@ -67,6 +68,10 @@ Route::middleware([
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
                     Route::get('/', GetEnquiryController::class)->name('index');
+
+                    Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
+                        Route::delete('{person:id}', DeleteKeyContactController::class)->name('destroy');
+                    });
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {
