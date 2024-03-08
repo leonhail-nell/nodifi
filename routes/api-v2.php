@@ -1,6 +1,8 @@
 <?php
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
+use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
@@ -70,6 +72,7 @@ Route::middleware([
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
                     Route::get('/', GetEnquiryController::class)->name('index');
+                    Route::get('/commercial-entities', GetCommercialEntitiesController::class)->name('commercial-entities');
 
                     Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
                         Route::delete('{person:id}', DeleteKeyContactController::class)->name('destroy');
@@ -174,6 +177,7 @@ Route::middleware([
         });
 
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
+        Route::get('/commercial-lenders', GetCommercialLendersController::class)->name('commercial-lenders');
         Route::resource('connector-types', ConnectorTypesController::class)->only('index');
         Route::resource('connectors', ConnectorsController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::post('servicing-calculator', CalculateServiceability::class)->name('servicing-calculator.calculate');

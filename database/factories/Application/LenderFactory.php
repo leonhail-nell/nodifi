@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Enums\LenderFeature;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\LenderSubmission;
@@ -38,5 +39,15 @@ class LenderFactory extends Factory
                 LenderQuoteAlgorithm::factory()->make()
             );
         });
+    }
+
+    public function withCommercialLenderFeature()
+    {
+        return $this->state(fn () => [
+            'features' => $this->faker->randomElement([
+                LenderFeature::CommercialSecured,
+                LenderFeature::CommercialUnsecured,
+            ]),
+        ]);
     }
 }
