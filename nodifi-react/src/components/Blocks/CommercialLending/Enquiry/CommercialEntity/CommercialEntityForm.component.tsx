@@ -6,13 +6,13 @@ import {
   LayoutGridItem,
   MaskedNumberField,
 } from '@/components';
-import { DateFormat, entityTypeOptions, industryOptions } from '@/constants';
+import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { Autocomplete, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const CommercialEntityForm = () => {
+export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean }) => {
   const {
     formState: { errors },
     control,
@@ -21,6 +21,8 @@ export const CommercialEntityForm = () => {
   } = useFormContext<CommercialEntitySchemaType>();
 
   const entityType = watch('entityType');
+
+  const typeOptions = isTrust ? trustEntityTypeOptions : entityTypeOptions;
 
   return (
     <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -40,9 +42,9 @@ export const CommercialEntityForm = () => {
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  value={entityTypeOptions.find((o) => o.value === value) ?? null}
+                  value={typeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={entityTypeOptions}
+                  options={typeOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}

@@ -9,10 +9,6 @@ import { Button, FormHelperText } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-export type AddressField = {
-  address: AddressFieldFormSchemaType;
-};
-
 const ADDRESS_FIELD_DEFAULT = 'address';
 
 export interface AddressFieldProps extends FieldWrapperProps {

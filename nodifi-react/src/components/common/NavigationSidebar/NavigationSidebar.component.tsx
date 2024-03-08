@@ -55,6 +55,14 @@ export const NavigationSidebar = ({ application, node }: NavigationSidebarProps)
       {node && (
         <NavBarNode
           title={node.fullname || node.registeredBusinessName}
+          data={{
+            kindId: node.kind?.id || '',
+            kindName: node.kind?.name || '',
+            partKindId: node.parentPartKind?.id || '',
+            partKindName: node.parentPartKind?.name || '',
+            nodeId: node.id,
+          }}
+          minHeight={0}
           abn={node.abnNumber}
           acn={node.acnNumber}
           email={node.email}

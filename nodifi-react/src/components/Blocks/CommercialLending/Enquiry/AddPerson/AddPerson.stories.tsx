@@ -1,4 +1,4 @@
-import { PersonAdd, PersonAddSchemaType, personAddSchema } from '@/components';
+import { AddPerson, AddPersonSchemaType, addPersonSchema } from '@/components';
 import { AutocompleteAddressFactory, RoleDataFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -6,12 +6,12 @@ import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Enquiry/Person Add',
-  component: PersonAdd,
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Add Person',
+  component: AddPerson,
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<PersonAddSchemaType, PersonAddSchemaType>({
-        resolver: zodResolver(personAddSchema),
+      const methods = useForm<AddPersonSchemaType>({
+        resolver: zodResolver(addPersonSchema),
         defaultValues: {
           selectExisting: false,
         },
@@ -31,7 +31,7 @@ const meta = {
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?node-id=4214%3A156167&mode=dev',
     },
   },
-} satisfies Meta<typeof PersonAdd>;
+} satisfies Meta<typeof AddPerson>;
 
 export default meta;
 

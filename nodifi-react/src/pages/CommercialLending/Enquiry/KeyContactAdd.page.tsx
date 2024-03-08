@@ -1,13 +1,13 @@
 import {
+  AddPerson,
+  AddPersonSchemaType,
   NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  PersonAdd,
-  PersonAddSchemaType,
-  personAddSchema,
+  addPersonSchema,
 } from '@/components';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
@@ -18,8 +18,8 @@ export const KeyContactAdd = () => {
   const { application } = useParams();
   const navigate = useNavigate();
 
-  const methods = useForm<PersonAddSchemaType>({
-    resolver: zodResolver(personAddSchema),
+  const methods = useForm<AddPersonSchemaType>({
+    resolver: zodResolver(addPersonSchema),
     defaultValues: {
       selectExisting: false,
       role: '',
@@ -55,7 +55,7 @@ export const KeyContactAdd = () => {
 
       <PageContent>
         <FormProvider {...methods}>
-          <PersonAdd showRoleField />
+          <AddPerson showRoleField />
         </FormProvider>
       </PageContent>
 

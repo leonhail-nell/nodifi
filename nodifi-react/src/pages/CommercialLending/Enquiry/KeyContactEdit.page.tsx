@@ -1,4 +1,5 @@
 import {
+  AddPersonSchemaType,
   DeleteDialog,
   FieldWrapper,
   NavigationBack,
@@ -7,9 +8,8 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PersonAddSchemaType,
   PersonalDetails,
-  personAddSchema,
+  addPersonSchema,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useDeleteKeyContact, useKeyContact, useModal } from '@/hooks';
@@ -25,8 +25,8 @@ export const KeyContactEdit = () => {
   const navigate = useNavigate();
   const { data: keyContact, isSuccess: isKeyContactSuccess } = useKeyContact(application, id);
 
-  const methods = useForm<PersonAddSchemaType>({
-    resolver: zodResolver(personAddSchema),
+  const methods = useForm<AddPersonSchemaType>({
+    resolver: zodResolver(addPersonSchema),
     defaultValues: {
       personalDetails: {
         id: keyContact?.key,

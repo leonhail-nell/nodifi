@@ -48,6 +48,8 @@ export const PrimaryBorrower = () => {
       abnRegistrationDate: null,
       gstRegistrationDate: null,
       businessNotes: '',
+      spvPurpose: '',
+      selectExisting: false,
     },
     ...(isPrimaryBorrowerSuccess && primaryBorrower
       ? {
@@ -73,6 +75,8 @@ export const PrimaryBorrower = () => {
             abnRegistrationDate: null,
             gstRegistrationDate: null,
             businessNotes: '',
+            spvPurpose: '',
+            selectExisting: false,
           },
         }
       : null),

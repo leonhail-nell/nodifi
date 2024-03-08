@@ -312,6 +312,9 @@ jobs:
       - run: yarn
       - run: yarn generate
       - run: yarn workspace nodifi-react build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+      - run: yarn workspace nodifi-inertia build
       - run: yarn workspace nodifi-react typecheck
       - run: yarn workspace nodifi-inertia typecheck
 
@@ -350,7 +353,6 @@ jobs:
         env:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
-          yarn workspace nodifi-react build
           yarn workspace nodifi-inertia test
           yarn workspace nodifi-react test
 

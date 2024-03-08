@@ -1,11 +1,17 @@
-import { NavBarNodeProps } from '@/components';
+import { NavBarNodeProps, RoleTreeNodeCardDetails } from '@/components';
+import { NodeData } from '@/types';
+import { NodifiEnumKindsPerson } from '@/types/enums';
 import { ChevronLeft } from '@mui/icons-material';
-import { Box, Stack, Typography, styled } from '@mui/material';
+import { Stack, Typography, styled } from '@mui/material';
 import { useCallback } from 'react';
 
-const StyledStack = styled(Stack)(({ theme }) => ({
+const NavBarNodeCard = styled(Stack, { shouldForwardProp: (prop) => prop !== 'primary' && prop !== 'hideBackButton' })<{
+  primary?: boolean;
+  hideBackButton?: boolean;
+}>(({ theme, primary, hideBackButton }) => ({
   maxWidth: '100%',
-  border: theme.palette.primary.main,
+  minHeight: hideBackButton ? 105 : 0,
+  border: primary ? theme.palette.primary.main : theme.palette.grey[400],
   borderRadius: 4,
   borderStyle: 'solid',
   borderWidth: 2,
@@ -14,21 +20,19 @@ const StyledStack = styled(Stack)(({ theme }) => ({
   transitionDuration: `${theme.transitions.duration.short}ms`,
   transitionTimingFunction: theme.transitions.easing.easeInOut,
   '&:hover': {
-    borderColor: theme.palette.primary.main,
+    borderColor: primary ? theme.palette.primary.dark : theme.palette.primary.main,
     '& .corporateNodeFooter': {
-      backgroundColor: theme.palette.primary.main,
+      backgroundColor: primary ? theme.palette.primary.dark : theme.palette.primary.main,
     },
   },
 }));
 
 export const NavBarNode = ({
   title,
-  abn,
-  acn,
-  mobileNumber,
-  email,
+  data,
   kind,
   partKind,
+  hideBackButton = false,
   heading = false,
   ...rest
 }: NavBarNodeProps) => {
@@ -39,6 +43,21 @@ export const NavBarNode = ({
     return undefined;
   }, []);
 
+  const getNodeDetails = (data: NodeData) => {
+    const { kindId, email, mobileNumber, abn, acn } = data;
+    const details = [];
+
+    if (kindId === NodifiEnumKindsPerson.Individual) {
+      if (email) details.push(email);
+      if (mobileNumber) details.push(mobileNumber);
+    } else {
+      if (abn) details.push(`ABN: ${abn}`);
+      if (acn) details.push(`ACN: ${acn}`);
+    }
+
+    return details;
+  };
+
   return (
     <Stack
       direction={'row'}
@@ -48,11 +67,13 @@ export const NavBarNode = ({
       })}
       {...rest}
     >
-      <Stack justifyContent={'center'} alignItems={'center'} width={40}>
-        <ChevronLeft sx={{ color: 'white' }} />
-      </Stack>
+      {!hideBackButton && (
+        <Stack justifyContent={'center'} alignItems={'center'} width={40}>
+          <ChevronLeft sx={{ color: 'white' }} />
+        </Stack>
+      )}
 
-      <StyledStack flex={1} direction={'column'}>
+      <NavBarNodeCard flex={1} direction={'column'} primary={data.primaryBorrower} hideBackButton={hideBackButton}>
         <Stack spacing={0.75} padding={1.5}>
           <Typography variant="body2" noWrap>
             {title}
@@ -64,32 +85,7 @@ export const NavBarNode = ({
             </Typography>
           )}
 
-          {!heading && (
-            <Stack direction={'row'} justifyContent={'space-between'} maxWidth={'100%'}>
-              <Box maxWidth={'100%'}>
-                {abn && (
-                  <Typography fontSize={10.5} noWrap color={'#4C4C4C'}>
-                    ABN: {abn}
-                  </Typography>
-                )}
-                {acn && (
-                  <Typography fontSize={10.5} noWrap color={'#4C4C4C'}>
-                    ACN: {acn}
-                  </Typography>
-                )}
-                {mobileNumber && (
-                  <Typography fontSize={10.5} noWrap color={'#4C4C4C'}>
-                    {mobileNumber}
-                  </Typography>
-                )}
-                {email && (
-                  <Typography fontSize={10.5} noWrap color={'#4C4C4C'}>
-                    {email}
-                  </Typography>
-                )}
-              </Box>
-            </Stack>
-          )}
+          {!heading && <RoleTreeNodeCardDetails details={getNodeDetails(data)} />}
         </Stack>
 
         {!heading && (
@@ -100,21 +96,15 @@ export const NavBarNode = ({
               transitionDuration: `${theme.transitions.duration.short}ms`,
               transitionTimingFunction: theme.transitions.easing.easeInOut,
               paddingY: 0.5,
-              backgroundColor: theme.palette.primary.main,
+              backgroundColor: data.primaryBorrower ? theme.palette.primary.main : theme.palette.grey[400],
             })}
           >
-            <Typography
-              fontSize={10.5}
-              fontWeight={700}
-              sx={(theme) => ({
-                color: theme.palette.primary.contrastText,
-              })}
-            >
+            <Typography fontSize={10.5} fontWeight={700} color={data.primaryBorrower ? 'white' : 'inherit'}>
               {partKind?.name}
             </Typography>
           </Stack>
         )}
-      </StyledStack>
+      </NavBarNodeCard>
     </Stack>
   );
 };

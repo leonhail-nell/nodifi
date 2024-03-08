@@ -29,6 +29,8 @@ export const commercialEntityFormSchema = z.object({
     .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
     .or(z.null()),
   businessNotes: z.string(),
+  spvPurpose: z.string(),
+  selectExisting: z.boolean(),
 });
 
 export type CommercialEntitySchemaType = z.infer<typeof commercialEntityFormSchema>;

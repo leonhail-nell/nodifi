@@ -1,8 +1,8 @@
 import {
+  AddPersonSchemaType,
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
-  PersonAddSchemaType,
   PersonalDetails,
   ToggleButtonField,
 } from '@/components';
@@ -31,7 +31,7 @@ const ExistingContactOption = memo(({ option }: { option: App.Data.Applications.
   );
 });
 
-export const PersonAdd = ({ showRoleField = false }: PersonAddProps) => {
+export const AddPerson = ({ showRoleField = false }: PersonAddProps) => {
   const { application } = useParams();
   const [inputValue, setInputValue] = useState('');
   const debounceFilter = useDebounce(inputValue, 400);
@@ -42,7 +42,7 @@ export const PersonAdd = ({ showRoleField = false }: PersonAddProps) => {
     control,
     register,
     watch,
-  } = useFormContext<PersonAddSchemaType>();
+  } = useFormContext<AddPersonSchemaType>();
 
   const selectExisting = watch('selectExisting');
 

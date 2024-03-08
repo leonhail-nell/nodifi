@@ -5,7 +5,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export interface PrimaryBorrowerSummaryProps {
   openModal: () => void;
-  activeBorrower: CommercialEntitySchemaType;
+  activeBorrower: Omit<CommercialEntitySchemaType, 'spvPurpose' | 'selectExisting'>;
 }
 
 export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBorrowerSummaryProps) => {

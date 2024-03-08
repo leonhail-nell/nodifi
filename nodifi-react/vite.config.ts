@@ -26,8 +26,14 @@ export default defineConfig({
         entryFileNames: `[name].js`,
         chunkFileNames: `[name].js`,
         assetFileNames: `[name].[ext]`,
+        manualChunks: {
+          'mui-material': ['@mui/material'],
+          'framer-motion': ['framer-motion'],
+          lodash: ['lodash'],
+          'date-fns': ['date-fns'],
+        },
       },
-      external: ['react', 'react-dom', 'react-router-dom', '@faker-js/faker'],
+      external: ['react', 'react-dom', 'react-router-dom'],
     },
   },
   resolve: {

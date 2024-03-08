@@ -55,6 +55,8 @@ export const EnquiryIndex = () => {
         abnRegistrationDate: null,
         gstRegistrationDate: null,
         businessNotes: '',
+        spvPurpose: '',
+        selectExisting: false,
       },
       lendersBanking: {
         primaryBank: null,
@@ -96,6 +98,8 @@ export const EnquiryIndex = () => {
               abnRegistrationDate: null,
               gstRegistrationDate: null,
               businessNotes: '',
+              spvPurpose: '',
+              selectExisting: false,
             },
             lendersBanking: {
               primaryBank: null,

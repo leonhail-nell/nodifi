@@ -42,7 +42,7 @@ export const DeleteDialog = ({
       }}
       {...rest}
     >
-      {description && <Typography>{description}</Typography>}
+      {description && <Typography whiteSpace={'preserve-breaks'}>{description}</Typography>}
       {children}
     </BaseDialog>
   );

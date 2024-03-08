@@ -1,5 +1,5 @@
 import { SvgIconComponent } from '@mui/icons-material';
-import { Box, BoxProps, Button, ButtonProps, Stack, Typography } from '@mui/material';
+import { Box, BoxProps, Button, ButtonProps, IconButton, IconButtonProps, Stack, Typography } from '@mui/material';
 import { ElementType, ReactElement, ReactNode } from 'react';
 
 export interface PageTitleProps {
@@ -16,9 +16,13 @@ export interface PageTitleProps {
     href?: string;
   }[];
   subaction?: ReactNode;
+  iconButton?: {
+    icon: SvgIconComponent;
+    props?: IconButtonProps;
+  };
 }
 
-export const PageTitle = ({ title, logo, subtitle, actions, subaction }: PageTitleProps): ReactElement => {
+export const PageTitle = ({ title, logo, subtitle, actions, subaction, iconButton }: PageTitleProps): ReactElement => {
   return (
     <Stack>
       <Stack>
@@ -33,6 +37,11 @@ export const PageTitle = ({ title, logo, subtitle, actions, subaction }: PageTit
         >
           {title && <Typography variant="h2">{title}</Typography>}
           {logo && !title && <Box component={'img'} src={logo.src} alt={logo.alt} sx={logo.sx} maxHeight={'40px'} />}
+          {iconButton && (
+            <IconButton {...iconButton.props}>
+              <iconButton.icon />
+            </IconButton>
+          )}
           {actions && (
             <Stack
               direction={{

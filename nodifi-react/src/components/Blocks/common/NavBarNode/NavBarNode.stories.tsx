@@ -27,6 +27,18 @@ export const Company: Story = {
       id: '5-2',
       name: 'Company',
     },
+    data: {
+      primaryBorrower: false,
+      nodeId: 'abc',
+      kindName: 'Company',
+      kindId: '5-2',
+      partKindName: 'Director',
+      partKindId: '4-1',
+      abn: '123 456 789 11',
+      acn: '123 456 789 11',
+      mobileNumber: '0400 000 000',
+      email: 'email@name.com',
+    },
     partKind: {
       id: '3-13',
       name: 'Trustee',
@@ -46,6 +58,18 @@ export const Partnership: Story = {
       id: '3-2',
       name: 'Primary Borrower',
     },
+    data: {
+      primaryBorrower: true,
+      nodeId: 'abc',
+      kindName: 'Trust',
+      kindId: '5-3',
+      partKindName: 'Primary Borrower',
+      partKindId: '3-2',
+      abn: '123 456 789 11',
+      acn: '123 456 789 11',
+      mobileNumber: '0400 000 000',
+      email: 'email@name.com',
+    },
   },
 };
 
@@ -60,6 +84,18 @@ export const Trust: Story = {
     partKind: {
       id: '3-13',
       name: 'Trustee',
+    },
+    data: {
+      primaryBorrower: false,
+      nodeId: 'abc',
+      kindName: 'Trust',
+      kindId: '5-4',
+      partKindName: 'Trustee',
+      partKindId: '3-13',
+      abn: '123 456 789 11',
+      acn: '123 456 789 11',
+      mobileNumber: '0400 000 000',
+      email: 'email@name.com',
     },
   },
 };
@@ -77,6 +113,18 @@ export const Individual: Story = {
       id: '3-4',
       name: 'Director',
     },
+    data: {
+      primaryBorrower: false,
+      nodeId: 'abc',
+      kindName: 'Individual',
+      kindId: '5-1',
+      partKindName: 'Director',
+      partKindId: '3-4',
+      abn: '123 456 789 11',
+      acn: '123 456 789 11',
+      mobileNumber: '0400 000 000',
+      email: 'email@name.com',
+    },
   },
 };
 
@@ -84,5 +132,17 @@ export const Header: Story = {
   args: {
     title: 'Entity Name',
     heading: true,
+    data: {
+      primaryBorrower: false,
+      nodeId: 'abc',
+      kindName: 'Trust',
+      kindId: '5-1',
+      partKindName: 'Director',
+      partKindId: '4-1',
+      abn: '123 456 789 11',
+      acn: '123 456 789 11',
+      mobileNumber: '0400 000 000',
+      email: 'email@name.com',
+    },
   },
 };

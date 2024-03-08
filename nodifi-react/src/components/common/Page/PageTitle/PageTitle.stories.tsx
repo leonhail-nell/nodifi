@@ -1,6 +1,6 @@
 import { PageTitle, Steps } from '@/components';
 import { LenderResultsLogo } from '@/constants';
-import { Add } from '@mui/icons-material';
+import { Add, EditOutlined } from '@mui/icons-material';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
@@ -43,5 +43,14 @@ export const Logo: Story = {
         label: 'Button',
       },
     ],
+  },
+};
+
+export const Icon: Story = {
+  args: {
+    title: 'Page Title',
+    iconButton: {
+      icon: EditOutlined,
+    },
   },
 };

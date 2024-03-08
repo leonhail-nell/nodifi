@@ -1,4 +1,4 @@
-import { AddressField, AddressFieldFormSchemaType, addressFieldFormSchema } from '@/components';
+import { AddressField, AddressFieldFormSchemaType } from '@/components';
 import { AutocompleteAddressFactory } from '@/utils/Factories';
 import { SimpleAddressFactory } from '@/utils/Factories/data/addressSearch/simpleAddressFactory';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,6 +6,7 @@ import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { addressFieldFormSchema } from '../AddressField/AddressField.schema';
 
 const addressStorySchema = z.object({
   address: addressFieldFormSchema,
@@ -38,11 +39,14 @@ const meta = {
   tags: ['forms', 'autodocs', 'address'],
 } satisfies Meta<typeof AddressField>;
 
-type Story = StoryObj<typeof AddressField>;
-
 export default meta;
 
-export const Default: Story = {
+type Story = StoryObj<typeof meta>;
+
+export const Default = {
+  args: {
+    fieldId: 'address',
+  },
   parameters: {
     mocks: [
       http.get('/address-search/autocomplete', () => {
@@ -53,4 +57,4 @@ export const Default: Story = {
       }),
     ],
   },
-};
+} satisfies Story;

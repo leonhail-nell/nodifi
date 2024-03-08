@@ -2,7 +2,7 @@ export * from './AbnLookup';
 export * from './BASCalculator';
 export * from './BrokerHub';
 export * from './BrokerageAndOriginationFeeInvoice';
-export * from './CommercialLending/Enquiry';
+export * from './CommercialLending';
 export * from './Expenses';
 export * from './GlassGuide';
 export * from './ListDocuments';

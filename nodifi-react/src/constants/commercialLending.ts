@@ -42,6 +42,13 @@ export const entityTypeOptions = [
   },
 ] as const;
 
+export const trustEntityTypeOptions = [
+  {
+    label: 'Company',
+    value: NodifiEnumKindsBusiness.Company,
+  },
+] as const;
+
 export const industryOptions = [
   {
     label: NodifiBrokerBibleEnumsIndustry.FinanceBroking,

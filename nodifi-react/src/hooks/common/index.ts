@@ -17,6 +17,7 @@ export * from './useFeatureAccess';
 export * from './useGlassesGuide';
 export * from './useLayoutContext';
 export * from './useLenders';
+export * from './useMenu';
 export * from './useModal';
 export * from './useNode';
 export * from './useReference';
