@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\People\Data\Responses;
 
+use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Values\OccupancySituation;

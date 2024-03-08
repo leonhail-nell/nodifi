@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ApplicationForms\People\Data\Responses;
+namespace App\ApplicationForms\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Address;

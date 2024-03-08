@@ -8,6 +8,7 @@ use App\ApplicationForms\Actions\SaveAddressForOccupancy;
 use App\ApplicationForms\Actions\SaveAssetForOccupancy;
 use App\ApplicationForms\Actions\SaveExpenseForOccupancy;
 use App\ApplicationForms\Actions\SaveLiabilityForOccupancy;
+use App\ApplicationForms\Actions\SaveOccupancyForPerson;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\ApplicationForms\Data\Models\UpdateExpenseData;
@@ -25,6 +26,7 @@ class CreateOrUpdateAddressDetails
         private SaveAssetForOccupancy $saveAsset,
         private SaveExpenseForOccupancy $saveExpense,
         private SaveLiabilityForOccupancy $saveLiability,
+        private SaveOccupancyForPerson $saveOccupancy,
     ) {
     }
 
@@ -34,11 +36,11 @@ class CreateOrUpdateAddressDetails
         Person $person,
         Occupancy $occupancy = null,
     ): Occupancy {
-        $occupancy = $this->prepareOccupancy(
+        $occupancy = $this->saveOccupancy->__invoke(
             $occupancy,
             $person,
             $application,
-            $request
+            UpdateOccupancyData::from($request)
         );
 
         $this->saveAddress->__invoke(
@@ -67,26 +69,5 @@ class CreateOrUpdateAddressDetails
         );
 
         return $occupancy->refresh();
-    }
-
-    private function prepareOccupancy(
-        ?Occupancy $occupancy,
-        Person $person,
-        Application $application,
-        UpdateAddressRequest $request,
-    ): Occupancy {
-        $occupancy = $occupancy ?: Occupancy::create();
-        $occupancy
-            ->person()->associate($person)
-            ->application()->associate($application)
-            ->save();
-        $occupancy->update(UpdateOccupancyData::from($request)->toArray());
-
-        return $occupancy->load([
-            'application',
-            'person.application',
-            'address.assets.liabilities',
-            'address.assets.expenses',
-        ]);
     }
 }

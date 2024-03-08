@@ -4,7 +4,9 @@ use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
+use App\ApplicationForms\Enquiry\Controllers\KeyContacts\CreateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
+use App\ApplicationForms\Enquiry\Controllers\KeyContacts\UpdateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
 use App\ApplicationForms\People\Controllers\CreateAddressController;
 use App\ApplicationForms\People\Controllers\DeleteAddressController;
@@ -75,6 +77,8 @@ Route::middleware([
                     Route::get('/commercial-entities', GetCommercialEntitiesController::class)->name('commercial-entities');
 
                     Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
+                        Route::post('/', CreateKeyContactController::class)->name('store');
+                        Route::patch('{person:id}', UpdateKeyContactController::class)->name('update');
                         Route::delete('{person:id}', DeleteKeyContactController::class)->name('destroy');
                     });
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Data\Responses;
 
-use App\ApplicationForms\People\Data\Responses\AddressData;
+use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
 use App\Data\KindData;
 use App\Enums\CommercialLending\AnzsicCode;

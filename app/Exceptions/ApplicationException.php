@@ -38,4 +38,9 @@ final class ApplicationException extends Exception
     {
         return new self(sprintf('An assister submission is required for application %s.', $application->guid), 6);
     }
+
+    public static function personNotAssociated(Application $application): self
+    {
+        return new self(sprintf('A person not belonging to application %s cannot be updated.', $application->guid), 7);
+    }
 }

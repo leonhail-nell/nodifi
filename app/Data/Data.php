@@ -7,6 +7,7 @@ namespace App\Data;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Spatie\LaravelData\Data as LaravelData;
+use Spatie\LaravelData\Optional;
 
 abstract class Data extends LaravelData implements HasOpenApiSchema
 {
@@ -22,5 +23,15 @@ abstract class Data extends LaravelData implements HasOpenApiSchema
         return collect($input ?? static::empty())
             ->map(fn ($value, $key) => is_array($value) ? static::structure($value) : $key)
             ->toArray();
+    }
+
+    public static function defaultOptional(array $input = null): self
+    {
+        return static::from(
+            collect(static::structure())
+                ->mapWithKeys(fn ($property) => [$property => Optional::create()])
+                ->merge($input)
+                ->toArray()
+        );
     }
 }
