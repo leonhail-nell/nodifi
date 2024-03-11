@@ -28,6 +28,7 @@ use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
+use App\Http\Controllers\Pages\EquifaxController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
@@ -179,6 +180,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
             Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
             Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
+            Route::get('equifax{path?}', EquifaxController::class)->where('path', '.*')->name('equifax');
             Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
             Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
             Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
