@@ -1,4 +1,5 @@
-import { NavBarNode, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import { DeleteDialog, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import { Node } from '@/components/common/Node/Node.component';
 import { PartData } from '@/types';
 import { Analytics, AttachMoney, EditOutlined } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
@@ -8,9 +9,30 @@ import { EditConsolidatedGroupNameDialog } from './EditConsolidatedGroupNameDial
 
 export const ConsolidatedGroupOverview = ({ roleTree }: { roleTree?: PartData[] }) => {
   const [openEditNameDialog, setOpenEditNameDialog] = useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <PageContainer size={'lg'}>
+      <DeleteDialog
+        onDelete={() => console.log('delete')}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        open={open}
+        title={'Delete Node?'}
+      >
+        <Stack spacing={2}>
+          <Typography>
+            Are you sure you want to delete $entityName from the structure? Any child nodes will also be unlinked from
+            the tree.
+          </Typography>
+
+          <Typography>
+            This action cannot be undone, however the entity details are not deleted and can be re-added under the
+            select existing option when adding an entity.
+          </Typography>
+        </Stack>
+      </DeleteDialog>
+
       <EditConsolidatedGroupNameDialog
         open={openEditNameDialog}
         title={'Consolidated Lending Group Name'}
@@ -37,8 +59,14 @@ export const ConsolidatedGroupOverview = ({ roleTree }: { roleTree?: PartData[] 
           <Stack direction={'row'} spacing={2} marginBottom={2}>
             {roleTree?.map((structure, idx) => (
               <Link to={`/application/abc/discovery/${structure.id}`} key={structure.id}>
-                <NavBarNode
-                  width={280}
+                <Node
+                  onClickDelete={(nodeId: string) => {
+                    console.log('delete', nodeId);
+                    setOpen(true);
+                  }}
+                  fixedWidth
+                  primary={idx === 0 ? true : false}
+                  hideDeleteAction={idx === 0 ? true : false}
                   data={{
                     // TODO: Remove during integration. To show product the differences between the two components
                     primaryBorrower: idx === 0 ? true : false,
@@ -52,15 +80,6 @@ export const ConsolidatedGroupOverview = ({ roleTree }: { roleTree?: PartData[] 
                     mobileNumber: '0400 000 000',
                     email: 'email@name.com',
                   }}
-                  title={'Entity Name'}
-                  abn={'12 345 678 763'}
-                  acn={'12 345 678 934'}
-                  kind={{ id: '5-2', name: 'Company' }}
-                  partKind={{
-                    id: '4-2',
-                    name: 'Trustee',
-                  }}
-                  hideBackButton
                 />
               </Link>
             ))}

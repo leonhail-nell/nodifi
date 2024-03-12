@@ -1,7 +1,8 @@
-import { NavBarNode, NavigationItem, TypeOfLoanTypeWithCommercial } from '@/components';
+import { NavigationItem, TypeOfLoanTypeWithCommercial } from '@/components';
 import { ApplicationListItems, NodeListItems } from '@/constants';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { NavLink } from 'react-router-dom';
+import { Node } from '../Node/Node.component';
 
 export interface NavigationSidebarProps {
   application?: App.Data.Applications.ApplicationData & {
@@ -53,21 +54,21 @@ export const NavigationSidebar = ({ application, node }: NavigationSidebarProps)
       <Typography variant="h3">Application</Typography>
 
       {node && (
-        <NavBarNode
-          title={node.fullname || node.registeredBusinessName}
+        <Node
+          primary
+          hideDeleteAction
           data={{
-            kindId: node.kind?.id || '',
-            kindName: node.kind?.name || '',
-            partKindId: node.parentPartKind?.id || '',
-            partKindName: node.parentPartKind?.name || '',
+            primaryBorrower: false,
             nodeId: node.id,
+            kindName: node.kind?.name || '',
+            kindId: node.kind?.id || '',
+            partKindName: node.parentPartKind?.name || '',
+            partKindId: node.parentPartKind?.id || '',
+            abn: node.abnNumber,
+            acn: node.acnNumber,
+            mobileNumber: node.mobileNumber,
+            email: node.email,
           }}
-          minHeight={0}
-          abn={node.abnNumber}
-          acn={node.acnNumber}
-          email={node.email}
-          kind={node.kind || undefined}
-          partKind={node.parentPartKind || undefined}
         />
       )}
 

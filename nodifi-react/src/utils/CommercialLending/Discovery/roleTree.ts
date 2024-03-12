@@ -6,8 +6,8 @@ import 'reactflow/dist/style.css';
 const dagreGraph = new dagre.graphlib.Graph();
 dagreGraph.setDefaultEdgeLabel(() => ({}));
 
-const NODE_WIDTH = 280;
-const NODE_HEIGHT = 140;
+export const NODE_WIDTH = 280;
+export const NODE_HEIGHT = 130;
 
 export const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {
   dagreGraph.setGraph({ rankdir: 'TB' });
@@ -49,8 +49,9 @@ export function getRoleTreeNodes(structure: PartData | Omit<PartData, 'name' | '
     {
       id: structure.id,
       position: { x: 0, y: 0 },
-      type: 'corporateNode',
+      type: 'roleTreeNode',
       data: {
+        primaryBorrower: false,
         nodeId: structure.id,
         kindName: structure.entity.kind.name,
         kindId: structure.entity.kind.id,

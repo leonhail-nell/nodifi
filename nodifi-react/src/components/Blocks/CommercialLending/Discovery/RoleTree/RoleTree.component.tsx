@@ -6,7 +6,7 @@ import 'reactflow/dist/style.css';
 import { RoleTreeNode } from './RoleTreeNode.component';
 
 const nodeTypes: NodeTypes = {
-  corporateNode: RoleTreeNode,
+  roleTreeNode: RoleTreeNode,
 };
 
 export const RoleTree = ({ data }: { data?: PartData }) => {
