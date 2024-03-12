@@ -197,6 +197,18 @@ return [
         'lmg' => [
             'x-api-key' => env('FINANCE_ONE_API_KEY_LMG'),
         ],
+        'plan' => [
+            'x-api-key' => env('FINANCE_ONE_API_KEY_PLAN'),
+        ],
+        'fast' => [
+            'x-api-key' => env('FINANCE_ONE_API_KEY_FAST'),
+        ],
+        'choice' => [
+            'x-api-key' => env('FINANCE_ONE_API_KEY_CHOICE'),
+        ],
+        'byob' => [
+            'x-api-key' => env('FINANCE_ONE_API_KEY_BYOB'),
+        ],
         'broker-id' => env('FINANCE_ONE_BROKER_ID'),
     ],
 

@@ -13,4 +13,12 @@ enum Aggregator: string
     case Nodifi = 'nodifi';
 
     case LMG = 'lmg';
+
+    case Plan = 'plan';
+
+    case Choice = 'choice';
+
+    case Fast = 'fast';
+
+    case BYOB = 'byob';
 }
