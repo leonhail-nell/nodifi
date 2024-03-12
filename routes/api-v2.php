@@ -17,6 +17,7 @@ use App\ApplicationForms\People\Controllers\GetPeopleController;
 use App\ApplicationForms\People\Controllers\GetPersonController;
 use App\ApplicationForms\People\Controllers\UpdateAddressController;
 use App\ApplicationForms\People\Controllers\UpdatePersonController;
+use App\ApplicationForms\RoleTree\Controllers\GetNodeController;
 use App\ApplicationForms\RoleTree\Controllers\GetRoleTreeController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\EquifaxReportController;
@@ -102,6 +103,7 @@ Route::middleware([
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {
                     Route::get('/', GetRoleTreeController::class)->name('index');
+                    Route::get('{part:id}', GetNodeController::class)->name('show');
                 });
             });
         });
