@@ -370,7 +370,7 @@ class Income extends Model
     {
         return Attribute::make(
             get: fn () => Str::of(match (true) {
-                $this->isSelfEmployed() => $this->people->first->isPrimaryApplicant()?->mobile_phone,
+                $this->isSelfEmployed() => $this->people->first()->mobile_phone,
                 default => $this->employer_contact_phone
             }
                 ?: '')->toAustralianPhoneNumber(false)->toString() ?: null

@@ -204,6 +204,23 @@ it('returns zero if benefit and net are null', function () {
     ])->income_amount);
 });
 
+it('sets contact phone correctly for secondary applicant', function (callable $incomeKind, string $expected) {
+    /** @var \App\Models\Application\Application $application */
+    $application = Application::factory()->consumerJoint()->create();
+
+    ($secondaryPerson = $application->people->first->isNonPrimaryApplicant())
+        ->incomes->first->isCurrent()->forceFill([
+            'kind_id' => (string) $incomeKind(),
+            'employment_contact_phone' => '1300989493',
+        ])->save();
+
+    $secondaryPerson->update([
+        'mobile_phone' => '0413688492',
+    ]);
+
+    $this->assertSame($expected, $secondaryPerson->incomes->first->isCurrent()->contact_phone);
+})->with('contactPhoneProvider');
+
 dataset('centrelinkProvider', function () {
     return [
         'Age Pension' => [fn () => IncomeKind::agePension(), true],
