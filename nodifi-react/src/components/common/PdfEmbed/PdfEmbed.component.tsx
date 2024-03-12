@@ -4,7 +4,7 @@ import { Button, Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useEffect, useState } from 'react';
 
-interface PdfEmbedProps {
+export interface PdfEmbedProps {
   filename: string;
   data: Blob;
 }

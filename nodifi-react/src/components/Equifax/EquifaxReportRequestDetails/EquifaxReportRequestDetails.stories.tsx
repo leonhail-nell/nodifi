@@ -1,5 +1,4 @@
 import { EquifaxReportRequestDetailsSchema } from '@/components';
-import { EquifaxThemeProvider } from '@/themes';
 // TODO: this EquifaxReportMethodEnum once the BE part is ready.
 import { EquifaxReportMethodEnum } from '@/types';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
@@ -51,11 +50,9 @@ const meta = {
       });
 
       return (
-        <EquifaxThemeProvider>
-          <FormProvider {...methods}>
-            <Story />
-          </FormProvider>
-        </EquifaxThemeProvider>
+        <FormProvider {...methods}>
+          <Story />
+        </FormProvider>
       );
     },
   ],

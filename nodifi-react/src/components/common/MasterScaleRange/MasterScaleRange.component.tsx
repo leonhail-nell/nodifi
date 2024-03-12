@@ -2,7 +2,7 @@ import { MAX_RANGE, MIN_RANGE, NEGATIVE_RANGE, SLIDER_WIDTH, masterScaleRanges }
 import { Box, Stack, Typography, alpha } from '@mui/material';
 import { useMemo } from 'react';
 
-interface MasterScaleRangeProps {
+export interface MasterScaleRangeProps {
   value: number;
 }
 
@@ -43,7 +43,7 @@ export const MasterScaleRange = ({ value = 0 }: MasterScaleRangeProps) => {
       <Stack direction={'row'} justifyContent={'space-between'} pt={1}>
         <Typography variant="small">Increased Risk</Typography>
         <Typography variant="body2" color={selectedRange?.color}>
-          {value} - {selectedRange?.type}
+          {value} &nbsp; {selectedRange?.type}
         </Typography>
         <Typography variant="small">Reduced Risk</Typography>
       </Stack>

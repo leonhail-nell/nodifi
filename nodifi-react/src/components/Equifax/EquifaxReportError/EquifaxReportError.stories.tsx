@@ -1,4 +1,3 @@
-import { EquifaxThemeProvider } from '@/themes';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { EquifaxReportError } from './EquifaxReportError.component';
 
@@ -8,11 +7,7 @@ const meta = {
   tags: ['autodocs', 'blocks'],
   decorators: [
     (Story: StoryFn) => {
-      return (
-        <EquifaxThemeProvider>
-          <Story />
-        </EquifaxThemeProvider>
-      );
+      return <Story />;
     },
   ],
   parameters: {

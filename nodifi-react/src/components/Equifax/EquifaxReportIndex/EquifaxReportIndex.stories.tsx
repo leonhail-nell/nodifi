@@ -1,5 +1,4 @@
 import { EquifaxReportIndex } from '@/components';
-import { EquifaxThemeProvider } from '@/themes';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { equifaxReport } from './EquifaxReportIndex.fixture';
@@ -9,11 +8,7 @@ const meta = {
   tags: ['autodocs', 'blocks'],
   decorators: [
     () => {
-      return (
-        <EquifaxThemeProvider>
-          <EquifaxReportIndex />
-        </EquifaxThemeProvider>
-      );
+      return <EquifaxReportIndex />;
     },
   ],
   parameters: {

@@ -1,5 +1,4 @@
 import { EquifaxReportsScoreSeekerOptionsSchema } from '@/components';
-import { EquifaxThemeProvider } from '@/themes';
 import { EquifaxPermissionTypeEnum, EquifaxReportTypeEnum, EquifaxScorecardIDsEnum } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -35,11 +34,9 @@ const meta = {
       });
 
       return (
-        <EquifaxThemeProvider>
-          <FormProvider {...methods}>
-            <Story />
-          </FormProvider>
-        </EquifaxThemeProvider>
+        <FormProvider {...methods}>
+          <Story />
+        </FormProvider>
       );
     },
   ],
