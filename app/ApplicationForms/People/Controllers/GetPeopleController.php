@@ -18,8 +18,6 @@ class GetPeopleController extends Controller
     #[Response(PersonData::class, isCollection: true)]
     public function __invoke(Application $application)
     {
-        $this->authorize('view', $application);
-
         return PersonData::collection($application->people);
     }
 }

@@ -18,8 +18,6 @@ class GetEnquiryController extends Controller
     #[Response(EnquiryData::class)]
     public function __invoke(Application $application)
     {
-        $this->authorize('view', $application);
-
         return EnquiryData::from($application);
     }
 }

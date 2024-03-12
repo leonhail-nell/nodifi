@@ -21,8 +21,6 @@ class ChangePrimaryBorrowerController extends Controller
     #[Response(CommercialEntityData::class)]
     public function __invoke(Application $application, Business $business)
     {
-        $this->authorize('update', $application);
-
         $application->primaryBusiness()->parentParts()->where('kind_id', PartKind::applicant())->delete();
 
         AddApplicationPart::make($application)

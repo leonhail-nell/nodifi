@@ -27,8 +27,6 @@ class UpdateKeyContactController extends Controller
         Person $person,
         CreateOrUpdateKeyContact $updateKeyContact,
     ) {
-        $this->authorize('update', $person);
-
         return KeyContactData::from($updateKeyContact(
             $request,
             $application,

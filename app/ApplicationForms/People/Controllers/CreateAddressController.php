@@ -28,8 +28,6 @@ class CreateAddressController extends Controller
         Person $person,
         CreateOrUpdateAddressDetails $createAddress,
     ) {
-        $this->authorize('update', $application);
-
         return response(
             status: HttpResponse::HTTP_CREATED,
             content: OccupancyData::from($createAddress(

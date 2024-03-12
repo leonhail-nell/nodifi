@@ -19,8 +19,6 @@ class GetAddressController extends Controller
     #[Response(OccupancyData::class)]
     public function __invoke(Application $application, Occupancy $occupancy)
     {
-        $this->authorize('view', $application);
-
         return OccupancyData::from($occupancy);
     }
 }

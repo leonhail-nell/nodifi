@@ -18,8 +18,6 @@ class GetCommercialEntitiesController extends Controller
     #[Response(CommercialEntityData::class, isCollection: true)]
     public function __invoke(Application $application)
     {
-        $this->authorize('view', $application);
-
         return CommercialEntityData::collection($application->businesses);
     }
 }

@@ -18,8 +18,6 @@ class GetAddressesController extends Controller
     #[Response(OccupancyData::class, isCollection: true)]
     public function __invoke(Application $application)
     {
-        $this->authorize('view', $application);
-
         return OccupancyData::collection($application->occupancies);
     }
 }

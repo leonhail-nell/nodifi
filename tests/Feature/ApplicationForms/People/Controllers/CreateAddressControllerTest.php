@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\Data\Addresses;
 
 use App\ApplicationForms\People\Data\Responses\OccupancyData;
-use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
 use App\Models\Application\Expense;
@@ -96,7 +95,7 @@ describe('the create address for application form endpoint', function () {
                 expect($response->json('expenseDetails.paymentAmount.value'))->toBe('125.46');
                 expect($response->json('liabilityDetails.amountOwing.value'))->toBe('126.45');
 
-                expect($address = Address::first())
+                expect($address = $this->application->addresses->first())
                     ->street_number->toBe('1234');
 
                 expect(Occupancy::first())

@@ -26,8 +26,6 @@ class UpdatePersonController extends Controller
     #[Response(PersonData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(UpdatePersonRequest $request, Application $application, Person $person)
     {
-        $this->authorize('update', $person);
-
         $this->ensureCurrentIncomeExists($person);
 
         $person->update(UpdatePersonData::from($request)->toArray());

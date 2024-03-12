@@ -18,8 +18,6 @@ class GetRoleTreeController extends Controller
     #[Response(RoleTreeData::class)]
     public function __invoke(Application $application)
     {
-        $this->authorize('view', $application);
-
         return RoleTreeData::from($application);
     }
 }

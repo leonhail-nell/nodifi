@@ -26,8 +26,6 @@ class CreateKeyContactController extends Controller
         Application $application,
         CreateOrUpdateKeyContact $createKeyContact,
     ) {
-        $this->authorize('update', $application);
-
         return response(
             KeyContactData::from($createKeyContact(
                 $request,

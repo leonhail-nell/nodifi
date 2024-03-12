@@ -20,8 +20,6 @@ class DeleteAddressController extends Controller
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Person $person, Occupancy $occupancy)
     {
-        $this->authorize('update', $application);
-
         $occupancy->delete();
 
         return response(status: HttpResponse::HTTP_NO_CONTENT);

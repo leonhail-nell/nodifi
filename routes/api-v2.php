@@ -8,6 +8,7 @@ use App\ApplicationForms\Enquiry\Controllers\KeyContacts\CreateKeyContactControl
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\UpdateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
+use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers\CreateAddressController;
 use App\ApplicationForms\People\Controllers\DeleteAddressController;
 use App\ApplicationForms\People\Controllers\GetAddressController;
@@ -69,7 +70,7 @@ Route::middleware([
             Route::get('/autocomplete', AutocompleteController::class)->name('autocomplete');
         });
 
-        Route::prefix('applications')->name('applications.')->group(function () {
+        Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {
             Route::get('{application:guid}', GetApplicationController::class)->name('index');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {

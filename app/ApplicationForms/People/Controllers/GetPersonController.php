@@ -19,8 +19,6 @@ class GetPersonController extends Controller
     #[Response(PersonData::class)]
     public function __invoke(Application $application, Person $person)
     {
-        $this->authorize('view', $person);
-
         return PersonData::from($person);
     }
 }

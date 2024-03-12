@@ -30,8 +30,6 @@ class UpdateAddressController extends Controller
         Occupancy $occupancy,
         CreateOrUpdateAddressDetails $updateAddress,
     ) {
-        $this->authorize('update', $application);
-
         return response(
             status: HttpResponse::HTTP_OK,
             content: OccupancyData::from($updateAddress(
