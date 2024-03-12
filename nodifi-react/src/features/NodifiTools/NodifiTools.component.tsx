@@ -1,5 +1,5 @@
 import {
-  AbnLookup,
+  AbnLookupFeature,
   GlassGuideFeature,
   Quotes,
   ServiceabilityCalculator,
@@ -18,7 +18,7 @@ export const NodifiTools = (): ReactElement => {
       <Routes>
         <Route path="/tools" element={<NodifiToolsPage />} />
         <Route path="/glass-guide" element={<GlassGuideFeature />} />
-        <Route path="/abr/search/abn" element={<AbnLookup />} />
+        <Route path="/abr/search/abn" element={<AbnLookupFeature />} />
 
         {isAccessible('serviceabilityCalculator') ? (
           <Route path="/servicing-calculator" element={<ServiceabilityCalculator />} />

@@ -1,12 +1,12 @@
-import { AbnLookup } from '@/features';
+import { AbnLookupFeature } from '@/features';
 import { BaseProvider } from '@/providers';
 import { BusinessEntityDataFactory, SearchResultsDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
 
-describe('AbnLookup', () => {
+describe('AbnLookupFeature', () => {
   const WrappedComponent = () => (
     <BaseProvider baseUrl={'http://localhost/'} token={''}>
-      <AbnLookup />
+      <AbnLookupFeature />
     </BaseProvider>
   );
 
@@ -32,21 +32,26 @@ describe('AbnLookup', () => {
 
     // Fetching data base on search input
     cy.get('#SearchField').type('nodifi');
-    cy.wait(2);
-    cy.get('#AbnSearchTable tbody tr').should('have.length.greaterThan', 0);
-    cy.contains('Results').should('exist');
+    cy.get('[data-testid="search-abn-button"]').click();
+    cy.get('[data-testid="abn-search-table"]').find('tbody tr').should('have.length.greaterThan', 0);
     cy.contains('Active Filters').should('exist');
     cy.contains('Results').should('exist');
     cy.contains('ABN').should('exist');
+    cy.contains('Name').should('exist');
+    cy.contains('Type').should('exist');
     cy.contains('Location').should('exist');
 
     // Setting the selected Abn from the table
-    cy.get('#AbnSearchTable').find('tbody tr').first().click();
+    cy.get('[data-testid="abn-search-table"]').find('tbody tr').first().click();
+    cy.contains('Business Details').should('exist');
     cy.contains('Current').should('exist');
-    cy.get('#AbnSearchTab ul li').should('have.length.greaterThan', 0);
+    cy.get('[data-testid="abn-search-business-details-drawer"]')
+      .find('table tbody tr')
+      .should('have.length.greaterThan', 0);
     cy.contains('Historical').should('exist');
     cy.contains('Historical').click();
-    cy.get('#AbnSearchTab ul li').should('have.length.greaterThan', 0);
-    cy.contains('Current').click();
+    cy.get('[data-testid="abn-search-business-details-drawer"]')
+      .find('table tbody tr')
+      .should('have.length.greaterThan', 0);
   });
 });

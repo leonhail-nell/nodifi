@@ -1,4 +1,4 @@
-import { defaultFilter } from '@/constants';
+import { DefaultFilter } from '@/constants';
 import type { Meta, StoryObj } from '@storybook/react';
 import { ActiveFilter } from './ActiveFilter.component';
 
@@ -18,6 +18,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    data: defaultFilter,
+    data: DefaultFilter,
   },
 };

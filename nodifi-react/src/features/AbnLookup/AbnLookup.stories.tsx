@@ -1,14 +1,14 @@
 import { BusinessEntityDataFactory, SearchResultsDataFactory } from '@/utils/Factories';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { AbnLookup } from './AbnLookup.component';
+import { AbnLookupFeature } from './AbnLookup.component';
 
 const meta = {
   title: 'Features/Abn Lookup/Abn Lookup',
-  component: AbnLookup,
+  component: AbnLookupFeature,
   decorators: [],
   tags: ['autodocs', 'abn'],
-} satisfies Meta<typeof AbnLookup>;
+} satisfies Meta<typeof AbnLookupFeature>;
 
 export default meta;
 
@@ -26,7 +26,7 @@ export const Default: Story = {
         return HttpResponse.json(BusinessEntityDataFactory.createMany(1));
       }),
       http.get('/abr/search/name', () => {
-        return HttpResponse.json(SearchResultsDataFactory.createMany(20));
+        return HttpResponse.json(SearchResultsDataFactory.createMany(150));
       }),
     ],
   },

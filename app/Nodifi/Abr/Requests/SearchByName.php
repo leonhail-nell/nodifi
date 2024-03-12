@@ -31,9 +31,9 @@ final class SearchByName extends SearchRequest
             'NT' => 'Y',
             'QLD' => 'Y',
             'TAS' => 'Y',
-            'searchWidth' => 'narrow',
+            'searchWidth' => 'typical',
             'minimumScore' => '',
-            'maxSearchResults' => '',
+            'maxSearchResults' => '200',
         ];
     }
 

@@ -1,12 +1,12 @@
 import { FieldWrapper } from '@/components';
 import {
-  filterEnumsAuStateFilter,
-  filterMethod,
-  filterMethodItems,
-  filterStateItems,
-  filterStatusItems,
+  FilterEnumsAuStateFilter,
+  FilterMethod,
+  FilterMethodItems,
+  FilterStateItems,
+  FilterStatusItems,
 } from '@/constants';
-import { FilterEnumsAbrEntityStatus, FilterEnumsAuState, FilterMethod } from '@/types';
+import { FilterEnumsAbrEntityStatus, FilterEnumsAuState, FilterMethod as FilterMethodTypes } from '@/types';
 import { FilterList } from '@mui/icons-material';
 import {
   Button,
@@ -38,14 +38,14 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
   }, []);
 
   const handleChangeFilterMethod = useCallback(
-    (value: FilterMethod) =>
+    (value: FilterMethodTypes) =>
       onChange({
         ...data,
-        ...(value === filterMethod.state
+        ...(value === FilterMethod.state
           ? {
               state: {
                 active: true,
-                value: filterEnumsAuStateFilter.All,
+                value: FilterEnumsAuStateFilter.All,
               },
             }
           : {
@@ -101,11 +101,11 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                   exclusive
                   value={data.filterMethod.value}
                   id="ActiveFilterMethodSelect"
-                  onChange={(_, value: FilterMethod) => {
+                  onChange={(_, value: FilterMethodTypes) => {
                     handleChangeFilterMethod(value);
                   }}
                 >
-                  {filterMethodItems.map((status) => (
+                  {FilterMethodItems.map((status) => (
                     <ToggleButton key={status.id} value={status.value}>
                       {status.value}
                     </ToggleButton>
@@ -114,7 +114,7 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
               )}
             />
 
-            {data.filterMethod.value === filterMethod.postcode ? (
+            {data.filterMethod.value === FilterMethod.postcode ? (
               <Stack spacing={1}>
                 <Typography variant="body1">Postcode</Typography>
                 <TextField
@@ -150,8 +150,8 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                     })
                   }
                 >
-                  {filterStateItems.length &&
-                    filterStateItems.map((state) => (
+                  {FilterStateItems.length &&
+                    FilterStateItems.map((state) => (
                       <MenuItem value={state.value} key={state.id}>
                         {state.value}
                       </MenuItem>
@@ -179,7 +179,7 @@ export const ActiveFilter = ({ data, onChange, onClear }: ActiveFilterProps): Re
                     });
                   }}
                 >
-                  {filterStatusItems.map((status) => (
+                  {FilterStatusItems.map((status) => (
                     <ToggleButton key={status.id} value={status.value}>
                       {status.value}
                     </ToggleButton>

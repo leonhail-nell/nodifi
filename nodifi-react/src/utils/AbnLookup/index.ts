@@ -1,158 +1,211 @@
-import { tabHeaders } from '@/constants';
-import { BusinessEntityData, TabHeader, TabItemsValue } from '@/types';
+import {
+  AbnBusinessDetailsCurrent,
+  AbnBusinessDetailsHistorical,
+  AbnBusinessDetailsKeyName,
+  AbnTabItem,
+} from '@/constants';
+import { BusinessEntityData, TypeOfAbnBusinessDetailsKeyName, TypeofAbnTabItem } from '@/types';
 import { type TypeOfEnumsAbrEntityStatus, type TypeOfEnumsAuState } from '@/types/enums';
 import { formatAbnAcn } from '@/utils';
 import { format } from 'date-fns';
+import { isEmpty } from 'lodash';
 
 export interface ParseNameSearchResultsInterface {
   name: string;
   abn: string;
+  type: string;
   status: TypeOfEnumsAbrEntityStatus;
   state: TypeOfEnumsAuState;
   postcode: string;
 }
 
-export const parseNameSearchResults = <T extends App.Nodifi.Abr.Data.SearchResult>(
+export const parseAbnNameSearchResults = <T extends App.Nodifi.Abr.Data.SearchResult>(
   results?: T[]
-): ParseNameSearchResultsInterface[] => {
-  const getValue = <K extends T>(result: K, dataKey: keyof K, key: string) => {
-    const value = result[dataKey];
-
-    if (Array.isArray(value) && value.length > 0) {
-      return value
-        .map((v) => {
-          return v[key];
-        })
-        .join('');
-    }
-
-    return '';
-  };
-  return results?.map((result) => {
+): ParseNameSearchResultsInterface[] | undefined => {
+  return results?.map((result: T): ParseNameSearchResultsInterface => {
+    const { name, type } = getNameValue(result);
     return {
-      name:
-        getValue(result, 'businessName', 'organisationName') ||
-        getValue(result, 'legalName', 'givenName') ||
-        getValue(result, 'legalName', 'fullName') ||
-        getValue(result, 'mainName', 'organisationName') ||
-        getValue(result, 'mainTradingName', 'organisationName') ||
-        getValue(result, 'otherTradingName', 'organisationName'),
-      abn: formatAbnAcn(getValue(result, 'ABN', 'identifierValue')),
-      state: getValue(result, 'mainBusinessPhysicalAddress', 'stateCode'),
-      status: getValue(result, 'ABN', 'identifierStatus'),
-      postcode: getValue(result, 'mainBusinessPhysicalAddress', 'postcode'),
+      name: name,
+      abn: formatAbnAcn(getKeyValue(result, 'ABN', 'identifierValue')),
+      type: type,
+      status: getKeyValue(result, 'ABN', 'identifierStatus') as TypeOfEnumsAbrEntityStatus,
+      state: getKeyValue(result, 'mainBusinessPhysicalAddress', 'stateCode') as TypeOfEnumsAuState,
+      postcode: getKeyValue(result, 'mainBusinessPhysicalAddress', 'postcode'),
     };
-  }) as ParseNameSearchResultsInterface[];
+  });
 };
 
-export const parseAbnCurrentResult = <T extends App.Nodifi.Abr.Data.BusinessEntity, TB extends BusinessEntityData>(
-  data: T
-): TabItemsValue[] => {
-  return tabHeaders
-    .map((header: TabHeader): TabItemsValue | TabItemsValue[] => {
-      const tempData = header.dataKey ? data[header.dataKey] : null;
-      if (Array.isArray(tempData) && tempData.length !== 0) {
-        if (header.dataKey === 'ABN') {
-          return {
-            text: header.text,
-            isCopied: {
-              id: `${header.dataField}${header.dataKey}Current`,
-              value: false,
-            },
-            value: getTabItemsValue(tempData[0], header.dataKey, header.dataField),
-          };
-        } else {
-          return tempData
-            .filter((df: TB) => 'effectiveTo' in df && df.effectiveTo === null)
-            .map((d: TB, index: number) => {
-              return {
-                text: header.text,
-                isCopied: {
-                  id: `${header.dataField}${header.dataKey}Current${index}`,
-                  value: false,
-                },
-                value: d ? getTabItemsValue(d, header.dataKey, header.dataField) : '',
-              };
-            });
-        }
-      } else {
-        return {
-          text: header.text,
-          isCopied: {
-            id: `${header.dataField}${header.dataKey}Current`,
-            value: false,
-          },
-          value:
-            tempData && !Array.isArray(tempData) ? getTabItemsValue(tempData, header.dataKey, header.dataField) : '',
-        };
-      }
+const getKeyValue = <K extends App.Nodifi.Abr.Data.SearchResult>(result: K, dataKey: keyof K, key: string) => {
+  const data = result[dataKey];
+  return Array.isArray(data) && data.length > 0
+    ? data
+        .map((v) => v[key])
+        .filter(Boolean)
+        .join('')
+    : '';
+};
+
+const getNameValue = <T extends App.Nodifi.Abr.Data.SearchResult>(result: T) => {
+  const dataKeys = ['legalName', 'mainName', 'businessName', 'mainTradingName', 'otherTradingName'];
+  const dataFields = ['organisationName', 'fullName', 'givenName'];
+
+  const nameInfo = dataKeys
+    .map((key) => {
+      const data = result[key as keyof T];
+      const name =
+        Array.isArray(data) && data.length > 0
+          ? data
+              .map((v) =>
+                dataFields
+                  .map((k) => v[k])
+                  .filter(Boolean)
+                  .find(Boolean)
+              )
+              .find(Boolean)
+          : '';
+      return name ? { name, type: getNameType(key) } : null;
     })
-    .flat(1);
+    .filter(Boolean)
+    .find(Boolean);
+
+  return nameInfo || { name: '', type: 'Other Name' };
 };
 
-export const parseAbnHistoricalResult = <T extends App.Nodifi.Abr.Data.BusinessEntity, TB extends BusinessEntityData>(
-  data: T
-): TabItemsValue[] => {
-  return tabHeaders
-    .map((header: TabHeader): TabItemsValue | TabItemsValue[] => {
-      const tempData = header.dataKey ? data[header.dataKey] : null;
-      if (Array.isArray(tempData) && tempData.length > 0 && header.dataKey !== 'ABN') {
-        return tempData.map((d: TB, index: number) => {
-          return {
-            text: header.text,
-            isCopied: {
-              id: `${header.dataField}${header.dataKey}Historical${index}`,
-              value: false,
-            },
-            value: d
-              ? `${getTabItemsValue(d, header.dataKey, header.dataField)}|${
-                  d?.effectiveTo ? 'Cancelled: ' + format(new Date(d.effectiveTo), 'dd MMM yyyy') : `(current)`
-                }`
-              : '',
-          };
-        });
-      } else {
-        return {
-          text: header.text,
-          isCopied: {
-            id: `${header.dataField}${header.dataKey}Historical`,
-            value: false,
-          },
-          value:
-            tempData && !Array.isArray(tempData) ? getTabItemsValue(tempData, header.dataKey, header.dataField) : '',
-        };
-      }
-    })
-    .flat(1);
-};
-
-const formatTabValue = (data?: string, field?: string) => {
-  switch (field) {
-    case 'identifierValue':
-      return data ? formatAbnAcn(data) : '';
-    case 'ASICNumber':
-      return data ? formatAbnAcn(data) : '';
-    case 'effectiveFrom':
-      return data ? `Active from ${format(new Date(data), 'dd MMM yyyy')}` : '';
+const getNameType = (key: string) => {
+  switch (key) {
+    case 'mainName':
+      return 'Entity Name';
+    case 'businessName':
+      return 'Business Name (Historical)';
+    case 'mainTradingName':
+      return 'Trading Name';
     default:
-      return data;
+      return 'Other Name';
   }
 };
 
-const formatAddress = <T extends BusinessEntityData>(data: T) => {
-  return `${data['stateCode']} ${data['postcode']}`;
+export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
+  return AbnBusinessDetailsCurrent.map((detail) => {
+    const entityData = businessEntity[detail.key];
+    const getCurrentObject = Array.isArray(entityData) && entityData.length > 0 ? entityData.find(Boolean) : undefined;
+    const filteredData = getCurrentObject
+      ? getAbnDetailsCurrentValue(getCurrentObject, detail.keyName)
+      : !isEmpty(entityData)
+        ? getAbnDetailsCurrentValue(entityData, detail.keyName)
+        : undefined;
+    return {
+      headerText: detail.text,
+      data: filteredData?.value,
+    };
+  });
 };
 
-const getTabItemsValue = <TB extends BusinessEntityData, T extends App.Nodifi.Abr.Data.BusinessEntity>(
-  data: TB,
-  dataKey?: keyof T,
-  fieldKey?: keyof TB
-): string => {
-  if (typeof data === 'object') {
-    const value = data && fieldKey ? formatTabValue(data[fieldKey] as string, fieldKey as string) : undefined;
-    return dataKey === 'mainBusinessPhysicalAddress' ? formatAddress(data) : value ? value : '';
-  } else {
-    const value = formatTabValue(data as string, 'ASICNumber');
-    return value ? value : '';
+const getAbnDetailsCurrentValue = (
+  data: BusinessEntityData,
+  type: TypeOfAbnBusinessDetailsKeyName
+): { value: string | null; startDate?: string; endDate?: string } | undefined => {
+  switch (type) {
+    case AbnBusinessDetailsKeyName.abn:
+      return {
+        value: data?.identifierValue ? formatAbnAcn(data.identifierValue) : '',
+      };
+    case AbnBusinessDetailsKeyName.acn:
+      return {
+        value: typeof data === 'string' ? formatAbnAcn(data) : '',
+      };
+    case AbnBusinessDetailsKeyName.entityName:
+      return getEntityData(data, AbnTabItem.current);
+    case AbnBusinessDetailsKeyName.entityType:
+      return {
+        value: data.entityDescription,
+      };
+    case AbnBusinessDetailsKeyName.abnStatus:
+      return getAbnStatus(data, AbnTabItem.current);
+    case AbnBusinessDetailsKeyName.gstStatus:
+      return getGstStatus(data, AbnTabItem.current);
+    case AbnBusinessDetailsKeyName.address:
+      return getAddress(data, AbnTabItem.current);
+    default:
+      return undefined;
   }
+};
+
+export const getAbnHistoricalEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
+  return AbnBusinessDetailsHistorical.map((detail) => {
+    const entityData = businessEntity[detail.key];
+    const filteredData =
+      Array.isArray(entityData) && entityData.length > 0
+        ? entityData.map((data: BusinessEntityData) => {
+            return getAbnDetailsHistoricalValue(data, detail.keyName);
+          })
+        : undefined;
+    return {
+      headerText: detail.text,
+      data: filteredData,
+    };
+  });
+};
+
+const getAbnDetailsHistoricalValue = (
+  data: BusinessEntityData,
+  type: TypeOfAbnBusinessDetailsKeyName
+): { value: string | null; startDate?: string; endDate?: string } | undefined => {
+  switch (type) {
+    case AbnBusinessDetailsKeyName.entityName:
+      return getEntityData(data, AbnTabItem.historical);
+    case AbnBusinessDetailsKeyName.abnStatus:
+      return getAbnStatus(data, AbnTabItem.historical);
+    case AbnBusinessDetailsKeyName.entityType:
+      return {
+        value: data.entityDescription,
+      };
+    case AbnBusinessDetailsKeyName.gstStatus:
+      return getGstStatus(data, AbnTabItem.historical);
+    case AbnBusinessDetailsKeyName.address:
+      return getAddress(data, AbnTabItem.historical);
+    case AbnBusinessDetailsKeyName.businessName:
+      return getEntityData(data, AbnTabItem.historical);
+    default:
+      return undefined;
+  }
+};
+
+const getEntityData = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+  return {
+    value: data.organisationName,
+    startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+  };
+};
+
+const getAbnStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+  return {
+    value: isHistorical(type) ? data.entityStatusCode : format(data.effectiveFrom, 'dd MMM yyyy'),
+    startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+  };
+};
+
+const getGstStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+  return {
+    value: isHistorical(type) ? 'Registered' : format(data.effectiveFrom, 'dd MMM yyyy'),
+    startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+  };
+};
+
+const getAddress = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
+  return {
+    value: `${data.stateCode ? data.stateCode : ''} ${data.postcode ? data.postcode : ''}`,
+    startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+  };
+};
+
+const isHistorical = (type: TypeofAbnTabItem) => {
+  return type === AbnTabItem.historical;
+};
+
+const formatHistoricalDate = (date?: string) => {
+  return date ? format(date, 'dd MMM yyyy') : '(current)';
 };

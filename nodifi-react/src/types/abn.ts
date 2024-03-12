@@ -1,4 +1,4 @@
-import { abnTabItem, abnTableData } from '@/constants';
+import { AbnBusinessDetailsKeyName, AbnTabItem } from '@/constants';
 
 export type Option = {
   id: string | number;
@@ -6,31 +6,17 @@ export type Option = {
   text?: string;
 };
 
-export interface TableHeaders {
-  id: string | number;
-  align: 'left' | 'right' | 'center';
-  minWidth: string | number;
+export type KeyOfAbnBusinessDetailsKeyName = keyof typeof AbnBusinessDetailsKeyName;
+export type TypeOfAbnBusinessDetailsKeyName = (typeof AbnBusinessDetailsKeyName)[KeyOfAbnBusinessDetailsKeyName];
+
+export type AbnBusinessDetails = {
   text: string;
-  field: string;
-}
-
-export type KeyofAbnTableData = keyof typeof abnTableData;
-export type TypeofAbnTableData = (typeof abnTableData)[KeyofAbnTableData];
-
-export type KeyofAbnTabItem = keyof typeof abnTabItem;
-export type TypeofAbnTabItem = (typeof abnTabItem)[KeyofAbnTabItem];
-
-export type TableValue =
-  | App.Nodifi.Abr.Data.IdentifierSummary
-  | App.Nodifi.Abr.Data.Simple.IndividualName
-  | App.Nodifi.Abr.Data.Simple.OrganisationName
-  | App.Nodifi.Abr.Data.Simple.Address;
-
-export type TabHeader = {
-  text: string;
-  dataKey?: keyof App.Nodifi.Abr.Data.BusinessEntity;
-  dataField?: keyof BusinessEntityData;
+  key: keyof App.Nodifi.Abr.Data.BusinessEntity;
+  keyName: TypeOfAbnBusinessDetailsKeyName;
 };
+
+export type KeyofAbnTabItem = keyof typeof AbnTabItem;
+export type TypeofAbnTabItem = (typeof AbnTabItem)[KeyofAbnTabItem];
 
 export type BusinessEntityData = App.Nodifi.Abr.Data.Identifier &
   App.Nodifi.Abr.Data.EntityStatus &
@@ -41,17 +27,3 @@ export type BusinessEntityData = App.Nodifi.Abr.Data.Identifier &
   App.Nodifi.Abr.Data.AddressDetails &
   App.Nodifi.Abr.Data.AddressFull &
   App.Nodifi.Abr.Data.Registration;
-
-export type TabItemsValue = {
-  text: string;
-  isCopied: {
-    id: string;
-    value: boolean;
-  };
-  value: string;
-};
-
-export type TabValue = {
-  current?: TabItemsValue[] | null;
-  historical?: TabItemsValue[] | null;
-};

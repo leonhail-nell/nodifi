@@ -1,39 +1,39 @@
 import { Filter, Option } from '@/types';
 import { EnumsAbrEntityStatus, EnumsAuState } from '@/types/enums';
 
-export const filterMethod = {
+export const FilterMethod = {
   state: 'State',
   postcode: 'Postcode',
 } as const;
 
-export const filterEnumsAuStateFilter = { ...EnumsAuState, All: 'All' } as const;
+export const FilterEnumsAuStateFilter = { ...EnumsAuState, All: 'All' } as const;
 export const filterEnumsAbrEntityStatusFilter = { ...EnumsAbrEntityStatus, All: 'All' } as const;
 
-export const filterMethodItems: Option[] = [
-  { id: filterMethod.state, value: filterMethod.state },
-  { id: filterMethod.postcode, value: filterMethod.postcode },
+export const FilterMethodItems: Option[] = [
+  { id: FilterMethod.state, value: FilterMethod.state },
+  { id: FilterMethod.postcode, value: FilterMethod.postcode },
 ];
 
-export const filterStateItems: Option[] = [
-  { id: filterEnumsAuStateFilter.NSW, value: filterEnumsAuStateFilter.NSW },
-  { id: filterEnumsAuStateFilter.VIC, value: filterEnumsAuStateFilter.VIC },
-  { id: filterEnumsAuStateFilter.QLD, value: filterEnumsAuStateFilter.QLD },
-  { id: filterEnumsAuStateFilter.WA, value: filterEnumsAuStateFilter.WA },
-  { id: filterEnumsAuStateFilter.SA, value: filterEnumsAuStateFilter.SA },
-  { id: filterEnumsAuStateFilter.TAS, value: filterEnumsAuStateFilter.TAS },
-  { id: filterEnumsAuStateFilter.ACT, value: filterEnumsAuStateFilter.ACT },
-  { id: filterEnumsAuStateFilter.All, value: filterEnumsAuStateFilter.All },
+export const FilterStateItems: Option[] = [
+  { id: FilterEnumsAuStateFilter.NSW, value: FilterEnumsAuStateFilter.NSW },
+  { id: FilterEnumsAuStateFilter.VIC, value: FilterEnumsAuStateFilter.VIC },
+  { id: FilterEnumsAuStateFilter.QLD, value: FilterEnumsAuStateFilter.QLD },
+  { id: FilterEnumsAuStateFilter.WA, value: FilterEnumsAuStateFilter.WA },
+  { id: FilterEnumsAuStateFilter.SA, value: FilterEnumsAuStateFilter.SA },
+  { id: FilterEnumsAuStateFilter.TAS, value: FilterEnumsAuStateFilter.TAS },
+  { id: FilterEnumsAuStateFilter.ACT, value: FilterEnumsAuStateFilter.ACT },
+  { id: FilterEnumsAuStateFilter.All, value: FilterEnumsAuStateFilter.All },
 ];
 
-export const filterStatusItems: Option[] = [
+export const FilterStatusItems: Option[] = [
   { id: filterEnumsAbrEntityStatusFilter.All, value: filterEnumsAbrEntityStatusFilter.All },
   { id: filterEnumsAbrEntityStatusFilter.Active, value: filterEnumsAbrEntityStatusFilter.Active },
 ];
 
-export const defaultFilter: Filter = {
+export const DefaultFilter: Filter = {
   filterMethod: {
     active: true,
-    value: filterMethod.state,
+    value: FilterMethod.state,
   },
   status: {
     active: true,
@@ -41,7 +41,7 @@ export const defaultFilter: Filter = {
   },
   state: {
     active: true,
-    value: filterEnumsAuStateFilter.All,
+    value: FilterEnumsAuStateFilter.All,
   },
   postcode: {
     active: false,

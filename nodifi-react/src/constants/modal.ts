@@ -18,4 +18,6 @@ export const Modal = {
   PeopleCopyExistingAddress: 'people-copy-existing-address-drawer',
   PeopleCopyApplicantAddressHistory: 'people-copy-applicant-address-history-drawer',
   EquifaxReportFilterPopover: 'equifax-report-filter-popup',
+  ABNLookupDrawer: 'abn-lookup-drawer',
+  ABNLookupBusinessDetails: 'abn-lookup-business-details-drawer',
 } as const;

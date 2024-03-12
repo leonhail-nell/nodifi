@@ -1,69 +1,44 @@
-import { Option, TabHeader, TableHeaders } from '@/types';
+import { AbnBusinessDetails, Option } from '@/types';
 
-export const abnTabItem = {
+export const AbnTabItem = {
   current: 'Current',
   historical: 'Historical',
 } as const;
 
-export const abnTableData = {
-  name: 'name',
+export const AbnBusinessDetailsKeyName = {
   abn: 'abn',
-  location: 'location',
+  acn: 'acn',
+  entityName: 'entity-name',
+  entityType: 'entity-type',
+  abnStatus: 'abn-status',
+  gstStatus: 'gst-status',
+  address: 'address',
+  businessName: 'business-name',
 } as const;
 
-export const tabItems: Option[] = [
-  { id: 0, value: abnTabItem.current },
-  { id: 1, value: abnTabItem.historical },
+export const AbnTabItems: Option[] = [
+  { id: 0, value: AbnTabItem.current },
+  { id: 1, value: AbnTabItem.historical },
 ];
 
-export const sortOption: Option[] = [
-  { id: abnTableData.abn, value: abnTableData.abn, text: 'ABN' },
-  { id: abnTableData.name, value: abnTableData.name, text: 'Name' },
-  { id: abnTableData.location, value: abnTableData.location, text: 'Location' },
+export const AbnBusinessDetailsHistorical: AbnBusinessDetails[] = [
+  { text: 'Entity Name', key: 'mainName', keyName: AbnBusinessDetailsKeyName.entityName },
+  { text: 'ABN Status', key: 'entityStatus', keyName: AbnBusinessDetailsKeyName.abnStatus },
+  { text: 'GST Status', key: 'goodsAndServicesTax', keyName: AbnBusinessDetailsKeyName.gstStatus },
+  { text: 'Main Business Location', key: 'mainBusinessPhysicalAddress', keyName: AbnBusinessDetailsKeyName.address },
+  { text: 'Business Name(s)', key: 'businessName', keyName: AbnBusinessDetailsKeyName.businessName },
 ];
 
-export const headers: TableHeaders[] = [
-  { id: abnTableData.abn, text: 'ABN', field: abnTableData.abn, minWidth: 170, align: 'left' },
-  {
-    id: abnTableData.name,
-    text: 'Name',
-    field: abnTableData.name,
-    minWidth: 170,
-    align: 'left',
-  },
-  {
-    id: abnTableData.location,
-    text: 'Location',
-    field: abnTableData.location,
-    minWidth: 170,
-    align: 'left',
-  },
+export const AbnBusinessDetailsCurrent: AbnBusinessDetails[] = [
+  { text: 'ABN', key: 'ABN', keyName: AbnBusinessDetailsKeyName.abn },
+  { text: 'ACN', key: 'ASICNumber', keyName: AbnBusinessDetailsKeyName.acn },
+  { text: 'Entity Name', key: 'mainName', keyName: AbnBusinessDetailsKeyName.entityName },
+  { text: 'Entity Type', key: 'entityType', keyName: AbnBusinessDetailsKeyName.entityType },
+  { text: 'ABN Status', key: 'entityStatus', keyName: AbnBusinessDetailsKeyName.abnStatus },
+  { text: 'Goods and Services Tax', key: 'goodsAndServicesTax', keyName: AbnBusinessDetailsKeyName.gstStatus },
+  { text: 'Main Business Location', key: 'mainBusinessPhysicalAddress', keyName: AbnBusinessDetailsKeyName.address },
 ];
 
-export const tabHeaders: TabHeader[] = [
-  { text: 'ABN', dataField: 'identifierValue', dataKey: 'ABN' },
-  { text: 'ACN', dataField: undefined, dataKey: 'ASICNumber' },
-  {
-    text: 'Entity Name',
-    dataField: 'organisationName',
-    dataKey: 'mainName',
-  },
-  {
-    text: 'Legal Name',
-    dataField: 'givenName',
-    dataKey: 'legalName',
-  },
-  {
-    text: 'Business Name',
-    dataField: 'organisationName',
-    dataKey: 'businessName',
-  },
-  { text: 'ABN Status', dataField: 'effectiveFrom', dataKey: 'entityStatus' },
-  { text: 'Entity Type', dataField: 'entityDescription', dataKey: 'entityType' },
-  { text: 'Goods and Services Tax (GST)', dataField: 'effectiveFrom', dataKey: 'goodsAndServicesTax' },
-  {
-    text: 'Main Business Location',
-    dataField: undefined,
-    dataKey: 'mainBusinessPhysicalAddress',
-  },
-];
+export const AbnPageOptions = [25, 50, 75, 100, 125, 150, 175, 200];
+
+export const AbnDefaultRowPage = 25;
