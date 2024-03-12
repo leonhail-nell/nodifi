@@ -8,7 +8,7 @@ import { ReactNode } from 'react';
 
 type Node = {
   data: NodeData;
-  onClickDelete?: (nodeId: string) => void;
+  onClickDelete?: (node: NodeData) => void;
   fixedWidth?: boolean;
   roleTreeNode?: boolean;
   primary?: boolean;
@@ -17,81 +17,6 @@ type Node = {
   renderTopHandle?: ReactNode;
   renderBottomHandle?: ReactNode;
   renderControl?: false | ReactNode;
-};
-
-export const Node = ({
-  renderControl,
-  renderTopHandle,
-  renderBottomHandle,
-  onClickDelete,
-  fixedWidth = false,
-  showBackButton = false,
-  primary = false,
-  hideDeleteAction = false,
-  roleTreeNode = false,
-  data,
-}: Node) => {
-  const { entityName, kindId, kindName, partKindName } = data;
-
-  const getNodeDetails = (data: NodeData) => {
-    const { kindId, email, mobileNumber, abn, acn } = data;
-    const details = [];
-
-    if (kindId === NodifiEnumKindsPerson.Individual) {
-      if (email) details.push(email);
-      if (mobileNumber) details.push(mobileNumber);
-    } else {
-      if (abn) details.push(`ABN: ${abn}`);
-      if (acn) details.push(`ACN: ${acn}`);
-    }
-
-    return details;
-  };
-
-  const isBusinessKind = kindId !== NodifiEnumKindsPerson.Individual;
-
-  return (
-    <Stack
-      width={roleTreeNode || fixedWidth ? NODE_WIDTH : '100%'}
-      minHeight={roleTreeNode ? NODE_HEIGHT : 0}
-      direction={'row'}
-    >
-      {showBackButton && !roleTreeNode && <NodeBack />}
-
-      <NodeCard primary={primary}>
-        {renderTopHandle}
-
-        <NodeCardContent>
-          <Typography variant="body2" noWrap>
-            {/* TODO: Remove default during integration */}
-            {entityName || 'Entity Name'}
-          </Typography>
-
-          {isBusinessKind && (
-            <Typography fontSize={10.5} fontWeight={600} color={'#4C4C4C'} noWrap>
-              {kindName}
-            </Typography>
-          )}
-
-          <Stack direction={'row'} justifyContent={'space-between'} flexGrow={1}>
-            <NodeCardDetails details={getNodeDetails(data)} />
-
-            {!hideDeleteAction && (
-              <IconButton sx={{ alignSelf: 'flex-end' }} size={'small'} onClick={() => onClickDelete?.(data.nodeId)}>
-                <DeleteOutline color={'error'} fontSize={'small'} />
-              </IconButton>
-            )}
-          </Stack>
-        </NodeCardContent>
-
-        <NodeCardFooter>{partKindName}</NodeCardFooter>
-
-        {renderBottomHandle}
-
-        {renderControl}
-      </NodeCard>
-    </Stack>
-  );
 };
 
 export const NodeBack = () => {
@@ -162,6 +87,80 @@ export const NodeCardFooter = ({ children }: { children: string }) => {
       <Typography fontSize={10.5} fontWeight={700} color={'inherit'}>
         {children}
       </Typography>
+    </Stack>
+  );
+};
+
+export const Node = ({
+  renderControl,
+  renderTopHandle,
+  renderBottomHandle,
+  onClickDelete,
+  fixedWidth = false,
+  showBackButton = false,
+  primary = false,
+  hideDeleteAction = false,
+  roleTreeNode = false,
+  data,
+}: Node) => {
+  const { entityName, kindId, kindName, partKindName } = data;
+
+  const getNodeDetails = (data: NodeData) => {
+    const { kindId, email, mobileNumber, abn, acn } = data;
+    const details = [];
+
+    if (kindId === NodifiEnumKindsPerson.Individual) {
+      if (email) details.push(email);
+      if (mobileNumber) details.push(mobileNumber);
+    } else {
+      if (abn) details.push(`ABN: ${abn}`);
+      if (acn) details.push(`ACN: ${acn}`);
+    }
+
+    return details;
+  };
+
+  const isBusinessKind = kindId !== NodifiEnumKindsPerson.Individual;
+
+  return (
+    <Stack
+      width={roleTreeNode || fixedWidth ? NODE_WIDTH : '100%'}
+      minHeight={roleTreeNode ? NODE_HEIGHT : 0}
+      direction={'row'}
+    >
+      {showBackButton && !roleTreeNode && <NodeBack />}
+
+      <NodeCard primary={primary}>
+        {renderTopHandle}
+
+        <NodeCardContent>
+          <Typography variant="body2" noWrap>
+            {entityName}
+          </Typography>
+
+          {isBusinessKind && (
+            <Typography fontSize={10.5} fontWeight={600} color={'#4C4C4C'} noWrap>
+              {kindName}
+            </Typography>
+          )}
+
+          <Stack direction={'row'} justifyContent={'space-between'} flexGrow={1}>
+            <NodeCardDetails details={getNodeDetails(data)} />
+
+            {!hideDeleteAction && (
+              <IconButton sx={{ alignSelf: 'flex-end' }} size={'small'} onClick={() => onClickDelete?.(data)}>
+                <DeleteOutline color={'error'} fontSize={'small'} />
+              </IconButton>
+            )}
+          </Stack>
+        </NodeCardContent>
+
+        <NodeCardFooter>{partKindName}</NodeCardFooter>
+
+        {renderBottomHandle}
+
+        {renderControl}
+      </NodeCard>
     </Stack>
   );
 };

@@ -1,4 +1,3 @@
-import { PartData } from '@/types';
 import { getNodesAndEdgesFromStructure } from '@/utils';
 import { useEffect } from 'react';
 import ReactFlow, { Controls, NodeTypes, useEdgesState, useNodesState, useReactFlow } from 'reactflow';
@@ -9,7 +8,11 @@ const nodeTypes: NodeTypes = {
   roleTreeNode: RoleTreeNode,
 };
 
-export const RoleTree = ({ data }: { data?: PartData }) => {
+interface RoleTreeProps {
+  data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+}
+
+export const RoleTree = ({ data }: RoleTreeProps) => {
   const test = useReactFlow();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
@@ -17,9 +20,6 @@ export const RoleTree = ({ data }: { data?: PartData }) => {
   useEffect(() => {
     if (data) {
       const { nodes, edges } = getNodesAndEdgesFromStructure(data);
-
-      // TODO: Remove when we get data from backend
-      nodes[0]!.data.primaryBorrower = true;
 
       setNodes(nodes);
       setEdges(edges);
@@ -36,7 +36,7 @@ export const RoleTree = ({ data }: { data?: PartData }) => {
       maxZoom={0.8}
       fitView
       proOptions={{ hideAttribution: true }}
-      fitViewOptions={{ padding: 0.2 }}
+      fitViewOptions={{ padding: 0.1 }}
     >
       <Controls position={'bottom-right'} />
     </ReactFlow>

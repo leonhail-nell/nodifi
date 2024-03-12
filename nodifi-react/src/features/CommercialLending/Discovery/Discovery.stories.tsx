@@ -42,14 +42,8 @@ export const RoleTree: Story = {
   ],
   parameters: {
     mocks: [
-      http.get('/applications/abc/roleTree/3hJk9Pq7', async () => {
-        return HttpResponse.json(structure);
-      }),
-      http.get('/applications/abc/roleTree/pO2i3U4j', async () => {
-        return HttpResponse.json(structure2);
-      }),
-      http.get('/applications/abc/useRoleTree', async () => {
-        return HttpResponse.json([structure, structure2]);
+      http.get(`applications/abc/forms/role-tree`, async () => {
+        return HttpResponse.json({ structures: [structure, structure2] });
       }),
       http.get('/address-search/address-details', () => {
         return HttpResponse.json(AutocompleteAddressFactory.netley().create());
@@ -71,8 +65,14 @@ export const RoleTreeNoStructures: Story = {
   ],
   parameters: {
     mocks: [
-      http.get('/applications/abc/useRoleTree', () => {
-        return HttpResponse.json([]);
+      http.get(`applications/abc/forms/role-tree`, async () => {
+        return HttpResponse.json({ structures: [structure, structure2] });
+      }),
+      http.get('/address-search/address-details', () => {
+        return HttpResponse.json(AutocompleteAddressFactory.netley().create());
+      }),
+      http.get('/address-search/autocomplete', () => {
+        return HttpResponse.json(SimpleAddressFactory.netley().createMany(8));
       }),
     ],
   },
@@ -88,14 +88,14 @@ export const RoleTreeConsolidatedGroupOverview: Story = {
   ],
   parameters: {
     mocks: [
-      http.get('/applications/abc/roleTree/3hJk9Pq7', () => {
-        return HttpResponse.json(structure);
+      http.get(`applications/abc/forms/role-tree`, async () => {
+        return HttpResponse.json({ structures: [structure, structure2] });
       }),
-      http.get('/applications/abc/roleTree/pO2i3U4j', () => {
-        return HttpResponse.json(structure2);
+      http.get('/address-search/address-details', () => {
+        return HttpResponse.json(AutocompleteAddressFactory.netley().create());
       }),
-      http.get('/applications/abc/useRoleTree', () => {
-        return HttpResponse.json([structure, structure2]);
+      http.get('/address-search/autocomplete', () => {
+        return HttpResponse.json(SimpleAddressFactory.netley().createMany(8));
       }),
       http.get('/address-search/address-details', () => {
         return HttpResponse.json(AutocompleteAddressFactory.netley().create());

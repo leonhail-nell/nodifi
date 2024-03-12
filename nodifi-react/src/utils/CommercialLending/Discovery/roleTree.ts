@@ -1,4 +1,4 @@
-import { NodeData, PartData } from '@/types';
+import { NodeData } from '@/types';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
@@ -40,27 +40,30 @@ export const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[];
   return { nodes, edges };
 };
 
-export function getNodesAndEdgesFromStructure(structure: PartData): { nodes: Node<NodeData>[]; edges: Edge[] } {
+export function getNodesAndEdgesFromStructure(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData): {
+  nodes: Node<NodeData>[];
+  edges: Edge[];
+} {
   return getLayoutedElements({ nodes: getRoleTreeNodes(structure), edges: createNodeEdges(structure) });
 }
 
-export function getRoleTreeNodes(structure: PartData | Omit<PartData, 'name' | 'type'>): Node<NodeData>[] {
+export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData): Node<NodeData>[] {
   let nodes: Node<NodeData>[] = [
     {
       id: structure.id,
       position: { x: 0, y: 0 },
       type: 'roleTreeNode',
       data: {
-        primaryBorrower: false,
         nodeId: structure.id,
         kindName: structure.entity.kind.name,
+        entityName: structure.entity.name,
         kindId: structure.entity.kind.id,
         partKindName: structure.kind.name,
         partKindId: structure.kind.id,
-        abn: '123 456 789 11',
-        acn: '123 456 789 11',
-        mobileNumber: '0400 000 000',
-        email: 'email@name.com',
+        abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
+        acn: 'acn' in structure.entity ? structure.entity.acn : undefined,
+        mobileNumber: 'phone' in structure.entity ? structure.entity.phone : undefined,
+        email: 'email' in structure.entity ? structure.entity.email : undefined,
       },
       draggable: false,
     },
@@ -75,7 +78,7 @@ export function getRoleTreeNodes(structure: PartData | Omit<PartData, 'name' | '
   return nodes;
 }
 
-export function createNodeEdges(structure: PartData | Omit<PartData, 'name' | 'type'>): Edge[] {
+export function createNodeEdges(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData): Edge[] {
   let edges: Edge[] = [];
 
   if (structure.children) {

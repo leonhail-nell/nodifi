@@ -14,6 +14,7 @@ export * from './NavigationBack';
 export * from './NavigationItem';
 export * from './NavigationMobile';
 export * from './NavigationSidebar';
+export * from './Node';
 export * from './Page';
 export * from './PageLoader';
 export * from './PdfEmbed';

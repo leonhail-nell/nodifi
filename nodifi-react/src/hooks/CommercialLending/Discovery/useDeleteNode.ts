@@ -1,0 +1,13 @@
+import { useHttpClientContext } from '@/providers';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+export const useDeleteNode = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ application, node }: { application?: string; node?: string }) =>
+      client.delete(`applications/${application}/forms/role-tree/${node}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
+  });
+};

@@ -23,7 +23,6 @@ export const NavigationBarNode: Story = {
   args: {
     hideDeleteAction: true,
     data: {
-      primaryBorrower: false,
       nodeId: '1',
       kindName: 'Company',
       kindId: '3-2',
@@ -41,7 +40,6 @@ export const RoleTreeNode: Story = {
   args: {
     roleTreeNode: true,
     data: {
-      primaryBorrower: false,
       nodeId: '1',
       kindName: 'Company',
       kindId: '3-2',
@@ -60,7 +58,6 @@ export const NodeHideDeleteAction: Story = {
     roleTreeNode: true,
     hideDeleteAction: true,
     data: {
-      primaryBorrower: false,
       nodeId: '1',
       kindName: 'Company',
       kindId: '3-2',
@@ -80,7 +77,6 @@ export const NodePrimary: Story = {
     roleTreeNode: true,
     hideDeleteAction: true,
     data: {
-      primaryBorrower: true,
       nodeId: '1',
       kindName: 'Company',
       kindId: '3-2',

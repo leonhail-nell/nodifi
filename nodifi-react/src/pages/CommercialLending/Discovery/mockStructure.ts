@@ -1,15 +1,16 @@
-import { PartData } from '@/types';
-
-export const structure: PartData = {
+export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = {
   id: '3hJk9Pq7',
-  name: 'LMG Asset Finance Limited',
-  type: 'primary-borrower',
   kind: {
     id: '3-2',
     name: 'Applicant',
   },
   entity: {
     id: 'aB4t2RcF',
+    name: 'entity-1-name',
+    phone: '0400 000 000',
+    abn: '123 456 789 11',
+    acn: '123 456 789 11',
+    email: 'email@name.com',
     kind: {
       id: '5-3',
       name: 'Partnership',
@@ -24,6 +25,11 @@ export const structure: PartData = {
       },
       entity: {
         id: 'xY9p0Ko2',
+        name: 'entity-2-name',
+        abn: '123 456 789 11',
+        phone: '0400 000 000',
+        acn: '123 456 789 11',
+        email: 'email@name.com',
         kind: {
           id: '5-4',
           name: 'Trust',
@@ -38,6 +44,11 @@ export const structure: PartData = {
           },
           entity: {
             id: '7uI8oP2z',
+            name: 'entity-3-name',
+            abn: '123 456 789 11',
+            phone: '0400 000 000',
+            acn: '123 456 789 11',
+            email: 'email@name.com',
             kind: {
               id: '5-2',
               name: 'Company',
@@ -52,11 +63,17 @@ export const structure: PartData = {
               },
               entity: {
                 id: 'Zx3cV7bN',
+                name: 'entity-4-name',
+                abn: '123 456 789 11',
+                phone: '0400 000 000',
+                acn: '123 456 789 11',
+                email: 'email@name.com',
                 kind: {
                   id: '4-2',
                   name: 'Individual',
                 },
               },
+              children: [],
             },
           ],
         },
@@ -70,6 +87,11 @@ export const structure: PartData = {
       },
       entity: {
         id: 'kL2j3Hr4',
+        name: 'entity-5-name',
+        abn: '123 456 789 11',
+        phone: '0400 000 000',
+        acn: '123 456 789 11',
+        email: 'email@name.com',
         kind: {
           id: '5-4',
           name: 'Trust',
@@ -84,11 +106,17 @@ export const structure: PartData = {
           },
           entity: {
             id: 'sD5f6G7h',
+            name: 'entity-5-name',
+            abn: '123 456 789 11',
+            phone: '0400 000 000',
+            acn: '123 456 789 11',
+            email: 'email@name.com',
             kind: {
               id: '4-2',
               name: 'Individual',
             },
           },
+          children: [],
         },
         {
           id: 'pO8i9U0j',
@@ -98,11 +126,17 @@ export const structure: PartData = {
           },
           entity: {
             id: 'aS2d3F4g',
+            name: 'entity-6-name',
+            abn: '123 456 789 11',
+            phone: '0400 000 000',
+            acn: '123 456 789 11',
+            email: 'email@name.com',
             kind: {
               id: '4-2',
               name: 'Individual',
             },
           },
+          children: [],
         },
       ],
     },
@@ -114,28 +148,38 @@ export const structure: PartData = {
       },
       entity: {
         id: '8x9c0VbN',
+        name: 'entity-7-name',
+        abn: '123 456 789 11',
+        phone: '0400 000 000',
+        acn: '123 456 789 11',
+        email: 'email@name.com',
         kind: {
           id: '4-2',
           name: 'Individual',
         },
       },
+      children: [],
     },
   ],
 };
 
-export const structure2: PartData = {
+export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData = {
   id: 'pO2i3U4j',
-  name: 'Opticomm Ltd.',
-  type: 'spv',
   kind: {
-    id: '3-2',
-    name: 'Applicant',
+    id: '3-13',
+    name: 'Special Purpose Vehicle',
   },
   entity: {
     id: 'eD5f6G7h',
+    name: 'entity-8-name',
+    abn: '123 456 789 11',
+    phone: '0400 000 000',
+    acn: '123 456 789 11',
+    email: 'email@name.com',
     kind: {
       id: '5-3',
       name: 'Partnership',
     },
   },
+  children: [],
 };

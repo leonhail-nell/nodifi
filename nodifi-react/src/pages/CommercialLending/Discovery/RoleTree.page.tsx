@@ -1,6 +1,6 @@
 import { ConsolidatedGroupOverview, PageLoader, RoleTree as RoleTreeBlock } from '@/components';
 import { useRoleTree } from '@/hooks/CommercialLending/Discovery/useRoleTree';
-import { PartData } from '@/types';
+import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
@@ -11,7 +11,13 @@ import 'reactflow/dist/style.css';
 
 const ConsolidatedGroupTab = 'consolidated-group' as const;
 
-const RoleTreeTabs = ({ handleChange, roleTree }: { handleChange: (value: string) => void; roleTree?: PartData[] }) => {
+const RoleTreeTabs = ({
+  handleChange,
+  roleTree,
+}: {
+  handleChange: (value: string) => void;
+  roleTree?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+}) => {
   const { application } = useParams();
 
   return (
@@ -20,9 +26,9 @@ const RoleTreeTabs = ({ handleChange, roleTree }: { handleChange: (value: string
         {(roleTree?.length || 0) > 0 && <Tab label="Consolidated Group" value={ConsolidatedGroupTab} />}
         {roleTree?.map((structure, index) => (
           <Tab
-            id={`${structure.name}-${index}`}
+            id={`${structure.entity.name}-${index}`}
             key={index}
-            label={structure.name}
+            label={structure.entity.name}
             component={Link}
             value={structure.id}
             to={`/application/${application}/discovery/${structure.id}`}
@@ -52,25 +58,35 @@ export const RoleTree = () => {
   const roleTree = useRoleTree(application);
 
   const [currentTab, setCurrentTab] = useState(
-    isConsolidatedGroup ? ConsolidatedGroupTab : structure || roleTree?.data?.[0]?.id || ''
+    isConsolidatedGroup ? ConsolidatedGroupTab : structure || roleTree?.data?.structures[0]?.id || ''
   );
 
   const handleChange = (newValue: string) => {
     setCurrentTab(newValue);
   };
 
-  const hasStructures = Boolean(roleTree?.data?.length);
+  const hasPrimaryBorrower = Boolean(
+    roleTree?.data?.structures.find((structure) => structure.kind.id === NodifiEnumKindsPart.Applicant)
+  );
+
+  if (roleTree.isLoading) {
+    return <PageLoader isLoading={true} />;
+  }
 
   return (
     <TabContext value={currentTab}>
       <Stack height={'100%'}>
-        {hasStructures ? <RoleTreeTabs handleChange={handleChange} roleTree={roleTree.data} /> : <NoPrimaryBorrower />}
+        {hasPrimaryBorrower ? (
+          <RoleTreeTabs handleChange={handleChange} roleTree={roleTree.data?.structures} />
+        ) : (
+          <NoPrimaryBorrower />
+        )}
 
         <TabPanel value={ConsolidatedGroupTab} sx={{ padding: 0, flexGrow: 1 }}>
-          <ConsolidatedGroupOverview roleTree={roleTree.data} />
+          <ConsolidatedGroupOverview roleTree={roleTree.data?.structures} />
         </TabPanel>
 
-        {roleTree.data?.map((structure) => (
+        {roleTree.data?.structures?.map((structure) => (
           <TabPanel key={structure.id} value={structure.id} sx={{ flexGrow: 1 }}>
             <ReactFlowProvider>
               <Box

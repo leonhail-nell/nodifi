@@ -58,7 +58,6 @@ export const NavigationSidebar = ({ application, node }: NavigationSidebarProps)
           primary
           hideDeleteAction
           data={{
-            primaryBorrower: false,
             nodeId: node.id,
             kindName: node.kind?.name || '',
             kindId: node.kind?.id || '',
