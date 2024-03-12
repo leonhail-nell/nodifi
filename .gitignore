@@ -58,3 +58,5 @@ phpunit.xml
 pint.cache
 phpstan-temp
 /*.docx
+pr
+branch
