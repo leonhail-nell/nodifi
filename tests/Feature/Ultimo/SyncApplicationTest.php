@@ -35,6 +35,8 @@ it('syncs application information to an opportunity', function () {
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => '2024-02-28',
+                'LoanTerm__c' => 72,
+                'BalloonAmount__c' => 999.99,
             ],
         ])->once();
     });
@@ -50,6 +52,8 @@ it('syncs application information to an opportunity', function () {
     $application->loan->forceFill([
         'actual_broker_commission_inc_gst' => 5673.23,
         'actual_lender_id' => $lender->id,
+        'actual_term_months' => 72,
+        'actual_balloon' => 999.99,
     ])->save();
 
     $application->group->forceFill([
@@ -109,6 +113,8 @@ it('syncs application information to an opportunity with no settlement date', fu
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => null,
+                'LoanTerm__c' => 60,
+                'BalloonAmount__c' => null,
             ],
         ])->once();
     });
@@ -124,6 +130,8 @@ it('syncs application information to an opportunity with no settlement date', fu
     $application->loan->forceFill([
         'actual_broker_commission_inc_gst' => 5673.23,
         'actual_lender_id' => $lender->id,
+        'actual_term_months' => 60,
+        'actual_balloon' => null,
     ])->save();
 
     $application->group->forceFill([
