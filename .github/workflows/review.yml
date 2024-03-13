@@ -14,9 +14,6 @@ jobs:
       FORGE_TOKEN: ${{secrets.FORGE_TOKEN}}
       FORGE_SERVER: ${{secrets.FORGE_SERVER}}
 
-    outputs:
-      reviewBranch: ${{ steps.deploy-to-forge.branch_name }}
-
     steps:
       - uses: actions/checkout@v4
 
@@ -44,33 +41,31 @@ jobs:
             --command 'echo "${{ github.head_ref }}" > branch' \
             --command 'deploy/review.sh' \
             --timeout 120
-          echo "branch_name=${{ github.head_ref }}" >> "$GITHUB_OUTPUT"
 
   comment:
     needs: ["create-environment"]
     if: github.event.action == 'opened'
-    env:
-      REVIEW_BRANCH: ${{ needs.create-environment.outputs.reviewBranch }}
 
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v6
         with:
           script: |
-            let branch = process.env.REVIEW_BRANCH
-            let subdomain = branch
+            let subdomain = context.payload.head_ref
               .replace(/\//, "")
               .replace(/[^A-Za-z0-9\-]+/g, " ")
               .split(/ |\B(?=[A-Z])/)
               .map(word => word.toLowerCase())
               .join('-')
 
-            github.rest.issues.createComment({
-              issue_number: context.issue.number,
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              body: `The App tenant has been configured on a review environment deployed to https://app.${subdomain}.review.dev.nodifi.cloud`
-            })
+            if (subdomain !== '') {
+              github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: `The App tenant has been configured on a review environment deployed to https://app.${subdomain}.review.dev.nodifi.cloud`
+              })
+            }
 
   destroy-environment:
     if: github.event.action == 'closed'

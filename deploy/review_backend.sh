@@ -45,9 +45,6 @@ else
         if [[ "$env_target" != "./.env" ]]; then
             mv $env_target ./.env
         fi
-
-        # Remove the .env.review file, otherwise Laravel will try and use this as the canonical one
-        rm -rf ./.env.review
     else
         echo "\033[35mYou do not have 1Password CLI tools available\033[0m"
     fi
