@@ -1,12 +1,10 @@
 <?php
 
-use App\Events\Lead;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
-use App\MyCRM\Listeners\CreateEngagementForApplication;
+use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use App\User;
-use Illuminate\Support\Facades\Event;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\OAuth2\GetClientCredentialsTokenRequest;
@@ -43,9 +41,7 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertNothingSent(CreateIndividualAssetFinanceEngagement::class);
 
@@ -127,9 +123,7 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
 
@@ -175,48 +169,19 @@ describe('Create engagement for application', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
 
         expect($application->fresh())->source_external_reference->toBeNull();
     })->throws(RuntimeException::class);
 
-    // This asserts the listener dispatches a job, not that the job was executed
-    it('dispatches job when an application is created', function ($application) {
-        Event::fake();
-
-        /** @var \App\Models\Application\Application */
-        $application = Models\Application::factory()->owned()->withIndividualLead()->create();
-
-        event(new Lead\Created($application->lead));
-
-        Event::assertListening(Lead\Created::class, CreateEngagementForApplication::class);
-    })->with([
-        'Individual' => [
-            fn () => Models\Application::factory()->owned()->withPrimaryIndividualApplicant()->create(),
-        ],
-        'Company' => [
-            fn () => Models\Application::factory()->owned()->withCompanyApplicant()->create(),
-        ],
-        'Trust' => [
-            fn () => Models\Application::factory()->owned()->withTrustApplicant()->create(),
-        ],
-        'Partnership' => [
-            fn () => Models\Application::factory()->owned()->withPartnershipApplicant()->create(),
-        ],
-    ]);
-
     it('does not create engagement if the owner group is not enabled', function (Models\Application $application) {
         $application->group()->associate(
             Group::factory()->canOwnApplications()->shouldNotCreateEngagements()->create()
         );
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         expect($application->fresh())->source_external_reference->toBeNull();
 
@@ -237,9 +202,7 @@ describe('Create engagement for application', function () {
     ]);
 
     it('does not create engagement if there is no application', function (Models\Lead $lead) {
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($lead)
-        );
+        CreateEngagementForApplication::dispatch($lead);
 
         Saloon::assertNothingSent();
     })->with([

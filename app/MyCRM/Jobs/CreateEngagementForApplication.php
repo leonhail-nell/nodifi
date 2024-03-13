@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\MyCRM\Listeners;
+namespace App\MyCRM\Jobs;
 
-use App\Events\Lead\Created;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
+use App\Models\Application\Lead;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use Illuminate\Bus\Queueable;
@@ -21,31 +21,30 @@ class CreateEngagementForApplication implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public Application $application;
+    private Application $application;
+
+    private Client $salesforce;
 
     public function __construct(
-        private Client $salesforce,
+        public Lead $lead,
     ) {
     }
 
-    public function shouldQueue(Created $event): bool
+    public function handle(Client $salesforce)
     {
-        return $event->application?->group?->settings?->shouldCreateEngagement ?: false;
-    }
+        $this->salesforce = $salesforce;
 
-    public function handle(Created $event)
-    {
-        if (! $event->application) {
+        if (! $this->lead->application) {
             return;
         }
 
-        $this->application = $event->application;
+        $this->application = $this->lead->application;
 
-        if (! $this->application->group->settings->shouldCreateEngagement) {
+        if ($this->application->group?->settings?->shouldCreateEngagement !== true) {
             return;
         }
 
-        if ($event->lead->application_type?->isCommercial() && ! config('features.create_engagement.entity.enabled')) {
+        if ($this->lead->application_type?->isCommercial() && ! config('features.create_engagement.entity.enabled')) {
             return;
         }
 

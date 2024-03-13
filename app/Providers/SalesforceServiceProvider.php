@@ -4,7 +4,7 @@ namespace App\Providers;
 
 use App\Jobs\Ultimo\PushLeadToUltimo;
 use App\Jobs\Ultimo\SyncApplicationToUltimo;
-use App\MyCRM\Listeners\CreateEngagementForApplication;
+use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\Salesforce\Salesforce;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;

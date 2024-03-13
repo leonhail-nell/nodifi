@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Events\Lead;
 use App\Listeners\ApplicationEventSubscriber;
 use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
@@ -18,7 +17,6 @@ use App\Listeners\Tenant\Group\PriceMyCarEventSubscriber;
 use App\Listeners\UserEventSubscriber;
 use App\Listeners\UserLoggedIn;
 use App\Listeners\WebhookEventSubscriber;
-use App\MyCRM\Listeners\CreateEngagementForApplication;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Laravel\Passport\Events\AccessTokenCreated;
 use SocialiteProviders\Manager\SocialiteWasCalled;
@@ -38,9 +36,6 @@ class EventServiceProvider extends ServiceProvider
         SocialiteWasCalled::class => [
             // add your listeners (aka providers) here
             OktaExtendSocialite::class.'@handle',
-        ],
-        Lead\Created::class => [
-            CreateEngagementForApplication::class,
         ],
     ];
 

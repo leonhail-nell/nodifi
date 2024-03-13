@@ -5,12 +5,18 @@ declare(strict_types=1);
 namespace App\Observers\Application;
 
 use App\Models\Application\Lead;
+use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\CalculationEngine;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Services\LeadExpandService;
 
 class LeadObserver
 {
+    public function created(Lead $lead): void
+    {
+        CreateEngagementForApplication::dispatch($lead);
+    }
+
     public function saving(Lead $lead): void
     {
         if (! $lead->person_1_part && $lead->application_type) {

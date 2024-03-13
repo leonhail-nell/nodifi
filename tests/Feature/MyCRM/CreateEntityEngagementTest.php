@@ -1,10 +1,9 @@
 <?php
 
 use App\Enums\MyCRM\Engagement\EntityPartyType;
-use App\Events\Lead;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
-use App\MyCRM\Listeners\CreateEngagementForApplication;
+use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateEntityAssetFinanceEngagement;
 use App\Nodifi\CalculationEngine;
 use App\User;
@@ -193,9 +192,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
 
@@ -230,9 +227,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
 
@@ -267,9 +262,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateEntityAssetFinanceEngagement::class);
 
@@ -289,9 +282,7 @@ describe('Create entity applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertNothingSent();
 

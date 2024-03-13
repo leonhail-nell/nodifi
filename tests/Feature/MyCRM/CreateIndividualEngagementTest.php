@@ -1,9 +1,8 @@
 <?php
 
-use App\Events\Lead;
 use App\Models\Application as Models;
 use App\Models\Application\Group;
-use App\MyCRM\Listeners\CreateEngagementForApplication;
+use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\MyCRM\Requests\CreateIndividualAssetFinanceEngagement;
 use App\User;
 use Mockery\MockInterface;
@@ -109,9 +108,7 @@ describe('Create individual applicant engagement', function () {
             Group::factory()->canOwnApplications()->shouldCreateEngagements()->create()
         )->save();
 
-        app(CreateEngagementForApplication::class)->handle(
-            event: new Lead\Created($application->lead)
-        );
+        CreateEngagementForApplication::dispatch($application->lead);
 
         Saloon::assertSent(CreateIndividualAssetFinanceEngagement::class);
 
