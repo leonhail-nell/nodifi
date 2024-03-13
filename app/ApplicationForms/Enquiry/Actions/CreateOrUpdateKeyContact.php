@@ -9,7 +9,7 @@ use App\ApplicationForms\Actions\SaveOccupancyForPerson;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateOccupancyData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
-use App\ApplicationForms\Enquiry\Data\Requests\UpdateKeyContactRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;

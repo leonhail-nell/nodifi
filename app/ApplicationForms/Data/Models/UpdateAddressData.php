@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
-use App\ApplicationForms\Enquiry\Data\Requests\UpdateKeyContactRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;

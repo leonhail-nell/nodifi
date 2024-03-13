@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdateKeyContact;
-use App\ApplicationForms\Enquiry\Data\Requests\UpdateKeyContactRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Person;

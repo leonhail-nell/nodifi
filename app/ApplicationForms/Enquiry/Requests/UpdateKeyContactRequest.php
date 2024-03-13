@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\ApplicationForms\Enquiry\Data\Requests;
+namespace App\ApplicationForms\Enquiry\Requests;
 
 use App\Nodifi\Enum\Values\State;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;

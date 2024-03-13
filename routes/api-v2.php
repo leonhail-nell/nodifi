@@ -8,6 +8,7 @@ use App\ApplicationForms\Enquiry\Controllers\KeyContacts\CreateKeyContactControl
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\UpdateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
+use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers\CreateAddressController;
 use App\ApplicationForms\People\Controllers\DeleteAddressController;
@@ -79,6 +80,7 @@ Route::middleware([
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
                     Route::get('/', GetEnquiryController::class)->name('index');
+                    Route::patch('/', UpdateEnquiryController::class)->name('update');
                     Route::get('/commercial-entities', GetCommercialEntitiesController::class)->name('commercial-entities');
 
                     Route::prefix('key-contacts')->name('key-contacts.')->group(function () {

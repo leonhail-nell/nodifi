@@ -41,24 +41,22 @@ describe('the change primary borrower endpoint', function () {
 
     it('authorises the endpoint', function () {
         patchJson(
-            route('api.v2.applications.forms.enquiry.business.make-primary', [
+            uri: route('api.v2.applications.forms.enquiry.business.make-primary', [
                 'application' => $this->application->guid,
                 'business' => $this->alternate->id,
             ]),
-            [],
-            $this->authenticateAs($this->resolveActor('user'))
+            headers: $this->authenticateAs($this->resolveActor('user'))
         )
             ->assertForbidden();
     });
 
     it('correctly changes the primary borrower to another commercial entity', function () {
         patchJson(
-            route('api.v2.applications.forms.enquiry.business.make-primary', [
+            uri: route('api.v2.applications.forms.enquiry.business.make-primary', [
                 'application' => $this->application->guid,
                 'business' => $this->alternate->id,
             ]),
-            [],
-            $this->authenticateAsActor()
+            headers: $this->authenticateAsActor()
         )
             ->assertOk()
             ->tap(function ($response) {
