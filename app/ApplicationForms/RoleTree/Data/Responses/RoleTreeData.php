@@ -13,6 +13,8 @@ use Spatie\LaravelData\DataCollection;
 class RoleTreeData extends Data
 {
     public function __construct(
+        public bool $hasConsilidatedGroup,
+        public string $consolidatedGroupName,
         #[DataCollectionOf(NodeData::class)]
         public DataCollection $structures,
     ) {
@@ -21,6 +23,8 @@ class RoleTreeData extends Data
     public static function fromApplication(Application $application): self
     {
         return new static(
+            hasConsilidatedGroup: $application->loan->hasConsolidatedGroup(),
+            consolidatedGroupName: $application->loan->consolidated_group_name,
             structures: NodeData::collection($application
                 ->loan
                 ->childParts

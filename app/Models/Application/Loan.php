@@ -388,4 +388,31 @@ class Loan extends Model
             ]) ?: null,
         );
     }
+
+    public function consolidatedGroupName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this
+                ->childParts
+                ->first->isApplicant()
+                ?->metadata?->consolidatedGroupName ?: '',
+            set: function (string $value) {
+                if (is_null($applicant = $this->childParts->first->isApplicant())) {
+                    return;
+                }
+
+                $applicant->update([
+                    'metadata->consolidatedGroupName' => $value,
+                ]);
+            }
+        );
+    }
+
+    public function hasConsolidatedGroup(): bool
+    {
+        return $this
+            ->childParts
+            ->filter->isSpecialPurposeVehicle()
+            ->isNotEmpty();
+    }
 }

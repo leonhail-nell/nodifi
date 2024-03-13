@@ -8,6 +8,13 @@ class Schema extends BaseSchema
 {
     protected $resourceType = 'parts';
 
+    public function getAttributes($resource)
+    {
+        return tap(parent::getAttributes($resource), function (&$arr) {
+            unset($arr['metadata']);
+        });
+    }
+
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [

@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Data\Responses;
 
 use App\Data\Data;
 use App\Data\KindData;
+use App\Data\PartMetaData;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
@@ -25,6 +26,7 @@ class NodeData extends Data
         public Data $entity,
         #[DataCollectionOf(NodeData::class)]
         public DataCollection $children,
+        public PartMetaData $meta,
     ) {
     }
 
@@ -43,7 +45,8 @@ class NodeData extends Data
             id: (string) $part->id,
             kind: KindData::from($part->kind),
             entity: $entity,
-            children: NodeData::collection($part->child->childParts)
+            children: NodeData::collection($part->child->childParts),
+            meta: $part->metadata,
         );
     }
 
@@ -54,6 +57,7 @@ class NodeData extends Data
             function (PropertiesBuilder $builder) {
                 $builder->body('id')->example('890435376814149632');
                 $builder->body('kind')->schema(KindData::class);
+                $builder->body('meta')->schema(PartMetaData::class)->optional();
             }
         );
     }

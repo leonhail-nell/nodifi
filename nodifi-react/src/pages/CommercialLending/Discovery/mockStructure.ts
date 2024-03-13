@@ -16,6 +16,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
       name: 'Partnership',
     },
   },
+  meta: {
+    purpose: '',
+    consolidatedGroupName: '',
+  },
   children: [
     {
       id: 'L6dE8fGh',
@@ -35,6 +39,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
           name: 'Trust',
         },
       },
+      meta: {
+        purpose: '',
+        consolidatedGroupName: '',
+      },
       children: [
         {
           id: 'Qw3e5Rt6',
@@ -53,6 +61,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
               id: '5-2',
               name: 'Company',
             },
+          },
+          meta: {
+            purpose: '',
+            consolidatedGroupName: '',
           },
           children: [
             {
@@ -74,6 +86,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
                 },
               },
               children: [],
+              meta: {
+                purpose: '',
+                consolidatedGroupName: '',
+              },
             },
           ],
         },
@@ -97,6 +113,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
           name: 'Trust',
         },
       },
+      meta: {
+        purpose: '',
+        consolidatedGroupName: '',
+      },
       children: [
         {
           id: 'Q1w2e3R4',
@@ -117,6 +137,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             },
           },
           children: [],
+          meta: {
+            purpose: '',
+            consolidatedGroupName: '',
+          },
         },
         {
           id: 'pO8i9U0j',
@@ -137,6 +161,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             },
           },
           children: [],
+          meta: {
+            purpose: '',
+            consolidatedGroupName: '',
+          },
         },
       ],
     },
@@ -159,6 +187,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
         },
       },
       children: [],
+      meta: {
+        purpose: '',
+        consolidatedGroupName: '',
+      },
     },
   ],
 };
@@ -182,4 +214,8 @@ export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData =
     },
   },
   children: [],
+  meta: {
+    purpose: '',
+    consolidatedGroupName: '',
+  },
 };

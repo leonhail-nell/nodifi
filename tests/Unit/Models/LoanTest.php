@@ -3,16 +3,20 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Lender;
 use App\Models\Application\LenderQuoteAlgorithm;
 use App\Models\Application\Loan;
+use App\Models\Application\Person;
 use App\Nodifi\DataTransferObjects\LenderSubmissionFields;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\LenderSubmissionType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PaymentTerm;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
 
@@ -276,6 +280,42 @@ it('updates actual naf if related fields are updated', function () {
 
     $this->assertSame(40925.0, $loan->fresh()->actual_naf);
     $this->assertSame(40925.0, $loan->fresh()->actual_total_amount_financed);
+});
+
+it('checks for a consolidated group when there is one', function () {
+    $loan = Loan::factory()->for(Application::factory())->create();
+
+    expect($loan)
+        ->consolidated_group_name->toBe('')
+        ->hasConsolidatedGroup()->toBeFalse();
+
+    AddApplicationPart::make($loan->application)
+        ->add(Person::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::applicant())
+        ->save();
+
+    expect($loan)
+        ->consolidated_group_name->toBe('')
+        ->hasConsolidatedGroup()->toBeFalse();
+
+    AddApplicationPart::make($loan->application)
+        ->add(Business::factory()->create())
+        ->toLoan()
+        ->as(Kinds\Part::specialPurposeVehicle())
+        ->save();
+
+    $loan->refresh()->consolidated_group_name = 'My Consolidated Group';
+
+    expect($loan)
+        ->hasConsolidatedGroup()->toBeTrue()
+        ->consolidated_group_name->toBe('My Consolidated Group')
+        ->childParts->first()->metadata->consolidatedGroupName->toBe('My Consolidated Group');
+
+    expect($loan->refresh())
+        ->hasConsolidatedGroup()->toBeTrue()
+        ->consolidated_group_name->toBe('My Consolidated Group')
+        ->childParts->first()->metadata->consolidatedGroupName->toBe('My Consolidated Group');
 });
 
 dataset('totalAmountFinancedProvider', function () {

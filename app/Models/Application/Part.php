@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Data\PartMetaData;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\ApplicantType;
@@ -27,6 +28,8 @@ class Part extends Model
     // No mass assignment.
     protected $fillable = [
         'priority',
+        'metadata->purpose',
+        'metadata->consolidatedGroupName',
     ];
 
     /**
@@ -40,6 +43,7 @@ class Part extends Model
         'parent_partable_id' => 'string',
         'child_partable_id' => 'string',
         'priority' => 'integer',
+        'metadata' => PartMetaData::class.':default',
     ];
 
     /*
@@ -119,5 +123,15 @@ class Part extends Model
                 PartKind::nonBorrowingSpouse(),
             ]
         );
+    }
+
+    public function isSpecialPurposeVehicle(): bool
+    {
+        return $this->kind_type === PartKind::specialPurposeVehicle();
+    }
+
+    public function isApplicant(): bool
+    {
+        return $this->kind_type === PartKind::applicant();
     }
 }
