@@ -180,7 +180,7 @@ const getEntityData = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
 
 const getAbnStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   return {
-    value: isHistorical(type) ? data.entityStatusCode : format(data.effectiveFrom, 'dd MMM yyyy'),
+    value: isHistorical(type) ? data.entityStatusCode : `Active From ${format(data.effectiveFrom, 'dd MMM yyyy')}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
     endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
   };
@@ -188,7 +188,7 @@ const getAbnStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
 
 const getGstStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   return {
-    value: isHistorical(type) ? 'Registered' : format(data.effectiveFrom, 'dd MMM yyyy'),
+    value: isHistorical(type) ? 'Registered' : `Active From ${format(data.effectiveFrom, 'dd MMM yyyy')}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
     endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
   };

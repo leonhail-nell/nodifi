@@ -31,8 +31,12 @@ export const AbnLookup = ({
   const businessEntityDetails = useMemo(() => businessEntity?.find(Boolean), [businessEntity]);
 
   const filterByStatus = useCallback(
-    (item: ParseNameSearchResultsInterface): boolean =>
-      filter.status.value === filterEnumsAbrEntityStatusFilter.All ? true : item.status.includes(filter.status.value),
+    (item: ParseNameSearchResultsInterface): boolean => {
+      if (filter.status.value === filterEnumsAbrEntityStatusFilter.Active) {
+        return item.status.includes(filter.status.value) && !item.type.includes('Business Name (Historical)');
+      }
+      return true;
+    },
     [filter]
   );
 

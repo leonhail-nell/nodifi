@@ -243,11 +243,11 @@ describe('getAbnCurrentEntityTable function', () => {
       },
       {
         headerText: 'ABN Status',
-        data: '01 Jan 2015',
+        data: 'Active From 01 Jan 2015',
       },
       {
         headerText: 'Goods and Services Tax',
-        data: '06 May 2019',
+        data: 'Active From 06 May 2019',
       },
       {
         headerText: 'Main Business Location',
