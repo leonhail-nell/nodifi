@@ -6,6 +6,7 @@ namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Enquiry\Data\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
+use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\Data\Data;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
@@ -127,6 +128,17 @@ class UpdatePersonData extends Data
             'mobile_phone' => $request->optional('personalDetails.phone'),
             'email' => $request->optional('personalDetails.email'),
             'commercial_role' => $request->optional('role'),
+        ]);
+    }
+
+    public static function fromAddPersonToRoleTreeRequest(AddPersonToRoleTreeRequest $request): self
+    {
+        return static::defaultOptional([
+            'first_name' => $request->optional('personalDetails.firstName'),
+            'middle_name' => $request->optional('personalDetails.middleName'),
+            'last_name' => $request->optional('personalDetails.lastName'),
+            'mobile_phone' => $request->optional('personalDetails.phone'),
+            'email' => $request->optional('personalDetails.email'),
         ]);
     }
 }

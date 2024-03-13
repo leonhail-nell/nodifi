@@ -17,9 +17,11 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
 use Spatie\LaravelData\Optional;
+use Tests\TestCase;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -38,6 +40,11 @@ class AppServiceProvider extends ServiceProvider
 
             Factory::macro('states', function (array $states) {
                 return array_reduce($states, fn ($factory, $state) => $factory->{$state}(), $this);
+            });
+
+            TestResponse::macro('assertValidationFields', function (string ...$fields) {
+                /** @var \Illuminate\Testing\TestResponse $this */
+                TestCase::assertEqualsCanonicalizing($fields, $this->json()['fields']);
             });
         }
 

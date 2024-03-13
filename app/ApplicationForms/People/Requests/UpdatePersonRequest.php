@@ -17,7 +17,7 @@ use App\Nodifi\Enum\Values\Visa;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
-use App\Rules\MobilePhone;
+use App\Rules\AustralianPhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rules\Enum;
@@ -52,11 +52,11 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             ],
             'personalDetails.phone' => [
                 'nullable',
-                new MobilePhone,
+                new AustralianPhone,
             ],
             'personalDetails.otherPhone' => [
                 'nullable',
-                new MobilePhone,
+                new AustralianPhone,
             ],
             'personalDetails.email' => [
                 'nullable',

@@ -9,6 +9,7 @@ use App\Enums\CommercialLending\AnzsicCode;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CalculatesAge;
+use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -51,6 +52,7 @@ use Illuminate\Support\Str;
 ]
 class Business extends Model implements FamResource
 {
+    use CastsEnums;
     use CalculatesAge;
     use ExternallyIdentifiable;
     use HasFactory;
@@ -374,6 +376,13 @@ class Business extends Model implements FamResource
                 ->addresses
                 ->sortByDesc->created_at
                 ->first()
+        );
+    }
+
+    protected function kindType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->getEnum(Kinds\Business::class, $this->kind_id)
         );
     }
 }

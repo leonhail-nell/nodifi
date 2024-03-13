@@ -685,4 +685,11 @@ class Person extends Model implements Nameable, FamResource
             get: fn () => $this->previous_bankrupt === YesNo::Yes->value && $this->bankruptcy_status?->isPart9(),
         );
     }
+
+    protected function kindType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->getEnum(Kinds\Person::class, $this->kind_id)
+        );
+    }
 }

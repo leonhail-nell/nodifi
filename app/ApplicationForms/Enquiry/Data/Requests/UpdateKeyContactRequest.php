@@ -46,7 +46,7 @@ class UpdateKeyContactRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 'string',
             ],
-            'personalDetails.address.steetName' => [
+            'personalDetails.address.streetName' => [
                 'nullable',
                 'string',
             ],
