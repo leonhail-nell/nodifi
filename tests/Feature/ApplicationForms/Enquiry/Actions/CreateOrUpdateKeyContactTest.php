@@ -9,6 +9,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -23,6 +24,7 @@ describe('the create or update key contact action', function () {
         $application = Application::factory()->withLoan()->create();
 
         $request = UpdateKeyContactRequest::create('/', parameters: [
+            'selectExisting' => false,
             'personalDetails' => [
                 'firstName' => 'Joey',
                 'middleName' => 'Joe',
@@ -74,6 +76,7 @@ describe('the create or update key contact action', function () {
         );
 
         $request = UpdateKeyContactRequest::create('/', parameters: [
+            'selectExisting' => false,
             'personalDetails' => [
                 'firstName' => 'Joey',
                 'middleName' => 'Joe',
@@ -126,32 +129,58 @@ describe('the create or update key contact action', function () {
         );
 
         $request = UpdateKeyContactRequest::create('/', parameters: [
+            'selectExisting' => true,
+            'personalDetails' => [
+                'id' => $regularJoe->id,
+            ],
             'role' => 'No longer Regular Joe',
         ]);
 
         expect($application)
             ->people->filter->isKeyContact()
-            ->toBeEmpty();
+            ->toBeEmpty()
+            ->and(Person::all())
+            ->toHaveCount(1);
 
         $this->action->__invoke(
             $request,
-            $application,
-            $regularJoe
+            $application
         );
 
         expect($application->refresh())
             ->people->filter->isKeyContact()
             ->toHaveCount(1)
             ->and($application->people->first())
-            ->commercial_role->toBe('No longer Regular Joe');
+            ->id->toBe($regularJoe->id)
+            ->commercial_role->toBe('No longer Regular Joe')
+            ->and(Person::all())
+            ->toHaveCount(1);
     });
 
-    it('throws an error if an existing person is not associated to the provided application', function () {
+    it('throws an error if an existing person to be created does not exist', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $request = UpdateKeyContactRequest::create('/', parameters: [
+            'selectExisting' => true,
+            'personalDetails' => [
+                'id' => 'fake-id',
+            ],
+            'role' => 'Who is this guy?',
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application
+        );
+    })->throws(ModelNotFoundException::class);
+
+    it('throws an error if an existing person to be updated is not associated to the provided application', function () {
         $application = Application::factory()->withLoan()->create();
 
         $regularJoe = Person::factory()->create();
 
         $request = UpdateKeyContactRequest::create('/', parameters: [
+            'selectExisting' => false,
             'role' => 'Sneaky non-Application Joe',
         ]);
 

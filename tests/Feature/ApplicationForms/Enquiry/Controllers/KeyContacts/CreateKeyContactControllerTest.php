@@ -45,6 +45,7 @@ describe('the get application enquiry endpoint', function () {
         postJson(
             route('api.v2.applications.forms.enquiry.key-contacts.store', $this->application->guid),
             [
+                'selectExisting' => false,
                 'personalDetails' => [
                     'firstName' => 'Joe',
                 ],
@@ -68,6 +69,7 @@ describe('the get application enquiry endpoint', function () {
         postJson(
             route('api.v2.applications.forms.enquiry.key-contacts.store', $this->application->guid),
             [
+                'selectExisting' => false,
                 'personalDetails' => [
                     'firstName' => 'Joey',
                     'middleName' => 'Joe',

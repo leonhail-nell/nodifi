@@ -37,7 +37,11 @@ class CreateOrUpdateKeyContact
             ApplicationException::personNotAssociated($application)
         );
 
-        $person ??= Person::create();
+        $person = match (true) {
+            $request->boolean('selectExisting') => Person::findOrFail($request->input('personalDetails.id')),
+            filled($person) => $person,
+            default => Person::create()
+        };
 
         $occupancy = $this->saveOccupancy->__invoke(
             $occupancy,

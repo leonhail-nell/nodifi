@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Requests;
 
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\State;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateKeyContactRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -18,6 +20,16 @@ class UpdateKeyContactRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         return [
+            'selectExisting' => [
+                'required',
+                'boolean',
+            ],
+            'personalDetails.id' => [
+                'required_if:selectExisting,true',
+                Rule::when($this->selectExisting, [
+                    Rule::exists(Person::class, 'id'),
+                ]),
+            ],
             'personalDetails.firstName' => [
                 'nullable',
                 'string',

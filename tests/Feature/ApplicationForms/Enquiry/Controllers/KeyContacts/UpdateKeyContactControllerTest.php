@@ -69,6 +69,7 @@ describe('the get application enquiry endpoint', function () {
                 'application' => $this->application->guid,
                 'person' => $this->keyContact->id,
             ]), [
+                'selectExisting' => false,
                 'role' => 'Batman',
             ], $this->authenticateAsActor()
         )
@@ -89,6 +90,7 @@ describe('the get application enquiry endpoint', function () {
                 'application' => $this->application->guid,
                 'person' => $this->keyContact->id,
             ]), [
+                'selectExisting' => false,
                 'role' => null,
             ], $this->authenticateAsActor()
         )
@@ -109,11 +111,12 @@ describe('the get application enquiry endpoint', function () {
         ]);
 
         patchJson(
-            uri: route('api.v2.applications.forms.enquiry.key-contacts.update', [
+            route('api.v2.applications.forms.enquiry.key-contacts.update', [
                 'application' => $this->application->guid,
                 'person' => $this->keyContact->id,
-            ]),
-            headers: $this->authenticateAsActor()
+            ]), [
+                'selectExisting' => false,
+            ], $this->authenticateAsActor()
         )
             ->assertOk()
             ->tap(function ($response) {
@@ -136,6 +139,7 @@ describe('the get application enquiry endpoint', function () {
                 'application' => $this->application->guid,
                 'person' => $this->keyContact->id,
             ]), [
+                'selectExisting' => false,
                 'personalDetails' => [
                     'address' => [
                         'streetNumber' => '262',
@@ -166,11 +170,12 @@ describe('the get application enquiry endpoint', function () {
         );
 
         patchJson(
-            uri: route('api.v2.applications.forms.enquiry.key-contacts.update', [
+            route('api.v2.applications.forms.enquiry.key-contacts.update', [
                 'application' => $this->application->guid,
                 'person' => $this->regularJoe->id,
-            ]),
-            headers: $this->authenticateAsActor()
+            ]), [
+                'selectExisting' => false,
+            ], $this->authenticateAsActor()
         )
             ->assertOk()
             ->tap(function ($response) {
@@ -190,6 +195,7 @@ describe('the get application enquiry endpoint', function () {
                 'application' => $this->application->guid,
                 'person' => $this->keyContact->id,
             ]), [
+                'selectExisting' => false,
                 'personalDetails' => [
                     'firstName' => 'Joey',
                     'middleName' => 'Joe',
@@ -229,6 +235,7 @@ describe('the get application enquiry endpoint', function () {
                 'application' => $this->application->guid,
                 'person' => $this->keyContact->id,
             ]), [
+                'selectExisting' => false,
                 'personalDetails' => [
                     'firstName' => null,
                     'middleName' => null,
