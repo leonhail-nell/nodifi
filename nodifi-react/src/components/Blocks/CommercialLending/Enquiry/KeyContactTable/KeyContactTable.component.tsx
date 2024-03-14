@@ -6,7 +6,7 @@ import { Add, Delete, Edit } from '@mui/icons-material';
 import { Button, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
 import { orderBy } from 'lodash';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export interface KeyContactTableProps {
   keyContacts: App.Data.Applications.RoleData[];
@@ -116,16 +116,12 @@ export const KeyContactTable = ({
     <>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Key Contacts</Typography>
-        <Button
-          key={'Contact'}
-          data-testid={'page-contact-button'}
-          variant={'light'}
-          color={'primary'}
-          startIcon={<Add fontSize={'small'} />}
-          onClick={() => navigate(`/application/${application}/enquiry/key-contacts/create`)}
-        >
-          Contact
-        </Button>
+
+        <Link to={'key-contacts/create'} data-testid={'page-contact-button'}>
+          <Button key={'Contact'} variant={'light'} color={'primary'} startIcon={<Add fontSize={'small'} />}>
+            Contact
+          </Button>
+        </Link>
       </Stack>
 
       <Table data-testid={'key-contacts-table'}>

@@ -775,6 +775,8 @@ class Application extends Model
                     return 'Commercial Asset';
                 case 'Unsecured':
                     return 'Business Funding';
+                case 'Commercial Lending':
+                    return 'Commercial Lending';
             }
         }
 

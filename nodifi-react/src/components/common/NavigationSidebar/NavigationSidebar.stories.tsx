@@ -1,5 +1,5 @@
-import { LoanTypeWithCommercial } from '@/constants';
 import { NavigationProvider } from '@/providers';
+import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { ApplicationDataFactory, BusinessDataFactory, KindDataFactory, PeopleDataFactory } from '@/utils/Factories';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
@@ -42,7 +42,10 @@ export const ConsumerEfB2bAll001: Story = {
   parameters: {
     mocks: [
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
-        return HttpResponse.json({ ...ApplicationDataFactory.create(), type: LoanTypeWithCommercial.ConsumerAsset });
+        return HttpResponse.json({
+          ...ApplicationDataFactory.create(),
+          type: NodifiEnumValuesAppLoanType.ConsumerAsset,
+        });
       }),
     ],
   },
@@ -66,7 +69,10 @@ export const CommercialEfB2bAll001: Story = {
   parameters: {
     mocks: [
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
-        return HttpResponse.json({ ...ApplicationDataFactory.create(), type: LoanTypeWithCommercial.CommercialAsset });
+        return HttpResponse.json({
+          ...ApplicationDataFactory.create(),
+          type: NodifiEnumValuesAppLoanType.CommercialAsset,
+        });
       }),
     ],
   },
@@ -92,7 +98,7 @@ export const CommercialLendingGuided001: Story = {
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
         return HttpResponse.json({
           ...ApplicationDataFactory.create(),
-          type: LoanTypeWithCommercial.CommercialLendingAsset,
+          type: NodifiEnumValuesAppLoanType.CommercialAsset,
         });
       }),
     ],
@@ -117,7 +123,10 @@ export const EntitiesBusiness001: Story = {
   parameters: {
     mocks: [
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
-        return HttpResponse.json({ ...ApplicationDataFactory.create(), type: LoanTypeWithCommercial.CommercialAsset });
+        return HttpResponse.json({
+          ...ApplicationDataFactory.create(),
+          type: NodifiEnumValuesAppLoanType.CommercialAsset,
+        });
       }),
       http.get('/nodes/1', () => {
         return HttpResponse.json({
@@ -149,7 +158,7 @@ export const EntitiesBusiness002: Story = {
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
         return HttpResponse.json({
           ...ApplicationDataFactory.create(),
-          type: LoanTypeWithCommercial.CommercialLendingAsset,
+          type: NodifiEnumValuesAppLoanType.CommercialAsset,
         });
       }),
       http.get('/nodes/1', () => {
@@ -182,7 +191,7 @@ export const EntitiesPeople001: Story = {
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
         return HttpResponse.json({
           ...ApplicationDataFactory.create(),
-          type: LoanTypeWithCommercial.CommercialAsset,
+          type: NodifiEnumValuesAppLoanType.CommercialAsset,
         });
       }),
       http.get('/nodes/1', () => {
@@ -215,7 +224,7 @@ export const EnittiesPeople002: Story = {
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
         return HttpResponse.json({
           ...ApplicationDataFactory.create(),
-          type: LoanTypeWithCommercial.CommercialLendingAsset,
+          type: NodifiEnumValuesAppLoanType.CommercialAsset,
         });
       }),
       http.get('/nodes/1', () => {

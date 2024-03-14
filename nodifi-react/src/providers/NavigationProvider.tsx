@@ -1,26 +1,33 @@
 import { NavigationSidebar } from '@/components';
 import { useApplication, useNode } from '@/hooks';
+import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { ReactElement, createContext, useContext } from 'react';
 import { Outlet, useParams } from 'react-router-dom';
 
 interface NavigationContextInterface {
-  application?: string;
-  entity?: string;
+  application?: App.Data.Applications.ApplicationData & {
+    loan: App.Data.Applications.LoanData | null;
+    type: Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan' | 'No Doc'>;
+  };
+  node?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 }
 
 export const NavigationContext = createContext<NavigationContextInterface | null>(null);
 
 export const NavigationProvider = (): ReactElement => {
-  const { application, entity } = useParams();
-  const { data: applicationData } = useApplication(application || '');
-  const { data: nodeData } = useNode(entity || '');
+  const { application, node } = useParams();
+  const { data: applicationData } = useApplication(application);
+  const { data: nodeData } = useNode(node);
 
   return (
-    <NavigationContext.Provider value={{ application, entity }}>
+    <NavigationContext.Provider value={{ application: applicationData, node: nodeData }}>
       <Stack direction="row" height={'100%'} spacing={2}>
-        <NavigationSidebar application={applicationData} node={nodeData} />
-        <Outlet />
+        <NavigationSidebar />
+
+        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
+          <Outlet />
+        </Stack>
       </Stack>
     </NavigationContext.Provider>
   );

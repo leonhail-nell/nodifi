@@ -12,10 +12,9 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 export const KeyContactAdd = () => {
-  const { application } = useParams();
   const navigate = useNavigate();
 
   const methods = useForm<AddPersonSchemaType>({
@@ -44,7 +43,7 @@ export const KeyContactAdd = () => {
     },
   });
 
-  const handleBack = useCallback(() => navigate(`/application/${application}/enquiry`), [application, navigate]);
+  const handleBack = useCallback(() => navigate('../../../enquiry', { relative: 'path' }), [navigate]);
 
   return (
     <PageContainer>

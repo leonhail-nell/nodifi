@@ -5,6 +5,7 @@ export * from './useErrors';
 export * from './useHideNavigation';
 export * from './useHttp';
 export * from './useInertiaReloads';
+export * from './useIsV2';
 export * from './useOwnerAssignmentModal';
 export * from './usePaginatedReloads';
 export * from './useQuery';

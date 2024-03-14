@@ -11,6 +11,7 @@ use App\Http\Controllers\Api\ApplicationStatusController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
+use App\Http\Controllers\Pages\ApplicationFlowController;
 use App\Http\Controllers\Pages\Applications\ApplicationFilesController;
 use App\Http\Controllers\Pages\Applications\ArchiveApplicationController;
 use App\Http\Controllers\Pages\Applications\CloneApplicationController;
@@ -148,6 +149,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
             Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
             Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
+            Route::get('v2/applications/{applciation:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
 
             // Settings.
             Route::name('settings.')->group(function () {

@@ -21,7 +21,7 @@ export const PrimaryBorrower = () => {
   const navigate = useNavigate();
 
   const { data: primaryBorrower, isSuccess: isPrimaryBorrowerSuccess } = usePrimaryBorrower(application, id);
-  const handleBack = useCallback(() => navigate(`/application/${application}/enquiry`), [application, navigate]);
+  const handleBack = useCallback(() => navigate(`../../../enquiry`, { relative: 'path' }), [navigate]);
   const isExisting = !!id;
 
   const methods = useForm<CommercialEntitySchemaType, CommercialEntitySchemaType>({

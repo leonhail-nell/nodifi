@@ -1,5 +1,5 @@
-import { LoanTypeWithCommercial } from '@/constants';
 import { PreferencesAndPriorities } from '@/features';
+import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { ApplicationDataFactory } from '@/utils/Factories';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
@@ -32,7 +32,10 @@ export const Default: Story = {
   parameters: {
     mocks: [
       http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
-        return HttpResponse.json({ ...ApplicationDataFactory.create(), type: LoanTypeWithCommercial.ConsumerAsset });
+        return HttpResponse.json({
+          ...ApplicationDataFactory.create(),
+          type: NodifiEnumValuesAppLoanType.ConsumerAsset,
+        });
       }),
     ],
   },

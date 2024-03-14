@@ -1,7 +1,7 @@
 import { CommercialEntitySchemaType, KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { Edit, Shuffle } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export interface PrimaryBorrowerSummaryProps {
   openModal: () => void;
@@ -9,22 +9,17 @@ export interface PrimaryBorrowerSummaryProps {
 }
 
 export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBorrowerSummaryProps) => {
-  const { application } = useParams();
-  const navigate = useNavigate();
-
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Primary Borrower</Typography>
 
         {!activeBorrower.id && (
-          <Button
-            data-testid={'page-borrower-button-set'}
-            variant={'contained'}
-            onClick={() => navigate(`/application/${application}/enquiry/primary-borrower/create`)}
-          >
-            Set Primary Borrower
-          </Button>
+          <Link to={`primary-borrower/create`}>
+            <Button variant={'contained'} data-testid={'page-borrower-button-set'}>
+              Set Primary Borrower
+            </Button>
+          </Link>
         )}
 
         {activeBorrower.id && (
@@ -56,18 +51,11 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
                 {activeBorrower.legalEntityName}
               </Typography>
 
-              <Button
-                key={'Borrower'}
-                data-testid={'page-borrower-button-edit'}
-                variant={'text'}
-                color={'info'}
-                startIcon={<Edit fontSize={'small'} />}
-                onClick={() =>
-                  navigate(`/application/${application}/enquiry/primary-borrower/${activeBorrower.id}/edit`)
-                }
-              >
-                Edit
-              </Button>
+              <Link to={`primary-borrower/${activeBorrower.id}/edit`} data-testid={'page-borrower-button-edit'}>
+                <Button key={'Borrower'} variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />}>
+                  Edit
+                </Button>
+              </Link>
             </Stack>
           </LayoutGridItem>
 

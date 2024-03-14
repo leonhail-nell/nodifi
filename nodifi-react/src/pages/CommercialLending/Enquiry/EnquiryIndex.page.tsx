@@ -17,10 +17,12 @@ import { NodifiBrokerBibleEnumsIndustry, NodifiEnumKindsBusiness } from '@/types
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const EnquiryIndex = () => {
   const { application } = useParams();
+  const navigate = useNavigate();
+
   const {
     data: keyContacts,
     isLoading: isKeyContactsLoading,
@@ -167,7 +169,7 @@ export const EnquiryIndex = () => {
         <PageActions
           primaryAction={{
             text: 'Next',
-            onClick: () => undefined,
+            onClick: () => navigate(`../discovery`, { relative: 'path' }),
           }}
         />
       </PageContainer>

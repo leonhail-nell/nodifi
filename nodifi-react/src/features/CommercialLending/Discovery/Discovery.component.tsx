@@ -1,5 +1,4 @@
-import { AddBusiness, AddPerson, RoleTree } from '@/pages';
-import { AddSpv } from '@/pages/CommercialLending/Discovery/AddSpv.page';
+import { AddBusiness, AddPerson, AddSpv, DiscoveryIndex, RoleTree } from '@/pages';
 import { ReactElement } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
@@ -9,6 +8,8 @@ export const Discovery = (): ReactElement => {
       <Route path={'/application'}>
         <Route path={':application'}>
           <Route path={'discovery'}>
+            <Route index element={<DiscoveryIndex />} />
+
             <Route path={'spv/create'} element={<AddSpv />} />
             <Route path={'consolidated-group'} element={<RoleTree />} />
             <Route path={':structure'} element={<RoleTree />} />

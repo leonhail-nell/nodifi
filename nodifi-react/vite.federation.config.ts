@@ -11,8 +11,15 @@ export default defineConfig({
       exposes: {
         './BrokerHub': './src/features/BrokerHub/BrokerHub.component',
         './BaseProvider': './src/providers/BaseProvider',
+        './ApplicationFlow': './src/features/ApplicationFlow/ApplicationFlow.component.tsx',
       },
-      shared: ['react', 'react-dom', 'react-router-dom'],
+      shared: [
+        'react',
+        'react-dom',
+        'react-router-dom',
+        'use-sync-external-store',
+        'use-sync-external-store/shim/index.js',
+      ],
     }),
   ],
   build: {

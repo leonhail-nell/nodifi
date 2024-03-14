@@ -5,11 +5,23 @@ import { Route, Routes } from 'react-router-dom';
 export const Enquiry = (): ReactElement => {
   return (
     <Routes>
-      <Route path={'/application/:application/enquiry'} element={<EnquiryIndex />} />
-      <Route path={'/application/:application/enquiry/key-contacts/create'} element={<KeyContactAdd />} />
-      <Route path={'/application/:application/enquiry/key-contacts/:id/edit'} element={<KeyContactEdit />} />
-      <Route path={'/application/:application/enquiry/primary-borrower/create'} element={<PrimaryBorrower />} />
-      <Route path={'/application/:application/enquiry/primary-borrower/:id/edit'} element={<PrimaryBorrower />} />
+      <Route path={'/application'}>
+        <Route path={':application'}>
+          <Route path={'enquiry'}>
+            <Route index element={<EnquiryIndex />} />
+
+            <Route path={'key-contacts'}>
+              <Route path={'create'} element={<KeyContactAdd />} />
+              <Route path={':id/edit'} element={<KeyContactEdit />} />
+            </Route>
+
+            <Route path={'primary-borrower'}>
+              <Route path={'create'} element={<PrimaryBorrower />} />
+              <Route path={':id/edit'} element={<PrimaryBorrower />} />
+            </Route>
+          </Route>
+        </Route>
+      </Route>
     </Routes>
   );
 };

@@ -647,6 +647,7 @@ return [
         'Consumer Asset',
         'Business Funding',
         'Personal Loan',
+        'Commercial Lending',
         'No Doc',
     ],
     'forms' => [

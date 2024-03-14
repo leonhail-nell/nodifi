@@ -91,7 +91,7 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
             ).map((type) => (
               <MenuItem key={type} value={type}>
                 {!isCommercialFinance
-                  ? AppLoanTypeNameMap[type as TypeOfNodifiEnumValuesAppLoanType]
+                  ? AppLoanTypeNameMap[type as Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Commercial Lending'>]
                   : IndustryNameMap[type as TypeOfNodifiBrokerBibleEnumsIndustry]}
               </MenuItem>
             ))}

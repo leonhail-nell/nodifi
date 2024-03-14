@@ -67,7 +67,7 @@ class ApplicationData extends Data
             $application->owner?->last_name ?: '',
             $application->owner?->name ?: '',
             $application->applicationName() ?: sprintf('Application #%s', $application->id),
-            $application->calculation?->app_loan_type,
+            AppLoanType::tryFrom($application->appLoanType()),
             $application->calculation?->application_type,
             $application->isCommercial(),
             $application->target,

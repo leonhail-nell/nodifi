@@ -9,7 +9,11 @@ import {
   RequirementRows,
 } from '@/Constants';
 import { type LogoType } from '@/Services/logo';
-import { NodifiEnumValuesAppLoanType, type KeyOfLoanDetailsConfiguration } from '@/Types';
+import {
+  NodifiEnumValuesAppLoanType,
+  type KeyOfLoanDetailsConfiguration,
+  type TypeOfNodifiEnumValuesAppLoanType,
+} from '@/Types';
 import { Head } from '@inertiajs/vue3';
 import Button from 'primevue/button';
 import Column from 'primevue/column';
@@ -118,6 +122,7 @@ const LoanDetails = computed(() => ({
   [NodifiEnumValuesAppLoanType.BusinessFunding]: null,
   [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.personalLoanReason,
   [NodifiEnumValuesAppLoanType.NoDoc]: null,
+  [NodifiEnumValuesAppLoanType.CommercialLending]: null,
 }));
 
 const LoanAmount = computed(() => ({
@@ -126,6 +131,7 @@ const LoanAmount = computed(() => ({
   [NodifiEnumValuesAppLoanType.BusinessFunding]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.NoDoc]: application.value.loan.requiredLoanAmount?.currency,
+  [NodifiEnumValuesAppLoanType.CommercialLending]: null,
 }));
 </script>
 
@@ -145,12 +151,18 @@ const LoanAmount = computed(() => ({
       <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">
         <div class="flex flex-col text-primary-500">
           <p class="text-lg font-bold leading-3">{{ application.type }}</p>
-          <p v-if="application.type && LoanDetails[application.type]" class="text-lg font-bold">
-            {{ LoanDetails[application.type] }}
+          <p
+            v-if="application.type && LoanDetails[application.type as TypeOfNodifiEnumValuesAppLoanType]"
+            class="text-lg font-bold"
+          >
+            {{ LoanDetails[application.type as TypeOfNodifiEnumValuesAppLoanType] }}
           </p>
         </div>
-        <p v-if="application.type && LoanAmount[application.type]" class="text-3xl font-bold">
-          {{ LoanAmount[application.type] }}
+        <p
+          v-if="application.type && LoanAmount[application.type as TypeOfNodifiEnumValuesAppLoanType]"
+          class="text-3xl font-bold"
+        >
+          {{ LoanAmount[application.type as TypeOfNodifiEnumValuesAppLoanType] }}
         </p>
       </div>
       <div class="flex items-center justify-between rounded-md border border-gray-200 p-4">

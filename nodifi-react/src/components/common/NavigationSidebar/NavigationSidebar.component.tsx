@@ -1,24 +1,20 @@
-import { NavigationItem, TypeOfLoanTypeWithCommercial } from '@/components';
+import { NavigationItem } from '@/components';
 import { ApplicationListItems, NodeListItems } from '@/constants';
+import { useNavigationContext } from '@/providers';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { NavLink } from 'react-router-dom';
 import { Node } from '../Node/Node.component';
 
-export interface NavigationSidebarProps {
-  application?: App.Data.Applications.ApplicationData & {
-    type: TypeOfLoanTypeWithCommercial;
-  };
-  node?: App.Data.Applications.PersonData & App.Data.Applications.BusinessData;
-}
+export const NavigationSidebar = () => {
+  const { application, node } = useNavigationContext();
 
-export const NavigationSidebar = ({ application, node }: NavigationSidebarProps) => {
   const ApplicationList = () => {
     if (!application) return null;
 
     return (
       <List>
         {ApplicationListItems[application.type]?.map((item, index) => (
-          <NavLink key={index} to={item.route}>
+          <NavLink key={index} to={item.route} relative="path">
             {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
           </NavLink>
         ))}
@@ -31,8 +27,8 @@ export const NavigationSidebar = ({ application, node }: NavigationSidebarProps)
 
     return (
       <List>
-        {NodeListItems[application?.type]?.[node.parentPartKind?.id as App.Data.KindData['id']]?.map((item, index) => (
-          <NavLink key={index} to={item.route}>
+        {NodeListItems[application?.type]?.[node.kind?.id]?.map((item, index) => (
+          <NavLink key={index} to={item.route} relative="path">
             {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
           </NavLink>
         ))}
@@ -45,6 +41,7 @@ export const NavigationSidebar = ({ application, node }: NavigationSidebarProps)
       direction="column"
       spacing={2}
       sx={(theme) => ({
+        minWidth: 256,
         paddingX: theme.spacing(2),
         paddingY: theme.spacing(3),
         width: theme.spacing(32),
@@ -59,14 +56,14 @@ export const NavigationSidebar = ({ application, node }: NavigationSidebarProps)
           hideDeleteAction
           data={{
             nodeId: node.id,
-            kindName: node.kind?.name || '',
-            kindId: node.kind?.id || '',
-            partKindName: node.parentPartKind?.name || '',
-            partKindId: node.parentPartKind?.id || '',
-            abn: node.abnNumber,
-            acn: node.acnNumber,
-            mobileNumber: node.mobileNumber,
-            email: node.email,
+            kindName: node.entity.kind?.name,
+            kindId: node.entity.kind?.id,
+            partKindName: node.kind?.name,
+            partKindId: node.kind?.id,
+            abn: 'abn' in node.entity ? node.entity.abn : '',
+            acn: 'acn' in node.entity ? node.entity.acn : '',
+            mobileNumber: 'phone' in node.entity ? node.entity.phone : '',
+            email: 'email' in node.entity ? node.entity.email : '',
           }}
         />
       )}

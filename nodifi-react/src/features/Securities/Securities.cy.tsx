@@ -17,7 +17,7 @@ describe('Securities', () => {
         return HttpResponse.json(SecuritiesFactory.createMany(5));
       }),
       http.get('http://localhost/securities/69a93505-8f2b-4bc1-8dd5-0f1539660770/*', () => {
-        return HttpResponse.json(SecuritiesFactory.create());
+        return HttpResponse.json({ ...SecuritiesFactory.create() });
       }),
     ]);
   });
@@ -35,29 +35,41 @@ describe('Securities', () => {
     cy.get('#securities-table').find('tbody').find('tr').should('have.length', 10);
   });
 
-  it('can edit security', () => {
-    cy.get('#securities-table').find('tbody').find('tr').first().click();
-    cy.contains('Security Details').should('exist');
-    cy.contains('Vendor Details').should('exist');
-    cy.get('[data-testid="security-vendor-found"]').should('exist');
-    cy.get('[data-testid="security-vendor-type"]').should('exist');
-    cy.get('[data-testid="security-vendor-found-no"]').click();
-    cy.get('[data-testid="security-vendor-business"]').should('not.exist');
-    cy.get('[data-testid="security-name"]').should('not.exist');
-    cy.get('[data-testid="security-phone"]').should('not.exist');
-    cy.get('[data-testid="security-email"]').should('not.exist');
-    cy.get('[data-testid="security-address"]').should('not.exist');
-    cy.get('[data-testid="security-vendor-found-yes"]').click();
-    cy.get('[data-testid="security-name"]').should('exist');
-    cy.get('[data-testid="security-phone"]').should('exist');
-    cy.get('[data-testid="security-email"]').should('exist');
-    cy.get('[data-testid="security-address"]').should('exist');
-    cy.get('[data-testid="security-vendor-type-Dealer"]').click();
-    cy.get('[data-testid="security-vendor-business"]').should('exist');
-    cy.get('[data-testid="security-vendor-type-Private"]').click();
-    cy.get('[data-testid="security-vendor-business"]').should('not.exist');
-    cy.contains('Security Details').should('exist');
-    cy.contains('Purchase Price').should('exist');
-    cy.contains('Additional Information').should('exist');
+  describe('Edit Security', () => {
+    before(() => {
+      cy.mockEndpoint([
+        http.get('http://localhost/securities/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
+          return HttpResponse.json(SecuritiesFactory.createMany(5));
+        }),
+        http.get('http://localhost/securities/69a93505-8f2b-4bc1-8dd5-0f1539660770/*', () => {
+          return HttpResponse.json({ ...SecuritiesFactory.create(), vendorType: 'Dealer' });
+        }),
+      ]);
+    });
+    it('can edit security', () => {
+      cy.get('#securities-table').find('tbody').find('tr').first().click();
+      cy.contains('Security Details').should('exist');
+      cy.contains('Vendor Details').should('exist');
+      cy.get('[data-testid="security-vendor-found"]').should('exist');
+      cy.get('[data-testid="security-vendor-type"]').should('exist');
+      cy.get('[data-testid="security-vendor-found-no"]').click();
+      cy.get('[data-testid="security-vendor-business"]').should('not.exist');
+      cy.get('[data-testid="security-name"]').should('not.exist');
+      cy.get('[data-testid="security-phone"]').should('not.exist');
+      cy.get('[data-testid="security-email"]').should('not.exist');
+      cy.get('[data-testid="security-address"]').should('not.exist');
+      cy.get('[data-testid="security-vendor-found-yes"]').click();
+      cy.get('[data-testid="security-name"]').should('exist');
+      cy.get('[data-testid="security-phone"]').should('exist');
+      cy.get('[data-testid="security-email"]').should('exist');
+      cy.get('[data-testid="security-address"]').should('exist');
+      cy.get('[data-testid="security-vendor-type-Dealer"]').click();
+      cy.get('[data-testid="security-vendor-business"]').should('exist');
+      cy.get('[data-testid="security-vendor-type-Private"]').click();
+      cy.get('[data-testid="security-vendor-business"]').should('not.exist');
+      cy.contains('Security Details').should('exist');
+      cy.contains('Purchase Price').should('exist');
+      cy.contains('Additional Information').should('exist');
+    });
   });
 });

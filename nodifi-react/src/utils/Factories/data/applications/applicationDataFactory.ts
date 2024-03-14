@@ -1,5 +1,3 @@
-import { TypeOfLoanTypeWithCommercial } from '@/components';
-import { LoanTypeWithCommercial } from '@/constants';
 import {
   EnumsLenderSlug,
   NodifiEnumValuesAppLoanType,
@@ -7,12 +5,13 @@ import {
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesApplicationTarget,
   NodifiEnumValuesApplicationType,
+  TypeOfNodifiEnumValuesAppLoanType,
 } from '@/types/enums';
 import { Factory as BaseFactory } from '@/utils/Factories';
 import { faker } from '@faker-js/faker';
 import { MoneyDataFactory } from '../moneyDataFactory';
 
-class Factory extends BaseFactory<App.Data.Applications.ApplicationData & { type: TypeOfLoanTypeWithCommercial }> {
+class Factory extends BaseFactory<App.Data.Applications.ApplicationData & { type: TypeOfNodifiEnumValuesAppLoanType }> {
   protected override definition() {
     return {
       id: faker.helpers.unique(faker.string.uuid),
@@ -23,7 +22,7 @@ class Factory extends BaseFactory<App.Data.Applications.ApplicationData & { type
       ownerName: faker.person.fullName(),
       name: faker.lorem.sentence(3),
       type: faker.helpers.objectValue(NodifiEnumValuesAppLoanType),
-      loanType: faker.helpers.objectValue(LoanTypeWithCommercial),
+      loanType: faker.helpers.objectValue(NodifiEnumValuesAppLoanType),
       applicationType: faker.helpers.objectValue(NodifiEnumValuesApplicationType),
       isCommercial: faker.datatype.boolean(),
       target: faker.helpers.objectValue(NodifiEnumValuesApplicationTarget),

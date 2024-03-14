@@ -1,4 +1,4 @@
-import { NodifiEnumValuesAppLoanType } from '@/types/enums';
+import { NodifiEnumValuesAppLoanType, TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import {
   AccountBalanceOutlined,
   AccountTreeOutlined,
@@ -15,43 +15,36 @@ import {
   PeopleOutline,
   ReceiptOutlined,
 } from '@mui/icons-material';
-import { ListItemType, TypeOfLoanTypeWithCommercial } from '..';
-
-export const LoanTypeWithCommercial = {
-  ...NodifiEnumValuesAppLoanType,
-  CommercialLendingAsset: 'Commercial Lending Asset',
-  CommercialLendingUnsecured: 'Commercial Lending Unsecured',
-  ConsolidatedGroup: 'Consolidated Group',
-};
+import { ListItemType } from '..';
 
 export const ConsumerNavigationItems = [
   {
-    route: '/preferences-and-priorities',
+    route: 'preferences-and-priorities',
     title: 'Preferences & Priorites',
     icon: BalanceOutlined,
   },
   {
-    route: '/people',
+    route: 'people',
     title: 'People',
     icon: PeopleOutline,
   },
   {
-    route: '/income',
+    route: 'income',
     title: 'Income',
     icon: AttachMoneyOutlined,
   },
   {
-    route: '/assets-liabilites',
+    route: 'assets-liabilites',
     title: 'Assets & Liabilities',
     icon: HouseOutlined,
   },
   {
-    route: '/expenses',
+    route: 'expenses',
     title: 'Expenses',
     icon: ReceiptOutlined,
   },
   {
-    route: '/references',
+    route: 'references',
     title: 'References',
     icon: FactCheckOutlined,
   },
@@ -59,27 +52,27 @@ export const ConsumerNavigationItems = [
 
 export const CommercialLendingNavigationItems = [
   {
-    route: '/enquiry',
+    route: 'enquiry',
     title: 'Enquiry',
     icon: EditNoteOutlined,
   },
   {
-    route: '/discovery',
+    route: 'discovery',
     title: 'Discovery',
     icon: ExploreOutlined,
   },
   {
-    route: '/feasability',
+    route: 'feasability',
     title: 'Feasability',
     icon: BalanceOutlined,
   },
   {
-    route: '/scenarios',
+    route: 'scenarios',
     title: 'Scenarios',
     icon: AccountBalanceOutlined,
   },
   {
-    route: '/credit-papers',
+    route: 'credit-papers',
     title: 'Credit Papers',
     icon: DescriptionOutlined,
   },
@@ -87,12 +80,12 @@ export const CommercialLendingNavigationItems = [
 
 export const ConsolidatedGroupNavigationItems = [
   {
-    route: '/financial-data',
+    route: 'financial-data',
     title: 'Financial Data',
     icon: AttachMoneyOutlined,
   },
   {
-    route: '/financial-analysis',
+    route: 'financial-analysis',
     title: 'Financial Analysis',
     icon: AnalyticsOutlined,
   },
@@ -100,12 +93,12 @@ export const ConsolidatedGroupNavigationItems = [
 
 export const CommercialAssetNavigationItems = [
   {
-    route: '/entity-structure',
+    route: 'entity-structure',
     title: 'Entity Structure',
     icon: BusinessOutlined,
   },
   {
-    route: '/references',
+    route: 'references',
     title: 'References',
     icon: AttachMoneyOutlined,
   },
@@ -113,27 +106,27 @@ export const CommercialAssetNavigationItems = [
 
 export const CommercialAssetEntityNavigationItems = [
   {
-    route: '/details',
+    route: 'details',
     title: 'Details',
     icon: BusinessOutlined,
   },
   {
-    route: '/income',
+    route: 'income',
     title: 'Income',
     icon: AttachMoneyOutlined,
   },
   {
-    route: '/assets-liabilities',
+    route: 'assets-liabilities',
     title: 'Assets & Liabilities',
     icon: HouseOutlined,
   },
   {
-    route: '/expenses',
+    route: 'expenses',
     title: 'General Expenses',
     icon: ReceiptOutlined,
   },
   {
-    route: '/documents',
+    route: 'documents',
     title: 'Documents',
     icon: FolderOpenOutlined,
   },
@@ -141,22 +134,22 @@ export const CommercialAssetEntityNavigationItems = [
 
 export const CommercialLendingNodeBusinessNavigationItems = [
   {
-    route: '/details',
+    route: 'details',
     title: 'Details',
     icon: BusinessOutlined,
   },
   {
-    route: '/financial-data',
+    route: 'financial-data',
     title: 'Financial Data',
     icon: AttachMoneyOutlined,
   },
   {
-    route: '/financial-analysis',
+    route: 'financial-analysis',
     title: 'Financial Analysis',
     icon: AnalyticsOutlined,
   },
   {
-    route: '/documents',
+    route: 'documents',
     title: 'Documents',
     icon: FolderOpenOutlined,
   },
@@ -164,55 +157,54 @@ export const CommercialLendingNodeBusinessNavigationItems = [
 
 export const CommercialLendingNodePeopleNavigationItems = [
   {
-    route: '/details',
+    route: 'details',
     title: 'Details',
     icon: BusinessOutlined,
   },
   {
-    route: '/assets-liabilities',
+    route: 'assets-liabilities',
     title: 'Assets & Liabilties',
     icon: HouseOutlined,
   },
   {
-    route: '/general-expenses',
+    route: 'general-expenses',
     title: 'General Expenses',
     icon: ReceiptOutlined,
   },
   {
-    route: '/relationships',
+    route: 'relationships',
     title: 'Relationships',
     icon: AccountTreeOutlined,
   },
   {
-    route: '/documents',
+    route: 'documents',
     title: 'Documents',
     icon: FolderOpenOutlined,
   },
 ];
 
-export const ApplicationListItems: Record<TypeOfLoanTypeWithCommercial, ListItemType[]> = {
-  [LoanTypeWithCommercial.ConsumerAsset]: ConsumerNavigationItems,
-  [LoanTypeWithCommercial.PersonalLoan]: ConsumerNavigationItems,
-  [LoanTypeWithCommercial.CommercialLendingAsset]: CommercialLendingNavigationItems,
-  [LoanTypeWithCommercial.CommercialLendingUnsecured]: CommercialLendingNavigationItems,
-  [LoanTypeWithCommercial.CommercialAsset]: CommercialAssetNavigationItems,
-  [LoanTypeWithCommercial.BusinessFunding]: CommercialAssetNavigationItems,
+export const ApplicationListItems: Record<
+  Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan' | 'No Doc'>,
+  ListItemType[]
+> = {
+  [NodifiEnumValuesAppLoanType.ConsumerAsset]: ConsumerNavigationItems,
+  [NodifiEnumValuesAppLoanType.CommercialLending]: CommercialLendingNavigationItems,
+  [NodifiEnumValuesAppLoanType.CommercialAsset]: CommercialAssetNavigationItems,
 };
 
-export const NodeListItems: Record<TypeOfLoanTypeWithCommercial, Record<string, ListItemType[]>> = {
-  [LoanTypeWithCommercial.CommercialAsset]: {
+export const NodeListItems: Record<
+  Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan' | 'No Doc'>,
+  Record<string, ListItemType[]>
+> = {
+  [NodifiEnumValuesAppLoanType.ConsumerAsset]: {
     ['4-1']: CommercialAssetEntityNavigationItems,
     ['5-1']: CommercialAssetEntityNavigationItems.filter((item) => item.route !== '/expenses'),
   },
-  [LoanTypeWithCommercial.BusinessFunding]: {
+  [NodifiEnumValuesAppLoanType.CommercialAsset]: {
     ['4-1']: CommercialAssetEntityNavigationItems,
     ['5-1']: CommercialAssetEntityNavigationItems.filter((item) => item.route !== '/expenses'),
   },
-  [LoanTypeWithCommercial.CommercialLendingAsset]: {
-    ['4-1']: CommercialLendingNodePeopleNavigationItems,
-    ['5-1']: CommercialLendingNodeBusinessNavigationItems,
-  },
-  [LoanTypeWithCommercial.CommercialLendingUnsecured]: {
+  [NodifiEnumValuesAppLoanType.CommercialLending]: {
     ['4-1']: CommercialLendingNodePeopleNavigationItems,
     ['5-1']: CommercialLendingNodeBusinessNavigationItems,
   },
