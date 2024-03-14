@@ -34,7 +34,7 @@ class AddSpvToRoleTreeController extends RoleTreeController
 
         if ($request->has('purpose')) {
             $part->update([
-                'metadata->purpose' => $request->purpose,
+                'metadata->purpose' => $request->purpose ?: '',
             ]);
         }
 

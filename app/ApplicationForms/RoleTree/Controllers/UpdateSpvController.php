@@ -32,7 +32,7 @@ class UpdateSpvController
 
         return NodeData::from(
             tap($part)->update([
-                'metadata->purpose' => $request->purpose,
+                'metadata->purpose' => $request->purpose ?: '',
             ])
         );
     }

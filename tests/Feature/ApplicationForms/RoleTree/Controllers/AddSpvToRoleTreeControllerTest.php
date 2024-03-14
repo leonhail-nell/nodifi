@@ -134,6 +134,27 @@ describe(AddSpvToRoleTreeController::class, function () {
             ->country->toBe(Country::australia()->value);
     });
 
+    it('adds an spv with a null purpose', function () {
+        $this->application->businesses()->save($business = Business::factory()->withAddress()->create());
+
+        postJson(
+            uri: route('api.v2.applications.forms.role-tree.spvs.store', [
+                'application' => $this->application->guid,
+            ]),
+            data: [
+                'selectExisting' => true,
+                'businessId' => $business->id,
+                'purpose' => null,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        expect($this->application->loan->childParts->first())
+            ->kind_type->toBe(Kinds\Part::specialPurposeVehicle())
+            ->metadata->purpose->toBe('');
+    });
+
     it('fails with validation errors', function () {
         postJson(
             uri: route('api.v2.applications.forms.role-tree.spvs.store', [

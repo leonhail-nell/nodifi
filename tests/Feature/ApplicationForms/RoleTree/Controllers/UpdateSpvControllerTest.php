@@ -89,4 +89,20 @@ describe(UpdateSpvController::class, function () {
 
         expect(Part::find($this->spv->id)->metadata->purpose)->toBe('');
     });
+
+    it('defaults the purpose when set to null', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.role-tree.spvs.update', [
+                'application' => $this->application->guid,
+                'part' => $this->spv->id,
+            ]),
+            data: [
+                'purpose' => null,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect(Part::find($this->spv->id)->metadata->purpose)->toBe('');
+    });
 });
