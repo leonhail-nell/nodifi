@@ -1,4 +1,4 @@
-import { NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
+import { EnumsCommercialLendingAnzsicDescription } from '@/types/enums';
 import { Factory as BaseFactory, KindDataFactory, MoneyDataFactory } from '@/utils/Factories';
 import { faker } from '@faker-js/faker';
 
@@ -12,7 +12,7 @@ class Factory extends BaseFactory<App.Data.Applications.BusinessData> {
       acnNumber: formatABN(faker.number.int({ min: 100000000, max: 999999999 }).toString()),
       registeredBusinessName: faker.company.name(),
       address: faker.location.streetAddress(),
-      natureOfBusiness: faker.helpers.objectValue(NodifiBrokerBibleEnumsIndustry),
+      natureOfBusiness: faker.helpers.objectValue(EnumsCommercialLendingAnzsicDescription),
       dateRegisteredAbn: faker.date.toString(),
       dateRegisteredGst: faker.date.toString(),
       totalMonthlyIncome: MoneyDataFactory.create(),

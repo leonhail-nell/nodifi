@@ -1,0 +1,152 @@
+<?php
+
+declare(strict_types=1);
+
+use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
+use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
+use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\CommercialLending\AnzsicDescription;
+use App\Exceptions\ApplicationException;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds\Business as BusinessKind;
+use App\Nodifi\Enum\Values\Country;
+use App\Nodifi\Enum\Values\State;
+use Illuminate\Support\Facades\Date;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->action = app(CreateOrUpdatePrimaryBorrower::class);
+});
+
+describe(CreateOrUpdatePrimaryBorrower::class, function () {
+    it('creates a primary borrower business', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+            'entityType' => BusinessKind::company()->value,
+            'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
+            'abn' => '49109875756',
+            'acn' => '000250000',
+            'legalEntityName' => 'Gilly Incorporated',
+            'businessName' => 'Gilly Inc',
+            'website' => 'www.gilly.com',
+            'abnRegistrationDate' => '2020-06-25',
+            'gstRegistrationDate' => '2020-06-25',
+            'businessNotes' => 'This is my main company yo',
+            'address' => [
+                'streetNumber' => '123',
+                'streetName' => 'Fake',
+                'streetType' => 'Street',
+                'suburb' => 'Springfield',
+                'postcode' => '0000',
+                'state' => State::southAustralia()->value,
+                'country' => Country::australia()->value,
+            ],
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application
+        );
+
+        expect($application->primaryBusiness())
+            ->toBeInstanceOf(Business::class)
+            ->abn_number->toBe('49109875756')
+            ->acn_number->toBe('000250000')
+            ->date_registered_abn->timestamp->toBe(Date::parse('2020-06-25')->timestamp)
+            ->date_registered_gst->timestamp->toBe(Date::parse('2020-06-25')->timestamp)
+            ->business_legal_name->toBe('Gilly Incorporated')
+            ->registered_business_name->toBe('Gilly Inc')
+            ->anzsic_code->toBe(AnzsicDescription::AdultCommunityAndOtherEducationNec->toCode())
+            ->website->toBe('www.gilly.com')
+            ->notes->toBe('This is my main company yo')
+            ->addresses->toHaveCount(1)
+            ->current_address->street_number->toBe('123')
+            ->current_address->street_name->toBe('Fake')
+            ->current_address->street_type->toBe('Street')
+            ->current_address->suburb->toBe('Springfield')
+            ->current_address->postcode->toBe('0000')
+            ->current_address->state->toBe(State::southAustralia()->value)
+            ->current_address->country->toBe(Country::australia()->value);
+    });
+
+    it('updates an existing primary borrower business', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $application->businesses()->save(
+            $primary = Business::factory()->primaryCompanyBusiness()->withAddress()->create(),
+        );
+
+        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+            'entityType' => BusinessKind::company()->value,
+            'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
+            'abn' => '49109875756',
+            'acn' => '000250000',
+            'legalEntityName' => 'Gilly Incorporated',
+            'businessName' => 'Gilly Inc',
+            'website' => 'www.gilly.com',
+            'abnRegistrationDate' => '2020-06-25',
+            'gstRegistrationDate' => '2020-06-25',
+            'businessNotes' => 'This is my main company yo',
+            'address' => [
+                'streetNumber' => '123',
+                'streetName' => 'Fake',
+                'streetType' => 'Street',
+                'suburb' => 'Springfield',
+                'postcode' => '0000',
+                'state' => State::southAustralia()->value,
+                'country' => Country::australia()->value,
+            ],
+        ]);
+
+        $this->action->__invoke(
+            $request,
+            $application,
+            $primary
+        );
+
+        expect($application->primaryBusiness())
+            ->toBeInstanceOf(Business::class)
+            ->business_legal_name->toBe('Gilly Incorporated')
+            ->registered_business_name->toBe('Gilly Inc')
+            ->abn_number->toBe('49109875756')
+            ->acn_number->toBe('000250000')
+            ->date_registered_abn->timestamp->toBe(Date::parse('2020-06-25')->timestamp)
+            ->date_registered_gst->timestamp->toBe(Date::parse('2020-06-25')->timestamp)
+            ->anzsic_code->toBe(AnzsicCode::Code8219)
+            ->website->toBe('www.gilly.com')
+            ->notes->toBe('This is my main company yo')
+            ->addresses->toHaveCount(1)
+            ->current_address->street_number->toBe('123')
+            ->current_address->street_name->toBe('Fake')
+            ->current_address->street_type->toBe('Street')
+            ->current_address->suburb->toBe('Springfield')
+            ->current_address->postcode->toBe('0000')
+            ->current_address->state->toBe(State::southAustralia()->value)
+            ->current_address->country->toBe(Country::australia()->value);
+    });
+
+    it('throws an error if an existing business is not associated to the provided application', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $myOtherBusiness = Business::factory()->create();
+
+        $request = UpdatePrimaryBorrowerRequest::create('/', parameters: [
+            'entityType' => BusinessKind::company()->value,
+        ]);
+
+        expect($application)
+            ->businesses
+            ->toBeEmpty();
+
+        $this->action->__invoke(
+            $request,
+            $application,
+            $myOtherBusiness
+        );
+    })->throws(ApplicationException::class, exceptionCode: 8);
+});

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Controllers\AddSpvToRoleTreeController;
-use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
@@ -85,7 +85,7 @@ describe(AddSpvToRoleTreeController::class, function () {
                 'acn' => '619419028',
                 'legalEntityName' => 'My Business Name',
                 'businessName' => 'My Business',
-                'industry' => AnzsicCode::Code0114->value,
+                'industry' => AnzsicDescription::FruitAndVegetableProcessing->value,
                 'website' => 'https://foo.bar',
                 'abnRegistrationDate' => Date::today()->subYears(3)->format('Y-m-d'),
                 'gstRegistrationDate' => Date::today()->subYears(3)->format('Y-m-d'),
@@ -117,7 +117,7 @@ describe(AddSpvToRoleTreeController::class, function () {
             ->acn_number->toBe('619419028')
             ->business_legal_name->toBe('My Business Name')
             ->registered_business_name->toBe('My Business')
-            ->anzsic_code->toBe(AnzsicCode::Code0114)
+            ->anzsic_code->toBe(AnzsicDescription::FruitAndVegetableProcessing->toCode())
             ->website->toBe('https://foo.bar')
             ->date_registered_abn->timestamp->toBe(Date::today()->subYears(3)->timestamp)
             ->date_registered_gst->timestamp->toBe(Date::today()->subYears(3)->timestamp)

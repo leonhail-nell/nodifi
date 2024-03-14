@@ -1,6 +1,6 @@
 import {
+  EnumsCommercialLendingAnzsicDescription,
   EnumsCommercialLendingConductRating,
-  NodifiBrokerBibleEnumsIndustry,
   NodifiEnumKindsBusiness,
 } from '@/types/enums';
 
@@ -49,45 +49,7 @@ export const trustEntityTypeOptions = [
   },
 ] as const;
 
-export const industryOptions = [
-  {
-    label: NodifiBrokerBibleEnumsIndustry.FinanceBroking,
-    value: NodifiBrokerBibleEnumsIndustry.FinanceBroking,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.Accounting,
-    value: NodifiBrokerBibleEnumsIndustry.Accounting,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.AlliedHealth,
-    value: NodifiBrokerBibleEnumsIndustry.AlliedHealth,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.FinancialPlanning,
-    value: NodifiBrokerBibleEnumsIndustry.FinancialPlanning,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.InsuranceBroking,
-    value: NodifiBrokerBibleEnumsIndustry.InsuranceBroking,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.Legal,
-    value: NodifiBrokerBibleEnumsIndustry.Legal,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.Medical,
-    value: NodifiBrokerBibleEnumsIndustry.Medical,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.Pharmacy,
-    value: NodifiBrokerBibleEnumsIndustry.Pharmacy,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.RealEstate,
-    value: NodifiBrokerBibleEnumsIndustry.RealEstate,
-  },
-  {
-    label: NodifiBrokerBibleEnumsIndustry.Specialist,
-    value: NodifiBrokerBibleEnumsIndustry.Specialist,
-  },
-] as const;
+export const industryOptions = Object.values(EnumsCommercialLendingAnzsicDescription).flatMap((value) => ({
+  label: value,
+  value: value,
+}));

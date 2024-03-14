@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
+use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
@@ -25,7 +26,7 @@ class UpdateAddressData extends Data
     ) {
     }
 
-    public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
+    public static function fromUpdateAddressRequest(AddBusinessToRoleTreeRequest|UpdatePrimaryBorrowerRequest|UpdateAddressRequest|AddSpvToRoleTreeRequest $request): self
     {
         return new static(
             street_number: $request->optional('address.streetNumber'),
@@ -38,7 +39,7 @@ class UpdateAddressData extends Data
         );
     }
 
-    public static function fromUpdateKeyContactRequest(UpdateKeyContactRequest $request): self
+    public static function fromPersonalDetailsRequest(AddPersonToRoleTreeRequest|UpdateKeyContactRequest $request): self
     {
         return new static(
             street_number: $request->optional('personalDetails.address.streetNumber'),
@@ -48,32 +49,6 @@ class UpdateAddressData extends Data
             postcode: $request->optional('personalDetails.address.postcode'),
             state: $request->optional('personalDetails.address.state'),
             country: $request->optional('personalDetails.address.country')
-        );
-    }
-
-    public static function fromAddPersonToRoleTreeRequest(AddPersonToRoleTreeRequest $request): self
-    {
-        return new static(
-            street_number: $request->optional('personalDetails.address.streetNumber'),
-            street_name: $request->optional('personalDetails.address.streetName'),
-            street_type: $request->optional('personalDetails.address.streetType'),
-            suburb: $request->optional('personalDetails.address.suburb'),
-            postcode: $request->optional('personalDetails.address.postcode'),
-            state: $request->optional('personalDetails.address.state'),
-            country: $request->optional('personalDetails.address.country')
-        );
-    }
-
-    public static function fromAddBusinessToRoleTreeRequest(AddBusinessToRoleTreeRequest|AddSpvToRoleTreeRequest $request): self
-    {
-        return new static(
-            street_number: $request->optional('address.streetNumber'),
-            street_name: $request->optional('address.streetName'),
-            street_type: $request->optional('address.streetType'),
-            suburb: $request->optional('address.suburb'),
-            postcode: $request->optional('address.postcode'),
-            state: $request->optional('address.state'),
-            country: $request->optional('address.country')
         );
     }
 }

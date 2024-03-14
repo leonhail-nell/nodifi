@@ -28,7 +28,7 @@ export const WithoutData: Story = {
       acn: '',
       legalEntityName: '',
       businessName: '',
-      industry: null,
+      industry: '',
       entityType: NodifiEnumKindsBusiness.Company,
       website: '',
       abnRegistrationDate: null,

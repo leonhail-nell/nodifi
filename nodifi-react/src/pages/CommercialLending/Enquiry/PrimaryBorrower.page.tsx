@@ -33,7 +33,7 @@ export const PrimaryBorrower = () => {
       acn: primaryBorrower?.acnNumber ?? '',
       legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
       businessName: primaryBorrower?.registeredBusinessName ?? '',
-      industry: null,
+      industry: '',
       address: {
         placeId: undefined,
         streetNumber: undefined,

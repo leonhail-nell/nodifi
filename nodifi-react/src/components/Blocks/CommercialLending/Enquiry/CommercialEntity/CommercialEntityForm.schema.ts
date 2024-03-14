@@ -1,4 +1,4 @@
-import { NodifiBrokerBibleEnumsIndustry, NodifiEnumKindsBusiness } from '@/types/enums';
+import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -17,7 +17,7 @@ export const commercialEntityFormSchema = z.object({
     .or(z.literal('')),
   legalEntityName: z.string(),
   businessName: z.string(),
-  industry: z.nativeEnum(NodifiBrokerBibleEnumsIndustry).nullable(),
+  industry: z.string(),
   address: addressFieldFormSchema.partial(),
   website: z.string(),
   abnRegistrationDate: z

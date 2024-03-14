@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Requests;
 
-use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\State;
@@ -62,7 +62,7 @@ class AddSpvToRoleTreeRequest extends FormRequest
             ],
             'industry' => [
                 'nullable',
-                new Enum(AnzsicCode::class),
+                new Enum(AnzsicDescription::class),
             ],
             'website' => [
                 'nullable',

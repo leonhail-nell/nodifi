@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
 use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\CommercialLending\AnzsicDescription;
+use App\Models\Application\Kind;
 use App\Nodifi\Enum\Kinds;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
@@ -24,9 +27,37 @@ class UpdateBusinessData extends Data
         public Optional|string|null $website,
         public Optional|string|null $notes,
         public AnzsicCode|Optional|null $anzsic_code,
-        public CarbonImmutable|Optional|null $date_registered_gst,
         public CarbonImmutable|Optional|null $date_registered_abn,
+        public CarbonImmutable|Optional|null $date_registered_gst,
     ) {
+    }
+
+    public static function fromUpdatePrimaryBorrowerRequest(UpdatePrimaryBorrowerRequest $request): self
+    {
+        return static::defaultOptional([
+            'kind_id' => $request->optional(
+                'entityType',
+                fn ($value) => Kind::find($value)->id
+            ),
+            'business_legal_name' => $request->optional('legalEntityName'),
+            'abn_number' => $request->optional('abn'),
+            'acn_number' => $request->optional('acn'),
+            'registered_business_name' => $request->optional('businessName'),
+            'date_registered_abn' => $request->optional(
+                'abnRegistrationDate',
+                fn ($date) => Date::parse($date)
+            ),
+            'date_registered_gst' => $request->optional(
+                'gstRegistrationDate',
+                fn ($date) => Date::parse($date)
+            ),
+            'anzsic_code' => $request->optional(
+                'industry',
+                fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
+            ),
+            'website' => $request->optional('website'),
+            'notes' => $request->optional('businessNotes'),
+        ]);
     }
 
     public static function fromAddBusinessToRoleTreeRequest(AddBusinessToRoleTreeRequest|AddSpvToRoleTreeRequest $request): self
@@ -41,10 +72,16 @@ class UpdateBusinessData extends Data
             'notes' => $request->optional('notes'),
             'anzsic_code' => $request->optional(
                 'industry',
-                fn ($value) => AnzsicCode::tryFromNull($value)
+                fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
             ),
-            'date_registered_gst' => $request->optional('abnRegistrationDate', fn ($date) => Date::parse($date)),
-            'date_registered_abn' => $request->optional('gstRegistrationDate', fn ($date) => Date::parse($date)),
+            'date_registered_abn' => $request->optional(
+                'abnRegistrationDate',
+                fn ($date) => Date::parse($date)
+            ),
+            'date_registered_gst' => $request->optional(
+                'gstRegistrationDate',
+                fn ($date) => Date::parse($date)
+            ),
         ]);
     }
 }

@@ -23,7 +23,7 @@ const meta = {
           acn: '',
           legalEntityName: '',
           businessName: '',
-          industry: null,
+          industry: '',
           address: {
             placeId: undefined,
             streetNumber: '',

@@ -7,7 +7,7 @@ namespace App\ApplicationForms\Enquiry\Data\Responses;
 use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
 use App\Data\KindData;
-use App\Enums\CommercialLending\AnzsicCode;
+use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Business;
 use DateTimeImmutable;
 
@@ -16,14 +16,14 @@ class CommercialEntityData extends Data
     public function __construct(
         public string $id,
         public ?KindData $entityType,
-        public ?AnzsicCode $industry,
+        public ?AnzsicDescription $industry,
         public string $abn,
         public string $acn,
-        public string $businessLegalName,
-        public string $registeredBusinessName,
+        public string $legalEntityName,
+        public string $businessName,
         public string $website,
-        public ?DateTimeImmutable $abnRegisteredDate,
-        public ?DateTimeImmutable $gstRegisteredDate,
+        public ?DateTimeImmutable $abnRegistrationDate,
+        public ?DateTimeImmutable $gstRegistrationDate,
         public string $businessNotes,
         public ?AddressData $address,
     ) {
@@ -34,7 +34,7 @@ class CommercialEntityData extends Data
         return new static(
             $business->id,
             KindData::tryFrom($business->kind),
-            AnzsicCode::tryFromNull($business->anzsic_code),
+            $business->anzsic_code?->toDescription(),
             $business->abn_number ?: '',
             $business->acn_number ?: '',
             $business->business_legal_name ?: '',
