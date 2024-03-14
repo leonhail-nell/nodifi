@@ -1,6 +1,7 @@
 import { BaseProvider } from '@/providers';
 import { ElementType } from 'react';
 import { Root, createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 
 export type ReactWrapperType = ElementType;
 export type ReactWrapperRoot = Root;
@@ -14,7 +15,9 @@ export const RenderWrapper = (
   const renderRoot = createRoot(root as Element);
   const renderComponents = () => (
     <BaseProvider baseUrl={baseUrl} token={token}>
-      <Component {...data} />
+      <BrowserRouter>
+        <Component {...data} />
+      </BrowserRouter>
     </BaseProvider>
   );
 
