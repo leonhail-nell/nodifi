@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
+
+use App\ApplicationForms\RoleTree\Controllers\GetBusinessesController;
+use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use Illuminate\Testing\TestResponse;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+});
+
+describe(GetBusinessesController::class, function () {
+    it('authorizes the endpoint', function () {
+        $this->application
+            ->owner()
+            ->associate($this->resolveActor('admin'))
+            ->save();
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.businesses', [
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertForbidden();
+    });
+
+    it('returns orphaned businesses', function () {
+        $this->application->businesses()->saveMany(
+            Business::factory()->trust()->createMany(2)
+        );
+
+        $this->application->businesses()->saveMany(
+            Business::factory()->primaryCompanyBusiness()->createMany(4)
+        );
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.businesses', [
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())
+                    ->toHaveCount(2);
+
+                expect($response)
+                    ->toHaveDataStructureInCollection(BusinessEntityData::class);
+            });
+    });
+});

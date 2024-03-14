@@ -39,7 +39,7 @@ describe(UpdateSpvController::class, function () {
             ->save();
 
         patchJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.update', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.update', [
                 'application' => $this->application->guid,
                 'part' => $this->spv->id,
             ]),
@@ -53,7 +53,7 @@ describe(UpdateSpvController::class, function () {
 
     it('updates an spv', function () {
         patchJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.update', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.update', [
                 'application' => $this->application->guid,
                 'part' => $this->spv->id,
             ]),
@@ -75,7 +75,7 @@ describe(UpdateSpvController::class, function () {
             ->save();
 
         patchJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.update', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.update', [
                 'application' => $this->application->guid,
                 'part' => $part->id,
             ]),

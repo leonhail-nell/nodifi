@@ -22,6 +22,7 @@ use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -279,6 +280,11 @@ class Business extends Model implements FamResource
                 'priority' => 1,
             ]);
         });
+    }
+
+    public function scopeOrphaned(Builder $query)
+    {
+        $query->whereDoesntHave('parentParts');
     }
 
     protected function lender(): Attribute

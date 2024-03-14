@@ -35,7 +35,7 @@ describe(AddSpvToRoleTreeController::class, function () {
             ->save();
 
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.store', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.store', [
                 'application' => $this->application,
             ]),
             data: [
@@ -49,7 +49,7 @@ describe(AddSpvToRoleTreeController::class, function () {
 
     it('adds an spv as a new business', function () {
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.store', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.store', [
                 'application' => $this->application->guid,
             ]),
             data: [
@@ -73,7 +73,7 @@ describe(AddSpvToRoleTreeController::class, function () {
         $this->application->businesses()->save($business = Business::factory()->withAddress()->create());
 
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.store', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.store', [
                 'application' => $this->application->guid,
             ]),
             data: [
@@ -136,7 +136,7 @@ describe(AddSpvToRoleTreeController::class, function () {
 
     it('fails with validation errors', function () {
         postJson(
-            uri: route('api.v2.applications.forms.role-tree.spv.store', [
+            uri: route('api.v2.applications.forms.role-tree.spvs.store', [
                 'application' => $this->application->guid,
             ]),
             data: [

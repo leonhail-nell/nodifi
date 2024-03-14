@@ -458,6 +458,18 @@ it('gets bankruptcy attributes', function ($data, $expectedClaimed, $expectedPar
     expect($person->bankruptcy_is_part_9)->toBe($expectedPart9);
 })->with('bankruptcyAttributesProvider');
 
+it('gets orphaned people', function () {
+    Person::factory()->director()->createMany(4);
+    $orphans = Person::factory()->createMany(2);
+
+    expect(Person::orphaned()->get()->pluck('id')->toArray())
+        ->toHaveCount(2)
+        ->toBe([
+            $orphans[0]->id,
+            $orphans[1]->id,
+        ]);
+});
+
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [
         [

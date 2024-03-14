@@ -221,6 +221,18 @@ it('resolves current address with no addresses', function (): void {
     $this->assertNull(Business::factory()->create()->current_address);
 });
 
+it('gets orphaned businesses', function () {
+    Business::factory()->primaryCompanyBusiness()->createMany(4);
+    $orphans = Business::factory()->createMany(2);
+
+    expect(Business::orphaned()->get()->pluck('id')->toArray())
+        ->toHaveCount(2)
+        ->toBe([
+            $orphans[0]->id,
+            $orphans[1]->id,
+        ]);
+});
+
 dataset('abnProvider', function () {
     yield 'No spaces' => ['89105230019'];
     yield 'With spaces in between' => ['89 105 230 019'];

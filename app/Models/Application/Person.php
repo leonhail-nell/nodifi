@@ -28,6 +28,7 @@ use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -389,6 +390,11 @@ class Person extends Model implements Nameable, FamResource
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;
+    }
+
+    public function scopeOrphaned(Builder $query)
+    {
+        $query->whereDoesntHave('parentParts');
     }
 
     public function isPrimaryApplicant()

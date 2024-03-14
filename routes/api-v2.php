@@ -21,13 +21,7 @@ use App\ApplicationForms\People\Controllers\GetPeopleController;
 use App\ApplicationForms\People\Controllers\GetPersonController;
 use App\ApplicationForms\People\Controllers\UpdateAddressController;
 use App\ApplicationForms\People\Controllers\UpdatePersonController;
-use App\ApplicationForms\RoleTree\Controllers\AddBusinessToRoleTreeController;
-use App\ApplicationForms\RoleTree\Controllers\AddPersonToRoleTreeController;
-use App\ApplicationForms\RoleTree\Controllers\AddSpvToRoleTreeController;
-use App\ApplicationForms\RoleTree\Controllers\GetNodeController;
-use App\ApplicationForms\RoleTree\Controllers\GetRoleTreeController;
-use App\ApplicationForms\RoleTree\Controllers\RemoveNodeFromRoleTreeController;
-use App\ApplicationForms\RoleTree\Controllers\UpdateSpvController;
+use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\EquifaxReportController;
 use App\Features\Equifax;
@@ -114,15 +108,19 @@ Route::middleware([
                 });
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {
-                    Route::get('/', GetRoleTreeController::class)->name('index');
+                    Route::get('/', RoleTree\GetRoleTreeController::class)->name('index');
+                    Route::patch('/', RoleTree\UpdateRoleTreeController::class)->name('update');
 
-                    Route::post('/spv', AddSpvToRoleTreeController::class)->name('spv.store');
-                    Route::patch('/spv/{part:id}', UpdateSpvController::class)->name('spv.update');
+                    Route::get('/businesses', RoleTree\GetBusinessesController::class)->name('businesses');
+                    Route::get('/people', RoleTree\GetPeopleController::class)->name('people');
 
-                    Route::get('{part:id}', GetNodeController::class)->name('show');
-                    Route::post('{part:id}/add-person', AddPersonToRoleTreeController::class)->name('nodes.store-person');
-                    Route::post('{part:id}/add-business', AddBusinessToRoleTreeController::class)->name('nodes.store-business');
-                    Route::delete('{part:id}', RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
+                    Route::post('/spv', RoleTree\AddSpvToRoleTreeController::class)->name('spvs.store');
+                    Route::patch('/spv/{part:id}', RoleTree\UpdateSpvController::class)->name('spvs.update');
+
+                    Route::get('{part:id}', RoleTree\GetNodeController::class)->name('show');
+                    Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
+                    Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
+                    Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
                 });
             });
         });
