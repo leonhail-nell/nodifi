@@ -78,6 +78,27 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
         expect(Business::find($applicant->id))->not->toBeNull();
     });
 
+    it('deletes an spv from the role tree', function () {
+        $part = AddApplicationPart::make($this->application)
+            ->add($spv = Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        deleteJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.destroy', [
+                'application' => $this->application->guid,
+                'part' => $part->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertNoContent();
+
+        expect(Part::find($part->id))->toBeNull();
+        expect($this->application->refresh()->loan)->not->toBeNull();
+        expect(Business::find($spv->id))->not->toBeNull();
+    });
+
     it('does not delete a part that is not in the role tree', function () {
         AddApplicationPart::make($otherApplication = Application::factory()->withLoan()->create())
             ->add($applicant = Business::factory()->trust()->create())

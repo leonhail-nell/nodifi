@@ -8,6 +8,7 @@ use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
+use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Data\Data;
 use Spatie\LaravelData\Optional;
 
@@ -63,7 +64,7 @@ class UpdateAddressData extends Data
         );
     }
 
-    public static function fromAddBusinessToRoleTreeRequest(AddBusinessToRoleTreeRequest $request): self
+    public static function fromAddBusinessToRoleTreeRequest(AddBusinessToRoleTreeRequest|AddSpvToRoleTreeRequest $request): self
     {
         return new static(
             street_number: $request->optional('address.streetNumber'),

@@ -68,8 +68,8 @@ describe(AddBusinessToRoleTreeController::class, function () {
             ]),
             data: [
                 'selectExisting' => false,
-                'kindId' => Kinds\Business::trust(),
-                'partKindId' => Kinds\Part::partner(),
+                'kindId' => Kinds\Business::trust()->value,
+                'partKindId' => Kinds\Part::partner()->value,
             ],
             headers: $this->authenticateAsActor()
         )
