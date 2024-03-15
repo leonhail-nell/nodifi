@@ -1,0 +1,17 @@
+{
+    "scor:requested-scores": {
+        "scor:scorecard-id": [
+            "EA_2.0_XY_CR_SCSK"
+        ]
+    },
+    "scor:enquiry": {
+        "scor:account-type-code": "BF",
+        "scor:enquiry-amount": {
+            "_attributes": {
+                "currency-code": "AUD"
+            },
+            "_value": "1500"
+        },
+        "scor:enquiry-client-reference": "SBehRef01"
+    }
+}

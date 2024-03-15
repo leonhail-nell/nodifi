@@ -1,0 +1,164 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+   <soapenv:Header>
+      <wsa:MessageID xmlns:wsa="http://www.w3.org/2005/08/addressing">171128-V3M2L-000DY</wsa:MessageID>
+      <wsa:RelatesTo xmlns:wsa="http://www.w3.org/2005/08/addressing"/>
+      <wsa:To xmlns:wsa="http://www.w3.org/2005/08/addressing">http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+      <wsa:From xmlns:wsa="http://www.w3.org/2005/08/addressing">
+         <wsa:Address>https://qa0.vedaxml.com/sys2/soap11/score-seeker-v1-0</wsa:Address>
+      </wsa:From>
+      <wsa:Action xmlns:wsa="http://www.w3.org/2005/08/addressing">http://vedaxml.com/score-seeker/EnquiryResponse</wsa:Action>
+   </soapenv:Header>
+   <soapenv:Body>
+      <vs:response response-type="report" xmlns:vs="http://vedaxml.com/vxml2/score-seeker-v1-0.xsd">
+         <vs:product-header>
+            <vs:enquiry-id>171128-V3M2L-000DY</vs:enquiry-id>
+            <vs:datetime-requested>2017-11-28T16:51:03.898+11:00</vs:datetime-requested>
+            <vs:datetime-generated>2017-11-28T16:51:05.321+11:00</vs:datetime-generated>
+            <vs:client-reference>my-ref-101</vs:client-reference>
+            <vs:operator-id>I1N3</vs:operator-id>
+            <vs:operator-name>Adam Hills</vs:operator-name>
+            <vs:product-name>ScoreSeeker</vs:product-name>
+            <vs:permission-type code="YX">COMMERCIAL+CONSUMER</vs:permission-type>
+            <vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+            <vs:product-version>2.0</vs:product-version>
+         </vs:product-header>
+         <vs:subject-identity>
+            <vs:current-name>
+               <vs:family-name>Hunt</vs:family-name>
+               <vs:first-given-name>Matthew</vs:first-given-name>
+               <vs:other-given-name>Eales</vs:other-given-name>
+            </vs:current-name>
+            <vs:addresses>
+               <vs:address type="C">
+                  <vs:unit-number>12</vs:unit-number>
+                  <vs:street-number>4</vs:street-number>
+                  <vs:street-name>Hunstman</vs:street-name>
+                  <vs:street-type>CTR</vs:street-type>
+                  <vs:suburb>Pyrmont</vs:suburb>
+                  <vs:state>NSW</vs:state>
+                  <vs:postcode>2011</vs:postcode>
+                  <vs:country-code>AUS</vs:country-code>
+               </vs:address>
+               <vs:address type="P">
+                  <vs:unit-number>1</vs:unit-number>
+                  <vs:street-number>85</vs:street-number>
+                  <vs:street-name>Walker</vs:street-name>
+                  <vs:street-type>ACCS</vs:street-type>
+                  <vs:suburb>Ultimo</vs:suburb>
+                  <vs:state>NSW</vs:state>
+                  <vs:postcode>2031</vs:postcode>
+                  <vs:country-code>AUS</vs:country-code>
+               </vs:address>
+            </vs:addresses>
+            <vs:drivers-licence>
+               <vs:number>758811G</vs:number>
+            </vs:drivers-licence>
+            <vs:gender code="M">Male</vs:gender>
+            <vs:date-of-birth>1970-01-26</vs:date-of-birth>
+            <vs:employment>
+               <vs:employer type="C">
+                  <vs:name>DATA FISH PTY LTD</vs:name>
+               </vs:employer>
+            </vs:employment>
+         </vs:subject-identity>
+         <vs:score-data>
+            <vs:score>
+               <vs:scorecard id="CCAI_2.0_YX_CR">
+                  <vs:name>Commercial Credit Assess - Individual</vs:name>
+                  <vs:version>2.0</vs:version>
+                  <vs:type>Commercial+Consumer</vs:type>
+                  <vs:data-level code="C">Comprehensive</vs:data-level>
+               </vs:scorecard>
+               <vs:risk-odds>44.02</vs:risk-odds>
+               <vs:key-contributing-factors>
+                  <vs:contributing-factor id="KCF-104">
+                     <vs:name>Current Application Information</vs:name>
+                     <vs:description>The type and amount of credit being applied for can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Marginally Increases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-108">
+                     <vs:name>Recent Consumer Credit Application Information</vs:name>
+                     <vs:description>Recent credit application activity can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Marginally Increases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-101">
+                     <vs:name>Length of the Credit History</vs:name>
+                     <vs:description>The time since credit activity is first recorded on file can be an indicator of risk.</vs:description>
+                     <vs:score-impactor>Marginally Increases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-102">
+                     <vs:name>Applicant Information</vs:name>
+                     <vs:description>Details of an applicant (such as age, employment and address details) can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Marginally Decreases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+               </vs:key-contributing-factors>
+               <vs:score-masterscale>746</vs:score-masterscale>
+            </vs:score>
+            <vs:score>
+               <vs:scorecard id="CCAI_2.0_YX_NR">
+                  <vs:name>Commercial Credit Assess - Individual</vs:name>
+                  <vs:version>2.0</vs:version>
+                  <vs:type>Commercial+Consumer</vs:type>
+                  <vs:data-level code="N">Negative</vs:data-level>
+               </vs:scorecard>
+               <vs:risk-odds>44.02</vs:risk-odds>
+               <vs:key-contributing-factors>
+                  <vs:contributing-factor id="KCF-104">
+                     <vs:name>Current Application Information</vs:name>
+                     <vs:description>The type and amount of credit being applied for can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Marginally Increases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-108">
+                     <vs:name>Recent Consumer Credit Application Information</vs:name>
+                     <vs:description>Recent credit application activity can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Marginally Increases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-101">
+                     <vs:name>Length of the Credit History</vs:name>
+                     <vs:description>The time since credit activity is first recorded on file can be an indicator of risk.</vs:description>
+                     <vs:score-impactor>Marginally Increases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-102">
+                     <vs:name>Applicant Information</vs:name>
+                     <vs:description>Details of an applicant (such as age, employment and address details) can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Marginally Decreases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+               </vs:key-contributing-factors>
+               <vs:score-masterscale>746</vs:score-masterscale>
+            </vs:score>
+            <vs:score>
+               <vs:scorecard id="VS_1.1_YX_NR">
+                  <vs:name>VedaScore</vs:name>
+                  <vs:version>1.1</vs:version>
+                  <vs:type>Commercial+Consumer</vs:type>
+                  <vs:data-level code="N">Negative</vs:data-level>
+               </vs:scorecard>
+               <vs:risk-odds>30.27</vs:risk-odds>
+               <vs:key-contributing-factors>
+                  <vs:contributing-factor id="KCF-220">
+                     <vs:name>Lack of Consumer Adverse Information</vs:name>
+                     <vs:description>No consumer adverse information: ie. No defaults, default judgments, court writs and bankruptcies on file can have an impact on risk.</vs:description>
+                     <vs:score-impactor>Greatly Decreases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-201">
+                     <vs:name>Applications from Particular Industry Groups</vs:name>
+                     <vs:description>Research shows that risk is related to the type of credit provider being approached.</vs:description>
+                     <vs:score-impactor>Greatly Decreases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-204">
+                     <vs:name>Number of Consumer Credit Applications</vs:name>
+                     <vs:description>The number of consumer credit applications by an individual can be an indicator of risk.</vs:description>
+                     <vs:score-impactor>Moderately Decreases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+                  <vs:contributing-factor id="KCF-206">
+                     <vs:name>Authorised Agent Information</vs:name>
+                     <vs:description>Enquiries to authorised agents can impact risk.</vs:description>
+                     <vs:score-impactor>Moderately Decreases Risk</vs:score-impactor>
+                  </vs:contributing-factor>
+               </vs:key-contributing-factors>
+               <vs:score-masterscale>692</vs:score-masterscale>
+            </vs:score>
+         </vs:score-data>
+      </vs:response>
+   </soapenv:Body>
+</soapenv:Envelope>

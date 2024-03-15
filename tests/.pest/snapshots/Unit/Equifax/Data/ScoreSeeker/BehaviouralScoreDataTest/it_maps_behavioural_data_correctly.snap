@@ -1,0 +1,10 @@
+{
+    "scor:requested-scores": {
+        "scor:scorecard-id": [
+            "EM_2.0_XY_CR_B2C"
+        ]
+    },
+    "scor:file-access": {
+        "scor:file-access-client-reference": "SBehRef01"
+    }
+}

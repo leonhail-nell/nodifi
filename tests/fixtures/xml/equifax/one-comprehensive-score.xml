@@ -1,0 +1,100 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header>
+        <wsa:MessageID xmlns:wsa="http://www.w3.org/2005/08/addressing">240221-C3A34-DAAB9</wsa:MessageID>
+        <wsa:RelatesTo xmlns:wsa="http://www.w3.org/2005/08/addressing"></wsa:RelatesTo>
+        <wsa:To xmlns:wsa="http://www.w3.org/2005/08/addressing">http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From xmlns:wsa="http://www.w3.org/2005/08/addressing">
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/soap11/score-seeker-v1-0</wsa:Address>
+        </wsa:From>
+        <wsa:Action xmlns:wsa="http://www.w3.org/2005/08/addressing">http://vedaxml.com/score-seeker/EnquiryResponse</wsa:Action>
+    </soapenv:Header>
+    <soapenv:Body>
+        <vs:response xmlns:vs="http://vedaxml.com/vxml2/score-seeker-v1-0.xsd" response-type="report">
+            <vs:product-header>
+                <vs:enquiry-id>240221-C3A34-DAAB9</vs:enquiry-id>
+                <vs:datetime-requested>2024-02-21T15:25:08.673+11:00</vs:datetime-requested>
+                <vs:datetime-generated>2024-02-21T15:25:09.896+11:00</vs:datetime-generated>
+                <vs:client-reference>my-ref-101</vs:client-reference>
+                <vs:operator-id>I1N3</vs:operator-id>
+                <vs:operator-name>Adam Hills</vs:operator-name>
+                <vs:product-name>ScoreSeeker</vs:product-name>
+                <vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+                <vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+                <vs:product-version>2.0</vs:product-version>
+            </vs:product-header>
+            <vs:subject-identity>
+                <vs:current-name>
+                    <vs:family-name>Hunt</vs:family-name>
+                    <vs:first-given-name>Matthew</vs:first-given-name>
+                    <vs:other-given-name>Eales</vs:other-given-name>
+                </vs:current-name>
+                <vs:addresses>
+                    <vs:address type="C">
+                        <vs:unit-number>12</vs:unit-number>
+                        <vs:street-number>4</vs:street-number>
+                        <vs:street-name>Hunstman</vs:street-name>
+                        <vs:street-type>CTR</vs:street-type>
+                        <vs:suburb>Pyrmont</vs:suburb>
+                        <vs:state>NSW</vs:state>
+                        <vs:postcode>2011</vs:postcode>
+                        <vs:country-code>AUS</vs:country-code>
+                    </vs:address>
+                    <vs:address type="P">
+                        <vs:unit-number>1</vs:unit-number>
+                        <vs:street-number>85</vs:street-number>
+                        <vs:street-name>Walker</vs:street-name>
+                        <vs:street-type>ACCS</vs:street-type>
+                        <vs:suburb>Ultimo</vs:suburb>
+                        <vs:state>NSW</vs:state>
+                        <vs:postcode>2031</vs:postcode>
+                        <vs:country-code>AUS</vs:country-code>
+                    </vs:address>
+                </vs:addresses>
+                <vs:drivers-licence>
+                    <vs:number>758811G</vs:number>
+                </vs:drivers-licence>
+                <vs:gender code="M">Male</vs:gender>
+                <vs:date-of-birth>1970-01-26</vs:date-of-birth>
+                <vs:employment>
+                    <vs:employer type="C">
+                        <vs:name>DATA FISH PTY LTD</vs:name>
+                    </vs:employer>
+                </vs:employment>
+            </vs:subject-identity>
+            <vs:score-data>
+                <vs:score>
+                    <vs:scorecard id="EM_2.0_XY_CR_B2C">
+                        <vs:name>Equifax Manage</vs:name>
+                        <vs:version>2.0</vs:version>
+                        <vs:type>Consumer+Commercial</vs:type>
+                        <vs:data-level code="C">Comprehensive</vs:data-level>
+                    </vs:scorecard>
+                    <vs:risk-odds>1.21</vs:risk-odds>
+                    <vs:key-contributing-factors>
+                        <vs:contributing-factor id="KCF-006">
+                            <vs:name>Type of historical consumer credit applied for</vs:name>
+                            <vs:description>Details of the historical credit applications can impact the score.</vs:description>
+                            <vs:score-impactor>Greatly decreases score</vs:score-impactor>
+                        </vs:contributing-factor>
+                        <vs:contributing-factor id="KCF-003">
+                            <vs:name>Number of credit applications with multiple credit providers</vs:name>
+                            <vs:description>The type and frequency of credit applications can impact the score. Research shows that applicants with a low score typically apply for credit more often.</vs:description>
+                            <vs:score-impactor>Moderately decreases score</vs:score-impactor>
+                        </vs:contributing-factor>
+                        <vs:contributing-factor id="KCF-009">
+                            <vs:name>Commercial credit application information</vs:name>
+                            <vs:description>Commercial credit application history relating to number, frequency and type of credit sought can have an impact on your score.</vs:description>
+                            <vs:score-impactor>Slightly decreases score</vs:score-impactor>
+                        </vs:contributing-factor>
+                        <vs:contributing-factor id="KCF-005">
+                            <vs:name>Type of second last consumer credit applied for</vs:name>
+                            <vs:description>Number of recent credit applications made can impact the score.</vs:description>
+                            <vs:score-impactor>Slightly decreases score</vs:score-impactor>
+                        </vs:contributing-factor>
+                    </vs:key-contributing-factors>
+                    <vs:score-masterscale>228</vs:score-masterscale>
+                </vs:score>
+            </vs:score-data>
+        </vs:response>
+    </soapenv:Body>
+</soapenv:Envelope>

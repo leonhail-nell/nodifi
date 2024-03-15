@@ -1,0 +1,80 @@
+{
+    "scor:request": {
+        "scor:enquiry-header": {
+            "scor:client-reference": "my-ref-001",
+            "scor:operator-id": "1",
+            "scor:operator-name": "testing.admin",
+            "scor:permission-type-code": "XY",
+            "scor:product-data-level-code": "C"
+        },
+        "scor:score-type": {
+            "scor:what-if": {
+                "scor:requested-scores": {
+                    "scor:scorecard-id": [
+                        "EA_2.0_XY_CR_SCSK"
+                    ]
+                },
+                "scor:enquiry": {
+                    "scor:account-type-code": "BF",
+                    "scor:enquiry-amount": {
+                        "_attributes": {
+                            "currency-code": "AUD"
+                        },
+                        "_value": "1500"
+                    },
+                    "scor:enquiry-client-reference": "SBehRef01"
+                }
+            }
+        },
+        "scor:subject-identity": {
+            "scor:current-name": {
+                "scor:family-name": "Hunt",
+                "scor:first-given-name": "Anne",
+                "scor:other-given-name": "Smith"
+            },
+            "scor:addresses": {
+                "scor:address": [
+                    {
+                        "scor:unit-number": "12",
+                        "scor:street-number": "4",
+                        "scor:street-name": "Hunstman",
+                        "scor:street-type": "CTR",
+                        "scor:suburb": "Pyrmont",
+                        "scor:state": "NSW",
+                        "scor:postcode": "2011",
+                        "scor:country-code": "AUS",
+                        "_attributes": {
+                            "type": "C"
+                        }
+                    },
+                    {
+                        "scor:unit-number": "1",
+                        "scor:street-number": "85",
+                        "scor:street-name": "Walker",
+                        "scor:street-type": "ACCS",
+                        "scor:suburb": "Ultimo",
+                        "scor:state": "NSW",
+                        "scor:postcode": "2031",
+                        "scor:country-code": "AUS",
+                        "_attributes": {
+                            "type": "P"
+                        }
+                    }
+                ]
+            },
+            "scor:drivers-licence": {
+                "scor:number": "758811G"
+            },
+            "scor:gender-code": "M",
+            "scor:date-of-birth": "1970-01-26",
+            "scor:employment": {
+                "scor:employer": {
+                    "scor:name": "DATA FISH PTY LTD",
+                    "_attributes": {
+                        "type": "C"
+                    }
+                }
+            }
+        }
+    }
+}

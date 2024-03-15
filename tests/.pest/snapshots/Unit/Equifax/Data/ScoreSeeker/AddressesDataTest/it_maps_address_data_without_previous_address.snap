@@ -1,0 +1,17 @@
+{
+    "scor:address": [
+        {
+            "scor:unit-number": "12",
+            "scor:street-number": "4",
+            "scor:street-name": "Hunstman",
+            "scor:street-type": "CTR",
+            "scor:suburb": "Pyrmont",
+            "scor:state": "NSW",
+            "scor:postcode": "2011",
+            "scor:country-code": "AUS",
+            "_attributes": {
+                "type": "C"
+            }
+        }
+    ]
+}

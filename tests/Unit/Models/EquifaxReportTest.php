@@ -22,8 +22,8 @@ it('ensure proper encryption for xml', function () {
         'group_id' => $user->defaultGroup->id,
     ]);
 
-    $requestPath = base_path('tests/fixtures/equifax/equifax-report-request.xml');
-    $responsePath = base_path('tests/fixtures/equifax/equifax-report-response.xml');
+    $requestPath = base_path('tests/fixtures/xml/equifax/equifax-report-request.xml');
+    $responsePath = base_path('tests/fixtures/xml/equifax/equifax-report-response.xml');
 
     expect($equifax->request)->toBe(file_get_contents($requestPath));
     expect($equifax->response)->toBe(file_get_contents($responsePath));

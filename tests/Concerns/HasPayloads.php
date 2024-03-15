@@ -30,4 +30,15 @@ trait HasPayloads
 
         return json_decode((string) Blade::render(file_get_contents($path), $replacements));
     }
+
+    public function xmlFixture(string $fixture)
+    {
+        $path = base_path("tests/fixtures/xml/{$fixture}.xml");
+
+        if (! file_exists($path)) {
+            Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
+        }
+
+        return file_get_contents($path);
+    }
 }

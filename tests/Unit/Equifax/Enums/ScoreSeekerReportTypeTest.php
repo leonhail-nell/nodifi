@@ -16,6 +16,6 @@ it('returns proper enum value for score seeker report type', function (
 ) {
     expect($enum->value)->toBe($expected);
 })->with([
-    [ScoreSeekerReportType::WhatIf, 'What If'],
-    [ScoreSeekerReportType::Behavioural, 'Behavioural'],
+    [ScoreSeekerReportType::WhatIf, 'what-if'],
+    [ScoreSeekerReportType::Behavioural, 'behavioural'],
 ]);

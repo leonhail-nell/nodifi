@@ -20,8 +20,8 @@ class EquifaxReportFactory extends Factory
      */
     public function definition()
     {
-        $requestPath = base_path('tests/fixtures/equifax/equifax-report-request.xml');
-        $responsePath = base_path('tests/fixtures/equifax/equifax-report-response.xml');
+        $requestPath = base_path('tests/fixtures/xml/equifax/equifax-report-request.xml');
+        $responsePath = base_path('tests/fixtures/xml/equifax/equifax-report-response.xml');
 
         return [
             'user_id' => User::factory(),
