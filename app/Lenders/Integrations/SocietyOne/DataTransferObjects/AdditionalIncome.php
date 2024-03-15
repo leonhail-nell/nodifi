@@ -37,7 +37,7 @@ class AdditionalIncome extends FlexibleDataTransferObject
         return new static([
             'type' => static::incomeType($primaryPerson, $income),
             'name' => $income->employer_name ?? 'N/A',
-            'amount' => (int) ! empty($income->net_standard_pay) ? $income->net_standard_pay : $income->investment_income,
+            'amount' => (int) $income->net_monthly_amount,
             'frequency' => 'Monthly',
         ]);
     }
