@@ -6,6 +6,7 @@ use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\CreateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
+use App\ApplicationForms\Enquiry\Controllers\KeyContacts\GetKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\UpdateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryBorrowerController;
@@ -68,7 +69,7 @@ Route::middleware([
     // Authenticated routes.
     Route::middleware('auth:mycrm,api')->group(function () {
         Route::prefix('address-search')->name('address-search.')->group(function () {
-            Route::get('/address-detail', AddressDetailsController::class)->name('address-details');
+            Route::get('/address-details', AddressDetailsController::class)->name('address-details');
             Route::get('/autocomplete', AutocompleteController::class)->name('autocomplete');
         });
 
@@ -83,6 +84,7 @@ Route::middleware([
 
                     Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
                         Route::post('/', CreateKeyContactController::class)->name('store');
+                        Route::get('{person:id}', GetKeyContactController::class)->name('show');
                         Route::patch('{person:id}', UpdateKeyContactController::class)->name('update');
                         Route::delete('{person:id}', DeleteKeyContactController::class)->name('destroy');
                     });

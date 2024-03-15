@@ -38,7 +38,7 @@ class EnquiryData extends Data
         return new static(
             $application->id,
             $application->guid,
-            KeyContactData::collection($application->people->filter->isKeyContact()),
+            KeyContactData::collection($application->people->filter->isKeyContact()->values()),
             CommercialEntityData::tryFrom($application->primaryBusiness()),
             $application->commercialEnquiry?->initial_requirements ?: '',
             $application->commercialEnquiry?->customer_background ?: '',

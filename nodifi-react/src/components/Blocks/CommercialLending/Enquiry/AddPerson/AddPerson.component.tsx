@@ -47,7 +47,7 @@ export const AddPerson = ({ showRoleField = false }: PersonAddProps) => {
   const selectExisting = watch('selectExisting');
 
   return (
-    <LayoutGrid breakPoints={{ xs: 12 }}>
+    <LayoutGrid rowSpacing={1} breakPoints={{ xs: 12 }}>
       <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <FieldWrapper
           fieldId={'selectExisting'}

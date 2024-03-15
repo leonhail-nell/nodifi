@@ -6,6 +6,7 @@ namespace App\ApplicationForms\Enquiry\Actions;
 
 use App\ApplicationForms\Actions\SaveAddressForOccupancy;
 use App\ApplicationForms\Actions\SaveOccupancyForPerson;
+use App\ApplicationForms\Actions\SavePersonForApplication;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateOccupancyData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
@@ -23,6 +24,7 @@ class CreateOrUpdateKeyContact
     public function __construct(
         private SaveAddressForOccupancy $saveAddress,
         private SaveOccupancyForPerson $saveOccupancy,
+        private SavePersonForApplication $savePerson,
     ) {
     }
 
@@ -37,11 +39,15 @@ class CreateOrUpdateKeyContact
             ApplicationException::personNotAssociated($application)
         );
 
-        $person = match (true) {
-            $request->boolean('selectExisting') => Person::findOrFail($request->input('personalDetails.id')),
-            filled($person) => $person,
-            default => Person::create()
-        };
+        if ($request->boolean('selectExisting')) {
+            $person = Person::findOrFail($request->input('personId'));
+        }
+
+        $person = $this->savePerson->__invoke(
+            $application,
+            UpdatePersonData::from($request),
+            $person
+        );
 
         $occupancy = $this->saveOccupancy->__invoke(
             $occupancy,
@@ -56,8 +62,6 @@ class CreateOrUpdateKeyContact
             $occupancy,
             UpdateAddressData::from($request)
         );
-
-        $person->update(UpdatePersonData::from($request)->toArray());
 
         if (! $person->isKeyContact()) {
             AddApplicationPart::make($application)

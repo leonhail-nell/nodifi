@@ -24,7 +24,7 @@ class UpdateKeyContactRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'boolean',
             ],
-            'personalDetails.id' => [
+            'personId' => [
                 'required_if:selectExisting,true',
                 Rule::when($this->selectExisting, [
                     Rule::exists(Person::class, 'id'),

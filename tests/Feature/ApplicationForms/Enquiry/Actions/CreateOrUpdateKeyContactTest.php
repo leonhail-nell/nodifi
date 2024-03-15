@@ -7,6 +7,7 @@ use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -53,6 +54,7 @@ describe('the create or update key contact action', function () {
             ->people->filter->isKeyContact()
             ->toHaveCount(1)
             ->and($application->people->first())
+            ->kind_id->toBe(Kinds\Person::individual()->value)
             ->first_name->toBe('Joey')
             ->middle_name->toBe('Joe')
             ->last_name->toBe('Joe')
@@ -112,6 +114,7 @@ describe('the create or update key contact action', function () {
             ->mobile_phone->toBe('0411 222 333')
             ->email->toBe('joey@joejoe.com')
             ->commercial_role->toBe('Regular Joe')
+            ->kind_id->toBe(Kinds\Person::individual()->value)
             ->current_address->street_number->toBe('123')
             ->current_address->street_name->toBe('Fake')
             ->current_address->street_type->toBe('Street')
@@ -130,9 +133,7 @@ describe('the create or update key contact action', function () {
 
         $request = UpdateKeyContactRequest::create('/', parameters: [
             'selectExisting' => true,
-            'personalDetails' => [
-                'id' => $regularJoe->id,
-            ],
+            'personId' => $regularJoe->id,
             'role' => 'No longer Regular Joe',
         ]);
 
@@ -153,6 +154,7 @@ describe('the create or update key contact action', function () {
             ->and($application->people->first())
             ->id->toBe($regularJoe->id)
             ->commercial_role->toBe('No longer Regular Joe')
+            ->kind_id->toBe(Kinds\Person::individual()->value)
             ->and(Person::all())
             ->toHaveCount(1);
     });
@@ -162,9 +164,7 @@ describe('the create or update key contact action', function () {
 
         $request = UpdateKeyContactRequest::create('/', parameters: [
             'selectExisting' => true,
-            'personalDetails' => [
-                'id' => 'fake-id',
-            ],
+            'personId' => 'fake-id',
             'role' => 'Who is this guy?',
         ]);
 
