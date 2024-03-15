@@ -6,6 +6,7 @@ namespace App\ApplicationForms\People\Controllers;
 
 use App\ApplicationForms\Data\Models\UpdateIncomeData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
+use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\People\Data\Responses\PersonData;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
 use App\Http\Controllers\Controller;
@@ -21,7 +22,7 @@ use Illuminate\Http\Response as HttpResponse;
 class UpdatePersonController extends Controller
 {
     #[Operation('Update Person')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::People->value)]
     #[Request(UpdatePersonRequest::class)]
     #[Response(PersonData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(UpdatePersonRequest $request, Application $application, Person $person)

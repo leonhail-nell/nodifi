@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
+use App\ApplicationForms\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
@@ -16,7 +17,7 @@ use Illuminate\Validation\ValidationException;
 class RemoveNodeFromRoleTreeController extends Controller
 {
     #[Operation('Remove Node From Role Tree')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::RoleTree->value)]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Part $part)
     {

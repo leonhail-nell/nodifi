@@ -89,7 +89,7 @@ describe(AddSpvToRoleTreeController::class, function () {
                 'website' => 'https://foo.bar',
                 'abnRegistrationDate' => Date::today()->subYears(3)->format('Y-m-d'),
                 'gstRegistrationDate' => Date::today()->subYears(3)->format('Y-m-d'),
-                'notes' => 'Fee fi fo fum blah blah...',
+                'businessNotes' => 'Fee fi fo fum blah blah...',
                 'address' => [
                     'streetNumber' => '1',
                     'streetName' => 'Foo',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 
 use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -17,7 +18,7 @@ use App\OpenApi\Attributes\Tag;
 class ChangePrimaryBorrowerController extends Controller
 {
     #[Operation('Change Primary Borrower')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::Enquiry->value)]
     #[Response(CommercialEntityData::class)]
     public function __invoke(Application $application, Business $business)
     {

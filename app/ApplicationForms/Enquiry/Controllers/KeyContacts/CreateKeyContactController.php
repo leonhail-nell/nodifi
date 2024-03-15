@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Enquiry\Controllers\KeyContacts;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdateKeyContact;
 use App\ApplicationForms\Enquiry\Data\Responses\KeyContactData;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
+use App\ApplicationForms\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes\Operation;
@@ -18,7 +19,7 @@ use Illuminate\Http\Response as HttpResponse;
 class CreateKeyContactController extends Controller
 {
     #[Operation('Update Key Contact')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::Enquiry->value)]
     #[Request(UpdateKeyContactRequest::class)]
     #[Response(KeyContactData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(

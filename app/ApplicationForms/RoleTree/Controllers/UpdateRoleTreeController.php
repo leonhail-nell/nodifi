@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
+use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\RoleTreeData;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes;
@@ -15,7 +16,7 @@ use Illuminate\Http\Request;
 class UpdateRoleTreeController
 {
     #[Operation('Update Role Tree')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::RoleTree->value)]
     #[Attributes\Request([
         'consolidatedGroupName' => 'My Consolidated Group',
     ])]

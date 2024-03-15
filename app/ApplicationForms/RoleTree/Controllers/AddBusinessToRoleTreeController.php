@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
+use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\Models\Application\Application;
@@ -19,7 +20,7 @@ use Illuminate\Http\Response as HttpResponse;
 class AddBusinessToRoleTreeController extends RoleTreeController
 {
     #[Operation('Add Business to Role Tree')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::RoleTree->value)]
     #[Response(NodeData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(
         AddBusinessToRoleTreeRequest $request,

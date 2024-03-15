@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
+use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Requests\UpdateSpvRequest;
 use App\Models\Application\Application;
@@ -16,7 +17,7 @@ use Illuminate\Validation\ValidationException;
 class UpdateSpvController
 {
     #[Operation('Update SPV')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::RoleTree->value)]
     #[Response(NodeData::class)]
     public function __invoke(
         UpdateSpvRequest $request,

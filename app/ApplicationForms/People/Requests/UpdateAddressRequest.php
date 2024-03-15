@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\People\Requests;
 
-use App\Nodifi\Enum\Values\Country;
+use App\ApplicationForms\Rules\Ruleset;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Enum\Values\ResidentialSituation;
-use App\Nodifi\Enum\Values\State;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
@@ -22,35 +21,7 @@ class UpdateAddressRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         return [
-            'address.streetNumber' => [
-                'nullable',
-                'string',
-            ],
-            'address.steetName' => [
-                'nullable',
-                'string',
-            ],
-            'address.streetType' => [
-                'nullable',
-                'string',
-            ],
-            'address.suburb' => [
-                'nullable',
-                'string',
-            ],
-            'address.postcode' => [
-                'nullable',
-                'string',
-                'size:4',
-            ],
-            'address.state' => [
-                'nullable',
-                new AcceptedEnum(State::class),
-            ],
-            'address.country' => [
-                'nullable',
-                new AcceptedEnum(Country::class),
-            ],
+            ...Ruleset::address('address.'),
             'assetDetails.assetValue' => [
                 'nullable',
                 'numeric',

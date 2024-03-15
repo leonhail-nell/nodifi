@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\People\Controllers;
 
+use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\People\Actions\CreateOrUpdateAddressDetails;
 use App\ApplicationForms\People\Data\Responses\OccupancyData;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
@@ -19,7 +20,7 @@ use Illuminate\Http\Response as HttpResponse;
 class CreateAddressController extends Controller
 {
     #[Operation('Create Address')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::People->value)]
     #[Request(UpdateAddressRequest::class)]
     #[Response(OccupancyData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(

@@ -69,7 +69,7 @@ class UpdateBusinessData extends Data
             'acn_number' => $request->optional('acn'),
             'registered_business_name' => $request->optional('businessName'),
             'website' => $request->optional('website'),
-            'notes' => $request->optional('notes'),
+            'notes' => $request->optional('businessNotes'),
             'anzsic_code' => $request->optional(
                 'industry',
                 fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()

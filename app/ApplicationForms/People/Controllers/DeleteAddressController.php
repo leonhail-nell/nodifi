@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\People\Controllers;
 
+use App\ApplicationForms\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
@@ -16,7 +17,7 @@ use Illuminate\Http\Response as HttpResponse;
 class DeleteAddressController extends Controller
 {
     #[Operation('Delete Address')]
-    #[Tag('Application Steps')]
+    #[Tag(ApiGroup::People->value)]
     #[Response(status: HttpResponse::HTTP_NO_CONTENT)]
     public function __invoke(Application $application, Person $person, Occupancy $occupancy)
     {
