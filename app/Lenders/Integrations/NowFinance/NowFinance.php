@@ -290,7 +290,7 @@ trait NowFinance
                     : [$prefix.'previous_address' => $occupancy->address->fullAddress()];
 
                 return array_merge($fullAddress, [
-                    $prefix.$situation.'_unit_number' => $occupancy->address->unit_number ?: 'null',
+                    $prefix.$situation.'_unit_number' => $occupancy->address->unit_number,
                     $prefix.$situation.'_street_number' => $occupancy->address->street_number,
                     $prefix.$situation.'_street_name' => $occupancy->address->street_name,
                     $prefix.$situation.'_street_type' => Str::upper(data_get($enums, "street.{$occupancy->address->street_type}", 'street')),

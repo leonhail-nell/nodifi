@@ -330,8 +330,8 @@ it('sets address unit number to null when it doesnt have', function () {
         'street' => ['ALLEY'],
     ], '');
 
-    $this->assertSame('null', $details['current_unit_number']);
-    $this->assertSame('45', $details['current_street_number']);
+    expect($details['current_unit_number'])->toBeNull();
+    expect($details['current_street_number'])->toBe('45');
 });
 
 it('correctly returns value of lender specific field', function () {
