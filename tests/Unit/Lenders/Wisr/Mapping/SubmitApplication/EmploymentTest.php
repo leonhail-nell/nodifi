@@ -210,37 +210,6 @@ it('sets other income as unemployed', function () {
     EnumAssertions::assertSameEnum(EmploymentStatus::unemployed(), $employment->employmentStatus);
 });
 
-it('excludes no income', function () {
-    $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
-    $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
-        Income::factory()->make([
-            'kind_id' => (string) IncomeKind::superannuation(),
-            'income_situation' => (string) IncomeSituation::current(),
-            'start_date' => '2016-08-01',
-            'end_date' => null,
-            'employment_job_status' => 'Other Income',
-            'lender_wisr_occupation' => Occupation::other(),
-            'lender_wisr_industry' => Industry::other(),
-        ])
-    )->application()->associate($this->traveler->getApplication());
-
-    $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
-        Income::factory()->make([
-            'kind_id' => (string) IncomeKind::noIncome(),
-            'income_situation' => (string) IncomeSituation::previous(),
-            'start_date' => '2016-08-02',
-            'end_date' => '2014-08-01',
-            'employment_job_status' => null,
-        ])
-    )->application()->associate($this->traveler->getApplication());
-
-    $employments = Employment::fromPerson(
-        $this->traveler->getApplication()->primaryApplicant()
-    );
-
-    expect(count($employments))->toEqual(1);
-});
-
 it('should only includes employed type for secondary income', function () {
     $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
     $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
@@ -396,4 +365,41 @@ it('should correctly check current payg income if less than three years then ret
     );
 
     $this->assertEquals(3, count($employments));
+});
+
+it('should includes no income when employment is less than three years', function () {
+    Date::setTestNow('2024-03-14');
+
+    $this->traveler->getApplication()->primaryApplicant()->incomes()->delete();
+    $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+        Income::factory()->make([
+            'kind_id' => (string) IncomeKind::PAYGEmployment(),
+            'income_situation' => (string) IncomeSituation::current(),
+            'start_date' => '2023-01-01',
+            'end_date' => null,
+            'employment_job_status' => 'Full-Time',
+            'lender_wisr_occupation' => Occupation::professional(),
+            'lender_wisr_industry' => Industry::technology(),
+        ])
+    )->application()->associate($this->traveler->getApplication());
+
+    $this->traveler->getApplication()->primaryApplicant()->incomes()->save(
+        Income::factory()->make([
+            'kind_id' => (string) IncomeKind::noIncome(),
+            'income_situation' => (string) IncomeSituation::previous(),
+            'start_date' => '2019-01-01',
+            'end_date' => '2022-12-31',
+            'employment_job_status' => 'Other Income',
+            'gross_annual_income' => null,
+            'no_income_reason' => 'Student',
+        ])
+    )->application()->associate($this->traveler->getApplication());
+
+    $employments = Employment::fromPerson(
+        $this->traveler->getApplication()->primaryApplicant()
+    );
+
+    expect($employments)
+        ->toHaveCount(2)
+        ->{1}->employerName->toBe('Student');
 });

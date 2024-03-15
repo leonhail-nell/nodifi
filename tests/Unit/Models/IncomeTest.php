@@ -221,6 +221,14 @@ it('sets contact phone correctly for secondary applicant', function (callable $i
     $this->assertSame($expected, $secondaryPerson->incomes->first->isCurrent()->contact_phone);
 })->with('contactPhoneProvider');
 
+it('identifies entity name if no income', function () {
+    $income = Income::factory()->make([
+        'kind_id' => (string) IncomeKind::noIncome(),
+    ]);
+
+    expect($income->no_income_reason)->toBe($income->entityName());
+});
+
 dataset('centrelinkProvider', function () {
     return [
         'Age Pension' => [fn () => IncomeKind::agePension(), true],

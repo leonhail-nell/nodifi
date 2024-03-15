@@ -246,6 +246,7 @@ class Income extends Model
         return match (true) {
             $this->isCentrelink() => IncomeKind::centrelink()->label,
             $this->isSelfEmployed() => $this->business_name,
+            $this->isNoIncome() => $this->no_income_reason,
             default => $this->employer_name ?: $this->income_kind?->label,
         };
     }
