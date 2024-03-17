@@ -10,6 +10,7 @@ use App\ApplicationForms\Enquiry\Controllers\KeyContacts\GetKeyContactController
 use App\ApplicationForms\Enquiry\Controllers\KeyContacts\UpdateKeyContactController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryBorrowerController;
+use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
@@ -91,6 +92,7 @@ Route::middleware([
 
                     Route::prefix('business')->name('business.')->group(function () {
                         Route::post('/', CreatePrimaryBorrowerController::class)->name('store');
+                        Route::get('{business:id}', GetPrimaryBorrowerController::class)->name('show');
                         Route::patch('{business:id}', UpdatePrimaryBorrowerController::class)->name('update');
                         Route::patch('{business:id}/make-primary', ChangePrimaryBorrowerController::class)->name('make-primary');
                     });
