@@ -1,15 +1,14 @@
+import { EquifaxReportIndexFilter, Motion, SearchField } from '@/components';
 import {
-  EquifaxFilters,
-  EquifaxReportIndexFilter,
-  EquifaxReportStatus,
-  EquifaxReportStatusData,
-  EquifaxReportTypes,
-  EquifaxUsers,
-  Motion,
-  SearchField,
-} from '@/components';
-import { LoadingStatus, Modal } from '@/constants';
-import { useDownloadBlob, useEquifaxReport, useModal } from '@/hooks';
+  EQUIFAX_FILTER_REPORT_DEFAULT_VALUE,
+  EQUIFAX_FILTER_USER_DEFAULT_VALUE,
+  LoadingStatus,
+  Modal,
+} from '@/constants';
+import { useDownloadBlob, useEquifaxReports, useModal } from '@/hooks';
+import { EquifaxFilters } from '@/types';
+import { EquifaxEnumsStatus } from '@/types/enums';
+import { isKeywordPresent } from '@/utils';
 import { FileOpenOutlined, FilterList, Sync } from '@mui/icons-material';
 import {
   Box,
@@ -29,20 +28,20 @@ import { format, isWithinInterval } from 'date-fns';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
 export const EquifaxReportIndex = () => {
-  const [reports, setReports] = useState<EquifaxReportStatusData[]>([]);
+  const [reports, setReports] = useState<App.Equifax.Data.EquifaxReport[]>([]);
   const [anchorEl, setAnchorEl] = useState<HTMLElement>();
   const [searchTerm, setSearchTerm] = useState('');
   const [blobFile, setBlobFile] = useState('');
   const [filters, setFilters] = useState<EquifaxFilters>({
-    reportType: EquifaxReportTypes.AllReports,
-    user: EquifaxUsers.AllUsers,
+    reportType: EQUIFAX_FILTER_REPORT_DEFAULT_VALUE,
+    user: EQUIFAX_FILTER_USER_DEFAULT_VALUE,
     dateFrom: undefined,
     dateTo: undefined,
   });
 
-  const { data, status } = useEquifaxReport();
+  const { data, status } = useEquifaxReports();
   const [open] = useModal(Modal.EquifaxReportFilterPopover);
-  const downloadBlob = useDownloadBlob(blobFile, `equifax-report-${format(new Date(), 'yyyyMMddss')}`);
+  const downloadBlob = useDownloadBlob(blobFile, `equifax-reports-${format(new Date(), 'yyyyMMddss')}`);
 
   const handleChange = useCallback((text: string) => {
     setSearchTerm(text);
@@ -64,33 +63,43 @@ export const EquifaxReportIndex = () => {
   );
 
   const handleDownload = useCallback(
-    (src: string) => {
-      setBlobFile(src);
-      downloadBlob();
+    (id: string | null) => {
+      if (id) {
+        setBlobFile(id);
+        downloadBlob();
+      }
     },
     [downloadBlob, setBlobFile]
+  );
+
+  const isWithinReportType = useCallback(
+    (report: App.Equifax.Data.EquifaxReport) =>
+      filters.reportType === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE || filters.reportType === report.reportType,
+    [filters]
+  );
+
+  const isWithinDateInterval = useCallback(
+    (report: App.Equifax.Data.EquifaxReport) => {
+      if (!filters?.dateFrom || !filters?.dateTo) return true;
+      const reportDate = report.createdAt;
+      const startDate = filters.dateFrom;
+      const endDate = filters.dateTo;
+      return isWithinInterval(reportDate, { start: startDate, end: endDate });
+    },
+    [filters]
   );
 
   const filtered = useMemo(() => {
     const keyword = searchTerm.toLocaleLowerCase().trim();
 
-    return reports.filter((d) => {
-      const hasKeyword = d.reportType.toLocaleLowerCase().includes(keyword);
-      const withinReportType =
-        filters.reportType === EquifaxReportTypes.AllReports ? true : filters.reportType === d.reportType;
-
-      const withinInterval =
-        filters?.dateFrom && filters?.dateTo
-          ? isWithinInterval(new Date(d.date), { start: new Date(filters.dateFrom), end: new Date(filters.dateTo) })
-          : true;
-
-      return hasKeyword && withinInterval && withinReportType;
+    return reports.filter((d: App.Equifax.Data.EquifaxReport) => {
+      return isKeywordPresent(keyword, d.reportType) && isWithinDateInterval(d) && isWithinReportType(d);
     });
-  }, [reports, filters, searchTerm]);
+  }, [reports, searchTerm, isWithinReportType, isWithinDateInterval]);
 
   const filterCount = useMemo(() => {
     return Object.values(filters).filter((value) => {
-      if (value === EquifaxReportTypes.AllReports || value === EquifaxUsers.AllUsers) return false;
+      if (value === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE || value === EQUIFAX_FILTER_USER_DEFAULT_VALUE) return false;
       return !!value;
     }).length;
   }, [filters]);
@@ -137,7 +146,7 @@ export const EquifaxReportIndex = () => {
           </TableHead>
           <TableBody>
             {filtered.map((report) => (
-              <TableRow key={report.id}>
+              <TableRow key={report.equifaxId}>
                 <TableCell>
                   <Typography>{report.reportType}</Typography>
                 </TableCell>
@@ -147,7 +156,7 @@ export const EquifaxReportIndex = () => {
                 <TableCell>
                   <Chip
                     icon={
-                      report.status === EquifaxReportStatus.Running ? (
+                      report.status === EquifaxEnumsStatus.Running ? (
                         <Motion type="spin" animate={true}>
                           <Sync color="info" sx={{ display: 'block' }} />
                         </Motion>
@@ -155,9 +164,9 @@ export const EquifaxReportIndex = () => {
                     }
                     size="small"
                     variant={
-                      report.status === EquifaxReportStatus.Running
+                      report.status === EquifaxEnumsStatus.Running
                         ? 'info'
-                        : report.status === EquifaxReportStatus.Failed
+                        : report.status === EquifaxEnumsStatus.Failed
                           ? 'error'
                           : 'success'
                     }
@@ -165,11 +174,11 @@ export const EquifaxReportIndex = () => {
                   />
                 </TableCell>
                 <TableCell>
-                  <Typography variant="small">{report.date}</Typography>
+                  <Typography variant="small">{report.createdAt}</Typography>
                 </TableCell>
                 <TableCell align="right">
-                  {report.file && (
-                    <IconButton color="primary" size="small" onClick={() => handleDownload(report.file)}>
+                  {report.status === EquifaxEnumsStatus.Complete && (
+                    <IconButton color="primary" size="small" onClick={() => handleDownload(report.equifaxId)}>
                       <FileOpenOutlined fontSize="small" />
                     </IconButton>
                   )}
@@ -179,7 +188,7 @@ export const EquifaxReportIndex = () => {
           </TableBody>
         </Table>
       </TableContainer>
-      <EquifaxReportIndexFilter onChange={handleChangeFilter} anchorEl={anchorEl} filters={filters} />
+      <EquifaxReportIndexFilter onChange={handleChangeFilter} anchorEl={anchorEl} filters={filters} users={[]} />
     </Stack>
   );
 };

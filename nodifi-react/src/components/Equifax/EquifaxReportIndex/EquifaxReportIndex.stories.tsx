@@ -1,7 +1,7 @@
 import { EquifaxReportIndex } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { equifaxReport } from './EquifaxReportIndex.fixture';
+import { equifaxReports } from './EquifaxReportIndex.fixture';
 
 const meta = {
   title: 'Equifax/Equifax Reports',
@@ -27,8 +27,8 @@ export const Default: Story = {
   args: {},
   parameters: {
     mocks: [
-      http.get('/equifax-report', () => {
-        return HttpResponse.json(equifaxReport);
+      http.get('/equifax-reports', () => {
+        return HttpResponse.json(equifaxReports);
       }),
     ],
   },

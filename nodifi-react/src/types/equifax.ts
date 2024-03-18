@@ -1,11 +1,8 @@
 // TODO: Swap these enums and move the constant to its folder once the BE part is ready.
 
-export const EquifaxReportTypeEnum = {
-  WhatIf: 'What If',
-  Behavioural: 'Behavioural',
-} as const;
-export type KeyOfEquifaxReportTypeEnum = keyof typeof EquifaxReportTypeEnum;
-export type TypeOfEquifaxReportTypeEnum = (typeof EquifaxReportTypeEnum)[KeyOfEquifaxReportTypeEnum];
+export interface EquifaxBaseProps {
+  canUseEquifax?: boolean;
+}
 
 export const EquifaxPermissionTypeEnum = {
   ConsumerCommercial: 'Consumer + Commercial',
@@ -93,3 +90,10 @@ export const consentAndReportOptionsOptions = [
   'Consent obtained to include consumer and Commercial data',
   'Include trading history (+$10)',
 ];
+
+export type EquifaxFilters = {
+  reportType?: string;
+  user?: string;
+  dateFrom?: string;
+  dateTo?: string;
+};

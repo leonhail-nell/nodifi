@@ -5,6 +5,7 @@ export * from './formatCurrency';
 export * from './generateQuarters';
 export * from './getKindById';
 export * from './getTradeValues';
+export * from './isKeywordPresent';
 export * from './isNumber';
 export * from './itemExistsDoesNotExist';
 export * from './parseLenders';

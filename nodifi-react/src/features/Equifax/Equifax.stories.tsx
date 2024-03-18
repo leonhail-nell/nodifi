@@ -1,8 +1,10 @@
+import { equifaxReports } from '@/components';
+import { GroupDataFactory } from '@/utils/Factories';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { Equifax } from './Equifax.component';
-import { connectorsData } from './Equifax.fixtures';
+import { equifaxUserData } from './Equifax.fixtures';
 
 const meta = {
   title: 'Features/Equifax/Equifax',
@@ -14,6 +16,25 @@ const meta = {
       </MemoryRouter>
     ),
   ],
+  parameters: {
+    mocks: [
+      http.get('/users/current-user', () => {
+        return HttpResponse.json(equifaxUserData);
+      }),
+      http.get('/equifax-reports', () => {
+        return HttpResponse.json(equifaxReports);
+      }),
+      http.get('/equifax/group/**/check', () => {
+        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: false }));
+      }),
+      http.patch('/equifax/group/**/enable', () => {
+        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: true }));
+      }),
+      http.patch('/equifax/group/**/disable', () => {
+        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: false }));
+      }),
+    ],
+  },
   tags: ['features', 'Equifax'],
 };
 
@@ -23,11 +44,4 @@ export default meta;
 
 export const Default: Story = {
   args: {},
-  parameters: {
-    mocks: [
-      http.get(`/connectors?users[]=123`, () => {
-        return HttpResponse.json(connectorsData);
-      }),
-    ],
-  },
 };

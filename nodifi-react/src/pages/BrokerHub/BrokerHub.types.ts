@@ -1,11 +1,4 @@
 import { Contact } from '@/components';
-import { ReactNode } from 'react';
-
-export interface TabPanelProps {
-  children?: ReactNode;
-  index: number;
-  value: number;
-}
 
 export interface AppLoanTypeChipProp {
   tag: string;

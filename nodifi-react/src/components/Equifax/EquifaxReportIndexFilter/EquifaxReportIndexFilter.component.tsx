@@ -1,6 +1,8 @@
-import { EquifaxFilters, EquifaxReportTypes, EquifaxUsers, FieldWrapper, TypeOfEquifaxReportTypes } from '@/components';
-import { DateFormat, Modal } from '@/constants';
+import { FieldWrapper } from '@/components';
+import { DateFormat, EQUIFAX_FILTER_REPORT_DEFAULT_VALUE, EQUIFAX_FILTER_USER_DEFAULT_VALUE, Modal } from '@/constants';
 import { useModal } from '@/hooks';
+import { EquifaxFilters } from '@/types';
+import { EquifaxEnumsReportType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { ReactElement, useCallback } from 'react';
@@ -15,11 +17,14 @@ export interface EquifaxReportIndexFilterProps {
   filters: EquifaxFilters;
   onChange: (filters: EquifaxFilters) => void;
   anchorEl?: HTMLElement;
+  users: App.Data.Applications.PersonData[];
 }
+
 export const EquifaxReportIndexFilter = ({
   filters,
   onChange,
   anchorEl,
+  users,
 }: EquifaxReportIndexFilterProps): ReactElement => {
   const [, close, isOpen] = useModal(Modal.EquifaxReportFilterPopover);
 
@@ -28,7 +33,7 @@ export const EquifaxReportIndexFilter = ({
   }, [close]);
 
   const applyFilter = useCallback(
-    (type: string, value: TypeOfEquifaxReportTypes | string | null) => {
+    (type: string, value: string | null) => {
       onChange({
         ...filters,
         [type]: value,
@@ -39,8 +44,8 @@ export const EquifaxReportIndexFilter = ({
 
   const clearFilters = useCallback(() => {
     onChange({
-      reportType: EquifaxReportTypes.AllReports,
-      user: EquifaxUsers.AllUsers,
+      reportType: EQUIFAX_FILTER_REPORT_DEFAULT_VALUE,
+      user: EQUIFAX_FILTER_USER_DEFAULT_VALUE,
       dateFrom: undefined,
       dateTo: undefined,
     });
@@ -68,7 +73,8 @@ export const EquifaxReportIndexFilter = ({
                 applyFilter(EquifaxFilterFields.reportType, e.target.value);
               }}
             >
-              {Object.values(EquifaxReportTypes).map((type) => (
+              <MenuItem value={EQUIFAX_FILTER_REPORT_DEFAULT_VALUE}>All Reports</MenuItem>
+              {Object.values(EquifaxEnumsReportType).map((type) => (
                 <MenuItem value={type} key={type}>
                   {type}
                 </MenuItem>
@@ -86,9 +92,10 @@ export const EquifaxReportIndexFilter = ({
                 applyFilter(EquifaxFilterFields.user, e.target.value);
               }}
             >
-              {Object.values(EquifaxUsers).map((type) => (
-                <MenuItem value={type} key={type}>
-                  {type}
+              <MenuItem value={EQUIFAX_FILTER_USER_DEFAULT_VALUE}>All Users</MenuItem>
+              {users.map((user) => (
+                <MenuItem value={user.fullname} key={user.id}>
+                  {user.fullname}
                 </MenuItem>
               ))}
             </Select>
@@ -127,7 +134,7 @@ export const EquifaxReportIndexFilter = ({
           )}
         />
         <Stack direction="row" justifyContent="flex-end" alignItems="center" spacing={1}>
-          <Button variant="contained" onClick={clearFilters}>
+          <Button variant="light" onClick={clearFilters}>
             Clear Filters
           </Button>
         </Stack>

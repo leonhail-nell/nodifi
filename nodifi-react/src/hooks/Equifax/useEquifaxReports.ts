@@ -1,16 +1,15 @@
-import { EquifaxReportStatusData } from '@/components';
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
 export interface EquifacReportResponse {
-  data: EquifaxReportStatusData[];
+  data: App.Equifax.Data.EquifaxReport[];
 }
 
-export const useEquifaxReport = () => {
+export const useEquifaxReports = () => {
   const { client } = useHttpClientContext();
   return useQuery<EquifacReportResponse>({
     queryKey: ['getEquifaxReport'],
-    queryFn: () => client.get('equifax-report'),
+    queryFn: () => client.get('equifax-reports'),
     refetchInterval: 20000,
   });
 };

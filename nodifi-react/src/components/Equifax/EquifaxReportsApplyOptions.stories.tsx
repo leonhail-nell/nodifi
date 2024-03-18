@@ -19,7 +19,6 @@ const meta = {
         defaultValues: {
           scoreSeekerOptions: {
             accountType: 'AL',
-            amountRequired: '0',
             scorecardIds: [
               EquifaxScorecardIDsEnum.OneScore,
               EquifaxScorecardIDsEnum.Comprehensive,
@@ -31,7 +30,6 @@ const meta = {
         resolver: zodResolver(scoreSeekerOptionsSchema),
         mode: 'onChange',
       });
-
       return (
         <FormProvider {...methods}>
           <Story />

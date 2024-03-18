@@ -1,3 +1,5 @@
+export * from './EquifaxEnableIntegrationDrawer';
+export * from './EquifaxReportCards';
 export * from './EquifaxReportError';
 export * from './EquifaxReportIndex';
 export * from './EquifaxReportIndexFilter';

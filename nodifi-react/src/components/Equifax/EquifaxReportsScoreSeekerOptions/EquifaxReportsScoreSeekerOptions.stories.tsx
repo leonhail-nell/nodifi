@@ -1,5 +1,6 @@
 import { EquifaxReportsScoreSeekerOptionsSchema } from '@/components';
-import { EquifaxPermissionTypeEnum, EquifaxReportTypeEnum, EquifaxScorecardIDsEnum } from '@/types';
+import { EquifaxPermissionTypeEnum, EquifaxScorecardIDsEnum } from '@/types';
+import { EquifaxEnumsScoreSeekerReportType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -19,7 +20,7 @@ const meta = {
       const methods = useForm<EquifaxReportsScoreSeekerOptions>({
         defaultValues: {
           scoreSeekerOptions: {
-            reportType: EquifaxReportTypeEnum.WhatIf,
+            reportType: EquifaxEnumsScoreSeekerReportType.WhatIf,
             accountType: 'AL',
             permissionType: EquifaxPermissionTypeEnum.ConsumerCommercial,
             scorecardIds: [

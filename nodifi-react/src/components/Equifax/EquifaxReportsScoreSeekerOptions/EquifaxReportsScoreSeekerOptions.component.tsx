@@ -7,12 +7,11 @@ import {
 } from '@/components';
 import {
   EquifaxPermissionTypeEnum,
-  EquifaxReportTypeEnum,
   EquifaxScorecardIDsEnum,
-  TypeOfEquifaxReportTypeEnum,
   consentAndReportOptionsOptions,
   equifaxConsumerAccountTypeOptions,
 } from '@/types';
+import { EquifaxEnumsScoreSeekerReportType, TypeOfEquifaxEnumsScoreSeekerReportType } from '@/types/enums';
 import {
   Autocomplete,
   Checkbox,
@@ -42,7 +41,7 @@ export interface EquifaxReportsScoreSeekerOptionsProps {
 export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: EquifaxReportsScoreSeekerOptionsProps) => {
   const {
     formState: { errors },
-    reset,
+    setValue,
     control,
     watch,
   } = useFormContext<{
@@ -56,32 +55,34 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
   const permissionType = watch('scoreSeekerOptions.permissionType');
   const consentAndReportOptions = watch('scoreSeekerOptions.consentAndReportOptions');
 
+  const isBehavioural = useCallback(
+    (type: TypeOfEquifaxEnumsScoreSeekerReportType) => EquifaxEnumsScoreSeekerReportType.Behavioural === type,
+    []
+  );
+
   const handleReportTypeChange = useCallback(
-    (type: TypeOfEquifaxReportTypeEnum) => {
-      reset({
-        scoreSeekerOptions: {
-          reportType: type,
-          amountRequired: type === EquifaxReportTypeEnum.Behavioural ? '' : amountRequired,
-          accountType: type === EquifaxReportTypeEnum.Behavioural ? undefined : accountType,
-          permissionType:
-            type === EquifaxReportTypeEnum.Behavioural ? EquifaxPermissionTypeEnum.ConsumerCommercial : permissionType,
-          scorecardIds:
-            type === EquifaxReportTypeEnum.Behavioural
-              ? [EquifaxScorecardIDsEnum.OneScore, EquifaxScorecardIDsEnum.NegativeData]
-              : [
-                  EquifaxScorecardIDsEnum.OneScore,
-                  EquifaxScorecardIDsEnum.Comprehensive,
-                  EquifaxScorecardIDsEnum.NegativeData,
-                ],
-        },
+    (type: TypeOfEquifaxEnumsScoreSeekerReportType) => {
+      setValue('scoreSeekerOptions', {
+        reportType: type,
+        amountRequired: isBehavioural(type) ? '' : amountRequired,
+        accountType: accountType,
+        permissionType: isBehavioural(type) ? EquifaxPermissionTypeEnum.ConsumerCommercial : permissionType,
+        scorecardIds: isBehavioural(type)
+          ? [EquifaxScorecardIDsEnum.OneScore, EquifaxScorecardIDsEnum.Comprehensive]
+          : [
+              EquifaxScorecardIDsEnum.OneScore,
+              EquifaxScorecardIDsEnum.Comprehensive,
+              EquifaxScorecardIDsEnum.NegativeData,
+            ],
+        consentAndReportOptions: consentAndReportOptions,
       });
     },
-    [reset, amountRequired, accountType, permissionType]
+    [setValue, isBehavioural, amountRequired, accountType, permissionType, consentAndReportOptions]
   );
 
   const checkScorecard = useCallback(
     (name: string): boolean => {
-      if (reportType === EquifaxReportTypeEnum.Behavioural) {
+      if (isBehavioural(reportType)) {
         return true;
       }
       if (scorecardIds.length < MAX_SELECTED_SCORECARD) {
@@ -89,12 +90,12 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
       }
       return !scorecardIds.includes(name);
     },
-    [reportType, scorecardIds]
+    [reportType, scorecardIds, isBehavioural]
   );
 
   const showAccountTypeAndAmountRequired = useMemo(() => {
     if (!isScoreseeker) return true;
-    return reportType === EquifaxReportTypeEnum.WhatIf;
+    return reportType === EquifaxEnumsScoreSeekerReportType.WhatIf;
   }, [isScoreseeker, reportType]);
 
   return (
@@ -121,7 +122,7 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
                     exclusive
                     fullWidth
                   >
-                    {Object.values(EquifaxReportTypeEnum).map((option) => (
+                    {Object.values(EquifaxEnumsScoreSeekerReportType).map((option) => (
                       <ToggleButton sx={{ flexGrow: 1 }} value={option} key={option}>
                         {option}
                       </ToggleButton>
@@ -133,7 +134,7 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
           />
         )}
 
-        <LayoutGridItem sx={{ display: { xs: 'none', sm: 'block', md: 'none' } }} />
+        {isScoreseeker && <LayoutGridItem sx={{ display: { xs: 'none', sm: 'block', md: 'none' } }} />}
 
         {showAccountTypeAndAmountRequired && (
           <FieldWrapper
@@ -194,7 +195,7 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
                         {Object.values(EquifaxPermissionTypeEnum).map((type) => (
                           <FormControlLabel
                             value={type}
-                            disabled={reportType === EquifaxReportTypeEnum.Behavioural}
+                            disabled={isBehavioural(reportType)}
                             control={<Radio />}
                             label={type}
                             key={type}

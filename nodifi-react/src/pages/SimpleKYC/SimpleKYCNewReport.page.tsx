@@ -1,6 +1,11 @@
 import { PageContainer, PageLoader, SearchField, Steps } from '@/components';
-import { SimpleKYCReportOptions } from '@/components/SimpleKYC';
-import { LoadingStatus, ReportOptions, TypeOfReportOptions } from '@/constants';
+import { SimpleKYCLoadingScreen, SimpleKYCReportOptions } from '@/components/SimpleKYC';
+import { LoadingStatus, ReportOptions, SortOrder, TypeOfReportOptions, TypeOfSortOrder } from '@/constants';
+import { useGenerateSimpleKYC, useGetIndividualSimpleKYC, useSimpleKYCSearch } from '@/hooks';
+import { SimpleKYSearchCData } from '@/pages/SimpleKYC';
+import { useSimpleKYCContext } from '@/providers';
+import { ArrowDownward, ArrowUpward, ChevronLeft, ChevronRight } from '@mui/icons-material';
+import { TabContext, TabList, TabPanel } from '@mui/lab';
 import {
   Box,
   Button,
@@ -16,29 +21,12 @@ import {
   TableHead,
   TableHeadProps,
   TableRow,
-  Tabs,
   Typography,
   styled,
 } from '@mui/material';
-
-import { useGenerateSimpleKYC, useGetIndividualSimpleKYC } from '@/hooks';
-
-import { SortOrder, TypeOfSortOrder } from '@/constants';
-import { ArrowDownward, ArrowUpward, ChevronLeft, ChevronRight } from '@mui/icons-material';
-import { ReactNode, SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-
-import { SimpleKYCLoadingScreen } from '@/components/SimpleKYC';
-import { useSimpleKYCSearch } from '@/hooks';
-import { SimpleKYSearchCData } from '@/pages/SimpleKYC';
-import { useSimpleKYCContext } from '@/providers';
 import { debounce } from 'lodash';
-
-interface TabPanelProps {
-  children?: ReactNode;
-  index: number;
-  value: number;
-}
+import { SyntheticEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const StyledTableHead = styled(TableHead)<TableHeadProps>(({ theme }) => ({
   '& th': {
@@ -55,7 +43,7 @@ export const SimpleKYCNewReport = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [changed, setChanged] = useState(false);
   const [order, setOrder] = useState<TypeOfSortOrder>(SortOrder.asc);
-  const [businessDetailsTab, setBusinessDetailsTab] = useState(0);
+  const [businessDetailsTab, setBusinessDetailsTab] = useState('1');
   const [reportOption, setReportOption] = useState<TypeOfReportOptions>(ReportOptions.RunFill);
   const [currentStep, setCurrentStep] = useState(0);
   const [reportStatusPending, setReportStatusPending] = useState(false);
@@ -67,15 +55,6 @@ export const SimpleKYCNewReport = () => {
   const { data, status, isFetching: isSearchFetching } = useSimpleKYCSearch(searchTerm, changed);
 
   const individualSKYCResponse = useGetIndividualSimpleKYC(String(selectedEntity?.id), reportStatusPending);
-
-  const TabPanel = useCallback((props: TabPanelProps) => {
-    const { children, value, index, ...other } = props;
-    return (
-      <div role="tabpanel" hidden={value !== index} {...other}>
-        {value === index && <Box>{children}</Box>}
-      </div>
-    );
-  }, []);
 
   const handleChange = (text: string) => {
     if (text.length > 1) {
@@ -130,7 +109,7 @@ export const SimpleKYCNewReport = () => {
     });
   }, [entities, order]);
 
-  const handleBusinessDetailsChange = useCallback((_e: SyntheticEvent, newValue: number) => {
+  const handleBusinessDetailsChange = useCallback((_e: SyntheticEvent, newValue: string) => {
     setBusinessDetailsTab(newValue);
   }, []);
 
@@ -298,97 +277,99 @@ export const SimpleKYCNewReport = () => {
             </TableContainer>
           ) : (
             <Box sx={{ width: '100%', pt: 8 }}>
-              <Grid container rowSpacing={4} columnSpacing={8}>
-                <Grid item xs={12} sm={12} md={6}>
-                  <Stack direction="column" spacing={2} sx={{ marginBottom: 2 }}>
-                    <Typography variant="h4">Business Details</Typography>
-                  </Stack>
-                  <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                    <Tabs value={businessDetailsTab} onChange={handleBusinessDetailsChange}>
-                      <Tab sx={{ textTransform: 'none' }} label="Current" />
-                      <Tab sx={{ textTransform: 'none' }} label="Historical" />
-                    </Tabs>
-                  </Box>
-                  <TabPanel value={businessDetailsTab} index={0}>
-                    <Grid container columnSpacing={8} paddingTop={2}>
-                      <Grid item xs={12} sm={12} md={6}>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            Entity Name
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            {selectedReport?.entity?.name ? selectedReport?.entity?.name : '—'}
-                          </Typography>
-                        </Stack>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            ABN
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            {selectedReport?.abn ? selectedReport?.abn : '—'}
-                          </Typography>
-                        </Stack>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            ABN Status
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            {selectedReport?.status?.value ? selectedReport?.status?.value : '—'}
-                          </Typography>
-                        </Stack>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            Main Business Location
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            &mdash;
-                          </Typography>
-                        </Stack>
-                      </Grid>
-                      <Grid item xs={12} sm={12} md={6}>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            Entity Type
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            {selectedReport?.entity?.type ? selectedReport?.entity?.type : '—'}
-                          </Typography>
-                        </Stack>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            ACN
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            {selectedReport?.acn ? selectedReport?.acn : '—'}
-                          </Typography>
-                        </Stack>
-                        <Stack direction="column" marginBottom={2}>
-                          <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                            {'Goods and Services Tax (GST)'}
-                          </Typography>
-                          <Typography variant="body1" fontWeight={700}>
-                            &mdash;
-                          </Typography>
-                        </Stack>
-                      </Grid>
-                    </Grid>
-                  </TabPanel>
-
-                  <TabPanel value={businessDetailsTab} index={1}>
-                    <Stack direction="column" paddingTop={2}>
-                      <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
-                        No data available
-                      </Typography>
+              <TabContext value={businessDetailsTab}>
+                <Grid container rowSpacing={4} columnSpacing={8}>
+                  <Grid item xs={12} sm={12} md={6}>
+                    <Stack direction="column" spacing={2} sx={{ marginBottom: 2 }}>
+                      <Typography variant="h4">Business Details</Typography>
                     </Stack>
-                  </TabPanel>
+                    <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+                      <TabList onChange={handleBusinessDetailsChange}>
+                        <Tab value="1" sx={{ textTransform: 'none' }} label="Current" />
+                        <Tab value="2" sx={{ textTransform: 'none' }} label="Historical" />
+                      </TabList>
+                    </Box>
+                    <TabPanel value="1" sx={{ padding: 0 }}>
+                      <Grid container columnSpacing={8} paddingTop={2}>
+                        <Grid item xs={12} sm={12} md={6}>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              Entity Name
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              {selectedReport?.entity?.name ? selectedReport?.entity?.name : '—'}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              ABN
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              {selectedReport?.abn ? selectedReport?.abn : '—'}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              ABN Status
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              {selectedReport?.status?.value ? selectedReport?.status?.value : '—'}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              Main Business Location
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              &mdash;
+                            </Typography>
+                          </Stack>
+                        </Grid>
+                        <Grid item xs={12} sm={12} md={6}>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              Entity Type
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              {selectedReport?.entity?.type ? selectedReport?.entity?.type : '—'}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              ACN
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              {selectedReport?.acn ? selectedReport?.acn : '—'}
+                            </Typography>
+                          </Stack>
+                          <Stack direction="column" marginBottom={2}>
+                            <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                              {'Goods and Services Tax (GST)'}
+                            </Typography>
+                            <Typography variant="body1" fontWeight={700}>
+                              &mdash;
+                            </Typography>
+                          </Stack>
+                        </Grid>
+                      </Grid>
+                    </TabPanel>
+
+                    <TabPanel value="2" sx={{ padding: 0 }}>
+                      <Stack direction="column" paddingTop={2}>
+                        <Typography variant="body1" color={(theme) => theme.palette.text.disabled}>
+                          No data available
+                        </Typography>
+                      </Stack>
+                    </TabPanel>
+                  </Grid>
+                  <Grid item xs={12} sm={12} md={6}>
+                    <Stack direction="column" spacing={2}>
+                      <Typography variant="h4">Report Option</Typography>
+                      <SimpleKYCReportOptions value={reportOption} onClick={handleOptionClick} />
+                    </Stack>
+                  </Grid>
                 </Grid>
-                <Grid item xs={12} sm={12} md={6}>
-                  <Stack direction="column" spacing={2}>
-                    <Typography variant="h4">Report Option</Typography>
-                    <SimpleKYCReportOptions value={reportOption} onClick={handleOptionClick} />
-                  </Stack>
-                </Grid>
-              </Grid>
+              </TabContext>
             </Box>
           )}
         </Stack>

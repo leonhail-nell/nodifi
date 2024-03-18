@@ -1,6 +1,9 @@
 import { NavigationCardProps } from '@/components';
 import { BusinessOutlined, DirectionsCarOutlined, Star } from '@mui/icons-material';
 
+export const EQUIFAX_FILTER_REPORT_DEFAULT_VALUE = 'All Reports';
+export const EQUIFAX_FILTER_USER_DEFAULT_VALUE = 'All Users';
+
 export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
     title: 'Score Seeker',
@@ -25,6 +28,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
     type: 'vertical',
     description: 'In depth credit report optimised for commercial customers.',
     icon: BusinessOutlined,
+    disabled: true,
     chip: {
       label: '$7.50',
     },

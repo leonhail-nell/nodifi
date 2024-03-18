@@ -38,7 +38,7 @@ export const AddressField = ({ name = ADDRESS_FIELD_DEFAULT, label = 'Address', 
 
   return (
     <FieldWrapper
-      label={manualEntry ? '' : label}
+      label={label}
       disableHelperText
       {...rest}
       renderField={() => (

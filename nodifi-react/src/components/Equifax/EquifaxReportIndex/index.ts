@@ -1,2 +1,2 @@
 export * from './EquifaxReportIndex.component';
-export * from './EquifaxReportIndex.types';
+export * from './EquifaxReportIndex.fixture';
