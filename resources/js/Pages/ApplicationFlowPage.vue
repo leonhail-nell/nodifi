@@ -11,5 +11,5 @@ defineProps<{
 <template>
   <Head title="Statement Of Position" />
 
-  <ReactWrapper :token="nodifiCloudAccessToken" :component="ApplicationFlow" />
+  <ReactWrapper :token="nodifiCloudAccessToken" :component="ApplicationFlow" :router="true" />
 </template>

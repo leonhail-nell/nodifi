@@ -6,18 +6,29 @@ import { BrowserRouter } from 'react-router-dom';
 export type ReactWrapperType = ElementType;
 export type ReactWrapperRoot = Root;
 
+export interface RenderWrapperProps {
+  baseUrl: string;
+  token: string;
+  root: Element | null;
+  router: boolean;
+  data?: object;
+}
+
 export const RenderWrapper = (
   Component: ElementType,
-  props: { baseUrl: string; token: string; data?: object; root: Element | null }
+  { baseUrl, token, data, root, router = false }: RenderWrapperProps
 ) => {
-  const { baseUrl, token, data, root } = props;
-
   const renderRoot = createRoot(root as Element);
+
   const renderComponents = () => (
     <BaseProvider baseUrl={baseUrl} token={token}>
-      <BrowserRouter>
+      {!router ? (
+        <BrowserRouter>
+          <Component {...data} />
+        </BrowserRouter>
+      ) : (
         <Component {...data} />
-      </BrowserRouter>
+      )}
     </BaseProvider>
   );
 

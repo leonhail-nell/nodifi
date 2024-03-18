@@ -7,6 +7,7 @@ const props = defineProps<{
   component: ReactWrapperType;
   token?: string;
   data?: object;
+  router?: boolean;
 }>();
 
 const { tenant } = useSharedData();
@@ -20,6 +21,7 @@ onMounted(() => {
     token: props.token ?? '',
     data: props.data,
     root: reactRoot.value,
+    router: props.router,
   });
 });
 
