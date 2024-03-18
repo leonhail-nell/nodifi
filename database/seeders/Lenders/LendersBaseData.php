@@ -143,7 +143,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'First Mac',
+            'name' => 'Firstmac',
             'slug' => Enums\LenderSlug::FirstMac->value,
             'logo' => 'lender-logo-first-mac',
             'business_name' => 'Firstmac Asset Funding (Commercial) Pty Ltd',
@@ -260,7 +260,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'AFS',
+            'name' => 'AFS - Automotive Financial Services',
             'slug' => Enums\LenderSlug::AFS->value,
             'logo' => 'lender-logo-afs',
             'business_name' => 'Automotive Financial Services Pty Ltd',
@@ -354,7 +354,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Society One',
+            'name' => 'SocietyOne',
             'slug' => Enums\LenderSlug::SocietyOne->value,
             'logo' => 'lender-logo-society',
             'business_name' => 'Society One Asset Finance',
@@ -412,7 +412,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Flexi Commercial',
+            'name' => 'flexicommercial',
             'slug' => Enums\LenderSlug::FlexiCommercial->value,
             'logo' => 'lender-logo-flexicomm',
             'business_name' => 'Flexicommerical Pty Ltd',
@@ -450,7 +450,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Finance One',
+            'name' => 'FinanceOne',
             'slug' => Enums\LenderSlug::FinanceOne->value,
             'logo' => 'lender-logo-financeone',
             'business_name' => 'Finance One',
@@ -470,7 +470,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Money Place',
+            'name' => 'MoneyPlace',
             'slug' => Enums\LenderSlug::MoneyPlace->value,
             'logo' => 'lender-logo-moneyplace',
             'business_name' => 'Money Place Assets Pty Ltd',
@@ -489,7 +489,7 @@ class LendersBaseData
             ],
         ],
         [
-            'name' => 'Money3 Loans Pty Ltd',
+            'name' => 'Money3',
             'slug' => Enums\LenderSlug::Money3->value,
             'logo' => 'lender-logo-money3',
             'business_name' => 'Money3 Loans Pty Ltd',
