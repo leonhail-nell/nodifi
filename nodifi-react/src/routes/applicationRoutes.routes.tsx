@@ -8,88 +8,84 @@ import {
   PrimaryBorrower,
   ScenariosIndex,
 } from '@/pages';
-import { NavigationProvider } from '@/providers';
+import { NavigationProvider } from '@/providers/NavigationProvider';
 
-export const applicationRoutes = () => {
-  return {
-    routes: [
+export const applicationRoutes = [
+  {
+    path: '/v2/applications/:application',
+    element: <NavigationProvider />,
+    children: [
       {
-        path: '/v2/applications/:application',
-        element: <NavigationProvider />,
+        path: 'enquiry',
         children: [
           {
-            path: 'enquiry',
+            index: true,
+            element: <EnquiryIndex />,
+          },
+          {
+            path: 'key-contacts',
             children: [
               {
-                index: true,
-                element: <EnquiryIndex />,
+                path: 'create',
+                element: <KeyContactAdd />,
               },
               {
-                path: 'key-contacts',
-                children: [
-                  {
-                    path: 'create',
-                    element: <KeyContactAdd />,
-                  },
-                  {
-                    path: ':id/edit',
-                    element: <KeyContactEdit />,
-                  },
-                ],
-              },
-              {
-                path: 'primary-borrower',
-                children: [
-                  {
-                    path: 'create',
-                    element: <PrimaryBorrower />,
-                  },
-                  {
-                    path: ':id/edit',
-                    element: <PrimaryBorrower />,
-                  },
-                ],
+                path: ':id/edit',
+                element: <KeyContactEdit />,
               },
             ],
           },
           {
-            path: 'discovery',
+            path: 'primary-borrower',
             children: [
               {
-                index: true,
-                element: <DiscoveryIndex />,
+                path: 'create',
+                element: <PrimaryBorrower />,
               },
-            ],
-          },
-          {
-            path: 'feasability',
-            children: [
               {
-                index: true,
-                element: <FeasabilityIndex />,
-              },
-            ],
-          },
-          {
-            path: 'scenarios',
-            children: [
-              {
-                index: true,
-                element: <ScenariosIndex />,
-              },
-            ],
-          },
-          {
-            path: 'credit-papers',
-            children: [
-              {
-                index: true,
-                element: <CreditPapersIndex />,
+                path: ':id/edit',
+                element: <PrimaryBorrower />,
               },
             ],
           },
         ],
       },
+      {
+        path: 'discovery',
+        children: [
+          {
+            index: true,
+            element: <DiscoveryIndex />,
+          },
+        ],
+      },
+      {
+        path: 'feasability',
+        children: [
+          {
+            index: true,
+            element: <FeasabilityIndex />,
+          },
+        ],
+      },
+      {
+        path: 'scenarios',
+        children: [
+          {
+            index: true,
+            element: <ScenariosIndex />,
+          },
+        ],
+      },
+      {
+        path: 'credit-papers',
+        children: [
+          {
+            index: true,
+            element: <CreditPapersIndex />,
+          },
+        ],
+      },
     ],
-  };
-};
+  },
+];
