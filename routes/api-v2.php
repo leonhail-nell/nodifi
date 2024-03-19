@@ -14,15 +14,7 @@ use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryBorrowerC
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
-use App\ApplicationForms\People\Controllers\CreateAddressController;
-use App\ApplicationForms\People\Controllers\DeleteAddressController;
-use App\ApplicationForms\People\Controllers\GetAddressController;
-use App\ApplicationForms\People\Controllers\GetAddressesController;
-use App\ApplicationForms\People\Controllers\GetAddressesForPersonController;
-use App\ApplicationForms\People\Controllers\GetPeopleController;
-use App\ApplicationForms\People\Controllers\GetPersonController;
-use App\ApplicationForms\People\Controllers\UpdateAddressController;
-use App\ApplicationForms\People\Controllers\UpdatePersonController;
+use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\EquifaxReportController;
@@ -106,16 +98,18 @@ Route::middleware([
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {
-                    Route::get('/', GetPeopleController::class)->name('index');
-                    Route::get('/addresses', GetAddressesController::class)->name('addresses');
-                    Route::get('/addresses/{occupancy:id}', GetAddressController::class)->name('address');
+                    Route::get('/', People\GetPeopleController::class)->name('index');
+                    Route::get('/addresses', People\GetAddressesController::class)->name('addresses');
+                    Route::get('/addresses/{occupancy:id}', People\GetAddressController::class)->name('address');
 
-                    Route::get('{person:id}', GetPersonController::class)->name('show');
-                    Route::patch('{person:id}', UpdatePersonController::class)->name('store');
-                    Route::get('{person:id}/addresses', GetAddressesForPersonController::class)->name('addresses.index');
-                    Route::post('{person:id}/addresses', CreateAddressController::class)->name('addresses.store');
-                    Route::patch('{person:id}/addresses/{occupancy:id}', UpdateAddressController::class)->name('addresses.update');
-                    Route::delete('{person:id}/addresses/{occupancy:id}', DeleteAddressController::class)->name('addresses.destroy');
+                    Route::get('{person:id}', People\GetPersonController::class)->name('show');
+                    Route::patch('{person:id}', People\UpdatePersonController::class)->name('store');
+                    Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
+                    Route::post('{person:id}/copy-address-history', People\CopyAddressHistoryController::class)->name('copy-address-history');
+                    Route::get('{person:id}/addresses', People\GetAddressesForPersonController::class)->name('addresses.index');
+                    Route::post('{person:id}/addresses', People\CreateAddressController::class)->name('addresses.store');
+                    Route::patch('{person:id}/addresses/{occupancy:id}', People\UpdateAddressController::class)->name('addresses.update');
+                    Route::delete('{person:id}/addresses/{occupancy:id}', People\DeleteAddressController::class)->name('addresses.destroy');
                 });
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {

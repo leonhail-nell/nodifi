@@ -50,10 +50,10 @@ class CreateOrUpdateKeyContact
         );
 
         $occupancy = $this->saveOccupancy->__invoke(
-            $occupancy,
-            $person,
-            $application,
-            UpdateOccupancyData::defaultOptional([
+            occupancy: $occupancy,
+            person: $person,
+            application: $application,
+            occupancyData: UpdateOccupancyData::defaultOptional([
                 'occupancy_situation' => OccupancySituation::current()->value,
             ])
         );

@@ -7,8 +7,6 @@ namespace App\ApplicationForms\People\Requests;
 use App\ApplicationForms\Rules\Ruleset;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
-use App\Nodifi\Enum\Values\OccupancySituation;
-use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\Rules\AcceptedEnum;
@@ -22,6 +20,7 @@ class UpdateAddressRequest extends FormRequest implements HasOpenApiSchema
     {
         return [
             ...Ruleset::address('address.'),
+            ...Ruleset::occupancy(),
             'assetDetails.assetValue' => [
                 'nullable',
                 'numeric',
@@ -49,22 +48,6 @@ class UpdateAddressRequest extends FormRequest implements HasOpenApiSchema
             'liabilityDetails.amountFinanced' => [
                 'nullable',
                 'numeric',
-            ],
-            'type' => [
-                'nullable',
-                new AcceptedEnum(OccupancySituation::class),
-            ],
-            'situation' => [
-                'nullable',
-                new AcceptedEnum(ResidentialSituation::class),
-            ],
-            'startDate' => [
-                'nullable',
-                'date_format:Y-m-d',
-            ],
-            'endDate' => [
-                'nullable',
-                'date_format:Y-m-d',
             ],
         ];
     }

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\People\Requests\CopyAddressRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
+use App\Models\Application\Occupancy;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Optional;
@@ -20,7 +22,7 @@ class UpdateOccupancyData extends Data
     ) {
     }
 
-    public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
+    public static function fromUpdateAddressRequest(CopyAddressRequest|UpdateAddressRequest $request): self
     {
         return new static(
             occupancy_situation: $request->optional('type'),
@@ -33,6 +35,16 @@ class UpdateOccupancyData extends Data
                 'endDate',
                 fn ($value) => Date::parse($value)
             )
+        );
+    }
+
+    public static function fromOccupancy(Occupancy $occupancy)
+    {
+        return new static(
+            occupancy_situation: $occupancy->occupancy_situation,
+            residential_situation: $occupancy->residential_situation,
+            start_date: $occupancy->start_date,
+            end_date: $occupancy->end_date
         );
     }
 }

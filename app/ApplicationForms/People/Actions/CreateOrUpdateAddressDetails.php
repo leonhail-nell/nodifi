@@ -37,10 +37,10 @@ class CreateOrUpdateAddressDetails
         Occupancy $occupancy = null,
     ): Occupancy {
         $occupancy = $this->saveOccupancy->__invoke(
-            $occupancy,
-            $person,
-            $application,
-            UpdateOccupancyData::from($request)
+            occupancy: $occupancy,
+            person: $person,
+            application: $application,
+            occupancyData: UpdateOccupancyData::from($request)
         );
 
         $this->saveAddress->__invoke(

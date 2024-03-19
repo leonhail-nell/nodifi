@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Rules;
 
 use App\Enums\CommercialLending\AnzsicDescription;
+use App\Nodifi\Enum\Values\OccupancySituation;
+use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
 use App\Rules\AcceptedEnum;
 use App\Rules\AustralianPhone;
@@ -128,6 +130,28 @@ class Ruleset
             "{$prefix}businessNotes" => [
                 'nullable',
                 'string',
+            ],
+        ];
+    }
+
+    public static function occupancy(string $prefix = '')
+    {
+        return [
+            "{$prefix}type" => [
+                'nullable',
+                new AcceptedEnum(OccupancySituation::class),
+            ],
+            "{$prefix}situation" => [
+                'nullable',
+                new AcceptedEnum(ResidentialSituation::class),
+            ],
+            "{$prefix}startDate" => [
+                'nullable',
+                'date_format:Y-m-d',
+            ],
+            "{$prefix}endDate" => [
+                'nullable',
+                'date_format:Y-m-d',
             ],
         ];
     }

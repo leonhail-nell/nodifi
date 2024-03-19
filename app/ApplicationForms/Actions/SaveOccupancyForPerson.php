@@ -12,10 +12,10 @@ use App\Models\Application\Person;
 class SaveOccupancyForPerson
 {
     public function __invoke(
-        ?Occupancy $occupancy,
         Person $person,
         Application $application,
         UpdateOccupancyData $occupancyData,
+        Occupancy $occupancy = null,
     ): Occupancy {
         $occupancy ??= Occupancy::create();
         $occupancy->person()->associate($person)
