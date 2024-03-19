@@ -13,6 +13,7 @@ class BusinessEntityData extends Data
     public function __construct(
         public string $id,
         public KindData $kind,
+        public KindData $parentKind,
         public string $name,
         public string $abn,
         public string $acn,
@@ -24,6 +25,7 @@ class BusinessEntityData extends Data
         return new static(
             id: (string) $business->id,
             kind: KindData::from($business->kind),
+            parentKind: KindData::from($business->kind->parent),
             name: $business->name ?: '',
             abn: $business->abn_number ?: '',
             acn: $business->acn_number ?: ''

@@ -11,6 +11,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
     abn: '123 456 789 11',
     acn: '123 456 789 11',
     email: 'email@name.com',
+    parentKind: {
+      id: '5-1',
+      name: 'Business',
+    },
     kind: {
       id: '5-3',
       name: 'Partnership',
@@ -34,6 +38,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
         phone: '0400 000 000',
         acn: '123 456 789 11',
         email: 'email@name.com',
+        parentKind: {
+          id: '5-1',
+          name: 'Business',
+        },
         kind: {
           id: '5-4',
           name: 'Trust',
@@ -57,6 +65,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             phone: '0400 000 000',
             acn: '123 456 789 11',
             email: 'email@name.com',
+            parentKind: {
+              id: '5-1',
+              name: 'Business',
+            },
             kind: {
               id: '5-2',
               name: 'Company',
@@ -80,6 +92,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
                 phone: '0400 000 000',
                 acn: '123 456 789 11',
                 email: 'email@name.com',
+                parentKind: {
+                  id: '4-1',
+                  name: 'Person',
+                },
                 kind: {
                   id: '4-2',
                   name: 'Individual',
@@ -108,6 +124,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
         phone: '0400 000 000',
         acn: '123 456 789 11',
         email: 'email@name.com',
+        parentKind: {
+          id: '5-1',
+          name: 'Business',
+        },
         kind: {
           id: '5-4',
           name: 'Trust',
@@ -131,6 +151,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             phone: '0400 000 000',
             acn: '123 456 789 11',
             email: 'email@name.com',
+            parentKind: {
+              id: '4-1',
+              name: 'Person',
+            },
             kind: {
               id: '4-2',
               name: 'Individual',
@@ -155,6 +179,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
             phone: '0400 000 000',
             acn: '123 456 789 11',
             email: 'email@name.com',
+            parentKind: {
+              id: '4-1',
+              name: 'Person',
+            },
             kind: {
               id: '4-2',
               name: 'Individual',
@@ -181,6 +209,10 @@ export const structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData = 
         phone: '0400 000 000',
         acn: '123 456 789 11',
         email: 'email@name.com',
+        parentKind: {
+          id: '4-1',
+          name: 'Person',
+        },
         kind: {
           id: '4-2',
           name: 'Individual',
@@ -208,6 +240,10 @@ export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData =
     phone: '0400 000 000',
     acn: '123 456 789 11',
     email: 'email@name.com',
+    parentKind: {
+      id: '5-1',
+      name: 'Business',
+    },
     kind: {
       id: '5-3',
       name: 'Partnership',

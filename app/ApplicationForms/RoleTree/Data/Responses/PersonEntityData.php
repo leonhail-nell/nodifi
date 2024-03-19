@@ -13,6 +13,7 @@ class PersonEntityData extends Data
     public function __construct(
         public string $id,
         public KindData $kind,
+        public KindData $parentKind,
         public string $name,
         public string $phone,
         public string $email,
@@ -24,6 +25,7 @@ class PersonEntityData extends Data
         return new static(
             id: (string) $person->id,
             kind: KindData::from($person->kind),
+            parentKind: KindData::from($person->kind->parent),
             name: $person->name ?: '',
             phone: $person->mobile_phone ?: $person->other_phone ?: '',
             email: $person->email ?: ''

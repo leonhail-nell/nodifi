@@ -172,5 +172,6 @@ function expectNodeToBe(NodeData $node, Part $part, Model $model)
         ->id->toBe((string) $part->id)
         ->kind->id->toBe($part->kind->id)
         ->entity->id->toBe($model->id)
-        ->entity->kind->id->toBe($model->kind->id);
+        ->entity->kind->id->toBe($model->kind->id)
+        ->entity->parentKind->id->toBe($model->kind->parent->id);
 }
