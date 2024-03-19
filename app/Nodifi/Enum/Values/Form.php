@@ -14,6 +14,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static self nodifiCx()
  * @method static self quickQuote()
  * @method static self nodifiCRM()
+ * @method static self embr()
  * @method static bool isTickNFlick(int|string $value = null)
  * @method static bool isScenario(int|string $value = null)
  * @method static bool isPriceMyCar(int|string $value = null)
@@ -24,6 +25,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isNodifiCx(int|string $value = null)
  * @method static bool isQuickQuote(int|string $value = null)
  * @method static bool isNodifiCRM(int|string $value = null)
+ * @method static bool isEmbr(int|string $value = null)
  */
 class Form extends Value
 {

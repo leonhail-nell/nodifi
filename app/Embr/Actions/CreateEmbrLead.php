@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Embr\Actions;
+
+use App\Embr\Data\LeadData;
+use App\Models\Application\Application;
+use App\Models\Application\Lead;
+use App\Models\Model;
+use App\Nodifi\Enum\Values\ApplicationStage;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\Form;
+use Brick\PhoneNumber\PhoneNumberFormat;
+
+class CreateEmbrLead
+{
+    public function __invoke(LeadData $data): Lead
+    {
+        // We create the application without events, otherwise the status and stage are overridden
+        $application = Model::withoutEvents(fn () => Application::forceCreate([
+            'owner_user_id' => $data->owner->id,
+            'group_id' => $data->group->id,
+            'status' => ApplicationStatus::draft(),
+            'stage' => ApplicationStage::new(),
+        ]));
+
+        return $application->lead()->create([
+            'loan_type' => $data->type,
+            'person_1_first_name' => $data->firstName,
+            'person_1_last_name' => $data->lastName,
+            'person_1_mobile' => $data->mobile->format(PhoneNumberFormat::E164),
+            'person_1_email' => $data->email,
+            'person_1_address_1_suburb' => $data->suburb,
+            'person_1_address_1_state' => $data->state,
+            'person_1_address_1_postcode' => $data->postcode,
+            'purchase_1_purchase_price' => $data->amount->toFloat(),
+            'purchase_1_make' => $data->purchase->make,
+            'purchase_1_model' => $data->purchase->model,
+            'purchase_1_variant' => $data->purchase->variant,
+            'form' => Form::embr(),
+            'notes' => $data->notes,
+        ]);
+    }
+}

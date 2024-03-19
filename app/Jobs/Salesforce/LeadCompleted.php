@@ -196,6 +196,7 @@ class LeadCompleted extends SalesforcePush implements ShouldQueue
             Form::leadify()->value,
             Form::carBuyers()->value,
             Form::nodifiCx()->value,
+            Form::embr()->value,
         ]) ? $lead : null;
     }
 

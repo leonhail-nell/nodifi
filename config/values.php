@@ -664,6 +664,7 @@ return [
         'Agility Referral',
         'NodifiCX',
         'Nodifi CRM',
+        'EMBR',
     ],
     'loan_products' => [
         'Consumer Asset',
@@ -1017,6 +1018,7 @@ return [
         'Payroll Set Up',
         'Closed Lost',
         'Closed Won',
+        'New',
     ],
     'lender_submission_statuses' => [
         'Lender Submission Dispatched',

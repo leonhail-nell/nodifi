@@ -46,6 +46,7 @@ class AuthServiceProvider extends ServiceProvider
 
         Passport::tokensCan([
             Scope::ReadTeamMembers->value => 'Read broker team members in a group.',
+            Scope::SubmitLeads->value => 'Submit application Lead records.',
         ]);
 
         Route::group([

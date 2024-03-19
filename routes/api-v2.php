@@ -41,6 +41,7 @@ use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTa
 use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
+use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
@@ -64,6 +65,12 @@ Route::middleware([
             Route::get('{group:id}/team-members', TeamMembersController::class)
                 ->name('team-members')
                 ->middleware('client:'.Scope::ReadTeamMembers->value);
+        });
+
+        Route::prefix('leads')->name('embr.leads.')->group(function () {
+            Route::post('/', CreateEmbrLeadController::class)
+                ->name('create')
+                ->middleware('client:'.Scope::SubmitLeads->value);
         });
     });
 

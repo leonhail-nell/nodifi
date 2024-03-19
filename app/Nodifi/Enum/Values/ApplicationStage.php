@@ -34,6 +34,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self suspendedSettlement()
  * @method static self won()
  * @method static self lost()
+ * @method static self new()
  * @method static self referredOut()
  * @method static self committedReworkRequired()
  * @method static self quoteRequired()
@@ -115,6 +116,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isPayrollSetUp(int|string $value = null)
  * @method static bool isClosedLost(int|string $value = null)
  * @method static bool isClosedWon(int|string $value = null)
+ * @method static bool isNew(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
