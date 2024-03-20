@@ -18,6 +18,7 @@
     "asset_broker": "No",
     "gst_registered_term": "0",
     "template": "0",
+    "requested_writing_rate": "0",
     "customer_discount_rate": "0",
     "requested_broker_fee": "0",
     "payment_terms": "In Arrears",

@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
 export interface EquifacReportResponse {
-  data: App.Equifax.Data.EquifaxReport[];
+  data: App.Equifax.Data.EquifaxReportData[];
 }
 
 export const useEquifaxReports = () => {

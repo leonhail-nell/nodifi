@@ -28,7 +28,7 @@ import { format, isWithinInterval } from 'date-fns';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 
 export const EquifaxReportIndex = () => {
-  const [reports, setReports] = useState<App.Equifax.Data.EquifaxReport[]>([]);
+  const [reports, setReports] = useState<App.Equifax.Data.EquifaxReportData[]>([]);
   const [anchorEl, setAnchorEl] = useState<HTMLElement>();
   const [searchTerm, setSearchTerm] = useState('');
   const [blobFile, setBlobFile] = useState('');
@@ -73,13 +73,13 @@ export const EquifaxReportIndex = () => {
   );
 
   const isWithinReportType = useCallback(
-    (report: App.Equifax.Data.EquifaxReport) =>
+    (report: App.Equifax.Data.EquifaxReportData) =>
       filters.reportType === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE || filters.reportType === report.reportType,
     [filters]
   );
 
   const isWithinDateInterval = useCallback(
-    (report: App.Equifax.Data.EquifaxReport) => {
+    (report: App.Equifax.Data.EquifaxReportData) => {
       if (!filters?.dateFrom || !filters?.dateTo) return true;
       const reportDate = report.createdAt;
       const startDate = filters.dateFrom;
@@ -92,7 +92,7 @@ export const EquifaxReportIndex = () => {
   const filtered = useMemo(() => {
     const keyword = searchTerm.toLocaleLowerCase().trim();
 
-    return reports.filter((d: App.Equifax.Data.EquifaxReport) => {
+    return reports.filter((d: App.Equifax.Data.EquifaxReportData) => {
       return isKeywordPresent(keyword, d.reportType) && isWithinDateInterval(d) && isWithinReportType(d);
     });
   }, [reports, searchTerm, isWithinReportType, isWithinDateInterval]);

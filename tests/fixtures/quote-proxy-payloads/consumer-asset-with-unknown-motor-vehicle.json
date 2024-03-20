@@ -29,5 +29,6 @@
     "property_owner": "Yes",
     "asset_broker": "No",
     "use_defaults": "No",
-    "token": "thisisthetoken"
+    "token": "thisisthetoken",
+    "requested_writing_rate": "0"
 }
