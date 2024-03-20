@@ -147,11 +147,11 @@ class Ruleset
             ],
             "{$prefix}startDate" => [
                 'nullable',
-                'date_format:Y-m-d',
+                'date',
             ],
             "{$prefix}endDate" => [
                 'nullable',
-                'date_format:Y-m-d',
+                'date',
             ],
         ];
     }

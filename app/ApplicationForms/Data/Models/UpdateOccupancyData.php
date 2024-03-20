@@ -29,11 +29,11 @@ class UpdateOccupancyData extends Data
             residential_situation: $request->optional('situation'),
             start_date: $request->optional(
                 'startDate',
-                fn ($value) => Date::parse($value)
+                fn ($value) => Date::parse($value)->startOfDay()
             ),
             end_date: $request->optional(
                 'endDate',
-                fn ($value) => Date::parse($value)
+                fn ($value) => Date::parse($value)->startOfDay()
             )
         );
     }

@@ -71,9 +71,13 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Request::macro('optional', function (string $key, callable $mappingFn = null) {
+            /** @var \Illuminate\Http\Request $this */
+            if ($this->has($key) && is_null($this->input($key))) {
+                return null;
+            }
+
             $mappingFn = $mappingFn ?: fn ($value) => $value;
 
-            /** @var \Illuminate\Http\Request $this */
             return $this->has($key) ? $mappingFn($this->input($key)) : Optional::create();
         });
 

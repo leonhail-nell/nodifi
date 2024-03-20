@@ -115,6 +115,82 @@ describe('the create address for application form endpoint', function () {
             });
     });
 
+    it('creates null values correctly', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'type' => null,
+                'situation' => null,
+                'startDate' => null,
+                'endDate' => null,
+                'address' => [
+                    'streetNumber' => null,
+                    'streetName' => null,
+                    'streetType' => null,
+                    'suburb' => null,
+                    'postcode' => null,
+                    'state' => null,
+                    'country' => null,
+                ],
+                'assetDetails' => [
+                    'assetValue' => null,
+                ],
+                'expenseDetails' => [
+                    'paymentAmount' => null,
+                    'paymentFrequency' => null,
+                ],
+                'liabilityDetails' => [
+                    'financialInstitution' => null,
+                    'otherInstitution' => null,
+                    'amountOwing' => null,
+                    'amountFinanced' => null,
+                ],
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        expect($this->application->occupancies)->toHaveCount(1);
+        expect($this->application->occupancies->first())
+            ->occupancy_situation->toBeNull()
+            ->residential_situation->toBeNull()
+            ->start_date->toBeNull()
+            ->end_date->toBeNull()
+            ->address->street_number->toBeNull()
+            ->address->street_name->toBeNull()
+            ->address->street_type->toBeNull()
+            ->address->suburb->toBeNull()
+            ->address->postcode->toBeNull()
+            ->address->state->toBeNull()
+            ->address->country->toBeNull();
+
+        expect(Asset::first())->toBeNull();
+        expect(Expense::first())->toBeNull();
+        expect(Liability::first())->toBeNull();
+    });
+
+    it('creates date values correctly', function () {
+        postJson(
+            uri: route('api.v2.applications.forms.people.addresses.store', [
+                'application' => $this->application->guid,
+                'person' => $this->person->id,
+            ]),
+            data: [
+                'startDate' => '2021-10-05T14:48:00.000Z',
+                'endDate' => '2022-10-05T14:48:00.000Z',
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertCreated();
+
+        expect($this->application->occupancies->first())
+            ->start_date->timestamp->toBe(Date::parse('2021-10-05')->timestamp)
+            ->end_date->timestamp->toBe(Date::parse('2022-10-05')->timestamp);
+    });
+
     it('creates an address with every field', function () {
         postJson(
             uri: route('api.v2.applications.forms.people.addresses.store', [

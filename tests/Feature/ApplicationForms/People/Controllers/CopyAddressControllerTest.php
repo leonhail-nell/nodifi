@@ -164,7 +164,7 @@ describe(CopyAddressController::class, function () {
                 'addressId' => $address->id,
                 'type' => 'oh no',
                 'situation' => 'im homeless',
-                'startDate' => '01-01-2019',
+                'startDate' => '01-01-2019 not a date',
                 'endDate' => 'N\A',
             ],
             headers: $this->authenticateAsActor()

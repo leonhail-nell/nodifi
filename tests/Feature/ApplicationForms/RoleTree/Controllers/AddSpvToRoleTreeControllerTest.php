@@ -87,8 +87,8 @@ describe(AddSpvToRoleTreeController::class, function () {
                 'businessName' => 'My Business',
                 'industry' => AnzsicDescription::FruitAndVegetableProcessing->value,
                 'website' => 'https://foo.bar',
-                'abnRegistrationDate' => Date::today()->subYears(3)->format('Y-m-d'),
-                'gstRegistrationDate' => Date::today()->subYears(3)->format('Y-m-d'),
+                'abnRegistrationDate' => Date::today()->subYears(3)->addHour()->format('Y-m-d H:i:s'),
+                'gstRegistrationDate' => Date::today()->subYears(3)->addHour()->format('Y-m-d H:i:s'),
                 'businessNotes' => 'Fee fi fo fum blah blah...',
                 'address' => [
                     'streetNumber' => '1',
