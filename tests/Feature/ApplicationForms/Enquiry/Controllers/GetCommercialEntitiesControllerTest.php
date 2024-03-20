@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\Enquiry\Controllers;
 
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use Tests\TenantedTestCase;
@@ -52,7 +52,7 @@ describe('the get commercial entities endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructureInCollection(CommercialEntityData::class)
+                    ->toHaveDataStructureInCollection(BusinessData::class)
                     ->and($response->json())
                     ->toHaveCount(4)
                     ->{0}->id->toBe($this->primary->id);

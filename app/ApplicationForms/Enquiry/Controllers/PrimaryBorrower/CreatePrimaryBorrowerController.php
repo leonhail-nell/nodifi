@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
@@ -21,14 +21,14 @@ class CreatePrimaryBorrowerController extends Controller
     #[Operation('Create Primary Borrower')]
     #[Tag(ApiGroup::Enquiry->value)]
     #[Request(UpdatePrimaryBorrowerRequest::class)]
-    #[Response(CommercialEntityData::class, status: HttpResponse::HTTP_CREATED)]
+    #[Response(BusinessData::class, status: HttpResponse::HTTP_CREATED)]
     public function __invoke(
         UpdatePrimaryBorrowerRequest $request,
         Application $application,
         CreateOrUpdatePrimaryBorrower $createPrimaryBorrower,
     ) {
         return response(
-            CommercialEntityData::from($createPrimaryBorrower(
+            BusinessData::from($createPrimaryBorrower(
                 $request,
                 $application,
             )),

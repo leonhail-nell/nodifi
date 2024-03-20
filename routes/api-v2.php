@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
@@ -16,6 +17,7 @@ use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
+use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\EquifaxReportController;
 use App\Features\Equifax;
@@ -33,7 +35,6 @@ use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTa
 use App\Http\Controllers\Api\Document\GetLendersController;
 use App\Http\Controllers\Api\Document\ListDocumentsController;
 use App\Http\Controllers\Api\Document\TaxInvoiceRequest\GetCustomerController;
-use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Http\Controllers\Api\GlassGuide\GlassGuideController;
 use App\Http\Controllers\Api\Google\AddressDetailsController;
 use App\Http\Controllers\Api\Google\AutocompleteController;
@@ -77,6 +78,11 @@ Route::middleware([
             Route::get('{application:guid}', GetApplicationController::class)->name('index');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
+                Route::prefix('businesses')->name('businesses.')->group(function () {
+                    Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
+                    Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');
+                });
+
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
                     Route::get('/', GetEnquiryController::class)->name('index');
                     Route::patch('/', UpdateEnquiryController::class)->name('update');

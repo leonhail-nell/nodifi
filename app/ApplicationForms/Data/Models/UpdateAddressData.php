@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
@@ -26,8 +27,13 @@ class UpdateAddressData extends Data
     ) {
     }
 
-    public static function fromUpdateAddressRequest(AddBusinessToRoleTreeRequest|UpdatePrimaryBorrowerRequest|UpdateAddressRequest|AddSpvToRoleTreeRequest $request): self
-    {
+    public static function fromUpdateAddressRequest(
+        UpdateBusinessRequest
+        |AddBusinessToRoleTreeRequest
+        |UpdatePrimaryBorrowerRequest
+        |UpdateAddressRequest
+        |AddSpvToRoleTreeRequest $request,
+    ): self {
         return new static(
             street_number: $request->optional('address.streetNumber'),
             street_name: $request->optional('address.streetName'),
@@ -39,8 +45,10 @@ class UpdateAddressData extends Data
         );
     }
 
-    public static function fromPersonalDetailsRequest(AddPersonToRoleTreeRequest|UpdateKeyContactRequest $request): self
-    {
+    public static function fromPersonalDetailsRequest(
+        AddPersonToRoleTreeRequest
+        |UpdateKeyContactRequest $request,
+    ): self {
         return new static(
             street_number: $request->optional('personalDetails.address.streetNumber'),
             street_name: $request->optional('personalDetails.address.streetName'),

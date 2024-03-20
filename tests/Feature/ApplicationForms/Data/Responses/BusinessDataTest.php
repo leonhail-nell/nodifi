@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\People\Data\Responses;
 
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Models\Application\Business;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
-describe('the commercial entity dto', function () {
+describe(BusinessData::class, function () {
     it('can be created from many types of businesses', function (callable $createBusiness) {
-        expect(CommercialEntityData::from($createBusiness()))->toBeInstanceOf(CommercialEntityData::class);
+        expect(BusinessData::from($createBusiness()))->toBeInstanceOf(BusinessData::class);
     })->with([
         'complete primary company values' => fn () => Business::factory()
             ->primaryCompanyBusiness()

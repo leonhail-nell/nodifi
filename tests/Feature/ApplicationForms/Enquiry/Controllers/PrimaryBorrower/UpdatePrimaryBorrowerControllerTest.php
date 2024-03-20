@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\People\Controllers;
 
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
@@ -94,7 +94,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
                     ->legalEntityName->toBe('Gilly Industries')
                     ->and(Business::latest()->first())
@@ -114,7 +114,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
                     ->legalEntityName->toBe('')
                     ->and(Business::latest()->first())
@@ -137,7 +137,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
                     ->legalEntityName->toBe('Ruben Incorporated')
                     ->and(Business::latest()->first())
@@ -179,7 +179,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class);
+                    ->toHaveDataStructure(BusinessData::class);
 
                 expect(Business::find($this->primaryBorrower->id))
                     ->kind_id->toBe(BusinessKind::company()->value)
@@ -217,7 +217,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class);
+                    ->toHaveDataStructure(BusinessData::class);
 
                 expect(Business::find($this->primaryBorrower->id))
                     ->abn_number->toBeNull()

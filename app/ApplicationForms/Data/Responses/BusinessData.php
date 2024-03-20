@@ -2,16 +2,15 @@
 
 declare(strict_types=1);
 
-namespace App\ApplicationForms\Enquiry\Data\Responses;
+namespace App\ApplicationForms\Data\Responses;
 
-use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
 use App\Data\KindData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Business;
 use DateTimeImmutable;
 
-class CommercialEntityData extends Data
+class BusinessData extends Data
 {
     public function __construct(
         public string $id,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\People\Controllers;
 
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -72,7 +72,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertCreated()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
                     ->legalEntityName->toBe('Gilly Industries')
                     ->and(Business::latest()->first())
@@ -108,7 +108,7 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertCreated()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and(Business::latest()->first())
                     ->kind_id->toBe(BusinessKind::company()->value)
                     ->abn_number->toBe('49109875756')

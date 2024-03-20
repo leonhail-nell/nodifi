@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use Tests\TenantedTestCase;
@@ -61,7 +61,7 @@ describe('the change primary borrower endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
                     ->id->toBe($this->alternate->id);
 

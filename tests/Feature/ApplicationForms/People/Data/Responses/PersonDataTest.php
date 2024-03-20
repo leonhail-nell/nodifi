@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 
 uses(
     TenantedTestCase::class
-)->group('Application Forms');
+)->group('ApplicationForms');
 
 beforeAll(fn () => Date::setTestNow('2023-11-27'));
 

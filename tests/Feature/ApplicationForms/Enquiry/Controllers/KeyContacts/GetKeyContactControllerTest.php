@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)
-    ->group('Application Forms');
+    ->group('ApplicationForms');
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\People\Controllers\People;
 
-use App\ApplicationForms\Enquiry\Data\Responses\CommercialEntityData;
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use Tests\TenantedTestCase;
@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)
-    ->group('Application Forms');
+    ->group('ApplicationForms');
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
@@ -67,7 +67,7 @@ describe('get key contact controller endpoint', function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHaveDataStructure(CommercialEntityData::class)
+                    ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
                     ->id->toBe($this->primaryBorrower->id);
             });
