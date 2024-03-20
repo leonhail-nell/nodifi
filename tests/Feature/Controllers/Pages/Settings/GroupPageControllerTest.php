@@ -57,6 +57,7 @@ it('redirects to users first group', function () {
     $user = $this->resolveActor('user');
     $groups = Group::factory()->count(3)->create();
     $user->groups()->sync($groups);
+    $user->defaultGroup()->associate($groups->first())->save();
 
     $this
         ->actingAs($user)
@@ -75,6 +76,7 @@ it('returns not found if user has no default or first group', function () {
     $user = $this->resolveActor('user');
     $user->email = 'external@test.local';
     $user->groups()->sync(null);
+    $user->defaultGroup()->delete();
     $user->save();
 
     $this

@@ -10,6 +10,6 @@ class Equifax
 {
     public function resolve(User $user): bool
     {
-        return $user->groups->filter->isEquifaxEnabled()->isNotEmpty();
+        return $user->defaultGroup?->isEquifaxEnabled() === true;
     }
 }

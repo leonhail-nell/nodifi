@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\User>
+ */
 class UserFactory extends Factory
 {
     /**
@@ -128,10 +131,10 @@ class UserFactory extends Factory
         });
     }
 
-    public function withDefaultGroup()
+    public function withDefaultGroup(array $properties = [])
     {
-        return $this->afterCreating(function (User $user) {
-            tap(Group::factory()->create(), function ($group) use ($user) {
+        return $this->afterCreating(function (User $user) use ($properties) {
+            tap(Group::factory()->create($properties), function ($group) use ($user) {
                 $user->groups()->attach($group);
                 $user->defaultGroup()->associate($group);
             });

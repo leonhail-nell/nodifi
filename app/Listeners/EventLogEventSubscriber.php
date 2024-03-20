@@ -11,6 +11,7 @@ use App\Events\Application\Submitted as ApplicationSubmitted;
 use App\Events\Application\Template as ApplicationTemplate;
 use App\Events\Bid\GeneratedPdf as BidGeneratedPdf;
 use App\Events\Calculation\Calculate as ApplicationCalculated;
+use App\Events\EquifaxEnabled;
 use App\Events\FlowStatus\Completed as FlowStatusCompleted;
 use App\Events\FlowStatus\Created as FlowStatusCreated;
 use App\Events\Lead\Created as LeadCreated;
@@ -41,6 +42,7 @@ class EventLogEventSubscriber
         $events->listen(LeadExpanded::class, $logFunction);
         $events->listen(TriggeredService::class, $logFunction);
         $events->listen(SimpleKycRequestSent::class, $logFunction);
+        $events->listen(EquifaxEnabled::class, $logFunction);
 
         // FlowStatus
         $events->listen(FlowStatusCreated::class, $logFunction);

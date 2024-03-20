@@ -19,7 +19,9 @@ use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
-use App\Equifax\Controllers\EquifaxReportController;
+use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
+use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
+use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
@@ -158,9 +160,15 @@ Route::middleware([
                 ->name('brokerage-and-origination-invoice.suggested-target');
         });
 
-        Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->prefix('equifax')->name('equifax-reports.')->group(function () {
-            Route::resource('/', EquifaxReportController::class)
-                ->only(['index', 'store']);
+        Route::prefix('equifax')->name('equifax-reports.')->group(function () {
+            Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
+                Route::get('/', ListEquifaxReportsController::class)->name('index');
+            });
+
+            Route::prefix('group')->group(function () {
+                Route::get('/check', CheckGroupEquifaxStatusController::class)->name('check');
+                Route::patch('/enable', EnableGroupEquifaxReportingController::class)->name('enable');
+            });
         });
 
         Route::prefix('glass-guide')->name('glass-guide.')->group(function () {

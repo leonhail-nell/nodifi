@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\EquifaxEnabled;
 use App\Events\SimpleKycRequestSent;
 use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
@@ -99,6 +100,14 @@ class EventLogController extends Controller
                         'skycApplicationId' => $event->skycApplicationId,
                         'success' => $event->success,
                     ],
+                ]);
+
+                break;
+
+            case EquifaxEnabled::NAME:
+                $this->store([
+                    'user' => $event->user,
+                    'group' => $event->group,
                 ]);
 
                 break;

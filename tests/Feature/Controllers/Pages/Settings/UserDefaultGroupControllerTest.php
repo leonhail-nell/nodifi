@@ -48,6 +48,7 @@ it('updates default group', function () {
 
 it('shows error on bad request', function () {
     $user = $this->resolveActor('group_app_manager');
+    $user->defaultGroup()->delete();
     $group = Group::factory()->create();
     $user->groups()->save($group);
 
@@ -69,6 +70,7 @@ it('shows error on bad request', function () {
 
 it('forbids on unauthorized request', function () {
     $user = $this->resolveActor('group_app_manager');
+    $user->defaultGroup()->delete();
     $group = Group::factory()->create();
 
     $this

@@ -4,17 +4,20 @@ declare(strict_types=1);
 
 namespace App\Data\Groups;
 
+use App\Data\Data;
 use App\Data\LenderData;
 use App\Models\Application\Group;
 use App\Models\Application\Lender;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use Illuminate\Support\Facades\Storage;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Attributes\MapInputName;
-use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 
 class GroupData extends Data
 {
+    use ResolvesOpenApiSchema;
+
     public function __construct(
         public readonly string $id,
         public readonly string $name,

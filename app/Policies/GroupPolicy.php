@@ -25,7 +25,11 @@ class GroupPolicy
 
     public function update(User $user, Group $group): bool
     {
-        return $this->view($user, $group);
+        return $user->hasRole([
+            RoleName::Admin,
+            RoleName::TenantAppManager,
+            RoleName::GroupAppManager,
+        ]) && $this->view($user, $group);
     }
 
     public function delete(User $user, Group $group): bool

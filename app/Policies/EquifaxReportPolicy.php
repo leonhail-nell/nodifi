@@ -34,7 +34,7 @@ class EquifaxReportPolicy
 
     public function create(User $user)
     {
-        return ! is_null($user->equifaxEnabledGroup());
+        return $user->defaultGroup?->isEquifaxEnabled() === true;
     }
 
     public function update(User $user, EquifaxReport $equifaxReport)

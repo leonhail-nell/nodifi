@@ -107,6 +107,7 @@ class TestingSeeder extends Seeder
                 'active' => true,
                 'username' => "testing.{$configuration['type']}",
                 'email' => "testing.{$configuration['type']}@nodifi.com.au",
+                'default_group_id' => $this->group->id,
             ], [
                 'password' => Hash::make('secret'),
             ]);

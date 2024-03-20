@@ -459,9 +459,4 @@ class User extends Authenticatable implements LodataReadonly
     {
         $query->whereHas('groups', fn ($q) => $q->where('groups.id', $groupId));
     }
-
-    public function equifaxEnabledGroup(): ?string
-    {
-        return $this->groups->first->isEquifaxEnabled()?->id;
-    }
 }

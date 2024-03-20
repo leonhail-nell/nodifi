@@ -179,6 +179,10 @@ class EventsTableSeeder extends Seeder
                 'id' => 36,
                 'name' => 'knowledge.view',
             ],
+            [
+                'id' => 37,
+                'name' => 'equifax.enabled',
+            ],
         ];
     }
 

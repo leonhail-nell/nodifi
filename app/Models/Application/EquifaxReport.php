@@ -25,6 +25,7 @@ class EquifaxReport extends Model
      * @var array
      */
     protected $casts = [
+        'id' => 'string',
         'user_id' => 'string',
         'group_id' => 'string',
         'report_type' => ReportType::class,

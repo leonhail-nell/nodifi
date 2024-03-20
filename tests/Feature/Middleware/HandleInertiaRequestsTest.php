@@ -50,7 +50,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                     ->where('username', 'testing.admin')
                     ->where('email', 'testing.admin@nodifi.com.au')
                     ->where('groups.0.id', '1')
-                    ->where('defaultGroup', null)
+                    ->where('defaultGroup.id', '1')
                     ->where('userSettings', [
                         'assetBroker' => false,
                         'assister' => false,
