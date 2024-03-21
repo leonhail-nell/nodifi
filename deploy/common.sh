@@ -11,7 +11,7 @@ fi
 tenant_guid="fc630159-0075-4b2a-bd32-1c7b25929f66"
 pr_number=$(cat ./pr | tr -d "\n")
 forge_branch=$(cat ./branch | tr -d "\n")
-app_review="$(echo $forge_branch | sed -r s/[\/]+//g | sed -r s/[^a-zA-Z0-9\-]+/_/g | sed -r s/^_+\|_+$//g | tr A-Z a-z )"
+app_review="$(echo $forge_branch | sed -r s/[\/]+//g | sed -r s/[^a-zA-Z0-9\-]+/-/g | sed -r s/^_+\|_+$//g | tr A-Z a-z )"
 forge_domain="$app_review.review.dev.nodifi.cloud"
 
 echo "Setting up review environment for #$pr_number on branch $forge_branch with domain $forge_domain..."
