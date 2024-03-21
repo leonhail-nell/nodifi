@@ -66,4 +66,14 @@ describe('the address dto', function () {
         expect(OccupancyData::from($this->application->occupancies->first()))
             ->toBeInstanceOf(OccupancyData::class);
     });
+
+    it('can map when the expense is not attached to the asset', function () {
+        $this->application->occupancies()->save(
+            $occupancy = Occupancy::factory()->withRentingFinancials()->create()
+        );
+
+        expect(OccupancyData::from($occupancy))
+            ->toBeInstanceOf(OccupancyData::class)
+            ->expenseDetails->not->toBeNull();
+    });
 });

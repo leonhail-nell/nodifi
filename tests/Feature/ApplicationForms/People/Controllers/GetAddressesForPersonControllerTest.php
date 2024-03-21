@@ -6,6 +6,9 @@ namespace Tests\Feature\ApplicationForms\People\Controllers\People;
 
 use App\ApplicationForms\People\Data\Responses\OccupancyData;
 use App\Models\Application\Application;
+use App\Models\Application\Asset;
+use App\Models\Application\Expense;
+use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use Tests\TenantedTestCase;
 
@@ -24,7 +27,14 @@ beforeEach(function () {
     ]);
 
     $occupancies = Occupancy::factory()->times(3)->withInvestmentPropertyFinancials()->create();
+
+    // The financial objects need to be attached to the occupancy, address,
+    // person, and application.
     $this->application->people->first()->occupancies()->saveMany($occupancies);
+    $this->application->people->first()->assets()->saveMany(Asset::all());
+    $this->application->people->first()->expenses()->saveMany(Expense::all());
+    $this->application->people->first()->liabilities()->saveMany($liabilities = Liability::all());
+    $this->application->liabilities()->saveMany($liabilities);
     $this->application->occupancies()->saveMany($occupancies);
 });
 

@@ -104,18 +104,46 @@ class OccupancyFactory extends Factory
         return $this
             ->state(fn () => [
                 'address_id' => Address::factory()->create(),
+                'person_id' => Person::factory()->create(),
             ])
             ->afterCreating(function (Occupancy $occupancy) {
                 $occupancy->address->assets()->save(
-                    Asset::factory()->investmentProperty()->create()
+                    tap(
+                        Asset::factory()->investmentProperty()->create(),
+                        fn ($asset) => $asset->people()->save($occupancy->person)
+                    )
                 );
 
                 $occupancy->address->assets()->first()->expenses()->save(
-                    Expense::factory()->mortgageInvestment()->create()
+                    $expense = tap(
+                        Expense::factory()->mortgageInvestment()->create(),
+                        fn ($expense) => $expense->people()->save($occupancy->person)
+                    )
                 );
+                $occupancy->address->expenses()->save($expense);
 
                 $occupancy->address->assets()->first()->liabilities()->save(
-                    Liability::factory()->mortgageInvestment()->create()
+                    tap(
+                        Liability::factory()->mortgageInvestment()->create(),
+                        fn ($liability) => $liability->people()->save($occupancy->person)
+                    )
+                );
+            });
+    }
+
+    public function withRentingFinancials()
+    {
+        return $this
+            ->state(fn () => [
+                'address_id' => Address::factory()->create(),
+                'person_id' => Person::factory()->create(),
+            ])
+            ->afterCreating(function (Occupancy $occupancy) {
+                $occupancy->address->expenses()->save(
+                    tap(
+                        Expense::factory()->mortgageInvestment()->create(),
+                        fn ($expense) => $expense->people()->save($occupancy->person)
+                    )
                 );
             });
     }
