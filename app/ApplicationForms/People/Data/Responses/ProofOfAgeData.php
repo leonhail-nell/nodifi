@@ -12,7 +12,7 @@ class ProofOfAgeData extends Data
 {
     public function __construct(
         public string $number,
-        public ?State $issuingState,
+        public ?State $state,
     ) {
     }
 
@@ -20,7 +20,7 @@ class ProofOfAgeData extends Data
     {
         return new static(
             number: $person->proof_of_age_card_number ?: '',
-            issuingState: State::whenFilled($person->proof_of_age_card_state),
+            state: State::whenFilled($person->proof_of_age_card_state),
         );
     }
 }

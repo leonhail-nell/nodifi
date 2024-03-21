@@ -158,13 +158,13 @@ describe('the update person controller endpoint', function () {
                 'driversLicence' => [
                     'licenceNumber' => 'CT1111',
                     'expiryDate' => '2023-06-17',
-                    'issuingState' => State::southAustralia()->value,
+                    'state' => State::southAustralia()->value,
                     'cardNumber' => '11223344 55667788',
                 ],
                 'medicare' => [
                     'number' => '1234 5678',
                     'expiryDate' => '2024-02-29',
-                    'position' => '4',
+                    'cardPosition' => '4',
                     'cardType' => MedicareColourOfCard::blue()->value,
                 ],
                 'passport' => [
@@ -175,7 +175,7 @@ describe('the update person controller endpoint', function () {
                 ],
                 'proofOfAge' => [
                     'number' => '987654',
-                    'issuingState' => State::westernAustralia()->value,
+                    'state' => State::westernAustralia()->value,
                 ],
             ],
             'creditInformation' => [
@@ -255,13 +255,13 @@ describe('the update person controller endpoint', function () {
                 'driversLicence' => [
                     'licenceNumber' => null,
                     'expiryDate' => null,
-                    'issuingState' => null,
+                    'state' => null,
                     'cardNumber' => null,
                 ],
                 'medicare' => [
                     'number' => null,
                     'expiryDate' => null,
-                    'position' => null,
+                    'cardPosition' => null,
                     'cardType' => null,
                 ],
                 'passport' => [
@@ -272,7 +272,7 @@ describe('the update person controller endpoint', function () {
                 ],
                 'proofOfAge' => [
                     'number' => null,
-                    'issuingState' => null,
+                    'state' => null,
                 ],
             ],
             'creditInformation' => [
@@ -291,5 +291,99 @@ describe('the update person controller endpoint', function () {
             ->tap(function ($response) {
                 expect($response)->toMatchSnapshot();
             });
+    });
+
+    it('parses the dates', function () {
+        patchJson(route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'idInformation' => [
+                'driversLicence' => [
+                    'expiryDate' => '2999-12-31T13:30:00.000Z',
+                ],
+                'medicare' => [
+                    'expiryDate' => '2999-12-31T13:30:00.000Z',
+                ],
+                'passport' => [
+                    'issueDate' => '1999-12-31T13:30:00.000Z',
+                    'expiryDate' => '2999-12-31T13:30:00.000Z',
+                ],
+            ],
+            'creditInformation' => [
+                'bankruptcyDeclaredDate' => '1999-12-31T13:30:00.000Z',
+                'bankruptcyDischargedDate' => '1999-12-31T13:30:00.000Z',
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(PersonData::class);
+            });
+    });
+
+    it('saves partial id information', function () {
+        patchJson(route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'idInformation' => [
+                'driversLicence' => [
+                    'licenceNumber' => '',
+                    'expiryDate' => null,
+                    'state' => null,
+                    'cardNumber' => '',
+                ],
+                'medicare' => [
+                    'number' => '',
+                    'cardPosition' => '',
+                    'expiryDate' => null,
+                    'cardType' => null,
+                ],
+                'passport' => [
+                    'number' => '',
+                    'countryOfIssue' => null,
+                    'issueDate' => null,
+                    'expiryDate' => null,
+                ],
+                'proofOfAge' => [
+                    'number' => '',
+                    'state' => null,
+                ],
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response->json()['idInformation'])
+                    ->driversLicence->licenceNumber->toBe('')
+                    ->driversLicence->expiryDate->toBeNull()
+                    ->driversLicence->state->toBeNull()
+                    ->driversLicence->cardNumber->toBe('')
+                    ->medicare->number->toBe('')
+                    ->medicare->expiryDate->toBeNull()
+                    ->medicare->cardPosition->toBe('')
+                    ->medicare->cardType->toBeNull()
+                    ->passport->number->toBe('')
+                    ->passport->countryOIssue->toBeNull()
+                    ->passport->issueDate->toBeNull()
+                    ->passport->expiryDate->toBeNull()
+                    ->proofOfAge->number->toBe('')
+                    ->proofOfAge->state->toBeNull();
+            });
+
+        expect($this->person->refresh())
+            ->drivers_licence_number->toBeNull()
+            ->drivers_licence_expiry->toBeNull()
+            ->drivers_licence_state->toBeNull()
+            ->medicare_number->toBeNull()
+            ->medicare_expiry->toBeNull()
+            ->medicare_position_on_card->toBeNull()
+            ->medicare_colour_of_card->toBeNull()
+            ->passport_number->toBeNull()
+            ->passport_country_of_issue->toBeNull()
+            ->passport_issue_date->toBeNull()
+            ->passport_expiry->toBeNull()
+            ->proof_of_age_card_number->toBeNull()
+            ->proof_of_age_card_state->toBeNull();
     });
 });

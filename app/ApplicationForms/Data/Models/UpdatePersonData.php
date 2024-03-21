@@ -11,6 +11,8 @@ use App\Data\Data;
 use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\YesNo;
+use DateTimeInterface;
+use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Optional;
 
 class UpdatePersonData extends Data
@@ -29,20 +31,20 @@ class UpdatePersonData extends Data
         public Optional|string|null $age_of_dependants,
         public Optional|string|null $primary_country_of_citizenship,
         public Optional|string|null $secondary_country_of_citizenship,
-        public Optional|string|null $visa_expiry_date,
+        public Optional|DateTimeInterface|null $visa_expiry_date,
         public Optional|string|null $visa,
         public Optional|string|null $drivers_licence_number,
-        public Optional|string|null $drivers_licence_expiry,
+        public Optional|DateTimeInterface|null $drivers_licence_expiry,
         public Optional|string|null $drivers_licence_state,
         public Optional|string|null $drivers_licence_card_number,
         public Optional|string|null $medicare_number,
-        public Optional|string|null $medicare_expiry,
+        public Optional|DateTimeInterface|null $medicare_expiry,
         public Optional|string|null $medicare_position_on_card,
         public Optional|string|null $medicare_colour_of_card,
         public Optional|string|null $passport_number,
         public Optional|string|null $passport_country_of_issue,
-        public Optional|string|null $passport_issue_date,
-        public Optional|string|null $passport_expiry,
+        public Optional|DateTimeInterface|null $passport_issue_date,
+        public Optional|DateTimeInterface|null $passport_expiry,
         public Optional|string|null $proof_of_age_card_number,
         public Optional|string|null $proof_of_age_card_state,
         public Optional|int|null $comprehensive_credit_score,
@@ -50,8 +52,8 @@ class UpdatePersonData extends Data
         public Optional|int|null $one_to_one_score,
         public Optional|int|null $negative_data_score,
         public Optional|string|null $credit_status,
-        public Optional|string|null $bankruptcy_declared_date,
-        public Optional|string|null $bankruptcy_discharge_date,
+        public Optional|DateTimeInterface|null $bankruptcy_declared_date,
+        public Optional|DateTimeInterface|null $bankruptcy_discharge_date,
         public Optional|string|null $previous_bankrupt,
         public BankruptcyStatus|Optional|null $bankruptcy_status,
         public Optional|string|null $commercial_role,
@@ -80,29 +82,50 @@ class UpdatePersonData extends Data
                 : Optional::create(),
             primary_country_of_citizenship: $request->optional('citizenshipInformation.primaryCountryOfCitizenship'),
             secondary_country_of_citizenship: $request->optional('citizenshipInformation.secondaryCountryOfCitizenship'),
-            visa_expiry_date: $request->optional('citizenshipInformation.visaExpiryDate'),
+            visa_expiry_date: $request->optional(
+                'citizenshipInformation.visaExpiryDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
             visa: $request->optional('citizenshipInformation.visaType'),
             drivers_licence_number: $request->optional('idInformation.driversLicence.licenceNumber'),
-            drivers_licence_expiry: $request->optional('idInformation.driversLicence.expiryDate'),
-            drivers_licence_state: $request->optional('idInformation.driversLicence.issuingState'),
+            drivers_licence_expiry: $request->optional(
+                'idInformation.driversLicence.expiryDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
+            drivers_licence_state: $request->optional('idInformation.driversLicence.state'),
             drivers_licence_card_number: $request->optional('idInformation.driversLicence.cardNumber'),
             medicare_number: $request->optional('idInformation.medicare.number'),
-            medicare_expiry: $request->optional('idInformation.medicare.expiryDate'),
-            medicare_position_on_card: $request->optional('idInformation.medicare.position'),
+            medicare_expiry: $request->optional(
+                'idInformation.medicare.expiryDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
+            medicare_position_on_card: $request->optional('idInformation.medicare.cardPosition'),
             medicare_colour_of_card: $request->optional('idInformation.medicare.cardType'),
             passport_number: $request->optional('idInformation.passport.number'),
             passport_country_of_issue: $request->optional('idInformation.passport.countryOfIssue'),
-            passport_issue_date: $request->optional('idInformation.passport.issueDate'),
-            passport_expiry: $request->optional('idInformation.passport.expiryDate'),
+            passport_issue_date: $request->optional(
+                'idInformation.passport.issueDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
+            passport_expiry: $request->optional(
+                'idInformation.passport.expiryDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
             proof_of_age_card_number: $request->optional('idInformation.proofOfAge.number'),
-            proof_of_age_card_state: $request->optional('idInformation.proofOfAge.issuingState'),
+            proof_of_age_card_state: $request->optional('idInformation.proofOfAge.state'),
             comprehensive_credit_score: $request->optional('creditInformation.comprehensiveCreditScore'),
             one_score: $request->optional('creditInformation.oneScore'),
             one_to_one_score: $request->optional('creditInformation.oneToOneScore'),
             negative_data_score: $request->optional('creditInformation.negativeDataScore'),
             credit_status: $request->optional('creditInformation.creditDefaults'),
-            bankruptcy_declared_date: $request->optional('creditInformation.bankruptcyDeclaredDate'),
-            bankruptcy_discharge_date: $request->optional('creditInformation.bankruptcyDischargedDate'),
+            bankruptcy_declared_date: $request->optional(
+                'creditInformation.bankruptcyDeclaredDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
+            bankruptcy_discharge_date: $request->optional(
+                'creditInformation.bankruptcyDischargedDate',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
             previous_bankrupt: $hasBankruptcyParameters
                 ? YesNo::fromBooleanValue($bankruptcyClaimed?->hasBankruptcy())?->value
                 : Optional::create(),

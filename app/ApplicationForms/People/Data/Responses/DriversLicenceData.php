@@ -14,7 +14,7 @@ class DriversLicenceData extends Data
     public function __construct(
         public string $licenceNumber,
         public ?DateTimeImmutable $expiryDate,
-        public ?State $issuingState,
+        public ?State $state,
         public string $cardNumber,
     ) {
     }
@@ -24,7 +24,7 @@ class DriversLicenceData extends Data
         return new static(
             licenceNumber: $person->drivers_licence_number ?: '',
             expiryDate: $person->drivers_licence_expiry,
-            issuingState: State::whenFilled($person->drivers_licence_state),
+            state: State::whenFilled($person->drivers_licence_state),
             cardNumber: $person->drivers_licence_card_number ?: '',
         );
     }

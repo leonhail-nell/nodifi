@@ -14,7 +14,7 @@ class MedicareData extends Data
     public function __construct(
         public string $number,
         public ?DateTimeImmutable $expiryDate,
-        public string $position,
+        public string $cardPosition,
         public ?MedicareColourOfCard $cardType,
     ) {
     }
@@ -24,7 +24,7 @@ class MedicareData extends Data
         return new static(
             number: $person->medicare_number ?: '',
             expiryDate: $person->medicare_expiry,
-            position: (string) $person->medicare_position_on_card ?: '',
+            cardPosition: (string) $person->medicare_position_on_card ?: '',
             cardType: $person->medicare_colour_of_card
         );
     }

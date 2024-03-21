@@ -125,7 +125,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
                 'date',
                 'after:'.date('Y-m-d', $now),
             ],
-            'idInformation.driversLicence.issuingState' => [
+            'idInformation.driversLicence.state' => [
                 'nullable',
                 new AcceptedEnum(State::class),
             ],
@@ -144,7 +144,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
                 'date',
                 'after:'.date('Y-m-d', $now),
             ],
-            'idInformation.medicare.position' => [
+            'idInformation.medicare.cardPosition' => [
                 'nullable',
                 'integer',
                 'max:6',
@@ -176,7 +176,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
                 'string',
                 'max:255',
             ],
-            'idInformation.proofOfAge.issuingState' => [
+            'idInformation.proofOfAge.state' => [
                 'nullable',
                 new AcceptedEnum(State::class),
             ],
