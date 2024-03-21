@@ -82,7 +82,6 @@ php8.2 artisan tenants:seed --tenants=$tenant_guid
 php8.2 artisan tenants:seed --tenants=$tenant_guid --class="Database\Seeders\Tenant\App\AppTenantSeeder"
 php8.2 artisan tenants:seed --tenants=$tenant_guid --class="Database\Seeders\Flex\V1\FlexSeeder"
 php8.2 artisan tenants:seed --tenants=$tenant_guid --class="Database\Seeders\Flex\V1\Flows\FlowSeeder"
-php8.2 artisan hydrate:tenant-flows
 
 echo "Preparing OpenAPI..."
 php8.2 artisan openapi:generate
