@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Embr\Data;
 
 use App\Data\Data;
-use App\Embr\Http\Requests\Api\LeadRequest;
+use App\Embr\Http\Requests\Api\CreateLeadRequest;
 use App\Enums\YesNo;
 use App\Models\Application\Group;
 use App\Nodifi\Enum\Values\Form;
@@ -40,7 +40,7 @@ class LeadData extends Data
         $this->type = $type ?: LoanType::assetFinance();
     }
 
-    public static function fromEmbrLeadRequest(LeadRequest $request): static
+    public static function fromCreateLeadRequest(CreateLeadRequest $request): static
     {
         return new static(
             owner: User::find($request->integer('broker_id')),

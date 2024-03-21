@@ -8,13 +8,20 @@ use App\Embr\Data\LeadData;
 use App\Embr\Enum\CreditRating;
 use App\Embr\Enum\EmploymentStatus;
 use App\Models\Application\Group;
+use App\OpenApi\Builders\PropertiesBuilder;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
+use App\OpenApi\OpenApi;
+use App\OpenApi\Values\Schema;
 use App\Rules\MobilePhone;
 use App\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class LeadRequest extends FormRequest
+class LeadRequest extends FormRequest implements HasOpenApiSchema
 {
+    use ResolvesOpenApiSchema;
+
     public function rules(): array
     {
         return [
@@ -53,7 +60,7 @@ class LeadRequest extends FormRequest
             ],
             'submission_date' => [
                 'required',
-                'date',
+                'date_format:Y-m-d',
             ],
             'employment_status' => [
                 'required',
@@ -107,6 +114,22 @@ class LeadRequest extends FormRequest
 
     public function dto(): LeadData
     {
-        return LeadData::fromEmbrLeadRequest($this);
+        return LeadData::fromCreateLeadRequest($this);
+    }
+
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
+            $builder->resolve(static::class);
+
+            $builder->body('first_name')->example('Jane');
+            $builder->body('last_name')->example('Smith');
+            $builder->body('city')->example('Netley');
+            $builder->body('state')->example('South Australia');
+            $builder->body('postcode')->string()->example('5037');
+            $builder->body('vehicle_make')->example('DeLorean');
+            $builder->body('vehicle_model')->example('DMC-12');
+            $builder->body('borrow_amount')->example(50000);
+        });
     }
 }

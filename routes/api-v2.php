@@ -62,8 +62,8 @@ Route::middleware([
                 ->middleware('client:'.Scope::ReadTeamMembers->value);
         });
 
-        Route::prefix('leads')->name('embr.leads.')->group(function () {
-            Route::post('/', CreateEmbrLeadController::class)
+        Route::prefix('embr')->name('embr.leads.')->group(function () {
+            Route::post('/leads', CreateEmbrLeadController::class)
                 ->name('create')
                 ->middleware('client:'.Scope::SubmitLeads->value);
         });

@@ -10,6 +10,7 @@ use App\OpenApi\Enums\PropertyType;
 use App\OpenApi\Exceptions\OpenApiException;
 use App\OpenApi\Values\Property;
 use App\OpenApi\Values\Schema;
+use Illuminate\Support\Facades\Date;
 use ReflectionClass;
 use ReflectionEnum;
 
@@ -59,6 +60,14 @@ class PropertyBuilder
         $this->schema = $property->schema;
         $this->minimum = $property->minimum;
         $this->maximum = $property->maximum;
+
+        return $this;
+    }
+
+    public function date(string $format = 'Y-m-d'): self
+    {
+        $this->dataType = DataType::Date;
+        $this->example = Date::parse('1970-01-01')->format($format);
 
         return $this;
     }

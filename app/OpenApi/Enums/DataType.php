@@ -18,6 +18,8 @@ enum DataType: string
 
     case Object = 'object';
 
+    case Date = 'date';
+
     public function isPrimitiveType(): bool
     {
         return $this !== self::Object && $this !== self::Array;

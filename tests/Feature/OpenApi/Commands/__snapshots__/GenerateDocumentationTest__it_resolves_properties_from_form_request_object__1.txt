@@ -96,10 +96,10 @@
                         ]
                     },
                     "dummyDate": {
-                        "type": "string"
+                        "type": "date"
                     },
                     "dummyFormattedDate": {
-                        "type": "string"
+                        "type": "date"
                     },
                     "dummyMinimumValue": {
                         "type": "integer",

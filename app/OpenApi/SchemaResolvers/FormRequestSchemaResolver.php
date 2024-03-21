@@ -12,7 +12,6 @@ use App\OpenApi\Values\Schema;
 use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Enum;
 use Illuminate\Validation\Rules\In;
@@ -226,13 +225,13 @@ class FormRequestSchemaResolver
 
     private function resolveDateRule(string $name, array $rules, bool $required, bool $collection): Property
     {
-        $dateRule = collect($rules)->first(fn ($r) => Str::contains($r, 'date:') || Str::contains($r, 'date_format:'));
-        $dateFormat = Str::after($dateRule, ':');
+        $dateRule = collect($rules)->first(fn ($r) => Str::is($r, 'date') || Str::contains($r, 'date_format:'));
+        $dateFormat = ($dateRule === 'date' ? 'Y-m-d\TH:i:sP' : Str::after($dateRule, ':')) ?: 'Y-m-d';
 
         return (new PropertyBuilder($name, $this->propertyType))
             ->collection($collection)
             ->required($required)
-            ->example(Date::parse('1970-01-01')->format($dateFormat ?: 'c'))
+            ->date($dateFormat)
             ->property();
     }
 

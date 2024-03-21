@@ -165,7 +165,7 @@
                         "required": false,
                         "example": "1970-01-01T00:00:00+00:00",
                         "schema": {
-                            "type": "string"
+                            "type": "date"
                         }
                     },
                     {
@@ -175,7 +175,7 @@
                         "required": false,
                         "example": "1970-01-01",
                         "schema": {
-                            "type": "string"
+                            "type": "date"
                         }
                     },
                     {
