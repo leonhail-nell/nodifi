@@ -3,13 +3,14 @@ import { DateFormat } from '@/constants';
 import { Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
 
+// TODO: will update the types once the BE is merged to prod
 export type EquifaxScoreType = {
   scoreCardId: string;
   riskOdd: number;
   score: number;
 };
 
-export interface EquifaxScoreSeekerDetailsProps {
+export type EquifaxScoreSeekerDetailsData = {
   reportType: string;
   accountType: string;
   ammountRequired: App.Data.MoneyData;
@@ -18,17 +19,14 @@ export interface EquifaxScoreSeekerDetailsProps {
   user: string;
   date: string;
   reference: string;
+};
+
+export interface EquifaxScoreSeekerDetailsProps {
+  data: EquifaxScoreSeekerDetailsData;
 }
 
 export const EquifaxScoreSeekerDetails = ({
-  reportType,
-  accountType,
-  ammountRequired,
-  scorecards,
-  fileNumber,
-  user,
-  date,
-  reference,
+  data: { reportType, accountType, ammountRequired, scorecards, fileNumber, user, date, reference },
 }: EquifaxScoreSeekerDetailsProps) => {
   return (
     <Stack spacing={2}>
@@ -63,7 +61,7 @@ export const EquifaxScoreSeekerDetails = ({
         </LayoutGridItem>
         <KeyValue keyText={'File Number'} valueText={fileNumber} />
         <KeyValue keyText={'User'} valueText={user} />
-        <KeyValue keyText={'Date'} valueText={format(new Date(date), DateFormat.DAY_MONTH_YEAR_TIME)} />
+        <KeyValue keyText={'Date'} valueText={format(date, DateFormat.DAY_MONTH_YEAR_TIME)} />
         <KeyValue keyText={'Reference'} valueText={reference} />
       </LayoutGrid>
     </Stack>

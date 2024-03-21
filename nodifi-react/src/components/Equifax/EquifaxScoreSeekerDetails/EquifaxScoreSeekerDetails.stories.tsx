@@ -25,32 +25,34 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    reportType: 'What If',
-    accountType: 'Personal Loan (fixed term)',
-    ammountRequired: {
-      value: '55000.00',
-      currency: '$55,000.00',
+    data: {
+      reportType: 'What If',
+      accountType: 'Personal Loan (fixed term)',
+      ammountRequired: {
+        value: '55000.00',
+        currency: '$55,000.00',
+      },
+      scorecards: [
+        {
+          scoreCardId: 'One Score',
+          riskOdd: 44.02,
+          score: 800,
+        },
+        {
+          scoreCardId: 'Comprehensive',
+          riskOdd: 44.02,
+          score: 800,
+        },
+        {
+          scoreCardId: 'Negative',
+          riskOdd: 44.02,
+          score: -100,
+        },
+      ],
+      fileNumber: 'ABCDEF123456',
+      user: 'Joe Broker',
+      date: '2023-07-24 16:05:51',
+      reference: 'ABCDEF123456',
     },
-    scorecards: [
-      {
-        scoreCardId: 'One Score',
-        riskOdd: 44.02,
-        score: 800,
-      },
-      {
-        scoreCardId: 'Comprehensive',
-        riskOdd: 44.02,
-        score: 800,
-      },
-      {
-        scoreCardId: 'Negative',
-        riskOdd: 44.02,
-        score: -100,
-      },
-    ],
-    fileNumber: 'ABCDEF123456',
-    user: 'Joe Broker',
-    date: '2023-07-24 16:05:51',
-    reference: 'ABCDEF123456',
   },
 };

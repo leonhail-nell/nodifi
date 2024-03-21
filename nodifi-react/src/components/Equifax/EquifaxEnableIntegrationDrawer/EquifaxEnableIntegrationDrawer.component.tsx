@@ -44,7 +44,7 @@ export const EquifaxEnableIntegrationDrawer = ({
           This integration can be disabled at any time from the integrations page under your user account.
         </Typography>
         <FormControlLabel
-          control={<Checkbox value={enabled} checked={enabled} onChange={(_e, d) => setEnabled(d)} />}
+          control={<Checkbox value={enabled} checked={enabled} onChange={(_e, value) => setEnabled(value)} />}
           label="Enable Equifax integration"
         />
       </Stack>

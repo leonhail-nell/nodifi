@@ -4,14 +4,15 @@ import {
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
+  LayoutGridProps,
 } from '@/components';
+import { equifaxConsumerAccountTypeOptions } from '@/types';
 import {
-  EquifaxPermissionTypeEnum,
-  EquifaxScorecardIDsEnum,
-  consentAndReportOptionsOptions,
-  equifaxConsumerAccountTypeOptions,
-} from '@/types';
-import { EquifaxEnumsScoreSeekerReportType, TypeOfEquifaxEnumsScoreSeekerReportType } from '@/types/enums';
+  EquifaxEnumsFormRequestPermissionType,
+  EquifaxEnumsFormRequestScoreSeekerReportType,
+  EquifaxEnumsInterfaceScoreCard,
+  TypeOfEquifaxEnumsFormRequestScoreSeekerReportType,
+} from '@/types/enums';
 import {
   Autocomplete,
   Checkbox,
@@ -25,7 +26,7 @@ import {
   Typography,
 } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const MAX_SELECTED_SCORECARD = 3;
@@ -35,10 +36,12 @@ export type EquifaxReportsScoreSeekerOptions = {
 };
 
 export interface EquifaxReportsScoreSeekerOptionsProps {
-  isScoreseeker: boolean;
+  breakPoints?: LayoutGridProps;
 }
 
-export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: EquifaxReportsScoreSeekerOptionsProps) => {
+export const EquifaxReportsScoreSeekerOptions = ({
+  breakPoints = { xs: 12, sm: 6, md: 3 },
+}: EquifaxReportsScoreSeekerOptionsProps) => {
   const {
     formState: { errors },
     setValue,
@@ -53,31 +56,30 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
   const amountRequired = watch('scoreSeekerOptions.amountRequired');
   const accountType = watch('scoreSeekerOptions.accountType');
   const permissionType = watch('scoreSeekerOptions.permissionType');
-  const consentAndReportOptions = watch('scoreSeekerOptions.consentAndReportOptions');
 
   const isBehavioural = useCallback(
-    (type: TypeOfEquifaxEnumsScoreSeekerReportType) => EquifaxEnumsScoreSeekerReportType.Behavioural === type,
+    (type: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType) =>
+      EquifaxEnumsFormRequestScoreSeekerReportType.Behavioural === type,
     []
   );
 
   const handleReportTypeChange = useCallback(
-    (type: TypeOfEquifaxEnumsScoreSeekerReportType) => {
+    (type: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType) => {
       setValue('scoreSeekerOptions', {
         reportType: type,
         amountRequired: isBehavioural(type) ? '' : amountRequired,
         accountType: accountType,
-        permissionType: isBehavioural(type) ? EquifaxPermissionTypeEnum.ConsumerCommercial : permissionType,
+        permissionType: isBehavioural(type) ? EquifaxEnumsFormRequestPermissionType.ConsumerCommercial : permissionType,
         scorecardIds: isBehavioural(type)
-          ? [EquifaxScorecardIDsEnum.OneScore, EquifaxScorecardIDsEnum.Comprehensive]
+          ? [EquifaxEnumsInterfaceScoreCard.OneScore, EquifaxEnumsInterfaceScoreCard.Comprehensive]
           : [
-              EquifaxScorecardIDsEnum.OneScore,
-              EquifaxScorecardIDsEnum.Comprehensive,
-              EquifaxScorecardIDsEnum.NegativeData,
+              EquifaxEnumsInterfaceScoreCard.OneScore,
+              EquifaxEnumsInterfaceScoreCard.Comprehensive,
+              EquifaxEnumsInterfaceScoreCard.Negative,
             ],
-        consentAndReportOptions: consentAndReportOptions,
       });
     },
-    [setValue, isBehavioural, amountRequired, accountType, permissionType, consentAndReportOptions]
+    [setValue, isBehavioural, amountRequired, accountType, permissionType]
   );
 
   const checkScorecard = useCallback(
@@ -93,50 +95,43 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
     [reportType, scorecardIds, isBehavioural]
   );
 
-  const showAccountTypeAndAmountRequired = useMemo(() => {
-    if (!isScoreseeker) return true;
-    return reportType === EquifaxEnumsScoreSeekerReportType.WhatIf;
-  }, [isScoreseeker, reportType]);
-
   return (
     <Stack>
-      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-        {isScoreseeker && (
-          <FieldWrapper
-            fieldId="reportType"
-            label="Report Type"
-            error={!!errors.scoreSeekerOptions?.reportType}
-            errorMessage={errors.scoreSeekerOptions?.reportType?.message}
-            renderField={() => (
-              <Controller
-                control={control}
-                name="scoreSeekerOptions.reportType"
-                render={({ field: { onChange, value, ...field } }) => (
-                  <ToggleButtonGroup
-                    {...field}
-                    value={value}
-                    onChange={(_e, d) => {
-                      onChange(d);
-                      handleReportTypeChange(d);
-                    }}
-                    exclusive
-                    fullWidth
-                  >
-                    {Object.values(EquifaxEnumsScoreSeekerReportType).map((option) => (
-                      <ToggleButton sx={{ flexGrow: 1 }} value={option} key={option}>
-                        {option}
-                      </ToggleButton>
-                    ))}
-                  </ToggleButtonGroup>
-                )}
-              />
-            )}
-          />
-        )}
+      <LayoutGrid spacing={2} breakPoints={breakPoints}>
+        <FieldWrapper
+          fieldId="reportType"
+          label="Report Type"
+          error={!!errors.scoreSeekerOptions?.reportType}
+          errorMessage={errors.scoreSeekerOptions?.reportType?.message}
+          renderField={() => (
+            <Controller
+              control={control}
+              name="scoreSeekerOptions.reportType"
+              render={({ field: { onChange, value, ...field } }) => (
+                <ToggleButtonGroup
+                  {...field}
+                  value={value}
+                  onChange={(_, type) => {
+                    onChange(type);
+                    handleReportTypeChange(type);
+                  }}
+                  exclusive
+                  fullWidth
+                >
+                  {Object.values(EquifaxEnumsFormRequestScoreSeekerReportType).map((option) => (
+                    <ToggleButton sx={{ flexGrow: 1 }} value={option} key={option}>
+                      {option}
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
+              )}
+            />
+          )}
+        />
 
-        {isScoreseeker && <LayoutGridItem sx={{ display: { xs: 'none', sm: 'block', md: 'none' } }} />}
+        <LayoutGridItem sx={{ display: { xs: 'none', sm: 'block', md: breakPoints?.md ? 'none' : 'block' } }} />
 
-        {showAccountTypeAndAmountRequired && (
+        {reportType === EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf && (
           <FieldWrapper
             fieldId="accountType"
             label="Account Type"
@@ -164,7 +159,7 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
           />
         )}
 
-        {showAccountTypeAndAmountRequired && (
+        {reportType === EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf && (
           <FieldWrapper
             fieldId="amountRequired"
             label="Amount Required"
@@ -176,39 +171,37 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
           />
         )}
 
-        {isScoreseeker && (
-          <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <FieldWrapper
-              fieldId={'permissionType'}
-              label={'Permission Type'}
-              fullWidth
-              disableHelperText
-              error={!!errors.scoreSeekerOptions?.permissionType}
-              errorMessage={errors.scoreSeekerOptions?.permissionType?.message}
-              renderField={() => (
-                <Controller
-                  name={`scoreSeekerOptions.permissionType`}
-                  control={control}
-                  render={({ field }) => (
-                    <RadioGroup {...field}>
-                      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
-                        {Object.values(EquifaxPermissionTypeEnum).map((type) => (
-                          <FormControlLabel
-                            value={type}
-                            disabled={isBehavioural(reportType)}
-                            control={<Radio />}
-                            label={type}
-                            key={type}
-                          />
-                        ))}
-                      </LayoutGrid>
-                    </RadioGroup>
-                  )}
-                />
-              )}
-            />
-          </LayoutGridItem>
-        )}
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <FieldWrapper
+            fieldId={'permissionType'}
+            label={'Permission Type'}
+            fullWidth
+            disableHelperText
+            error={!!errors.scoreSeekerOptions?.permissionType}
+            errorMessage={errors.scoreSeekerOptions?.permissionType?.message}
+            renderField={() => (
+              <Controller
+                name={`scoreSeekerOptions.permissionType`}
+                control={control}
+                render={({ field }) => (
+                  <RadioGroup {...field}>
+                    <LayoutGrid spacing={2} breakPoints={breakPoints}>
+                      {Object.values(EquifaxEnumsFormRequestPermissionType).map((type) => (
+                        <FormControlLabel
+                          value={type}
+                          disabled={reportType === EquifaxEnumsFormRequestScoreSeekerReportType.Behavioural}
+                          control={<Radio />}
+                          label={type}
+                          key={type}
+                        />
+                      ))}
+                    </LayoutGrid>
+                  </RadioGroup>
+                )}
+              />
+            )}
+          />
+        </LayoutGridItem>
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
@@ -220,12 +213,11 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
             renderField={() => (
               <>
                 <Grid container spacing={2}>
-                  {Object.values(EquifaxScorecardIDsEnum).map((scorecard) => (
-                    <Grid xs={12} sm={6} md={3}>
+                  {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
+                    <Grid {...breakPoints} key={scorecard}>
                       <Controller
                         name={`scoreSeekerOptions.scorecardIds`}
                         control={control}
-                        key={scorecard}
                         render={({ field: { onChange, ...field } }) => (
                           <FormControlLabel
                             label={scorecard}
@@ -255,48 +247,6 @@ export const EquifaxReportsScoreSeekerOptions = ({ isScoreseeker = true }: Equif
             )}
           />
         </LayoutGridItem>
-
-        {!isScoreseeker && (
-          <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <FieldWrapper
-              fieldId={'consentAndReportOptions'}
-              label={'Consent and Report Options'}
-              fullWidth
-              error={!!errors.scoreSeekerOptions?.consentAndReportOptions}
-              errorMessage={errors.scoreSeekerOptions?.consentAndReportOptions?.message}
-              renderField={() => (
-                <>
-                  {consentAndReportOptionsOptions.map((option) => (
-                    <Controller
-                      name={`scoreSeekerOptions.consentAndReportOptions`}
-                      control={control}
-                      key={option}
-                      render={({ field: { onChange, ...field } }) => (
-                        <FormControlLabel
-                          label={option}
-                          control={
-                            <Checkbox
-                              {...field}
-                              checked={consentAndReportOptions?.includes(option)}
-                              value={option}
-                              onChange={(e, d) =>
-                                onChange(
-                                  d
-                                    ? [...consentAndReportOptions, e.currentTarget.value]
-                                    : consentAndReportOptions.filter((s) => s !== e.currentTarget.value)
-                                )
-                              }
-                            />
-                          }
-                        />
-                      )}
-                    />
-                  ))}
-                </>
-              )}
-            />
-          </LayoutGridItem>
-        )}
       </LayoutGrid>
     </Stack>
   );

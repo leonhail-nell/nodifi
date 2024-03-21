@@ -1,5 +1,5 @@
 import { CircularProgress, Stack, Typography } from '@mui/material';
-export const EquifaxReportRunning = ({ name }: { name: string }) => {
+export const EquifaxReportRunning = ({ name = '' }: { name?: string }) => {
   return (
     <Stack spacing={2} justifyContent="center" alignItems="center" height={'100%'}>
       <CircularProgress sx={{ mb: 3 }} />

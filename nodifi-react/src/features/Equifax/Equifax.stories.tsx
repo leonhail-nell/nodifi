@@ -1,10 +1,20 @@
 import { equifaxReports } from '@/components';
-import { GroupDataFactory } from '@/utils/Factories';
+import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { Equifax } from './Equifax.component';
-import { equifaxUserData } from './Equifax.fixtures';
+import {
+  equifaxScoreSeekerReport,
+  equifaxScoreSeekerReportComplete,
+  equifaxScoreSeekerReportError,
+  equifaxUserData,
+} from './Equifax.fixtures';
+
+function getRandomReportResponse() {
+  const responses = [equifaxScoreSeekerReport, equifaxScoreSeekerReportError, equifaxScoreSeekerReportComplete];
+  return responses[Math.floor(Math.random() * 3)];
+}
 
 const meta = {
   title: 'Features/Equifax/Equifax',
@@ -21,17 +31,29 @@ const meta = {
       http.get('/users/current-user', () => {
         return HttpResponse.json(equifaxUserData);
       }),
-      http.get('/equifax-reports', () => {
+      http.get('/equifax', () => {
         return HttpResponse.json(equifaxReports);
       }),
-      http.get('/equifax/group/**/check', () => {
-        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: false }));
+      http.get('/equifax/group/check', () => {
+        return HttpResponse.json({ enabled: false });
       }),
-      http.patch('/equifax/group/**/enable', () => {
-        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: true }));
+      http.patch('/equifax/group/enable', () => {
+        return HttpResponse.json({ enabled: true });
       }),
-      http.patch('/equifax/group/**/disable', () => {
-        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: false }));
+      http.patch('/equifax/group/disable', () => {
+        return HttpResponse.json({ enabled: false });
+      }),
+      http.get('/address-search/autocomplete', () => {
+        return HttpResponse.json(SimpleAddressFactory.netley().createMany(5));
+      }),
+      http.get('/address-search/address-details', () => {
+        return HttpResponse.json(AutocompleteAddressFactory.netley().create());
+      }),
+      http.post('/equifax/score-seeker', () => {
+        return HttpResponse.json(equifaxScoreSeekerReport);
+      }),
+      http.get('/equifax/score-seeker/**', () => {
+        return HttpResponse.json(getRandomReportResponse());
       }),
     ],
   },

@@ -1,7 +1,6 @@
 import { equifaxReports } from '@/components';
 import { Equifax } from '@/features';
 import { BaseProvider } from '@/providers';
-import { GroupDataFactory } from '@/utils/Factories';
 import { Container } from '@mui/material';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
@@ -24,17 +23,17 @@ describe('Equifax', () => {
       http.get('http://localhost/users/current-user', () => {
         return HttpResponse.json(equifaxUserData);
       }),
-      http.get('http://localhost/equifax-reports', () => {
+      http.get('http://localhost/equifax', () => {
         return HttpResponse.json(equifaxReports);
       }),
-      http.get('http://localhost/equifax/group/**/check', () => {
-        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: false }));
+      http.get('http://localhost/equifax/group/check', () => {
+        return HttpResponse.json({ enabled: false });
       }),
-      http.patch('http://localhost/equifax/group/**/enable', () => {
-        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: true }));
+      http.patch('http://localhost/equifax/group/enable', () => {
+        return HttpResponse.json({ enabled: true });
       }),
-      http.patch('http://localhost/equifax/group/**/disable', () => {
-        return HttpResponse.json(GroupDataFactory.create({ canUseEquifax: false }));
+      http.patch('http://localhost/equifax/group/disable', () => {
+        return HttpResponse.json({ enabled: false });
       }),
     ]);
   });

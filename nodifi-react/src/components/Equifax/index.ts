@@ -5,5 +5,6 @@ export * from './EquifaxReportIndex';
 export * from './EquifaxReportIndexFilter';
 export * from './EquifaxReportRequestDetails';
 export * from './EquifaxReportRunning';
+export * from './EquifaxReportsApplyOptions';
 export * from './EquifaxReportsScoreSeekerOptions';
 export * from './EquifaxScoreSeekerDetails';

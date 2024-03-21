@@ -1,8 +1,12 @@
 import { EquifaxReportRequestDetailsSchema } from '@/components';
 // TODO: this EquifaxReportMethodEnum once the BE part is ready.
+import { BaseDrawer } from '@/components';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
 import { EquifaxReportMethodEnum } from '@/types';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Typography } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -85,5 +89,70 @@ export const WithoutScoreseeker: Story = {
 export const WithScoreseeker: Story = {
   args: {
     isScoreseeker: true,
+  },
+};
+
+export const Drawer: Story = {
+  decorators: [
+    (Story: StoryFn) => {
+      const methods = useForm<EquifaxReportRequestDetails>({
+        defaultValues: {
+          reportRequestDetails: {
+            reportMethod: EquifaxReportMethodEnum.PersonalDetails,
+            currentAddress: {
+              placeId: undefined,
+              streetNumber: '',
+              streetName: '',
+              streetType: '',
+              suburb: '',
+              state: '',
+              postcode: '',
+              fullAddress: undefined,
+            },
+            previousAddress: {
+              placeId: undefined,
+              streetNumber: '',
+              streetName: '',
+              streetType: '',
+              suburb: '',
+              state: '',
+              postcode: '',
+              fullAddress: undefined,
+            },
+          },
+        },
+        resolver: zodResolver(reportRequestDetailsSchema),
+        mode: 'onChange',
+      });
+
+      const [open, close, isOpen] = useModal(Modal.EquifaxEnableIntegrationModal);
+
+      return (
+        <FormProvider {...methods}>
+          <Button component="button" variant="contained" color="primary" onClick={open}>
+            <Typography variant="button">Request Details</Typography>
+          </Button>
+
+          <BaseDrawer
+            open={isOpen}
+            title={'Request Details'}
+            onClose={() => close()}
+            secondaryAction={{
+              text: 'Cancel',
+              onClick: () => close(),
+              buttonProps: {
+                variant: 'light',
+              },
+            }}
+            PaperProps={{ sx: { maxWidth: 630, width: '100%' } }}
+          >
+            <Story />
+          </BaseDrawer>
+        </FormProvider>
+      );
+    },
+  ],
+  args: {
+    breakPoints: { xs: 12, sm: 6 },
   },
 };

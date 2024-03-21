@@ -1,10 +1,15 @@
-import { AddressFieldFormSchemaType, FieldWrapper, MaskedNumberField } from '@/components';
+import { AddressFieldFormSchemaType, FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
 import { stateOptions } from '@/constants';
 import { Autocomplete, Grid, TextField } from '@mui/material';
 import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const ManualAddressForm = ({ name }: { name: string }) => {
+export interface ManualAddressFormProps {
+  name: string;
+  breakPoints?: LayoutGridProps;
+}
+
+export const ManualAddressForm = ({ name, breakPoints = { xs: 12, sm: 6, md: 3 } }: ManualAddressFormProps) => {
   const {
     formState: { errors },
     control,
@@ -34,7 +39,7 @@ export const ManualAddressForm = ({ name }: { name: string }) => {
 
   return (
     <Grid container columnSpacing={3} rowSpacing={1}>
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'streetNumber'}
           label={'Street Number'}
@@ -44,7 +49,7 @@ export const ManualAddressForm = ({ name }: { name: string }) => {
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'streetName'}
           label={'Street Name'}
@@ -54,7 +59,7 @@ export const ManualAddressForm = ({ name }: { name: string }) => {
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'streetType'}
           label={'Street Type'}
@@ -64,7 +69,7 @@ export const ManualAddressForm = ({ name }: { name: string }) => {
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'suburb'}
           label={'Suburb'}
@@ -74,7 +79,7 @@ export const ManualAddressForm = ({ name }: { name: string }) => {
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'state'}
           label={'State'}
@@ -101,7 +106,7 @@ export const ManualAddressForm = ({ name }: { name: string }) => {
         />
       </Grid>
 
-      <Grid item xs={12} sm={6} md={3}>
+      <Grid item {...breakPoints}>
         <FieldWrapper
           fieldId={'postcode'}
           label={'Postcode'}

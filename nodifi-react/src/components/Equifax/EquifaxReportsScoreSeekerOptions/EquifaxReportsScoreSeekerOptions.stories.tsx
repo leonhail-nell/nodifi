@@ -1,7 +1,13 @@
-import { EquifaxReportsScoreSeekerOptionsSchema } from '@/components';
-import { EquifaxPermissionTypeEnum, EquifaxScorecardIDsEnum } from '@/types';
-import { EquifaxEnumsScoreSeekerReportType } from '@/types/enums';
+import { BaseDrawer, EquifaxReportsScoreSeekerOptionsSchema } from '@/components';
+import { Modal } from '@/constants';
+import { useModal } from '@/hooks';
+import {
+  EquifaxEnumsFormRequestPermissionType,
+  EquifaxEnumsFormRequestScoreSeekerReportType,
+  EquifaxEnumsInterfaceScoreCard,
+} from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Button, Typography } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -20,13 +26,13 @@ const meta = {
       const methods = useForm<EquifaxReportsScoreSeekerOptions>({
         defaultValues: {
           scoreSeekerOptions: {
-            reportType: EquifaxEnumsScoreSeekerReportType.WhatIf,
+            reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
             accountType: 'AL',
-            permissionType: EquifaxPermissionTypeEnum.ConsumerCommercial,
+            permissionType: EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
             scorecardIds: [
-              EquifaxScorecardIDsEnum.OneScore,
-              EquifaxScorecardIDsEnum.Comprehensive,
-              EquifaxScorecardIDsEnum.NegativeData,
+              EquifaxEnumsInterfaceScoreCard.OneScore,
+              EquifaxEnumsInterfaceScoreCard.Comprehensive,
+              EquifaxEnumsInterfaceScoreCard.Negative,
             ],
           },
         },
@@ -54,7 +60,57 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  args: {},
+};
+
+export const Drawer: Story = {
+  decorators: [
+    (Story: StoryFn) => {
+      const methods = useForm<EquifaxReportsScoreSeekerOptions>({
+        defaultValues: {
+          scoreSeekerOptions: {
+            reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
+            accountType: 'AL',
+            permissionType: EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
+            scorecardIds: [
+              EquifaxEnumsInterfaceScoreCard.OneScore,
+              EquifaxEnumsInterfaceScoreCard.Comprehensive,
+              EquifaxEnumsInterfaceScoreCard.Negative,
+            ],
+          },
+        },
+        resolver: zodResolver(scoreSeekerOptionsSchema),
+        mode: 'onChange',
+      });
+
+      const [open, close, isOpen] = useModal(Modal.EquifaxEnableIntegrationModal);
+
+      return (
+        <FormProvider {...methods}>
+          <Button component="button" variant="contained" color="primary" onClick={open}>
+            <Typography variant="button">Score Seeker</Typography>
+          </Button>
+
+          <BaseDrawer
+            open={isOpen}
+            title={'Score Seeker'}
+            onClose={() => close()}
+            secondaryAction={{
+              text: 'Cancel',
+              onClick: () => close(),
+              buttonProps: {
+                variant: 'light',
+              },
+            }}
+            PaperProps={{ sx: { maxWidth: 630 } }}
+          >
+            <Story />
+          </BaseDrawer>
+        </FormProvider>
+      );
+    },
+  ],
   args: {
-    isScoreseeker: true,
+    breakPoints: { xs: 12, sm: 6 },
   },
 };

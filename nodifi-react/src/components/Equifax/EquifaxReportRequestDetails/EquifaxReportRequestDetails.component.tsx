@@ -4,6 +4,7 @@ import {
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
+  LayoutGridProps,
   ToggleButtonField,
 } from '@/components';
 import { DateFormat, GenderOptions } from '@/constants';
@@ -12,15 +13,20 @@ import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { sub } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';
+
 export type EquifaxReportRequestDetails = {
   reportRequestDetails: EquifaxReportRequestDetailsSchemaType;
 };
 
 export interface EquifaxReportRequestDetailsProps {
-  isScoreseeker: boolean;
+  isScoreseeker?: boolean;
+  breakPoints?: LayoutGridProps;
 }
 
-export const EquifaxReportRequestDetails = ({ isScoreseeker = false }: EquifaxReportRequestDetailsProps) => {
+export const EquifaxReportRequestDetails = ({
+  isScoreseeker = false,
+  breakPoints = { xs: 12, sm: 6, md: 3 },
+}: EquifaxReportRequestDetailsProps) => {
   const {
     formState: { errors },
     register,
@@ -34,7 +40,7 @@ export const EquifaxReportRequestDetails = ({ isScoreseeker = false }: EquifaxRe
 
   return (
     <Stack>
-      <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+      <LayoutGrid spacing={2} breakPoints={breakPoints}>
         {!isScoreseeker && (
           <FieldWrapper
             fieldId={'reportMethod'}
@@ -65,7 +71,7 @@ export const EquifaxReportRequestDetails = ({ isScoreseeker = false }: EquifaxRe
       </LayoutGrid>
 
       {reportMethod === EquifaxReportMethodEnum.PersonalDetails && (
-        <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
+        <LayoutGrid spacing={2} breakPoints={breakPoints}>
           <FieldWrapper
             fieldId={'firstname'}
             label={'First Name *'}
@@ -157,6 +163,7 @@ export const EquifaxReportRequestDetails = ({ isScoreseeker = false }: EquifaxRe
               fieldId="currentAddress"
               name="reportRequestDetails.currentAddress"
               label={'Current Address'}
+              breakPoints={breakPoints}
             />
           </LayoutGridItem>
 
@@ -165,6 +172,7 @@ export const EquifaxReportRequestDetails = ({ isScoreseeker = false }: EquifaxRe
               fieldId="previousAddress"
               name="reportRequestDetails.previousAddress"
               label={'Previous Address'}
+              breakPoints={breakPoints}
             />
           </LayoutGridItem>
         </LayoutGrid>

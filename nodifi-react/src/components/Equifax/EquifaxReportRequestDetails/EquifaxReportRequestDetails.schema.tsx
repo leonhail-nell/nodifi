@@ -7,7 +7,7 @@ import { t } from 'i18next';
 import z from 'zod';
 export const EquifaxReportRequestDetailsSchema = z.object({
   reportMethod: z.nativeEnum(EquifaxReportMethodEnum, { required_error: 'Report Method is required' }),
-  fileNumber: z.string(),
+  fileNumber: z.string().optional(),
   firstname: z.string().min(1, { message: 'First name is required' }),
   middlename: z.string(),
   lastname: z.string().min(1, { message: 'Last name is required' }),

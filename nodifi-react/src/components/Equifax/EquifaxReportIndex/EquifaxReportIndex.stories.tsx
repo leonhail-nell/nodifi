@@ -27,7 +27,7 @@ export const Default: Story = {
   args: {},
   parameters: {
     mocks: [
-      http.get('/equifax-reports', () => {
+      http.get('/equifax', () => {
         return HttpResponse.json(equifaxReports);
       }),
     ],

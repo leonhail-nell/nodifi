@@ -8,7 +8,7 @@ import {
   PageTitle,
 } from '@/components';
 import { LenderResultsLogo, Modal } from '@/constants';
-import { useCurrentUser, useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
+import { useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
 import { EquifaxThemeProvider } from '@/themes';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
@@ -17,17 +17,13 @@ import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
 export const EquifaxPage = () => {
   const [tabValue, setTabValue] = useState('1');
   const [open, close] = useModal(Modal.EquifaxEnableIntegrationModal);
-  const { data: currentUser, isSuccess: isCurrentUserSuccess } = useCurrentUser();
-  const { data: groupData, isSuccess: isEquifaxCheckSuccess } = useEquifaxCheck(
-    currentUser?.user.defaultGroup?.id,
-    isCurrentUserSuccess
-  );
+  const { data: equifaxCheck, isSuccess: isEquifaxCheckSuccess } = useEquifaxCheck();
   const enableEquifax = useEquifaxEnable();
-  const canUseEquifax = useMemo(() => groupData?.canUseEquifax, [groupData?.canUseEquifax]);
+  const canUseEquifax = useMemo(() => equifaxCheck?.enabled, [equifaxCheck?.enabled]);
 
   const handleSave = async () => {
-    if (groupData) {
-      await enableEquifax.mutateAsync(groupData.id);
+    if (equifaxCheck) {
+      await enableEquifax.mutateAsync();
       close();
     }
   };

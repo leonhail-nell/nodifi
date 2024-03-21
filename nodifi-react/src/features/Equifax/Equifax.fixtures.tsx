@@ -229,3 +229,64 @@ export const equifaxUserDataNotEnabled = {
     afterCreateCallbacks: [null],
   },
 };
+
+export const equifaxScoreSeekerReport = {
+  id: '1234567',
+  reportType: 'Score Seeker',
+  description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+  status: 'Running',
+  equifaxId: null,
+  createdAt: '2024-03-19T16:26:24+10:30',
+};
+
+export const equifaxScoreSeekerReportComplete = {
+  id: '1234567',
+  reportType: 'Score Seeker',
+  description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+  status: 'Complete',
+  equifaxId: null,
+  createdAt: '2024-03-19T16:26:24+10:30',
+  response: {
+    reportType: 'What If',
+    accountType: 'Personal Loan (fixed term)',
+    ammountRequired: {
+      value: '55000.00',
+      currency: '$55,000.00',
+    },
+    scorecards: [
+      {
+        scoreCardId: 'One Score',
+        riskOdd: 44.02,
+        score: 800,
+      },
+      {
+        scoreCardId: 'Comprehensive',
+        riskOdd: 44.02,
+        score: 800,
+      },
+      {
+        scoreCardId: 'Negative',
+        riskOdd: 44.02,
+        score: -100,
+      },
+    ],
+    fileNumber: 'ABCDEF123456',
+    user: 'Joe Broker',
+    date: '2023-07-24 16:05:51',
+    reference: 'ABCDEF123456',
+  },
+};
+
+export const equifaxScoreSeekerReportError = {
+  id: '1234567',
+  reportType: 'Score Seeker',
+  description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+  status: 'Failed',
+  equifaxId: null,
+  createdAt: '2024-03-19T16:26:24+10:30',
+  response: {
+    title: 'No Report Returned.',
+    description: "A file was not found for the details requested. Please check John Smith's details and try again.",
+    errorCode: 'Error ABC123',
+  },
+};

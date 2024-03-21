@@ -1,5 +1,6 @@
 import { EquifaxReportIndexFilter, Motion, SearchField } from '@/components';
 import {
+  DateFormat,
   EQUIFAX_FILTER_REPORT_DEFAULT_VALUE,
   EQUIFAX_FILTER_USER_DEFAULT_VALUE,
   LoadingStatus,
@@ -174,7 +175,7 @@ export const EquifaxReportIndex = () => {
                   />
                 </TableCell>
                 <TableCell>
-                  <Typography variant="small">{report.createdAt}</Typography>
+                  <Typography variant="small">{format(report.createdAt, DateFormat.DAY_MONTH_YEAR_TIME)}</Typography>
                 </TableCell>
                 <TableCell align="right">
                   {report.status === EquifaxEnumsStatus.Complete && (

@@ -1,12 +1,11 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useEquifaxCheck = (id?: string, enabled: boolean = false) => {
+export const useEquifaxCheck = () => {
   const { client } = useHttpClientContext();
 
-  return useQuery({
+  return useQuery<App.Data.FeatureStatusData>({
     queryKey: ['useEquifaxCheck'],
-    queryFn: () => client.get<App.Data.Groups.GroupData, unknown>(`equifax/group/${id}/check`),
-    enabled: !!id && !!enabled,
+    queryFn: () => client.get(`equifax/group/check`),
   });
 };

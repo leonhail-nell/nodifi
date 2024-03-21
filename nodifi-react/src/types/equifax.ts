@@ -4,21 +4,12 @@ export interface EquifaxBaseProps {
   canUseEquifax?: boolean;
 }
 
-export const EquifaxPermissionTypeEnum = {
-  ConsumerCommercial: 'Consumer + Commercial',
-  CommercialConsumer: 'Commercial + Consumer',
-} as const;
-export type KeyOfEquifaxPermissionTypeEnum = keyof typeof EquifaxPermissionTypeEnum;
-export type TypeOfEquifaxPermissionTypeEnum = (typeof EquifaxPermissionTypeEnum)[KeyOfEquifaxPermissionTypeEnum];
-
-export const EquifaxScorecardIDsEnum = {
-  OneScore: 'One Score',
-  Comprehensive: 'Comprehensive',
-  NegativeData: 'Negative Data',
-  Veda: 'Veda 1.1',
-} as const;
-export type KeyOfEquifaxScorecardIDsEnum = keyof typeof EquifaxScorecardIDsEnum;
-export type TypeOfEquifaxScorecardIDsEnum = (typeof EquifaxScorecardIDsEnum)[KeyOfEquifaxScorecardIDsEnum];
+export type EquifaxFilters = {
+  reportType?: string;
+  user?: string;
+  dateFrom?: string;
+  dateTo?: string;
+};
 
 export const EquifaxConsumerAccountTypeEnum = {
   AL: 'AL',
@@ -52,13 +43,6 @@ export type KeyOfEquifaxCommercialAccountTypeEnum = keyof typeof EquifaxCommerci
 export type TypeOfEquifaxCommercialAccountTypeEnum =
   (typeof EquifaxCommercialAccountTypeEnum)[KeyOfEquifaxCommercialAccountTypeEnum];
 
-export const EquifaxReportMethodEnum = {
-  PersonalDetails: 'Personal Details',
-  FileNumber: 'File Number',
-} as const;
-export type KeyOfEquifaxReportMethodEnum = keyof typeof EquifaxReportMethodEnum;
-export type TypeOfEquifaxReportMethodEnum = (typeof EquifaxReportMethodEnum)[KeyOfEquifaxReportMethodEnum];
-
 export const equifaxConsumerAccountTypeOptions = [
   { value: EquifaxConsumerAccountTypeEnum.AL, label: 'Auto Loan' },
   { value: EquifaxConsumerAccountTypeEnum.BF, label: 'Buy Now Pay Later Facility' },
@@ -85,15 +69,15 @@ export const equifaxCommercialAccountTypeOptions = [
   { value: EquifaxCommercialAccountTypeEnum.D, label: 'Dealership' },
 ];
 
+export const EquifaxReportMethodEnum = {
+  PersonalDetails: 'Personal Details',
+  FileNumber: 'File Number',
+} as const;
+export type KeyOfEquifaxReportMethodEnum = keyof typeof EquifaxReportMethodEnum;
+export type TypeOfEquifaxReportMethodEnum = (typeof EquifaxReportMethodEnum)[KeyOfEquifaxReportMethodEnum];
+
 export const consentAndReportOptionsOptions = [
-  'I have optained written consent to access this individuals credit file on their behalf.',
+  'I have obtained written consent to access this individuals credit file on their behalf.',
   'Consent obtained to include consumer and Commercial data',
   'Include trading history (+$10)',
 ];
-
-export type EquifaxFilters = {
-  reportType?: string;
-  user?: string;
-  dateFrom?: string;
-  dateTo?: string;
-};

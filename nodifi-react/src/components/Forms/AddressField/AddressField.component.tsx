@@ -3,6 +3,7 @@ import {
   AddressFieldFormSchemaType,
   FieldWrapper,
   FieldWrapperProps,
+  LayoutGridProps,
   ManualAddressForm,
 } from '@/components';
 import { Button, FormHelperText } from '@mui/material';
@@ -13,9 +14,15 @@ const ADDRESS_FIELD_DEFAULT = 'address';
 
 export interface AddressFieldProps extends FieldWrapperProps {
   name?: string;
+  breakPoints?: LayoutGridProps;
 }
 
-export const AddressField = ({ name = ADDRESS_FIELD_DEFAULT, label = 'Address', ...rest }: AddressFieldProps) => {
+export const AddressField = ({
+  name = ADDRESS_FIELD_DEFAULT,
+  label = 'Address',
+  breakPoints,
+  ...rest
+}: AddressFieldProps) => {
   const [manualEntry, setManualEntry] = useState(false);
   const { watch, setValue } = useFormContext<{ [key: string]: AddressFieldFormSchemaType }>();
 
@@ -44,7 +51,7 @@ export const AddressField = ({ name = ADDRESS_FIELD_DEFAULT, label = 'Address', 
       renderField={() => (
         <>
           {manualEntry ? (
-            <ManualAddressForm name={name} />
+            <ManualAddressForm name={name} breakPoints={breakPoints} />
           ) : (
             <AddressAutocomplete
               addressUpdate={addressUpdate}

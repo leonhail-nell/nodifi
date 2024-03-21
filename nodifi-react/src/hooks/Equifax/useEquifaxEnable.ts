@@ -7,8 +7,8 @@ export const useEquifaxEnable = () => {
 
   return useMutation({
     mutationKey: ['useEquifaxEnable'],
-    mutationFn: (id: string) => {
-      return client.patch<App.Data.Groups.GroupData, null>(`equifax/group/${id}/enable`);
+    mutationFn: () => {
+      return client.patch<App.Data.FeatureStatusData, null>(`equifax/group/enable`);
     },
     onSuccess: (data) => {
       queryClient.setQueryData(['useEquifaxCheck'], data);

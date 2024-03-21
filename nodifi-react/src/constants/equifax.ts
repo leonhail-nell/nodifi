@@ -9,6 +9,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
     title: 'Score Seeker',
     type: 'vertical',
     description: 'Small summary report that only returns credit scores.',
+    route: 'score-seeker',
     icon: Star,
     chip: {
       label: '$2.37',
