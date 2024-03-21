@@ -1,16 +1,21 @@
 import { BaseDrawer, EntitySearch } from '@/components';
 import { Modal } from '@/constants';
-import { useEntities, useModal } from '@/hooks';
+import { useChangePrimaryBorrower, useCommercialEntities, useModal } from '@/hooks';
+import { useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 
-export interface EntitySearchDrawerProps {
-  selectExistingEntity: (business: App.Data.Applications.BusinessData) => void;
-}
-
-export const EntitySearchDrawer = ({ selectExistingEntity }: EntitySearchDrawerProps) => {
+export const EntitySearchDrawer = () => {
   const { application } = useParams();
-  const { data: existingEntities } = useEntities(application);
+  const { data: existingEntities } = useCommercialEntities(application);
+  const changePrimaryBorrower = useChangePrimaryBorrower(application);
   const [, close, isOpen] = useModal(Modal.ExistingEntitiesDrawer);
+
+  const changeSelectedEntities = useCallback(
+    (selectedEntity: App.ApplicationForms.Data.Responses.BusinessData) => {
+      changePrimaryBorrower.mutate(selectedEntity.id, { onSuccess: () => close() });
+    },
+    [changePrimaryBorrower, close]
+  );
 
   return (
     <BaseDrawer
@@ -27,7 +32,7 @@ export const EntitySearchDrawer = ({ selectExistingEntity }: EntitySearchDrawerP
       }}
       disableContentPadding
     >
-      <EntitySearch entities={existingEntities} onClick={selectExistingEntity} />
+      <EntitySearch entities={existingEntities} onClick={changeSelectedEntities} />
     </BaseDrawer>
   );
 };

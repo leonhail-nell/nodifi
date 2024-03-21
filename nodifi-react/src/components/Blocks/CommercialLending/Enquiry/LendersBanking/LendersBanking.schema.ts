@@ -9,9 +9,9 @@ export const lenderInfoSchema = z.object({
 export const lendersBankingSchema = z.object({
   primaryBank: lenderInfoSchema.nullable(),
   otherLenders: z.array(lenderInfoSchema),
-  tenureWithPrimaryBank: z.string(),
-  financialConduct: z.nativeEnum(EnumsCommercialLendingConductRating).or(z.undefined()),
-  atoConduct: z.nativeEnum(EnumsCommercialLendingConductRating).or(z.undefined()),
+  yearsWithPrimaryBank: z.string(),
+  financialConduct: z.nativeEnum(EnumsCommercialLendingConductRating).or(z.null()),
+  atoConduct: z.nativeEnum(EnumsCommercialLendingConductRating).or(z.null()),
 });
 
 export type LendersBankingSchemaType = z.infer<typeof lendersBankingSchema>;

@@ -1,4 +1,4 @@
-import { BusinessDataFactory } from '@/utils/Factories';
+import { CommercialEntityDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialEntityDataFactory';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntitySearch } from './EntitySearch.component';
@@ -35,7 +35,7 @@ export const WithoutData: Story = {
 
 export const WithData: Story = {
   args: {
-    entities: BusinessDataFactory.createMany(5),
+    entities: CommercialEntityDataFactory.createMany(5),
     onClick: () => {},
   },
 };

@@ -1,4 +1,5 @@
 import { BoxProps } from '@mui/material';
+import { Content } from '@tiptap/react';
 import { Ref } from 'react';
 
 export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
@@ -7,5 +8,5 @@ export interface TextEditorFieldProps extends Omit<BoxProps, 'onChange'> {
   onBlur?: () => void;
   onChange?: (value: string) => void;
   ref?: Ref<HTMLDivElement>;
-  value?: string;
+  value?: Content;
 }

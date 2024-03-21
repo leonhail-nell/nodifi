@@ -37,6 +37,9 @@ i18n.use(initReactI18next).init({
         string: {
           phone: 'Invalid phone number',
         },
+        autocomplete: {
+          keyContact: 'You must select an existing person to add as a key contact',
+        },
       },
     },
   },

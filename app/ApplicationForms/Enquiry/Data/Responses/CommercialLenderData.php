@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Enquiry\Data\Responses;
 
+use App\ApplicationForms\Enquiry\Requests\UpdateEnquiryRequest;
 use App\Data\Data;
 use App\Models\Application\Lender;
 
@@ -19,7 +20,7 @@ class CommercialLenderData extends Data
     {
         return new static(
             $otherLender,
-            $otherLender,
+            UpdateEnquiryRequest::OTHER_LENDER_VALUE
         );
     }
 
@@ -27,7 +28,7 @@ class CommercialLenderData extends Data
     {
         return new static(
             $lender->name,
-            (string) $lender->id ?: $lender->name,
+            (string) $lender->id ?: UpdateEnquiryRequest::OTHER_LENDER_VALUE,
         );
     }
 }

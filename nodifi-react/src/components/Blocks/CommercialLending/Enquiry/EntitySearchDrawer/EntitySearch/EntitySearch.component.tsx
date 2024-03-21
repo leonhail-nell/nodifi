@@ -1,24 +1,25 @@
 import { FieldWrapper } from '@/components';
+import { filterCommercialEntities, getBusinessPrimaryLabel, getBusinessSecondaryLabel } from '@/utils';
 import { Divider, ListItem, ListItemButton, ListItemText, Stack, TextField } from '@mui/material';
 import { memo, useMemo, useState } from 'react';
 
 export interface EntitySearchProps {
-  entities?: App.Data.Applications.BusinessData[];
-  onClick: (business: App.Data.Applications.BusinessData) => void;
+  entities?: App.ApplicationForms.Data.Responses.BusinessData[];
+  onClick: (business: App.ApplicationForms.Data.Responses.BusinessData) => void;
 }
 
 export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
   const [filter, setFilter] = useState('');
 
-  const EntityRow = memo(({ row }: { row: App.Data.Applications.BusinessData }) => {
+  const EntityRow = memo(({ row }: { row: App.ApplicationForms.Data.Responses.BusinessData }) => {
     return (
       <ListItem disablePadding>
         <ListItemText
-          primary={row.registeredBusinessName}
+          primary={getBusinessPrimaryLabel(row)}
           primaryTypographyProps={{
             variant: 'body2',
           }}
-          secondary={`${row.kind?.name} • Abn: ${row.abnNumber}`}
+          secondary={getBusinessSecondaryLabel(row)}
           secondaryTypographyProps={{
             variant: 'body1',
           }}
@@ -28,17 +29,7 @@ export const EntitySearch = ({ entities, onClick }: EntitySearchProps) => {
   });
 
   const filterEntities = useMemo(() => {
-    return (
-      entities?.filter((item: App.Data.Applications.BusinessData) => {
-        const sanitise = (value: string | undefined) => value?.trim()?.toLocaleLowerCase() ?? '';
-
-        const abnContains = item.abnNumber.replaceAll(' ', '')?.includes(filter.replaceAll(' ', ''));
-        const businessContains = sanitise(item.registeredBusinessName)?.includes(sanitise(filter));
-        const typeContains = sanitise(item?.kind?.name)?.includes(sanitise(filter));
-
-        return abnContains || businessContains || typeContains;
-      }) ?? []
-    );
+    return entities?.filter((item) => filterCommercialEntities(item, filter)) ?? [];
   }, [entities, filter]);
 
   return (

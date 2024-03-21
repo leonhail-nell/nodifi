@@ -43,7 +43,7 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
                     onChange(data?.value);
                   }}
                   value={typeOptions.find((o) => o.value === value) ?? null}
-                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  isOptionEqualToValue={(option, value) => option.label === value.label}
                   options={typeOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />

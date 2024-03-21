@@ -7,19 +7,21 @@ import {
   MaskedNumberField,
 } from '@/components';
 import { conductRatingOptions } from '@/constants';
-import { useLenders } from '@/hooks';
+import { useCommercialLenders } from '@/hooks';
 import { Autocomplete, FilterOptionsState, Stack, TextField, Typography, createFilterOptions } from '@mui/material';
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+
+export type LendersBanking = {
+  lendersBanking: LendersBankingSchemaType;
+};
 
 export const LendersBanking = () => {
   const {
     formState: { errors },
     control,
-  } = useFormContext<LendersBankingSchemaType>();
-  const { data: lenders } = useLenders();
-
-  const lenderOptions = useMemo(() => lenders?.map((l) => ({ label: l.name, value: l.slug })) ?? [], [lenders]);
+  } = useFormContext<{ lendersBanking: LendersBankingSchemaType }>();
+  const { data: lenders } = useCommercialLenders();
 
   const filter = createFilterOptions<LenderOptionType>();
   const filterOptions = useCallback(
@@ -28,7 +30,7 @@ export const LendersBanking = () => {
 
       if (params.inputValue !== '') {
         filtered.push({
-          value: params.inputValue,
+          value: 'other',
           label: params.inputValue,
         });
       }
@@ -49,12 +51,12 @@ export const LendersBanking = () => {
             fieldId={'primaryBank'}
             label={'Primary Bank'}
             tooltip={'Nominate the lender(s) where the client has their main business trading accounts and facilities.'}
-            error={!!errors?.primaryBank}
-            errorMessage={errors.primaryBank?.message}
+            error={!!errors?.lendersBanking?.primaryBank}
+            errorMessage={errors?.lendersBanking?.primaryBank?.message}
             renderField={(error) => (
               <Controller
                 control={control}
-                name={'primaryBank'}
+                name={'lendersBanking.primaryBank'}
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     id={'primaryBank'}
@@ -63,7 +65,7 @@ export const LendersBanking = () => {
                     }}
                     value={value}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
-                    options={lenderOptions}
+                    options={lenders ?? []}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     filterOptions={(options, params) => filterOptions(options, params)}
                     selectOnFocus
@@ -78,17 +80,18 @@ export const LendersBanking = () => {
 
         <LayoutGridItem xs={12} md={4}>
           <FieldWrapper
-            fieldId={'tenureWithPrimaryBank'}
+            fieldId={'yearsWithPrimaryBank'}
             label={'Tenure with Primary Bank'}
             tooltip={'Number of consecutive years the client has banked with their primary lender.'}
-            error={!!errors?.tenureWithPrimaryBank}
-            errorMessage={errors.tenureWithPrimaryBank?.message}
+            error={!!errors?.lendersBanking?.yearsWithPrimaryBank}
+            errorMessage={errors?.lendersBanking?.yearsWithPrimaryBank?.message}
             renderField={(error) => (
               <MaskedNumberField
-                id={'tenureWithPrimaryBank'}
-                name={'tenureWithPrimaryBank'}
+                id={'yearsWithPrimaryBank'}
+                name={'lendersBanking.yearsWithPrimaryBank'}
                 control={control}
                 error={error}
+                maxValue={100}
               />
             )}
           />
@@ -100,12 +103,12 @@ export const LendersBanking = () => {
             fieldId={'otherLenders'}
             label={'Other Lenders'}
             tooltip={'Nominate any other lenders for the business outside their primary lender.'}
-            error={!!errors?.otherLenders}
-            errorMessage={errors.otherLenders?.message}
+            error={!!errors?.lendersBanking?.otherLenders}
+            errorMessage={errors?.lendersBanking?.otherLenders?.message}
             renderField={(error) => (
               <Controller
                 control={control}
-                name={'otherLenders'}
+                name={'lendersBanking.otherLenders'}
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     id={'otherLenders'}
@@ -114,8 +117,8 @@ export const LendersBanking = () => {
                       onChange(data);
                     }}
                     value={value ?? []}
-                    isOptionEqualToValue={(option, value) => option.value === value.value}
-                    options={lenderOptions}
+                    isOptionEqualToValue={(option, value) => option.label === value.label}
+                    options={lenders ?? []}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     filterOptions={(options, params) => filterOptions(options, params)}
                     multiple
@@ -136,12 +139,12 @@ export const LendersBanking = () => {
           tooltip={
             "Describe the conduct of the client's accounts and loans (very poor, poor, average, good, excellent). For example, 'Excellent Conduct' would indicate no account overdrawings, no loan arrears and no late repayments on any facilities."
           }
-          error={!!errors.financialConduct}
-          errorMessage={errors.financialConduct?.message}
+          error={!!errors?.lendersBanking?.financialConduct}
+          errorMessage={errors?.lendersBanking?.financialConduct?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'financialConduct'}
+              name={'lendersBanking.financialConduct'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'financialConduct'}
@@ -164,12 +167,12 @@ export const LendersBanking = () => {
           tooltip={
             'Document the current ATO position. Are all payments up to date (GST, BAS etc) or do any payment plans exist?'
           }
-          error={!!errors.atoConduct}
-          errorMessage={errors.atoConduct?.message}
+          error={!!errors?.lendersBanking?.atoConduct}
+          errorMessage={errors?.lendersBanking?.atoConduct?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'atoConduct'}
+              name={'lendersBanking.atoConduct'}
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'atoConduct'}

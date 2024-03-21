@@ -3,11 +3,15 @@ import { Grid } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 import { QuestionnaireBlockSchemaType } from './QuestionnaireBlock.schema';
 
+export type QuestionnaireBlock = {
+  questionBlock: QuestionnaireBlockSchemaType;
+};
+
 export const QuestionnaireBlock = () => {
   const {
     formState: { errors },
     control,
-  } = useFormContext<QuestionnaireBlockSchemaType>();
+  } = useFormContext<{ questionBlock: QuestionnaireBlockSchemaType }>();
 
   return (
     <PageContainer>
@@ -19,7 +23,7 @@ export const QuestionnaireBlock = () => {
           renderField={(error) => (
             <Controller
               control={control}
-              name={'initialRequirements'}
+              name={'questionBlock.initialRequirements'}
               render={({ field: { onChange, onBlur, ref, ...field } }) => (
                 <TextEditorField
                   {...field}
@@ -44,7 +48,7 @@ export const QuestionnaireBlock = () => {
           renderField={(error) => (
             <Controller
               control={control}
-              name={'customerBackground'}
+              name={'questionBlock.customerBackground'}
               render={({ field: { onChange, onBlur, ref, ...field } }) => (
                 <TextEditorField
                   {...field}
@@ -69,7 +73,7 @@ export const QuestionnaireBlock = () => {
           renderField={(error) => (
             <Controller
               control={control}
-              name={'businessStrategy'}
+              name={'questionBlock.businessStrategy'}
               render={({ field: { onChange, onBlur, ref, ...field } }) => (
                 <TextEditorField
                   {...field}
@@ -92,10 +96,15 @@ export const QuestionnaireBlock = () => {
             data-testid={'questionnaire-number-of-employees'}
             fieldId={'numberOfEmployees'}
             label={'Number of Employees'}
-            error={!!errors?.numberOfEmployees}
-            errorMessage={errors.numberOfEmployees?.message}
+            error={!!errors?.questionBlock?.numberOfEmployees}
+            errorMessage={errors?.questionBlock?.numberOfEmployees?.message}
             renderField={(error) => (
-              <MaskedNumberField id={'numberOfEmployees'} name={'numberOfEmployees'} control={control} error={error} />
+              <MaskedNumberField
+                id={'numberOfEmployees'}
+                name={'questionBlock.numberOfEmployees'}
+                control={control}
+                error={error}
+              />
             )}
           />
         </Grid>

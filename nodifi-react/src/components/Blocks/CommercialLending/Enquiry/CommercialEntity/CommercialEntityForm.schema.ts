@@ -1,4 +1,4 @@
-import { NodifiEnumKindsBusiness } from '@/types/enums';
+import { EnumsCommercialLendingAnzsicDescription, NodifiEnumKindsBusiness } from '@/types/enums';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -6,7 +6,7 @@ import { addressFieldFormSchema } from '../../../../Forms/AddressField/AddressFi
 
 export const commercialEntityFormSchema = z.object({
   id: z.string(),
-  entityType: z.nativeEnum(NodifiEnumKindsBusiness, { required_error: 'Entity type is required' }),
+  entityType: z.nativeEnum(NodifiEnumKindsBusiness, { required_error: 'Entity type is required' }).or(z.null()),
   abn: z
     .string()
     .min(11, { message: t('maskedNumber.abn', { ns: 'fields' }) })
@@ -17,7 +17,7 @@ export const commercialEntityFormSchema = z.object({
     .or(z.literal('')),
   legalEntityName: z.string(),
   businessName: z.string(),
-  industry: z.string(),
+  industry: z.nativeEnum(EnumsCommercialLendingAnzsicDescription).or(z.null()),
   address: addressFieldFormSchema.partial(),
   website: z.string(),
   abnRegistrationDate: z

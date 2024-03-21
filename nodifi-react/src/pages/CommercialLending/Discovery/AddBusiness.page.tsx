@@ -27,7 +27,7 @@ export const AddBusiness = () => {
       acn: '',
       legalEntityName: '',
       businessName: '',
-      industry: '',
+      industry: null,
       address: {
         placeId: undefined,
         streetNumber: '',

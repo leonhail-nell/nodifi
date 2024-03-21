@@ -11,9 +11,8 @@ import {
   QuestionnaireBlock,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useKeyContacts, useModal, usePrimaryBorrower } from '@/hooks';
+import { useEnquiry, useModal, useUpdateEnquiry } from '@/hooks';
 import { EnquiryFormSchemaType, enquirySchema } from '@/pages';
-import { NodifiBrokerBibleEnumsIndustry, NodifiEnumKindsBusiness } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -23,49 +22,18 @@ export const EnquiryIndex = () => {
   const { application } = useParams();
   const navigate = useNavigate();
 
-  const {
-    data: keyContacts,
-    isLoading: isKeyContactsLoading,
-    isSuccess: isKeyContactsSuccess,
-    isError: isKeyContactsError,
-  } = useKeyContacts(application);
-  const { data: primaryBorrower, isSuccess: isPrimaryBorrowerSuccess } = usePrimaryBorrower(application);
+  const { data: enquiry, isSuccess: isEnquirySuccess, isLoading: isEnquiryLoading } = useEnquiry(application);
+  const updateEnquiry = useUpdateEnquiry(application);
 
   const methods = useForm<EnquiryFormSchemaType, EnquiryFormSchemaType>({
     resolver: zodResolver(enquirySchema),
     defaultValues: {
-      keyContacts: [],
-      activeBorrower: {
-        id: primaryBorrower?.id ?? '',
-        entityType: NodifiEnumKindsBusiness.Company,
-        abn: primaryBorrower?.abnNumber ?? '',
-        acn: primaryBorrower?.acnNumber ?? '',
-        legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
-        businessName: primaryBorrower?.registeredBusinessName ?? '',
-        industry: NodifiBrokerBibleEnumsIndustry.Accounting,
-        address: {
-          placeId: undefined,
-          streetNumber: undefined,
-          streetName: undefined,
-          streetType: undefined,
-          suburb: undefined,
-          state: undefined,
-          postcode: undefined,
-          fullAddress: primaryBorrower?.address,
-        },
-        website: primaryBorrower?.id ?? '',
-        abnRegistrationDate: null,
-        gstRegistrationDate: null,
-        businessNotes: '',
-        spvPurpose: '',
-        selectExisting: false,
-      },
       lendersBanking: {
         primaryBank: null,
         otherLenders: [],
-        tenureWithPrimaryBank: '',
-        financialConduct: undefined,
-        atoConduct: undefined,
+        yearsWithPrimaryBank: '',
+        financialConduct: null,
+        atoConduct: null,
       },
       questionBlock: {
         initialRequirements: '',
@@ -74,105 +42,52 @@ export const EnquiryIndex = () => {
         numberOfEmployees: '',
       },
     },
-    ...(isPrimaryBorrowerSuccess && primaryBorrower
+    ...(enquiry
       ? {
-          values: {
-            keyContacts: [],
-            activeBorrower: {
-              id: primaryBorrower?.id ?? '',
-              entityType: NodifiEnumKindsBusiness.Company,
-              abn: primaryBorrower?.abnNumber ?? '',
-              acn: primaryBorrower?.acnNumber ?? '',
-              legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
-              businessName: primaryBorrower?.registeredBusinessName ?? '',
-              industry: NodifiBrokerBibleEnumsIndustry.Accounting,
-              address: {
-                placeId: undefined,
-                streetNumber: '',
-                streetName: '',
-                streetType: '',
-                suburb: '',
-                state: '',
-                postcode: '',
-                fullAddress: primaryBorrower?.address,
-              },
-              website: primaryBorrower?.id ?? '',
-              abnRegistrationDate: null,
-              gstRegistrationDate: null,
-              businessNotes: '',
-              spvPurpose: '',
-              selectExisting: false,
-            },
-            lendersBanking: {
-              primaryBank: null,
-              otherLenders: [],
-              tenureWithPrimaryBank: '',
-              financialConduct: undefined,
-              atoConduct: undefined,
-            },
-            questionBlock: {
-              initialRequirements: '',
-              customerBackground: '',
-              businessStrategy: '',
-              numberOfEmployees: '',
-            },
-          },
+          values: enquiry,
         }
       : null),
     mode: 'onChange',
   });
 
-  const { setValue, watch } = methods;
+  const [open] = useModal(Modal.ExistingEntitiesDrawer);
 
-  const activeBorrower = watch('activeBorrower');
-  const [open, close] = useModal(Modal.ExistingEntitiesDrawer);
-
-  const selectExistingEntity = useCallback(
-    (business: App.Data.Applications.BusinessData) => {
-      setValue('activeBorrower.abn', business.abnNumber);
-      setValue('activeBorrower.acn', business.acnNumber);
-      setValue('activeBorrower.businessName', business.registeredBusinessName);
-      setValue('activeBorrower.legalEntityName', business.registeredBusinessName);
-      setValue('activeBorrower.website', business.id);
-      setValue('activeBorrower.entityType', '5-1');
-      setValue('activeBorrower.industry', 'Accounting');
-      setValue('activeBorrower.address.fullAddress', business.address);
-      close();
-    },
-    [setValue, close]
-  );
+  const handleNext = useCallback(() => {
+    methods.handleSubmit((enquiry: EnquiryFormSchemaType) => {
+      updateEnquiry.mutate(enquiry, { onSuccess: () => navigate(`../discovery`, { relative: 'path' }) });
+    })();
+  }, [navigate, methods, updateEnquiry]);
 
   return (
-    <FormProvider {...methods}>
-      <PageContainer>
-        <PageHeader>
-          <PageTitle title={'Enquiry'} />
-        </PageHeader>
+    <PageContainer>
+      <PageHeader>
+        <PageTitle title={'Enquiry'} />
+      </PageHeader>
 
-        <PageContent spacing={2}>
+      <PageContent spacing={2}>
+        <FormProvider {...methods}>
           <KeyContactTable
-            keyContacts={keyContacts ?? []}
-            isKeyContactsLoading={isKeyContactsLoading}
-            isKeyContactsError={isKeyContactsError}
-            isKeyContactsSuccess={isKeyContactsSuccess}
+            keyContacts={enquiry?.keyContacts ?? []}
+            isKeyContactsSuccess={isEnquirySuccess}
+            isKeyContactsLoading={isEnquiryLoading}
           />
 
-          <PrimaryBorrowerSummary openModal={open} activeBorrower={activeBorrower} />
+          <PrimaryBorrowerSummary openModal={open} activeBorrower={enquiry?.primaryBorrower} />
 
-          <QuestionnaireBlock />
+          {isEnquirySuccess && <QuestionnaireBlock />}
 
           <LendersBanking />
-        </PageContent>
+        </FormProvider>
+      </PageContent>
 
-        <EntitySearchDrawer selectExistingEntity={selectExistingEntity} />
+      <EntitySearchDrawer />
 
-        <PageActions
-          primaryAction={{
-            text: 'Next',
-            onClick: () => navigate(`../discovery`, { relative: 'path' }),
-          }}
-        />
-      </PageContainer>
-    </FormProvider>
+      <PageActions
+        primaryAction={{
+          text: 'Next',
+          onClick: () => handleNext(),
+        }}
+      />
+    </PageContainer>
   );
 };

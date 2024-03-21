@@ -1,11 +1,11 @@
-import { CommercialEntitySchemaType, KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
+import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { Edit, Shuffle } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 export interface PrimaryBorrowerSummaryProps {
   openModal: () => void;
-  activeBorrower: Omit<CommercialEntitySchemaType, 'spvPurpose' | 'selectExisting'>;
+  activeBorrower?: App.ApplicationForms.Data.Responses.BusinessData | null;
 }
 
 export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBorrowerSummaryProps) => {
@@ -14,15 +14,7 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Primary Borrower</Typography>
 
-        {!activeBorrower.id && (
-          <Link to={`primary-borrower/create`}>
-            <Button variant={'contained'} data-testid={'page-borrower-button-set'}>
-              Set Primary Borrower
-            </Button>
-          </Link>
-        )}
-
-        {activeBorrower.id && (
+        {activeBorrower ? (
           <Button
             data-testid={'page-borrower-button-change'}
             color={'info'}
@@ -31,10 +23,16 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
           >
             Change
           </Button>
+        ) : (
+          <Link to={`primary-borrower/create`}>
+            <Button variant={'contained'} data-testid={'page-borrower-button-set'}>
+              Set Primary Borrower
+            </Button>
+          </Link>
         )}
       </Stack>
 
-      {activeBorrower.id && (
+      {activeBorrower && (
         <LayoutGrid
           container
           rowGap={1}
@@ -60,7 +58,7 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
           </LayoutGridItem>
 
           <LayoutGridItem xs={12} sm={6} md={3}>
-            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType} />
+            <KeyValue keyText={'Entity Type'} valueText={activeBorrower.entityType?.name} />
           </LayoutGridItem>
 
           <LayoutGridItem xs={6} sm={3}>

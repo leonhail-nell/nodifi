@@ -29,7 +29,7 @@ export const AddSpv = () => {
       acn: '',
       legalEntityName: '',
       businessName: '',
-      industry: '',
+      industry: null,
       address: {
         placeId: undefined,
         streetNumber: '',

@@ -1,4 +1,4 @@
-import { RoleDataFactory } from '@/utils/Factories';
+import { KeyContactDataFactory } from '@/utils/Factories';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
 import { KeyContactTable } from './KeyContactTable.component';
@@ -35,7 +35,7 @@ export const WithoutData: Story = {
 
 export const WithData: Story = {
   args: {
-    keyContacts: RoleDataFactory.examplePerson().createMany(5),
+    keyContacts: KeyContactDataFactory.createMany(5),
     isKeyContactsSuccess: true,
   },
 };

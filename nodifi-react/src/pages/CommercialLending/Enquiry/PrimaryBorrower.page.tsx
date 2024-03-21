@@ -9,8 +9,7 @@ import {
   PageTitle,
   commercialEntityFormSchema,
 } from '@/components';
-import { usePrimaryBorrower } from '@/hooks';
-import { NodifiBrokerBibleEnumsIndustry, NodifiEnumKindsBusiness } from '@/types/enums';
+import { useAddPrimaryBorrower, useEditPrimaryBorrower, usePrimaryBorrower } from '@/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -20,72 +19,60 @@ export const PrimaryBorrower = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
 
-  const { data: primaryBorrower, isSuccess: isPrimaryBorrowerSuccess } = usePrimaryBorrower(application, id);
-  const handleBack = useCallback(() => navigate(`../../../enquiry`, { relative: 'path' }), [navigate]);
+  const { data: primaryBorrower } = usePrimaryBorrower(application, id);
+  const addPrimaryBorrower = useAddPrimaryBorrower(application);
+  const editPrimaryBorrower = useEditPrimaryBorrower(application);
   const isExisting = !!id;
+  const handleBack = useCallback(
+    () => navigate(isExisting ? '../../../../enquiry' : '../../../enquiry', { relative: 'path' }),
+    [navigate, isExisting]
+  );
 
   const methods = useForm<CommercialEntitySchemaType, CommercialEntitySchemaType>({
     resolver: zodResolver(commercialEntityFormSchema),
     defaultValues: {
-      id: primaryBorrower?.id ?? '',
-      entityType: undefined,
-      abn: primaryBorrower?.abnNumber ?? '',
-      acn: primaryBorrower?.acnNumber ?? '',
-      legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
-      businessName: primaryBorrower?.registeredBusinessName ?? '',
-      industry: '',
+      id: '',
+      entityType: null,
+      abn: '',
+      acn: '',
+      legalEntityName: '',
+      businessName: '',
+      industry: null,
       address: {
         placeId: undefined,
-        streetNumber: undefined,
-        streetName: undefined,
-        streetType: undefined,
-        suburb: undefined,
-        state: undefined,
-        postcode: undefined,
-        fullAddress: primaryBorrower?.address,
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: undefined,
       },
-      website: primaryBorrower?.id ?? '',
+      website: '',
       abnRegistrationDate: null,
       gstRegistrationDate: null,
       businessNotes: '',
       spvPurpose: '',
       selectExisting: false,
     },
-    ...(isPrimaryBorrowerSuccess && primaryBorrower
+    ...(primaryBorrower
       ? {
-          values: {
-            id: primaryBorrower?.id ?? '',
-            entityType: NodifiEnumKindsBusiness.Company,
-            abn: primaryBorrower?.abnNumber ?? '',
-            acn: primaryBorrower?.acnNumber ?? '',
-            legalEntityName: primaryBorrower?.registeredBusinessName ?? '',
-            businessName: primaryBorrower?.registeredBusinessName ?? '',
-            industry: NodifiBrokerBibleEnumsIndustry.Accounting,
-            address: {
-              placeId: undefined,
-              streetNumber: undefined,
-              streetName: '',
-              streetType: '',
-              suburb: '',
-              state: '',
-              postcode: '',
-              fullAddress: primaryBorrower?.address,
-            },
-            website: primaryBorrower?.id ?? '',
-            abnRegistrationDate: null,
-            gstRegistrationDate: null,
-            businessNotes: '',
-            spvPurpose: '',
-            selectExisting: false,
-          },
+          values: primaryBorrower,
         }
       : null),
     mode: 'onChange',
   });
 
-  const handleSave = async () => {
-    handleBack();
-  };
+  const handleSave = useCallback(() => {
+    methods.handleSubmit((primaryBorrower: CommercialEntitySchemaType) => {
+      if (isExisting) {
+        editPrimaryBorrower.mutate(primaryBorrower);
+      } else {
+        addPrimaryBorrower.mutate(primaryBorrower);
+      }
+      handleBack();
+    })();
+  }, [addPrimaryBorrower, editPrimaryBorrower, methods, handleBack, isExisting]);
 
   return (
     <PageContainer>

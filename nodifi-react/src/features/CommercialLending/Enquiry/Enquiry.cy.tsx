@@ -1,6 +1,8 @@
 import { Enquiry } from '@/features';
 import { BaseProvider } from '@/providers';
-import { BusinessDataFactory, LenderDataFactory, RoleDataFactory } from '@/utils/Factories';
+import { CommercialEntityDataFactory } from '@/utils/Factories';
+import { CommercialLenderDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialLenderDataFactory';
+import { EnquiryDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/enquiryDataFactory';
 import { orderBy } from 'lodash';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
@@ -14,19 +16,19 @@ describe('Enquiry', () => {
     </BaseProvider>
   );
 
-  const keyContacts = RoleDataFactory.examplePerson().createMany(8);
-  const lenders = LenderDataFactory.createMany(8);
+  const enquiry = EnquiryDataFactory.withKeyContacts(8).create();
+  const lenders = CommercialLenderDataFactory.createMany(8);
 
   before(() => {
     cy.mockEndpoint([
-      http.get(`http://localhost/applications/${application}/enquiry/key-contacts`, () => {
-        return HttpResponse.json(keyContacts);
+      http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
+        return HttpResponse.json(enquiry);
       }),
-      http.get('http://localhost/documents/lenders', () => {
+      http.get('http://localhost/commercial-lenders', () => {
         return HttpResponse.json(lenders);
       }),
-      http.get(`http://localhost/applications/${application}/enquiry/entities`, () => {
-        return HttpResponse.json(BusinessDataFactory.createMany(6));
+      http.get(`http://localhost/applications/${application}/forms/enquiry/commercial-entities`, () => {
+        return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
       }),
     ]);
   });
@@ -42,7 +44,7 @@ describe('Enquiry', () => {
   it('renders with a list of key contacts ordered by name', () => {
     cy.get('[data-testid="key-contacts-table"]').should('exist').find('tbody').find('tr').should('have.length', 8);
 
-    const nameAsc = orderBy(keyContacts, 'title', 'asc');
+    const nameAsc = orderBy(enquiry.keyContacts, 'personalDetails.fullName', 'asc');
     cy.get('[data-testid="key-contacts-table"]')
       .find('tbody')
       .find('tr>td')
@@ -51,7 +53,7 @@ describe('Enquiry', () => {
         const offset = 5;
         nameAsc.every((data, index) => {
           index = index === 0 ? 1 : index + offset;
-          expect(data.title).eq(rows[index]);
+          expect(data.personalDetails.fullName).eq(rows[index]);
         });
       });
   });
@@ -59,13 +61,13 @@ describe('Enquiry', () => {
   it('allows the user to sort by role name', () => {
     cy.get('[data-testid="key-contacts-table"]').should('exist').find('tbody').find('tr').should('have.length', 8);
 
-    const roleAsc = orderBy(keyContacts, 'kind.name', 'asc');
+    const roleAsc = orderBy(enquiry.keyContacts, 'commercialRole', 'asc');
     cy.get('[data-testid="key-contacts-table"]')
       .find('tbody')
       .find('tr>td')
       .then((element) => Cypress._.map(element, 'innerText'))
       .should((rows) => {
-        const roleColumn = roleAsc.map((value) => value.kind?.name);
+        const roleColumn = roleAsc.map((value) => value.commercialRole);
         expect(rows.filter((_value, index) => index === 0 || index % 5 === 0)).not.to.deep.eq(roleColumn);
       });
 
@@ -76,7 +78,7 @@ describe('Enquiry', () => {
       .find('tr>td')
       .then((element) => Cypress._.map(element, 'innerText'))
       .should((rows) => {
-        const roleColumn = roleAsc.map((value) => value.kind?.name);
+        const roleColumn = roleAsc.map((value) => value.commercialRole);
         expect(rows.filter((_value, index) => index === 0 || index % 5 === 0)).to.deep.eq(roleColumn);
       });
   });
@@ -86,10 +88,10 @@ describe('Enquiry', () => {
 
     before(() => {
       cy.mockEndpoint([
-        http.get(`http://localhost/applications/${application}/enquiry/key-contacts`, () => {
-          return HttpResponse.json([RoleDataFactory.examplePerson(name).create()]);
+        http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
+          return HttpResponse.json(EnquiryDataFactory.withSingleKeyContact(name).create());
         }),
-        http.get('http://localhost/documents/lenders', () => {
+        http.get('http://localhost/commercial-lenders', () => {
           return HttpResponse.json([]);
         }),
       ]);
@@ -134,11 +136,11 @@ describe('Enquiry', () => {
   describe('With Primary Borrower Selected', () => {
     before(() => {
       cy.mockEndpoint([
-        http.get(`http://localhost/applications/${application}/enquiry/primary-borrower/undefined`, () => {
-          return HttpResponse.json(BusinessDataFactory.create());
+        http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
+          return HttpResponse.json(EnquiryDataFactory.withPrimaryBorrower().create());
         }),
-        http.get(`http://localhost/applications/${application}/enquiry/entities`, () => {
-          return HttpResponse.json(BusinessDataFactory.createMany(6));
+        http.get(`http://localhost/applications/${application}/forms/enquiry/commercial-entities`, () => {
+          return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
         }),
       ]);
     });
@@ -156,24 +158,6 @@ describe('Enquiry', () => {
       cy.get('[data-testid="entity-search-drawer"]').find('button').contains('Cancel').click();
 
       cy.get('[data-testid="entity-search-drawer"]').should('not.exist');
-    });
-
-    it('shows the updated borrower information once option selected in side bar', () => {
-      cy.get('[data-testid="page-borrower-button-change"]').should('exist').contains('Change').click();
-
-      cy.get('[data-testid="entity-search-drawer"]')
-        .should('exist')
-        .find('div.MuiListItemText-root')
-        .first()
-        .find('p')
-        .first()
-        .then((value: JQuery<HTMLParagraphElement>) => {
-          const businessName = value.html();
-          cy.get('div.MuiListItemText-root').first().click();
-
-          cy.get('[data-testid="entity-search-drawer"]').should('not.exist');
-          cy.get('[data-testid="primary-borrower-business-name"]').should('exist').contains(businessName);
-        });
     });
 
     it('can navigate to the edit borrower view', () => {

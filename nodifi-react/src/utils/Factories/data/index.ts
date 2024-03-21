@@ -1,5 +1,6 @@
 export * from './abn';
 export * from './addressSearch';
+export * from './applicationForms';
 export * from './applications';
 export * from './document';
 export * from './groups';

@@ -5,33 +5,26 @@ import { HTMLAttributes, SyntheticEvent, useCallback, useState } from 'react';
 import googleLogo from '../../../../../../public/assets/img/powered_by_google.png';
 
 interface AddressAutocompleteProps {
-  currentSelection: App.Google.Data.SimpleAddress | undefined;
+  currentSelection: App.Google.Data.SimpleAddress | null;
   addressUpdate: (address: App.Google.Data.AutocompleteAddress | undefined) => void;
 }
 
-export const AddressAutocomplete = ({ currentSelection, addressUpdate }: AddressAutocompleteProps) => {
+export const AddressAutocomplete = ({ addressUpdate, currentSelection }: AddressAutocompleteProps) => {
   const [inputValue, setInputValue] = useState('');
-  const [selectedPlaceId, setSelectedPlaceId] = useState('');
 
   const debounceFilter = useDebounce(inputValue, 400);
   const { data: predictions, isFetching } = useAddressAutocomplete(debounceFilter);
-  const { data: selectedDetails, isFetched } = useAddressDetails(selectedPlaceId);
+  const addressRefresh = useAddressDetails(addressUpdate);
 
-  const handleInputChange = useCallback(
-    (_event: SyntheticEvent<Element, Event>, newInputValue: string) => {
-      if (predictions && newInputValue && _event && (_event.type === 'keydown' || _event.type === 'click')) {
-        setSelectedPlaceId(predictions.find((address) => (address.description = newInputValue))?.placeId ?? '');
-        if (isFetched) {
-          addressUpdate(selectedDetails);
-        }
-      } else if (_event && _event.type === 'blur') {
-        addressUpdate(undefined);
-        setInputValue(newInputValue);
+  const handleChange = useCallback(
+    (_event: SyntheticEvent<Element, Event>, newValue: App.Google.Data.SimpleAddress | null) => {
+      if (newValue?.placeId) {
+        addressRefresh.mutate(newValue.placeId);
       } else {
-        setInputValue(newInputValue);
+        addressUpdate(undefined);
       }
     },
-    [predictions, setInputValue, setSelectedPlaceId, selectedDetails, isFetched, addressUpdate]
+    [addressRefresh, addressUpdate]
   );
 
   const poweredByGoogle = useCallback((props: HTMLAttributes<HTMLElement>) => {
@@ -56,14 +49,15 @@ export const AddressAutocomplete = ({ currentSelection, addressUpdate }: Address
       value={currentSelection}
       PaperComponent={poweredByGoogle}
       getOptionLabel={(option) => option.description}
-      filterOptions={(x) => x}
       isOptionEqualToValue={(option, value) => option.placeId === value.placeId}
       loading={isFetching}
       autoComplete
+      includeInputInList
       filterSelectedOptions
-      options={predictions ?? []}
+      options={currentSelection ? [currentSelection, ...(predictions ?? [])] : predictions ?? []}
       noOptionsText={'No address found'}
-      onInputChange={(_event, newInputValue) => handleInputChange(_event, newInputValue)}
+      onChange={(_event, newValue: App.Google.Data.SimpleAddress | null) => handleChange(_event, newValue)}
+      onInputChange={(_event, newInputValue) => setInputValue(newInputValue)}
       renderInput={(params) => {
         return (
           <TextField

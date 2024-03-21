@@ -54,8 +54,8 @@ describe('the get commercial entities endpoint', function () {
                 expect($response)
                     ->toHaveDataStructureInCollection(BusinessData::class)
                     ->and($response->json())
-                    ->toHaveCount(4)
-                    ->{0}->id->toBe($this->primary->id);
+                    ->toHaveCount(3)
+                    ->each(fn ($entity) => $entity->id->not->toBe($this->primary->id));
             });
     });
 });

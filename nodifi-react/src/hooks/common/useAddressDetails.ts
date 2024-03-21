@@ -1,11 +1,17 @@
 import { useHttpClientContext } from '@/providers';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 
-export const useAddressDetails = (placeId: string) => {
+export const useAddressDetails = (
+  addressUpdate: (address: App.Google.Data.AutocompleteAddress | undefined) => void
+) => {
   const { client } = useHttpClientContext();
 
-  return useQuery<App.Google.Data.AutocompleteAddress>({
-    queryKey: ['address-details', placeId],
-    queryFn: () => client.get('address-search/address-details', { placeId }),
+  return useMutation({
+    mutationKey: ['address-details'],
+    mutationFn: (placeId: string) =>
+      client.get<App.Google.Data.AutocompleteAddress, { placeId: string }>('address-search/address-details', {
+        placeId,
+      }),
+    onSuccess: (data) => addressUpdate(data),
   });
 };

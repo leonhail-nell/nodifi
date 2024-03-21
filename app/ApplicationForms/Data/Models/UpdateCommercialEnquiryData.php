@@ -34,8 +34,14 @@ class UpdateCommercialEnquiryData extends Data
             initial_requirements: $request->optional('questionBlock.initialRequirements'),
             customer_background: $request->optional('questionBlock.customerBackground'),
             business_strategy: $request->optional('questionBlock.businessStrategy'),
-            number_of_employees: $request->optional('questionBlock.numberOfEmployees'),
-            tenure_with_primary_bank: $request->optional('lendersBanking.yearsWithPrimaryBank'),
+            number_of_employees: $request->optional(
+                'questionBlock.numberOfEmployees',
+                fn ($value) => intval($value)
+            ),
+            tenure_with_primary_bank: $request->optional(
+                'lendersBanking.yearsWithPrimaryBank',
+                fn ($value) => intval($value)
+            ),
             financial_conduct: $request->optional(
                 'lendersBanking.financialConduct',
                 fn ($value) => ConductRating::tryFrom($value)

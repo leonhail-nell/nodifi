@@ -44,13 +44,11 @@ export const PersonalDetails = () => {
         />
 
         <FieldWrapper
-          fieldId={'contactNumber'}
+          fieldId={'phone'}
           label={'Phone Number'}
-          error={!!errors.personalDetails?.contactNumber}
-          errorMessage={errors.personalDetails?.contactNumber?.message}
-          renderField={(error) => (
-            <TextField id={'contactNumber'} {...register('personalDetails.contactNumber')} error={error} />
-          )}
+          error={!!errors.personalDetails?.phone}
+          errorMessage={errors.personalDetails?.phone?.message}
+          renderField={(error) => <TextField id={'phone'} {...register('personalDetails.phone')} error={error} />}
         />
 
         <LayoutGridItem breakPoints={{ xs: 12, md: 8 }}>
@@ -64,7 +62,7 @@ export const PersonalDetails = () => {
         </LayoutGridItem>
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <AddressField fieldId={'address'} label={'Current Address'} />
+          <AddressField name={'personalDetails.address'} fieldId={'address'} label={'Current Address'} />
         </LayoutGridItem>
       </LayoutGrid>
     </Stack>

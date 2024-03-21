@@ -6,45 +6,52 @@ import {
   PersonalDetails,
   ToggleButtonField,
 } from '@/components';
-import { useDebounce, useKeyContacts } from '@/hooks';
-import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
-import { memo, useState } from 'react';
+import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '@/utils';
+import {
+  Autocomplete,
+  ListItem,
+  ListItemText,
+  Stack,
+  TextField,
+  ToggleButton,
+  Typography,
+  createFilterOptions,
+} from '@mui/material';
+import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
 
 export interface PersonAddProps {
   showRoleField?: boolean;
+  existingPeople?: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData[];
 }
 
-const ExistingContactOption = memo(({ option }: { option: App.Data.Applications.RoleData }) => {
-  return (
-    <ListItemText
-      primary={option.title}
-      primaryTypographyProps={{
-        variant: 'body1',
-      }}
-      secondary={`${option.primaryDetail} • ${option.secondaryDetail}`}
-      secondaryTypographyProps={{
-        variant: 'small',
-      }}
-    />
-  );
-});
+const ExistingContactOption = memo(
+  ({ option }: { option: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData }) => {
+    return (
+      <ListItemText
+        key={option.id}
+        primary={getPersonPrimaryLabel(option)}
+        secondary={getPersonSecondaryLabel(option)}
+        secondaryTypographyProps={{
+          variant: 'small',
+        }}
+      />
+    );
+  }
+);
 
-export const AddPerson = ({ showRoleField = false }: PersonAddProps) => {
-  const { application } = useParams();
-  const [inputValue, setInputValue] = useState('');
-  const debounceFilter = useDebounce(inputValue, 400);
-  const { data: users, isFetching } = useKeyContacts(application, debounceFilter);
-
+export const AddPerson = ({ showRoleField = false, existingPeople = [] }: PersonAddProps) => {
   const {
     formState: { errors },
     control,
     register,
     watch,
+    setValue,
   } = useFormContext<AddPersonSchemaType>();
 
   const selectExisting = watch('selectExisting');
+
+  const filter = createFilterOptions<App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData>();
 
   return (
     <LayoutGrid rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -63,26 +70,27 @@ export const AddPerson = ({ showRoleField = false }: PersonAddProps) => {
       </LayoutGridItem>
 
       {selectExisting ? (
-        <>
+        <Stack spacing={2}>
           <FieldWrapper
             fieldId={'existingContact'}
             label={'Existing Contact'}
-            renderField={() => (
+            error={!!errors.personId}
+            errorMessage={errors.personId?.message}
+            renderField={(error) => (
               <Autocomplete
-                getOptionLabel={(option) => `${option.title} - ${option.primaryDetail} • ${option.secondaryDetail}`}
-                isOptionEqualToValue={(option, value) => option.key === value.key}
-                loading={isFetching}
-                onInputChange={(_, newInputValue) => {
-                  setInputValue(newInputValue);
+                getOptionLabel={handlePersonOption}
+                isOptionEqualToValue={(option, value) => option.id === value.id}
+                onChange={(_, selected) => {
+                  setValue('personId', selected?.id ?? '');
                 }}
                 renderOption={(props, option) => (
                   <ListItem {...props} disablePadding>
                     <ExistingContactOption option={option} />
                   </ListItem>
                 )}
-                options={users ?? []}
-                filterOptions={(x) => x}
-                renderInput={(params) => <TextField {...params} />}
+                options={existingPeople}
+                filterOptions={(options, params) => filter(options, params)}
+                renderInput={(params) => <TextField {...params} error={error} />}
               />
             )}
           />
@@ -95,7 +103,7 @@ export const AddPerson = ({ showRoleField = false }: PersonAddProps) => {
               renderField={(error) => <TextField id={'role'} {...register('role')} error={error} />}
             />
           )}
-        </>
+        </Stack>
       ) : (
         <Stack spacing={2}>
           <Typography variant={'h4'}>Personal Details</Typography>

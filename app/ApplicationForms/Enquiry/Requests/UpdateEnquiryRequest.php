@@ -37,7 +37,7 @@ class UpdateEnquiryRequest extends FormRequest implements HasOpenApiSchema
             ],
             'questionBlock.numberOfEmployees' => [
                 'nullable',
-                'integer',
+                'numeric',
                 'min:0',
             ],
             'lendersBanking.primaryBank' => [
@@ -55,7 +55,7 @@ class UpdateEnquiryRequest extends FormRequest implements HasOpenApiSchema
             'lendersBanking.otherLenders.*.value' => $lenderRule,
             'lendersBanking.yearsWithPrimaryBank' => [
                 'nullable',
-                'integer',
+                'numeric',
                 'min:0',
             ],
             'lendersBanking.financialConduct' => [

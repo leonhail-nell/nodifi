@@ -1,52 +1,68 @@
 import {
   AutocompleteAddressFactory,
-  BusinessDataFactory,
-  LenderDataFactory,
-  RoleDataFactory,
+  CommercialEntityDataFactory,
+  KeyContactDataFactory,
   SimpleAddressFactory,
 } from '@/utils/Factories';
-import type { StoryFn, StoryObj } from '@storybook/react';
+import { CommercialLenderDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialLenderDataFactory';
+import { EnquiryDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/enquiryDataFactory';
+import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { Enquiry } from './Enquiry.component';
 
 const meta = {
   args: {
-    application: 'd58653d2-96d8-3e74-b4d5-bb65e563d9a0',
+    application: 'b6f96670-11bd-3208-ad85-45b300577aaf',
   },
   title: 'Features/Commercial Lending/Enquiry',
   component: Enquiry,
   decorators: [
     (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/application/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry']}>
+      <MemoryRouter initialEntries={['/application/b6f96670-11bd-3208-ad85-45b300577aaf/enquiry']}>
         <Story />
       </MemoryRouter>
     ),
   ],
-  design: {
-    type: 'figma',
-    url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=3992-263241&mode=dev',
-  },
   tags: ['features', 'enquiry', 'autodocs'],
-};
-
-type Story = StoryObj<typeof Enquiry>;
+} satisfies Meta<typeof Enquiry>;
 
 export default meta;
+
+type Story = StoryObj<typeof meta>;
 
 export const WithoutInitialState: Story = {
   parameters: {
     mocks: [
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts', () => {
-        return HttpResponse.json([]);
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry', () => {
+        return HttpResponse.json({
+          keyContacts: [],
+          primaryBorrower: null,
+          lendersBanking: {
+            primaryBank: null,
+            otherLenders: [],
+            yearsWithPrimaryBank: '',
+            financialConduct: null,
+            atoConduct: null,
+          },
+          questionBlock: {
+            initialRequirements: '',
+            customerBackground: '',
+            businessStrategy: '',
+            numberOfEmployees: '',
+          },
+        });
       }),
-      http.get('/documents/lenders', () => {
-        return HttpResponse.json(LenderDataFactory.createMany(8));
+      http.get('/commercial-lenders', () => {
+        return HttpResponse.json(CommercialLenderDataFactory.createMany(8));
       }),
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/entities', () => {
-        return HttpResponse.json(BusinessDataFactory.createMany(6));
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry/commercial-entities', () => {
+        return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
       }),
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/primary-borrower', () => {
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/key-contact/undefined', () => {
+        return HttpResponse.json(null);
+      }),
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/business/undefined', () => {
         return HttpResponse.json(null);
       }),
       http.get('/address-search/address-details', () => {
@@ -62,23 +78,23 @@ export const WithoutInitialState: Story = {
 export const WithInitialState: Story = {
   parameters: {
     mocks: [
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts', () => {
-        return HttpResponse.json(RoleDataFactory.examplePerson().createMany(5));
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry', () => {
+        return HttpResponse.json(EnquiryDataFactory.withKeyContacts(3).withPrimaryBorrower().create());
       }),
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts/*', () => {
-        return HttpResponse.json(RoleDataFactory.examplePerson().create());
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry/key-contacts/*', () => {
+        return HttpResponse.json(KeyContactDataFactory.create());
       }),
-      http.delete('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/key-contacts/*', () => {
-        return HttpResponse.json([]);
+      http.delete('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry/key-contacts/*', () => {
+        return HttpResponse.json(null);
       }),
-      http.get('/documents/lenders', () => {
-        return HttpResponse.json(LenderDataFactory.createMany(8));
+      http.get('/commercial-lenders', () => {
+        return HttpResponse.json(CommercialLenderDataFactory.createMany(8));
       }),
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/entities', () => {
-        return HttpResponse.json(BusinessDataFactory.createMany(6));
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry/commercial-entities', () => {
+        return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
       }),
-      http.get('/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/enquiry/primary-borrower/*', () => {
-        return HttpResponse.json(BusinessDataFactory.create());
+      http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry/business/*', () => {
+        return HttpResponse.json(CommercialEntityDataFactory.create());
       }),
       http.get('/address-search/address-details', () => {
         return HttpResponse.json(AutocompleteAddressFactory.netley().create());

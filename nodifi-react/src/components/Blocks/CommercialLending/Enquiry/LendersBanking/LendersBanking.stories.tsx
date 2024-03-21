@@ -14,9 +14,9 @@ const meta = {
         defaultValues: {
           primaryBank: null,
           otherLenders: [],
-          tenureWithPrimaryBank: '',
-          financialConduct: undefined,
-          atoConduct: undefined,
+          yearsWithPrimaryBank: '',
+          financialConduct: null,
+          atoConduct: null,
         },
         resolver: zodResolver(lendersBankingSchema),
         mode: 'onBlur',
@@ -45,7 +45,7 @@ export const Default: Story = {
   args: {},
   parameters: {
     mocks: [
-      http.get('/documents/lenders', () => {
+      http.get('/commercial-lenders', () => {
         return HttpResponse.json(LenderDataFactory.createMany(8));
       }),
     ],

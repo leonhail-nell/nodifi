@@ -7,5 +7,6 @@ export const useAddressAutocomplete = (addressFragment: string) => {
   return useQuery<Array<App.Google.Data.SimpleAddress>>({
     queryKey: ['autocomplete', addressFragment],
     queryFn: () => client.get('address-search/autocomplete', { addressFragment }),
+    enabled: addressFragment.length > 0,
   });
 };

@@ -6,7 +6,7 @@ export const useDeleteKeyContact = (application?: string) => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id?: string) => client.delete(`application/${application}/enquiry/key-contacts/${id}`),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getKeyContacts'] }),
+    mutationFn: (id?: string) => client.delete(`applications/${application}/forms/enquiry/key-contacts/${id}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
   });
 };

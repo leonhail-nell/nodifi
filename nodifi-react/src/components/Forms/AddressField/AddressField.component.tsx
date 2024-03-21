@@ -40,8 +40,8 @@ export const AddressField = ({
     [setValue, name]
   );
 
-  const currentSelectionId = watch(`${name}.placeId`, '') ?? '';
-  const currentSelectionFull = watch(`${name}.fullAddress`, '') ?? '';
+  const currentSelectionId = watch(`${name}.placeId`);
+  const currentSelectionFull = watch(`${name}.fullAddress`);
 
   return (
     <FieldWrapper
@@ -55,7 +55,11 @@ export const AddressField = ({
           ) : (
             <AddressAutocomplete
               addressUpdate={addressUpdate}
-              currentSelection={{ placeId: currentSelectionId, description: currentSelectionFull }}
+              currentSelection={
+                currentSelectionFull && currentSelectionId
+                  ? { placeId: currentSelectionId, description: currentSelectionFull }
+                  : null
+              }
             />
           )}
           <FormHelperText id={'addressFieldHelper'} sx={{ margin: 0 }}>

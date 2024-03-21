@@ -9,63 +9,62 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export interface KeyContactTableProps {
-  keyContacts: App.Data.Applications.RoleData[];
-  isKeyContactsLoading?: boolean;
-  isKeyContactsError?: boolean;
+  keyContacts: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData[];
   isKeyContactsSuccess?: boolean;
+  isKeyContactsLoading?: boolean;
 }
 
-export const KeyContactTable = ({
-  keyContacts,
-  isKeyContactsError,
-  isKeyContactsLoading,
-  isKeyContactsSuccess,
-}: KeyContactTableProps) => {
+export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContactsSuccess }: KeyContactTableProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const [setOpen, setClose, isOpen] = useModal(Modal.KeyContactDeleteDialog);
 
-  const [selectedKeyContact, setSelectedKeyContact] = useState<Omit<App.Data.Applications.RoleData, 'children'>>();
+  const [selectedKeyContact, setSelectedKeyContact] =
+    useState<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>();
   const [order, setOrder] = useState<Order>('asc');
-  const [orderKey, setOrderKey] = useState<PropertyPath<Omit<App.Data.Applications.RoleData, 'children'>>>('title');
+  const [orderKey, setOrderKey] =
+    useState<PropertyPath<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>>('personalDetails.fullName');
 
   const deleteKeyContact = useDeleteKeyContact(application);
 
   const handleRequestSort = (
     _event: React.MouseEvent<unknown>,
-    property: PropertyPath<Omit<App.Data.Applications.RoleData, 'children'>>
+    property: PropertyPath<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>
   ) => {
     const isAsc = orderKey === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderKey(property);
   };
 
-  const handleClickOpen = (contact: Omit<App.Data.Applications.RoleData, 'children'>) => {
+  const handleClickOpen = (contact: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData) => {
     setSelectedKeyContact(contact);
     setOpen();
   };
 
   const handleDelete = useCallback(() => {
-    deleteKeyContact.mutate(selectedKeyContact?.key);
-    setSelectedKeyContact(undefined);
-    setClose();
+    deleteKeyContact.mutate(selectedKeyContact?.id, {
+      onSuccess: () => {
+        setSelectedKeyContact(undefined);
+        setClose();
+      },
+    });
   }, [setClose, setSelectedKeyContact, selectedKeyContact, deleteKeyContact]);
 
-  const headCells: SortableHeadCell<Omit<App.Data.Applications.RoleData, 'children'>>[] = [
+  const headCells: SortableHeadCell<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData>[] = [
     {
-      id: 'kind.name',
+      id: 'commercialRole',
       label: 'Role',
     },
     {
-      id: 'title',
+      id: 'personalDetails.fullName',
       label: 'Name',
     },
     {
-      id: 'primaryDetail',
+      id: 'personalDetails.phone',
       label: 'Mobile',
     },
     {
-      id: 'secondaryDetail',
+      id: 'personalDetails.email',
       label: 'Email',
     },
     {
@@ -75,13 +74,18 @@ export const KeyContactTable = ({
 
   const sortedRows = useMemo(() => orderBy(keyContacts, orderKey, order), [keyContacts, orderKey, order]);
 
-  const KeyContactRow = memo(({ row }: { row: Omit<App.Data.Applications.RoleData, 'children'> }) => {
+  const KeyContactRow = memo(({ row }: { row: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData }) => {
+    const {
+      commercialRole,
+      personalDetails: { fullName, phone, email },
+    } = row;
+
     const referenceActions = useMemo(() => {
       return [
         {
           icon: Edit,
           title: 'Edit',
-          onClick: () => navigate(`/application/${application}/enquiry/key-contacts/${row.key}/edit`),
+          onClick: () => navigate(`./key-contacts/${row.id}/edit`, { relative: 'path' }),
         },
         {
           icon: Delete,
@@ -94,16 +98,16 @@ export const KeyContactTable = ({
     return (
       <TableRow>
         <TableCell>
-          <Typography>{row.kind?.name}</Typography>
+          <Typography>{commercialRole}</Typography>
         </TableCell>
         <TableCell>
-          <Typography>{row.title}</Typography>
+          <Typography>{fullName}</Typography>
         </TableCell>
         <TableCell>
-          <Typography>{row.primaryDetail}</Typography>
+          <Typography>{phone}</Typography>
         </TableCell>
         <TableCell>
-          <Typography>{row.secondaryDetail}</Typography>
+          <Typography>{email}</Typography>
         </TableCell>
         <TableCell size={'small'} width={60}>
           <ActionsMenu actions={referenceActions} />
@@ -141,14 +145,6 @@ export const KeyContactTable = ({
             </TableRow>
           )}
 
-          {isKeyContactsError && (
-            <TableRow>
-              <TableCell colSpan={12} align={'center'}>
-                <Typography>Unable to fetch key contacts at this time</Typography>
-              </TableCell>
-            </TableRow>
-          )}
-
           {isKeyContactsSuccess && !keyContacts.length && (
             <TableRow>
               <TableCell colSpan={12}>
@@ -168,7 +164,9 @@ export const KeyContactTable = ({
         open={isOpen}
       >
         <Stack spacing={4}>
-          <Typography>Are you sure you want to delete the key contact {selectedKeyContact?.title}?</Typography>
+          <Typography>
+            Are you sure you want to delete the key contact {selectedKeyContact?.personalDetails?.fullName}?
+          </Typography>
           <Typography color={'text.secondary'}>
             <strong>Please Note. </strong> The contact will not be deleted from discovery if they are listed under a
             business entity.

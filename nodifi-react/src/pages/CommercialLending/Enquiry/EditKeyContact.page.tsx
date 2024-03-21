@@ -12,7 +12,7 @@ import {
   addPersonSchema,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useDeleteKeyContact, useKeyContact, useModal } from '@/hooks';
+import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from '@/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
 import { Stack, TextField, Typography } from '@mui/material';
@@ -20,59 +20,38 @@ import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const KeyContactEdit = () => {
+export const EditKeyContact = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
-  const { data: keyContact, isSuccess: isKeyContactSuccess } = useKeyContact(application, id);
+  const { data: keyContact } = useKeyContact(application, id);
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
     defaultValues: {
+      selectExisting: false,
+      role: '',
+      personId: '',
       personalDetails: {
-        id: keyContact?.key,
-        firstName: keyContact?.title || undefined,
-        middleName: undefined,
-        lastName: undefined,
-        contactNumber: keyContact?.primaryDetail || undefined,
-        email: keyContact?.secondaryDetail || undefined,
+        firstName: '',
+        middleName: '',
+        lastName: '',
+        phone: '',
+        email: '',
         address: {
-          placeId: '',
+          placeId: undefined,
           streetNumber: '',
           streetName: '',
           streetType: '',
           suburb: '',
           state: '',
           postcode: '',
-          fullAddress: '',
+          fullAddress: undefined,
         },
       },
-      role: keyContact?.kind?.name,
-      selectExisting: false,
     },
-    ...(isKeyContactSuccess && keyContact
+    ...(keyContact
       ? {
-          values: {
-            personalDetails: {
-              id: keyContact?.key,
-              firstName: keyContact?.title || '',
-              middleName: '',
-              lastName: '',
-              contactNumber: keyContact?.primaryDetail || '',
-              email: keyContact?.secondaryDetail || '',
-              address: {
-                placeId: '',
-                streetNumber: '',
-                streetName: '',
-                streetType: '',
-                suburb: '',
-                state: '',
-                postcode: '',
-                fullAddress: '',
-              },
-            },
-            selectExisting: false,
-            role: keyContact?.kind?.name || '',
-          },
+          values: keyContact,
         }
       : null),
     mode: 'onChange',
@@ -81,20 +60,35 @@ export const KeyContactEdit = () => {
     formState: { errors },
     watch,
     register,
+    handleSubmit,
   } = methods;
   const [setOpen, setClose, isOpen] = useModal(Modal.KeyContactDeleteDialog);
 
-  const firstName = watch('personalDetails.firstName');
+  const fullName = keyContact?.fullName ?? watch('personalDetails.firstName');
 
+  const editKeyContact = useEditKeyContact(application);
   const deleteKeyContact = useDeleteKeyContact(application);
 
-  const handleBack = useCallback(() => navigate(`/application/${application}/enquiry`), [application, navigate]);
+  const handleBack = useCallback(() => navigate('../../../../enquiry', { relative: 'path' }), [navigate]);
 
   const handleDelete = useCallback(() => {
-    deleteKeyContact.mutate(keyContact?.key);
-    setClose();
-    handleBack();
+    deleteKeyContact.mutate(keyContact?.personId, {
+      onSuccess: () => {
+        setClose();
+        handleBack();
+      },
+    });
   }, [setClose, deleteKeyContact, keyContact, handleBack]);
+
+  const handleUpdate = useCallback(() => {
+    handleSubmit((keyContact: AddPersonSchemaType) => {
+      editKeyContact.mutate(keyContact, {
+        onSuccess: () => {
+          handleBack();
+        },
+      });
+    })();
+  }, [editKeyContact, handleSubmit, handleBack]);
 
   return (
     <PageContainer>
@@ -122,7 +116,7 @@ export const KeyContactEdit = () => {
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: handleBack,
+          onClick: handleUpdate,
         }}
         secondaryAction={{
           text: 'Cancel',
@@ -147,7 +141,7 @@ export const KeyContactEdit = () => {
         open={isOpen}
       >
         <Stack spacing={4}>
-          <Typography>Are you sure you want to delete the key contact {firstName}?</Typography>
+          <Typography>Are you sure you want to delete the key contact {fullName}?</Typography>
           <Typography color={'text.secondary'}>
             <strong>Please Note. </strong> The contact will not be deleted from discovery if they are listed under a
             business entity.

@@ -31,10 +31,18 @@ export const TextEditorFieldProvider = ({
     onBlur?.();
   }, [onBlur]);
 
+  const handleCreate = useCallback(
+    (props: EditorEvents['create']) => {
+      if (!value) return;
+      props.editor.commands.setContent(value ?? '');
+    },
+    [value]
+  );
+
   const editor = useEditor({
     extensions: TextEditorExtensions,
     editable: editable,
-    content: value,
+    onCreate: handleCreate,
     onUpdate: handleContentChange,
     onBlur: handleBlur,
   });

@@ -1,10 +1,10 @@
 import {
+  AddKeyContact,
   CreditPapersIndex,
   DiscoveryIndex,
+  EditKeyContact,
   EnquiryIndex,
   FeasabilityIndex,
-  KeyContactAdd,
-  KeyContactEdit,
   PrimaryBorrower,
   ScenariosIndex,
 } from '@/pages';
@@ -27,11 +27,11 @@ export const applicationRoutes = [
             children: [
               {
                 path: 'create',
-                element: <KeyContactAdd />,
+                element: <AddKeyContact />,
               },
               {
                 path: ':id/edit',
-                element: <KeyContactEdit />,
+                element: <EditKeyContact />,
               },
             ],
           },

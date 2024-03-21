@@ -25,12 +25,12 @@ export const AddPerson = () => {
       // TODO: Add partKindId, kindId, and personId if selecting existing person
       selectExisting: false,
       role: '',
+      personId: '',
       personalDetails: {
-        id: '',
         firstName: '',
         middleName: '',
         lastName: '',
-        contactNumber: '',
+        phone: '',
         email: '',
         address: {
           placeId: undefined,
