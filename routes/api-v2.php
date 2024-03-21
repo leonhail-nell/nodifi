@@ -21,6 +21,7 @@ use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
+use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
@@ -163,6 +164,7 @@ Route::middleware([
         Route::prefix('equifax')->name('equifax-reports.')->group(function () {
             Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
                 Route::get('/', ListEquifaxReportsController::class)->name('index');
+                Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
             });
 
             Route::prefix('group')->group(function () {

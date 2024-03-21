@@ -19,6 +19,14 @@ class EquifaxReportPolicy
             return true;
         }
 
+        if (! $user->defaultGroup) {
+            return false;
+        }
+
+        if ($user->defaultGroup->isEquifaxEnabled() === false) {
+            return false;
+        }
+
         return null;
     }
 
@@ -29,7 +37,7 @@ class EquifaxReportPolicy
 
     public function view(User $user, EquifaxReport $equifaxReport)
     {
-        return $equifaxReport->user_id === $user->id;
+        return $equifaxReport->group_id === $user->default_group_id;
     }
 
     public function create(User $user)
@@ -39,7 +47,7 @@ class EquifaxReportPolicy
 
     public function update(User $user, EquifaxReport $equifaxReport)
     {
-        return $equifaxReport->user_id === $user->id;
+        return $equifaxReport->group_id === $user->default_group_id;
     }
 
     public function delete(User $user)
