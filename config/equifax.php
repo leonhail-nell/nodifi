@@ -10,4 +10,6 @@ return [
     'password' => env('EQUIFAX_PASSWORD') ?: 'equifaxPassword',
 
     'base_url' => env('EQUIFAX_BASE_URL') ?: 'https://equifax.test/equifax',
+
+    'data_ttl' => env('EQUIFAX_DATA_TTL', 120), // seconds
 ];

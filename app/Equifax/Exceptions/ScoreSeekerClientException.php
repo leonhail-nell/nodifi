@@ -6,21 +6,52 @@ namespace App\Equifax\Exceptions;
 
 use Illuminate\Support\Arr;
 use InvalidArgumentException;
+use Throwable;
 
 class ScoreSeekerClientException extends InvalidArgumentException
 {
-    public static function invalidRequest(array $error = [], int $code = 400)
-    {
-        return new self(Arr::get($error, 'soapenv:Fault.faultstring') ?: 'Invalid request', $code);
+    protected string $response;
+
+    public function __construct(
+        string $message,
+        int $code,
+        string $response,
+        ?Throwable $previous = null,
+    ) {
+        parent::__construct($message, $code, $previous);
+
+        $this->response = $response;
     }
 
-    public static function notFound(array $error = [], int $code = 404)
+    public function getResponse(): string
     {
-        return new self(Arr::get($error, 'vs:response.vs:general-messages.vs:message._value') ?: 'Score not found', $code);
+        return $this->response;
     }
 
-    public static function unsupportedScorecardId(array $error = [], int $code = 400)
+    public static function invalidRequest(array $error, int $code, string $response)
     {
-        return new self(Arr::get($error, 'vs:response.vs:errors.vs:error.vs:detail') ?: 'Selected scorecard is not supported', $code);
+        return new self(
+            message: Arr::get($error, 'soapenv:Fault.faultstring') ?: 'Invalid request',
+            code: $code,
+            response: $response,
+        );
+    }
+
+    public static function notFound(array $error, int $code, string $response)
+    {
+        return new self(
+            message: Arr::get($error, 'vs:response.vs:general-messages.vs:message._value') ?: 'Score not found',
+            code: $code,
+            response: $response,
+        );
+    }
+
+    public static function unsupportedScorecardId(array $error, int $code, string $response)
+    {
+        return new self(
+            message: Arr::get($error, 'vs:response.vs:errors.vs:error.vs:detail') ?: 'Selected scorecard is not supported',
+            code: $code,
+            response: $response,
+        );
     }
 }

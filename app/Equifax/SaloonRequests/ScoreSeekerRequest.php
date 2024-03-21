@@ -6,6 +6,7 @@ namespace App\Equifax\SaloonRequests;
 
 use App\Equifax\Data\ScoreSeeker\Responses\ScorecardData;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
+use App\Equifax\Exceptions\ScoreSeekerClientException;
 use Saloon\Contracts\Response as SaloonResponse;
 
 class ScoreSeekerRequest extends EquifaxSoapRequest
@@ -21,9 +22,14 @@ class ScoreSeekerRequest extends EquifaxSoapRequest
         return '/score-seeker-v1-0';
     }
 
+    public function __construct(
+        public ScoreSeekerData $request,
+    ) {
+    }
+
     public function defaultData(): array
     {
-        return ScoreSeekerData::fromRequest($this->request)->toArray();
+        return $this->request->toArray();
     }
 
     public function soapAction(): string
@@ -43,6 +49,17 @@ class ScoreSeekerRequest extends EquifaxSoapRequest
             'xmlns:vh' => static::NS_INTEGRATION,
             'xmlns:scor' => static::NS_SCOR,
         ];
+    }
+
+    public function hasRequestFailed(SaloonResponse $response): ?bool
+    {
+        try {
+            ScorecardData::from($response->body());
+        } catch (ScoreSeekerClientException $e) {
+            return true;
+        }
+
+        return false;
     }
 
     public function createDtoFromResponse(SaloonResponse $response): mixed

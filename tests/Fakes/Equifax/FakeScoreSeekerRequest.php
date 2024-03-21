@@ -57,7 +57,9 @@ class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500,
                 'userId' => '1',
-                'username' => 'testing.admin',
+                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, 2011, AUS',
+                'operatorId' => '1',
+                'operatorName' => 'testing.admin',
             ], $attributes));
 
         $this->setMethod('POST');

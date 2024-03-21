@@ -12,7 +12,7 @@
   <soapenv:Body>
     <scor:request>
       <scor:enquiry-header>
-        <scor:client-reference>my-ref-001</scor:client-reference>
+        <scor:client-reference>892612274473336832</scor:client-reference>
         <scor:operator-id>1</scor:operator-id>
         <scor:operator-name>testing.admin</scor:operator-name>
         <scor:permission-type-code>XY</scor:permission-type-code>

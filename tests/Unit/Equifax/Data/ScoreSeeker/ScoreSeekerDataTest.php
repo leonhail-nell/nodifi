@@ -18,6 +18,7 @@ it('maps the score seeker data for a what if report correctly', function () {
         'scoreCardId' => [
             InterfaceScoreCard::Comprehensive->value,
         ],
+        'clientReference' => '892612274473336832',
     ]);
 
     expect(ScoreSeekerData::from($request))
@@ -35,6 +36,7 @@ it('maps the score seeker data for a behavioural report correctly', function () 
         'scoreCardId' => [
             InterfaceScoreCard::Comprehensive->value,
         ],
+        'clientReference' => '892612274473336832',
     ]);
 
     expect(ScoreSeekerData::from($request))

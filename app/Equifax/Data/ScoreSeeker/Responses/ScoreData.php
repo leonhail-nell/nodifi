@@ -10,6 +10,7 @@ use App\Equifax\Enums\ScoreCardId;
 use App\Equifax\Exceptions\ScoreSeekerClientException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Spatie\ArrayToXml\ArrayToXml;
 use Spatie\LaravelData\DataCollection;
 
 class ScoreData extends Data
@@ -50,19 +51,24 @@ class ScoreData extends Data
      */
     private static function ensureValidResponse(array $result)
     {
+        $xml = (new ArrayToXml($result))
+            ->prettify()
+            ->dropXmlDeclaration()
+            ->toXml();
+
         throw_if(
             Arr::exists($result, 'soapenv:Fault'),
-            ScoreSeekerClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST)
+            ScoreSeekerClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $xml),
         );
 
         throw_if(
             Arr::exists($result['vs:response'], 'vs:general-messages'),
-            ScoreSeekerClientException::notFound($result, Response::HTTP_NOT_FOUND)
+            ScoreSeekerClientException::notFound($result, Response::HTTP_NOT_FOUND, $xml)
         );
 
         throw_if(
             Arr::exists($result['vs:response'], 'vs:errors'),
-            ScoreSeekerClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST)
+            ScoreSeekerClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $xml)
         );
     }
 }

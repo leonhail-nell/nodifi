@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Equifax\Connectors;
 
 use Saloon\Http\Connector;
+use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 
 class EquifaxConnector extends Connector
 {
+    use AlwaysThrowOnErrors;
+
     public function resolveBaseUrl(): string
     {
         return config('equifax.base_url');
@@ -18,6 +21,13 @@ class EquifaxConnector extends Connector
         return [
             'Accept' => 'text/xml',
             'Content-Type' => 'text/xml; charset=utf-8',
+        ];
+    }
+
+    protected function defaultConfig(): array
+    {
+        return [
+            'timeout' => config('equifax.data_ttl'),
         ];
     }
 }

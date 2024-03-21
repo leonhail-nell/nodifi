@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Requests;
 
+use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
@@ -12,18 +13,17 @@ use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
-class ScoreSeekerFormRequest extends FormRequest
+class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
+    use ResolvesOpenApiSchema;
 
-    public function rules(): array
+    public function rules()
     {
         return [
             'familyName' => [
@@ -48,6 +48,37 @@ class ScoreSeekerFormRequest extends FormRequest
             'currentAddress.unitNumber' => [
                 'nullable',
                 'string',
+                'max:255',
+            ],
+            'currentAddress.streetNumber' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'currentAddress.streetName' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'currentAddress.streetType' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'currentAddress.suburb' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'currentAddress.state' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+            'currentAddress.postcode' => [
+                'required',
+                'string',
+                'max:4',
             ],
             'currentAddress.countryCode' => [
                 'required',
@@ -62,8 +93,39 @@ class ScoreSeekerFormRequest extends FormRequest
                 'array',
             ],
             'previousAddress.unitNumber' => [
+                'sometimes',
                 'nullable',
                 'string',
+            ],
+            'previousAddress.streetNumber' => [
+                'sometimes',
+                'string',
+                'max:255',
+            ],
+            'previousAddress.streetName' => [
+                'sometimes',
+                'string',
+                'max:255',
+            ],
+            'previousAddress.streetType' => [
+                'sometimes',
+                'string',
+                'max:255',
+            ],
+            'previousAddress.suburb' => [
+                'sometimes',
+                'string',
+                'max:255',
+            ],
+            'previousAddress.state' => [
+                'sometimes',
+                'string',
+                'max:255',
+            ],
+            'previousAddress.postcode' => [
+                'sometimes',
+                'string',
+                'max:4',
             ],
             'previousAddress.countryCode' => [
                 'sometimes',
@@ -113,7 +175,9 @@ class ScoreSeekerFormRequest extends FormRequest
             ],
             'enquiryAmount' => [
                 Rule::requiredIf($this->input('reportType') === ScoreSeekerReportType::WhatIf->value),
-                'string',
+                'integer',
+                'max:10000000',
+                'nullable',
             ],
             'accountTypeCode' => [
                 Rule::requiredIf($this->input('reportType') === ScoreSeekerReportType::WhatIf->value),
@@ -122,14 +186,13 @@ class ScoreSeekerFormRequest extends FormRequest
                     [Rule::enum(ConsumerAccountTypeCode::class)]
                 ),
             ],
-            'userId' => [
-                'required',
-                'string',
-            ],
-            'username' => [
-                'required',
-                'string',
-            ],
         ];
+    }
+
+    protected function passedValidation()
+    {
+        $this->merge([
+            'fullCurrentAddress' => (string) FullAddress::from($this),
+        ]);
     }
 }

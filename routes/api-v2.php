@@ -23,6 +23,8 @@ use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
+use App\Equifax\Controllers\EquifaxReportController;
+use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
@@ -165,6 +167,7 @@ Route::middleware([
             Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
                 Route::get('/', ListEquifaxReportsController::class)->name('index');
                 Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
+                Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker');
             });
 
             Route::prefix('group')->group(function () {

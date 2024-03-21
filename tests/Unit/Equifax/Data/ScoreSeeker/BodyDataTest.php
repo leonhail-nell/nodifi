@@ -18,6 +18,7 @@ uses(TenantedTestCase::class)
 it('maps body data correctly', function (string $scoreType, ScoreSeekerReportType $reportType) {
     $request = new FakeScoreSeekerRequest([
         'reportType' => $reportType->value,
+        'clientReference' => '892612274473336832',
     ]);
 
     expect(BodyData::from($request))

@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Data\FullAddress;
 use App\DataTransferObjects\Lender\Address as LenderAddress;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Model;
@@ -170,23 +171,7 @@ class Address extends Model
 
     public function fullAddress(): string
     {
-        return Str::of(collect([
-            collect([
-                $this->street_number,
-                $this->street_name,
-                $this->street_type,
-            ])
-                ->filter(fn ($str) => filled($str))
-                ->implode(' '),
-            $this->suburb,
-            $this->state,
-            $this->country,
-            $this->postcode,
-        ])
-            ->filter(fn ($str) => filled($str))
-            ->implode(', '))
-            ->squish()
-            ->toString();
+        return (string) FullAddress::from($this);
     }
 
     public function complete(): Attribute

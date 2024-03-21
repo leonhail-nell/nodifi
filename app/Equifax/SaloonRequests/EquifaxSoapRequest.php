@@ -23,11 +23,6 @@ abstract class EquifaxSoapRequest extends Request
 
     protected Method $method = Method::POST;
 
-    public function __construct(
-        public ScoreSeekerFormRequest $request,
-    ) {
-    }
-
     public static function forSubmission(ScoreSeekerFormRequest $submission): self
     {
         return tap(new static($submission), function (EquifaxSoapRequest $request) {

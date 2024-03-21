@@ -2,10 +2,11 @@
 
 declare(strict_types=1);
 
+use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType as FormReportType;
 use App\Equifax\Enums\InterfaceScoreCard;
-use App\Equifax\Exceptions\ScoreSeekerClientException;
 use App\Equifax\SaloonRequests\ScoreSeekerRequest;
+use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest as FakeScoreSeekerRequest;
@@ -16,10 +17,14 @@ uses(TenantedTestCase::class)
 
 it('returns the score seeker response correctly', function () {
     Saloon::fake([
-        ScoreSeekerRequest::class => MockResponse::fixture('equifax/equifax-scoreseeker-response'),
+        ScoreSeekerRequest::class => MockResponse::fixture('equifax/scoreseeker-response'),
     ]);
 
-    $request = ScoreSeekerRequest::forSubmission(new FakeScoreSeekerRequest());
+    $request = new ScoreSeekerRequest(
+        ScoreSeekerData::fromRequest(new FakeScoreSeekerRequest([
+            'clientReference' => '123',
+        ])),
+    );
     $response = $request->send();
 
     $this->assertTrue($response->ok());
@@ -31,9 +36,12 @@ it('ensures it matches the equifax xml request', function (FormReportType $repor
         'scorecardId' => [
             $scorecardId->value,
         ],
+        'clientReference' => '892612274473336832',
     ]);
 
-    expect(ScoreSeekerRequest::forSubmission($request)->defineXmlBody())->toMatchSnapshot();
+    expect(
+        new ScoreSeekerRequest(ScoreSeekerData::fromRequest($request)),
+    )->defineXmlBody()->toMatchSnapshot();
 })->with([
     'WhatIf' => [
         FormReportType::WhatIf,
@@ -47,21 +55,24 @@ it('ensures it matches the equifax xml request', function (FormReportType $repor
 
 it('throws an error if score card is not found', function () {
     Saloon::fake([
-        ScoreSeekerRequest::class => MockResponse::fixture('equifax/equifax-scoreseeker-not-foud-response'),
+        ScoreSeekerRequest::class => MockResponse::fixture('equifax/scoreseeker-not-found-response'),
     ]);
 
     $request = new FakeScoreSeekerRequest([
         'familyName' => 'dummy',
         'firstGivenName' => 'dummy Given name',
         'otherGivenName' => 'dummy',
+        'clientReference' => '123',
     ]);
 
-    ScoreSeekerRequest::forSubmission($request)->send()->dto();
-})->throws(ScoreSeekerClientException::class);
+    (new ScoreSeekerRequest(
+        ScoreSeekerData::fromRequest($request),
+    ))->send()->dto();
+})->throws(RequestException::class);
 
 it('throws an error if score card id is not supported', function () {
     Saloon::fake([
-        ScoreSeekerRequest::class => MockResponse::fixture('equifax/equifax-scoreseeker-not-supported'),
+        ScoreSeekerRequest::class => MockResponse::fixture('equifax/scoreseeker-not-supported'),
     ]);
 
     $request = new FakeScoreSeekerRequest([
@@ -71,7 +82,10 @@ it('throws an error if score card id is not supported', function () {
             InterfaceScoreCard::OneScore->value,
             InterfaceScoreCard::Negative->value,
         ],
+        'clientReference' => '123',
     ]);
 
-    ScoreSeekerRequest::forSubmission($request)->send()->dto();
-})->throws(ScoreSeekerClientException::class);
+    (new ScoreSeekerRequest(
+        ScoreSeekerData::fromRequest($request),
+    ))->send()->dto();
+})->throws(RequestException::class);
