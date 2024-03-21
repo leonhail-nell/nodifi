@@ -2,22 +2,21 @@
 
 declare(strict_types=1);
 
-namespace App\Equifax\Data\ScoreSeeker\ScoreType;
+namespace App\Equifax\Data\ScoreSeeker\ScoreType\Enquiry;
 
-use App\Data\Data;
 use App\Equifax\Data\EnquiryAmount;
 use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
-use App\Equifax\Enums\AccountTypeCode;
+use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
 #[MapOutputName(ScoreSeekerCaseMapper::class)]
-class EnquiryData extends Data
+class CommercialEnquiryData extends EnquiryData
 {
     public function __construct(
-        public AccountTypeCode $accountTypeCode,
+        public CommercialAccountTypeCode $accountTypeCode,
         public EnquiryAmount $enquiryAmount,
         #[MapInputName('fileNumber')]
         public ?string $enquiryClientReference,
@@ -36,7 +35,7 @@ class EnquiryData extends Data
     public static function fromRequest(ScoreSeekerFormRequest $request): self
     {
         return new self(
-            accountTypeCode: AccountTypeCode::from($request->accountTypeCode),
+            accountTypeCode: CommercialAccountTypeCode::from($request->accountTypeCode),
             enquiryAmount: EnquiryAmount::from($request->only('enquiryAmount')),
             enquiryClientReference: $request->string('fileNumber')->toString() ?: null
         );

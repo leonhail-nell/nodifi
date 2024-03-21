@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace App\Equifax\Requests;
 
-use App\Equifax\Enums\AccountTypeCode;
 use App\Equifax\Enums\AddressType;
+use App\Equifax\Enums\CommercialAccountTypeCode;
+use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\CountryCode;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
@@ -116,7 +117,10 @@ class ScoreSeekerFormRequest extends FormRequest
             ],
             'accountTypeCode' => [
                 Rule::requiredIf($this->input('reportType') === ScoreSeekerReportType::WhatIf->value),
-                new Enum(AccountTypeCode::class),
+                Rule::when(($this->input('permissionType') === PermissionType::CommercialConsumer->value),
+                    [Rule::enum(CommercialAccountTypeCode::class)],
+                    [Rule::enum(ConsumerAccountTypeCode::class)]
+                ),
             ],
             'userId' => [
                 'required',

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Fakes\Equifax;
 
-use App\Equifax\Enums\AccountTypeCode;
 use App\Equifax\Enums\AddressType;
+use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\CountryCode;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
@@ -54,7 +54,7 @@ class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
                 ],
                 'reportType' => ScoreSeekerReportType::Behavioural->value,
                 'fileNumber' => 'SBehRef01',
-                'accountTypeCode' => AccountTypeCode::CommBridgingFinance->value,
+                'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500,
                 'userId' => '1',
                 'username' => 'testing.admin',
