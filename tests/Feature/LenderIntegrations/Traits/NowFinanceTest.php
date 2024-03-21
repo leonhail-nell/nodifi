@@ -7,11 +7,13 @@ use App\Lenders\Integrations\MoneyPlace\Enum\CreditCardPayment;
 use App\Lenders\Integrations\NowFinance\AccessSeeker;
 use App\Lenders\Integrations\NowFinance\Enum\AdditionalLoanPurpose;
 use App\Lenders\Integrations\NowFinance\NowFinance;
+use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\Applications\Consumer\NowFinanceSeeder;
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -622,6 +624,75 @@ it('correctly returns additional loan amount with decimal', function () {
 
     expect($payload['no_of_debts'])->toEqual(2);
     expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(8648.65);
+});
+
+it('correctly returns combined additional loan amount for both applicant if Joint application', function () {
+    $this->travelTo('2023-06-20');
+    $this->seed(NowFinanceSeeder::class);
+
+    // $application = Application::firstWhere('guid', NowFinanceSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
+    $application = Application::factory()->consumerJoint()->create();
+    $primaryApplicant = $application->people->filter(fn ($person) => $person->isPrimaryApplicant())->first();
+    $secondaryApplicant = $application->people->filter(fn ($person) => $person->isSecondaryApplicant())->first();
+
+    $currentOccupancy = $primaryApplicant->occupancies()->save(
+        Occupancy::factory()->ownerOccupied()->current()->create([
+            'start_date' => Date::parse('2018-01-01'),
+        ])
+    );
+
+    $currentOccupancy->application()->associate($application);
+
+    $currentAddress = $application->addresses()->save(
+        Address::factory()->create()
+    );
+    $currentAddress->occupancies()->save($currentOccupancy);
+
+    $currentOccupancy->load('address.application');
+
+    $secondaryApplicant->occupancies()->save($currentOccupancy->replicate());
+
+    $application->loan->update([
+        'requested_required_loan_amount' => 10000,
+        'actual_required_loan_amount' => 10000,
+    ]);
+
+    $primaryApplicant->liabilities()->save(
+        NodifiLiability::factory()->mortgageOwner()->make([
+            'amount_owing' => 541.45,
+            'to_be_paid_out' => 'Yes',
+        ])
+    )->application()->associate($application)->save();
+
+    $primaryApplicant->liabilities()->save(
+        NodifiLiability::factory()->creditCard()->make([
+            'amount_owing' => 809.90,
+            'to_be_paid_out' => 'Yes',
+        ])
+    )->application()->associate($application)->save();
+
+    $secondaryApplicant->liabilities()->save(
+        NodifiLiability::factory()->creditCard()->make([
+            'amount_owing' => 700,
+            'to_be_paid_out' => 'Yes',
+        ])
+    )->application()->associate($application)->save();
+
+    $application->loan->update([
+        'loan_type' => (string) LoanType::unsecured(),
+        'personal_loan_reason' => 'Debt Consolidation',
+        'lender' => [
+            'nowFinance' => [
+                'additionalLoanAmount' => 7984.65,
+            ],
+        ],
+    ]);
+
+    $accessSeeker = new AccessSeeker($application, LenderHelpers::getEnumValues('NowFinance'));
+    $payload = $accessSeeker->setPayload();
+
+    expect($payload['no_of_debts'])->toEqual(3);
+    expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(7984.65);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {

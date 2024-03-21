@@ -325,12 +325,11 @@ trait NowFinance
         }
     }
 
-    public function getAdditionalLoanPurpose($loan, $liabilities)
+    public function getAdditionalLoanPurpose($loan, $applicants, $numOfDebts)
     {
-        $totalDebtAmount = collect($this->getDebtsDetails($liabilities))->sum(fn ($value) => is_numeric($value) ? $value : 0);
+        $totalDebtAmount = $applicants->map(fn ($person) => collect($this->getDebtsDetails($person->liabilities))->sum(fn ($value) => is_numeric($value) ? $value : 0))->sum();
 
-        if (
-            $this->getNumberOfDebts($loan->personal_loan_reason, $liabilities) > 0
+        if ($numOfDebts > 0
             && $totalDebtAmount < $loan->lender_submission_fields->requiredLoanAmount->toInteger()
         ) {
             return [
