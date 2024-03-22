@@ -17,6 +17,8 @@ enum PermissionTypeCode: string
 
     case CommercialConsumer = 'YX';
 
+    case Consumer = 'X';
+
     public static function fromRequest(PermissionType $permissionType): self
     {
         return match ($permissionType) {
