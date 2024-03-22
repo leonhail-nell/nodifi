@@ -78,7 +78,7 @@ export function useHttp(): {
   };
 
   const printApplication = async (payload: PrintApplicationPayload) => {
-    return await http.post(route('api.v2.run-service'), payload);
+    return await http.post(route('api.v2.run-service', { serviceName: 'make-file' }), payload);
   };
 
   return {
