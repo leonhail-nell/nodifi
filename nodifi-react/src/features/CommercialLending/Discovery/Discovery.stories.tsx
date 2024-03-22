@@ -42,7 +42,7 @@ export const RoleTree: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/abc/forms/role-tree`, async () => {
+      http.get(`/applications/abc/forms/role-tree`, async () => {
         return HttpResponse.json({ structures: [structure, structure2] });
       }),
       http.get('/address-search/address-details', () => {
@@ -65,7 +65,7 @@ export const RoleTreeNoStructures: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/abc/forms/role-tree`, async () => {
+      http.get(`/applications/abc/forms/role-tree`, async () => {
         return HttpResponse.json({ structures: [structure, structure2] });
       }),
       http.get('/address-search/address-details', () => {
@@ -88,7 +88,7 @@ export const RoleTreeConsolidatedGroupOverview: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/abc/forms/role-tree`, async () => {
+      http.get(`/applications/abc/forms/role-tree`, async () => {
         return HttpResponse.json({ structures: [structure, structure2] });
       }),
       http.get('/address-search/address-details', () => {
