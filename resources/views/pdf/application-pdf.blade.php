@@ -48,8 +48,7 @@
 
                     <div class="header">
 
-                        <div class="img">
-                            <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                        <div class="img" style="height: 30px;">
                         </div>
                         <div class="title">
                             <div>Finance Application</div>
@@ -403,8 +402,7 @@
                     <div class="document">
                         <div class="header">
 
-                            <div class="img">
-                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            <div class="img" style="height: 30px;">
                             </div>
                             <div class="title">
                                 <div>Finance Application</div>
@@ -460,8 +458,7 @@
                     <div class="document">
                         <div class="header">
 
-                            <div class="img">
-                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            <div class="img" style="height: 30px;">
                             </div>
                             <div class="title">
                                 <div>Finance Application</div>
@@ -517,8 +514,7 @@
                     <div class="document">
                         <div class="header">
 
-                            <div class="img">
-                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            <div class="img" style="height: 30px;">
                             </div>
                             <div class="title">
                                 <div>Finance Application</div>
@@ -602,8 +598,7 @@
 
                         <div class="header">
 
-                            <div class="img">
-                                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                            <div class="img" style="height: 30px;">
                             </div>
                             <div class="title">
                                 <div>Finance Application</div>
@@ -1571,8 +1566,7 @@
 
                             <div class="header">
 
-                                <div class="img">
-                                    <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                                <div class="img" style="height: 30px;">
                                 </div>
                                 <div class="title">
                                     <div>Finance Application</div>
@@ -2144,8 +2138,7 @@
 
             <div class="header">
 
-                <div class="img">
-                    <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
+                <div class="img" style="height: 30px;">
                 </div>
                 <div class="title">
                     <div>Finance Application</div>

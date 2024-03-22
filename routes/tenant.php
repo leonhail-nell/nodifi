@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\ApplicationLendersController;
 use App\Http\Controllers\Api\ApplicationStatusController;
+use App\Http\Controllers\Api\NodifiServicesController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Pages\AbnLookupController;
 use App\Http\Controllers\Pages\ApplicationController;
@@ -204,6 +205,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('application-lenders', ApplicationLendersController::class)->name('application-lenders');
             Route::post('applications/{application:guid}/valid-credit-license', ValidCreditLicenseController::class)->name('applications.valid-credit-license');
             Route::post('{application:guid}/people/{person}/privacy-disclosures', [PrivacyDisclosureController::class, 'store'])->name('people.privacy-disclosures.store');
+            Route::post('{serviceName}', [NodifiServicesController::class, 'run'])->name('run-service');
         })->middleware(EnsureFrontendRequestsAreStateful::class);
     });
 });

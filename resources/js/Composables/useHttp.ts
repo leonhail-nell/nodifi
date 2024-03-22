@@ -9,6 +9,15 @@ interface PrivacyDisclosurePayload {
   phone?: string;
 }
 
+type PrintApplicationData = {
+  'application-id': string;
+  file: string;
+};
+
+interface PrintApplicationPayload {
+  data: PrintApplicationData;
+}
+
 export function useHttp(): {
   http: Axios;
   getAccessibleUsers: (filter?: string, groupId?: string) => Promise<App.Data.UserListData[]>;
@@ -16,11 +25,12 @@ export function useHttp(): {
   getApplicationStatuses: () => Promise<App.Data.Applications.ApplicationStatusData>;
   getLenders: () => Promise<App.Data.LenderData[]>;
   getApplicationPrivacy: (guid: string) => Promise<{ status: number }>;
-  sedPrivacyDisclosure: (
+  sendPrivacyDisclosure: (
     application: string,
     person: string,
     payload: PrivacyDisclosurePayload
   ) => Promise<{ status: number }>;
+  printApplication: (payload: PrintApplicationPayload) => Promise<{ status: number; data: { 'file-url': string } }>;
 } {
   const vm = getCurrentInstance();
   const http = vm?.appContext.config.globalProperties.$http;
@@ -63,8 +73,12 @@ export function useHttp(): {
     return await http.post(route('api.v2.applications.valid-credit-license', guid));
   };
 
-  const sedPrivacyDisclosure = async (application: string, person: string, payload: PrivacyDisclosurePayload) => {
+  const sendPrivacyDisclosure = async (application: string, person: string, payload: PrivacyDisclosurePayload) => {
     return await http.post(route('api.v2.people.privacy-disclosures.store', { application, person }), payload);
+  };
+
+  const printApplication = async (payload: PrintApplicationPayload) => {
+    return await http.post(route('api.v2.run-service'), payload);
   };
 
   return {
@@ -73,7 +87,8 @@ export function useHttp(): {
     getAccessibleGroups,
     getApplicationStatuses,
     getApplicationPrivacy,
-    sedPrivacyDisclosure,
+    sendPrivacyDisclosure,
     getLenders,
+    printApplication,
   };
 }

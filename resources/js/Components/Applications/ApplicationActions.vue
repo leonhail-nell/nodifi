@@ -32,12 +32,13 @@ const props = defineProps<{
 }>();
 
 const DEFAULT_INDEX = 0;
-const SUCCESS_PRIVACY_STATUS = 200;
+const SUCCESS_STATUS = 200;
 
 const statusMap = ref();
 const showInviteModal = ref(false);
 const showStatusModal = ref(false);
 const showSendPrivacyModal = ref(false);
+const showPrintApplicationModal = ref(false);
 const statusOptions = ref([
   { id: NodifiEnumValuesApplicationStatus.Draft, value: 'Draft' },
   { id: NodifiEnumValuesApplicationStatus.Review, value: 'Review' },
@@ -49,7 +50,7 @@ const statusOptions = ref([
 ]);
 const selectedPersonId = ref(props.application.people?.[DEFAULT_INDEX]?.id);
 
-const { getApplicationStatuses, getApplicationPrivacy, sedPrivacyDisclosure } = useHttp();
+const { getApplicationStatuses, getApplicationPrivacy, sendPrivacyDisclosure, printApplication } = useHttp();
 
 const form = reactive({
   email: '',
@@ -122,6 +123,10 @@ const ApplicationMoreActionsMap = ref([
     label: ApplicationPages.Status,
     command: () => (showStatusModal.value = true),
   },
+  {
+    label: ApplicationPages.PrintApplication,
+    command: () => (showPrintApplicationModal.value = true),
+  },
 ]);
 
 async function handleSubmit() {
@@ -157,14 +162,14 @@ async function handleStatusSubmit() {
 }
 
 async function handlePrivacySubmit() {
-  const privacy = await sedPrivacyDisclosure(props.application.guid, selectedPersonId.value ?? '', {
+  const privacy = await sendPrivacyDisclosure(props.application.guid, selectedPersonId.value ?? '', {
     first_name: selectedPersonData?.value?.firstname,
     last_name: selectedPersonData?.value?.lastname,
     email: selectedPersonData?.value?.email,
     phone: selectedPersonData?.value?.mobileNumber,
   });
 
-  const privacySent = privacy?.status === SUCCESS_PRIVACY_STATUS;
+  const privacySent = privacy?.status === SUCCESS_STATUS;
 
   toast.add({
     severity: privacySent ? 'success' : 'error',
@@ -176,6 +181,21 @@ async function handlePrivacySubmit() {
   showSendPrivacyModal.value = false;
 }
 
+async function handlePrintApplication() {
+  const response = await printApplication({
+    data: {
+      'application-id': props.application.id,
+      file: 'application-pdf',
+    },
+  });
+
+  if (response.status === SUCCESS_STATUS) {
+    window.open(response.data['file-url'], '_blank');
+  }
+
+  showPrintApplicationModal.value = false;
+}
+
 onMounted(async () => {
   const response = await getApplicationStatuses();
   statusMap.value = response;
@@ -185,7 +205,7 @@ onMounted(async () => {
     if (action.label === ApplicationPages.SendPrivacy) {
       return {
         label: ApplicationPages.SendPrivacy,
-        disabled: !(privacy?.status === SUCCESS_PRIVACY_STATUS),
+        disabled: !(privacy?.status === SUCCESS_STATUS),
         command: () => (showSendPrivacyModal.value = true),
       };
     }
@@ -306,5 +326,24 @@ onMounted(async () => {
         <Button class="!w-32" label="Submit" @click="handlePrivacySubmit" />
       </div>
     </template>
+  </Dialog>
+
+  <Dialog
+    v-model:visible="showPrintApplicationModal"
+    modal
+    class="!m-0 w-auto bg-white !p-0"
+    :pt="{ footer: { class: '!p-0' } }"
+  >
+    <template #header>
+      <p class="mr-10 text-3xl font-bold">Print</p>
+    </template>
+    <div class="flex w-full grow flex-col">
+      <p class="text-lg">Are you sure you want to print this application?</p>
+    </div>
+    <template #footer>
+      <div class="flex w-full items-center justify-end p-4 pb-6 pt-0">
+        <Button class="!w-32" label="Cancel" outlined @click="() => (showPrintApplicationModal = false)" />
+        <Button class="!w-32" label="Print" @click="handlePrintApplication" /></div
+    ></template>
   </Dialog>
 </template>

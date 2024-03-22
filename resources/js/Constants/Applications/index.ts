@@ -8,6 +8,7 @@ export const ApplicationActions = {
   SubmitToHub: 'SubmitToHub',
   SubmitToLender: 'SubmitToLender',
   SendPrivacy: 'SendPrivacy',
+  PrintApplication: 'PrintApplication',
 } as const;
 
 export const ApplicationPages = {
@@ -30,6 +31,7 @@ export const ApplicationPages = {
   EditLoanDetails: 'Edit Loan Details',
   Documents: 'Documents',
   SendPrivacy: 'Send Privacy Policy and CG&Q',
+  PrintApplication: 'Print Application',
 } as const;
 
 export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof RouterGlobal['routes']> = {
@@ -52,6 +54,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   EditLoanDetails: 'inertia.applications.loanspecificdetails',
   Documents: 'inertia.applications.documents',
   SendPrivacy: 'api.v2.people.privacy-disclosures.store',
+  PrintApplication: 'api.v2.run-service',
 };
 
 export * from './asset';
