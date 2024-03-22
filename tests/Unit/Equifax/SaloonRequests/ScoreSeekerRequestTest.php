@@ -41,7 +41,7 @@ it('ensures it matches the equifax xml request', function (FormReportType $repor
 
     expect(
         new ScoreSeekerRequest(ScoreSeekerData::fromRequest($request)),
-    )->defineXmlBody()->toMatchSnapshot();
+    )->body()->toMatchSnapshot();
 })->with([
     'WhatIf' => [
         FormReportType::WhatIf,

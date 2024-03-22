@@ -5,15 +5,17 @@ declare(strict_types=1);
 namespace App\Equifax\SaloonRequests;
 
 use App\Equifax\Connectors\EquifaxConnector;
-use App\Equifax\Requests\ScoreSeekerFormRequest;
+use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
+use Saloon\Traits\Body\HasXmlBody;
 use Saloon\Traits\Request\HasConnector;
 use Spatie\ArrayToXml\ArrayToXml;
 
-abstract class EquifaxSoapRequest extends Request
+abstract class EquifaxSoapRequest extends Request implements HasBody
 {
     use HasConnector;
+    use HasXmlBody;
 
     public const NAMESPACE_WSSE = 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd';
 
@@ -23,13 +25,6 @@ abstract class EquifaxSoapRequest extends Request
 
     protected Method $method = Method::POST;
 
-    public static function forSubmission(ScoreSeekerFormRequest $submission): self
-    {
-        return tap(new static($submission), function (EquifaxSoapRequest $request) {
-            $request->config()->add('body', $request->defineXmlBody());
-        });
-    }
-
     abstract public function soapTo(): string;
 
     abstract public function soapAction(): string;
@@ -38,7 +33,7 @@ abstract class EquifaxSoapRequest extends Request
 
     abstract public function headerAttributes(): array;
 
-    public function defineXmlBody(): ?string
+    protected function defaultBody(): ?string
     {
         return (new ArrayToXml([
             '_attributes' => $this->headerAttributes(),

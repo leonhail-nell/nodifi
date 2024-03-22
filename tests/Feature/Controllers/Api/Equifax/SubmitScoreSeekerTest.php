@@ -19,7 +19,6 @@ use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
 use Tests\TenantedTestCase;
 
-use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
@@ -83,11 +82,47 @@ it('returns the score seeker correctly', function () {
 
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($body) {
         return $job->report->id === $body['id']
-       && $job->report->description === 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011'
+            && $job->report->description === 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011'
             && $job->data->request->enquiryHeader->operatorId === '5'
             && $job->data->request->enquiryHeader->operatorName === 'testing.group_app_manager'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
     });
+});
+
+it('stores the returned score seeker response', function () {
+    Date::setTestNow('2024-03-01 03:00:48');
+
+    Saloon::fake([
+        ScoreSeekerRequest::class => MockResponse::fixture('equifax/scoreseeker-response'),
+    ]);
+
+    $request = new FakeScoreSeekerRequest([
+        'user' => $this->user,
+    ]);
+
+    $report = $this->user->equifaxReports()->create([
+        'group_id' => $this->user->default_group_id,
+        'report_type' => ReportType::ScoreSeeker,
+        'description' => (string) Description::from($request),
+        'status' => Status::Pending,
+        'request' => null,
+        'response' => null,
+    ]);
+
+    SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
+        'clientReference' => $report->id,
+    ])));
+
+    expect(EquifaxReport::firstWhere([
+        'user_id' => $this->user->id,
+        'group_id' => $this->user->default_group_id,
+        'equifax_id' => '240221-46215-9E194',
+        'report_type' => ReportType::ScoreSeeker,
+        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+        'status' => Status::Complete,
+    ]))
+        ->request->not->toBeNull()
+        ->response->not->toBeNull();
 });
 
 it('it handles score seeker not found', function () {
@@ -107,20 +142,23 @@ it('it handles score seeker not found', function () {
         'report_type' => ReportType::ScoreSeeker,
         'description' => (string) Description::from($request),
         'status' => Status::Pending,
-        'request' => json_encode($request->all()),
+        'request' => null,
+        'response' => null,
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
         'clientReference' => $report->id,
     ])));
 
-    assertDatabaseHas(EquifaxReport::class, [
+    expect(EquifaxReport::firstWhere([
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'dummy dummy - 12 4 Hunstman CTR, Pyrmont, NSW, 2011, AUS',
+        'description' => 'dummy dummy - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
         'status' => Status::Failed,
-    ]);
+    ]))
+        ->request->not->toBeNull()
+        ->response->not->toBeNull();
 });
 
 it('handles unsupported scorecard error', function () {
@@ -142,18 +180,21 @@ it('handles unsupported scorecard error', function () {
         'report_type' => ReportType::ScoreSeeker,
         'description' => (string) Description::from($request),
         'status' => Status::Pending,
-        'request' => json_encode($request->all()),
+        'request' => null,
+        'response' => null,
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
         'clientReference' => $report->id,
     ])));
 
-    assertDatabaseHas(EquifaxReport::class, [
+    expect(EquifaxReport::firstWhere([
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, 2011, AUS',
+        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
         'status' => Status::Failed,
-    ]);
+    ]))
+        ->request->not->toBeNull()
+        ->response->not->toBeNull();
 });

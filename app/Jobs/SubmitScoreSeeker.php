@@ -33,14 +33,14 @@ class SubmitScoreSeeker implements ShouldQueue
 
         $this->report->update([
             'status' => Status::Running,
-            'request' => $request->defineXmlBody(),
+            'request' => $request->body(),
         ]);
 
         try {
             $response = $request->send();
 
             $this->report->update([
-                'equifax_id' => $response->equifaxId,
+                'equifax_id' => $response->dto()->equifaxId,
                 'status' => Status::Complete,
                 'response' => $response->body(),
             ]);
