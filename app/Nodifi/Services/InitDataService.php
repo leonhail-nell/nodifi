@@ -165,7 +165,7 @@ class InitDataService extends Service
             }
         }
 
-        $attr = $this->attributesToFields($this->application, [], 'applications');
+        $attr = $this->attributesToFields($this->application, ['type'], 'applications');
         $id = strval($attr['id']);
         $attributes = $attr['attributes'];
 

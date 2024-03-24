@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculation;
 use App\Models\Application\CreditProposalDisclosure;
 use App\Models\Application\Income;
 use App\Models\Application\Kind;
@@ -825,6 +826,40 @@ it('will get related people parent parts', function (): void {
     $part3->save();
 
     $this->assertEquals(2, $application->relatedPeople()->get()->count());
+});
+
+it('has an application type that falls through to calculated application type', function () {
+    $application = Application::create();
+
+    expect($application->type)->toBeNull();
+    expect($application->applicationType())->toBeNull();
+
+    $application
+        ->forceFill([
+            'type' => ApplicationType::commercialLending(),
+        ])
+        ->save();
+
+    expect($application->refresh()->type)->toBe(ApplicationType::commercialLending());
+    expect($application->applicationType())->toBe(ApplicationType::commercialLending()->value);
+
+    $application->calculation()->save(
+        Calculation::factory()->create([
+            'application_type' => ApplicationType::consumerIndividual(),
+        ])
+    );
+
+    expect($application->refresh()->type)->toBe(ApplicationType::commercialLending());
+    expect($application->applicationType())->toBe(ApplicationType::commercialLending()->value);
+
+    $application
+        ->forceFill([
+            'type' => null,
+        ])
+        ->save();
+
+    expect($application->refresh()->type)->toBe(ApplicationType::consumerIndividual());
+    expect($application->applicationType())->toBe(ApplicationType::consumerIndividual()->value);
 });
 
 /**

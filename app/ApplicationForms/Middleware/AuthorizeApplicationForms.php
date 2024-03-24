@@ -14,6 +14,12 @@ class AuthorizeApplicationForms
 {
     public function __invoke(Request $request, Closure $next)
     {
+        if ($request->routeIs('api.v2.applications.store')) {
+            // Creating an application is an exception to the standard
+            // application authorization.
+            return $next($request);
+        }
+
         throw_if(
             empty($application = $request->route('application')),
             new RuntimeException('No application in context!')

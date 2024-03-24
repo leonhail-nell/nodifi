@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Applications;
 
 use App\Actions\Applications\Templates\CreateCommercialCompanyApplication;
+use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\Actions\Applications\Templates\CreateCommercialPartnershipApplication;
 use App\Actions\Applications\Templates\CreateCommercialPaygChattelMortgageApplication;
 use App\Actions\Applications\Templates\CreateCommercialSoleTraderApplication;
@@ -29,6 +30,7 @@ class CreateApplicationTemplate
         private CreateCommercialSoleTraderApplication $createCommercialSoleTraderApplication,
         private CreateCommercialTrustCompanyTrusteeApplication $createCommercialTrustCompanyTrusteeApplication,
         private CreateCommercialTrustIndividualTrusteeApplication $createCommercialTrustIndividualTrusteeApplication,
+        private CreateCommercialLendingApplication $createCommercialLendingApplication,
     ) {
     }
 
@@ -45,6 +47,7 @@ class CreateApplicationTemplate
             ApplicationType::commercialSoleTrader() => $this->createCommercialSoleTraderApplication->__invoke($request),
             ApplicationType::commercialTrustCompanyTrustee() => $this->createCommercialTrustCompanyTrusteeApplication->__invoke($request),
             ApplicationType::commercialTrustIndividualTrustee() => $this->createCommercialTrustIndividualTrusteeApplication->__invoke($request),
+            ApplicationType::commercialLending() => $this->createCommercialLendingApplication->__invoke($request),
         };
     }
 }

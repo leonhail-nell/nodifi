@@ -8,6 +8,13 @@ class Schema extends BaseSchema
 {
     protected $resourceType = 'applications';
 
+    public function getAttributes($resource)
+    {
+        return tap(parent::getAttributes($resource), function (&$arr) {
+            unset($arr['type']);
+        });
+    }
+
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [

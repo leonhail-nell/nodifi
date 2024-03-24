@@ -28,6 +28,7 @@ use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
+use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\BrokerBibleController;
@@ -80,6 +81,7 @@ Route::middleware([
         });
 
         Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {
+            Route::post('/', CreateApplicationController::class)->name('store');
             Route::get('{application:guid}', GetApplicationController::class)->name('index');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {

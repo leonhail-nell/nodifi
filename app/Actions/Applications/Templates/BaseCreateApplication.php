@@ -9,16 +9,21 @@ use App\Events\Application\Created;
 use App\Models\Application as Models;
 use App\Models\Application\Loan;
 use App\Nodifi\Enum\Kinds as Kinds;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Services\CalculateService;
 
 abstract class BaseCreateApplication
 {
-    protected function createEmptyApplication(string $groupId, string $ownerUserId): Models\Application
-    {
+    protected function createEmptyApplication(
+        string $groupId,
+        string $ownerUserId,
+        ?ApplicationType $type = null,
+    ): Models\Application {
         return Models\Application::forceCreate([
             'group_id' => $groupId,
             'owner_user_id' => $ownerUserId,
+            'type' => $type?->value,
         ]);
     }
 

@@ -75,5 +75,11 @@ describe('Application Type enum', function () {
             false,
             true,
         ],
+
+        'Commercial - Lending' => [
+            fn () => ApplicationType::commercialLending(),
+            true,
+            false,
+        ],
     ]);
 });

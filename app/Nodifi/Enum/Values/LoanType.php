@@ -11,10 +11,12 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self propertyFinance()
  * @method static self unsecured()
  * @method static self novatedLease()
+ * @method static self unknown()
  * @method static bool isAssetFinance(int|string $value = null)
  * @method static bool isPropertyFinance(int|string $value = null)
  * @method static bool isUnsecured(int|string $value = null)
  * @method static bool isNovatedLease(int|string $value = null)
+ * @method static bool isUnknown(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]

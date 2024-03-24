@@ -44,6 +44,9 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
+/**
+ * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
+ */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
 {
@@ -115,6 +118,7 @@ class Application extends Model
         'source_external_reference' => 'string',
         'edited' => 'integer',
         'locked' => 'integer',
+        'type' => 'string',
         'status' => 'string',
         'stage' => 'string',
         'credit_officer_name' => 'string',
@@ -652,6 +656,10 @@ class Application extends Model
 
     public function applicationType()
     {
+        if (filled($this->type)) {
+            return $this->type->value;
+        }
+
         if ($this->isConsumer()) {
             return $this->consumerAppType();
         }
@@ -1270,5 +1278,13 @@ class Application extends Model
     public function commercialEnquiry(): HasOne
     {
         return $this->hasOne(CommercialEnquiry::class);
+    }
+
+    protected function type(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => ApplicationType::tryFromNull(data_get($this->attributes, 'type') ?: $this->calculation?->application_type),
+            set: fn ($value) => ApplicationType::tryFromNull($value),
+        );
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -16,6 +17,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self commercialSoleTrader()
  * @method static self commercialTrustIndividualTrustee()
  * @method static self commercialTrustCompanyTrustee()
+ * @method static self commercialLending()
  * @method static bool isConsumerIndividual(int|string $value = null)
  * @method static bool isConsumerIndividualNonBorrowingSpouse(int|string $value = null)
  * @method static bool isConsumerJoint(int|string $value = null)
@@ -25,11 +27,14 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isCommercialSoleTrader(int|string $value = null)
  * @method static bool isCommercialTrustIndividualTrustee(int|string $value = null)
  * @method static bool isCommercialTrustCompanyTrustee(int|string $value = null)
+ * @method static bool isCommercialLending(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class ApplicationType extends Value
 {
+    use TriesFromNull;
+
     public function isCommercial(): bool
     {
         return in_array($this, [
@@ -39,6 +44,7 @@ class ApplicationType extends Value
             static::commercialSoleTrader(),
             static::commercialTrustIndividualTrustee(),
             static::commercialTrustCompanyTrustee(),
+            static::commercialLending(),
         ]);
     }
 

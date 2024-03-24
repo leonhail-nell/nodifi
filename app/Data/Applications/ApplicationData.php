@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\Data;
 use App\Data\MoneyData;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
@@ -14,7 +15,6 @@ use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
-use Spatie\LaravelData\Data;
 
 class ApplicationData extends Data
 {
@@ -68,7 +68,7 @@ class ApplicationData extends Data
             $application->owner?->name ?: '',
             $application->applicationName() ?: sprintf('Application #%s', $application->id),
             AppLoanType::tryFrom($application->appLoanType()),
-            $application->calculation?->application_type,
+            $application->type,
             $application->isCommercial(),
             $application->target,
             $application->getSalesforceReferralTypeAttribute(),

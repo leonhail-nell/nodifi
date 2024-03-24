@@ -635,12 +635,14 @@ return [
         'Commercial - Sole Trader',
         'Commercial - Trust - Individual Trustee',
         'Commercial - Trust - Company Trustee',
+        'Commercial - Lending',
     ],
     'loan_types' => [
         'Asset Finance',
         'Property Finance',
         'Unsecured',
         'Novated Lease',
+        'Unknown',
     ],
     'app_loan_types' => [
         'Commercial Asset',
