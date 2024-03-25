@@ -1,5 +1,5 @@
 import {
-  AddressField,
+  EquifaxAddressField,
   EquifaxReportRequestDetailsSchemaType,
   FieldWrapper,
   LayoutGrid,
@@ -7,7 +7,7 @@ import {
   LayoutGridProps,
   ToggleButtonField,
 } from '@/components';
-import { DateFormat, GenderOptions } from '@/constants';
+import { DateFormat, equifaxGenderOptions } from '@/constants';
 import { EquifaxReportMethodEnum } from '@/types';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
@@ -73,37 +73,37 @@ export const EquifaxReportRequestDetails = ({
       {reportMethod === EquifaxReportMethodEnum.PersonalDetails && (
         <LayoutGrid spacing={2} breakPoints={breakPoints}>
           <FieldWrapper
-            fieldId={'firstname'}
-            label={'First Name *'}
-            error={!!errors.reportRequestDetails?.firstname}
-            errorMessage={errors.reportRequestDetails?.firstname?.message}
-            renderField={(error) => <TextField {...register('reportRequestDetails.firstname')} error={error} />}
+            fieldId={'firstGivenName'}
+            label={'First Name'}
+            error={!!errors.reportRequestDetails?.firstGivenName}
+            errorMessage={errors.reportRequestDetails?.firstGivenName?.message}
+            renderField={(error) => <TextField {...register('reportRequestDetails.firstGivenName')} error={error} />}
           />
 
           <FieldWrapper
-            fieldId={'middlename'}
+            fieldId={'otherGivenName'}
             label={'Middle Name'}
-            error={!!errors.reportRequestDetails?.middlename}
-            errorMessage={errors.reportRequestDetails?.middlename?.message}
-            renderField={(error) => <TextField {...register('reportRequestDetails.middlename')} error={error} />}
+            error={!!errors.reportRequestDetails?.otherGivenName}
+            errorMessage={errors.reportRequestDetails?.otherGivenName?.message}
+            renderField={(error) => <TextField {...register('reportRequestDetails.otherGivenName')} error={error} />}
           />
 
           <FieldWrapper
-            fieldId={'lastname'}
-            label={'Last Name *'}
-            error={!!errors.reportRequestDetails?.lastname}
-            errorMessage={errors.reportRequestDetails?.lastname?.message}
-            renderField={(error) => <TextField {...register('reportRequestDetails.lastname')} error={error} />}
+            fieldId={'familyName'}
+            label={'Last Name'}
+            error={!!errors.reportRequestDetails?.familyName}
+            errorMessage={errors.reportRequestDetails?.familyName?.message}
+            renderField={(error) => <TextField {...register('reportRequestDetails.familyName')} error={error} />}
           />
 
           <FieldWrapper
             fieldId={'gender'}
-            label={'Gender *'}
+            label={'Gender'}
             error={!!errors.reportRequestDetails?.gender}
             errorMessage={errors.reportRequestDetails?.gender?.message}
             renderField={() => (
               <ToggleButtonField name="reportRequestDetails.gender" control={control}>
-                {GenderOptions.map((option) => (
+                {equifaxGenderOptions.map((option) => (
                   <ToggleButton key={option.value} value={option.value}>
                     {option.label}
                   </ToggleButton>
@@ -137,21 +137,21 @@ export const EquifaxReportRequestDetails = ({
           />
 
           <FieldWrapper
-            fieldId={'driversLicenseNumber'}
+            fieldId={'driversLicenceNumber'}
             label={'Drivers Licence Number'}
-            error={!!errors.reportRequestDetails?.driversLicenseNumber}
-            errorMessage={errors.reportRequestDetails?.driversLicenseNumber?.message}
+            error={!!errors.reportRequestDetails?.driversLicenceNumber}
+            errorMessage={errors.reportRequestDetails?.driversLicenceNumber?.message}
             renderField={(error) => (
-              <TextField error={error} {...register('reportRequestDetails.driversLicenseNumber')} />
+              <TextField error={error} {...register('reportRequestDetails.driversLicenceNumber')} />
             )}
           />
 
           <FieldWrapper
-            fieldId={'employer'}
+            fieldId={'employerName'}
             label={'Employer'}
-            error={!!errors.reportRequestDetails?.employer}
-            errorMessage={errors.reportRequestDetails?.employer?.message}
-            renderField={(error) => <TextField {...register('reportRequestDetails.employer')} error={error} />}
+            error={!!errors.reportRequestDetails?.employerName}
+            errorMessage={errors.reportRequestDetails?.employerName?.message}
+            renderField={(error) => <TextField {...register('reportRequestDetails.employerName')} error={error} />}
           />
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
@@ -159,7 +159,7 @@ export const EquifaxReportRequestDetails = ({
           </LayoutGridItem>
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <AddressField
+            <EquifaxAddressField
               fieldId="currentAddress"
               name="reportRequestDetails.currentAddress"
               label={'Current Address'}
@@ -168,7 +168,7 @@ export const EquifaxReportRequestDetails = ({
           </LayoutGridItem>
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
-            <AddressField
+            <EquifaxAddressField
               fieldId="previousAddress"
               name="reportRequestDetails.previousAddress"
               label={'Previous Address'}

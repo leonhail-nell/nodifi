@@ -231,8 +231,9 @@ export const equifaxUserDataNotEnabled = {
 };
 
 export const equifaxScoreSeekerReport = {
-  id: '1234567',
+  id: '896018424881782784',
   reportType: 'Score Seeker',
+  fullName: 'Max Legroom',
   description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
   status: 'Running',
   equifaxId: null,
@@ -240,51 +241,47 @@ export const equifaxScoreSeekerReport = {
 };
 
 export const equifaxScoreSeekerReportComplete = {
-  id: '1234567',
+  id: '896018424881782784',
   reportType: 'Score Seeker',
-  description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+  fullName: 'Max Legroom',
+  description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
   status: 'Complete',
-  equifaxId: null,
-  createdAt: '2024-03-19T16:26:24+10:30',
-  response: {
+  equifaxId: '240322-B4494-B2B3F',
+  success: {
     reportType: 'What If',
-    accountType: 'Personal Loan (fixed term)',
-    ammountRequired: {
-      value: '55000.00',
-      currency: '$55,000.00',
+    accountType: {
+      code: 'BF',
     },
-    scorecards: [
-      {
-        scoreCardId: 'One Score',
-        riskOdd: 44.02,
-        score: 800,
-      },
-      {
-        scoreCardId: 'Comprehensive',
-        riskOdd: 44.02,
-        score: 800,
-      },
-      {
-        scoreCardId: 'Negative',
-        riskOdd: 44.02,
-        score: -100,
-      },
-    ],
-    fileNumber: 'ABCDEF123456',
-    user: 'Joe Broker',
-    date: '2023-07-24 16:05:51',
-    reference: 'ABCDEF123456',
+    enquiryAmount: {
+      value: '1500.00',
+      currency: '$1,500.00',
+    },
+    fileNumber: 'SBehRef01',
+    user: 'jordan.mutton',
+    dateCreated: '2024-03-22T12:57:19+00:00',
+    scorecard: {
+      equifaxId: '240322-B4494-B2B3F',
+      scores: [
+        {
+          scoreCardId: 'Comprehensive',
+          riskOdd: '1.05',
+          score: '207',
+        },
+      ],
+    },
   },
+  createdAt: '2024-03-22T12:57:19+00:00',
 };
 
 export const equifaxScoreSeekerReportError = {
-  id: '1234567',
+  id: '896018424881782784',
   reportType: 'Score Seeker',
+  fullName: 'Max Legroom',
   description: 'Matthew Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
   status: 'Failed',
   equifaxId: null,
   createdAt: '2024-03-19T16:26:24+10:30',
-  response: {
+  failure: {
     title: 'No Report Returned.',
     description: "A file was not found for the details requested. Please check John Smith's details and try again.",
     errorCode: 'Error ABC123',

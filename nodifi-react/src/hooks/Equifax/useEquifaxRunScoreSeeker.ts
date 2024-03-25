@@ -1,4 +1,4 @@
-import { AddressFieldFormSchemaType } from '@/components';
+import { EquifaxAddressFieldFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
 import { TypeOfEquifaxReportMethodEnum } from '@/types';
 import {
@@ -9,25 +9,21 @@ import { useMutation } from '@tanstack/react-query';
 
 interface RunScoreSeekerResponse {
   reportType: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType;
-  accountType: string;
+  accountTypeCode: string;
   permissionType: TypeOfEquifaxEnumsFormRequestPermissionType;
-  scorecardIds: string[];
+  scorecardId: string[];
   reportMethod: TypeOfEquifaxReportMethodEnum;
-  amountRequired: string;
-  firstname: string;
-  middlename: string;
-  lastname: string;
+  enquiryAmount: string;
+  firstGivenName: string;
+  otherGivenName: string;
+  familyName: string;
   gender: string;
-  driversLicenseNumber: string;
-  employer: string;
+  driversLicenceNumber: string;
+  employerName: string;
   dateOfBirth?: Date;
-  currentAddress?: AddressFieldFormSchemaType;
-  previousAddress?: AddressFieldFormSchemaType;
+  currentAddress?: EquifaxAddressFieldFormSchemaType;
+  previousAddress?: EquifaxAddressFieldFormSchemaType;
 }
-
-type RunScoreSeekerRequest = App.Equifax.Data.EquifaxReportData & {
-  id: string;
-};
 
 export const useEquifaxRunScoreSeeker = () => {
   const { client } = useHttpClientContext();
@@ -35,6 +31,6 @@ export const useEquifaxRunScoreSeeker = () => {
   return useMutation({
     mutationKey: ['createEquifaxCreateScoreSeeker'],
     mutationFn: async (data: RunScoreSeekerResponse) =>
-      client.post<RunScoreSeekerRequest, RunScoreSeekerResponse>(`equifax/score-seeker`, data),
+      client.post<App.Equifax.Data.EquifaxReportData, RunScoreSeekerResponse>(`equifax/score-seeker`, data),
   });
 };

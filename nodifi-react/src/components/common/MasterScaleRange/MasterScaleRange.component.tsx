@@ -32,6 +32,7 @@ export const MasterScaleRange = ({ value = 0 }: MasterScaleRangeProps) => {
       <Stack direction={'row'} borderRadius={1} overflow={'hidden'}>
         {masterScaleRanges.map((range) => (
           <Box
+            key={range.color}
             height={20}
             width={range.percent}
             sx={{

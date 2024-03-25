@@ -1,0 +1,76 @@
+import {
+  AddressAutocomplete,
+  EquifaxAddressFieldFormSchemaType,
+  EquifaxManualAddressForm,
+  FieldWrapper,
+  FieldWrapperProps,
+  LayoutGridProps,
+} from '@/components';
+import { Button, FormHelperText } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { useFormContext } from 'react-hook-form';
+
+const ADDRESS_FIELD_DEFAULT = 'address';
+
+export interface EquifaxAddressFielddProps extends FieldWrapperProps {
+  name?: string;
+  breakPoints?: LayoutGridProps;
+}
+
+export const EquifaxAddressField = ({
+  name = ADDRESS_FIELD_DEFAULT,
+  label = 'Address',
+  breakPoints,
+  ...rest
+}: EquifaxAddressFielddProps) => {
+  const [manualEntry, setManualEntry] = useState(false);
+  const { watch, setValue } = useFormContext<{ [key: string]: EquifaxAddressFieldFormSchemaType }>();
+
+  const addressUpdate = useCallback(
+    (addressDetails: App.Google.Data.AutocompleteAddress | undefined) => {
+      setValue(`${name}.streetNumber`, addressDetails?.streetNumber ?? '');
+      setValue(`${name}.streetName`, addressDetails?.streetName ?? '');
+      setValue(`${name}.streetType`, addressDetails?.streetType ?? '');
+      setValue(`${name}.suburb`, addressDetails?.suburb ?? '');
+      setValue(`${name}.postcode`, addressDetails?.postcode ?? '');
+      setValue(`${name}.state`, addressDetails?.state ?? '');
+      setValue(`${name}.fullAddress`, addressDetails?.fullAddress ?? '');
+      setValue(`${name}.placeId`, addressDetails?.id ?? '');
+      setValue(`${name}.countryCode`, addressDetails?.countryCode ?? '');
+      setValue(`${name}.unitNumber`, addressDetails?.unitNumber ?? '');
+    },
+    [setValue, name]
+  );
+
+  const currentSelectionId = watch(`${name}.placeId`);
+  const currentSelectionFull = watch(`${name}.fullAddress`);
+
+  return (
+    <FieldWrapper
+      label={label}
+      disableHelperText
+      {...rest}
+      renderField={() => (
+        <>
+          {manualEntry ? (
+            <EquifaxManualAddressForm name={name} breakPoints={breakPoints} />
+          ) : (
+            <AddressAutocomplete
+              addressUpdate={addressUpdate}
+              currentSelection={
+                currentSelectionFull && currentSelectionId
+                  ? { placeId: currentSelectionId, description: currentSelectionFull }
+                  : null
+              }
+            />
+          )}
+          <FormHelperText id={'addressFieldHelper'} sx={{ margin: 0 }}>
+            <Button variant={'text'} color={'info'} size={'small'} onClick={() => setManualEntry(!manualEntry)}>
+              {manualEntry ? 'Show Autocomplete Address' : 'Show Manual Address'}
+            </Button>
+          </FormHelperText>
+        </>
+      )}
+    />
+  );
+};

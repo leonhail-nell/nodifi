@@ -11,64 +11,6 @@ export type EquifaxFilters = {
   dateTo?: string;
 };
 
-export const EquifaxConsumerAccountTypeEnum = {
-  AL: 'AL',
-  BF: 'BF',
-  BT: 'BT',
-  CC: 'CC',
-  CA: 'CA',
-  OD: 'OD',
-  PF: 'PF',
-  PR: 'PR',
-  RE: 'RE',
-  RM: 'RM',
-  TC: 'TC',
-  UA: 'UA',
-  AO: 'AO',
-} as const;
-export type KeyOfEquifaxConsumerAccountTypeEnum = keyof typeof EquifaxConsumerAccountTypeEnum;
-export type TypeOfEquifaxConsumerAccountTypeEnum =
-  (typeof EquifaxConsumerAccountTypeEnum)[KeyOfEquifaxConsumerAccountTypeEnum];
-
-export const EquifaxCommercialAccountTypeEnum = {
-  BF: 'BF',
-  BS: 'BS',
-  CD: 'CD',
-  CH: 'CH',
-  CP: 'CP',
-  CR: 'CR',
-  D: 'D',
-} as const;
-export type KeyOfEquifaxCommercialAccountTypeEnum = keyof typeof EquifaxCommercialAccountTypeEnum;
-export type TypeOfEquifaxCommercialAccountTypeEnum =
-  (typeof EquifaxCommercialAccountTypeEnum)[KeyOfEquifaxCommercialAccountTypeEnum];
-
-export const equifaxConsumerAccountTypeOptions = [
-  { value: EquifaxConsumerAccountTypeEnum.AL, label: 'Auto Loan' },
-  { value: EquifaxConsumerAccountTypeEnum.BF, label: 'Buy Now Pay Later Facility' },
-  { value: EquifaxConsumerAccountTypeEnum.BT, label: 'Buy Now Pay Later Transaction' },
-  { value: EquifaxConsumerAccountTypeEnum.CC, label: 'Continuing Credit Contract' },
-  { value: EquifaxConsumerAccountTypeEnum.CA, label: 'Charge Card' },
-  { value: EquifaxConsumerAccountTypeEnum.OD, label: 'Overdraft' },
-  { value: EquifaxConsumerAccountTypeEnum.PF, label: 'Personal Loan (fixed term)' },
-  { value: EquifaxConsumerAccountTypeEnum.PR, label: 'Personal Loan (revolving)' },
-  { value: EquifaxConsumerAccountTypeEnum.RE, label: 'Equipment Hire or Rental' },
-  { value: EquifaxConsumerAccountTypeEnum.RM, label: 'Real Property Mortgage' },
-  { value: EquifaxConsumerAccountTypeEnum.TC, label: 'Telecommunications Services' },
-  { value: EquifaxConsumerAccountTypeEnum.UA, label: 'Utilities' },
-  { value: EquifaxConsumerAccountTypeEnum.AO, label: 'All Other Account Types' },
-];
-
-export const equifaxCommercialAccountTypeOptions = [
-  { value: EquifaxCommercialAccountTypeEnum.BF, label: 'Bridging Finance' },
-  { value: EquifaxCommercialAccountTypeEnum.BS, label: 'Bill of Sale' },
-  { value: EquifaxCommercialAccountTypeEnum.CD, label: 'Cash On Delivery' },
-  { value: EquifaxCommercialAccountTypeEnum.CH, label: 'Cheque' },
-  { value: EquifaxCommercialAccountTypeEnum.CP, label: 'Credit Card' },
-  { value: EquifaxCommercialAccountTypeEnum.CR, label: 'Commercial Rental' },
-  { value: EquifaxCommercialAccountTypeEnum.D, label: 'Dealership' },
-];
-
 export const EquifaxReportMethodEnum = {
   PersonalDetails: 'Personal Details',
   FileNumber: 'File Number',

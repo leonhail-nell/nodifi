@@ -11,9 +11,11 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useCurrentUser, useEquifaxRunScoreSeeker } from '@/hooks';
+import { useEquifaxRunScoreSeeker } from '@/hooks';
 import { EquifaxReportMethodEnum } from '@/types';
 import {
+  EquifaxEnumsAddressType,
+  EquifaxEnumsFormRequestCountryCodeType,
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsFormRequestScoreSeekerReportType,
   EquifaxEnumsInterfaceScoreCard,
@@ -32,16 +34,15 @@ const newScoreSeekerReportSchema = z.object({
 export const EquifaxNewScoreSeekerPage = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const { data: currentUser } = useCurrentUser();
 
   const methods = useForm<EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails>({
     resolver: zodResolver(newScoreSeekerReportSchema),
     defaultValues: {
       scoreSeekerOptions: {
         reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
-        accountType: 'AL',
+        accountTypeCode: 'AL',
         permissionType: EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
-        scorecardIds: [
+        scorecardId: [
           EquifaxEnumsInterfaceScoreCard.OneScore,
           EquifaxEnumsInterfaceScoreCard.Comprehensive,
           EquifaxEnumsInterfaceScoreCard.Negative,
@@ -57,6 +58,9 @@ export const EquifaxNewScoreSeekerPage = () => {
           suburb: '',
           state: '',
           postcode: '',
+          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
+          unitNumber: '',
+          type: EquifaxEnumsAddressType.Current,
           fullAddress: undefined,
         },
         previousAddress: {
@@ -67,6 +71,9 @@ export const EquifaxNewScoreSeekerPage = () => {
           suburb: '',
           state: '',
           postcode: '',
+          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
+          unitNumber: '',
+          type: EquifaxEnumsAddressType.Previous,
           fullAddress: undefined,
         },
       },
@@ -74,15 +81,29 @@ export const EquifaxNewScoreSeekerPage = () => {
     mode: 'onSubmit',
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, getValues } = methods;
 
   const createEquifaxCreateScoreSeeker = useEquifaxRunScoreSeeker();
 
   const handleRunReport = async (values: EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails) => {
+    const { previousAddress } = values.reportRequestDetails;
+
     setLoading(true);
+
+    const isPreviousAddressComplete =
+      !!previousAddress?.countryCode &&
+      !!previousAddress?.postcode &&
+      !!previousAddress?.state &&
+      !!previousAddress?.streetName &&
+      !!previousAddress?.streetNumber &&
+      !!previousAddress?.streetType &&
+      !!previousAddress?.suburb &&
+      !!previousAddress?.unitNumber;
+
     const response = await createEquifaxCreateScoreSeeker.mutateAsync({
       ...values.scoreSeekerOptions,
       ...values.reportRequestDetails,
+      previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
     });
     navigate(`/equifax/score-seeker/${response.id}`);
   };
@@ -94,7 +115,9 @@ export const EquifaxNewScoreSeekerPage = () => {
         <PageTitle title={loading ? 'Score Seeker Report' : 'New Score Seeker Report'} />
       </PageHeader>
       {loading ? (
-        <EquifaxReportRunning name={currentUser?.user.name} />
+        <EquifaxReportRunning
+          name={`${getValues('reportRequestDetails.firstGivenName')} ${getValues('reportRequestDetails.familyName')}`}
+        />
       ) : (
         <>
           <PageContent spacing={4}>

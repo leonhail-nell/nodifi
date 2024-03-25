@@ -1,3 +1,4 @@
+export * from './EquifaxAddressField';
 export * from './EquifaxEnableIntegrationDrawer';
 export * from './EquifaxReportCards';
 export * from './EquifaxReportError';

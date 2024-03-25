@@ -27,6 +27,7 @@ import {
 } from '@mui/material';
 import { format, isWithinInterval } from 'date-fns';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const EquifaxReportIndex = () => {
   const [reports, setReports] = useState<App.Equifax.Data.EquifaxReportData[]>([]);
@@ -40,6 +41,7 @@ export const EquifaxReportIndex = () => {
     dateTo: undefined,
   });
 
+  const navigate = useNavigate();
   const { data, status } = useEquifaxReports();
   const [open] = useModal(Modal.EquifaxReportFilterPopover);
   const downloadBlob = useDownloadBlob(blobFile, `equifax-reports-${format(new Date(), 'yyyyMMddss')}`);
@@ -147,8 +149,8 @@ export const EquifaxReportIndex = () => {
           </TableHead>
           <TableBody>
             {filtered.map((report) => (
-              <TableRow key={report.equifaxId}>
-                <TableCell>
+              <TableRow key={report.id}>
+                <TableCell onClick={() => navigate(`score-seeker/${report.id}`)}>
                   <Typography>{report.reportType}</Typography>
                 </TableCell>
                 <TableCell>

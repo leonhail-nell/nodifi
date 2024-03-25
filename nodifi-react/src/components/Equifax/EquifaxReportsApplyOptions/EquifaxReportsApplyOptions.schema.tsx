@@ -1,9 +1,9 @@
-import { EquifaxConsumerAccountTypeEnum } from '@/types';
+import { EquifaxEnumsConsumerAccountTypeCode } from '@/types/enums';
 import z from 'zod';
 
 export const EquifaxReportsApplyOptionsSchema = z.object({
-  accountType: z.nativeEnum(EquifaxConsumerAccountTypeEnum, { required_error: 'Account Type is required' }),
-  amountRequired: z.string(),
+  accountTypeCode: z.nativeEnum(EquifaxEnumsConsumerAccountTypeCode, { required_error: 'Account Type is required' }),
+  enquiryAmount: z.string(),
   scorecardIds: z.array(z.string()).min(1, { message: 'Please select atleast 1 scorecard.' }),
   consentAndReportOptions: z.array(z.string()).refine(
     (value) => {

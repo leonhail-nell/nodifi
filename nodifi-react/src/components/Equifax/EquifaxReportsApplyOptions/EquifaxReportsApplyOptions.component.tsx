@@ -6,7 +6,8 @@ import {
   LayoutGridItem,
   LayoutGridProps,
 } from '@/components';
-import { consentAndReportOptionsOptions, equifaxConsumerAccountTypeOptions } from '@/types';
+import { equifaxConsumerAccountTypeOptions } from '@/constants';
+import { consentAndReportOptionsOptions } from '@/types';
 import { EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
@@ -51,14 +52,14 @@ export const EquifaxReportsApplyOptions = ({
     <Stack>
       <LayoutGrid spacing={2} breakPoints={breakPoints}>
         <FieldWrapper
-          fieldId="accountType"
+          fieldId="accountTypeCode"
           label="Account Type"
-          error={!!errors.reportsApplyOptions?.accountType}
-          errorMessage={errors.reportsApplyOptions?.accountType?.message}
+          error={!!errors.reportsApplyOptions?.accountTypeCode}
+          errorMessage={errors.reportsApplyOptions?.accountTypeCode?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name="reportsApplyOptions.accountType"
+              name="reportsApplyOptions.accountTypeCode"
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   onChange={(_, data) => {
@@ -77,12 +78,17 @@ export const EquifaxReportsApplyOptions = ({
         />
 
         <FieldWrapper
-          fieldId="amountRequired"
+          fieldId="enquiryAmount"
           label="Amount Required"
-          error={!!errors.reportsApplyOptions?.amountRequired}
-          errorMessage={errors.reportsApplyOptions?.amountRequired?.message}
+          error={!!errors.reportsApplyOptions?.enquiryAmount}
+          errorMessage={errors.reportsApplyOptions?.enquiryAmount?.message}
           renderField={(error) => (
-            <CurrencyField name="reportsApplyOptions.amountRequired" control={control} error={error} />
+            <CurrencyField
+              name="reportsApplyOptions.enquiryAmount"
+              thousandSeparator={''}
+              control={control}
+              error={error}
+            />
           )}
         />
 

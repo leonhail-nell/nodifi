@@ -27,32 +27,36 @@ export const Default: Story = {
   args: {
     data: {
       reportType: 'What If',
-      accountType: 'Personal Loan (fixed term)',
-      ammountRequired: {
+      accountType: {
+        code: 'AL',
+      },
+      enquiryAmount: {
         value: '55000.00',
         currency: '$55,000.00',
       },
-      scorecards: [
-        {
-          scoreCardId: 'One Score',
-          riskOdd: 44.02,
-          score: 800,
-        },
-        {
-          scoreCardId: 'Comprehensive',
-          riskOdd: 44.02,
-          score: 800,
-        },
-        {
-          scoreCardId: 'Negative',
-          riskOdd: 44.02,
-          score: -100,
-        },
-      ],
+      scorecard: {
+        equifaxId: '123456',
+        scores: [
+          {
+            scoreCardId: 'One Score',
+            riskOdd: '44.02',
+            score: '800',
+          },
+          {
+            scoreCardId: 'Comprehensive',
+            riskOdd: '44.02',
+            score: '800',
+          },
+          {
+            scoreCardId: 'Negative Data',
+            riskOdd: '44.02',
+            score: '-100',
+          },
+        ],
+      },
       fileNumber: 'ABCDEF123456',
       user: 'Joe Broker',
-      date: '2023-07-24 16:05:51',
-      reference: 'ABCDEF123456',
+      dateCreated: '2023-07-24 16:05:51',
     },
   },
 };

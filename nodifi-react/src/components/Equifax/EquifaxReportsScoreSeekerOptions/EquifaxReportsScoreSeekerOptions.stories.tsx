@@ -27,9 +27,9 @@ const meta = {
         defaultValues: {
           scoreSeekerOptions: {
             reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
-            accountType: 'AL',
+            accountTypeCode: 'AL',
             permissionType: EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
-            scorecardIds: [
+            scorecardId: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
               EquifaxEnumsInterfaceScoreCard.Comprehensive,
               EquifaxEnumsInterfaceScoreCard.Negative,
@@ -70,9 +70,9 @@ export const Drawer: Story = {
         defaultValues: {
           scoreSeekerOptions: {
             reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
-            accountType: 'AL',
+            accountTypeCode: 'AL',
             permissionType: EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
-            scorecardIds: [
+            scorecardId: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
               EquifaxEnumsInterfaceScoreCard.Comprehensive,
               EquifaxEnumsInterfaceScoreCard.Negative,

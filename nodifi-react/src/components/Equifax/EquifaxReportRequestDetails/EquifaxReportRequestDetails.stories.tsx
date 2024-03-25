@@ -4,6 +4,7 @@ import { BaseDrawer } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { EquifaxReportMethodEnum } from '@/types';
+import { EquifaxEnumsAddressType } from '@/types/enums';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Typography } from '@mui/material';
@@ -35,6 +36,9 @@ const meta = {
               suburb: '',
               state: '',
               postcode: '',
+              unitNumber: '',
+              countryCode: 'AUS',
+              type: EquifaxEnumsAddressType.Current,
               fullAddress: undefined,
             },
             previousAddress: {
@@ -45,6 +49,9 @@ const meta = {
               suburb: '',
               state: '',
               postcode: '',
+              unitNumber: '',
+              countryCode: 'AUS',
+              type: EquifaxEnumsAddressType.Previous,
               fullAddress: undefined,
             },
           },
@@ -107,6 +114,9 @@ export const Drawer: Story = {
               suburb: '',
               state: '',
               postcode: '',
+              unitNumber: '',
+              countryCode: 'AUS',
+              type: EquifaxEnumsAddressType.Current,
               fullAddress: undefined,
             },
             previousAddress: {
@@ -117,6 +127,9 @@ export const Drawer: Story = {
               suburb: '',
               state: '',
               postcode: '',
+              unitNumber: '',
+              countryCode: 'AUS',
+              type: EquifaxEnumsAddressType.Previous,
               fullAddress: undefined,
             },
           },

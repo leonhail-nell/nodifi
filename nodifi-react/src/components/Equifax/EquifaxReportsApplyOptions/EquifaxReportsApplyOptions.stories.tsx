@@ -21,7 +21,7 @@ const meta = {
       const methods = useForm<EquifaxReportsApplyOptions>({
         defaultValues: {
           reportsApplyOptions: {
-            accountType: 'AL',
+            accountTypeCode: 'AL',
             scorecardIds: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
               EquifaxEnumsInterfaceScoreCard.Comprehensive,
@@ -62,7 +62,7 @@ export const Drawer: Story = {
       const methods = useForm<EquifaxReportsApplyOptions>({
         defaultValues: {
           reportsApplyOptions: {
-            accountType: 'AL',
+            accountTypeCode: 'AL',
             scorecardIds: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
               EquifaxEnumsInterfaceScoreCard.Comprehensive,

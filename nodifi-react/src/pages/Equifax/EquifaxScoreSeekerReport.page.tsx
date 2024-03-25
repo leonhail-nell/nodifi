@@ -8,7 +8,8 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useCurrentUser, useEquifaxGetScoreSeekerReport } from '@/hooks';
+import { EQUIFAX_DEFAULT_ERROR_CODE } from '@/constants';
+import { useEquifaxGetScoreSeekerReport } from '@/hooks';
 import { EquifaxEnumsStatus } from '@/types/enums';
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -17,14 +18,17 @@ export const EquifaxScoreSeekerReportPage = () => {
   const [statusRunning, setStatusRunning] = useState(true);
   const params = useParams();
   const navigate = useNavigate();
-  const { data: currentUser } = useCurrentUser();
-  const { data: reportData } = useEquifaxGetScoreSeekerReport(params?.id, statusRunning);
+  const { data: reportData, isError } = useEquifaxGetScoreSeekerReport(params?.id, statusRunning);
 
   useEffect(() => {
-    if (reportData?.status === EquifaxEnumsStatus.Complete || reportData?.status === EquifaxEnumsStatus.Failed) {
+    if (
+      reportData?.status === EquifaxEnumsStatus.Complete ||
+      reportData?.status === EquifaxEnumsStatus.Failed ||
+      isError
+    ) {
       setStatusRunning(false);
     }
-  }, [reportData?.status, setStatusRunning]);
+  }, [reportData, setStatusRunning, isError]);
 
   return (
     <PageContainer sx={{ height: 'calc(100vh - 250px)' }}>
@@ -32,13 +36,21 @@ export const EquifaxScoreSeekerReportPage = () => {
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={'Score Seeker Report'} />
       </PageHeader>
-      {reportData?.status === EquifaxEnumsStatus.Running && <EquifaxReportRunning name={currentUser?.user.name} />}
+      {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (
+        <EquifaxReportRunning name={reportData.fullName} />
+      )}
       {reportData?.status === EquifaxEnumsStatus.Complete && (
         <PageContent>
-          <EquifaxScoreSeekerDetails data={reportData.response} />
+          <EquifaxScoreSeekerDetails data={reportData.success} />
         </PageContent>
       )}
-      {reportData?.status === EquifaxEnumsStatus.Failed && <EquifaxReportError data={reportData.response} />}
+      {(reportData?.status === EquifaxEnumsStatus.Failed || isError) && (
+        <EquifaxReportError
+          title={reportData?.failure?.title}
+          message={reportData?.failure?.message ?? ''}
+          code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
+        />
+      )}
     </PageContainer>
   );
 };

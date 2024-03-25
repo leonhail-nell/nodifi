@@ -2,18 +2,11 @@ import { CancelOutlined, EditOutlined } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
-// TODO: will update the types once the BE is merged to prod
-export type ScoreSeekerReportResponseFailedData = {
-  title: string;
-  description: string;
-  errorCode: string;
-};
-
-export interface EquifaxReportErrorProps {
-  data: ScoreSeekerReportResponseFailedData;
-}
-
-export const EquifaxReportError = ({ data: { title, description, errorCode } }: EquifaxReportErrorProps) => {
+export const EquifaxReportError = ({
+  title,
+  message,
+  code,
+}: App.Equifax.Data.ScoreSeeker.Responses.FailedScoreData) => {
   const navigate = useNavigate();
 
   return (
@@ -21,9 +14,11 @@ export const EquifaxReportError = ({ data: { title, description, errorCode } }: 
       <CancelOutlined color="error" sx={{ fontSize: '44px' }} />
       <Stack alignItems="center">
         <Typography variant="body2">{title}</Typography>
-        <Typography>{description}</Typography>
+        <Typography maxWidth={800} textAlign={'center'}>
+          {message}
+        </Typography>
       </Stack>
-      <Typography variant="small">{errorCode}</Typography>
+      <Typography variant="small">{code}</Typography>
       <Button variant="contained" sx={{ gap: 1 }} onClick={() => navigate(`/equifax/score-seeker`)}>
         <EditOutlined fontSize="small" />
         <Typography variant="button">Edit Request</Typography>

@@ -25,10 +25,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    data: {
-      title: 'No Report Returned.',
-      description: "A file was not found for the details requested. Please check John Smith's details and try again.",
-      errorCode: 'Error ABC123',
-    },
+    title: 'No Report Returned.',
+    message: "A file was not found for the details requested. Please check John Smith's details and try again.",
+    code: 400,
   },
 };

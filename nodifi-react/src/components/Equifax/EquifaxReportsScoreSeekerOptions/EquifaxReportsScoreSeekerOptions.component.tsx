@@ -6,7 +6,7 @@ import {
   LayoutGridItem,
   LayoutGridProps,
 } from '@/components';
-import { equifaxConsumerAccountTypeOptions } from '@/types';
+import { equifaxConsumerAccountTypeOptions } from '@/constants';
 import {
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsFormRequestScoreSeekerReportType,
@@ -52,9 +52,9 @@ export const EquifaxReportsScoreSeekerOptions = ({
   }>();
 
   const reportType = watch('scoreSeekerOptions.reportType');
-  const scorecardIds = watch('scoreSeekerOptions.scorecardIds');
-  const amountRequired = watch('scoreSeekerOptions.amountRequired');
-  const accountType = watch('scoreSeekerOptions.accountType');
+  const scorecardId = watch('scoreSeekerOptions.scorecardId');
+  const enquiryAmount = watch('scoreSeekerOptions.enquiryAmount');
+  const accountTypeCode = watch('scoreSeekerOptions.accountTypeCode');
   const permissionType = watch('scoreSeekerOptions.permissionType');
 
   const isBehavioural = useCallback(
@@ -67,10 +67,10 @@ export const EquifaxReportsScoreSeekerOptions = ({
     (type: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType) => {
       setValue('scoreSeekerOptions', {
         reportType: type,
-        amountRequired: isBehavioural(type) ? '' : amountRequired,
-        accountType: accountType,
+        enquiryAmount: isBehavioural(type) ? '' : enquiryAmount,
+        accountTypeCode: accountTypeCode,
         permissionType: isBehavioural(type) ? EquifaxEnumsFormRequestPermissionType.ConsumerCommercial : permissionType,
-        scorecardIds: isBehavioural(type)
+        scorecardId: isBehavioural(type)
           ? [EquifaxEnumsInterfaceScoreCard.OneScore, EquifaxEnumsInterfaceScoreCard.Comprehensive]
           : [
               EquifaxEnumsInterfaceScoreCard.OneScore,
@@ -79,7 +79,7 @@ export const EquifaxReportsScoreSeekerOptions = ({
             ],
       });
     },
-    [setValue, isBehavioural, amountRequired, accountType, permissionType]
+    [setValue, isBehavioural, enquiryAmount, accountTypeCode, permissionType]
   );
 
   const checkScorecard = useCallback(
@@ -87,12 +87,12 @@ export const EquifaxReportsScoreSeekerOptions = ({
       if (isBehavioural(reportType)) {
         return true;
       }
-      if (scorecardIds.length < MAX_SELECTED_SCORECARD) {
+      if (scorecardId.length < MAX_SELECTED_SCORECARD) {
         return false;
       }
-      return !scorecardIds.includes(name);
+      return !scorecardId.includes(name);
     },
-    [reportType, scorecardIds, isBehavioural]
+    [reportType, scorecardId, isBehavioural]
   );
 
   return (
@@ -133,14 +133,14 @@ export const EquifaxReportsScoreSeekerOptions = ({
 
         {reportType === EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf && (
           <FieldWrapper
-            fieldId="accountType"
+            fieldId="accountTypeCode"
             label="Account Type"
-            error={!!errors.scoreSeekerOptions?.accountType}
-            errorMessage={errors.scoreSeekerOptions?.accountType?.message}
+            error={!!errors.scoreSeekerOptions?.accountTypeCode}
+            errorMessage={errors.scoreSeekerOptions?.accountTypeCode?.message}
             renderField={(error) => (
               <Controller
                 control={control}
-                name="scoreSeekerOptions.accountType"
+                name="scoreSeekerOptions.accountTypeCode"
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     onChange={(_, data) => {
@@ -161,12 +161,17 @@ export const EquifaxReportsScoreSeekerOptions = ({
 
         {reportType === EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf && (
           <FieldWrapper
-            fieldId="amountRequired"
+            fieldId="enquiryAmount"
             label="Amount Required"
-            error={!!errors.scoreSeekerOptions?.amountRequired}
-            errorMessage={errors.scoreSeekerOptions?.amountRequired?.message}
+            error={!!errors.scoreSeekerOptions?.enquiryAmount}
+            errorMessage={errors.scoreSeekerOptions?.enquiryAmount?.message}
             renderField={(error) => (
-              <CurrencyField name="scoreSeekerOptions.amountRequired" control={control} error={error} />
+              <CurrencyField
+                name="scoreSeekerOptions.enquiryAmount"
+                thousandSeparator={''}
+                control={control}
+                error={error}
+              />
             )}
           />
         )}
@@ -205,18 +210,18 @@ export const EquifaxReportsScoreSeekerOptions = ({
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
-            fieldId={'scorecardIds'}
+            fieldId={'scorecardId'}
             label={"Scorecard ID's"}
             fullWidth
-            error={!!errors.scoreSeekerOptions?.scorecardIds}
-            errorMessage={errors.scoreSeekerOptions?.scorecardIds?.message}
+            error={!!errors.scoreSeekerOptions?.scorecardId}
+            errorMessage={errors.scoreSeekerOptions?.scorecardId?.message}
             renderField={() => (
               <>
                 <Grid container spacing={2}>
                   {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
                     <Grid {...breakPoints} key={scorecard}>
                       <Controller
-                        name={`scoreSeekerOptions.scorecardIds`}
+                        name={`scoreSeekerOptions.scorecardId`}
                         control={control}
                         render={({ field: { onChange, ...field } }) => (
                           <FormControlLabel
@@ -225,13 +230,13 @@ export const EquifaxReportsScoreSeekerOptions = ({
                             control={
                               <Checkbox
                                 {...field}
-                                checked={scorecardIds?.includes(scorecard)}
+                                checked={scorecardId?.includes(scorecard)}
                                 value={scorecard}
                                 onChange={(e, d) =>
                                   onChange(
                                     d
-                                      ? [...scorecardIds, e.currentTarget.value]
-                                      : scorecardIds.filter((s) => s !== e.currentTarget.value)
+                                      ? [...scorecardId, e.currentTarget.value]
+                                      : scorecardId.filter((s) => s !== e.currentTarget.value)
                                   )
                                 }
                               />

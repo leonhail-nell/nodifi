@@ -3,30 +3,14 @@ import { DateFormat } from '@/constants';
 import { Stack, Typography } from '@mui/material';
 import { format } from 'date-fns';
 
-// TODO: will update the types once the BE is merged to prod
-export type EquifaxScoreType = {
-  scoreCardId: string;
-  riskOdd: number;
-  score: number;
-};
-
-export type EquifaxScoreSeekerDetailsData = {
-  reportType: string;
-  accountType: string;
-  ammountRequired: App.Data.MoneyData;
-  scorecards: EquifaxScoreType[];
-  fileNumber: string;
-  user: string;
-  date: string;
-  reference: string;
-};
-
 export interface EquifaxScoreSeekerDetailsProps {
-  data: EquifaxScoreSeekerDetailsData;
+  data: App.Equifax.Data.ScoreSeeker.Responses.ScoreSeekerData & {
+    accountType?: App.Equifax.Data.ConsumerAccountType;
+  };
 }
 
 export const EquifaxScoreSeekerDetails = ({
-  data: { reportType, accountType, ammountRequired, scorecards, fileNumber, user, date, reference },
+  data: { reportType, accountType, enquiryAmount, scorecard, fileNumber, user, dateCreated },
 }: EquifaxScoreSeekerDetailsProps) => {
   return (
     <Stack spacing={2}>
@@ -35,8 +19,8 @@ export const EquifaxScoreSeekerDetails = ({
           <Typography variant="h4">Score Seeker Summary</Typography>
         </LayoutGridItem>
         <KeyValue keyText={'Report Type'} valueText={reportType} />
-        <KeyValue keyText={'Account Type'} valueText={accountType} />
-        <KeyValue keyText={'Amount Required'} valueText={ammountRequired.currency} />
+        <KeyValue keyText={'Account Type'} valueText={accountType.code} />
+        <KeyValue keyText={'Amount Required'} valueText={enquiryAmount?.currency} />
       </LayoutGrid>
 
       <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 2 }}>
@@ -44,13 +28,13 @@ export const EquifaxScoreSeekerDetails = ({
           <Typography variant="h4">Details</Typography>
         </LayoutGridItem>
       </LayoutGrid>
-      {scorecards.map((card) => (
-        <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 2 }}>
+      {scorecard.scores.map((card) => (
+        <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 2 }} key={card.score}>
           <KeyValue keyText={card.scoreCardId} valueText={card.score} />
           <KeyValue keyText={'Risk Odds'} valueText={card.riskOdd} />
           <LayoutGridItem breakPoints={{ sm: 12, md: 2 }} p={0} />
           <LayoutGridItem breakPoints={{ sm: 12, md: 6 }}>
-            <MasterScaleRange value={card.score} />
+            <MasterScaleRange value={parseInt(card.score)} />
           </LayoutGridItem>
         </LayoutGrid>
       ))}
@@ -61,8 +45,8 @@ export const EquifaxScoreSeekerDetails = ({
         </LayoutGridItem>
         <KeyValue keyText={'File Number'} valueText={fileNumber} />
         <KeyValue keyText={'User'} valueText={user} />
-        <KeyValue keyText={'Date'} valueText={format(date, DateFormat.DAY_MONTH_YEAR_TIME)} />
-        <KeyValue keyText={'Reference'} valueText={reference} />
+        <KeyValue keyText={'Date'} valueText={format(dateCreated, DateFormat.DAY_MONTH_YEAR_TIME)} />
+        <KeyValue keyText={'Reference'} valueText={scorecard.equifaxId} />
       </LayoutGrid>
     </Stack>
   );
