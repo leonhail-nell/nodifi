@@ -8,6 +8,8 @@ enum ApiGroup: string
 {
     case Businesses = 'Application Forms - Businesses';
 
+    case CreditPapers = 'Application Forms - Credit Papers';
+
     case Enquiry = 'Application Forms - Enquiry';
 
     case People = 'Application Forms - People';

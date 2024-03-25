@@ -2,6 +2,7 @@
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
+use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
@@ -23,7 +24,6 @@ use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
-use App\Equifax\Controllers\EquifaxReportController;
 use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
@@ -88,6 +88,10 @@ Route::middleware([
                 Route::prefix('businesses')->name('businesses.')->group(function () {
                     Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
                     Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');
+                });
+
+                Route::prefix('credit-papers')->name('credit-papers.')->group(function () {
+                    Route::get('business-and-facility-details', CreditPapers\GetBusinessAndFacilityDetailsController::class)->name('business-and-facility-details');
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {

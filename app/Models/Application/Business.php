@@ -287,6 +287,11 @@ class Business extends Model implements FamResource
         $query->whereDoesntHave('parentParts');
     }
 
+    public function scopeAttached(Builder $query)
+    {
+        $query->whereHas('parentParts');
+    }
+
     protected function lender(): Attribute
     {
         return Attribute::make(

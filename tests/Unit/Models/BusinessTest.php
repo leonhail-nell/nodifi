@@ -221,8 +221,8 @@ it('resolves current address with no addresses', function (): void {
     $this->assertNull(Business::factory()->create()->current_address);
 });
 
-it('gets orphaned businesses', function () {
-    Business::factory()->primaryCompanyBusiness()->createMany(4);
+it('gets orphaned and attached businesses', function () {
+    $attached = Business::factory()->primaryCompanyBusiness()->createMany(2);
     $orphans = Business::factory()->createMany(2);
 
     expect(Business::orphaned()->get()->pluck('id')->toArray())
@@ -230,6 +230,13 @@ it('gets orphaned businesses', function () {
         ->toBe([
             $orphans[0]->id,
             $orphans[1]->id,
+        ]);
+
+    expect(Business::attached()->get()->pluck('id')->toArray())
+        ->toHaveCount(2)
+        ->toBe([
+            $attached[0]->id,
+            $attached[1]->id,
         ]);
 });
 
