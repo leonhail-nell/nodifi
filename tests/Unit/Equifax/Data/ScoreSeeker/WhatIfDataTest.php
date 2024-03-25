@@ -9,6 +9,7 @@ use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Nodifi\Money\Money;
+use Spatie\LaravelData\Optional;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
 use Tests\TenantedTestCase;
 
@@ -53,11 +54,11 @@ it('maps what if data correctly', function (
 it('maps what-if data without file number', function () {
     $request = new FakeScoreSeekerRequest([
         'reportType' => ScoreSeekerReportType::WhatIf->value,
-        'fileNumber' => null,
     ]);
+    unset($request['fileNumber']);
 
     expect(WhatIfScoreData::from($request))
-        ->enquiry->enquiryClientReference->toBeNull();
+        ->enquiry->enquiryClientReference->toBeInstanceOf(Optional::class);
 });
 
 it('maps what if data with more scores', function () {

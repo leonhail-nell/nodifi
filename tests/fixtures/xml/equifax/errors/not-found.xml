@@ -1,0 +1,59 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header>
+        <wsa:MessageID xmlns:wsa="http://www.w3.org/2005/08/addressing">240322-87EE4-60A18</wsa:MessageID>
+        <wsa:RelatesTo xmlns:wsa="http://www.w3.org/2005/08/addressing"></wsa:RelatesTo>
+        <wsa:To xmlns:wsa="http://www.w3.org/2005/08/addressing">http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From xmlns:wsa="http://www.w3.org/2005/08/addressing">
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/soap11/score-seeker-v1-0</wsa:Address>
+        </wsa:From>
+        <wsa:Action xmlns:wsa="http://www.w3.org/2005/08/addressing">http://vedaxml.com/score-seeker/EnquiryResponse</wsa:Action>
+    </soapenv:Header>
+    <soapenv:Body>
+        <vs:response xmlns:vs="http://vedaxml.com/vxml2/score-seeker-v1-0.xsd" response-type="report">
+            <vs:product-header>
+                <vs:enquiry-id>240322-87EE4-60A18</vs:enquiry-id>
+                <vs:datetime-requested>2024-03-22T23:54:07.461+11:00</vs:datetime-requested>
+                <vs:datetime-generated>2024-03-22T23:54:12.134+11:00</vs:datetime-generated>
+                <vs:client-reference>161819796908818432</vs:client-reference>
+                <vs:operator-id>5</vs:operator-id>
+                <vs:operator-name>developer</vs:operator-name>
+                <vs:product-name>ScoreSeeker</vs:product-name>
+                <vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+                <vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+                <vs:product-version>2.0</vs:product-version>
+            </vs:product-header>
+            <vs:subject-identity>
+                <vs:current-name>
+                    <vs:family-name>dummy</vs:family-name>
+                    <vs:first-given-name>dummy</vs:first-given-name>
+                    <vs:other-given-name>dummy</vs:other-given-name>
+                </vs:current-name>
+                <vs:addresses>
+                    <vs:address type="C">
+                        <vs:unit-number>12</vs:unit-number>
+                        <vs:street-number>4</vs:street-number>
+                        <vs:street-name>Hunstman</vs:street-name>
+                        <vs:street-type>CTR</vs:street-type>
+                        <vs:suburb>Pyrmont</vs:suburb>
+                        <vs:state>NSW</vs:state>
+                        <vs:postcode>2011</vs:postcode>
+                        <vs:country-code>AUS</vs:country-code>
+                    </vs:address>
+                </vs:addresses>
+                <vs:drivers-licence>
+                    <vs:number>758811G</vs:number>
+                </vs:drivers-licence>
+                <vs:gender code="M">Male</vs:gender>
+                <vs:date-of-birth>1970-01-26</vs:date-of-birth>
+                <vs:employment>
+                    <vs:employer type="C">
+                        <vs:name>DATA FISH PTY LTD</vs:name>
+                    </vs:employer>
+                </vs:employment>
+            </vs:subject-identity>
+            <vs:general-messages>
+                <vs:message code="000003">NO EXISTING FILE FOUND FOR THE SUBJECT OF YOUR ENQUIRY</vs:message>
+            </vs:general-messages>
+        </vs:response>
+    </soapenv:Body>
+</soapenv:Envelope>

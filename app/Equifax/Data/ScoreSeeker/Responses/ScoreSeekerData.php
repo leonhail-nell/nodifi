@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Equifax\Data\ScoreSeeker\Responses;
 
 use App\Data\Data;
-use App\Equifax\Enums\CommercialAccountTypeCode;
-use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Equifax\Data\AccountType;
+use App\Equifax\Data\CommercialAccountType;
+use App\Equifax\Data\ConsumerAccountType;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
+use App\Models\Application\EquifaxReport;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
 
@@ -15,12 +18,28 @@ class ScoreSeekerData extends Data
 {
     public function __construct(
         public ScoreSeekerReportType $reportType,
-        public CommercialAccountTypeCode|ConsumerAccountTypeCode|null $accountType,
+        public AccountType $accountType,
         public Money $enquiryAmount,
         public ?string $fileNumber,
         public string $user,
         public DateTimeInterface $dateCreated,
         public ScorecardData $scorecard,
     ) {
+    }
+
+    public static function fromModel(EquifaxReport $equifax): self
+    {
+        return new static(
+            reportType: $equifax->score_seeker_report_type,
+            accountType: match ($equifax->permission_type) {
+                PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->account_type ?? ''),
+                PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->account_type ?? ''),
+            },
+            enquiryAmount: Money::make($equifax->enquiry_amount),
+            fileNumber: (string) $equifax->file_number,
+            user: $equifax->user->username,
+            dateCreated: $equifax->created_at,
+            scorecard: ScorecardData::from($equifax->response),
+        );
     }
 }

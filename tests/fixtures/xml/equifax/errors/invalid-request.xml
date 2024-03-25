@@ -1,0 +1,21 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:wsa="http://www.w3.org/2005/08/addressing" >
+  <soapenv:Header>
+<wsa:MessageID>240323-99151-458F5</wsa:MessageID>
+<wsa:RelatesTo></wsa:RelatesTo>
+<wsa:To>http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+<wsa:From>
+    <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/soap11/score-seeker-v1-0</wsa:Address>
+</wsa:From>
+  </soapenv:Header>
+   <soapenv:Body>
+      <soapenv:Fault>
+         <faultcode>soapenv:Server</faultcode>
+         <faultstring>Request invalid</faultstring>
+         <faultactor>https://ctaau.vedaxml.com:8080//cta/sys2/soap11/score-seeker-v1-0</faultactor>
+         <detail>
+            <l7:policyResult status="Bad request received" xmlns:l7="http://www.layer7tech.com/ws/policy/fault"/>
+            <responseRelatesTo client-reference="162019561250271232" MessageID="240323-99151-458F5" RelatesTo=""/>
+         </detail>
+      </soapenv:Fault>
+   </soapenv:Body>
+</soapenv:Envelope>

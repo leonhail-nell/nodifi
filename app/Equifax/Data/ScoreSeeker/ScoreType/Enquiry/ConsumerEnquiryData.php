@@ -9,8 +9,8 @@ use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
 use Illuminate\Support\Collection;
-use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\Attributes\MapOutputName;
+use Spatie\LaravelData\Optional;
 
 #[MapOutputName(ScoreSeekerCaseMapper::class)]
 class ConsumerEnquiryData extends EnquiryData
@@ -18,8 +18,7 @@ class ConsumerEnquiryData extends EnquiryData
     public function __construct(
         public ConsumerAccountTypeCode $accountTypeCode,
         public EnquiryAmount $enquiryAmount,
-        #[MapInputName('fileNumber')]
-        public ?string $enquiryClientReference,
+        public Optional|string $enquiryClientReference,
     ) {
     }
 
@@ -37,7 +36,7 @@ class ConsumerEnquiryData extends EnquiryData
         return new self(
             accountTypeCode: ConsumerAccountTypeCode::from($request->accountTypeCode),
             enquiryAmount: EnquiryAmount::from($request->only('enquiryAmount')),
-            enquiryClientReference: $request->string('fileNumber')->toString() ?: null
+            enquiryClientReference: $request->optional('fileNumber')
         );
     }
 }

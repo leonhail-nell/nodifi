@@ -1,0 +1,15 @@
+{
+    "id": "896943654378926080",
+    "fullName": "Anne Hunt",
+    "reportType": "Score Seeker",
+    "description": "Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",
+    "status": "Failed",
+    "equifaxId": "6461-4102-7247",
+    "createdAt": "2024-03-25T12:46:00+00:00",
+    "success": null,
+    "failure": {
+        "title": "Invalid Request",
+        "message": "Policy Falsified",
+        "code": 400
+    }
+}

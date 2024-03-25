@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\Status;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Group;
 use Tests\TenantedTestCase;
@@ -71,6 +72,9 @@ it('returns specific equifax report data for enabled user', function () {
         'user_id' => $actor->id,
         'group_id' => $actor->defaultGroup->id,
         'description' => 'For equifax user',
+        'status' => Status::Complete,
+        'first_name' => 'John Equi',
+        'last_name' => 'Fox',
     ]);
 
     getJson(
@@ -79,8 +83,13 @@ it('returns specific equifax report data for enabled user', function () {
     )
         ->assertOk()
         ->tap(function ($response) use ($equifaxReport) {
-            expect($response)->toHaveDataStructure(EquifaxReportData::class);
-            expect($response['description'])->toBe($equifaxReport->description);
+            expect($response)
+                ->toHaveDataStructure(EquifaxReportData::class)
+                ->and($response->json())
+                ->description->toBe($equifaxReport->description)
+                ->success->not->toBeNull()
+                ->failure->toBeNull()
+                ->fullName->toBe('John Equi Fox');
         });
 });
 

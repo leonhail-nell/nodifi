@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
+use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application\Group;
@@ -11,6 +14,9 @@ use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Tests\Concerns\HasPayloads;
 
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\EquifaxReport>
+ */
 class EquifaxReportFactory extends Factory
 {
     use HasPayloads;
@@ -26,12 +32,26 @@ class EquifaxReportFactory extends Factory
         return [
             'user_id' => User::factory(),
             'group_id' => Group::factory()->canOwnApplications(),
-            'equifax_id' => $this->faker->uuid(),
+            'equifax_id' => $this->faker->numerify('####-####-####'),
             'report_type' => ReportType::ScoreSeeker,
             'description' => $this->faker->sentence(),
             'status' => Status::Pending,
             'request' => file_get_contents($requestPath),
             'response' => file_get_contents($responsePath),
+            'score_seeker_report_type' => ScoreSeekerReportType::Behavioural,
+            'account_type' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+            'enquiry_amount' => $this->faker->randomFloat(),
+            'file_number' => $this->faker->name(),
+            'permission_type' => PermissionType::ConsumerCommercial,
+            'first_name' => $this->faker->firstName(),
+            'last_name' => $this->faker->lastName(),
         ];
+    }
+
+    public function failed()
+    {
+        return $this->state([
+            'status' => Status::Failed,
+        ]);
     }
 }

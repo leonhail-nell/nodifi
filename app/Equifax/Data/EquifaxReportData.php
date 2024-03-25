@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
+use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreData;
+use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application as Models;
@@ -13,16 +15,20 @@ use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
 use DateTimeImmutable;
+use Illuminate\Support\Str;
 
 class EquifaxReportData extends Data implements HasOpenApiSchema
 {
     public function __construct(
         public string $id,
+        public string $fullName,
         public ReportType $reportType,
         public string $description,
         public Status $status,
         public ?string $equifaxId,
         public DateTimeImmutable $createdAt,
+        public ?ScoreSeekerData $success = null,
+        public ?FailedScoreData $failure = null,
     ) {
     }
 
@@ -30,10 +36,19 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
     {
         return new static(
             id: $equifax->id,
+            fullName: Str::of("{$equifax->first_name} {$equifax->last_name}")->squish()->toString(),
             reportType: $equifax->report_type,
             description: $equifax->description,
             status: $equifax->status ?: Status::Pending,
             equifaxId: $equifax->equifax_id,
+            success: match ($equifax->status) {
+                Status::Complete => ScoreSeekerData::from($equifax),
+                default => null
+            },
+            failure: match ($equifax->status) {
+                Status::Failed => FailedScoreData::from($equifax),
+                default => null
+            },
             createdAt: $equifax->created_at,
         );
     }
@@ -44,9 +59,37 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
             $builder->resolve(static::class);
 
             $builder->body('id')->example('895196208287674368');
+            $builder->body('fullName')->example('Applicant Name');
             $builder->body('description')->example('This is a sample description');
-            $builder->body('equifaxId')->example('eq-010');
-            $builder->body('createdAt')->example('2024-02-22 10:56:00');
+            $builder->body('status')->example(Status::Complete->value);
+            $builder->body('equifaxId')->example('240324-D72E8-10111');
+            $builder->body('success')->example(json_encode([
+                'reportType' => 'Behavioural',
+                'accountType' => [
+                    'code' => 'BF',
+                ],
+                'enquiryAmount' => [
+                    'value' => '1500.00',
+                    'currency' => '$1,500.00',
+                ],
+                'fileNumber' => 'test file',
+                'user' => 'test user',
+                'dateCreated' => '2024-03-24T16:23:24+10:30',
+                'scorecard' => [
+                    'equifaxId' => '240324-D72E8-10111',
+                    'scores' => [
+                        'scoreCardId' => 'Comprehensive',
+                        'riskOdd' => '0.66',
+                        'score' => '140',
+                    ],
+                ],
+            ]));
+            $builder->body('failure')->example(json_encode([
+                'title' => 'Invalid Request',
+                'message' => 'Request invalid',
+                'code' => 400,
+            ]));
+            $builder->body('createdAt')->example('2024-03-24 16:23:24');
         });
     }
 }

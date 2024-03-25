@@ -1,0 +1,35 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header>
+        <wsa:MessageID xmlns:wsa="http://www.w3.org/2005/08/addressing">240226-B8E0E-462C8</wsa:MessageID>
+        <wsa:RelatesTo xmlns:wsa="http://www.w3.org/2005/08/addressing"></wsa:RelatesTo>
+        <wsa:To xmlns:wsa="http://www.w3.org/2005/08/addressing">http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From xmlns:wsa="http://www.w3.org/2005/08/addressing">
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/soap11/score-seeker-v1-0</wsa:Address>
+        </wsa:From>
+        <wsa:Action xmlns:wsa="http://www.w3.org/2005/08/addressing">http://vedaxml.com/score-seeker/EnquiryResponse</wsa:Action>
+    </soapenv:Header>
+    <soapenv:Body>
+        <vs:response xmlns:vs="http://vedaxml.com/vxml2/score-seeker-v1-0.xsd" response-type="error">
+            <vs:product-header>
+                <vs:enquiry-id>240226-B8E0E-462C8</vs:enquiry-id>
+                <vs:datetime-requested>2024-02-26T01:09:54.892+11:00</vs:datetime-requested>
+                <vs:datetime-generated>2024-02-26T01:09:55.258+11:00</vs:datetime-generated>
+                <vs:client-reference>my-ref-001</vs:client-reference>
+                <vs:operator-id>1</vs:operator-id>
+                <vs:operator-name>testing.admin</vs:operator-name>
+                <vs:product-name></vs:product-name>
+                <vs:permission-type code="XY">CONSUMER+COMMERCIAL</vs:permission-type>
+                <vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+                <vs:product-version>2.0</vs:product-version>
+            </vs:product-header>
+            <vs:errors>
+                <vs:error>
+                    <vs:fault-code>040006</vs:fault-code>
+                    <vs:fault-string>Request validation error</vs:fault-string>
+                    <vs:fault-actor>Validation Engine</vs:fault-actor>
+                    <vs:detail>The requested scorecard-id: 'EA_2.0_XY_NR_SCSK' is not compatible with the category, the user's permission-type-code and product-data-level-code combination. Please review your request and try again.</vs:detail>
+                </vs:error>n
+            </vs:errors>n
+        </vs:response>n
+    </soapenv:Body>n
+</soapenv:Envelope>

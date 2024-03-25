@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Model;
@@ -34,6 +36,13 @@ class EquifaxReport extends Model
         'request' => 'encrypted',
         'response' => 'encrypted',
         'equifax_id' => 'string',
+        'score_seeker_report_type' => ScoreSeekerReportType::class,
+        'account_type' => 'string',
+        'enquiry_amount' => 'float',
+        'file_number' => 'string',
+        'permission_type' => PermissionType::class,
+        'first_name' => 'string',
+        'last_name' => 'string',
     ];
 
     public function user(): BelongsTo

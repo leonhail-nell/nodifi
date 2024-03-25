@@ -78,6 +78,8 @@ it('returns the score seeker correctly', function () {
         ->reportType->toBe(ReportType::ScoreSeeker->value)
         ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011')
         ->status->toBe(Status::Pending->value)
+        ->success->toBeNull()
+        ->failure->toBeNull()
         ->equifaxId->toBeNull();
 
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($body) {

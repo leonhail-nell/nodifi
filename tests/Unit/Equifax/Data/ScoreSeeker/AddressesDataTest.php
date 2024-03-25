@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Data\ScoreSeeker\Address\AddressData;
 use App\Equifax\Data\ScoreSeeker\Address\AddressesData;
-use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\State;
 use App\Equifax\Enums\StreetType;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
@@ -30,7 +30,7 @@ it('maps address data without previous address', function () {
         ->suburb->toBe('Pyrmont')
         ->state->toBe(State::NewSouthWales)
         ->postcode->toBe('2011')
-        ->countryCode->toBe(CountryCode::Australia);
+        ->countryCode->toBe(CountryCodeType::Australia->toCode());
 });
 
 it('maps address data with previous and current address', function () {

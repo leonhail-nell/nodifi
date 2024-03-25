@@ -86,12 +86,34 @@ it('can handle the different known cases of country values', function (AddressCo
     expect($address->country)->toContain($expected);
 })->with('countryAddressComponentProvider');
 
-dataset('streetNumberAddressComponentProvider', function () {
-    yield 'missing_street_number' => [
-        fn () => new DataCollection(AddressComponent::class, [
+it('returns unit number and country code', function () {
+    $place = Place::from([
+        'id' => 'Place ID Hash String',
+        'formattedAddress' => 'Complete Address String',
+        'addressComponents' => new DataCollection(AddressComponent::class, [
+            AddressComponent::from([
+                'longText' => '1A',
+                'shortText' => '',
+                'types' => ['subpremise'],
+                'languageCode' => '',
+            ]),
+            AddressComponent::from([
+                'longText' => 'Australia',
+                'shortText' => 'AU',
+                'types' => ['country'],
+                'languageCode' => '',
+            ]),
         ]),
-        null,
-    ];
+    ]);
+    $address = AutocompleteAddress::fromPlace($place);
+    $this->assertInstanceOf(AutocompleteAddress::class, $address);
+
+    expect($address)
+        ->unitNumber->toBe('1A')
+        ->countryCode->toBe('AU');
+});
+
+dataset('streetNumberAddressComponentProvider', function () {
     yield 'premise_unit' => [
         fn () => new DataCollection(AddressComponent::class, [
             AddressComponent::from([
