@@ -1,0 +1,53 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Data\CreditPapers\CreditPaperReportData;
+use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class CreditPaper extends Model
+{
+    use HasFactory;
+    use HasSnowflakes;
+    use SoftDeletes;
+
+    protected $fillable = [
+        'name',
+        'report_uri',
+        'report_data',
+        'generated_at',
+    ];
+
+    protected $casts = [
+        'id' => 'string',
+        'report_data' => CreditPaperReportData::class,
+        'generated_at' => 'datetime',
+    ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function isPublished(): bool
+    {
+        return filled($this->generated_at);
+    }
+
+    public function isDraft(): bool
+    {
+        return ! $this->isPublished();
+    }
+}
