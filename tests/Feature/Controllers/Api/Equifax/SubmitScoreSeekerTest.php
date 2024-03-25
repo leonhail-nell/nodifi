@@ -76,13 +76,13 @@ it('returns the score seeker correctly', function () {
         ->and($body)
         ->id->toBe($body['id'])
         ->reportType->toBe(ReportType::ScoreSeeker->value)
-        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011')
+        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011')
         ->status->toBe(Status::Pending->value)
         ->equifaxId->toBeNull();
 
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($body) {
         return $job->report->id === $body['id']
-            && $job->report->description === 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011'
+            && $job->report->description === 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011'
             && $job->data->request->enquiryHeader->operatorId === '5'
             && $job->data->request->enquiryHeader->operatorName === 'testing.group_app_manager'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
@@ -118,7 +118,7 @@ it('stores the returned score seeker response', function () {
         'group_id' => $this->user->default_group_id,
         'equifax_id' => '240221-46215-9E194',
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Complete,
     ]))
         ->request->not->toBeNull()
@@ -154,7 +154,7 @@ it('it handles score seeker not found', function () {
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'dummy dummy - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+        'description' => 'dummy dummy - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Failed,
     ]))
         ->request->not->toBeNull()
@@ -192,7 +192,7 @@ it('handles unsupported scorecard error', function () {
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Failed,
     ]))
         ->request->not->toBeNull()

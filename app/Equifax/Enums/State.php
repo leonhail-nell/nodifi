@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Equifax\Enums;
+
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
+enum State: string
+{
+    case AustralianCapitalTerritory = 'ACT';
+
+    case NewSouthWales = 'NSW';
+
+    case NorthernTerritory = 'NT';
+
+    case NewZealand = 'NZ';
+
+    case Queensland = 'QLD';
+
+    case SouthAustralia = 'SA';
+
+    case Tasmania = 'TAS';
+
+    case Victoria = 'VIC';
+}

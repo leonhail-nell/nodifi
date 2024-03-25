@@ -5,6 +5,8 @@ declare(strict_types=1);
 use App\Equifax\Data\ScoreSeeker\Address\AddressData;
 use App\Equifax\Data\ScoreSeeker\Address\AddressesData;
 use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\State;
+use App\Equifax\Enums\StreetType;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
 use Tests\TenantedTestCase;
 
@@ -24,9 +26,9 @@ it('maps address data without previous address', function () {
         ->unitNumber->toBe('12')
         ->streetNumber->toBe('4')
         ->streetName->toBe('Hunstman')
-        ->streetType->toBe('CTR')
+        ->streetType->toBe(StreetType::Centre)
         ->suburb->toBe('Pyrmont')
-        ->state->toBe('NSW')
+        ->state->toBe(State::NewSouthWales)
         ->postcode->toBe('2011')
         ->countryCode->toBe(CountryCode::Australia);
 });

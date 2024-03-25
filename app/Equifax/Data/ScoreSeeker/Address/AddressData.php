@@ -8,6 +8,10 @@ use App\Data\Data;
 use App\Equifax\Data\ScoreSeeker\Mapper\ScoreSeekerCaseMapper;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
+use App\Equifax\Enums\State;
+use App\Equifax\Enums\StreetType;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\Hidden;
 use Spatie\LaravelData\Attributes\MapOutputName;
 
@@ -20,12 +24,19 @@ class AddressData extends Data
         public string $unitNumber,
         public string $streetNumber,
         public string $streetName,
-        public string $streetType,
+        public StreetType $streetType,
         public string $suburb,
-        public string $state,
+        public State $state,
         public string $postcode,
         public CountryCode $countryCode,
     ) {
+    }
+
+    public static function prepareForPipeline(Collection $properties): Collection
+    {
+        $properties['countryCode'] = CountryCodeType::from($properties['countryCode'])->toCode();
+
+        return $properties;
     }
 
     public function with(): array

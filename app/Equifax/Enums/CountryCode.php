@@ -14,5 +14,5 @@ enum CountryCode: string
 {
     case Australia = 'AUS';
 
-    case NewZealand = 'NZ';
+    case NewZealand = 'NZL';
 }

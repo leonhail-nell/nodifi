@@ -6,11 +6,13 @@ namespace Tests\Fakes\Equifax;
 
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
-use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\Enums\State;
+use App\Equifax\Enums\StreetType;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
 
 class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
@@ -26,22 +28,22 @@ class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
                     'unitNumber' => '12',
                     'streetNumber' => '4',
                     'streetName' => 'Hunstman',
-                    'streetType' => 'CTR',
+                    'streetType' => StreetType::Centre->value,
                     'suburb' => 'Pyrmont',
-                    'state' => 'NSW',
+                    'state' => State::NewSouthWales->value,
                     'postcode' => '2011',
-                    'countryCode' => CountryCode::Australia->value,
+                    'countryCode' => CountryCodeType::Australia->value,
                     'type' => AddressType::Current->value,
                 ],
                 'previousAddress' => [
                     'unitNumber' => '1',
                     'streetNumber' => '85',
                     'streetName' => 'Walker',
-                    'streetType' => 'ACCS',
+                    'streetType' => StreetType::Access->value,
                     'suburb' => 'Ultimo',
-                    'state' => 'NSW',
+                    'state' => State::NewSouthWales->value,
                     'postcode' => '2031',
-                    'countryCode' => CountryCode::Australia->value,
+                    'countryCode' => CountryCodeType::Australia->value,
                     'type' => AddressType::Previous->value,
                 ],
                 'driversLicenceNumber' => '758811G',
@@ -55,9 +57,9 @@ class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
                 'reportType' => ScoreSeekerReportType::Behavioural->value,
                 'fileNumber' => 'SBehRef01',
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
-                'enquiryAmount' => 1500,
+                'enquiryAmount' => '1500',
                 'userId' => '1',
-                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
                 'operatorId' => '1',
                 'operatorName' => 'testing.admin',
             ], $attributes));

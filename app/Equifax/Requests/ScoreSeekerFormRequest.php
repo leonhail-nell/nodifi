@@ -8,11 +8,13 @@ use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
-use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\Enums\State;
+use App\Equifax\Enums\StreetType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
@@ -62,8 +64,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'currentAddress.streetType' => [
                 'required',
-                'string',
-                'max:255',
+                new Enum(StreetType::class),
             ],
             'currentAddress.suburb' => [
                 'required',
@@ -72,8 +73,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'currentAddress.state' => [
                 'required',
-                'string',
-                'max:255',
+                new Enum(State::class),
             ],
             'currentAddress.postcode' => [
                 'required',
@@ -82,7 +82,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'currentAddress.countryCode' => [
                 'required',
-                new Enum(CountryCode::class),
+                new Enum(CountryCodeType::class),
             ],
             'currentAddress.type' => [
                 'required',
@@ -109,8 +109,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'previousAddress.streetType' => [
                 'sometimes',
-                'string',
-                'max:255',
+                new Enum(StreetType::class),
             ],
             'previousAddress.suburb' => [
                 'sometimes',
@@ -119,8 +118,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'previousAddress.state' => [
                 'sometimes',
-                'string',
-                'max:255',
+                new Enum(State::class),
             ],
             'previousAddress.postcode' => [
                 'sometimes',
@@ -129,7 +127,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'previousAddress.countryCode' => [
                 'sometimes',
-                new Enum(CountryCode::class),
+                new Enum(CountryCodeType::class),
             ],
             'previousAddress.type' => [
                 'sometimes',
@@ -175,8 +173,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'enquiryAmount' => [
                 Rule::requiredIf($this->input('reportType') === ScoreSeekerReportType::WhatIf->value),
-                'integer',
-                'max:10000000',
+                'string',
                 'nullable',
             ],
             'accountTypeCode' => [

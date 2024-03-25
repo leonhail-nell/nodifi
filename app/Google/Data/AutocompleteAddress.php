@@ -13,6 +13,7 @@ class AutocompleteAddress extends Data
 {
     public function __construct(
         public string $id,
+        public ?string $unitNumber,
         public ?string $streetNumber,
         public ?string $streetName,
         public ?string $streetType,
@@ -20,6 +21,7 @@ class AutocompleteAddress extends Data
         public ?string $state,
         public ?string $postcode,
         public ?string $country,
+        public ?string $countryCode,
         public ?string $fullAddress,
     ) {
     }
@@ -28,6 +30,7 @@ class AutocompleteAddress extends Data
     {
         return new self(
             id: $place->id,
+            unitNumber: $place->component('subpremise')?->longText,
             streetNumber: $place->streetNumber(),
             streetName: $place->streetName(),
             streetType: $place->streetType(),
@@ -35,6 +38,7 @@ class AutocompleteAddress extends Data
             state: $place->component('administrative_area_level_1')?->longText,
             postcode: $place->component('postal_code')?->longText,
             country: $place->component('country')?->longText,
+            countryCode: $place->component('country')?->shortText,
             fullAddress: $place->formattedAddress,
         );
     }
@@ -44,15 +48,18 @@ class AutocompleteAddress extends Data
         return OpenApi::schema(
             class_basename(static::class),
             function (PropertiesBuilder $builder) {
-                $builder->body('id')->string()->example('713fb4d32d06149d1b66f3c7a97a8efcd22b9c73')->required();
-                $builder->body('streetNumber')->string()->example('123');
-                $builder->body('streetName')->string()->example('Fake');
-                $builder->body('streetType')->string()->example('Street');
-                $builder->body('suburb')->string()->example('Adelaide');
-                $builder->body('state')->string()->example('South Australia');
-                $builder->body('postcode')->string()->example('5000');
-                $builder->body('country')->string()->example('Australia');
-                $builder->body('fullAddress')->string()->example('123 Fake Street, Adelaide SA 5000');
+                $builder->body('id')->example('713fb4d32d06149d1b66f3c7a97a8efcd22b9c73')->required();
+                $builder->body('unitNumber')->example('56');
+                $builder->body('streetNumber')->example('123');
+                $builder->body('streetName')->example('Fake');
+                $builder->body('streetType')->example('Street');
+                $builder->body('suburb')->example('Adelaide');
+                $builder->body('state')->example('South Australia');
+                $builder->body('postcode')->example('5000');
+                $builder->body('country')->example('Australia');
+                $builder->body('countryCode')->example('AU');
+                $builder->body('fullAddress')->example('123 Fake Street, Adelaide SA 5000');
+                $builder->resolve(static::class);
             }
         );
     }

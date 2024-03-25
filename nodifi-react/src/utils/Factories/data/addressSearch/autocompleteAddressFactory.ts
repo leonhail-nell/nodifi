@@ -5,6 +5,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
   protected override definition() {
     return {
       id: faker.string.uuid(),
+      unitNumber: faker.string.numeric(2),
       streetNumber: faker.string.numeric(2),
       streetName: faker.location.street(),
       streetType: faker.helpers.arrayElement(['Street', 'Road', 'Avenue']),
@@ -12,6 +13,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
       state: fakerEN_AU.location.state(),
       postcode: faker.string.numeric(4),
       country: 'Australia',
+      countryCode: 'AU',
       fullAddress: faker.location.streetAddress(),
     };
   }
@@ -19,6 +21,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
   public oneTwoThreeFakeStreet() {
     return this.afterCreate(() => ({
       id: faker.string.uuid(),
+      unitNumber: '12',
       streetNumber: '123',
       streetName: 'Fake',
       streetType: 'Street',
@@ -26,6 +29,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
       state: 'South Australia',
       postcode: '5000',
       country: 'Australia',
+      countryCode: 'AU',
       fullAddress: '123 Fake Street, Adelaide, SA 5000',
     }));
   }
@@ -33,6 +37,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
   public netley() {
     return this.afterCreate(() => ({
       id: faker.string.uuid(),
+      unitNumber: '12',
       streetNumber: 'Level 1a/262',
       streetName: 'Marion',
       streetType: 'Road',
@@ -40,6 +45,7 @@ class Factory extends BaseFactory<App.Google.Data.AutocompleteAddress> {
       state: 'South Australia',
       postcode: '5037',
       country: 'Australia',
+      countryCode: 'AU',
       fullAddress: 'Level 1a/262 Marion Rd, Netley SA 5037',
     }));
   }
