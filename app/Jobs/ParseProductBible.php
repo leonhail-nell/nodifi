@@ -37,6 +37,7 @@ class ParseProductBible implements ShouldQueue
     {
         $lender = Lender::firstOrCreate([
             'name' => Arr::get($record, 'lender.name'),
+        ], [
             'logo' => Arr::get($record, 'lender.logo'),
         ]);
 

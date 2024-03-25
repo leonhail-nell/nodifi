@@ -19,8 +19,8 @@ env_target="${ENV_TARGET:=./.env.op}"
 # The following will have been set as part of the forge-previewer provisioning
 # We want to preserve these values when we swap out our review .env config.
 
-# Existing app key
-app_url=$(awk '/^APP_URL=/{print $1}' "./.env" | cut -d "=" -f2)
+# Existing app values
+app_url=$(awk '/^APP_URL=/{print $1}' "./.env" | cut -d "/" -f3)
 app_key=$(awk '/^APP_KEY=/{print $1}' "./.env" | cut -d "=" -f2)
 
 # Existing database
@@ -35,7 +35,7 @@ else
         echo "Configuring .env using 1Password"
         OP_VAULT="Web - Development" op inject --force -i .env.review -o $env_target
         sed -i $sed_prefix "s|%%APP_KEY%%|$app_key|g" $env_target
-        sed -i $sed_prefix "s|%%APP_URL%%|$app_url|g" $env_target
+        sed -i $sed_prefix "s|%%APP_URL%%|https:\/\/$app_url|g" $env_target
         sed -i $sed_prefix "s|%%CENTRAL_DOMAIN%%|$app_review.review.dev.nodifi.cloud|g" $env_target
         sed -i $sed_prefix "s|%%PR_NUMBER%%|$pr_number|g" $env_target
         sed -i $sed_prefix "s|%%DB_DATABASE%%|$db_database|g" $env_target
@@ -56,6 +56,7 @@ if [ ! -f "storage/oauth-private.key" ] && [ ! -f "storage/oauth-public.key" ]; 
 fi
 
 php8.2 artisan migrate --database=central
+php8.2 artisan db:seed --database=central --class='Database\Seeders\HemsLendersSeeder'
 php8.2 artisan db:seed --database=central --class='Database\Seeders\HemsTableSeeder'
 php8.2 artisan sync:product-bible
 
