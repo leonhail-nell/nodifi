@@ -13,12 +13,15 @@ use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Service;
 use App\Nodifi\Services\CalculateService;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Spatie\Enum\Phpunit\EnumAssertions;
 use Tests\TenantedTestCase;
+
+use function Pest\Laravel\assertDatabaseHas;
 
 uses(TenantedTestCase::class)
     ->group('Services');
@@ -171,6 +174,40 @@ test('should able to create calculation with related non commercial application 
         EnumAssertions::assertSameEnumValue($calculation->app_loan_type, $expectedConsumerAppLoanType);
     });
 })->with('calculateApplicationLoanTypeProvider');
+
+test('should able to reset application type to recalculate an application', function () {
+    $this->application->forceFill([
+        'type' => ApplicationType::commercialSoleTrader(),
+    ])->save();
+
+    tap($this->application, function (Application $application) {
+        expect($application->calculation()->exists())->toBeTrue();
+        expect($application->type)->toBe(ApplicationType::commercialSoleTrader());
+        expect($application->calculation->applicationType)->toBe(ApplicationType::commercialSoleTrader());
+    });
+
+    $this
+        ->postJson(route('run-service', 'convert'), [
+            'data' => [
+                'application-type' => 'Consumer - Individual',
+                'loan-type' => LoanType::assetFinance(),
+                'application-id' => $this->application->id,
+                'applicant-1-id' => $this->application->parts->first()->child_partable_id,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertOk();
+
+    tap($this->application->fresh(), function (Application $application) {
+        expect($application->calculation()->exists())->toBeTrue();
+        expect($application->getRawOriginal('type'))->toBe(ApplicationType::consumerIndividual()->value);
+        expect($application->calculation->applicationType)->toBe(ApplicationType::consumerIndividual());
+    });
+
+    assertDatabaseHas(Application::class, [
+        'id' => $this->application->id,
+        'type' => ApplicationType::consumerIndividual()->__toString(),
+    ]);
+});
 
 dataset('calculateApplicationTypeProvider', function () {
     yield 'Commercial - Sole Trader' => [function () {
