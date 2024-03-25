@@ -16,5 +16,5 @@ enum CreditRating: string
 
     case Poor = 'Poor';
 
-    case Unknkown = "Don't Know";
+    case Unknown = "Don't Know";
 }

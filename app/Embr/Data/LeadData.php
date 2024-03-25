@@ -66,6 +66,7 @@ class LeadData extends Data
                 'australian_resident',
                 'employment_status',
                 'submission_date',
+                'submission_ip',
             ))->map(fn (mixed $value, string $key) => vsprintf('%s: %s', [
                 Str::of($key)->title()->replace('_', ' ')->toString(),
                 is_bool($value) ? YesNo::fromBooleanValue($value)->value : $value,

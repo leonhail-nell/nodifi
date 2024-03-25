@@ -40,7 +40,8 @@
                         "tokenUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token",
                         "refreshUrl": "https:\/\/nodifi.3nodifidata.com\/oauth\/token\/refresh",
                         "scopes": {
-                            "groups:team-members.read": "Read team members for a broker group."
+                            "groups:team-members.read": "Read team members for a broker group.",
+                            "leads.submit": "Submit application leads for a broker."
                         }
                     }
                 }

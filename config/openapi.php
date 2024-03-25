@@ -38,6 +38,7 @@ return [
                         'refreshUrl' => env('OPENAPI_SERVER_URL', 'https://nodifi.3nodifidata.com/').'oauth/token/refresh',
                         'scopes' => [
                             Scope::ReadTeamMembers->value => 'Read team members for a broker group.',
+                            Scope::SubmitLeads->value => 'Submit application leads for a broker.',
                         ],
                     ],
                 ],

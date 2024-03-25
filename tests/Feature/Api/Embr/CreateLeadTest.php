@@ -81,7 +81,8 @@ it('can create a lead', function () {
             'credit_rating' => 'Poor',
             'vehicle_make' => 'Chevrolet',
             'vehicle_model' => 'Monte Carlo',
-            'submission_date' => '2024-03-18',
+            'submission_date' => '2024-03-18 16:11:00',
+            'submission_ip' => '127.0.0.1',
             'broker_id' => ($user = User::factory()->hasAttached(Group::factory()->canOwnApplications())->create())->id,
             'broker_group_id' => $user->groups->first()->id,
         ],
@@ -107,7 +108,8 @@ Credit Rating: Poor
 Over 18 Years: Yes
 Australian Resident: No
 Employment Status: Full Time
-Submission Date: 2024-03-18
+Submission Date: 2024-03-18 16:11:00
+Submission Ip: 127.0.0.1
 NOTES,
     ]);
 

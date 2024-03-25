@@ -11,6 +11,7 @@ use App\Models\Application\Lead;
 class LeadData extends Data
 {
     public function __construct(
+        public string $id,
         public LeadPerson $person,
         public LeadPurchase $purchase,
         public ?string $notes = null,
@@ -20,6 +21,7 @@ class LeadData extends Data
     public static function fromLead(Lead $lead): static
     {
         return new static(
+            id: $lead->id,
             person: LeadPerson::from($lead),
             purchase: LeadPurchase::from($lead),
             notes: $lead->notes,

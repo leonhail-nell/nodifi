@@ -25,10 +25,6 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
     public function rules(): array
     {
         return [
-            'email' => [
-                'required',
-                'email',
-            ],
             'first_name' => [
                 'required',
                 'string',
@@ -40,6 +36,16 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
                 'string',
                 'min:2',
                 'max:255',
+            ],
+            'email' => [
+                'required',
+                'string',
+                'email',
+            ],
+            'mobile' => [
+                'required',
+                'string',
+                new MobilePhone,
             ],
             'city' => [
                 'required',
@@ -54,14 +60,6 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
                 'numeric',
                 'digits:4',
             ],
-            'mobile' => [
-                'required',
-                new MobilePhone,
-            ],
-            'submission_date' => [
-                'required',
-                'date_format:Y-m-d',
-            ],
             'employment_status' => [
                 'required',
                 'string',
@@ -74,21 +72,6 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
             'australian_resident' => [
                 'required',
                 'boolean',
-            ],
-            'vehicle_type' => [
-                'nullable',
-                'sometimes',
-                'string',
-            ],
-            'vehicle_make' => [
-                'nullable',
-                'sometimes',
-                'string',
-            ],
-            'vehicle_model' => [
-                'nullable',
-                'sometimes',
-                'string',
             ],
             'borrow_amount' => [
                 'required',
@@ -109,6 +92,31 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
                 'integer',
                 Rule::exists(Group::class, 'id'),
             ],
+            'submission_date' => [
+                'required',
+                'string',
+                'date_format:Y-m-d H:i:s',
+            ],
+            'submission_ip' => [
+                'ip',
+                'string',
+                'required',
+            ],
+            'vehicle_make' => [
+                'nullable',
+                'sometimes',
+                'string',
+            ],
+            'vehicle_model' => [
+                'nullable',
+                'sometimes',
+                'string',
+            ],
+            'vehicle_type' => [
+                'nullable',
+                'sometimes',
+                'string',
+            ],
         ];
     }
 
@@ -124,12 +132,16 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
 
             $builder->body('first_name')->example('Jane');
             $builder->body('last_name')->example('Smith');
+            $builder->body('mobile')->example('61423456789');
+            $builder->body('email')->example('doc.brown@october1985.test');
             $builder->body('city')->example('Netley');
             $builder->body('state')->example('South Australia');
             $builder->body('postcode')->string()->example('5037');
-            $builder->body('vehicle_make')->example('DeLorean');
-            $builder->body('vehicle_model')->example('DMC-12');
+            $builder->body('vehicle_make')->example('DeLorean')->optional();
+            $builder->body('vehicle_model')->example('DMC-12')->optional();
+            $builder->body('vehicle_type')->example('')->optional();
             $builder->body('borrow_amount')->example(50000);
+            $builder->body('submission_ip')->example('127.0.0.1');
         });
     }
 }
