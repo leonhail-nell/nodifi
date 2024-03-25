@@ -53,6 +53,7 @@ use App\Http\Controllers\Pages\YTDPayCalculatorController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\PrivacyDisclosureController;
 use App\Http\Controllers\Salesforce\SalesforceApplicationController;
+use App\Http\Controllers\Salesforce\SalesforceCanvasController;
 use App\Http\Controllers\Salesforce\SalesforceToolController;
 use App\Http\Controllers\ValidCreditLicenseController;
 use App\Http\Middleware\SalesforceCanvasMiddleware;
@@ -81,6 +82,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     Route::middleware(SalesforceCanvasMiddleware::class, AddCspHeaders::class.':'.NodifiPolicy::class)->group(function () {
         Route::post('salesforce/canvas/tool', SalesforceToolController::class)->name('salesforce.canvas.tool');
         Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
+        Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
     });
 
     Route::middleware(

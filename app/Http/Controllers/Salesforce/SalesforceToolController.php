@@ -17,6 +17,6 @@ class SalesforceToolController extends Controller
 
     public function __invoke(): RedirectResponse
     {
-        return redirect()->route('inertia.tools');
+        return redirect()->route('inertia.tools', ['embed' => 'salesforce']);
     }
 }

@@ -127,9 +127,56 @@ class SalesforceUltimoCanvasTest extends TenantedTestCase
             ->postJson(route('salesforce.canvas.tool', [
                 'signed_request' => $this->signedContext($payload),
             ]))
-            ->assertRedirectToRoute('inertia.tools');
+            ->assertRedirectToRoute('inertia.tools', ['embed' => 'salesforce']);
     }
 
+    /** @test */
+    public function it_loads_any_route(): void
+    {
+        $payload = $this->canvasPayload([
+            'user_id' => User::factory()->active()->grouped()->create()->id,
+            'url' => 'some-url-goes-here',
+        ]);
+
+        $this
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('salesforce.canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirect('some-url-goes-here?embed=salesforce');
+    }
+
+    /** @test */
+    public function it_requires_a_url_to_redirect_to(): void
+    {
+        $payload = $this->canvasPayload([
+            'user_id' => User::factory()->active()->grouped()->create()->id,
+        ]);
+
+        $this
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('salesforce.canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertBadRequest()
+            ->assertValidationFields('url');
+    }
+
+    /** @test */
+    public function it_appends_query_paramaters_to_provided_redirect_url(): void
+    {
+        $payload = $this->canvasPayload([
+            'user_id' => User::factory()->active()->grouped()->create()->id,
+            'url' => 'some-url-goes-here?passed_parameter=yes',
+        ]);
+
+        $this
+            ->withSalesforceSecret('super-secret')
+            ->postJson(route('salesforce.canvas', [
+                'signed_request' => $this->signedContext($payload),
+            ]))
+            ->assertRedirect('some-url-goes-here?passed_parameter=yes&embed=salesforce');
+    }
     private function signPayload(string $payload)
     {
         $secret = config('services.salesforce_ultimo.canvas_secret');
