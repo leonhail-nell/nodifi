@@ -1,5 +1,6 @@
 import {
   AbnLookupFeature,
+  BrokerHub,
   GlassGuideFeature,
   Quotes,
   ServiceabilityCalculator,
@@ -26,6 +27,8 @@ export const NodifiTools = (): ReactElement => {
 
         <Route path="/ytd-calculator" element={<YTDPayCalculator />} />
       </Routes>
+
+      <BrokerHub />
 
       {isAccessible('canSelectQuote') ? <Quotes /> : null}
 

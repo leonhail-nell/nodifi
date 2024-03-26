@@ -1,11 +1,21 @@
-import { LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
-import { useFeatureAccess } from '@/hooks';
-import { AccountTree, Calculate, DirectionsCar, MapsHomeWork, RequestQuote, Search } from '@mui/icons-material';
+import { BrokerHubCards, LayoutGrid, NavigationCard, PageContainer, PageHeader, PageTitle } from '@/components';
+import { NodifiIntegrations } from '@/constants';
+import { useEmbed, useFeatureAccess } from '@/hooks';
+import {
+  AccountTree,
+  Calculate,
+  DirectionsCar,
+  ManageAccounts,
+  MapsHomeWork,
+  RequestQuote,
+  Search,
+} from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 export const NodifiToolsPage = () => {
   const { isAccessible } = useFeatureAccess();
+  const { isContext } = useEmbed();
 
   return (
     <PageContainer>
@@ -14,6 +24,12 @@ export const NodifiToolsPage = () => {
       </PageHeader>
 
       <Stack spacing={4}>
+        {isContext(NodifiIntegrations.salesforce) ? (
+          <Stack spacing={1}>
+            <Typography variant="h4">Broker Hub</Typography>
+            <BrokerHubCards />
+          </Stack>
+        ) : null}
         <Stack spacing={1}>
           <Typography variant="h4">General Tools</Typography>
           <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
@@ -93,6 +109,23 @@ export const NodifiToolsPage = () => {
             </Link>
           </LayoutGrid>
         </Stack>
+        {isContext(NodifiIntegrations.salesforce) ? (
+          <Stack spacing={1}>
+            <Typography variant="h4">Account Management</Typography>
+            <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
+              <Link to={'/settings/user'}>
+                <NavigationCard
+                  id={'editMyAccount'}
+                  icon={ManageAccounts}
+                  type="vertical"
+                  title="Edit My Account"
+                  description="Manage your account and integration settings for lender API’s."
+                  sx={{ height: '100%' }}
+                />
+              </Link>
+            </LayoutGrid>
+          </Stack>
+        ) : null}
       </Stack>
     </PageContainer>
   );

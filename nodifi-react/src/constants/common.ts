@@ -56,3 +56,9 @@ export const stateOptions = [
     label: NodifiEnumValuesState.WesternAustralia,
   },
 ];
+
+export const NodifiIntegrations = {
+  salesforce: 'salesforce',
+  mycrm: 'mycrm',
+  nodifi: 'nodifi',
+} as const;

@@ -1,7 +1,10 @@
-import { LoadingStatus } from '@/constants';
+import { LoadingStatus, NodifiIntegrations } from '@/constants';
 
 export type KeyOfTypeOfLoadingStatus = keyof typeof LoadingStatus;
 export type TypeOfLoadingStatus = (typeof LoadingStatus)[KeyOfTypeOfLoadingStatus];
+
+export type KeyOfNodifiIntegrations = keyof typeof NodifiIntegrations;
+export type TypeOfNodifiIntegrations = (typeof NodifiIntegrations)[KeyOfNodifiIntegrations];
 
 export type Step = {
   isValid: () => boolean | Promise<boolean | undefined> | void;

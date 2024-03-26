@@ -12,6 +12,7 @@ export * from './useCurrentUser';
 export * from './useDebounce';
 export * from './useDocuments';
 export * from './useDownloadBlob';
+export * from './useEmbed';
 export * from './useExpenses';
 export * from './useFeatureAccess';
 export * from './useGlassesGuide';

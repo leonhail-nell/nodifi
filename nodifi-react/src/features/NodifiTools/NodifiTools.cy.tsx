@@ -12,6 +12,41 @@ import {
 } from '../SimpleKYC/SimpleKYC.fixtures';
 import { NodifiTools } from './NodifiTools.component';
 
+describe('NodifiTools SalesForce Embed', () => {
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <MemoryRouter initialEntries={['/tools?embed="salesforce"']}>
+        <NodifiTools />
+      </MemoryRouter>
+    </BaseProvider>
+  );
+
+  before(() => {
+    cy.mockEndpoint([
+      http.get('http://localhost/users/current-user', () => {
+        return HttpResponse.json(userData);
+      }),
+    ]);
+  });
+
+  beforeEach(() => {
+    return cy.mount(<WrappedComponent />);
+  });
+
+  it('renders with each navigation card visible for the Broker Hub section', () => {
+    cy.contains('Broker Hub').should('exist');
+    cy.get('#assetFinanceLink').should('exist');
+    cy.get('#commercialFinanceLink').should('exist');
+    cy.get('#lenderResoucesLink').should('exist');
+    cy.get('#brokerResources').should('exist');
+  });
+
+  it('renders with each navigation card visible for the Account Management section', () => {
+    cy.contains('Account Management').should('exist');
+    cy.get('#editMyAccount').should('exist');
+  });
+});
+
 describe('NodifiTools', () => {
   const WrappedComponent = () => (
     <BaseProvider baseUrl={'http://localhost/'} token={''}>
@@ -47,7 +82,22 @@ describe('NodifiTools', () => {
     ]);
   });
 
-  beforeEach(() => cy.mount(<WrappedComponent />));
+  beforeEach(() => {
+    return cy.mount(<WrappedComponent />);
+  });
+
+  it('does not render the Broker Hub section if not embed', () => {
+    cy.contains('Broker Hub').should('not.exist');
+    cy.get('#assetFinanceLink').should('not.exist');
+    cy.get('#commercialFinanceLink').should('not.exist');
+    cy.get('#lenderResoucesLink').should('not.exist');
+    cy.get('#brokerResources').should('not.exist');
+  });
+
+  it('does not render the Account Management section if not embed', () => {
+    cy.contains('Account Management').should('not.exist');
+    cy.get('#editMyAccount').should('not.exist');
+  });
 
   it('renders with each navigation card visible for the General Tools section', () => {
     cy.contains('General Tools').should('exist');
@@ -121,25 +171,37 @@ describe('NodifiTools', () => {
     cy.contains('Simple KYC').should('exist');
     cy.contains('Report').should('exist');
   });
+});
 
-  describe('Accessibility of Cards', () => {
-    before(() => {
-      cy.mockEndpoint([
-        http.get('http://localhost/users/current-user', () => {
-          const accessUser = userData;
-          accessUser.tenant.features.serviceabilityCalculator = false;
-          accessUser.user.userSettings.canSelectQuote = false;
-          return HttpResponse.json(accessUser);
-        }),
-      ]);
-    });
+describe('Accessibility of Cards', () => {
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <MemoryRouter initialEntries={['/tools']}>
+        <NodifiTools />
+      </MemoryRouter>
+    </BaseProvider>
+  );
 
-    it('hides the servicibility navigation card if not enabled for user', () => {
-      cy.get('#servicingCalculator').should('not.exist');
-    });
+  before(() => {
+    cy.mockEndpoint([
+      http.get('http://localhost/users/current-user', () => {
+        const accessUser = userData;
+        accessUser.tenant.features.serviceabilityCalculator = false;
+        accessUser.user.userSettings.canSelectQuote = false;
+        return HttpResponse.json(accessUser);
+      }),
+    ]);
+  });
 
-    it('hides the quotes navigation card if not enabled for user', () => {
-      cy.get('#quoteTool').should('not.exist');
-    });
+  beforeEach(() => {
+    return cy.mount(<WrappedComponent />);
+  });
+
+  it('hides the servicibility navigation card if not enabled for user', () => {
+    cy.get('#servicingCalculator').should('not.exist');
+  });
+
+  it('hides the quotes navigation card if not enabled for user', () => {
+    cy.get('#quoteTool').should('not.exist');
   });
 });
