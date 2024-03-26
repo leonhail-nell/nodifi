@@ -177,6 +177,13 @@ class PurchaseFactory extends Factory
         ]);
     }
 
+    public function lightTrailer()
+    {
+        return $this->state([
+            'kind_id' => Kinds\Purchase::lightTrailer(),
+        ]);
+    }
+
     public function agriculturalMachinery()
     {
         return $this->state([
