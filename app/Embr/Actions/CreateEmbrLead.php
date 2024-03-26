@@ -11,7 +11,7 @@ use App\Models\Model;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
-use Brick\PhoneNumber\PhoneNumberFormat;
+use Illuminate\Support\Str;
 
 class CreateEmbrLead
 {
@@ -29,7 +29,7 @@ class CreateEmbrLead
             'loan_type' => $data->type,
             'person_1_first_name' => $data->firstName,
             'person_1_last_name' => $data->lastName,
-            'person_1_mobile' => $data->mobile->format(PhoneNumberFormat::E164),
+            'person_1_mobile' => Str::of($data->mobile)->toMobileNumber()->toString(),
             'person_1_email' => $data->email,
             'person_1_address_1_suburb' => $data->suburb,
             'person_1_address_1_state' => $data->state,

@@ -132,7 +132,7 @@ class CreateLeadRequest extends FormRequest implements HasOpenApiSchema
 
             $builder->body('first_name')->example('Jane');
             $builder->body('last_name')->example('Smith');
-            $builder->body('mobile')->example('61423456789');
+            $builder->body('mobile')->example('0423 456 789');
             $builder->body('email')->example('doc.brown@october1985.test');
             $builder->body('city')->example('Netley');
             $builder->body('state')->example('South Australia');

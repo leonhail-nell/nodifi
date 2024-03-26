@@ -94,7 +94,7 @@ it('can create a lead', function () {
         'form' => Form::embr()->value,
         'person_1_first_name' => 'Ace',
         'person_1_last_name' => 'Ventura',
-        'person_1_mobile' => '+61400000000',
+        'person_1_mobile' => '0400000000',
         'person_1_email' => 'aceventura@petdetective.test',
         'person_1_address_1_suburb' => 'Netley',
         'person_1_address_1_state' => 'South Australia',

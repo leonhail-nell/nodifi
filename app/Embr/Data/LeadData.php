@@ -12,7 +12,6 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\User;
-use Brick\PhoneNumber\PhoneNumber;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 
@@ -26,7 +25,7 @@ class LeadData extends Data
         public string $firstName,
         public string $lastName,
         public string $email,
-        public PhoneNumber $mobile,
+        public string $mobile,
         public string $suburb,
         public string $state,
         public string $postcode,
@@ -48,7 +47,7 @@ class LeadData extends Data
             firstName: $request->input('first_name'),
             lastName: $request->input('last_name'),
             email: $request->input('email'),
-            mobile: PhoneNumber::parse($request->input('mobile'), 'AU'),
+            mobile: $request->input('mobile'),
             suburb: $request->input('city'),
             state: $request->input('state'),
             postcode: $request->input('postcode'),
