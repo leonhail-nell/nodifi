@@ -4,6 +4,7 @@ import { Typography } from '@mui/material';
 export interface DeleteDialogProps extends BaseDialogProps {
   title: string;
   description?: string;
+  isLoading?: boolean;
   onClose: () => void;
   onDelete: () => void;
   onCancel: () => void;
@@ -15,6 +16,7 @@ export const DeleteDialog = ({
   onDelete,
   onCancel,
   actions,
+  isLoading,
   onClose,
   children,
   ...rest
@@ -30,6 +32,7 @@ export const DeleteDialog = ({
         buttonProps: {
           variant: 'text',
           color: 'error',
+          loading: isLoading,
         },
       }}
       secondaryAction={{

@@ -1,40 +1,74 @@
 import { NavigationItem } from '@/components';
-import { ApplicationListItems, NodeListItems } from '@/constants';
+import { ApplicationListItems, ConsolidatedGroupNavigationItems, NodeListItems } from '@/constants';
 import { useNavigationContext } from '@/providers';
 import { Button, List, Stack, Typography } from '@mui/material';
-import { NavLink } from 'react-router-dom';
+import { useCallback } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Node } from '../Node/Node.component';
 
+const ConsolidatedGroupList = () => {
+  const { application } = useNavigationContext();
+
+  if (!application) return null;
+
+  return (
+    <List>
+      {ConsolidatedGroupNavigationItems.map((item, index) => (
+        <NavLink key={index} to={item.route} relative="path">
+          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+        </NavLink>
+      ))}
+    </List>
+  );
+};
+
+const ApplicationList = () => {
+  const { application } = useNavigationContext();
+
+  if (!application) return null;
+
+  return (
+    <List>
+      {ApplicationListItems[application.type]?.map((item, index) => (
+        <NavLink key={index} to={item.route} relative="path">
+          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+        </NavLink>
+      ))}
+    </List>
+  );
+};
+
+const NodeList = () => {
+  const { application, node, structure } = useNavigationContext();
+
+  const createPath = useCallback(
+    (route: string) => {
+      return `discovery/role-tree/${structure?.id}/${node?.id}/${route}`;
+    },
+    [node?.id, structure?.id]
+  );
+
+  if (!application || !node || !NodeListItems[application.type]) return null;
+
+  return (
+    <List>
+      {NodeListItems[application?.type]?.[node.entity.parentKind.id]?.map((item, index) => (
+        <NavLink key={index} to={createPath(item.route)}>
+          {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
+        </NavLink>
+      ))}
+    </List>
+  );
+};
+
 export const NavigationSidebar = () => {
-  const { application, node } = useNavigationContext();
+  const { application, structure, node } = useNavigationContext();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
-  const ApplicationList = () => {
-    if (!application) return null;
+  const nodeNavigation = !pathname.includes('create') && node;
 
-    return (
-      <List>
-        {ApplicationListItems[application.type]?.map((item, index) => (
-          <NavLink key={index} to={item.route} relative="path">
-            {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
-          </NavLink>
-        ))}
-      </List>
-    );
-  };
-
-  const NodeList = () => {
-    if (!application || !node || !NodeListItems[application.type]) return null;
-
-    return (
-      <List>
-        {NodeListItems[application?.type]?.[node.kind?.id]?.map((item, index) => (
-          <NavLink key={index} to={item.route} relative="path">
-            {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
-          </NavLink>
-        ))}
-      </List>
-    );
-  };
+  const isConsolidatedGroup = pathname.includes('consolidated-group');
 
   return (
     <Stack
@@ -50,9 +84,17 @@ export const NavigationSidebar = () => {
     >
       <Typography variant="h3">Application</Typography>
 
-      {node && (
+      <Stack spacing={0.25}>
+        <Typography variant="body2">{application?.name}</Typography>
+
+        {!(nodeNavigation || isConsolidatedGroup) && <Typography>{application?.type}</Typography>}
+      </Stack>
+
+      {nodeNavigation && (
         <Node
           primary
+          onClickBack={() => navigate(-1)}
+          showBackButton
           hideDeleteAction
           data={{
             nodeId: node.id,
@@ -60,6 +102,7 @@ export const NavigationSidebar = () => {
             kindId: node.entity.kind?.id,
             partKindName: node.kind?.name,
             partKindId: node.kind?.id,
+            entityName: node.entity.name,
             abn: 'abn' in node.entity ? node.entity.abn : '',
             acn: 'acn' in node.entity ? node.entity.acn : '',
             mobileNumber: 'phone' in node.entity ? node.entity.phone : '',
@@ -68,12 +111,34 @@ export const NavigationSidebar = () => {
         />
       )}
 
-      <Stack spacing={0.25}>
-        <Typography variant="body2">{application?.name}</Typography>
-        <Typography>{application?.type}</Typography>
-      </Stack>
+      {isConsolidatedGroup && (
+        <Node
+          primary
+          onClickBack={() => navigate(-1)}
+          showBackButton
+          hideDeleteAction
+          data={{
+            nodeId: '',
+            kindName: '',
+            kindId: '',
+            partKindName: '',
+            partKindId: '',
+            entityName: structure?.meta.consolidatedGroupName || 'Consolidated Group',
+            abn: '',
+            acn: '',
+            mobileNumber: '',
+            email: '',
+          }}
+        />
+      )}
 
-      <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>{node ? <NodeList /> : <ApplicationList />}</Stack>
+      {isConsolidatedGroup ? (
+        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>
+          <ConsolidatedGroupList />
+        </Stack>
+      ) : (
+        <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>{nodeNavigation ? <NodeList /> : <ApplicationList />}</Stack>
+      )}
 
       <Stack>
         <Button

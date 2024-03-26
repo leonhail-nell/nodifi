@@ -58,8 +58,6 @@ export const AddPerson = ({ showRoleField = false, existingPeople = [] }: Person
       <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 4 }}>
         <FieldWrapper
           fieldId={'selectExisting'}
-          error={!!errors.selectExisting}
-          errorMessage={errors.selectExisting?.message}
           renderField={() => (
             <ToggleButtonField id={'selectExisting'} name={'selectExisting'} control={control} exclusive>
               <ToggleButton value={false}>Create New</ToggleButton>

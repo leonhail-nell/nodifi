@@ -6,6 +6,7 @@ type Actions = {
   title: string;
   icon?: SvgIconComponent;
   onClick?: () => void;
+  disabled?: boolean;
 };
 
 export interface SplitButtonProps extends ComponentPropsWithoutRef<typeof ButtonGroup> {

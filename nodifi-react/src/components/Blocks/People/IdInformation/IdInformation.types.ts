@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from 'react';
 
 export type IdInformationState = {
-  driversLicense: boolean;
+  driversLicence: boolean;
   medicare: boolean;
   passport: boolean;
   proofOfAge: boolean;

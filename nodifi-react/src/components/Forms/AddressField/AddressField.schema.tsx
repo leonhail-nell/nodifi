@@ -5,8 +5,8 @@ export const addressFieldFormSchema = z.object({
   streetNumber: z.string().optional(),
   streetName: z.string(),
   streetType: z.string(),
-  suburb: z.string(),
-  state: z.string(),
+  suburb: z.string().nullable(),
+  state: z.string().nullable(),
   postcode: z.string(),
   fullAddress: z.string().optional(),
 });

@@ -1,0 +1,15 @@
+import { useHttpClientContext } from '@/providers';
+import { transformBusinessDataResponse } from '@/utils';
+import { useQuery } from '@tanstack/react-query';
+
+export const useBusiness = (application?: string, business?: string) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery({
+    queryKey: ['getBusiness', business],
+    queryFn: (): Promise<App.ApplicationForms.Data.Responses.BusinessData> =>
+      client.get(`applications/${application}/forms/businesses/${business}`),
+    enabled: !!application && !!business,
+    select: (data) => transformBusinessDataResponse(data),
+  });
+};

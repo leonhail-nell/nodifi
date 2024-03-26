@@ -37,7 +37,7 @@ export const transformBusinessDataResponse = (
     abnRegistrationDate: data.abnRegistrationDate ? new Date(data.abnRegistrationDate) : null,
     gstRegistrationDate: data.gstRegistrationDate ? new Date(data.gstRegistrationDate) : null,
     businessNotes: data.businessNotes,
-    spvPurpose: '',
+    purpose: '',
     selectExisting: false,
   };
 };

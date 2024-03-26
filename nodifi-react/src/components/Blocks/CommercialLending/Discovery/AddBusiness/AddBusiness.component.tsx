@@ -6,15 +6,16 @@ import {
   LayoutGridItem,
   ToggleButtonField,
 } from '@/components';
-import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
+import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
-export const AddBusiness = <O,>({
-  existingBusinessOptions,
+export const AddBusiness = ({
+  existingBusinessOptions = [],
   isTrust = false,
   isSpv = false,
 }: {
-  existingBusinessOptions?: Array<O>;
+  existingBusinessOptions?: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData[];
   isTrust?: boolean;
   isSpv?: boolean;
 }) => {
@@ -22,6 +23,7 @@ export const AddBusiness = <O,>({
     control,
     register,
     watch,
+    setValue,
     formState: { errors },
   } = useFormContext<CommercialEntitySchemaType>();
 
@@ -33,11 +35,11 @@ export const AddBusiness = <O,>({
         {isSpv && (
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <FieldWrapper
-              fieldId={'spvPurpose'}
+              fieldId={'purpose'}
               label={'What is the purpose of this SPV'}
               error={!!errors.selectExisting}
               errorMessage={errors.selectExisting?.message}
-              renderField={() => <TextField {...register('spvPurpose')} />}
+              renderField={() => <TextField {...register('purpose')} />}
             />
           </LayoutGridItem>
         )}
@@ -58,10 +60,43 @@ export const AddBusiness = <O,>({
       </LayoutGrid>
 
       {selectExisting ? (
-        <Stack spacing={2}>
+        <Stack spacing={1}>
           <Typography variant="h4">Select Existing</Typography>
 
-          <Autocomplete options={existingBusinessOptions ?? []} renderInput={(params) => <TextField {...params} />} />
+          <FieldWrapper
+            fieldId={'existingBusiness'}
+            label={''}
+            error={!!errors.id}
+            errorMessage={errors.id?.message}
+            renderField={(error) => (
+              <Autocomplete
+                getOptionKey={(option) => option.id}
+                getOptionLabel={(option) => option.name}
+                isOptionEqualToValue={(option, value) => option.id === value.id}
+                onChange={(_, value) => {
+                  setValue('id', value?.id ?? '');
+                  setValue('entityType', (value?.kind?.id as TypeOfNodifiEnumKindsBusiness) || null);
+                }}
+                renderOption={(props, option) => (
+                  <ListItem {...props} disablePadding>
+                    <ListItemText
+                      key={option.id}
+                      primary={option.name}
+                      primaryTypographyProps={{
+                        variant: 'body1',
+                      }}
+                      secondary={`• ABN: ${option.abn}`}
+                      secondaryTypographyProps={{
+                        variant: 'small',
+                      }}
+                    />
+                  </ListItem>
+                )}
+                options={existingBusinessOptions}
+                renderInput={(params) => <TextField {...params} error={error} />}
+              />
+            )}
+          />
         </Stack>
       ) : (
         <Stack spacing={2}>

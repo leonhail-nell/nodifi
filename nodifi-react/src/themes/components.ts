@@ -30,7 +30,7 @@ export const componentsOverride = (theme: Theme) => {
     CssBaseline(theme),
     Autocomplete(theme),
     Tab(),
-    Tabs(theme),
+    Tabs(),
     TableCell(theme),
     TableRow(theme),
     IconButton(),

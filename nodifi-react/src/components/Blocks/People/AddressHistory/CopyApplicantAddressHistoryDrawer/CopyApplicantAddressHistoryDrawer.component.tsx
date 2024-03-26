@@ -1,17 +1,37 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useCopyAddressHistory, useModal, useNode } from '@/hooks';
+import { useApplicationPeople } from '@/hooks/CommercialLending/common/useApplicationPeople';
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 export const CopyApplicantAddressHistoryDrawer = () => {
+  const copyAddressHistory = useCopyAddressHistory();
+  const { application, node: nodeId } = useParams();
+  const people = useApplicationPeople(application);
+  const node = useNode(application, nodeId);
   const [, close, isOpen] = useModal(Modal.PeopleCopyApplicantAddressHistory);
   const [selected, setSelected] = useState('');
 
-  const handleSave = () => {
-    // TODO: perform mutation here
-    close();
-  };
+  const handleCopyAddressHistory = useCallback(() => {
+    if (!selected) return;
+
+    copyAddressHistory.mutate(
+      {
+        application,
+        people: node.data?.entity.id,
+        personId: selected,
+      },
+      {
+        onSuccess: close,
+      }
+    );
+  }, [selected, copyAddressHistory, application, node.data?.entity.id, close]);
+
+  const handleSave = useCallback(() => {
+    handleCopyAddressHistory();
+  }, [handleCopyAddressHistory]);
 
   const handleCancel = () => {
     close();
@@ -19,7 +39,7 @@ export const CopyApplicantAddressHistoryDrawer = () => {
 
   return (
     <BaseDrawer
-      title={'Copy Applicant Address History'}
+      title={'Copy Person Address History'}
       open={isOpen}
       onClose={handleCancel}
       primaryAction={{
@@ -42,9 +62,13 @@ export const CopyApplicantAddressHistoryDrawer = () => {
               setSelected(value);
             }}
           >
-            {/* TODO: Fetch options from backend */}
-            {['Applicant 1'].map((applicant) => (
-              <FormControlLabel key={applicant} value={applicant} control={<Radio />} label={applicant} />
+            {people?.data?.map((person) => (
+              <FormControlLabel
+                key={person.id}
+                value={person.id}
+                control={<Radio />}
+                label={`${person.personalDetails.firstName} ${person.personalDetails.lastName}`}
+              />
             ))}
           </RadioGroup>
         )}

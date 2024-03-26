@@ -23,7 +23,7 @@ export const ScenariosIndex = (): ReactElement => {
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../feasability', { relative: 'path' }),
+          onClick: () => navigate('../feasibility', { relative: 'path' }),
         }}
       />
     </PageContainer>

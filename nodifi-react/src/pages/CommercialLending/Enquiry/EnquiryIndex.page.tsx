@@ -59,7 +59,7 @@ export const EnquiryIndex = () => {
   }, [navigate, methods, updateEnquiry]);
 
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title={'Enquiry'} />
       </PageHeader>

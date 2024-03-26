@@ -1,33 +1,30 @@
-import { AddressField, BaseDrawer, FieldWrapper } from '@/components';
+import { BaseDrawer, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useAddresses, useCopyExistingAddress, useModal, useNode } from '@/hooks';
 import { NodifiEnumValuesOccupancySituation, NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { useCallback } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import {
   CopyExistingAddressDrawerSchemaType,
   copyExistingAddressDrawerSchema,
 } from './CopyExistingAddressDrawer.schema';
 
 export const CopyExistingAddressDrawer = () => {
+  const { application, node: nodeId } = useParams();
+  const node = useNode(application, nodeId);
   const [, close, isOpen] = useModal(Modal.PeopleCopyExistingAddress);
+  const addresses = useAddresses(application);
+  const copyExistingAddress = useCopyExistingAddress();
   const methods = useForm<CopyExistingAddressDrawerSchemaType>({
     resolver: zodResolver(copyExistingAddressDrawerSchema),
     defaultValues: {
       type: null,
       situation: null,
-      address: {
-        streetNumber: '',
-        streetName: '',
-        streetType: '',
-        suburb: '',
-        postcode: '',
-        state: '',
-        fullAddress: '',
-        placeId: '',
-      },
+      addressId: '',
       startDate: null,
       endDate: null,
     },
@@ -38,6 +35,7 @@ export const CopyExistingAddressDrawer = () => {
     watch,
     reset,
     formState: { errors },
+    handleSubmit,
   } = methods;
 
   const startDate = watch('startDate');
@@ -45,9 +43,27 @@ export const CopyExistingAddressDrawer = () => {
 
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
 
-  const handleSave = () => {
-    // TODO: perform mutation here
-  };
+  const handleCopyExistingAddress = useCallback(() => {
+    handleSubmit(
+      (data) =>
+        copyExistingAddress.mutate(
+          {
+            application,
+            people: node.data?.entity.id,
+            data,
+          },
+          {
+            onSuccess: () => close(),
+          }
+        ),
+      // TODO: Remove after integration
+      (errors) => console.log('Copy existing address drawer errors: ', errors)
+    )();
+  }, [handleSubmit, copyExistingAddress, application, node.data?.entity.id, close]);
+
+  const handleSave = useCallback(() => {
+    handleCopyExistingAddress();
+  }, [handleCopyExistingAddress]);
 
   const handleCancel = () => {
     reset();
@@ -94,7 +110,32 @@ export const CopyExistingAddressDrawer = () => {
             )}
           />
 
-          <AddressField fieldId={'address'} />
+          <FieldWrapper
+            label="Addresses"
+            fieldId="addresses"
+            error={!!errors.addressId}
+            errorMessage={errors.addressId?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name="addressId"
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id="addresses"
+                    onChange={(_, data) => {
+                      onChange(data?.id);
+                    }}
+                    getOptionKey={(option) => option.id ?? ''}
+                    getOptionLabel={(option) => option.address?.fullAddress || 'Address'}
+                    isOptionEqualToValue={(option, value) => option.id === value.id}
+                    value={addresses.data?.find((address) => value === address.id) ?? null}
+                    options={addresses.data ?? []}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
 
           <FieldWrapper
             label="Situation"

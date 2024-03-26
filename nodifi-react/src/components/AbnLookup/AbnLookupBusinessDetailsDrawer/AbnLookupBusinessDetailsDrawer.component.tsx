@@ -46,7 +46,7 @@ export const AbnLookupBusinessDetailsDrawer = ({
       }}
       PaperProps={{ sx: { minWidth: 631 } }}
     >
-      <Tabs value={tab} onChange={(_, value) => setTab(value)}>
+      <Tabs value={tab} onChange={(_, value) => setTab(value)} sx={{ borderBottom: 1, borderColor: 'divider' }}>
         {AbnTabItems.map((tab) => (
           <Tab label={tab.value} key={tab.id} sx={{ textTransform: 'none', fontSize: '14px', fontWeight: '700' }} />
         ))}

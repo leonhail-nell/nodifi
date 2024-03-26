@@ -6,6 +6,7 @@ export const useDeleteNode = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
+    mutationKey: ['useDeleteNode'],
     mutationFn: ({ application, node }: { application?: string; node?: string }) =>
       client.delete(`applications/${application}/forms/role-tree/${node}`),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),

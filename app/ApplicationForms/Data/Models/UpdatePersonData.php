@@ -13,6 +13,7 @@ use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\YesNo;
 use DateTimeInterface;
 use Illuminate\Support\Facades\Date;
+use RuntimeException;
 use Spatie\LaravelData\Optional;
 
 class UpdatePersonData extends Data
@@ -76,9 +77,12 @@ class UpdatePersonData extends Data
             email: $request->optional('personalDetails.email'),
             gender: $request->optional('personalDetails.gender'),
             marital_status: $request->optional('personalDetails.maritalStatus'),
-            number_of_dependants: $request->optional('dependants.numberOfDependants'),
+            number_of_dependants: $request->optional(
+                'dependants.numberOfDependants',
+                fn ($val) => intval($val)
+            ),
             age_of_dependants: $request->has('dependants.ageOfDependants')
-                ? (collect($request->input('dependants.ageOfDependants'))->join(',') ?: null)
+                ? (collect($request->input('dependants.ageOfDependants'))->pluck('age')->join(',') ?: null)
                 : Optional::create(),
             primary_country_of_citizenship: $request->optional('citizenshipInformation.primaryCountryOfCitizenship'),
             secondary_country_of_citizenship: $request->optional('citizenshipInformation.secondaryCountryOfCitizenship'),
@@ -113,10 +117,22 @@ class UpdatePersonData extends Data
             ),
             proof_of_age_card_number: $request->optional('idInformation.proofOfAge.number'),
             proof_of_age_card_state: $request->optional('idInformation.proofOfAge.state'),
-            comprehensive_credit_score: $request->optional('creditInformation.comprehensiveCreditScore'),
-            one_score: $request->optional('creditInformation.oneScore'),
-            one_to_one_score: $request->optional('creditInformation.oneToOneScore'),
-            negative_data_score: $request->optional('creditInformation.negativeDataScore'),
+            comprehensive_credit_score: $request->optional(
+                'creditInformation.comprehensiveCreditScore',
+                fn ($val) => intval($val)
+            ),
+            one_score: $request->optional(
+                'creditInformation.oneScore',
+                fn ($val) => intval($val)
+            ),
+            one_to_one_score: $request->optional(
+                'creditInformation.oneToOneScore',
+                fn ($val) => intval($val)
+            ),
+            negative_data_score: $request->optional(
+                'creditInformation.negativeDataScore',
+                fn ($val) => intval($val)
+            ),
             credit_status: $request->optional('creditInformation.creditDefaults'),
             bankruptcy_declared_date: $request->optional(
                 'creditInformation.bankruptcyDeclaredDate',
@@ -131,11 +147,12 @@ class UpdatePersonData extends Data
                 : Optional::create(),
             bankruptcy_status: $hasBankruptcyParameters
                 ? match (true) {
-                    is_null($bankruptcyClaimed) => null,
+                    is_null($bankruptcyClaimed) || $bankruptcyClaimed === BankruptcyClaimed::Never => null,
                     $bankruptcyClaimed === BankruptcyClaimed::Discharged && $part9 => BankruptcyStatus::DischargedPart9,
                     $bankruptcyClaimed === BankruptcyClaimed::Discharged && ! $part9 => BankruptcyStatus::DischargedBankrupt,
                     $bankruptcyClaimed === BankruptcyClaimed::Current && $part9 => BankruptcyStatus::CurrentlyPart9,
                     $bankruptcyClaimed === BankruptcyClaimed::Current && ! $part9 => BankruptcyStatus::CurrentlyBankrupt,
+                    default => throw new RuntimeException('Unknown bankruptcy status: '.$bankruptcyClaimed)
                 }
                 : Optional::create(),
             commercial_role: Optional::create()

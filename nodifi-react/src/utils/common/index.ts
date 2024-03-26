@@ -10,5 +10,6 @@ export * from './isNumber';
 export * from './itemExistsDoesNotExist';
 export * from './parseLenders';
 export * from './pascalToSentence';
+export * from './removeNonNumeric';
 export * from './transformNumberToCurrency';
 export * from './validation';

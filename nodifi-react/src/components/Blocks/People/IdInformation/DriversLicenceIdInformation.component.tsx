@@ -6,7 +6,7 @@ import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 import { IdInformationSchemaType } from './IdInformation.schema';
 
-export const DriversLicenseIdInformation = () => {
+export const DriversLicenceIdInformation = () => {
   const {
     control,
     formState: { errors },
@@ -21,24 +21,24 @@ export const DriversLicenseIdInformation = () => {
 
       <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
         <FieldWrapper
-          fieldId={'licenseNumber'}
+          fieldId={'licenceNumber'}
           label={'License Number'}
-          error={!!errors.idInformation?.driversLicense?.licenseNumber}
+          error={!!errors.idInformation?.driversLicence?.licenceNumber}
           errorMessage={errors.idInformation?.message}
           renderField={(error) => (
-            <TextField id={'licenseNumber'} error={error} {...register('idInformation.driversLicense.licenseNumber')} />
+            <TextField id={'licenceNumber'} error={error} {...register('idInformation.driversLicence.licenceNumber')} />
           )}
         />
 
         <FieldWrapper
           fieldId={'expiryDate'}
           label={'Expiry Date'}
-          error={!!errors.idInformation?.driversLicense?.expiryDate}
-          errorMessage={errors.idInformation?.driversLicense?.expiryDate?.message}
+          error={!!errors.idInformation?.driversLicence?.expiryDate}
+          errorMessage={errors.idInformation?.driversLicence?.expiryDate?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name="idInformation.driversLicense.expiryDate"
+              name="idInformation.driversLicence.expiryDate"
               render={({ field: { value, onChange, ...field } }) => (
                 <DesktopDatePicker
                   format={DateFormat.DAY_MONTH_YEAR}
@@ -59,12 +59,12 @@ export const DriversLicenseIdInformation = () => {
         <FieldWrapper
           fieldId={'state'}
           label={'Issuing State'}
-          error={!!errors.idInformation?.driversLicense?.state}
-          errorMessage={errors.idInformation?.driversLicense?.state?.message}
+          error={!!errors.idInformation?.driversLicence?.state}
+          errorMessage={errors.idInformation?.driversLicence?.state?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name="idInformation.driversLicense.state"
+              name="idInformation.driversLicence.state"
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id="state"
@@ -83,10 +83,10 @@ export const DriversLicenseIdInformation = () => {
         <FieldWrapper
           fieldId={'cardNumber'}
           label={'Card Number'}
-          error={!!errors.idInformation?.driversLicense?.cardNumber}
-          errorMessage={errors.idInformation?.driversLicense?.cardNumber?.message}
+          error={!!errors.idInformation?.driversLicence?.cardNumber}
+          errorMessage={errors.idInformation?.driversLicence?.cardNumber?.message}
           renderField={(error) => (
-            <TextField id={'cardNumber'} error={error} {...register('idInformation.driversLicense.cardNumber')} />
+            <TextField id={'cardNumber'} error={error} {...register('idInformation.driversLicence.cardNumber')} />
           )}
         />
       </LayoutGrid>

@@ -29,17 +29,17 @@ export const ProofOfAgeIdInformation = () => {
         />
 
         <FieldWrapper
-          fieldId={'issuingState'}
+          fieldId={'state'}
           label={'Issuing State'}
-          error={!!errors.idInformation?.proofOfAge?.issuingState}
-          errorMessage={errors.idInformation?.proofOfAge?.issuingState?.message}
+          error={!!errors.idInformation?.proofOfAge?.state}
+          errorMessage={errors.idInformation?.proofOfAge?.state?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name="idInformation.proofOfAge.issuingState"
+              name="idInformation.proofOfAge.state"
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
-                  id="issuingState"
+                  id="state"
                   onChange={(_, data) => {
                     onChange(data);
                   }}

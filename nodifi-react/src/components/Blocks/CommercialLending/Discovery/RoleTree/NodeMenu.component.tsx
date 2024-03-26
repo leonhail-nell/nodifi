@@ -1,4 +1,4 @@
-import { NodifiEnumKindsBusiness, TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
+import { NodifiEnumKindsBusiness, NodifiEnumKindsPart, TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
 import { Menu, MenuItem } from '@mui/material';
 import { Link } from 'react-router-dom';
 
@@ -18,24 +18,30 @@ export const NodeMenu = ({ nodeId, type, anchorEl, onClose }: NodeMenuProps) => 
         label: 'Director',
         to: `${nodeId}/person/create`,
         state: {
-          type: 'Director',
-          id: '3-4',
+          partKind: {
+            id: NodifiEnumKindsPart.Director,
+            name: 'Director',
+          },
         },
       },
       {
         label: 'Shareholder (Business)',
         to: `${nodeId}/business/create`,
         state: {
-          type: 'Shareholder',
-          id: '4-2',
+          partKind: {
+            id: NodifiEnumKindsPart.BeneficialOwner,
+            name: 'Shareholder',
+          },
         },
       },
       {
         label: 'Shareholder (Individual)',
         to: `${nodeId}/person/create`,
         state: {
-          type: 'Shareholder',
-          id: '4-2',
+          partKind: {
+            id: NodifiEnumKindsPart.BeneficialOwner,
+            name: 'Shareholder',
+          },
         },
       },
     ],
@@ -44,24 +50,30 @@ export const NodeMenu = ({ nodeId, type, anchorEl, onClose }: NodeMenuProps) => 
         label: 'Trustee (Business)',
         to: `${nodeId}/business/create`,
         state: {
-          type: 'Trustee',
-          id: '3-13',
+          partKind: {
+            id: NodifiEnumKindsPart.Trustee,
+            name: 'Trustee',
+          },
         },
       },
       {
         label: 'Trustee (Individual)',
         to: `${nodeId}/person/create`,
         state: {
-          type: 'Trustee',
-          id: '3-13',
+          partKind: {
+            id: NodifiEnumKindsPart.Trustee,
+            name: 'Trustee',
+          },
         },
       },
       {
         label: 'Beneficial Owner',
         to: `${nodeId}/person/create`,
         state: {
-          type: 'Beneficial Owner',
-          id: '3-3',
+          partKind: {
+            id: NodifiEnumKindsPart.BeneficialOwner,
+            name: 'Beneficial Owner',
+          },
         },
       },
     ],
@@ -70,16 +82,20 @@ export const NodeMenu = ({ nodeId, type, anchorEl, onClose }: NodeMenuProps) => 
         label: 'Partner (Business)',
         to: `${nodeId}/business/create`,
         state: {
-          type: 'Partner',
-          id: '3-7',
+          partKind: {
+            id: NodifiEnumKindsPart.Partner,
+            name: 'Partner',
+          },
         },
       },
       {
         label: 'Partner (Individual)',
         to: `${nodeId}/person/create`,
         state: {
-          type: 'Partner',
-          id: '3-7',
+          partKind: {
+            id: NodifiEnumKindsPart.Partner,
+            name: 'Partner',
+          },
         },
       },
     ],

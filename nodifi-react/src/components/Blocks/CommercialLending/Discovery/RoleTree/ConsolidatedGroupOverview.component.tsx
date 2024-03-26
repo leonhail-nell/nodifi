@@ -1,34 +1,63 @@
 import { DeleteDialog, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
 import { Node } from '@/components/common/Node/Node.component';
 import { useDeleteNode } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { NodeData } from '@/types';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Analytics, AttachMoney, EditOutlined } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
+import { useNavigate, useOutletContext, useParams, useRevalidator } from 'react-router-dom';
 import { EditConsolidatedGroupNameDialog } from './EditConsolidatedGroupNameDialog.component';
 
-export const ConsolidatedGroupOverview = ({
-  roleTree,
-}: {
-  roleTree?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-}) => {
+export const ConsolidatedGroupOverview = () => {
+  const [setCurrentTab, data] =
+    useOutletContext<
+      [Dispatch<SetStateAction<string | false>>, App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData]
+    >();
   const [openEditNameDialog, setOpenEditNameDialog] = useState(false);
   const [selectedNode, setSelectedNode] = useState<NodeData>();
   const [open, setOpen] = useState(false);
   const { application } = useParams();
   const deleteNode = useDeleteNode();
+  const revalidator = useRevalidator();
+  const notification = useNotifications();
+  const navigate = useNavigate();
 
   const handleCloseDialog = useCallback(() => {
     setSelectedNode(undefined);
     setOpen(false);
   }, []);
 
+  const consolidatedGroupName = data?.consolidatedGroupName || 'Consolidated Lending Group';
+
+  const handleSuccessfulDelete = useCallback(() => {
+    setSelectedNode(undefined);
+    setOpen(false);
+    revalidator.revalidate();
+    setCurrentTab(false);
+  }, [revalidator, setCurrentTab]);
+
+  useEffect(() => {
+    setCurrentTab('consolidated-group');
+  }, [setCurrentTab]);
+
   return (
-    <PageContainer size={'lg'}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <DeleteDialog
-        onDelete={() => deleteNode.mutate({ application, node: selectedNode?.nodeId })}
+        onDelete={() => {
+          deleteNode.mutate(
+            { application, node: selectedNode?.nodeId },
+            {
+              onSuccess: handleSuccessfulDelete,
+              onError: () =>
+                notification.addNotification({
+                  title: 'Failed to delete node',
+                  severity: 'error',
+                }),
+            }
+          );
+        }}
         onClose={handleCloseDialog}
         onCancel={handleCloseDialog}
         open={open}
@@ -49,14 +78,14 @@ export const ConsolidatedGroupOverview = ({
 
       <EditConsolidatedGroupNameDialog
         open={openEditNameDialog}
-        title={'Consolidated Lending Group Name'}
-        name={'Consolidated Lending Group Name'}
+        title={consolidatedGroupName}
+        name={consolidatedGroupName}
         onClose={() => setOpenEditNameDialog(false)}
       />
 
       <PageHeader>
         <PageTitle
-          title="Consolidated Lending Group Name"
+          title={consolidatedGroupName}
           iconButton={{
             icon: EditOutlined,
             props: {
@@ -71,31 +100,31 @@ export const ConsolidatedGroupOverview = ({
           <Typography variant="h3">Primary Borrower and SPV's</Typography>
 
           <Stack direction={'row'} spacing={2} marginBottom={2}>
-            {roleTree?.map((structure, idx) => (
-              <Link to={`/application/abc/discovery/${structure.id}`} key={structure.id}>
-                <Node
-                  onClickDelete={(node) => {
-                    setSelectedNode(node);
-                    setOpen(true);
-                  }}
-                  fixedWidth
-                  primary={structure.kind.id === NodifiEnumKindsPart.Applicant}
-                  hideDeleteAction={idx === 0 ? true : false}
-                  data={{
-                    nodeId: structure.id,
-                    entityName: structure.entity.name,
-                    kindName: structure.entity.kind.name,
-                    kindId: structure.entity.kind.id,
-                    partKindName:
-                      structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Borrower' : structure.kind.name,
-                    partKindId: structure.kind.id,
-                    abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
-                    acn: 'acn' in structure.entity ? structure.entity.acn : undefined,
-                    mobileNumber: 'phone' in structure.entity ? structure.entity.phone : undefined,
-                    email: 'email' in structure.entity ? structure.entity.email : undefined,
-                  }}
-                />
-              </Link>
+            {data?.structures.map((structure, idx) => (
+              <Node
+                key={structure.id}
+                onClickDelete={(node) => {
+                  setSelectedNode(node);
+                  setOpen(true);
+                }}
+                onClick={() => navigate(`../${structure.id}`)}
+                fixedWidth
+                primary={structure.kind.id === NodifiEnumKindsPart.Applicant}
+                hideDeleteAction={idx === 0 ? true : false}
+                data={{
+                  nodeId: structure.id,
+                  entityName: structure.entity.name,
+                  kindName: structure.entity.kind.name,
+                  kindId: structure.entity.kind.id,
+                  partKindName:
+                    structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Borrower' : structure.kind.name,
+                  partKindId: structure.kind.id,
+                  abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
+                  acn: 'acn' in structure.entity ? structure.entity.acn : undefined,
+                  mobileNumber: 'phone' in structure.entity ? structure.entity.phone : undefined,
+                  email: 'email' in structure.entity ? structure.entity.email : undefined,
+                }}
+              />
             ))}
           </Stack>
 

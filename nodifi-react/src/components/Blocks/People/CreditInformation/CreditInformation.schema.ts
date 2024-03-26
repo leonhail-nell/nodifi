@@ -1,28 +1,29 @@
 import { EnumsApplicationsBankruptcyClaimed, NodifiEnumValuesCreditStatus } from '@/types/enums';
-import { isAfter, isPast } from 'date-fns';
+import { removeNonNumeric } from '@/utils';
+import { isBefore, isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
 
 export const creditInformationSchema = z
   .object({
-    comprehensiveCreditScore: z.string(),
-    oneScore: z.string(),
-    negativeDataScore: z.string(),
-    oneToOneScore: z.string(),
-    creditDefault: z
+    comprehensiveCreditScore: z.string().transform(removeNonNumeric),
+    oneScore: z.string().transform(removeNonNumeric),
+    negativeDataScore: z.string().transform(removeNonNumeric),
+    oneToOneScore: z.string().transform(removeNonNumeric),
+    creditDefaults: z
       .union([
         z.literal(NodifiEnumValuesCreditStatus.NoInfringements),
         z.literal(NodifiEnumValuesCreditStatus.PaidInfringements),
         z.literal(NodifiEnumValuesCreditStatus.UnpaidInfringements),
       ])
-      .or(z.undefined()),
+      .or(z.null()),
     bankruptcyClaimed: z
       .union([
         z.literal(EnumsApplicationsBankruptcyClaimed.Current),
         z.literal(EnumsApplicationsBankruptcyClaimed.Discharged),
         z.literal(EnumsApplicationsBankruptcyClaimed.Never),
       ])
-      .or(z.undefined()),
+      .or(z.null()),
     bankruptcyPart9: z.boolean().or(z.undefined()),
     bankruptcyDeclaredDate: z
       .date()
@@ -34,7 +35,7 @@ export const creditInformationSchema = z
     if (
       bankruptcyDischargedDate &&
       bankruptcyDeclaredDate &&
-      isAfter(bankruptcyDischargedDate, bankruptcyDeclaredDate)
+      isBefore(bankruptcyDischargedDate, bankruptcyDeclaredDate)
     ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

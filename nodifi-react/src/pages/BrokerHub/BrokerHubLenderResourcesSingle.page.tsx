@@ -86,7 +86,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
                 </Stack>
               </Stack>
 
-              <TabList onChange={handleChange}>
+              <TabList onChange={handleChange} sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Tab value="1" icon={<Business />} iconPosition="start" label="Business Contacts" />
                 <Tab value="2" icon={<PeopleAltOutlined />} iconPosition="start" label="Individual Contacts" />
                 <Tab value="3" icon={<FolderOutlined />} iconPosition="start" label="Resources" />

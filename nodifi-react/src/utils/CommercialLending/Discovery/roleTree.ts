@@ -1,15 +1,17 @@
 import { NodeData } from '@/types';
+import { NodifiEnumKindsPart } from '@/types/enums';
 import dagre from 'dagre';
 import { Edge, Node, Position } from 'reactflow';
 import 'reactflow/dist/style.css';
-
-const dagreGraph = new dagre.graphlib.Graph();
-dagreGraph.setDefaultEdgeLabel(() => ({}));
 
 export const NODE_WIDTH = 280;
 export const NODE_HEIGHT = 130;
 
 export const getLayoutedElements = ({ nodes, edges }: { nodes: Node<NodeData>[]; edges: Edge[] }) => {
+  const dagreGraph = new dagre.graphlib.Graph();
+
+  dagreGraph.setDefaultEdgeLabel(() => ({}));
+
   dagreGraph.setGraph({ rankdir: 'TB' });
 
   nodes.forEach((node) => {
@@ -54,11 +56,12 @@ export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.R
       position: { x: 0, y: 0 },
       type: 'roleTreeNode',
       data: {
+        meta: structure.meta,
         nodeId: structure.id,
         kindName: structure.entity.kind.name,
         entityName: structure.entity.name,
         kindId: structure.entity.kind.id,
-        partKindName: structure.kind.name,
+        partKindName: structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Borrower' : structure.kind.name,
         partKindId: structure.kind.id,
         abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
         acn: 'acn' in structure.entity ? structure.entity.acn : undefined,

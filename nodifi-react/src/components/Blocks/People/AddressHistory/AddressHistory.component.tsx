@@ -1,8 +1,10 @@
 import { ActionsMenu, SplitButton } from '@/components';
+import { DateFormat } from '@/constants';
 import { Add, Delete, Edit } from '@mui/icons-material';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
-import { AddressData, AddressHistoryProps } from './AddressHistory.types';
+import { AddressHistoryProps } from './AddressHistory.types';
 
 export const AddressHistory = ({
   addresses,
@@ -12,19 +14,21 @@ export const AddressHistory = ({
   onEdit,
   onDelete,
 }: AddressHistoryProps) => {
-  // TODO: Update this logic when we understand backend data more
   const getDateText = useCallback((to?: string | null, from?: string | null) => {
+    const formattedTo = to ? format(to, DateFormat.DAY_MONTH_YEAR) : null;
+    const formattedFrom = from ? format(from, DateFormat.DAY_MONTH_YEAR) : null;
+
     if (to && from) {
-      return `${from} - ${to}`;
+      return `${formattedFrom} - ${formattedTo}`;
     } else if (from) {
-      return `${from} - Current`;
+      return `${formattedFrom} - Current`;
     } else {
       return 'Current';
     }
   }, []);
 
   const referenceActions = useCallback(
-    (row: AddressData) => [
+    (row: App.ApplicationForms.People.Data.Responses.OccupancyData) => [
       {
         icon: Edit,
         title: 'Edit',
@@ -33,7 +37,7 @@ export const AddressHistory = ({
       {
         icon: Delete,
         title: 'Delete',
-        onClick: () => onDelete?.(row.id),
+        onClick: () => onDelete?.(row.id ?? undefined),
       },
     ],
     [onEdit, onDelete]
@@ -46,11 +50,12 @@ export const AddressHistory = ({
         onClick: onCopyExistingAddress,
       },
       {
-        title: 'Copy Applicant Address History',
+        title: 'Copy Person Address History',
         onClick: onCopyApplicantAddressHistory,
+        disabled: !addresses || addresses.length > 0,
       },
     ],
-    [onCopyExistingAddress, onCopyApplicantAddressHistory]
+    [onCopyExistingAddress, onCopyApplicantAddressHistory, addresses]
   );
 
   return (
@@ -91,8 +96,8 @@ export const AddressHistory = ({
               addresses?.map((row) => (
                 <TableRow onClick={() => onEdit?.(row.id)} key={row.id}>
                   <TableCell>{row.type}</TableCell>
-                  <TableCell>{row.address}</TableCell>
-                  <TableCell>{getDateText(row.to, row.from)}</TableCell>
+                  <TableCell>{row.address?.fullAddress}</TableCell>
+                  <TableCell>{getDateText(row.startDate, row.endDate)}</TableCell>
                   <TableCell size={'small'} width={60}>
                     <ActionsMenu actions={referenceActions(row)} />
                   </TableCell>

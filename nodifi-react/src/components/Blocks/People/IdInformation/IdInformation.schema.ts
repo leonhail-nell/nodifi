@@ -1,11 +1,11 @@
 import { NodifiEnumValuesCountry, NodifiEnumValuesMedicareColourOfCard, NodifiEnumValuesState } from '@/types/enums';
-import { isAfter } from 'date-fns';
+import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
 
 export const idInformationSchema = z.object({
-  driversLicense: z.object({
-    licenseNumber: z.string(),
+  driversLicence: z.object({
+    licenceNumber: z.string(),
     expiryDate: z.date().or(z.null()),
     state: z.nativeEnum(NodifiEnumValuesState).or(z.null()),
     cardNumber: z.string(),
@@ -20,7 +20,7 @@ export const idInformationSchema = z.object({
         z.literal(NodifiEnumValuesMedicareColourOfCard.Blue),
         z.literal(NodifiEnumValuesMedicareColourOfCard.Yellow),
       ])
-      .or(z.undefined()),
+      .or(z.null()),
   }),
   passport: z
     .object({
@@ -30,7 +30,7 @@ export const idInformationSchema = z.object({
       expiryDate: z.date().or(z.null()),
     })
     .superRefine(({ issueDate, expiryDate }, ctx) => {
-      if (issueDate && expiryDate && isAfter(expiryDate, issueDate)) {
+      if (issueDate && expiryDate && isBefore(expiryDate, issueDate)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['expiryDate'],
@@ -40,7 +40,7 @@ export const idInformationSchema = z.object({
     }),
   proofOfAge: z.object({
     number: z.string(),
-    issuingState: z.nativeEnum(NodifiEnumValuesState).or(z.null()),
+    state: z.nativeEnum(NodifiEnumValuesState).or(z.null()),
   }),
 });
 

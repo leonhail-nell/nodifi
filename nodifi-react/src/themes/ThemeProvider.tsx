@@ -1,4 +1,3 @@
-import { LoadingStatus } from '@/constants';
 import { useCurrentUser } from '@/hooks';
 import { breakpoints, componentsOverride, palette, shadows, typography } from '@/themes';
 import { getColorSwatches } from '@/utils/common/getColorSwatches';
@@ -19,7 +18,7 @@ interface ThemeProps {
 }
 
 export const ThemeProvider = ({ children }: ThemeProps) => {
-  const { data, status } = useCurrentUser();
+  const { data, isLoading } = useCurrentUser();
 
   const mode: ThemeMode = 'light';
   const hasColorData = useMemo(() => data && (data.user.defaultGroup || data.tenant.theme), [data]);
@@ -62,7 +61,7 @@ export const ThemeProvider = ({ children }: ThemeProps) => {
 
   defaultTheme.components = componentsOverride(defaultTheme);
 
-  if (status === LoadingStatus.Loading) {
+  if (isLoading) {
     return <CircularProgress sx={{ position: 'absolute', top: '50%', left: '50%' }} />;
   }
 

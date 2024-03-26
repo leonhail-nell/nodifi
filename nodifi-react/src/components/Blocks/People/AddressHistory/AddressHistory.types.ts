@@ -7,10 +7,10 @@ export type AddressData = {
 };
 
 export interface AddressHistoryProps {
-  addresses?: AddressData[];
+  addresses?: App.ApplicationForms.People.Data.Responses.OccupancyData[];
   onAddAddress?: () => void;
   onCopyExistingAddress?: () => void;
   onCopyApplicantAddressHistory?: () => void;
-  onDelete?: (id: string) => void;
-  onEdit?: (id: string) => void;
+  onDelete?: (occupancy?: string) => void;
+  onEdit?: (id: string | null) => void;
 }

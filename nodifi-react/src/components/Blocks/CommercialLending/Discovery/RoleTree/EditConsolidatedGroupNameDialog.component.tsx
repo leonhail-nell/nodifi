@@ -1,6 +1,9 @@
 import { BaseDialog, BaseDialogProps } from '@/components';
+import { useUpdateRoleTree } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useForm } from 'react-hook-form';
+import { useParams, useRevalidator } from 'react-router-dom';
 
 export interface EditConsolidatedGroupNameDialogProps extends BaseDialogProps {
   title: string;
@@ -21,17 +24,33 @@ export const EditConsolidatedGroupNameDialog = ({
       name,
     },
   });
+  const updateRoleTree = useUpdateRoleTree();
+  const { application } = useParams();
+  const notifications = useNotifications();
+  const revalidator = useRevalidator();
 
   const handleSave = () => {
     handleSubmit(
       (data) => {
-        // TODO: Add submit logic here
-        console.log('submit', data);
+        updateRoleTree.mutate(
+          { application, consolidatedGroupName: data.name },
+          {
+            onSuccess: () => {
+              revalidator.revalidate();
+            },
+            onError: () => {
+              notifications.addNotification({
+                description: 'Error updating consolidated group name',
+                severity: 'error',
+              });
+            },
+          }
+        );
         onClose();
       },
-      () => {
-        // TODO: Add error logic here
-        console.log('error');
+      (errors) => {
+        // TODO: Remove after integration has been tested
+        console.log('EditConsolidatedGroupNameDialog errors', errors);
       }
     )();
   };
@@ -59,10 +78,11 @@ export const EditConsolidatedGroupNameDialog = ({
       {...rest}
     >
       <Stack spacing={2}>
-        <Typography whiteSpace={'preserve-breaks'}>
-          Please enter a name for the consolidated Lending Group. {'\n'} This name is used to group unrelated entities
-          together.
-        </Typography>
+        <Stack>
+          <Typography>Please enter a name for the Consolidated Lending Group.</Typography>
+
+          <Typography>This name is used to group unrelated entities together.</Typography>
+        </Stack>
 
         <TextField fullWidth {...register('name')} />
       </Stack>

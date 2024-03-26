@@ -31,7 +31,7 @@ export const CreditInformation = () => {
 
   return (
     <Stack spacing={2}>
-      <Typography variant="h3">People Details</Typography>
+      <Typography variant="h3">Credit Information</Typography>
 
       <Box>
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
@@ -102,12 +102,12 @@ export const CreditInformation = () => {
 
         <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6, md: 3 }}>
           <FieldWrapper
-            fieldId={'creditDefault'}
+            fieldId={'creditDefaults'}
             label={'Credit Defaults'}
-            error={!!errors.creditInformation?.creditDefault}
-            errorMessage={errors.creditInformation?.creditDefault?.message}
+            error={!!errors.creditInformation?.creditDefaults}
+            errorMessage={errors.creditInformation?.creditDefaults?.message}
             renderField={() => (
-              <ToggleButtonField id="gender" name="creditInformation.creditDefault" control={control}>
+              <ToggleButtonField id="creditDefaults" name="creditInformation.creditDefaults" control={control}>
                 {CreditDefaultOptions.map((option, idx) => (
                   <ToggleButton key={idx} value={option.value}>
                     {option.label}

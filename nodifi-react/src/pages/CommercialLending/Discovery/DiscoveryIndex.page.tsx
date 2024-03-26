@@ -7,7 +7,7 @@ export const DiscoveryIndex = (): ReactElement => {
   const navigate = useNavigate();
 
   return (
-    <PageContainer size="lg">
+    <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
         <PageTitle title={'Discovery'} />
       </PageHeader>
@@ -19,7 +19,7 @@ export const DiscoveryIndex = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../feasability', { relative: 'path' }),
+          onClick: () => navigate('../feasibility', { relative: 'path' }),
         }}
         tertiaryAction={{
           text: 'Back',

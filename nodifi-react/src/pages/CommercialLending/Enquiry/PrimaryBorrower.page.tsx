@@ -21,7 +21,7 @@ export const PrimaryBorrower = () => {
 
   const { data: primaryBorrower } = usePrimaryBorrower(application, id);
   const addPrimaryBorrower = useAddPrimaryBorrower(application);
-  const editPrimaryBorrower = useEditPrimaryBorrower(application);
+  const editPrimaryBorrower = useEditPrimaryBorrower();
   const isExisting = !!id;
   const handleBack = useCallback(
     () => navigate(isExisting ? '../../../../enquiry' : '../../../enquiry', { relative: 'path' }),
@@ -52,7 +52,7 @@ export const PrimaryBorrower = () => {
       abnRegistrationDate: null,
       gstRegistrationDate: null,
       businessNotes: '',
-      spvPurpose: '',
+      purpose: '',
       selectExisting: false,
     },
     ...(primaryBorrower
@@ -64,15 +64,15 @@ export const PrimaryBorrower = () => {
   });
 
   const handleSave = useCallback(() => {
-    methods.handleSubmit((primaryBorrower: CommercialEntitySchemaType) => {
+    methods.handleSubmit((data: CommercialEntitySchemaType) => {
       if (isExisting) {
-        editPrimaryBorrower.mutate(primaryBorrower);
+        editPrimaryBorrower.mutate({ application, business: id, data });
       } else {
-        addPrimaryBorrower.mutate(primaryBorrower);
+        addPrimaryBorrower.mutate(data);
       }
       handleBack();
     })();
-  }, [addPrimaryBorrower, editPrimaryBorrower, methods, handleBack, isExisting]);
+  }, [addPrimaryBorrower, editPrimaryBorrower, methods, handleBack, isExisting, application, id]);
 
   return (
     <PageContainer>

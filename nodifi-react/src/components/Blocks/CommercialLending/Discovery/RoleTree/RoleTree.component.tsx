@@ -1,3 +1,4 @@
+import { useWindowSize } from '@/hooks';
 import { getNodesAndEdgesFromStructure } from '@/utils';
 import { useEffect } from 'react';
 import ReactFlow, { Controls, NodeTypes, useEdgesState, useNodesState, useReactFlow } from 'reactflow';
@@ -13,9 +14,14 @@ interface RoleTreeProps {
 }
 
 export const RoleTree = ({ data }: RoleTreeProps) => {
-  const test = useReactFlow();
+  const { fitView } = useReactFlow();
+  const windowSize = useWindowSize();
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState([]);
+
+  useEffect(() => {
+    fitView();
+  }, [windowSize, fitView]);
 
   useEffect(() => {
     if (data) {
@@ -23,8 +29,12 @@ export const RoleTree = ({ data }: RoleTreeProps) => {
 
       setNodes(nodes);
       setEdges(edges);
+
+      const fitViewTimeout = setTimeout(fitView, 25);
+
+      return () => clearTimeout(fitViewTimeout);
     }
-  }, [data, setEdges, setNodes, test]);
+  }, [data, setEdges, setNodes, fitView]);
 
   return (
     <ReactFlow
@@ -33,7 +43,7 @@ export const RoleTree = ({ data }: RoleTreeProps) => {
       onNodesChange={onNodesChange}
       onEdgesChange={onEdgesChange}
       nodeTypes={nodeTypes}
-      maxZoom={0.8}
+      maxZoom={0.95}
       fitView
       proOptions={{ hideAttribution: true }}
       fitViewOptions={{ padding: 0.1 }}

@@ -80,6 +80,7 @@ export const SplitButton = ({ buttonText, buttonProps, actions, ...rest }: Split
                         action.onClick?.();
                         setOpen(false);
                       }}
+                      disabled={action.disabled}
                     >
                       {action.icon && (
                         <ListItemIcon>

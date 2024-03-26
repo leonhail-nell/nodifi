@@ -7,10 +7,12 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
+import { useAddSpv, useExistingBusinesses } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   CommercialEntitySchemaType,
   commercialEntityFormSchema,
@@ -19,11 +21,14 @@ import {
 export const AddSpv = () => {
   const { application } = useParams();
   const navigate = useNavigate();
-  const location: Location<{ type: string; id: string } | undefined> = useLocation();
+  const addSpvMutation = useAddSpv();
+  const notifications = useNotifications();
+  const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: {
-      spvPurpose: '',
+      id: '',
+      purpose: '',
       entityType: undefined,
       abn: '',
       acn: '',
@@ -49,43 +54,95 @@ export const AddSpv = () => {
     resolver: zodResolver(commercialEntityFormSchema),
     mode: 'onChange',
   });
+  const { handleSubmit } = methods;
 
-  const pageTitle =
-    location.state?.type === NodifiEnumKindsPart.Partner || location.state?.type === 'Shareholder'
-      ? `Add ${location.state?.type} (Business)`
-      : `Add ${location.state?.type}`;
+  const addExistingSpv = async (data: CommercialEntitySchemaType) => {
+    addSpvMutation.mutate(
+      {
+        application,
+        data: {
+          businessId: data.id,
+          kindId: data.entityType ?? '',
+          partKindId: NodifiEnumKindsPart.SpecialPurposeVehicle,
+          selectExisting: true,
+        },
+      },
+      {
+        onSuccess: () => navigate(`../`),
+        onError: () => {
+          notifications.addNotification({
+            description: 'Something went wrong. Please try again',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  };
+
+  const addSpv = async (data: CommercialEntitySchemaType) => {
+    addSpvMutation.mutate(
+      {
+        application,
+        data: {
+          ...data,
+          selectExisting: false,
+          kindId: data.entityType ?? '',
+          partKindId: NodifiEnumKindsPart.SpecialPurposeVehicle,
+        },
+      },
+      {
+        onSuccess: () => navigate(`../`),
+        onError: () => {
+          notifications.addNotification({
+            description: 'Something went wrong. Please try again',
+            severity: 'error',
+          });
+        },
+      }
+    );
+  };
+
+  const handleAdd = () => {
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingSpv(data);
+        } else {
+          addSpv(data);
+        }
+      },
+      // TODO: Remove errors after integration.
+      (errors) => console.log('Add Business Errors:', errors)
+    )();
+  };
 
   return (
-    <PageContainer size={'lg'}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        {/* TODO: Add ability to navigate back to role tree main page */}
-        <Link to={`/application/${application}/discovery/3hJk9Pq7`}>
+        <Link to={`../`}>
           <NavigationBack label="Discovery" />
         </Link>
 
-        <PageTitle title={pageTitle} />
+        <PageTitle title={'Add Special Purpose Vehicle'} />
       </PageHeader>
 
       <PageContent paddingX={2}>
         <FormProvider {...methods}>
-          {/* TODO: Add existing business options via hook api call */}
-          <AddBusinessBlock
-            existingBusinessOptions={undefined}
-            isTrust={location.state?.type === NodifiEnumKindsPart.Trustee}
-            isSpv
-          />
+          <AddBusinessBlock existingBusinessOptions={existingBusinesses.data} isSpv />
         </FormProvider>
       </PageContent>
 
       <PageActions
         primaryAction={{
           text: 'Add',
-          onClick: () => undefined,
+          onClick: handleAdd,
+          buttonProps: {
+            loading: addSpvMutation.isLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',
-          // TODO: Add ability to navigate back to role tree main page
-          onClick: () => navigate(`/application/${application}/discovery/3hJk9Pq7`),
+          onClick: () => navigate(`../`),
         }}
       />
     </PageContainer>

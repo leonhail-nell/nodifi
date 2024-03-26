@@ -1,16 +1,18 @@
 import {
   AddKeyContact,
   CreditPapersIndex,
-  DiscoveryIndex,
   EditKeyContact,
   EnquiryIndex,
-  FeasabilityIndex,
+  FeasibilityIndex,
   PrimaryBorrower,
   ScenariosIndex,
 } from '@/pages';
 import { NavigationProvider } from '@/providers/NavigationProvider';
+import { HttpClientInterface } from '@/utils';
+import { RouteObject } from 'react-router-dom';
+import { discoveryRoutes } from './';
 
-export const applicationRoutes = [
+export const applicationRoutes = (client: HttpClientInterface): RouteObject[] => [
   {
     path: '/v2/applications/:application',
     element: <NavigationProvider />,
@@ -50,21 +52,13 @@ export const applicationRoutes = [
           },
         ],
       },
+      ...discoveryRoutes(client),
       {
-        path: 'discovery',
+        path: 'feasibility',
         children: [
           {
             index: true,
-            element: <DiscoveryIndex />,
-          },
-        ],
-      },
-      {
-        path: 'feasability',
-        children: [
-          {
-            index: true,
-            element: <FeasabilityIndex />,
+            element: <FeasibilityIndex />,
           },
         ],
       },

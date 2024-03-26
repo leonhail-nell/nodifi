@@ -1,6 +1,7 @@
 import { AddressField, BaseDrawer, CurrencyField, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useAddress, useModal, useNode, useUpdateAddress } from '@/hooks';
+import { useAddAddress } from '@/hooks/CommercialLending/Discovery/useAddAddress';
 import {
   NodifiEnumValuesFinancialInstitution,
   NodifiEnumValuesOccupancySituation,
@@ -9,11 +10,27 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { useCallback } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from './EditAddressDrawer.schema';
 
-export const EditAddressDrawer = ({ addAddress = false }: { addAddress?: boolean }) => {
+export const EditAddressDrawer = ({
+  onClose,
+  addressId,
+  addAddress = false,
+}: {
+  onClose?: () => void;
+  addressId?: string;
+  addAddress?: boolean;
+}) => {
   const [, close, isOpen] = useModal(addAddress ? Modal.PeopleAddAddress : Modal.PeopleEditAddress);
+  const { application, node: nodeId } = useParams();
+  const updateAddressMutation = useUpdateAddress();
+  const addAddressMutation = useAddAddress();
+  const address = useAddress(application, addressId);
+  const node = useNode(application, nodeId);
+
   const methods = useForm<EditAddressDrawerSchemaType>({
     resolver: zodResolver(editAddressDrawerSchema),
     defaultValues: {
@@ -45,6 +62,7 @@ export const EditAddressDrawer = ({ addAddress = false }: { addAddress?: boolean
         amountFinanced: '',
       },
     },
+    ...(address.isSuccess ? { values: address.data } : {}),
     mode: 'onChange',
   });
   const {
@@ -53,6 +71,7 @@ export const EditAddressDrawer = ({ addAddress = false }: { addAddress?: boolean
     register,
     reset,
     formState: { errors },
+    handleSubmit,
   } = methods;
 
   const type = watch('type');
@@ -78,11 +97,54 @@ export const EditAddressDrawer = ({ addAddress = false }: { addAddress?: boolean
 
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
 
-  const handleSave = () => {
-    // TODO: perform mutation here
-  };
+  const handleAddAddress = useCallback(() => {
+    handleSubmit(
+      (data) =>
+        addAddressMutation.mutate(
+          {
+            application,
+            people: node.data?.entity.id,
+            data,
+          },
+          {
+            onSuccess: () => close(),
+          }
+        ),
+      // TODO: Remove after integration
+      (errors) => console.log('Edit Address Drawer Errors - Add Mutation: ', errors)
+    )();
+  }, [handleSubmit, addAddressMutation, application, node.data?.entity.id, close]);
+
+  const handleUpdateAddress = useCallback(() => {
+    console.log('im here?', application, address.data, addressId);
+    handleSubmit(
+      (data) =>
+        updateAddressMutation.mutate(
+          {
+            application,
+            people: node.data?.entity.id,
+            occupancy: addressId,
+            data,
+          },
+          {
+            onSuccess: () => close(),
+          }
+        ),
+      // TODO: Remove after integration
+      (errors) => console.log('Edit Address Drawer Errors - Update Mutation: ', errors)
+    )();
+  }, [address.data, addressId, handleSubmit, updateAddressMutation, application, close, node.data?.entity.id]);
+
+  const handleSave = useCallback(() => {
+    if (addAddress) {
+      handleAddAddress();
+    } else {
+      handleUpdateAddress();
+    }
+  }, [addAddress, handleAddAddress, handleUpdateAddress]);
 
   const handleCancel = () => {
+    onClose?.();
     reset();
     close();
   };

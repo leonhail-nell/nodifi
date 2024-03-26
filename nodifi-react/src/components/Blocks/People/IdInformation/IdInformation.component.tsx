@@ -1,5 +1,5 @@
 import {
-  DriversLicenseIdInformation,
+  DriversLicenceIdInformation,
   MedicareIdInformation,
   PassportIdInformation,
   ProofOfAgeIdInformation,
@@ -22,11 +22,11 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
           <FormControlLabel
             control={
               <Checkbox
-                checked={state.driversLicense}
+                checked={state.driversLicence}
                 onChange={(e) => {
-                  stateSetter({ ...state, driversLicense: e.target.checked });
+                  stateSetter({ ...state, driversLicence: e.target.checked });
                 }}
-                name="driversLicense"
+                name="driversLicence"
               />
             }
             label="Drivers License"
@@ -70,7 +70,7 @@ export const IdInformation = ({ state, stateSetter }: IdInformationProps) => {
         </FormGroup>
       </Stack>
 
-      {state.driversLicense && <DriversLicenseIdInformation />}
+      {state.driversLicence && <DriversLicenceIdInformation />}
 
       {state.medicare && <MedicareIdInformation />}
 

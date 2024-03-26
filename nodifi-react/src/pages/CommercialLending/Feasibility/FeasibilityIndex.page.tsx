@@ -3,17 +3,17 @@ import { Typography } from '@mui/material';
 import { ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export const FeasabilityIndex = (): ReactElement => {
+export const FeasibilityIndex = (): ReactElement => {
   const navigate = useNavigate();
 
   return (
     <PageContainer size="lg">
       <PageHeader>
-        <PageTitle title={'Feasability'} />
+        <PageTitle title={'Feasibility'} />
       </PageHeader>
 
       <PageContent>
-        <Typography>Feasability Page</Typography>
+        <Typography>Feasibility Page</Typography>
       </PageContent>
 
       <PageActions

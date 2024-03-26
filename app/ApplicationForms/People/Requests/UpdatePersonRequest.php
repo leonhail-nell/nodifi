@@ -91,12 +91,10 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             ],
             'dependants.ageOfDependants' => [
                 'nullable',
-                'array',
+                'array:age',
             ],
             'dependants.ageOfDependants.*' => [
-                'integer',
-                'max:99',
-                'min:0',
+                'numeric',
             ],
             'citizenshipInformation.primaryCountryOfCitizenship' => [
                 'nullable',
@@ -182,21 +180,19 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             ],
             'creditInformation.comprehensiveCreditScore' => [
                 'nullable',
-                'integer',
-                'min:0',
-                'max:1200',
+                'numeric',
             ],
             'creditInformation.oneScore' => [
                 'nullable',
-                'integer',
+                'numeric',
             ],
             'creditInformation.oneToOneScore' => [
                 'nullable',
-                'integer',
+                'numeric',
             ],
             'creditInformation.negativeDataScore' => [
                 'nullable',
-                'integer',
+                'numeric',
             ],
             'creditInformation.creditDefaults' => [
                 'nullable',
@@ -206,7 +202,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 new Enum(BankruptcyClaimed::class),
             ],
-            'creditInformation.bankruptyPart9' => [
+            'creditInformation.bankruptcyPart9' => [
                 'nullable',
                 'boolean',
             ],

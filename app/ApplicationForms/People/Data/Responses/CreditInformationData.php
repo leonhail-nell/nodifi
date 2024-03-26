@@ -19,7 +19,7 @@ class CreditInformationData extends Data
         public string $negativeDataScore,
         public ?CreditStatus $creditDefaults,
         public ?BankruptcyClaimed $bankruptcyClaimed,
-        public bool $bankruptyPart9,
+        public bool $bankruptcyPart9,
         public ?DateTimeImmutable $bankruptcyDeclaredDate,
         public ?DateTimeImmutable $bankruptcyDischargedDate,
     ) {
@@ -34,7 +34,7 @@ class CreditInformationData extends Data
             negativeDataScore: (string) $person->negative_data_score,
             creditDefaults: CreditStatus::whenFilled($person->credit_status),
             bankruptcyClaimed: $person->bankruptcy_claimed,
-            bankruptyPart9: $person->bankruptcy_is_part_9,
+            bankruptcyPart9: $person->bankruptcy_is_part_9,
             bankruptcyDeclaredDate: $person->bankruptcy_declared_date,
             bankruptcyDischargedDate: $person->bankruptcy_discharge_date
         );

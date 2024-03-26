@@ -2,6 +2,7 @@ export * from './YTDPayCalculator';
 export * from './abn';
 export * from './commercialLending';
 export * from './common';
+export * from './discovery';
 export * from './equifax';
 export * from './expenses';
 export * from './filter';

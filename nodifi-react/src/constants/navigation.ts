@@ -1,7 +1,6 @@
 import { NodifiEnumValuesAppLoanType, TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import {
   AccountBalanceOutlined,
-  AccountTreeOutlined,
   AnalyticsOutlined,
   AttachMoneyOutlined,
   BalanceOutlined,
@@ -62,8 +61,8 @@ export const CommercialLendingNavigationItems = [
     icon: ExploreOutlined,
   },
   {
-    route: 'feasability',
-    title: 'Feasability',
+    route: 'feasibility',
+    title: 'Feasibility',
     icon: BalanceOutlined,
   },
   {
@@ -138,21 +137,22 @@ export const CommercialLendingNodeBusinessNavigationItems = [
     title: 'Details',
     icon: BusinessOutlined,
   },
-  {
-    route: 'financial-data',
-    title: 'Financial Data',
-    icon: AttachMoneyOutlined,
-  },
-  {
-    route: 'financial-analysis',
-    title: 'Financial Analysis',
-    icon: AnalyticsOutlined,
-  },
-  {
-    route: 'documents',
-    title: 'Documents',
-    icon: FolderOpenOutlined,
-  },
+  // TODO: Uncomment when the following routes are implemented
+  // {
+  //   route: 'financial-data',
+  //   title: 'Financial Data',
+  //   icon: AttachMoneyOutlined,
+  // },
+  // {
+  //   route: 'financial-analysis',
+  //   title: 'Financial Analysis',
+  //   icon: AnalyticsOutlined,
+  // },
+  // {
+  //   route: 'documents',
+  //   title: 'Documents',
+  //   icon: FolderOpenOutlined,
+  // },
 ];
 
 export const CommercialLendingNodePeopleNavigationItems = [
@@ -161,26 +161,27 @@ export const CommercialLendingNodePeopleNavigationItems = [
     title: 'Details',
     icon: BusinessOutlined,
   },
-  {
-    route: 'assets-liabilities',
-    title: 'Assets & Liabilties',
-    icon: HouseOutlined,
-  },
-  {
-    route: 'general-expenses',
-    title: 'General Expenses',
-    icon: ReceiptOutlined,
-  },
-  {
-    route: 'relationships',
-    title: 'Relationships',
-    icon: AccountTreeOutlined,
-  },
-  {
-    route: 'documents',
-    title: 'Documents',
-    icon: FolderOpenOutlined,
-  },
+  // TODO: Uncomment when the following routes are implemented
+  // {
+  //   route: 'assets-liabilities',
+  //   title: 'Assets & Liabilties',
+  //   icon: HouseOutlined,
+  // },
+  // {
+  //   route: 'general-expenses',
+  //   title: 'General Expenses',
+  //   icon: ReceiptOutlined,
+  // },
+  // {
+  //   route: 'relationships',
+  //   title: 'Relationships',
+  //   icon: AccountTreeOutlined,
+  // },
+  // {
+  //   route: 'documents',
+  //   title: 'Documents',
+  //   icon: FolderOpenOutlined,
+  // },
 ];
 
 export const ApplicationListItems: Record<

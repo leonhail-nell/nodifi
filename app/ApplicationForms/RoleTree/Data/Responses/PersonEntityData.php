@@ -26,7 +26,7 @@ class PersonEntityData extends Data
             id: (string) $person->id,
             kind: KindData::from($person->kind),
             parentKind: KindData::from($person->kind->parent),
-            name: $person->name ?: '',
+            name: $person->name ?: 'Person',
             phone: $person->mobile_phone ?: $person->other_phone ?: '',
             email: $person->email ?: ''
         );

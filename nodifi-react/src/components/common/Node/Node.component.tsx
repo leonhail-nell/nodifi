@@ -8,6 +8,8 @@ import { ReactNode } from 'react';
 
 type Node = {
   data: NodeData;
+  onClick?: () => void;
+  onClickBack?: () => void;
   onClickDelete?: (node: NodeData) => void;
   fixedWidth?: boolean;
   roleTreeNode?: boolean;
@@ -19,16 +21,22 @@ type Node = {
   renderControl?: false | ReactNode;
 };
 
-export const NodeBack = () => {
+export const NodeBack = ({ onClick }: { onClick?: () => void }) => {
   return (
     <Stack
+      onClick={onClick}
       position={'relative'}
       width={50}
       right={-4}
       padding={1}
       alignItems={'center'}
       justifyContent={'center'}
-      sx={(theme) => ({ borderTopLeftRadius: 4, borderBottomLeftRadius: 4, backgroundColor: theme.palette.grey[800] })}
+      sx={(theme) => ({
+        borderTopLeftRadius: 4,
+        borderBottomLeftRadius: 4,
+        backgroundColor: theme.palette.grey[800],
+        cursor: 'pointer',
+      })}
     >
       <ChevronLeft sx={{ color: 'white', marginRight: 0.5 }} />
     </Stack>
@@ -61,9 +69,18 @@ const NodeCard = styled(Stack, { shouldForwardProp: (prop) => prop !== 'primary'
   })
 );
 
-export const NodeCardContent = ({ children }: { children?: ReactNode[] }) => {
+export const NodeCardContent = ({ onClick, children }: { onClick: () => void; children?: ReactNode[] }) => {
   return (
-    <Stack spacing={0.75} flexGrow={1} padding={1.5}>
+    <Stack
+      spacing={0.75}
+      flexGrow={1}
+      padding={1.5}
+      onClick={(e) => {
+        e.preventDefault();
+        onClick();
+      }}
+      sx={{ cursor: 'pointer' }}
+    >
       {children}
     </Stack>
   );
@@ -95,6 +112,8 @@ export const Node = ({
   renderControl,
   renderTopHandle,
   renderBottomHandle,
+  onClick,
+  onClickBack,
   onClickDelete,
   fixedWidth = false,
   showBackButton = false,
@@ -128,12 +147,12 @@ export const Node = ({
       minHeight={roleTreeNode ? NODE_HEIGHT : 0}
       direction={'row'}
     >
-      {showBackButton && !roleTreeNode && <NodeBack />}
+      {showBackButton && !roleTreeNode && <NodeBack onClick={onClickBack} />}
 
       <NodeCard primary={primary}>
         {renderTopHandle}
 
-        <NodeCardContent>
+        <NodeCardContent onClick={() => onClick?.()}>
           <Typography variant="body2" noWrap>
             {entityName}
           </Typography>
@@ -144,18 +163,27 @@ export const Node = ({
             </Typography>
           )}
 
-          <Stack direction={'row'} justifyContent={'space-between'} flexGrow={1}>
-            <NodeCardDetails details={getNodeDetails(data)} />
+          {partKindName && (
+            <Stack direction={'row'} justifyContent={'space-between'} flexGrow={1}>
+              <NodeCardDetails details={getNodeDetails(data)} />
 
-            {!hideDeleteAction && (
-              <IconButton sx={{ alignSelf: 'flex-end' }} size={'small'} onClick={() => onClickDelete?.(data)}>
-                <DeleteOutline color={'error'} fontSize={'small'} />
-              </IconButton>
-            )}
-          </Stack>
+              {!hideDeleteAction && (
+                <IconButton
+                  sx={{ alignSelf: 'flex-end' }}
+                  size={'small'}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onClickDelete?.(data);
+                  }}
+                >
+                  <DeleteOutline color={'error'} fontSize={'small'} />
+                </IconButton>
+              )}
+            </Stack>
+          )}
         </NodeCardContent>
 
-        <NodeCardFooter>{partKindName}</NodeCardFooter>
+        {partKindName && <NodeCardFooter>{partKindName}</NodeCardFooter>}
 
         {renderBottomHandle}
 

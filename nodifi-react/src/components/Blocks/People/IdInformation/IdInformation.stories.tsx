@@ -19,8 +19,8 @@ const meta = {
       const methods = useForm<IdInformation>({
         defaultValues: {
           idInformation: {
-            driversLicense: {
-              licenseNumber: '',
+            driversLicence: {
+              licenceNumber: '',
               expiryDate: undefined,
               state: undefined,
               cardNumber: '',
@@ -39,7 +39,7 @@ const meta = {
             },
             proofOfAge: {
               number: '',
-              issuingState: undefined,
+              state: undefined,
             },
           },
         },
@@ -47,7 +47,7 @@ const meta = {
         resolver: zodResolver(idInformationStorySchema),
       });
       const [idOptions, setIdOptions] = useState({
-        driversLicense: false,
+        driversLicence: false,
         medicare: false,
         passport: false,
         proofOfAge: false,

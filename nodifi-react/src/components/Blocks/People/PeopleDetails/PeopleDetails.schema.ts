@@ -3,10 +3,10 @@ import { isValidAustralianPhoneNumber } from '@/utils';
 import z from 'zod';
 
 export const peopleDetailsSchema = z.object({
-  firstname: z.string(),
+  firstName: z.string(),
   middleName: z.string(),
-  lastname: z.string(),
-  dateOfBirth: z.date().or(z.undefined()),
+  lastName: z.string(),
+  dateOfBirth: z.date().or(z.null()),
   phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   otherPhone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   email: z.string().email().or(z.literal('')),
@@ -16,14 +16,14 @@ export const peopleDetailsSchema = z.object({
       z.literal(NodifiEnumValuesGender.Female),
       z.literal(NodifiEnumValuesGender.Other),
     ])
-    .or(z.undefined()),
+    .or(z.null()),
   maritalStatus: z
     .union([
       z.literal(NodifiEnumValuesMaritalStatus.Single),
       z.literal(NodifiEnumValuesMaritalStatus.DeFacto),
-      z.literal(NodifiEnumValuesMaritalStatus.Single),
+      z.literal(NodifiEnumValuesMaritalStatus.Married),
     ])
-    .or(z.undefined()),
+    .or(z.null()),
 });
 
 export type PeopleDetailsSchemaType = z.infer<typeof peopleDetailsSchema>;

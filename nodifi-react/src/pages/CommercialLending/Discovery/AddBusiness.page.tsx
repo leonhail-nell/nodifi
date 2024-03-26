@@ -8,20 +8,27 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
+import { useExistingBusinesses } from '@/hooks';
+import { useAddBusiness } from '@/hooks/CommercialLending/Discovery/useAddBusiness';
+import { useNotifications } from '@/providers';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { commercialEntityFormSchema } from '../../../components/Blocks/CommercialLending/Enquiry/CommercialEntity/CommercialEntityForm.schema';
 
 export const AddBusiness = () => {
-  const { application, structure } = useParams();
+  const { application, structure, node } = useParams();
   const navigate = useNavigate();
-  const location: Location<{ type: string; id: string } | undefined> = useLocation();
+  const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
+  const addBusiness = useAddBusiness();
+  const notifications = useNotifications();
+  const existingBusinesses = useExistingBusinesses(application);
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: {
-      // TODO: Add partKindId, kindId, and businessId if selecting existing business
+      id: '',
       entityType: undefined,
       abn: '',
       acn: '',
@@ -47,16 +54,81 @@ export const AddBusiness = () => {
     resolver: zodResolver(commercialEntityFormSchema),
     mode: 'onChange',
   });
+  const { handleSubmit } = methods;
+
+  const handleSuccess = useCallback(() => {
+    navigate(`../${structure}`);
+  }, [navigate, structure]);
+
+  const handleError = useCallback(() => {
+    notifications.addNotification({
+      description: 'Failed to add business node',
+      severity: 'error',
+    });
+  }, [notifications]);
+
+  const addExistingBusiness = async (data: CommercialEntitySchemaType) => {
+    addBusiness.mutate(
+      {
+        application,
+        node,
+        data: {
+          businessId: data.id,
+          kindId: data.entityType ?? '',
+          partKindId: location.state?.partKind.id,
+          selectExisting: true,
+        },
+      },
+      {
+        onSuccess: handleSuccess,
+        onError: handleError,
+      }
+    );
+  };
+
+  const addNewBusiness = async (data: CommercialEntitySchemaType) => {
+    addBusiness.mutate(
+      {
+        application,
+        node,
+        data: {
+          ...data,
+          selectExisting: false,
+          kindId: data.entityType ?? '',
+          partKindId: location.state?.partKind.id,
+        },
+      },
+      {
+        onSuccess: handleSuccess,
+        onError: handleError,
+      }
+    );
+  };
+
+  const handleAdd = () => {
+    handleSubmit(
+      (data) => {
+        if (data.selectExisting) {
+          addExistingBusiness(data);
+        } else {
+          addNewBusiness(data);
+        }
+      },
+      // TODO: Remove errors after integration.
+      (errors) => console.log('Add Business Errors:', errors)
+    )();
+  };
 
   const pageTitle =
-    location.state?.type === NodifiEnumKindsPart.Partner || location.state?.type === 'Shareholder'
-      ? `Add ${location.state?.type} (Business)`
-      : `Add ${location.state?.type}`;
+    location.state?.partKind.id === NodifiEnumKindsPart.Partner ||
+    location.state?.partKind.id === NodifiEnumKindsPart.BeneficialOwner
+      ? `Add ${location.state?.partKind.name} (Business)`
+      : `Add ${location.state?.partKind.name}`;
 
   return (
-    <PageContainer size={'lg'}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={`/application/${application}/discovery/${structure}`}>
+        <Link to={`../${structure}`}>
           <NavigationBack label="Discovery" />
         </Link>
 
@@ -65,10 +137,9 @@ export const AddBusiness = () => {
 
       <PageContent paddingX={2}>
         <FormProvider {...methods}>
-          {/* TODO: Add existing business options via hook api call */}
           <AddBusinessBlock
-            existingBusinessOptions={undefined}
-            isTrust={location.state?.type === NodifiEnumKindsPart.Trustee}
+            existingBusinessOptions={existingBusinesses.data}
+            isTrust={location.state?.partKind.id === NodifiEnumKindsPart.Trustee}
           />
         </FormProvider>
       </PageContent>
@@ -76,11 +147,14 @@ export const AddBusiness = () => {
       <PageActions
         primaryAction={{
           text: 'Add',
-          onClick: () => undefined,
+          onClick: handleAdd,
+          buttonProps: {
+            loading: addBusiness.isLoading,
+          },
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`/application/${application}/discovery/${structure}`),
+          onClick: () => navigate(`../${structure}`),
         }}
       />
     </PageContainer>

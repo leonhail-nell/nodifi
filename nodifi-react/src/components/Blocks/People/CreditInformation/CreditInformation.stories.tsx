@@ -23,7 +23,7 @@ const meta = {
             oneScore: '',
             negativeDataScore: '',
             oneToOneScore: '',
-            creditDefault: undefined,
+            creditDefaults: undefined,
             bankruptcyClaimed: undefined,
             bankruptcyPart9: undefined,
             bankruptcyDeclaredDate: undefined,

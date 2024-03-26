@@ -1,4 +1,4 @@
-import { HttpClientProvider, LayoutProvider } from '@/providers';
+import { HttpClientProvider, LayoutProvider, NotificationsProvider } from '@/providers';
 import { ThemeProvider } from '@/themes';
 import { NodifiClient } from '@/utils';
 import '@fontsource/inter/100.css';
@@ -27,7 +27,16 @@ export const BaseProvidersContext = createContext<BaseProvidersInterface | null>
 
 export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterface) => {
   const [nodifiClient] = useState(() => new NodifiClient({ baseUrl, token }));
-  const [queryClient] = useState(() => new QueryClient());
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: 1000 * 20,
+          },
+        },
+      })
+  );
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -35,7 +44,9 @@ export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterfac
         <QueryClientProvider client={queryClient}>
           <ReactQueryDevtools initialIsOpen={false} />
           <ThemeProvider>
-            <LayoutProvider>{children}</LayoutProvider>
+            <NotificationsProvider>
+              <LayoutProvider>{children}</LayoutProvider>
+            </NotificationsProvider>
           </ThemeProvider>
         </QueryClientProvider>
       </HttpClientProvider>

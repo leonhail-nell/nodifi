@@ -11,18 +11,20 @@ interface NavigationContextInterface {
     type: Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan' | 'No Doc'>;
   };
   node?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+  structure?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 }
 
 export const NavigationContext = createContext<NavigationContextInterface | null>(null);
 
 export const NavigationProvider = (): ReactElement => {
-  const { application, node } = useParams();
+  const { application, node, structure } = useParams();
   const { data: applicationData } = useApplication(application);
-  const { data: nodeData } = useNode(node);
+  const { data: nodeData } = useNode(application, node);
+  const { data: structureData } = useNode(application, structure);
 
   return (
-    <NavigationContext.Provider value={{ application: applicationData, node: nodeData }}>
-      <Stack direction="row" height={'100%'} spacing={2}>
+    <NavigationContext.Provider value={{ application: applicationData, node: nodeData, structure: structureData }}>
+      <Stack direction="row" height={'100%'}>
         <NavigationSidebar />
 
         <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>

@@ -1,0 +1,15 @@
+import { useHttpClientContext } from '@/providers';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+type UpdateSpecialPurposeVehicleParams = { application?: string; spv?: string; purpose: string };
+
+export const useUpdateSpv = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ application, spv, purpose }: UpdateSpecialPurposeVehicleParams) =>
+      client.patch(`applications/${application}/forms/role-tree/spv/${spv}`, { purpose }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
+  });
+};

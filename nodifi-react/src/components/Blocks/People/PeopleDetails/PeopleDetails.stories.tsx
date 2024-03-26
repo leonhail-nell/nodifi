@@ -13,10 +13,10 @@ const meta = {
       const methods = useForm<PeopleDetails>({
         resolver: zodResolver(peopleDetailsSchema),
         defaultValues: {
-          peopleDetails: {
-            firstname: '',
+          personalDetails: {
+            firstName: '',
             middleName: '',
-            lastname: '',
+            lastName: '',
             dateOfBirth: undefined,
             phone: '',
             otherPhone: '',

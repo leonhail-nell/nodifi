@@ -1,7 +1,7 @@
 import z from 'zod';
 
 export const dependantsSchema = z.object({
-  numberOfDependants: z.string().min(1, { message: 'Number of Dependants is required.' }),
+  numberOfDependants: z.string(),
   ageOfDependants: z.array(z.object({ age: z.string().min(1, { message: 'Age of Dependant is required.' }) })),
 });
 
