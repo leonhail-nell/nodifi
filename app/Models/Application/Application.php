@@ -1280,6 +1280,11 @@ class Application extends Model
         return $this->hasOne(CommercialEnquiry::class);
     }
 
+    public function creditPapers(): HasMany
+    {
+        return $this->hasMany(CreditPaper::class);
+    }
+
     protected function type(): Attribute
     {
         return Attribute::make(

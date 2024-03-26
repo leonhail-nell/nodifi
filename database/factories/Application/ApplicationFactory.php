@@ -14,6 +14,7 @@ use App\Models\Application\Box;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\Commitment;
+use App\Models\Application\CreditPaper;
 use App\Models\Application\Expense;
 use App\Models\Application\Group;
 use App\Models\Application\Income;
@@ -1776,6 +1777,15 @@ class ApplicationFactory extends Factory
         return $this->afterCreating(function (Application $application) use ($attributes) {
             $application->lead()->save(
                 Lead::factory()->commercialPartnership($attributes)->make()
+            );
+        });
+    }
+
+    public function withCreditPaper(array $attributes = [])
+    {
+        return $this->afterCreating(function (Application $application) use ($attributes) {
+            $application->creditPapers()->save(
+                CreditPaper::factory()->make($attributes)
             );
         });
     }

@@ -91,6 +91,7 @@ Route::middleware([
                 });
 
                 Route::prefix('credit-papers')->name('credit-papers.')->group(function () {
+                    Route::get('/', CreditPapers\GetCreditPapersController::class)->name('index');
                     Route::get('business-and-facility-details', CreditPapers\GetBusinessAndFacilityDetailsController::class)->name('business-and-facility-details');
                 });
 
