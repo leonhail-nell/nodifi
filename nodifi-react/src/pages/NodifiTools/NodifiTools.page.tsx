@@ -10,7 +10,7 @@ import {
   RequestQuote,
   Search,
 } from '@mui/icons-material';
-import { Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 export const NodifiToolsPage = () => {
@@ -113,7 +113,7 @@ export const NodifiToolsPage = () => {
           <Stack spacing={1}>
             <Typography variant="h4">Account Management</Typography>
             <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-              <Link to={'/settings/user'}>
+              <Box component="a" href="/settings/user">
                 <NavigationCard
                   id={'editMyAccount'}
                   icon={ManageAccounts}
@@ -122,7 +122,7 @@ export const NodifiToolsPage = () => {
                   description="Manage your account and integration settings for lender API’s."
                   sx={{ height: '100%' }}
                 />
-              </Link>
+              </Box>
             </LayoutGrid>
           </Stack>
         ) : null}
