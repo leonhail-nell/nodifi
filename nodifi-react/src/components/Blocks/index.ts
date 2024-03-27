@@ -1,5 +1,6 @@
 export * from './AccountSettings';
 export * from './CommercialLending';
+export * from './CreateNew';
 export * from './Expenses';
 export * from './People';
 export * from './Preferences';
