@@ -94,6 +94,7 @@ Route::middleware([
                     Route::get('/', CreditPapers\GetCreditPapersController::class)->name('index');
                     Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
                     Route::get('business-and-facility-details', CreditPapers\GetBusinessAndFacilityDetailsController::class)->name('business-and-facility-details');
+                    Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
