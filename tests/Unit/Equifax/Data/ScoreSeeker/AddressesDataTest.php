@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Data\ScoreSeeker\Address\AddressData;
 use App\Equifax\Data\ScoreSeeker\Address\AddressesData;
+use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\State;
 use App\Equifax\Enums\StreetType;
@@ -37,4 +38,23 @@ it('maps address data with previous and current address', function () {
     expect(AddressesData::fromRequest(new FakeScoreSeekerRequest))
         ->address->toHaveCount(2)
         ->address->toContainOnlyInstancesOf(AddressData::class);
+});
+
+it('allows null unit number', function () {
+    $request = new FakeScoreSeekerRequest([
+        'currentAddress' => [
+            'unitNumber' => null,
+            'streetNumber' => '4',
+            'streetName' => 'Hunstman',
+            'streetType' => StreetType::Centre->value,
+            'suburb' => 'Pyrmont',
+            'state' => State::NewSouthWales->value,
+            'postcode' => '2011',
+            'countryCode' => CountryCodeType::Australia->value,
+            'type' => AddressType::Current->value,
+        ],
+    ]);
+
+    expect(AddressesData::from($request)->address->first())
+        ->unitNumber->toBeNull();
 });

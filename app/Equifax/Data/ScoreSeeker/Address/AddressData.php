@@ -21,7 +21,7 @@ class AddressData extends Data
     public function __construct(
         #[Hidden]
         public AddressType $type,
-        public string $unitNumber,
+        public ?string $unitNumber,
         public string $streetNumber,
         public string $streetName,
         public StreetType $streetType,
