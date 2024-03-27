@@ -2,6 +2,7 @@
  * Checks if a given value is a number and type narrows appropriately
  *
  * BOOP
+ * BOOP
  *
  * Notes:
  * - NaN is not number
