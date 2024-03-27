@@ -695,6 +695,30 @@ it('correctly returns combined additional loan amount for both applicant if Join
     expect($payload['additional_loan_purpose']['loan_amount'])->toEqual(7984.65);
 });
 
+it('correctly sets the street type', function (?string $streetType, string $expected) {
+    $this->travelTo('2023-06-20');
+
+    $this->seed(NowFinanceSeeder::class);
+    $application = Application::firstWhere('guid', NowFinanceSeeder::APPLICATION_UNSECURED_NOW_FINANCE);
+
+    $application->primaryApplicant()->occupancies->first->isCurrent()->address->update([
+        'street_type' => $streetType,
+    ]);
+
+    $addresses = $this->getAddresses($application->primaryApplicant()->occupancies, [
+        'state' => ['Western Australia' => 'WA', 'South Australia' => 'SA'],
+        'street' => ['ALLEY', 'STREET', 'LOOP', 'DRIVE'],
+    ], '');
+
+    expect($addresses['current_street_type'])->toBe($expected);
+})->with([
+    'Valid Street Type - Drive' => ['Drive', 'DRIVE'],
+    'Valid Street Type - Alley' => ['Alley', 'ALLEY'],
+    'Valid Street Type - Loop' => ['Loop', 'LOOP'],
+    'Invalid Street Type' => ['Vianca St', 'STREET'],
+    'No Street Type' => [null, 'STREET'],
+]);
+
 dataset('monthlyFrequencyValueProvider', function () {
     return [
         'Monthly' => ['Monthly', 12345.00, 12345.00],

@@ -4,6 +4,7 @@ namespace App\Lenders\Integrations\NowFinance;
 
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
+use App\Lenders\Integrations\NowFinance\Enum\StreetType;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Kinds\Income;
@@ -293,7 +294,7 @@ trait NowFinance
                     $prefix.$situation.'_unit_number' => $occupancy->address->unit_number,
                     $prefix.$situation.'_street_number' => $occupancy->address->street_number,
                     $prefix.$situation.'_street_name' => $occupancy->address->street_name,
-                    $prefix.$situation.'_street_type' => Str::upper(data_get($enums, "street.{$occupancy->address->street_type}", 'street')),
+                    $prefix.$situation.'_street_type' => StreetType::tryFrom(Str::upper($occupancy->address->street_type))?->value ?: StreetType::Street->value,
                     $prefix.$situation.'_postcode' => $occupancy->address->postcode,
                     $prefix.$situation.'_suburb' => $occupancy->address->suburb,
                     $prefix.$situation.'_state' => $state = $this->getState($occupancy, $enums['state']),
