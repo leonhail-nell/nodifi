@@ -26,7 +26,7 @@ class BasCalculator
     }
 
     /**
-     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\Data\Bas\QuarterlyTotals>  $quarterlyTotals
+     * @param  \Illuminate\Support\Collection<array-key, \App\Calculators\Data\Bas\Totals>  $quarterlyTotals
      */
     private function totals(Collection $quarterlyTotals): Totals
     {

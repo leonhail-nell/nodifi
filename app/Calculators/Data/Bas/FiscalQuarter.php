@@ -6,12 +6,18 @@ namespace App\Calculators\Data\Bas;
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
-use DateTimeInterface;
+use Carbon\CarbonImmutable;
+use Spatie\LaravelData\Attributes\WithCast;
+use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Casts\DateTimeInterfaceCast;
+use Spatie\LaravelData\Transformers\DateTimeInterfaceTransformer;
 
 class FiscalQuarter extends Data
 {
     public function __construct(
-        public DateTimeInterface $endDate,
+        #[WithCast(DateTimeInterfaceCast::class, format: 'Y-m-d')]
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d')]
+        public CarbonImmutable $endDate,
         public Money $totalSalesExGst,
         public Money $gstOnSales,
         public Money $totalPurchasesExGst,

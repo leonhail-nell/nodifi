@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\Controllers;
+
+use App\ApplicationForms\Enums\ApiGroup;
+use App\Calculators\Actions\StoreCalculatorAction;
+use App\Calculators\Actions\UpdateCalculatorAction;
+use App\Calculators\CalculatorData;
+use App\Calculators\Requests\StoreCalculatorRequest;
+use App\Calculators\Requests\UpdateCalculatorRequest;
+use App\Models;
+use App\OpenApi\Attributes;
+use Illuminate\Http\Request;
+use Spatie\LaravelData\PaginatedDataCollection;
+
+class CalculatorController
+{
+    /**
+     * @return \Spatie\LaravelData\PaginatedDataCollection<\App\Calculators\Calculator>
+     */
+    #[Attributes\Operation('Get Application Calculators')]
+    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Response(CalculatorData::class, isCollection: true, isPaginated: true)]
+    public function index(
+        Request $request,
+        Models\Application\Application $application,
+    ): PaginatedDataCollection {
+        return CalculatorData::collection($application->calculators()->paginate(
+            perPage: min($request->integer('perPage') ?: 30, 100),
+        ));
+    }
+
+    #[Attributes\Operation('Get Application Calculator')]
+    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Response(CalculatorData::class)]
+    public function show(
+        Models\Application\Application $application,
+        Models\Application\Calculator $calculator,
+    ): CalculatorData {
+        return CalculatorData::from($calculator);
+    }
+
+    #[Attributes\Operation('Create Application Calculator')]
+    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Response(CalculatorData::class)]
+    #[Attributes\Request(StoreCalculatorRequest::class)]
+    public function store(
+        StoreCalculatorRequest $request,
+        Models\Application\Application $application,
+        StoreCalculatorAction $action,
+    ): CalculatorData {
+        return CalculatorData::from(
+            $action($request, $application),
+        );
+    }
+
+    #[Attributes\Operation('Update Application Calculator')]
+    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Response(CalculatorData::class)]
+    #[Attributes\Request(UpdateCalculatorRequest::class)]
+    public function update(
+        UpdateCalculatorRequest $request,
+        Models\Application\Application $application,
+        Models\Application\Calculator $calculator,
+        UpdateCalculatorAction $action,
+    ): CalculatorData {
+        return CalculatorData::from(
+            $action($request, $calculator),
+        );
+    }
+}

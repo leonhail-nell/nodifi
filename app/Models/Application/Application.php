@@ -1285,6 +1285,11 @@ class Application extends Model
         return $this->hasMany(CreditPaper::class);
     }
 
+    public function calculators(): HasMany
+    {
+        return $this->hasMany(Calculator::class);
+    }
+
     protected function type(): Attribute
     {
         return Attribute::make(

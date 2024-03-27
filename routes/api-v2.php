@@ -18,6 +18,7 @@ use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
+use App\Calculators\Controllers\CalculatorController;
 use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
@@ -95,6 +96,13 @@ Route::middleware([
                     Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
                     Route::get('business-and-facility-details', CreditPapers\GetBusinessAndFacilityDetailsController::class)->name('business-and-facility-details');
                     Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
+                });
+
+                Route::prefix('calculators')->name('calculators.')->group(function () {
+                    Route::get('/', [CalculatorController::class, 'index'])->name('index');
+                    Route::post('/', [CalculatorController::class, 'store'])->name('store');
+                    Route::get('{calculator:id}', [CalculatorController::class, 'show'])->name('show');
+                    Route::patch('{calculator:id}', [CalculatorController::class, 'update'])->name('update');
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {

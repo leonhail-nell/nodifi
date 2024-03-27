@@ -11,7 +11,7 @@ class Employer extends Data
 {
     public function __construct(
         public string $name,
-        public Person $contact,
+        public PersonData $contact,
         public ?Abn $abn,
         public ?Address $address,
     ) {
@@ -21,7 +21,7 @@ class Employer extends Data
     {
         return new static(
             name: $employment->employer_name ?: 'N/A',
-            contact: Person::fromPaygEmployment($employment),
+            contact: PersonData::fromPaygEmployment($employment),
             abn: rescue(fn () => Abn::make($employment->abn)),
             address: Address::fromAddress($employment->address),
         );
@@ -31,7 +31,7 @@ class Employer extends Data
     {
         return new static(
             name: $employment->business_name ?: 'N/A',
-            contact: Person::fromSelfEmployment($employment),
+            contact: PersonData::fromSelfEmployment($employment),
             abn: rescue(fn () => Abn::make($employment->abn)),
             address: Address::fromAddress($employment->address),
         );

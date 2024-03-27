@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
-    ->group('Documents');
+    ->group('Documents', 'Calculators');
 
 it('generates a business activity statement', function () {
     Storage::fake();

@@ -19,7 +19,7 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
 
     expect($calculator($input))->toMatchSnapshot();
 })->with([
-    'One Quarter' => [new BasCalculatorInput(
+    'One Quarter' => [fn () => new BasCalculatorInput(
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
@@ -32,7 +32,7 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
             ),
         ])
     )],
-    'Negative Adjustment' => [new BasCalculatorInput(
+    'Negative Adjustment' => [fn () => new BasCalculatorInput(
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
@@ -45,7 +45,7 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
             ),
         ])
     )],
-    'Zeroes' => [new BasCalculatorInput(
+    'Zeroes' => [fn () => new BasCalculatorInput(
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
@@ -58,7 +58,7 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
             ),
         ])
     )],
-    'Four Quarters' => [new BasCalculatorInput(
+    'Four Quarters' => [fn () => new BasCalculatorInput(
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),

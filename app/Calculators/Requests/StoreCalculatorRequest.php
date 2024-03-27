@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\Requests;
+
+use App\Calculators\CalculatorType;
+use App\Models\Application\Business;
+use App\Models\Application\Person;
+use App\OpenApi\Builders\PropertiesBuilder;
+use App\OpenApi\Concerns\ResolvesOpenApiSchema;
+use App\OpenApi\Contracts\HasOpenApiSchema;
+use App\OpenApi\OpenApi;
+use App\OpenApi\Values\Schema;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
+{
+    use ResolvesOpenApiSchema;
+
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'type' => [
+                'required',
+                Rule::enum(CalculatorType::class),
+            ],
+            'input' => [
+                'nullable',
+                'sometimes',
+                'array',
+            ],
+            'person_id' => [
+                'nullable',
+                'sometimes',
+                'integer',
+                Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
+            ],
+            'business_id' => [
+                'nullable',
+                'sometimes',
+                'integer',
+                Rule::exists(Business::class, 'id')->where('application_id', $this->application?->id),
+            ],
+        ];
+    }
+
+    public static function openApiSchema(): Schema
+    {
+        return OpenApi::schema(class_basename(static::class), function (PropertiesBuilder $builder) {
+            $builder->resolve(static::class);
+
+            $builder->body('input')->example(json_encode([
+                'some' => 'data',
+                'for' => 'persistence',
+            ]));
+        });
+    }
+}

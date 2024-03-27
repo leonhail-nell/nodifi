@@ -2,6 +2,7 @@
 
 namespace Database\Factories\Application;
 
+use App\Models\Application\Employment;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -52,5 +53,12 @@ class EmploymentFactory extends Factory
             'start_date' => Date::today()->subYears(3)->subDay(),
             'end_date' => Date::today()->subDay(),
         ]);
+    }
+
+    public function withPerson(array $attributes = [])
+    {
+        return $this->afterCreating(function (Employment $employment) use ($attributes) {
+            $employment->people()->create($attributes);
+        });
     }
 }

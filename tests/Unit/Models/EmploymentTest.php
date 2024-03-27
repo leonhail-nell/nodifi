@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Data\Address;
 use App\Data\Employer;
-use App\Data\Person;
+use App\Data\PersonData;
 use App\Models\Application as Models;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values;
@@ -37,6 +37,7 @@ it('can identify payg employer details', function () {
             'postcode' => '5037',
         ]))
         ->paygEmployment()
+        ->withPerson()
         ->create([
             'abn' => '56756881314',
             'employer_name' => 'Loan Market Group',
@@ -51,7 +52,7 @@ it('can identify payg employer details', function () {
     $this->assertInstanceOf(Abn::class, $employment->employer->abn);
     $this->assertSame('56756881314', $employment->employer->abn->value);
 
-    $this->assertInstanceOf(Person::class, $employment->employer->contact);
+    $this->assertInstanceOf(PersonData::class, $employment->employer->contact);
     $this->assertSame('Sam Greenwood', $employment->employer->contact->name);
     $this->assertSame('0400000000', $employment->employer->contact->mobile);
     $this->assertSame('0881234567', $employment->employer->contact->phone);
@@ -68,7 +69,11 @@ it('handles missing employer details', function () {
     // It is common that previous employment contact data is missing as we had
     // previously not captured this information, so account for it vs error.
     /** @var \App\Models\Application\Employment */
-    $employment = Models\Employment::factory()->previous()->paygEmployment()->create();
+    $employment = Models\Employment::factory()
+        ->previous()
+        ->paygEmployment()
+        ->withPerson()
+        ->create();
 
     $this->assertNull($employment->employer->abn);
     $this->assertSame('N/A', $employment->employer->name);
@@ -119,7 +124,7 @@ it('can identify self employment details', function () {
     $this->assertInstanceOf(Abn::class, $employment->employer->abn);
     $this->assertSame('42423778788', $employment->employer->abn->value);
 
-    $this->assertInstanceOf(Person::class, $employment->employer->contact);
+    $this->assertInstanceOf(PersonData::class, $employment->employer->contact);
     $this->assertSame('Matt Gerhard Rogahn', $employment->employer->contact->name);
     $this->assertSame('0447050419', $employment->employer->contact->mobile);
     $this->assertSame('0267504012', $employment->employer->contact->phone);
@@ -136,7 +141,11 @@ it('handles missing self employment Details', function () {
     // It is common that previous employment contact data is missing as we had
     // previously not captured this information, so account for it vs error.
     /** @var \App\Models\Application\Employment */
-    $employment = Models\Employment::factory()->previous()->selfEmployed()->create();
+    $employment = Models\Employment::factory()
+        ->previous()
+        ->selfEmployed()
+        ->withPerson()
+        ->create();
 
     $this->assertNull($employment->employer->abn);
     $this->assertSame('N/A', $employment->employer->name);

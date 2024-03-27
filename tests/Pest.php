@@ -40,6 +40,12 @@ expect()->extend('toHaveDataStructureInCollection', function (string $dataClass)
     return $this;
 });
 
+expect()->extend('toHavePaginatedDataCollection', function (string $dataClass) {
+    $this->assertJsonStructure([$dataClass::structure()], $this->value->json('data'));
+
+    return $this;
+});
+
 /*
 |--------------------------------------------------------------------------
 | Functions
