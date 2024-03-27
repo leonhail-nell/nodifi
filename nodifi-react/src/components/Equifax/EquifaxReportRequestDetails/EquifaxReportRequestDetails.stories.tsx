@@ -19,7 +19,7 @@ const reportRequestDetailsSchema = z.object({
 });
 
 const meta = {
-  title: 'Equifax/Equifax Report Request Details',
+  title: 'Equifax/Blocks/Equifax Report Request Details',
   tags: ['autodocs', 'blocks'],
   component: EquifaxReportRequestDetails,
   decorators: [

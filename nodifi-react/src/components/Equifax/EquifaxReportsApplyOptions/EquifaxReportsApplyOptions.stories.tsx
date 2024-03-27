@@ -13,7 +13,7 @@ const reportsApplyOptionsSchema = z.object({
 });
 
 const meta = {
-  title: 'Equifax/Equifax Report Apply',
+  title: 'Equifax/Blocks/Equifax Report Apply',
   tags: ['autodocs', 'blocks'],
   component: EquifaxReportsApplyOptions,
   decorators: [

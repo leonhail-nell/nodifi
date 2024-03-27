@@ -18,7 +18,7 @@ const scoreSeekerOptionsSchema = z.object({
 });
 
 const meta = {
-  title: 'Equifax/Equifax Report Score Seeker',
+  title: 'Equifax/Blocks/Equifax Report Score Seeker',
   tags: ['autodocs', 'blocks'],
   component: EquifaxReportsScoreSeekerOptions,
   decorators: [

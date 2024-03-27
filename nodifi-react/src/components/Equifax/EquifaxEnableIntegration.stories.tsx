@@ -4,7 +4,7 @@ import { Box, Checkbox, FormControlLabel, Stack, Typography } from '@mui/materia
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Equifax/Equifax Enable Integration',
+  title: 'Equifax/Blocks/Equifax Enable Integration',
   tags: ['autodocs', 'blocks'],
   decorators: [
     () => {

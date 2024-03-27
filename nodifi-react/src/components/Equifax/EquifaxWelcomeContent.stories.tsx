@@ -3,7 +3,7 @@ import { Box, Button, Stack, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Equifax/Equifax Welcome Content',
+  title: 'Equifax/Blocks/Equifax Welcome Content',
   tags: ['autodocs', 'blocks'],
   decorators: [
     () => {

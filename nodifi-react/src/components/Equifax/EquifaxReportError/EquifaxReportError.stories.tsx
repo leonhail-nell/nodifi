@@ -1,13 +1,18 @@
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
+import { MemoryRouter } from 'react-router-dom';
 import { EquifaxReportError } from './EquifaxReportError.component';
 
 const meta = {
   component: EquifaxReportError,
-  title: 'Equifax/Equifax Report Error',
+  title: 'Equifax/Blocks/Equifax Report Error',
   tags: ['autodocs', 'blocks'],
   decorators: [
     (Story: StoryFn) => {
-      return <Story />;
+      return (
+        <MemoryRouter initialEntries={['/equifax']}>
+          <Story />
+        </MemoryRouter>
+      );
     },
   ],
   parameters: {

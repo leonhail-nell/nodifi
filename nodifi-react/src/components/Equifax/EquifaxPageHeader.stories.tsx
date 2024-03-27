@@ -4,7 +4,7 @@ import { EquifaxThemeProvider } from '@/themes';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Equifax/Equifax Page Header',
+  title: 'Equifax/Blocks/Equifax Page Header',
   component: PageTitle,
   tags: ['autodocs', 'blocks'],
   decorators: [

@@ -3,7 +3,7 @@ import { Stack } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 
 const meta = {
-  title: 'Equifax/Equifax Masterscale Range',
+  title: 'Equifax/Blocks/Equifax Masterscale Range',
   component: MasterScaleRange,
   tags: ['autodocs'],
   parameters: {

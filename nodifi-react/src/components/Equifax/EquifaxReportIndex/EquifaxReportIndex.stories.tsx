@@ -1,14 +1,19 @@
 import { EquifaxReportIndex } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
+import { MemoryRouter } from 'react-router-dom';
 import { equifaxReports } from './EquifaxReportIndex.fixture';
 
 const meta = {
-  title: 'Equifax/Equifax Reports',
+  title: 'Equifax/Blocks/Equifax Reports',
   tags: ['autodocs', 'blocks'],
   decorators: [
     () => {
-      return <EquifaxReportIndex />;
+      return (
+        <MemoryRouter initialEntries={['/equifax']}>
+          <EquifaxReportIndex />
+        </MemoryRouter>
+      );
     },
   ],
   parameters: {

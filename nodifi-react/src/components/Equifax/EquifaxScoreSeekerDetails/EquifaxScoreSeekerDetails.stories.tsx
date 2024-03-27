@@ -3,7 +3,7 @@ import { EquifaxScoreSeekerDetails } from './EquifaxScoreSeekerDetails.component
 
 const meta = {
   component: EquifaxScoreSeekerDetails,
-  title: 'Equifax/Equifax Score Seeker Details',
+  title: 'Equifax/Blocks/Equifax Score Seeker Details',
   tags: ['autodocs', 'blocks'],
   decorators: [
     (Story: StoryFn) => {

@@ -3,7 +3,7 @@ import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { EquifaxReportRunning } from './EquifaxReportRunning.component';
 
 const meta = {
-  title: 'Equifax/Equifax Report Running',
+  title: 'Equifax/Blocks/Equifax Report Running',
   tags: ['autodocs', 'blocks'],
   component: EquifaxReportRunning,
 
