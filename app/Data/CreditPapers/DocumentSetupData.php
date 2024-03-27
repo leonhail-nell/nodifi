@@ -14,4 +14,13 @@ class DocumentSetupData extends Data
         public string $managementExperience,
     ) {
     }
+
+    public static function fromDefaults(): self
+    {
+        return new static(
+            introduction: '',
+            businessBackground: '',
+            managementExperience: ''
+        );
+    }
 }

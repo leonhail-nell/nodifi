@@ -17,4 +17,12 @@ class AnnexuresData extends Data
         public DataCollection $people,
     ) {
     }
+
+    public static function fromDefaults(): self
+    {
+        return new static(
+            calculators: CalculatorData::collection([]),
+            people: PersonData::collection([])
+        );
+    }
 }

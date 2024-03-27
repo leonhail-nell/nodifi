@@ -17,4 +17,13 @@ class BusinessAndFacilityData extends Data
         public DataCollection $businesses,
     ) {
     }
+
+    public static function fromDefaults(): self
+    {
+        return new static(
+            hasBusinessStructureTree: false,
+            consolidatedGroup: ConsolidatedGroupData::from(),
+            businesses: BusinessData::collection([])
+        );
+    }
 }

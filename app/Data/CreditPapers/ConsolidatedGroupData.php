@@ -14,4 +14,13 @@ class ConsolidatedGroupData extends Data
         public bool $hasFinancialAnalysis,
     ) {
     }
+
+    public static function fromDefaults(): self
+    {
+        return new static(
+            hasScorecard: false,
+            hasAnnualisedDataComments: false,
+            hasFinancialAnalysis: false
+        );
+    }
 }

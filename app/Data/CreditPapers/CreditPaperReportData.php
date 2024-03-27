@@ -14,4 +14,13 @@ class CreditPaperReportData extends Data
         public AnnexuresData $annexures,
     ) {
     }
+
+    public static function fromDefaults(): self
+    {
+        return new static(
+            documentSetup: DocumentSetupData::from(),
+            businessAndFacility: BusinessAndFacilityData::from(),
+            annexures: AnnexuresData::from()
+        );
+    }
 }

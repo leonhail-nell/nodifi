@@ -27,6 +27,8 @@ class CreditPaper extends Model
 
     protected $casts = [
         'id' => 'string',
+        'user_id' => 'string',
+        'application_id' => 'string',
         'report_data' => CreditPaperReportData::class,
         'generated_at' => 'datetime',
     ];
