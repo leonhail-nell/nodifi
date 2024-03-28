@@ -23,6 +23,14 @@ class FailedScoreData extends Data
 
     public static function fromModel(EquifaxReport $equifax): self
     {
+        if (blank($equifax->response)) {
+            return new self(
+                title: ScoreSeekerError::InvalidRequest,
+                message: ScoreSeekerError::InvalidRequest->value,
+                code: Response::HTTP_BAD_REQUEST
+            );
+        }
+
         $result = XmlToArray::convert(
             preg_replace("/>[\\s\r\n]*</", '><', $equifax->response)
         )['soapenv:Envelope']['soapenv:Body'] ?? [];
