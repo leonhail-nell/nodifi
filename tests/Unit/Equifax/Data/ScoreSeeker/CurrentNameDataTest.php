@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\ScoreSeeker\CurrentNameData;
+use Spatie\LaravelData\Optional;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
 use Tests\TenantedTestCase;
 
@@ -18,11 +19,17 @@ it('maps current name data correctly', function () {
         ->otherGivenName->toBe('Smith');
 });
 
-it('maps current name without other given name', function () {
-    $request = new FakeScoreSeekerRequest([
-        'otherGivenName' => null,
-    ]);
+it('can omit other given name', function (?string $otherGivenName) {
+    $data = CurrentNameData::from(new FakeScoreSeekerRequest([
+        'otherGivenName' => $otherGivenName,
+    ]));
 
-    expect(CurrentNameData::from($request))
-        ->otherGivenName->toBeNull();
-});
+    expect($data)
+        ->otherGivenName->toBeInstanceOf(Optional::class)
+        ->and($data->toArray())
+        ->not->toHaveKey('scor:other-given-name');
+})->with([
+    'Null input' => [null],
+    'Empty input' => [''],
+    'Only whitespace' => [' '],
+]);
