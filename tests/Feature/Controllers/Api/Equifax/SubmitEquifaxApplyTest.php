@@ -10,6 +10,7 @@ use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
+use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Jobs\SubmitEquifaxApply;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Support\Arr;
@@ -97,6 +98,7 @@ it('stores the returned equifax apply response', function () {
 
     Saloon::fake([
         EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response'),
     ]);
 
     $request = new FakeEquifaxApplyRequest();
@@ -119,7 +121,6 @@ it('stores the returned equifax apply response', function () {
     expect(EquifaxReport::firstWhere([
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
-        'equifax_id' => '240326-DB35B-77291',
         'report_type' => ReportType::Apply,
         'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Complete,

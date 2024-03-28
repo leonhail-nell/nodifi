@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\Group;
@@ -102,4 +103,32 @@ it('returns not found if equifax report id does not exist', function () {
         uri: route('api.v2.equifax-reports.show', 'random-id-01'),
         headers: $this->authenticateAs($actor)
     )->assertNotFound();
+});
+
+it('returns equifax report data for apply', function () {
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->settings->canUseEquifax = true;
+    $actor->defaultGroup->save();
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'report_type' => ReportType::CommercialApply,
+        'pdf_path' => 'equifax/apply/240326-DB35B-77291.pdf',
+        'equifax_id' => '240326-DB35B-77291',
+    ]);
+
+    getJson(
+        uri: route('api.v2.equifax-reports.show', $equifaxReport),
+        headers: $this->authenticateAs($actor)
+    )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response)
+                ->toHaveDataStructure(EquifaxReportData::class)
+                ->and($response->json())
+                ->links->pdf->not->toBeNull()
+                ->success->toBeNull()
+                ->equifaxId->toBe('240326-DB35B-77291');
+        });
 });

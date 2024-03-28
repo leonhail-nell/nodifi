@@ -10,15 +10,18 @@ use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application as Models;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\OpenApi\Builders\PropertiesBuilder;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
-use DateTimeImmutable;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 
 class EquifaxReportData extends Data implements HasOpenApiSchema
 {
+    use GeneratesPdfUrl;
+
     public function __construct(
         public string $id,
         public string $fullName,
@@ -26,7 +29,9 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         public string $description,
         public Status $status,
         public ?string $equifaxId,
-        public DateTimeImmutable $createdAt,
+        /** @var array<string, string> */
+        public ?array $links,
+        public CarbonImmutable $createdAt,
         public ?ScoreSeekerData $success = null,
         public ?FailedScoreData $failure = null,
     ) {
@@ -41,16 +46,28 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
             description: $equifax->description,
             status: $equifax->status ?: Status::Pending,
             equifaxId: $equifax->equifax_id,
-            success: match ($equifax->status) {
-                Status::Complete => ScoreSeekerData::from($equifax),
-                default => null
-            },
+            links: [
+                'pdf' => $equifax->pdf_path ? static::fileUrl($equifax->pdf_path, 10) : null,
+            ],
+            success: self::success($equifax),
             failure: match ($equifax->status) {
                 Status::Failed => FailedScoreData::from($equifax),
                 default => null
             },
             createdAt: $equifax->created_at,
         );
+    }
+
+    private static function success($equifax): Data|null
+    {
+        if ($equifax->status !== Status::Complete) {
+            return null;
+        }
+
+        return match ($equifax->report_type) {
+            ReportType::ScoreSeeker => ScoreSeekerData::from($equifax),
+            default => null
+        };
     }
 
     public static function openApiSchema(): Schema

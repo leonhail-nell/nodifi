@@ -43,6 +43,7 @@ class EquifaxReport extends Model
         'permission_type' => PermissionType::class,
         'first_name' => 'string',
         'last_name' => 'string',
+        'pdf_path' => 'string',
     ];
 
     public function user(): BelongsTo

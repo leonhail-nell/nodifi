@@ -1,0 +1,11 @@
+{
+    "statusCode": 500,
+    "headers": {
+        "Date": "Wed, 27 Mar 2024 02:05:47 GMT",
+        "Content-Type": "text\/xml;charset=UTF-8",
+        "Content-Length": "1202",
+        "Connection": "close",
+        "Set-Cookie": "TS01e4bc99=01832fa6b92ed18b01ebf26dec51611a7e69241e13a6c3776a8f4539d8cde36cca85021a6586c7c47b7a0bf65d57f8a679c8916e6f; Path=\/; Domain=.ctaau.apiconnect.equifax.com.au"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/schemas.xmlsoap.org\/soap\/envelope\/\" xmlns:ns2=\"http:\/\/vedaxml.com\/vxml2\/idmatrix-v3-0.xsd\" xmlns:vh=\"http:\/\/vedaxml.com\/soap\/header\/v-header-v1-8.xsd\" xmlns:wsa=\"http:\/\/www.w3.org\/2005\/08\/addressing\" xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\">\n   <soapenv:Header>\n      <wsa:MessageID>240327-65741-6A5C0<\/wsa:MessageID>\n      <wsa:RelatesTo\/>\n      <wsa:To>http:\/\/www.w3.org\/2005\/08\/addressing\/anonymous<\/wsa:To>\n      <wsa:From>\n         <wsa:Address>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/previous-enquiry-v1<\/wsa:Address>\n      <\/wsa:From>\n      <wsa:Action>http:\/\/vedaxml.com\/previousEnquiry\/ServiceResult<\/wsa:Action>\n   <\/soapenv:Header>\n   <soapenv:Body xmlns:soapenc=\"http:\/\/schemas.xmlsoap.org\/soap\/encoding\/\" xmlns:xsd=\"http:\/\/www.w3.org\/2001\/XMLSchema\">\n      <soapenv:Fault>\n         <faultcode>http:\/\/esb-cta:8080\/services\/xmlchannel\/document\/retrieval\/v1<\/faultcode>\n         <faultstring>010031: An unrecoverable error has occurred. Please re-try again later or contact Veda quoting the enquiry-id for resolution [invalid-id]<\/faultstring>\n      <\/soapenv:Fault>\n   <\/soapenv:Body>\n<\/soapenv:Envelope>\n"
+}

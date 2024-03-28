@@ -129,7 +129,6 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'consentAndReport' => [
                 'required',
-                'array',
                 'between:1,2',
             ],
             'consentAndReport.*' => [

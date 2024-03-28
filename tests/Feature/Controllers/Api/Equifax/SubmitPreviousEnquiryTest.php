@@ -1,0 +1,142 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
+use App\Jobs\SubmitPreviousEnquiry;
+use App\Models\Application\EquifaxReport;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Storage;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class)
+    ->group('Equifax', 'Equifax-Previous-Enquiry');
+
+beforeEach(function () {
+    $this->user = $this->resolveActor('group_app_manager');
+    $this->user->defaultGroup->update([
+        'settings' => [
+            'canUseEquifax' => true,
+        ],
+    ]);
+});
+
+it('stores pdf from previous enquiry response', function () {
+    Storage::fake();
+    Date::setTestNow('2024-03-01 03:00:48');
+
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'equifax_id' => '240326-DB35B-77291',
+    ]);
+
+    $filePath = 'equifax/apply/240326-DB35B-77291.pdf';
+
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+
+    expect(EquifaxReport::firstWhere([
+        'equifax_id' => '240326-DB35B-77291',
+    ]))->pdf_path->toBe($filePath);
+
+    Storage::assertExists($filePath);
+});
+
+it('does not update equifax report data if invalid enquiry id', function () {
+    Storage::fake();
+    Date::setTestNow('2024-03-01 03:00:48');
+
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-invalid-previous-enquiry'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'equifax_id' => '122332434324',
+    ]);
+
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+
+    expect(EquifaxReport::firstWhere([
+        'equifax_id' => '122332434324',
+    ]))->pdf_path->toBeNull();
+
+    Storage::directoryMissing('equifax/apply');
+});
+
+it('returns pdf link if previous enquiry request was successful', function () {
+    Storage::fake();
+    Date::setTestNow('2024-03-27 03:00:48');
+
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response'),
+    ]);
+
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->settings->canUseEquifax = true;
+    $actor->defaultGroup->save();
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'equifax_id' => '240326-DB35B-77291',
+    ]);
+
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+
+    getJson(
+        uri: route('api.v2.equifax-reports.show', $equifaxReport),
+        headers: $this->authenticateAs($actor)
+    )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response)
+                ->toHaveDataStructure(EquifaxReportData::class)
+                ->and($response->json())
+                ->links->pdf->not->toBeNull()
+                ->equifaxId->toBe('240326-DB35B-77291');
+        });
+
+    Storage::assertExists('equifax/apply/240326-DB35B-77291.pdf');
+});
+
+it('returns pdf link null if previous enquiry request was unsuccessful', function () {
+    Storage::fake();
+    Date::setTestNow('2024-03-27 03:00:48');
+
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-invalid-previous-enquiry'),
+    ]);
+
+    $actor = $this->resolveActor('user');
+    $actor->defaultGroup->settings->canUseEquifax = true;
+    $actor->defaultGroup->save();
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'user_id' => $actor->id,
+        'group_id' => $actor->defaultGroup->id,
+        'equifax_id' => '324234234234',
+    ]);
+
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+
+    getJson(
+        uri: route('api.v2.equifax-reports.show', $equifaxReport),
+        headers: $this->authenticateAs($actor)
+    )
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response)
+                ->toHaveDataStructure(EquifaxReportData::class)
+                ->and($body = $response->json())
+                ->links->pdf->toBeNull();
+        });
+
+    Storage::directoryMissing('equifax/apply');
+});

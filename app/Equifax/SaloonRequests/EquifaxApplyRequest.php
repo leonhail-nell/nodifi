@@ -19,7 +19,7 @@ class EquifaxApplyRequest extends EquifaxSoapRequest
 
     public function resolveEndpoint(): string
     {
-        return '/vedascore-apply-v2-0';
+        return '/soap11/vedascore-apply-v2-0';
     }
 
     public function __construct(

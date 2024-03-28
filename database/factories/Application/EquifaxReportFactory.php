@@ -54,4 +54,11 @@ class EquifaxReportFactory extends Factory
             'status' => Status::Failed,
         ]);
     }
+
+    public function success()
+    {
+        return $this->state([
+            'status' => Status::Complete,
+        ]);
+    }
 }

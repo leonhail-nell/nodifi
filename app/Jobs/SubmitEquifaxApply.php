@@ -41,9 +41,12 @@ class SubmitEquifaxApply implements ShouldQueue
 
             $this->report->update([
                 'equifax_id' => $response->dto()->equifaxId,
-                'status' => Status::Complete,
                 'response' => $response->body(),
             ]);
+
+            if ($response->dto()->equifaxId) {
+                SubmitPreviousEnquiry::dispatch($this->report);
+            }
         } catch (RequestException $e) {
             $this->report->update([
                 'status' => Status::Failed,
