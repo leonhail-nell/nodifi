@@ -25,11 +25,11 @@ const ConsolidatedGroupList = () => {
 const ApplicationList = () => {
   const { application } = useNavigationContext();
 
-  if (!application) return null;
+  if (!application || !application.applicationType) return null;
 
   return (
     <List>
-      {ApplicationListItems[application.type]?.map((item, index) => (
+      {ApplicationListItems[application.applicationType]?.map((item, index) => (
         <NavLink key={index} to={item.route} relative="path">
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>

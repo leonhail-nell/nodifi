@@ -1,4 +1,9 @@
-import { NodifiEnumValuesAppLoanType, TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
+import {
+  NodifiEnumValuesAppLoanType,
+  NodifiEnumValuesApplicationType,
+  TypeOfNodifiEnumValuesAppLoanType,
+  TypeOfNodifiEnumValuesApplicationType,
+} from '@/types/enums';
 import {
   AccountBalanceOutlined,
   AnalyticsOutlined,
@@ -184,13 +189,17 @@ export const CommercialLendingNodePeopleNavigationItems = [
   // },
 ];
 
-export const ApplicationListItems: Record<
-  Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan' | 'No Doc'>,
-  ListItemType[]
-> = {
-  [NodifiEnumValuesAppLoanType.ConsumerAsset]: ConsumerNavigationItems,
-  [NodifiEnumValuesAppLoanType.CommercialLending]: CommercialLendingNavigationItems,
-  [NodifiEnumValuesAppLoanType.CommercialAsset]: CommercialAssetNavigationItems,
+export const ApplicationListItems: Record<TypeOfNodifiEnumValuesApplicationType, ListItemType[]> = {
+  [NodifiEnumValuesApplicationType.ConsumerIndividual]: ConsumerNavigationItems,
+  [NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse]: ConsumerNavigationItems,
+  [NodifiEnumValuesApplicationType.ConsumerJoint]: ConsumerNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee]: ConsumerNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialSoleTrader]: ConsumerNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialCompany]: CommercialAssetNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee]: CommercialAssetNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage]: CommercialAssetNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialPartnership]: CommercialAssetNavigationItems,
+  [NodifiEnumValuesApplicationType.CommercialLending]: CommercialLendingNavigationItems,
 };
 
 export const NodeListItems: Record<
