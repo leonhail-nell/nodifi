@@ -7,7 +7,7 @@ namespace Tests\Fakes\Equifax;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
-use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
@@ -29,7 +29,7 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                     'suburb' => 'Pyrmont',
                     'state' => 'NSW',
                     'postcode' => '2011',
-                    'countryCode' => CountryCode::Australia->value,
+                    'countryCode' => CountryCodeType::Australia->value,
                     'type' => AddressType::Current->value,
                 ],
                 'previousAddress' => [
@@ -40,7 +40,7 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                     'suburb' => 'Ultimo',
                     'state' => 'NSW',
                     'postcode' => '2031',
-                    'countryCode' => CountryCode::Australia->value,
+                    'countryCode' => CountryCodeType::Australia->value,
                     'type' => AddressType::Previous->value,
                 ],
                 'driversLicenceNumber' => '758811G',
@@ -56,7 +56,7 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                 'fileNumber' => 'SBehRef01',
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500,
-                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AUS, 2011',
+                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
             ], $attributes));
 
         $this->setMethod('POST');

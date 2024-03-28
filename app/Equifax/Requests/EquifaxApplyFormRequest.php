@@ -9,7 +9,7 @@ use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
-use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Enums\State;
@@ -45,7 +45,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'array',
             ],
-            Ruleset::address('currentAddress.'),
+            ...Ruleset::address('currentAddress.'),
             'currentAddress.streetType' => [
                 'required',
                 Rule::enum(StreetType::class),
@@ -56,7 +56,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'currentAddress.countryCode' => [
                 'required',
-                Rule::enum(CountryCode::class),
+                Rule::enum(CountryCodeType::class),
             ],
             'currentAddress.type' => [
                 'required',
@@ -66,7 +66,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'sometimes',
                 'array',
             ],
-            Ruleset::address('previousAddress.'),
+            ...Ruleset::address('previousAddress.'),
             'previousAddress.unitNumber' => [
                 'nullable',
                 'string',
@@ -82,7 +82,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'previousAddress.countryCode' => [
                 'sometimes',
-                Rule::enum(CountryCode::class),
+                Rule::enum(CountryCodeType::class),
             ],
             'previousAddress.type' => [
                 'sometimes',

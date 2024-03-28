@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data;
 
+use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
 use App\Models\Application as Models;
 use Illuminate\Support\Str;
@@ -36,7 +37,7 @@ class FullAddress extends Data implements Stringable
         );
     }
 
-    public static function fromScoreSeekerFormRequest(ScoreSeekerFormRequest $request)
+    public static function fromFormRequest(ScoreSeekerFormRequest|EquifaxApplyFormRequest $request)
     {
         return new static(
             unitNumber: $request->input('currentAddress.unitNumber'),

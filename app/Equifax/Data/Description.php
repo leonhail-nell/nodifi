@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
+use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
 use Stringable;
 
@@ -17,7 +18,7 @@ class Description extends Data implements Stringable
     ) {
     }
 
-    public static function fromScoreSeekerFormRequest(ScoreSeekerFormRequest $request)
+    public static function fromFormRequest(ScoreSeekerFormRequest|EquifaxApplyFormRequest $request)
     {
         return new static(
             firstGivenName: $request->input('firstGivenName'),

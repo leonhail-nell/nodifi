@@ -7,6 +7,8 @@ namespace App\Equifax\Data\Address;
 use App\Data\Data;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\Hidden;
 
 class AddressData extends Data
@@ -23,6 +25,13 @@ class AddressData extends Data
         public string $postcode,
         public CountryCode $countryCode,
     ) {
+    }
+
+    public static function prepareForPipeline(Collection $properties): Collection
+    {
+        $properties['countryCode'] = CountryCodeType::from($properties['countryCode'])->toCode();
+
+        return $properties;
     }
 
     public function with(): array
