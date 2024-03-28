@@ -6,7 +6,7 @@ namespace App\Equifax\SaloonRequests;
 
 use App\Equifax\Data\ScoreSeeker\Responses\ScorecardData;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
-use App\Equifax\Exceptions\ScoreSeekerClientException;
+use App\Equifax\Exceptions\EquifaxClientException;
 use Saloon\Contracts\Response as SaloonResponse;
 
 class ScoreSeekerRequest extends EquifaxSoapRequest
@@ -55,7 +55,7 @@ class ScoreSeekerRequest extends EquifaxSoapRequest
     {
         try {
             ScorecardData::from($response->body());
-        } catch (ScoreSeekerClientException $e) {
+        } catch (EquifaxClientException $e) {
             return true;
         }
 

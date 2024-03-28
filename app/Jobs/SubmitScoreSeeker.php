@@ -6,7 +6,7 @@ namespace App\Jobs;
 
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Enums\Status;
-use App\Equifax\Exceptions\ScoreSeekerClientException;
+use App\Equifax\Exceptions\EquifaxClientException;
 use App\Equifax\SaloonRequests\ScoreSeekerRequest;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\EquifaxReport;
@@ -49,7 +49,7 @@ class SubmitScoreSeeker implements ShouldQueue
                 'status' => Status::Failed,
                 'response' => $e->getResponse()->body(),
             ]);
-        } catch (ScoreSeekerClientException $e) {
+        } catch (EquifaxClientException $e) {
             $this->report->update([
                 'status' => Status::Failed,
                 'response' => $e->getResponse(),

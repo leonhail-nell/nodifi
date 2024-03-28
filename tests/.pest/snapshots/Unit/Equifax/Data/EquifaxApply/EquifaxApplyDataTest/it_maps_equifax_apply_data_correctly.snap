@@ -1,0 +1,78 @@
+{
+    "ved:request": {
+        "ved:enquiry-header": {
+            "ved:client-reference": "892612274473336832",
+            "ved:operator-id": "1",
+            "ved:operator-name": "testing.admin",
+            "ved:permission-type-code": "X",
+            "ved:product-data-level-code": "C",
+            "ved:requested-scores": {
+                "ved:scorecard-id": [
+                    "VSA_2.0_X_CR"
+                ]
+            }
+        },
+        "ved:enquiry-data": {
+            "ved:individual": {
+                "ved:current-name": {
+                    "ved:family-name": "Hunt",
+                    "ved:first-given-name": "Anne",
+                    "ved:other-given-name": "Smith"
+                },
+                "ved:addresses": {
+                    "ved:address": [
+                        {
+                            "ved:unit-number": "12",
+                            "ved:street-number": "4",
+                            "ved:street-name": "Hunstman",
+                            "ved:street-type": "CTR",
+                            "ved:suburb": "Pyrmont",
+                            "ved:state": "NSW",
+                            "ved:postcode": "2011",
+                            "ved:country-code": "AUS",
+                            "_attributes": {
+                                "type": "C"
+                            }
+                        },
+                        {
+                            "ved:unit-number": "1",
+                            "ved:street-number": "85",
+                            "ved:street-name": "Walker",
+                            "ved:street-type": "ACCS",
+                            "ved:suburb": "Ultimo",
+                            "ved:state": "NSW",
+                            "ved:postcode": "2031",
+                            "ved:country-code": "AUS",
+                            "_attributes": {
+                                "type": "P"
+                            }
+                        }
+                    ]
+                },
+                "ved:drivers-licence": {
+                    "ved:number": "758811G"
+                },
+                "ved:gender-code": "M",
+                "ved:date-of-birth": "1970-01-26",
+                "ved:employment": {
+                    "ved:employer": {
+                        "ved:name": "DATA FISH PTY LTD",
+                        "_attributes": {
+                            "type": "C"
+                        }
+                    }
+                }
+            },
+            "ved:enquiry": {
+                "ved:account-type-code": "BF",
+                "ved:enquiry-amount": {
+                    "_attributes": {
+                        "currency-code": "AUD"
+                    },
+                    "_value": "1500"
+                },
+                "ved:enquiry-client-reference": "SBehRef01"
+            }
+        }
+    }
+}

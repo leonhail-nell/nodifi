@@ -1,0 +1,72 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:vh="http://vedaxml.com/soap/header/v-header-v1-10.xsd" xmlns:ved="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd">
+  <soapenv:Header xmlns:wsa="http://www.w3.org/2005/08/addressing">
+    <wsse:Security xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+      <wsse:UsernameToken>
+        <wsse:Username>equifaxUsername</wsse:Username>
+        <wsse:Password>equifaxPassword</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+    <wsa:To>https://vedaxml.corp.dmz/sys2/soap11/vedascore-apply-2-0</wsa:To>
+    <wsa:Action>http://vedaxml.com/vedascore-apply/EnquiryRequest</wsa:Action>
+  </soapenv:Header>
+  <soapenv:Body>
+    <ved:request>
+      <ved:enquiry-header>
+        <ved:client-reference>123</ved:client-reference>
+        <ved:operator-id>1</ved:operator-id>
+        <ved:operator-name>testing.admin</ved:operator-name>
+        <ved:permission-type-code>X</ved:permission-type-code>
+        <ved:product-data-level-code>C</ved:product-data-level-code>
+        <ved:requested-scores>
+          <ved:scorecard-id>VSA_2.0_XY_CR</ved:scorecard-id>
+        </ved:requested-scores>
+      </ved:enquiry-header>
+      <ved:enquiry-data>
+        <ved:individual>
+          <ved:current-name>
+            <ved:family-name>Hunt</ved:family-name>
+            <ved:first-given-name>Anne</ved:first-given-name>
+            <ved:other-given-name>Smith</ved:other-given-name>
+          </ved:current-name>
+          <ved:addresses>
+            <ved:address type="C">
+              <ved:unit-number>12</ved:unit-number>
+              <ved:street-number>4</ved:street-number>
+              <ved:street-name>Hunstman</ved:street-name>
+              <ved:street-type>CTR</ved:street-type>
+              <ved:suburb>Pyrmont</ved:suburb>
+              <ved:state>NSW</ved:state>
+              <ved:postcode>2011</ved:postcode>
+              <ved:country-code>AUS</ved:country-code>
+            </ved:address>
+            <ved:address type="P">
+              <ved:unit-number>1</ved:unit-number>
+              <ved:street-number>85</ved:street-number>
+              <ved:street-name>Walker</ved:street-name>
+              <ved:street-type>ACCS</ved:street-type>
+              <ved:suburb>Ultimo</ved:suburb>
+              <ved:state>NSW</ved:state>
+              <ved:postcode>2031</ved:postcode>
+              <ved:country-code>AUS</ved:country-code>
+            </ved:address>
+          </ved:addresses>
+          <ved:drivers-licence>
+            <ved:number>758811G</ved:number>
+          </ved:drivers-licence>
+          <ved:gender-code>M</ved:gender-code>
+          <ved:date-of-birth>1970-01-26</ved:date-of-birth>
+          <ved:employment>
+            <ved:employer type="C">
+              <ved:name>DATA FISH PTY LTD</ved:name>
+            </ved:employer>
+          </ved:employment>
+        </ved:individual>
+        <ved:enquiry>
+          <ved:account-type-code>BF</ved:account-type-code>
+          <ved:enquiry-amount currency-code="AUD">1500</ved:enquiry-amount>
+          <ved:enquiry-client-reference>SBehRef01</ved:enquiry-client-reference>
+        </ved:enquiry>
+      </ved:enquiry-data>
+    </ved:request>
+  </soapenv:Body>
+</soapenv:Envelope>

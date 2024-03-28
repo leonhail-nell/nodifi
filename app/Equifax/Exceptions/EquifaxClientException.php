@@ -8,7 +8,7 @@ use Illuminate\Support\Arr;
 use InvalidArgumentException;
 use Throwable;
 
-class ScoreSeekerClientException extends InvalidArgumentException
+class EquifaxClientException extends InvalidArgumentException
 {
     protected string $response;
 

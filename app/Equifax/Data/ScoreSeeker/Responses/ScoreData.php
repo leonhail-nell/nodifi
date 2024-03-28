@@ -7,7 +7,7 @@ namespace App\Equifax\Data\ScoreSeeker\Responses;
 use App\Data\Data;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Enums\ScoreCardId;
-use App\Equifax\Exceptions\ScoreSeekerClientException;
+use App\Equifax\Exceptions\EquifaxClientException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 use Spatie\ArrayToXml\ArrayToXml;
@@ -47,7 +47,7 @@ class ScoreData extends Data
     }
 
     /**
-     * @throws \App\Equifax\Exceptions\ScoreSeekerClientException
+     * @throws \App\Equifax\Exceptions\EquifaxClientException
      */
     private static function ensureValidResponse(array $result)
     {
@@ -58,17 +58,17 @@ class ScoreData extends Data
 
         throw_if(
             Arr::exists($result, 'soapenv:Fault'),
-            ScoreSeekerClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $xml),
+            EquifaxClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $xml),
         );
 
         throw_if(
             Arr::exists($result['vs:response'], 'vs:general-messages'),
-            ScoreSeekerClientException::notFound($result, Response::HTTP_NOT_FOUND, $xml)
+            EquifaxClientException::notFound($result, Response::HTTP_NOT_FOUND, $xml)
         );
 
         throw_if(
             Arr::exists($result['vs:response'], 'vs:errors'),
-            ScoreSeekerClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $xml)
+            EquifaxClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $xml)
         );
     }
 }

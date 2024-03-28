@@ -1,0 +1,97 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
+use App\Equifax\Enums\ConsentAndReport;
+use App\Equifax\Enums\Gender;
+use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\SaloonRequests\EquifaxApplyRequest;
+use Saloon\Exceptions\Request\RequestException;
+use Saloon\Http\Faking\MockResponse;
+use Saloon\Laravel\Facades\Saloon;
+use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('Equifax', 'Equifax-SaloonRequest');
+
+it('returns the equifax apply response correctly', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response'),
+    ]);
+
+    $request = new EquifaxApplyRequest(
+        EquifaxApplyData::from(new FakeEquifaxApplyRequest([
+            'operatorId' => '1',
+            'operatorName' => 'testing.admin',
+            'clientReference' => '123',
+        ])),
+    );
+    $response = $request->send();
+
+    $this->assertTrue($response->ok());
+});
+
+it('ensures matches the equifax apply xml request', function (
+    /** @var \App\Equifax\Enums\ConsentAndReport $consentAndReport */
+    string $consentAndReport,
+    InterfaceScoreCard $scorecardId,
+) {
+    $consent = match ($consentAndReport) {
+        ConsentAndReport::Consumer->name => ConsentAndReport::Consumer->value,
+        ConsentAndReport::ConsumerCommercial->name => ConsentAndReport::ConsumerCommercial->value,
+    };
+
+    $request = new FakeEquifaxApplyRequest([
+        'operatorId' => '1',
+        'operatorName' => 'testing.admin',
+        'clientReference' => '123',
+        'consentAndReport' => [$consent],
+        'scorecardId' => [
+            $scorecardId->value,
+        ],
+    ]);
+
+    expect(
+        new EquifaxApplyRequest(EquifaxApplyData::from($request)),
+    )->body()->toMatchSnapshot();
+})->with([
+    'Consumer' => [
+        ConsentAndReport::Consumer->name,
+        InterfaceScoreCard::Comprehensive,
+    ],
+    'Consumer Commercial' => [
+        ConsentAndReport::ConsumerCommercial->name,
+        InterfaceScoreCard::Comprehensive,
+    ],
+]);
+
+it('throws an error if score card id is not supported', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-not-supported'),
+    ]);
+
+    $request = new FakeEquifaxApplyRequest([
+        'familyName' => 'Orlando',
+        'firstGivenName' => 'Ruth',
+        'otherGivenName' => 'Grace',
+        'consentAndReport' => [ConsentAndReport::ConsumerCommercial->value],
+        'scorecardId' => [
+            InterfaceScoreCard::OneScore->value,
+            InterfaceScoreCard::Negative->value,
+            InterfaceScoreCard::Veda->value,
+        ],
+        'operatorId' => '1',
+        'operatorName' => 'testing.admin',
+        'clientReference' => '123',
+        'driversLicenceNumber' => 'DL8518',
+        'dateOfBirth' => '1987-05-04',
+        'gender' => Gender::Female->value,
+        'previousAddress' => null,
+    ]);
+
+    (new EquifaxApplyRequest(
+        EquifaxApplyData::from($request),
+    ))->send()->dto();
+})->throws(RequestException::class);

@@ -6,7 +6,7 @@ namespace App\Equifax\Data\ScoreSeeker\Responses;
 
 use App\Data\Data;
 use App\Equifax\Enums\ScoreSeekerError;
-use App\Equifax\Exceptions\ScoreSeekerClientException;
+use App\Equifax\Exceptions\EquifaxClientException;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -30,17 +30,17 @@ class FailedScoreData extends Data
         [$title, $message, $code] = match (true) {
             Arr::exists($result['vs:response'] ?? [], 'vs:general-messages') => [
                 ScoreSeekerError::NoReportReturned,
-                ScoreSeekerClientException::notFound($result, Response::HTTP_NOT_FOUND, $equifax->response)->getMessage(),
+                EquifaxClientException::notFound($result, Response::HTTP_NOT_FOUND, $equifax->response)->getMessage(),
                 Response::HTTP_NOT_FOUND,
             ],
             Arr::exists($result, 'soapenv:Fault') => [
                 ScoreSeekerError::InvalidRequest,
-                ScoreSeekerClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
+                EquifaxClientException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
                 Response::HTTP_BAD_REQUEST,
             ],
             Arr::exists($result['vs:response'] ?? [], 'vs:errors') => [
                 ScoreSeekerError::UnsupportedScorecard,
-                ScoreSeekerClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
+                EquifaxClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
                 Response::HTTP_BAD_REQUEST,
             ],
             default => [

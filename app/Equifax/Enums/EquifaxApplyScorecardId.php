@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -68,5 +69,20 @@ enum EquifaxApplyScorecardId: string
             self::ConsumerVeda => InterfaceScoreCard::Veda,
             default => InterfaceScoreCard::Veda,
         };
+    }
+
+    /**
+     * @return \App\Equifax\Enums\EquifaxApplyScorecardId[]
+     */
+    public static function fromCollection(Collection $collection): array
+    {
+        return collect($collection['scorecardId'])
+            ->map(fn (string $scorecard) => InterfaceScoreCard::from($scorecard))
+            ->map(fn (InterfaceScoreCard $scorecard) => self::resolvePermissionType(
+                $scorecard,
+                ConsentAndReport::fromCollection($collection)
+            ))
+            ->map(fn (EquifaxApplyScorecardId $id) => $id->value)
+            ->toArray();
     }
 }

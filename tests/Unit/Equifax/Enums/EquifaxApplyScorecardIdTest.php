@@ -66,3 +66,15 @@ it('correctly identifies score card', function (
         EquifaxApplyScorecardId::ConsumerVeda,
     ],
 ]);
+
+it('returns the correct scorecard id', function (
+) {
+    $collection = collect([
+        'scorecardId' => [InterfaceScoreCard::Comprehensive->value],
+        'consentAndReport' => [ConsentAndReport::Consumer->value],
+    ]);
+
+    expect(
+        EquifaxApplyScorecardId::fromCollection($collection)[0]
+    )->toBe(EquifaxApplyScorecardId::ConsumerComprehensive->value);
+});
