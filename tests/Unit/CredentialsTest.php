@@ -319,6 +319,14 @@ class CredentialsTest extends TenantedTestCase
         Credentials::forApplication($application);
     }
 
+    /** @test */
+    public function it_handles_morris_no_default_credentials(): void
+    {
+        $this->expectException(CredentialsException::class);
+
+        Credentials::defaultFor('morris');
+    }
+
     public static function connectorTypeLenderProvider(): iterable
     {
         yield 'Now Finance' => [

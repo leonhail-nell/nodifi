@@ -137,14 +137,26 @@ class ConnectorFactory extends Factory
         });
     }
 
-    public function morris()
+    public function morrisDirect()
     {
         return $this->state(fn () => [
             'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS)->value('id'),
             'settings' => Morris::make([
-                'broker-name' => 'morris factory broker name',
-                'broker-email' => 'morris factory broker email',
-                'broker-phone' => 'morris factory broker phone',
+                'broker-name' => 'Morris Direct Submit',
+                'broker-email' => 'direct_broker+email@morris.nodifi.test',
+                'broker-phone' => '0412345678',
+            ]),
+        ]);
+    }
+
+    public function morrisAssister()
+    {
+        return $this->state(fn () => [
+            'connector_type_id' => ConnectorType::where('slug', ConnectorType::MORRIS)->value('id'),
+            'settings' => Morris::make([
+                'broker-name' => 'Morris Assister Submit',
+                'broker-email' => 'assister_broker+email@morris.nodifi.test',
+                'broker-phone' => '0498765432',
             ]),
         ]);
     }

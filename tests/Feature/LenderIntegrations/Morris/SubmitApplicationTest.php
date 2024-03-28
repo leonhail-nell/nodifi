@@ -6,6 +6,7 @@ use App\Box\Box;
 use App\Box\DataTransferObjects\File;
 use App\Box\Requests\TokenRequest;
 use App\Enums\LenderSlug;
+use App\Lenders\Credentials\Exceptions\CredentialsException;
 use App\Mail\SendMail;
 use App\Models\Application\Application;
 use App\Models\Application\Connector;
@@ -33,9 +34,6 @@ beforeEach(function () {
     $this->travelTo('2022-12-02 10:00:00');
 
     Config::set(['services.morris' => [
-        'broker-name' => 'Test Broker Name',
-        'broker-email' => 'test+broker@morris.nodifi.test',
-        'broker-phone' => '0498765432',
         'morris-submission-email' => 'test+submission@morris.nodifi.test',
     ]]);
 
@@ -49,13 +47,18 @@ it('should be able to send email with correct contents when submitting morris le
     /** @var \App\User */
     $user = $this->resolveActor('user');
 
+    /** @var \App\Models\Application\Connector */
+    $connector = Connector::factory()->active()->morrisAssister()->create();
+    $connector->owner()->associate($user)->save();
+
     /** @var \App\Models\Application\Application */
     $application = Application::factory()
         ->targetAssister()
         ->withFlowStatuses()
         ->commercialEntity()
-        ->withCreditOfficer()
         ->create();
+
+    $application->creditOfficer()->associate($user)->save();
 
     $application->loan()->update([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -86,8 +89,8 @@ it('should be able to send email with correct contents when submitting morris le
 
         $attachments = collect($mail->diskAttachments);
 
-        return $mail->data->body['brokerName'] == 'Test Broker Name'
-            && $mail->data->body['brokerEmail'] == 'test+broker@morris.nodifi.test'
+        return $mail->data->body['brokerName'] == 'Morris Assister Submit'
+            && $mail->data->body['brokerEmail'] == 'assister_broker+email@morris.nodifi.test'
             && $mail->data->body['brokerPhone'] == '0498765432'
             && $mail->data->template == 'emails/templates/morris'
             && Str::contains($mail->data->subject, 'Submission')
@@ -107,8 +110,17 @@ it('should be able to send email with correct contents when submitting morris le
 it('should have correct lender submission external reference after successful submission morris lender', function () {
     mockBox();
 
+    /** @var \App\User */
+    $user = $this->resolveActor('user');
+
+    /** @var \App\Models\Application\Connector */
+    $connector = Connector::factory()->active()->morrisAssister()->create();
+    $connector->owner()->associate($user)->save();
+
     /** @var \App\Models\Application\Application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+
+    $application->creditOfficer()->associate($user)->save();
 
     $application->loan()->update([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -122,7 +134,7 @@ it('should have correct lender submission external reference after successful su
                     'application' => $application->guid,
                 ],
             ],
-            $this->authenticateAs($this->resolveActor('user'))
+            $this->authenticateAs($user)
         )
         ->assertOk();
 });
@@ -130,8 +142,17 @@ it('should have correct lender submission external reference after successful su
 it('should be able to have external data after successful submission morris lender', function () {
     mockBox();
 
+    /** @var \App\User */
+    $user = $this->resolveActor('user');
+
+    /** @var \App\Models\Application\Connector */
+    $connector = Connector::factory()->active()->morrisAssister()->create();
+    $connector->owner()->associate($user)->save();
+
     /** @var \App\Models\Application\Application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+
+    $application->creditOfficer()->associate($user)->save();
 
     $application->loan()->update([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -145,7 +166,7 @@ it('should be able to have external data after successful submission morris lend
                     'application' => $application->guid,
                 ],
             ],
-            $this->authenticateAs($this->resolveActor('user'))
+            $this->authenticateAs($user)
         )
         ->assertOk();
 
@@ -155,8 +176,17 @@ it('should be able to have external data after successful submission morris lend
 it('should be able to delete uploaded files to box when submitting morris lender', function () {
     mockBox();
 
+    /** @var \App\User */
+    $user = $this->resolveActor('user');
+
+    /** @var \App\Models\Application\Connector */
+    $connector = Connector::factory()->active()->morrisAssister()->create();
+    $connector->owner()->associate($user)->save();
+
     /** @var \App\Models\Application\Application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+
+    $application->creditOfficer()->associate($user)->save();
 
     $application->loan()->update([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -182,7 +212,7 @@ it('should be able to delete uploaded files to box when submitting morris lender
                     'application' => $application->guid,
                 ],
             ],
-            $this->authenticateAs($this->resolveActor('user'))
+            $this->authenticateAs($user)
         )
         ->assertOk();
 
@@ -203,8 +233,17 @@ it('should not delete uploaded files when uploading is incomplete when submittin
         '*' => MockResponse::make([], 400),
     ]);
 
+    /** @var \App\User */
+    $user = $this->resolveActor('user');
+
+    /** @var \App\Models\Application\Connector */
+    $connector = Connector::factory()->active()->morrisAssister()->create();
+    $connector->owner()->associate($user)->save();
+
     /** @var \App\Models\Application\Application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+
+    $application->creditOfficer()->associate($user)->save();
 
     $application->loan()->update([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -230,7 +269,7 @@ it('should not delete uploaded files when uploading is incomplete when submittin
                     'application' => $application->guid,
                 ],
             ],
-            $this->authenticateAs($this->resolveActor('user'))
+            $this->authenticateAs($user)
         )
         ->assertOk();
 
@@ -277,9 +316,9 @@ it('should be able to submit morris lender with application target', function (
 
         $attachments = collect($mail->diskAttachments);
 
-        return $mail->data->body['brokerName'] == ($requiresConnector ? 'morris factory broker name' : 'Test Broker Name')
-            && $mail->data->body['brokerEmail'] == ($requiresConnector ? 'morris factory broker email' : 'test+broker@morris.nodifi.test')
-            && $mail->data->body['brokerPhone'] == ($requiresConnector ? 'morris factory broker phone' : '0498765432')
+        return $mail->data->body['brokerName'] == ($requiresConnector ? 'Morris Direct Submit' : 'Morris Assister Submit')
+            && $mail->data->body['brokerEmail'] == ($requiresConnector ? 'direct_broker+email@morris.nodifi.test' : 'assister_broker+email@morris.nodifi.test')
+            && $mail->data->body['brokerPhone'] == ($requiresConnector ? '0412345678' : '0498765432')
             && $mail->data->template == 'emails/templates/morris'
             && Str::contains($mail->data->subject, 'Submission')
             && $mail->hasCc('testing.user@nodifi.com.au')
@@ -299,7 +338,7 @@ it('should be able to submit morris lender with application target', function (
             $user = test()->resolveActor('user');
 
             /** @var \App\Models\Application\Connector */
-            $connector = Connector::factory()->active()->morris()->create();
+            $connector = Connector::factory()->active()->morrisDirect()->create();
             $connector->owner()->associate($user)->save();
 
             $application = Application::factory()->targetLender()->withFlowStatuses()->commercialEntity()->create([
@@ -316,7 +355,14 @@ it('should be able to submit morris lender with application target', function (
     ];
     yield 'Assister' => [
         function () {
-            $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
+            $user = test()->resolveActor('user');
+
+            /** @var \App\Models\Application\Connector */
+            $connector = Connector::factory()->active()->morrisAssister()->create();
+            $connector->owner()->associate($user)->save();
+
+            $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+            $application->creditOfficer()->associate($user)->save();
 
             $application->loan()->update([
                 'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -331,7 +377,7 @@ it('should be able to submit morris lender with application target', function (
             $user = test()->resolveActor('user');
 
             /** @var \App\Models\Application\Connector */
-            $connector = Connector::factory()->active()->morris()->create();
+            $connector = Connector::factory()->active()->morrisDirect()->create();
             $connector->owner()->associate($user)->save();
 
             $application = Application::factory()->withFlowStatuses()->commercialEntity()->create([
@@ -353,8 +399,17 @@ it('should not request from box when box folder is blank upon submitting morris 
 
     $this->travelTo('2022-12-02 10:00:00');
 
+    /** @var \App\User */
+    $user = $this->resolveActor('user');
+
+    /** @var \App\Models\Application\Connector */
+    $connector = Connector::factory()->active()->morrisAssister()->create();
+    $connector->owner()->associate($user)->save();
+
     /** @var \App\Models\Application\Application */
-    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->withCreditOfficer()->create();
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+
+    $application->creditOfficer()->associate($user)->save();
 
     $application->loan()->update([
         'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
@@ -396,6 +451,34 @@ it('should not request from box when box folder is blank upon submitting morris 
     Storage::assertExists("{$application->file_path}/morris_sample.jpg");
     Storage::assertExists("application-pdf/{$application->guid}/application-pdf.pdf");
 });
+
+it('should handle no default credentials for Morris', function () {
+    mockBox();
+
+    /** @var \App\User */
+    $user = $this->resolveActor('user');
+
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->targetAssister()->withFlowStatuses()->commercialEntity()->create();
+
+    $application->creditOfficer()->associate($user)->save();
+
+    $application->loan()->update([
+        'actual_lender_id' => Lender::where('slug', LenderSlug::Morris->value)->value('id'),
+    ]);
+
+    $this
+        ->withoutExceptionHandling()
+        ->postJson(
+            route('run-service', 'lender-submit'),
+            [
+                'data' => [
+                    'application' => $application->guid,
+                ],
+            ],
+            $this->authenticateAs($user)
+        );
+})->throws(CredentialsException::class);
 
 function mockBox()
 {

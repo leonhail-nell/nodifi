@@ -84,7 +84,6 @@ abstract class Credentials implements Arrayable, Jsonable, Stringable
         );
 
         $class = match ($lender) {
-            LenderSlug::Morris => Morris::class,
             LenderSlug::NowFinance => NowFinance::class,
             LenderSlug::Pepper => Pepper::class,
             LenderSlug::Plenti => $secured ? PlentiSecured::class : PlentiUnsecured::class,
