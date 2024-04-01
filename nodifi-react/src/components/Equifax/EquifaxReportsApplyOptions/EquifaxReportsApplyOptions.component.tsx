@@ -7,8 +7,7 @@ import {
   LayoutGridProps,
 } from '@/components';
 import { equifaxConsumerAccountTypeOptions } from '@/constants';
-import { consentAndReportOptionsOptions } from '@/types';
-import { EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
+import { EquifaxEnumsConsentAndReport, EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback } from 'react';
@@ -35,17 +34,17 @@ export const EquifaxReportsApplyOptions = ({
     reportsApplyOptions: EquifaxReportsApplyOptionsSchemaType;
   }>();
 
-  const scorecardIds = watch('reportsApplyOptions.scorecardIds');
-  const consentAndReportOptions = watch('reportsApplyOptions.consentAndReportOptions');
+  const scorecardId = watch('reportsApplyOptions.scorecardId');
+  const consentAndReport = watch('reportsApplyOptions.consentAndReport');
 
   const checkScorecard = useCallback(
     (name: string): boolean => {
-      if (scorecardIds.length < MAX_SELECTED_SCORECARD) {
+      if (scorecardId.length < MAX_SELECTED_SCORECARD) {
         return false;
       }
-      return !scorecardIds.includes(name);
+      return !scorecardId.includes(name);
     },
-    [scorecardIds]
+    [scorecardId]
   );
 
   return (
@@ -94,20 +93,19 @@ export const EquifaxReportsApplyOptions = ({
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
-            fieldId={'scorecardIds'}
+            fieldId={'scorecardId'}
             label={"Scorecard ID's"}
             fullWidth
-            error={!!errors.reportsApplyOptions?.scorecardIds}
-            errorMessage={errors.reportsApplyOptions?.scorecardIds?.message}
+            error={!!errors.reportsApplyOptions?.scorecardId}
+            errorMessage={errors.reportsApplyOptions?.scorecardId?.message}
             renderField={() => (
               <>
                 <Grid container spacing={2}>
                   {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
-                    <Grid {...breakPoints}>
+                    <Grid {...breakPoints} key={scorecard}>
                       <Controller
-                        name={`reportsApplyOptions.scorecardIds`}
+                        name={`reportsApplyOptions.scorecardId`}
                         control={control}
-                        key={scorecard}
                         render={({ field: { onChange, ...field } }) => (
                           <FormControlLabel
                             label={scorecard}
@@ -115,13 +113,13 @@ export const EquifaxReportsApplyOptions = ({
                             control={
                               <Checkbox
                                 {...field}
-                                checked={scorecardIds?.includes(scorecard)}
+                                checked={scorecardId?.includes(scorecard)}
                                 value={scorecard}
                                 onChange={(e, d) =>
                                   onChange(
                                     d
-                                      ? [...scorecardIds, e.currentTarget.value]
-                                      : scorecardIds.filter((s) => s !== e.currentTarget.value)
+                                      ? [...scorecardId, e.currentTarget.value]
+                                      : scorecardId.filter((s) => s !== e.currentTarget.value)
                                   )
                                 }
                               />
@@ -140,16 +138,16 @@ export const EquifaxReportsApplyOptions = ({
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper
-            fieldId={'consentAndReportOptions'}
+            fieldId={'consentAndReport'}
             label={'Consent and Report Options'}
             fullWidth
-            error={!!errors.reportsApplyOptions?.consentAndReportOptions}
-            errorMessage={errors.reportsApplyOptions?.consentAndReportOptions?.message}
+            error={!!errors.reportsApplyOptions?.consentAndReport}
+            errorMessage={errors.reportsApplyOptions?.consentAndReport?.message}
             renderField={() => (
               <>
-                {consentAndReportOptionsOptions.map((option) => (
+                {Object.values(EquifaxEnumsConsentAndReport).map((option) => (
                   <Controller
-                    name={`reportsApplyOptions.consentAndReportOptions`}
+                    name={`reportsApplyOptions.consentAndReport`}
                     control={control}
                     key={option}
                     render={({ field: { onChange, ...field } }) => (
@@ -158,13 +156,13 @@ export const EquifaxReportsApplyOptions = ({
                         control={
                           <Checkbox
                             {...field}
-                            checked={consentAndReportOptions?.includes(option)}
+                            checked={consentAndReport?.includes(option)}
                             value={option}
                             onChange={(e, d) =>
                               onChange(
                                 d
-                                  ? [...consentAndReportOptions, e.currentTarget.value]
-                                  : consentAndReportOptions.filter((s) => s !== e.currentTarget.value)
+                                  ? [...consentAndReport, e.currentTarget.value]
+                                  : consentAndReport.filter((s) => s !== e.currentTarget.value)
                               )
                             }
                           />

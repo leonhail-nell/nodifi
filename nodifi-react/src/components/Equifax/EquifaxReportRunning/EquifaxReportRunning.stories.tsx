@@ -31,6 +31,6 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    name: 'Max Legroom',
+    title: 'Retrieving Equifax Apply Report for Max Legroom',
   },
 };

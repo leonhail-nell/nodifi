@@ -1,7 +1,7 @@
 import { PdfEmbed } from '@/components';
 import { Stack } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
-import { pdfEmbedTestPdfBase64 } from './PdfEmbed.fixtures';
+import { pdfEmbedTestPdf } from './PdfEmbed.fixtures';
 
 const meta = {
   title: 'Components/Common/PDF Embed',
@@ -29,12 +29,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-const arrayBuffer = Uint8Array.from(window.atob(pdfEmbedTestPdfBase64), (c) => c.charCodeAt(0));
-const data = new Blob([arrayBuffer]);
-
 export const Default: Story = {
   args: {
-    data: data,
-    filename: 'test-file',
+    file: pdfEmbedTestPdf,
   },
 };

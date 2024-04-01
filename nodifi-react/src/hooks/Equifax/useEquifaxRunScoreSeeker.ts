@@ -7,19 +7,19 @@ import {
 } from '@/types/enums';
 import { useMutation } from '@tanstack/react-query';
 
-interface RunScoreSeekerResponse {
+interface RunScoreSeekerRequest {
   reportType: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType;
   accountTypeCode: string;
   permissionType: TypeOfEquifaxEnumsFormRequestPermissionType;
   scorecardId: string[];
   reportMethod: TypeOfEquifaxReportMethodEnum;
   enquiryAmount: string;
-  firstGivenName: string;
-  otherGivenName: string;
-  familyName: string;
-  gender: string;
-  driversLicenceNumber: string;
-  employerName: string;
+  firstGivenName?: string;
+  otherGivenName?: string;
+  familyName?: string;
+  gender?: string;
+  driversLicenceNumber?: string;
+  employerName?: string;
   dateOfBirth?: Date;
   currentAddress?: EquifaxAddressFieldFormSchemaType;
   previousAddress?: EquifaxAddressFieldFormSchemaType;
@@ -29,8 +29,8 @@ export const useEquifaxRunScoreSeeker = () => {
   const { client } = useHttpClientContext();
 
   return useMutation({
-    mutationKey: ['createEquifaxCreateScoreSeeker'],
-    mutationFn: async (data: RunScoreSeekerResponse) =>
-      client.post<App.Equifax.Data.EquifaxReportData, RunScoreSeekerResponse>(`equifax/score-seeker`, data),
+    mutationKey: ['createEquifaxScoreSeeker'],
+    mutationFn: async (data: RunScoreSeekerRequest) =>
+      client.post<App.Equifax.Data.EquifaxReportData, RunScoreSeekerRequest>(`equifax/score-seeker`, data),
   });
 };

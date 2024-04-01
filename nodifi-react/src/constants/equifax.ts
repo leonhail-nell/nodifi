@@ -13,6 +13,7 @@ import { BusinessOutlined, DirectionsCarOutlined, Star } from '@mui/icons-materi
 export const EQUIFAX_FILTER_REPORT_DEFAULT_VALUE = 'All Reports';
 export const EQUIFAX_FILTER_USER_DEFAULT_VALUE = 'All Users';
 export const EQUIFAX_DEFAULT_ERROR_CODE = 400;
+export const EQUIFAX_DEFAULT_ROWS_PER_PAGE = 10;
 
 export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
@@ -30,7 +31,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
     type: 'vertical',
     description: 'In depth report of an individuals credit history.',
     icon: DirectionsCarOutlined,
-    disabled: true,
+    route: 'apply',
     chip: {
       label: '$7.50',
     },

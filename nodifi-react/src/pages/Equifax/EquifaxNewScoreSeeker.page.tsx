@@ -1,4 +1,5 @@
 import {
+  EquifaxReportError,
   EquifaxReportRequestDetails,
   EquifaxReportRequestDetailsSchema,
   EquifaxReportRunning,
@@ -12,7 +13,7 @@ import {
   PageTitle,
 } from '@/components';
 import { useEquifaxRunScoreSeeker } from '@/hooks';
-import { EquifaxReportMethodEnum } from '@/types';
+import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,
   EquifaxEnumsFormRequestCountryCodeType,
@@ -33,6 +34,7 @@ const newScoreSeekerReportSchema = z.object({
 
 export const EquifaxNewScoreSeekerPage = () => {
   const [loading, setLoading] = useState(false);
+  const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
   const navigate = useNavigate();
 
   const methods = useForm<EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails>({
@@ -83,7 +85,7 @@ export const EquifaxNewScoreSeekerPage = () => {
 
   const { handleSubmit, getValues } = methods;
 
-  const createEquifaxCreateScoreSeeker = useEquifaxRunScoreSeeker();
+  const createEquifaxScoreSeeker = useEquifaxRunScoreSeeker();
 
   const handleRunReport = async (values: EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails) => {
     const { previousAddress } = values.reportRequestDetails;
@@ -100,12 +102,18 @@ export const EquifaxNewScoreSeekerPage = () => {
       !!previousAddress?.suburb &&
       !!previousAddress?.unitNumber;
 
-    const response = await createEquifaxCreateScoreSeeker.mutateAsync({
-      ...values.scoreSeekerOptions,
-      ...values.reportRequestDetails,
-      previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
-    });
-    navigate(`/equifax/score-seeker/${response.id}`);
+    await createEquifaxScoreSeeker
+      .mutateAsync({
+        ...values.scoreSeekerOptions,
+        ...values.reportRequestDetails,
+        previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
+      })
+      .then((response) => {
+        navigate(`/equifax/score-seeker/${response.id}`);
+      })
+      .catch((error) => {
+        setRequestError(error.response);
+      });
   };
 
   return (
@@ -115,9 +123,25 @@ export const EquifaxNewScoreSeekerPage = () => {
         <PageTitle title={loading ? 'Score Seeker Report' : 'New Score Seeker Report'} />
       </PageHeader>
       {loading ? (
-        <EquifaxReportRunning
-          name={`${getValues('reportRequestDetails.firstGivenName')} ${getValues('reportRequestDetails.familyName')}`}
-        />
+        requestError ? (
+          <EquifaxReportError
+            title={requestError.statusText}
+            message={requestError?.data?.message.join(', ') ?? ''}
+            code={requestError.status}
+            buttonProps={{
+              onClick: () => {
+                setLoading(false);
+                setRequestError(null);
+              },
+            }}
+          />
+        ) : (
+          <EquifaxReportRunning
+            title={`Retrieving Equifax Score Seeker Report for ${getValues(
+              'reportRequestDetails.firstGivenName'
+            )} ${getValues('reportRequestDetails.familyName')}`}
+          />
+        )
       ) : (
         <>
           <PageContent spacing={4}>

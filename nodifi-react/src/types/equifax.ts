@@ -18,8 +18,23 @@ export const EquifaxReportMethodEnum = {
 export type KeyOfEquifaxReportMethodEnum = keyof typeof EquifaxReportMethodEnum;
 export type TypeOfEquifaxReportMethodEnum = (typeof EquifaxReportMethodEnum)[KeyOfEquifaxReportMethodEnum];
 
-export const consentAndReportOptionsOptions = [
-  'I have obtained written consent to access this individuals credit file on their behalf.',
-  'Consent obtained to include consumer and Commercial data',
-  'Include trading history (+$10)',
-];
+type EquifaxRequestErrorMessageType = {
+  message: string[];
+};
+
+export interface EquifaxRequestErrorType {
+  data?: EquifaxRequestErrorMessageType;
+  status: number;
+  statusText: string;
+}
+
+export interface EquifaxReportHistoryQuery {
+  [query: string]: string | number;
+}
+
+export interface EquifaxReportHistoryResponseMeta {
+  next_page_url: string | null;
+  prev_page_url: string | null;
+  total: number;
+  last_page: number;
+}

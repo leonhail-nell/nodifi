@@ -52,6 +52,9 @@ const meta = {
       http.post('/equifax/score-seeker', () => {
         return HttpResponse.json(equifaxScoreSeekerReport);
       }),
+      http.post('/equifax/apply-report', () => {
+        return HttpResponse.json(equifaxScoreSeekerReport);
+      }),
       http.get('/equifax/**', () => {
         return HttpResponse.json(getRandomReportResponse());
       }),

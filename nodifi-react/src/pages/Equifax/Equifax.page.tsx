@@ -15,7 +15,7 @@ import { Box, Button, Stack, Tab, Typography } from '@mui/material';
 import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
 
 export const EquifaxPage = () => {
-  const [tabValue, setTabValue] = useState('1');
+  const [tabValue, setTabValue] = useState('2');
   const [open, close] = useModal(Modal.EquifaxEnableIntegrationModal);
   const { data: equifaxCheck, isSuccess: isEquifaxCheckSuccess } = useEquifaxCheck();
   const enableEquifax = useEquifaxEnable();

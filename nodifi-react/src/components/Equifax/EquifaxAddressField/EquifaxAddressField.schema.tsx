@@ -10,7 +10,7 @@ export const equifaxAddressFieldFormSchema = z.object({
   state: z.string(),
   postcode: z.string(),
   countryCode: z.string(),
-  unitNumber: z.string(),
+  unitNumber: z.string().optional(),
   type: z.nativeEnum(EquifaxEnumsAddressType).optional(),
   fullAddress: z.string().optional(),
 });

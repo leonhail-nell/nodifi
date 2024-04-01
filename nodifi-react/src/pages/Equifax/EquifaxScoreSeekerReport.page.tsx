@@ -37,7 +37,7 @@ export const EquifaxScoreSeekerReportPage = () => {
         <PageTitle title={'Score Seeker Report'} />
       </PageHeader>
       {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (
-        <EquifaxReportRunning name={reportData.fullName} />
+        <EquifaxReportRunning title={`Retrieving Equifax Score Seeker Report for  ${reportData.fullName}`} />
       )}
       {reportData?.status === EquifaxEnumsStatus.Complete && (
         <PageContent>
@@ -49,6 +49,7 @@ export const EquifaxScoreSeekerReportPage = () => {
           title={reportData?.failure?.title}
           message={reportData?.failure?.message ?? ''}
           code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
+          buttonProps={{ onClick: () => navigate(`/equifax/score-seeker`) }}
         />
       )}
     </PageContainer>

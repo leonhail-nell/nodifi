@@ -22,12 +22,12 @@ const meta = {
         defaultValues: {
           reportsApplyOptions: {
             accountTypeCode: 'AL',
-            scorecardIds: [
+            scorecardId: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
               EquifaxEnumsInterfaceScoreCard.Comprehensive,
               EquifaxEnumsInterfaceScoreCard.Negative,
             ],
-            consentAndReportOptions: [],
+            consentAndReport: [],
           },
         },
         resolver: zodResolver(reportsApplyOptionsSchema),
@@ -63,12 +63,12 @@ export const Drawer: Story = {
         defaultValues: {
           reportsApplyOptions: {
             accountTypeCode: 'AL',
-            scorecardIds: [
+            scorecardId: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
               EquifaxEnumsInterfaceScoreCard.Comprehensive,
               EquifaxEnumsInterfaceScoreCard.Negative,
             ],
-            consentAndReportOptions: [],
+            consentAndReport: [],
           },
         },
         resolver: zodResolver(reportsApplyOptionsSchema),

@@ -6,7 +6,7 @@ import {
   FieldWrapperProps,
   LayoutGridProps,
 } from '@/components';
-import { Button, FormHelperText } from '@mui/material';
+import { Button, FormHelperText, Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
@@ -64,11 +64,18 @@ export const EquifaxAddressField = ({
               }
             />
           )}
-          <FormHelperText id={'addressFieldHelper'} sx={{ margin: 0 }}>
-            <Button variant={'text'} color={'info'} size={'small'} onClick={() => setManualEntry(!manualEntry)}>
-              {manualEntry ? 'Show Autocomplete Address' : 'Show Manual Address'}
-            </Button>
-          </FormHelperText>
+          <Stack direction={'row'} spacing={2} alignItems={'center'}>
+            <FormHelperText id={'addressFieldHelper'} sx={{ margin: 0 }}>
+              <Button variant={'text'} color={'info'} size={'small'} onClick={() => setManualEntry(!manualEntry)}>
+                {manualEntry ? 'Show Autocomplete Address' : 'Show Manual Address'}
+              </Button>
+            </FormHelperText>
+            {!!rest.error && (
+              <FormHelperText error={!!rest.error} sx={{ margin: 0 }}>
+                {rest.errorMessage}
+              </FormHelperText>
+            )}
+          </Stack>
         </>
       )}
     />
