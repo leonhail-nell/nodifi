@@ -144,7 +144,8 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'dateOfBirth' => [
                 'required',
-                'date:Y-m-d',
+                'string',
+                'date_format:Y-m-d',
             ],
             'employerName' => [
                 'required',
