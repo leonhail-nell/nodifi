@@ -52,20 +52,18 @@ export const RoleTreeIndex: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/${AppId}/forms/role-tree`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree`, async () => {
         return HttpResponse.json(roleTree);
       }),
-      http.get(`applications/${AppId}/forms/role-tree/${Structure}`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree/${Structure}`, async () => {
         return HttpResponse.json(structure);
       }),
-      http.get(`applications/${AppId}/forms/businesses/161600741471924224`, async () => {
+      http.get(`/applications/${AppId}/forms/businesses/161600741471924224`, async () => {
         return HttpResponse.json(businessEntity);
       }),
     ],
   },
 };
-
-// [`/v2/applications/${AppId}/discovery/role-tree/${Structure}/${PrimaryBorrowerNode}/details`]
 
 export const RoleTreeBusinessNode: Story = {
   decorators: [
@@ -82,13 +80,13 @@ export const RoleTreeBusinessNode: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/${AppId}/forms/role-tree`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree`, async () => {
         return HttpResponse.json(roleTree);
       }),
-      http.get(`applications/${AppId}/forms/role-tree/${Structure}`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree/${Structure}`, async () => {
         return HttpResponse.json(structure);
       }),
-      http.get(`applications/${AppId}/forms/businesses/161600741471924224`, async () => {
+      http.get(`/applications/${AppId}/forms/businesses/161600741471924224`, async () => {
         return HttpResponse.json(businessEntity);
       }),
     ],
@@ -110,22 +108,22 @@ export const RoleTreePersonNode: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/${AppId}/forms/role-tree`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree`, async () => {
         return HttpResponse.json(roleTree);
       }),
-      http.get(`applications/${AppId}/forms/role-tree/161600741576781824`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree/161600741576781824`, async () => {
         return HttpResponse.json(personNode);
       }),
-      http.get(`applications/${AppId}/forms/people/addresses`, async () => {
+      http.get(`/applications/${AppId}/forms/people/addresses`, async () => {
         return HttpResponse.json(addresses);
       }),
-      http.get(`applications/${AppId}/forms/people`, async () => {
+      http.get(`/applications/${AppId}/forms/people`, async () => {
         return HttpResponse.json(people);
       }),
-      http.get(`applications/${AppId}/forms/people/161600741560004608`, async () => {
+      http.get(`/applications/${AppId}/forms/people/161600741560004608`, async () => {
         return HttpResponse.json(personDetails);
       }),
-      http.get(`applications/${AppId}/forms/people/161600741560004608/addresses`, async () => {
+      http.get(`/applications/${AppId}/forms/people/161600741560004608/addresses`, async () => {
         return HttpResponse.json(peopleAddress);
       }),
       http.get('/applications/cfd91ebf-c787-307b-adde-f460fea7c5f2/forms/role-tree/161600741576781824', async () => {
@@ -150,7 +148,7 @@ export const ConsolidatedGroupOverview: Story = {
   ],
   parameters: {
     mocks: [
-      http.get(`applications/${AppId}/forms/role-tree`, async () => {
+      http.get(`/applications/${AppId}/forms/role-tree`, async () => {
         return HttpResponse.json(roleTree);
       }),
     ],
