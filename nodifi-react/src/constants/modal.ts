@@ -21,4 +21,5 @@ export const Modal = {
   EquifaxEnableIntegrationModal: 'equifax-enable-integration-modal',
   ABNLookupDrawer: 'abn-lookup-drawer',
   ABNLookupBusinessDetails: 'abn-lookup-business-details-drawer',
+  AccountTwoFactorActionModal: 'account-two-factor-action-modal',
 } as const;
