@@ -154,6 +154,7 @@ it('should be able to list authenticated users groups', function () {
                             'address' => null,
                             'state' => null,
                             'suburb' => null,
+                            'mycrm-id' => null,
                         ],
                     ],
                 ],
@@ -199,6 +200,7 @@ it('should be able to list all groups', function () {
                             'address' => null,
                             'state' => null,
                             'suburb' => null,
+                            'mycrm-id' => null,
                         ],
                     ],
                     [
@@ -218,6 +220,7 @@ it('should be able to list all groups', function () {
                             'address' => null,
                             'state' => null,
                             'suburb' => null,
+                            'mycrm-id' => null,
                         ],
                     ],
                 ],

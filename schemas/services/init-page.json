@@ -301,6 +301,9 @@
                     "two-factor-confirmed": {
                       "type": "integer",
                       "enum": [1, 0]
+                    },
+                    "mycrm-id": {
+                      "type": ["string", "null"]
                     }
                   }
                 }
@@ -534,6 +537,9 @@
                             "type": ["null", "string"]
                           },
                           "state": {
+                            "type": ["null", "string"]
+                          },
+                          "mycrm-id": {
                             "type": ["null", "string"]
                           }
                         }

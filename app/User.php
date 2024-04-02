@@ -85,7 +85,7 @@ class User extends Authenticatable implements LodataReadonly
      * @var array
      */
     protected $fillable = [
-        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed', 'phone',
+        'active', 'username', 'email', 'password', 'first_name', 'last_name', 'preferred_name', 'state', 'two_factor_confirmed', 'phone', 'mycrm_id',
     ];
 
     /**
@@ -116,6 +116,7 @@ class User extends Authenticatable implements LodataReadonly
         'phone' => 'string',
         'remember_token' => 'string',
         'default_group_id' => 'string',
+        'mycrm_id' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

@@ -68,7 +68,13 @@
 				    "string",
 				    "null"
 				  ]
-        }
+        		},
+				"mycrm_id": {
+				  "type": [
+				    "string",
+				    "null"
+				  ]
+        		}
 			}
 		},
 		"relationships": {

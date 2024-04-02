@@ -62,6 +62,7 @@ class Group extends Model implements LodataReadonly
         'group_type',
         'can_own_applications',
         'settings',
+        'mycrm_id',
     ];
 
     protected $hidden = [
@@ -88,6 +89,7 @@ class Group extends Model implements LodataReadonly
         'updated_at' => 'datetime',
         'settings' => GroupSettingsData::class,
         'crm' => Crm::class,
+        'mycrm_id' => 'string',
     ];
 
     /*
