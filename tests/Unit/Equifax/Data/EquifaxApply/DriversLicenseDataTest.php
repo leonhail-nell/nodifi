@@ -13,3 +13,16 @@ it('maps drivers license data correctly', function () {
     expect(DriversLicenseData::from(new FakeEquifaxApplyRequest))
         ->number->toBe('758811G');
 });
+
+it('maps null drivers license', function (?string $driversLicenceNumber) {
+    expect(DriversLicenseData::from(new FakeEquifaxApplyRequest([
+        'driversLicenceNumber' => $driversLicenceNumber,
+    ]))->toArray())
+        ->toEqual([
+            'ved:number' => null,
+        ]);
+})->with([
+    'Null input' => [null],
+    'Empty input' => [''],
+    'Only whitespace' => [' '],
+]);

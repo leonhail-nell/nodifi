@@ -14,13 +14,13 @@ class EmployerData extends Data
     public function __construct(
         #[Hidden]
         public EmploymentType $type,
-        public string $name,
+        public ?string $name = null,
     ) {
     }
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['name'] = $properties['employerName'];
+        $properties['name'] = trim($properties['employerName'] ?? '') ?: null;
         $properties['type'] = EmploymentType::Current;
 
         return $properties;

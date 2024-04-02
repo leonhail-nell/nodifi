@@ -8,6 +8,8 @@ use App\Data\Data;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CountryCode;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
+use App\Equifax\Enums\State;
+use App\Equifax\Enums\StreetType;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\Hidden;
 
@@ -17,19 +19,27 @@ class AddressData extends Data
         #[Hidden]
         public AddressType $type,
         public ?string $unitNumber,
-        public string $streetNumber,
+        public ?string $streetNumber,
         public string $streetName,
-        public string $streetType,
+        public ?StreetType $streetType,
         public string $suburb,
-        public string $state,
-        public string $postcode,
+        public State $state,
+        public ?string $postcode,
         public CountryCode $countryCode,
     ) {
+        if (blank($unitNumber)) {
+            $this->unitNumber = null;
+        }
+
+        if (blank($postcode)) {
+            $this->postcode = null;
+        }
     }
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
         $properties['countryCode'] = CountryCodeType::from($properties['countryCode'])->toCode();
+        $properties['streetType'] = trim($properties['streetType'] ?? '') ?: null;
 
         return $properties;
     }

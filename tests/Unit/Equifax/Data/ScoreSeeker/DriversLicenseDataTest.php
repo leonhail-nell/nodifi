@@ -15,3 +15,16 @@ it('maps drivers license data correctly', function () {
 
         ->driversLicenceNumber->toBe('758811G');
 });
+
+it('maps null drivers license', function (?string $driversLicenceNumber) {
+    expect(DriversLicenseData::from(new FakeScoreSeekerRequest([
+        'driversLicenceNumber' => $driversLicenceNumber,
+    ]))->toArray())
+        ->toEqual([
+            'scor:number' => null,
+        ]);
+})->with([
+    'Null input' => [null],
+    'Empty input' => [''],
+    'Only whitespace' => [' '],
+]);

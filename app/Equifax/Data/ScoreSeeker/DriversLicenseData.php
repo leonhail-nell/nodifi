@@ -11,7 +11,10 @@ class DriversLicenseData extends Data
 {
     public function __construct(
         #[MapOutputName('scor:number')]
-        public string $driversLicenceNumber,
+        public ?string $driversLicenceNumber = null,
     ) {
+        if (blank($driversLicenceNumber)) {
+            $this->driversLicenceNumber = null;
+        }
     }
 }

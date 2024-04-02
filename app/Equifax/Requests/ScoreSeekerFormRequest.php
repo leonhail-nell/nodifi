@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Requests;
 
+use App\ApplicationForms\Rules\Ruleset;
 use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
@@ -47,94 +48,52 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'array',
             ],
-            'currentAddress.unitNumber' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-            'currentAddress.streetNumber' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-            'currentAddress.streetName' => [
-                'required',
-                'string',
-                'max:255',
-            ],
+            ...Ruleset::address('currentAddress.'),
             'currentAddress.streetType' => [
-                'required',
-                new Enum(StreetType::class),
-            ],
-            'currentAddress.suburb' => [
-                'required',
-                'string',
-                'max:255',
+                'nullable',
+                Rule::enum(StreetType::class),
             ],
             'currentAddress.state' => [
                 'required',
-                new Enum(State::class),
-            ],
-            'currentAddress.postcode' => [
-                'required',
-                'string',
-                'max:4',
+                Rule::enum(State::class),
             ],
             'currentAddress.countryCode' => [
                 'required',
-                new Enum(CountryCodeType::class),
+                Rule::enum(CountryCodeType::class),
             ],
             'currentAddress.type' => [
                 'required',
-                new Enum(AddressType::class),
+                Rule::enum(AddressType::class),
             ],
             'previousAddress' => [
                 'sometimes',
                 'array',
             ],
+            ...Ruleset::address('previousAddress.'),
             'previousAddress.unitNumber' => [
-                'sometimes',
                 'nullable',
-                'string',
-            ],
-            'previousAddress.streetNumber' => [
-                'sometimes',
-                'string',
-                'max:255',
-            ],
-            'previousAddress.streetName' => [
-                'sometimes',
                 'string',
                 'max:255',
             ],
             'previousAddress.streetType' => [
                 'sometimes',
-                new Enum(StreetType::class),
-            ],
-            'previousAddress.suburb' => [
-                'sometimes',
-                'string',
-                'max:255',
+                'nullable',
+                Rule::enum(StreetType::class),
             ],
             'previousAddress.state' => [
                 'sometimes',
-                new Enum(State::class),
-            ],
-            'previousAddress.postcode' => [
-                'sometimes',
-                'string',
-                'max:4',
+                Rule::enum(State::class),
             ],
             'previousAddress.countryCode' => [
                 'sometimes',
-                new Enum(CountryCodeType::class),
+                Rule::enum(CountryCodeType::class),
             ],
             'previousAddress.type' => [
                 'sometimes',
-                new Enum(AddressType::class),
+                Rule::enum(AddressType::class),
             ],
             'driversLicenceNumber' => [
-                'required',
+                'nullable',
                 'string',
                 'max:50',
             ],
@@ -148,7 +107,7 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
                 'date_format:Y-m-d',
             ],
             'employerName' => [
-                'required',
+                'nullable',
                 'string',
                 'max:100',
             ],

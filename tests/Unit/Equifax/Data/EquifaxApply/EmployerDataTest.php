@@ -16,3 +16,18 @@ it('maps employer data correctly', function () {
         ->name->toBe('DATA FISH PTY LTD')
         ->type->toBe(EmploymentType::Current);
 });
+
+it('maps null employer data', function (?string $employerName) {
+    $request = new FakeEquifaxApplyRequest([
+        'employerName' => $employerName,
+    ]);
+
+    expect(EmployerData::from($request->only('employerName'))->toArray())
+        ->toMatchArray([
+            'ved:name' => null,
+        ]);
+})->with([
+    'Null input' => [null],
+    'Empty input' => [''],
+    'Only whitespace' => [' '],
+]);

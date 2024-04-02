@@ -40,21 +40,29 @@ it('maps address data with previous and current address', function () {
         ->address->toContainOnlyInstancesOf(AddressData::class);
 });
 
-it('allows null unit number', function () {
+it('maps address data with nullable values', function (?string $value) {
     $request = new FakeScoreSeekerRequest([
         'currentAddress' => [
-            'unitNumber' => null,
+            'unitNumber' => $value,
             'streetNumber' => '4',
             'streetName' => 'Hunstman',
-            'streetType' => StreetType::Centre->value,
+            'streetType' => $value,
             'suburb' => 'Pyrmont',
             'state' => State::NewSouthWales->value,
-            'postcode' => '2011',
+            'postcode' => $value,
             'countryCode' => CountryCodeType::Australia->value,
             'type' => AddressType::Current->value,
         ],
     ]);
 
-    expect(AddressesData::from($request)->address->first())
-        ->unitNumber->toBeNull();
-});
+    expect(AddressesData::from($request)->address->first()->toArray())
+        ->toMatchArray([
+            'scor:unit-number' => null,
+            'scor:street-type' => null,
+            'scor:postcode' => null,
+        ]);
+})->with([
+    'Null input' => [null],
+    'Empty input' => [''],
+    'Only whitespace' => [' '],
+]);

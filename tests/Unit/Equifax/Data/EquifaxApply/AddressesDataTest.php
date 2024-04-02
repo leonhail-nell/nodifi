@@ -6,6 +6,9 @@ use App\Equifax\Data\EquifaxApply\Address\AddressData;
 use App\Equifax\Data\EquifaxApply\Address\AddressesData;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CountryCode;
+use App\Equifax\Enums\FormRequest\CountryCodeType;
+use App\Equifax\Enums\State;
+use App\Equifax\Enums\StreetType;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
 
@@ -24,9 +27,9 @@ it('maps address data without previous address', function () {
         ->unitNumber->toBe('12')
         ->streetNumber->toBe('4')
         ->streetName->toBe('Hunstman')
-        ->streetType->toBe('CTR')
+        ->streetType->toBe(StreetType::Centre)
         ->suburb->toBe('Pyrmont')
-        ->state->toBe('NSW')
+        ->state->toBe(State::NewSouthWales)
         ->postcode->toBe('2011')
         ->countryCode->toBe(CountryCode::Australia);
 });
@@ -40,3 +43,30 @@ it('maps address data with previous and current address', function () {
         ->and($dto->address->last())
         ->type->toBe(AddressType::Previous);
 });
+
+it('maps address data with nullable values', function (?string $value) {
+    $request = new FakeEquifaxApplyRequest([
+        'currentAddress' => [
+            'unitNumber' => $value,
+            'streetNumber' => '4',
+            'streetName' => 'Hunstman',
+            'streetType' => $value,
+            'suburb' => 'Pyrmont',
+            'state' => State::NewSouthWales->value,
+            'postcode' => $value,
+            'countryCode' => CountryCodeType::Australia->value,
+            'type' => AddressType::Current->value,
+        ],
+    ]);
+
+    expect(AddressesData::from($request)->address->first()->toArray())
+        ->toMatchArray([
+            'ved:unit-number' => null,
+            'ved:street-type' => null,
+            'ved:postcode' => null,
+        ]);
+})->with([
+    'Null input' => [null],
+    'Empty input' => [''],
+    'Only whitespace' => [' '],
+]);

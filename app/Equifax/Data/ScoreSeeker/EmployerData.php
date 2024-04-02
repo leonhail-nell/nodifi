@@ -12,8 +12,11 @@ class EmployerData extends Data
 {
     public function __construct(
         #[MapOutputName('scor:name')]
-        public string $employerName,
+        public ?string $employerName = null,
     ) {
+        if (blank($employerName)) {
+            $this->employerName = null;
+        }
     }
 
     public function with(): array

@@ -22,19 +22,27 @@ class AddressData extends Data
         #[Hidden]
         public AddressType $type,
         public ?string $unitNumber,
-        public string $streetNumber,
+        public ?string $streetNumber,
         public string $streetName,
-        public StreetType $streetType,
+        public ?StreetType $streetType,
         public string $suburb,
         public State $state,
-        public string $postcode,
+        public ?string $postcode,
         public CountryCode $countryCode,
     ) {
+        if (blank($unitNumber)) {
+            $this->unitNumber = null;
+        }
+
+        if (blank($postcode)) {
+            $this->postcode = null;
+        }
     }
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
         $properties['countryCode'] = CountryCodeType::from($properties['countryCode'])->toCode();
+        $properties['streetType'] = StreetType::tryFrom($properties['streetType'] ?? '');
 
         return $properties;
     }
