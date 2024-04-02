@@ -135,7 +135,7 @@ export const EquifaxNewApplyReportPage = () => {
         requestError ? (
           <EquifaxReportError
             title={requestError.statusText}
-            message={requestError?.data?.message.join(', ') ?? ''}
+            message={requestError?.data?.message.toString() ?? ''}
             code={requestError.status}
             buttonProps={{
               onClick: () => {

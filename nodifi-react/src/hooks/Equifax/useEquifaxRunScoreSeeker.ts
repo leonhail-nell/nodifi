@@ -6,6 +6,7 @@ import {
   TypeOfEquifaxEnumsFormRequestScoreSeekerReportType,
 } from '@/types/enums';
 import { useMutation } from '@tanstack/react-query';
+import { format } from 'date-fns';
 
 interface RunScoreSeekerRequest {
   reportType: TypeOfEquifaxEnumsFormRequestScoreSeekerReportType;
@@ -20,7 +21,7 @@ interface RunScoreSeekerRequest {
   gender?: string;
   driversLicenceNumber?: string;
   employerName?: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: Date | string;
   currentAddress?: EquifaxAddressFieldFormSchemaType;
   previousAddress?: EquifaxAddressFieldFormSchemaType;
 }
@@ -30,7 +31,11 @@ export const useEquifaxRunScoreSeeker = () => {
 
   return useMutation({
     mutationKey: ['createEquifaxScoreSeeker'],
-    mutationFn: async (data: RunScoreSeekerRequest) =>
-      client.post<App.Equifax.Data.EquifaxReportData, RunScoreSeekerRequest>(`equifax/score-seeker`, data),
+    mutationFn: async (data: RunScoreSeekerRequest) => {
+      return client.post<App.Equifax.Data.EquifaxReportData, RunScoreSeekerRequest>(`equifax/score-seeker`, {
+        ...data,
+        dateOfBirth: data.dateOfBirth ? format(data.dateOfBirth, 'yyyy-MM-dd') : undefined,
+      });
+    },
   });
 };

@@ -2,6 +2,7 @@ import { EquifaxAddressFieldFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
 import { TypeOfEquifaxReportMethodEnum } from '@/types';
 import { useMutation } from '@tanstack/react-query';
+import { format } from 'date-fns';
 
 interface RunApplyReportResquest {
   accountTypeCode: string;
@@ -16,7 +17,7 @@ interface RunApplyReportResquest {
   gender?: string;
   driversLicenceNumber?: string;
   employerName?: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: Date | string;
   currentAddress?: EquifaxAddressFieldFormSchemaType;
   previousAddress?: EquifaxAddressFieldFormSchemaType;
 }
@@ -26,7 +27,11 @@ export const useEquifaxApplyReport = () => {
 
   return useMutation({
     mutationKey: ['applyEquifaxReport'],
-    mutationFn: async (data: RunApplyReportResquest) =>
-      client.post<App.Equifax.Data.EquifaxReportData, RunApplyReportResquest>(`equifax/apply`, data),
+    mutationFn: async (data: RunApplyReportResquest) => {
+      return client.post<App.Equifax.Data.EquifaxReportData, RunApplyReportResquest>(`equifax/apply`, {
+        ...data,
+        dateOfBirth: data.dateOfBirth ? format(data.dateOfBirth, 'yyyy-MM-dd') : undefined,
+      });
+    },
   });
 };

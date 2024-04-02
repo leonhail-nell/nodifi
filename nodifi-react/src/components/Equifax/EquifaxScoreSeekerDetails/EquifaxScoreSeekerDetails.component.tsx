@@ -6,11 +6,13 @@ import { format } from 'date-fns';
 export interface EquifaxScoreSeekerDetailsProps {
   data: App.Equifax.Data.ScoreSeeker.Responses.ScoreSeekerData & {
     accountType?: App.Equifax.Data.ConsumerAccountType;
+    address?: string;
+    fullname?: string;
   };
 }
 
 export const EquifaxScoreSeekerDetails = ({
-  data: { reportType, accountType, enquiryAmount, scorecard, fileNumber, user, dateCreated },
+  data: { reportType, accountType, enquiryAmount, scorecard, fileNumber, user, dateCreated, address, fullname },
 }: EquifaxScoreSeekerDetailsProps) => {
   return (
     <Stack spacing={2}>
@@ -24,8 +26,16 @@ export const EquifaxScoreSeekerDetails = ({
       </LayoutGrid>
 
       <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 2 }}>
+        <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
+          <Typography variant="h4">Request Details</Typography>
+        </LayoutGridItem>
+        <KeyValue keyText={'Name'} valueText={fullname} />
+        <KeyValue keyText={'Address'} valueText={address} />
+      </LayoutGrid>
+
+      <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 2 }}>
         <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <Typography variant="h4">Details</Typography>
+          <Typography variant="h4">Results</Typography>
         </LayoutGridItem>
       </LayoutGrid>
       {scorecard.scores.map((card) => (
