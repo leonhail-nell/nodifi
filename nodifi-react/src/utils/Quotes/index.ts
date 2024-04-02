@@ -171,8 +171,8 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
         bankruptcyClaimed: !!data.previousBankrupt,
         incomeVerificationMethod:
           data.businessIncomeVerificationMethod as TypeOfNodifiEnumValuesIncomeVerificationMethod,
-        abnRegisteredDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
-        gstRegistrationDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
+        abnRegisteredDate: data.abnRegisteredTerm ? new Date(data.abnRegisteredTerm) : (undefined as unknown as Date),
+        gstRegistrationDate: data.gstRegisteredTerm ? new Date(data.gstRegisteredTerm) : (undefined as unknown as Date),
         isGstRegistered: !!data.gstRegisteredTerm,
         hasCreditScore: !!data.creditScore,
         creditScore: data.creditScore,
@@ -245,7 +245,9 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     assetYear: data.assetInformation.yearOfManufacture,
     businessIncomeVerificationMethod: data.applicantSituationCommercial.incomeVerificationMethod,
     abnRegisteredTerm: data.applicantSituationCommercial.abnRegisteredDate,
-    gstRegisteredTerm: data.applicantSituationCommercial.gstRegistrationDate,
+    gstRegisteredTerm: data.applicantSituationCommercial.isGstRegistered
+      ? data.applicantSituationCommercial.gstRegistrationDate
+      : undefined,
     purchasePrice: data.loanRequirements.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
     deposit: data.loanRequirements.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,
     tradeInValue: data.loanRequirements.tradeInValue ? maskitoParseNumber(data.loanRequirements.tradeInValue) : 0,
