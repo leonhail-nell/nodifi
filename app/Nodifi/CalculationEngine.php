@@ -52,10 +52,6 @@ abstract class CalculationEngine
             'businesses' => fn ($q) => $q->with('childParts', 'parentParts'),
         ]);
 
-        $application->forceFill([
-            'type' => null,
-        ])->save();
-
         // Create a calculation record in the database.
         $calculation = $application->calculation()->forceCreate([
             'application_type' => $application->applicationType(),
@@ -65,10 +61,6 @@ abstract class CalculationEngine
             'app_loan_type' => $application->appLoanType(),
             'application_name' => $application->applicationName(),
         ]);
-
-        $application->forceFill([
-            'type' => $calculation->application_type,
-        ])->save();
 
         return $calculation;
     }

@@ -111,6 +111,10 @@ class AppConvertService extends Service
 
         $this->updateApplicationApplicants($application, $application->loan);
 
+        $application->forceFill([
+            'type' => ApplicationType::from($this->data('data.application-type')),
+        ])->save();
+
         $this->calculate($application);
 
         $this->resetStepStatuses($application);

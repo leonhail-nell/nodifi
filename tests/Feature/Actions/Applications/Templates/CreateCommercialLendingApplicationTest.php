@@ -8,6 +8,7 @@ use App\Actions\Applications\Templates\CreateCommercialLendingApplication;
 use App\Enums\YesNo;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Http\Requests\Pages\Applications\CreateApplicationTemplateRequest;
+use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Loan;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
@@ -33,13 +34,18 @@ describe(CreateCommercialLendingApplication::class, function () {
         $application = app(CreateCommercialLendingApplication::class)->__invoke($request);
 
         expect($application)
-            ->type->toBe(ApplicationType::commercialLending())
+            ->type->value->toBe(ApplicationType::commercialLending()->value)
+            ->applicationType()->toBe(ApplicationType::commercialLending()->value)
             ->owner_user_id->toBe($actor->id)
             ->group_id->toBe($actor->groups->first()->id)
             ->loan->kind_id->toBe(Loan::company()->value)
             ->loan->loan_type->toBe(LoanType::unknown()->value)
             ->loan->finance_for_business_purposes->toBe(YesNo::Yes->value)
             ->parts->toBeEmpty();
+
+        expect(Application::first())
+            ->type->value->toBe(ApplicationType::commercialLending()->value)
+            ->applicationType()->toBe(ApplicationType::commercialLending()->value);
 
         Event::assertDispatched(ApplicationCreated::class);
     });
