@@ -6,7 +6,7 @@ namespace App\ApplicationForms\RoleTree\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
@@ -22,18 +22,15 @@ class RoleTreeData extends Data
 
     public static function fromApplication(Application $application): self
     {
+        $partTree = PartTree::make($application);
+
         return new static(
-            hasConsolidatedGroup: $application->loan->hasConsolidatedGroup(),
-            consolidatedGroupName: $application->loan->consolidated_group_name,
-            structures: NodeData::collection($application
-                ->loan
-                ->childParts
-                ->filter(fn ($part) => in_array($part->kind_type, [
-                    Kinds\Part::applicant(),
-                    Kinds\Part::specialPurposeVehicle(),
-                ]))
-                ->values()
-            )
+            hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
+            consolidatedGroupName: $partTree->consolidatedGroupName(),
+            structures: NodeData::collection([
+                $partTree->primaryStructure(),
+                ...$partTree->specialPurposeVehicles(),
+            ])
         );
     }
 }

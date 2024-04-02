@@ -40,7 +40,7 @@ describe(GetPeopleController::class, function () {
             ->assertForbidden();
     });
 
-    it('returns orphaned people', function () {
+    it('returns available people', function () {
         $this->application->people()->saveMany(
             Person::factory()->createMany(2)
         );
@@ -58,7 +58,7 @@ describe(GetPeopleController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json())
-                    ->toHaveCount(2);
+                    ->toHaveCount(6);
 
                 expect($response)
                     ->toHaveDataStructureInCollection(PersonEntityData::class);

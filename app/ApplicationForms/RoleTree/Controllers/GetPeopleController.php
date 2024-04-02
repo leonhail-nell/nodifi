@@ -18,8 +18,6 @@ class GetPeopleController
     #[Response(PersonEntityData::class)]
     public function __invoke(Application $application)
     {
-        return PersonEntityData::collection(
-            $application->people()->orphaned()->get()
-        );
+        return PersonEntityData::collection($application->people);
     }
 }

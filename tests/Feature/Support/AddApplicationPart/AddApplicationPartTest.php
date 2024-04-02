@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
 use App\Nodifi\Enum\Kinds;
@@ -230,5 +231,34 @@ it('can set the part priority', function () {
         $child->id,
         Kinds\Part::referencePersonal(),
         999
+    );
+});
+
+it('can find the tree root when a part has multiple parents', function () {
+    $parent = Person::factory()->create();
+    $child = Person::factory()->create();
+
+    $parent->parentParts()->save(Part::factory()->make());
+
+    AddApplicationPart::make($this->application)
+        ->add($parent)
+        ->toLoan()
+        ->as(Kinds\Part::keyContact())
+        ->save();
+
+    $part = AddApplicationPart::make($this->application)
+        ->add($child)
+        ->to($parent)
+        ->as(Kinds\Part::referencePersonal())
+        ->save();
+
+    $this->assertPart(
+        $this->application,
+        $part,
+        'people',
+        $parent->id,
+        'people',
+        $child->id,
+        Kinds\Part::referencePersonal(),
     );
 });

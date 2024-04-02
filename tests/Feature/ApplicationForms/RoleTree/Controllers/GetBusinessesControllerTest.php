@@ -40,7 +40,7 @@ describe(GetBusinessesController::class, function () {
             ->assertForbidden();
     });
 
-    it('returns orphaned businesses', function () {
+    it('returns available businesses', function () {
         $this->application->businesses()->saveMany(
             Business::factory()->trust()->createMany(2)
         );
@@ -58,7 +58,7 @@ describe(GetBusinessesController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json())
-                    ->toHaveCount(2);
+                    ->toHaveCount(6);
 
                 expect($response)
                     ->toHaveDataStructureInCollection(BusinessEntityData::class);

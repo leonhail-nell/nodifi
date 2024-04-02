@@ -41,7 +41,8 @@ class AddApplicationPart
     public function save(): Part
     {
         return $this
-            ->parentIsInPartTree()
+            ->ensureNotCyclicDependency()
+            ->ensureParentIsInPartTree()
             ->addParentToApplication()
             ->addChildToApplication()
             ->handleSave();
@@ -109,7 +110,17 @@ class AddApplicationPart
         );
     }
 
-    private function parentIsInPartTree(): self
+    private function ensureNotCyclicDependency(): self
+    {
+        throw_if(
+            $this->isCyclicDependency($this->parent),
+            AddApplicationPartException::addingCyclicDependency()
+        );
+
+        return $this;
+    }
+
+    private function ensureParentIsInPartTree(): self
     {
         $loan = $this->findTreeRoot($this->parent);
 
@@ -139,7 +150,24 @@ class AddApplicationPart
         return match (true) {
             $model instanceof Loan => $model,
             is_null($model) => null,
-            default => $this->findTreeRoot($model->parentParts->first()?->parent),
+            default => $model->parentParts->reduce(
+                fn ($acc, $part) => $acc instanceof Loan
+                    ? $acc
+                    : $this->findTreeRoot($part->parent),
+                null
+            ),
+        };
+    }
+
+    private function isCyclicDependency(Model $model): bool
+    {
+        return match (true) {
+            $model->id === $this->child->id => true,
+            is_null($model) || is_null($model->parentParts) => false,
+            default => $model->parentParts->reduce(
+                fn ($acc, $part) => $acc || (filled($part->parent) && $this->isCyclicDependency($part->parent)),
+                false
+            ),
         };
     }
 }

@@ -18,8 +18,6 @@ class GetBusinessesController
     #[Response(BusinessEntityData::class)]
     public function __invoke(Application $application)
     {
-        return BusinessEntityData::collection(
-            $application->businesses()->orphaned()->get()
-        );
+        return BusinessEntityData::collection($application->businesses);
     }
 }

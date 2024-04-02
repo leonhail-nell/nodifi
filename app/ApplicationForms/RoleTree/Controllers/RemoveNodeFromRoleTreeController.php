@@ -8,6 +8,7 @@ use App\ApplicationForms\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
@@ -30,7 +31,7 @@ class RemoveNodeFromRoleTreeController extends Controller
             ])
         );
 
-        $part->delete();
+        PartTree::make($application)->remove($part);
 
         return response()->noContent();
     }

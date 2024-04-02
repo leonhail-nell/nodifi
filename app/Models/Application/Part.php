@@ -134,4 +134,9 @@ class Part extends Model
     {
         return $this->kind_type === PartKind::applicant();
     }
+
+    public function isKeyContact(): bool
+    {
+        return $this->kind_type === PartKind::keyContact();
+    }
 }

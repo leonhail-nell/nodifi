@@ -7,6 +7,7 @@ namespace App\ApplicationForms\CreditPapers\Data\Responses;
 use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Data\Data;
 use App\Models\Application\Application;
+use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
@@ -21,13 +22,11 @@ class BusinessAndFacilityDetailsData extends Data
 
     public static function fromApplication(Application $application): self
     {
+        $partTree = PartTree::make($application);
+
         return new static(
-            applicationHasConsolidatedGroup: $application->loan->hasConsolidatedGroup(),
-            availableBusinesses: BusinessData::collection($application
-                ->businesses()
-                ->attached()
-                ->get()
-            )
+            applicationHasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
+            availableBusinesses: BusinessData::collection($partTree->businesses())
         );
     }
 }
