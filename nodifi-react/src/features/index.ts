@@ -4,6 +4,7 @@ export * from './BASCalculator';
 export * from './BrokerHub';
 export * from './BrokerageAndOriginationFeeInvoice';
 export * from './CommercialLending';
+export * from './CreateCreditPaper';
 export * from './Equifax';
 export * from './Expenses';
 export * from './GlassGuide';

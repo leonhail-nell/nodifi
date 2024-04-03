@@ -1,5 +1,5 @@
 import { NavigationItem } from '@/components';
-import { ApplicationListItems, ConsolidatedGroupNavigationItems, NodeListItems } from '@/constants';
+import { ApplicationNavigationItems, ConsolidatedGroupNavigationItems, NodeNavigationItems } from '@/constants';
 import { useNavigationContext } from '@/providers';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
@@ -29,7 +29,7 @@ const ApplicationList = () => {
 
   return (
     <List>
-      {ApplicationListItems[application.applicationType]?.map((item, index) => (
+      {ApplicationNavigationItems(application.applicationType).map((item, index) => (
         <NavLink key={index} to={item.route} relative="path">
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>
@@ -48,11 +48,11 @@ const NodeList = () => {
     [node?.id, structure?.id]
   );
 
-  if (!application || !node || !NodeListItems[application.type]) return null;
+  if (!application || !application.applicationType || !node) return null;
 
   return (
     <List>
-      {NodeListItems[application?.type]?.[node.entity.parentKind.id]?.map((item, index) => (
+      {NodeNavigationItems(application?.applicationType, node.entity.parentKind.id).map((item, index) => (
         <NavLink key={index} to={createPath(item.route)}>
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>

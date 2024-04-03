@@ -31,6 +31,7 @@ use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleUsersController;
+use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
@@ -241,6 +242,7 @@ Route::middleware([
         Route::prefix('users')->name('users.')->group(function () {
             Route::get('current-user', CurrentUser::class)->name('current-user');
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
+            Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
         });
 
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');

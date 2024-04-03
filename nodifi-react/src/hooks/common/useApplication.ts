@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 export const useApplication = (application?: string) => {
   const { client } = useHttpClientContext();
@@ -14,5 +14,20 @@ export const useApplication = (application?: string) => {
     queryKey: ['getApplication', application],
     queryFn: () => client.get(`applications/${application}`),
     enabled: !!application,
+  });
+};
+
+type CreateApplicationRequest = {
+  owner_user_id: string;
+  group_id: string;
+  template: string;
+};
+
+export const useCreateApplication = () => {
+  const { client } = useHttpClientContext();
+
+  return useMutation({
+    mutationFn: ({ ...data }: CreateApplicationRequest) =>
+      client.post<App.Data.Applications.ApplicationData, CreateApplicationRequest>(`applications`, data),
   });
 };

@@ -4,9 +4,9 @@ export interface ApplicationOwnerProps {
   fieldBreakpoints?: LayoutGridProps;
   otherUserFieldBreakpoints?: LayoutGridProps;
   groups: App.Data.Groups.GroupListData[];
-  currentUserId: string;
+  currentUser?: App.Data.UserData;
   groupsFetching?: boolean;
   users: App.Data.UserListData[];
   usersFetching?: boolean;
-  onSkip?: (value: boolean) => void;
+  onSkip?: () => void;
 }

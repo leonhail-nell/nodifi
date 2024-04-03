@@ -1,0 +1,1 @@
+export * from './CreateCreditPaper.component';

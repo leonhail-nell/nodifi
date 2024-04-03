@@ -7,6 +7,7 @@ import {
   CalculatorIcon,
   ChatBubbleLeftEllipsisIcon,
   CheckBadgeIcon,
+  ClipboardIcon,
   DocumentTextIcon,
   FolderIcon,
   HomeIcon,
@@ -59,6 +60,14 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
         },
         {
           id: '2-2',
+          href: '/credit-paper/create',
+          linkElement: Link,
+          label: 'Credit Paper',
+          children: [],
+          icon: ClipboardIcon,
+        },
+        {
+          id: '2-3',
           href: route('inertia.tickflick.index'),
           linkElement: Link,
           label: 'Tick n Flick',
@@ -67,7 +76,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           visible: features.selectTickNFlick(user),
         },
         {
-          id: '2-3',
+          id: '2-4',
           href: route('inertia.scenarios.create'),
           linkElement: Link,
           label: 'Scenario',

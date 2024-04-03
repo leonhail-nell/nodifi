@@ -1,5 +1,6 @@
 export * from './useAbnNameSearch';
 export * from './useAbnSearch';
+export * from './useAccessibleGroups';
 export * from './useAccessibleUsers';
 export * from './useAddressAutocomplete';
 export * from './useAddressDetails';

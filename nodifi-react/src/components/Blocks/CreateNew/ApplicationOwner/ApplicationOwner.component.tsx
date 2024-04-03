@@ -1,7 +1,7 @@
 import { ApplicationOwnerProps, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { Owner } from '@/constants';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { ApplicationOwnerSchemaType } from './ApplicationOwner.schema';
 
@@ -9,7 +9,7 @@ export const ApplicationOwner = ({
   fieldBreakpoints = { xs: 6 },
   otherUserFieldBreakpoints = { xs: 12 },
   onSkip,
-  currentUserId,
+  currentUser,
   groups,
   groupsFetching = false,
   users,
@@ -22,33 +22,10 @@ export const ApplicationOwner = ({
     formState: { errors },
   } = useFormContext<ApplicationOwnerSchemaType>();
 
-  const [groupInput, setGroupInput] = useState('');
-  const [userInput, setUserInput] = useState('');
-
-  const groupId = watch('groupId');
-  const ownerId = watch('ownerId');
   const owner = watch('owner');
 
   const singleGroup = useMemo(() => groups?.length === 1, [groups]);
   const singleUser = useMemo(() => users?.length === 1, [users]);
-  const filteredGroups = useMemo(
-    () =>
-      groups?.filter(
-        (group) =>
-          group.name.toLocaleLowerCase().includes(groupInput.toLocaleLowerCase()) ||
-          group.slug.toLocaleLowerCase().includes(groupInput.toLocaleLowerCase())
-      ),
-    [groupInput, groups]
-  );
-  const filteredUsers = useMemo(
-    () =>
-      users?.filter(
-        (user) =>
-          user.name.toLocaleLowerCase().includes(userInput.toLocaleLowerCase()) ||
-          user.email.toLocaleLowerCase().includes(userInput.toLocaleLowerCase())
-      ),
-    [userInput, users]
-  );
   const hideBlock = useMemo(() => singleGroup && singleUser, [singleGroup, singleUser]);
 
   useEffect(() => {
@@ -59,18 +36,25 @@ export const ApplicationOwner = ({
       setValue('ownerId', users?.at(0)?.id ?? '', { shouldValidate: true });
       setValue('owner', Owner.Me, { shouldValidate: true });
     }
-    if (groupId && ownerId) {
-      onSkip?.(true);
+    if (singleGroup && singleUser) {
+      onSkip?.();
     }
-  }, [singleGroup, singleUser, setValue, users, groups, groupId, ownerId, onSkip]);
+  }, [singleGroup, singleUser, setValue, users, groups, onSkip]);
 
   useEffect(() => {
-    if (owner === Owner.Me) {
-      setValue('ownerId', currentUserId, { shouldValidate: true });
+    if (owner === Owner.Me && currentUser?.id) {
+      setValue('ownerId', currentUser.id, { shouldValidate: true });
     } else if (owner === Owner.OtherUser) {
-      setValue('groupId', '');
+      setValue('groupId', '', { shouldValidate: true });
+      setValue('ownerId', '', { shouldValidate: true });
     }
-  }, [owner, setValue, currentUserId]);
+  }, [owner, setValue, currentUser]);
+
+  useEffect(() => {
+    if (currentUser?.defaultGroup?.id) {
+      setValue('groupId', currentUser.defaultGroup.id, { shouldValidate: true });
+    }
+  }, [currentUser, setValue]);
 
   if (hideBlock) return null;
 
@@ -105,18 +89,14 @@ export const ApplicationOwner = ({
                 <Controller
                   control={control}
                   name="groupId"
-                  render={({ field: { onChange, value } }) => (
+                  render={({ field: { value, onChange } }) => (
                     <Autocomplete
                       isOptionEqualToValue={(option, value) => option.id === value.id}
+                      onChange={(_, data) => onChange(data?.id)}
                       value={groups?.find((o) => o.id === value) ?? null}
                       getOptionLabel={(option) => option.name}
-                      onChange={(_, data) => {
-                        onChange(data?.id);
-                        setGroupInput('');
-                      }}
-                      onInputChange={(_, data) => setGroupInput(data)}
                       loading={groupsFetching}
-                      options={filteredGroups ?? []}
+                      options={groups ?? []}
                       renderOption={(props, option) => (
                         <ListItem {...props} disablePadding>
                           <ListItemText
@@ -150,18 +130,14 @@ export const ApplicationOwner = ({
                 <Controller
                   control={control}
                   name="ownerId"
-                  render={({ field: { onChange, value } }) => (
+                  render={({ field: { value, onChange } }) => (
                     <Autocomplete
                       isOptionEqualToValue={(option, value) => option.id === value.id}
                       getOptionLabel={(option) => `${option.name} - ${option.email}`}
+                      onChange={(_, data) => onChange(data?.id)}
                       value={users?.find((o) => o.id === value) ?? null}
                       loading={usersFetching}
-                      onChange={(_, data) => {
-                        onChange(data?.id);
-                        setUserInput('');
-                      }}
-                      onInputChange={(_, data) => setUserInput(data)}
-                      options={filteredUsers ?? []}
+                      options={users ?? []}
                       renderOption={(props, option) => (
                         <ListItem {...props} disablePadding>
                           <ListItemText

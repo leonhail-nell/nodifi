@@ -1,9 +1,4 @@
-import {
-  NodifiEnumValuesAppLoanType,
-  NodifiEnumValuesApplicationType,
-  TypeOfNodifiEnumValuesAppLoanType,
-  TypeOfNodifiEnumValuesApplicationType,
-} from '@/types/enums';
+import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import {
   AccountBalanceOutlined,
   AnalyticsOutlined,
@@ -142,17 +137,16 @@ export const CommercialLendingNodeBusinessNavigationItems = [
     title: 'Details',
     icon: BusinessOutlined,
   },
-  // TODO: Uncomment when the following routes are implemented
-  // {
-  //   route: 'financial-data',
-  //   title: 'Financial Data',
-  //   icon: AttachMoneyOutlined,
-  // },
-  // {
-  //   route: 'financial-analysis',
-  //   title: 'Financial Analysis',
-  //   icon: AnalyticsOutlined,
-  // },
+  {
+    route: 'financial-data',
+    title: 'Financial Data',
+    icon: AttachMoneyOutlined,
+  },
+  {
+    route: 'financial-analysis',
+    title: 'Financial Analysis',
+    icon: AnalyticsOutlined,
+  },
   // {
   //   route: 'documents',
   //   title: 'Documents',
@@ -166,7 +160,6 @@ export const CommercialLendingNodePeopleNavigationItems = [
     title: 'Details',
     icon: BusinessOutlined,
   },
-  // TODO: Uncomment when the following routes are implemented
   // {
   //   route: 'assets-liabilities',
   //   title: 'Assets & Liabilties',
@@ -189,33 +182,54 @@ export const CommercialLendingNodePeopleNavigationItems = [
   // },
 ];
 
-export const ApplicationListItems: Record<TypeOfNodifiEnumValuesApplicationType, ListItemType[]> = {
-  [NodifiEnumValuesApplicationType.ConsumerIndividual]: ConsumerNavigationItems,
-  [NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse]: ConsumerNavigationItems,
-  [NodifiEnumValuesApplicationType.ConsumerJoint]: ConsumerNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee]: ConsumerNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialSoleTrader]: ConsumerNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialCompany]: CommercialAssetNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee]: CommercialAssetNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage]: CommercialAssetNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialPartnership]: CommercialAssetNavigationItems,
-  [NodifiEnumValuesApplicationType.CommercialLending]: CommercialLendingNavigationItems,
+export const filterForBusiness = (node: string, navigationItems: ListItemType[]) => {
+  if (node === '5-1') {
+    return navigationItems.filter((item) => item.route !== '/expenses');
+  }
+
+  return navigationItems;
 };
 
-export const NodeListItems: Record<
-  Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Business Funding' | 'Personal Loan' | 'No Doc'>,
-  Record<string, ListItemType[]>
-> = {
-  [NodifiEnumValuesAppLoanType.ConsumerAsset]: {
-    ['4-1']: CommercialAssetEntityNavigationItems,
-    ['5-1']: CommercialAssetEntityNavigationItems.filter((item) => item.route !== '/expenses'),
-  },
-  [NodifiEnumValuesAppLoanType.CommercialAsset]: {
-    ['4-1']: CommercialAssetEntityNavigationItems,
-    ['5-1']: CommercialAssetEntityNavigationItems.filter((item) => item.route !== '/expenses'),
-  },
-  [NodifiEnumValuesAppLoanType.CommercialLending]: {
-    ['4-1']: CommercialLendingNodePeopleNavigationItems,
-    ['5-1']: CommercialLendingNodeBusinessNavigationItems,
-  },
+export const ApplicationNavigationItems = (type: TypeOfNodifiEnumValuesApplicationType): ListItemType[] => {
+  switch (type) {
+    case NodifiEnumValuesApplicationType.CommercialCompany:
+    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
+    case NodifiEnumValuesApplicationType.CommercialPartnership:
+      return CommercialAssetNavigationItems;
+    case NodifiEnumValuesApplicationType.CommercialLending:
+      return CommercialLendingNavigationItems;
+    case NodifiEnumValuesApplicationType.ConsumerIndividual:
+    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
+    case NodifiEnumValuesApplicationType.ConsumerJoint:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
+    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
+    default:
+      return ConsumerNavigationItems;
+  }
+};
+
+export const NodeNavigationItems = (type: TypeOfNodifiEnumValuesApplicationType, node: string): ListItemType[] => {
+  switch (type) {
+    case NodifiEnumValuesApplicationType.CommercialCompany:
+    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
+    case NodifiEnumValuesApplicationType.CommercialPartnership:
+      return filterForBusiness(node, CommercialAssetEntityNavigationItems);
+    case NodifiEnumValuesApplicationType.CommercialLending:
+      switch (node) {
+        case '5-1':
+          return CommercialLendingNodeBusinessNavigationItems;
+        case '4-1':
+        default:
+          return CommercialLendingNodePeopleNavigationItems;
+      }
+    case NodifiEnumValuesApplicationType.ConsumerIndividual:
+    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
+    case NodifiEnumValuesApplicationType.ConsumerJoint:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
+    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
+    default:
+      return ConsumerNavigationItems;
+  }
 };

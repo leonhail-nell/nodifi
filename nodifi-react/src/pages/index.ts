@@ -1,5 +1,6 @@
 export * from './BrokerHub';
 export * from './CommercialLending';
+export * from './CreateCreditPaper';
 export * from './Equifax';
 export * from './Expenses';
 export * from './NodifiTools';

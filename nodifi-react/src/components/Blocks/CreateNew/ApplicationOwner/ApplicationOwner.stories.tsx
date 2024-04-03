@@ -6,6 +6,7 @@ import {
   ApplicationOwnerOneUser,
   ApplicationOwnerSchemaType,
   applicationOwnerSchema,
+  currentUserData,
 } from '@/components';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
@@ -48,14 +49,15 @@ export default meta;
 export const Default: Story = {
   args: {
     groups: ApplicationOwnerManyGroups,
+    currentUser: currentUserData,
     users: ApplicationOwnerManyUsers,
   },
 };
 
 export const OnlyMeManyGroups: Story = {
   args: {
-    groups: ApplicationOwnerOneGroup,
-    users: ApplicationOwnerManyUsers,
+    groups: ApplicationOwnerManyGroups,
+    users: ApplicationOwnerOneUser,
   },
 };
 
@@ -68,8 +70,8 @@ export const OnlyMeOneGroup: Story = {
 
 export const ManyUserOneGroup: Story = {
   args: {
-    groups: ApplicationOwnerManyGroups,
-    users: ApplicationOwnerOneUser,
+    groups: ApplicationOwnerOneGroup,
+    users: ApplicationOwnerManyUsers,
   },
 };
 
@@ -77,7 +79,7 @@ export const CreditPaperManyUserOneGroup: Story = {
   args: {
     fieldBreakpoints: { xs: 8 },
     otherUserFieldBreakpoints: { xs: 8 },
-    currentUserId: '638a0cea-06d1-4509-a0e4-3b9d76c911f7',
+    currentUser: currentUserData,
     groups: ApplicationOwnerOneGroup,
     users: ApplicationOwnerManyUsers,
   },
