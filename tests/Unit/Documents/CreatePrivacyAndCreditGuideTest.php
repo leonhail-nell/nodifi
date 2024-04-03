@@ -7,6 +7,7 @@ namespace Tests\Unit\Documents;
 use App\Box\Box;
 use App\Box\DataTransferObjects\File;
 use App\Box\DataTransferObjects\SignRequest;
+use App\Box\Requests\CreateSignRequest;
 use App\Box\Requests\UploadFile;
 use App\Documents\Actions\CreditGuideAndQuote as ActionsCreditGuideAndQuote;
 use App\Documents\Actions\PrivacyForApplicant;
@@ -239,6 +240,25 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
 
         Saloon::fake([
             UploadFile::class => MockResponse::fixture('box-response-error'),
+        ]);
+
+        /** @var Application $application */
+        $application = Application::factory()->consumerIndividual()->targetAssister()->create();
+
+        $application->primaryApplicant()->privacyDisclosures()->save(
+            PrivacyDisclosure::factory()->current()->make()
+        );
+
+        CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
+    }
+
+    /** @test */
+    public function it_handles_error_when_sign_request_creation_failed()
+    {
+        $this->expectException(DocumentGenerationFailed::class);
+
+        Saloon::fake([
+            CreateSignRequest::class => MockResponse::fixture('box-create-sign-request-response-error'),
         ]);
 
         /** @var Application $application */

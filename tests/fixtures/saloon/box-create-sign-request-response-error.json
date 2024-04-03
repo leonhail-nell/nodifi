@@ -1,0 +1,17 @@
+{
+  "type": "error",
+  "code": "bad_request",
+  "status": 400,
+  "message": "Bad request",
+  "help_url": "https://developer.box.com/guides/api-calls/permissions-and-errors/common-errors/",
+  "request_id": "0d0e3618e979b576c114871b05742258f",
+  "context_info": {
+      "errors": [
+          {
+              "name": "Bad Request",
+              "message": "Invalid request payload input",
+              "reason": "invalid_parameter"
+          }
+      ]
+  }
+}

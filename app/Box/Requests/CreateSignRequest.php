@@ -6,6 +6,7 @@ namespace App\Box\Requests;
 
 use App\Box\Connector\BoxConnector;
 use App\Box\DataTransferObjects\SignRequest;
+use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Saloon\Contracts\Body\HasBody;
@@ -66,11 +67,15 @@ class CreateSignRequest extends BoxRequest implements HasBody
 
     public function createDtoFromResponse(Response $response): mixed
     {
-        return new SignRequest(
-            id: $response->json('id'),
-            url: $response->json('signers.1.embed_url'),
-            status: $response->json('status')
-        );
+        if ($response->successful()) {
+            return new SignRequest(
+                id: $response->json('id'),
+                url: $response->json('signers.1.embed_url'),
+                status: $response->json('status')
+            );
+        }
+
+        throw new Exception(sprintf('Unable to create sign request. %s', json_encode($response->json('context_info')['errors'])));
     }
 
     private function recipients(): Collection
