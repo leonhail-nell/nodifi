@@ -2,6 +2,7 @@
 
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
+use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
@@ -23,10 +24,9 @@ use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
+use App\Equifax\Controllers\EquifaxApplyController;
 use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
-use App\Equifax\Controllers\EquifaxReportController;
-use App\Equifax\Controllers\EquifaxApplyController;
 use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Http\Controllers\Api\AbrSearchController;
@@ -92,6 +92,10 @@ Route::middleware([
                 Route::prefix('businesses')->name('businesses.')->group(function () {
                     Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
                     Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');
+                });
+
+                Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
+                    Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
                 });
 
                 Route::prefix('credit-papers')->name('credit-papers.')->group(function () {

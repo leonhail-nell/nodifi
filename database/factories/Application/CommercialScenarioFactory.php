@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Factories\Application;
+
+use App\Models\Application\Business;
+use App\Models\Application\CommercialScenario;
+use App\Models\Application\CommercialScenarioEntity;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\CommercialScenario>
+ */
+class CommercialScenarioFactory extends Factory
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+            'name' => $this->faker->text(),
+            'description' => $this->faker->text(),
+            'security_comments' => $this->faker->text(),
+            'proposed_credit_conditions' => $this->faker->text(),
+            'proposed_pricing' => $this->faker->text(),
+            'recommendations' => $this->faker->text(),
+        ];
+    }
+
+    public function withEntity()
+    {
+        return $this->afterCreating(function (CommercialScenario $commercialScenario) {
+            $business = Business::factory()
+                ->for($commercialScenario->application)
+                ->create();
+
+            CommercialScenarioEntity::factory()
+                ->for($commercialScenario)
+                ->for($business)
+                ->withSecuritiesAndFacilities()
+                ->create();
+        });
+    }
+}

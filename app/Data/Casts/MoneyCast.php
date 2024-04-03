@@ -12,6 +12,10 @@ class MoneyCast implements Cast
 {
     public function cast(DataProperty $property, mixed $value, array $context): mixed
     {
+        if (is_array($value) && array_key_exists('value', $value)) {
+            return Money::make($value['value']);
+        }
+
         return Money::make($value);
     }
 }

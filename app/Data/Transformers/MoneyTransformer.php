@@ -12,6 +12,6 @@ class MoneyTransformer implements Transformer
 {
     public function transform(DataProperty $property, mixed $value): mixed
     {
-        return MoneyData::fromValue($value)->toArray();
+        return MoneyData::from($value)->toArray();
     }
 }

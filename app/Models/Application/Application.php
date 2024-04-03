@@ -475,6 +475,11 @@ class Application extends Model
         return $this->hasMany(LenderSubmission::class);
     }
 
+    public function commercialScenarios(): HasMany
+    {
+        return $this->hasMany(CommercialScenario::class);
+    }
+
     public function successfulLenderSubmission(): ?LenderSubmission
     {
         return $this->lenderSubmissions()->firstWhere('status', LenderSubmissionStatus::lenderSubmissionSuccessful());
