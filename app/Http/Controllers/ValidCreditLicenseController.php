@@ -37,7 +37,7 @@ class ValidCreditLicenseController extends Controller
 
             return response()->json(['message' => 'Valid credit license details'], Response::HTTP_OK);
         } catch (Throwable $e) {
-            Log::error('Incomplete Broker Credit License', [
+            Log::info('Incomplete Broker Credit License', [
                 'application' => $application->guid,
                 'error' => $e->getMessage(),
             ]);
