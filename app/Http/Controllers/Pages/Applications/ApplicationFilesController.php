@@ -26,15 +26,19 @@ class ApplicationFilesController extends Controller
 
         $folderId = (string) $application->box?->folder ?: '';
 
+        $boxScopes = collect([
+            BoxScope::BaseExplorer,
+            BoxScope::ItemDownload,
+            BoxScope::ItemUpload,
+        ])
+            ->pushWhen($application->target?->isLender(), BoxScope::ItemDelete)
+            ->toArray();
+
         return Inertia::render('Applications/ApplicationFilesPage', [
             'application' => ApplicationListData::from($application),
             'boxReady' => filled($folderId),
             'boxFolder' => $folderId,
-            'boxToken' => $folderId ? $boxClient->scopedToken($folderId, [
-                BoxScope::BaseExplorer,
-                BoxScope::ItemDownload,
-                BoxScope::ItemUpload,
-            ]) : '',
+            'boxToken' => $folderId ? $boxClient->scopedToken($folderId, $boxScopes) : '',
         ]);
     }
 }

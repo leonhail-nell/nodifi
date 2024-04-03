@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Box\Box;
+use App\Box\Enums\BoxScope;
 use App\Box\Jobs\CreateFoldersForApplication;
 use App\Models\Application\Application;
 use Illuminate\Support\Facades\Queue;
@@ -69,6 +70,77 @@ it('creates folders if they havent been created', function () {
         );
 
     Queue::assertPushed(CreateFoldersForApplication::class);
+});
+
+it('requests delete permissions for lender target', function () {
+    Queue::fake();
+
+    $application = Application::factory()
+        ->targetLender()
+        ->withBox()
+        ->create();
+
+    $this->mock(Box::class, fn (MockInterface $mock) => $mock
+        ->shouldReceive('scopedToken')
+        ->once()
+        ->withArgs([$application->box->folder, [
+            BoxScope::BaseExplorer,
+            BoxScope::ItemDownload,
+            BoxScope::ItemUpload,
+            BoxScope::ItemDelete,
+        ]])
+        ->andReturn('i-am-a-token')
+    );
+
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.files', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ApplicationFilesPage')
+            ->has('application')
+            ->where('application.guid', (string) $application->guid)
+            ->where('boxReady', true)
+            ->where('boxFolder', (string) $application->box->folder)
+            ->whereNot('boxToken', '')
+        );
+});
+
+it('doesnt request delete permissions for assister target', function () {
+    Queue::fake();
+
+    $application = Application::factory()
+        ->targetAssister()
+        ->withBox()
+        ->create();
+
+    $this->mock(Box::class, fn (MockInterface $mock) => $mock
+        ->shouldReceive('scopedToken')
+        ->once()
+        ->withArgs([$application->box->folder, [
+            BoxScope::BaseExplorer,
+            BoxScope::ItemDownload,
+            BoxScope::ItemUpload,
+        ]])
+        ->andReturn('i-am-a-token')
+    );
+
+    $this
+        ->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.applications.files', [
+            'application' => $application->guid,
+        ]))
+        ->assertOk()
+        ->assertInertia(fn (AssertableInertia $page) => $page
+            ->component('Applications/ApplicationFilesPage')
+            ->has('application')
+            ->where('application.guid', (string) $application->guid)
+            ->where('boxReady', true)
+            ->where('boxFolder', (string) $application->box->folder)
+            ->whereNot('boxToken', '')
+        );
 });
 
 it('returns not found', function () {

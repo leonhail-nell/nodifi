@@ -339,17 +339,21 @@ class ApplicationController extends Controller
         $folderId = (string) $application->box?->folder ?: '';
         $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
 
+        $boxScopes = collect([
+            BoxScope::BaseExplorer,
+            BoxScope::ItemDownload,
+            BoxScope::ItemUpload,
+        ])
+            ->pushWhen($application->target?->isLender(), BoxScope::ItemDelete)
+            ->toArray();
+
         return Inertia::render('Applications/DocumentsPage', [
             'token' => $request->user()->createToken('react-wrapper')->accessToken,
             'application' => collect(ApplicationData::from($application))
                 ->put('people', PersonData::collection($people)),
             'boxReady' => filled($folderId),
             'boxFolder' => $folderId,
-            'boxToken' => $folderId ? $boxClient->scopedToken($folderId, [
-                BoxScope::BaseExplorer,
-                BoxScope::ItemDownload,
-                BoxScope::ItemUpload,
-            ]) : '',
+            'boxToken' => $folderId ? $boxClient->scopedToken($folderId, $boxScopes) : '',
         ]);
     }
 
