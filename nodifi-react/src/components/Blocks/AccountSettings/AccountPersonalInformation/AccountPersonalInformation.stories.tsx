@@ -1,10 +1,17 @@
-import { AccountPersonalInformation, AccountPersonalInformationData } from '@/components';
+import { AccountPersonalInformation, AccountPersonalInformationData, PageContainer } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
+import { StoryFn } from '@storybook/react';
 
 const meta = {
   title: 'Components/Blocks/Account Settings/Account Personal Information',
   component: AccountPersonalInformation,
-  decorators: [],
+  decorators: [
+    (Story: StoryFn) => (
+      <PageContainer size="sm">
+        <Story />
+      </PageContainer>
+    ),
+  ],
   tags: ['autodocs', 'blocks'],
   parameters: {
     design: {

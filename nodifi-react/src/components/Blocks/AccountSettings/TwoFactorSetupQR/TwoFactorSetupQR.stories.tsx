@@ -1,10 +1,17 @@
-import { TwoFactorSetupQR } from '@/components';
+import { PageContainer, TwoFactorSetupQR } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
+import { StoryFn } from '@storybook/react';
 
 const meta = {
   title: 'Components/Blocks/Account Settings/Two Factor Setup QR',
   component: TwoFactorSetupQR,
-  decorators: [],
+  decorators: [
+    (Story: StoryFn) => (
+      <PageContainer size="sm">
+        <Story />
+      </PageContainer>
+    ),
+  ],
   tags: ['autodocs', 'blocks'],
   parameters: {
     design: {

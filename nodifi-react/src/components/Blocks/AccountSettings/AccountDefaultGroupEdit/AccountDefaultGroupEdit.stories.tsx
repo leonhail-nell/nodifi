@@ -1,10 +1,17 @@
-import { AccountDefaultGroupEdit, AccountDefaultGroupEditGroupList } from '@/components';
+import { AccountDefaultGroupEdit, AccountDefaultGroupEditGroupList, PageContainer } from '@/components';
 import type { Meta, StoryObj } from '@storybook/react';
+import { StoryFn } from '@storybook/react';
 
 const meta = {
   title: 'Components/Blocks/Account Settings/Account Default Group Edit',
   component: AccountDefaultGroupEdit,
-  decorators: [],
+  decorators: [
+    (Story: StoryFn) => (
+      <PageContainer size="sm">
+        <Story />
+      </PageContainer>
+    ),
+  ],
   tags: ['autodocs', 'blocks'],
   parameters: {
     design: {
