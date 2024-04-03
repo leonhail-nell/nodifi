@@ -4,6 +4,7 @@ export * from './BaseDialog';
 export * from './BaseDrawer';
 export * from './Buttons';
 export * from './DeleteDialog';
+export * from './ErrorBoundary';
 export * from './IconTile';
 export * from './ItemSelector';
 export * from './KeyValue';

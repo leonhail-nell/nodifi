@@ -1,12 +1,13 @@
+import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
 import { AddBusiness, AddPerson, AddSpv, EditDetails, NoPrimaryBorrower, RoleTree, RoleTreeLayout } from '@/pages';
 import { HttpClientInterface } from '@/utils';
 import { RouteObject, redirect } from 'react-router-dom';
-import { ConsolidatedGroupOverview } from '..';
 
 export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
   return [
     {
       path: 'discovery',
+      ErrorBoundary: ErrorBoundary,
       children: [
         {
           index: true,

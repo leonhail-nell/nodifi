@@ -1,3 +1,4 @@
+import { ErrorBoundary } from '@/components';
 import {
   AddKeyContact,
   CreditPapersIndex,
@@ -11,11 +12,11 @@ import { NavigationProvider } from '@/providers/NavigationProvider';
 import { HttpClientInterface } from '@/utils';
 import { RouteObject } from 'react-router-dom';
 import { discoveryRoutes } from './';
-
 export const applicationRoutes = (client: HttpClientInterface): RouteObject[] => [
   {
     path: '/v2/applications/:application',
     element: <NavigationProvider />,
+    ErrorBoundary: ErrorBoundary,
     children: [
       {
         path: 'enquiry',
