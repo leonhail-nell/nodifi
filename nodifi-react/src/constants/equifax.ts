@@ -33,7 +33,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
     icon: DirectionsCarOutlined,
     route: 'apply',
     chip: {
-      label: '$7.50',
+      label: '$7.95',
     },
   },
   {
@@ -43,7 +43,7 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
     icon: BusinessOutlined,
     disabled: true,
     chip: {
-      label: '$7.50',
+      label: 'Coming Soon',
     },
   },
   {

@@ -31,6 +31,7 @@ export const useEquifaxApplyReport = () => {
       return client.post<App.Equifax.Data.EquifaxReportData, RunApplyReportResquest>(`equifax/apply`, {
         ...data,
         dateOfBirth: data.dateOfBirth ? format(data.dateOfBirth, 'yyyy-MM-dd') : undefined,
+        fileNumber: data.fileNumber ? data.fileNumber : undefined,
       });
     },
   });

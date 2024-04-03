@@ -13,7 +13,7 @@ export const EquifaxReportRequestDetailsSchema = z
     otherGivenName: z.string().optional(),
     familyName: z.string().min(1, { message: 'Last name is required' }).or(z.undefined()),
     gender: z.nativeEnum(EquifaxEnumsGender).or(z.undefined()),
-    driversLicenceNumber: z.string().min(1, { message: 'Drivers licence is required' }).or(z.undefined()),
+    driversLicenceNumber: z.string().optional(),
     employerName: z.string().optional(),
     dateOfBirth: z
       .date()
@@ -29,31 +29,24 @@ export const EquifaxReportRequestDetailsSchema = z
       .or(z.undefined()),
     currentAddress: z
       .object({
-        placeId: z.string().optional(),
-        streetNumber: z.string().min(1, { message: 'Required' }),
+        placeId: z.string(),
+        streetNumber: z.string(),
         streetName: z.string().min(1, { message: 'Required' }),
-        streetType: z.string().min(1, { message: 'Required' }),
+        streetType: z.string(),
         suburb: z.string().min(1, { message: 'Required' }),
         state: z.string().min(1, { message: 'Required' }),
-        postcode: z.string().min(1, { message: 'Required' }),
+        postcode: z.string(),
         countryCode: z.string().min(1, { message: 'Required' }),
-        unitNumber: z.string().optional(),
+        unitNumber: z.string(),
         type: z.nativeEnum(EquifaxEnumsAddressType),
-        fullAddress: z.string().optional(),
+        fullAddress: z.string(),
       })
       .or(z.undefined()),
     previousAddress: equifaxAddressFieldFormSchema,
   })
   .superRefine((data, ctx) => {
     if (data.reportMethod === EquifaxReportMethodEnum.PersonalDetails) {
-      if (
-        !data?.currentAddress?.streetNumber ||
-        !data?.currentAddress.streetName ||
-        !data?.currentAddress.streetType ||
-        !data?.currentAddress.suburb ||
-        !data?.currentAddress.state ||
-        !data?.currentAddress.postcode
-      ) {
+      if (!data?.currentAddress?.streetName || !data?.currentAddress.suburb || !data?.currentAddress.state) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: 'Please complete the address fields',

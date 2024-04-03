@@ -50,6 +50,7 @@ export const EquifaxNewApplyReportPage = () => {
       reportRequestDetails: {
         reportMethod: EquifaxReportMethodEnum.PersonalDetails,
         previousAddress: {
+          placeId: '',
           streetNumber: '',
           streetName: '',
           streetType: '',
@@ -57,7 +58,9 @@ export const EquifaxNewApplyReportPage = () => {
           state: '',
           postcode: '',
           countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
-          type: EquifaxEnumsAddressType.Current,
+          unitNumber: '',
+          type: EquifaxEnumsAddressType.Previous,
+          fullAddress: '',
         },
       },
     },
@@ -113,14 +116,17 @@ export const EquifaxNewApplyReportPage = () => {
       ]);
     } else {
       setValue('reportRequestDetails.currentAddress', {
-        streetNumber: '',
+        placeId: '',
         streetName: '',
-        streetType: '',
         suburb: '',
         state: '',
+        streetNumber: '',
+        streetType: '',
         postcode: '',
+        unitNumber: '',
         countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
         type: EquifaxEnumsAddressType.Current,
+        fullAddress: '',
       });
     }
   }, [reportMethodValue, unregister, setValue]);

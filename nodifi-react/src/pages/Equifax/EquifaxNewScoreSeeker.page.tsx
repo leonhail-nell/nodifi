@@ -53,7 +53,7 @@ export const EquifaxNewScoreSeekerPage = () => {
       reportRequestDetails: {
         reportMethod: EquifaxReportMethodEnum.PersonalDetails,
         currentAddress: {
-          placeId: undefined,
+          placeId: '',
           streetNumber: '',
           streetName: '',
           streetType: '',
@@ -63,10 +63,10 @@ export const EquifaxNewScoreSeekerPage = () => {
           countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
           unitNumber: '',
           type: EquifaxEnumsAddressType.Current,
-          fullAddress: undefined,
+          fullAddress: '',
         },
         previousAddress: {
-          placeId: undefined,
+          placeId: '',
           streetNumber: '',
           streetName: '',
           streetType: '',
@@ -76,7 +76,7 @@ export const EquifaxNewScoreSeekerPage = () => {
           countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
           unitNumber: '',
           type: EquifaxEnumsAddressType.Previous,
-          fullAddress: undefined,
+          fullAddress: '',
         },
       },
     },
