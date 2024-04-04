@@ -28,7 +28,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { compareDesc, format, isWithinInterval, parseISO } from 'date-fns';
+import { compareDesc, format, parseISO } from 'date-fns';
 import { MouseEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
@@ -64,37 +64,31 @@ export const EquifaxReportIndex = () => {
     [setAnchorEl, open]
   );
 
+  const getFilterQueries = (data: EquifaxFilters) => {
+    return {
+      per_page: EQUIFAX_DEFAULT_ROWS_PER_PAGE,
+      ...data,
+      reportType: data.reportType === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE ? undefined : data.reportType,
+      user: data.user === EQUIFAX_FILTER_USER_DEFAULT_VALUE ? undefined : data.reportType,
+    };
+  };
+
   const handleChangeFilter = useCallback(
-    (filters: EquifaxFilters) => {
-      setFilters(filters);
+    (data: EquifaxFilters) => {
+      setFilters(data);
+      setReportHistoryQuery(getFilterQueries(data));
+      setPage(0);
     },
-    [setFilters]
+    [setFilters, setPage, setReportHistoryQuery]
   );
 
   const handleChangePage = (_event: MouseEvent<HTMLButtonElement> | null, newPage: number) => {
     setReportHistoryQuery({
       page: (newPage > page ? page + 1 : page - 1) + 1,
-      per_page: EQUIFAX_DEFAULT_ROWS_PER_PAGE,
+      ...getFilterQueries(filters),
     });
     setPage(newPage);
   };
-
-  const isWithinReportType = useCallback(
-    (report: App.Equifax.Data.EquifaxReportData) =>
-      filters.reportType === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE || filters.reportType === report.reportType,
-    [filters]
-  );
-
-  const isWithinDateInterval = useCallback(
-    (report: App.Equifax.Data.EquifaxReportData) => {
-      if (!filters?.dateFrom || !filters?.dateTo) return true;
-      const reportDate = report.createdAt;
-      const startDate = filters.dateFrom;
-      const endDate = filters.dateTo;
-      return isWithinInterval(reportDate, { start: startDate, end: endDate });
-    },
-    [filters]
-  );
 
   const handleRowClick = useCallback(
     (report: App.Equifax.Data.EquifaxReportData) => {
@@ -109,10 +103,8 @@ export const EquifaxReportIndex = () => {
 
   const filtered = useMemo(() => {
     const keyword = searchTerm.toLocaleLowerCase().trim();
-    return reports.filter((d: App.Equifax.Data.EquifaxReportData) => {
-      return isKeywordPresent(keyword, d.reportType) && isWithinDateInterval(d) && isWithinReportType(d);
-    });
-  }, [reports, searchTerm, isWithinReportType, isWithinDateInterval]);
+    return reports.filter((d: App.Equifax.Data.EquifaxReportData) => isKeywordPresent(keyword, d.description));
+  }, [reports, searchTerm]);
 
   const filterCount = useMemo(() => {
     return Object.values(filters).filter((value) => {

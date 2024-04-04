@@ -5,6 +5,7 @@ import { EquifaxFilters } from '@/types';
 import { EquifaxEnumsReportType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { format } from 'date-fns';
 import { ReactElement, useCallback } from 'react';
 
 const EquifaxFilterFields = {
@@ -74,7 +75,7 @@ export const EquifaxReportIndexFilter = ({
               }}
             >
               <MenuItem value={EQUIFAX_FILTER_REPORT_DEFAULT_VALUE}>All Reports</MenuItem>
-              {Object.values(EquifaxEnumsReportType).map((type) => (
+              {[EquifaxEnumsReportType.ScoreSeeker, EquifaxEnumsReportType.Apply].map((type) => (
                 <MenuItem value={type} key={type}>
                   {type}
                 </MenuItem>
@@ -112,7 +113,7 @@ export const EquifaxReportIndexFilter = ({
               disableHighlightToday
               maxDate={filters.dateTo}
               onChange={(date: string | null) => {
-                applyFilter(EquifaxFilterFields.dateFrom, date);
+                applyFilter(EquifaxFilterFields.dateFrom, date ? format(date, 'yyyy-MM-dd') : null);
               }}
             />
           )}
@@ -128,7 +129,7 @@ export const EquifaxReportIndexFilter = ({
               minDate={filters.dateFrom}
               value={filters.dateTo ?? null}
               onChange={(date: string | null) => {
-                applyFilter(EquifaxFilterFields.dateTo, date);
+                applyFilter(EquifaxFilterFields.dateTo, date ? format(date, 'yyyy-MM-dd') : null);
               }}
             />
           )}

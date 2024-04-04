@@ -29,7 +29,12 @@ export interface EquifaxRequestErrorType {
 }
 
 export interface EquifaxReportHistoryQuery {
-  [query: string]: string | number;
+  page?: string | number;
+  per_page?: string | number;
+  reportType?: string;
+  user?: string;
+  dateFrom?: string;
+  dateTo?: string;
 }
 
 export interface EquifaxReportHistoryResponseMeta {
