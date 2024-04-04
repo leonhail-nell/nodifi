@@ -164,6 +164,12 @@ describe(RoleTreeData::class, function () {
 
         RoleTreeData::from($application);
     })->expectExceptionMessage('Unsupported part in role tree: App\Models\Application\Reference.');
+
+    it('handles null structure', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        expect(RoleTreeData::from($application)->structures)->toHaveCount(0);
+    });
 });
 
 function expectNodeToBe(NodeData $node, Part $part, Model $model)

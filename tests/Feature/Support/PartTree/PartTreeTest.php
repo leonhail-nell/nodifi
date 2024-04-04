@@ -260,4 +260,10 @@ describe(PartTree::class, function () {
 
         expect(PartTree::make($this->application->refresh())->hasCyclicDepencency())->toBeTrue();
     });
+
+    it('handles app without a primary borrower', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        expect(PartTree::make($application)->primaryStructure())->toBeNull();
+    });
 });

@@ -24,13 +24,14 @@ class RoleTreeData extends Data
     {
         $partTree = PartTree::make($application);
 
+        $structures = collect()
+            ->pushWhen(filled($primary = $partTree->primaryStructure()), $primary)
+            ->push(...$partTree->specialPurposeVehicles());
+
         return new static(
             hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
             consolidatedGroupName: $partTree->consolidatedGroupName(),
-            structures: NodeData::collection([
-                $partTree->primaryStructure(),
-                ...$partTree->specialPurposeVehicles(),
-            ])
+            structures: NodeData::collection($structures)
         );
     }
 }

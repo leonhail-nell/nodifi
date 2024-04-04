@@ -55,7 +55,7 @@ final readonly class PartTree
     /**
      * Get the primary borrower's tree structure.
      */
-    public function primaryStructure(): Part
+    public function primaryStructure(): ?Part
     {
         return $this->application
             ->loan
