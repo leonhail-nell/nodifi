@@ -1,4 +1,5 @@
 import { CalculatorsEnumFrequency, CalculatorsEnumType } from '@/types/enums';
+import { getFinancialYearEnd, getFinancialYearStart } from '@/utils';
 import { format, isWithinInterval } from 'date-fns';
 import { isEmpty } from 'lodash';
 import z from 'zod';
@@ -18,12 +19,8 @@ export const YTDPayCalculatorFormSchema = z
     type: z.nativeEnum(CalculatorsEnumType),
   })
   .superRefine((value, ctx) => {
-    const financialYearStart = value.financialYearStart
-      ? new Date(parseInt(value.financialYearStart), 6, 1)
-      : undefined;
-    const financialYearEnd = value.financialYearStart
-      ? new Date(parseInt(value.financialYearStart) + 1, 5, 30)
-      : undefined;
+    const financialYearStart = value.financialYearStart ? getFinancialYearStart(value.financialYearStart) : undefined;
+    const financialYearEnd = value.financialYearStart ? getFinancialYearEnd(value.financialYearStart) : undefined;
 
     if (
       value.paidToDate &&

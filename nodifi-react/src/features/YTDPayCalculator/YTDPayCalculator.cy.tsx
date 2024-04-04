@@ -1,5 +1,6 @@
 import { YTDPayCalculator } from '@/features';
 import { BaseProvider } from '@/providers';
+import { format, setMonth, subYears } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
@@ -23,7 +24,7 @@ describe('YTDPayCalculator', () => {
   });
 
   it('it can can calculate year to date pay', () => {
-    const currentYear = new Date().getFullYear().toString();
+    const currentYear = format(new Date(), 'yyyy');
 
     // Intitial content of the page
     cy.contains('Year to Date Pay Calculator').should('exist');
@@ -48,7 +49,7 @@ describe('YTDPayCalculator', () => {
     cy.contains('Calculate').click();
     cy.contains('Pay Period Ending must be from').should('exist');
     cy.get('#paidToDate').clear();
-    cy.get('#paidToDate').type(`03/12/${currentYear}`);
+    cy.get('#paidToDate').type(format(subYears(setMonth(currentYear, 0), 1), 'dd/mm/yyyy'));
     cy.contains('Calculate').click();
     cy.contains('Income must be Greater than 0').should('exist');
     cy.get('#income').type('23456');
