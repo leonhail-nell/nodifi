@@ -862,6 +862,34 @@ it('has an application type that falls through to calculated application type', 
     expect($application->applicationType())->toBe(ApplicationType::consumerIndividual()->value);
 });
 
+it('will reset the flow status if target is not assister', function (
+    ?string $target,
+    int $expected,
+) {
+    $application = Application::factory()
+        ->withFlowStatuses()
+        ->withLoan()
+        ->create([
+            'target' => $target,
+        ]);
+
+    $application->flowStatuses->first()->update([
+        'completed' => 1,
+    ]);
+
+    $application->update([
+        'status' => ApplicationStatus::submitted(),
+    ]);
+
+    expect($application->refresh()->flowStatuses->first()->completed)->toBe($expected);
+})->with([
+    'Assister' => ['Assister', 1],
+    'Lender' => ['Lender', 0],
+    'Other' => ['Other', 0],
+    'Null' => [null, 0],
+    'Empty String' => [' ', 0],
+]);
+
 /**
  * Note:
  * Loan types 'Property Finance' and 'Novated Lease' aren't really used
