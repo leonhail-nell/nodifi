@@ -394,3 +394,35 @@ it('cannot accept future dates', function () {
             expect($response->json('fields'))->toContain('dateFrom', 'dateTo');
         });
 });
+
+it('disallows searching for users in another group', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $user->defaultGroup->settings->canUseEquifax = true;
+    $user->defaultGroup->save();
+
+    $otherUser = User::factory()->withDefaultGroup()->create();
+
+    getJson(route('api.v2.equifax-reports.index', [
+        'user' => $otherUser->id,
+    ]))
+        ->assertBadRequest()
+        ->tap(function (TestResponse $response) {
+            expect($response->json('fields'))->toContain('user');
+        });
+});
+
+it('disallows searching for invalid report type', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $user->defaultGroup->settings->canUseEquifax = true;
+    $user->defaultGroup->save();
+
+    getJson(route('api.v2.equifax-reports.index', [
+        'reportType' => 'something made up',
+    ]))
+        ->assertBadRequest()
+        ->tap(function (TestResponse $response) {
+            expect($response->json('fields'))->toContain('reportType');
+        });
+});
