@@ -36,7 +36,6 @@ export const QuoteCustomisationForm = () => {
           fullWidth
           id="brokerageAmount"
           placeholder="0"
-          decimalScale={0}
           control={control}
           name={'quoteCustomisation.brokerageAmount'}
           error={!!commercialErrors?.brokerageAmount}
@@ -68,7 +67,6 @@ export const QuoteCustomisationForm = () => {
             <CurrencyField
               id="originationFee"
               fullWidth
-              decimalScale={0}
               control={control}
               name={'quoteCustomisation.originationFee'}
               placeholder="0"

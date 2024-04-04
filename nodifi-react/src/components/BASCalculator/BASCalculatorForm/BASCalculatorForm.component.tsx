@@ -169,7 +169,6 @@ export const BASCalculatorForm = ({
                     id={`fiscalQuarters.${index}.totalSalesExGst`}
                     name={`fiscalQuarters.${index}.totalSalesExGst`}
                     control={control}
-                    decimalScale={0}
                     placeholder="0"
                     sx={{
                       width: '140px',
@@ -204,7 +203,6 @@ export const BASCalculatorForm = ({
                       alignSelf: 'end',
                     }}
                     control={control}
-                    decimalScale={0}
                     placeholder="0"
                   />
                 </StyledTableCell>
@@ -229,7 +227,6 @@ export const BASCalculatorForm = ({
                       alignSelf: 'end',
                     }}
                     control={control}
-                    decimalScale={0}
                     placeholder="0"
                     allowNegative={true}
                   />
@@ -255,7 +252,6 @@ export const BASCalculatorForm = ({
                       alignSelf: 'end',
                     }}
                     control={control}
-                    decimalScale={0}
                     placeholder="0"
                   />
                 </StyledTableCell>

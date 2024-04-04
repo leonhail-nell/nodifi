@@ -124,7 +124,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
           error={!!errors.income}
           errorMessage={errors.income?.message}
           renderField={(error) => (
-            <CurrencyField id="income" control={control} name={'income'} fullWidth error={error} decimalScale={0} />
+            <CurrencyField id="income" control={control} name={'income'} fullWidth error={error} />
           )}
           sx={{ width: '33.333333%', pr: 1 }}
         />

@@ -1,9 +1,4 @@
-import {
-  CurrencyField,
-  FieldWrapper,
-  StatementOfPositionTableContainer,
-  StatementOfPositionTableProps,
-} from '@/components';
+import { CalculatorTableContainer, CurrencyField, FieldWrapper, StatementOfPositionTableProps } from '@/components';
 import { defaultStatementOfPositionItem } from '@/constants';
 import {
   CalculatorsStatementOfPositionDataAssetCategory,
@@ -108,7 +103,7 @@ export const InvestmentsAndSuperannuationTable = ({
   }, [assets, liabilities, appendAssetField, appendLiabilitiesField]);
 
   return (
-    <StatementOfPositionTableContainer>
+    <CalculatorTableContainer>
       <Table data-testid="investmentsAndSuperannuationTable">
         <TableHead>
           <TableRow>
@@ -158,7 +153,6 @@ export const InvestmentsAndSuperannuationTable = ({
                       control={control}
                       id={`assets.inestmentsAndSuperannuation.${index}.amount`}
                       name={`assets.investmentsAndSuperannuation.${index}.amount`}
-                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -193,7 +187,6 @@ export const InvestmentsAndSuperannuationTable = ({
                       control={control}
                       id={`liabilities.investmentAndMarginLoans.${index}.amount`}
                       name={`liabilities.investmentAndMarginLoans.${index}.amount`}
-                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -211,6 +204,6 @@ export const InvestmentsAndSuperannuationTable = ({
           ))}
         </TableBody>
       </Table>
-    </StatementOfPositionTableContainer>
+    </CalculatorTableContainer>
   );
 };

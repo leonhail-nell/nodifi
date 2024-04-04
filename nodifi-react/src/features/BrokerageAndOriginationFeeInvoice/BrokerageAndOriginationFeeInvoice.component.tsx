@@ -330,6 +330,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
             errorMessage={errors.price?.message}
             renderField={() => (
               <CurrencyField
+                decimalScale={2}
                 control={control}
                 name={'price'}
                 id="brokerageAndOriginationFeeInvoicePrice"

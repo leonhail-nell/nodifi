@@ -13,7 +13,7 @@ export const CurrencyField = <
   minValue,
   control,
   name,
-  decimalScale = 2,
+  decimalScale = 0,
   placeholder = '0.00',
   thousandSeparator = ',',
   allowNegative = false,

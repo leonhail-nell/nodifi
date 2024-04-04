@@ -50,12 +50,19 @@ export const PurchasePrice = () => {
             name="purchasePrice.purchasePrice"
             control={control}
             sx={{ flexBasis: 270 }}
+            decimalScale={2}
           />
         </Stack>
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <FormLabel sx={{ flexShrink: 0, flexBasis: 130 }}>Cash Deposit</FormLabel>
 
-          <CurrencyField id="cashDeposit" name="purchasePrice.cashDeposit" control={control} sx={{ flexBasis: 270 }} />
+          <CurrencyField
+            id="cashDeposit"
+            name="purchasePrice.cashDeposit"
+            control={control}
+            sx={{ flexBasis: 270 }}
+            decimalScale={2}
+          />
         </Stack>
         <Stack spacing={1}>
           <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
@@ -66,6 +73,7 @@ export const PurchasePrice = () => {
               name="purchasePrice.tradeInAmount"
               control={control}
               sx={{ flexBasis: 270 }}
+              decimalScale={2}
             />
           </Stack>
 
@@ -92,6 +100,7 @@ export const PurchasePrice = () => {
               name="purchasePrice.payoutAmount"
               control={control}
               sx={{ flexBasis: 270 }}
+              decimalScale={2}
             />
           </Stack>
 

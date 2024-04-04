@@ -1,4 +1,4 @@
-import { CurrencyField, FieldWrapper, StatementOfPositionTableContainer } from '@/components';
+import { CalculatorTableContainer, CurrencyField, FieldWrapper } from '@/components';
 import { defaultStatementOfPositionItem } from '@/constants';
 import {
   CalculatorsStatementOfPositionDataAssetCategory,
@@ -101,7 +101,7 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
   }, [assets, liabilities, appendAssetField, appendLiabilitiesField, watch]);
 
   return (
-    <StatementOfPositionTableContainer>
+    <CalculatorTableContainer>
       <Table data-testid="cashInBankTable">
         <TableHead>
           <TableRow>
@@ -147,7 +147,6 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
                       control={control}
                       id={`assets.cashInBank.${index}.amount`}
                       name={`assets.cashInBank.${index}.amount`}
-                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -182,7 +181,6 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
                       control={control}
                       id={`liabilities.creditCardsAndOverdrafts.${index}.amount`}
                       name={`liabilities.creditCardsAndOverdrafts.${index}.amount`}
-                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -200,6 +198,6 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
           ))}
         </TableBody>
       </Table>
-    </StatementOfPositionTableContainer>
+    </CalculatorTableContainer>
   );
 };

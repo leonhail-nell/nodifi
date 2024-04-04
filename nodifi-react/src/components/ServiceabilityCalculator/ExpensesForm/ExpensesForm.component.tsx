@@ -36,6 +36,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 name={'accommodationExpense'}
                 error={error}
                 thousandSeparator={''}
+                decimalScale={2}
               />
             </Stack>
           )}
@@ -61,6 +62,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 sx={{ flexGrow: 1 }}
                 error={error}
                 thousandSeparator={''}
+                decimalScale={2}
               />
             </Stack>
           )}
@@ -88,6 +90,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 control={control}
                 name={'otherLiabilityExpenses'}
                 thousandSeparator={''}
+                decimalScale={2}
               />
             </Stack>
           )}
@@ -115,6 +118,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 control={control}
                 name={'generalLivingDeclared'}
                 thousandSeparator={''}
+                decimalScale={2}
               />
             </Stack>
           )}
@@ -143,6 +147,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   name={'ownerOccupiedMortgageBalance'}
                   error={error}
                   thousandSeparator={''}
+                  decimalScale={2}
                 />
               </Stack>
             )}

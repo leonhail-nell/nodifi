@@ -48,6 +48,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
             name="initialPreferences.preferredLoanAmount"
             control={control}
             error={error}
+            decimalScale={2}
           />
         )}
       />
@@ -64,6 +65,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
               name="initialPreferences.preferredBalloon"
               control={control}
               error={error}
+              decimalScale={2}
             />
           )}
         />
@@ -155,6 +157,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
             name="initialPreferences.preferredPayment"
             control={control}
             error={error}
+            decimalScale={2}
           />
         )}
       />

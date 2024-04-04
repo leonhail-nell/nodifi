@@ -87,6 +87,7 @@ export const EquifaxReportsApplyOptions = ({
               thousandSeparator={''}
               control={control}
               error={error}
+              decimalScale={2}
             />
           )}
         />

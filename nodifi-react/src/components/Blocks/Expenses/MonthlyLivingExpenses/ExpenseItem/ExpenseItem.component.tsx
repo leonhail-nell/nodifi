@@ -22,13 +22,7 @@ export const ExpenseItem = ({ title, name, value, indent = false, readonly = fal
       {readonly ? (
         <Typography variant="body1">{formatCurrency(value)}</Typography>
       ) : (
-        <CurrencyField
-          control={control}
-          name={name}
-          sx={{ width: { xs: '100%', sm: 'auto' } }}
-          placeholder={'0'}
-          decimalScale={0}
-        />
+        <CurrencyField control={control} name={name} sx={{ width: { xs: '100%', sm: 'auto' } }} placeholder={'0'} />
       )}
     </Stack>
   );

@@ -66,7 +66,6 @@ export const LoanRequirementsForm = () => {
             id="purchasePrice"
             error={error}
             placeholder={'0'}
-            decimalScale={0}
             control={control}
             name={'loanRequirements.purchasePrice'}
           />
@@ -86,7 +85,6 @@ export const LoanRequirementsForm = () => {
             control={control}
             error={error}
             placeholder={'0'}
-            decimalScale={0}
           />
         )}
       />
@@ -104,7 +102,6 @@ export const LoanRequirementsForm = () => {
             name={'loanRequirements.tradeInValue'}
             error={error}
             placeholder={'0'}
-            decimalScale={0}
           />
         )}
       />
@@ -122,7 +119,6 @@ export const LoanRequirementsForm = () => {
             id="payoutAmount"
             error={error}
             placeholder={'0'}
-            decimalScale={0}
           />
         )}
       />
@@ -140,6 +136,7 @@ export const LoanRequirementsForm = () => {
             id="requiredLoanAmount"
             value={requiredLoanAmount}
             error={error}
+            decimalScale={2}
             disabled
           />
         )}
@@ -204,7 +201,6 @@ export const LoanRequirementsForm = () => {
               control={control}
               name={'loanRequirements.balloon'}
               placeholder={'0'}
-              decimalScale={0}
               error={error}
             />
           ) : (
@@ -214,7 +210,6 @@ export const LoanRequirementsForm = () => {
               control={control}
               name={'loanRequirements.balloon'}
               placeholder={'0'}
-              decimalScale={0}
               error={error}
             />
           )

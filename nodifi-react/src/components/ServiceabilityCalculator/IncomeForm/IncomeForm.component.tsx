@@ -43,6 +43,7 @@ export const IncomeForm = ({
                 name={'netMonthlyTotalIncomePrimaryApplicant'}
                 error={error}
                 thousandSeparator={''}
+                decimalScale={2}
               />
             </Stack>
           )}
@@ -63,6 +64,7 @@ export const IncomeForm = ({
                   name={'netMonthlyTotalIncomeSecondaryApplicant'}
                   error={error}
                   thousandSeparator={''}
+                  decimalScale={2}
                 />
               </Stack>
             )}
@@ -89,6 +91,7 @@ export const IncomeForm = ({
                   name={'netMonthlyTotalIncomeNonBorrowingSpouse'}
                   error={error}
                   thousandSeparator={''}
+                  decimalScale={2}
                 />
               </Stack>
             )}

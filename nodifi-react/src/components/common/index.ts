@@ -3,6 +3,7 @@ export * from './ActionsMenu';
 export * from './BaseDialog';
 export * from './BaseDrawer';
 export * from './Buttons';
+export * from './CalculatorTableContainer';
 export * from './DeleteDialog';
 export * from './ErrorBoundary';
 export * from './IconTile';

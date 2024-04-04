@@ -47,6 +47,7 @@ export const MonthlyCommitmentForm = () => {
                   sx={{ flexGrow: 1 }}
                   error={error}
                   thousandSeparator={''}
+                  decimalScale={2}
                 />
               </Stack>
             )}

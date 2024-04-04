@@ -162,7 +162,9 @@ export const Default: Story = {
               <FieldWrapper
                 fieldId="id"
                 label="Income"
-                renderField={() => <CurrencyField size={args.size} name={''} control={methods.control} />}
+                renderField={() => (
+                  <CurrencyField size={args.size} name={''} control={methods.control} decimalScale={2} />
+                )}
               />
             </Box>
           </Box>

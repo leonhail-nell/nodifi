@@ -171,6 +171,7 @@ export const EquifaxReportsScoreSeekerOptions = ({
                 thousandSeparator={''}
                 control={control}
                 error={error}
+                decimalScale={2}
               />
             )}
           />

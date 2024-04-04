@@ -287,7 +287,12 @@ export const EditAddressDrawer = ({
                   error={!!errors.expenseDetails?.paymentAmount}
                   errorMessage={errors.expenseDetails?.paymentAmount?.message}
                   renderField={(error) => (
-                    <CurrencyField control={control} name="expenseDetails.paymentAmount" error={error} />
+                    <CurrencyField
+                      control={control}
+                      name="expenseDetails.paymentAmount"
+                      error={error}
+                      decimalScale={2}
+                    />
                   )}
                 />
 
@@ -330,7 +335,7 @@ export const EditAddressDrawer = ({
                 error={!!errors.assetDetails?.assetValue}
                 errorMessage={errors.assetDetails?.assetValue?.message}
                 renderField={(error) => (
-                  <CurrencyField control={control} name="assetDetails.assetValue" error={error} />
+                  <CurrencyField control={control} name="assetDetails.assetValue" error={error} decimalScale={2} />
                 )}
               />
             </Stack>
@@ -389,7 +394,12 @@ export const EditAddressDrawer = ({
                   error={!!errors.liabilityDetails?.amountOwing}
                   errorMessage={errors.liabilityDetails?.amountOwing?.message}
                   renderField={(error) => (
-                    <CurrencyField control={control} name={'liabilityDetails.amountOwing'} error={error} />
+                    <CurrencyField
+                      control={control}
+                      name={'liabilityDetails.amountOwing'}
+                      error={error}
+                      decimalScale={2}
+                    />
                   )}
                 />
 
@@ -399,7 +409,12 @@ export const EditAddressDrawer = ({
                   error={!!errors.liabilityDetails?.amountFinanced}
                   errorMessage={errors.liabilityDetails?.amountFinanced?.message}
                   renderField={(error) => (
-                    <CurrencyField control={control} name={'liabilityDetails.amountFinanced'} error={error} />
+                    <CurrencyField
+                      control={control}
+                      name={'liabilityDetails.amountFinanced'}
+                      error={error}
+                      decimalScale={2}
+                    />
                   )}
                 />
               </Stack>

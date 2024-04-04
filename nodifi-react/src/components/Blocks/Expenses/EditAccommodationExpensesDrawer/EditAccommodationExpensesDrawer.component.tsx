@@ -68,7 +68,9 @@ export const EditAccommodationExpensesDrawer = () => {
         <FieldWrapper
           label="Payment Amount"
           fieldId="paymentAmount"
-          renderField={() => <CurrencyField id="paymentAmount" name="paymentAmount" control={methods.control} />}
+          renderField={() => (
+            <CurrencyField id="paymentAmount" name="paymentAmount" control={methods.control} decimalScale={2} />
+          )}
         />
 
         <FieldWrapper
