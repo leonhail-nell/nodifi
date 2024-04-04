@@ -17,6 +17,20 @@ class ListEquifaxReportsRequest extends FormRequest implements HasPagination, Ha
 
     public function rules(): array
     {
-        return $this->paginationRules();
+        return [
+            ...$this->paginationRules(),
+            'dateFrom' => [
+                'nullable',
+                'date_format:Y-m-d',
+                'before_or_equal:dateTo',
+                'before_or_equal:today',
+            ],
+            'dateTo' => [
+                'nullable',
+                'date_format:Y-m-d',
+                'before_or_equal:today',
+                'after_or_equal:dateFrom',
+            ],
+        ];
     }
 }

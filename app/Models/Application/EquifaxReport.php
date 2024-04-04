@@ -8,6 +8,7 @@ use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
+use App\Models\Application\Builders\EquifaxReportBuilder;
 use App\Models\Model;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -54,5 +55,10 @@ class EquifaxReport extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'group_id');
+    }
+
+    public function newEloquentBuilder($query)
+    {
+        return new EquifaxReportBuilder($query);
     }
 }
