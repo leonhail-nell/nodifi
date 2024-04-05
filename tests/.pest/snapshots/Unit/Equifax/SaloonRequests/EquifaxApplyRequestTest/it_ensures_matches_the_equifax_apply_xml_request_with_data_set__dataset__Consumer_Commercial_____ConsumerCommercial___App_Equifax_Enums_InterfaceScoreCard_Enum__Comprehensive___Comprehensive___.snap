@@ -64,7 +64,6 @@
         <ved:enquiry>
           <ved:account-type-code>BF</ved:account-type-code>
           <ved:enquiry-amount currency-code="AUD">1500</ved:enquiry-amount>
-          <ved:enquiry-client-reference>SBehRef01</ved:enquiry-client-reference>
         </ved:enquiry>
       </ved:enquiry-data>
     </ved:request>

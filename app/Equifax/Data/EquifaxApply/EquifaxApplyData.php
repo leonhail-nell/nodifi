@@ -21,8 +21,14 @@ class EquifaxApplyData extends Data
 
     public static function fromRequest(EquifaxApplyFormRequest $request): static
     {
+        if (filled($request->input('fileNumber'))) {
+            return new static(
+                request: FileBodyData::from($request),
+            );
+        }
+
         return new static(
-            request: BodyData::from($request),
+            request: NoFileBodyData::from($request),
         );
     }
 }

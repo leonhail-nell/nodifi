@@ -17,6 +17,5 @@ it('maps consumer enquiry data correctly', function () {
     expect($consumerEnquiryData)
         ->toBeInstanceOf(ConsumerEnquiryData::class)
         ->accountTypeCode->toBe(ConsumerAccountTypeCode::BuyNowPayLaterFacility)
-        ->enquiryAmount->enquiryAmount->toEqual(Money::make(1500))
-        ->enquiryClientReference->toBe('SBehRef01');
+        ->enquiryAmount->enquiryAmount->toEqual(Money::make(1500));
 });

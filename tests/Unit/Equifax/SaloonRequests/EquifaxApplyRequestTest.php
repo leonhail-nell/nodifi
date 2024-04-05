@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Enums\ConsentAndReport;
+use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
@@ -93,5 +95,49 @@ it('throws an error if score card id is not supported', function () {
 
     (new EquifaxApplyRequest(
         EquifaxApplyData::from($request),
+    ))->send()->dto();
+})->throws(RequestException::class);
+
+it('can submit to equifax apply with file number', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response-with-file'),
+    ]);
+
+    $request = new EquifaxApplyRequest(
+        EquifaxApplyData::from(new EquifaxApplyFormRequest([
+            'familyName' => 'Orlando',
+            'firstGivenName' => 'Ruth',
+            'otherGivenName' => null,
+            'operatorId' => '1',
+            'operatorName' => 'testing.admin',
+            'clientReference' => '123',
+            'fileNumber' => '203220818',
+            'scorecardId' => [
+                InterfaceScoreCard::Comprehensive->value,
+            ],
+            'consentAndReport' => [
+                ConsentAndReport::Consumer->value,
+            ],
+            'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+            'enquiryAmount' => 1500,
+        ])),
+    );
+
+    $response = $request->send();
+    expect($response->dto()->equifaxId)->toBe('240403-4C258-04D2C');
+});
+
+it('throws error if file is banned', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response-banned-file'),
+    ]);
+
+    $request = (new EquifaxApplyRequest(
+        EquifaxApplyData::from(new FakeEquifaxApplyRequest([
+            'operatorId' => '1',
+            'operatorName' => 'testing.admin',
+            'clientReference' => '123',
+            'fileNumber' => '168893508',
+        ])),
     ))->send()->dto();
 })->throws(RequestException::class);

@@ -1,0 +1,34 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header>
+        <wsa:MessageID xmlns:wsa="http://www.w3.org/2005/08/addressing">240403-ABBF2-ADAEC</wsa:MessageID>
+        <wsa:RelatesTo xmlns:wsa="http://www.w3.org/2005/08/addressing"></wsa:RelatesTo>
+        <wsa:To xmlns:wsa="http://www.w3.org/2005/08/addressing">http://www.w3.org/2005/08/addressing/anonymous</wsa:To>
+        <wsa:From xmlns:wsa="http://www.w3.org/2005/08/addressing">
+            <wsa:Address>https://ctaau.vedaxml.com/cta/sys2/soap11/vedascore-apply-v2-0</wsa:Address>
+        </wsa:From>
+        <wsa:Action xmlns:wsa="http://www.w3.org/2005/08/addressing">http://vedaxml.com/vedascore-apply/EnquiryResponse</wsa:Action>
+    </soapenv:Header>
+    <soapenv:Body>
+        <vs:response xmlns:vs="http://vedaxml.com/vxml2/vedascore-apply-v2-0.xsd" response-type="file-ban">
+            <vs:product-header>
+                <vs:enquiry-id>240403-ABBF2-ADAEC</vs:enquiry-id>
+                <vs:datetime-requested>2024-04-03T13:51:23.625+11:00</vs:datetime-requested>
+                <vs:datetime-generated>2024-04-03T13:51:24.797+11:00</vs:datetime-generated>
+                <vs:client-reference>123</vs:client-reference>
+                <vs:operator-id>1</vs:operator-id>
+                <vs:operator-name>testing.admin</vs:operator-name>
+                <vs:product-name>VedaScore Apply®</vs:product-name>
+                <vs:permission-type code="X">CONSUMER</vs:permission-type>
+                <vs:product-data-level code="C">Comprehensive</vs:product-data-level>
+                <vs:product-version>2.0</vs:product-version>
+            </vs:product-header>
+            <vs:product-data>
+                <vs:file-ban-report>
+                    <vs:reported-date>2024-03-18</vs:reported-date>
+                    <vs:is-extended>false</vs:is-extended>
+                    <vs:end-date>2024-06-18</vs:end-date>
+                </vs:file-ban-report>
+            </vs:product-data>
+        </vs:response>
+    </soapenv:Body>
+</soapenv:Envelope>

@@ -51,6 +51,11 @@ class FailedScoreData extends Data
                 EquifaxClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
                 Response::HTTP_BAD_REQUEST,
             ],
+            Arr::exists($result['vs:response']['vs:product-data'] ?? [], 'vs:file-ban-report') => [
+                ScoreSeekerError::BannedFile,
+                EquifaxClientException::bannedFile($result, Response::HTTP_BAD_REQUEST, $equifax->response)->getMessage(),
+                Response::HTTP_BAD_REQUEST,
+            ],
             default => [
                 ScoreSeekerError::InvalidRequest,
                 ScoreSeekerError::InvalidRequest->value,

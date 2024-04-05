@@ -42,11 +42,18 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'max:100',
             ],
             'currentAddress' => [
-                'required',
+                'sometimes',
                 'array',
             ],
             ...Ruleset::address('currentAddress.'),
+            'currentAddress.streetName' => [
+                'required',
+                'nullable',
+                'string',
+                'max:255',
+            ],
             'currentAddress.streetType' => [
+                'sometimes',
                 'nullable',
                 Rule::enum(StreetType::class),
             ],
@@ -55,38 +62,43 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 Rule::enum(State::class),
             ],
             'currentAddress.countryCode' => [
-                'required',
+                'sometimes',
+                'nullable',
                 Rule::enum(CountryCodeType::class),
             ],
             'currentAddress.type' => [
-                'required',
+                'sometimes',
+                'nullable',
                 Rule::enum(AddressType::class),
             ],
             'previousAddress' => [
-                'sometimes',
                 'array',
             ],
             ...Ruleset::address('previousAddress.'),
             'previousAddress.unitNumber' => [
+                'sometimes',
                 'nullable',
                 'string',
                 'max:255',
             ],
             'previousAddress.streetType' => [
-                'nullable',
                 'sometimes',
+                'nullable',
                 Rule::enum(StreetType::class),
             ],
             'previousAddress.state' => [
                 'sometimes',
+                'nullable',
                 Rule::enum(State::class),
             ],
             'previousAddress.countryCode' => [
                 'sometimes',
+                'nullable',
                 Rule::enum(CountryCodeType::class),
             ],
             'previousAddress.type' => [
                 'sometimes',
+                'nullable',
                 Rule::enum(AddressType::class),
             ],
             'driversLicenceNumber' => [
@@ -96,10 +108,11 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'gender' => [
                 'required',
+                'nullable',
                 Rule::enum(Gender::class),
             ],
             'dateOfBirth' => [
-                'required',
+                'sometimes',
                 'string',
                 'date_format:Y-m-d',
             ],
@@ -119,6 +132,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             'fileNumber' => [
                 'nullable',
                 'string',
+                'max:10',
             ],
             'enquiryAmount' => [
                 'nullable',

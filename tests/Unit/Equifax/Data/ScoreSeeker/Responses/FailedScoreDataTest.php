@@ -59,6 +59,12 @@ it('returns failed data correctly', function (
         'Policy Falsified',
         Response::HTTP_BAD_REQUEST,
     ],
+    'Banned File' => [
+        'banned-file',
+        ScoreSeekerError::BannedFile,
+        'Selected file is banned. Reported at 2024-03-18',
+        Response::HTTP_BAD_REQUEST,
+    ],
 ]);
 
 it('returns failed data if response is empty', function () {

@@ -19,7 +19,6 @@ class ConsumerEnquiryData extends EnquiryData
         return new static(
             accountTypeCode: ConsumerAccountTypeCode::from($request->accountTypeCode),
             enquiryAmount: EnquiryAmount::from($request->only('enquiryAmount')),
-            enquiryClientReference: $request->optional('fileNumber')
         );
     }
 }

@@ -7,14 +7,12 @@ namespace App\Equifax\Data;
 use App\Data\Data;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use Illuminate\Support\Collection;
-use Spatie\LaravelData\Optional;
 
 class EnquiryData extends Data
 {
     public function __construct(
         public ConsumerAccountTypeCode $accountTypeCode,
         public EnquiryAmount $enquiryAmount,
-        public Optional|string $enquiryClientReference,
     ) {
     }
 

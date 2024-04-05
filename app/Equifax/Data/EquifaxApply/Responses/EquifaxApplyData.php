@@ -50,6 +50,11 @@ class EquifaxApplyData extends Data
             EquifaxClientException::unsupportedScorecardId($result, Response::HTTP_BAD_REQUEST, $xml)
         );
 
+        throw_if(
+            Arr::exists($result['vs:response']['vs:product-data'] ?? [], 'vs:file-ban-report'),
+            EquifaxClientException::bannedFile($result, Response::HTTP_BAD_REQUEST, $xml)
+        );
+
         return $result;
     }
 }

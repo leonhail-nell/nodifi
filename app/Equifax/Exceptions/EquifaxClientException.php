@@ -54,4 +54,17 @@ class EquifaxClientException extends InvalidArgumentException
             response: $response,
         );
     }
+
+    public static function bannedFile(array $error, int $code, string $response)
+    {
+        if (filled($reportedDate = Arr::get($error, 'vs:response.vs:product-data.vs:file-ban-report.vs:reported-date'))) {
+            $message = "Selected file is banned. Reported at {$reportedDate}";
+        }
+
+        return new self(
+            message: $message ?? 'Selected file is banned',
+            code: $code,
+            response: $response,
+        );
+    }
 }

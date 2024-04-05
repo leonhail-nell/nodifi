@@ -53,7 +53,7 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                 'consentAndReport' => [
                     ConsentAndReport::Consumer->value,
                 ],
-                'fileNumber' => 'SBehRef01',
+                'fileNumber' => null,
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500,
                 'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
