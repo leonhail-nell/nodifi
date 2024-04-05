@@ -21,7 +21,6 @@ it('does not authorise request for equifax report data if no group', function ()
     $equifaxReport = EquifaxReport::factory()->create([
         'user_id' => $actor->id,
         'group_id' => 1,
-        'description' => 'For equifax user',
     ]);
 
     getJson(
@@ -38,7 +37,6 @@ it('does not authorise request for equifax report data if group is not enabled',
     $equifaxReport = EquifaxReport::factory()->create([
         'user_id' => $actor->id,
         'group_id' => $actor->default_group_id,
-        'description' => 'For equifax user',
     ]);
 
     getJson(
@@ -55,7 +53,6 @@ it('does not authorise request for equifax report data for another group', funct
     $equifaxReport = EquifaxReport::factory()->create([
         'user_id' => $actor->id,
         'group_id' => Group::factory()->canUseEquifax()->create()->id,
-        'description' => 'For equifax user',
     ]);
 
     getJson(
@@ -72,7 +69,6 @@ it('returns specific equifax report data for enabled user', function () {
     $equifaxReport = EquifaxReport::factory()->create([
         'user_id' => $actor->id,
         'group_id' => $actor->defaultGroup->id,
-        'description' => 'For equifax user',
         'status' => Status::Complete,
         'first_name' => 'John Equi',
         'last_name' => 'Fox',
@@ -83,11 +79,10 @@ it('returns specific equifax report data for enabled user', function () {
         headers: $this->authenticateAs($actor)
     )
         ->assertOk()
-        ->tap(function ($response) use ($equifaxReport) {
+        ->tap(function ($response) {
             expect($response)
                 ->toHaveDataStructure(EquifaxReportData::class)
                 ->and($response->json())
-                ->description->toBe($equifaxReport->description)
                 ->success->not->toBeNull()
                 ->failure->toBeNull()
                 ->fullName->toBe('John Equi Fox');

@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Data\Description;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\InterfaceScoreCard;
@@ -75,8 +74,8 @@ it('returns the score seeker correctly', function () {
         ->toMatchSnapshot()
         ->and($body)
         ->id->toBe($body['id'])
-        ->reportType->toBe(ReportType::ScoreSeeker->value)
         ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011')
+        ->reportType->toBe(ReportType::ScoreSeeker->value)
         ->status->toBe(Status::Pending->value)
         ->success->toBeNull()
         ->failure->toBeNull()
@@ -84,7 +83,6 @@ it('returns the score seeker correctly', function () {
 
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($body) {
         return $job->report->id === $body['id']
-            && $job->report->description === 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011'
             && $job->data->request->enquiryHeader->operatorId === '5'
             && $job->data->request->enquiryHeader->operatorName === 'testing.group_app_manager'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
@@ -105,10 +103,10 @@ it('stores the returned score seeker response', function () {
     $report = $this->user->equifaxReports()->create([
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => (string) Description::from($request),
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
@@ -120,7 +118,6 @@ it('stores the returned score seeker response', function () {
         'group_id' => $this->user->default_group_id,
         'equifax_id' => '240221-46215-9E194',
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Complete,
     ]))
         ->request->not->toBeNull()
@@ -142,10 +139,10 @@ it('it handles score seeker not found', function () {
     $report = $this->user->equifaxReports()->create([
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => (string) Description::from($request),
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
@@ -156,7 +153,6 @@ it('it handles score seeker not found', function () {
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'dummy dummy - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Failed,
     ]))
         ->request->not->toBeNull()
@@ -180,10 +176,10 @@ it('handles unsupported scorecard error', function () {
     $report = $this->user->equifaxReports()->create([
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => (string) Description::from($request),
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitScoreSeeker::dispatch($report, ScoreSeekerData::fromRequest($request->merge([
@@ -194,7 +190,6 @@ it('handles unsupported scorecard error', function () {
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Failed,
     ]))
         ->request->not->toBeNull()

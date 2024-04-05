@@ -43,7 +43,11 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
             id: $equifax->id,
             fullName: Str::of("{$equifax->first_name} {$equifax->last_name}")->squish()->toString(),
             reportType: $equifax->report_type,
-            description: $equifax->description,
+            description: vsprintf('%s %s%s', [
+                $equifax->first_name,
+                $equifax->last_name,
+                filled($equifax->current_address) ? sprintf(' - %s', $equifax->current_address) : null,
+            ]),
             status: $equifax->status ?: Status::Pending,
             equifaxId: $equifax->equifax_id,
             links: [
@@ -100,6 +104,8 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
                         'score' => '140',
                     ],
                 ],
+                'fullName' => 'Applicant Name',
+                'address' => 'Sample address',
             ]));
             $builder->body('failure')->example(json_encode([
                 'title' => 'Invalid Request',

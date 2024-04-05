@@ -13,6 +13,7 @@ use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Models\Application\EquifaxReport;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
+use Illuminate\Support\Str;
 
 class ScoreSeekerData extends Data
 {
@@ -24,6 +25,8 @@ class ScoreSeekerData extends Data
         public string $user,
         public DateTimeInterface $dateCreated,
         public ScorecardData $scorecard,
+        public string $fullName,
+        public string $currentAddress,
     ) {
     }
 
@@ -40,6 +43,8 @@ class ScoreSeekerData extends Data
             user: $equifax->user->username,
             dateCreated: $equifax->created_at,
             scorecard: ScorecardData::from($equifax->response),
+            fullName: Str::of("{$equifax->first_name} {$equifax->last_name}")->squish()->toString(),
+            currentAddress: (string) $equifax->current_address,
         );
     }
 }

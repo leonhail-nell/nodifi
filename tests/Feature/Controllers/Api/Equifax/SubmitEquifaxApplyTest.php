@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Data\Description;
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\Gender;
@@ -78,7 +77,6 @@ it('returns equifax apply record correctly', function () {
         ->and($body)
         ->id->toBe($body['id'])
         ->reportType->toBe(ReportType::Apply->value)
-        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011')
         ->status->toBe(Status::Pending->value)
         ->success->toBeNull()
         ->failure->toBeNull()
@@ -86,7 +84,6 @@ it('returns equifax apply record correctly', function () {
 
     Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
         return $job->report->id === $body['id']
-            && $job->report->description === 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011'
             && $job->data->request->enquiryHeader->operatorId === '5'
             && $job->data->request->enquiryHeader->operatorName === 'testing.group_app_manager'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
@@ -106,10 +103,10 @@ it('stores the returned equifax apply response', function () {
     $report = $this->user->equifaxReports()->create([
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::Apply,
-        'description' => (string) Description::from($request),
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitEquifaxApply::dispatch($report, EquifaxApplyData::from($request->merge([
@@ -122,7 +119,6 @@ it('stores the returned equifax apply response', function () {
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::Apply,
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Complete,
     ]))
         ->request->not->toBeNull()
@@ -158,10 +154,10 @@ it('handles unsupported scorecard error', function () {
     $report = $this->user->equifaxReports()->create([
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::Apply,
-        'description' => (string) Description::from($request),
         'status' => Status::Pending,
         'request' => null,
         'response' => null,
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     SubmitEquifaxApply::dispatch($report, EquifaxApplyData::fromRequest($request->merge([
@@ -172,7 +168,6 @@ it('handles unsupported scorecard error', function () {
         'user_id' => $this->user->id,
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::Apply,
-        'description' => 'Ruth Orlando - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'status' => Status::Failed,
     ]))
         ->request->not->toBeNull()

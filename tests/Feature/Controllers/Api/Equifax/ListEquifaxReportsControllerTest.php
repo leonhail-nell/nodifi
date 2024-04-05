@@ -56,21 +56,18 @@ it("shows all equifax reports for the request user's default group", function ()
             'equifax_id' => '1',
             'user_id' => $user->id,
             'group_id' => $user->defaultGroup->id,
-            'description' => 'Request user report',
             'created_at' => Date::now()->subDays(5),
         ],
         [
             'equifax_id' => '2',
             'user_id' => $otherUser->id,
             'group_id' => $otherUser->default_group_id,
-            'description' => 'Other group user report',
             'created_at' => Date::now()->subDays(4),
         ],
         [
             'equifax_id' => '3',
             'user_id' => $otherGroupUser->id,
             'group_id' => $otherGroupUser->default_group_id,
-            'description' => 'Other group user report',
             'created_at' => Date::now()->subDays(3),
         ],
     ]);
@@ -81,9 +78,7 @@ it("shows all equifax reports for the request user's default group", function ()
             expect($response->json('data'))
                 ->toHaveCount(2)
                 ->{0}->equifaxId->toBe('3')
-                ->{0}->description->toBe('Other group user report')
-                ->{1}->equifaxId->toBe('1')
-                ->{1}->description->toBe('Request user report');
+                ->{1}->equifaxId->toBe('1');
         });
 });
 
@@ -108,19 +103,16 @@ it('paginates the report collection', function () {
             'equifax_id' => '1',
             'user_id' => $user->id,
             'group_id' => $user->defaultGroup->id,
-            'description' => 'Request user report',
         ],
         [
             'equifax_id' => '2',
             'user_id' => $otherUser->id,
             'group_id' => $otherUser->default_group_id,
-            'description' => 'Other group user report',
         ],
         [
             'equifax_id' => '3',
             'user_id' => $otherGroupUser->id,
             'group_id' => $otherGroupUser->default_group_id,
-            'description' => 'Other group user report',
         ],
     ]);
 
@@ -131,8 +123,7 @@ it('paginates the report collection', function () {
         ->tap(function (TestResponse $response) {
             expect($response->json('data'))
                 ->toHaveCount(1)
-                ->{0}->equifaxId->toBe('1')
-                ->{0}->description->toBe('Request user report');
+                ->{0}->equifaxId->toBe('1');
         });
 
     getJson(route('api.v2.equifax-reports.index', [
@@ -143,8 +134,7 @@ it('paginates the report collection', function () {
         ->tap(function (TestResponse $response) {
             expect($response->json('data'))
                 ->toHaveCount(1)
-                ->{0}->equifaxId->toBe('3')
-                ->{0}->description->toBe('Other group user report');
+                ->{0}->equifaxId->toBe('3');
         });
 });
 
@@ -169,21 +159,18 @@ it('shows equifax reports based on report type', function () {
             'equifax_id' => '1',
             'user_id' => $user->id,
             'group_id' => $user->defaultGroup->id,
-            'description' => 'Score Seeker 1',
             'report_type' => ReportType::ScoreSeeker,
         ],
         [
             'equifax_id' => '2',
             'user_id' => $otherUser->id,
             'group_id' => $otherUser->default_group_id,
-            'description' => 'Other group user report',
             'report_type' => ReportType::CommercialApply,
         ],
         [
             'equifax_id' => '3',
             'user_id' => $otherGroupUser->id,
             'group_id' => $otherGroupUser->default_group_id,
-            'description' => 'Score Seeker 2',
             'report_type' => ReportType::ScoreSeeker,
         ],
     ]);
@@ -196,9 +183,7 @@ it('shows equifax reports based on report type', function () {
             expect($response->json('data'))
                 ->toHaveCount(2)
                 ->{0}->equifaxId->toBe('1')
-                ->{0}->description->toBe('Score Seeker 1')
-                ->{1}->equifaxId->toBe('3')
-                ->{1}->description->toBe('Score Seeker 2');
+                ->{1}->equifaxId->toBe('3');
         });
 });
 

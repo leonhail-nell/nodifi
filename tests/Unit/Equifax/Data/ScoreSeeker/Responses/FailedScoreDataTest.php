@@ -21,7 +21,6 @@ it('returns failed data correctly', function (
     $report = EquifaxReport::factory()->failed()->create([
         'id' => '896943654378926080',
         'equifax_id' => '6461-4102-7247',
-        'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
         'response' => $this->xmlFixture("equifax/errors/{$xmlPath}"),
         'first_name' => 'Anne',
         'last_name' => 'Hunt',

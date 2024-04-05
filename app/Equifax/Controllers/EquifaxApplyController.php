@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Equifax\Controllers;
 
-use App\Equifax\Data\Description;
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Enums\ReportType;
@@ -31,7 +30,6 @@ class EquifaxApplyController extends Controller
 
         $equifaxReport = $request->user()->equifaxReports()->create([
             'group_id' => $request->user()->default_group_id,
-            'description' => (string) Description::from($request),
             'status' => Status::Pending,
             'report_type' => ReportType::Apply,
             'account_type' => $request->input('accountTypeCode'),
@@ -39,6 +37,7 @@ class EquifaxApplyController extends Controller
             'file_number' => $request->input('fileNumber'),
             'first_name' => $request->input('firstGivenName'),
             'last_name' => $request->input('familyName'),
+            'current_address' => $request->input('fullCurrentAddress'),
         ]);
 
         SubmitEquifaxApply::dispatch($equifaxReport, EquifaxApplyData::from($request->merge([

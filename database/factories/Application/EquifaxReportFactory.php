@@ -34,7 +34,7 @@ class EquifaxReportFactory extends Factory
             'group_id' => Group::factory()->canOwnApplications(),
             'equifax_id' => $this->faker->numerify('####-####-####'),
             'report_type' => ReportType::ScoreSeeker,
-            'description' => $this->faker->sentence(),
+            'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
             'status' => Status::Pending,
             'request' => file_get_contents($requestPath),
             'response' => file_get_contents($responsePath),

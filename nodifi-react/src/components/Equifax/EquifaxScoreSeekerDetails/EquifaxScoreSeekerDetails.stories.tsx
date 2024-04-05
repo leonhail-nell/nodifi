@@ -57,6 +57,8 @@ export const Default: Story = {
       fileNumber: 'ABCDEF123456',
       user: 'Joe Broker',
       dateCreated: '2023-07-24 16:05:51',
+      fullName: 'George Riddler',
+      currentAddress: '123 Some Street, Adelaide South Australia, Australia 50',
     },
   },
 };

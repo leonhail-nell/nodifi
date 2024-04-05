@@ -32,7 +32,7 @@ class EquifaxReport extends Model
         'user_id' => 'string',
         'group_id' => 'string',
         'report_type' => ReportType::class,
-        'description' => 'string',
+        'current_address' => 'string',
         'status' => Status::class,
         'request' => 'encrypted',
         'response' => 'encrypted',

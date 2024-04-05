@@ -24,11 +24,13 @@ it('it returns the completed score seeker data correctly', function () {
     $equifaxReport = EquifaxReport::factory()->create([
         'user_id' => $actor->id,
         'group_id' => $actor->defaultGroup->id,
-        'description' => 'For equifax user',
         'status' => Status::Complete,
         'enquiry_amount' => 1500,
         'file_number' => 'SBehRef01',
         'response' => $this->xmlFixture('equifax/multiple-score-responses'),
+        'first_name' => 'Anne',
+        'last_name' => 'Hunt',
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     expect($dto = ScoreSeekerData::from($equifaxReport))
@@ -40,5 +42,7 @@ it('it returns the completed score seeker data correctly', function () {
         ->fileNumber->toBe('SBehRef01')
         ->scorecard->not->toBeEmpty()
         ->scorecard->equifaxId->toBe('171128-V3M2L-000DY')
-        ->scorecard->scores->toHaveCount(3);
+        ->scorecard->scores->toHaveCount(3)
+        ->fullName->toBe('Anne Hunt')
+        ->currentAddress->toBe('12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011');
 });
