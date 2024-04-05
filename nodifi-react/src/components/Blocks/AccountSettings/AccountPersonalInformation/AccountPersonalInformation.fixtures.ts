@@ -64,6 +64,7 @@ export const AccountPersonalInformationData = {
     canSelectAppInspector: false,
     canSelectIntegrations: true,
     assetBroker: false,
+    internal: false,
   },
   defaultGroup: {
     id: 'a9c83055-11e3-40da-b706-6ab860c95a69',

@@ -74,6 +74,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                         'canSubmitAppOwn' => false,
                         'lockedDiscount' => null,
                         'lockedRate' => null,
+                        'internal' => true,
                     ])
                 )
                 ->where('notification', null)
@@ -174,6 +175,7 @@ class HandleInertiaRequestsTest extends TenantedTestCase
                         'canSubmitAppOwn' => null,
                         'lockedDiscount' => null,
                         'lockedRate' => null,
+                        'internal' => null,
                     ])
                 )
                 ->where('notification', null)

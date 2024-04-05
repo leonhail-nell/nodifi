@@ -10,9 +10,12 @@ use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\ScoreSeekerRequest;
 use App\Jobs\SubmitScoreSeeker;
 use App\Models\Application\EquifaxReport;
+use App\Models\Application\Group;
+use App\User;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
+use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
@@ -194,4 +197,48 @@ it('handles unsupported scorecard error', function () {
     ]))
         ->request->not->toBeNull()
         ->response->not->toBeNull();
+});
+
+it('does not allows non-internal user', function () {
+    Bus::fake(SubmitScoreSeeker::class);
+
+    Passport::actingAs($actor = User::factory()->registered()->create([
+        'email' => 'test@test.com',
+    ]));
+
+    tap(Group::factory()->canUseEquifax()->create(), function ($group) use ($actor) {
+        $actor->groups()->attach($group);
+        $actor->defaultGroup()->associate($group)->save();
+    });
+
+    $this
+        ->postJson(route('api.v2.equifax-reports.score-seeker'))
+        ->assertForbidden();
+
+    Bus::assertNotDispatched(SubmitScoreSeeker::class);
+});
+
+it('allows internal user', function () {
+    Bus::fake(SubmitScoreSeeker::class);
+
+    Saloon::fake([
+        ScoreSeekerRequest::class => MockResponse::fixture('equifax/scoreseeker-response'),
+    ]);
+
+    Passport::actingAs($actor = User::factory()->registered()->create([
+        'email' => 'testing_admin@lmg.broker',
+    ]));
+
+    tap(Group::factory()->canUseEquifax()->create(), function ($group) use ($actor) {
+        $actor->groups()->attach($group);
+        $actor->defaultGroup()->associate($group)->save();
+    });
+
+    $response = $this
+        ->postJson(route('api.v2.equifax-reports.score-seeker'), (new FakeScoreSeekerRequest)->all())
+        ->assertCreated();
+
+    Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($response) {
+        return $job->report->id === $response->json()['id'];
+    });
 });
