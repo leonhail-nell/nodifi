@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
-use App\ApplicationForms\CommercialScenarios\Controllers\CreateScenarioController;
+use App\ApplicationForms\CommercialScenarios\Controllers\DeleteScenarioController;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
@@ -31,7 +31,7 @@ beforeEach(function () {
         ->create();
 });
 
-describe(CreateScenarioController::class, function () {
+describe(DeleteScenarioController::class, function () {
     it('authorizes the endpoint', function () {
         $this->application
             ->owner()->associate($this->resolveActor('admin'))
