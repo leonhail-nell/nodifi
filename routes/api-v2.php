@@ -97,6 +97,7 @@ Route::middleware([
 
                 Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
                     Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
+                    Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
                         Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
