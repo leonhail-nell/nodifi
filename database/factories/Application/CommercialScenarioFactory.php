@@ -33,6 +33,8 @@ class CommercialScenarioFactory extends Factory
     {
         return $this->afterCreating(function (CommercialScenario $commercialScenario) {
             $business = Business::factory()
+                ->primaryCompanyBusiness()
+                ->withAddress()
                 ->for($commercialScenario->application)
                 ->create();
 

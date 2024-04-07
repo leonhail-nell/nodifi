@@ -31,8 +31,8 @@ use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Features\InternalUser;
 use App\Http\Controllers\Api\AbrSearchController;
-use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\AccessibleGroupsController;
+use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
@@ -97,6 +97,10 @@ Route::middleware([
 
                 Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
                     Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
+
+                    Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
+                        Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
+                    });
                 });
 
                 Route::prefix('credit-papers')->name('credit-papers.')->group(function () {
