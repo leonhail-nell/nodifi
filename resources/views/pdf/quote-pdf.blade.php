@@ -29,7 +29,6 @@
         <div class="header">
 
             <div class="img">
-                <img src="{{ url('assets/tenant/nodifi/img/logo.png') }}" width="140">
             </div>
             <div class="title">
                 <div>Indicative Finance Quote</div>
