@@ -12,7 +12,7 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useEquifaxRunScoreSeeker } from '@/hooks';
+import { useCurrentUser, useEquifaxRunScoreSeeker } from '@/hooks';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,
@@ -22,7 +22,7 @@ import {
   EquifaxEnumsInterfaceScoreCard,
 } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
@@ -35,6 +35,7 @@ const newScoreSeekerReportSchema = z.object({
 export const EquifaxNewScoreSeekerPage = () => {
   const [loading, setLoading] = useState(false);
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
+  const { data: userData, isSuccess: isUserSuccess } = useCurrentUser();
   const navigate = useNavigate();
 
   const methods = useForm<EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails>({
@@ -115,6 +116,12 @@ export const EquifaxNewScoreSeekerPage = () => {
         setRequestError(error.response);
       });
   };
+
+  useEffect(() => {
+    if (isUserSuccess && !userData.user.userSettings.internal) {
+      navigate(`/equifax`);
+    }
+  }, [userData, isUserSuccess, navigate]);
 
   return (
     <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>

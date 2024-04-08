@@ -131,7 +131,7 @@ export const currentUserData = {
     canSelectAppInspector: false,
     canSelectIntegrations: true,
     assetBroker: false,
-    internal: false,
+    internal: true,
   },
   defaultGroup: {
     id: 'ce604c21-ae02-4b50-9f5c-decdf66f23e5',
