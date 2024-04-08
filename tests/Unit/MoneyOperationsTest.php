@@ -6,6 +6,7 @@ namespace Tests\Unit;
 
 use App\Nodifi\Money\Money;
 use Brick\Math\RoundingMode;
+use InvalidArgumentException;
 use Tests\TestCase;
 
 uses(TestCase::class);
@@ -181,5 +182,48 @@ describe('Money Operations', function () {
         $withoutGst = $withGst->minus($gst);
 
         expect($withoutGst->toDecimal())->toBe('9090.44');
+    });
+
+    describe('percentageOf utility function', function () {
+        it('can calculate a percentage between two values', function () {
+            $result = Money::make(10)
+                ->percentageOf(Money::make(30));
+
+            expect($result->toFloat())
+                ->toBe(33.33);
+        });
+
+        it('can calculate a percentage between two values of set scale', function () {
+            $result = Money::make(10)
+                ->percentageOf(Money::make(30), scale: 5);
+
+            expect($result->toFloat())
+                ->toBe(33.33333);
+        });
+
+        it('allows the use of different rounding modes', function () {
+            $down = Money::make(10)->percentageOf(Money::make(30), roundingMode: RoundingMode::DOWN);
+            $up = Money::make(10)->percentageOf(Money::make(30), roundingMode: RoundingMode::UP);
+            $halfDown = Money::make(10)->percentageOf(Money::make(30));
+            $halfUp = Money::make(20)->percentageOf(Money::make(30));
+
+            expect($down->toFloat())->toBe(33.33);
+            expect($up->toFloat())->toBe(33.34);
+            expect($halfDown->toFloat())->toBe(33.33);
+            expect($halfUp->toFloat())->toBe(66.67);
+        });
+
+        it('throws an error if flag provided and divisor is zero', function () {
+            Money::make(10)
+                ->percentageOf(Money::make(0), throwZeroException: true);
+        })->throws(InvalidArgumentException::class);
+
+        it('should return zero if flag not provided and divisor is zero', function () {
+            $result = Money::make(10)
+                ->percentageOf(Money::make(0));
+
+            expect($result->toFloat())
+                ->toBe(0.0);
+        });
     });
 });

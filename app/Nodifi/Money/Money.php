@@ -91,6 +91,26 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         )->getAmount()->__toString();
     }
 
+    public function percentageOf(Money $divisor, int $scale = 2, int $roundingMode = RoundingMode::HALF_UP, bool $throwZeroException = false): BigDecimal
+    {
+        if ($this->money->getCurrency() !== $divisor->getCurrency()) {
+            throw new InvalidArgumentException('Currencies must be identical');
+        }
+
+        if ($divisor->isZero() && $throwZeroException) {
+            throw new InvalidArgumentException('Cannot calculate a percentage with zero divisor');
+        }
+
+        if ($divisor->isZero()) {
+            return BigDecimal::zero();
+        }
+
+        return $this->getAmount()
+            ->toBigDecimal()
+            ->multipliedBy(100)
+            ->dividedBy($divisor->getAmount(), $scale, $roundingMode);
+    }
+
     public function toDecimal(): string
     {
         return $this->getAmount()->__toString();

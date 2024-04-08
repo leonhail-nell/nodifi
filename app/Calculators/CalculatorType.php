@@ -17,4 +17,6 @@ enum CalculatorType: string
     case FinancialScoreCard = 'Financial Score Card';
 
     case StatementOfPosition = 'Statement Of Position';
+
+    case PropertyDevelopmentFundingWorksheet = 'Property Development Funding Worksheet';
 }

@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Data;
+
+use App\Data\Data;
+
+class Output extends Data
+{
+    public function __construct(
+        public PropertyTotal $propertyTotal,
+        public DevelopmentCostsTotal $developmentCostsTotal,
+        public ProfitCalculations $profitCalculations,
+    ) {
+    }
+}
