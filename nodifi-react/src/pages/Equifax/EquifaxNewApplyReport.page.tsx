@@ -132,7 +132,7 @@ export const EquifaxNewApplyReportPage = () => {
   }, [reportMethodValue, unregister, setValue]);
 
   return (
-    <PageContainer sx={{ height: 'calc(100vh - 250px)' }}>
+    <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={loading ? 'New Equifax Apply Report' : 'Equifax Apply Report'} />

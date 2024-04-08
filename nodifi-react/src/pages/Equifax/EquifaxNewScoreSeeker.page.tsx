@@ -117,7 +117,7 @@ export const EquifaxNewScoreSeekerPage = () => {
   };
 
   return (
-    <PageContainer sx={{ height: 'calc(100vh - 250px)' }}>
+    <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={loading ? 'Score Seeker Report' : 'New Score Seeker Report'} />

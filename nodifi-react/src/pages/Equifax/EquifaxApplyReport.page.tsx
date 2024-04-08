@@ -31,7 +31,7 @@ export const EquifaxApplyReportPage = () => {
   }, [reportData, setStatusRunning, isError]);
 
   return (
-    <PageContainer sx={{ height: 'calc(100vh - 250px)' }}>
+    <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={'Equifax Apply Report'} />

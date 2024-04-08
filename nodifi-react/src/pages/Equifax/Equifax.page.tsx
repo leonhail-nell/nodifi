@@ -35,7 +35,7 @@ export const EquifaxPage = () => {
   if (!isEquifaxCheckSuccess) return null;
 
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle
           logo={{
