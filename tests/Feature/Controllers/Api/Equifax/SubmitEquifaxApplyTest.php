@@ -85,7 +85,6 @@ it('returns equifax apply record correctly', function () {
     Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
         return $job->report->id === $body['id']
             && $job->data->request->enquiryHeader->operatorId === '5'
-            && $job->data->request->enquiryHeader->operatorName === 'testing.group_app_manager'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
     });
 });

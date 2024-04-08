@@ -42,7 +42,6 @@ class EquifaxApplyController extends Controller
 
         SubmitEquifaxApply::dispatch($equifaxReport, EquifaxApplyData::from($request->merge([
             'operatorId' => $request->user()->id,
-            'operatorName' => $request->user()->username,
             'clientReference' => $equifaxReport->id,
         ])));
 

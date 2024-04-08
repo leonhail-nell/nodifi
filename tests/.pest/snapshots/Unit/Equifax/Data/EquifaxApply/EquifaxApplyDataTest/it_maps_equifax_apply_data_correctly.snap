@@ -3,7 +3,6 @@
         "ved:enquiry-header": {
             "ved:client-reference": "892612274473336832",
             "ved:operator-id": "1",
-            "ved:operator-name": "testing.admin",
             "ved:permission-type-code": "X",
             "ved:product-data-level-code": "C",
             "ved:requested-scores": {

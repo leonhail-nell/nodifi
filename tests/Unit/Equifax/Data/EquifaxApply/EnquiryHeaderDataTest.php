@@ -16,12 +16,10 @@ it('maps enquiry header data correctly', function () {
     $enquiryHeaderData = EnquiryHeaderData::from(new FakeEquifaxApplyRequest([
         'clientReference' => '892612274473336832',
         'operatorId' => '1',
-        'operatorName' => 'testing.admin',
     ]));
     expect($enquiryHeaderData)
         ->clientReference->toBe('892612274473336832')
         ->operatorId->toBe('1')
-        ->operatorName->toBe('testing.admin')
         ->permissionTypeCode->toBe(PermissionTypeCode::Consumer)
         ->productDataLevelCode->toBe(DataLevel::Comprehensive)
         ->requestedScores->scorecardId->toMatchArray([
@@ -33,7 +31,6 @@ it('ensures the position of the array so equifax will not throw an error', funct
     $enquiryHeaderData = EnquiryHeaderData::from(new FakeEquifaxApplyRequest([
         'clientReference' => '892612274473336832',
         'operatorId' => '1',
-        'operatorName' => 'testing.admin',
     ]))->toArray();
 
     expect(array_key_first($enquiryHeaderData))->toBe('ved:client-reference');

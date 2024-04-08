@@ -2,7 +2,6 @@
     "scor:enquiry-header": {
         "scor:client-reference": "12345",
         "scor:operator-id": "1",
-        "scor:operator-name": "testing.admin",
         "scor:permission-type-code": "XY",
         "scor:product-data-level-code": "C"
     },

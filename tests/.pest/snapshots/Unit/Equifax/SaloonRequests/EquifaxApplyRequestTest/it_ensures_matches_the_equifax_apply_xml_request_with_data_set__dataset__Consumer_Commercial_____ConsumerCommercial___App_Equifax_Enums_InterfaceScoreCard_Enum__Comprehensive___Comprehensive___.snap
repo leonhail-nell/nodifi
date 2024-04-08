@@ -14,7 +14,6 @@
       <ved:enquiry-header>
         <ved:client-reference>123</ved:client-reference>
         <ved:operator-id>1</ved:operator-id>
-        <ved:operator-name>testing.admin</ved:operator-name>
         <ved:permission-type-code>X</ved:permission-type-code>
         <ved:product-data-level-code>C</ved:product-data-level-code>
         <ved:requested-scores>

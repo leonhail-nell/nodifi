@@ -14,7 +14,6 @@
       <scor:enquiry-header>
         <scor:client-reference>892612274473336832</scor:client-reference>
         <scor:operator-id>1</scor:operator-id>
-        <scor:operator-name>testing.admin</scor:operator-name>
         <scor:permission-type-code>XY</scor:permission-type-code>
         <scor:product-data-level-code>C</scor:product-data-level-code>
       </scor:enquiry-header>

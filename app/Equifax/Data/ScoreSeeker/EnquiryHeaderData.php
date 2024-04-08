@@ -18,7 +18,6 @@ class EnquiryHeaderData extends Data
     public function __construct(
         public string $clientReference,
         public string $operatorId,
-        public string $operatorName,
         public PermissionTypeCode $permissionTypeCode,
         public DataLevel $productDataLevelCode = DataLevel::Comprehensive,
     ) {

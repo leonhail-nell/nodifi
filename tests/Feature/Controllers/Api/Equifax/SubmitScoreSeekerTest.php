@@ -87,7 +87,6 @@ it('returns the score seeker correctly', function () {
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($body) {
         return $job->report->id === $body['id']
             && $job->data->request->enquiryHeader->operatorId === '5'
-            && $job->data->request->enquiryHeader->operatorName === 'testing.group_app_manager'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
     });
 });

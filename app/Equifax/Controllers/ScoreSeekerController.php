@@ -46,7 +46,6 @@ class ScoreSeekerController extends Controller
 
         SubmitScoreSeeker::dispatch($equifaxReport, ScoreSeekerData::from($request->merge([
             'operatorId' => $request->user()->id,
-            'operatorName' => $request->user()->username,
             'clientReference' => $equifaxReport->id,
         ])));
 

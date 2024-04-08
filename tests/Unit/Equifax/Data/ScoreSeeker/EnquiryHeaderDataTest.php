@@ -27,7 +27,6 @@ it('maps enquiry header data correctly', function () {
         ->and($enquiryHeaderData)
         ->clientReference->toBe('892612274473336832')
         ->operatorId->toBe('1')
-        ->operatorName->toBe('testing.admin')
         ->permissionTypeCode->toBe(PermissionTypeCode::ConsumerCommercial)
         ->productDataLevelCode->toBe(DataLevel::Comprehensive);
 });
