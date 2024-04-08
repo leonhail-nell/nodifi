@@ -104,6 +104,7 @@ Route::middleware([
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
                         Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
+                        Route::delete('{commercialScenarioEntity:id}', CommercialScenarios\DeleteScenarioEntityController::class)->name('destroy');
                     });
                 });
 
