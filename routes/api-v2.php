@@ -106,7 +106,9 @@ Route::middleware([
                     Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
+                        Route::post('/', CommercialScenarios\CreateScenarioEntityController::class)->name('store');
                         Route::get('{commercialScenarioEntity:id}', CommercialScenarios\GetScenarioEntityController::class)->name('show');
+                        Route::patch('{commercialScenarioEntity:id}', CommercialScenarios\UpdateScenarioEntityController::class)->name('update');
                         Route::delete('{commercialScenarioEntity:id}', CommercialScenarios\DeleteScenarioEntityController::class)->name('destroy');
                     });
                 });

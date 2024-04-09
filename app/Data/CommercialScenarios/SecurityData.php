@@ -9,8 +9,8 @@ use App\Data\Data;
 class SecurityData extends Data
 {
     public function __construct(
-        public $key,
-        public $description,
+        public string $key,
+        public string $description = '',
     ) {
     }
 }

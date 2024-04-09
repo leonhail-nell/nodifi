@@ -12,14 +12,14 @@ class FacilityData extends Data
 {
     public function __construct(
         public string $key,
-        public Product $product,
-        public string $lender,
-        public Money $existingLoan,
-        public Money $existingRepayment,
-        public Money $proposedLoan,
-        public Money $proposedRepayment,
+        public ?Product $product,
+        public ?Money $existingLoan,
+        public ?Money $existingRepayment,
+        public ?Money $proposedLoan,
+        public ?Money $proposedRepayment,
+        public string $lender = '',
         /** @var string[] */
-        public array $securedBy,
+        public array $securedBy = [],
     ) {
     }
 }

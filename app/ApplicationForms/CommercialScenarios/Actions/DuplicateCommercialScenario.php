@@ -40,7 +40,7 @@ class DuplicateCommercialScenario
                     'proposed_pricing',
                     'recommendations',
                 ]),
-                'name' => trim("{$commercialScenario->name} Duplicate"),
+                'name' => trim("{$commercialScenario->name} (copy)"),
             ]),
             fn ($newScenario) => $newScenario
                 ->application()->associate($commercialScenario->application)

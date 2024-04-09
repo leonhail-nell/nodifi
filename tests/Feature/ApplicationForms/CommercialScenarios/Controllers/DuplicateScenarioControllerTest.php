@@ -55,7 +55,7 @@ describe(CreateScenarioController::class, function () {
 
                 expect($newScenario = CommercialScenario::find($response->json('id')))
                     ->commercialScenarioEntities->toHaveCount(2)
-                    ->name->toBe($this->scenario->name.' Duplicate')
+                    ->name->toBe($this->scenario->name.' (copy)')
                     ->description->toBe($this->scenario->description)
                     ->security_comments->toBe($this->scenario->security_comments)
                     ->proposed_credit_conditions->toBe($this->scenario->proposed_credit_conditions)
