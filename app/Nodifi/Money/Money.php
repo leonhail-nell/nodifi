@@ -71,6 +71,11 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         return $this->money;
     }
 
+    public function minus(AbstractMoney|BigNumber|int|float|string $that, int $roundingMode = RoundingMode::UNNECESSARY): Money
+    {
+        return static::make($this->money->minus($that, $roundingMode));
+    }
+
     public function multipliedBy(BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): Money
     {
         return static::make($this->money->multipliedBy($that, $roundingMode));

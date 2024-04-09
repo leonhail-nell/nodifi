@@ -1,0 +1,324 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Calculators;
+
+use App\Calculators\FinancialScorecard\Data\BalanceSheet;
+use App\Calculators\FinancialScorecard\Data\BusinessValuation;
+use App\Calculators\FinancialScorecard\Data\CashFlow;
+use App\Calculators\FinancialScorecard\Data\CashRatio;
+use App\Calculators\FinancialScorecard\Data\FinancialAnalysis;
+use App\Calculators\FinancialScorecard\Data\Lending;
+use App\Calculators\FinancialScorecard\Data\LiquidityRatios;
+use App\Calculators\FinancialScorecard\Data\Period;
+use App\Calculators\FinancialScorecard\Data\Profitability;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecard\Data\ServicingRatios;
+use App\Calculators\FinancialScorecard\Enums\DataType;
+use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Nodifi\Money\Money;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('Calculators');
+
+describe('Financial Scorecard calculator', function () {
+    it('generates a financial analysis from a scorecard', function () {
+        $scorecard = new Scorecard(
+            "Ben's Crayon Emporium",
+            'id',
+            '2',
+            PeriodType::Financial,
+            Period::collection([periodCle2020(), periodCle2021()])
+        );
+
+        expect(new FinancialAnalysis($scorecard))
+            ->profitabilities->toHaveCount(2)
+            ->cashFlows->toHaveCount(1);
+    });
+
+    it('calculates scorecard numbers correctly', function () {
+        expect(periodCle2020())
+            ->netProfitAfterTax->toEqual(Money::make(540_000))
+            ->netProfitBeforeTax->toEqual(Money::make(670_000))
+            ->ebitdao->toEqual(Money::make(686_432))
+            ->grossMargin->toEqual(Money::make(3_050_000))
+            ->netProfitAfterTax->toEqual(Money::make(540_000));
+
+        expect(periodCle2021())
+            ->ebitdao->toEqual(Money::make(701_544))
+            ->operatingExpenses->toEqual(Money::make(2_823_456));
+    });
+
+    it('calculates lending numbers correctly', function () {
+        expect(periodCle2020())
+            ->lending->totalExistingLending->toEqual(Money::make(1_900_000));
+    });
+
+    it('it pairs periods correctly for profitability', function () {
+        $profitability = Profitability::fromPeriods(
+            period(2020),
+            period(2021),
+            period(2022),
+            period(2023),
+        );
+
+        expect($profitability)
+            ->toHaveCount(4)
+            ->and($profitability[0])
+            ->year->toEqual(2020)
+            ->previousPeriod->toBeNull()
+            ->period->year->toEqual(2020)
+            ->and($profitability[1])
+            ->year->toEqual(2021)
+            ->previousPeriod->year->toEqual(2020)
+            ->period->year->toEqual(2021)
+            ->and($profitability[2])
+            ->year->toEqual(2022)
+            ->previousPeriod->year->toEqual(2021)
+            ->period->year->toEqual(2022)
+            ->and($profitability[3])
+            ->year->toEqual(2023)
+            ->previousPeriod->year->toEqual(2022)
+            ->period->year->toEqual(2023);
+    });
+
+    it('calculates correct values for profitability', function () {
+        $profitability = Profitability::fromPeriods(
+            periodCle2020(),
+            periodCle2021(),
+        );
+
+        expect($profitability)
+            ->toHaveCount(2)
+            ->and($profitability[0])
+            ->grossProfitMarginPercentage->toEqual(76.25)
+            ->netProfitMarginPercentage->toEqual(16.75)
+            ->revenueGrowth->toBe(0.0)
+            ->returnOnAssets->toBe(0.0)
+            ->returnOnEquity->toBe(0.0)
+            ->and($profitability[1])
+            ->revenueGrowth->toEqual(25)
+            ->returnOnAssets->toEqual(23.75)
+            ->returnOnEquity->toEqual(69.57)
+            ->grossProfitMarginPercentage->toEqual(70.5)
+            ->netProfitMarginPercentage->toEqual(15.6);
+    });
+
+    it('calculates cash ratios', function () {
+        expect(CashRatio::from(periodCle2020()))
+            ->receivableDays->toEqual(20.08)
+            ->inventoryDays->toEqual(38.42)
+            ->payablesDays->toEqual(51.68)
+            ->workingCapitalDays->toEqual(6.82);
+    });
+
+    it('calculates cash flow', function () {
+        expect(new CashFlow(periodCle2020(), periodCle2021()))
+            ->cashReceivedFromCustomers->toEqual(Money::make(4_810_000))
+            ->cashPaidToSuppliers->toEqual(Money::make(1_464_500))
+            ->grossCashMargin->toEqual(Money::make(3_345_500))
+            ->netCashProfit->toEqual(Money::make(522_044));
+    });
+
+    it('calculates liquidity ratios', function () {
+        expect(new LiquidityRatios(periodCle2020()))
+            ->currentRatio->toEqual(2.75)
+            ->quickRatio->toEqual(2.32)
+            ->cashRatio->toEqual(0.26);
+    });
+
+    it('calculates liquidity when assets and liabilities are not specified', function () {
+        $liquidity = new LiquidityRatios(new Period(
+            year: '2024',
+            dataType: DataType::Draft,
+            numberOfMonths: '12',
+            operatingRevenue: Money::make(rand(0, 100000)),
+            costOfGoodsSold: Money::make(rand(0, 100000)),
+            netProfitBeforeTax: Money::make(rand(0, 100000)),
+            taxPaid: Money::make(rand(0, 100_000)),
+            interestPaid: Money::make(rand(0, 100_000)),
+            depreciationAmount: Money::make(rand(0, 100_000)),
+            totalIncomeExpenseAdjustments: Money::make(rand(0, 100_000)),
+            ownersSalaryAdjustments: Money::make(rand(0, 100_000)),
+            dividends: Money::make(rand(0, 100_000)),
+            balanceSheet: new BalanceSheet(
+                numberOfMonths: '12',
+                cash: Money::make(rand(0, 100_000)),
+                accountsReceivable: Money::make(rand(0, 100_000)),
+                inventory: Money::make(rand(0, 100_000)),
+                fixedAssets: Money::make(rand(0, 100_000)),
+                totalAssets: Money::make(rand(0, 100_000)),
+                totalCurrentAssets: Money::make(0),
+                accountsPayable: Money::make(rand(0, 100_000)),
+                totalLiabilities: Money::make(rand(0, 100_000)),
+                totalCurrentLiabilities: Money::make(0),
+            ),
+            lending: new Lending(
+                currentLoans: Money::make(rand(0, 100_000)),
+                nonCurrentLoans: Money::make(rand(0, 100_000)),
+            )
+        ));
+
+        expect($liquidity)
+            ->cashRatio->toBe(0.0)
+            ->currentRatio->toBe(0.0)
+            ->quickRatio->toBe(0.0);
+    });
+
+    it('calculates servicing ratios', function () {
+        expect(ServicingRatios::from(periodCle2020()))
+            ->debtToAssets->toEqual(0.59)
+            ->debtToEquity->toEqual(3.18)
+            ->debtToEbitdao->toEqual(2.77)
+            ->interestCover->toEqual(8.50);
+    });
+
+    it('calculates servicing ratios where existing lending is not specified', function () {
+        $liquidity = new ServicingRatios(new Period(
+            year: '2024',
+            dataType: DataType::Draft,
+            numberOfMonths: '12',
+            operatingRevenue: Money::make(rand(0, 100000)),
+            costOfGoodsSold: Money::make(rand(0, 100000)),
+            netProfitBeforeTax: Money::make(0),
+            taxPaid: Money::make(rand(0, 100_000)),
+            interestPaid: Money::make(0),
+            depreciationAmount: Money::make(0),
+            totalIncomeExpenseAdjustments: Money::make(0),
+            ownersSalaryAdjustments: Money::make(0),
+            dividends: Money::make(rand(0, 100_000)),
+            balanceSheet: new BalanceSheet(
+                numberOfMonths: '12',
+                cash: Money::make(rand(0, 100_000)),
+                accountsReceivable: Money::make(rand(0, 100_000)),
+                inventory: Money::make(rand(0, 100_000)),
+                fixedAssets: Money::make(rand(0, 100_000)),
+                totalAssets: Money::make(0),
+                totalCurrentAssets: Money::make(0),
+                accountsPayable: Money::make(rand(0, 100_000)),
+                totalLiabilities: Money::make(0),
+                totalCurrentLiabilities: Money::make(0),
+            ),
+            lending: new Lending(
+                currentLoans: Money::make(0),
+                nonCurrentLoans: Money::make(0),
+            )
+        ));
+
+        expect($liquidity)
+            ->debtToAssets->toBe(0.0)
+            ->debtToEquity->toBe(0.0)
+            ->debtToEbitdao->toBe(0.0)
+            ->interestCover->toBe(0.0);
+    });
+
+    it('calculates business valuation', function () {
+        expect(new BusinessValuation(periodCle2020(), 5.0, 'some comments'))
+            ->adjustedEbitdao->toEqual(Money::make(766_432))
+            ->indicativeValuation->toEqual(Money::make(3_832_160));
+    });
+});
+
+function periodCle2020(): Period
+{
+    return new Period(
+        year: '2020',
+        dataType: DataType::Draft,
+        numberOfMonths: '12',
+        operatingRevenue: Money::make(4_000_000),
+        costOfGoodsSold: Money::make(950_000),
+        netProfitBeforeTax: Money::make(670_000),
+        taxPaid: Money::make(130_000),
+        interestPaid: Money::make(80_000),
+        depreciationAmount: Money::make(6_432),
+        totalIncomeExpenseAdjustments: Money::make(80_000),
+        ownersSalaryAdjustments: Money::make(-150_000),
+        dividends: Money::make(175_000),
+        balanceSheet: new BalanceSheet(
+            numberOfMonths: '12',
+            cash: Money::make(62_300),
+            accountsReceivable: Money::make(220_000),
+            inventory: Money::make(100_000),
+            fixedAssets: Money::make(rand(0, 100_000)),
+            totalAssets: Money::make(3_197_163),
+            totalCurrentAssets: Money::make(650_000),
+            accountsPayable: Money::make(134_500),
+            totalLiabilities: Money::make(2_600_000),
+            totalCurrentLiabilities: Money::make(236_566),
+        ),
+        lending: new Lending(
+            currentLoans: Money::make(100_000),
+            nonCurrentLoans: Money::make(1_800_000),
+        )
+    );
+}
+
+function periodCle2021(): Period
+{
+    return new Period(
+        year: '2021',
+        dataType: DataType::Draft,
+        numberOfMonths: '12',
+        operatingRevenue: Money::make(5_000_000),
+        costOfGoodsSold: Money::make(1_475_000),
+        netProfitBeforeTax: Money::make(780_000),
+        taxPaid: Money::make(175_000),
+        interestPaid: Money::make(82_000),
+        depreciationAmount: Money::make(12_544),
+        totalIncomeExpenseAdjustments: Money::make(-23_000),
+        ownersSalaryAdjustments: Money::make(-150_000),
+        dividends: Money::make(125_000),
+        balanceSheet: new BalanceSheet(
+            numberOfMonths: '12',
+            cash: Money::make(56_338),
+            accountsReceivable: Money::make(410_000),
+            inventory: Money::make(230_000),
+            fixedAssets: Money::make(45_000),
+            totalAssets: Money::make(3_371_082),
+            totalCurrentAssets: Money::make(800_000),
+            accountsPayable: Money::make(275_000),
+            totalLiabilities: Money::make(2_800_000),
+            totalCurrentLiabilities: Money::make(425_000),
+        ),
+        lending: new Lending(
+            currentLoans: Money::make(rand(0, 100_000)),
+            nonCurrentLoans: Money::make(rand(0, 100_000))
+        )
+    );
+}
+
+function period(int $year): Period
+{
+    return new Period(
+        year: (string) $year,
+        dataType: DataType::Draft,
+        numberOfMonths: '12',
+        operatingRevenue: Money::make(rand(0, 100000)),
+        costOfGoodsSold: Money::make(rand(0, 100000)),
+        netProfitBeforeTax: Money::make(rand(0, 100000)),
+        taxPaid: Money::make(rand(0, 100_000)),
+        interestPaid: Money::make(rand(0, 100_000)),
+        depreciationAmount: Money::make(rand(0, 100_000)),
+        totalIncomeExpenseAdjustments: Money::make(rand(0, 100_000)),
+        ownersSalaryAdjustments: Money::make(rand(0, 100_000)),
+        dividends: Money::make(rand(0, 100_000)),
+        balanceSheet: new BalanceSheet(
+            numberOfMonths: '12',
+            cash: Money::make(rand(0, 100_000)),
+            accountsReceivable: Money::make(rand(0, 100_000)),
+            inventory: Money::make(rand(0, 100_000)),
+            fixedAssets: Money::make(rand(0, 100_000)),
+            totalAssets: Money::make(rand(0, 100_000)),
+            totalCurrentAssets: Money::make(rand(0, 100_000)),
+            accountsPayable: Money::make(rand(0, 100_000)),
+            totalLiabilities: Money::make(rand(0, 100_000)),
+            totalCurrentLiabilities: Money::make(rand(0, 100_000)),
+        ),
+        lending: new Lending(
+            currentLoans: Money::make(rand(0, 100_000)),
+            nonCurrentLoans: Money::make(rand(0, 100_000)),
+        )
+    );
+}

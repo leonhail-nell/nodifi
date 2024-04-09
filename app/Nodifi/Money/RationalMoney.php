@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Nodifi\Money;
 
 use App\Nodifi\Money\Concerns\DecoratesMoney;
+use Brick\Math\BigNumber;
 use Brick\Math\BigRational;
 use Brick\Math\RoundingMode;
 use Brick\Money\AbstractMoney;
@@ -27,6 +28,15 @@ class RationalMoney extends AbstractMoney
         };
     }
 
+    public function dividedBy(RationalMoney|Money|BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): RationalMoney
+    {
+        if ($that instanceof RationalMoney || $that instanceof Money) {
+            $that = $that->getAmount();
+        }
+
+        return new static($this->money->dividedBy($that, $roundingMode));
+    }
+
     public function getAmount(): BigRational
     {
         return $this->money->getAmount();
@@ -35,6 +45,15 @@ class RationalMoney extends AbstractMoney
     public function getMoney(): BaseRationalMoney
     {
         return $this->money;
+    }
+
+    public function multipliedBy(Money|BigNumber|int|float|string $that, int $roundingMode = RoundingMode::HALF_EVEN): RationalMoney
+    {
+        if ($that instanceof Money) {
+            $that = $that->getAmount();
+        }
+
+        return new static($this->money->multipliedBy($that, $roundingMode));
     }
 
     public function toMoney(int $roundingMode = RoundingMode::HALF_EVEN): Money

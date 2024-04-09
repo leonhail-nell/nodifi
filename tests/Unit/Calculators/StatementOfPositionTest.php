@@ -52,11 +52,12 @@ it('calculates correct values', function () {
         liabilities: $liabilities
     ));
 
-    expect($statmentOfPosition->assetTotals->count())->toBe(2);
-    expect($statmentOfPosition->liabilityTotals->count())->toBe(1);
-    expect($statmentOfPosition->assetsAmount)->toEqual(Money::make(1_100_000));
-    expect($statmentOfPosition->liabilitiesAmount)->toEqual(Money::make(500_000));
-    expect($statmentOfPosition->netPosition)->toEqual(Money::make(600_000));
+    expect($statmentOfPosition)
+        ->assetTotals->toHaveCount(2)
+        ->liabilityTotals->toHaveCount(1)
+        ->assetsAmount->toEqual(Money::make(1_100_000))
+        ->liabilitiesAmount->toEqual(Money::make(500_000))
+        ->netPosition->toEqual(Money::make(600_000));
 });
 
 it('authorises the request', function () {

@@ -29,9 +29,10 @@ use App\Http\Controllers\Pages\BasCalculatorController;
 use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
+use App\Http\Controllers\Pages\CreateCreditPaperController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Controllers\Pages\EquifaxController;
-use App\Http\Controllers\Pages\CreateCreditPaperController;
+use App\Http\Controllers\Pages\FinancialScorecardController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
@@ -191,6 +192,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
             Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
             Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
+            Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)

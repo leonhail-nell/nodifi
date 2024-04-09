@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\Calculators\CalculateBasController;
+use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
 use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
@@ -186,9 +187,10 @@ Route::middleware([
                 ->name('business-activity-statement.download');
             Route::post('statement-of-position', CalculateStatementOfPositionController::class)
                 ->name('statement-of-position');
-
             Route::post('property-development-funding-worksheet', CalculatePropertyDevelopmentFundingWorksheetController::class)
                 ->name('property-development-funding-worksheet');
+            Route::post('financial-scorecard', CalculateFinancialScorecardController::class)
+                ->name('financial-scorecard');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

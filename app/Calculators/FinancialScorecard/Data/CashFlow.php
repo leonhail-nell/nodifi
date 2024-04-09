@@ -1,0 +1,73 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\FinancialScorecard\Data;
+
+use App\Data\Data;
+use App\Nodifi\Money\Money;
+use Spatie\LaravelData\DataCollection;
+
+class CashFlow extends Data
+{
+    public string $year;
+
+    public Money $cashReceivedFromCustomers;
+
+    public Money $cashPaidToSuppliers;
+
+    public Money $grossCashMargin;
+
+    public Money $netCashProfit;
+
+    public Money $differenceBetweenEbitdaoAndProfit;
+
+    public function __construct(
+        private Period $period1,
+        private Period $period2,
+    ) {
+        $this->year = $period1->year;
+        $this->cashReceivedFromCustomers = $this->cashReceivedFromCustomers();
+        $this->cashPaidToSuppliers = $this->cashPaidToSuppliers();
+        $this->grossCashMargin = $this->grossCashMargin();
+        $this->netCashProfit = $this->netCashProfit();
+    }
+
+    /**
+     * @return DataCollection<self>
+     */
+    public static function fromPeriods(Period ...$periods): DataCollection
+    {
+        return self::collection(collect($periods)->sliding(2)->map(fn ($periods) => new self(
+            period1: $periods->first(),
+            period2: $periods->last()
+        )));
+    }
+
+    public function cashReceivedFromCustomers(): Money
+    {
+        return $this->period2->operatingRevenue
+            ->minus($this->period2->balanceSheet->accountsReceivable)
+            ->add($this->period1->balanceSheet->accountsReceivable);
+    }
+
+    public function cashPaidToSuppliers(): Money
+    {
+        return $this->period2->costOfGoodsSold
+            ->add($this->period1->balanceSheet->accountsPayable)
+            ->minus($this->period2->balanceSheet->accountsPayable)
+            ->add($this->period2->balanceSheet->inventory)
+            ->minus($this->period1->balanceSheet->inventory);
+    }
+
+    public function grossCashMargin(): Money
+    {
+        return $this->cashReceivedFromCustomers
+            ->minus($this->cashPaidToSuppliers);
+    }
+
+    public function netCashProfit(): Money
+    {
+        return $this->grossCashMargin()->minus($this->period2->operatingExpenses);
+    }
+}
