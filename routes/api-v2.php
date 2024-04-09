@@ -54,6 +54,7 @@ use App\Http\Controllers\Api\Groups\TeamMembersController;
 use App\Http\Controllers\Api\KycSearchController;
 use App\Http\Controllers\Api\Quotes\QuotesController;
 use App\Http\Controllers\Api\User\CurrentUser;
+use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
@@ -261,6 +262,7 @@ Route::middleware([
             Route::get('current-user', CurrentUser::class)->name('current-user');
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
+            Route::get('default-group', DefaultGroupUsersController::class)->name('default-group');
         });
 
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');

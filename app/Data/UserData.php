@@ -7,7 +7,6 @@ namespace App\Data;
 use App\Data\Groups\GroupData;
 use App\User;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
-use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
 
 class UserData extends Data
