@@ -1,4 +1,4 @@
-import { AccountDefaultGroupEditProps, LayoutGrid, LayoutGridItem } from '@/components';
+import { AccountDefaultGroupEditProps, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField } from '@mui/material';
 import { useMemo, useState } from 'react';
@@ -15,27 +15,33 @@ export const AccountDefaultGroupEdit = ({
 
   return (
     <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
-      <Autocomplete
-        isOptionEqualToValue={(option, value) => option.id === value.id}
-        loading={groupsFetching}
-        getOptionLabel={(option) => option.name}
-        value={groups?.find((group) => group.id === groupId) ?? null}
-        options={groups ?? []}
-        onChange={(_, data) => setGroup(data)}
-        renderInput={(params) => <TextField {...params} />}
-        renderOption={(props, option) => (
-          <ListItem {...props} disablePadding>
-            <ListItemText
-              primary={option.name}
-              primaryTypographyProps={{
-                variant: 'body1',
-              }}
-              secondary={`${option.slug}`}
-              secondaryTypographyProps={{
-                variant: 'small',
-              }}
-            />
-          </ListItem>
+      <FieldWrapper
+        fieldId="accountGroupFieldEdit"
+        label="Default Group"
+        renderField={() => (
+          <Autocomplete
+            isOptionEqualToValue={(option, value) => option.id === value.id}
+            loading={groupsFetching}
+            getOptionLabel={(option) => option.name}
+            value={groups?.find((group) => group.id === groupId) ?? null}
+            options={groups ?? []}
+            onChange={(_, data) => setGroup(data)}
+            renderInput={(params) => <TextField {...params} />}
+            renderOption={(props, option) => (
+              <ListItem {...props} disablePadding>
+                <ListItemText
+                  primary={option.name}
+                  primaryTypographyProps={{
+                    variant: 'body1',
+                  }}
+                  secondary={`${option.slug}`}
+                  secondaryTypographyProps={{
+                    variant: 'small',
+                  }}
+                />
+              </ListItem>
+            )}
+          />
         )}
       />
       <LayoutGridItem breakPoints={{ xs: 12 }}>

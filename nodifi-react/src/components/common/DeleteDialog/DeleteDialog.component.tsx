@@ -5,6 +5,7 @@ export interface DeleteDialogProps extends BaseDialogProps {
   title: string;
   description?: string;
   isLoading?: boolean;
+  primaryActionText?: string;
   onClose: () => void;
   onDelete: () => void;
   onCancel: () => void;
@@ -17,6 +18,7 @@ export const DeleteDialog = ({
   onCancel,
   actions,
   isLoading,
+  primaryActionText = 'Delete',
   onClose,
   children,
   ...rest
@@ -27,7 +29,7 @@ export const DeleteDialog = ({
       title={title}
       actions={actions}
       primaryAction={{
-        text: 'Delete',
+        text: primaryActionText,
         onClick: onDelete,
         buttonProps: {
           variant: 'text',

@@ -1,16 +1,27 @@
 import { LayoutGrid } from '@/components';
-import { Box, Button, Card, Checkbox, FormControlLabel, Stack, Typography } from '@mui/material';
+import { Box, Button, Card, Checkbox, FormControlLabel, FormHelperText, Stack, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
+import { SubmitHandler, useForm } from 'react-hook-form';
+
+interface FormInput {
+  saved: boolean;
+}
 
 export const TwoFactorRecoveryCodesSetup = ({
   recoveryCodes,
   onFinish,
 }: {
   recoveryCodes: string[];
-  onFinish?: (value: boolean) => void;
+  onFinish?: () => void;
 }) => {
-  const [saved, setSaved] = useState(false);
   const [copied, setCopied] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormInput>();
+
+  const onSubmit: SubmitHandler<FormInput> = () => onFinish?.();
 
   const handleCopy = useCallback(() => {
     const htmlContent = document.getElementById('recoveryCode');
@@ -42,12 +53,17 @@ export const TwoFactorRecoveryCodesSetup = ({
           {copied ? 'Copied!' : 'Copy'}
         </Button>
       </Box>
-      <FormControlLabel
-        control={<Checkbox value={saved} checked={saved} onChange={(_, value) => setSaved(value)} />}
-        label="I have saved my recovery codes in a safe place"
-      />
+      <Box>
+        <FormControlLabel
+          control={<Checkbox {...register('saved', { required: true })} />}
+          label="I have saved my recovery codes in a safe place"
+        />
+        {errors.saved && (
+          <FormHelperText error>Please confirm you have copied these codes into a safe place.</FormHelperText>
+        )}
+      </Box>
       <Stack direction={'row'} justifyContent={'flex-end'}>
-        <Button variant={'contained'} color={'primary'} onClick={() => onFinish?.(true)}>
+        <Button variant={'contained'} color={'primary'} onClick={() => handleSubmit(onSubmit)()}>
           Finish Setup
         </Button>
       </Stack>

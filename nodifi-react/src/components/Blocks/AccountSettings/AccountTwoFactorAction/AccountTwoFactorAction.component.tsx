@@ -44,6 +44,7 @@ export const AccountTwoFactorAction = ({
       <DeleteDialog
         open={isOpen}
         title={'Disable 2-Factor Authentication?'}
+        primaryActionText={'Disable 2FA'}
         onDelete={handleDelete}
         onClose={() => close()}
         onCancel={() => close()}
