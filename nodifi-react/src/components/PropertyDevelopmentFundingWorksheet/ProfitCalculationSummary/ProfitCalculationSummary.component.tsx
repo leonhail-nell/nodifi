@@ -1,16 +1,19 @@
 import {
   CalculatorTableContainer,
-  ProfitCalculationsProps,
+  ProfitCalculationSummaryProps,
   PropertyDevelopmentFundingWorksheetSchemaType,
 } from '@/components';
 import { formatCurrency } from '@/utils';
 import { Box, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
-export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculationsProps) => {
+export const ProfitCalculationSummary = ({
+  grossRealisableValue,
+  profitCalculations,
+}: ProfitCalculationSummaryProps) => {
   const { watch } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
 
-  const DEFAULT_VALUE = 0;
+  const DEFAULT_PERCENTAGE_VALUE = 0;
   const [gstTotal, totalPresales] = watch(['developmentCosts.gst.totalCost', 'totalPresales']);
 
   return (
@@ -24,14 +27,12 @@ export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculati
             <TableBody>
               <TableRow>
                 <TableCell>Gross Realisable Value</TableCell>
-                <TableCell align={'right'}>
-                  {formatCurrency(profitCalculations?.grossRealisableValue?.value ?? DEFAULT_VALUE, 0)}
-                </TableCell>
+                <TableCell align={'right'}>{grossRealisableValue?.currency ?? formatCurrency(0, 0)}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Selling Costs</TableCell>
                 <TableCell align={'right'}>
-                  ({formatCurrency(profitCalculations?.sellingCosts?.value ?? DEFAULT_VALUE, 0)})
+                  ({profitCalculations?.sellingCosts?.currency ?? formatCurrency(0, 0)})
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -40,11 +41,11 @@ export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculati
               </TableRow>
               <TableRow>
                 <TableCell>
-                  <Typography variant={'body2'}>Nett Realisation Amount</Typography>
+                  <Typography variant={'body2'}>Net Realisation Amount</Typography>
                 </TableCell>
                 <TableCell align={'right'}>
                   <Typography variant={'body2'}>
-                    {formatCurrency(profitCalculations?.nettRealisationAmount?.value, 0)}
+                    {profitCalculations?.netRealisationAmount?.currency ?? formatCurrency(0, 0)}
                   </Typography>
                 </TableCell>
               </TableRow>
@@ -54,15 +55,17 @@ export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculati
             <TableBody>
               <TableRow>
                 <TableCell>Return on TDC</TableCell>
-                <TableCell align={'right'}>{formatCurrency(profitCalculations?.returnOnTDC?.value, 0)}</TableCell>
+                <TableCell align={'right'}>{profitCalculations?.returnOnTDC ?? DEFAULT_PERCENTAGE_VALUE}%</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Return on Equity</TableCell>
-                <TableCell align={'right'}>{formatCurrency(profitCalculations?.returnOnEquity?.value, 0)}</TableCell>
+                <TableCell align={'right'}>{profitCalculations?.returnOnEquity ?? DEFAULT_PERCENTAGE_VALUE}%</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Project Profit</TableCell>
-                <TableCell align={'right'}>{formatCurrency(profitCalculations?.projectProfit?.value, 0)}</TableCell>
+                <TableCell align={'right'}>
+                  {profitCalculations?.projectProfit?.currency ?? formatCurrency(0, 0)}
+                </TableCell>
               </TableRow>
             </TableBody>
           </Table>
@@ -75,17 +78,17 @@ export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculati
               <TableRow>
                 <TableCell>Total Development Costs (exGST)</TableCell>
                 <TableCell align={'right'}>
-                  {formatCurrency(profitCalculations?.totalDevelopmentCostsExcluding?.value, 0)}
+                  {profitCalculations?.totalDevelopmentCostsExcluding?.currency ?? formatCurrency(0, 0)}
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Total Debt</TableCell>
-                <TableCell align={'right'}>{formatCurrency(profitCalculations?.totalDebt?.value, 0)}</TableCell>
+                <TableCell align={'right'}>{profitCalculations?.totalDebt?.currency ?? formatCurrency(0, 0)}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>Breakeven Sale Price</TableCell>
                 <TableCell align={'right'}>
-                  {formatCurrency(profitCalculations?.breakevenSalePrice?.value, 0)}
+                  {profitCalculations?.breakevenSalePrice?.currency ?? formatCurrency(0, 0)}
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -94,14 +97,16 @@ export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculati
               </TableRow>
               <TableRow>
                 <TableCell>Debt Cover</TableCell>
-                <TableCell align={'right'}>{profitCalculations?.debtCover?.value}%</TableCell>
+                <TableCell align={'right'}>{profitCalculations?.debtCover ?? DEFAULT_PERCENTAGE_VALUE}%</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell>
                   <Typography variant={'body2'}>Loan to Development Cost Ratio</Typography>
                 </TableCell>
                 <TableCell align={'right'}>
-                  <Typography variant={'body2'}>{profitCalculations?.loanToDevelopmentCostRatio?.value}%</Typography>
+                  <Typography variant={'body2'}>
+                    {profitCalculations?.loanToDevelopmentCostRatio ?? DEFAULT_PERCENTAGE_VALUE}%
+                  </Typography>
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -109,7 +114,7 @@ export const ProfitCalculationSummary = ({ profitCalculations }: ProfitCalculati
                   <Typography variant={'body2'}>LVR % "Stand Alone"</Typography>
                 </TableCell>
                 <TableCell align={'right'}>
-                  <Typography variant={'body2'}>{profitCalculations?.lvr?.value}%</Typography>
+                  <Typography variant={'body2'}>{profitCalculations?.lvr ?? DEFAULT_PERCENTAGE_VALUE}%</Typography>
                 </TableCell>
               </TableRow>
             </TableBody>

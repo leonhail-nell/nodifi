@@ -16,8 +16,8 @@ class Input extends Data
     public function __construct(
         public Optional|string|null $businessId,
         public Optional|string|null $calculatorName,
-        public string $address,
-        public string $description,
+        public ?string $address,
+        public ?string $description,
         public float $sellingPercentage,
         public Money $totalPresales,
         #[DataCollectionOf(PropertyData::class)]

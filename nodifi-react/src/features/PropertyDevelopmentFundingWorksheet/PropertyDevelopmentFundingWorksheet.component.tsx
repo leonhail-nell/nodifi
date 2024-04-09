@@ -1,253 +1,133 @@
 import {
-  BusinessApplicantAndDescription,
-  DeleteDialog,
-  DevelopmentCostsTable,
-  NavigationBack,
-  OtherInputsForm,
-  PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
   PageTitleProps,
-  ProfitCalculationSummary,
-  PropertiesTable,
+  PropertyDevelopmentFundingWorksheetForm,
   PropertyDevelopmentFundingWorksheetSchemaType,
   propertyDevelopmentFundingWorksheetFormSchema,
 } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Delete } from '@mui/icons-material';
-import { Stack, Typography } from '@mui/material';
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 
-export interface PropertyDevelopmentFundingWorksheetProps {
-  previousStep?: string;
-  existingBusinesses?: App.ApplicationForms.Data.Responses.BusinessData[];
-  onUpdate?: () => void;
-  onDelete?: () => void;
-}
-
-export const PropertyDevelopmentFundingWorksheet = ({
-  existingBusinesses,
-  previousStep,
-  onUpdate,
-  onDelete,
-}: PropertyDevelopmentFundingWorksheetProps) => {
-  const navigate = useNavigate();
-  const [setOpen, setClose, isOpen] = useModal(Modal.DeleteDialog);
-
+export const PropertyDevelopmentFundingWorksheet = () => {
   const methods = useForm<PropertyDevelopmentFundingWorksheetSchemaType>({
     resolver: zodResolver(propertyDevelopmentFundingWorksheetFormSchema),
     defaultValues: {
+      businessId: '',
       calculatorName: '',
       description: '',
       address: '',
-      properties: [{ typeOfProperty: '', units: '', unitValue: '', grossValue: '' }],
+      properties: [{ typeOfProperty: '', units: '', unitValue: '' }],
       developmentCosts: {
         acquisition: {
           landValuation: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           acquisitionCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
-          developmentApprovalCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+          approvalCosts: {
+            totalCost: '0',
+            contributions: '0',
           },
-          other: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
-          },
-          acquisitionSubtotal: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+          otherCosts: {
+            totalCost: '0',
+            contributions: '0',
           },
         },
         development: {
           constructionCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           contingency: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           councilFees: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           statutoryCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           consultants: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           strataCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           managementFees: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           marketing: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           sellingCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           financingCosts: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
           openSpaceFees: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
-          },
-          developmentSubtotal: {
-            totalCost: '',
-            contribution: '',
-            bankFunding: '',
-            perUnit: '',
+            totalCost: '0',
+            contributions: '0',
           },
         },
         gst: {
-          totalCost: '',
-          contribution: '',
-          bankFunding: '',
-          perUnit: '',
+          totalCost: '0',
+          contributions: '0',
         },
         capitalisedInterest: {
-          totalCost: '',
-          contribution: '',
-          bankFunding: '',
-          perUnit: '',
-        },
-        totalDevelopmentCosts: {
-          totalCost: '',
-          contribution: '',
-          bankFunding: '',
-          perUnit: '',
+          totalCost: '0',
+          contributions: '0',
         },
       },
-      sellingCosts: '0',
+      sellingPercentage: '0',
       totalPresales: '0',
     },
     mode: 'onChange',
   });
+
+  const {
+    getValues,
+    formState: { errors },
+  } = methods;
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
         label: 'Export',
         variant: 'light',
+        disabled: Object.keys(errors).length > 0 || getValues('calculatorName') === '',
         onClick: () => {
           /* TODO: Implement export functionality */
         },
       },
     ];
-  }, []);
-
-  const handleBack = useCallback(() => navigate('../'), [navigate]);
+  }, [getValues, errors]);
 
   return (
     <PageContainer size={'lg'}>
       <PageHeader>
-        {previousStep && <NavigationBack label={previousStep} onClick={handleBack} />}
         <PageTitle title={'Property Development Funding Worksheet'} actions={pageActions} />
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
-          <BusinessApplicantAndDescription existingBusinesses={existingBusinesses} />
-
-          <Stack spacing={2}>
-            <PropertiesTable />
-
-            <DevelopmentCostsTable />
-
-            <OtherInputsForm />
-
-            <ProfitCalculationSummary />
-          </Stack>
+          <PropertyDevelopmentFundingWorksheetForm />
         </FormProvider>
-
-        {previousStep && (
-          <>
-            <PageActions
-              primaryAction={{
-                text: 'Save',
-                onClick: onUpdate || (() => undefined),
-              }}
-              secondaryAction={{
-                text: 'Cancel',
-                onClick: handleBack,
-              }}
-              tertiaryAction={{
-                text: 'Delete',
-                onClick: setOpen,
-                buttonProps: {
-                  variant: 'text',
-                  color: 'error',
-                },
-                icon: Delete,
-              }}
-            />
-            <DeleteDialog
-              title={'Delete Worksheet'}
-              onCancel={setClose}
-              onClose={setClose}
-              onDelete={onDelete || (() => undefined)}
-              open={isOpen}
-            >
-              <Stack spacing={4}>
-                <Typography>Are you sure you want to delete this property development funding worksheet?</Typography>
-              </Stack>
-            </DeleteDialog>
-          </>
-        )}
       </PageContent>
     </PageContainer>
   );

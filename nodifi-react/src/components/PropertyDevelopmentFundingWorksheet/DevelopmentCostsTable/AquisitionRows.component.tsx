@@ -1,4 +1,5 @@
 import {
+  AcquisitionRowsProps,
   CalculatedSubtotalRow,
   CurrencyField,
   FieldWrapper,
@@ -9,14 +10,11 @@ import { formatCurrency } from '@/utils';
 import { TableCell, TableRow } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
-export const AcquisitionRows = () => {
+export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps) => {
   const {
-    watch,
     control,
     formState: { errors },
   } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
-
-  const developmentCosts = watch('developmentCosts');
 
   return (
     <>
@@ -43,14 +41,14 @@ export const AcquisitionRows = () => {
         <TableCell align={'right'}>
           <FieldWrapper
             fieldId={'landValuationContribution'}
-            error={!!errors.developmentCosts?.acquisition?.landValuation?.contribution}
-            errorMessage={errors.developmentCosts?.acquisition?.landValuation?.contribution?.message}
+            error={!!errors.developmentCosts?.acquisition?.landValuation?.contributions}
+            errorMessage={errors.developmentCosts?.acquisition?.landValuation?.contributions?.message}
             disableHelperText
             renderField={(error) => (
               <CurrencyField
                 control={control}
-                id={`developmentCosts.acquisition.landValuation.contribution`}
-                name={`developmentCosts.acquisition.landValuation.contribution`}
+                id={`developmentCosts.acquisition.landValuation.contributions`}
+                name={`developmentCosts.acquisition.landValuation.contributions`}
                 placeholder={''}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
@@ -59,9 +57,11 @@ export const AcquisitionRows = () => {
           />
         </TableCell>
         <TableCell align={'right'}>
-          {formatCurrency(developmentCosts.acquisition.landValuation.bankFunding, 0)}
+          {developmentCostsTotal?.landValuation?.bankFunding?.currency ?? formatCurrency(0, 0)}
         </TableCell>
-        <TableCell align={'right'}>{formatCurrency(developmentCosts.acquisition.landValuation.perUnit, 0)}</TableCell>
+        <TableCell align={'right'}>
+          {developmentCostsTotal?.landValuation?.perUnit?.currency ?? formatCurrency(0, 0)}
+        </TableCell>
       </TableRow>
       <TableRow>
         <TableCell>Acquisition Costs</TableCell>
@@ -86,14 +86,14 @@ export const AcquisitionRows = () => {
         <TableCell align={'right'}>
           <FieldWrapper
             fieldId={'acquisitionContribution'}
-            error={!!errors.developmentCosts?.acquisition?.acquisitionCosts?.contribution}
-            errorMessage={errors.developmentCosts?.acquisition?.acquisitionCosts?.contribution?.message}
+            error={!!errors.developmentCosts?.acquisition?.acquisitionCosts?.contributions}
+            errorMessage={errors.developmentCosts?.acquisition?.acquisitionCosts?.contributions?.message}
             disableHelperText
             renderField={(error) => (
               <CurrencyField
                 control={control}
-                id={`developmentCosts.acquisition.acquisitionCosts.contribution`}
-                name={`developmentCosts.acquisition.acquisitionCosts.contribution`}
+                id={`developmentCosts.acquisition.acquisitionCosts.contributions`}
+                name={`developmentCosts.acquisition.acquisitionCosts.contributions`}
                 placeholder={''}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
@@ -102,10 +102,10 @@ export const AcquisitionRows = () => {
           />
         </TableCell>
         <TableCell align={'right'}>
-          {formatCurrency(developmentCosts.acquisition.acquisitionCosts.bankFunding, 0)}
+          {developmentCostsTotal?.acquisitionCosts?.bankFunding?.currency ?? formatCurrency(0, 0)}
         </TableCell>
         <TableCell align={'right'}>
-          {formatCurrency(developmentCosts.acquisition.acquisitionCosts.perUnit, 0)}
+          {developmentCostsTotal?.acquisitionCosts?.perUnit?.currency ?? formatCurrency(0, 0)}
         </TableCell>
       </TableRow>
       <TableRow>
@@ -113,14 +113,14 @@ export const AcquisitionRows = () => {
         <TableCell align={'right'}>
           <FieldWrapper
             fieldId={'developmentApprovalTotalCost'}
-            error={!!errors.developmentCosts?.acquisition?.developmentApprovalCosts?.totalCost}
-            errorMessage={errors.developmentCosts?.acquisition?.developmentApprovalCosts?.totalCost?.message}
+            error={!!errors.developmentCosts?.acquisition?.approvalCosts?.totalCost}
+            errorMessage={errors.developmentCosts?.acquisition?.approvalCosts?.totalCost?.message}
             disableHelperText
             renderField={(error) => (
               <CurrencyField
                 control={control}
-                id={`developmentCosts.acquisition.developmentApprovalCosts.totalCost`}
-                name={`developmentCosts.acquisition.developmentApprovalCosts.totalCost`}
+                id={`developmentCosts.acquisition.approvalCosts.totalCost`}
+                name={`developmentCosts.acquisition.approvalCosts.totalCost`}
                 placeholder={''}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
@@ -131,14 +131,14 @@ export const AcquisitionRows = () => {
         <TableCell align={'right'}>
           <FieldWrapper
             fieldId={'developmentApprovalCostsContribution'}
-            error={!!errors.developmentCosts?.acquisition?.developmentApprovalCosts?.contribution}
-            errorMessage={errors.developmentCosts?.acquisition?.developmentApprovalCosts?.contribution?.message}
+            error={!!errors.developmentCosts?.acquisition?.approvalCosts?.contributions}
+            errorMessage={errors.developmentCosts?.acquisition?.approvalCosts?.contributions?.message}
             disableHelperText
             renderField={(error) => (
               <CurrencyField
                 control={control}
-                id={`developmentCosts.acquisition.developmentApprovalCosts.contribution`}
-                name={`developmentCosts.acquisition.developmentApprovalCosts.contribution`}
+                id={`developmentCosts.acquisition.approvalCosts.contributions`}
+                name={`developmentCosts.acquisition.approvalCosts.contributions`}
                 placeholder={''}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
@@ -147,10 +147,10 @@ export const AcquisitionRows = () => {
           />
         </TableCell>
         <TableCell align={'right'}>
-          {formatCurrency(developmentCosts.acquisition.developmentApprovalCosts.bankFunding, 0)}
+          {developmentCostsTotal?.approvalCosts?.bankFunding?.currency ?? formatCurrency(0, 0)}
         </TableCell>
         <TableCell align={'right'}>
-          {formatCurrency(developmentCosts.acquisition.developmentApprovalCosts.perUnit, 0)}
+          {developmentCostsTotal?.approvalCosts?.perUnit?.currency ?? formatCurrency(0, 0)}
         </TableCell>
       </TableRow>
       <TableRow>
@@ -158,14 +158,14 @@ export const AcquisitionRows = () => {
         <TableCell align={'right'}>
           <FieldWrapper
             fieldId={'otherTotalCost'}
-            error={!!errors.developmentCosts?.acquisition?.other?.totalCost}
-            errorMessage={errors.developmentCosts?.acquisition?.other?.totalCost?.message}
+            error={!!errors.developmentCosts?.acquisition?.otherCosts?.totalCost}
+            errorMessage={errors.developmentCosts?.acquisition?.otherCosts?.totalCost?.message}
             disableHelperText
             renderField={(error) => (
               <CurrencyField
                 control={control}
-                id={`developmentCosts.acquisition.other.totalCost`}
-                name={`developmentCosts.acquisition.other.totalCost`}
+                id={`developmentCosts.acquisition.otherCosts.totalCost`}
+                name={`developmentCosts.acquisition.otherCosts.totalCost`}
                 placeholder={''}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
@@ -176,14 +176,14 @@ export const AcquisitionRows = () => {
         <TableCell align={'right'}>
           <FieldWrapper
             fieldId={'otherContribution'}
-            error={!!errors.developmentCosts?.acquisition?.other?.contribution}
-            errorMessage={errors.developmentCosts?.acquisition?.other?.contribution?.message}
+            error={!!errors.developmentCosts?.acquisition?.otherCosts?.contributions}
+            errorMessage={errors.developmentCosts?.acquisition?.otherCosts?.contributions?.message}
             disableHelperText
             renderField={(error) => (
               <CurrencyField
                 control={control}
-                id={`developmentCosts.acquisition.other.contribution`}
-                name={`developmentCosts.acquisition.other.contribution`}
+                id={`developmentCosts.acquisition.otherCosts.contributions`}
+                name={`developmentCosts.acquisition.otherCosts.contributions`}
                 placeholder={''}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
@@ -191,11 +191,15 @@ export const AcquisitionRows = () => {
             )}
           />
         </TableCell>
-        <TableCell align={'right'}>{formatCurrency(developmentCosts.acquisition.other.bankFunding, 0)}</TableCell>
-        <TableCell align={'right'}>{formatCurrency(developmentCosts.acquisition.other.perUnit, 0)}</TableCell>
+        <TableCell align={'right'}>
+          {developmentCostsTotal?.otherCosts?.bankFunding?.currency ?? formatCurrency(0, 0)}
+        </TableCell>
+        <TableCell align={'right'}>
+          {developmentCostsTotal?.otherCosts?.perUnit?.currency ?? formatCurrency(0, 0)}
+        </TableCell>
       </TableRow>
 
-      <CalculatedSubtotalRow label={'Acquisition Subtotal'} value={developmentCosts.acquisition.acquisitionSubtotal} />
+      <CalculatedSubtotalRow label={'Acquisition Subtotal'} value={developmentCostsTotal?.acquisitionSubtotal} />
     </>
   );
 };

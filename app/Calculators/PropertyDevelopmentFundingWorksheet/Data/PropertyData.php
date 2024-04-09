@@ -10,6 +10,7 @@ use App\Nodifi\Money\Money;
 class PropertyData extends Data
 {
     public function __construct(
+        public int $index,
         public string $typeOfProperty,
         public int $units,
         public Money $unitValue,

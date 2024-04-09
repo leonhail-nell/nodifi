@@ -19,15 +19,15 @@ export const OtherInputsForm = () => {
       <Typography variant={'h3'}>Other Inputs</Typography>
       <LayoutGrid breakPoints={{ xs: 3 }} spacing={2}>
         <FieldWrapper
-          fieldId={'sellingCosts'}
+          fieldId={'sellingPercentage'}
           label={'Selling Costs'}
-          error={!!errors.sellingCosts}
-          errorMessage={errors.sellingCosts?.message}
+          error={!!errors.sellingPercentage}
+          errorMessage={errors.sellingPercentage?.message}
           renderField={(error) => (
             <PercentageField
               control={control}
-              id={`sellingCosts`}
-              name={`sellingCosts`}
+              id={`sellingPercentage`}
+              name={`sellingPercentage`}
               placeholder={'0.00'}
               error={error}
             />

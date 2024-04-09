@@ -37,6 +37,7 @@ use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\NodifiToolsController;
+use App\Http\Controllers\Pages\PropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
 use App\Http\Controllers\Pages\ServicingCalculatorController;
@@ -193,6 +194,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
             Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
             Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
+            Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
 
             // Download documents.
             Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)

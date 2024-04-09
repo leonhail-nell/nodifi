@@ -39,6 +39,10 @@ class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements 
                 'required',
                 'array',
             ],
+            'properties.*.index' => [
+                'required',
+                'integer',
+            ],
             'properties.*.typeOfProperty' => [
                 'required',
                 'string',
@@ -48,6 +52,22 @@ class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements 
                 'integer',
             ],
             'properties.*.unitValue' => [
+                'required',
+                'numeric',
+            ],
+            'developmentCosts.gst.contributions' => [
+                'required',
+                'numeric',
+            ],
+            'developmentCosts.gst.totalCost' => [
+                'required',
+                'numeric',
+            ],
+            'developmentCosts.capitalisedInterest.contributions' => [
+                'required',
+                'numeric',
+            ],
+            'developmentCosts.capitalisedInterest.totalCost' => [
                 'required',
                 'numeric',
             ],

@@ -8,8 +8,6 @@ export const CalculatedSubtotalRow = ({
   value,
   showPadding = false,
 }: CalculatedSubtotalRowProps) => {
-  const DEFAULT_VALUE = 0;
-
   return (
     <TableRow>
       <TableCell sx={{ paddingLeft: showPadding ? 4 : 2 }}>
@@ -19,16 +17,16 @@ export const CalculatedSubtotalRow = ({
         </Stack>
       </TableCell>
       <TableCell align={'right'}>
-        <Typography variant={'body2'}>{formatCurrency(value?.totalCost ?? DEFAULT_VALUE, 0)}</Typography>
+        <Typography variant={'body2'}>{value?.totalCost?.currency ?? formatCurrency(0, 0)}</Typography>
       </TableCell>
       <TableCell align={'right'}>
-        <Typography variant={'body2'}>{formatCurrency(value?.contribution ?? DEFAULT_VALUE, 0)}</Typography>
+        <Typography variant={'body2'}>{value?.contributions?.currency ?? formatCurrency(0, 0)}</Typography>
       </TableCell>
       <TableCell align={'right'}>
-        <Typography variant={'body2'}>{formatCurrency(value?.bankFunding ?? DEFAULT_VALUE, 0)}</Typography>
+        <Typography variant={'body2'}>{value?.bankFunding?.currency ?? formatCurrency(0, 0)}</Typography>
       </TableCell>
       <TableCell align={'right'}>
-        <Typography variant={'body2'}>{formatCurrency(value?.perUnit ?? DEFAULT_VALUE, 0)}</Typography>
+        <Typography variant={'body2'}>{value?.perUnit?.currency ?? formatCurrency(0, 0)}</Typography>
       </TableCell>
     </TableRow>
   );

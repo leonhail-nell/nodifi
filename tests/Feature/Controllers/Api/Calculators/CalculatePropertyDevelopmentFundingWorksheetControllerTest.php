@@ -29,11 +29,13 @@ describe('Calculate Property Development Funding Worksheet Endpoint', function (
                 'description' => 'I have all the properties',
                 'properties' => [
                     [
+                        'index' => 0,
                         'typeOfProperty' => 'House',
                         'units' => 3,
                         'unitValue' => '450000',
                     ],
                     [
+                        'index' => 2,
                         'typeOfProperty' => 'Apartment',
                         'units' => 1,
                         'unitValue' => '255000',
@@ -118,6 +120,27 @@ describe('Calculate Property Development Funding Worksheet Endpoint', function (
             ]
         )
             ->assertOk()
+            ->tap(fn ($response) => expect($response)->toMatchSnapshot());
+    });
+
+    it('returns validations errors when incorrect request data provided', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(
+            route('api.v2.calculators.property-development-funding-worksheet'), [
+                'businessId' => null,
+                'calculatorName' => null,
+                'properties' => [
+                    [
+                        'typeOfProperty' => 'House',
+                        'units' => 3,
+                    ],
+                ],
+                'sellingPercentage' => 'ads',
+                'totalPresales' => 'asdasdas',
+            ]
+        )
+            ->assertBadRequest()
             ->tap(fn ($response) => expect($response)->toMatchSnapshot());
     });
 });

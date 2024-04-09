@@ -33,11 +33,13 @@ it('calculates correct values from input', function () {
         totalPresales: Money::make(50000),
         properties: PropertyData::collection([
             new PropertyData(
+                index: 0,
                 typeOfProperty: 'Apartment',
                 units: 3,
                 unitValue: Money::make(200000)
             ),
             new PropertyData(
+                index: 3,
                 typeOfProperty: 'House',
                 units: 1,
                 unitValue: Money::make(1000000)
@@ -74,7 +76,7 @@ it('calculates correct values from input', function () {
 
     expect($propertyDevelopmentFundingWorksheet)
         ->toBeInstanceOf(Output::class)
-        ->propertyTotal->grossValues->first()->toEqual(Money::make(600000))
+        ->propertyTotal->grossValues->first()->grossValue->toEqual(Money::make(600000))
         ->propertyTotal->totalProperties->toBe(4)
         ->propertyTotal->grossRealisableValue->toEqual(Money::make(1600000))
         ->developmentCostsTotal->acquisitionCosts->bankFunding->toEqual(Money::make(75000))
@@ -112,6 +114,7 @@ it('returns zero percentage calculation if divisor would be zero', function () {
         totalPresales: Money::make(0),
         properties: PropertyData::collection([
             new PropertyData(
+                index: 3,
                 typeOfProperty: 'House',
                 units: 1,
                 unitValue: Money::make(100000)
@@ -148,7 +151,7 @@ it('returns zero percentage calculation if divisor would be zero', function () {
 
     expect($propertyDevelopmentFundingWorksheet)
         ->toBeInstanceOf(Output::class)
-        ->propertyTotal->grossValues->first()->toEqual(Money::make(100000))
+        ->propertyTotal->grossValues->first()->grossValue->toEqual(Money::make(100000))
         ->propertyTotal->totalProperties->toBe(1)
         ->propertyTotal->grossRealisableValue->toEqual(Money::make(100000))
         ->profitCalculations->sellingCosts->toEqual(Money::make(0))

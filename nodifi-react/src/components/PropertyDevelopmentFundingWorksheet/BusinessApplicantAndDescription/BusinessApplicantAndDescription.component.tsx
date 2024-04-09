@@ -1,18 +1,17 @@
 import { FieldWrapper, LayoutGrid } from '@/components';
-import { getBusinessPrimaryLabel } from '@/utils';
 import { Autocomplete, ListItem, ListItemText, TextField, createFilterOptions } from '@mui/material';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '../PropertyDevelopmentFundingWorksheet.schema';
 
 export interface BusinessApplicantAndDescriptionProps {
-  existingBusinesses?: App.ApplicationForms.Data.Responses.BusinessData[];
+  existingBusinesses?: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData[];
 }
 
 const ExistingBusinessOption = memo(
-  ({ option, ...props }: { option: App.ApplicationForms.Data.Responses.BusinessData }) => (
+  ({ option, ...props }: { option: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData }) => (
     <ListItem {...props} disablePadding>
-      <ListItemText primary={getBusinessPrimaryLabel(option)} />
+      <ListItemText primary={option.name} />
     </ListItem>
   )
 );
@@ -24,10 +23,10 @@ export const BusinessApplicantAndDescription = ({ existingBusinesses }: Business
     setValue,
   } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
 
-  const filter = createFilterOptions<App.ApplicationForms.Data.Responses.BusinessData>();
+  const filter = createFilterOptions<App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData>();
 
   return (
-    <LayoutGrid container breakPoints={{ xs: 12 }}>
+    <LayoutGrid container breakPoints={{ xs: 12 }} columnSpacing={3} rowSpacing={1}>
       {existingBusinesses ? (
         <FieldWrapper
           fieldId={'existingBusiness'}
@@ -37,7 +36,7 @@ export const BusinessApplicantAndDescription = ({ existingBusinesses }: Business
           renderField={(error) => (
             <Autocomplete
               id={'existingBusiness'}
-              getOptionLabel={(option) => getBusinessPrimaryLabel(option)}
+              getOptionLabel={(option) => option.name}
               isOptionEqualToValue={(option, value) => option.id === value.id}
               onChange={(_, selected) => {
                 setValue('businessId', selected?.id ?? '');

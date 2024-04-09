@@ -1,1 +1,1 @@
-export * from './ProfitCalculatorSummary.component';
+export * from './ProfitCalculationSummary.component';

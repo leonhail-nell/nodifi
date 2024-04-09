@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Data;
 
 use App\Data\Data;
-use App\Data\Transformers\IterableTransformer;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
-use Spatie\LaravelData\Attributes\WithTransformer;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
 
 class PropertyTotal extends Data
 {
     public function __construct(
-        #[WithTransformer(IterableTransformer::class)]
-        public Collection $grossValues,
+        #[DataCollectionOf(PropertyGross::class)]
+        public DataCollection $grossValues,
         public int $totalProperties,
         public Money $grossRealisableValue,
     ) {
@@ -26,9 +26,9 @@ class PropertyTotal extends Data
     public static function fromPropertyDataCollection(Collection $properties): self
     {
         return new static(
-            grossValues: $grossValues = $properties->map(fn (PropertyData $property) => $property->unitValue->multipliedBy($property->units)),
+            grossValues: $grossValues = PropertyGross::collection($properties),
             totalProperties: $properties->map->units->sum(),
-            grossRealisableValue: Money::make(0)->add(...$grossValues),
+            grossRealisableValue: $grossValues->reduce(fn (Money $carry, PropertyGross $property) => $carry->add($property->grossValue), Money::make(0)),
         );
     }
 }

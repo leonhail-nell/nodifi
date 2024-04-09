@@ -3,6 +3,7 @@ import {
   CalculatedSubtotalRow,
   CalculatorTableContainer,
   CurrencyField,
+  DevelopmentCostsTableProps,
   DevelopmentRows,
   FieldWrapper,
   MAX_MONETARY_VALUE,
@@ -12,14 +13,11 @@ import { formatCurrency } from '@/utils';
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
-export const DevelopmentCostsTable = () => {
+export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCostsTableProps) => {
   const {
-    watch,
     control,
     formState: { errors },
   } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
-
-  const developmentCosts = watch('developmentCosts');
 
   return (
     <>
@@ -48,9 +46,9 @@ export const DevelopmentCostsTable = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            <AcquisitionRows />
+            <AcquisitionRows developmentCostsTotal={developmentCostsTotal} />
 
-            <DevelopmentRows />
+            <DevelopmentRows developmentCostsTotal={developmentCostsTotal} />
 
             <TableRow>
               <TableCell>GST</TableCell>
@@ -75,14 +73,14 @@ export const DevelopmentCostsTable = () => {
               <TableCell align={'right'}>
                 <FieldWrapper
                   fieldId={'gstContribution'}
-                  error={!!errors.developmentCosts?.gst?.contribution}
-                  errorMessage={errors.developmentCosts?.gst?.contribution?.message}
+                  error={!!errors.developmentCosts?.gst?.contributions}
+                  errorMessage={errors.developmentCosts?.gst?.contributions?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`developmentCosts.gst.contribution`}
-                      name={`developmentCosts.gst.contribution`}
+                      id={`developmentCosts.gst.contributions`}
+                      name={`developmentCosts.gst.contributions`}
                       placeholder={''}
                       error={error}
                       maxValue={MAX_MONETARY_VALUE}
@@ -90,8 +88,12 @@ export const DevelopmentCostsTable = () => {
                   )}
                 />
               </TableCell>
-              <TableCell align={'right'}>{formatCurrency(developmentCosts.gst.bankFunding, 0)}</TableCell>
-              <TableCell align={'right'}>{formatCurrency(developmentCosts.gst.perUnit, 0)}</TableCell>
+              <TableCell align={'right'}>
+                {developmentCostsTotal?.gst?.bankFunding?.currency ?? formatCurrency(0, 0)}
+              </TableCell>
+              <TableCell align={'right'}>
+                {developmentCostsTotal?.gst?.perUnit?.currency ?? formatCurrency(0, 0)}
+              </TableCell>
             </TableRow>
 
             <TableRow>
@@ -117,14 +119,14 @@ export const DevelopmentCostsTable = () => {
               <TableCell align={'right'}>
                 <FieldWrapper
                   fieldId={'interestContribution'}
-                  error={!!errors.developmentCosts?.capitalisedInterest?.contribution}
-                  errorMessage={errors.developmentCosts?.capitalisedInterest?.contribution?.message}
+                  error={!!errors.developmentCosts?.capitalisedInterest?.contributions}
+                  errorMessage={errors.developmentCosts?.capitalisedInterest?.contributions?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`developmentCosts.capitalisedInterest.contribution`}
-                      name={`developmentCosts.capitalisedInterest.contribution`}
+                      id={`developmentCosts.capitalisedInterest.contributions`}
+                      name={`developmentCosts.capitalisedInterest.contributions`}
                       placeholder={''}
                       error={error}
                       maxValue={MAX_MONETARY_VALUE}
@@ -133,15 +135,17 @@ export const DevelopmentCostsTable = () => {
                 />
               </TableCell>
               <TableCell align={'right'}>
-                {formatCurrency(developmentCosts.capitalisedInterest.bankFunding, 0)}
+                {developmentCostsTotal?.capitalisedInterest?.bankFunding?.currency ?? formatCurrency(0, 0)}
               </TableCell>
-              <TableCell align={'right'}>{formatCurrency(developmentCosts.capitalisedInterest.perUnit, 0)}</TableCell>
+              <TableCell align={'right'}>
+                {developmentCostsTotal?.capitalisedInterest?.perUnit?.currency ?? formatCurrency(0, 0)}
+              </TableCell>
             </TableRow>
 
             <CalculatedSubtotalRow
               label={'Total Development Costs'}
               additionalLabel={'inc(GST)'}
-              value={developmentCosts.totalDevelopmentCosts}
+              value={developmentCostsTotal?.totalDevelopmentCostsSubtotal}
             />
           </TableBody>
         </Table>

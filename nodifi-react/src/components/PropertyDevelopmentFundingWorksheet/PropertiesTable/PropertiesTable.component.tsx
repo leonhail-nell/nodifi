@@ -2,9 +2,9 @@ import {
   CalculatorTableContainer,
   CurrencyField,
   FieldWrapper,
-  MaskedNumberField,
   MAX_MONETARY_VALUE,
-  ProfitCalculationsProps,
+  MaskedNumberField,
+  PropertiesTableProps,
   PropertyDevelopmentFundingWorksheetSchemaType,
 } from '@/components';
 import { formatCurrency } from '@/utils';
@@ -23,7 +23,7 @@ import {
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-export const PropertiesTable = ({ profitCalculations }: ProfitCalculationsProps) => {
+export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
   const {
     watch,
     control,
@@ -57,7 +57,6 @@ export const PropertiesTable = ({ profitCalculations }: ProfitCalculationsProps)
             typeOfProperty: '',
             units: '',
             unitValue: '',
-            grossValue: '',
           },
           { shouldFocus: false }
         );
@@ -134,6 +133,7 @@ export const PropertiesTable = ({ profitCalculations }: ProfitCalculationsProps)
                     disableHelperText
                     error={!!errors.properties?.[index]?.units}
                     errorMessage={errors.properties?.[index]?.units?.message}
+                    onChange={() => handleAddFieldArray(index)}
                     renderField={(error) => (
                       <MaskedNumberField
                         id={`properties.${index}.units`}
@@ -165,7 +165,7 @@ export const PropertiesTable = ({ profitCalculations }: ProfitCalculationsProps)
                   />
                 </TableCell>
                 <TableCell size={'small'} width={250} align={'right'}>
-                  {properties[index]?.grossValue && formatCurrency(properties[index]?.grossValue)}
+                  {propertyTotal?.grossValues?.find((value) => value.index === index)?.grossValue?.currency}
                 </TableCell>
                 <TableCell width={55}>{renderDeleteIcon(index)}</TableCell>
               </TableRow>
@@ -177,11 +177,11 @@ export const PropertiesTable = ({ profitCalculations }: ProfitCalculationsProps)
                 Total
               </TableCell>
               <TableCell size={'small'} align={'right'}>
-                {formatCurrency(profitCalculations?.propertiesCount ?? 0, 0)}
+                {propertyTotal?.totalProperties ?? 0}
               </TableCell>
               <TableCell size={'small'} />
               <TableCell size={'small'} align={'right'}>
-                {formatCurrency(profitCalculations?.grossRealisableValue?.value ?? 0, 0)}
+                {propertyTotal?.grossRealisableValue?.currency ?? formatCurrency(0, 0)}
               </TableCell>
               <TableCell />
             </TableRow>
