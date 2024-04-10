@@ -28,14 +28,14 @@ it('will not return the list of users if no default group', function () {
         ->tap(fn (TestResponse $response) => expect($response->json())->toBeEmpty());
 });
 
-it('returns list of users in a default group', function () {
+it('returns list of active users that have same default group set', function () {
     $actor = $this->resolveActor('user');
     $group = tap(Group::factory()->create(), function ($group) use ($actor) {
         $actor->groups()->attach($group);
         $actor->defaultGroup()->associate($group)->save();
     });
 
-    tap(User::factory()->create(), function ($user) use ($group) {
+    tap(User::factory()->active()->create(), function ($user) use ($group) {
         $user->groups()->attach($group);
         $user->defaultGroup()->associate($group)->save();
     });
@@ -49,5 +49,28 @@ it('returns list of users in a default group', function () {
                 ->toHaveCount(2)
                 ->{0}->{'defaultGroup'}->{'id'}->toBe($group->id)
                 ->{1}->{'defaultGroup'}->{'id'}->toBe($group->id);
+        });
+});
+
+it('does not return users that belongs to the same group but has different default group set', function () {
+    $actor = $this->resolveActor('user');
+    $group = tap(Group::factory()->create(), function ($group) use ($actor) {
+        $actor->groups()->attach($group);
+        $actor->defaultGroup()->associate($group)->save();
+    });
+
+    tap($user = User::factory()->active()->create(), function ($user) use ($group) {
+        $user->groups()->attach($group);
+    });
+
+    getJson(
+        uri: route('api.v2.users.default-group'),
+        headers: $this->authenticateAs($actor),
+    )
+        ->assertOk()
+        ->tap(function (TestResponse $response) use ($group) {
+            expect($response->json())
+                ->toHaveCount(1)
+                ->{0}->{'defaultGroup'}->{'id'}->toBe($group->id);
         });
 });

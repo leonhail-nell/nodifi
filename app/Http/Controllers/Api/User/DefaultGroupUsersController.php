@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
+use App\User;
 use Illuminate\Http\Request;
 
 class DefaultGroupUsersController extends Controller
@@ -18,6 +19,11 @@ class DefaultGroupUsersController extends Controller
     #[Response(UserData::class)]
     public function __invoke(Request $request)
     {
-        return UserData::collection($request->user()->defaultGroup?->users);
+        return UserData::collection(
+            User::active()
+                ->whereNotNull('default_group_id')
+                ->where('default_group_id', $request->user()->default_group_id)
+                ->get()
+        );
     }
 }
