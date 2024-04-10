@@ -5,14 +5,15 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   applicationOwnerSchema,
 } from '@/components';
-import { useAccessibleGroups, useAccessibleUsers, useCreateApplication, useCurrentUser } from '@/hooks';
+import { useApplicationOwnerAccess, useCreateApplication } from '@/hooks';
 import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
@@ -27,16 +28,13 @@ export const CreateCreditPaper = () => {
     mode: 'onChange',
   });
 
-  const { handleSubmit, watch } = methods;
-  const groupId = watch('groupId');
+  const { handleSubmit } = methods;
 
-  const { data: currentUser } = useCurrentUser();
-  const { data: groups, isFetching: groupsFetching } = useAccessibleGroups();
-  const { data: users, isFetching: usersFetching } = useAccessibleUsers('', groupId);
+  const applicationOwnerAccess = useApplicationOwnerAccess();
   const createCreditPaper = useCreateApplication();
   const navigate = useNavigate();
 
-  const handleSucess = useCallback(
+  const handleSuccess = useCallback(
     (data: App.Data.Applications.ApplicationData) => {
       navigate(`/v2/applications/${data.guid}/enquiry`, { replace: true });
     },
@@ -52,18 +50,34 @@ export const CreateCreditPaper = () => {
           template: NodifiEnumValuesApplicationType.CommercialLending,
         },
         {
-          onSuccess: handleSucess,
+          onSuccess: handleSuccess,
         }
       );
     },
-    [createCreditPaper, handleSucess]
+    [createCreditPaper, handleSuccess]
   );
 
   const handleCreate = useCallback(() => {
     handleSubmit(onCreate)();
   }, [handleSubmit, onCreate]);
 
-  return (
+  const shouldSkip = useMemo(() => {
+    return applicationOwnerAccess.isFetched && !applicationOwnerAccess.showGroups && !applicationOwnerAccess.showUser;
+  }, [applicationOwnerAccess]);
+
+  useEffect(() => {
+    if (shouldSkip && !createCreditPaper.isLoading) {
+      onCreate({
+        owner: 'Me',
+        groupId: applicationOwnerAccess?.groups?.[0]?.id ?? '',
+        ownerId: applicationOwnerAccess?.users?.[0]?.id ?? '',
+      });
+    }
+  }, [shouldSkip, onCreate, applicationOwnerAccess, createCreditPaper.isLoading]);
+
+  return shouldSkip ? (
+    <PageLoader isLoading />
+  ) : (
     <PageContainer size="md">
       <Stack height="100%">
         <Stack flex={1}>
@@ -72,14 +86,7 @@ export const CreateCreditPaper = () => {
           </PageHeader>
           <PageContent>
             <FormProvider {...methods}>
-              <ApplicationOwner
-                users={users ?? []}
-                usersFetching={usersFetching}
-                groups={groups ?? []}
-                groupsFetching={groupsFetching}
-                currentUser={currentUser?.user}
-                onSkip={handleCreate}
-              />
+              <ApplicationOwner access={applicationOwnerAccess} />
             </FormProvider>
           </PageContent>
           <PageActions

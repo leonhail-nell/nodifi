@@ -80,6 +80,34 @@ export const AutoCreate: Story = {
       http.post('/applications', () => {
         return HttpResponse.json(ApplicationData);
       }),
+      http.get(`/applications/${ApplicationData.guid}/forms/enquiry`, () => {
+        return HttpResponse.json({
+          keyContacts: [],
+          primaryBorrower: null,
+          lendersBanking: {
+            primaryBank: null,
+            otherLenders: [],
+            yearsWithPrimaryBank: '',
+            financialConduct: null,
+            atoConduct: null,
+          },
+          questionBlock: {
+            initialRequirements: '',
+            customerBackground: '',
+            businessStrategy: '',
+            numberOfEmployees: '',
+          },
+        });
+      }),
+      http.get(`/applications/${ApplicationData.guid}`, () => {
+        return HttpResponse.json(null);
+      }),
+      http.get('/commercial-lenders', () => {
+        return HttpResponse.json([]);
+      }),
+      http.get(`/applications/${ApplicationData.guid}/forms/enquiry/commercial-entities`, () => {
+        return HttpResponse.json([]);
+      }),
     ],
   },
 };

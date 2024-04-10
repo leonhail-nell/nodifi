@@ -1,7 +1,9 @@
 import { useRouter } from '@/hooks';
 import { CreateCreditPaper, EnquiryIndex } from '@/pages';
 import { BaseProvider, NavigationProvider } from '@/providers';
+import { HttpResponse, http } from 'msw';
 import { RouteObject, RouterProvider } from 'react-router-dom';
+import { AccessibleGroupsData, AccessibleUsersData, ApplicationData } from './CreateCreditPaper.fixtures';
 
 const routes = (): RouteObject[] => [
   {
@@ -29,6 +31,20 @@ describe('CreateCreditPaper', () => {
       </BaseProvider>
     );
   };
+
+  before(() => {
+    cy.mockEndpoint([
+      http.get('http://localhost/users/accessible-users', () => {
+        return HttpResponse.json(AccessibleUsersData);
+      }),
+      http.get('http://localhost/users/accessible-groups', () => {
+        return HttpResponse.json(AccessibleGroupsData);
+      }),
+      http.post('http://localhost/applications', () => {
+        return HttpResponse.json(ApplicationData);
+      }),
+    ]);
+  });
 
   beforeEach(() => {
     cy.mount(<WrappedComponent />);

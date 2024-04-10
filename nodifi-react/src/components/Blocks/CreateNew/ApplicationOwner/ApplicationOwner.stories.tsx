@@ -6,7 +6,6 @@ import {
   ApplicationOwnerOneUser,
   ApplicationOwnerSchemaType,
   applicationOwnerSchema,
-  currentUserData,
 } from '@/components';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
@@ -48,30 +47,49 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    groups: ApplicationOwnerManyGroups,
-    currentUser: currentUserData,
-    users: ApplicationOwnerManyUsers,
+    access: {
+      isFetched: true,
+      showGroups: true,
+      showUser: true,
+      groups: ApplicationOwnerManyGroups,
+      users: ApplicationOwnerManyUsers,
+    },
   },
 };
 
 export const OnlyMeManyGroups: Story = {
   args: {
-    groups: ApplicationOwnerManyGroups,
-    users: ApplicationOwnerOneUser,
+    access: {
+      isFetched: true,
+      showGroups: true,
+      showUser: false,
+      groups: ApplicationOwnerManyGroups,
+      users: ApplicationOwnerOneUser,
+    },
   },
 };
 
 export const OnlyMeOneGroup: Story = {
   args: {
-    groups: ApplicationOwnerOneGroup,
-    users: ApplicationOwnerOneUser,
+    access: {
+      isFetched: true,
+      showGroups: false,
+      showUser: false,
+      groups: ApplicationOwnerOneGroup,
+      users: ApplicationOwnerOneUser,
+    },
   },
 };
 
 export const ManyUserOneGroup: Story = {
   args: {
-    groups: ApplicationOwnerOneGroup,
-    users: ApplicationOwnerManyUsers,
+    access: {
+      isFetched: true,
+      showGroups: false,
+      showUser: true,
+      groups: ApplicationOwnerOneGroup,
+      users: ApplicationOwnerManyUsers,
+    },
   },
 };
 
@@ -79,8 +97,12 @@ export const CreditPaperManyUserOneGroup: Story = {
   args: {
     fieldBreakpoints: { xs: 8 },
     otherUserFieldBreakpoints: { xs: 8 },
-    currentUser: currentUserData,
-    groups: ApplicationOwnerOneGroup,
-    users: ApplicationOwnerManyUsers,
+    access: {
+      isFetched: true,
+      showGroups: false,
+      showUser: true,
+      groups: ApplicationOwnerOneGroup,
+      users: ApplicationOwnerManyUsers,
+    },
   },
 };
