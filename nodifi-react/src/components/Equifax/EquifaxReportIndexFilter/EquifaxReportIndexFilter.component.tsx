@@ -1,12 +1,12 @@
 import { FieldWrapper } from '@/components';
 import { DateFormat, EQUIFAX_FILTER_REPORT_DEFAULT_VALUE, EQUIFAX_FILTER_USER_DEFAULT_VALUE, Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useDefaultGroupUsers, useModal } from '@/hooks';
 import { EquifaxFilters } from '@/types';
 import { EquifaxEnumsReportType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { format } from 'date-fns';
-import { ReactElement, useCallback } from 'react';
+import { ReactElement, useCallback, useEffect, useState } from 'react';
 
 const EquifaxFilterFields = {
   reportType: 'reportType',
@@ -18,16 +18,17 @@ export interface EquifaxReportIndexFilterProps {
   filters: EquifaxFilters;
   onChange: (filters: EquifaxFilters) => void;
   anchorEl?: HTMLElement;
-  users: App.Data.Applications.PersonData[];
 }
 
 export const EquifaxReportIndexFilter = ({
   filters,
   onChange,
   anchorEl,
-  users,
 }: EquifaxReportIndexFilterProps): ReactElement => {
   const [, close, isOpen] = useModal(Modal.EquifaxReportFilterPopover);
+  const [users, setUsers] = useState<App.Data.UserData[]>([]);
+
+  const { data: usersData, isSuccess } = useDefaultGroupUsers();
 
   const handleHideFilter = useCallback(() => {
     close();
@@ -52,6 +53,11 @@ export const EquifaxReportIndexFilter = ({
     });
     close();
   }, [onChange, close]);
+
+  useEffect(() => {
+    if (!isSuccess) return;
+    setUsers(usersData || []);
+  }, [usersData, setUsers, isSuccess]);
 
   return (
     <Popover
@@ -95,8 +101,8 @@ export const EquifaxReportIndexFilter = ({
             >
               <MenuItem value={EQUIFAX_FILTER_USER_DEFAULT_VALUE}>All Users</MenuItem>
               {users.map((user) => (
-                <MenuItem value={user.fullname} key={user.id}>
-                  {user.fullname}
+                <MenuItem value={user.id} key={user.id}>
+                  {user.name}
                 </MenuItem>
               ))}
             </Select>

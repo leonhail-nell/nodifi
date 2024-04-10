@@ -69,7 +69,7 @@ export const EquifaxReportIndex = () => {
       per_page: EQUIFAX_DEFAULT_ROWS_PER_PAGE,
       ...data,
       reportType: data.reportType === EQUIFAX_FILTER_REPORT_DEFAULT_VALUE ? undefined : data.reportType,
-      user: data.user === EQUIFAX_FILTER_USER_DEFAULT_VALUE ? undefined : data.reportType,
+      user: data.user === EQUIFAX_FILTER_USER_DEFAULT_VALUE ? undefined : data.user,
     };
   };
 
@@ -226,7 +226,7 @@ export const EquifaxReportIndex = () => {
           },
         }}
       />
-      <EquifaxReportIndexFilter onChange={handleChangeFilter} anchorEl={anchorEl} filters={filters} users={[]} />
+      <EquifaxReportIndexFilter onChange={handleChangeFilter} anchorEl={anchorEl} filters={filters} />
     </Stack>
   );
 };

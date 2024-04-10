@@ -11,6 +11,7 @@ export * from './useBoxToken';
 export * from './useContentExplorer';
 export * from './useCurrentUser';
 export * from './useDebounce';
+export * from './useDefaultGroupUsers';
 export * from './useDocuments';
 export * from './useDownloadBlob';
 export * from './useEmbed';
