@@ -20,6 +20,8 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
     expect($calculator($input))->toMatchSnapshot();
 })->with([
     'One Quarter' => [fn () => new BasCalculatorInput(
+        name: 'Happy Hogan',
+        description: "This is a test of the ship's navigation computer.",
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
@@ -33,6 +35,8 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
         ])
     )],
     'Negative Adjustment' => [fn () => new BasCalculatorInput(
+        name: 'Happy Hogan',
+        description: "This is a test of the ship's navigation computer.",
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
@@ -46,6 +50,8 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
         ])
     )],
     'Zeroes' => [fn () => new BasCalculatorInput(
+        name: 'Happy Hogan',
+        description: "This is a test of the ship's navigation computer.",
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),
@@ -59,6 +65,8 @@ it('calculates the correct values', function (BasCalculatorInput $input) {
         ])
     )],
     'Four Quarters' => [fn () => new BasCalculatorInput(
+        name: 'Happy Hogan',
+        description: "This is a test of the ship's navigation computer.",
         fiscalQuarters: FiscalQuarter::collection([
             new FiscalQuarter(
                 endDate: Date::parse('2022-06-30'),

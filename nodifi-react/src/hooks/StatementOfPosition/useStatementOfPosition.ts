@@ -3,15 +3,15 @@ import { useHttpClientContext } from '@/providers';
 import { parseStatementOfPosition } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const useStatementOfPosition = (data?: StatementOfPositionFormSchemaType) => {
+export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.StatementOfPosition.Data.Output>({
-    queryKey: ['getStatementOfPosition', data?.assets, data?.liabilities],
+    queryKey: ['getStatementOfPosition', data?.input?.assets, data?.input?.liabilities],
     queryFn: () => {
       return client.post('calculators/statement-of-position', parseStatementOfPosition(data));
     },
-    enabled: !!data?.nameOfApplicant && !!data?.description,
+    enabled: !!data?.input?.description,
     keepPreviousData: true,
   });
 };

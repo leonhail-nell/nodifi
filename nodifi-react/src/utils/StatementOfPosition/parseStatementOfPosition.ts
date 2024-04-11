@@ -1,73 +1,79 @@
 import { StatementOfPositionFormSchemaType } from '@/components';
-import currency from 'currency.js';
 
-export const parseStatementOfPosition = (data?: StatementOfPositionFormSchemaType) => {
+export const parseStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
   if (!data) return null;
 
   return {
-    ...data,
+    ...data.input,
+    applicants: [
+      {
+        id: null,
+        name: data.input.applicants[0]?.name || data.input.nameOfApplicant,
+        applicantType: 'People',
+      },
+    ],
     assets: [
-      ...data.assets.cashInBank.map((item) => ({
+      ...data.input.assets.cashInBank.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.assets.property.map((item) => ({
+      ...data.input.assets.property.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.assets.investmentsAndSuperannuation.map((item) => ({
+      ...data.input.assets.investmentsAndSuperannuation.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.assets.vehiclesAndEquipment.map((item) => ({
+      ...data.input.assets.vehiclesAndEquipment.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.assets.businessInvestments.map((item) => ({
+      ...data.input.assets.businessInvestments.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.assets.otherAssets.map((item) => ({
+      ...data.input.assets.otherAssets.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
     ].filter((item) => item.amount && item.description),
     liabilities: [
-      ...data.liabilities.creditCardsAndOverdrafts.map((item) => ({
+      ...data.input.liabilities.creditCardsAndOverdrafts.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.liabilities.mortgages.map((item) => ({
+      ...data.input.liabilities.mortgages.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.liabilities.investmentAndMarginLoans.map((item) => ({
+      ...data.input.liabilities.investmentAndMarginLoans.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.liabilities.vehicleAndEquipmentLoans.map((item) => ({
+      ...data.input.liabilities.vehicleAndEquipmentLoans.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.liabilities.businessLoans.map((item) => ({
+      ...data.input.liabilities.businessLoans.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
-      ...data.liabilities.otherLoans.map((item) => ({
+      ...data.input.liabilities.otherLoans.map((item) => ({
         category: item.category,
         description: item.description,
-        amount: currency(item.amount).value,
+        amount: item.amount,
       })),
     ].filter((item) => item.amount && item.description),
   };

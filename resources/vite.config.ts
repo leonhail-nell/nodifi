@@ -1,66 +1,66 @@
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
+import { resolve } from 'path';
 import { defineConfig, loadEnv } from 'vite';
 import { watch } from 'vite-plugin-watch';
-import { resolve } from 'path';
 
-export default defineConfig(({mode}) => {
-const env = loadEnv(mode, process.cwd(), '');
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
 
-return  {
-  define: {
-    'process.env.NODE_ENV': JSON.stringify(env.NODE_ENV)
-  },
-  plugins: [
-    laravel({
-      publicDirectory: '../public',
-      hotFile: '../public/hot',
-      input: './js/app.ts',
-      refresh: true,
-    }),
-    vue({
-      template: {
-        transformAssetUrls: {
-          base: null,
-          includeAbsolute: false,
+  return {
+    define: {
+      'process.env.NODE_ENV': JSON.stringify(env.NODE_ENV),
+    },
+    plugins: [
+      laravel({
+        publicDirectory: '../public',
+        hotFile: '../public/hot',
+        input: './js/app.ts',
+        refresh: true,
+      }),
+      vue({
+        template: {
+          transformAssetUrls: {
+            base: null,
+            includeAbsolute: false,
+          },
         },
-      },
-    }),
-    watch({
-      pattern: '../app/{Data,Enums}/**/*.php',
-      command: 'cd .. && php artisan app:generate-typescript',
-      onInit: true,
-    }),
-    watch({
-      pattern: '../routes/*.php',
-      command: 'cd .. && php artisan trail:generate',
-      onInit: true,
-    }),
-  ],
-  build: {
-    target: 'esnext',
-    sourcemap: true,
-    outDir: '../public/build',
-    rollupOptions: {
-      input: resolve(__dirname, 'js/app.ts'),
-      output: {
-        entryFileNames: `[name].js`,
-        chunkFileNames: `[name].js`,
-        assetFileNames: `[name].[ext]`,
-        manualChunks: {
-          'faker': ['@faker-js/faker'],
-          'nodifi-react': ['nodifi-react'],
+      }),
+      watch({
+        pattern: '../app/{Data,Enums}/**/*.php',
+        command: 'cd .. && php artisan app:generate-typescript',
+        onInit: true,
+      }),
+      watch({
+        pattern: '../routes/*.php',
+        command: 'cd .. && php artisan trail:generate',
+        onInit: true,
+      }),
+    ],
+    build: {
+      target: 'esnext',
+      sourcemap: true,
+      outDir: '../public/build',
+      rollupOptions: {
+        input: resolve(__dirname, 'js/app.ts'),
+        output: {
+          entryFileNames: `[name].js`,
+          chunkFileNames: `[name].js`,
+          assetFileNames: `[name].[ext]`,
+          manualChunks: {
+            'nodifi-react': ['nodifi-react'],
+          },
         },
       },
     },
-  },
-  resolve: {
-    alias: {
-      '@': '/js',
-      '~': '/node_modules',
+    resolve: {
+      alias: {
+        '@': '/js',
+        '~': '/node_modules',
+      },
     },
-  },
-  test: {
-    include: ['test/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
-  },
-}});
+    test: {
+      include: ['test/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
+    },
+  };
+});

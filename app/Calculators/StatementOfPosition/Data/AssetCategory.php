@@ -16,11 +16,11 @@ enum AssetCategory: string
 
     case Property = 'Property';
 
-    case InvestmentsAndSuper = 'Invesements and Superannuation';
+    case InvestmentsAndSuper = 'Investments and Superannuation';
 
     case VehiclesAndEquipment = 'Vehicles and Equipment';
 
-    case BusinessInvestments = 'Business Invesetments';
+    case BusinessInvestments = 'Business Investments';
 
     case OtherAssets = 'Other Assets';
 }

@@ -1,4 +1,6 @@
 export * from './BrokerHub';
+export * from './BusinessActivityStatement';
+export * from './Calculators';
 export * from './CommercialLending';
 export * from './Equifax';
 export * from './PropertyDevelopmentFundingWorksheet';

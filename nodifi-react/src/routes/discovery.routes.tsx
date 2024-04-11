@@ -11,7 +11,6 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
       children: [
         {
           index: true,
-          element: <>hello</>,
           loader: async ({ params }) => {
             const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
               `applications/${params.application}/forms/role-tree`

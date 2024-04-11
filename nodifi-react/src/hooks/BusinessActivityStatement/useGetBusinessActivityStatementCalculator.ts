@@ -1,0 +1,43 @@
+import { useHttpClientContext } from '@/providers';
+import { BaseCalculatorInput } from '@/types';
+import { CalculatorsCalculatorType } from '@/types/enums';
+import { useQuery } from '@tanstack/react-query';
+import { BusinessActivityStatementCalculatorFormSchemaType } from '../common';
+
+export const transformBusinessActivityStatmentCalculator = (
+  data: App.Calculators.CalculatorData & {
+    input: BaseCalculatorInput & App.Calculators.Data.Bas.BasCalculatorInput;
+  }
+): BusinessActivityStatementCalculatorFormSchemaType => {
+  return {
+    type: CalculatorsCalculatorType.BusinessActivityStatement,
+    people: data.people || [],
+    businesses: data.businesses || [],
+    input: {
+      name: data.input?.name,
+      description: data.input?.description,
+      fiscalQuarters: data.input?.fiscalQuarters?.map((quarter) => ({
+        endDate: quarter.endDate,
+        totalSalesExGst: quarter.totalSalesExGst.currency,
+        gstOnSales: quarter.gstOnSales.currency,
+        totalPurchasesExGst: quarter.totalPurchasesExGst.currency,
+        gstOnPurchases: quarter.gstOnPurchases.currency,
+        adjustments: quarter.adjustments.currency,
+        salariesAndWages: quarter.salariesAndWages.currency,
+      })),
+    },
+  };
+};
+
+export const useGetBusinessActivityStatementCalculator = (application?: string, id?: string) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery({
+    queryKey: ['getCalculators', application, id],
+    queryFn: (): Promise<
+      App.Calculators.CalculatorData & { input: BaseCalculatorInput & App.Calculators.Data.Bas.BasCalculatorInput }
+    > => client.get(`applications/${application}/forms/calculators/${id}`),
+    enabled: !!application && !!id,
+    select: transformBusinessActivityStatmentCalculator,
+  });
+};

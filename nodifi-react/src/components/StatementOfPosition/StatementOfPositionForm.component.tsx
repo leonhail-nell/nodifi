@@ -1,0 +1,129 @@
+import {
+  ApplicantAndDescription,
+  BusinessInvestmentsTable,
+  CashInBankTable,
+  InvestmentsAndSuperannuationTable,
+  OtherAssetsTable,
+  PropertyTable,
+  StatementOfPositionTotals,
+  VehiclesAndEquipmentTable,
+} from '@/components';
+import { useDebounce, useStatementOfPosition } from '@/hooks';
+import {
+  CalculatorsStatementOfPositionDataAssetCategory,
+  CalculatorsStatementOfPositionDataLiabilityCategory,
+} from '@/types/enums';
+import { useEffect, useState } from 'react';
+import { useFormContext } from 'react-hook-form';
+import { StatementOfPositionFormSchemaType } from './StatementOfPosition.schema';
+
+export const StatementOfPositionForm = () => {
+  const [formState, setFormState] = useState<{ input: StatementOfPositionFormSchemaType }>();
+
+  const debouncedFormState = useDebounce(formState, 100);
+
+  const { handleSubmit, watch } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
+
+  const { data } = useStatementOfPosition(debouncedFormState);
+
+  useEffect(() => {
+    const formWatch = watch(() => {
+      handleSubmit(
+        (values) => {
+          setFormState(values);
+        },
+        (error) => console.log('hook form error: ', error)
+      )();
+    });
+
+    return () => formWatch.unsubscribe();
+  }, [watch, handleSubmit]);
+
+  return (
+    <>
+      <ApplicantAndDescription />
+
+      <StatementOfPositionTotals
+        netPosition={data?.netPosition.currency}
+        assetsAmount={data?.assetsAmount.currency}
+        liabilitiesAmount={data?.liabilitiesAmount.currency}
+      />
+
+      <CashInBankTable
+        assetsTotals={
+          data?.assetTotals.find((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank)
+            ?.amount.currency
+        }
+        liabilitiesTotals={
+          data?.liabilityTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
+          )?.amount.currency
+        }
+      />
+
+      <PropertyTable
+        assetsTotals={
+          data?.assetTotals.find((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.Property)
+            ?.amount.currency
+        }
+        liabilitiesTotals={
+          data?.liabilityTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages
+          )?.amount.currency
+        }
+      />
+
+      <InvestmentsAndSuperannuationTable
+        assetsTotals={
+          data?.assetTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper
+          )?.amount.currency
+        }
+        liabilitiesTotals={
+          data?.liabilityTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans
+          )?.amount.currency
+        }
+      />
+
+      <VehiclesAndEquipmentTable
+        assetsTotals={
+          data?.assetTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment
+          )?.amount.currency
+        }
+        liabilitiesTotals={
+          data?.liabilityTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans
+          )?.amount.currency
+        }
+      />
+
+      <BusinessInvestmentsTable
+        assetsTotals={
+          data?.assetTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments
+          )?.amount.currency
+        }
+        liabilitiesTotals={
+          data?.liabilityTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans
+          )?.amount.currency
+        }
+      />
+
+      <OtherAssetsTable
+        assetsTotals={
+          data?.assetTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.OtherAssets
+          )?.amount.currency
+        }
+        liabilitiesTotals={
+          data?.liabilityTotals.find(
+            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans
+          )?.amount.currency
+        }
+      />
+    </>
+  );
+};

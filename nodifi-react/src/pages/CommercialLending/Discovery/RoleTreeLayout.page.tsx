@@ -1,13 +1,15 @@
+import { PageActions } from '@/components';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
-import { Button, Stack, Tab, Tabs } from '@mui/material';
+import { Button, Container, Stack, Tab, Tabs } from '@mui/material';
 import { truncate } from 'lodash';
 import { useState } from 'react';
-import { Link, Outlet, useLoaderData, useMatch } from 'react-router-dom';
+import { Link, Outlet, useLoaderData, useMatch, useNavigate } from 'react-router-dom';
 
 export const RoleTreeLayout = () => {
   const data = useLoaderData() as App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData | undefined;
   const [currentTab, setCurrentTab] = useState<string | false>(false);
+  const navigate = useNavigate();
 
   const isNodeDetailsRoute = useMatch('/v2/applications/:application/discovery/role-tree/:structure/:node/details');
 
@@ -72,6 +74,21 @@ export const RoleTreeLayout = () => {
       )}
 
       <Outlet context={[setCurrentTab, data]} />
+
+      {!(isNodeDetailsRoute || isCreateBusinessRoute || isCreatePersonRoute) && (
+        <Container maxWidth={'lg'}>
+          <PageActions
+            primaryAction={{
+              text: 'Next',
+              onClick: () => navigate('../../feasibility', { relative: 'path' }),
+            }}
+            tertiaryAction={{
+              text: 'Back',
+              onClick: () => navigate('../../enquiry', { relative: 'path' }),
+            }}
+          />
+        </Container>
+      )}
     </Stack>
   );
 };

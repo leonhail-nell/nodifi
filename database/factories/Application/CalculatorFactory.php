@@ -24,6 +24,8 @@ class CalculatorFactory extends Factory
             'type' => CalculatorType::BusinessActivityStatement,
             'application_id' => Application::factory(),
             'input' => new BasCalculatorInput(
+                name: 'Happy Hogan',
+                description: "This is a test of the ship's navigation computer.",
                 fiscalQuarters: FiscalQuarter::collection([
                     new FiscalQuarter(
                         endDate: CarbonImmutable::parse('2023-06-30'),

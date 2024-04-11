@@ -18,5 +18,11 @@ enum CalculatorType: string
 
     case StatementOfPosition = 'Statement Of Position';
 
+    case BusinessPlan = 'Business Plan';
+
     case PropertyDevelopmentFundingWorksheet = 'Property Development Funding Worksheet';
+
+    case WeightedAverageLeaseExpiry = 'Weighted Average Lease Expiry';
+
+    case TenancySchedule = 'Tenancy Schedule';
 }

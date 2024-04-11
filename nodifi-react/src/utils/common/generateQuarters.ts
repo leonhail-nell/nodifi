@@ -1,5 +1,5 @@
 import { BASCalculatorQuarterOption } from '@/types';
-import { addQuarters, endOfQuarter, getQuarter, startOfQuarter, subQuarters } from 'date-fns';
+import { addQuarters, endOfQuarter, format, getQuarter, startOfQuarter, subQuarters } from 'date-fns';
 /**
  * @param date Start date of quarters.
  * @param count Number of quarters to add, positive adds quarters next to start date, negative adds previous quarters.
@@ -17,8 +17,14 @@ export const generateQuarters = (date: Date, count: number): BASCalculatorQuarte
 
     return {
       quarter: getQuarter(adjustQuarter),
-      startDate: subQuarter,
-      endDate: endOfQuarter(subQuarter),
+      startDate: format(subQuarter, 'yyyy-MM-dd'),
+      endDate: format(endOfQuarter(subQuarter), 'yyyy-MM-dd'),
+      totalSalesExGst: '',
+      gstOnSales: '',
+      totalPurchasesExGst: '',
+      gstOnPurchases: '',
+      adjustments: '',
+      salariesAndWages: '',
     };
   });
 };

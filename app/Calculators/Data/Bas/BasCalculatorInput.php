@@ -14,12 +14,16 @@ class BasCalculatorInput extends CalculatorInput
     public function __construct(
         #[DataCollectionOf(FiscalQuarter::class)]
         public DataCollection $fiscalQuarters,
+        public string $name = '',
+        public string $description = '',
     ) {
     }
 
     public static function fromRequest(BasCalculatorRequest $request): self
     {
         return new static(
+            name: $request->input('name') ?: '',
+            description: $request->input('description') ?: '',
             fiscalQuarters: FiscalQuarter::collection($request->input('fiscalQuarters'))
         );
     }

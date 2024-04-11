@@ -7,24 +7,24 @@ export const ApplicantAndDescription = () => {
   const {
     formState: { errors },
     register,
-  } = useFormContext<StatementOfPositionFormSchemaType>();
+  } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 
   return (
     <LayoutGrid container breakPoints={{ xs: 12 }}>
       <FieldWrapper
         fieldId="nameOfApplicant"
         label="Name of Applicant"
-        error={!!errors.nameOfApplicant}
-        errorMessage={errors.nameOfApplicant?.message}
-        renderField={(error) => <TextField error={error} id={'applicantName'} {...register('nameOfApplicant')} />}
+        error={!!errors.input?.nameOfApplicant}
+        errorMessage={errors.input?.nameOfApplicant?.message}
+        renderField={(error) => <TextField error={error} id={'applicantName'} {...register('input.nameOfApplicant')} />}
       />
       <FieldWrapper
         fieldId="description"
         label="Description"
-        error={!!errors.description}
-        errorMessage={errors.description?.message}
+        error={!!errors.input?.description}
+        errorMessage={errors.input?.description?.message}
         renderField={(error) => (
-          <TextField error={error} id={'description'} {...register('description')} multiline minRows={2} />
+          <TextField error={error} id={'description'} {...register('input.description')} multiline minRows={2} />
         )}
       />
     </LayoutGrid>

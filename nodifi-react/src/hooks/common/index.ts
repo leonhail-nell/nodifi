@@ -9,6 +9,7 @@ export * from './useApplicationOwnerAccess';
 export * from './useBASCalculator';
 export * from './useBASCalculatorExport';
 export * from './useBoxToken';
+export * from './useBusinessActivityStatementForm';
 export * from './useContentExplorer';
 export * from './useCurrentUser';
 export * from './useDebounce';

@@ -32,7 +32,7 @@ export const ErrorBoundary = () => {
         <Stack spacing={4} justifyContent={'center'} alignItems={'center'}>
           <ErrorOutlined fontSize={'large'} color={'primary'} />
           <Typography variant="h4">{getErrorMessage()}</Typography>
-          <NavigationBack label="Go Back" buttonProps={{ onClick: () => navigate('../', { relative: 'path' }) }} />
+          <NavigationBack label="Go Back" buttonProps={{ onClick: () => navigate(-1) }} />
         </Stack>
       </PageContent>
     </PageContainer>

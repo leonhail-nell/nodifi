@@ -1,4 +1,4 @@
-import { BASCalculatorFormSchemaType } from '@/components';
+import { BusinessActivityStatementFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { useMutation } from '@tanstack/react-query';
@@ -8,8 +8,8 @@ export const useBASCalculatorExport = () => {
 
   return useMutation({
     mutationKey: ['generateBASPdf'],
-    mutationFn: (formData: BASCalculatorFormSchemaType) =>
-      client.post<string, BASCalculatorFormSchemaType>(
+    mutationFn: (formData: BusinessActivityStatementFormSchemaType) =>
+      client.post<string, BusinessActivityStatementFormSchemaType>(
         `calculators/business-activity-statement/download`,
         {
           description: formData?.description,

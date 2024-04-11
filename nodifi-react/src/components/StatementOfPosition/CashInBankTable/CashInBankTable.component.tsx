@@ -18,7 +18,7 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
     control,
     register,
     formState: { errors },
-  } = useFormContext<StatementOfPositionFormSchemaType>();
+  } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 
   const {
     fields: assets,
@@ -26,7 +26,7 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
     remove: removeAssetField,
   } = useFieldArray({
     control,
-    name: 'assets.cashInBank',
+    name: 'input.assets.cashInBank',
   });
 
   const {
@@ -35,11 +35,11 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
     remove: removeLiabilitiesField,
   } = useFieldArray({
     control,
-    name: 'liabilities.creditCardsAndOverdrafts',
+    name: 'input.liabilities.creditCardsAndOverdrafts',
   });
 
-  const assetsFields = watch('assets.cashInBank');
-  const liabilitiesFields = watch('liabilities.creditCardsAndOverdrafts');
+  const assetsFields = watch('input.assets.cashInBank');
+  const liabilitiesFields = watch('input.liabilities.creditCardsAndOverdrafts');
 
   const shouldAppendField = useCallback(
     (index: number) => {
@@ -126,27 +126,32 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="cashInBank"
-                  error={!!errors.assets?.cashInBank?.[index]?.description}
-                  errorMessage={errors.assets?.cashInBank?.[index]?.description?.message}
+                  error={!!errors.input?.assets?.cashInBank?.[index]?.description}
+                  errorMessage={errors.input?.assets?.cashInBank?.[index]?.description?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
-                    <TextField id="assets" {...register(`assets.cashInBank.${index}.description`)} error={error} />
+                    <TextField
+                      id="assets"
+                      {...register(`input.assets.cashInBank.${index}.description`)}
+                      error={error}
+                    />
                   )}
                 />
               </TableCell>
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="cashInBank"
-                  error={!!errors.assets?.cashInBank?.[index]?.amount}
-                  errorMessage={errors.assets?.cashInBank?.[index]?.amount?.message}
+                  error={!!errors.input?.assets?.cashInBank?.[index]?.amount}
+                  errorMessage={errors.input?.assets?.cashInBank?.[index]?.amount?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`assets.cashInBank.${index}.amount`}
-                      name={`assets.cashInBank.${index}.amount`}
+                      name={`input.assets.cashInBank.${index}.amount`}
+                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -156,14 +161,14 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="creditCardsAndOverdrafts"
-                  error={!!errors.liabilities?.creditCardsAndOverdrafts?.[index]?.description}
-                  errorMessage={errors.liabilities?.creditCardsAndOverdrafts?.[index]?.description?.message}
+                  error={!!errors.input?.liabilities?.creditCardsAndOverdrafts?.[index]?.description}
+                  errorMessage={errors.input?.liabilities?.creditCardsAndOverdrafts?.[index]?.description?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="assets"
-                      {...register(`liabilities.creditCardsAndOverdrafts.${index}.description`)}
+                      {...register(`input.liabilities.creditCardsAndOverdrafts.${index}.description`)}
                       error={error}
                     />
                   )}
@@ -172,15 +177,16 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="creditCardsAndOverdrafts"
-                  error={!!errors.liabilities?.creditCardsAndOverdrafts?.[index]?.amount}
-                  errorMessage={errors.liabilities?.creditCardsAndOverdrafts?.[index]?.amount?.message}
+                  error={!!errors.input?.liabilities?.creditCardsAndOverdrafts?.[index]?.amount}
+                  errorMessage={errors.input?.liabilities?.creditCardsAndOverdrafts?.[index]?.amount?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`liabilities.creditCardsAndOverdrafts.${index}.amount`}
-                      name={`liabilities.creditCardsAndOverdrafts.${index}.amount`}
+                      name={`input.liabilities.creditCardsAndOverdrafts.${index}.amount`}
+                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -188,7 +194,7 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
                 />
               </TableCell>
               <TableCell width={55}>
-                {index + 1 !== assetsFields.length && (
+                {index + 1 !== assetsFields?.length && (
                   <Button variant="text" onClick={() => handleRemoveFieldArray(index)} sx={{ minWidth: 'auto', p: 0 }}>
                     <DeleteOutlineSharp fontSize="small" color="error" />
                   </Button>

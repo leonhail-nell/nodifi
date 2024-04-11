@@ -17,7 +17,7 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
     control,
     register,
     formState: { errors },
-  } = useFormContext<StatementOfPositionFormSchemaType>();
+  } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 
   const {
     fields: assets,
@@ -25,7 +25,7 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
     remove: removeAssetsField,
   } = useFieldArray({
     control,
-    name: 'assets.property',
+    name: 'input.assets.property',
   });
 
   const {
@@ -34,11 +34,11 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
     remove: removeLiabilitiesField,
   } = useFieldArray({
     control,
-    name: 'liabilities.mortgages',
+    name: 'input.liabilities.mortgages',
   });
 
-  const assetsFields = watch('assets.property');
-  const liabilitiesFields = watch('liabilities.mortgages');
+  const assetsFields = watch('input.assets.property');
+  const liabilitiesFields = watch('input.liabilities.mortgages');
 
   const shouldAppendField = useCallback(
     (index: number) => {
@@ -125,14 +125,14 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="property"
-                  error={!!errors.assets?.property?.[index]?.description}
-                  errorMessage={errors.assets?.property?.[index]?.description?.message}
+                  error={!!errors.input?.assets?.property?.[index]?.description}
+                  errorMessage={errors.input?.assets?.property?.[index]?.description?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="property-description"
-                      {...register(`assets.property.${index}.description`)}
+                      {...register(`input.assets.property.${index}.description`)}
                       error={error}
                     />
                   )}
@@ -141,15 +141,16 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="property"
-                  error={!!errors.assets?.property?.[index]?.amount}
-                  errorMessage={errors.assets?.property?.[index]?.amount?.message}
+                  error={!!errors.input?.assets?.property?.[index]?.amount}
+                  errorMessage={errors.input?.assets?.property?.[index]?.amount?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`assets.property.${index}.amount`}
-                      name={`assets.property.${index}.amount`}
+                      name={`input.assets.property.${index}.amount`}
+                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -159,14 +160,14 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="mortgages"
-                  error={!!errors.liabilities?.mortgages?.[index]?.description}
-                  errorMessage={errors.liabilities?.mortgages?.[index]?.description?.message}
+                  error={!!errors.input?.liabilities?.mortgages?.[index]?.description}
+                  errorMessage={errors.input?.liabilities?.mortgages?.[index]?.description?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="property-description"
-                      {...register(`liabilities.mortgages.${index}.description`)}
+                      {...register(`input.liabilities.mortgages.${index}.description`)}
                       error={error}
                     />
                   )}
@@ -175,15 +176,16 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="mortgages"
-                  error={!!errors.liabilities?.mortgages?.[index]?.amount}
-                  errorMessage={errors.liabilities?.mortgages?.[index]?.amount?.message}
+                  error={!!errors.input?.liabilities?.mortgages?.[index]?.amount}
+                  errorMessage={errors.input?.liabilities?.mortgages?.[index]?.amount?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`liabilities.mortgages.${index}.amount`}
-                      name={`liabilities.mortgages.${index}.amount`}
+                      name={`input.liabilities.mortgages.${index}.amount`}
+                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -191,7 +193,7 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
                 />
               </TableCell>
               <TableCell width={55}>
-                {index + 1 !== assetsFields.length && (
+                {index + 1 !== assetsFields?.length && (
                   <Button variant="text" onClick={() => handleRemoveFieldArray(index)} sx={{ minWidth: 'auto', p: 0 }}>
                     <DeleteOutlineSharp fontSize="small" color="error" />
                   </Button>

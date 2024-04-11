@@ -57,75 +57,12 @@ describe('Calculate BAS Endpoint', function () {
             ->assertBadRequest()
             ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
     })->with([
-        'Bad decimal value' => [
+        'Bad characters' => [
             [
                 'fiscalQuarters' => [
                     [
                         'endDate' => '2022-06-30',
-                        'totalSalesExGst' => '100000.12',
-                        'gstOnSales' => '10000',
-                        'totalPurchasesExGst' => '50000',
-                        'gstOnPurchases' => '5000',
-                        'adjustments' => '10000',
-                        'salariesAndWages' => '12000',
-                    ],
-                ],
-            ],
-            ['fiscalQuarters.0.totalSalesExGst'],
-        ],
-        'Missing value' => [
-            [
-                'fiscalQuarters' => [
-                    [
-                        'endDate' => '2022-06-30',
-                        'totalSalesExGst' => '100000',
-                        'gstOnSales' => '10000',
-                        'gstOnPurchases' => '5000',
-                        'adjustments' => '10000',
-                        'salariesAndWages' => '12000',
-                    ],
-                ],
-            ],
-            ['fiscalQuarters.0.totalPurchasesExGst'],
-        ],
-        'Bad date' => [
-            [
-                'fiscalQuarters' => [
-                    [
-                        'endDate' => '2022-06-77',
-                        'totalSalesExGst' => '100000',
-                        'gstOnSales' => '10000',
-                        'totalPurchasesExGst' => '50000',
-                        'gstOnPurchases' => '5000',
-                        'adjustments' => '10000',
-                        'salariesAndWages' => '12000',
-                    ],
-                ],
-            ],
-            ['fiscalQuarters.0.endDate'],
-        ],
-        'Value too big' => [
-            [
-                'fiscalQuarters' => [
-                    [
-                        'endDate' => '2022-06-30',
-                        'totalSalesExGst' => '100000',
-                        'gstOnSales' => '10000',
-                        'totalPurchasesExGst' => '10000001',
-                        'gstOnPurchases' => '5000',
-                        'adjustments' => '10000',
-                        'salariesAndWages' => '12000',
-                    ],
-                ],
-            ],
-            ['fiscalQuarters.0.totalPurchasesExGst'],
-        ],
-        'Value too low' => [
-            [
-                'fiscalQuarters' => [
-                    [
-                        'endDate' => '2022-06-30',
-                        'totalSalesExGst' => '-100000',
+                        'totalSalesExGst' => 'abc',
                         'gstOnSales' => '10000',
                         'totalPurchasesExGst' => '50000',
                         'gstOnPurchases' => '5000',

@@ -29,8 +29,8 @@ export default defineConfig({
         manualChunks: {
           'mui-material': ['@mui/material'],
           'framer-motion': ['framer-motion'],
-          lodash: ['lodash'],
           'date-fns': ['date-fns'],
+          faker: ['@faker-js/faker'],
         },
       },
       external: ['react', 'react-dom', 'react-router-dom'],
@@ -53,8 +53,5 @@ export default defineConfig({
       '@faker-js/faker',
       '@mui/material/Unstable_Grid2',
     ],
-  },
-  test: {
-    include: ['src/**/*.{test,spec}.?(c|m)[jt]s?(x)'],
   },
 });

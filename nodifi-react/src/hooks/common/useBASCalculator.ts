@@ -1,29 +1,16 @@
-import { BASCalculatorFormSchemaType } from '@/components';
+import { BusinessActivityStatementFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
-import { transformCurrencyToStringNumeric } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const useBASCalculator = (formData: BASCalculatorFormSchemaType) => {
+export const useBASCalculator = (formData?: { input?: BusinessActivityStatementFormSchemaType }) => {
   const { client } = useHttpClientContext();
-  const requestData = {
-    fiscalQuarters: formData?.fiscalQuarters.map((quarter) => {
-      return {
-        endDate: quarter.endDate,
-        totalSalesExGst: transformCurrencyToStringNumeric(quarter.totalSalesExGst || '0'),
-        gstOnSales: transformCurrencyToStringNumeric(quarter.gstOnSales || '0'),
-        totalPurchasesExGst: transformCurrencyToStringNumeric(quarter.totalPurchasesExGst || '0'),
-        gstOnPurchases: transformCurrencyToStringNumeric(quarter.gstOnPurchases || '0'),
-        adjustments: transformCurrencyToStringNumeric(quarter.adjustments || '0'),
-        salariesAndWages: transformCurrencyToStringNumeric(quarter.salariesAndWages || '0'),
-      };
-    }),
-  };
 
   return useQuery<App.Calculators.Data.Bas.BasCalculatorOutput>({
-    queryKey: ['getBASCalculator', requestData],
+    queryKey: ['getBASCalculator', formData?.input],
     queryFn: () => {
-      return client.post('calculators/business-activity-statement', requestData);
+      return client.post('calculators/business-activity-statement', formData?.input);
     },
+    enabled: !!formData?.input?.fiscalQuarters,
     keepPreviousData: true,
   });
 };

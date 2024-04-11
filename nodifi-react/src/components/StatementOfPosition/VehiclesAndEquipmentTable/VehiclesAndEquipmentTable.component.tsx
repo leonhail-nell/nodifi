@@ -17,7 +17,7 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
     control,
     register,
     formState: { errors },
-  } = useFormContext<StatementOfPositionFormSchemaType>();
+  } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 
   const {
     fields: assets,
@@ -25,7 +25,7 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
     remove: removeAssetField,
   } = useFieldArray({
     control,
-    name: 'assets.vehiclesAndEquipment',
+    name: 'input.assets.vehiclesAndEquipment',
   });
 
   const {
@@ -34,11 +34,11 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
     remove: removeLiabilitiesField,
   } = useFieldArray({
     control,
-    name: 'liabilities.vehicleAndEquipmentLoans',
+    name: 'input.liabilities.vehicleAndEquipmentLoans',
   });
 
-  const assetsFields = watch('assets.vehiclesAndEquipment');
-  const liabilitiesFields = watch('liabilities.vehicleAndEquipmentLoans');
+  const assetsFields = watch('input.assets.vehiclesAndEquipment');
+  const liabilitiesFields = watch('input.liabilities.vehicleAndEquipmentLoans');
 
   const shouldAppendField = useCallback(
     (index: number) => {
@@ -125,14 +125,14 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="vehiclesAndEquipment"
-                  error={!!errors.assets?.vehiclesAndEquipment?.[index]?.description}
-                  errorMessage={errors.assets?.vehiclesAndEquipment?.[index]?.description?.message}
+                  error={!!errors.input?.assets?.vehiclesAndEquipment?.[index]?.description}
+                  errorMessage={errors.input?.assets?.vehiclesAndEquipment?.[index]?.description?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="assets"
-                      {...register(`assets.vehiclesAndEquipment.${index}.description`)}
+                      {...register(`input.assets.vehiclesAndEquipment.${index}.description`)}
                       error={error}
                     />
                   )}
@@ -141,15 +141,16 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="vehiclesAndEquipment"
-                  error={!!errors.assets?.vehiclesAndEquipment?.[index]?.amount}
-                  errorMessage={errors.assets?.vehiclesAndEquipment?.[index]?.amount?.message}
+                  error={!!errors.input?.assets?.vehiclesAndEquipment?.[index]?.amount}
+                  errorMessage={errors.input?.assets?.vehiclesAndEquipment?.[index]?.amount?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`assets.vehiclesAndEquipment.${index}.amount`}
-                      name={`assets.vehiclesAndEquipment.${index}.amount`}
+                      name={`input.assets.vehiclesAndEquipment.${index}.amount`}
+                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -159,14 +160,14 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="vehicleAndEquipmentLoans"
-                  error={!!errors.liabilities?.vehicleAndEquipmentLoans?.[index]?.description}
-                  errorMessage={errors.liabilities?.vehicleAndEquipmentLoans?.[index]?.description?.message}
+                  error={!!errors.input?.liabilities?.vehicleAndEquipmentLoans?.[index]?.description}
+                  errorMessage={errors.input?.liabilities?.vehicleAndEquipmentLoans?.[index]?.description?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="assets"
-                      {...register(`liabilities.vehicleAndEquipmentLoans.${index}.description`)}
+                      {...register(`input.liabilities.vehicleAndEquipmentLoans.${index}.description`)}
                       error={error}
                     />
                   )}
@@ -175,15 +176,16 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="vehicleAndEquipmentLoans"
-                  error={!!errors.liabilities?.vehicleAndEquipmentLoans?.[index]?.amount}
-                  errorMessage={errors.liabilities?.vehicleAndEquipmentLoans?.[index]?.amount?.message}
+                  error={!!errors.input?.liabilities?.vehicleAndEquipmentLoans?.[index]?.amount}
+                  errorMessage={errors.input?.liabilities?.vehicleAndEquipmentLoans?.[index]?.amount?.message}
                   onChange={() => handleAddFieldArray(index)}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`liabilities.vehicleAndEquipmentLoans.${index}.amount`}
-                      name={`liabilities.vehicleAndEquipmentLoans.${index}.amount`}
+                      name={`input.liabilities.vehicleAndEquipmentLoans.${index}.amount`}
+                      decimalScale={0}
                       placeholder="0"
                       error={error}
                     />
@@ -191,7 +193,7 @@ export const VehiclesAndEquipmentTable = ({ assetsTotals, liabilitiesTotals }: S
                 />
               </TableCell>
               <TableCell width={55}>
-                {index + 1 !== assetsFields.length && (
+                {index + 1 !== assetsFields?.length && (
                   <Button variant="text" onClick={() => handleRemoveFieldArray(index)} sx={{ minWidth: 'auto', p: 0 }}>
                     <DeleteOutlineSharp fontSize="small" color="error" />
                   </Button>

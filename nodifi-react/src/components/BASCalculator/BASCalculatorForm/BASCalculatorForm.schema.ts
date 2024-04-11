@@ -1,24 +1,25 @@
+import { removeNonNumeric } from '@/utils';
 import z from 'zod';
 
-export const BASCalculatorQuarterSchema = z.object({
+export const businessActivityStatementQuarterSchema = z.object({
   endDate: z.string(),
-  totalSalesExGst: z.string(),
-  gstOnSales: z.string(),
-  totalPurchasesExGst: z.string(),
-  gstOnPurchases: z.string(),
-  adjustments: z.string(),
-  salariesAndWages: z.string(),
+  totalSalesExGst: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  gstOnSales: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  totalPurchasesExGst: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  gstOnPurchases: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  adjustments: z.string().transform((val) => removeNonNumeric(val) || '0'),
+  salariesAndWages: z.string().transform((val) => removeNonNumeric(val) || '0'),
 });
 
-export const BASCalculatorFormSchema = z.object({
+export const businessActivityStatementFormSchema = z.object({
   name: z.string({
     required_error: 'Name Required',
   }),
   description: z.string({
     required_error: 'Description Required',
   }),
-  fiscalQuarters: z.array(BASCalculatorQuarterSchema),
+  fiscalQuarters: z.array(businessActivityStatementQuarterSchema),
 });
 
-export type BASCalculatorFormSchemaType = z.infer<typeof BASCalculatorFormSchema>;
-export type BASCalculatorQuarterSchemaType = z.infer<typeof BASCalculatorQuarterSchema>;
+export type BusinessActivityStatementFormSchemaType = z.infer<typeof businessActivityStatementFormSchema>;
+export type BusinessActivityStatementQuarterSchemaType = z.infer<typeof businessActivityStatementQuarterSchema>;

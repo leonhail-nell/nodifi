@@ -22,4 +22,5 @@ export const Modal = {
   ABNLookupDrawer: 'abn-lookup-drawer',
   ABNLookupBusinessDetails: 'abn-lookup-business-details-drawer',
   AccountTwoFactorActionModal: 'account-two-factor-action-modal',
+  FeasibilityToolFilterModal: 'feasibility-tool-filter-modal',
 } as const;
