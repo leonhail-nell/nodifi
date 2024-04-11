@@ -1,0 +1,12 @@
+# tag is the tag of the image to deploy.
+tag: latest
+
+# expose is passed through to an annotation on the ingress resource which determines whether the created LoadBalancer
+# is publicly accessible or not.
+expose: false
+
+# databaseEnable determines if a mysql container will also be started when deploying this application
+databaseEnable: false
+
+# databaseSeed determines whether to migrate and seed the database
+databaseSeed: false

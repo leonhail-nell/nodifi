@@ -41,7 +41,7 @@ The Nodifi Codebase
    `php artisan migrate`
 8. Create initial tenant
     `php artisan tinker`
-     `$tenant = Tenant::create();
+     `$tenant = Tenant::create(['name' => 'app']);
 $tenant->createDomain([
 	'domain' => 'app.nodifi.local',
 ]);`

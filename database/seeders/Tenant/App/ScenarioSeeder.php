@@ -16,7 +16,7 @@ class ScenarioSeeder extends Seeder
             $users = User::all()->filter(fn (User $u) => ! $u->hasRole(RoleName::Admin));
 
             foreach ($users as $user) {
-                Lead::factory()->tickNFlick()->create();
+                Lead::factory()->tickNFlick()->createQuietly();
                 Application::factory()->consumerIndividual()->create(['owner_user_id' => $user->id]);
                 Application::factory()->consumerJoint()->create(['owner_user_id' => $user->id]);
                 Application::factory()->commercialEntity()->create(['owner_user_id' => $user->id]);

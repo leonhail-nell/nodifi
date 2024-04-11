@@ -9,6 +9,8 @@ use App\Models\Central\HemLenderFamilySituation;
 use App\Models\Central\HemLenderScaleCriteria;
 use App\Models\Central\HemScaleCategory;
 use App\Models\Central\HemServiceability;
+use App\Models\Central\Lender;
+use Database\Seeders\HemsLendersSeeder;
 use Database\Seeders\HemsTableSeeder;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
@@ -32,8 +34,16 @@ class RepopulateHemsTables extends Command
 
     public function handle()
     {
+        if (app()->isProduction()) {
+            $this->error('This command can only be run in a non-production environment');
+
+            return self::FAILURE;
+        }
+
         $this->flushTables();
         $this->seedTables();
+
+        return self::SUCCESS;
     }
 
     private function flushTables(): void
@@ -46,6 +56,7 @@ class RepopulateHemsTables extends Command
             HemLenderScaleCriteria::class,
             HemScaleCategory::class,
             HemFamilySituation::class,
+            Lender::class,
         ] as $model) {
             /** @var \Illuminate\Database\Eloquent\Model */
             $model = new $model;
@@ -60,6 +71,11 @@ class RepopulateHemsTables extends Command
 
     private function seedTables(): void
     {
+        Artisan::call('db:seed', [
+            '--class' => HemsLendersSeeder::class,
+            '--force' => true,
+        ]);
+
         Artisan::call('db:seed', [
             '--class' => HemsTableSeeder::class,
             '--force' => true,

@@ -57,10 +57,13 @@ use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
 use Spatie\Csp\AddCspHeaders;
+use Spatie\Health\Http\Controllers\SimpleHealthCheckController;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
 Route::webhooks('webhooks/box-sign', 'box-sign');
+
+Route::get('up', SimpleHealthCheckController::class);
 
 Route::middleware([
     PreventAccessFromTenantDomains::class,

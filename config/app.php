@@ -5,6 +5,7 @@ use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
+use App\Providers\HealthCheckServiceProvider;
 use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
 use App\Providers\LodataServiceProvider;
@@ -255,6 +256,7 @@ return [
         InertiaServiceProvider::class,
         PennantServiceProvider::class,
         LodataServiceProvider::class,
+        HealthCheckServiceProvider::class,
     ],
 
     /*

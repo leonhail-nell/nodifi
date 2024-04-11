@@ -1,89 +1,67 @@
 name: build-container
 on:
-  push:
-    branches:
-      - master
+  pull_request:
+    types: [ labeled, synchronize ]
+
+env:
+  IS_NOT_MASTER: ${{ github.ref != 'refs/heads/master' }}
+  PR_SHORT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
 
 jobs:
-  build-container:
-    strategy:
-      matrix:
-        php-versions: ["8.2"]
-        node-versions: ["18"]
-      fail-fast: false
+  build-and-push-image:
+    if: contains(github.event.pull_request.labels.*.name, 'review')
     runs-on: ubuntu-latest-8-cores
+
+    permissions:
+      contents: read
+      packages: write
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-      # Docs: https://github.com/shivammathur/setup-php
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php-versions }}
-          extensions: :php-psr
-      - name: Get Composer Cache Directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache PHP Dependencies
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
-          restore-keys: ${{ runner.os }}-composer-
-      - name: Cache Node Dependencies
-        uses: actions/cache@v3
-        with:
-          path: "node_modules"
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
-      - name: Install PHP Dependencies
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Add SHORT_SHA env property with commit short sha
         run: |
-          composer config http-basic.nova.laravel.com ${{secrets.NOVA_USERNAME}} ${{secrets.NOVA_LICENSE_KEY}}
-          composer install --no-progress --prefer-dist --optimize-autoloader
-      - name: Setup Node
-        uses: actions/setup-node@v3
-        with:
-          node-version: ${{ matrix.node-versions }}
-      - name: Install Node Dependencies
-        run: |
-          echo "//npm.pkg.github.com/:_authToken=${{secrets.NPM_TOKEN}}" > ~/.npmrc
-          npm install -g yarn
-          yarn
+          echo "SHORT_SHA=`echo ${{ env.PR_SHORT_SHA }} | cut -c1-7`" >> $GITHUB_ENV
+
+      - name: Inject slug/short variables
+        uses: rlespinasse/github-slug-action@v4
+
       - name: Add Release Name to Environment
         run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
-      - name: Generate Front-end Assets
-        env:
-          VITE_APP_VERSION: ${{ env.RELEASE_NAME }}
-          VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
-          VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}
-          NODE_OPTIONS: "--max-old-space-size=6096"
-        run: |
-          yarn pdf
-          yarn generate
-          yarn workspace nodifi-react build
-          yarn workspace nodifi-react build-federation
-          yarn workspace nodifi-react build-storybook
-          yarn workspace nodifi-react build-files
-          yarn workspace nodifi-inertia widget:build
-          yarn workspace nodifi-inertia build
-      - name: Docker Registry Login
-        uses: docker/login-action@v2
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v3
         with:
           registry: ghcr.io
-          username: ${{ github.repository_owner }}
+          username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Retrieve Metadata
+
+      - name: Extract metadata (tags, labels) for Docker
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: |
-            ghcr.io/positivegroup/nodifi-data
+          images: ghcr.io/positivegroup/nodifi-data
+          labels: |
+            org.opencontainers.image.title=nodifi-data
+          annotations: |
+            org.opencontainers.image.title=nodifi-data
           tags: |
+            type=raw,enable=${{ env.IS_NOT_MASTER }},value=${{ env.GITHUB_HEAD_REF_SLUG }},suffix=-${{ env.SHORT_SHA }}
+            type=ref,event=tag,enable=true,value=${{ env.RELEASE_NAME }}
             type=raw,value=latest,enable={{is_default_branch}}
-            type=raw,value={{branch}}-{{sha}}
-      - name: Container Build and push
+
+      - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
-          platforms: linux/amd64
+          build-args: |
+            NOVA_USERNAME=${{secrets.NOVA_USERNAME}}
+            NOVA_LICENSE_KEY=${{secrets.NOVA_LICENSE_KEY}}
+            NPM_TOKEN=${{secrets.NPM_TOKEN}}
+            VITE_APP_VERSION=${{ env.RELEASE_NAME }}
+            VITE_WIDGET_NAME=${{ vars.WIDGET_NAME }}
+            VITE_WIDGET_DATA_URL=${{ vars.WIDGET_DATA_URL }}
           push: true
           tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

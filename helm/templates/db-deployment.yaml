@@ -1,0 +1,34 @@
+{{- if .Values.databaseEnable | default false -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nodifi.instanceName" . }}-db
+  labels:
+    {{- include "mysql.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "mysql.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{ include "mysql.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: {{ include "nodifi.instanceName" . }}-db
+          image: mysql:8
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: "512Mi"
+          ports:
+            - name: mysql
+              containerPort: 3306
+              protocol: TCP
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: root
+            - name: MYSQL_DATABASE
+              value: dat_central
+{{- end }}

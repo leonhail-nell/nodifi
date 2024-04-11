@@ -76,6 +76,7 @@
     "spatie/enum": "^3.13",
     "spatie/laravel-csp": "^2.8",
     "spatie/laravel-data": "^3.4",
+    "spatie/laravel-health": "^1.27",
     "spatie/laravel-typescript-transformer": "^2.3",
     "spatie/laravel-webhook-client": "^3.1.8",
     "spatie/laravel-webhook-server": "^3.4.3",

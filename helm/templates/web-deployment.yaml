@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nodifi.instanceName" . }}-web
+  labels:
+    {{- include "nodifi.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount | default 1 }}
+  selector:
+    matchLabels:
+      {{- include "nodifi.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{ include "nodifi.labels" . | nindent 8 }}
+    spec:
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecret | default "ghcr" }}
+      {{- if and .Values.databaseEnable .Values.databaseSeed }}
+      initContainers:
+        - name: setup
+          image: "ghcr.io/positivegroup/nodifi-data:{{ .Values.tag }}"
+          command:
+            - /bin/bash
+            - /var/www/html/build.sh
+          envFrom:
+            - configMapRef:
+                name: {{ .Values.configMapName | default "nodifi-latest" }}
+            - secretRef:
+                name: {{ .Values.secretName | default "nodifi-latest" }}
+          env:
+            - name: DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            - name: CENTRAL_DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            - name: REVIEW_TENANT_NAME
+              value: {{ .Values.tenantName | default "app" }}
+            - name: REVIEW_TENANT_DOMAIN
+              value: {{ .Values.tenantDomain | default "nodifi.local" }}
+      {{- end }}
+      containers:
+        - name: {{ include "nodifi.instanceName" . }}-web
+          image: "ghcr.io/positivegroup/nodifi-data:{{ .Values.tag }}"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /up
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /up
+              port: http
+          envFrom:
+            - configMapRef:
+                name: {{ .Values.configMapName | default "nodifi-latest" }}
+            - secretRef:
+                name: {{ .Values.secretName | default "nodifi-latest" }}
+          env:
+            {{- if .Values.databaseEnable }}
+            - name: DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            - name: CENTRAL_DB_HOST
+              value: {{ include "nodifi.instanceName" . }}-db
+            {{- end }}
+            - name: CENTRAL_DOMAIN
+              value: dev.nodifi.cloud
+            - name: REVIEW_TENANT_NAME
+              value: {{ .Values.tenantName | default "app" }}
+            - name: REVIEW_TENANT_DOMAIN
+              value: {{ .Values.tenantDomain | default "nodifi.local" }}
+            - name: APP_NODIFI_CLOUD_DOMAIN
+              value: {{ .Values.tenantDomain }}
+            - name: APP_NODIFI_CLOUD_PROTOCOL
+              value: {{ .Values.tenantProtocol | default "https" }}

@@ -1,0 +1,34 @@
+{{- $fullName := include "nodifi.instanceName" . -}}
+{{ if .Values.review }}
+{{- $fullName = printf "%s%s" "nodifi-" .Values.review -}}
+{{ end }}
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $fullName }}
+  labels:
+    {{- include "nodifi.labels" . | nindent 4 }}
+  annotations:
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}, {"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    {{- if eq .Values.expose true }}
+    alb.ingress.kubernetes.io/scheme: 'internet-facing'
+    {{- else }}
+    alb.ingress.kubernetes.io/scheme: 'internal'
+    {{- end }}
+    alb.ingress.kubernetes.io/target-type: 'ip'
+    alb.ingress.kubernetes.io/healthcheck-path: '/up'
+spec:
+  ingressClassName: alb
+  rules:
+  - host: {{ $fullName }}.dev.nodifi.cloud
+    http:
+      paths:
+      - path: /*
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nodifi-{{ .Values.tag }}-web
+            port:
+              number: 80

@@ -1,0 +1,17 @@
+{{- if .Values.databaseEnable -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nodifi.instanceName" . }}-db
+  labels:
+    {{- include "nodifi.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3306
+      targetPort: mysql
+      protocol: TCP
+      name: mysql
+  selector:
+    {{- include "mysql.selectorLabels" . | nindent 6 }}
+{{- end }}

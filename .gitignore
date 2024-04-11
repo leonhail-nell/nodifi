@@ -44,7 +44,6 @@ npm-debug.log
 yarn-error.log
 error_log
 /public/error_log
-/public/.htaccess
 /public/js/app.js
 /public/css/app.css
 /public/mix-manifext.json

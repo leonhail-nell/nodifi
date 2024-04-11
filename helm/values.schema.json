@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Values",
+  "description": "Defines the accepted values for the Helm values.yaml file",
+  "type": "object",
+  "properties": {
+    "baseName": {
+      "description": "Used to describe the application itself, once deployed to a cluster the name of the pod will include the tag to differentiate instances.",
+      "type": "string"
+    },
+    "replicaCount": {
+      "description": "The number of replicas to run of the web pod.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "tag": {
+      "description": "The tag of the image to deploy.",
+      "type": "string"
+    },
+    "review": {
+      "description": "The tag (review name) without the commit SHA suffixed.",
+      "type": "string"
+    },
+    "imagePullSecret": {
+      "description": "The already created secret which contains the docker config to authenticate to the container registry.",
+      "type": "string"
+    },
+    "configMapName": {
+      "description": "The already created config map which contains non-sensitive configuration for nodifi.",
+      "type": "string"
+    },
+    "secretName": {
+      "description": "The already created secret which contains base64 encoded sensitive configuration for nodifi.",
+      "type": "string"
+    },
+    "expose": {
+      "description": "Is passed through to an annotation on the ingress resource which determines whether the created LoadBalancer is publicly accessible or not.",
+      "type": "boolean"
+    },
+    "databaseEnable": {
+      "description": "Whether when deploying this application a mysql container will also be started",
+      "type": "boolean"
+    },
+    "databaseSeed": {
+      "description": "Whether to migrate and seed the database",
+      "type": "boolean"
+    },
+    "tenantName": {
+      "description": "The tenant name for if the application is being seeded",
+      "type": "string"
+    },
+    "tenantDomain": {
+      "description": "The tenant domain for if the application is being seeded",
+      "type": "string"
+    },
+    "tenantProtocol": {
+      "description": "Whether this tenant should be accessible over HTTP or HTTPS",
+      "enum": [
+        "http",
+        "https"
+      ]
+    }
+  },
+  "required": [
+    "tag",
+    "expose",
+    "databaseEnable",
+    "databaseSeed"
+  ]
+}
