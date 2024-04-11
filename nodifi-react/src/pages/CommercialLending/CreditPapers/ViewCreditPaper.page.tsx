@@ -26,7 +26,7 @@ export const ViewCreditPaper = () => {
         <PageTitle title="${Credit Paper Name}" actions={pageActions} />
       </PageHeader>
 
-      <PdfEmbed file="https://www.thebookcollector.co.uk/sites/default/files/the-book-collector-example-2023-01.pdf" />
+      <PdfEmbed file={'/assets/credit-paper-example.pdf'} />
     </Box>
   );
 };

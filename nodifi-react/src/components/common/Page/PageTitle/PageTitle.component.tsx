@@ -68,11 +68,10 @@ export const PageTitle = ({ title, logo, subtitle, actions, subaction, iconButto
                     data-testid={`page-${action.label.toLocaleLowerCase()}-button`}
                     component={action?.component ?? 'button'}
                     variant={action?.variant ?? 'contained'}
-                    sx={{ gap: 1 }}
                     color="primary"
                     onClick={action.onClick}
+                    startIcon={action.icon && <action.icon fontSize="small" />}
                   >
-                    {action.icon && <action.icon fontSize="small" />}
                     <Typography variant="button">{action.label}</Typography>
                   </Button>
                 );

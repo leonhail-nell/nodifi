@@ -5,7 +5,7 @@ export const TextEditorField = forwardRef<HTMLDivElement | null, TextEditorField
   ({ editable = true, value = '', onChange, onBlur, error, ...rest }: TextEditorFieldProps, ref) => {
     return (
       <TextEditorFieldProvider onChange={onChange} onBlur={onBlur} editable={editable} value={value}>
-        <TextEditorFieldContent error={error} ref={ref} {...rest} />
+        <TextEditorFieldContent error={error} innerRef={ref} {...rest} />
       </TextEditorFieldProvider>
     );
   }

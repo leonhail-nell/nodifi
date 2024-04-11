@@ -1,30 +1,196 @@
-import { PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { Typography } from '@mui/material';
-import { ReactElement } from 'react';
-import { useNavigate } from 'react-router-dom';
+import {
+  ActionsMenu,
+  DeleteDialog,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '@/components';
+import { useCreateScenario, useDeleteScenario, useDuplicateScenario, useScenarios } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { Add, ContentCopyOutlined, DeleteOutlined, EditOutlined } from '@mui/icons-material';
+import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { ReactElement, useCallback, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const ScenariosIndex = (): ReactElement => {
+  const { application } = useParams();
+  const scenarios = useScenarios(application);
+  const createScenario = useCreateScenario();
+  const deleteScenario = useDeleteScenario();
+  const duplicateScenario = useDuplicateScenario();
+  const [open, setOpen] = useState(false);
+  const [selectedScenario, setSelectedScenario] =
+    useState<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData>();
+  const notification = useNotifications();
   const navigate = useNavigate();
 
+  const handleCreateScenario = useCallback(() => {
+    createScenario.mutate(
+      { application },
+      {
+        onSuccess: (scenario) => {
+          navigate(`./${scenario.id}`);
+        },
+        onError: () =>
+          notification.addNotification({
+            title: 'Failed to create scenario',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [application, createScenario, navigate, notification]);
+
+  const pageActions = useMemo(() => {
+    return [
+      {
+        label: 'Scenario',
+        icon: Add,
+        onClick: handleCreateScenario,
+      },
+    ];
+  }, [handleCreateScenario]);
+
+  const handleClickRow = (scenario: string) => {
+    navigate(`./${scenario}`);
+  };
+
+  const handleSuccessfulDelete = useCallback(() => {
+    setSelectedScenario(undefined);
+    setOpen(false);
+  }, []);
+
+  const handleDuplicateScenario = useCallback(
+    (scenario: string) => {
+      duplicateScenario.mutate(
+        { application, scenario },
+        {
+          onError: () =>
+            notification.addNotification({
+              title: 'Failed to duplicate scenario',
+              severity: 'error',
+            }),
+        }
+      );
+    },
+    [application, duplicateScenario, notification]
+  );
+
+  const handleDeleteScenario = useCallback(
+    (scenario?: string) => {
+      deleteScenario.mutate(
+        { application, scenario },
+        {
+          onSuccess: handleSuccessfulDelete,
+          onError: () => {
+            notification.addNotification({
+              title: 'Failed to delete scenario',
+              severity: 'error',
+            });
+            setOpen(false);
+          },
+        }
+      );
+    },
+    [application, deleteScenario, handleSuccessfulDelete, notification]
+  );
+
+  const referenceActions = useCallback(
+    (scenario: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData) => {
+      return [
+        {
+          icon: EditOutlined,
+          title: 'Edit',
+          onClick: () => navigate(`./${scenario}`),
+        },
+        {
+          icon: ContentCopyOutlined,
+          title: 'Duplicate',
+          onClick: () => handleDuplicateScenario(scenario.id),
+        },
+        {
+          icon: DeleteOutlined,
+          title: 'Delete',
+          onClick: () => {
+            setSelectedScenario(scenario);
+            setOpen(true);
+          },
+        },
+      ];
+    },
+    [handleDuplicateScenario, navigate]
+  );
+
   return (
-    <PageContainer size="lg">
+    <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Scenarios'} />
+        <PageTitle title={'Scenarios'} actions={pageActions} />
       </PageHeader>
 
       <PageContent>
-        <Typography>Scenarios Page</Typography>
+        <TableContainer>
+          <Table id="scenarios">
+            <TableHead>
+              <TableRow>
+                <TableCell>Name</TableCell>
+                <TableCell width={200} align="right">
+                  Proposed Amount
+                </TableCell>
+                <TableCell width={60}></TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {scenarios.data?.map((scenario) => (
+                <TableRow
+                  key={scenario.id}
+                  onClick={() => handleClickRow(scenario.id)}
+                  sx={{
+                    '&:last-child': {
+                      '& .MuiTableCell-root': {
+                        borderBottom: 'none',
+                      },
+                    },
+                  }}
+                >
+                  <TableCell>
+                    <Stack>
+                      <Typography>{scenario.name}</Typography>
+
+                      <Typography variant="small">{scenario.description}</Typography>
+                    </Stack>
+                  </TableCell>
+                  <TableCell align="right">{scenario.proposedLending.currency}</TableCell>
+                  <TableCell size={'small'}>
+                    <ActionsMenu actions={referenceActions(scenario)} />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
       </PageContent>
 
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../credit-papers', { relative: 'path' }),
+          onClick: () => navigate('../credit-papers'),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../feasibility', { relative: 'path' }),
+          onClick: () => navigate('../feasibility'),
         }}
+      />
+
+      <DeleteDialog
+        onDelete={() => handleDeleteScenario(selectedScenario?.id)}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        open={open}
+        title={'Delete Scenario?'}
+        description={`Are you sure you want to delete ${
+          selectedScenario?.name || 'this Scenario'
+        } from the application?`}
       />
     </PageContainer>
   );

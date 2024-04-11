@@ -30,7 +30,7 @@ export const Default: Story = {
       {
         title: 'Edit',
         icon: Edit,
-        onClick: () => console.log('Edit'),
+        onClick: () => undefined,
       },
     ],
   },

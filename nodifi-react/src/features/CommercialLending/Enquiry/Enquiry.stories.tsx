@@ -15,7 +15,7 @@ const meta = {
   args: {
     application: 'b6f96670-11bd-3208-ad85-45b300577aaf',
   },
-  title: 'Features/Commercial Lending/Enquiry',
+  title: 'Application Steps/Commercial Lending/Enquiry',
   component: Enquiry,
   decorators: [
     (Story: StoryFn) => (

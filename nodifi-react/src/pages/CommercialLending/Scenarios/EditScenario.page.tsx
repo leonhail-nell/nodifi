@@ -1,0 +1,201 @@
+import {
+  BorrowingEntities,
+  CommentaryFields,
+  DebtServicingRatios,
+  DeleteDialog,
+  FieldWrapper,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  TextEditorField,
+} from '@/components';
+import { useDeleteScenario, useScenario, useUpdateScenario } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { DeleteOutlined } from '@mui/icons-material';
+import { Stack, TextField } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+import { EditScenarioSchemaType, editScenarioSchema } from './EditScenario.schema';
+
+export const EditScenario = () => {
+  const { application, scenario: scenarioId } = useParams();
+  const scenario = useScenario(application, scenarioId);
+  const updateScenario = useUpdateScenario();
+  const deleteScenario = useDeleteScenario();
+  const notification = useNotifications();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  const methods = useForm<EditScenarioSchemaType>({
+    defaultValues: {
+      id: '',
+      name: '',
+      description: '',
+      securityComments: '',
+      proposedCreditConditions: '',
+      proposedPricing: '',
+      recommendations: '',
+      debtServicingMethod: null,
+      debtServicingBusinesses: [],
+    },
+    ...(scenario.data
+      ? {
+          values: {
+            id: scenario.data.id,
+            name: scenario.data.name,
+            description: scenario.data.description,
+            securityComments: scenario.data.securityComments,
+            proposedCreditConditions: scenario.data.proposedCreditConditions,
+            proposedPricing: scenario.data.proposedPricing,
+            recommendations: scenario.data.recommendations,
+            debtServicingMethod: scenario.data.debtServicingMethod,
+            debtServicingBusinesses: scenario.data.debtServicingBusinesses.map((business) => ({
+              name: business.legalEntityName,
+              id: business.id,
+            })),
+          },
+        }
+      : null),
+    mode: 'onChange',
+    resolver: zodResolver(editScenarioSchema),
+  });
+  const { control, register, watch, handleSubmit } = methods;
+
+  const handleSaveScenario = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        updateScenario.mutate(
+          {
+            application,
+            scenario: scenarioId,
+            data,
+          },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () => notification.addNotification({ title: 'Failed to update scenario', severity: 'error' }),
+          }
+        );
+      },
+      // TODO: Keep until integration finished
+      (errors) => console.log('EditScenario Errors: ', errors)
+    )();
+  }, [application, handleSubmit, navigate, notification, scenarioId, updateScenario]);
+
+  const handleDeleteScenario = useCallback(() => {
+    if (!scenario) return;
+
+    deleteScenario.mutate(
+      { application, scenario: scenarioId },
+      {
+        onSuccess: () => setOpen(false),
+        onError: () => {
+          notification.addNotification({
+            title: 'Failed to delete scenario',
+            severity: 'error',
+          });
+          setOpen(false);
+        },
+      }
+    );
+  }, [application, deleteScenario, notification, scenario, scenarioId]);
+
+  const handleAddBorrowingEntity = useCallback(() => {
+    navigate(`./create`);
+  }, [navigate]);
+
+  const scenarioName = watch('name');
+
+  return (
+    <PageContainer size="lg" disableGutters={false}>
+      <PageHeader>
+        <NavigationBack label={'Scenarios'} buttonProps={{ onClick: () => navigate('../') }} />
+
+        <PageTitle title={'Edit Scenario'} />
+      </PageHeader>
+
+      <PageContent>
+        <FormProvider {...methods}>
+          <Stack spacing={2}>
+            <FieldWrapper
+              fieldId={'scenarioName'}
+              label={'Scenario Name'}
+              renderField={() => <TextField id={'scenarioName'} {...register('name')} />}
+            />
+
+            <FieldWrapper
+              fieldId={'scenarioDescription'}
+              label={'Scenario Description'}
+              renderField={(error) => (
+                <Controller
+                  control={control}
+                  name={'description'}
+                  render={({ field }) => (
+                    <TextEditorField
+                      {...field}
+                      error={error}
+                      editable={true}
+                      sx={(theme) => ({
+                        minHeight: theme.spacing(25),
+                      })}
+                    />
+                  )}
+                />
+              )}
+            />
+
+            <BorrowingEntities
+              borrowingEntities={scenario.data?.entities}
+              addBorrowingEntityButtonProps={{
+                onClick: handleAddBorrowingEntity,
+              }}
+              onClickBorrowingEntity={(entity) => {
+                navigate(`./${entity.id}`);
+              }}
+            />
+
+            <DebtServicingRatios scorecards={undefined} />
+
+            <CommentaryFields />
+          </Stack>
+        </FormProvider>
+      </PageContent>
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSaveScenario,
+          buttonProps: {
+            loading: updateScenario.isLoading,
+          },
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate('../'),
+        }}
+        tertiaryAction={{
+          text: 'Delete',
+          icon: DeleteOutlined,
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+          onClick: () => setOpen(true),
+        }}
+      />
+
+      <DeleteDialog
+        onDelete={handleDeleteScenario}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        open={open}
+        title={'Delete Scenario?'}
+        description={`Are you sure you want to delete ${scenarioName || 'the Scenario'} from this application?`}
+      />
+    </PageContainer>
+  );
+};

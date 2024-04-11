@@ -6,6 +6,8 @@ class Factory extends BaseFactory<App.Data.LenderData> {
     return {
       id: faker.helpers.unique(faker.number.int),
       name: faker.company.name(),
+      value: faker.company.name(),
+      label: faker.company.name(),
       slug: faker.lorem.slug(),
       businessName: `${faker.company.name()} Pty Ltd`,
       address: AddressDataFactory.create(),

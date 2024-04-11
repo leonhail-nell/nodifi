@@ -1,5 +1,6 @@
 export * from './AccessibleUsersField';
 export * from './AddressField';
+export * from './AutocompleteField';
 export * from './CheckboxField';
 export * from './CurrencyField';
 export * from './FieldWrapper';

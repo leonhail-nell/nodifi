@@ -1,6 +1,6 @@
 import { TextEditorExtensions } from '@/constants';
 import { Editor, EditorEvents, useEditor } from '@tiptap/react';
-import { ReactNode, createContext, useCallback, useContext } from 'react';
+import { ReactNode, createContext, useCallback, useContext, useEffect } from 'react';
 import { TextEditorFieldProps } from './TextEditorField.types';
 
 interface TextEditorFieldContextInterface {
@@ -31,21 +31,23 @@ export const TextEditorFieldProvider = ({
     onBlur?.();
   }, [onBlur]);
 
-  const handleCreate = useCallback(
-    (props: EditorEvents['create']) => {
-      if (!value) return;
-      props.editor.commands.setContent(value ?? '');
-    },
-    [value]
-  );
-
   const editor = useEditor({
     extensions: TextEditorExtensions,
     editable: editable,
-    onCreate: handleCreate,
     onUpdate: handleContentChange,
     onBlur: handleBlur,
   });
+
+  useEffect(() => {
+    if (!editor) return;
+    const { from, to } = editor.state.selection;
+
+    editor.commands.setContent(value || '', false, {
+      preserveWhitespace: 'full',
+    });
+
+    editor.commands.setTextSelection({ from, to });
+  }, [editor, value]);
 
   return <TextEditorFieldContext.Provider value={{ editor }}>{children}</TextEditorFieldContext.Provider>;
 };

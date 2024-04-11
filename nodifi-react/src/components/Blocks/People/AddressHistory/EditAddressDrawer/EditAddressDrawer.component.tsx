@@ -116,7 +116,6 @@ export const EditAddressDrawer = ({
   }, [handleSubmit, addAddressMutation, application, node.data?.entity.id, close]);
 
   const handleUpdateAddress = useCallback(() => {
-    console.log('im here?', application, address.data, addressId);
     handleSubmit(
       (data) =>
         updateAddressMutation.mutate(
@@ -133,7 +132,7 @@ export const EditAddressDrawer = ({
       // TODO: Remove after integration
       (errors) => console.log('Edit Address Drawer Errors - Update Mutation: ', errors)
     )();
-  }, [address.data, addressId, handleSubmit, updateAddressMutation, application, close, node.data?.entity.id]);
+  }, [addressId, handleSubmit, updateAddressMutation, application, close, node.data?.entity.id]);
 
   const handleSave = useCallback(() => {
     if (addAddress) {

@@ -23,6 +23,46 @@ import {
 import { MouseEvent, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
+const SecuritiesRow = (props: { row: App.Data.Applications.PurchaseData }) => {
+  const { application } = useParams();
+  const navigate = useNavigate();
+  const { row } = props;
+  const [open, setOpen] = useState(false);
+
+  const handleClickOpen = (e: MouseEvent) => {
+    e.stopPropagation();
+    setOpen(!open);
+  };
+
+  return (
+    <>
+      <TableRow id={`security-${row.id}`} onClick={() => navigate(`/securities/${application}/${row.id}`)}>
+        <TableCell scope="row">
+          <Typography variant="body1">
+            {`${row.condition} ${row.buildDate} ${row.make} ${row.model} ${row.variant}`}
+          </Typography>
+        </TableCell>
+        <TableCell align="right">{row.purchasePrice?.currency}</TableCell>
+        <TableCell align="right">{row.requiredLoanAmount?.currency}</TableCell>
+        <TableCell align="right" size={'small'} width={10} onClick={(e: MouseEvent) => handleClickOpen(e)}>
+          <IconButton aria-label="expand row" size="small" disableTouchRipple>
+            <Motion key={row.id} type="rotate" animate={open}>
+              <KeyboardArrowDown fontSize="small" />
+            </Motion>
+          </IconButton>
+        </TableCell>
+      </TableRow>
+      <TableRowCollapse
+        open={open}
+        tableRowProps={{ sx: (theme) => ({ backgroundColor: theme.palette.grey[100] }) }}
+        tableCellProps={{ colSpan: 4 }}
+      >
+        <SecurityTableRowCollapse security={row} />
+      </TableRowCollapse>
+    </>
+  );
+};
+
 export const SecuritiesBrokerIndex = () => {
   const { application } = useParams();
   const {
@@ -43,44 +83,6 @@ export const SecuritiesBrokerIndex = () => {
       },
     ];
   }, [navigate, application]);
-
-  const SecuritiesRow = (props: { row: App.Data.Applications.PurchaseData }) => {
-    const { row } = props;
-    const [open, setOpen] = useState(false);
-
-    const handleClickOpen = (e: MouseEvent) => {
-      e.stopPropagation();
-      setOpen(!open);
-    };
-
-    return (
-      <>
-        <TableRow id={`security-${row.id}`} onClick={() => navigate(`/securities/${application}/${row.id}`)}>
-          <TableCell scope="row">
-            <Typography variant="body1">
-              {`${row.condition} ${row.buildDate} ${row.make} ${row.model} ${row.variant}`}
-            </Typography>
-          </TableCell>
-          <TableCell align="right">{row.purchasePrice?.currency}</TableCell>
-          <TableCell align="right">{row.requiredLoanAmount?.currency}</TableCell>
-          <TableCell align="right" size={'small'} width={10} onClick={(e: MouseEvent) => handleClickOpen(e)}>
-            <IconButton aria-label="expand row" size="small" disableTouchRipple>
-              <Motion key={row.id} type="rotate" animate={open}>
-                <KeyboardArrowDown fontSize="small" />
-              </Motion>
-            </IconButton>
-          </TableCell>
-        </TableRow>
-        <TableRowCollapse
-          open={open}
-          tableRowProps={{ sx: (theme) => ({ backgroundColor: theme.palette.grey[100] }) }}
-          tableCellProps={{ colSpan: 4 }}
-        >
-          <SecurityTableRowCollapse security={row} />
-        </TableRowCollapse>
-      </>
-    );
-  };
 
   return (
     <PageContainer size="lg">
