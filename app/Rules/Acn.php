@@ -29,10 +29,11 @@ class Acn implements ValidationRule
 
         if (strlen($value) !== 9) {
             $fail(':attribute must be 9 digits.');
-
-            return;
         }
+    }
 
+    private function passesChecksum(?string $attribute, mixed $value, Closure $fail): void
+    {
         $nums = array_map('intval', str_split($value, 1));
 
         $remainder = collect($nums)->map(fn ($num, $pos) => $num * static::WEIGHTS[$pos])->sum() % 10;

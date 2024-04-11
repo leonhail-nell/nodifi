@@ -28,7 +28,7 @@ class AbnTest extends TenantedTestCase
         return [
             'Too short' => ['123', false],
             'Too Long' => ['12345678911111', false],
-            '11 Digits' => ['12345678911', false],
+            '11 Digits' => ['12345678911', true],
             'Has space' => ['85 661 66 36 81', true],
             'Has dash' => ['85-661-66-3681', true],
             'null' => [null, true],

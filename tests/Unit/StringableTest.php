@@ -109,10 +109,9 @@ class StringableTest extends TestCase
         $this->assertSame('89105230019', Str::of('89 abc 105 230  xyz 019')->toAbn()->toString());
 
         $this->assertSame('', Str::of('abc123')->toAbn()->toString());
-        $this->assertSame('', Str::of('90 105 230 019')->toAbn()->toString());
         $this->assertSame('', Str::of('105 230 019')->toAbn()->toString());
-        $this->assertSame('', Str::of(' 90 105 230 019 ')->toAbn()->toString());
-        $this->assertSame('', Str::of('ab 90 cd105 ef 230 019g hi')->toAbn()->toString());
+        $this->assertSame('', Str::of(' 90 105 230 19 ')->toAbn()->toString());
+        $this->assertSame('', Str::of('ab 90 cd105 ef 230 19g hi')->toAbn()->toString());
     }
 
     /** @test */
@@ -126,10 +125,9 @@ class StringableTest extends TestCase
         $this->assertSame('105230019', Str::of('105 230  xyz 019')->toAcn()->toString());
 
         $this->assertSame('', Str::of('abc123')->toAcn()->toString());
-        $this->assertSame('', Str::of('105 230 020')->toAcn()->toString());
-        $this->assertSame('', Str::of('105 230 020')->toAcn()->toString());
-        $this->assertSame('', Str::of(' 105 230 020 ')->toAcn()->toString());
-        $this->assertSame('', Str::of('cd105 ef 230 020g hi')->toAcn()->toString());
+        $this->assertSame('', Str::of('105 230 00')->toAcn()->toString());
+        $this->assertSame('', Str::of(' 105 230 00 ')->toAcn()->toString());
+        $this->assertSame('', Str::of('cd105 ef 20 020g hi')->toAcn()->toString());
     }
 
     public static function phoneNumberProvider(): array

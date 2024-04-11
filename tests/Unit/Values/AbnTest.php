@@ -53,7 +53,6 @@ class AbnTest extends TestCase
         return [
             'Empty' => [''],
             'Null' => [null],
-            'Invalid value' => ['20619419028'],
             'Too short' => ['1961941902'],
             'Too long' => ['196194190289'],
         ];

@@ -53,7 +53,6 @@ class AcnTest extends TestCase
         return [
             'Empty' => [''],
             'Null' => [null],
-            'Invalid value' => ['619419029'],
             'Too short' => ['61941902'],
             'Too long' => ['6194190289'],
         ];

@@ -26,10 +26,11 @@ class Abn implements ValidationRule
 
         if (strlen($value) !== 11) {
             $fail(':attribute must be 11 digits.');
-
-            return;
         }
+    }
 
+    private function passesChecksum(?string $attribute, mixed $value, Closure $fail): void
+    {
         $nums = array_map('intval', str_split($value, 1));
         $nums[0] -= 1;
 

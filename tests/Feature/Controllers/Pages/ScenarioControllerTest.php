@@ -422,7 +422,7 @@ dataset('itReturnsValidationErrorsWhenStoringAScenarioProvider', function () {
         ],
     ];
 
-    yield 'invalid abn' => [
+    yield 'invalid abn based on length' => [
         [
             'type' => 'Commercial',
             'owner' => 1,
@@ -433,7 +433,7 @@ dataset('itReturnsValidationErrorsWhenStoringAScenarioProvider', function () {
             'concerns' => 'Concerns for a test scenario.',
             'notes' => 'Notes for a test scenario.',
             'financialsAvailable' => 'The available finances for a test scenario.',
-            'abn' => '71 670 317 692',
+            'abn' => '71 670 317 69',
             'gst' => true,
         ], [
             'abn',

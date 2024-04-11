@@ -82,9 +82,9 @@ it('correctly sets acn number', function (string $acn) {
     $this->assertSame('105230019', Business::factory()->make(['acn_number' => $acn])->acn_number);
 })->with('acnProvider');
 
-it('handles setting invalid acn number', function () {
+it('handles setting invalid acn number based on length', function () {
     $this->assertNull(Business::factory()->make([
-        'acn_number' => '123456789',
+        'acn_number' => '12345678',
     ])->acn_number);
 });
 
