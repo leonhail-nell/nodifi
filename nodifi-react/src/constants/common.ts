@@ -1,3 +1,4 @@
+import { PasswordRequiremetTypes } from '@/types';
 import { NodifiEnumValuesState } from '@/types/enums';
 
 export const LoadingStatus = {
@@ -62,3 +63,34 @@ export const NodifiIntegrations = {
   mycrm: 'mycrm',
   nodifi: 'nodifi',
 } as const;
+
+export const PasswordRequiremetsText = {
+  minimumCharacters: 'Minimum 12 characters',
+  uppercaseCharacters: 'Contains 1 or more uppercase characters',
+  specialCharacters: 'Contains 1 or more special characters',
+  numbers: 'Contains 1 or more numbers',
+  matchPassword: 'Both password match',
+} as const;
+
+export const PasswordRequiremets = <PasswordRequiremetTypes[]>[
+  {
+    text: PasswordRequiremetsText.minimumCharacters,
+    valid: () => false,
+  },
+  {
+    text: PasswordRequiremetsText.uppercaseCharacters,
+    valid: () => false,
+  },
+  {
+    text: PasswordRequiremetsText.specialCharacters,
+    valid: () => false,
+  },
+  {
+    text: PasswordRequiremetsText.numbers,
+    valid: () => false,
+  },
+  {
+    text: PasswordRequiremetsText.matchPassword,
+    valid: () => false,
+  },
+];

@@ -56,3 +56,8 @@ export interface PaginatorMeta {
   total: number;
   links?: PaginatorLink[];
 }
+
+export type PasswordRequiremetTypes = {
+  text: string;
+  valid: () => boolean;
+};
