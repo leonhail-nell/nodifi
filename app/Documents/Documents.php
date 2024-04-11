@@ -6,8 +6,9 @@ namespace App\Documents;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Contracts\PdfGeneratorInterface;
+use App\Documents\Enums\PdfGenerator;
 use App\Documents\Exceptions\DocumentGenerationFailed;
-use App\Documents\Generators\SnappyGenerator;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
 
@@ -19,16 +20,22 @@ class Documents
 
     private string $content = '';
 
+    private array $pdfGenerators;
+
     public function __construct(
-        private SnappyGenerator $pdfGenerator,
+        PdfGeneratorInterface ...$pdfGenerators,
     ) {
+        $this->pdfGenerators = $pdfGenerators;
     }
 
-    public function generatePdf(Document&CanGeneratePdf $document)
+    public function generatePdf(Document&CanGeneratePdf $document, ?PdfGenerator $pdfGenerator = null): static
     {
+        $pdfGenerator = collect($this->pdfGenerators)
+            ->firstOrFail(fn (PdfGeneratorInterface $generator) => $generator->supports() === ($pdfGenerator ?: $document->pdfGenerator()));
+
         $this->contentType = 'application/pdf';
         $this->contentName = "{$document->name()}.pdf";
-        $this->content = $this->pdfGenerator->generate($document);
+        $this->content = $pdfGenerator->generate($document);
 
         return $this;
     }

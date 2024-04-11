@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Date;
 
 class TaxInvoiceRequest implements Document, CanGeneratePdf
 {
+    use DefaultPdfGenerator;
+
     public function __construct(private Application $application)
     {
     }

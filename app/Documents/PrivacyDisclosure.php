@@ -14,6 +14,8 @@ use Illuminate\Support\Facades\Storage;
 
 class PrivacyDisclosure implements Document, CanGeneratePdf
 {
+    use DefaultPdfGenerator;
+
     public function __construct(
         private Application $application,
         private Person|Business $applicant,

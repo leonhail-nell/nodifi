@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 
 class BusinessActivityStatement implements Document, CanGeneratePdf
 {
+    use DefaultPdfGenerator;
+
     public function __construct(
         private string $name,
         private string $description,

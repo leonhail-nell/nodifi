@@ -9,6 +9,7 @@ use App\Providers\HealthCheckServiceProvider;
 use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
 use App\Providers\LodataServiceProvider;
+use App\Providers\DocumentsServiceProvider;
 use App\Providers\PennantServiceProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
@@ -257,6 +258,7 @@ return [
         PennantServiceProvider::class,
         LodataServiceProvider::class,
         HealthCheckServiceProvider::class,
+        DocumentsServiceProvider::class,
     ],
 
     /*

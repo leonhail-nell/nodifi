@@ -1,0 +1,67 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Documents\Generators;
+
+use App\Documents\Contracts\CanGeneratePdf;
+use App\Documents\Contracts\Document;
+use App\Documents\Contracts\PdfGeneratorInterface;
+use App\Documents\Enums\PdfGenerator;
+use App\Documents\Exceptions\DocumentGenerationFailed;
+use Illuminate\Contracts\View\Factory;
+use Spatie\Browsershot\Browsershot;
+use Spatie\LaravelPdf\Enums\Format;
+use Spatie\LaravelPdf\PdfBuilder;
+
+class LaravelPdfGenerator implements PdfGeneratorInterface
+{
+    public function __construct(
+        private PdfBuilder $pdfBuilder,
+        private Factory $view,
+    ) {
+    }
+
+    public function generate(Document&CanGeneratePdf $document): string
+    {
+        throw_unless(
+            $this->view->exists($template = $document->pdfTemplate()),
+            DocumentGenerationFailed::templateDoesNotExist($document::class, $template)
+        );
+
+        $pdfBuilder = $this->pdfBuilder->view($template, $document->data())
+            ->format(Format::A4)
+            ->margins(
+                top: 18,
+                right: 15,
+                bottom: 18,
+                left: 15,
+            )
+            ->withBrowsershot(function (Browsershot $browsershot) {
+                $browsershot->scale(1.33);
+                $browsershot->transparentBackground();
+                $browsershot->newHeadless();
+
+                $browsershot->setNodeBinary(config('puppeteer.node_binary_path'));
+                $browsershot->setNpmBinary(config('puppeteer.npm_binary_path'));
+            });
+
+        $hasHeaderTemplate = $this->view->exists($headerTemplatePath = $template.'-header');
+        $hasFooterTemplate = $this->view->exists($footerTemplatePath = $template.'-footer');
+
+        if ($hasHeaderTemplate) {
+            $pdfBuilder = $pdfBuilder->headerView($headerTemplatePath, $document->data());
+        }
+
+        if ($hasFooterTemplate) {
+            $pdfBuilder = $pdfBuilder->footerView($footerTemplatePath, $document->data());
+        }
+
+        return base64_decode($pdfBuilder->base64());
+    }
+
+    public function supports(): PdfGenerator
+    {
+        return PdfGenerator::LaravelPdf;
+    }
+}

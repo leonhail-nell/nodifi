@@ -20,6 +20,8 @@ use Illuminate\Support\Facades\Storage;
 
 class BrokerageAndOriginationFeeInvoice implements Document, CanGeneratePdf
 {
+    use DefaultPdfGenerator;
+
     private Person|Business|null $primaryApplicant;
 
     private Lender $lender;

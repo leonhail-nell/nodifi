@@ -6,11 +6,13 @@ namespace App\Documents\Generators;
 
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
+use App\Documents\Contracts\PdfGeneratorInterface;
+use App\Documents\Enums\PdfGenerator;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use Barryvdh\Snappy\PdfWrapper;
 use Illuminate\Contracts\View\Factory;
 
-class SnappyGenerator
+class SnappyGenerator implements PdfGeneratorInterface
 {
     public function __construct(
         private PdfWrapper $snappyPdf,
@@ -84,5 +86,10 @@ class SnappyGenerator
                 fwrite($file, $this->view->make($template, $data)->render());
             }
         );
+    }
+
+    public function supports(): PdfGenerator
+    {
+        return PdfGenerator::Snappy;
     }
 }
