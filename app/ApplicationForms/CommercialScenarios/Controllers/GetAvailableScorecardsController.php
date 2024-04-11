@@ -16,17 +16,17 @@ class GetAvailableScorecardsController
         CommercialScenario $commercialScenario,
     ) {
         $scorecards = Calculator::with([
-            'business.addresses',
-            'business.kind',
+            'businesses.addresses',
+            'businesses.kind',
         ])
             ->financialScorecards()
             ->forApplication($application)
             ->forBusinesses(...$commercialScenario->businesses)
             ->get()
             ->filter(fn ($scorecard) => $scorecard->isForBusiness()
-                && $scorecard->business->isInPartTree()
+                && $scorecard->businesses->filter->isInPartTree()->isNotEmpty()
             );
 
-        return BusinessData::collection($scorecards->pluck('business'));
+        return BusinessData::collection($scorecards->pluck('businesses')->flatten(1));
     }
 }

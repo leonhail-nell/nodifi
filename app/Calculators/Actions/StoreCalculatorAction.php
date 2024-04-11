@@ -20,10 +20,10 @@ class StoreCalculatorAction
             'type' => $type = $request->enum('type', CalculatorType::class),
             'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $type),
         ]), function (Calculator $calculator) use ($request) {
-            $calculator
-                ->person()->associate($request->input('person_id'))
-                ->business()->associate($request->input('business_id'))
-                ->save();
+            $calculator->save();
+
+            $calculator->people()->attach($request->input('people'));
+            $calculator->businesses()->attach($request->input('businesses'));
         });
     }
 }

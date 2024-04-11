@@ -16,11 +16,13 @@ class UpdateCalculatorAction
     ): Calculator {
         $calculator->fill([
             'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $calculator->type) ?: $calculator->input,
-        ])
-            ->person()->associate($request->input('person_id', $calculator->person_id))
-            ->business()->associate($request->input('business_id', $calculator->business_id))
-            ->save();
+        ]);
 
-        return $calculator;
+        $calculator->people()->sync($request->input('people') ?: []);
+        $calculator->businesses()->sync($request->input('businesses') ?: []);
+
+        $calculator->save();
+
+        return $calculator->refresh();
     }
 }

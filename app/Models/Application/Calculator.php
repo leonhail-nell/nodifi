@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
  * @property-read string|null $name
@@ -38,20 +39,20 @@ class Calculator extends Model
         return $this->belongsTo(Application::class);
     }
 
-    public function person(): BelongsTo
+    public function businesses(): MorphToMany
     {
-        return $this->belongsTo(Person::class);
+        return $this->morphedByMany(Business::class, 'calculatable');
     }
 
-    public function business(): BelongsTo
+    public function people(): MorphToMany
     {
-        return $this->belongsTo(Business::class);
+        return $this->morphedByMany(Person::class, 'calculatable');
     }
 
     protected function name(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->person?->name ?: $this->business?->name
+            get: fn () => $this->people->first()?->name ?: $this->businesses->first()?->name
         );
     }
 
@@ -67,10 +68,10 @@ class Calculator extends Model
 
     public function scopeForBusinesses(Builder $query, Business ...$businesses)
     {
-        $query->whereIn('business_id', array_map(
-            fn ($business) => $business->id,
-            $businesses
-        ));
+        $query->whereHas(
+            'businesses',
+            fn (Builder $query) => $query->whereIn('calculatable_id', collect($businesses)->pluck('id'))
+        );
     }
 
     public function isForApplication(): bool
@@ -80,11 +81,11 @@ class Calculator extends Model
 
     public function isForBusiness(): bool
     {
-        return filled($this->business_id);
+        return $this->businesses->isNotEmpty();
     }
 
     public function isForPerson(): bool
     {
-        return filled($this->person_id);
+        return $this->people->isNotEmpty();
     }
 }

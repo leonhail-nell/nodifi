@@ -120,7 +120,7 @@ it('persists a calculator for an application with person if present', function (
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::FinancialScorecard->value,
-        'person_id' => $person->id,
+        'people' => [$person->id],
     ])
         ->assertCreated()
         ->tap(function (TestResponse $response) use ($person) {
@@ -128,7 +128,7 @@ it('persists a calculator for an application with person if present', function (
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->person->id->toBe($person->id);
+                ->people->{0}->id->toBe($person->id);
         });
 });
 
@@ -140,10 +140,10 @@ it('persists a calculator for an application with person only if associated with
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::FinancialScorecard->value,
-        'person_id' => $person->id,
+        'people' => [$person->id],
     ])
         ->assertBadRequest()
-        ->assertJsonFragment(['fields' => ['person_id']]);
+        ->assertJsonFragment(['fields' => ['people.0']]);
 });
 
 it('persists a calculator for an application with business if present', function () {
@@ -154,7 +154,7 @@ it('persists a calculator for an application with business if present', function
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::FinancialScorecard->value,
-        'business_id' => $business->id,
+        'businesses' => [$business->id],
     ])
         ->assertCreated()
         ->tap(function (TestResponse $response) use ($business) {
@@ -162,7 +162,7 @@ it('persists a calculator for an application with business if present', function
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->business->id->toBe($business->id);
+                ->businesses->{0}->id->toBe($business->id);
         });
 });
 
@@ -174,10 +174,10 @@ it('persists a calculator for an application with business only if associated wi
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::FinancialScorecard->value,
-        'business_id' => $business->id,
+        'businesses' => [$business->id],
     ])
         ->assertBadRequest()
-        ->assertJsonFragment(['fields' => ['business_id']]);
+        ->assertJsonFragment(['fields' => ['businesses.0']]);
 });
 
 it('associates the person if specified', function () {
@@ -199,7 +199,7 @@ it('associates the person if specified', function () {
         'calculator' => $calculator,
     ]), [
         'type' => CalculatorType::BusinessActivityStatement->value,
-        'person_id' => $person->id,
+        'people' => [$person->id],
     ])
         ->assertOk()
         ->tap(function (TestResponse $response) use ($person, $calculator) {
@@ -208,8 +208,8 @@ it('associates the person if specified', function () {
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toMatchArray($calculator->input->toArray())
-                ->person->id->toBe($person->id)
-                ->person->name->toBe('Test User');
+                ->people->{0}->id->toBe($person->id)
+                ->people->{0}->name->toBe('Test User');
         });
 });
 
@@ -229,11 +229,11 @@ it('can only associate person related to the calculator application', function (
         'calculator' => $calculator,
     ]), [
         'type' => CalculatorType::BusinessActivityStatement->value,
-        'person_id' => $person->id,
+        'people' => [$person->id],
     ])
         ->assertBadRequest()
         ->assertJsonFragment([
-            'fields' => ['person_id'],
+            'fields' => ['people.0'],
         ]);
 });
 
@@ -255,7 +255,7 @@ it('associates the business if specified', function () {
         'calculator' => $calculator,
     ]), [
         'type' => CalculatorType::BusinessActivityStatement->value,
-        'business_id' => $business->id,
+        'businesses' => [$business->id],
     ])
         ->assertOk()
         ->tap(function (TestResponse $response) use ($business, $calculator) {
@@ -264,8 +264,8 @@ it('associates the business if specified', function () {
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toMatchArray($calculator->input->toArray())
-                ->business->id->toBe($business->id)
-                ->business->registeredBusinessName->toBe('Testing Emporium');
+                ->businesses->{0}->id->toBe($business->id)
+                ->businesses->{0}->registeredBusinessName->toBe('Testing Emporium');
         });
 });
 
@@ -285,11 +285,11 @@ it('can only associate business related to the calculator application', function
         'calculator' => $calculator,
     ]), [
         'type' => CalculatorType::BusinessActivityStatement->value,
-        'business_id' => $business->id,
+        'businesses' => [$business->id],
     ])
         ->assertBadRequest()
         ->assertJsonFragment([
-            'fields' => ['business_id'],
+            'fields' => ['businesses.0'],
         ]);
 });
 
@@ -312,6 +312,34 @@ it('authorises updating an existing application calculator', function () {
             'data' => 'updated',
         ],
     ])->assertForbidden();
+});
+
+it('detaches people and businesses if an empty input is provided', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $calculator = Models\Application\Calculator::factory()
+        ->for(Application::factory()->for($user, 'owner'))
+        ->create([
+            'type' => CalculatorType::FinancialScorecard,
+        ]);
+
+    $calculator->people()->save(Person::factory()->make());
+    $calculator->businesses()->save(Business::factory()->make());
+
+    patchJson(route('api.v2.applications.forms.calculators.update', [
+        'application' => $calculator->application,
+        'calculator' => $calculator,
+    ]), [
+        'type' => CalculatorType::BusinessActivityStatement->value,
+        'people' => [],
+        'businesses' => [],
+    ])
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response->json())
+                ->people->toBeEmpty()
+                ->businesses->toBeEmpty();
+        });
 });
 
 /**

@@ -31,15 +31,21 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'array',
             ],
-            'person_id' => [
+            'people' => [
                 'sometimes',
                 'nullable',
+                'array',
+            ],
+            'people.*' => [
                 'integer',
                 Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
             ],
-            'business_id' => [
+            'businesses' => [
+                'array',
                 'sometimes',
                 'nullable',
+            ],
+            'businesses.*' => [
                 'integer',
                 Rule::exists(Business::class, 'id')->where('application_id', $this->application?->id),
             ],

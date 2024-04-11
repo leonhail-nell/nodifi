@@ -35,13 +35,13 @@ describe(Calculator::class, function () {
     it('scopes to businesses', function () {
         Calculator::factory()->times(3)->create();
         Calculator::factory()
-            ->for(Business::factory()->create())
+            ->hasAttached(Business::factory())
             ->create();
         Calculator::factory()
-            ->for($business1 = Business::factory()->create())
+            ->hasAttached($business1 = Business::factory()->create())
             ->create();
         Calculator::factory()
-            ->for($business2 = Business::factory()->create())
+            ->hasAttached($business2 = Business::factory()->create())
             ->create();
 
         expect(Calculator::forBusinesses($business1, $business2)->count())->toBe(2);
@@ -56,23 +56,43 @@ describe(Calculator::class, function () {
             ->isForPerson()->toBeFalse();
 
         $calculator
-            ->business()
-            ->associate(Business::factory()->create())
-            ->save();
+            ->businesses()
+            ->attach(Business::factory()->create());
 
-        expect($calculator)
+        expect($calculator->refresh())
             ->isForApplication()->toBeFalse()
             ->isForBusiness()->toBeTrue()
             ->isForPerson()->toBeFalse();
 
         $calculator
-            ->person()
-            ->associate(Person::factory()->create())
-            ->save();
+            ->people()
+            ->attach(Person::factory()->create());
 
-        expect($calculator)
+        expect($calculator->refresh())
             ->isForApplication()->toBeFalse()
             ->isForBusiness()->toBeTrue()
             ->isForPerson()->toBeTrue();
+    });
+
+    it('identifies a calculator for a person', function () {
+        $calculator = Calculator::factory()
+            ->hasAttached(Person::factory([
+                'first_name' => 'Ben',
+                'middle_name' => null,
+                'last_name' => 'Zotti',
+            ]))
+            ->create();
+
+        expect($calculator)->name->toBe('Ben Zotti');
+    });
+
+    it('identifies a calculator for a business', function () {
+        $calculator = Calculator::factory()
+            ->hasAttached(Business::factory([
+                'business_legal_name' => "Ben's Crayon Emporium",
+            ]))
+            ->create();
+
+        expect($calculator)->name->toBe("Ben's Crayon Emporium");
     });
 });

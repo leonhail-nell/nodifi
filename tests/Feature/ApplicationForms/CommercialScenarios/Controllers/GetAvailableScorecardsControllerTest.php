@@ -46,7 +46,7 @@ beforeEach(function () {
 
     $this->calculator = Calculator::factory()
         ->for($this->application)
-        ->for($this->business)
+        ->hasAttached($this->business)
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
@@ -73,9 +73,7 @@ describe(GetAvailableScorecardsController::class, function () {
         // Not in role tree.
         $this->calculator = Calculator::factory()
             ->for($this->application)
-            ->for(Business::factory()
-                ->for($this->application)
-                ->create())
+            ->hasAttached(Business::factory()->for($this->application))
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
             ]);
@@ -88,7 +86,7 @@ describe(GetAvailableScorecardsController::class, function () {
                 ->create());
         Calculator::factory()
             ->for($this->application)
-            ->for($attachedBusiness)
+            ->hasAttached($attachedBusiness)
             ->create([
                 'type' => CalculatorType::FinancialScorecard,
             ]);

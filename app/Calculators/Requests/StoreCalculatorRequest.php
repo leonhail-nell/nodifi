@@ -36,15 +36,21 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'sometimes',
                 'array',
             ],
-            'person_id' => [
+            'people' => [
+                'array',
                 'nullable',
                 'sometimes',
+            ],
+            'people.*' => [
                 'integer',
                 Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
             ],
-            'business_id' => [
+            'businesses' => [
+                'array',
                 'nullable',
                 'sometimes',
+            ],
+            'businesses.*' => [
                 'integer',
                 Rule::exists(Business::class, 'id')->where('application_id', $this->application?->id),
             ],
