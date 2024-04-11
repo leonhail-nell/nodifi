@@ -18,6 +18,7 @@ use App\Calculators\FinancialScorecard\Data\ServicingRatios;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Nodifi\Money\Money;
+use InvalidArgumentException;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -58,10 +59,10 @@ describe('Financial Scorecard calculator', function () {
 
     it('it pairs periods correctly for profitability', function () {
         $profitability = Profitability::fromPeriods(
-            period(2020),
-            period(2021),
-            period(2022),
-            period(2023),
+            period('2020'),
+            period('2021'),
+            period('2022'),
+            period('2023'),
         );
 
         expect($profitability)
@@ -219,6 +220,25 @@ describe('Financial Scorecard calculator', function () {
             ->adjustedEbitdao->toEqual(Money::make(766_432))
             ->indicativeValuation->toEqual(Money::make(3_832_160));
     });
+
+    it('can annualise an interim period', function () {
+        expect(period('2024', DataType::Interim, '3')->annualise())
+            ->numberOfMonths->toBe('12')
+            ->operatingRevenue->toEqual(Money::make(400_000))
+            ->costOfGoodsSold->toEqual(Money::make(160_000))
+            ->grossMargin->toEqual(Money::make(240_000))
+            ->netProfitBeforeTax->toEqual(Money::make(240_000))
+            ->netProfitAfterTax->toEqual(Money::make(180_000))
+            ->interestPaid->toEqual(Money::make(0))
+            ->depreciationAmount->toEqual(Money::make(32_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(48_000))
+            ->ownersSalaryAdjustments->toEqual(Money::make(120_000))
+            ->ebitdao->toEqual(Money::make(440_000));
+    });
+
+    it('only allows annualising interim periods', function () {
+        period('2024', DataType::Draft, '3')->annualise();
+    })->throws(InvalidArgumentException::class);
 });
 
 function periodCle2020(): Period
@@ -289,21 +309,21 @@ function periodCle2021(): Period
     );
 }
 
-function period(int $year): Period
+function period(string $year, DataType $dataType = DataType::Draft, string $numberOfMonths = '12'): Period
 {
     return new Period(
-        year: (string) $year,
-        dataType: DataType::Draft,
-        numberOfMonths: '12',
-        operatingRevenue: Money::make(rand(0, 100000)),
-        costOfGoodsSold: Money::make(rand(0, 100000)),
-        netProfitBeforeTax: Money::make(rand(0, 100000)),
-        taxPaid: Money::make(rand(0, 100_000)),
-        interestPaid: Money::make(rand(0, 100_000)),
-        depreciationAmount: Money::make(rand(0, 100_000)),
-        totalIncomeExpenseAdjustments: Money::make(rand(0, 100_000)),
-        ownersSalaryAdjustments: Money::make(rand(0, 100_000)),
-        dividends: Money::make(rand(0, 100_000)),
+        year: $year,
+        dataType: $dataType,
+        numberOfMonths: $numberOfMonths,
+        operatingRevenue: Money::make(100_000),
+        costOfGoodsSold: Money::make(40_000),
+        netProfitBeforeTax: Money::make(60_000),
+        taxPaid: Money::make(15_000),
+        interestPaid: Money::make(0),
+        depreciationAmount: Money::make(8_000),
+        totalIncomeExpenseAdjustments: Money::make(12_000),
+        ownersSalaryAdjustments: Money::make(30_000),
+        dividends: Money::make(5_000),
         balanceSheet: new BalanceSheet(
             numberOfMonths: '12',
             cash: Money::make(rand(0, 100_000)),

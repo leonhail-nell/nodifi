@@ -214,7 +214,9 @@ class FormRequestSchemaResolver
 
     private function resolveInRule(string $name, array $rules, bool $required, bool $collection): Property
     {
-        $inRule = collect($rules)->first(fn ($r) => Str::contains($r, 'in:'));
+        $inRule = collect($rules)
+            ->filter(fn ($r) => is_string($r) || $r instanceof In)
+            ->first(fn ($r) => Str::contains((string) $r, 'in:'));
 
         return (new PropertyBuilder($name, $this->propertyType))
             ->enum(Str::of($inRule)->after(':')->replace('"', '')->explode(',')->toArray())

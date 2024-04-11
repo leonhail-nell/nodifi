@@ -9,8 +9,11 @@ use App\Data\Data;
 class CashRatio extends Data
 {
     public readonly float $workingCapitalDays;
+
     public readonly float $receivableDays;
+
     public readonly float $inventoryDays;
+
     public readonly float $payablesDays;
 
     public function __construct(private Period $period)
@@ -28,6 +31,10 @@ class CashRatio extends Data
 
     public function receivableDays(): float
     {
+        if (! $this->period->balanceSheet?->accountsReceivable) {
+            return 0;
+        }
+
         return $this->period->balanceSheet->accountsReceivable->toRational()
             ->dividedBy($this->period->operatingRevenue)
             ->multipliedBy($this->period->numberOfDays)
@@ -37,6 +44,10 @@ class CashRatio extends Data
 
     public function inventoryDays(): float
     {
+        if (! $this->period->balanceSheet?->inventory) {
+            return 0;
+        }
+
         return $this->period->balanceSheet->inventory->toRational()
             ->dividedBy($this->period->costOfGoodsSold)
             ->multipliedBy($this->period->numberOfDays)
@@ -46,6 +57,10 @@ class CashRatio extends Data
 
     public function payablesDays(): float
     {
+        if (! $this->period->balanceSheet?->accountsPayable) {
+            return 0;
+        }
+
         return $this->period->balanceSheet->accountsPayable->toRational()
             ->dividedBy($this->period->costOfGoodsSold)
             ->multipliedBy($this->period->numberOfDays)

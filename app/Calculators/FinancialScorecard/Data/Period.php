@@ -7,6 +7,7 @@ namespace App\Calculators\FinancialScorecard\Data;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use InvalidArgumentException;
 use Spatie\LaravelData\Attributes\WithoutValidation;
 
 class Period extends Data
@@ -42,8 +43,8 @@ class Period extends Data
         public Money $totalIncomeExpenseAdjustments,
         public Money $ownersSalaryAdjustments,
         public Money $dividends,
-        public BalanceSheet $balanceSheet,
-        public Lending $lending,
+        public ?BalanceSheet $balanceSheet = null,
+        public ?Lending $lending = null,
     ) {
         $this->grossMargin = $this->grossMargin();
         $this->netProfitAfterTax = $this->netProfitAfterTax();
@@ -51,6 +52,29 @@ class Period extends Data
         $this->numberOfDays = $this->numberOfDays();
         $this->operatingExpenses = $this->operatingExpenses();
         $this->cashRatio = CashRatio::fromPeriod($this);
+    }
+
+    public function annualise(): static
+    {
+        throw_unless(
+            $this->dataType === DataType::Interim,
+            new InvalidArgumentException("{$this->dataType->value} cannot be annualised.")
+        );
+
+        return new static(
+            year: $this->year,
+            dataType: DataType::Annualised,
+            numberOfMonths: '12',
+            operatingRevenue: $this->toAnnual($this->operatingRevenue),
+            costOfGoodsSold: $this->toAnnual($this->costOfGoodsSold),
+            netProfitBeforeTax: $this->toAnnual($this->netProfitBeforeTax),
+            taxPaid: $this->toAnnual($this->taxPaid),
+            interestPaid: $this->toAnnual($this->interestPaid),
+            depreciationAmount: $this->toAnnual($this->depreciationAmount),
+            totalIncomeExpenseAdjustments: $this->toAnnual($this->totalIncomeExpenseAdjustments),
+            ownersSalaryAdjustments: $this->toAnnual($this->ownersSalaryAdjustments),
+            dividends: $this->toAnnual($this->dividends),
+        );
     }
 
     private function numberOfDays(): float
@@ -83,5 +107,10 @@ class Period extends Data
     public function operatingExpenses(): Money
     {
         return $this->grossMargin->minus($this->ebitdao);
+    }
+
+    private function toAnnual(Money $value): Money
+    {
+        return $value->toRational()->dividedBy($this->numberOfMonths)->multipliedBy(12)->toMoney();
     }
 }

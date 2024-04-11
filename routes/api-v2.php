@@ -37,6 +37,7 @@ use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\BrokerBibleController;
+use App\Http\Controllers\Api\Calculators\AnnualiseFinancialPeriodController;
 use App\Http\Controllers\Api\Calculators\CalculateBasController;
 use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
 use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
@@ -194,6 +195,8 @@ Route::middleware([
                 ->name('property-development-funding-worksheet');
             Route::post('financial-scorecard', CalculateFinancialScorecardController::class)
                 ->name('financial-scorecard');
+            Route::post('financial-scorecard/annualise', AnnualiseFinancialPeriodController::class)
+                ->name('annualise-financial-period');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {
