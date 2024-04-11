@@ -15,7 +15,7 @@ export const NoPrimaryBorrower = () => {
         </Stack>
 
         <Stack alignItems={'center'}>
-          <Link to="no-primary-borrower">
+          <Link to="../enquiry">
             <Button variant="contained" startIcon={<Add />} sx={{ maxWidth: 180 }}>
               Primary Borrower
             </Button>
