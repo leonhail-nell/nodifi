@@ -114,7 +114,7 @@ it('persists a calculator for an application with input if present', function ()
     $application = Application::factory()->for($user, 'owner')->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
-        'type' => CalculatorType::FinancialScoreCard->value,
+        'type' => CalculatorType::FinancialScorecard->value,
         'input' => [
             'some' => 'data',
             'was' => 'persisted',
@@ -125,7 +125,7 @@ it('persists a calculator for an application with input if present', function ()
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScoreCard->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toBe([
                     'some' => 'data',
                     'was' => 'persisted',
@@ -140,7 +140,7 @@ it('persists a calculator for an application with person if present', function (
     $person = $application->people()->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
-        'type' => CalculatorType::FinancialScoreCard->value,
+        'type' => CalculatorType::FinancialScorecard->value,
         'person_id' => $person->id,
     ])
         ->assertCreated()
@@ -148,7 +148,7 @@ it('persists a calculator for an application with person if present', function (
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScoreCard->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->person->id->toBe($person->id);
         });
 });
@@ -160,7 +160,7 @@ it('persists a calculator for an application with person only if associated with
     $person = Person::create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
-        'type' => CalculatorType::FinancialScoreCard->value,
+        'type' => CalculatorType::FinancialScorecard->value,
         'person_id' => $person->id,
     ])
         ->assertBadRequest()
@@ -174,7 +174,7 @@ it('persists a calculator for an application with business if present', function
     $business = $application->businesses()->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
-        'type' => CalculatorType::FinancialScoreCard->value,
+        'type' => CalculatorType::FinancialScorecard->value,
         'business_id' => $business->id,
     ])
         ->assertCreated()
@@ -182,7 +182,7 @@ it('persists a calculator for an application with business if present', function
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScoreCard->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->business->id->toBe($business->id);
         });
 });
@@ -194,7 +194,7 @@ it('persists a calculator for an application with business only if associated wi
     $business = Business::create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
-        'type' => CalculatorType::FinancialScoreCard->value,
+        'type' => CalculatorType::FinancialScorecard->value,
         'business_id' => $business->id,
     ])
         ->assertBadRequest()
@@ -207,7 +207,7 @@ it('can update an existing application calculator', function () {
     $calculator = Models\Application\Calculator::factory()
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
-            'type' => CalculatorType::FinancialScoreCard,
+            'type' => CalculatorType::FinancialScorecard,
             'input' => [
                 'some' => 'data',
                 'was' => 'persisted',
@@ -229,7 +229,7 @@ it('can update an existing application calculator', function () {
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScoreCard->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toBe([
                     'some' => 'existing',
                     'data' => 'updated',
@@ -243,7 +243,7 @@ it('associates the person if specified', function () {
     $calculator = Models\Application\Calculator::factory()
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
-            'type' => CalculatorType::FinancialScoreCard,
+            'type' => CalculatorType::FinancialScorecard,
             'input' => [
                 'some' => 'data',
                 'was' => 'persisted',
@@ -267,7 +267,7 @@ it('associates the person if specified', function () {
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScoreCard->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toMatchArray([
                     'some' => 'data',
                     'was' => 'persisted',
@@ -283,7 +283,7 @@ it('can only associate person related to the calculator application', function (
     $calculator = Models\Application\Calculator::factory()
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
-            'type' => CalculatorType::FinancialScoreCard,
+            'type' => CalculatorType::FinancialScorecard,
             'input' => [
                 'some' => 'data',
                 'was' => 'persisted',
@@ -311,7 +311,7 @@ it('associates the business if specified', function () {
     $calculator = Models\Application\Calculator::factory()
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
-            'type' => CalculatorType::FinancialScoreCard,
+            'type' => CalculatorType::FinancialScorecard,
             'input' => [
                 'some' => 'data',
                 'was' => 'persisted',
@@ -334,7 +334,7 @@ it('associates the business if specified', function () {
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScoreCard->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toMatchArray([
                     'some' => 'data',
                     'was' => 'persisted',
@@ -350,7 +350,7 @@ it('can only associate business related to the calculator application', function
     $calculator = Models\Application\Calculator::factory()
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
-            'type' => CalculatorType::FinancialScoreCard,
+            'type' => CalculatorType::FinancialScorecard,
             'input' => [
                 'some' => 'data',
                 'was' => 'persisted',
@@ -378,7 +378,7 @@ it('authorises updating an existing application calculator', function () {
     $calculator = Models\Application\Calculator::factory()
         ->for(Application::factory())
         ->create([
-            'type' => CalculatorType::FinancialScoreCard,
+            'type' => CalculatorType::FinancialScorecard,
             'input' => [
                 'some' => 'data',
                 'was' => 'persisted',

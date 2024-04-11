@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\Responses;
 
+use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Data\Data;
+use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
@@ -21,6 +23,9 @@ class CommercialScenarioData extends Data
         public string $proposedPricing,
         public string $recommendations,
         public Money $proposedLending,
+        public DebtServicingMethod $debtServicingMethod,
+        #[DataCollectionOf(BusinessData::class)]
+        public DataCollection $debtServicingBusinesses,
         #[DataCollectionOf(CommercialScenarioEntityData::class)]
         public DataCollection $entities,
     ) {
@@ -33,6 +38,10 @@ class CommercialScenarioData extends Data
             ->filter->isInPartTree()
         );
 
+        $businesses = BusinessData::collection(
+            $commercialScenario->businesses->filter->isInPartTree()
+        );
+
         return new static(
             id: $commercialScenario->id,
             name: $commercialScenario->name ?: '',
@@ -42,6 +51,8 @@ class CommercialScenarioData extends Data
             proposedPricing: $commercialScenario->proposed_pricing,
             recommendations: $commercialScenario->recommendations,
             proposedLending: Money::make(0)->add(...$entities->toCollection()->map->proposedLending),
+            debtServicingMethod: $commercialScenario->debt_servicing_method,
+            debtServicingBusinesses: $businesses,
             entities: $entities
         );
     }

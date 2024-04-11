@@ -8,6 +8,7 @@ use App\Enums\CommercialLending\Product;
 use App\Models\Application\Business;
 use App\OpenApi\Concerns\ResolvesOpenApiParameters;
 use App\OpenApi\Contracts\HasOpenApiSchema;
+use App\Rules\BelongsToApplication;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -25,6 +26,10 @@ class UpdateScenarioEntityRequest extends FormRequest implements HasOpenApiSchem
                 'string',
                 Rule::exists(Business::class, 'id'),
                 Rule::requiredIf(request()->isMethod(Request::METHOD_POST)),
+                new BelongsToApplication(
+                    Business::class,
+                    $this->route('application')
+                ),
             ],
             'facilities' => [
                 'required_with:securities',
@@ -117,16 +122,9 @@ class UpdateScenarioEntityRequest extends FormRequest implements HasOpenApiSchem
             return $this;
         }
 
-        throw_unless(
-            ($business = Business::find($this->input('businessId')))->application?->is($application),
-            ValidationException::withMessages([
-                'businessId' => 'The provided business is not linked to this application.',
-            ])
-        );
-
         throw_if(
             $commercialScenario->commercialScenarioEntities
-                ->first(fn ($entity) => $entity->business_id === $business->id),
+                ->first(fn ($entity) => $entity->business_id === $this->input('businessId')),
             ValidationException::withMessages([
                 'businessId' => 'The provided business is already used for another commercial scenario entity.',
             ])

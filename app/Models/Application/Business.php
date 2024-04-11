@@ -13,6 +13,7 @@ use App\Models\Concerns\CastsEnums;
 use App\Models\Flex\FlowStatus;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\Values\Abn;
 use App\Values\Acn;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
@@ -349,6 +350,15 @@ class Business extends Model implements FamResource
     public function isPartner(): bool
     {
         return $this->parentParts?->contains('kind_id', Kinds\Part::partner());
+    }
+
+    public function isInPartTree(): bool
+    {
+        if (is_null($this->application?->loan)) {
+            return false;
+        }
+
+        return PartTree::make($this->application)->has($this);
     }
 
     public function hasABNorACN(): bool

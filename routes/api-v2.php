@@ -102,9 +102,10 @@ Route::middleware([
                 Route::prefix('commercial-scenarios')->name('commercial-scenarios.')->group(function () {
                     Route::get('/', CommercialScenarios\GetScenariosController::class)->name('index');
                     Route::post('/', CommercialScenarios\CreateScenarioController::class)->name('store');
-                    Route::patch('/{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
+                    Route::patch('{commercialScenario:id}', CommercialScenarios\UpdateScenarioController::class)->name('update');
                     Route::delete('/{commercialScenario:id}', CommercialScenarios\DeleteScenarioController::class)->name('destroy');
                     Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
+                    Route::get('{commercialScenario:id}/available-scorecards', CommercialScenarios\GetAvailableScorecardsController::class)->name('available-scorecards');
                     Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {

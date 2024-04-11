@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
-use App\ApplicationForms\CommercialScenarios\Controllers\CreateScenarioController;
+use App\ApplicationForms\CommercialScenarios\Controllers\DuplicateScenarioController;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 use Illuminate\Testing\TestResponse;
@@ -30,7 +30,7 @@ beforeEach(function () {
         ->create();
 });
 
-describe(CreateScenarioController::class, function () {
+describe(DuplicateScenarioController::class, function () {
     it('authorizes the endpoint', function () {
         $this->application
             ->owner()->associate($this->resolveActor('admin'))

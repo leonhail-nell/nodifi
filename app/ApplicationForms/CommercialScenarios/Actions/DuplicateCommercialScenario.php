@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\ApplicationForms\CommercialScenarios\Actions;
 
 use App\Models\Application\CommercialScenario;
-use App\Models\Application\CommercialScenarioEntity;
 
 class DuplicateCommercialScenario
 {
@@ -19,32 +18,18 @@ class DuplicateCommercialScenario
         return tap(
             $this->createFromScenario($scenario),
             fn ($newScenario) => $newScenario->commercialScenarioEntities()->saveMany(
-                $scenario->commercialScenarioEntities->map(
-                    fn ($entity) => CommercialScenarioEntity::make($entity->only([
-                        'facilities',
-                        'securities',
-                    ]))->business()->associate($entity->business)
-                )
+                $scenario->commercialScenarioEntities->map->replicate()
             )
         );
     }
 
-    public function createFromScenario(CommercialScenario $commercialScenario)
+    private function createFromScenario(CommercialScenario $scenario)
     {
-        return tap(
-            CommercialScenario::make([
-                ...$commercialScenario->only([
-                    'description',
-                    'security_comments',
-                    'proposed_credit_conditions',
-                    'proposed_pricing',
-                    'recommendations',
-                ]),
-                'name' => trim("{$commercialScenario->name} (copy)"),
-            ]),
-            fn ($newScenario) => $newScenario
-                ->application()->associate($commercialScenario->application)
-                ->save()
-        );
+        return tap($scenario->replicate(), function ($newModel) use ($scenario) {
+            $newModel->save();
+            $newModel->update([
+                'name' => trim("{$scenario->name} (copy)"),
+            ]);
+        });
     }
 }

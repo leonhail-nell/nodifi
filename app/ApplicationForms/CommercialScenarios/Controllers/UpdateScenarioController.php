@@ -26,6 +26,12 @@ class UpdateScenarioController
         Application $application,
         CommercialScenario $commercialScenario,
     ) {
+        if ($request->has('debtServicingBusinesses')) {
+            $commercialScenario->businesses()->sync(
+                $request->input('debtServicingBusinesses', [])
+            );
+        }
+
         return CommercialScenarioData::from(
             tap($commercialScenario)->update(
                 UpdateCommercialScenarioData::from($request)->toArray()

@@ -19,11 +19,15 @@ class CreateScenarioController
     #[OpenApiResponse(CommercialScenarioData::class, status: Response::HTTP_CREATED)]
     public function __invoke(Application $application)
     {
-        return CommercialScenarioData::from($application->commercialScenarios()->create([
-            'security_comments' => '',
-            'proposed_credit_conditions' => '',
-            'proposed_pricing' => '',
-            'recommendations' => '',
-        ]));
+        return CommercialScenarioData::from($application
+            ->commercialScenarios()
+            ->create([
+                'security_comments' => '',
+                'proposed_credit_conditions' => '',
+                'proposed_pricing' => '',
+                'recommendations' => '',
+            ])
+            ->refresh()
+        );
     }
 }

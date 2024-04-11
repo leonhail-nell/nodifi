@@ -14,7 +14,7 @@ enum CalculatorType: string
 {
     case BusinessActivityStatement = 'Business Activity Statement';
 
-    case FinancialScoreCard = 'Financial Score Card';
+    case FinancialScorecard = 'Financial Scorecard';
 
     case StatementOfPosition = 'Statement Of Position';
 

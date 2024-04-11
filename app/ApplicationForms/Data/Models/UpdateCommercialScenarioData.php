@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Data\Models;
 use App\ApplicationForms\CommercialScenarios\Requests\UpdateScenarioRequest;
 use App\Data\Concerns\ResolvesFromRequests;
 use App\Data\Data;
+use App\Enums\CommercialLending\DebtServicingMethod;
 use Spatie\LaravelData\Optional;
 
 class UpdateCommercialScenarioData extends Data
@@ -20,6 +21,7 @@ class UpdateCommercialScenarioData extends Data
         public Optional|string $proposed_credit_conditions,
         public Optional|string $proposed_pricing,
         public Optional|string $recommendations,
+        public Optional|string $debt_servicing_method,
     ) {
     }
 
@@ -31,7 +33,11 @@ class UpdateCommercialScenarioData extends Data
             security_comments: $request->optional('securityComments', default: ''),
             proposed_credit_conditions: $request->optional('proposedCreditConditions', default: ''),
             proposed_pricing: $request->optional('proposedPricing', default: ''),
-            recommendations: $request->optional('recommendations', default: '')
+            recommendations: $request->optional('recommendations', default: ''),
+            debt_servicing_method: $request->optional(
+                'debtServicingMethod',
+                default: DebtServicingMethod::SelectBusinesses->value
+            )
         );
     }
 }

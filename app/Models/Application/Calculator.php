@@ -8,6 +8,7 @@ use App\Calculators\CalculatorType;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -51,5 +52,38 @@ class Calculator extends Model
         return Attribute::make(
             get: fn () => $this->person?->name ?: $this->business?->name
         );
+    }
+
+    public function scopeFinancialScorecards(Builder $query)
+    {
+        $query->where('type', CalculatorType::FinancialScorecard);
+    }
+
+    public function scopeForApplication(Builder $query, Application $application)
+    {
+        $query->where('application_id', $application->id);
+    }
+
+    public function scopeForBusinesses(Builder $query, Business ...$businesses)
+    {
+        $query->whereIn('business_id', array_map(
+            fn ($business) => $business->id,
+            $businesses
+        ));
+    }
+
+    public function isForApplication(): bool
+    {
+        return ! ($this->isForPerson() || $this->isForBusiness());
+    }
+
+    public function isForBusiness(): bool
+    {
+        return filled($this->business_id);
+    }
+
+    public function isForPerson(): bool
+    {
+        return filled($this->person_id);
     }
 }

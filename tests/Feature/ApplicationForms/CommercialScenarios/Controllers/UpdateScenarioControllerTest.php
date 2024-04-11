@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
+use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -57,6 +59,7 @@ describe(UpdateScenarioController::class, function () {
                 'proposedCreditConditions' => 'Lorem 2',
                 'proposedPricing' => 'Lorem 3',
                 'recommendations' => 'Lorem 4',
+                'debtServicingMethod' => DebtServicingMethod::ConsolidatedGroup,
             ]
         )
             ->assertOk()
@@ -68,7 +71,8 @@ describe(UpdateScenarioController::class, function () {
                     ->securityComments->toBe('Lorem 1')
                     ->proposedCreditConditions->toBe('Lorem 2')
                     ->proposedPricing->toBe('Lorem 3')
-                    ->recommendations->toBe('Lorem 4');
+                    ->recommendations->toBe('Lorem 4')
+                    ->debtServicingMethod->toBe(DebtServicingMethod::ConsolidatedGroup->value);
             });
 
         expect($this->scenario->refresh())
@@ -77,7 +81,8 @@ describe(UpdateScenarioController::class, function () {
             ->security_comments->toBe('Lorem 1')
             ->proposed_credit_conditions->toBe('Lorem 2')
             ->proposed_pricing->toBe('Lorem 3')
-            ->recommendations->toBe('Lorem 4');
+            ->recommendations->toBe('Lorem 4')
+            ->debt_servicing_method->toBe(DebtServicingMethod::ConsolidatedGroup);
     });
 
     it('partial edits a scenario', function () {
@@ -152,5 +157,52 @@ describe(UpdateScenarioController::class, function () {
                 'name',
                 'description'
             );
+    });
+
+    it('syncs businesses', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: [
+                'debtServicingBusinesses' => [
+                    $business1 = Business::factory()->for($this->application)->create()->id,
+                    $business2 = Business::factory()->for($this->application)->create()->id,
+                ],
+            ]
+        )
+            ->assertOk();
+
+        // Updates without the payload should leave the businesses alone.
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: []
+        )
+            ->assertOk();
+
+        expect($this->scenario->refresh()->businesses)
+            ->toHaveCount(2)
+            ->first()->id->toBe($business1)
+            ->last()->id->toBe($business2);
+    });
+
+    it('removes businesses', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: [
+                'debtServicingBusinesses' => null,
+            ]
+        )
+            ->assertOk();
+
+        expect($this->scenario->refresh()->businesses)
+            ->toHaveCount(0);
     });
 });
