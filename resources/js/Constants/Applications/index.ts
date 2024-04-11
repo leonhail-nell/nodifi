@@ -31,6 +31,7 @@ export const ApplicationPages = {
   EditLoanDetails: 'Edit Loan Details',
   Documents: 'Documents',
   SendPrivacy: 'Send Privacy Policy and CG&Q',
+  SendPrivacyCommercial: 'Send Privacy Policy',
   PrintApplication: 'Print Application',
 } as const;
 
@@ -54,6 +55,7 @@ export const ApplicationInertia: Record<keyof typeof ApplicationPages, keyof Rou
   EditLoanDetails: 'inertia.applications.loanspecificdetails',
   Documents: 'inertia.applications.documents',
   SendPrivacy: 'api.v2.people.privacy-disclosures.store',
+  SendPrivacyCommercial: 'api.v2.people.privacy-disclosures.store',
   PrintApplication: 'api.v2.run-service',
 };
 

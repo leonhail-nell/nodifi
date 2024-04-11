@@ -115,7 +115,7 @@ const ApplicationMoreActionsMap = ref([
     command: () => (showInviteModal.value = true),
   },
   {
-    label: ApplicationPages.SendPrivacy,
+    label: props.application.isCommercial ? ApplicationPages.SendPrivacyCommercial : ApplicationPages.SendPrivacy,
     disabled: true,
     command: () => (showSendPrivacyModal.value = true),
   },
