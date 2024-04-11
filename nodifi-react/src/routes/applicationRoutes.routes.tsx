@@ -1,7 +1,6 @@
 import { ErrorBoundary } from '@/components';
 import {
   AddKeyContact,
-  CreditPapersIndex,
   EditKeyContact,
   EnquiryIndex,
   FeasibilityIndex,
@@ -12,6 +11,7 @@ import { NavigationProvider } from '@/providers/NavigationProvider';
 import { HttpClientInterface } from '@/utils';
 import { RouteObject } from 'react-router-dom';
 import { discoveryRoutes } from './';
+import { creditPaperRoutes } from './creditPaper.routes';
 export const applicationRoutes = (client: HttpClientInterface): RouteObject[] => [
   {
     path: '/v2/applications/:application',
@@ -72,15 +72,7 @@ export const applicationRoutes = (client: HttpClientInterface): RouteObject[] =>
           },
         ],
       },
-      {
-        path: 'credit-papers',
-        children: [
-          {
-            index: true,
-            element: <CreditPapersIndex />,
-          },
-        ],
-      },
+      ...creditPaperRoutes(),
     ],
   },
 ];

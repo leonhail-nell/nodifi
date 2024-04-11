@@ -1,5 +1,6 @@
 export * from './AccessibleUsersField';
 export * from './AddressField';
+export * from './CheckboxField';
 export * from './CurrencyField';
 export * from './FieldWrapper';
 export * from './IncrementorField';
