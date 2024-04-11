@@ -1,22 +1,39 @@
 import { ApplicationOwnerProps, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { Owner } from '@/constants';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { ApplicationOwnerSchemaType } from './ApplicationOwner.schema';
 
 export const ApplicationOwner = ({
   fieldBreakpoints = { xs: 6 },
   otherUserFieldBreakpoints = { xs: 12 },
-  access: { groups, users, showGroups, showUser },
+  access: { groups, users, showGroups, showUser, defaultUserId, defaultUserGroupId, canSelectSelf },
 }: ApplicationOwnerProps) => {
   const {
     control,
     watch,
+    setValue,
     formState: { errors },
   } = useFormContext<ApplicationOwnerSchemaType>();
 
   const owner = watch('owner');
   const hideComponent = !showGroups && !showUser;
+
+  const handleOwnerChange = useCallback(
+    (owner: string) => {
+      if (owner === Owner.OtherUser) {
+        setValue('owner', Owner.OtherUser, { shouldValidate: true });
+        setValue('groupId', '');
+        setValue('ownerId', '');
+      } else {
+        setValue('owner', Owner.Me, { shouldValidate: true });
+        setValue('groupId', defaultUserGroupId, { shouldValidate: true });
+        setValue('ownerId', defaultUserId, { shouldValidate: true });
+      }
+    },
+    [setValue, defaultUserId, defaultUserGroupId]
+  );
 
   if (hideComponent) return null;
 
@@ -32,8 +49,10 @@ export const ApplicationOwner = ({
               error={!!errors?.owner}
               errorMessage={errors?.owner?.message}
               renderField={() => (
-                <ToggleButtonField name="owner" control={control}>
-                  <ToggleButton value={Owner.Me}>{Owner.Me}</ToggleButton>
+                <ToggleButtonField name="owner" control={control} onChange={(_, value) => handleOwnerChange(value)}>
+                  <ToggleButton value={Owner.Me} disabled={!canSelectSelf}>
+                    {Owner.Me}
+                  </ToggleButton>
                   <ToggleButton value={Owner.OtherUser}>{Owner.OtherUser}</ToggleButton>
                 </ToggleButtonField>
               )}
@@ -47,7 +66,7 @@ export const ApplicationOwner = ({
               fieldId="groupId"
               error={!!errors?.groupId}
               errorMessage={errors?.groupId?.message}
-              renderField={() => (
+              renderField={(error) => (
                 <Controller
                   control={control}
                   name="groupId"
@@ -72,7 +91,7 @@ export const ApplicationOwner = ({
                           />
                         </ListItem>
                       )}
-                      renderInput={(params) => <TextField {...params} />}
+                      renderInput={(params) => <TextField error={error} {...params} />}
                     />
                   )}
                 />
@@ -87,7 +106,7 @@ export const ApplicationOwner = ({
               fieldId="ownerId"
               error={!!errors?.ownerId}
               errorMessage={errors?.ownerId?.message}
-              renderField={() => (
+              renderField={(error) => (
                 <Controller
                   control={control}
                   name="ownerId"
@@ -112,7 +131,7 @@ export const ApplicationOwner = ({
                           />
                         </ListItem>
                       )}
-                      renderInput={(params) => <TextField {...params} />}
+                      renderInput={(params) => <TextField error={error} {...params} />}
                     />
                   )}
                 />

@@ -9,6 +9,7 @@ import {
   PageTitle,
   applicationOwnerSchema,
 } from '@/components';
+import { Owner } from '@/constants';
 import { useApplicationOwnerAccess, useCreateApplication } from '@/hooks';
 import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,6 +19,10 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export const CreateCreditPaper = () => {
+  const applicationOwnerAccess = useApplicationOwnerAccess();
+  const createCreditPaper = useCreateApplication();
+  const navigate = useNavigate();
+
   const methods = useForm<ApplicationOwnerSchemaType>({
     resolver: zodResolver(applicationOwnerSchema),
     defaultValues: {
@@ -28,11 +33,7 @@ export const CreateCreditPaper = () => {
     mode: 'onChange',
   });
 
-  const { handleSubmit } = methods;
-
-  const applicationOwnerAccess = useApplicationOwnerAccess();
-  const createCreditPaper = useCreateApplication();
-  const navigate = useNavigate();
+  const { handleSubmit, setValue } = methods;
 
   const handleSuccess = useCallback(
     (data: App.Data.Applications.ApplicationData) => {
@@ -68,12 +69,21 @@ export const CreateCreditPaper = () => {
   useEffect(() => {
     if (shouldSkip && !createCreditPaper.isLoading) {
       onCreate({
-        owner: 'Me',
-        groupId: applicationOwnerAccess?.groups?.[0]?.id ?? '',
-        ownerId: applicationOwnerAccess?.users?.[0]?.id ?? '',
+        owner: Owner.Me,
+        groupId: applicationOwnerAccess.defaultUserGroupId,
+        ownerId: applicationOwnerAccess.defaultUserId,
       });
     }
-  }, [shouldSkip, onCreate, applicationOwnerAccess, createCreditPaper.isLoading]);
+
+    if (applicationOwnerAccess.isFetched && !applicationOwnerAccess.showGroups) {
+      setValue('groupId', applicationOwnerAccess.defaultUserGroupId);
+    }
+
+    if (applicationOwnerAccess.isFetched && !applicationOwnerAccess.showUser) {
+      setValue('ownerId', applicationOwnerAccess.defaultUserId);
+      setValue('owner', Owner.Me);
+    }
+  }, [shouldSkip, onCreate, setValue, applicationOwnerAccess, createCreditPaper.isLoading]);
 
   return shouldSkip ? (
     <PageLoader isLoading />

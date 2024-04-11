@@ -23,5 +23,5 @@ export const useFeatureAccess = () => {
     });
   };
 
-  return { isAccessible };
+  return { isAccessible, currentUser: data };
 };

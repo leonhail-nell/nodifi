@@ -1,16 +1,22 @@
 import { ApplicationOwnerAccess } from '@/components';
-import { useAccessibleGroups, useAccessibleUsers, useCurrentUser } from '@/hooks';
+import { useAccessibleGroups, useAccessibleUsers, useFeatureAccess } from '@/hooks';
 
 export const useApplicationOwnerAccess = (): ApplicationOwnerAccess => {
-  const { data: currentUser } = useCurrentUser();
+  const { isAccessible, currentUser } = useFeatureAccess();
   const { data: groups } = useAccessibleGroups();
   const { data: users } = useAccessibleUsers('', currentUser?.user?.defaultGroup?.id ?? '');
 
+  const defaultUserId = currentUser?.user?.id ?? users?.at(0)?.id ?? '';
+  const defaultUserGroupId = currentUser?.user?.defaultGroup?.id ?? groups?.at(0)?.id ?? '';
+
   return {
-    isFetched: !!users && !!groups,
+    isFetched: !!users && !!groups && !!isAccessible,
     users: users ?? [],
     groups: groups ?? [],
     showGroups: (groups?.length ?? 0) > 1,
-    showUser: (users?.length ?? 0) > 1,
+    showUser: (users?.length ?? 0) > 1 && isAccessible('canSelectAppOwnerOthers'),
+    canSelectSelf: isAccessible('canSelectAppOwnerOwn'),
+    defaultUserId,
+    defaultUserGroupId,
   };
 };
