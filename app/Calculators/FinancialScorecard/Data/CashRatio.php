@@ -10,65 +10,63 @@ class CashRatio extends Data
 {
     public readonly float $workingCapitalDays;
 
-    public readonly float $receivableDays;
-
-    public readonly float $inventoryDays;
-
-    public readonly float $payablesDays;
-
-    public function __construct(private Period $period)
-    {
-        $this->receivableDays = $this->receivableDays();
-        $this->inventoryDays = $this->inventoryDays();
-        $this->payablesDays = $this->payablesDays();
+    public function __construct(
+        public readonly float $receivableDays,
+        public readonly float $inventoryDays,
+        public readonly float $payablesDays,
+    ) {
         $this->workingCapitalDays = $this->workingCapitalDays();
     }
 
     public static function fromPeriod(Period $period): self
     {
-        return new static($period);
+        return new static(
+            receivableDays: static::receivableDays($period),
+            inventoryDays: static::inventoryDays($period),
+            payablesDays: static::payablesDays($period),
+        );
     }
 
-    public function receivableDays(): float
+    private static function receivableDays(Period $period): float
     {
-        if (! $this->period->balanceSheet?->accountsReceivable) {
+        if (! $period->balanceSheet?->accountsReceivable) {
             return 0;
         }
 
-        return $this->period->balanceSheet->accountsReceivable->toRational()
-            ->dividedBy($this->period->operatingRevenue)
-            ->multipliedBy($this->period->numberOfDays)
+        return $period->balanceSheet->accountsReceivable->toRational()
+            ->dividedBy($period->operatingRevenue)
+            ->multipliedBy($period->numberOfDays)
             ->toMoney()
             ->toFloat();
     }
 
-    public function inventoryDays(): float
+    private static function inventoryDays(Period $period): float
     {
-        if (! $this->period->balanceSheet?->inventory) {
+        if (! $period->balanceSheet?->inventory) {
             return 0;
         }
 
-        return $this->period->balanceSheet->inventory->toRational()
-            ->dividedBy($this->period->costOfGoodsSold)
-            ->multipliedBy($this->period->numberOfDays)
+        return $period->balanceSheet->inventory->toRational()
+            ->dividedBy($period->costOfGoodsSold)
+            ->multipliedBy($period->numberOfDays)
             ->toMoney()
             ->toFloat();
     }
 
-    public function payablesDays(): float
+    private static function payablesDays(Period $period): float
     {
-        if (! $this->period->balanceSheet?->accountsPayable) {
+        if (! $period->balanceSheet?->accountsPayable) {
             return 0;
         }
 
-        return $this->period->balanceSheet->accountsPayable->toRational()
-            ->dividedBy($this->period->costOfGoodsSold)
-            ->multipliedBy($this->period->numberOfDays)
+        return $period->balanceSheet->accountsPayable->toRational()
+            ->dividedBy($period->costOfGoodsSold)
+            ->multipliedBy($period->numberOfDays)
             ->toMoney()
             ->toFloat();
     }
 
-    public function workingCapitalDays(): float
+    private function workingCapitalDays(): float
     {
         return $this->receivableDays + $this->inventoryDays - $this->payablesDays;
     }

@@ -6,13 +6,13 @@ namespace App\Calculators\FinancialScorecard\Requests;
 
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\Requests\CalculatorInputRequest;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 
-class FinancialScorecardRequest extends FormRequest implements HasOpenApiSchema
+class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 

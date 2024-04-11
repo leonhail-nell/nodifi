@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data\Bas;
 
+use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Requests\BasCalculatorRequest;
-use App\Data\Data;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
-class BasCalculatorInput extends Data
+class BasCalculatorInput extends CalculatorInput
 {
     public function __construct(
         #[DataCollectionOf(FiscalQuarter::class)]

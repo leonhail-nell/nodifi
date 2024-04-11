@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace App\Calculators\FinancialScorecard\Data;
 
+use App\Calculators\Data\CalculatorInput;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Calculators\FinancialScorecard\Requests\FinancialScorecardRequest;
-use App\Data\Data;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
-class Scorecard extends Data
+class Scorecard extends CalculatorInput
 {
     public function __construct(
         public string $businessName,

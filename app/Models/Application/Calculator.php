@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Application;
 
 use App\Calculators\CalculatorType;
+use App\Calculators\Data\CalculatorInput;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -27,7 +28,7 @@ class Calculator extends Model
         'person_id' => 'string',
         'business_id' => 'string',
         'type' => CalculatorType::class,
-        'input' => 'json',
+        'input' => CalculatorInput::class,
     ];
 
     protected $guarded = [];

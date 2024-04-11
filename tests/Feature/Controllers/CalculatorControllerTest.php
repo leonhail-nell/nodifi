@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Calculators;
-
 use App\Calculators\CalculatorData;
 use App\Calculators\CalculatorType;
+use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecard\Enums\DataType;
+use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\StatementOfPosition\Data\ApplicantType;
+use App\Calculators\StatementOfPosition\Data\Input;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
@@ -108,31 +112,6 @@ it('authorises persisting a calculator for an application', function () {
     ])->assertForbidden();
 });
 
-it('persists a calculator for an application with input if present', function () {
-    Passport::actingAs($user = $this->resolveActor('user'));
-
-    $application = Application::factory()->for($user, 'owner')->create();
-
-    postJson(route('api.v2.applications.forms.calculators.store', $application), [
-        'type' => CalculatorType::FinancialScorecard->value,
-        'input' => [
-            'some' => 'data',
-            'was' => 'persisted',
-        ],
-    ])
-        ->assertCreated()
-        ->tap(function (TestResponse $response) {
-            expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->input->toBe([
-                    'some' => 'data',
-                    'was' => 'persisted',
-                ]);
-        });
-});
-
 it('persists a calculator for an application with person if present', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
@@ -201,42 +180,6 @@ it('persists a calculator for an application with business only if associated wi
         ->assertJsonFragment(['fields' => ['business_id']]);
 });
 
-it('can update an existing application calculator', function () {
-    Passport::actingAs($user = $this->resolveActor('user'));
-
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
-        ->create([
-            'type' => CalculatorType::FinancialScorecard,
-            'input' => [
-                'some' => 'data',
-                'was' => 'persisted',
-            ],
-        ]);
-
-    patchJson(route('api.v2.applications.forms.calculators.update', [
-        'application' => $calculator->application,
-        'calculator' => $calculator,
-    ]), [
-        'type' => CalculatorType::BusinessActivityStatement->value,
-        'input' => [
-            'some' => 'existing',
-            'data' => 'updated',
-        ],
-    ])
-        ->assertOk()
-        ->tap(function (TestResponse $response) {
-            expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->input->toBe([
-                    'some' => 'existing',
-                    'data' => 'updated',
-                ]);
-        });
-});
-
 it('associates the person if specified', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
@@ -244,10 +187,6 @@ it('associates the person if specified', function () {
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
-            'input' => [
-                'some' => 'data',
-                'was' => 'persisted',
-            ],
         ]);
 
     $person = $calculator->application->people()->create([
@@ -263,15 +202,12 @@ it('associates the person if specified', function () {
         'person_id' => $person->id,
     ])
         ->assertOk()
-        ->tap(function (TestResponse $response) use ($person) {
+        ->tap(function (TestResponse $response) use ($person, $calculator) {
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->input->toMatchArray([
-                    'some' => 'data',
-                    'was' => 'persisted',
-                ])
+                ->input->toMatchArray($calculator->input->toArray())
                 ->person->id->toBe($person->id)
                 ->person->name->toBe('Test User');
         });
@@ -284,10 +220,6 @@ it('can only associate person related to the calculator application', function (
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
-            'input' => [
-                'some' => 'data',
-                'was' => 'persisted',
-            ],
         ]);
 
     $person = Person::create();
@@ -312,10 +244,6 @@ it('associates the business if specified', function () {
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
-            'input' => [
-                'some' => 'data',
-                'was' => 'persisted',
-            ],
         ]);
 
     $business = $calculator->application->businesses()->create([
@@ -330,15 +258,12 @@ it('associates the business if specified', function () {
         'business_id' => $business->id,
     ])
         ->assertOk()
-        ->tap(function (TestResponse $response) use ($business) {
+        ->tap(function (TestResponse $response) use ($business, $calculator) {
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->input->toMatchArray([
-                    'some' => 'data',
-                    'was' => 'persisted',
-                ])
+                ->input->toMatchArray($calculator->input->toArray())
                 ->business->id->toBe($business->id)
                 ->business->registeredBusinessName->toBe('Testing Emporium');
         });
@@ -351,10 +276,6 @@ it('can only associate business related to the calculator application', function
         ->for(Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
-            'input' => [
-                'some' => 'data',
-                'was' => 'persisted',
-            ],
         ]);
 
     $business = Business::create();
@@ -379,10 +300,6 @@ it('authorises updating an existing application calculator', function () {
         ->for(Application::factory())
         ->create([
             'type' => CalculatorType::FinancialScorecard,
-            'input' => [
-                'some' => 'data',
-                'was' => 'persisted',
-            ],
         ]);
 
     patchJson(route('api.v2.applications.forms.calculators.update', [
@@ -396,3 +313,186 @@ it('authorises updating an existing application calculator', function () {
         ],
     ])->assertForbidden();
 });
+
+/**
+ * @param  class-string<\App\Calculators\Data\CalculatorInput>  $inputType
+ */
+it('persists a calculator for an application with input if present', function (
+    array $input,
+    CalculatorType $type,
+    string $inputType,
+) {
+    test()->travelTo('2024-04-10 15:10:00');
+
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $application = Application::factory()->for($user, 'owner')->create();
+
+    postJson(route('api.v2.applications.forms.calculators.store', $application), [
+        'type' => $type->value,
+        'input' => $input,
+    ])
+        ->assertCreated()
+        ->tap(function (TestResponse $response) use ($input, $type, $inputType) {
+            expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->type->toBe($type->value)
+                ->input->toMatchArray($inputType::from($input)->toArray());
+        });
+})->with([
+    'Financial Scorecard' => [
+        [
+            'businessName' => "Ben's Crayon Emporium",
+            'businessId' => 'some business id',
+            'numberOfPeriods' => '1',
+            'periodType' => PeriodType::Financial->value,
+            'periods' => [
+                [
+                    'year' => '2024',
+                    'dataType' => DataType::Interim->value,
+                    'numberOfMonths' => '1',
+                    'operatingRevenue' => '0',
+                    'costOfGoodsSold' => '0',
+                    'netProfitBeforeTax' => '0',
+                    'taxPaid' => '0',
+                    'interestPaid' => '0',
+                    'depreciationAmount' => '0',
+                    'totalIncomeExpenseAdjustments' => '0',
+                    'ownersSalaryAdjustments' => '0',
+                    'dividends' => '0',
+                ],
+            ],
+        ],
+        CalculatorType::FinancialScorecard,
+        Scorecard::class,
+    ],
+    'BAS Calculator' => [
+        [
+            'fiscalQuarters' => [
+                [
+                    'endDate' => '2023-06-30',
+                    'totalSalesExGst' => '0',
+                    'gstOnSales' => '0',
+                    'totalPurchasesExGst' => '0',
+                    'gstOnPurchases' => '0',
+                    'adjustments' => '0',
+                    'salariesAndWages' => '0',
+                ],
+            ],
+        ],
+        CalculatorType::BusinessActivityStatement,
+        BasCalculatorInput::class,
+    ],
+    'Statement of Position' => [
+        [
+            'applicants' => [
+                [
+                    'name' => 'Michael Dyrynda',
+                    'applicantType' => ApplicantType::People->value,
+                    'identifier' => 903110920857751552,
+                ],
+            ],
+            'description' => 'My statement of position',
+            'assets' => [],
+            'liabilities' => [],
+        ],
+        CalculatorType::StatementOfPosition,
+        Input::class,
+    ],
+]);
+
+/**
+ * @param  class-string<\App\Calculators\Data\CalculatorInput>  $inputType
+ */
+it('can update an existing application calculator', function (
+    array $input,
+    CalculatorType $type,
+    string $inputType,
+) {
+    test()->travelTo('2024-04-10 15:10:00');
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $calculator = Models\Application\Calculator::factory()
+        ->for(Application::factory()->for($user, 'owner'))
+        ->create([
+            'type' => $type->value,
+            'input' => null,
+        ]);
+
+    patchJson(route('api.v2.applications.forms.calculators.update', [
+        'application' => $calculator->application,
+        'calculator' => $calculator,
+    ]), [
+        'type' => $type->value,
+        'input' => $input,
+    ])
+        ->assertOk()
+        ->tap(function (TestResponse $response) use ($input, $type, $inputType) {
+            expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->type->toBe($type->value)
+                ->input->toMatchArray($inputType::from($input)->toArray());
+        });
+})->with([
+    'Financial Scorecard' => [
+        [
+            'businessName' => "Ben's Crayon Emporium",
+            'businessId' => 'some business id',
+            'numberOfPeriods' => '1',
+            'periodType' => PeriodType::Financial->value,
+            'periods' => [
+                [
+                    'year' => '2024',
+                    'dataType' => DataType::Interim->value,
+                    'numberOfMonths' => '1',
+                    'operatingRevenue' => '0',
+                    'costOfGoodsSold' => '0',
+                    'netProfitBeforeTax' => '0',
+                    'taxPaid' => '0',
+                    'interestPaid' => '0',
+                    'depreciationAmount' => '0',
+                    'totalIncomeExpenseAdjustments' => '0',
+                    'ownersSalaryAdjustments' => '0',
+                    'dividends' => '0',
+                ],
+            ],
+        ],
+        CalculatorType::FinancialScorecard,
+        Scorecard::class,
+    ],
+    'BAS Calculator' => [
+        [
+            'fiscalQuarters' => [
+                [
+                    'endDate' => '2023-06-30',
+                    'totalSalesExGst' => '0',
+                    'gstOnSales' => '0',
+                    'totalPurchasesExGst' => '0',
+                    'gstOnPurchases' => '0',
+                    'adjustments' => '0',
+                    'salariesAndWages' => '0',
+                ],
+            ],
+        ],
+        CalculatorType::BusinessActivityStatement,
+        BasCalculatorInput::class,
+    ],
+    'Statement of Position' => [
+        [
+            'applicants' => [
+                [
+                    'name' => 'Michael Dyrynda',
+                    'applicantType' => ApplicantType::People->value,
+                    'identifier' => 903110920857751552,
+                ],
+            ],
+            'description' => 'My statement of position',
+            'assets' => [],
+            'liabilities' => [],
+        ],
+        CalculatorType::StatementOfPosition,
+        Input::class,
+    ],
+]);

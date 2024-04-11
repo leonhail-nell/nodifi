@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\Data;
+
+use App\Calculators\CalculatorType;
+use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\StatementOfPosition\Data\Input;
+use App\Data\Data;
+use InvalidArgumentException;
+
+abstract class CalculatorInput extends Data
+{
+    public static function fromCalculatorInputRequest(
+        ?array $input,
+        CalculatorType $type,
+    ): static|null {
+        if (is_null($input)) {
+            return null;
+        }
+
+        $class = match ($type) {
+            CalculatorType::BusinessActivityStatement => BasCalculatorInput::class,
+            CalculatorType::FinancialScorecard => Scorecard::class,
+            CalculatorType::StatementOfPosition => Input::class,
+            default => throw new InvalidArgumentException("Unhandled calculator type `{$type->value}`."),
+        };
+
+        return $class::from($input);
+    }
+}

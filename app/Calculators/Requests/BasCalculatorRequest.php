@@ -9,9 +9,8 @@ use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
-use Illuminate\Foundation\Http\FormRequest;
 
-class BasCalculatorRequest extends FormRequest implements HasOpenApiSchema
+class BasCalculatorRequest extends CalculatorInputRequest implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators;
 
+use App\Calculators\Data\CalculatorInput;
 use App\Data\Applications\BusinessData;
 use App\Data\Data;
 use App\Data\PersonData;
@@ -20,7 +21,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
         public string $id,
         public CalculatorType $type,
         public CarbonInterface $createdAt,
-        public ?array $input = [],
+        public ?CalculatorInput $input = null,
         public ?PersonData $person = null,
         public ?BusinessData $business = null,
     ) {
