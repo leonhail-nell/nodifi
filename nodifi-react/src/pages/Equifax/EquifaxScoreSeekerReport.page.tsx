@@ -18,7 +18,7 @@ export const EquifaxScoreSeekerReportPage = () => {
   const [statusRunning, setStatusRunning] = useState(true);
   const params = useParams();
   const navigate = useNavigate();
-  const { data: reportData, isError } = useEquifaxGetScoreSeekerReport(params?.id, statusRunning);
+  const { data: reportData, isError, isFetching } = useEquifaxGetScoreSeekerReport(params?.id, statusRunning);
 
   useEffect(() => {
     if (
@@ -36,21 +36,25 @@ export const EquifaxScoreSeekerReportPage = () => {
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={'Score Seeker Report'} />
       </PageHeader>
-      {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (
-        <EquifaxReportRunning title={`Retrieving Equifax Score Seeker Report for  ${reportData.fullName}`} />
-      )}
-      {reportData?.status === EquifaxEnumsStatus.Complete && (
-        <PageContent>
-          <EquifaxScoreSeekerDetails data={reportData.success} />
-        </PageContent>
-      )}
-      {(reportData?.status === EquifaxEnumsStatus.Failed || isError) && (
-        <EquifaxReportError
-          title={reportData?.failure?.title}
-          message={reportData?.failure?.message ?? ''}
-          code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
-          buttonProps={{ onClick: () => navigate(`/equifax/score-seeker`) }}
-        />
+      {!isFetching && (
+        <>
+          {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (
+            <EquifaxReportRunning title={`Retrieving Equifax Score Seeker Report for  ${reportData.fullName}`} />
+          )}
+          {reportData?.status === EquifaxEnumsStatus.Complete && (
+            <PageContent>
+              <EquifaxScoreSeekerDetails data={reportData.success} />
+            </PageContent>
+          )}
+          {(reportData?.status === EquifaxEnumsStatus.Failed || isError) && (
+            <EquifaxReportError
+              title={reportData?.failure?.title}
+              message={reportData?.failure?.message ?? ''}
+              code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
+              buttonProps={{ onClick: () => navigate(`/equifax/score-seeker`) }}
+            />
+          )}
+        </>
       )}
     </PageContainer>
   );

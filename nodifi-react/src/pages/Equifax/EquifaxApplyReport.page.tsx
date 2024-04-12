@@ -18,7 +18,7 @@ export const EquifaxApplyReportPage = () => {
   const [statusRunning, setStatusRunning] = useState(true);
   const params = useParams();
   const navigate = useNavigate();
-  const { data: reportData, isError } = useEquifaxGetApplyReport(params?.id, statusRunning);
+  const { data: reportData, isError, isFetching } = useEquifaxGetApplyReport(params?.id, statusRunning);
 
   useEffect(() => {
     if (
@@ -36,21 +36,25 @@ export const EquifaxApplyReportPage = () => {
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={'Equifax Apply Report'} />
       </PageHeader>
-      {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (
-        <EquifaxReportRunning title={`Retrieving Equifax Apply Report for ${reportData.fullName}`} />
-      )}
-      {reportData?.status === EquifaxEnumsStatus.Complete && (
-        <PageContent height={'100%'}>
-          <PdfEmbed file={reportData?.links?.pdf ?? ''} />
-        </PageContent>
-      )}
-      {(reportData?.status === EquifaxEnumsStatus.Failed || isError) && (
-        <EquifaxReportError
-          title={reportData?.failure?.title}
-          message={reportData?.failure?.message ?? ''}
-          code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
-          buttonProps={{ onClick: () => navigate(`/equifax/apply`) }}
-        />
+      {!isFetching && (
+        <>
+          {(reportData?.status === EquifaxEnumsStatus.Running || reportData?.status === EquifaxEnumsStatus.Pending) && (
+            <EquifaxReportRunning title={`Retrieving Equifax Apply Report for ${reportData.fullName}`} />
+          )}
+          {reportData?.status === EquifaxEnumsStatus.Complete && (
+            <PageContent height={'100%'}>
+              <PdfEmbed file={reportData?.links?.pdf ?? ''} />
+            </PageContent>
+          )}
+          {(reportData?.status === EquifaxEnumsStatus.Failed || isError) && (
+            <EquifaxReportError
+              title={reportData?.failure?.title}
+              message={reportData?.failure?.message ?? ''}
+              code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
+              buttonProps={{ onClick: () => navigate(`/equifax/apply`) }}
+            />
+          )}
+        </>
       )}
     </PageContainer>
   );
