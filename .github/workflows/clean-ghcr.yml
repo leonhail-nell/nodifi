@@ -12,14 +12,18 @@ jobs:
       - name: Inject slug/short variables
         uses: rlespinasse/github-slug-action@v4
 
+      - name: Add extra values to environment
+        run: |
+          echo "GITHUB_HEAD_REF_SLUG_UND=${GITHUB_HEAD_REF_SLUG//_/-}" >> $GITHUB_ENV
+
       - name: Delete all images relating to PR
         uses: snok/container-retention-policy@v2
         with:
           image-names: nodifi-data
-          filter-tags: "${{ format('{0}-{1}', env.GITHUB_HEAD_REF_SLUG, '*') }}"
+          filter-tags: "${{ format('{0}-{1}', env.GITHUB_HEAD_REF_SLUG_UND, '*') }}"
           cut-off: now UTC
           timestamp-to-use: created_at
           account-type: org
           org-name: positivegroup
           token: ${{ secrets.TOKEN_GHCR_CLEANUP }}
-          dry-run: true
+          dry-run: false

@@ -59,6 +59,10 @@
         "http",
         "https"
       ]
+    },
+    "sleepTime": {
+      "description": "How long to sleep in ArgoCD prior to attempting to start the main Pods",
+      "type": "number"
     }
   },
   "required": [
