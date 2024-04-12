@@ -28,6 +28,10 @@ export interface EquifaxRequestErrorType {
   statusText: string;
 }
 
+export interface EquifaxEnableIntegrationErrorType {
+  response: EquifaxRequestErrorType;
+}
+
 export interface EquifaxReportHistoryQuery {
   page?: string | number;
   per_page?: string | number;

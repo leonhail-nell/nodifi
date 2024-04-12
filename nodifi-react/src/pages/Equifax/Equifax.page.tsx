@@ -9,6 +9,7 @@ import {
 } from '@/components';
 import { LenderResultsLogo, Modal } from '@/constants';
 import { useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { EquifaxThemeProvider } from '@/themes';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
@@ -20,12 +21,18 @@ export const EquifaxPage = () => {
   const { data: equifaxCheck, isSuccess: isEquifaxCheckSuccess } = useEquifaxCheck();
   const enableEquifax = useEquifaxEnable();
   const canUseEquifax = useMemo(() => equifaxCheck?.enabled, [equifaxCheck?.enabled]);
+  const { addNotification } = useNotifications();
 
-  const handleSave = async () => {
-    if (equifaxCheck) {
-      await enableEquifax.mutateAsync();
-      close();
-    }
+  const handleSave = () => {
+    enableEquifax.mutate(undefined, {
+      onError: () => {
+        addNotification({
+          title: 'Unauthorised, please ask a group owner to enable this feature.',
+          severity: 'error',
+        });
+        close();
+      },
+    });
   };
 
   const handleChangeTab = useCallback((_: SyntheticEvent, value: string) => {
