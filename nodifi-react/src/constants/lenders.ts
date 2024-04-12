@@ -260,7 +260,13 @@ export const LenderResultsLogo = {
   zip_white: zipWhite,
 } as const;
 
+export const OtherLenderConnectorsLogo = {
+  'connector-simple-kyc': simplekyc,
+};
+
 export type KeyOfLenderLogosFromSlug = keyof typeof LenderLogosFromSlug;
+
+export type KeyOfOtherLenderConnectorsLogo = keyof typeof OtherLenderConnectorsLogo;
 
 export const IndustryEnumMap = {
   [NodifiBrokerBibleEnumsCategory.Health]: [
