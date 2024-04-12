@@ -22,7 +22,7 @@ class SalesforceAccountProvisionService extends Service
 {
     use EmailData;
 
-    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket', 'byob'];
+    const allowableTenants = ['plan', 'fast', 'choice', 'loanmarket', 'byob', 'app'];
 
     protected $api_url;
 
