@@ -24,6 +24,7 @@ class EquifaxApplyRequest extends EquifaxSoapRequest
 
     public function __construct(
         public EquifaxApplyData $request,
+        public bool $isInternalUser = false,
     ) {
     }
 

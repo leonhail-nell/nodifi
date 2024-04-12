@@ -29,7 +29,7 @@ class SubmitScoreSeeker implements ShouldQueue
 
     public function handle()
     {
-        $request = new ScoreSeekerRequest($this->data);
+        $request = new ScoreSeekerRequest($this->data, $this->report->user->isInternal());
 
         $this->report->update([
             'status' => Status::Running,

@@ -44,3 +44,33 @@ it('throws an error if invalid enquiry id', function () {
         PreviousEnquiryData::fromModel($equifaxReport),
     ))->send()->dto();
 })->throws(RequestException::class);
+
+it('ensures it uses the correct credentials', function (
+    bool $isInteralUser,
+    array $expected,
+) {
+    $request = new PreviousEnquiryRequest(
+        PreviousEnquiryData::fromModel(EquifaxReport::factory()->create([
+            'equifax_id' => '240327-1B486-22222',
+        ])),
+        $isInteralUser
+    );
+
+    expect($request->soapHeaders()['wsse:Security']['wsse:UsernameToken'])
+        ->toMatchArray($expected);
+})->with([
+    'Internal User' => [
+        true,
+        [
+            'wsse:Username' => 'equifaxInternalUsername',
+            'wsse:Password' => 'equifaxInternalPassword',
+        ],
+    ],
+    'External User' => [
+        false,
+        [
+            'wsse:Username' => 'equifaxUsername',
+            'wsse:Password' => 'equifaxPassword',
+        ],
+    ],
+]);

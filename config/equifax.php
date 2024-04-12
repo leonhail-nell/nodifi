@@ -12,4 +12,8 @@ return [
     'base_url' => env('EQUIFAX_BASE_URL') ?: 'https://ctaau.apiconnect.equifax.com.au/cta/sys2',
 
     'data_ttl' => env('EQUIFAX_DATA_TTL', 120), // seconds
+
+    'internal_username' => env('EQUIFAX_INTERNAL_USERNAME') ?: 'equifaxInternalUsername',
+
+    'internal_password' => env('EQUIFAX_INTERNAL_PASSWORD') ?: 'equifaxInternalPassword',
 ];

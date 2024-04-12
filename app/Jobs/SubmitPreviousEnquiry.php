@@ -31,7 +31,8 @@ class SubmitPreviousEnquiry implements ShouldQueue
     {
         try {
             $response = (new PreviousEnquiryRequest(
-                PreviousEnquiryData::from($this->equifaxReport)
+                PreviousEnquiryData::from($this->equifaxReport),
+                $this->equifaxReport->user->isInternal()
             ))->send()->dto();
 
             $filePath = "equifax/apply/{$this->equifaxReport->equifax_id}.pdf";

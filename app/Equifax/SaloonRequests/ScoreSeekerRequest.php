@@ -24,6 +24,7 @@ class ScoreSeekerRequest extends EquifaxSoapRequest
 
     public function __construct(
         public ScoreSeekerData $request,
+        public bool $isInternalUser = false,
     ) {
     }
 

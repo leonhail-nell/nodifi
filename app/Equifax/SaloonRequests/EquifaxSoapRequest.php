@@ -25,6 +25,8 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
+    public bool $isInternalUser = false;
+
     abstract public function soapTo(): string;
 
     abstract public function soapAction(): string;
@@ -56,8 +58,8 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
                     'xmlns:wsse' => static::NAMESPACE_WSSE,
                 ],
                 'wsse:UsernameToken' => [
-                    'wsse:Username' => config('equifax.username'),
-                    'wsse:Password' => config('equifax.password'),
+                    'wsse:Username' => $this->isInternalUser === true ? config('equifax.internal_username') : config('equifax.username'),
+                    'wsse:Password' => $this->isInternalUser === true ? config('equifax.internal_password') : config('equifax.password'),
                 ],
             ],
             'wsa:To' => $this->soapTo(),

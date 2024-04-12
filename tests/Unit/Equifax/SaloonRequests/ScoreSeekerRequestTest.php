@@ -89,3 +89,33 @@ it('throws an error if score card id is not supported', function () {
         ScoreSeekerData::fromRequest($request),
     ))->send()->dto();
 })->throws(RequestException::class);
+
+it('ensures it uses the correct credentials', function (
+    bool $isInteralUser,
+    array $expected,
+) {
+    $request = new ScoreSeekerRequest(
+        ScoreSeekerData::fromRequest(new FakeScoreSeekerRequest([
+            'clientReference' => '123',
+        ])),
+        $isInteralUser
+    );
+
+    expect($request->soapHeaders()['wsse:Security']['wsse:UsernameToken'])
+        ->toMatchArray($expected);
+})->with([
+    'Internal User' => [
+        true,
+        [
+            'wsse:Username' => 'equifaxInternalUsername',
+            'wsse:Password' => 'equifaxInternalPassword',
+        ],
+    ],
+    'External User' => [
+        false,
+        [
+            'wsse:Username' => 'equifaxUsername',
+            'wsse:Password' => 'equifaxPassword',
+        ],
+    ],
+]);

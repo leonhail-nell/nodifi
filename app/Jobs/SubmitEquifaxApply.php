@@ -29,7 +29,7 @@ class SubmitEquifaxApply implements ShouldQueue
 
     public function handle()
     {
-        $request = new EquifaxApplyRequest($this->data);
+        $request = new EquifaxApplyRequest($this->data, $this->report->user->isInternal());
 
         $this->report->update([
             'status' => Status::Running,
