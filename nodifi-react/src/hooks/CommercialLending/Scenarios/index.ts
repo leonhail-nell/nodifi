@@ -1,4 +1,5 @@
 export * from './useCreateScenario';
+export * from './useCreateScenarioEntity';
 export * from './useDeleteScenario';
 export * from './useDeleteScenarioEntity';
 export * from './useDuplicateScenario';

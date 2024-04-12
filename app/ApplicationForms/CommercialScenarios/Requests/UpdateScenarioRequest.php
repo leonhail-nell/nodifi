@@ -28,7 +28,6 @@ class UpdateScenarioRequest extends FormRequest implements HasOpenApiSchema
             'description' => [
                 'nullable',
                 'string',
-                'max:255',
             ],
             'securityComments' => [
                 'nullable',

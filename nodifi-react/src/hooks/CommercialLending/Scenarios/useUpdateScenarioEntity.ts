@@ -17,7 +17,10 @@ export const useUpdateScenarioEntity = () => {
   return useMutation({
     mutationKey: ['useUpdateScenarioEntity'],
     mutationFn: ({ application, scenario, entity, data }: UpdateScenarioEntityParams) =>
-      client.patch(`applications/${application}/forms/commercial-scenarios/${scenario}/${entity}`, data),
+      client.patch(
+        `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}`,
+        data
+      ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useScenarios'] }),
   });
 };

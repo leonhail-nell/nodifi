@@ -92,7 +92,7 @@ export const EditScenario = () => {
     deleteScenario.mutate(
       { application, scenario: scenarioId },
       {
-        onSuccess: () => setOpen(false),
+        onSuccess: () => navigate('../'),
         onError: () => {
           notification.addNotification({
             title: 'Failed to delete scenario',
@@ -102,7 +102,7 @@ export const EditScenario = () => {
         },
       }
     );
-  }, [application, deleteScenario, notification, scenario, scenarioId]);
+  }, [application, deleteScenario, notification, scenario, scenarioId, navigate]);
 
   const handleAddBorrowingEntity = useCallback(() => {
     navigate(`./create`);

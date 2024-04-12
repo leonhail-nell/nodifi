@@ -95,7 +95,7 @@ export const AddKeyContact = () => {
   }, [addNewKeyContact, addExistingKeyContact, handleSubmit, handleBack]);
 
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label={'Enquiry'} onClick={handleBack} />
         <PageTitle title={'Add Key Contact'} />

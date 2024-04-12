@@ -28,7 +28,7 @@ class DuplicateCommercialScenario
         return tap($scenario->replicate(), function ($newModel) use ($scenario) {
             $newModel->save();
             $newModel->update([
-                'name' => trim("{$scenario->name} (copy)"),
+                'name' => empty(trim($scenario->name)) ? 'Scenario (copy)' : "{$scenario->name} (copy)",
             ]);
         });
     }

@@ -14,7 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import { useCallback } from 'react';
+import { Fragment, useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
 const businesses = [
@@ -119,8 +119,8 @@ export const CreditPaperAnnexures = () => {
           </TableHead>
           <TableBody>
             {businesses.map((business) => (
-              <>
-                <TableRow>
+              <Fragment key={business.id}>
+                <TableRow key={business.id}>
                   <TableCell colSpan={3}>
                     <Typography variant={'body2'}>{business.name}</Typography>
                   </TableCell>
@@ -135,7 +135,7 @@ export const CreditPaperAnnexures = () => {
                     <TableCell>{calculator.dateCreated}</TableCell>
                   </TableRow>
                 ))}
-              </>
+              </Fragment>
             ))}
           </TableBody>
         </Table>
@@ -154,7 +154,7 @@ export const CreditPaperAnnexures = () => {
           </TableHead>
           <TableBody>
             {people.map((people) => (
-              <>
+              <Fragment key={people.id}>
                 <TableRow>
                   <TableCell colSpan={3}>
                     <Typography variant={'body2'}>{people.name}</Typography>
@@ -170,7 +170,7 @@ export const CreditPaperAnnexures = () => {
                     <TableCell>{calculator.dateCreated}</TableCell>
                   </TableRow>
                 ))}
-              </>
+              </Fragment>
             ))}
           </TableBody>
         </Table>

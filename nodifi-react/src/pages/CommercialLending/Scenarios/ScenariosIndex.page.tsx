@@ -154,10 +154,12 @@ export const ScenariosIndex = (): ReactElement => {
                   }}
                 >
                   <TableCell>
-                    <Stack>
+                    <Stack maxWidth={400}>
                       <Typography>{scenario.name}</Typography>
 
-                      <Typography variant="small">{scenario.description}</Typography>
+                      <Typography variant="small" noWrap>
+                        {scenario.description.replace(/(<([^>]+)>)/gi, ' ')}
+                      </Typography>
                     </Stack>
                   </TableCell>
                   <TableCell align="right">{scenario.proposedLending.currency}</TableCell>

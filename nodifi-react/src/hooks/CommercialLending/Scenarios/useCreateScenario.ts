@@ -1,6 +1,6 @@
 export * from './useScenarios';
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CreateScenarioParams {
   application?: string;
@@ -8,6 +8,7 @@ interface CreateScenarioParams {
 
 export const useCreateScenario = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['useCreateScenario'],
@@ -15,5 +16,6 @@ export const useCreateScenario = () => {
       client.post<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData, []>(
         `applications/${application}/forms/commercial-scenarios`
       ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useScenarios'] }),
   });
 };

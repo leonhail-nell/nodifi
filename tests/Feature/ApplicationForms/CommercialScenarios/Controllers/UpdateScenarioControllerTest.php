@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
+use App\ApplicationForms\CommercialScenarios\Controllers\UpdateScenarioController;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -124,7 +125,7 @@ describe(UpdateScenarioController::class, function () {
             ->tap(function (TestResponse $response) {
                 expect($response->json())
                     ->id->toBe($this->scenario->id)
-                    ->name->toBe('')
+                    ->name->toBe('Scenario')
                     ->description->toBe('')
                     ->securityComments->toBe('')
                     ->proposedCreditConditions->toBe('')
@@ -149,13 +150,12 @@ describe(UpdateScenarioController::class, function () {
             ]),
             data: [
                 'name' => 123,
-                'description' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+                'description' => 'Lorem ipsum dolor sit amet,',
             ]
         )
             ->assertBadRequest()
             ->assertValidationFields(
                 'name',
-                'description'
             );
     });
 

@@ -1,6 +1,7 @@
 import {
   DeleteDialog,
   EditScenarioEntity as EditScenarioEntityBlock,
+  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
@@ -11,8 +12,9 @@ import {
   EditScenarioEntitySchemaType,
   editScenarioEntitySchema,
 } from '@/components/Blocks/CommercialLending/Scenarios/EditScenarioEntity.schema';
-import { useDeleteScenarioEntity, useScenarioEntity, useUpdateScenarioEntity } from '@/hooks';
+import { useCreateScenarioEntity, useDeleteScenarioEntity, useScenarioEntity, useUpdateScenarioEntity } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { createId } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DeleteOutlined } from '@mui/icons-material';
 import { useCallback, useState } from 'react';
@@ -26,6 +28,7 @@ export const EditScenarioEntity = () => {
   const isExistingEntity = !!entity;
   const deleteScenarioEntity = useDeleteScenarioEntity();
   const updateScenarioEntity = useUpdateScenarioEntity();
+  const createScenarioEntity = useCreateScenarioEntity();
   const navigate = useNavigate();
   const notification = useNotifications();
 
@@ -36,6 +39,7 @@ export const EditScenarioEntity = () => {
       name: '',
       facilities: [
         {
+          key: createId(),
           product: '',
           lender: null,
           existingLoan: '',
@@ -47,35 +51,58 @@ export const EditScenarioEntity = () => {
       ],
       securities: [],
     },
-    ...(scenarioEntity
-      ? {
-          values: scenarioEntity.data,
-        }
-      : null),
+    ...(scenarioEntity && {
+      values: scenarioEntity.data,
+    }),
   });
   const { handleSubmit, watch } = methods;
 
   const scenarioEntityBusinessName = watch('name');
 
+  const handleCreateScenarioEntity = useCallback(
+    (data: EditScenarioEntitySchemaType) => {
+      console.log('here', data);
+      createScenarioEntity.mutate(
+        { application, scenario, data },
+        {
+          onSuccess: () => navigate('../'),
+          onError: () => {
+            notification.addNotification({
+              title: 'Failed to update scenario entity',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    },
+    [application, navigate, notification, scenario, createScenarioEntity]
+  );
+
+  const handleUpdateScenario = useCallback(
+    (data: EditScenarioEntitySchemaType) => {
+      updateScenarioEntity.mutate(
+        { application, scenario, entity, data },
+        {
+          onSuccess: () => navigate('../'),
+          onError: () => {
+            notification.addNotification({
+              title: 'Failed to create scenario entity',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    },
+    [application, entity, navigate, notification, scenario, updateScenarioEntity]
+  );
+
   const handleSaveScenarioEntity = useCallback(() => {
     handleSubmit(
-      (data) =>
-        updateScenarioEntity.mutate(
-          { application, scenario, entity, data },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () => {
-              notification.addNotification({
-                title: 'Failed to update scenario entity',
-                severity: 'error',
-              });
-            },
-          }
-        ),
+      (data) => (isExistingEntity ? handleUpdateScenario(data) : handleCreateScenarioEntity(data)),
       // TODO: Remove after integration
       (errors) => console.log(errors)
     )();
-  }, [application, entity, handleSubmit, navigate, notification, scenario, updateScenarioEntity]);
+  }, [handleCreateScenarioEntity, handleSubmit, handleUpdateScenario, isExistingEntity]);
 
   const handleDeleteScenarioEntity = useCallback(() => {
     deleteScenarioEntity.mutate(
@@ -98,6 +125,8 @@ export const EditScenarioEntity = () => {
   return (
     <PageContainer size="xl" disableGutters={false}>
       <PageHeader>
+        <NavigationBack label={'Back'} onClick={() => navigate('../')} />
+
         <PageTitle title={'Business Lending Facilities'} subtitle={businessName} />
       </PageHeader>
 

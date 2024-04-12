@@ -79,7 +79,7 @@ export const EditBusinessDetails = () => {
   }, [application, updateBusiness, handleSubmit, navigate, node, notifications]);
 
   return (
-    <PageContainer disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title="Edit Business Details" />
       </PageHeader>

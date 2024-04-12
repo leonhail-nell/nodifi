@@ -22,6 +22,7 @@ class CreateScenarioController
         return CommercialScenarioData::from($application
             ->commercialScenarios()
             ->create([
+                'description' => '',
                 'security_comments' => '',
                 'proposed_credit_conditions' => '',
                 'proposed_pricing' => '',

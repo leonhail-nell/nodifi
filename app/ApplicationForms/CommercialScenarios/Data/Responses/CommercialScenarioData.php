@@ -44,7 +44,7 @@ class CommercialScenarioData extends Data
 
         return new static(
             id: $commercialScenario->id,
-            name: $commercialScenario->name ?: '',
+            name: $commercialScenario->name ?: 'Scenario',
             description: $commercialScenario->description ?: '',
             securityComments: $commercialScenario->security_comments,
             proposedCreditConditions: $commercialScenario->proposed_credit_conditions,
