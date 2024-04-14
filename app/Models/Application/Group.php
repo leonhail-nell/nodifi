@@ -170,6 +170,11 @@ class Group extends Model implements LodataReadonly
         return $this->hasMany(EquifaxReport::class);
     }
 
+    public function splits(): HasMany
+    {
+        return $this->hasMany(Split::class);
+    }
+
     public static function foreignKeyName()
     {
         return Group::FOREIGN_KEY_NAME;

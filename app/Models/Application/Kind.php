@@ -72,6 +72,7 @@ class Kind extends Model
             'parts' => null,
             'parent' => null,
             'children' => null,
+            'commissions' => null,
         ];
     }
 
@@ -93,6 +94,16 @@ class Kind extends Model
     public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
+    }
+
+    public function commissions(): HasMany
+    {
+        return $this->hasMany(Commission::class);
+    }
+
+    public function splits(): HasMany
+    {
+        return $this->hasMany(Split::class);
     }
 
     public function purchases(): HasMany

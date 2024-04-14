@@ -1113,5 +1113,51 @@
         ]
       }
     ]
+  },
+  {
+    "name": "Commission",
+    "id": "61-1",
+    "children": [
+      {
+        "name": "Origination Fee",
+        "id": "61-2",
+        "children": []
+      },
+      {
+        "name": "Brokerage",
+        "id": "61-3",
+        "children": []
+      },
+      {
+        "name": "Aggregator Commission",
+        "id": "61-4",
+        "children": []
+      },
+      {
+        "name": "Redraw",
+        "id": "61-5",
+        "children": []
+      },
+      {
+        "name": "Trail",
+        "id": "61-6",
+        "children": []
+      },
+      {
+        "name": "Insurance",
+        "id": "61-7",
+        "children": []
+      },
+      {
+        "name": "Referral Fee",
+        "id": "61-8",
+        "children": []
+      },
+      {
+        "name": "Clawback",
+        "id": "61-9",
+        "children": []
+      }
+    ]
   }
 ]

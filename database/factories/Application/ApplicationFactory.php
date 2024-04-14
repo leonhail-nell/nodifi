@@ -13,6 +13,7 @@ use App\Models\Application\BidLender;
 use App\Models\Application\Box;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialEnquiry;
+use App\Models\Application\Commission;
 use App\Models\Application\Commitment;
 use App\Models\Application\CreditPaper;
 use App\Models\Application\Expense;
@@ -1786,6 +1787,15 @@ class ApplicationFactory extends Factory
         return $this->afterCreating(function (Application $application) use ($attributes) {
             $application->creditPapers()->save(
                 CreditPaper::factory()->make($attributes)
+            );
+        });
+    }
+
+    public function withCommission()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->commissions()->save(
+                Commission::factory()->make()
             );
         });
     }

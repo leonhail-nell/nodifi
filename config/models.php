@@ -92,6 +92,12 @@ return [
             'foreign_key' => 'calculation_id',
             'reference_prefix' => '40',
         ],
+        'commissions' => [
+            'name' => 'commissions',
+            'class' => App\Models\Application\Commission::class,
+            'foreign_key' => 'commission_id',
+            'reference_prefix' => '61',
+        ],
         'commitments' => [
             'name' => 'commitments',
             'class' => App\Models\Application\Commitment::class,
