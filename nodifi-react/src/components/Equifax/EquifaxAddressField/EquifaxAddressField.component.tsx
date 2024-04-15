@@ -23,7 +23,7 @@ export const EquifaxAddressField = ({
   breakPoints,
   ...rest
 }: EquifaxAddressFielddProps) => {
-  const [manualEntry, setManualEntry] = useState(false);
+  const [manualEntry, setManualEntry] = useState(true);
   const { watch, setValue } = useFormContext<{ [key: string]: EquifaxAddressFieldFormSchemaType }>();
 
   const addressUpdate = useCallback(
@@ -64,18 +64,24 @@ export const EquifaxAddressField = ({
               }
             />
           )}
-          <Stack direction={'row'} spacing={2} alignItems={'center'}>
-            <FormHelperText id={'addressFieldHelper'} sx={{ margin: 0 }}>
-              <Button variant={'text'} color={'info'} size={'small'} onClick={() => setManualEntry(!manualEntry)}>
-                {manualEntry ? 'Show Autocomplete Address' : 'Show Manual Address'}
-              </Button>
-            </FormHelperText>
-            {!!rest.error && (
-              <FormHelperText error={!!rest.error} sx={{ margin: 0 }}>
-                {rest.errorMessage}
+          {/* 
+              NOTE: disabling autocomplete for the meantime while looking for solution 
+              regarding State and StreetType mapping.
+          */}
+          {false && (
+            <Stack direction={'row'} spacing={2} alignItems={'center'}>
+              <FormHelperText id={'addressFieldHelper'} sx={{ margin: 0 }}>
+                <Button variant={'text'} color={'info'} size={'small'} onClick={() => setManualEntry(!manualEntry)}>
+                  {manualEntry ? 'Show Autocomplete Address' : 'Show Manual Address'}
+                </Button>
               </FormHelperText>
-            )}
-          </Stack>
+              {!!rest.error && (
+                <FormHelperText error={!!rest.error} sx={{ margin: 0 }}>
+                  {rest.errorMessage}
+                </FormHelperText>
+              )}
+            </Stack>
+          )}
         </>
       )}
     />

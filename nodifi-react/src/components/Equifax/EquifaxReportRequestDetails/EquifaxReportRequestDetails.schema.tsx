@@ -49,7 +49,7 @@ export const EquifaxReportRequestDetailsSchema = z
       if (!data?.currentAddress?.streetName || !data?.currentAddress.suburb || !data?.currentAddress.state) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Please complete the address fields',
+          message: 'Please complete the required address fields',
           path: ['currentAddress.root'],
         });
       }
