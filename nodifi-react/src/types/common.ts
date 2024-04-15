@@ -6,6 +6,19 @@ export type TypeOfLoadingStatus = (typeof LoadingStatus)[KeyOfTypeOfLoadingStatu
 export type KeyOfNodifiIntegrations = keyof typeof NodifiIntegrations;
 export type TypeOfNodifiIntegrations = (typeof NodifiIntegrations)[KeyOfNodifiIntegrations];
 
+export type HTTP_METHOD = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+export const HTTP_METHODS = {
+  GET: 'GET',
+  POST: 'POST',
+  PUT: 'PUT',
+  PATCH: 'PATCH',
+  DELETE: 'DELETE',
+} as const;
+
+export type KeyOfHTTPMethods = keyof typeof HTTP_METHODS;
+export type TypeOfHTTPMethods = (typeof HTTP_METHODS)[KeyOfHTTPMethods];
+
 export type Step = {
   isValid: () => boolean | Promise<boolean | undefined> | void;
   back?: () => void;

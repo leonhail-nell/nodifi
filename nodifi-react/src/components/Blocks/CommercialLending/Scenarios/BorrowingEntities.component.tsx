@@ -1,3 +1,4 @@
+import { StyledTableRow } from '@/components';
 import { Add } from '@mui/icons-material';
 import { LoadingButton, LoadingButtonProps } from '@mui/lab';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
@@ -56,11 +57,11 @@ export const BorrowingEntities = ({
                 </TableRow>
               ))
             ) : (
-              <TableRow>
-                <TableCell colSpan={6} align="center">
-                  <Typography>No borrowing entities found</Typography>
+              <StyledTableRow>
+                <TableCell colSpan={6}>
+                  <Typography>No borrowing entities found.</Typography>
                 </TableCell>
-              </TableRow>
+              </StyledTableRow>
             )}
           </TableBody>
         </Table>

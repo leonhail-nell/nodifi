@@ -23,6 +23,7 @@ export const facilitySchema = z.object({
 });
 
 export const editScenarioEntitySchema = z.object({
+  businessId: z.string(),
   name: z.string(),
   facilities: z.array(facilitySchema),
   securities: z.array(securitySchema),

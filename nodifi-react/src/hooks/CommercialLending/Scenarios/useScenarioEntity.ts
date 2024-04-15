@@ -34,10 +34,11 @@ const transformSecurity = (
   };
 };
 
-const transformEntity = (
+const transformScenarioEntity = (
   entity: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData
 ): EditScenarioEntitySchemaType => {
   return {
+    businessId: entity.business.id,
     name: entity.business.legalEntityName,
     facilities: entity.facilities.map(transformFacility),
     securities: entity.securities.map(transformSecurity),
@@ -54,6 +55,6 @@ export const useScenarioEntity = (application?: string, scenario?: string, entit
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}`
       ),
     enabled: !!application && !!scenario && !!entity,
-    select: transformEntity,
+    select: transformScenarioEntity,
   });
 };

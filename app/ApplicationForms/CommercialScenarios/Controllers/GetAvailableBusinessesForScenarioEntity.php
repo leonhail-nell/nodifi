@@ -21,12 +21,12 @@ class GetAvailableBusinessesForScenarioEntity
             ->commercialScenarioEntities
             ->map->business;
 
-        $buisinesses = $application
+        $businesses = $application
             ->businesses
             ->reject(fn ($business) => $businessesAlreadyUsed->contains($business))
             ->filter(fn ($business) => $roleTree->has($business))
             ->values();
 
-        return BusinessData::collection($buisinesses);
+        return BusinessData::collection($businesses);
     }
 }

@@ -14,6 +14,8 @@ export const useDeleteScenarioEntity = () => {
   return useMutation({
     mutationKey: ['useDeleteScenarioEntity'],
     mutationFn: ({ application, scenario, entity }: DeleteScenarioEntityParams) =>
-      client.delete(`applications/${application}/forms/commercial-scenarios/${scenario}/${entity}`),
+      client.delete(
+        `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities/${entity}`
+      ),
   });
 };

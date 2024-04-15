@@ -1,6 +1,8 @@
 export * from './useScenarios';
 import { EditScenarioEntitySchemaType } from '@/components/Blocks/CommercialLending/Scenarios/EditScenarioEntity.schema';
+import { transformRequest } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
+import { HTTP_METHODS } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CreateScenarioEntityParams {
@@ -18,8 +20,11 @@ export const useCreateScenarioEntity = () => {
     mutationFn: ({ application, scenario, data }: CreateScenarioEntityParams) =>
       client.post(
         `applications/${application}/forms/commercial-scenarios/${scenario}/commercial-scenario-entities`,
-        data
+        transformRequest(data, HTTP_METHODS.POST)
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useScenarios'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useScenario'] });
+      queryClient.invalidateQueries({ queryKey: ['useScenarioEntity'] });
+    },
   });
 };

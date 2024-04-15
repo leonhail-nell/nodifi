@@ -74,7 +74,8 @@ class UpdateScenarioEntityRequest extends FormRequest implements HasOpenApiSchem
                 'string',
             ],
             'securities' => [
-                'required_with:facilities',
+                'array',
+                'nullable',
             ],
             'securities.*.key' => [
                 'required',

@@ -6,6 +6,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  StyledTableRow,
 } from '@/components';
 import { useCreateScenario, useDeleteScenario, useDuplicateScenario, useScenarios } from '@/hooks';
 import { useNotifications } from '@/providers';
@@ -141,33 +142,41 @@ export const ScenariosIndex = (): ReactElement => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {scenarios.data?.map((scenario) => (
-                <TableRow
-                  key={scenario.id}
-                  onClick={() => handleClickRow(scenario.id)}
-                  sx={{
-                    '&:last-child': {
-                      '& .MuiTableCell-root': {
-                        borderBottom: 'none',
+              {scenarios.data?.length ? (
+                scenarios.data?.map((scenario) => (
+                  <TableRow
+                    key={scenario.id}
+                    onClick={() => handleClickRow(scenario.id)}
+                    sx={{
+                      '&:last-child': {
+                        '& .MuiTableCell-root': {
+                          borderBottom: 'none',
+                        },
                       },
-                    },
-                  }}
-                >
-                  <TableCell>
-                    <Stack maxWidth={400}>
-                      <Typography>{scenario.name}</Typography>
+                    }}
+                  >
+                    <TableCell>
+                      <Stack maxWidth={400}>
+                        <Typography>{scenario.name}</Typography>
 
-                      <Typography variant="small" noWrap>
-                        {scenario.description.replace(/(<([^>]+)>)/gi, ' ')}
-                      </Typography>
-                    </Stack>
+                        <Typography variant="small" noWrap>
+                          {scenario.description.replace(/(<([^>]+)>)/gi, ' ')}
+                        </Typography>
+                      </Stack>
+                    </TableCell>
+                    <TableCell align="right">{scenario.proposedLending.currency}</TableCell>
+                    <TableCell size={'small'}>
+                      <ActionsMenu actions={referenceActions(scenario)} />
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <StyledTableRow>
+                  <TableCell colSpan={2}>
+                    <Typography>No scenarios found.</Typography>
                   </TableCell>
-                  <TableCell align="right">{scenario.proposedLending.currency}</TableCell>
-                  <TableCell size={'small'}>
-                    <ActionsMenu actions={referenceActions(scenario)} />
-                  </TableCell>
-                </TableRow>
-              ))}
+                </StyledTableRow>
+              )}
             </TableBody>
           </Table>
         </TableContainer>

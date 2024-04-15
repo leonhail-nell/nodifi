@@ -36,7 +36,7 @@ class BusinessData extends Data
             $business->anzsic_code?->toDescription(),
             $business->abn_number ?: '',
             $business->acn_number ?: '',
-            $business->business_legal_name ?: '',
+            $business->business_legal_name ?: 'Business',
             $business->registered_business_name ?: '',
             $business->website ?: '',
             $business->date_registered_abn,

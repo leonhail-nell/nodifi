@@ -29,9 +29,9 @@ class UpdateScenarioEntityController
         CommercialScenarioEntity $commercialScenarioEntity,
     ) {
         return CommercialScenarioEntityData::from(
-            $commercialScenarioEntity->forceFill(
+            tap($commercialScenarioEntity->forceFill(
                 UpdateCommercialScenarioEntityData::from($request)->toArray(),
-            )
+            ))->save(),
         );
     }
 }

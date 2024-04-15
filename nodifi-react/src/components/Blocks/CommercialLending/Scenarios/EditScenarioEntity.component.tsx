@@ -1,5 +1,5 @@
 import { AutocompleteField, CurrencyField, FieldWrapper } from '@/components';
-import { useCommercialLenders, useScenarioEntities } from '@/hooks';
+import { useAvailableBusinesses, useCommercialLenders } from '@/hooks';
 import { EnumsCommercialLendingProduct } from '@/types/enums';
 import { createId, formatCurrency, removeNonNumeric } from '@/utils';
 import { Add, AddCircleOutlineOutlined, DeleteOutline } from '@mui/icons-material';
@@ -26,6 +26,7 @@ import {
 import currency from 'currency.js';
 import { useCallback, useMemo, useState } from 'react';
 import { Controller, useFieldArray, useFormContext, useWatch } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { EditScenarioEntitySchemaType } from './EditScenarioEntity.schema';
 
 type LenderOption = App.ApplicationForms.Enquiry.Data.Responses.CommercialLenderData & { created: boolean };
@@ -34,7 +35,8 @@ const filter = createFilterOptions<LenderOption>();
 
 export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolean }) => {
   const commercialLenders = useCommercialLenders();
-  const scenarioEntities = useScenarioEntities();
+  const { application, scenario } = useParams();
+  const availableBusinesses = useAvailableBusinesses(application, scenario);
   const [addSecurity, setAddSecurity] = useState('');
 
   const { control, register, setValue } = useFormContext<EditScenarioEntitySchemaType>();
@@ -165,8 +167,14 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
           renderField={(error) => (
             <Autocomplete
               id={'business'}
-              options={scenarioEntities.data ?? []}
-              renderInput={(params) => <TextField error={error} {...params} />}
+              options={availableBusinesses.data ?? []}
+              getOptionKey={(option) => option.id}
+              getOptionLabel={(option) => option.legalEntityName}
+              isOptionEqualToValue={(option, value) => option.id === value.id}
+              onChange={(_, value) => {
+                setValue('businessId', value?.id ?? '');
+              }}
+              renderInput={(params) => <TextField {...params} error={error} />}
             />
           )}
         />
@@ -204,6 +212,7 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                           onChange(data);
                         }}
                         value={value}
+                        isOptionEqualToValue={(option, value) => option === value}
                         fullWidth
                         options={Object.values(EnumsCommercialLendingProduct).map((v) => v)}
                         getOptionLabel={(option) => option}

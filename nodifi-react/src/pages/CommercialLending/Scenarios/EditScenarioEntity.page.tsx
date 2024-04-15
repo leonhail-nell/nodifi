@@ -23,19 +23,20 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export const EditScenarioEntity = () => {
   const { application, scenario, entity } = useParams();
-  const scenarioEntity = useScenarioEntity(application, scenario, entity);
   const [open, setOpen] = useState(false);
-  const isExistingEntity = !!entity;
+  const notification = useNotifications();
+  const navigate = useNavigate();
+  const scenarioEntity = useScenarioEntity(application, scenario, entity);
   const deleteScenarioEntity = useDeleteScenarioEntity();
   const updateScenarioEntity = useUpdateScenarioEntity();
   const createScenarioEntity = useCreateScenarioEntity();
-  const navigate = useNavigate();
-  const notification = useNotifications();
+  const isExistingEntity = !!entity;
 
   const methods = useForm<EditScenarioEntitySchemaType>({
     resolver: zodResolver(editScenarioEntitySchema),
     mode: 'onChange',
     defaultValues: {
+      businessId: '',
       name: '',
       facilities: [
         {
@@ -108,7 +109,7 @@ export const EditScenarioEntity = () => {
     deleteScenarioEntity.mutate(
       { application, scenario, entity },
       {
-        onSuccess: () => setOpen(false),
+        onSuccess: () => navigate('../'),
         onError: () => {
           notification.addNotification({
             title: 'Failed to delete scenario entity',
@@ -118,7 +119,7 @@ export const EditScenarioEntity = () => {
         },
       }
     );
-  }, [application, deleteScenarioEntity, entity, notification, scenario]);
+  }, [application, deleteScenarioEntity, entity, navigate, notification, scenario]);
 
   const businessName = isExistingEntity ? scenarioEntityBusinessName : '';
 

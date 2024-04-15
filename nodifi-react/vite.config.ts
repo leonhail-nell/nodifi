@@ -14,7 +14,7 @@ export default defineConfig({
   build: {
     target: 'esnext',
     outDir: 'build',
-    emptyOutDir: true,
+    emptyOutDir: false,
     sourcemap: true,
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),

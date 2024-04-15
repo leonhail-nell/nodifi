@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
+use App\ApplicationForms\CommercialScenarios\Controllers\UpdateScenarioController;
 use App\Enums\CommercialLending\Product;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -33,7 +34,7 @@ beforeEach(function () {
     $this->entity = $this->scenario->commercialScenarioEntities->first();
 });
 
-describe(UpdateScenarioEntityController::class, function () {
+describe(UpdateScenarioController::class, function () {
     it('authorizes the endpoint', function () {
         $this->application
             ->owner()->associate($this->resolveActor('admin'))
@@ -300,7 +301,7 @@ describe(UpdateScenarioEntityController::class, function () {
             ]
         )
             ->assertBadRequest()
-            ->assertValidationFields('securities');
+            ->assertValidationFields('facilities');
 
         patchJson(
             uri: route('api.v2.applications.forms.commercial-scenarios.commercial-scenario-entities.update', [
@@ -319,5 +320,22 @@ describe(UpdateScenarioEntityController::class, function () {
         )
             ->assertBadRequest()
             ->assertValidationFields('facilities');
+    });
+
+    it('accepts empty array for securities', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.commercial-scenario-entities.update', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+                'commercialScenarioEntity' => $this->entity->id,
+            ]),
+            data: [
+                'securities' => [],
+            ]
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->securities->toEqual([]);
+            });
     });
 });
