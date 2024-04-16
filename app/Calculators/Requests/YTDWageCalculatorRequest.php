@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\Requests;
 
-use App\Calculators\Enum\Frequency;
-use App\Calculators\Enum\Type;
+use App\Calculators\Enums\Frequency;
+use App\Calculators\Enums\Type;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;

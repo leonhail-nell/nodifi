@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data;
 
-use App\Calculators\CalculatorType;
 use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input as PropertyDevelopmentFundingWorksheetInput;
 use App\Calculators\StatementOfPosition\Data\Input;

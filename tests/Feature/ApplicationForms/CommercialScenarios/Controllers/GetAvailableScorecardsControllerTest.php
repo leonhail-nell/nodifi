@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\GetAvailableScorecardsController;
-use App\Calculators\CalculatorType;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Calculator;

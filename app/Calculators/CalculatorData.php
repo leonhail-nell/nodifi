@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators;
 
 use App\Calculators\Data\CalculatorInput;
+use App\Calculators\Enums\CalculatorType;
 use App\Data\Applications\BusinessData;
 use App\Data\Data;
 use App\Data\PersonData;

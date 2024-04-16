@@ -19,6 +19,7 @@ use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
+use App\Calculators\Controllers\CalculatorApplicantsController;
 use App\Calculators\Controllers\CalculatorController;
 use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
@@ -92,6 +93,7 @@ Route::middleware([
         Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {
             Route::post('/', CreateApplicationController::class)->name('store');
             Route::get('{application:guid}', GetApplicationController::class)->name('index');
+            Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('businesses')->name('businesses.')->group(function () {

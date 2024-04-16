@@ -2,9 +2,9 @@
 
 namespace Database\Factories\Application;
 
-use App\Calculators\CalculatorType;
 use App\Calculators\Data\Bas\BasCalculatorInput;
 use App\Calculators\Data\Bas\FiscalQuarter;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;

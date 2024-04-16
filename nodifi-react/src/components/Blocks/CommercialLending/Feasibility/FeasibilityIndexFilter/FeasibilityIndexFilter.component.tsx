@@ -2,7 +2,7 @@ import { FieldWrapper } from '@/components/Forms';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { type FeasibilityFilters } from '@/pages';
-import { CalculatorsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Button, MenuItem, Popover, Select, Stack } from '@mui/material';
 import { ReactElement, useCallback } from 'react';
 
@@ -63,7 +63,7 @@ export const FeasibilityIndexFilter = ({ filters, onChange, anchorEl }: Feasibil
               }}
             >
               <MenuItem value={FEASIBILITY_FILTER_TOOL_DEFAULT_VALUE}>All Tools</MenuItem>
-              {Object.values(CalculatorsCalculatorType).map((tool) => (
+              {Object.values(CalculatorsEnumsCalculatorType).map((tool) => (
                 <MenuItem value={tool} key={tool}>
                   {tool}
                 </MenuItem>

@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Calculators\CalculatorType;
 use App\Calculators\Data\CalculatorInput;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;

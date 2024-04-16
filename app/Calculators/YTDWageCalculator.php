@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators;
 
 use App\Calculators\Data\YTDWage;
-use App\Calculators\Enum\Frequency;
+use App\Calculators\Enums\Frequency;
 use App\Nodifi\Money\Money;
 use Carbon\Carbon;
 

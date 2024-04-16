@@ -1,5 +1,5 @@
 import { KeyOfYTDPayCalculatorOutput } from '@/types';
-import { CalculatorsEnumFrequency } from '@/types/enums';
+import { CalculatorsEnumsFrequency } from '@/types/enums';
 
 export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculatorOutput }[] = [
   { text: 'Amount Per Cycle', field: 'amountPerCycle' },
@@ -12,8 +12,8 @@ export const ytdPayCalculatorFinancialYear: string[] = Array.from({ length: 7 },
 );
 
 export const ytdPayCalculatorFrequency = [
-  CalculatorsEnumFrequency.Weekly,
-  CalculatorsEnumFrequency.Monthly,
-  CalculatorsEnumFrequency.Fortnightly,
-  CalculatorsEnumFrequency.BiMonthly,
+  CalculatorsEnumsFrequency.Weekly,
+  CalculatorsEnumsFrequency.Monthly,
+  CalculatorsEnumsFrequency.Fortnightly,
+  CalculatorsEnumsFrequency.BiMonthly,
 ];

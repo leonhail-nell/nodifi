@@ -14,9 +14,9 @@ import {
   useStatementOfPositionForm,
 } from '@/hooks';
 import {
-  CalculatorsCalculatorType,
-  KeyOfCalculatorsCalculatorType,
-  TypeOfCalculatorsCalculatorType,
+  CalculatorsEnumsCalculatorType,
+  KeyOfCalculatorsEnumsCalculatorType,
+  TypeOfCalculatorsEnumsCalculatorType,
 } from '@/types/enums';
 import { toPascalCase } from '@/utils';
 import { ReactNode, useMemo } from 'react';
@@ -24,7 +24,7 @@ import { FormProvider } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export type AvailableToolsType = Exclude<
-  KeyOfCalculatorsCalculatorType,
+  KeyOfCalculatorsEnumsCalculatorType,
   'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule' | 'WeightedAverageLeaseExpiry'
 >;
 
@@ -40,11 +40,11 @@ export const FeasibilityTool = () => {
 
   const AvailableTools: Record<
     AvailableToolsType,
-    { title: TypeOfCalculatorsCalculatorType; handleSave: () => void; Component: () => ReactNode }
+    { title: TypeOfCalculatorsEnumsCalculatorType; handleSave: () => void; Component: () => ReactNode }
   > = useMemo(
     () => ({
       ['StatementOfPosition']: {
-        title: CalculatorsCalculatorType.StatementOfPosition,
+        title: CalculatorsEnumsCalculatorType.StatementOfPosition,
         handleSave: statementOfPositionStore,
         Component: () => (
           <FormProvider {...statementOfPositionMethods}>
@@ -53,7 +53,7 @@ export const FeasibilityTool = () => {
         ),
       },
       ['BusinessActivityStatement']: {
-        title: CalculatorsCalculatorType.BusinessActivityStatement,
+        title: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
         handleSave: businessActivityStatementStore,
         Component: () => (
           <FormProvider {...businessActivityStatementMethods}>
@@ -63,7 +63,7 @@ export const FeasibilityTool = () => {
       },
 
       ['PropertyDevelopmentFundingWorksheet']: {
-        title: CalculatorsCalculatorType.PropertyDevelopmentFundingWorksheet,
+        title: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
         handleSave: propertyDevelopmentFundingWorksheetStore,
         Component: () => (
           <FormProvider {...propertyDevelopmentFundingWorksheetMethods}>

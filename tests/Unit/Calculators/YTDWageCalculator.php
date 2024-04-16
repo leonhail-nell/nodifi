@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Calculators;
 
 use App\Calculators\Data\YTDWage;
-use App\Calculators\Enum\Frequency;
-use App\Calculators\Enum\Type;
+use App\Calculators\Enums\Frequency;
+use App\Calculators\Enums\Type;
 use App\Calculators\Requests\YTDWageCalculatorRequest;
 use App\Calculators\YTDWageCalculator as Output;
 use Illuminate\Http\Request;

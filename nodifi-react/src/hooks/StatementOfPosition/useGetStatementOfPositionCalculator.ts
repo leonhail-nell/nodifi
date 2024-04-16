@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { BaseCalculatorInput } from '@/types';
 import {
-  CalculatorsCalculatorType,
+  CalculatorsEnumsCalculatorType,
   CalculatorsStatementOfPositionDataAssetCategory,
   CalculatorsStatementOfPositionDataLiabilityCategory,
 } from '@/types/enums';
@@ -14,7 +14,7 @@ export const transformStatementOfPositionCalculator = (
   }
 ): StatementOfPositionCalculatorFormSchemaType => {
   return {
-    type: CalculatorsCalculatorType.StatementOfPosition,
+    type: CalculatorsEnumsCalculatorType.StatementOfPosition,
     people: data.people || [],
     businesses: data.businesses || [],
     input: {

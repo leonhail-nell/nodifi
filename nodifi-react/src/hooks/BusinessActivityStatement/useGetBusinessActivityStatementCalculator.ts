@@ -1,6 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { BaseCalculatorInput } from '@/types';
-import { CalculatorsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 import { BusinessActivityStatementCalculatorFormSchemaType } from '../common';
 
@@ -10,7 +10,7 @@ export const transformBusinessActivityStatmentCalculator = (
   }
 ): BusinessActivityStatementCalculatorFormSchemaType => {
   return {
-    type: CalculatorsCalculatorType.BusinessActivityStatement,
+    type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
     people: data.people || [],
     businesses: data.businesses || [],
     input: {

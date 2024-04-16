@@ -4,7 +4,7 @@ import {
   useEditPropertyDevelopmentFundingWorksheetCalculator,
   useGetPropertyDevelopmentFundingWorksheetCalculator,
 } from '@/hooks';
-import { CalculatorsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
@@ -12,7 +12,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 
 export const propertyDevelopmentFundingWorksheetCalculatorFormSchema = z.object({
-  type: z.literal(CalculatorsCalculatorType.PropertyDevelopmentFundingWorksheet),
+  type: z.literal(CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet),
   people: z.array(
     z.object({
       id: z.string(),
@@ -45,7 +45,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
   const methods = useForm<PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType>({
     resolver: zodResolver(propertyDevelopmentFundingWorksheetCalculatorFormSchema),
     defaultValues: {
-      type: CalculatorsCalculatorType.PropertyDevelopmentFundingWorksheet,
+      type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
       people: [],
       businesses: [],
       input: {
@@ -135,7 +135,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
     ...(isSuccess && data
       ? {
           values: {
-            type: CalculatorsCalculatorType.PropertyDevelopmentFundingWorksheet,
+            type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
             people: data?.people || [],
             businesses: data?.businesses || [],
             input: {

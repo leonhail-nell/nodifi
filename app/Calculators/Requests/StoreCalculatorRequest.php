@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\Requests;
 
-use App\Calculators\CalculatorType;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\OpenApi\Builders\PropertiesBuilder;

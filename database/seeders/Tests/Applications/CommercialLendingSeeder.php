@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Tests\Applications;
 
-use App\Calculators\CalculatorType;
+use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\BalanceSheet;
 use App\Calculators\FinancialScorecard\Data\Lending;
 use App\Calculators\FinancialScorecard\Data\Period;

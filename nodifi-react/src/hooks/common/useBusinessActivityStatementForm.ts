@@ -1,6 +1,6 @@
 import { businessActivityStatementFormSchema } from '@/components/BASCalculator/BASCalculatorForm';
 import { DateFormat } from '@/constants';
-import { CalculatorsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { endOfQuarter, format } from 'date-fns';
 import { useCallback } from 'react';
@@ -14,7 +14,7 @@ import {
 } from '../BusinessActivityStatement';
 
 export const businessActivityStatementCalculatorFormSchema = z.object({
-  type: z.literal(CalculatorsCalculatorType.BusinessActivityStatement),
+  type: z.literal(CalculatorsEnumsCalculatorType.BusinessActivityStatement),
   people: z.array(
     z.object({
       id: z.string(),
@@ -50,7 +50,7 @@ export const useBusinessActivityStatementForm = () => {
   const methods = useForm<BusinessActivityStatementCalculatorFormSchemaType>({
     resolver: zodResolver(businessActivityStatementCalculatorFormSchema),
     defaultValues: {
-      type: CalculatorsCalculatorType.BusinessActivityStatement,
+      type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
       people: [],
       businesses: [],
       input: {
@@ -72,7 +72,7 @@ export const useBusinessActivityStatementForm = () => {
     ...(isSuccess && data
       ? {
           values: {
-            type: CalculatorsCalculatorType.BusinessActivityStatement,
+            type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
             people: data?.people || [],
             businesses: data?.businesses || [],
             input: data?.input,

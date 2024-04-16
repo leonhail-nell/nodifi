@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\Actions;
 
-use App\Calculators\CalculatorType;
 use App\Calculators\Data\CalculatorInput;
+use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;

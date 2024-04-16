@@ -12,6 +12,7 @@ use App\Models\Application\Reference;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Closure;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
 /**
@@ -22,7 +23,7 @@ final readonly class PartTree
     use Makeable;
 
     public function __construct(
-        private Application $application,
+        public readonly Application $application,
     ) {
     }
 
@@ -138,6 +139,30 @@ final readonly class PartTree
             ->flatten(1)
             ->keyBy->id
             ->values();
+    }
+
+    /**
+     * Get all entities, optionally of a specific type, eligible to be considered as applicants.
+     *
+     * @template TWhereInstanceOf
+     *
+     * @param  array<array-key, class-string<TWhereInstanceOf>>  $type
+     * @return \Illuminate\Support\Collection<App\Models\Application\Person|App\Models\Application\Business>
+     */
+    public function applicants(array|string $type = []): Collection
+    {
+        // We only ever want to allow Person or Business entities to be considered as applicants
+        $eligible = [
+            Business::class,
+            Person::class,
+        ];
+
+        $type = array_filter(
+            Arr::wrap($type),
+            fn (string $type) => in_array($type, $eligible)
+        ) ?: $eligible;
+
+        return $this->entities()->whereInstanceOf($type);
     }
 
     /**

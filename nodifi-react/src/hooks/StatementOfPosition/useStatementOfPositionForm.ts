@@ -1,5 +1,5 @@
 import { statementOfPositionFormSchema } from '@/components/StatementOfPosition/StatementOfPosition.schema';
-import { CalculatorsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
@@ -10,7 +10,7 @@ import { useEditStatementOfPositionCalculator } from './useEditStatementOfPositi
 import { useGetStatementOfPositionCalculator } from './useGetStatementOfPositionCalculator';
 
 export const statementOfPositionCalculatorFormSchema = z.object({
-  type: z.literal(CalculatorsCalculatorType.StatementOfPosition),
+  type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),
   people: z.array(
     z.object({
       id: z.string(),
@@ -39,7 +39,7 @@ export const useStatementOfPositionForm = () => {
   const methods = useForm<StatementOfPositionCalculatorFormSchemaType>({
     resolver: zodResolver(statementOfPositionCalculatorFormSchema),
     defaultValues: {
-      type: CalculatorsCalculatorType.StatementOfPosition,
+      type: CalculatorsEnumsCalculatorType.StatementOfPosition,
       people: [],
       businesses: [],
       input: {
@@ -67,7 +67,7 @@ export const useStatementOfPositionForm = () => {
     ...(isSuccess && data
       ? {
           values: {
-            type: CalculatorsCalculatorType.StatementOfPosition,
+            type: CalculatorsEnumsCalculatorType.StatementOfPosition,
             people: data?.people || [],
             businesses: data?.businesses || [],
             input: {

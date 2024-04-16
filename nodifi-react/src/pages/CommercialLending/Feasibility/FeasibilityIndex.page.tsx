@@ -10,7 +10,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useGetCalculators, useModal } from '@/hooks';
-import { CalculatorsCalculatorType, TypeOfCalculatorsCalculatorType } from '@/types/enums';
+import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Add, FilterList } from '@mui/icons-material';
 import { Box, Button, Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { format } from 'date-fns';
@@ -18,7 +18,7 @@ import { MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
 
 export type FeasibilityFilters = {
-  tool?: TypeOfCalculatorsCalculatorType;
+  tool?: TypeOfCalculatorsEnumsCalculatorType;
   createdAt?: string;
 };
 
@@ -71,15 +71,15 @@ export const FeasibilityIndex = (): ReactElement => {
     return Object.values(filters).length;
   }, [filters]);
 
-  const CalculatorTypeSlug: Record<TypeOfCalculatorsCalculatorType, string> = useMemo(
+  const CalculatorTypeSlug: Record<TypeOfCalculatorsEnumsCalculatorType, string> = useMemo(
     () => ({
-      [CalculatorsCalculatorType.StatementOfPosition]: 'statement-of-position',
-      [CalculatorsCalculatorType.BusinessActivityStatement]: 'business-activity-statement',
-      [CalculatorsCalculatorType.BusinessPlan]: 'business-plan',
-      [CalculatorsCalculatorType.FinancialScorecard]: 'financial-scorecard',
-      [CalculatorsCalculatorType.PropertyDevelopmentFundingWorksheet]: 'property-development-funding-worksheet',
-      [CalculatorsCalculatorType.WeightedAverageLeaseExpiry]: 'weighted-average-lease-expiry',
-      [CalculatorsCalculatorType.TenancySchedule]: 'tenancy-schedule',
+      [CalculatorsEnumsCalculatorType.StatementOfPosition]: 'statement-of-position',
+      [CalculatorsEnumsCalculatorType.BusinessActivityStatement]: 'business-activity-statement',
+      [CalculatorsEnumsCalculatorType.BusinessPlan]: 'business-plan',
+      [CalculatorsEnumsCalculatorType.FinancialScorecard]: 'financial-scorecard',
+      [CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet]: 'property-development-funding-worksheet',
+      [CalculatorsEnumsCalculatorType.WeightedAverageLeaseExpiry]: 'weighted-average-lease-expiry',
+      [CalculatorsEnumsCalculatorType.TenancySchedule]: 'tenancy-schedule',
     }),
     []
   );

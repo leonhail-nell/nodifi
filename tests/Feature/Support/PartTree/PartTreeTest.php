@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
+use App\Models\Application\Reference;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPartException;
@@ -265,5 +266,28 @@ describe(PartTree::class, function () {
         $application = Application::factory()->withLoan()->create();
 
         expect(PartTree::make($application)->primaryStructure())->toBeNull();
+    });
+
+    it('can fetch possible applicants of a given type', function () {
+        $tree = PartTree::make(test()->application);
+        $entities = $tree->entities()->whereInstanceOf([
+            Person::class,
+            Business::class,
+        ])->toArray();
+
+        // Add a refernce to the entity tree so we can be sure it's not returned
+        AddApplicationPart::make($this->application)
+            ->add(Reference::create())
+            ->to($this->applicant)
+            ->as(Kinds\Part::referenceAccountant())
+            ->save();
+
+        expect($tree)
+            ->applicants()->toMatchArray($entities) // Default is to return all Person and Business entities
+            ->applicants(Reference::class)->toMatchArray($entities) // Reference is disallowed, returns default
+            ->applicants([Reference::class, Person::class])->toContainOnlyInstancesOf(Person::class) // Reference is disallowed, only Person used
+            ->applicants([Reference::class, Business::class])->toContainOnlyInstancesOf(Business::class) // Reference is disallowed, only Business used
+            ->applicants(Person::class)->toContainOnlyInstancesOf(Person::class) // Only return Person
+            ->applicants(Business::class)->toContainOnlyInstancesOf(Business::class); // Only return Business
     });
 });

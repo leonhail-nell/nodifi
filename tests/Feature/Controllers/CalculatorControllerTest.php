@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Calculators\CalculatorData;
-use App\Calculators\CalculatorType;
 use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
