@@ -9,6 +9,7 @@ use App\Lenders\Integrations\NowFinance\Enum\AdditionalLoanPurpose;
 use App\Lenders\Integrations\NowFinance\NowFinance;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
@@ -718,6 +719,77 @@ it('correctly sets the street type', function (?string $streetType, string $expe
     'Invalid Street Type' => ['Vianca St', 'STREET'],
     'No Street Type' => [null, 'STREET'],
 ]);
+
+it('correctly gets the shared amount for living expenses', function () {
+    $application = Application::factory()->consumerNonBorrowingSpouse()->create();
+
+    $application->expenses()->saveMany([
+        $livingExpense = Expense::factory()->livingExpenses()->create([
+            'living_food_and_clothing' => 100,
+            'living_transport' => 100,
+            'living_utilities_and_rates' => 100,
+            'living_lifestyle' => 100,
+            'living_tv_and_communications' => 100,
+            'living_child_care_fees' => 100,
+            'living_family_maintenance' => 100,
+            'living_insurance' => 100,
+            'living_education' => 100,
+            'living_other_living_expenses' => 100,
+        ]),
+        $rentalExpense = Expense::factory()->renterAgent()->create([
+            'payment_amount' => 800,
+        ]),
+    ]);
+    $livingExpense->people()->attach($application->getNonBorrower());
+    $livingExpense->people()->attach($application->primaryApplicant());
+    $rentalExpense->people()->attach($application->getNonBorrower());
+    $rentalExpense->people()->attach($application->primaryApplicant());
+
+    $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
+
+    expect($expense)->toEqualCanonicalizing([
+        'general_wellbeing' => 150.0,
+        'residence_cost' => 100.0,
+        'transport_insurance' => 50.0,
+        'other_living_expenses' => 200.0,
+        'monthly_rental_repayments' => 400.0,
+    ]);
+});
+
+it('correctly gets living expenses without shared amount', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->expenses()->delete();
+
+    $application->expenses()->saveMany([
+        $livingExpense = Expense::factory()->livingExpenses()->create([
+            'living_food_and_clothing' => 100,
+            'living_transport' => 100,
+            'living_utilities_and_rates' => 100,
+            'living_lifestyle' => 100,
+            'living_tv_and_communications' => 100,
+            'living_child_care_fees' => 100,
+            'living_family_maintenance' => 100,
+            'living_insurance' => 100,
+            'living_education' => 100,
+            'living_other_living_expenses' => 100,
+        ]),
+        $rentalExpense = Expense::factory()->renterAgent()->create([
+            'payment_amount' => 800,
+        ]),
+    ]);
+    $livingExpense->people()->attach($application->primaryApplicant());
+    $rentalExpense->people()->attach($application->primaryApplicant());
+
+    $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
+
+    expect($expense)->toEqualCanonicalizing([
+        'general_wellbeing' => 300.0,
+        'residence_cost' => 200.0,
+        'transport_insurance' => 100.0,
+        'other_living_expenses' => 400.0,
+        'monthly_rental_repayments' => 800.0,
+    ]);
+});
 
 dataset('monthlyFrequencyValueProvider', function () {
     return [

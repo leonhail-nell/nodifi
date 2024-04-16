@@ -203,29 +203,36 @@ trait NowFinance
 
     public function getLivingExpensesDetails($expenses, $enums)
     {
-        $details = [
-            'general_wellbeing' => 0,
-            'residence_cost' => 0,
-            'transport_insurance' => 0,
-            'other_living_expenses' => 0,
-            'monthly_rental_repayments' => 0,
-        ];
+        $livingExpenses = $expenses->filter->isLivingExpenses()->mapWithKeys(fn ($expense) => [
+            'general_wellbeing' => $this->getSharedLivingExpenseAmount(
+                $expense->people->count(),
+                $expense->living_food_and_clothing + $expense->living_lifestyle + $expense->living_insurance
+            ),
+            'residence_cost' => $this->getSharedLivingExpenseAmount(
+                $expense->people->count(),
+                $expense->living_utilities_and_rates + $expense->living_tv_and_communications
+            ),
+            'transport_insurance' => $this->getSharedLivingExpenseAmount($expense->people->count(), $expense->living_transport),
+            'other_living_expenses' => $this->getSharedLivingExpenseAmount(
+                $expense->people->count(),
+                $expense->living_child_care_fees + $expense->living_family_maintenance + $expense->living_education + $expense->living_other_living_expenses
+            ),
+        ]);
 
-        foreach ($expenses as $expense) {
-            $details['general_wellbeing'] += ($expense->living_food_and_clothing + $expense->living_lifestyle + $expense->living_insurance);
+        $monthlyRentalExpenses = $expenses
+            ->filter(fn ($expense) => in_array($expense->kind->name, $enums['monthly_rental_repayments']))
+            ->sum('shared_payment_amount');
 
-            $details['residence_cost'] += ($expense->living_utilities_and_rates + $expense->living_tv_and_communications);
+        return $livingExpenses->merge(['monthly_rental_repayments' => $monthlyRentalExpenses])->toArray();
+    }
 
-            $details['transport_insurance'] += $expense->living_transport;
-
-            $details['other_living_expenses'] += ($expense->living_child_care_fees + $expense->living_family_maintenance + $expense->living_education + $expense->living_other_living_expenses);
-
-            if (in_array($expense->kind->name, $enums['monthly_rental_repayments'])) {
-                $details['monthly_rental_repayments'] += $expense->payment_amount;
-            }
-        }
-
-        return collect($details)->map(fn ($expense) => (int) round($expense))->toArray();
+    private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): float
+    {
+        return Money::make($sumLivingExpenses)
+            ->toRational()
+            ->dividedBy($sharedCount)
+            ->toMoney()
+            ->toFloat();
     }
 
     public function getAccommodationExpensesDetails($liabilities, $enums)
