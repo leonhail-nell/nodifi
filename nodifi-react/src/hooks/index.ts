@@ -3,6 +3,7 @@ export * from './BusinessActivityStatement';
 export * from './Calculators';
 export * from './CommercialLending';
 export * from './Equifax';
+export * from './FinancialScorecard';
 export * from './PropertyDevelopmentFundingWorksheet';
 export * from './Quotes';
 export * from './SimpleKYC';

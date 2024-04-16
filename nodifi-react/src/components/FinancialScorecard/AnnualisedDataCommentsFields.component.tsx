@@ -1,0 +1,233 @@
+import { FieldWrapper, LayoutGrid } from '@/components';
+import { InputAdornment, Stack, TextField, Typography } from '@mui/material';
+import { useFormContext } from 'react-hook-form';
+import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
+
+export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPeriodIndex: number }) => {
+  const {
+    formState: { errors },
+    register,
+  } = useFormContext<FinancialScorecardFormSchemaType>();
+
+  return (
+    <>
+      <Stack spacing={2}>
+        <LayoutGrid spacing={2} breakPoints={{ xs: 12, lg: 6 }}>
+          <Stack>
+            <Typography variant="body2">Price increase/decrease</Typography>
+            <Typography variant="small">
+              Document the forecasted movement in the unit price for the main product/service over the next financial
+              year. Capture the reason and context for the expected change.
+            </Typography>
+          </Stack>
+          <FieldWrapper
+            fieldId={`periods.${currentPeriodIndex}.comments.price`}
+            error={!!errors.periods?.[currentPeriodIndex]?.comments?.price}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.price?.message}
+            renderField={(error) => (
+              <TextField
+                error={error}
+                id={'comments.price'}
+                {...register(`periods.${currentPeriodIndex}.comments.price`)}
+                placeholder="Comments"
+                multiline
+                rows={2}
+              />
+            )}
+          />
+          <Stack>
+            <Typography variant="body2">COGS increase/decrease</Typography>
+            <Typography variant="small">
+              Document the forecasted movement in COGS for the next financial year. Capture the reason and context for
+              any expected change.
+            </Typography>
+          </Stack>
+          <FieldWrapper
+            fieldId={`periods.${currentPeriodIndex}.comments.cogs`}
+            error={!!errors.periods?.[currentPeriodIndex]?.comments?.cogs}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.cogs?.message}
+            renderField={(error) => (
+              <TextField
+                error={error}
+                id={'comments.cogs'}
+                {...register(`periods.${currentPeriodIndex}.comments.cogs`)}
+                placeholder="Comments"
+                multiline
+                rows={2}
+              />
+            )}
+          />
+          <Stack>
+            <Typography variant="body2">Overheads increase/decrease</Typography>
+            <Typography variant="small">
+              Document the forecasted movement in the total expenses over the next financial year. Capture the reason
+              and context for the expected change (including single expenses such as wages, utilities etc.)
+            </Typography>
+          </Stack>
+          <FieldWrapper
+            fieldId="comments.overheads"
+            error={!!errors.periods?.[currentPeriodIndex]?.comments?.overheads}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.overheads?.message}
+            renderField={(error) => (
+              <TextField
+                error={error}
+                id={'comments.overheads'}
+                {...register(`periods.${currentPeriodIndex}.comments.overheads`)}
+                placeholder="Comments"
+                multiline
+                rows={2}
+              />
+            )}
+          />
+          <Stack>
+            <Typography variant="body2">Sales increase/decrease</Typography>
+            <Typography variant="small">
+              Document forecasted turnover for the coming financial year. Capture the reasons and context for the
+              expected movement, including any assumptions.
+            </Typography>
+          </Stack>
+          <FieldWrapper
+            fieldId="comments.sales"
+            error={!!errors.periods?.[currentPeriodIndex]?.comments?.sales}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.sales?.message}
+            renderField={(error) => (
+              <TextField
+                error={error}
+                id={'comments.sales'}
+                {...register(`periods.${currentPeriodIndex}.comments.sales`)}
+                placeholder="Comments"
+                multiline
+                rows={2}
+              />
+            )}
+          />
+        </LayoutGrid>
+      </Stack>
+
+      <Typography variant="h3">Balance Sheet Ratio Review</Typography>
+      <Stack spacing={2}>
+        <LayoutGrid spacing={2} breakPoints={{ xs: 12, lg: 6 }}>
+          <Stack>
+            <Typography variant="body2">Terms of trade Creditors</Typography>
+            <Typography variant="small">
+              Average term (days) negotiated with business suppliers. Include insights sush as largest client, range or
+              terms negotiated and whether any changes are expected changes in the next 12 months.
+            </Typography>
+          </Stack>
+          <Stack spacing={1}>
+            <FieldWrapper
+              fieldId="comments.termsOfTradeCreditorsDays"
+              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditorsDays}
+              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditorsDays?.message}
+              renderField={(error) => (
+                <TextField
+                  error={error}
+                  id={'comments.termsOfTradeCreditorsDays'}
+                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeCreditorsDays`)}
+                  placeholder="0"
+                  inputProps={{
+                    sx: { textAlign: 'right', '&::placeholder': { textAlign: 'right' } },
+                  }}
+                  InputProps={{ endAdornment: <InputAdornment position="end">Days</InputAdornment> }}
+                />
+              )}
+            />
+            <FieldWrapper
+              fieldId="comments.termsOfTradeCreditors"
+              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditors}
+              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditors?.message}
+              renderField={(error) => (
+                <TextField
+                  error={error}
+                  id={'comments.termsOfTradeCreditors'}
+                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeCreditors`)}
+                  placeholder="Comments"
+                  multiline
+                  rows={2}
+                />
+              )}
+            />
+          </Stack>
+          <Stack>
+            <Typography variant="body2">Terms of Trade Debitors</Typography>
+            <Typography variant="small">
+              Average term (days) provided to the customers. Capture key insights including largest debtors, and whether
+              there are any expected changes in the next 12 months.
+            </Typography>
+          </Stack>
+          <Stack spacing={1}>
+            <FieldWrapper
+              fieldId="comments.termsOfTradeDebitorsDays"
+              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitorsDays}
+              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitorsDays?.message}
+              renderField={(error) => (
+                <TextField
+                  error={error}
+                  id={'comments.termsOfTradeDebitorsDays'}
+                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeDebitorsDays`)}
+                  placeholder="0"
+                  inputProps={{ sx: { textAlign: 'right', '&::placeholder': { textAlign: 'right' } } }}
+                  InputProps={{ endAdornment: <InputAdornment position="end">Days</InputAdornment> }}
+                />
+              )}
+            />
+            <FieldWrapper
+              fieldId="comments.termsOfTradeDebitors"
+              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitors}
+              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitors?.message}
+              renderField={(error) => (
+                <TextField
+                  error={error}
+                  id={'comments.termsOfTradeDebitors'}
+                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeDebitors`)}
+                  placeholder="Comments"
+                  multiline
+                  rows={2}
+                />
+              )}
+            />
+          </Stack>
+          <Stack>
+            <Typography variant="body2">Inventory Turnover</Typography>
+            <Typography variant="small">
+              How long it takes for the business to turnover its entire stock? Will this continue at the current level,
+              or are changes expected in the next 12 months.
+            </Typography>
+          </Stack>
+          <Stack spacing={1}>
+            <FieldWrapper
+              fieldId="comments.inventoryTurnoverDays"
+              error={!!errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnoverDays}
+              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnoverDays?.message}
+              renderField={(error) => (
+                <TextField
+                  error={error}
+                  id={'comments.inventoryTurnoverDays'}
+                  {...register(`periods.${currentPeriodIndex}.comments.inventoryTurnoverDays`)}
+                  placeholder="0"
+                  inputProps={{ sx: { textAlign: 'right', '&::placeholder': { textAlign: 'right' } } }}
+                  InputProps={{ endAdornment: <InputAdornment position="end">Days</InputAdornment> }}
+                />
+              )}
+            />
+            <FieldWrapper
+              fieldId="comments.inventoryTurnover"
+              error={!!errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnover}
+              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnover?.message}
+              renderField={(error) => (
+                <TextField
+                  error={error}
+                  id={'comments.inventoryTurnover'}
+                  {...register(`periods.${currentPeriodIndex}.comments.inventoryTurnover`)}
+                  placeholder="Comments"
+                  multiline
+                  rows={2}
+                />
+              )}
+            />
+          </Stack>
+        </LayoutGrid>
+      </Stack>
+    </>
+  );
+};

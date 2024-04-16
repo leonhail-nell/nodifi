@@ -7,6 +7,7 @@ export * from './CommercialLending';
 export * from './CreateCreditPaper';
 export * from './Equifax';
 export * from './Expenses';
+export * from './FinancialScorecard';
 export * from './GlassGuide';
 export * from './ListDocuments';
 export * from './NodifiTools';

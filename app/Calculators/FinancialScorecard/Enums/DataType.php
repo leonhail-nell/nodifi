@@ -6,10 +6,10 @@ namespace App\Calculators\FinancialScorecard\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
 #[TypeScript]
-#[TypeScriptType(AsConstEnumTransformer::class)]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum DataType: string
 {
     case Draft = 'Draft';

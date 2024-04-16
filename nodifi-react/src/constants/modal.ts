@@ -23,4 +23,7 @@ export const Modal = {
   ABNLookupBusinessDetails: 'abn-lookup-business-details-drawer',
   AccountTwoFactorActionModal: 'account-two-factor-action-modal',
   FeasibilityToolFilterModal: 'feasibility-tool-filter-modal',
+  FinancialScorecardDelete: 'financial-scorecard-delete-dialog',
+  FinancialScorecardComments: 'financial-scorecard-comments-drawer',
+  FinancialScorecardAnnualiseData: 'financial-scorecard-annualise-data-drawer',
 } as const;
