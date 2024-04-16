@@ -1,0 +1,51 @@
+.cover {
+    position: relative;
+    width: 700px;
+    height: 1000px;
+
+    div.logo {
+        position: absolute;
+        top: 0;
+        left: 64px;
+        background: #fff;
+        width: 154px;
+        height: 154px;
+        padding: 24px 18px;
+    
+        div {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        svg,
+        img {
+            position: absolute;
+            bottom: 0;
+            max-width: 118px;
+            max-height: 106px;
+        }
+    }
+
+    .title {
+        position: absolute;
+        bottom: 64px;
+        left: 64px;
+    
+        .cover-title {
+            display: block;
+            font-size: 36px;
+            line-height: 1.15;
+            font-weight: 700;
+            color: #fff;
+        }
+        .cover-subtitle {
+            margin-top: 16px;
+            display: block;
+            font-size: 20px;
+            line-height: 1.15;
+            font-weight: 700;
+            color: #fff;
+            opacity: 0.8;
+        }
+    }
+}

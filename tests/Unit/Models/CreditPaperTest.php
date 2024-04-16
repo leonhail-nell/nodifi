@@ -22,7 +22,7 @@ uses(TenantedTestCase::class);
 describe(CreditPaper::class, function () {
     it('has relationships', function () {
         $creditPaper = CreditPaper::factory()
-            ->withReport()
+            ->withReportData()
             ->create();
 
         expect($creditPaper)
@@ -36,9 +36,9 @@ describe(CreditPaper::class, function () {
             ->isPublished()->toBeFalse()
             ->isDraft()->toBeTrue();
 
-        expect(CreditPaper::factory()->withReport()->make())
-            ->isPublished()->toBeTrue()
-            ->isDraft()->toBeFalse();
+        expect(CreditPaper::factory()->withReportData()->make())
+            ->isPublished()->toBeFalse()
+            ->isDraft()->toBeTrue();
     });
 
     it('saves and retrieves report data', function () {

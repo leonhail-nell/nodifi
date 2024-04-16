@@ -1,0 +1,177 @@
+//
+// Variables
+//
+$font-size-base: 10px;
+
+$primary: #327E73;
+
+$text: #000000;
+$text-muted: #767676;
+$page-title: #424242;
+$border-light: #f0f0f0;
+$border-medium: #cccccc;
+$error: #d32f2f;
+$text-secondary: #4e4e4e;
+$bg-dark: #424242;
+$table-heading-bg: #f6f6f6;
+
+//
+// Reset CSS
+//
+html {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    -ms-text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+body {
+    margin: 0;
+}
+article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
+    display: block;
+}
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+*:before,
+*:after {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: $font-size-base;
+    line-height: 1.5;
+    color: #333333;
+    background-color: #fff;
+}
+
+dl {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+dt,
+dd { line-height: 1.5; }
+
+dt { font-weight: 700; }
+dd { margin-left: 0; }
+
+ul,ol {
+    padding-left: 0;
+
+    &>li {
+        margin-left: 24px;
+    }
+}
+
+.new-page { page-break-before: always; }
+.page-break { page-break-after: always; }
+.avoid-break { page-break-inside: avoid; }
+
+@import 'simple-grid';
+@import 'typography';
+@import 'tables';
+@import 'utilities';
+@import 'footer';
+@import 'toc';
+@import 'cover';
+
+//
+// Section Specific Styles
+// - Can be moved to a separate file as required
+
+//
+// Charts
+.chart-financial-analysis {
+    width: 100%;
+    scale: 0.9;
+}
+.apexcharts-canvas {
+    max-width: 100%;
+    width: 100%;
+}
+
+//
+// Ownership Structures
+.structure-graphic {
+    margin-bottom: 24px;
+
+    svg {
+        display: block;
+        width: 500px;
+        height: 300px;
+        margin: auto;
+    }
+}
+
+//
+// Annexures and Tools
+.annexures .section-header {
+    padding-top: 32px;
+    padding-left: 32px;
+
+    p {
+        font-size: 24px;
+        font-weight: 700;
+    }
+    h1 {
+        font-size: 32px;
+        font-weight: 700;
+    }
+}
+
+.key-value-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    &>li {
+        margin: 0;
+        padding: 8px;
+        line-height: 1;
+
+        &:not(:last-child) { border-bottom: 1px solid $border-light; }
+    }
+    .value {
+        display: inline-block;
+        float: right;
+        min-width: 50px;
+        text-align: right;
+    }
+}
+
+//
+// Financial Scorecard
+i.annualised::after {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    line-height: 16px;
+    margin-right: 2px;
+    content: url("data:image/svg+xml,%3csvg viewBox='0 0 13 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M8.90909 12.7273V11.4545H11.4545V5.09091H2.54545V7.63636H1.27273V2.54545C1.27273 2.19545 1.39735 1.89583 1.64659 1.64659C1.89583 1.39735 2.19545 1.27273 2.54545 1.27273H3.18182V0H4.45455V1.27273H9.54546V0H10.8182V1.27273H11.4545C11.8045 1.27273 12.1042 1.39735 12.3534 1.64659C12.6027 1.89583 12.7273 2.19545 12.7273 2.54545V11.4545C12.7273 11.8045 12.6027 12.1042 12.3534 12.3534C12.1042 12.6027 11.8045 12.7273 11.4545 12.7273H8.90909ZM4.45455 14L3.56364 13.1091L5.20227 11.4545H0V10.1818H5.20227L3.56364 8.52727L4.45455 7.63636L7.63636 10.8182L4.45455 14ZM2.54545 3.81818H11.4545V2.54545H2.54545V3.81818Z' fill='%230288D1'/%3e%3c/svg%3e");
+    position: relative;
+    top: 2px;
+}
+
+i.annualised-lg::after {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    margin-right: 2px;
+    content: url("data:image/svg+xml,%3csvg viewBox='0 0 13 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M8.90909 12.7273V11.4545H11.4545V5.09091H2.54545V7.63636H1.27273V2.54545C1.27273 2.19545 1.39735 1.89583 1.64659 1.64659C1.89583 1.39735 2.19545 1.27273 2.54545 1.27273H3.18182V0H4.45455V1.27273H9.54546V0H10.8182V1.27273H11.4545C11.8045 1.27273 12.1042 1.39735 12.3534 1.64659C12.6027 1.89583 12.7273 2.19545 12.7273 2.54545V11.4545C12.7273 11.8045 12.6027 12.1042 12.3534 12.3534C12.1042 12.6027 11.8045 12.7273 11.4545 12.7273H8.90909ZM4.45455 14L3.56364 13.1091L5.20227 11.4545H0V10.1818H5.20227L3.56364 8.52727L4.45455 7.63636L7.63636 10.8182L4.45455 14ZM2.54545 3.81818H11.4545V2.54545H2.54545V3.81818Z' fill='%230288D1'/%3e%3c/svg%3e");
+}
+
+.notice-annualised-data {
+    color: #0288D1;
+
+    i {
+        position: relative;
+        top: 5px;
+    }
+}

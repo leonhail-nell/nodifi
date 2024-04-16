@@ -38,9 +38,8 @@ class LaravelPdfGenerator implements PdfGeneratorInterface
                 left: 15,
             )
             ->withBrowsershot(function (Browsershot $browsershot) {
-                $browsershot->scale(1.33);
-                $browsershot->transparentBackground();
                 $browsershot->newHeadless();
+                $browsershot->setOption('args', ['--disable-web-security']);
 
                 $browsershot->setNodeBinary(config('puppeteer.node_binary_path'));
                 $browsershot->setNpmBinary(config('puppeteer.npm_binary_path'));

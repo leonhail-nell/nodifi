@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Date;
 
 class CreditPaper extends Model
 {
@@ -51,5 +52,13 @@ class CreditPaper extends Model
     public function isDraft(): bool
     {
         return ! $this->isPublished();
+    }
+
+    public function completeWithReportUri(string $uri): void
+    {
+        $this->report_uri = $uri;
+        $this->generated_at = Date::now();
+
+        $this->save();
     }
 }

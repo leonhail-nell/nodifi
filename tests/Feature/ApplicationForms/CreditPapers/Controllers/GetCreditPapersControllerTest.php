@@ -42,7 +42,7 @@ describe(GetCreditPapersController::class, function () {
 
     it('returns structured data', function () {
         $this->application->creditPapers()->save(
-            CreditPaper::factory()->withReport()->make()
+            CreditPaper::factory()->withReportData()->make()
         );
 
         getJson(

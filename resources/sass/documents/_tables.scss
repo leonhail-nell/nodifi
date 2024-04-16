@@ -1,0 +1,48 @@
+.table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 24px;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+    text-align: left;
+    padding: 6px 8px;
+    line-height: 1.5;
+    vertical-align: top;
+    border-bottom: 1px solid $border-light;
+}
+.table > thead > tr > th {
+    vertical-align: bottom;
+    border-bottom: 1px solid $border-light;
+}
+.table {
+    &>thead,
+    &>tbody,
+    &>tfoot {
+        &>tr {
+            &> th {
+                background: $table-heading-bg;
+            }
+            
+            &:last-child th,
+            &:last-child td, {
+                border-bottom: none;
+            }
+            
+            &.table-space-after th,
+            &.table-space-after td {
+                border-bottom: none;
+                padding-bottom: 16px;
+            }
+        }
+    }
+    &.table-sm {
+        font-size: 9px;
+    }
+}

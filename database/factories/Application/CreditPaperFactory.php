@@ -30,11 +30,9 @@ class CreditPaperFactory extends Factory
         ];
     }
 
-    public function withReport()
+    public function withReportData()
     {
         return $this->state(fn () => [
-            'generated_at' => $this->faker->dateTime(),
-            'report_uri' => 'https://nodifi.cloud/link-to-download-report',
             'report_data' => new CreditPaperReportData(
                 documentSetup: new DocumentSetupData(
                     introduction: 'My introduction.',

@@ -14,6 +14,7 @@ class CreditPaperData extends Data
     public function __construct(
         public string $name,
         public bool $isDraft,
+        public string $reportUri,
         public ?CreditPaperReportData $reportData,
         public ?DateTimeImmutable $generatedAt,
         public DateTimeImmutable $createdAt,
@@ -26,6 +27,7 @@ class CreditPaperData extends Data
         return new static(
             name: $creditPaper->name,
             isDraft: $creditPaper->isDraft(),
+            reportUri: $creditPaper->report_uri ?: '',
             reportData: $creditPaper->report_data,
             generatedAt: $creditPaper->generated_at,
             createdAt: $creditPaper->created_at,

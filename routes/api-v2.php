@@ -122,6 +122,7 @@ Route::middleware([
                     Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
                     Route::get('business-and-facility-details', CreditPapers\GetBusinessAndFacilityDetailsController::class)->name('business-and-facility-details');
                     Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
+                    Route::put('{creditPaper:id}', CreditPapers\CompleteCreditPaperController::class)->name('complete');
                 });
 
                 Route::prefix('calculators')->name('calculators.')->group(function () {

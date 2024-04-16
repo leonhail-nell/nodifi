@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
+
+use App\ApplicationForms\CreditPapers\Controllers\CompleteCreditPaperController;
+use App\Models\Application\Application;
+use App\Models\Application\CreditPaper;
+use Illuminate\Support\Facades\Storage;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\putJson;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+
+    $this->application = Application::factory()->create([
+        'owner_user_id' => $this->resolveActor('user'),
+    ]);
+
+    $this->application->creditPapers()->save(
+        $this->creditPaper = CreditPaper::factory()->withReportData()->make()
+    );
+});
+
+describe(CompleteCreditPaperController::class, function () {
+    it('authorizes the endpoint', function () {
+        $this->application
+            ->owner()
+            ->associate($this->resolveActor('admin'))
+            ->save();
+
+        putJson(
+            uri: route('api.v2.applications.forms.credit-papers.complete', [
+                'application' => $this->application->guid,
+                'creditPaper' => $this->creditPaper->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )->assertForbidden();
+    });
+
+    it('completes a credit paper', function () {
+        Storage::fake();
+
+        putJson(
+            uri: route('api.v2.applications.forms.credit-papers.complete', [
+                'application' => $this->application->guid,
+                'creditPaper' => $this->creditPaper->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )->assertOk();
+
+        expect($this->creditPaper->refresh())
+            ->isPublished()->toBeTrue()
+            ->report_uri->not->toBeEmpty();
+
+        Storage::assertExists(sprintf(
+            'Credit Paper (%s): %s.pdf',
+            $this->creditPaper->id,
+            $this->application->applicationName(),
+        ));
+    })->skip(
+        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
+    );
+
+    it('returns existing credit paper when called again', function () {
+        $this->creditPaper->completeWithReportUri('somelocation');
+
+        putJson(
+            uri: route('api.v2.applications.forms.credit-papers.complete', [
+                'application' => $this->application->guid,
+                'creditPaper' => $this->creditPaper->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->assertJsonPath('reportUri', 'somelocation');
+    });
+});

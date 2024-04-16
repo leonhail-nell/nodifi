@@ -22,7 +22,7 @@ beforeEach(function () {
     ]);
 
     $this->application->creditPapers()->save(
-        $this->creditPaper = CreditPaper::factory()->withReport()->make()
+        $this->creditPaper = CreditPaper::factory()->withReportData()->make()
     );
 });
 
