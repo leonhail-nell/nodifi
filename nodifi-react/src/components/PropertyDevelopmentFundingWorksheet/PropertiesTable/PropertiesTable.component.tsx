@@ -29,7 +29,7 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
     control,
     register,
     formState: { errors },
-  } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
+  } = useFormContext<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
 
   const {
     fields: properties,
@@ -37,10 +37,10 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
     remove: removePropertyField,
   } = useFieldArray({
     control,
-    name: 'properties',
+    name: 'input.properties',
   });
 
-  const propertiesFields = watch('properties');
+  const propertiesFields = watch('input.properties');
 
   const shouldAppendField = useCallback(
     (index: number) => {
@@ -113,14 +113,14 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
                 <TableCell size={'small'} width={375}>
                   <FieldWrapper
                     fieldId={'type'}
-                    error={!!errors.properties?.[index]?.typeOfProperty}
-                    errorMessage={errors.properties?.[index]?.typeOfProperty?.message}
+                    error={!!errors.input?.properties?.[index]?.typeOfProperty}
+                    errorMessage={errors.input?.properties?.[index]?.typeOfProperty?.message}
                     onChange={() => handleAddFieldArray(index)}
                     disableHelperText
                     renderField={(error) => (
                       <TextField
                         id={'type'}
-                        {...register(`properties.${index}.typeOfProperty`)}
+                        {...register(`input.properties.${index}.typeOfProperty`)}
                         placeholder={'Add property type'}
                         error={error}
                       />
@@ -131,13 +131,13 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
                   <FieldWrapper
                     fieldId={'units'}
                     disableHelperText
-                    error={!!errors.properties?.[index]?.units}
-                    errorMessage={errors.properties?.[index]?.units?.message}
+                    error={!!errors.input?.properties?.[index]?.units}
+                    errorMessage={errors.input?.properties?.[index]?.units?.message}
                     onChange={() => handleAddFieldArray(index)}
                     renderField={(error) => (
                       <MaskedNumberField
-                        id={`properties.${index}.units`}
-                        name={`properties.${index}.units`}
+                        id={`input.properties.${index}.units`}
+                        name={`input.properties.${index}.units`}
                         control={control}
                         error={error}
                       />
@@ -147,15 +147,15 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
                 <TableCell size={'small'}>
                   <FieldWrapper
                     fieldId={'unitsValue'}
-                    error={!!errors.properties?.[index]?.unitValue}
-                    errorMessage={errors.properties?.[index]?.unitValue?.message}
+                    error={!!errors.input?.properties?.[index]?.unitValue}
+                    errorMessage={errors.input?.properties?.[index]?.unitValue?.message}
                     onChange={() => handleAddFieldArray(index)}
                     disableHelperText
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
-                        id={`properties.${index}.unitValue`}
-                        name={`properties.${index}.unitValue`}
+                        id={`input.properties.${index}.unitValue`}
+                        name={`input.properties.${index}.unitValue`}
                         maxValue={MAX_MONETARY_VALUE}
                         placeholder={''}
                         error={error}

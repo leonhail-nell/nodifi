@@ -4,17 +4,35 @@ import {
   PropertyDevelopmentFundingWorksheetSchemaType,
 } from '@/components';
 import { formatCurrency } from '@/utils';
-import { Box, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
+import { Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography, styled } from '@mui/material';
+import { ReactNode } from 'react';
 import { useFormContext } from 'react-hook-form';
+
+export const StyledHeadingRow = styled(TableRow)({
+  '&.MuiTableRow-root': { backgroundColor: 'transparent' },
+  '& > .MuiTableCell-root': {
+    backgroundColor: 'transparent',
+    borderBottom: 'none',
+    padding: 0,
+  },
+});
+
+export const TableHeader = ({ children }: { children: ReactNode }) => (
+  <TableHead>
+    <StyledHeadingRow>
+      <TableCell colSpan={2}>{children}</TableCell>
+    </StyledHeadingRow>
+  </TableHead>
+);
 
 export const ProfitCalculationSummary = ({
   grossRealisableValue,
   profitCalculations,
 }: ProfitCalculationSummaryProps) => {
-  const { watch } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
+  const { watch } = useFormContext<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
 
   const DEFAULT_PERCENTAGE_VALUE = 0;
-  const [gstTotal, totalPresales] = watch(['developmentCosts.gst.totalCost', 'totalPresales']);
+  const [gstTotal, totalPresales] = watch(['input.developmentCosts.gst.totalCost', 'input.totalPresales']);
 
   return (
     <>
@@ -22,8 +40,10 @@ export const ProfitCalculationSummary = ({
 
       <Stack direction={'row'} spacing={2}>
         <CalculatorTableContainer sx={{ width: '100%' }}>
-          <Table>
-            <Typography variant={'h6'}>Overview</Typography>
+          <Table sx={{ marginBottom: 2.6 }}>
+            <TableHeader>
+              <Typography variant={'h6'}>Overview</Typography>
+            </TableHeader>
             <TableBody>
               <TableRow>
                 <TableCell>Gross Realisable Value</TableCell>
@@ -50,8 +70,11 @@ export const ProfitCalculationSummary = ({
                 </TableCell>
               </TableRow>
             </TableBody>
-            <Box sx={{ height: 24 }} />
-            <Typography variant={'h6'}>Profit</Typography>
+          </Table>
+          <Table>
+            <TableHeader>
+              <Typography variant={'h6'}>Profit</Typography>
+            </TableHeader>
             <TableBody>
               <TableRow>
                 <TableCell>Return on TDC</TableCell>
@@ -73,7 +96,9 @@ export const ProfitCalculationSummary = ({
 
         <CalculatorTableContainer sx={{ width: '100%' }}>
           <Table>
-            <Typography variant={'h6'}>Project Analysis</Typography>
+            <TableHeader>
+              <Typography variant={'h6'}>Project Analysis</Typography>
+            </TableHeader>
             <TableBody>
               <TableRow>
                 <TableCell>Total Development Costs (exGST)</TableCell>

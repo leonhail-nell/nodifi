@@ -49,7 +49,7 @@ class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements 
             ],
             'properties.*.units' => [
                 'required',
-                'integer',
+                'numeric',
             ],
             'properties.*.unitValue' => [
                 'required',

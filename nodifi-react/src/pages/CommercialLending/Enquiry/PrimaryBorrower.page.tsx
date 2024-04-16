@@ -75,7 +75,7 @@ export const PrimaryBorrower = () => {
   }, [addPrimaryBorrower, editPrimaryBorrower, methods, handleBack, isExisting, application, id]);
 
   return (
-    <PageContainer>
+    <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
         <NavigationBack label={'Enquiry'} onClick={handleBack} />
         <PageTitle title={`${isExisting ? 'Edit' : 'Add'} Primary Borrower`} />

@@ -4,18 +4,17 @@ declare(strict_types=1);
 
 namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Data;
 
+use App\Calculators\Data\CalculatorInput;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Requests\PropertyDevelopmentFundingWorksheetRequest;
-use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
-use Spatie\LaravelData\Optional;
 
-class Input extends Data
+class Input extends CalculatorInput
 {
     public function __construct(
-        public Optional|string|null $businessId,
-        public Optional|string|null $calculatorName,
+        public ?string $businessId,
+        public ?string $calculatorName,
         public ?string $address,
         public ?string $description,
         public float $sellingPercentage,
@@ -29,8 +28,8 @@ class Input extends Data
     public static function fromPropertyDevelopmentFundingWorksheetRequest(PropertyDevelopmentFundingWorksheetRequest $request): self
     {
         return new static(
-            businessId: $request->optional('businessId'),
-            calculatorName: $request->optional('calculatorName'),
+            businessId: $request->input('businessId'),
+            calculatorName: $request->input('calculatorName'),
             address: $request->input('address'),
             description: $request->input('description'),
             sellingPercentage: $request->float('sellingPercentage'),

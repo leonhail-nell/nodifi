@@ -7,6 +7,7 @@ namespace App\Calculators\Data;
 use App\Calculators\CalculatorType;
 use App\Calculators\Data\Bas\BasCalculatorInput;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input as PropertyDevelopmentFundingWorksheetInput;
 use App\Calculators\StatementOfPosition\Data\Input;
 use App\Data\Data;
 use InvalidArgumentException;
@@ -25,6 +26,7 @@ abstract class CalculatorInput extends Data
             CalculatorType::BusinessActivityStatement => BasCalculatorInput::class,
             CalculatorType::FinancialScorecard => Scorecard::class,
             CalculatorType::StatementOfPosition => Input::class,
+            CalculatorType::PropertyDevelopmentFundingWorksheet => PropertyDevelopmentFundingWorksheetInput::class,
             default => throw new InvalidArgumentException("Unhandled calculator type `{$type->value}`."),
         };
 

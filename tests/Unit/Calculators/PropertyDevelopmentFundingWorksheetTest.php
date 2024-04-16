@@ -35,13 +35,13 @@ it('calculates correct values from input', function () {
             new PropertyData(
                 index: 0,
                 typeOfProperty: 'Apartment',
-                units: 3,
+                units: '3',
                 unitValue: Money::make(200000)
             ),
             new PropertyData(
                 index: 3,
                 typeOfProperty: 'House',
-                units: 1,
+                units: '1',
                 unitValue: Money::make(1000000)
             ),
         ]),
@@ -116,7 +116,7 @@ it('returns zero percentage calculation if divisor would be zero', function () {
             new PropertyData(
                 index: 3,
                 typeOfProperty: 'House',
-                units: 1,
+                units: '1',
                 unitValue: Money::make(100000)
             ),
         ]),

@@ -13,12 +13,12 @@ import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const PropertyDevelopmentFundingWorksheetForm = () => {
+  const [formState, setFormState] = useState<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
+
+  const debouncedFormState = useDebounce(formState, 100);
+
   const { application } = useParams();
-  const [formState, setFormState] = useState<PropertyDevelopmentFundingWorksheetSchemaType>();
-  const debouncedFormState = useDebounce(formState, 200);
-
-  const { watch, handleSubmit } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
-
+  const { watch, handleSubmit } = useFormContext<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
   const { data } = usePropertyDevelopmentFundingWorksheet(debouncedFormState);
   const { data: existingBusinesses } = useExistingBusinesses(application);
 

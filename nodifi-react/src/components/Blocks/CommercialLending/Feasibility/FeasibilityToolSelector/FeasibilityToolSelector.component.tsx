@@ -18,6 +18,11 @@ export const FeasibilityToolSelector = ({
         label: 'Business Activity Statement',
         value: 'business-activity-statement',
       },
+      {
+        id: 'propertyDevelopmentFundingWorksheet',
+        label: 'Property Development Funding Worksheet',
+        value: 'property-development-funding-worksheet',
+      },
     ],
     []
   );

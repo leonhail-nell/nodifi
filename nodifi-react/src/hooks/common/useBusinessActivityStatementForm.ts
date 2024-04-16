@@ -75,11 +75,7 @@ export const useBusinessActivityStatementForm = () => {
             type: CalculatorsCalculatorType.BusinessActivityStatement,
             people: data?.people || [],
             businesses: data?.businesses || [],
-            input: {
-              name: data.input.name || '',
-              description: data.input.description,
-              fiscalQuarters: data.input?.fiscalQuarters,
-            },
+            input: data?.input,
           },
         }
       : {}),

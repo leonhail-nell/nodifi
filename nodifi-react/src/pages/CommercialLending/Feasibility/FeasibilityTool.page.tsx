@@ -5,9 +5,14 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  PropertyDevelopmentFundingWorksheetForm,
   StatementOfPositionForm,
 } from '@/components';
-import { useBusinessActivityStatementForm, useStatementOfPositionForm } from '@/hooks';
+import {
+  useBusinessActivityStatementForm,
+  usePropertyDevelopmentFundingWorksheetForm,
+  useStatementOfPositionForm,
+} from '@/hooks';
 import {
   CalculatorsCalculatorType,
   KeyOfCalculatorsCalculatorType,
@@ -28,6 +33,8 @@ export const FeasibilityTool = () => {
   const { methods: statementOfPositionMethods, store: statementOfPositionStore } = useStatementOfPositionForm();
   const { methods: businessActivityStatementMethods, store: businessActivityStatementStore } =
     useBusinessActivityStatementForm();
+  const { methods: propertyDevelopmentFundingWorksheetMethods, store: propertyDevelopmentFundingWorksheetStore } =
+    usePropertyDevelopmentFundingWorksheetForm();
 
   const navigate = useNavigate();
 
@@ -57,10 +64,10 @@ export const FeasibilityTool = () => {
 
       ['PropertyDevelopmentFundingWorksheet']: {
         title: CalculatorsCalculatorType.PropertyDevelopmentFundingWorksheet,
-        handleSave: statementOfPositionStore,
+        handleSave: propertyDevelopmentFundingWorksheetStore,
         Component: () => (
-          <FormProvider {...statementOfPositionMethods}>
-            <StatementOfPositionForm />
+          <FormProvider {...propertyDevelopmentFundingWorksheetMethods}>
+            <PropertyDevelopmentFundingWorksheetForm />
           </FormProvider>
         ),
       },
@@ -70,6 +77,8 @@ export const FeasibilityTool = () => {
       statementOfPositionStore,
       businessActivityStatementMethods,
       businessActivityStatementStore,
+      propertyDevelopmentFundingWorksheetMethods,
+      propertyDevelopmentFundingWorksheetStore,
     ]
   );
 
@@ -92,7 +101,7 @@ export const FeasibilityTool = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../'),
+          onClick: () => navigate(-1),
         }}
       />
     </PageContainer>

@@ -12,7 +12,7 @@ export const OtherInputsForm = () => {
   const {
     control,
     formState: { errors },
-  } = useFormContext<PropertyDevelopmentFundingWorksheetSchemaType>();
+  } = useFormContext<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
 
   return (
     <>
@@ -21,13 +21,13 @@ export const OtherInputsForm = () => {
         <FieldWrapper
           fieldId={'sellingPercentage'}
           label={'Selling Costs'}
-          error={!!errors.sellingPercentage}
-          errorMessage={errors.sellingPercentage?.message}
+          error={!!errors.input?.sellingPercentage}
+          errorMessage={errors.input?.sellingPercentage?.message}
           renderField={(error) => (
             <PercentageField
               control={control}
-              id={`sellingPercentage`}
-              name={`sellingPercentage`}
+              id={`input.sellingPercentage`}
+              name={`input.sellingPercentage`}
               placeholder={'0.00'}
               error={error}
             />
@@ -37,13 +37,13 @@ export const OtherInputsForm = () => {
         <FieldWrapper
           fieldId={'totalPresales'}
           label={'Total Pre-Sales'}
-          error={!!errors.totalPresales}
-          errorMessage={errors.totalPresales?.message}
+          error={!!errors.input?.totalPresales}
+          errorMessage={errors.input?.totalPresales?.message}
           renderField={(error) => (
             <CurrencyField
               control={control}
-              id={`totalPresales`}
-              name={`totalPresales`}
+              id={`input.totalPresales`}
+              name={`input.totalPresales`}
               placeholder={'0.00'}
               error={error}
               decimalScale={2}
