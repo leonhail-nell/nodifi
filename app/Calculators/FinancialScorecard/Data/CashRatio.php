@@ -33,6 +33,10 @@ class CashRatio extends Data
             return 0;
         }
 
+        if ($period->operatingRevenue->isZero()) {
+            return 0;
+        }
+
         return $period->balanceSheet->accountsReceivable->toRational()
             ->dividedBy($period->operatingRevenue)
             ->multipliedBy($period->numberOfDays)
@@ -46,6 +50,10 @@ class CashRatio extends Data
             return 0;
         }
 
+        if ($period->costOfGoodsSold->isZero()) {
+            return 0;
+        }
+
         return $period->balanceSheet->inventory->toRational()
             ->dividedBy($period->costOfGoodsSold)
             ->multipliedBy($period->numberOfDays)
@@ -56,6 +64,10 @@ class CashRatio extends Data
     private static function payablesDays(Period $period): float
     {
         if (! $period->balanceSheet?->accountsPayable) {
+            return 0;
+        }
+
+        if ($period->costOfGoodsSold->isZero()) {
             return 0;
         }
 
