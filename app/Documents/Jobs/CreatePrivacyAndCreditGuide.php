@@ -55,9 +55,6 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         // Fill the privacy docx template
         $privacy = $privacyForApplicant($this->person);
 
-        // Fill the credit guide and quote docx
-        $creditGuide = $creditGuideAndQuote($this->person);
-
         // Upload both files to our box working directory
         $privacyFile = $box->uploadFromContent(
             "Privacy-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.pdf",
@@ -65,16 +62,25 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             $this->tempFolderId
         );
 
-        $creditGuideAndQuoteFile = $box->uploadFromContent(
-            "CreditGuideAndQuote-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.pdf",
-            $documents->generatePdf($creditGuide)->content(),
-            $this->tempFolderId
-        );
+        $fileIds = [$privacyFile->id];
+
+        // Fill the credit guide and quote docx
+        if ($this->application->isConsumer()) {
+            $creditGuide = $creditGuideAndQuote($this->person);
+
+            $creditGuideAndQuoteFile = $box->uploadFromContent(
+                "CreditGuideAndQuote-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.pdf",
+                $documents->generatePdf($creditGuide)->content(),
+                $this->tempFolderId
+            );
+
+            array_push($fileIds, $creditGuideAndQuoteFile->id);
+        }
 
         // Create a sign request for both files
         $signRequest = $box->createSignRequest(
             email: $this->privacyDisclosure->email,
-            fileIds: [$privacyFile->id, $creditGuideAndQuoteFile->id],
+            fileIds: $fileIds,
             destinationFolderId: $this->tempFolderId,
             externalId: $this->application->guid,
             recipients: [$this->application->owner?->email]

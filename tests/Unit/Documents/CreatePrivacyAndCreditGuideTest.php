@@ -17,6 +17,8 @@ use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
 use App\Documents\PrivacyDisclosure as DocumentsPrivacyDisclosure;
 use App\Models\Application\Application;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
@@ -269,5 +271,48 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         );
 
         CreatePrivacyAndCreditGuide::dispatch($application->primaryApplicant());
+    }
+
+    /** @test */
+    public function it_generates_privacy_template_only_for_commercial_application()
+    {
+        $this->freezeTime();
+
+        $application = Application::factory()->targetAssister()->create();
+        $application->loan()->save(
+            Loan::factory()->commercialEntity()->make()
+        );
+
+        $person = $application->people()->save(
+            Person::factory()->make()
+        );
+
+        $privacyDisclosure = $person->privacyDisclosures()->save(
+            PrivacyDisclosure::factory()->current()->make()
+        );
+
+        $signRequest = new SignRequest(
+            id: $this->faker->uuid,
+            url: $this->faker->url,
+            status: 'successful'
+        );
+
+        $this->mock(Box::class, function (MockInterface $mock) use ($application, $person, $signRequest, $privacyDisclosure) {
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$person->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$person->id}-{$privacyDisclosure->id}.pdf"]));
+            $mock->shouldNotReceive('uploadFromContent')->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$person->id}-{$privacyDisclosure->id}.pdf");
+
+            $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($person->privacyDisclosure->email, ['privacy-file-id'])->andReturn($signRequest);
+        });
+
+        CreatePrivacyAndCreditGuide::dispatch($person);
+
+        tap($privacyDisclosure->fresh(), function (PrivacyDisclosure $privacyDisclosure) use ($signRequest) {
+            $this->assertEquals($signRequest->id, $privacyDisclosure->document_id);
+            $this->assertEquals($signRequest->url, $privacyDisclosure->url);
+
+            $this->assertSame($privacyDisclosure->sent_at->toDateTimeString(), Date::now()->toDateTimeString());
+            $this->assertNull($privacyDisclosure->signed_at);
+            $this->assertFalse($privacyDisclosure->isSigned());
+        });
     }
 }
