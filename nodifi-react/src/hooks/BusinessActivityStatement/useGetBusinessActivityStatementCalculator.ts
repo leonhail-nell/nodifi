@@ -11,8 +11,7 @@ export const transformBusinessActivityStatmentCalculator = (
 ): BusinessActivityStatementCalculatorFormSchemaType => {
   return {
     type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
-    people: data.people || [],
-    businesses: data.businesses || [],
+    parties: data.parties || [],
     input: {
       name: data.input?.name,
       description: data.input?.description,

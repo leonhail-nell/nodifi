@@ -15,8 +15,7 @@ export const transformStatementOfPositionCalculator = (
 ): StatementOfPositionCalculatorFormSchemaType => {
   return {
     type: CalculatorsEnumsCalculatorType.StatementOfPosition,
-    people: data.people || [],
-    businesses: data.businesses || [],
+    parties: data.parties || [],
     input: {
       applicants: data.input?.applicants || [],
       nameOfApplicant: data.input?.applicants?.[0] ? data.input?.applicants?.[0]?.name : '',

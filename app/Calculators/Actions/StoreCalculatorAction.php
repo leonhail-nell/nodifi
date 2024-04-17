@@ -7,6 +7,7 @@ namespace App\Calculators\Actions;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Requests\StoreCalculatorRequest;
+use App\Enums\Kind;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 
@@ -22,8 +23,13 @@ class StoreCalculatorAction
         ]), function (Calculator $calculator) use ($request) {
             $calculator->save();
 
-            $calculator->people()->attach($request->input('people'));
-            $calculator->businesses()->attach($request->input('businesses'));
+            $calculator->people()->attach(
+                $request->collect('parties')->where('kind_id', Kind::Person->value)->pluck('id')
+            );
+
+            $calculator->businesses()->attach(
+                $request->collect('parties')->where('kind_id', Kind::Business->value)->pluck('id')
+            );
         });
     }
 }

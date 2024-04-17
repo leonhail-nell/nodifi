@@ -13,6 +13,7 @@ use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use Illuminate\Validation\NestedRules;
 use Illuminate\Validation\Rules\Enum;
 use Illuminate\Validation\Rules\In;
 use ReflectionEnum;
@@ -123,7 +124,7 @@ class FormRequestSchemaResolver
             ->merge($nestedProperties);
     }
 
-    private function resolvePropertyFromRules(string $name, array $rules, bool $required = null, bool $collection = false): ?Property
+    private function resolvePropertyFromRules(string $name, NestedRules|array $rules, bool $required = null, bool $collection = false): ?Property
     {
         $required = is_null($required) ? $this->rulesContains($rules, ['required']) : $required || $this->rulesContains($rules, ['required']);
 
@@ -192,8 +193,12 @@ class FormRequestSchemaResolver
         return $this->rulesContains($rules, [AcceptedEnum::class]);
     }
 
-    public function resolveNestedRule(string $name, array $rules): ?Property
+    public function resolveNestedRule(string $name, NestedRules|array $rules): ?Property
     {
+        if ($rules instanceof NestedRules) {
+            return null;
+        }
+
         $nestedName = Str::after($name, '.');
         $isCollection = Str::startsWith($nestedName, '*');
 
@@ -362,8 +367,12 @@ class FormRequestSchemaResolver
         return Str::after($sizeRule, ':');
     }
 
-    private function rulesContains(array $rules, array $contains): bool
+    private function rulesContains(NestedRules|array $rules, array $contains): bool
     {
+        if ($rules instanceof NestedRules) {
+            return false;
+        }
+
         return collect($contains)
             ->intersect(collect($rules)->map(fn ($r) => $this->normaliseRule($r)))
             ->isNotEmpty();

@@ -11,8 +11,7 @@ export const transformPropertyDevelopmentFundingWorksheetCalculator = (
 ): PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType => {
   return {
     type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
-    people: data.people || [],
-    businesses: data.businesses || [],
+    parties: data.parties || [],
     input: {
       ...data.input,
       businessId: data.input.businessId || '',

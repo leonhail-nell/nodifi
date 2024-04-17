@@ -13,16 +13,14 @@ import { z } from 'zod';
 
 export const propertyDevelopmentFundingWorksheetCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet),
-  people: z.array(
+  parties: z.array(
     z.object({
       id: z.string(),
+      kind: z.object({
+        id: z.string(),
+        name: z.string(),
+      }),
       name: z.string(),
-    })
-  ),
-  businesses: z.array(
-    z.object({
-      id: z.string(),
-      registeredBusinessName: z.string(),
     })
   ),
   input: propertyDevelopmentFundingWorksheetFormSchema,
@@ -46,8 +44,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
     resolver: zodResolver(propertyDevelopmentFundingWorksheetCalculatorFormSchema),
     defaultValues: {
       type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
-      people: [],
-      businesses: [],
+      parties: [],
       input: {
         businessId: '',
         calculatorName: '',
@@ -136,8 +133,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
       ? {
           values: {
             type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
-            people: data?.people || [],
-            businesses: data?.businesses || [],
+            parties: data?.parties || [],
             input: {
               ...data?.input,
               properties: [...data.input.properties, { typeOfProperty: '', units: '', unitValue: '' }],

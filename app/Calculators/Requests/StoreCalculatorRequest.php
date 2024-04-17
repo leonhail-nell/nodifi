@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\Requests;
 
 use App\Calculators\Enums\CalculatorType;
+use App\Enums\Kind;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
 use App\OpenApi\Builders\PropertiesBuilder;
@@ -13,6 +14,7 @@ use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
@@ -36,24 +38,25 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'sometimes',
                 'array',
             ],
-            'people' => [
+            'parties:kind_id,id' => [
                 'array',
                 'nullable',
                 'sometimes',
             ],
-            'people.*' => [
-                'integer',
-                Rule::exists(Person::class, 'id')->where('application_id', $this->application?->id),
+            'parties.*.kind_id' => [
+                Rule::enum(Kind::class),
             ],
-            'businesses' => [
-                'array',
-                'nullable',
-                'sometimes',
-            ],
-            'businesses.*' => [
-                'integer',
-                Rule::exists(Business::class, 'id')->where('application_id', $this->application?->id),
-            ],
+            'parties.*.id' => Rule::forEach(function (string|null $value, string $attribute, array $data) {
+                $position = Str::of($attribute)->beforeLast('.');
+
+                return [
+                    'integer',
+                    (match ($data["{$position}.kind_id"]) {
+                        Kind::Business->value => Rule::exists(Business::class),
+                        Kind::Person->value => Rule::exists(Person::class),
+                    })->where('application_id', $this->application->id),
+                ];
+            }),
         ];
     }
 

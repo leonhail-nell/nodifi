@@ -1,4 +1,5 @@
 import { useHttpClientContext } from '@/providers';
+import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { useMutation } from '@tanstack/react-query';
 import { mapWithIndexAndFilterInvalidRows } from './usePropertyDevelopmentFundingWorksheet';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
@@ -20,8 +21,7 @@ export const useCreatePropertyDevelopmentFundingWorksheetCalculator = () => {
           ...data?.input,
           properties: [...mapWithIndexAndFilterInvalidRows(data?.input?.properties)],
         },
-        people: data?.people.map((person) => person.id),
-        businesses: [...(data?.businesses.map((business) => business.id) ?? []), data?.input?.businessId],
+        parties: [{ id: data?.input?.businessId, kind_id: NodifiEnumKindsBusiness.Business }],
       }),
   });
 };

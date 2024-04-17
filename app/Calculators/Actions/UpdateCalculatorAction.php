@@ -6,6 +6,7 @@ namespace App\Calculators\Actions;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Requests\UpdateCalculatorRequest;
+use App\Enums\Kind;
 use App\Models\Application\Calculator;
 
 class UpdateCalculatorAction
@@ -18,8 +19,13 @@ class UpdateCalculatorAction
             'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $calculator->type) ?: $calculator->input,
         ]);
 
-        $calculator->people()->sync($request->input('people') ?: []);
-        $calculator->businesses()->sync($request->input('businesses') ?: []);
+        $calculator->people()->sync(
+            $request->collect('parties')->where('kind_id', Kind::Person->value)->pluck('id')
+        );
+
+        $calculator->businesses()->sync(
+            $request->collect('parties')->where('kind_id', Kind::Business->value)->pluck('id')
+        );
 
         $calculator->save();
 

@@ -11,16 +11,14 @@ import { useGetStatementOfPositionCalculator } from './useGetStatementOfPosition
 
 export const statementOfPositionCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),
-  people: z.array(
+  parties: z.array(
     z.object({
       id: z.string(),
+      kind: z.object({
+        id: z.string(),
+        name: z.string(),
+      }),
       name: z.string(),
-    })
-  ),
-  businesses: z.array(
-    z.object({
-      id: z.string(),
-      registeredBusinessName: z.string(),
     })
   ),
   input: statementOfPositionFormSchema,
@@ -40,8 +38,7 @@ export const useStatementOfPositionForm = () => {
     resolver: zodResolver(statementOfPositionCalculatorFormSchema),
     defaultValues: {
       type: CalculatorsEnumsCalculatorType.StatementOfPosition,
-      people: [],
-      businesses: [],
+      parties: [],
       input: {
         applicants: [],
         nameOfApplicant: '',
@@ -68,8 +65,7 @@ export const useStatementOfPositionForm = () => {
       ? {
           values: {
             type: CalculatorsEnumsCalculatorType.StatementOfPosition,
-            people: data?.people || [],
-            businesses: data?.businesses || [],
+            parties: data?.parties || [],
             input: {
               applicants: data.input.applicants || [],
               nameOfApplicant: data.input.applicants[0]?.name || '',

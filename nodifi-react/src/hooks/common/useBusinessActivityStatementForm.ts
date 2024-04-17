@@ -15,16 +15,14 @@ import {
 
 export const businessActivityStatementCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.BusinessActivityStatement),
-  people: z.array(
+  parties: z.array(
     z.object({
       id: z.string(),
+      kind: z.object({
+        id: z.string(),
+        name: z.string(),
+      }),
       name: z.string(),
-    })
-  ),
-  businesses: z.array(
-    z.object({
-      id: z.string(),
-      registeredBusinessName: z.string(),
     })
   ),
   input: businessActivityStatementFormSchema,
@@ -51,8 +49,7 @@ export const useBusinessActivityStatementForm = () => {
     resolver: zodResolver(businessActivityStatementCalculatorFormSchema),
     defaultValues: {
       type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
-      people: [],
-      businesses: [],
+      parties: [],
       input: {
         name: '',
         description: '',
@@ -73,8 +70,7 @@ export const useBusinessActivityStatementForm = () => {
       ? {
           values: {
             type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
-            people: data?.people || [],
-            businesses: data?.businesses || [],
+            parties: data?.parties || [],
             input: data?.input,
           },
         }

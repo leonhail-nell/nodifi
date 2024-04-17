@@ -17,8 +17,7 @@ export const useEditBusinessActivityStatementCalculator = () => {
     }) =>
       client.patch(`applications/${application}/forms/calculators/${calculator}`, {
         ...data,
-        people: data?.people.map((person) => person.id),
-        businesses: data?.businesses.map((business) => business.id),
+        parties: data?.parties.map((party) => party.id),
       }),
   });
 };
