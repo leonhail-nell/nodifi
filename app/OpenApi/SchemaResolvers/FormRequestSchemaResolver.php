@@ -57,7 +57,7 @@ class FormRequestSchemaResolver
      */
     private function getRulesFromRequestClass(string $class): Collection
     {
-        $request = app($class);
+        $request = new $class;
 
         return collect($request->rules())
             ->map(fn ($value) => (is_string($value)) ? explode('|', $value) : $value);

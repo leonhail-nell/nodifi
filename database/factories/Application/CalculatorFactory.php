@@ -5,6 +5,9 @@ namespace Database\Factories\Application;
 use App\Calculators\Data\Bas\BasCalculatorInput;
 use App\Calculators\Data\Bas\FiscalQuarter;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecard\Enums\DataType;
+use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Models\Application\Application;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
@@ -39,5 +42,51 @@ class CalculatorFactory extends Factory
                 ])
             ),
         ];
+    }
+
+    public function financialScorecard(): static
+    {
+        return $this->state([
+            'type' => CalculatorType::FinancialScorecard,
+            'application_id' => Application::factory(),
+            'input' => Scorecard::from([
+                'businessName' => "Ben's Crayon Emporium",
+                'businessId' => 'something maybe an abn?',
+                'numberOfPeriods' => '1',
+                'periodType' => PeriodType::Financial->value,
+                'periods' => [
+                    [
+                        'year' => '2021',
+                        'dataType' => DataType::Draft->value,
+                        'numberOfMonths' => '12',
+                        'operatingRevenue' => 5_000_000,
+                        'costOfGoodsSold' => 1_475_000,
+                        'netProfitBeforeTax' => 780_000,
+                        'taxPaid' => 175_000,
+                        'interestPaid' => 82_000,
+                        'depreciationAmount' => 12_544,
+                        'totalIncomeExpenseAdjustments' => -23_000,
+                        'ownersSalaryAdjustments' => -150_000,
+                        'dividends' => 125_000,
+                        'balanceSheet' => [
+                            'numberOfMonths' => '12',
+                            'cash' => 56_338,
+                            'accountsReceivable' => 410_000,
+                            'inventory' => 230_000,
+                            'fixedAssets' => 45_000,
+                            'totalAssets' => 3_371_082,
+                            'totalCurrentAssets' => 800_000,
+                            'accountsPayable' => 275_000,
+                            'totalLiabilities' => 2_800_000,
+                            'totalCurrentLiabilities' => 425_000,
+                        ],
+                        'lending' => [
+                            'currentLoans' => 100_000,
+                            'nonCurrentLoans' => 1_800_000,
+                        ],
+                    ],
+                ],
+            ]),
+        ]);
     }
 }

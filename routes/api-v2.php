@@ -44,6 +44,7 @@ use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
 use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
+use App\Http\Controllers\Api\Calculators\FinancialAnalysisController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTargetController;
@@ -202,6 +203,12 @@ Route::middleware([
                 ->name('financial-scorecard');
             Route::post('financial-scorecard/annualise', AnnualiseFinancialPeriodController::class)
                 ->name('annualise-financial-period');
+            Route::post('financial-scorecard/{calculator}/analysis', [FinancialAnalysisController::class, 'create'])
+                ->name('financial-analysis.store');
+            Route::get('financial-scorecard/{calculator}/analysis/{analysis}', [FinancialAnalysisController::class, 'show'])
+                ->name('financial-analysis.show');
+            Route::patch('financial-scorecard/{calculator}/analysis/{analysis}', [FinancialAnalysisController::class, 'update'])
+                ->name('financial-analysis.update');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

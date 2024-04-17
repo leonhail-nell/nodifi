@@ -14,8 +14,11 @@ class ListQuotesRequest extends ListApplicationsRequest implements HasOpenApiSch
 {
     use ResolvesOpenApiParameters;
 
-    public function __construct(private UserAccessible $userAccessible)
+    private UserAccessible $userAccessible;
+
+    public function __construct()
     {
+        $this->userAccessible = app(UserAccessible::class);
     }
 
     public function rules(): array

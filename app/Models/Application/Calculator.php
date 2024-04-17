@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
@@ -33,6 +34,11 @@ class Calculator extends Model
     ];
 
     protected $guarded = [];
+
+    public function analysis(): HasOne
+    {
+        return $this->hasOne(FinancialAnalysis::class);
+    }
 
     public function application(): BelongsTo
     {
