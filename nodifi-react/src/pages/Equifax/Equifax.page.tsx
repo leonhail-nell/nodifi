@@ -7,16 +7,19 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { LenderResultsLogo, Modal } from '@/constants';
+import { EquifaxTabs, LenderResultsLogo, Modal } from '@/constants';
 import { useEquifaxCheck, useEquifaxEnable, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EquifaxThemeProvider } from '@/themes';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Box, Button, Stack, Tab, Typography } from '@mui/material';
 import { SyntheticEvent, useCallback, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 export const EquifaxPage = () => {
-  const [tabValue, setTabValue] = useState('1');
+  const location = useLocation();
+  const { state } = location;
+  const [tabValue, setTabValue] = useState(state?.tab ?? EquifaxTabs.AvailableReports);
   const [open, close] = useModal(Modal.EquifaxEnableIntegrationModal);
   const { data: equifaxCheck, isSuccess: isEquifaxCheckSuccess } = useEquifaxCheck();
   const enableEquifax = useEquifaxEnable();
@@ -56,15 +59,15 @@ export const EquifaxPage = () => {
           <Stack>
             <TabContext value={tabValue}>
               <TabList onChange={handleChangeTab}>
-                <Tab label="Available Reports" value="1" />
-                <Tab label="Report History" value="2" />
+                <Tab label="Available Reports" value={EquifaxTabs.AvailableReports} />
+                <Tab label="Report History" value={EquifaxTabs.ReportHistory} />
               </TabList>
-              <TabPanel value="1" sx={{ padding: 0 }}>
+              <TabPanel value={EquifaxTabs.AvailableReports} sx={{ padding: 0 }}>
                 <Stack pt={2}>
                   <EquifaxReportCards canUseEquifax={canUseEquifax} />
                 </Stack>
               </TabPanel>
-              <TabPanel value="2" sx={{ padding: 0 }}>
+              <TabPanel value={EquifaxTabs.ReportHistory} sx={{ padding: 0 }}>
                 <EquifaxReportIndex />
               </TabPanel>
             </TabContext>

@@ -8,7 +8,7 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { EQUIFAX_DEFAULT_ERROR_CODE } from '@/constants';
+import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetScoreSeekerReport } from '@/hooks';
 import { EquifaxEnumsStatus } from '@/types/enums';
 import { useEffect, useState } from 'react';
@@ -33,7 +33,10 @@ export const EquifaxScoreSeekerReportPage = () => {
   return (
     <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
+        <NavigationBack
+          label="Equifax Reports"
+          buttonProps={{ onClick: () => navigate(`/equifax`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
+        />
         <PageTitle title={'Score Seeker Report'} />
       </PageHeader>
       {!isFetching && (

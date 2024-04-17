@@ -158,3 +158,8 @@ export const equifaxCountryCodeOptions = [
   { value: EquifaxEnumsFormRequestCountryCodeType.Australia, label: 'Australia' },
   { value: EquifaxEnumsFormRequestCountryCodeType.NewZealand, label: 'New Zealand' },
 ];
+
+export const EquifaxTabs = {
+  AvailableReports: '1',
+  ReportHistory: '2',
+};

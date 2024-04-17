@@ -8,7 +8,7 @@ import {
   PageTitle,
   PdfEmbed,
 } from '@/components';
-import { EQUIFAX_DEFAULT_ERROR_CODE } from '@/constants';
+import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetApplyReport } from '@/hooks';
 import { EquifaxEnumsStatus } from '@/types/enums';
 import { useEffect, useState } from 'react';
@@ -33,7 +33,10 @@ export const EquifaxApplyReportPage = () => {
   return (
     <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
+        <NavigationBack
+          label="Equifax Reports"
+          buttonProps={{ onClick: () => navigate(`/equifax`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
+        />
         <PageTitle title={'Equifax Apply Report'} />
       </PageHeader>
       {!isFetching && (
