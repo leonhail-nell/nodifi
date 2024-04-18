@@ -1,0 +1,72 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios;
+
+use App\Data\Data;
+use Illuminate\Support\Collection;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
+
+class ServicingRatios extends Data
+{
+    public function __construct(
+        /** @var string[] $years */
+        public array $years,
+        #[DataCollectionOf(ServicingRatioData::class)]
+        public DataCollection $data,
+    ) {
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ExistingServicingRatios>  $existingServicingRatios
+     * @param  string[]  $years
+     */
+    public static function fromExistingServicingRatios(Collection $existingServicingRatios, array $years): self
+    {
+        return new static(
+            years: $years,
+            data: ServicingRatioData::collection([
+                ServicingRatioData::from(
+                    $existingServicingRatios->map->debtToEbitdao,
+                    $years,
+                    ServicingRatioData::EBITDAO_DEBT
+                ),
+                ServicingRatioData::from(
+                    $existingServicingRatios->map->debtServiceCover,
+                    $years,
+                    ServicingRatioData::SERVICE_DEBT
+                ),
+                ServicingRatioData::from(
+                    $existingServicingRatios->map->interestCover,
+                    $years,
+                    ServicingRatioData::INTEREST_DEBT
+                ),
+            ]),
+        );
+    }
+
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedServicingRatios>  $proposedServicingRatios
+     * @param  string[]  $years
+     */
+    public static function fromProposedServicingRatios(Collection $proposedServicingRatios, array $years): self
+    {
+        return new static(
+            years: $years,
+            data: ServicingRatioData::collection([
+                ServicingRatioData::from(
+                    $proposedServicingRatios->map->debtToEbitdao,
+                    $years,
+                    ServicingRatioData::EBITDAO_DEBT
+                ),
+                ServicingRatioData::from(
+                    $proposedServicingRatios->map->debtServiceCover,
+                    $years,
+                    ServicingRatioData::SERVICE_DEBT
+                ),
+            ]),
+        );
+    }
+}

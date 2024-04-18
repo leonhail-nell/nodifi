@@ -112,6 +112,7 @@ Route::middleware([
                     Route::post('/{commercialScenario:id}/duplicate', CommercialScenarios\DuplicateScenarioController::class)->name('duplicate');
                     Route::get('{commercialScenario:id}/available-scorecards', CommercialScenarios\GetAvailableScorecardsController::class)->name('available-scorecards');
                     Route::get('{commercialScenario:id}/available-businesses', CommercialScenarios\GetAvailableBusinessesForScenarioEntity::class)->name('available-businesses');
+                    Route::post('{commercialScenario:id}/calculate-debt-servicing', CommercialScenarios\CalculateDebtServicingRatiosController::class)->name('calculate-debt-servicing');
 
                     Route::prefix('/{commercialScenario:id}/commercial-scenario-entities')->name('commercial-scenario-entities.')->group(function () {
                         Route::post('/', CommercialScenarios\CreateScenarioEntityController::class)->name('store');

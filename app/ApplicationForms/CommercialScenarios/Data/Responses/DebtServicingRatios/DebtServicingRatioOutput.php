@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios;
+
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\AvailableServicing;
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios;
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period;
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
+use App\Data\Data;
+use Illuminate\Support\Collection;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
+
+class DebtServicingRatioOutput extends Data
+{
+    public function __construct(
+        public ServicingRatios $existingServicingRatios,
+        #[DataCollectionOf(ServicingExercise::class)]
+        public DataCollection $servicingExercise,
+        public ServicingRatios $proposedServicingRatios,
+    ) {
+    }
+
+    public static function fromDebtServicingRatios(DebtServicingRatios $debtServicingRatio): self
+    {
+        $years = $debtServicingRatio
+            ->years->toCollection()
+            ->map->year
+            ->toArray();
+
+        $debtServicingPeriods = $debtServicingRatio
+            ->years->toCollection();
+
+        $availableServicingByBusiness = $debtServicingPeriods
+            ->flatMap(fn (Period $period) => $period->availableServicings->toCollection())
+            ->groupBy(fn (AvailableServicing $availableServicing) => $availableServicing->name)
+            ->values();
+
+        return new static(
+            existingServicingRatios: ServicingRatios::from($debtServicingPeriods->map->existingServicingRatio, $years),
+            servicingExercise: ServicingExercise::collection([
+                ...$availableServicingByBusiness->map(
+                    fn (Collection $availableServicings) => ServicingExercise::from($availableServicings, $years)
+                ),
+                ServicingExercise::from($debtServicingPeriods->map->totalAvailableForServicing, $years, ServicingExercise::AVAILABLE_SERVICING),
+                ...$debtServicingRatio->proposedCommitments->map(
+                    fn (ProposedCommitment $proposedCommitment) => ServicingExercise::from($proposedCommitment, $years)
+                ),
+                ServicingExercise::from($debtServicingPeriods->map->totalCommitments, $years, ServicingExercise::TOTAL_COMMITMENTS),
+                ServicingExercise::from($debtServicingPeriods->map->surplusOrDeficit, $years, ServicingExercise::SURPLUS_CALCULATION),
+            ]),
+            proposedServicingRatios: ServicingRatios::fromProposedServicingRatios($debtServicingPeriods->map->proposedServicingRatio, $years),
+        );
+    }
+}

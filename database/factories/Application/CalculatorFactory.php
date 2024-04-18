@@ -14,7 +14,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Calculator>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\Calculator>
  */
 class CalculatorFactory extends Factory
 {
@@ -49,9 +49,9 @@ class CalculatorFactory extends Factory
         return $this->state([
             'type' => CalculatorType::FinancialScorecard,
             'input' => Scorecard::from([
-                'businessName' => "Ben's Crayon Emporium",
+                'businessName' => $this->faker->company(),
                 'businessId' => 'something maybe an abn?',
-                'numberOfPeriods' => '1',
+                'numberOfPeriods' => '2',
                 'periodType' => PeriodType::Financial->value,
                 'periods' => [
                     [
@@ -73,6 +73,36 @@ class CalculatorFactory extends Factory
                             'accountsReceivable' => 410_000,
                             'inventory' => 230_000,
                             'fixedAssets' => 45_000,
+                            'totalAssets' => 3_371_082,
+                            'totalCurrentAssets' => 800_000,
+                            'accountsPayable' => 275_000,
+                            'totalLiabilities' => 2_800_000,
+                            'totalCurrentLiabilities' => 425_000,
+                        ],
+                        'lending' => [
+                            'currentLoans' => 100_000,
+                            'nonCurrentLoans' => 1_800_000,
+                        ],
+                    ],
+                    [
+                        'year' => '2022',
+                        'dataType' => DataType::Draft->value,
+                        'numberOfMonths' => '12',
+                        'operatingRevenue' => 4_000_000,
+                        'costOfGoodsSold' => 2_475_000,
+                        'netProfitBeforeTax' => 980_000,
+                        'taxPaid' => 175_000,
+                        'interestPaid' => 84_000,
+                        'depreciationAmount' => 22_544,
+                        'totalIncomeExpenseAdjustments' => -23_000,
+                        'ownersSalaryAdjustments' => -150_000,
+                        'dividends' => 125_000,
+                        'balanceSheet' => [
+                            'numberOfMonths' => '12',
+                            'cash' => 56_338,
+                            'accountsReceivable' => 410_000,
+                            'inventory' => 230_000,
+                            'fixedAssets' => 65_000,
                             'totalAssets' => 3_371_082,
                             'totalCurrentAssets' => 800_000,
                             'accountsPayable' => 275_000,

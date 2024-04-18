@@ -1,0 +1,36 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios;
+
+use App\Calculators\FinancialScorecard\Data\Period;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Data\Data;
+use App\Nodifi\Money\Money;
+
+class AvailableServicing extends Data
+{
+    public function __construct(
+        public string $name,
+        public Money $netProfitBeforeTax,
+        public Money $depreciation,
+        public Money $interest,
+        public Money $ownersSalaryAdjustments,
+    ) {
+    }
+
+    public static function fromScorecardAndYear(Scorecard $scorecard, string $year): self
+    {
+        /** @var \App\Calculators\FinancialScorecard\Data\Period $period */
+        $period = $scorecard->periods->first(fn (Period $period) => $period->year === $year);
+
+        return new static(
+            name: $scorecard->businessName,
+            netProfitBeforeTax: $period->netProfitBeforeTax,
+            depreciation: $period->depreciationAmount,
+            interest: $period->interestPaid,
+            ownersSalaryAdjustments: $period->ownersSalaryAdjustments,
+        );
+    }
+}

@@ -88,11 +88,18 @@ class Calculator extends Model
             ->whereDoesntHave('people');
     }
 
-    public function scopeForBusinesses(Builder $query, Business ...$businesses)
+    public function scopeForBusinesses(Builder $query, Business|string ...$businesses)
     {
+        $isBusinessArray = ! empty($businesses) && $businesses[0] instanceof Business;
+
         $query->whereHas(
             'businesses',
-            fn (Builder $query) => $query->whereIn('calculatable_id', collect($businesses)->pluck('id'))
+            fn (Builder $query) => $query->whereIn(
+                'calculatable_id',
+                $isBusinessArray
+                    ? collect($businesses)->pluck('id')
+                    : $businesses
+            )
         );
     }
 
