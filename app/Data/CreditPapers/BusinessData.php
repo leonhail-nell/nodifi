@@ -11,9 +11,9 @@ class BusinessData extends Data
 {
     public function __construct(
         public string $id,
-        public bool $details = false,
-        public bool $financialScorecard = false,
-        public bool $financialAnalysis = false,
+        public bool $details = true,
+        public bool $financialScorecard = true,
+        public bool $financialAnalysis = true,
     ) {
     }
 

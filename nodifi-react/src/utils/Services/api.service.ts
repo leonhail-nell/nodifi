@@ -42,6 +42,10 @@ export class NodifiClient implements HttpClientInterface {
     return await this.request<ResponsePayload, RequestPayload>('patch', endpoint, undefined, data);
   }
 
+  public async put<ResponsePayload, RequestPayload>(endpoint: string, data?: RequestPayload): Promise<ResponsePayload> {
+    return await this.request<ResponsePayload, RequestPayload>('put', endpoint, undefined, data);
+  }
+
   public async delete<ResponsePayload, RequestPayload>(
     endpoint: string,
     data?: RequestPayload

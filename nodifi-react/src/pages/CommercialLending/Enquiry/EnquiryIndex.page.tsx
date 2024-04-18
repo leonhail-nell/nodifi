@@ -54,7 +54,7 @@ export const EnquiryIndex = () => {
 
   const handleNext = useCallback(() => {
     methods.handleSubmit((enquiry: EnquiryFormSchemaType) => {
-      updateEnquiry.mutate(enquiry, { onSuccess: () => navigate(`../discovery`, { relative: 'path' }) });
+      updateEnquiry.mutate(enquiry, { onSuccess: () => navigate(`../discovery`) });
     })();
   }, [navigate, methods, updateEnquiry]);
 

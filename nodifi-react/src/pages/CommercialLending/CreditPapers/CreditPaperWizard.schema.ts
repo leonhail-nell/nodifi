@@ -30,17 +30,17 @@ export const creditPaperWizardSchema = z.object({
         name: z.string(),
         details: z.boolean(),
         financialScorecard: z.boolean(),
-        annualisedData: z.boolean(),
         financialAnalysis: z.boolean(),
       })
     ),
     includeScenario: z.boolean(),
-    scenario: z.string(),
+    scenario: z.string().nullable(),
     servicing: z.boolean(),
     commentary: z.boolean(),
   }),
   annexures: z.object({
-    feasibility: z.array(z.string()),
+    businessFeasibilities: z.array(z.string()),
+    personFeasibilities: z.array(z.string()),
     peopleDetails: z.array(
       z.object({
         name: z.string(),

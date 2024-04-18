@@ -1,0 +1,13 @@
+import { useHttpClientContext } from '@/providers';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+export const useDeleteCreditPaper = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ application, creditPaper }: { application?: string; creditPaper: string }) =>
+      client.delete(`applications/${application}/forms/credit-papers/${creditPaper}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useCreditPapers'] }),
+  });
+};

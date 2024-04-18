@@ -10,10 +10,10 @@ class StructureData extends Data
 {
     public function __construct(
         public bool $hasConsolidatedGroup,
-        public bool $scorecard = false,
-        public bool $annualisedDataComments = false,
-        public bool $financialAnalysis = false,
-        public bool $treeStructure = false,
+        public bool $scorecard = true,
+        public bool $annualisedDataComments = true,
+        public bool $financialAnalysis = true,
+        public bool $treeStructure = true,
     ) {
     }
 }

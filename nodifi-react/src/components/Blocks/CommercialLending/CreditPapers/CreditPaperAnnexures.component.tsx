@@ -85,22 +85,44 @@ export const CreditPaperAnnexures = () => {
     name: 'annexures.peopleDetails',
   });
 
-  const feasibility = watch('annexures.feasibility');
+  const businessFeasibilities = watch('annexures.businessFeasibilities');
+  const personFeasibilities = watch('annexures.personFeasibilities');
 
-  const isSelected = useCallback((id: string) => feasibility.indexOf(id) !== -1, [feasibility]);
+  const isBusinessSelected = useCallback(
+    (id: string) => businessFeasibilities.indexOf(id) !== -1,
+    [businessFeasibilities]
+  );
 
-  const handleClickRow = useCallback(
+  const isPersonSelected = useCallback((id: string) => personFeasibilities.indexOf(id) !== -1, [personFeasibilities]);
+
+  const handleClickBusinessRow = useCallback(
     (calculator: string) => {
       setValue(
-        'annexures.feasibility',
-        isSelected(calculator) ? feasibility.filter((id) => id !== calculator) : [...feasibility, calculator]
+        'annexures.businessFeasibilities',
+        isBusinessSelected(calculator)
+          ? businessFeasibilities.filter((id) => id !== calculator)
+          : [...businessFeasibilities, calculator]
       );
     },
-    [feasibility, isSelected, setValue]
+    [businessFeasibilities, isBusinessSelected, setValue]
+  );
+
+  const handleClickPersonRow = useCallback(
+    (calculator: string) => {
+      setValue(
+        'annexures.personFeasibilities',
+        isPersonSelected(calculator)
+          ? personFeasibilities.filter((id) => id !== calculator)
+          : [...personFeasibilities, calculator]
+      );
+    },
+    [personFeasibilities, isPersonSelected, setValue]
   );
 
   // Register field that does that have a physical input
-  register('annexures.feasibility');
+  register('annexures.businessFeasibilities');
+
+  register('annexures.personFeasibilities');
 
   return (
     <Stack spacing={2}>
@@ -126,9 +148,9 @@ export const CreditPaperAnnexures = () => {
                   </TableCell>
                 </TableRow>
                 {business.calculators.map((calculator) => (
-                  <TableRow key={calculator.id} onClick={() => handleClickRow(calculator.id)}>
+                  <TableRow key={calculator.id} onClick={() => handleClickBusinessRow(calculator.id)}>
                     <TableCell>
-                      <Checkbox size={'small'} checked={isSelected(calculator.id)} />
+                      <Checkbox size={'small'} checked={isBusinessSelected(calculator.id)} />
                       {calculator.name}
                     </TableCell>
                     <TableCell>{calculator.description}</TableCell>
@@ -161,9 +183,9 @@ export const CreditPaperAnnexures = () => {
                   </TableCell>
                 </TableRow>
                 {people.calculators.map((calculator) => (
-                  <TableRow key={calculator.id} onClick={() => handleClickRow(calculator.id)}>
+                  <TableRow key={calculator.id} onClick={() => handleClickPersonRow(calculator.id)}>
                     <TableCell>
-                      <Checkbox size={'small'} checked={isSelected(calculator.id)} />
+                      <Checkbox size={'small'} checked={isPersonSelected(calculator.id)} />
                       {calculator.name}
                     </TableCell>
                     <TableCell>{calculator.description}</TableCell>

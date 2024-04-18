@@ -10,10 +10,10 @@ use App\Models\Application\CommercialScenario;
 class ProposedScenarioData extends Data
 {
     public function __construct(
-        public bool $includeScenario = false,
+        public bool $includeScenario = true,
         public ?string $id = null,
-        public bool $servicing = false,
-        public bool $commentary = false,
+        public bool $servicing = true,
+        public bool $commentary = true,
     ) {
     }
 

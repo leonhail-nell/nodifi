@@ -1,11 +1,15 @@
 import { CheckboxField, FieldWrapper } from '@/components';
+import { useScenarios } from '@/hooks';
 import { CreditPaperWizardSchemaType } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.schema';
 import { Autocomplete, Divider, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import { useFieldArray, useFormContext } from 'react-hook-form';
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
 export const CreditPaperBusinessAndFacilityDetails = () => {
   const { watch, control } = useFormContext<CreditPaperWizardSchemaType>();
+  const { application } = useParams();
+  const scenarios = useScenarios(application);
 
   const { fields: businessFields } = useFieldArray({
     control,
@@ -90,16 +94,6 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
             />
 
             <FormControlLabel
-              label={'Annualised Data'}
-              control={
-                <CheckboxField
-                  control={control}
-                  name={`businessAndFacilityDetails.businessDetails.${index}.annualisedData`}
-                />
-              }
-            />
-
-            <FormControlLabel
               label={'Financial Analysis'}
               control={
                 <CheckboxField
@@ -129,12 +123,22 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
               label={'Scenario'}
               fieldId={'scenario'}
               renderField={() => (
-                <Autocomplete
-                  sx={{ maxWidth: 335 }}
-                  size={'small'}
-                  // TODO: Add scenarios as options
-                  options={['Scenario 1', 'Scenario 2']}
-                  renderInput={(params) => <TextField {...params} id={'scenario'} size={'small'} />}
+                <Controller
+                  control={control}
+                  name={'businessAndFacilityDetails.scenario'}
+                  render={({ field: { onChange, ref, value, ...field } }) => (
+                    <Autocomplete
+                      {...field}
+                      sx={{ maxWidth: 335 }}
+                      size={'small'}
+                      getOptionLabel={(option) => option.name}
+                      isOptionEqualToValue={(option, value) => option.id === value.id}
+                      options={scenarios.data || []}
+                      value={scenarios.data?.find((scenario) => scenario.id === value) || null}
+                      onChange={(_, data) => onChange(data?.id || '')}
+                      renderInput={(params) => <TextField {...params} id={'scenario'} size={'small'} inputRef={ref} />}
+                    />
+                  )}
                 />
               )}
             />

@@ -10,15 +10,18 @@ import {
   PageTitle,
   Steps,
 } from '@/components';
-import { useStepper } from '@/hooks';
+import { useCompleteCreditPaper, useCreditPaper, useStepper } from '@/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { CreditPaperWizardSchemaType, creditPaperWizardSchema } from './CreditPaperWizard.schema';
 
 export const CreditPaperWizard = (): ReactElement => {
   const navigate = useNavigate();
+  const { application, creditPaper: creditPaperId } = useParams();
+  const creditPaper = useCreditPaper(application, creditPaperId);
+  const { mutate: completeCreditPaper } = useCompleteCreditPaper();
 
   const methods = useForm<CreditPaperWizardSchemaType>({
     resolver: zodResolver(creditPaperWizardSchema),
@@ -50,14 +53,12 @@ export const CreditPaperWizard = (): ReactElement => {
             name: 'Business 1',
             details: true,
             financialScorecard: true,
-            annualisedData: true,
             financialAnalysis: true,
           },
           {
             name: 'Business 2',
             details: true,
             financialScorecard: true,
-            annualisedData: true,
             financialAnalysis: true,
           },
         ],
@@ -67,7 +68,8 @@ export const CreditPaperWizard = (): ReactElement => {
         commentary: true,
       },
       annexures: {
-        feasibility: [],
+        businessFeasibilities: [],
+        personFeasibilities: [],
         peopleDetails: [
           {
             personalDetails: true,
@@ -80,6 +82,7 @@ export const CreditPaperWizard = (): ReactElement => {
         ],
       },
     },
+    ...(creditPaper.isSuccess && { values: creditPaper.data }),
   });
 
   type Step = {
@@ -100,6 +103,10 @@ export const CreditPaperWizard = (): ReactElement => {
   type CreateCreditPaperWizardStepper = {
     [Key in CreateCreditPaperStepsType]: Step;
   };
+
+  const handleComplete = useCallback(() => {
+    completeCreditPaper({ application, creditPaper: creditPaperId });
+  }, [application, completeCreditPaper, creditPaperId]);
 
   const stepper = useStepper<CreateCreditPaperWizardStepper>({
     documentSetup: {
@@ -152,7 +159,7 @@ export const CreditPaperWizard = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: stepper.current.nextLabel ?? 'Next',
-          onClick: stepper.goToNext,
+          onClick: stepper.isLast ? handleComplete : stepper.goToNext,
         }}
         {...(stepper.isLast && {
           secondaryAction: {

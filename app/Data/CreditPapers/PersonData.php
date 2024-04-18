@@ -11,12 +11,12 @@ class PersonData extends Data
 {
     public function __construct(
         public string $id,
-        public bool $personalDetails = false,
-        public bool $idInformation = false,
-        public bool $creditInformation = false,
-        public bool $addressHistory = false,
-        public bool $assetsAndLiabilities = false,
-        public bool $generalExpenses = false,
+        public bool $personalDetails = true,
+        public bool $idInformation = true,
+        public bool $creditInformation = true,
+        public bool $addressHistory = true,
+        public bool $assetsAndLiabilities = true,
+        public bool $generalExpenses = true,
     ) {
     }
 

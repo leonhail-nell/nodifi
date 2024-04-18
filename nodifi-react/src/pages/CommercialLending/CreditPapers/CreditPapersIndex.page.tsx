@@ -1,12 +1,7 @@
 import { ActionsMenu, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import {
-  Add,
-  ContentCopyOutlined,
-  DeleteOutlined,
-  DownloadOutlined,
-  EditOutlined,
-  VisibilityOutlined,
-} from '@mui/icons-material';
+import { useCreateCreditPaper, useCreditPapers, useDeleteCreditPaper } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { Add, DeleteOutlined, DownloadOutlined, EditOutlined, VisibilityOutlined } from '@mui/icons-material';
 import {
   Chip,
   Stack,
@@ -19,58 +14,74 @@ import {
   Typography,
 } from '@mui/material';
 import { ReactElement, useCallback, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const CreditPapersIndex = (): ReactElement => {
   const navigate = useNavigate();
+  const { application } = useParams();
+  const creditPapers = useCreditPapers(application);
+  const { mutate: createCreditPaper } = useCreateCreditPaper();
+  const { mutate: deleteCreditPaper } = useDeleteCreditPaper();
+  const notification = useNotifications();
 
   const pageActions = useMemo(() => {
     return [
       {
         label: 'Credit Paper',
         onClick: () => {
-          navigate(`./create`);
+          createCreditPaper(
+            {
+              application,
+            },
+            {
+              onSuccess: (creditPaper) => navigate(`./${creditPaper.id}/edit`),
+              onError: () =>
+                notification.addNotification({
+                  title: 'Failed to create credit paper',
+                  severity: 'error',
+                }),
+            }
+          );
         },
         icon: Add,
       },
     ];
-  }, [navigate]);
+  }, [application, createCreditPaper, navigate, notification]);
 
-  const creditPapers = [
-    {
-      id: '1',
-      name: 'Paper for submission to westpac',
-      modified: 'Bob Jones 01/01/2023 at 10:31am',
-      status: 'complete',
-    },
-    {
-      id: '2',
-      name: 'Exploration credit paper',
-      modified: 'Bob Jones 01/01/2023 at 10:31am',
-      status: 'draft',
-    },
-  ];
-
-  const handleClickRow = (creditPaper: string, status: string) => {
-    if (status === 'draft') {
+  const handleClickRow = (creditPaper: string, isDraft: boolean) => {
+    if (isDraft) {
       return navigate(`./${creditPaper}/edit`);
     }
 
     navigate(`./${creditPaper}`);
   };
 
-  const handleDuplicateCreditPaper = useCallback(
-    (creditPaper: string) => {
-      navigate(`./${creditPaper}/duplicate`);
-    },
-    [navigate]
-  );
+  // const handleDuplicateCreditPaper = useCallback(
+  //   (creditPaper: string) => {
+  //     navigate(`./${creditPaper}/duplicate`);
+  //   },
+  //   [navigate]
+  // );
 
   const handleDeleteCreditPaper = useCallback(
     (creditPaper: string) => {
+      deleteCreditPaper(
+        {
+          application,
+          creditPaper,
+        },
+        {
+          onError: () =>
+            notification.addNotification({
+              title: 'Failed to delete credit paper',
+              severity: 'error',
+            }),
+        }
+      );
+
       navigate(`./${creditPaper}`);
     },
-    [navigate]
+    [application, deleteCreditPaper, navigate, notification]
   );
 
   const referenceActions = useCallback(
@@ -81,11 +92,11 @@ export const CreditPapersIndex = (): ReactElement => {
           title: 'View',
           onClick: () => navigate(`./${creditPaper}`),
         },
-        {
-          icon: ContentCopyOutlined,
-          title: 'Duplicate',
-          onClick: () => handleDuplicateCreditPaper(creditPaper),
-        },
+        // {
+        //   icon: ContentCopyOutlined,
+        //   title: 'Duplicate',
+        //   onClick: () => handleDuplicateCreditPaper(creditPaper),
+        // },
         {
           icon: DownloadOutlined,
           title: 'Download',
@@ -98,7 +109,7 @@ export const CreditPapersIndex = (): ReactElement => {
         },
       ];
     },
-    [handleDeleteCreditPaper, handleDuplicateCreditPaper, navigate]
+    [handleDeleteCreditPaper, navigate]
   );
 
   const referenceActionsDraft = useCallback(
@@ -109,11 +120,11 @@ export const CreditPapersIndex = (): ReactElement => {
           title: 'Edit',
           onClick: () => navigate(`./${creditPaper}`),
         },
-        {
-          icon: ContentCopyOutlined,
-          title: 'Duplicate',
-          onClick: () => handleDuplicateCreditPaper(creditPaper),
-        },
+        // {
+        //   icon: ContentCopyOutlined,
+        //   title: 'Duplicate',
+        //   onClick: () => handleDuplicateCreditPaper(creditPaper),
+        // },
         {
           icon: DeleteOutlined,
           title: 'Delete',
@@ -121,7 +132,7 @@ export const CreditPapersIndex = (): ReactElement => {
         },
       ];
     },
-    [handleDeleteCreditPaper, handleDuplicateCreditPaper, navigate]
+    [handleDeleteCreditPaper, navigate]
   );
 
   return (
@@ -141,10 +152,10 @@ export const CreditPapersIndex = (): ReactElement => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {creditPapers.map((creditPaper) => (
+              {creditPapers.data?.map((creditPaper) => (
                 <TableRow
                   key={creditPaper.id}
-                  onClick={() => handleClickRow(creditPaper.id, creditPaper.status)}
+                  onClick={() => handleClickRow(creditPaper.id, creditPaper.isDraft)}
                   sx={{
                     '&:last-child': {
                       '& .MuiTableCell-root': {
@@ -157,20 +168,16 @@ export const CreditPapersIndex = (): ReactElement => {
                     <Stack direction="row" spacing={1}>
                       <Typography>{creditPaper.name}</Typography>
 
-                      {creditPaper.status === 'draft' && (
-                        <Chip size="small" variant="light" color="info" label="Draft" />
-                      )}
+                      {creditPaper.isDraft && <Chip size="small" variant="light" color="info" label="Draft" />}
                     </Stack>
                   </TableCell>
                   <TableCell>
-                    <Typography>{creditPaper.modified}</Typography>
+                    <Typography>{creditPaper.updatedAt}</Typography>
                   </TableCell>
                   <TableCell size={'small'}>
                     <ActionsMenu
                       actions={
-                        creditPaper.status === 'draft'
-                          ? referenceActionsDraft(creditPaper.id)
-                          : referenceActions(creditPaper.id)
+                        creditPaper.isDraft ? referenceActionsDraft(creditPaper.id) : referenceActions(creditPaper.id)
                       }
                     />
                   </TableCell>

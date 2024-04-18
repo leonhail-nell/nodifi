@@ -25,7 +25,7 @@ class CreditPaperListData extends Data
     {
         return new static(
             id: $creditPaper->id,
-            name: $creditPaper->name,
+            name: $creditPaper->name ?: 'Credit Paper',
             isDraft: $creditPaper->isDraft(),
             generatedAt: $creditPaper->generated_at,
             createdAt: $creditPaper->created_at,
