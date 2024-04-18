@@ -27,6 +27,7 @@ use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\EquifaxApplyController;
 use App\Equifax\Controllers\GetEquifaxReportController;
+use App\Equifax\Controllers\GetEquifaxProductController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
@@ -223,13 +224,13 @@ Route::middleware([
         });
 
         Route::prefix('equifax')->name('equifax-reports.')->group(function () {
+            Route::get('products', GetEquifaxProductController::class)->name('products.index');
             Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
                 Route::get('/', ListEquifaxReportsController::class)->name('index');
                 Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
                 Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
                 Route::post('apply', EquifaxApplyController::class)->name('apply');
             });
-
             Route::prefix('group')->group(function () {
                 Route::get('/check', CheckGroupEquifaxStatusController::class)->name('check');
                 Route::patch('/enable', EnableGroupEquifaxReportingController::class)->name('enable');
