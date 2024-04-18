@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Seeders\Tests\Applications;
 
+use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\BalanceSheet;
 use App\Calculators\FinancialScorecard\Data\Lending;
@@ -11,8 +12,16 @@ use App\Calculators\FinancialScorecard\Data\Period;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\StatementOfPosition\Data\Applicant;
+use App\Calculators\StatementOfPosition\Data\ApplicantType;
+use App\Calculators\StatementOfPosition\Data\Asset;
+use App\Calculators\StatementOfPosition\Data\AssetCategory;
+use App\Calculators\StatementOfPosition\Data\Input;
+use App\Calculators\StatementOfPosition\Data\Liability;
+use App\Calculators\StatementOfPosition\Data\LiabilityCategory;
 use App\Data\CommercialScenarios\FacilityData;
 use App\Data\CommercialScenarios\SecurityData;
+use App\Data\CreditPapers;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\ConductRating;
 use App\Enums\CommercialLending\Product;
@@ -24,6 +33,7 @@ use App\Models\Application\Calculator;
 use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
+use App\Models\Application\CreditPaper;
 use App\Models\Application\Loan;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
@@ -32,13 +42,17 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\User;
 use Illuminate\Database\Seeder;
 
 class CommercialLendingSeeder extends Seeder
 {
     public function run(): void
     {
+        $user = User::factory()->create();
+
         $application = Application::factory()->create([
+            'owner_user_id' => $user->id,
             'type' => ApplicationType::commercialLending()->value,
         ]);
 
@@ -599,7 +613,40 @@ class CommercialLendingSeeder extends Seeder
 
         $spv1FinancialScorecard->businesses()->save($spv1);
 
-        // Feasability Scenario for proposed loan.
+        // Statement of Position for key contact.
+        $keyContactStatementOfPosition = $application->calculators()->save(Calculator::factory()->make([
+            'application_id' => $application->id,
+            'type' => CalculatorType::StatementOfPosition,
+            'input' => new Input(
+                description: "Gary Smith's assets and liabilities.",
+                applicants: Applicant::collection([
+                    ['name' => 'Gary Smith', 'applicantType' => ApplicantType::People],
+                ]),
+                assets: Asset::collection([
+                    new Asset(
+                        category: AssetCategory::Property,
+                        description: 'Owner occupied home.',
+                        amount: Money::make(878_000),
+                    ),
+                    new Asset(
+                        category: AssetCategory::CashInBank,
+                        description: 'Gary keeps "rainy day" savings.',
+                        amount: Money::make(103_121),
+                    )]
+                ),
+                liabilities: Liability::collection([
+                    new Liability(
+                        category: LiabilityCategory::Mortgages,
+                        amount: Money::make(438_000),
+                        description: 'Owner occupied home.'
+                    ),
+                ])
+            ),
+        ]));
+
+        $keyContactStatementOfPosition->people()->save($keyContact);
+
+        // Feasibility Scenario for proposed loan.
         $primaryBorrowerCommercialScenario = $application->commercialScenarios()->save(
             CommercialScenario::factory()
                 ->make([
@@ -702,5 +749,36 @@ class CommercialLendingSeeder extends Seeder
                     ],
                 ])
         );
+
+        // Credit paper proposing new financing.
+        $creditPaper = CreditPaper::make([
+            'name' => 'Proposal for increasing overdraft facility.',
+            'report_data' => new CreditPapers\CreditPaperReportData(
+                introduction: new CreditPapers\TextData(
+                    text: '<p>We submit the following finance application for approval of:</p><ul><li>1. Refinance of existing Commercial Term Loan for the property situated at 123 Fake Street Brisbane QLD</li><li>2. Refinance and increase in the Overdraft facility for Smith Scaffolding Pty Ltd</li><li>3. Refinance of the two existing business loans in the name of Smith Scaffolding Backup Pty Ltd established to purchase scaffolding</li><li>4. Additional $3.5m Equipment Finance funding (via a master limit is preferable) to allow for the immediate funding of circa $2m in scaffolding acquired from Other Scaffolding. The remaining available EF limit to be applied to further scaffolding or vehicle/forklift purchases as required.</li></ul><li>3. Refinance of the two existing business loans in the name of Smith Scaffolding Backup Pty Ltd established to purchase scaffolding</li>',
+                    enabled: true,
+                ),
+                businessBackground: new CreditPapers\TextData(
+                    text: '<p>Gary Smith is the founder and Director of Smith Scaffolding. The business was founded in 2013 and has progressively been building into a successful supplier of scaffolding to the high rise residential/commercial sector in the construction industry in QLD - http://smithscaffolding.com.au/about-us/</p><p>ANZ have been the main bank since 2017. The client is about to embark on the next growth phase of the business and hence, is looking to explore finance options that will provide a platform to partner and realise the business strategy.</p><p>The business experienced steady growth between 2013 and COVID. During COVID, major scaffolding companies and competitors were bidding for jobs during a time when everyone was concerned about whether construction would continue or be disrupted by the global COVID pandemic. To continue winning contracts and tenders, companies were dropping margins so significantly that some of the jobs one were just above breakeven to continue to secure work. Smith Scaffolding was not immune from this and participated in securing some of these jobs. The below provides an indication of the margins during this period and post COVID.</p><p>The final contracts quote during COVID are now almost complete and as per the financial performance of the business, the new contracts secured at the improved margins have resulted in substantially improved profit results in FY 23 and to Feb FY 24.</p><p>Importantly, during this challenging phase for the industry, Gary made the decision to invest heavily in the processes, systems and policies to build a foundation that could scale when the market rebounded. Included in this capability uplift were investments in:</p><ul><li>Pipeline tracking and management</li><li>Job progress and variations</li><li>Creation of dry hire and consulting contracts in addition to the traditional supply and erection services offered</li><li>The sophistication and regularity of budget and forecasting capability</li><li>Creation of a compelling employee value proposition to drive staff recruitment, retention and productivity</li><li>Development of the LinkedIn channel capability to reach all major builders in QLD and all employees of scaffolding businesses along with project managers for the major QLD builders</li></ul><p>The strategy for the business is to continue to drive profitability and efficiency through:</p><ul><li>Continued investment in scaffolding</li><li>Continued focus on scaffolding utilisation</li><li>Development of the dry hire and consulting streams of revenue</li><li>Ongoing focus on business culture to drive high performance and staff satisfaction</li><li>Secure a new site to accommodate the growing business within the next 12-18 months</li></ul>',
+                    enabled: true,
+                ),
+                managementExperience: new CreditPapers\TextData(
+                    text: "Gary Smith is the Business Owner and driver of the business. He commenced in the construction industry, working for his father's business and eventually took over the running of the scaffolding component of the business. From there, he decided to start his own scaffolding business and since 2013, has leveraged his knowledge and industry contacts to build the business to where it is today.</p>",
+                    enabled: true,
+                ),
+                structure: CreditPapers\StructureData::from(),
+                proposedScenario: CreditPapers\ProposedScenarioData::from(),
+                businessDetails: CreditPapers\BusinessData::collection([]),
+                personDetails: CreditPapers\PersonData::collection([]),
+                businessFeasibilities: CreditPapers\FeasibilityData::collection([]),
+                personFeasibilities: CreditPapers\FeasibilityData::collection([])
+            ),
+        ])
+            ->application()->associate($application)
+            ->user()->associate($user);
+
+        $creditPaper->save();
+
+        app(SyncReportData::class)->__invoke($creditPaper);
     }
 }

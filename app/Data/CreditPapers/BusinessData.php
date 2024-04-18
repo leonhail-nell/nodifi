@@ -5,15 +5,22 @@ declare(strict_types=1);
 namespace App\Data\CreditPapers;
 
 use App\Data\Data;
+use App\Models\Application\Business;
 
 class BusinessData extends Data
 {
     public function __construct(
-        public string $businessId,
-        public bool $hasDetails,
-        public bool $hasFinancialScorecard,
-        public bool $hasAnnualisedData,
-        public bool $hasFinancialAnalysis,
+        public string $id,
+        public bool $details = false,
+        public bool $financialScorecard = false,
+        public bool $financialAnalysis = false,
     ) {
+    }
+
+    public static function fromBusiness(Business $business): self
+    {
+        return new static(
+            id: $business->id,
+        );
     }
 }

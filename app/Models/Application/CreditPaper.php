@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 class CreditPaper extends Model
@@ -33,6 +34,16 @@ class CreditPaper extends Model
         'report_data' => CreditPaperReportData::class,
         'generated_at' => 'datetime',
     ];
+
+    protected static function booted(): void
+    {
+        static::updating(function (CreditPaper $creditPaper) {
+            // Record the user that last updated the model.
+            if (filled($user = Auth::user())) {
+                $creditPaper->user()->associate($user);
+            }
+        });
+    }
 
     public function application(): BelongsTo
     {

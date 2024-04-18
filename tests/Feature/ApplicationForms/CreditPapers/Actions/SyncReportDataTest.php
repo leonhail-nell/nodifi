@@ -1,0 +1,141 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\ApplicationForms\CreditPapers\Actions;
+
+use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
+use App\Models\Application\Application;
+use App\Models\Application\Business;
+use App\Models\Application\Calculator;
+use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class)
+    ->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->seed(CommercialLendingSeeder::class);
+
+    $this->application = Application::first();
+
+    $this->paper = $this->application->creditPapers->first();
+
+    $this->action = app(SyncReportData::class);
+});
+
+describe(SyncReportData::class, function () {
+    it('syncs when data is added or removed', function () {
+        expect($this->paper->report_data)
+            ->businessDetails->toHaveCount(4)
+            ->personDetails->toHaveCount(4)
+            ->businessFeasibilities->toHaveCount(2)
+            ->businessFeasibilities->first()->calculators->toHaveCount(1)
+            ->businessFeasibilities->last()->calculators->toHaveCount(1)
+            ->personFeasibilities->toHaveCount(1)
+            ->personFeasibilities->first()->calculators->toHaveCount(1);
+
+        // Add a business to the role tree.
+        AddApplicationPart::make($this->application)
+            ->add($newBusiness = Business::factory()
+                ->for($this->application)
+                ->create()
+            )
+            ->toLoan()
+            ->as(Part::specialPurposeVehicle())
+            ->save();
+
+        // Add a person to the role tree.
+        AddApplicationPart::make($this->application)
+            ->add($newPerson = Person::factory()
+                ->for($this->application)
+                ->create()
+            )
+            ->toLoan()
+            ->as(Part::keyContact())
+            ->save();
+
+        // Add a calculator to a business with calculators.
+        $this->application->businesses->first()->calculators()->save($newBusinessCalc = Calculator::factory()->create());
+
+        // Add a calculator to a person with calculators.
+        $this->application->people->first()->calculators()->save($newPersonCalc = Calculator::factory()->create());
+
+        // Add a calculator to a business without a calculator.
+        $newBusiness->calculators()->save(Calculator::factory()->create());
+
+        // Add a calculator to a person without a calculator.
+        $newPerson->calculators()->save(Calculator::factory()->create());
+
+        expect($this->action->__invoke($this->paper)->report_data)
+            ->businessDetails->toHaveCount(5)
+            ->personDetails->toHaveCount(5)
+            ->businessFeasibilities->toHaveCount(3)
+            ->businessFeasibilities->first()->calculators->toHaveCount(2)
+            ->businessFeasibilities->toCollection()->get(1)->calculators->toHaveCount(1)
+            ->businessFeasibilities->last()->calculators->toHaveCount(1)
+            ->personFeasibilities->toHaveCount(2)
+            ->personFeasibilities->first()->calculators->toHaveCount(2)
+            ->personFeasibilities->last()->calculators->toHaveCount(1);
+
+        // Remove a business calculator.
+        $newBusinessCalc->delete();
+
+        // Remove a person calculator.
+        $newPersonCalc->delete();
+
+        // Remove a business from the role tree.
+        $newBusiness->parentParts->first()->delete();
+
+        // Remove a person from the role tree.
+        $newPerson->parentParts->first()->delete();
+
+        expect($this->action->__invoke($this->paper)->report_data)
+            ->businessDetails->toHaveCount(4)
+            ->personDetails->toHaveCount(4)
+            ->businessFeasibilities->toHaveCount(2)
+            ->businessFeasibilities->first()->calculators->toHaveCount(1)
+            ->businessFeasibilities->last()->calculators->toHaveCount(1)
+            ->personFeasibilities->toHaveCount(1)
+            ->personFeasibilities->first()->calculators->toHaveCount(1);
+    });
+
+    it('handles when no report data is present', function () {
+        $this->paper->update([
+            'report_data' => null,
+        ]);
+
+        expect($this->action->__invoke($this->paper)->report_data)
+            ->businessDetails->toHaveCount(4)
+            ->personDetails->toHaveCount(4)
+            ->businessFeasibilities->toHaveCount(2)
+            ->businessFeasibilities->first()->calculators->toHaveCount(1)
+            ->businessFeasibilities->last()->calculators->toHaveCount(1)
+            ->personFeasibilities->toHaveCount(1)
+            ->personFeasibilities->first()->calculators->toHaveCount(1);
+    });
+
+    it('merges old data into new data', function () {
+        $reportData = $this->paper->report_data;
+
+        $reportData->businessDetails[0]->details = true;
+        $reportData->personDetails[0]->personalDetails = true;
+        $reportData->proposedScenario->servicing = true;
+        $reportData->businessFeasibilities[0]->calculators[0]->enabled = true;
+        $reportData->personFeasibilities[0]->calculators[0]->enabled = true;
+
+        $this->paper->update([
+            'report_data' => $reportData,
+        ]);
+
+        expect($this->action->__invoke($this->paper)->report_data)
+            ->businessDetails->first()->details->toBeTrue()
+            ->personDetails->first()->personalDetails->toBeTrue()
+            ->proposedScenario->servicing->toBeTrue()
+            ->businessFeasibilities->first()->calculators->first()->enabled->toBeTrue()
+            ->personFeasibilities->first()->calculators->first()->enabled->toBeTrue();
+    });
+});

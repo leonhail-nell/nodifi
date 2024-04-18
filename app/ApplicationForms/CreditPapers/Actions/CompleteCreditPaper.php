@@ -12,8 +12,10 @@ use Illuminate\Support\Facades\Storage;
 
 readonly class CompleteCreditPaper
 {
-    public function __construct(private Documents $documents)
-    {
+    public function __construct(
+        private Documents $documents,
+        private SyncReportData $syncReportData,
+    ) {
     }
 
     public function __invoke(
@@ -24,7 +26,10 @@ readonly class CompleteCreditPaper
             return $creditPaper;
         }
 
-        $document = new CreditPaperDocument($application, $creditPaper);
+        $document = new CreditPaperDocument(
+            application: $application,
+            creditPaper: $this->syncReportData->__invoke($creditPaper)
+        );
 
         $creditPaper->completeWithReportUri(
             Storage::url(

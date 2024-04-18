@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
 
 use App\ApplicationForms\CreditPapers\Controllers\GetCreditPapersController;
-use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
+use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperListData;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -18,11 +19,13 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
-    CreditPaper::factory()->create();
+    CreditPaper::factory()->times(2)->create();
 
-    $this->application = Application::factory()->create([
-        'owner_user_id' => $this->resolveActor('user'),
-    ]);
+    Date::setTestNow('2020-02-02');
+
+    $this->application = Application::factory()->withLoan()->create();
+
+    $this->application->owner()->associate($this->actor)->save();
 });
 
 describe(GetCreditPapersController::class, function () {
@@ -54,7 +57,8 @@ describe(GetCreditPapersController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response->json())->toHaveCount(1);
-                expect($response)->toHaveDataStructureInCollection(CreditPaperData::class);
+
+                expect($response)->toHaveDataStructureInCollection(CreditPaperListData::class);
             });
     });
 });

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use RicorocksDigitalAgency\Soap\Facades\Soap;
+use RicorocksDigitalAgency\Soap\Response\Response;
 use Tests\TenantedTestCase;
 
 class GlassGuideControllerTest extends TenantedTestCase
@@ -67,6 +69,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_years(): void
     {
+        $this->fakeSoapRequest('GetListOfYears(A)');
+
         $this
             ->getJson(route('api.v2.glass-guide.years'),
                 $this->authenticateAs($this->resolveActor('admin'))
@@ -78,6 +82,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_manufacturers(): void
     {
+        $this->fakeSoapRequest('GetListOfMakesyearFromTo(A,2022,2022)');
+
         $this
             ->getJson(route('api.v2.glass-guide.manufacturers', ['year' => 2020]),
                 $this->authenticateAs($this->resolveActor('admin'))
@@ -94,6 +100,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_models(): void
     {
+        $this->fakeSoapRequest('GetListOfModelsYearFromTo(A,TOY,2022,2022)');
+
         $this
             ->getJson(route('api.v2.glass-guide.models', [
                 'year' => 2020,
@@ -113,6 +121,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_variants(): void
     {
+        $this->fakeSoapRequest('GetListOfVariants(CAM,TOY,A,2022,2022,2022)');
+
         $this
             ->getJson(route('api.v2.glass-guide.variants', [
                 'year' => 2020,
@@ -132,6 +142,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_auto_details(): void
     {
+        $this->fakeSoapRequest('GetAutoDetailsSpeByMake(CAM,TOY,A,2022,ASCENT + SAT NAV HYBRID)');
+
         $this
             ->getJson(route('api.v2.glass-guide.auto-details', [
                 'year' => 2020,
@@ -165,6 +177,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_vehicle_specification(): void
     {
+        $this->fakeSoapRequest('GetAutoDetailsSpecification(08XK22)');
+
         $this
             ->getJson(route('api.v2.glass-guide.vehicle-specification', [
                 'nvic' => '06BN20',
@@ -264,6 +278,8 @@ class GlassGuideControllerTest extends TenantedTestCase
     /** @test */
     public function it_returns_kilometer_adjustment(): void
     {
+        $this->fakeSoapRequest('GetKilometerAdjustment(A,08XI22,15,12)');
+
         $this
             ->getJson(route('api.v2.glass-guide.kilometer-adjustment', [
                 'nvic' => '06BN20',
@@ -277,5 +293,16 @@ class GlassGuideControllerTest extends TenantedTestCase
                 'adjustmentAmount',
                 'adjustedActual',
             ]);
+    }
+
+    private function fakeSoapRequest(string $fixture): void
+    {
+        Soap::fake([
+            config('services.glassguide.base_url') => Response::new(
+                json_decode(json_encode(
+                    $this->fixture(sprintf('glass-guide/%s', $fixture))
+                ))
+            ),
+        ]);
     }
 }

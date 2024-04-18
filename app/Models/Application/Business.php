@@ -250,6 +250,11 @@ class Business extends Model implements FamResource
         ]);
     }
 
+    public function calculators(): MorphToMany
+    {
+        return $this->morphToMany(Calculator::class, 'calculatable');
+    }
+
     public function isPrimaryBusiness()
     {
         return $this->parentParts->contains(function (Part $part) {

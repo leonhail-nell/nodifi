@@ -11,20 +11,24 @@ use App\User;
 
 class CreateEmptyCreditPaper
 {
+    public function __construct(
+        private SyncReportData $syncReportData,
+    ) {
+    }
+
     public function __invoke(
         Application $application,
         User $user,
     ) {
-        $creditPaper = CreditPaper::make([
-            // Sets defaults for report data.
-            'report_data' => CreditPaperReportData::from(),
-        ]);
+        $creditPaper = tap(
+            CreditPaper::make([
+                'name' => '',
+                'report_data' => CreditPaperReportData::from(),
+            ])
+                ->application()->associate($application)
+                ->user()->associate($user)
+        )->save();
 
-        $creditPaper
-            ->application()->associate($application)
-            ->user()->associate($user)
-            ->save();
-
-        return $creditPaper->refresh();
+        return $this->syncReportData->__invoke($creditPaper);
     }
 }

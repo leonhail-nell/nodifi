@@ -4,14 +4,7 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
-use App\Data\CreditPapers\AnnexuresData;
-use App\Data\CreditPapers\BusinessAndFacilityData;
-use App\Data\CreditPapers\BusinessData;
-use App\Data\CreditPapers\CalculatorData;
-use App\Data\CreditPapers\ConsolidatedGroupData;
-use App\Data\CreditPapers\CreditPaperReportData;
-use App\Data\CreditPapers\DocumentSetupData;
-use App\Data\CreditPapers\PersonData;
+use App\Data\CreditPapers;
 use App\Models\Application\Application;
 use App\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -33,45 +26,72 @@ class CreditPaperFactory extends Factory
     public function withReportData()
     {
         return $this->state(fn () => [
-            'report_data' => new CreditPaperReportData(
-                documentSetup: new DocumentSetupData(
-                    introduction: 'My introduction.',
-                    businessBackground: 'My business is very good.',
-                    managementExperience: 'I have heaps of management experience.',
+            'report_data' => new CreditPapers\CreditPaperReportData(
+                introduction: new CreditPapers\TextData(
+                    text: 'The introduction.',
+                    enabled: true,
                 ),
-                businessAndFacility: new BusinessAndFacilityData(
-                    hasBusinessStructureTree: true,
-                    consolidatedGroup: new ConsolidatedGroupData(
-                        hasScorecard: true,
-                        hasAnnualisedDataComments: true,
-                        hasFinancialAnalysis: true,
+                businessBackground: new CreditPapers\TextData(
+                    text: 'The business background.',
+                    enabled: true,
+                ),
+                managementExperience: new CreditPapers\TextData(
+                    text: 'The management experience.',
+                    enabled: true,
+                ),
+                structure: new CreditPapers\StructureData(
+                    scorecard: false,
+                    annualisedDataComments: true,
+                    financialAnalysis: false,
+                    treeStructure: true,
+                ),
+                proposedScenario: new CreditPapers\ProposedScenarioData(
+                    includeScenario: false,
+                    id: null,
+                    servicing: true,
+                    commentary: false,
+                ),
+                businessDetails: CreditPapers\BusinessData::collection([
+                    new CreditPapers\BusinessData(
+                        id: '1',
+                        details: true,
+                        financialScorecard: false,
+                        financialAnalysis: false,
                     ),
-                    businesses: BusinessData::collection([
-                        new BusinessData(
-                            businessId: 'business id',
-                            hasDetails: true,
-                            hasFinancialScorecard: true,
-                            hasAnnualisedData: true,
-                            hasFinancialAnalysis: true
-                        ),
-                    ])
-                ),
-                annexures: new AnnexuresData(
-                    calculators: CalculatorData::collection([
-                        new CalculatorData(
-                            calculatorId: 'calculator id'
-                        ),
-                    ]),
-                    people: PersonData::collection([
-                        new PersonData(
-                            personId: 'person id',
-                            hasPersonalDetails: true,
-                            hasIdInformation: true,
-                            hasCreditInformation: true,
-                            hasAddressHistory: true
-                        ),
-                    ])
-                )
+                ]),
+                personDetails: CreditPapers\PersonData::collection([
+                    new CreditPapers\PersonData(
+                        id: '2',
+                        personalDetails: false,
+                        idInformation: false,
+                        creditInformation: false,
+                        addressHistory: false,
+                        assetsAndLiabilities: false,
+                        generalExpenses: false,
+                    ),
+                ]),
+                businessFeasibilities: CreditPapers\FeasibilityData::collection([
+                    new CreditPapers\FeasibilityData(
+                        id: '3',
+                        calculators: CreditPapers\CalculatorData::collection([
+                            new CreditPapers\CalculatorData(
+                                id: '4',
+                                enabled: true
+                            ),
+                        ])
+                    ),
+                ]),
+                personFeasibilities: CreditPapers\FeasibilityData::collection([
+                    new CreditPapers\FeasibilityData(
+                        id: '5',
+                        calculators: CreditPapers\CalculatorData::collection([
+                            new CreditPapers\CalculatorData(
+                                id: '6',
+                                enabled: false
+                            ),
+                        ])
+                    ),
+                ])
             ),
         ]);
     }

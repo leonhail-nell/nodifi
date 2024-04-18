@@ -8,6 +8,7 @@ use App\ApplicationForms\CreditPapers\Controllers\GetCreditPapersController;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
+use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
@@ -21,9 +22,16 @@ beforeEach(function () {
 
     Date::setTestNow('2020-02-02');
 
-    $this->application = Application::factory()->create([
-        'owner_user_id' => $this->resolveActor('user'),
-    ]);
+    $this->seed(CommercialLendingSeeder::class);
+
+    CreditPaper::query()->delete();
+
+    $this->application = Application::first();
+
+    $this->application
+        ->owner()
+        ->associate($this->resolveActor('user'))
+        ->save();
 });
 
 describe(GetCreditPapersController::class, function () {
@@ -56,18 +64,6 @@ describe(GetCreditPapersController::class, function () {
                     ->generatedAt->toBeNull()
                     ->createdAt->toBe(Date::now()->format(DATE_ATOM))
                     ->updatedAt->toBe(Date::now()->format(DATE_ATOM));
-
-                expect($response->json('reportData'))
-                    ->documentSetup->introduction->not->toBeNull()
-                    ->documentSetup->businessBackground->not->toBeNull()
-                    ->documentSetup->managementExperience->not->toBeNull()
-                    ->businessAndFacility->hasBusinessStructureTree->not->toBeNull()
-                    ->businessAndFacility->consolidatedGroup->hasScorecard->not->toBeNull()
-                    ->businessAndFacility->consolidatedGroup->hasAnnualisedDataComments->not->toBeNull()
-                    ->businessAndFacility->consolidatedGroup->hasFinancialAnalysis->not->toBeNull()
-                    ->businessAndFacility->businesses->toHaveCount(0)
-                    ->annexures->calculators->toHaveCount(0)
-                    ->annexures->people->toHaveCount(0);
 
                 expect($response)->toHaveDataStructure(CreditPaperData::class);
             });

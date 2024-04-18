@@ -387,6 +387,11 @@ class Person extends Model implements Nameable, FamResource
         return $this->morphMany(FlowStatus::class, 'entity');
     }
 
+    public function calculators(): MorphToMany
+    {
+        return $this->morphToMany(Calculator::class, 'calculatable');
+    }
+
     public static function foreignKeyName()
     {
         return Person::FOREIGN_KEY_NAME;

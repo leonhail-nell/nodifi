@@ -124,7 +124,7 @@ Route::middleware([
                 Route::prefix('credit-papers')->name('credit-papers.')->group(function () {
                     Route::get('/', CreditPapers\GetCreditPapersController::class)->name('index');
                     Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
-                    Route::get('business-and-facility-details', CreditPapers\GetBusinessAndFacilityDetailsController::class)->name('business-and-facility-details');
+                    Route::get('{creditPaper:id}', CreditPapers\GetCreditPaperController::class)->name('show');
                     Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
                     Route::put('{creditPaper:id}', CreditPapers\CompleteCreditPaperController::class)->name('complete');
                 });

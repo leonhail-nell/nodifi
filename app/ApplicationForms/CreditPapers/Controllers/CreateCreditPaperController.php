@@ -25,8 +25,8 @@ class CreateCreditPaperController
         CreateEmptyCreditPaper $createCreditPaper,
     ) {
         return CreditPaperData::from($createCreditPaper(
-            $application,
-            $request->user()
+            application: $application,
+            user: $request->user()
         ));
     }
 }
