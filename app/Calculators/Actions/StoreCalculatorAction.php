@@ -20,6 +20,7 @@ class StoreCalculatorAction
         return tap($application->calculators()->make([
             'type' => $type = $request->enum('type', CalculatorType::class),
             'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $type),
+            'aggregate_children' => $request->collect('aggregateChildren')->toArray(),
         ]), function (Calculator $calculator) use ($request) {
             $calculator->save();
 

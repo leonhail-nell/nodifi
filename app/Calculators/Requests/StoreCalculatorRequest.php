@@ -7,6 +7,7 @@ namespace App\Calculators\Requests;
 use App\Calculators\Enums\CalculatorType;
 use App\Enums\Kind;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\Person;
 use App\OpenApi\Builders\PropertiesBuilder;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
@@ -38,6 +39,15 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'sometimes',
                 'array',
             ],
+            'aggregateChildren' => [
+                'nullable',
+                'sometimes',
+                'array',
+            ],
+            'aggregateChildren.*' => [
+                'numeric',
+                Rule::exists(Calculator::class, 'id')->where('application_id', $this->application?->id),
+            ],
             'parties:kind_id,id' => [
                 'array',
                 'nullable',
@@ -54,7 +64,7 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
                     (match ($data["{$position}.kind_id"]) {
                         Kind::Business->value => Rule::exists(Business::class),
                         Kind::Person->value => Rule::exists(Person::class),
-                    })->where('application_id', $this->application->id),
+                    })->where('application_id', $this->application?->id),
                 ];
             }),
         ];

@@ -95,4 +95,21 @@ describe(Calculator::class, function () {
 
         expect($calculator)->name->toBe("Ben's Crayon Emporium");
     });
+
+    it('identifies a calculator for a consolidated group', function () {
+        expect($calculator = Calculator::factory()->create())
+            ->isForApplication()->toBeTrue();
+
+        expect(Calculator::forConsolidatedGroup()->where('id', $calculator->id))->exists()->toBeTrue();
+
+        expect($calculator = Calculator::factory()->hasAttached(Business::factory())->create())
+            ->isForApplication()->toBeFalse();
+
+        expect(Calculator::forConsolidatedGroup()->where('id', $calculator->id))->exists()->toBeFalse();
+
+        expect($calculator = Calculator::factory()->hasAttached(Person::factory())->create())
+            ->isForApplication()->toBeFalse();
+
+        expect(Calculator::forConsolidatedGroup()->where('id', $calculator->id))->exists()->toBeFalse();
+    });
 });

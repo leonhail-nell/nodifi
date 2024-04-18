@@ -11,10 +11,7 @@ use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Calculators\StatementOfPosition\Data\ApplicantType;
 use App\Calculators\StatementOfPosition\Data\Input;
 use App\Enums\Kind;
-use App\Models\Application\Application;
-use App\Models\Application\Business;
-use App\Models\Application\Person;
-use App\Models as Models;
+use App\Models\Application as Models;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -29,8 +26,8 @@ uses(TenantedTestCase::class)
 it('lists calculators for an application', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->has(
-        Models\Application\Calculator::factory()->times(3)
+    $application = Models\Application::factory()->has(
+        Models\Calculator::factory()->times(3)
     )->for($user, 'owner')->create();
 
     getJson(route('api.v2.applications.forms.calculators.index', $application))
@@ -44,8 +41,8 @@ it('lists calculators for an application', function () {
 it('authorises listing calculators for an application', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    $application = Application::factory()->has(
-        Models\Application\Calculator::factory()->times(3)
+    $application = Models\Application::factory()->has(
+        Models\Calculator::factory()->times(3)
     )->create();
 
     getJson(
@@ -56,8 +53,8 @@ it('authorises listing calculators for an application', function () {
 it('authorises viewing a calculator', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory())
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory())
         ->create();
 
     getJson(route('api.v2.applications.forms.calculators.show', [
@@ -69,12 +66,12 @@ it('authorises viewing a calculator', function () {
 it('retrieves a calculator', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
-        ->hasAttached(Business::factory([
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
+        ->hasAttached(Models\Business::factory([
             'business_legal_name' => 'Craypad',
         ]))
-        ->hasAttached(Person::factory([
+        ->hasAttached(Models\Person::factory([
             'first_name' => 'Benjamin',
             'middle_name' => null,
             'last_name' => 'Zotti',
@@ -90,15 +87,17 @@ it('retrieves a calculator', function () {
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
+                ->isForConsolidatedGroup->toBeFalse()
+                ->aggregateChildren->toBeEmpty()
                 ->parties->{0}->name->toBe('Craypad')
                 ->parties->{1}->name->toBe('Benjamin Zotti');
         });
 });
 
-it('persists a calculator for an application', function () {
+it('creates a calculator for an application', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->for($user, 'owner')->create();
+    $application = Models\Application::factory()->for($user, 'owner')->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::BusinessActivityStatement->value,
@@ -110,14 +109,56 @@ it('persists a calculator for an application', function () {
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::BusinessActivityStatement->value)
-                ->input->toBeNull();
+                ->input->toBeNull()
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toBeEmpty();
         });
+});
+
+it('creates a calculator for a consolidated group with aggregate children', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $application = Models\Application::factory()->for($user, 'owner')->create();
+
+    postJson(route('api.v2.applications.forms.calculators.store', $application), [
+        'type' => CalculatorType::BusinessActivityStatement->value,
+        'input' => null,
+        'aggregateChildren' => [
+            ($calculator = Models\Calculator::factory()->for($application)->create())->id,
+        ],
+    ])
+        ->assertCreated()
+        ->tap(function (TestResponse $response) use ($calculator) {
+            expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toMatchArray([
+                    $calculator->id,
+                ]);
+        });
+});
+
+it('creates a calculator for a consolidated group with aggregate children only if the business is related', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $application = Models\Application::factory()->for($user, 'owner')->create();
+
+    postJson(route('api.v2.applications.forms.calculators.store', $application), [
+        'type' => CalculatorType::BusinessActivityStatement->value,
+        'input' => null,
+        'aggregateChildren' => [
+            Models\Calculator::factory()->create()->id,
+        ],
+    ])
+        ->assertBadRequest()
+        ->assertJsonFragment(['fields' => ['aggregateChildren.0']]);
 });
 
 it('authorises persisting a calculator for an application', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    $application = Application::factory()->create();
+    $application = Models\Application::factory()->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::BusinessActivityStatement->value,
@@ -125,10 +166,10 @@ it('authorises persisting a calculator for an application', function () {
     ])->assertForbidden();
 });
 
-it('persists a calculator for an application with person if present', function () {
+it('creates a calculator for an application with person if present', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->for($user, 'owner')->create();
+    $application = Models\Application::factory()->for($user, 'owner')->create();
     $person = $application->people()->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
@@ -146,16 +187,17 @@ it('persists a calculator for an application with person if present', function (
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
+                ->isForConsolidatedGroup->toBeFalse()
                 ->parties->{0}->id->toBe($person->id)
                 ->parties->{0}->name->toBe('Person');
         });
 });
 
-it('persists a calculator for an application with person only if associated with application', function () {
+it('creates a calculator for an application with person only if associated with application', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->for($user, 'owner')->create();
-    $person = Person::create();
+    $application = Models\Application::factory()->for($user, 'owner')->create();
+    $person = Models\Person::create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::FinancialScorecard->value,
@@ -170,10 +212,10 @@ it('persists a calculator for an application with person only if associated with
         ->assertJsonFragment(['fields' => ['parties.0.id']]);
 });
 
-it('persists a calculator for an application with business if present', function () {
+it('creates a calculator for an application with business if present', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->for($user, 'owner')->create();
+    $application = Models\Application::factory()->for($user, 'owner')->create();
     $business = $application->businesses()->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
@@ -191,16 +233,17 @@ it('persists a calculator for an application with business if present', function
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
+                ->isForConsolidatedGroup->toBeFalse()
                 ->parties->{0}->id->toBe($business->id)
                 ->parties->{0}->name->toBe('Business');
         });
 });
 
-it('persists a calculator for an application with business only if associated with application', function () {
+it('creates a calculator for an application with business only if associated with application', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->for($user, 'owner')->create();
-    $business = Business::create();
+    $application = Models\Application::factory()->for($user, 'owner')->create();
+    $business = Models\Business::create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => CalculatorType::FinancialScorecard->value,
@@ -215,11 +258,11 @@ it('persists a calculator for an application with business only if associated wi
         ->assertJsonFragment(['fields' => ['parties.0.id']]);
 });
 
-it('associates the person if specified', function () {
+it('associates the person if specified when updating', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
@@ -247,22 +290,23 @@ it('associates the person if specified', function () {
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
+                ->isForConsolidatedGroup->toBeFalse()
                 ->input->toMatchArray($calculator->input->toArray())
                 ->parties->{0}->id->toBe($person->id)
                 ->parties->{0}->name->toBe('Test User');
         });
 });
 
-it('can only associate person related to the calculator application', function () {
+it('can only associate person related to the calculator application when updating', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
 
-    $person = Person::create();
+    $person = Models\Person::create();
 
     patchJson(route('api.v2.applications.forms.calculators.update', [
         'application' => $calculator->application,
@@ -282,11 +326,11 @@ it('can only associate person related to the calculator application', function (
         ]);
 });
 
-it('associates the business if specified', function () {
+it('associates the business if specified when updating', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
@@ -314,22 +358,23 @@ it('associates the business if specified', function () {
                 ->and($response->json())
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->input->toMatchArray($calculator->input->toArray())
+                ->isForConsolidatedGroup->toBeFalse()
                 ->people->toBeEmpty()
                 ->parties->{0}->id->toBe($business->id)
                 ->parties->{0}->name->toBe('Testing Emporium');
         });
 });
 
-it('can only associate business related to the calculator application', function () {
+it('can only associate business related to the calculator application when updating', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
 
-    $business = Business::create();
+    $business = Models\Business::create();
 
     patchJson(route('api.v2.applications.forms.calculators.update', [
         'application' => $calculator->application,
@@ -349,11 +394,11 @@ it('can only associate business related to the calculator application', function
         ]);
 });
 
-it('authorises updating an existing application calculator', function () {
+it('authorises updating an existing application calculator when updating', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory())
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory())
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
@@ -370,17 +415,18 @@ it('authorises updating an existing application calculator', function () {
     ])->assertForbidden();
 });
 
-it('detaches people and businesses if an empty input is provided', function () {
+it('detaches people and businesses if an empty input is provided when updating', function () {
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
+        ->hasAttached(Models\Business::factory())
+        ->hasAttached(Models\Person::factory())
         ->create([
             'type' => CalculatorType::FinancialScorecard,
         ]);
 
-    $calculator->people()->save(Person::factory()->make());
-    $calculator->businesses()->save(Business::factory()->make());
+    expect($calculator)->isForApplication()->toBeFalse();
 
     patchJson(route('api.v2.applications.forms.calculators.update', [
         'application' => $calculator->application,
@@ -392,15 +438,67 @@ it('detaches people and businesses if an empty input is provided', function () {
         ->assertOk()
         ->tap(function (TestResponse $response) {
             expect($response->json())
-                ->people->toBeEmpty()
-                ->businesses->toBeEmpty();
+                ->isForConsolidatedGroup->toBeTrue()
+                ->parties->toBeEmpty();
         });
+});
+
+it('replaces aggregate children when updating', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $calculator = Models\Calculator::factory()
+        ->financialScorecard()
+        ->for(Models\Application::factory()->for($user, 'owner'))
+        ->create();
+
+    expect($calculator)->isForApplication()->toBeTrue();
+
+    patchJson(route('api.v2.applications.forms.calculators.update', [
+        'application' => $calculator->application,
+        'calculator' => $calculator,
+    ]), [
+        'aggregateChildren' => [
+            ($otherCalculator = Models\Calculator::factory()->for($calculator->application)->create())->id,
+        ],
+    ])
+        ->assertOk()
+        ->tap(function (TestResponse $response) use ($otherCalculator) {
+            expect($response->json())
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toMatchArray([
+                    $otherCalculator->id,
+                ]);
+        });
+});
+
+it('replaces aggregate children when updating only if associated with application', function () {
+    Passport::actingAs($user = $this->resolveActor('user'));
+
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
+        ->create([
+            'type' => CalculatorType::FinancialScorecard,
+        ]);
+
+    expect($calculator)->isForApplication()->toBeTrue();
+
+    patchJson(route('api.v2.applications.forms.calculators.update', [
+        'application' => $calculator->application,
+        'calculator' => $calculator,
+    ]), [
+        'type' => CalculatorType::BusinessActivityStatement->value,
+        'aggregateChildren' => [
+            Models\Business::factory()->create()->id,
+        ],
+    ])
+        ->assertBadRequest()
+        ->assertJsonFragment(['fields' => ['aggregateChildren.0']]);
 });
 
 /**
  * @param  class-string<\App\Calculators\Data\CalculatorInput>  $inputType
  */
-it('persists a calculator for an application with input if present', function (
+it('creates a calculator for an application with input if present', function (
     array $input,
     CalculatorType $type,
     string $inputType,
@@ -409,7 +507,7 @@ it('persists a calculator for an application with input if present', function (
 
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $application = Application::factory()->for($user, 'owner')->create();
+    $application = Models\Application::factory()->for($user, 'owner')->create();
 
     postJson(route('api.v2.applications.forms.calculators.store', $application), [
         'type' => $type->value,
@@ -420,8 +518,11 @@ it('persists a calculator for an application with input if present', function (
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
+                ->dump()
                 ->type->toBe($type->value)
-                ->input->toMatchArray($inputType::from($input)->toArray());
+                ->input->toMatchArray($inputType::from($input)->toArray())
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toBeEmpty();
         });
 })->with([
     'Financial Scorecard' => [
@@ -496,8 +597,8 @@ it('can update an existing application calculator', function (
     test()->travelTo('2024-04-10 15:10:00');
     Passport::actingAs($user = $this->resolveActor('user'));
 
-    $calculator = Models\Application\Calculator::factory()
-        ->for(Application::factory()->for($user, 'owner'))
+    $calculator = Models\Calculator::factory()
+        ->for(Models\Application::factory()->for($user, 'owner'))
         ->create([
             'type' => $type->value,
             'input' => null,

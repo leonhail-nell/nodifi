@@ -25,6 +25,9 @@ class CalculatorData extends Data implements HasOpenApiSchema
         public CalculatorType $type,
         public CarbonInterface $createdAt,
         public ?CalculatorInput $input,
+        public bool $isForConsolidatedGroup,
+        /** @var array<array-key, string> */
+        public array $aggregateChildren,
         public ?FinancialAnalysisData $analysis = null,
         #[DataCollectionOf(PartyData::class)]
         public ?DataCollection $parties = null,
@@ -41,7 +44,9 @@ class CalculatorData extends Data implements HasOpenApiSchema
             analysis: FinancialAnalysisData::optional($calculator->analysis),
             parties: PartyData::collection(
                 $calculator->businesses->merge($calculator->people),
-            )
+            ),
+            isForConsolidatedGroup: $calculator->isForApplication(),
+            aggregateChildren: $calculator->aggregate_children ?: [],
         );
     }
 }

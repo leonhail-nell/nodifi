@@ -17,6 +17,7 @@ class UpdateCalculatorAction
     ): Calculator {
         $calculator->fill([
             'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $calculator->type) ?: $calculator->input,
+            'aggregate_children' => $request->collect('aggregateChildren')->toArray(),
         ]);
 
         $calculator->people()->sync(

@@ -48,7 +48,6 @@ class CalculatorFactory extends Factory
     {
         return $this->state([
             'type' => CalculatorType::FinancialScorecard,
-            'application_id' => Application::factory(),
             'input' => Scorecard::from([
                 'businessName' => "Ben's Crayon Emporium",
                 'businessId' => 'something maybe an abn?',

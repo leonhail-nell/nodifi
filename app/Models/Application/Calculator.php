@@ -27,9 +27,9 @@ class Calculator extends Model
 
     protected $casts = [
         'id' => 'string',
-        'person_id' => 'string',
-        'business_id' => 'string',
+        'application_id' => 'string',
         'type' => CalculatorType::class,
+        'aggregate_children' => 'array',
         'input' => CalculatorInput::class,
     ];
 
@@ -55,31 +55,6 @@ class Calculator extends Model
         return $this->morphedByMany(Person::class, 'calculatable');
     }
 
-    protected function name(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->people->first()?->name ?: $this->businesses->first()?->name
-        );
-    }
-
-    public function scopeFinancialScorecards(Builder $query)
-    {
-        $query->where('type', CalculatorType::FinancialScorecard);
-    }
-
-    public function scopeForApplication(Builder $query, Application $application)
-    {
-        $query->where('application_id', $application->id);
-    }
-
-    public function scopeForBusinesses(Builder $query, Business ...$businesses)
-    {
-        $query->whereHas(
-            'businesses',
-            fn (Builder $query) => $query->whereIn('calculatable_id', collect($businesses)->pluck('id'))
-        );
-    }
-
     public function isForApplication(): bool
     {
         return ! ($this->isForPerson() || $this->isForBusiness());
@@ -93,5 +68,38 @@ class Calculator extends Model
     public function isForPerson(): bool
     {
         return $this->people->isNotEmpty();
+    }
+
+    public function scopeFinancialScorecards(Builder $query)
+    {
+        $query->where('type', CalculatorType::FinancialScorecard);
+    }
+
+    public function scopeForApplication(Builder $query, Application $application)
+    {
+        $query->where('application_id', $application->id);
+    }
+
+    public function scopeForConsolidatedGroup(Builder $query)
+    {
+        $query
+            ->whereNotNull('application_id')
+            ->whereDoesntHave('businesses')
+            ->whereDoesntHave('people');
+    }
+
+    public function scopeForBusinesses(Builder $query, Business ...$businesses)
+    {
+        $query->whereHas(
+            'businesses',
+            fn (Builder $query) => $query->whereIn('calculatable_id', collect($businesses)->pluck('id'))
+        );
+    }
+
+    protected function name(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->people->first()?->name ?: $this->businesses->first()?->name
+        );
     }
 }
