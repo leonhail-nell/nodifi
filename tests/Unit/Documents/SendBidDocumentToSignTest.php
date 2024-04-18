@@ -138,3 +138,18 @@ it('will throw an error if there are no valid recipients', function () {
 
     SendBidDocumentToSign::dispatch($application);
 });
+
+it('will throw an error if first recipient as owner is missing', function () {
+    $this->expectException(SendBoxSignFailed::class);
+
+    $application = Models\Application::factory()
+        ->for(User::factory([
+            'email' => 'invalid.owner.email',
+        ]), 'owner')
+        ->has(Models\Loan::factory())
+        ->has(Bid::factory())
+        ->has(Models\Box::factory())
+        ->create();
+
+    SendBidDocumentToSign::dispatch($application);
+});

@@ -14,6 +14,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -43,6 +44,8 @@ class SendBidDocumentToSign implements ShouldQueue
             (new Set($this->application->owner?->email, array_column($applicants, 'email')))->all(),
             fn ($email) => filter_var($email, FILTER_VALIDATE_EMAIL) !== false
         );
+
+        throw_if(Arr::first($emails) !== $this->application->owner?->email, SendBoxSignFailed::noRecipients($this->application));
 
         throw_if(empty($emails), SendBoxSignFailed::noRecipients($this->application));
 
