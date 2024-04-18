@@ -93,6 +93,7 @@ class UsersTableSeeder extends UserSeeder
                         'attach_to_users_on_applications_updated' => 0,
                     ],
                     'groups' => [$groupIds['lmg-asset-finance']],
+                    'default_group_id' => $groupIds['lmg-asset-finance'],
                 ],
                 [
                     'active' => '1',

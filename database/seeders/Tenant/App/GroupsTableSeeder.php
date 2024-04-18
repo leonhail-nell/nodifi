@@ -18,6 +18,9 @@ class GroupsTableSeeder extends GroupSeeder
                 'name' => 'LMG Asset Finace',
                 'slug' => 'lmg-asset-finance',
                 'themes' => [1],
+                'settings' => [
+                    'canUseEquifax' => true,
+                ],
             ],
             [
                 'name' => 'Agile Finance Co',
