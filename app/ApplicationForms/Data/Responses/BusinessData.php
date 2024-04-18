@@ -25,6 +25,7 @@ class BusinessData extends Data
         public ?DateTimeImmutable $gstRegistrationDate,
         public string $businessNotes,
         public ?AddressData $address,
+        public string $financialScorecardId,
     ) {
     }
 
@@ -43,6 +44,7 @@ class BusinessData extends Data
             $business->date_registered_gst,
             $business->notes ?: '',
             AddressData::tryFrom($business->current_address),
+            $business->financialScorecard()?->id ?: '',
         );
     }
 }

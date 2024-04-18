@@ -48,6 +48,7 @@ export const WithoutData: Story = {
         country: null,
         fullAddress: '123 Fake Street, Fakeville',
       },
+      financialScorecardId: '',
     },
   },
   decorators: [
@@ -90,6 +91,7 @@ export const WithData: Story = {
         country: 'Australia',
         fullAddress: '123 Fake Street, Fakeville',
       },
+      financialScorecardId: '2',
     },
   },
   decorators: [

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
+use App\ApplicationForms\RoleTree\Listeners\CreateFinancialScorecardRecord;
 use App\Listeners\ApplicationEventSubscriber;
 use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
@@ -36,6 +38,9 @@ class EventServiceProvider extends ServiceProvider
         SocialiteWasCalled::class => [
             // add your listeners (aka providers) here
             OktaExtendSocialite::class.'@handle',
+        ],
+        BusinessAddedToRoleTree::class => [
+            CreateFinancialScorecardRecord::class,
         ],
     ];
 

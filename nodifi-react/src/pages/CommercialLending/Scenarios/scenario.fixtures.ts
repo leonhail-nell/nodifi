@@ -14,6 +14,7 @@ export const business: App.ApplicationForms.Data.Responses.BusinessData = {
   gstRegistrationDate: null,
   businessNotes: '',
   address: null,
+  financialScorecardId: '',
 };
 
 export const entity: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioEntityData = {

@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Application;
+use App\Models\Application\Calculator;
 use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -15,6 +16,7 @@ class RoleTreeData extends Data
     public function __construct(
         public bool $hasConsolidatedGroup,
         public string $consolidatedGroupName,
+        public string $financialScorecardId,
         #[DataCollectionOf(NodeData::class)]
         public DataCollection $structures,
     ) {
@@ -31,7 +33,19 @@ class RoleTreeData extends Data
         return new static(
             hasConsolidatedGroup: $partTree->hasConsolidatedGroup(),
             consolidatedGroupName: $partTree->consolidatedGroupName(),
+            financialScorecardId: static::getFinancialScorecardId($partTree, $application),
             structures: NodeData::collection($structures)
         );
+    }
+
+    private static function getFinancialScorecardId(PartTree $partTree, Application $application): string
+    {
+        if (! $partTree->hasConsolidatedGroup()) {
+            return '';
+        }
+
+        return $application->calculators->first(
+            fn (Calculator $calculator) => $calculator->isFinancialScorecard() && $calculator->isForApplication()
+        )?->id ?: '';
     }
 }

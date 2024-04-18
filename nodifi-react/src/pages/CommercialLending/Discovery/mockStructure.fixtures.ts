@@ -294,6 +294,7 @@ export const structure2: App.ApplicationForms.RoleTree.Data.Responses.NodeData =
 export const roleTree: App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData = {
   hasConsolidatedGroup: true,
   consolidatedGroupName: '',
+  financialScorecardId: '',
   structures: [
     {
       id: '161600741484507136',

@@ -8,6 +8,7 @@ use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\ApplicationForms\RoleTree\Data\Responses\RoleTreeData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Reference;
@@ -20,7 +21,7 @@ uses(TenantedTestCase::class)
     ->group('ApplicationForms');
 
 describe(RoleTreeData::class, function () {
-    it('creates a tree structure form the crazy part tree structure', function () {
+    it('creates a tree structure from the crazy part tree structure', function () {
         $application = Application::factory()->withLoan()->create();
 
         // Primary borrower.
@@ -76,33 +77,33 @@ describe(RoleTreeData::class, function () {
         $spv1Part = AddApplicationPart::make($application)
             ->add($spv1 = Business::factory()->trust()->create())
             ->toLoan()
-            ->as(kinds\Part::specialPurposeVehicle())
+            ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
 
         $partnerIndividualSpvPart = AddApplicationPart::make($application)
             ->add($partnerIndividual)
             ->to($spv1)
-            ->as(kinds\Part::trustee())
+            ->as(Kinds\Part::trustee())
             ->save();
 
         // Special purpose vehicle 2.
         $spv2Part = AddApplicationPart::make($application)
             ->add($spv2 = Business::factory()->trust()->create())
             ->toLoan()
-            ->as(kinds\Part::specialPurposeVehicle())
+            ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
 
         $partnerTrustSpvPart = AddApplicationPart::make($application)
             ->add($partnerTrust2)
             ->to($spv2)
-            ->as(kinds\Part::partner())
+            ->as(Kinds\Part::partner())
             ->save();
 
         // Key contact.
         AddApplicationPart::make($application)
             ->add(Person::factory()->create())
             ->toLoan()
-            ->as(kinds\Part::keyContact())
+            ->as(Kinds\Part::keyContact())
             ->save();
 
         $roleTree = RoleTreeData::from($application);
@@ -169,6 +170,75 @@ describe(RoleTreeData::class, function () {
         $application = Application::factory()->withLoan()->create();
 
         expect(RoleTreeData::from($application)->structures)->toHaveCount(0);
+    });
+
+    it('returns financial scorecard calculator id for a consolidated group', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        AddApplicationPart::make($application)
+            ->add(Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        $part = AddApplicationPart::make($application)
+            ->add(Business::factory()->trust()->create())
+            ->asPrimaryApplicant()
+            ->toLoan()
+            ->save();
+
+        $calculator = Calculator::factory()->financialScorecard()->for($application)->create();
+
+        $part->metadata->consolidatedGroupName = 'Some Consolidation Happening';
+        $part->save();
+
+        expect(RoleTreeData::from($application))
+            ->hasConsolidatedGroup->toBeTrue()
+            ->consolidatedGroupName->toBe('Some Consolidation Happening')
+            ->financialScorecardId->toBe($calculator->id);
+    });
+
+    it('returns blank financial scorecard calculator id for a consolidated group if no financial scorecard', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        AddApplicationPart::make($application)
+            ->add(Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        $part = AddApplicationPart::make($application)
+            ->add(Business::factory()->trust()->create())
+            ->asPrimaryApplicant()
+            ->toLoan()
+            ->save();
+
+        Calculator::factory()->for($application)->create();
+
+        $part->metadata->consolidatedGroupName = 'Some Consolidation Happening';
+        $part->save();
+
+        expect(RoleTreeData::from($application))
+            ->hasConsolidatedGroup->toBeTrue()
+            ->consolidatedGroupName->toBe('Some Consolidation Happening')
+            ->financialScorecardId->toBe('');
+    });
+
+    it('returns blank financial scorecard calculator id if no consolidated group', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        AddApplicationPart::make($application)
+            ->add(Business::factory()->trust()->create())
+            ->asPrimaryApplicant()
+            ->toLoan()
+            ->save();
+
+        Calculator::factory()->financialScorecard()->for($application)->create();
+
+        expect(RoleTreeData::from($application))
+            ->hasConsolidatedGroup->toBeFalse()
+            ->consolidatedGroupName->toBe('')
+            ->financialScorecardId->toBe('');
     });
 });
 

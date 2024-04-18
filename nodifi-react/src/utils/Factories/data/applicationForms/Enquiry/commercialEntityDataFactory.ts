@@ -18,6 +18,7 @@ class Factory extends BaseFactory<App.ApplicationForms.Data.Responses.BusinessDa
       businessNotes: faker.lorem.paragraph(),
       abnRegistrationDate: faker.date.toString(),
       gstRegistrationDate: faker.date.toString(),
+      financialScorecardId: faker.string.uuid(),
     };
   }
 }

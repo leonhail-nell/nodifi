@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\People\Data\Responses;
 
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -28,4 +30,26 @@ describe(BusinessData::class, function () {
             ->companyTrustee()
             ->create(),
     ]);
+
+    it('returns financial scorecard id if present', function () {
+        $business = Business::factory()
+            ->for(Application::factory())
+            ->create();
+
+        $scorecard = Calculator::factory()
+            ->financialScorecard()
+            ->for($business->application)
+            ->hasAttached($business)
+            ->create();
+
+        expect(BusinessData::from($business))->financialScorecardId->toBe($scorecard->id);
+    });
+
+    it('handles when financial scorecard id is not present', function () {
+        $business = Business::factory()
+            ->for(Application::factory())
+            ->create();
+
+        expect(BusinessData::from($business))->financialScorecardId->toBe('');
+    });
 });

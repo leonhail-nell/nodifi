@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -36,6 +37,8 @@ class AddBusinessToRoleTreeController extends RoleTreeController
             ->to($part->child)
             ->as(Kinds\Part::from($request->partKindId))
             ->save();
+
+        BusinessAddedToRoleTree::dispatch($application, $part);
 
         return NodeData::from($part);
     }

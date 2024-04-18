@@ -228,6 +228,11 @@ class Business extends Model implements FamResource
         return $this->morphToMany(Commitment::class, 'commitmentable');
     }
 
+    public function financialScorecard(): ?Calculator
+    {
+        return $this->calculators->first->isFinancialScorecard();
+    }
+
     public function flowStatuses(): MorphMany
     {
         return $this->morphMany(FlowStatus::class, 'entity');

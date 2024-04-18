@@ -3,11 +3,15 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\RoleTree\Controllers\AddBusinessToRoleTreeController;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
+use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -55,6 +59,8 @@ describe(AddBusinessToRoleTreeController::class, function () {
     });
 
     it('adds a new business to the role tree', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         $applicantPart = AddApplicationPart::make($this->application)
             ->add($applicant = Business::factory()->trust()->create())
             ->toLoan()
@@ -75,16 +81,20 @@ describe(AddBusinessToRoleTreeController::class, function () {
         )
             ->assertCreated();
 
-        expect($applicant->childParts)->toHaveCount(1);
+        expect($applicant->childParts)
+            ->toHaveCount(1)
+            ->and($applicant->childParts->first())
+            ->kind_type->toBe(Kinds\Part::partner())
+            ->child->kind_type->toBe(Kinds\Business::trust());
 
-        expect($applicant->childParts[0])
-            ->kind_type->toBe(Kinds\Part::partner());
-
-        expect($applicant->childParts[0]->child)
-            ->kind_type->toBe(Kinds\Business::trust());
+        Event::assertDispatched(
+            fn (BusinessAddedToRoleTree $event) => $event->business->kind_id === Kinds\Business::trust()->value
+        );
     });
 
     it('adds an existing business to the role tree', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         $applicantPart = AddApplicationPart::make($this->application)
             ->add($applicant = Business::factory()->trust()->create())
             ->toLoan()
@@ -110,19 +120,113 @@ describe(AddBusinessToRoleTreeController::class, function () {
         )
             ->assertCreated();
 
-        expect($applicant->childParts)->toHaveCount(1);
+        expect($applicant->childParts)
+            ->toHaveCount(1)
+            ->and($applicant->childParts->first())
+            ->kind_type->toBe(Kinds\Part::trustee())
+            ->child->id->toBe($business->id)
+            ->child->kind_type->toBe(Kinds\Business::company())
+            ->child->website->toBe('myfirstbusiness.geocities.com')
+            ->child->business_legal_name->toBe('My First Business pty. ltd.');
 
-        expect($applicant->childParts[0])
-            ->kind_type->toBe(Kinds\Part::trustee());
+        Event::assertDispatched(
+            fn (BusinessAddedToRoleTree $event) => $event->business->is($business)
+        );
+    });
 
-        expect($applicant->childParts[0]->child)
-            ->id->toBe($business->id)
-            ->kind_type->toBe(Kinds\Business::company())
-            ->website->toBe('myfirstbusiness.geocities.com')
-            ->business_legal_name->toBe('My First Business pty. ltd.');
+    it('creates a financial scorecard record when adding a new business to the role tree', function () {
+        $applicantPart = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::applicant())
+            ->save();
+
+        $response = postJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.store-business', [
+                'application' => $this->application->guid,
+                'part' => $applicantPart->id,
+            ]),
+            data: [
+                'selectExisting' => false,
+                'kindId' => Kinds\Business::trust()->value,
+                'partKindId' => Kinds\Part::partner()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )->assertCreated();
+
+        expect(Business::withCount([
+            'calculators' => fn (Builder $query) => $query->has('analysis')->financialScorecards(),
+        ])->where('id', $response->json('entity.id'))->value('calculators_count'))->toBe(1);
+    });
+
+    it('creates a financial scorecard record when adding an existing business to the role tree', function () {
+        $applicantPart = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::applicant())
+            ->save();
+
+        $this->application->businesses()->save($business = Business::factory()->create());
+
+        postJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.store-business', [
+                'application' => $this->application->guid,
+                'part' => $applicantPart->id,
+            ]),
+            data: [
+                'selectExisting' => true,
+                'businessId' => $business->id,
+                'kindId' => Kinds\Business::company(),
+                'partKindId' => Kinds\Part::trustee(),
+                'website' => 'myfirstbusiness.geocities.com',
+                'legalEntityName' => 'My First Business pty. ltd.',
+            ],
+            headers: $this->authenticateAsActor()
+        )->assertCreated();
+
+        expect($business->loadCount([
+            'calculators' => fn (Builder $query) => $query->financialScorecards()->has('analysis'),
+        ]))->calculators_count->toBe(1);
+    });
+
+    it('does not create a financial scorecard record when adding an existing business to the role tree that already has one', function () {
+        $applicantPart = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::applicant())
+            ->save();
+
+        $this->application->businesses()->save($business = Business::factory()->create());
+
+        $calculator = $business->calculators()->create([
+            'application_id' => $this->application->id,
+            'type' => CalculatorType::FinancialScorecard,
+        ]);
+
+        postJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.store-business', [
+                'application' => $this->application->guid,
+                'part' => $applicantPart->id,
+            ]),
+            data: [
+                'selectExisting' => true,
+                'businessId' => $business->id,
+                'kindId' => Kinds\Business::company(),
+                'partKindId' => Kinds\Part::trustee(),
+                'website' => 'myfirstbusiness.geocities.com',
+                'legalEntityName' => 'My First Business pty. ltd.',
+            ],
+            headers: $this->authenticateAsActor()
+        )->assertCreated();
+
+        expect($business->calculators()->financialScorecards()->has('analysis')->get())
+            ->count()->toBe(1)
+            ->first()->id->toBe($calculator->id);
     });
 
     it('fails if an invalid business is supplied', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         $applicantPart = AddApplicationPart::make($this->application)
             ->add(Business::factory()->trust()->create())
             ->toLoan()
@@ -144,9 +248,13 @@ describe(AddBusinessToRoleTreeController::class, function () {
         )
             ->assertBadRequest()
             ->assertValidationFields('businessId');
+
+        Event::assertNotDispatched(BusinessAddedToRoleTree::class);
     });
 
     it('fails if selectExisting is true and no business is provided', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         $applicantPart = AddApplicationPart::make($this->application)
             ->add(Business::factory()->trust()->create())
             ->toLoan()
@@ -167,6 +275,8 @@ describe(AddBusinessToRoleTreeController::class, function () {
         )
             ->assertBadRequest()
             ->assertValidationFields('businessId');
+
+        Event::assertNotDispatched(BusinessAddedToRoleTree::class);
     });
 
     it('updates the existing address', function () {

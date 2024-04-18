@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
@@ -238,6 +239,18 @@ it('gets orphaned and attached businesses', function () {
             $attached[0]->id,
             $attached[1]->id,
         ]);
+});
+
+it('gets the financial scorecard for a business', function () {
+    $business = Business::factory()
+        ->for(Application::factory())
+        ->hasAttached(Calculator::factory())
+        ->hasAttached(Calculator::factory()->financialScorecard())
+        ->create();
+
+    expect($business)
+        ->calculators->count()->toBe(2)
+        ->financialScorecard()->id->toBe($business->calculators->first->isFinancialScorecard()->id);
 });
 
 dataset('abnProvider', function () {

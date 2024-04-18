@@ -55,6 +55,11 @@ class Calculator extends Model
         return $this->morphedByMany(Person::class, 'calculatable');
     }
 
+    public function isFinancialScorecard(): bool
+    {
+        return $this->type === CalculatorType::FinancialScorecard;
+    }
+
     public function isForApplication(): bool
     {
         return ! ($this->isForPerson() || $this->isForBusiness());
