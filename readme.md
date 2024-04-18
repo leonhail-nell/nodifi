@@ -1,7 +1,7 @@
 
-## Getting Started
+# Getting Started
 
-### About
+## About
 
 The Nodifi Codebase
 
@@ -15,13 +15,14 @@ The Nodifi Codebase
 
 ### Suggested Environment
 -   [NVM](https://github.com/nvm-sh/nvm) - Node Verision Manager
+    - Note, if you are using Herd, this will be included already and handle version switching based on `.nvmrc` files automatically
 -   [Herd](https://herd.laravel.com/) - Local PHP Environment
 -   [DBEngin](https://dbngin.com/) - Multi database server tool
+    - Note, if you are using Herd Pro (paid), service management is built in
 
-### Installing
+### Installation
 
 1. Clone this repo [Nodifi](https://github.com/positivegroup/nodifi-data)
-
 
 #### Backend
 
@@ -40,22 +41,35 @@ The Nodifi Codebase
    `php artisan passport:keys`
    `php artisan migrate`
 8. Create initial tenant
-    `php artisan tinker`
-     `$tenant = Tenant::create(['name' => 'app']);
+```
+php artisan tinker
+
+$tenant = Tenant::create(['name' => 'app']);
 $tenant->createDomain([
 	'domain' => 'app.nodifi.local',
-]);`
+]);
+```
 9. Migrate and seed your newly created tenant (the tenant specific seeder will create some base groups and users for you)
 `php artisan tenants:migrate`
 `php artisan tenants:seed`
 `php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"`
 
-#### Frontend
+#### IDE Helpers
+
+In order to help IDEs and editors (with LSP support) to better understand Laravel's conventions, you can run `composer helpers`.
+
+This will generate some helpers files that enable your editor to provide more complete autocompletion. Generation is done based on project files, so they are easy to keep up-to-date.
+
+If you find you are missing completion of model properties, facade methods, etc., run the helpers command (and possibly restart your LSP).
+
+- [`barryvdh/laravel-ide-helper`](https://github.com/barryvdh/laravel-ide-helper)
+
+### Frontend
 
 1. Install dependencies
    `yarn`
 
-##### Frontend (Vue3 + Inertia)
+#### Frontend (Vue3 + Inertia)
 
 1. Start dev server
    `yarn dev`
@@ -67,7 +81,7 @@ $tenant->createDomain([
 1. Build the project
    `yarn react-ui:build`
 
-### Development
+#### Development
 
 The components found in the `React-UI` frontend can be imported into our `Vue3 + Inertia` frontend or other platforms.
 You can `--watch` and hot-reload with Vite for developing locally on both projects at the same time.
@@ -77,7 +91,7 @@ You can `--watch` and hot-reload with Vite for developing locally on both projec
 2. Import components from `React-UI`
    `import { MyComponent } from '@react-ui`
 
-### Installing New Dependencies
+#### Installing New Dependencies
 
 Your can use workspaces to install new dependencies to each frontend project and yarn will organise and handle where these dependancies get installed.
 
@@ -85,7 +99,7 @@ Your can use workspaces to install new dependencies to each frontend project and
    `yarn workspace react-ui add @mui/material`
    `yarn workspace nodifi-data add tailwindcss`
 
-### Running Scripts (Workspaces)
+#### Running Scripts (Workspaces)
 
 1. Run certain scripts using workspaces
    `yarn workspace react-ui build`
