@@ -39,7 +39,7 @@ class LaravelPdfGenerator implements PdfGeneratorInterface
             )
             ->withBrowsershot(function (Browsershot $browsershot) {
                 $browsershot->newHeadless();
-                $browsershot->setOption('args', ['--disable-web-security']);
+                $browsershot->setOption('args', ['--disable-web-security', '--no-sandbox']);
 
                 $browsershot->setNodeBinary(config('puppeteer.node_binary_path'));
                 $browsershot->setNpmBinary(config('puppeteer.npm_binary_path'));
