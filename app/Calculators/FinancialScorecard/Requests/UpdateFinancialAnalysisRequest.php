@@ -7,10 +7,12 @@ namespace App\Calculators\FinancialScorecard\Requests;
 use App\Calculators\Enum\FinancialAnalysis\CashFlowChart;
 use App\Calculators\Enum\FinancialAnalysis\FundingAndServicingChart;
 use App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart;
+use App\Calculators\Enums\CalculatorType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -18,7 +20,7 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
 
     public function authorize(): bool
     {
-        return $this->user()->can('update', $this->analysis);
+        return $this->user()->can('update', $this->calculator?->analysis);
     }
 
     /**
@@ -80,6 +82,22 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
                 'nullable',
                 'string',
             ],
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                if ($this->calculator->type !== CalculatorType::FinancialScorecard) {
+                    $validator->errors()->add(
+                        'calculator',
+                        vsprintf('Financial analysis is only applicable to calculators of type `%s`', [
+                            CalculatorType::FinancialScorecard->value,
+                        ])
+                    );
+                }
+            },
         ];
     }
 }

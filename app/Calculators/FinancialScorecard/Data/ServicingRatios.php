@@ -8,6 +8,8 @@ use App\Data\Data;
 
 class ServicingRatios extends Data
 {
+    public string $year;
+
     public float $debtToAssets;
 
     public float $debtToEquity;
@@ -18,6 +20,7 @@ class ServicingRatios extends Data
 
     public function __construct(private Period $period)
     {
+        $this->year = $period->year;
         $this->debtToAssets = $this->debtToAssets();
         $this->debtToEquity = $this->debtToEquity();
         $this->debtToEbitdao = $this->debtToEbitdao();

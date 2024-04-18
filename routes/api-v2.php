@@ -26,8 +26,8 @@ use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
 use App\Equifax\Controllers\EnableGroupEquifaxReportingController;
 use App\Equifax\Controllers\EquifaxApplyController;
-use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\GetEquifaxProductController;
+use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
@@ -186,6 +186,13 @@ Route::middleware([
                     Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
                     Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
                 });
+
+                Route::prefix('discovery')->name('discovery.')->group(function () {
+                    Route::get('financial-scorecard/{calculator}/financial-analysis', [FinancialAnalysisController::class, 'show'])
+                        ->name('financial-analysis.show');
+                    Route::patch('financial-scorecard/{calculator}/financial-analysis', [FinancialAnalysisController::class, 'update'])
+                        ->name('financial-analysis.update');
+                });
             });
         });
 
@@ -204,12 +211,6 @@ Route::middleware([
                 ->name('financial-scorecard');
             Route::post('financial-scorecard/annualise', AnnualiseFinancialPeriodController::class)
                 ->name('annualise-financial-period');
-            Route::post('financial-scorecard/{calculator}/analysis', [FinancialAnalysisController::class, 'create'])
-                ->name('financial-analysis.store');
-            Route::get('financial-scorecard/{calculator}/analysis/{analysis}', [FinancialAnalysisController::class, 'show'])
-                ->name('financial-analysis.show');
-            Route::patch('financial-scorecard/{calculator}/analysis/{analysis}', [FinancialAnalysisController::class, 'update'])
-                ->name('financial-analysis.update');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

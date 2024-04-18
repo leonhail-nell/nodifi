@@ -8,7 +8,7 @@ use App\Data\Data;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
-class FinancialAnalysis extends Data
+class FinancialAnalysisData extends Data
 {
     #[DataCollectionOf(Profitability::class)]
     public DataCollection $profitabilities;
@@ -20,5 +20,10 @@ class FinancialAnalysis extends Data
     {
         $this->profitabilities = Profitability::fromPeriods(...$scorecard->periods);
         $this->cashFlows = CashFlow::fromPeriods(...$scorecard->periods);
+    }
+
+    public static function fromScorecard(Scorecard $scorecard): static
+    {
+        return new static(scorecard: $scorecard);
     }
 }

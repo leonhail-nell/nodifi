@@ -11,10 +11,8 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
-use function Pest\Laravel\assertDatabaseHas;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\patchJson;
-use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
     ->group('Calculators');
@@ -23,175 +21,54 @@ describe('Show Financial Analysis', function () {
     it('authorises display of financial analysis', function () {
         $analysis = Models\FinancialAnalysis::factory()->create();
 
-        getJson(route('api.v2.calculators.financial-analysis.show', [
+        getJson(route('api.v2.applications.forms.discovery.financial-analysis.show', [
+            'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
-            'analysis' => $analysis,
         ]))->assertUnauthorized();
     });
 
     it('scopes display of financial analysis', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
 
-        $calculator = Models\Calculator::factory()->for(Models\Application::factory())->create();
-        $calculator->application->owner()->associate($user)->save();
+        $analysis = Models\FinancialAnalysis::factory()
+            ->for(Models\Calculator::factory()->financialScorecard()->for(Models\Application::factory()->owned($user)))
+            ->create();
 
-        $analysis = Models\FinancialAnalysis::factory()->create();
-        $analysis->calculator->application->owner()->associate($user)->save();
-
-        getJson(route('api.v2.calculators.financial-analysis.show', [
-            'calculator' => $calculator,
-            'analysis' => $analysis,
+        getJson(route('api.v2.applications.forms.discovery.financial-analysis.show', [
+            'application' => Models\Application::factory()->owned($user)->create()->id,
+            'calculator' => $analysis->calculator,
         ]))->assertNotFound();
+    });
+
+    it('ensures we only access a financial analysis calculator', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for(Models\Application::factory()->owned($user, 'owner'))
+            ->has(Models\FinancialAnalysis::factory(), 'analysis')
+            ->create();
+
+        getJson(route('api.v2.applications.forms.discovery.financial-analysis.show', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))->assertBadRequest();
     });
 
     it('shows financial analysis', function () {
         Passport::actingAs($user = test()->resolveActor('user'));
 
         $analysis = Models\FinancialAnalysis::factory()
-            ->for(Models\Calculator::factory()->for(Models\Application::factory()))
+            ->for(Models\Calculator::factory()->financialScorecard()->for(Models\Application::factory()))
             ->create();
 
         $analysis->calculator->application->owner()->associate($user)->save();
 
-        getJson(route('api.v2.calculators.financial-analysis.show', [
+        getJson(route('api.v2.applications.forms.discovery.financial-analysis.show', [
+            'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
-            'analysis' => $analysis,
         ]))
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)->toHaveDataStructure(FinancialAnalysisData::class));
-    });
-});
-
-describe('Create Financial Analysis', function () {
-    it('authorises creating financial analysis', function () {
-        $calculator = Models\Calculator::factory()->create();
-
-        postJson(route('api.v2.calculators.financial-analysis.store', [
-            'calculator' => $calculator,
-        ]))->assertUnauthorized();
-    });
-
-    it('ensures user can access the calculator', function () {
-        Passport::actingAs(test()->resolveActor('user'));
-
-        $calculator = Models\Calculator::factory()->create();
-
-        postJson(route('api.v2.calculators.financial-analysis.store', [
-            'calculator' => $calculator,
-        ]))->assertForbidden();
-    });
-
-    it('can create a financial analysis record', function () {
-        Passport::actingAs($user = test()->resolveActor('user'));
-
-        $calculator = Models\Calculator::factory()->financialScorecard()
-            ->for(Models\Application::factory())
-            ->create();
-
-        $calculator->application->owner()->associate($user)->save();
-
-        postJson(route('api.v2.calculators.financial-analysis.store', [
-            'calculator' => $calculator,
-            'profitability_comments' => 'this business is exceptionally profitable',
-            'cash_flow_comments' => 'this business would not be profitable if it did not have good cash flow',
-            'funding_and_servicing_comments' => 'honestly, i do not even know why they want funding',
-            'business_value' => 'it is very bigly',
-            'industry_analysis' => 'the rest of the industry does not stand a chance',
-            'observations' => 'honestly i wish i came up with this idea myself',
-        ]))
-            ->assertCreated()
-            ->tap(function (TestResponse $response) {
-                expect($response)
-                    ->toHaveDataStructure(FinancialAnalysisData::class)
-                    ->and($response->json())
-                    ->profitabilityCharts->toBeEmpty()
-                    ->profitabilityComments->toBe('this business is exceptionally profitable')
-                    ->cashFlowCharts->toBeEmpty()
-                    ->cashFlowComments->toBe('this business would not be profitable if it did not have good cash flow')
-                    ->fundingAndServicingCharts->toBeEmpty()
-                    ->fundingAndServicingComments->toBe('honestly, i do not even know why they want funding')
-                    ->businessValue->toBe('it is very bigly')
-                    ->industryAnalysis->toBe('the rest of the industry does not stand a chance')
-                    ->observations->toBe('honestly i wish i came up with this idea myself');
-            });
-
-        assertDatabaseHas(Models\FinancialAnalysis::class, [
-            'calculator_id' => $calculator->id,
-            'profitability_comments' => 'this business is exceptionally profitable',
-            'cash_flow_comments' => 'this business would not be profitable if it did not have good cash flow',
-            'funding_and_servicing_comments' => 'honestly, i do not even know why they want funding',
-            'business_value' => 'it is very bigly',
-            'industry_analysis' => 'the rest of the industry does not stand a chance',
-            'observations' => 'honestly i wish i came up with this idea myself',
-        ]);
-    });
-
-    it('can create a partial financial analysis record', function () {
-        Passport::actingAs($user = test()->resolveActor('user'));
-
-        $calculator = Models\Calculator::factory()->financialScorecard()
-            ->for(Models\Application::factory())
-            ->create();
-
-        $calculator->application->owner()->associate($user)->save();
-
-        postJson(route('api.v2.calculators.financial-analysis.store', [
-            'calculator' => $calculator,
-            'industry_analysis' => 'The rest of the industry does not stand a chance',
-        ]))
-            ->assertCreated()
-            ->tap(function (TestResponse $response) {
-                expect($response)
-                    ->toHaveDataStructure(FinancialAnalysisData::class)
-                    ->and($response->json())
-                    ->profitabilityComments->toBe('')
-                    ->cashFlowComments->toBe('')
-                    ->fundingAndServicingComments->toBe('')
-                    ->businessValue->toBe('')
-                    ->industryAnalysis->toBe('The rest of the industry does not stand a chance')
-                    ->observations->toBe('');
-            });
-
-        assertDatabaseHas(Models\FinancialAnalysis::class, [
-            'calculator_id' => $calculator->id,
-            'profitability_comments' => null,
-            'cash_flow_comments' => null,
-            'funding_and_servicing_comments' => null,
-            'business_value' => null,
-            'industry_analysis' => 'the rest of the industry does not stand a chance',
-            'observations' => null,
-        ]);
-    });
-
-    it('cannot create a financial analysis record if one already exists for the calculator', function () {
-        Passport::actingAs($user = test()->resolveActor('user'));
-
-        $analysis = Models\FinancialAnalysis::factory()
-            ->for(Models\Calculator::factory()->financialScorecard()->for(
-                Models\Application::factory()
-            ))
-            ->create();
-
-        $analysis->calculator->application->owner()->associate($user)->save();
-
-        postJson(route('api.v2.calculators.financial-analysis.store', [
-            'calculator' => $analysis->calculator,
-        ]))
-            ->assertBadRequest()
-            ->tap(fn (TestResponse $response) => expect($response->json('fields'))->toContain('calculator'));
-    });
-
-    it('can only create a financial analysis record for a financial scorecard calculator', function () {
-        Passport::actingAs($user = test()->resolveActor('user'));
-
-        $calculator = Models\Calculator::factory()->for(Models\Application::factory())->create();
-        $calculator->application->owner()->associate($user)->save();
-
-        postJson(route('api.v2.calculators.financial-analysis.store', [
-            'calculator' => $calculator,
-        ]))
-            ->assertBadRequest()
-            ->tap(fn (TestResponse $response) => expect($response->json('fields'))->toContain('calculator'));
     });
 });
 
@@ -199,25 +76,10 @@ describe('Update Financial Analysis', function () {
     it('authorises updating financial analysis', function () {
         $analysis = Models\FinancialAnalysis::factory()->create();
 
-        patchJson(route('api.v2.calculators.financial-analysis.update', [
+        patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
+            'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
-            'analysis' => $analysis,
         ]))->assertUnauthorized();
-    });
-
-    it('scopes update of financial analysis', function () {
-        Passport::actingAs($user = test()->resolveActor('user'));
-
-        $calculator = Models\Calculator::factory()->financialScorecard()->create();
-        $calculator->application->owner()->associate($user)->save();
-
-        $analysis = Models\FinancialAnalysis::factory()->create();
-        $analysis->calculator->application->owner()->associate($user)->save();
-
-        patchJson(route('api.v2.calculators.financial-analysis.update', [
-            'calculator' => $calculator,
-            'analysis' => $analysis,
-        ]))->assertNotFound();
     });
 
     it('ensures user can access the financial analysis', function () {
@@ -227,10 +89,37 @@ describe('Update Financial Analysis', function () {
             Models\Calculator::factory()->financialScorecard()
         )->create();
 
-        patchJson(route('api.v2.calculators.financial-analysis.update', [
+        patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
+            'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
-            'analysis' => $analysis,
         ]))->assertForbidden();
+    });
+
+    it('scopes update of financial analysis', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $analysis = Models\FinancialAnalysis::factory()
+            ->for(Models\Calculator::factory()->financialScorecard()->for(Models\Application::factory()->owned($user)))
+            ->create();
+
+        patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
+            'application' => Models\Application::factory()->owned($user)->create()->id,
+            'calculator' => $analysis->calculator,
+        ]))->assertNotFound();
+    });
+
+    it('ensures we can only update a financial scorecard calculator', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for(Models\Application::factory()->owned($user, 'owner'))
+            ->has(Models\FinancialAnalysis::factory(), 'analysis')
+            ->create();
+
+        patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))->assertBadRequest();
     });
 
     it('can update a financial analysis record', function () {
@@ -241,9 +130,9 @@ describe('Update Financial Analysis', function () {
         )->create();
         $analysis->calculator->application->owner()->associate($user)->save();
 
-        patchJson(route('api.v2.calculators.financial-analysis.update', [
+        patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
+            'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
-            'analysis' => $analysis,
         ]), [
             'profitability_charts' => [
                 ProfitabilityChart::RevenueGrowthPercentage,
@@ -301,9 +190,9 @@ describe('Update Financial Analysis', function () {
 
         $analysis->calculator->application->owner()->associate($user)->save();
 
-        patchJson(route('api.v2.calculators.financial-analysis.update', [
+        patchJson(route('api.v2.applications.forms.discovery.financial-analysis.update', [
+            'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
-            'analysis' => $analysis,
         ]), [
             'profitability_charts' => [
                 ProfitabilityChart::RevenueGrowthPercentage,
@@ -316,15 +205,15 @@ describe('Update Financial Analysis', function () {
                 expect($response)
                     ->toHaveDataStructure(FinancialAnalysisData::class)
                     ->and($response->json())
-                    ->profitabilityCharts->toMatchArray([
+                    ->profitability->charts->toMatchArray([
                         ProfitabilityChart::RevenueGrowthPercentage->value,
                     ])
-                    ->profitabilityComments->toBe('This is profitability commentary')
-                    ->cashFlowCharts->toMatchArray([
+                    ->profitability->comments->toBe('This is profitability commentary')
+                    ->cashFlow->charts->toMatchArray([
                         CashFlowChart::ReceivableDays->value,
                     ])
-                    ->cashFlowComments->toBe('These comments will never change')
-                    ->fundingAndServicingCharts->toBeEmpty();
+                    ->cashFlow->comments->toBe('These comments will never change')
+                    ->fundingAndServicing->charts->toBeEmpty();
             });
 
         expect($analysis->fresh())

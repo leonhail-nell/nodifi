@@ -7,19 +7,29 @@ namespace App\Calculators\FinancialScorecard\Data;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 
-class BusinessValuation extends Data
+class BusinessValuationData extends Data
 {
+    public Money $ebitdao;
+
     public Money $adjustedEbitdao;
 
     public Money $indicativeValuation;
 
+    public Money $totalIncomeExpenseAdjustments;
+
     public function __construct(
         private Period $period,
-        public float $ebitdaoMultiplier,
-        public string $businessValueComments,
+        public float $ebitdaoMultiplier = 1,
     ) {
+        $this->ebitdao = $period->ebitdao;
         $this->adjustedEbitdao = $this->adjustedEbitdao();
         $this->indicativeValuation = $this->indicativeValuation();
+        $this->totalIncomeExpenseAdjustments = $period->totalIncomeExpenseAdjustments;
+    }
+
+    public static function fromPeriod(Period $period): static
+    {
+        return new static(period: $period);
     }
 
     private function adjustedEbitdao(): Money

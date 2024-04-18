@@ -23,14 +23,15 @@ class CashFlow extends Data
     public Money $differenceBetweenEbitdaoAndProfit;
 
     public function __construct(
-        private Period $period1,
-        private Period $period2,
+        public ?Period $period1,
+        public Period $period2,
     ) {
-        $this->year = $period1->year;
+        $this->year = $period2->year;
         $this->cashReceivedFromCustomers = $this->cashReceivedFromCustomers();
         $this->cashPaidToSuppliers = $this->cashPaidToSuppliers();
         $this->grossCashMargin = $this->grossCashMargin();
         $this->netCashProfit = $this->netCashProfit();
+        $this->differenceBetweenEbitdaoAndProfit = $period2->ebitdao->minus($this->netCashProfit);
     }
 
     /**
@@ -38,7 +39,7 @@ class CashFlow extends Data
      */
     public static function fromPeriods(Period ...$periods): DataCollection
     {
-        return self::collection(collect($periods)->sliding(2)->map(fn ($periods) => new self(
+        return self::collection(collect($periods)->prepend(null)->sliding(2)->map(fn ($periods) => new self(
             period1: $periods->first(),
             period2: $periods->last()
         )));
@@ -48,16 +49,16 @@ class CashFlow extends Data
     {
         return $this->period2->operatingRevenue
             ->minus($this->period2->balanceSheet->accountsReceivable)
-            ->add($this->period1->balanceSheet->accountsReceivable);
+            ->add($this->period1?->balanceSheet?->accountsReceivable ?: Money::make(0));
     }
 
     public function cashPaidToSuppliers(): Money
     {
         return $this->period2->costOfGoodsSold
-            ->add($this->period1->balanceSheet->accountsPayable)
+            ->add($this->period1?->balanceSheet?->accountsPayable ?: Money::make(0))
             ->minus($this->period2->balanceSheet->accountsPayable)
             ->add($this->period2->balanceSheet->inventory)
-            ->minus($this->period1->balanceSheet->inventory);
+            ->minus($this->period1?->balanceSheet?->inventory ?: Money::make(0));
     }
 
     public function grossCashMargin(): Money

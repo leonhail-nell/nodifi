@@ -23,10 +23,10 @@ class Profitability extends Data
     public ?float $returnOnEquity;
 
     public function __construct(
-        public ?Period $previousPeriod,
-        public Period $period,
+        public ?Period $period1,
+        public Period $period2,
     ) {
-        $this->year = $period->year;
+        $this->year = $period2->year;
         $this->grossProfitMarginPercentage = $this->grossProfitMarginPercentage();
         $this->netProfitMarginPercentage = $this->netProfitMarginPercentage();
         $this->revenueGrowth = $this->revenueGrowth();
@@ -36,8 +36,8 @@ class Profitability extends Data
 
     private function netProfitMarginPercentage(): float
     {
-        return $this->period->netProfitBeforeTax->toRational()
-            ->dividedBy($this->period->operatingRevenue)
+        return $this->period2->netProfitBeforeTax->toRational()
+            ->dividedBy($this->period2->operatingRevenue)
             ->multipliedBy(100)
             ->toMoney()
             ->toFloat();
@@ -45,8 +45,8 @@ class Profitability extends Data
 
     public function grossProfitMarginPercentage(): float
     {
-        return $this->period->grossMargin->toRational()
-            ->dividedBy($this->period->operatingRevenue)
+        return $this->period2->grossMargin->toRational()
+            ->dividedBy($this->period2->operatingRevenue)
             ->multipliedBy(100)
             ->toMoney()
             ->toFloat();
@@ -54,14 +54,14 @@ class Profitability extends Data
 
     private function revenueGrowth(): float
     {
-        if (is_null($this->previousPeriod)) {
+        if (is_null($this->period1)) {
             return 0;
         }
 
-        return $this->period->operatingRevenue
-            ->minus($this->previousPeriod->operatingRevenue)
+        return $this->period2->operatingRevenue
+            ->minus($this->period1->operatingRevenue)
             ->toRational()
-            ->dividedBy($this->previousPeriod->operatingRevenue)
+            ->dividedBy($this->period1->operatingRevenue)
             ->multipliedBy(100)
             ->toMoney()
             ->toFloat();
@@ -69,11 +69,11 @@ class Profitability extends Data
 
     private function returnOnAssets(): float
     {
-        if (is_null($this->previousPeriod)) {
+        if (is_null($this->period1)) {
             return 0;
         }
 
-        return $this->period->netProfitBeforeTax->toRational()
+        return $this->period2->netProfitBeforeTax->toRational()
             ->dividedBy($this->combinedAssets()->toRational()->dividedBy(2))
             ->multipliedBy(100)
             ->toMoney()
@@ -82,20 +82,20 @@ class Profitability extends Data
 
     private function combinedAssets(): Money
     {
-        return $this->previousPeriod->balanceSheet->totalAssets
-            ->add($this->period->balanceSheet->totalAssets);
+        return $this->period1->balanceSheet->totalAssets
+            ->add($this->period2->balanceSheet->totalAssets);
     }
 
     private function returnOnEquity(): float
     {
-        if (is_null($this->previousPeriod)) {
+        if (is_null($this->period1)) {
             return 0;
         }
 
-        return $this->period->netProfitAfterTax->toRational()
+        return $this->period2->netProfitAfterTax->toRational()
             ->dividedBy(
-                $this->period->balanceSheet->netPosition
-                    ->add($this->previousPeriod->balanceSheet->netPosition->toRational()->dividedBy(2)->toMoney())
+                $this->period2->balanceSheet->netPosition
+                    ->add($this->period1->balanceSheet->netPosition->toRational()->dividedBy(2)->toMoney())
             )
             ->multipliedBy(100)
             ->toMoney()
@@ -109,8 +109,8 @@ class Profitability extends Data
     {
         // we need to prepend null here to ensure the previousPeriod is null for the first iteration
         return self::collection(collect($periods)->prepend(null)->sliding(2)->map(fn ($periods) => new self(
-            previousPeriod: $periods->first(),
-            period: $periods->last()
+            period1: $periods->first(),
+            period2: $periods->last()
         )));
     }
 }

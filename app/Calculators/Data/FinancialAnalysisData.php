@@ -4,26 +4,22 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data;
 
+use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
+use App\Calculators\Data\FinancialAnalysis\CashFlowData;
+use App\Calculators\Data\FinancialAnalysis\FundingAndServicingData;
+use App\Calculators\Data\FinancialAnalysis\ProfitabilityData;
+use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData as ScorecardAnalysisData;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
-use Illuminate\Support\Collection;
 
 class FinancialAnalysisData extends Data
 {
-    /**
-     * @param  \Illuminate\Support\Collection<\App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart>  $profitabilityCharts
-     * @param  \Illuminate\Support\Collection<\App\Calculators\Enum\FinancialAnalysis\CashFlowChart>  $cashFlowCharts
-     * @param  \Illuminate\Support\Collection<\App\Calculators\Enum\FinancialAnalysis\FundingAndServicingChart>  $fundingAndServicingCharts
-     */
     public function __construct(
         public string $id,
-        public Collection $profitabilityCharts,
-        public string $profitabilityComments,
-        public Collection $cashFlowCharts,
-        public string $cashFlowComments,
-        public Collection $fundingAndServicingCharts,
-        public string $fundingAndServicingComments,
-        public string $businessValue,
+        public ProfitabilityData $profitability,
+        public CashFlowData $cashFlow,
+        public FundingAndServicingData $fundingAndServicing,
+        public BusinessValueData $businessValue,
         public string $industryAnalysis,
         public string $observations,
     ) {
@@ -31,15 +27,14 @@ class FinancialAnalysisData extends Data
 
     public static function fromFinancialAnalysis(FinancialAnalysis $analysis): static
     {
+        $financialAnalysisData = ScorecardAnalysisData::from($analysis->calculator->input);
+
         return new static(
             id: $analysis->id,
-            profitabilityCharts: $analysis->profitability_charts ?: collect(),
-            profitabilityComments: $analysis->profitability_comments ?: '',
-            cashFlowCharts: $analysis->cash_flow_charts ?: collect(),
-            cashFlowComments: $analysis->cash_flow_comments ?: '',
-            fundingAndServicingCharts: $analysis->funding_and_servicing_charts ?: collect(),
-            fundingAndServicingComments: $analysis->funding_and_servicing_comments ?: '',
-            businessValue: $analysis->business_value ?: '',
+            profitability: ProfitabilityData::from($analysis, $financialAnalysisData),
+            cashFlow: CashFlowData::from($analysis, $financialAnalysisData),
+            fundingAndServicing: FundingAndServicingData::from($analysis),
+            businessValue: BusinessValueData::from($analysis),
             industryAnalysis: $analysis->industry_analysis ?: '',
             observations: $analysis->observations ?: '',
         );

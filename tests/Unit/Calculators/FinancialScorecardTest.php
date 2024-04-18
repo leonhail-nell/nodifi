@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Calculators;
 
 use App\Calculators\FinancialScorecard\Data\BalanceSheet;
-use App\Calculators\FinancialScorecard\Data\BusinessValuation;
+use App\Calculators\FinancialScorecard\Data\BusinessValuationData;
 use App\Calculators\FinancialScorecard\Data\CashFlow;
 use App\Calculators\FinancialScorecard\Data\CashRatio;
-use App\Calculators\FinancialScorecard\Data\FinancialAnalysis;
+use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData;
 use App\Calculators\FinancialScorecard\Data\Lending;
 use App\Calculators\FinancialScorecard\Data\LiquidityRatios;
 use App\Calculators\FinancialScorecard\Data\Period;
@@ -34,9 +34,9 @@ describe('Financial Scorecard calculator', function () {
             Period::collection([periodCle2020(), periodCle2021()])
         );
 
-        expect(new FinancialAnalysis($scorecard))
+        expect(new FinancialAnalysisData($scorecard))
             ->profitabilities->toHaveCount(2)
-            ->cashFlows->toHaveCount(1);
+            ->cashFlows->toHaveCount(2);
     });
 
     it('calculates scorecard numbers correctly', function () {
@@ -69,20 +69,19 @@ describe('Financial Scorecard calculator', function () {
             ->toHaveCount(4)
             ->and($profitability[0])
             ->year->toEqual(2020)
-            ->previousPeriod->toBeNull()
-            ->period->year->toEqual(2020)
+            ->period2->year->toEqual(2020)
             ->and($profitability[1])
             ->year->toEqual(2021)
-            ->previousPeriod->year->toEqual(2020)
-            ->period->year->toEqual(2021)
+            ->period1->year->toEqual(2020)
+            ->period2->year->toEqual(2021)
             ->and($profitability[2])
             ->year->toEqual(2022)
-            ->previousPeriod->year->toEqual(2021)
-            ->period->year->toEqual(2022)
+            ->period1->year->toEqual(2021)
+            ->period2->year->toEqual(2022)
             ->and($profitability[3])
             ->year->toEqual(2023)
-            ->previousPeriod->year->toEqual(2022)
-            ->period->year->toEqual(2023);
+            ->period1->year->toEqual(2022)
+            ->period2->year->toEqual(2023);
     });
 
     it('calculates correct values for profitability', function () {
@@ -216,7 +215,7 @@ describe('Financial Scorecard calculator', function () {
     });
 
     it('calculates business valuation', function () {
-        expect(new BusinessValuation(periodCle2020(), 5.0, 'some comments'))
+        expect(new BusinessValuationData(periodCle2020(), 5.0))
             ->adjustedEbitdao->toEqual(Money::make(766_432))
             ->indicativeValuation->toEqual(Money::make(3_832_160));
     });
