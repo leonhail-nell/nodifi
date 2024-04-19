@@ -46,6 +46,7 @@ error_log
 /public/error_log
 /public/js/app.js
 /public/css/app.css
+/public/assets/css/pdf.css
 /public/mix-manifext.json
 /public/tenant
 phpunit.xml

@@ -6,7 +6,7 @@ namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
 
 use App\ApplicationForms\CreditPapers\Controllers\CompleteCreditPaperController;
 use App\Models\Application\Application;
-use App\Models\Application\CreditPaper;
+use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Storage;
 use Tests\TenantedTestCase;
 
@@ -18,13 +18,13 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
-    $this->application = Application::factory()->withLoan()->create([
-        'owner_user_id' => $this->resolveActor('user'),
-    ]);
+    $this->seed(CommercialLendingSeeder::class);
 
-    $this->application->creditPapers()->save(
-        $this->creditPaper = CreditPaper::factory()->withReportData()->make()
-    );
+    $this->application = Application::first();
+    $this->application->owner_user_id = $this->actor->id;
+    $this->creditPaper = $this->application->creditPapers->first();
+
+    $this->application->save();
 });
 
 describe(CompleteCreditPaperController::class, function () {

@@ -5,14 +5,13 @@
     <title>Credit Paper</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.48.0/apexcharts.min.css" />
-    
     <link href="{{ url('assets/css/pdf.css') }}" rel="stylesheet">
     <link href="{{ url('assets/fonts/inter/inter.css') }}" rel="stylesheet">
    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.48.0/apexcharts.min.js"></script>
+    <script src="{{ url('assets/js/ApexTree.min.js') }}"></script>
 </head>
 <body>
-
     @include('pdf.credit-paper.cover')
     
     @include('pdf.credit-paper.table-of-contents')

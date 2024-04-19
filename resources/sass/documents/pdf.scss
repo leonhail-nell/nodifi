@@ -96,6 +96,17 @@ ul,ol {
     width: 100%;
 }
 
+@page left {
+    size: landscape;
+    page-orientation: rotate-left;
+}
+
+@media print {
+    .left {
+        page: left;
+    }
+}
+
 //
 // Ownership Structures
 .structure-graphic {
@@ -103,10 +114,11 @@ ul,ol {
 
     svg {
         display: block;
-        width: 500px;
-        height: 300px;
+        width: 221mm;
+        height: 140mm;
         margin: auto;
     }
+
 }
 
 //

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
+use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper as CreditPaperModel;
+use App\Nodifi\Support\PartTree\PartTree;
+use App\View\Components\ApexTree\Node as ApexTreeData;
 
 class CreditPaperDocument implements Document, CanGeneratePdf
 {
@@ -34,7 +37,21 @@ class CreditPaperDocument implements Document, CanGeneratePdf
 
     public function data(): array
     {
-        return [];
+        $partTree = PartTree::make($this->application);
+
+        $primaryBorrowerRoleTree = ApexTreeData::fromNodeData(
+            NodeData::fromPart($partTree->primaryStructure())
+        );
+
+        $otherStructuresRoleTree = $partTree
+            ->specialPurposeVehicles()
+            ->map(NodeData::fromPart(...))
+            ->map(ApexTreeData::fromNodeData(...));
+
+        return [
+            'primaryBorrowerRoleTree' => $primaryBorrowerRoleTree,
+            'otherStructuresRoleTree' => $otherStructuresRoleTree,
+        ];
     }
 
     public function pdfGenerator(): PdfGenerator
