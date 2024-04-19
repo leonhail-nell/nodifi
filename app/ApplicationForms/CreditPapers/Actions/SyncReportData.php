@@ -129,7 +129,7 @@ class SyncReportData
             $creditPaper
                 ->application
                 ->commercialScenarios
-                ->find('id', $creditPaper->report_data->proposedScenario->id)
+                ->find($creditPaper->report_data->proposedScenario->id)
         );
     }
 }

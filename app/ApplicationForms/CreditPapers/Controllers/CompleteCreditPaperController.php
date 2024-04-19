@@ -17,7 +17,7 @@ class CompleteCreditPaperController
 {
     #[Operation('Complete Credit Paper')]
     #[Tag(ApiGroup::CreditPapers->value)]
-    #[Response]
+    #[Response(CreditPaperData::class)]
     public function __invoke(
         Application $application,
         CreditPaper $creditPaper,

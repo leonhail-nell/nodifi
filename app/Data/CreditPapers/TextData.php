@@ -9,7 +9,7 @@ use App\Data\Data;
 class TextData extends Data
 {
     public function __construct(
-        public string $text = '',
+        public string $text,
         public bool $enabled = true,
     ) {
     }

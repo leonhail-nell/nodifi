@@ -126,6 +126,7 @@ Route::middleware([
                     Route::get('/', CreditPapers\GetCreditPapersController::class)->name('index');
                     Route::post('/', CreditPapers\CreateCreditPaperController::class)->name('store');
                     Route::get('{creditPaper:id}', CreditPapers\GetCreditPaperController::class)->name('show');
+                    Route::patch('{creditPaper:id}', CreditPapers\UpdateCreditPaperController::class)->name('update');
                     Route::delete('{creditPaper:id}', CreditPapers\DeleteCreditPaperController::class)->name('destroy');
                     Route::put('{creditPaper:id}', CreditPapers\CompleteCreditPaperController::class)->name('complete');
                 });
