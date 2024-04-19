@@ -7,10 +7,13 @@ namespace App\ApplicationForms\CreditPapers\Data\Responses;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperReport\CreditPaperReportData;
 use App\Data\Data;
 use App\Models\Application\CreditPaper;
+use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use DateTimeImmutable;
 
 class CreditPaperData extends Data
 {
+    use GeneratesPdfUrl;
+
     public function __construct(
         public string $id,
         public string $name,
@@ -29,7 +32,7 @@ class CreditPaperData extends Data
             id: $creditPaper->id,
             name: $creditPaper->name,
             isDraft: $creditPaper->isDraft(),
-            reportUri: $creditPaper->report_uri ?: '',
+            reportUri: $creditPaper->report_uri !== null ? self::fileUrl($creditPaper->report_uri) : '',
             reportData: CreditPaperReportData::from($creditPaper),
             generatedAt: $creditPaper->generated_at,
             createdAt: $creditPaper->created_at,

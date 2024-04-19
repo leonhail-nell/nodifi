@@ -8,7 +8,6 @@ use App\Documents\CreditPaperDocument;
 use App\Documents\Documents;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
-use Illuminate\Support\Facades\Storage;
 
 readonly class CompleteCreditPaper
 {
@@ -32,11 +31,11 @@ readonly class CompleteCreditPaper
         );
 
         $creditPaper->completeWithReportUri(
-            Storage::url(
-                $this->documents
-                    ->generatePdf($document)
-                    ->save("{$document->name()}.pdf")
-            )
+            $this->documents
+                ->generatePdf($document)
+                ->save(
+                    sprintf('application-pdf/%s/%s.pdf', $application->guid, $document->name())
+                )
         );
 
         return $creditPaper;

@@ -29,9 +29,10 @@ class CreditPaperDocument implements Document, CanGeneratePdf
     public function name(): string
     {
         return sprintf(
-            'Credit Paper (%s): %s',
+            'Credit Paper (%s) - %s - %s',
             $this->creditPaper->id,
             $this->application->applicationName(),
+            trim($this->creditPaper->name, "\n\r\t\v\0."),
         );
     }
 

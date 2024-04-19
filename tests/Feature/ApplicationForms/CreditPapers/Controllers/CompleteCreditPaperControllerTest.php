@@ -59,9 +59,11 @@ describe(CompleteCreditPaperController::class, function () {
             ->report_uri->not->toBeEmpty();
 
         Storage::assertExists(sprintf(
-            'Credit Paper (%s): %s.pdf',
+            'application-pdf/%s/Credit Paper (%s) - %s - %s.pdf',
+            $this->application->guid,
             $this->creditPaper->id,
             $this->application->applicationName(),
+            $this->creditPaper->name,
         ));
     })->skip(
         conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
@@ -79,6 +81,6 @@ describe(CompleteCreditPaperController::class, function () {
             headers: $this->authenticateAsActor()
         )
             ->assertOk()
-            ->assertJsonPath('reportUri', 'somelocation');
+            ->assertJsonPath('reportUri', 'http://localhost/tenancy/assets/somelocation');
     });
 });

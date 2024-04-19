@@ -71,7 +71,9 @@ class Documents
     {
         $this->checkDocumentGenerated();
 
-        Storage::put($path, $this->content);
+        if (Storage::put($path, $this->content) === false) {
+            throw DocumentGenerationFailed::fileCouldNotBeCreated();
+        }
 
         return $path;
     }
