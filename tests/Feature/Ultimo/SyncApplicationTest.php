@@ -37,6 +37,7 @@ it('syncs application information to an opportunity', function () {
                 'SettlementDate__c' => '2024-02-28',
                 'LoanTerm__c' => 72,
                 'BalloonAmount__c' => 999.99,
+                'ApprovalDate__c' => '2024-04-19',
             ],
         ])->once();
     });
@@ -47,6 +48,7 @@ it('syncs application information to an opportunity', function () {
         'id' => 25,
         'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
         'settlement_date' => Date::create('2024-02-28'),
+        'approval_date' => Date::create('2024-04-19'),
     ]);
 
     $application->loan->forceFill([
@@ -115,6 +117,7 @@ it('syncs application information to an opportunity with no settlement date', fu
                 'SettlementDate__c' => null,
                 'LoanTerm__c' => 60,
                 'BalloonAmount__c' => null,
+                'ApprovalDate__c' => '2024-04-19',
             ],
         ])->once();
     });
@@ -125,6 +128,7 @@ it('syncs application information to an opportunity with no settlement date', fu
         'id' => 25,
         'guid' => '2F2F8F09-8564-4A76-852C-420036EA8627',
         'settlement_date' => null,
+        'approval_date' => Date::create('2024-04-19'),
     ]);
 
     $application->loan->forceFill([

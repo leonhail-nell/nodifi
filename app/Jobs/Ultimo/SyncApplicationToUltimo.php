@@ -47,6 +47,7 @@ class SyncApplicationToUltimo extends UltimoJob implements ShouldQueue
                 'SettlementDate__c' => $this->application->settlement_date?->format('Y-m-d'),
                 'LoanTerm__c' => $this->application->loan->actual_term_months,
                 'BalloonAmount__c' => $this->application->loan?->actual_balloon,
+                'ApprovalDate__c' => $this->application->approval_date?->format('Y-m-d'),
             ],
         ]);
     }
