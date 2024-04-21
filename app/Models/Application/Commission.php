@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Enums\Commission\Type;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -19,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \App\Nodifi\Money\Money|null $gst
  * @property \App\Nodifi\Money\Money|null $expected_total_ex_gst
  * @property \Carbon\Carbon|null $date_settled
+ * @property string|null $applicant_name
  * @property string|null $introducer_business
  * @property string|null $introducer_name
  * @property string|null $owner_group_name
@@ -61,7 +61,6 @@ class Commission extends Model
         'description' => 'string',
         'supplier_name' => 'string',
         'supplier_reference' => 'string',
-        'type' => Type::class,
         'expected_value_ex_gst' => 'float',
         'date_paid' => 'datetime',
         'paid_value_inc_gst' => 'float',

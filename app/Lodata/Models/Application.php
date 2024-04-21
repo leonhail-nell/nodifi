@@ -15,6 +15,7 @@ use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[
     LodataIdentifier('Applications'),
@@ -127,5 +128,11 @@ class Application extends NodifiApplication
     public function group(): BelongsTo
     {
         return parent::group();
+    }
+
+    #[LodataRelationship(name: 'Commissions')]
+    public function commissions(): HasMany
+    {
+        return parent::commissions();
     }
 }
