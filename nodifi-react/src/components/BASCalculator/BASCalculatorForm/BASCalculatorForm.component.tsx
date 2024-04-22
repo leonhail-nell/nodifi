@@ -1,4 +1,6 @@
-import { CurrencyField, FieldWrapper, type BusinessActivityStatementFormSchemaType } from '@/components';
+import { CurrencyField, FieldWrapper } from '@/components';
+import { BusinessActivityStatementFormSchemaType } from '@/components/BASCalculator/BASCalculatorForm/BASCalculatorForm.schema';
+import { defaultFiscalQuarter, quarterOptions } from '@/constants';
 import { useBASCalculator, useDebounce } from '@/hooks';
 import { Add, RemoveCircleOutline } from '@mui/icons-material';
 import {
@@ -17,8 +19,6 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { grey } from '@mui/material/colors';
-import { add, eachQuarterOfInterval, endOfQuarter, format, startOfQuarter } from 'date-fns';
 import { useCallback, useEffect, useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 
@@ -27,32 +27,11 @@ const StyledTableCell = styled(TableCell)<TableCellProps>(({ theme }) => ({
   background: theme.palette.background.paper,
 }));
 
-const StickyTableCell = styled(StyledTableCell)<TableCellProps>(() => ({
+const StickyTableCell = styled(TableCell)<TableCellProps>(({ theme }) => ({
   position: 'sticky',
   left: 0,
-}));
-
-const defaultFiscalQuarter = {
-  startDate: '',
-  quarter: 1,
-  endDate: format(new Date(), 'yyyy-MM-dd'),
-  totalSalesExGst: '',
-  gstOnSales: '',
-  totalPurchasesExGst: '',
-  gstOnPurchases: '',
-  adjustments: '',
-  salariesAndWages: '',
-};
-
-const fiscalStart = new Date(new Date().getFullYear(), 6, 1);
-
-const quarterOptions = eachQuarterOfInterval({
-  start: fiscalStart,
-  end: add(fiscalStart, { years: 1, days: -1 }),
-}).map((quarterDate) => ({
-  startDate: format(startOfQuarter(quarterDate), 'yyyy-MM-dd'),
-  endDate: format(endOfQuarter(quarterDate), 'yyyy-MM-dd'),
-  label: `${format(startOfQuarter(quarterDate), 'MMM')} - ${format(endOfQuarter(quarterDate), 'MMM')}`,
+  zIndex: 1,
+  background: theme.palette.background.paper,
 }));
 
 export const BASCalculatorForm = () => {
@@ -138,7 +117,7 @@ export const BASCalculatorForm = () => {
       />
       <TableContainer sx={{ width: '100%', margin: 'auto' }}>
         <Table stickyHeader>
-          <TableHead sx={{ backgroundColor: grey[100] }}>
+          <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
             <TableRow>
               <StickyTableCell sx={{ minWidth: 320 }} />
               {fields.map((q, index) => (
@@ -345,21 +324,21 @@ export const BASCalculatorForm = () => {
                 </Typography>
               </StyledTableCell>
             </TableRow>
-            <TableRow sx={{ backgroundColor: grey[100] }}>
-              <StickyTableCell sx={{ backgroundColor: grey[100], zIndex: 10 }}>
+            <TableRow sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>
+              <StickyTableCell sx={(theme) => ({ backgroundColor: theme.palette.grey[100], zIndex: 10 })}>
                 <Typography variant="body2">BAS Profit</Typography>
               </StickyTableCell>
               {fields.map((quarter, index) => (
                 <StyledTableCell
                   key={`basProfit-${quarter.endDate}-${index}`}
-                  sx={{ backgroundColor: grey[100], zIndex: 10 }}
+                  sx={(theme) => ({ backgroundColor: theme.palette.grey[100], zIndex: 10 })}
                 >
                   <Typography variant="body2" align="right">
                     {basCalculatorData?.quarterlyTotals?.[index]?.basProfit.currency}
                   </Typography>
                 </StyledTableCell>
               ))}
-              <StyledTableCell sx={{ backgroundColor: grey[100], zIndex: 10 }} colSpan={4}>
+              <StyledTableCell sx={(theme) => ({ backgroundColor: theme.palette.grey[100], zIndex: 10 })} colSpan={4}>
                 <Typography variant="body2" align="right">
                   {basCalculatorData?.totals.basProfit.currency}
                 </Typography>

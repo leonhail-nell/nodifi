@@ -5,6 +5,7 @@ export * from './calculators';
 export * from './common';
 export * from './equifax';
 export * from './filter';
+export * from './financialAnalysis';
 export * from './financialScorecard';
 export * from './loans';
 export * from './logos';

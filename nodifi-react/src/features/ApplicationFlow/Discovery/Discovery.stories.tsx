@@ -154,3 +154,21 @@ export const ConsolidatedGroupOverview: Story = {
     ],
   },
 };
+
+export const FinancialAnalysis: Story = {
+  decorators: [
+    () => {
+      const { client } = useHttpClientContext();
+      const router = useRouter(routes(client), [`/v2/applications/${AppId}/discovery/financial-analysis`], true);
+
+      return <RouterProvider router={router} />;
+    },
+  ],
+  parameters: {
+    mocks: [
+      http.get(`applications/${AppId}/forms/financial-analysis`, async () => {
+        return HttpResponse.json([]);
+      }),
+    ],
+  },
+};

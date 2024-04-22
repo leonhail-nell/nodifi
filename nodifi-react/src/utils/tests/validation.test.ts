@@ -1,5 +1,5 @@
+import { isNonFutureDate, isValidABN, isValidACN, isValidAustralianPhoneNumber, isValidVIN } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { isNonFutureDate, isValidABN, isValidACN, isValidAustralianPhoneNumber, isValidVIN } from '../common';
 
 describe('isValidAustralianPhoneNumber function', () => {
   it('should check if number is a valid AU phone number', () => {

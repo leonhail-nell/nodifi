@@ -21,6 +21,12 @@ export const RoleTreeLayout = () => {
     '/v2/applications/:application/discovery/role-tree/:structure/:node/person/create'
   );
 
+  const isFinancialAnalysisRoute = useMatch(
+    '/v2/applications/:application/discovery/role-tree/:node/financial-analysis/*'
+  );
+
+  const isFinancialDataRoute = useMatch('/v2/applications/:application/discovery/role-tree/:node/financial-data');
+
   const tabLabel = (node: App.ApplicationForms.RoleTree.Data.Responses.NodeData, index?: number) => {
     if (node.kind.id === NodifiEnumKindsPart.Applicant) {
       return 'Primary Borrower';
@@ -31,9 +37,16 @@ export const RoleTreeLayout = () => {
     return node.meta.purpose ? `${truncate(node.meta.purpose)} - ${entityName}` : entityName;
   };
 
+  const isRoute =
+    isNodeDetailsRoute ||
+    isCreateBusinessRoute ||
+    isCreatePersonRoute ||
+    isFinancialAnalysisRoute ||
+    isFinancialDataRoute;
+
   return (
     <Stack height={'100%'}>
-      {!(isNodeDetailsRoute || isCreateBusinessRoute || isCreatePersonRoute) && (
+      {!isRoute && (
         <Stack direction={'row'} justifyContent={'space-between'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
           <Tabs value={currentTab}>
             {data?.hasConsolidatedGroup && (
@@ -75,7 +88,7 @@ export const RoleTreeLayout = () => {
 
       <Outlet context={[setCurrentTab, data]} />
 
-      {!(isNodeDetailsRoute || isCreateBusinessRoute || isCreatePersonRoute) && (
+      {!isRoute && (
         <Container maxWidth={'lg'}>
           <PageActions
             primaryAction={{

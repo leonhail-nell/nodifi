@@ -1,5 +1,5 @@
+import { getKindById } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { getKindById } from '../common/getKindById';
 
 const GetKindByIdFixtures = {
   MotorVehicle: '1',

@@ -1,4 +1,4 @@
-import { BusinessActivityStatementFormSchemaType } from '@/components';
+import { BusinessActivityStatementFormSchemaType } from '@/components/BASCalculator/BASCalculatorForm/BASCalculatorForm.schema';
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 

@@ -10,6 +10,8 @@ import { formatAbnAcn } from '@/utils';
 import { format } from 'date-fns';
 import { isEmpty } from 'lodash';
 
+export * from './parseAbnNameSearchResults';
+
 export interface ParseNameSearchResultsInterface {
   name: string;
   abn: string;
@@ -18,71 +20,6 @@ export interface ParseNameSearchResultsInterface {
   state: TypeOfEnumsAuState;
   postcode: string;
 }
-
-export const parseAbnNameSearchResults = <T extends App.Nodifi.Abr.Data.SearchResult>(
-  results?: T[]
-): ParseNameSearchResultsInterface[] | undefined => {
-  return results?.map((result: T): ParseNameSearchResultsInterface => {
-    const { name, type } = getNameValue(result);
-    return {
-      name: name,
-      abn: formatAbnAcn(getKeyValue(result, 'ABN', 'identifierValue')),
-      type: type,
-      status: getKeyValue(result, 'ABN', 'identifierStatus') as TypeOfEnumsAbrEntityStatus,
-      state: getKeyValue(result, 'mainBusinessPhysicalAddress', 'stateCode') as TypeOfEnumsAuState,
-      postcode: getKeyValue(result, 'mainBusinessPhysicalAddress', 'postcode'),
-    };
-  });
-};
-
-const getKeyValue = <K extends App.Nodifi.Abr.Data.SearchResult>(result: K, dataKey: keyof K, key: string) => {
-  const data = result[dataKey];
-  return Array.isArray(data) && data.length > 0
-    ? data
-        .map((v) => v[key])
-        .filter(Boolean)
-        .join('')
-    : '';
-};
-
-const getNameValue = <T extends App.Nodifi.Abr.Data.SearchResult>(result: T) => {
-  const dataKeys = ['legalName', 'mainName', 'businessName', 'mainTradingName', 'otherTradingName'];
-  const dataFields = ['organisationName', 'fullName', 'givenName'];
-
-  const nameInfo = dataKeys
-    .map((key) => {
-      const data = result[key as keyof T];
-      const name =
-        Array.isArray(data) && data.length > 0
-          ? data
-              .map((v) =>
-                dataFields
-                  .map((k) => v[k])
-                  .filter(Boolean)
-                  .find(Boolean)
-              )
-              .find(Boolean)
-          : '';
-      return name ? { name, type: getNameType(key) } : null;
-    })
-    .filter(Boolean)
-    .find(Boolean);
-
-  return nameInfo || { name: '', type: 'Other Name' };
-};
-
-const getNameType = (key: string) => {
-  switch (key) {
-    case 'mainName':
-      return 'Entity Name';
-    case 'businessName':
-      return 'Business Name (Historical)';
-    case 'mainTradingName':
-      return 'Trading Name';
-    default:
-      return 'Other Name';
-  }
-};
 
 export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
   return AbnBusinessDetailsCurrent.map((detail) => {
@@ -96,6 +33,22 @@ export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.Bus
     return {
       headerText: detail.text,
       data: filteredData?.value,
+    };
+  });
+};
+
+export const getAbnHistoricalEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
+  return AbnBusinessDetailsHistorical.map((detail) => {
+    const entityData = businessEntity[detail.key];
+    const filteredData =
+      Array.isArray(entityData) && entityData.length > 0
+        ? entityData.map((data: BusinessEntityData) => {
+            return getAbnDetailsHistoricalValue(data, detail.keyName);
+          })
+        : undefined;
+    return {
+      headerText: detail.text,
+      data: filteredData,
     };
   });
 };
@@ -128,22 +81,6 @@ const getAbnDetailsCurrentValue = (
     default:
       return undefined;
   }
-};
-
-export const getAbnHistoricalEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
-  return AbnBusinessDetailsHistorical.map((detail) => {
-    const entityData = businessEntity[detail.key];
-    const filteredData =
-      Array.isArray(entityData) && entityData.length > 0
-        ? entityData.map((data: BusinessEntityData) => {
-            return getAbnDetailsHistoricalValue(data, detail.keyName);
-          })
-        : undefined;
-    return {
-      headerText: detail.text,
-      data: filteredData,
-    };
-  });
 };
 
 const getAbnDetailsHistoricalValue = (

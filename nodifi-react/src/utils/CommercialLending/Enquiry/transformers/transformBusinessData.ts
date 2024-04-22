@@ -39,5 +39,6 @@ export const transformBusinessDataResponse = (
     businessNotes: data.businessNotes,
     purpose: '',
     selectExisting: false,
+    financialScorecardId: data.financialScorecardId,
   };
 };

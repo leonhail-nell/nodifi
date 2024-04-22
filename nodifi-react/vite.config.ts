@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import react from '@vitejs/plugin-react-swc';
 import { resolve } from 'path';
 import { defineConfig } from 'vite';
@@ -11,13 +12,16 @@ export default defineConfig({
       tsconfigPath: './tsconfig.json',
     }),
   ],
+  test: {
+    environment: 'jsdom',
+  },
   build: {
     target: 'esnext',
     outDir: 'build',
     emptyOutDir: false,
     sourcemap: true,
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
+      entry: 'src/index.ts',
       formats: ['es'],
     },
     rollupOptions: {
@@ -30,7 +34,8 @@ export default defineConfig({
           'mui-material': ['@mui/material'],
           'framer-motion': ['framer-motion'],
           'date-fns': ['date-fns'],
-          faker: ['@faker-js/faker'],
+          'react-apexcharts': ['react-apexcharts'],
+          lodash: ['lodash'],
         },
       },
       external: ['react', 'react-dom', 'react-router-dom'],

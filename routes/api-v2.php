@@ -190,9 +190,9 @@ Route::middleware([
                 });
 
                 Route::prefix('discovery')->name('discovery.')->group(function () {
-                    Route::get('financial-scorecard/{calculator}/financial-analysis', [FinancialAnalysisController::class, 'show'])
+                    Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'show'])
                         ->name('financial-analysis.show');
-                    Route::patch('financial-scorecard/{calculator}/financial-analysis', [FinancialAnalysisController::class, 'update'])
+                    Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
                         ->name('financial-analysis.update');
                 });
             });

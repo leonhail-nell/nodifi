@@ -9,12 +9,16 @@ import { Node } from '../Node/Node.component';
 const ConsolidatedGroupList = () => {
   const { application } = useNavigationContext();
 
+  const createPath = useCallback((route: string) => {
+    return `discovery/role-tree/consolidated-group/${route}`;
+  }, []);
+
   if (!application) return null;
 
   return (
     <List>
       {ConsolidatedGroupNavigationItems.map((item, index) => (
-        <NavLink key={index} to={item.route} relative="path">
+        <NavLink key={index} to={createPath(item.route)} relative="path">
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>
       ))}
@@ -39,13 +43,13 @@ const ApplicationList = () => {
 };
 
 const NodeList = () => {
-  const { application, node, structure } = useNavigationContext();
+  const { application, node } = useNavigationContext();
 
   const createPath = useCallback(
     (route: string) => {
-      return `discovery/role-tree/${structure?.id}/${node?.id}/${route}`;
+      return `discovery/role-tree/${node?.id}/${route}`;
     },
-    [node?.id, structure?.id]
+    [node?.id]
   );
 
   if (!application || !application.applicationType || !node) return null;
@@ -68,7 +72,9 @@ export const NavigationSidebar = () => {
 
   const nodeNavigation = !pathname.includes('create') && node;
 
-  const isConsolidatedGroup = pathname.includes('consolidated-group');
+  const isConsolidatedGroup = ['consolidated-group/financial-analysis', 'consolidated-group/financial-data'].some(
+    (route) => pathname.includes(route)
+  );
 
   return (
     <Stack

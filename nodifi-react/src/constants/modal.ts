@@ -26,4 +26,5 @@ export const Modal = {
   FinancialScorecardDelete: 'financial-scorecard-delete-dialog',
   FinancialScorecardComments: 'financial-scorecard-comments-drawer',
   FinancialScorecardAnnualiseData: 'financial-scorecard-annualise-data-drawer',
+  ConfigureSummarisedFinancials: 'configure-summarised-financials-drawer',
 } as const;

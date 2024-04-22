@@ -29,6 +29,8 @@ beforeEach(function () {
     $this->application = Application::first();
     $this->application->owner()->associate($this->actor)->save();
 
+    ray($this->application->calculators);
+
     $this->paper = CreditPaper::first();
 });
 
@@ -300,6 +302,32 @@ describe(UpdateCreditPaperController::class, function () {
                                 'calculators' => [
                                     [
                                         'id' => $this->application->calculators->get(1)->id,
+                                        'name' => 'Financial Scorecard',
+                                        'description' => '',
+                                        'createdAt' => '2023-04-01T00:00:00+00:00',
+                                        'enabled' => true,
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => $this->application->businesses->get(2)->id,
+                                'name' => 'Smith Backup Scaffolding',
+                                'calculators' => [
+                                    [
+                                        'id' => $this->application->calculators->get(0)->id,
+                                        'name' => 'Financial Scorecard',
+                                        'description' => '',
+                                        'createdAt' => '2023-04-01T00:00:00+00:00',
+                                        'enabled' => true,
+                                    ],
+                                ],
+                            ],
+                            [
+                                'id' => $this->application->businesses->get(3)->id,
+                                'name' => 'Smith & Smith Scaffolding',
+                                'calculators' => [
+                                    [
+                                        'id' => $this->application->calculators->get(0)->id,
                                         'name' => 'Financial Scorecard',
                                         'description' => '',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',

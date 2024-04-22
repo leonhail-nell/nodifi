@@ -19,8 +19,10 @@ class BusinessValuationData extends Data
 
     public function __construct(
         private Period $period,
+        public string $year = '',
         public float $ebitdaoMultiplier = 1,
     ) {
+        $period->year;
         $this->ebitdao = $period->ebitdao;
         $this->adjustedEbitdao = $this->adjustedEbitdao();
         $this->indicativeValuation = $this->indicativeValuation();

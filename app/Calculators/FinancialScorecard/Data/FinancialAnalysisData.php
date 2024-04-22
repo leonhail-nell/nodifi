@@ -16,10 +16,14 @@ class FinancialAnalysisData extends Data
     #[DataCollectionOf(CashFlow::class)]
     public DataCollection $cashFlows;
 
+    #[DataCollectionOf(CashRatio::class)]
+    public DataCollection $cashRatios;
+
     public function __construct(private Scorecard $scorecard)
     {
         $this->profitabilities = Profitability::fromPeriods(...$scorecard->periods);
         $this->cashFlows = CashFlow::fromPeriods(...$scorecard->periods);
+        $this->cashRatios = CashRatio::collection($scorecard->periods);
     }
 
     public static function fromScorecard(Scorecard $scorecard): static

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\Data\FinancialAnalysis;
 
 use App\Calculators\FinancialScorecard\Data\CashFlow;
+use App\Calculators\FinancialScorecard\Data\CashRatio;
 use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
@@ -22,7 +23,9 @@ class CashFlowData extends Data
         public Collection $charts,
         public string $comments,
         #[DataCollectionOf(CashFlow::class)]
-        public DataCollection $data,
+        public DataCollection $cashFlowData,
+        #[DataCollectionOf(CashRatio::class)]
+        public DataCollection $cashRatioData,
     ) {
     }
 
@@ -33,7 +36,8 @@ class CashFlowData extends Data
         return new static(
             charts: $analysis->cash_flow_charts ?: collect(),
             comments: $analysis->cash_flow_comments ?: '',
-            data: $data->cashFlows
+            cashFlowData: $data->cashFlows,
+            cashRatioData: $data->cashRatios
         );
     }
 }

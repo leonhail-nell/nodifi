@@ -1,5 +1,5 @@
+import { parseAbnNameSearchResults } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { parseAbnNameSearchResults } from '../AbnLookup';
 
 describe('parseAbnNameSearchResults function', () => {
   it('should return undefined when data is undefined', () => {

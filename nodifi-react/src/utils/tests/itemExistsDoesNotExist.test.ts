@@ -1,5 +1,5 @@
+import { itemDoesNotExist, itemExists } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { itemDoesNotExist, itemExists } from '../common/itemExistsDoesNotExist';
 
 describe('itemExists function', () => {
   it('should check item if exist', () => {

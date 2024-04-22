@@ -32,7 +32,7 @@
     "@maskito/kit": "^1.7.0",
     "@maskito/react": "^1.7.0",
     "@mui/icons-material": "^5.14.11",
-    "@mui/lab": "^5.0.0-alpha.153",
+    "@mui/lab": "^5.0.0-alpha.170",
     "@mui/material": "^5.14.11",
     "@mui/styles": "^5.14.13",
     "@mui/x-data-grid": "^6.16.3",
@@ -47,6 +47,7 @@
     "@tiptap/pm": "^2.2.1",
     "@tiptap/react": "^2.2.1",
     "@tiptap/starter-kit": "^2.2.1",
+    "apexcharts": "^3.48.0",
     "axios": "^1.5.0",
     "check-password-strength": "^2.0.10",
     "dagre": "^0.8.5",
@@ -59,6 +60,7 @@
     "match-sorter": "^6.3.1",
     "moment": "^2.29.4",
     "react": "^18.2.0",
+    "react-apexcharts": "^1.4.1",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.47.0",
     "react-i18next": "^13.2.2",
@@ -109,7 +111,7 @@
     "storybook": "^7.4.5",
     "typescript": "^5.0.4",
     "vite": "^4.5.2",
-    "vitest": "^0.34.6"
+    "vitest": "^0.30.0"
   },
   "msw": {
     "workerDirectory": "../public"

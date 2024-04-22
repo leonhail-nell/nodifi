@@ -1,8 +1,7 @@
 import { ErrorOutlined } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
-import { AxiosError } from 'axios';
 import { useCallback } from 'react';
-import { ErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
+import { useNavigate, useRouteError } from 'react-router-dom';
 import { NavigationBack } from '../NavigationBack';
 import { PageContainer, PageContent } from '../Page';
 
@@ -11,9 +10,7 @@ export const ErrorBoundary = () => {
   const navigate = useNavigate();
 
   const getErrorMessage = useCallback(() => {
-    const { code, status } = error as ErrorResponse & AxiosError;
-
-    switch (code || status) {
+    switch (error) {
       case 401:
         return "You're not authorized to view this page!";
       case 503:
@@ -22,7 +19,7 @@ export const ErrorBoundary = () => {
         return "I'm a teapot!";
       case 404:
       default:
-        return "This page doesn't exist!";
+        return "This page doesn't exist.";
     }
   }, [error]);
 

@@ -1,7 +1,6 @@
 import { ErrorBoundary } from '@/components';
-import { AddKeyContact, EditKeyContact, EnquiryIndex, PrimaryBorrower } from '@/pages';
 import { NavigationProvider } from '@/providers/NavigationProvider';
-import { creditPaperRoutes, discoveryRoutes, feasibilityRoutes, scenariosRoutes } from '@/routes';
+import { creditPaperRoutes, discoveryRoutes, enquiryRoutes, feasibilityRoutes, scenariosRoutes } from '@/routes';
 import { HttpClientInterface } from '@/utils';
 import { RouteObject } from 'react-router-dom';
 
@@ -11,41 +10,7 @@ export const applicationRoutes = (client: HttpClientInterface): RouteObject[] =>
     element: <NavigationProvider />,
     ErrorBoundary: ErrorBoundary,
     children: [
-      {
-        path: 'enquiry',
-        children: [
-          {
-            index: true,
-            element: <EnquiryIndex />,
-          },
-          {
-            path: 'key-contacts',
-            children: [
-              {
-                path: 'create',
-                element: <AddKeyContact />,
-              },
-              {
-                path: ':id/edit',
-                element: <EditKeyContact />,
-              },
-            ],
-          },
-          {
-            path: 'primary-borrower',
-            children: [
-              {
-                path: 'create',
-                element: <PrimaryBorrower />,
-              },
-              {
-                path: ':id/edit',
-                element: <PrimaryBorrower />,
-              },
-            ],
-          },
-        ],
-      },
+      ...enquiryRoutes(),
       ...discoveryRoutes(client),
       ...scenariosRoutes(),
       ...feasibilityRoutes(),

@@ -31,6 +31,7 @@ export const commercialEntityFormSchema = z.object({
   businessNotes: z.string(),
   purpose: z.string().optional(),
   selectExisting: z.boolean(),
+  financialScorecardId: z.string(),
 });
 
 export type CommercialEntitySchemaType = z.infer<typeof commercialEntityFormSchema>;

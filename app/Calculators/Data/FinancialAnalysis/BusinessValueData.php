@@ -28,7 +28,7 @@ class BusinessValueData extends Data
         FinancialAnalysis $analysis,
     ): static {
         return new static(
-            comments: $analysis->business_value,
+            comments: $analysis->business_value ?: '',
             data: $valuationData = BusinessValuationData::collection($analysis->calculator->input->periods),
             indicativeValuationAveEbitdao: $valuationData->toCollection()->pluck('indicativeValuation')->reduce(function (Money $carry, Money $valuation) {
                 return $carry->add($valuation);

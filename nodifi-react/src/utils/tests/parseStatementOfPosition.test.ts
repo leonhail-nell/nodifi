@@ -1,6 +1,6 @@
 import { StatementOfPositionFormSchemaType } from '@/components';
+import { parseStatementOfPosition } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { parseStatementOfPosition } from '../StatementOfPosition';
 
 describe('parseStatementOfPosition function', () => {
   it('should return null when data is undefined', () => {

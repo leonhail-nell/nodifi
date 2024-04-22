@@ -1,9 +1,5 @@
+import { transformCurrencyToStringNumeric, transformNumberToCurrency, transformStringToCurrency } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import {
-  transformCurrencyToStringNumeric,
-  transformNumberToCurrency,
-  transformStringToCurrency,
-} from '../common/transformNumberToCurrency';
 
 describe('transformNumberToCurrency function', () => {
   it('should transform number to currency', () => {

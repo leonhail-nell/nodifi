@@ -1,5 +1,5 @@
+import { createId } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { createId } from '../common/createId';
 
 describe('createId', () => {
   it('should return a string of the specified length', () => {

@@ -1,6 +1,6 @@
+import { getFinancialYearEnd } from '@/utils';
 import { format } from 'date-fns';
 import { describe, expect, it } from 'vitest';
-import { getFinancialYearEnd } from '../common';
 
 describe('get financial year end function', () => {
   it('should get financial year end for given a year', () => {

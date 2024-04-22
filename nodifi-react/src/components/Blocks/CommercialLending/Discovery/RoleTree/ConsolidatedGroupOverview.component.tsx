@@ -1,14 +1,22 @@
-import { DeleteDialog, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { Node } from '@/components/common/Node/Node.component';
-import { useDeleteNode } from '@/hooks';
+import {
+  ConfigureSummarisedFinancialsDrawer,
+  DeleteDialog,
+  EditConsolidatedGroupNameDialog,
+  Node,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+} from '@/components';
+import { Modal } from '@/constants';
+import { useDeleteNode, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodeData } from '@/types';
 import { NodifiEnumKindsPart } from '@/types/enums';
-import { Analytics, AttachMoney, EditOutlined } from '@mui/icons-material';
+import { Analytics, AttachMoney, EditOutlined, Settings } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useState } from 'react';
-import { useNavigate, useOutletContext, useParams, useRevalidator } from 'react-router-dom';
-import { EditConsolidatedGroupNameDialog } from './EditConsolidatedGroupNameDialog.component';
+import { Link, useNavigate, useOutletContext, useParams, useRevalidator } from 'react-router-dom';
 
 export const ConsolidatedGroupOverview = () => {
   const [setCurrentTab, data] =
@@ -16,6 +24,7 @@ export const ConsolidatedGroupOverview = () => {
       [Dispatch<SetStateAction<string | false>>, App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData]
     >();
   const [openEditNameDialog, setOpenEditNameDialog] = useState(false);
+  const [openConfigureSummarisedFinancials] = useModal(Modal.ConfigureSummarisedFinancials);
   const [selectedNode, setSelectedNode] = useState<NodeData>();
   const [open, setOpen] = useState(false);
   const { application } = useParams();
@@ -83,6 +92,8 @@ export const ConsolidatedGroupOverview = () => {
         onClose={() => setOpenEditNameDialog(false)}
       />
 
+      <ConfigureSummarisedFinancialsDrawer />
+
       <PageHeader>
         <PageTitle
           title={consolidatedGroupName}
@@ -131,22 +142,37 @@ export const ConsolidatedGroupOverview = () => {
           <Typography variant="h3">Summarised Financials</Typography>
 
           <Stack direction={'row'} spacing={3}>
-            <Button
-              color={'inherit'}
-              variant="contained"
-              startIcon={<AttachMoney />}
-              sx={{ minWidth: 280, justifyContent: 'start' }}
-            >
-              Financials
-            </Button>
+            {/* TODO: Buttons need to hide when no configuration data set */}
+            <Link to={'./financial-data'}>
+              <Button
+                color={'inherit'}
+                variant="contained"
+                startIcon={<AttachMoney />}
+                sx={{ minWidth: 280, justifyContent: 'start' }}
+              >
+                Financials
+              </Button>
+            </Link>
+
+            <Link to={'./financial-analysis'}>
+              <Button
+                color={'inherit'}
+                variant={'contained'}
+                startIcon={<Analytics />}
+                sx={{ minWidth: 280, justifyContent: 'start' }}
+              >
+                Financial Analysis
+              </Button>
+            </Link>
 
             <Button
               color={'inherit'}
-              variant={'contained'}
-              startIcon={<Analytics />}
+              variant={'light'}
+              startIcon={<Settings />}
               sx={{ minWidth: 280, justifyContent: 'start' }}
+              onClick={openConfigureSummarisedFinancials}
             >
-              Financial Analysis
+              Configure Summarised Financials
             </Button>
           </Stack>
         </Stack>

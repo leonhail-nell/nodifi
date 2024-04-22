@@ -1,5 +1,5 @@
+import { getColorSwatches } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { getColorSwatches } from '../common/getColorSwatches';
 
 describe('getColorSwatches function', () => {
   it('should get color swatches', () => {

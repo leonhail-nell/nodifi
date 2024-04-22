@@ -779,6 +779,15 @@ class CommercialLendingSeeder extends Seeder
 
         $creditPaper->save();
 
+        $application->refresh()->businesses->each(function ($business) use ($application) {
+            tap($business->calculators()->firstOrCreate([
+                'application_id' => $application->id,
+                'type' => CalculatorType::FinancialScorecard,
+            ]), function (Calculator $calculator) {
+                $calculator->analysis()->firstOrCreate();
+            });
+        });
+
         app(SyncReportData::class)->__invoke($creditPaper);
     }
 }

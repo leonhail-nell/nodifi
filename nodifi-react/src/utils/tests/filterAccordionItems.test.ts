@@ -1,6 +1,6 @@
 import { AccordionSelectorItem } from '@/components';
+import { filterAccordionItems } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { filterAccordionItems } from './../common/filterAccordionItems';
 
 const items: AccordionSelectorItem<number>[] = [
   {

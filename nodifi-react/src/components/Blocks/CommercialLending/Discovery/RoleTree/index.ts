@@ -1,3 +1,4 @@
+export * from './ConfigureSummarisedFinancialsDrawer.component';
 export * from './ConsolidatedGroupOverview.component';
 export * from './EditConsolidatedGroupNameDialog.component';
 export * from './EditSpvNameDialog.component';

@@ -1,8 +1,17 @@
 {
   "private": true,
-  "workspaces": ["resources", "nodifi-react"],
+  "workspaces": [
+    "resources",
+    "nodifi-react"
+  ],
   "scripts": {
     "pdf": "npx mix",
-    "generate": "php artisan app:generate-typescript && php artisan trail:generate"
+    "generate": "php artisan app:generate-typescript && php artisan trail:generate",
+    "lint": "yarn workspace nodifi-react lint && yarn workspace nodifi-inertia lint",
+    "typecheck": "yarn generate && yarn workspace nodifi-react typecheck && yarn workspace nodifi-react build && yarn workspace nodifi-inertia typecheck",
+    "build:nodifi": "yarn workspace nodifi-inertia build",
+    "build:nodiif-react": "yarn workspace nodifi-react build",
+    "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-react watch",
+    "app:nodifi-react": "yarn workspace nodifi-react storybook"
   }
 }

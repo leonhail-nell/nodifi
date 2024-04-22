@@ -1,3 +1,5 @@
+import { useRouter } from '@/hooks';
+import { enquiryRoutes } from '@/routes';
 import {
   AutocompleteAddressFactory,
   CommercialEntityDataFactory,
@@ -6,32 +8,38 @@ import {
 } from '@/utils/Factories';
 import { CommercialLenderDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialLenderDataFactory';
 import { EnquiryDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/enquiryDataFactory';
-import type { Meta, StoryFn, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouteObject, RouterProvider } from 'react-router-dom';
 import { Enquiry } from './Enquiry.component';
 
-const meta = {
-  args: {
-    application: 'b6f96670-11bd-3208-ad85-45b300577aaf',
+const AppId = 'b6f96670-11bd-3208-ad85-45b300577aaf';
+
+const routes = (): RouteObject[] => [
+  {
+    path: '/v2/applications/:application',
+    children: enquiryRoutes(),
   },
+];
+
+const EnquiryDecorator = () => {
+  const router = useRouter(routes(), [`/v2/applications/${AppId}/enquiry`], true);
+
+  return <RouterProvider router={router} />;
+};
+
+const meta = {
   title: 'Application Steps/Commercial Lending/Enquiry',
   component: Enquiry,
-  decorators: [
-    (Story: StoryFn) => (
-      <MemoryRouter initialEntries={['/application/b6f96670-11bd-3208-ad85-45b300577aaf/enquiry']}>
-        <Story />
-      </MemoryRouter>
-    ),
-  ],
   tags: ['features', 'enquiry', 'autodocs'],
 } satisfies Meta<typeof Enquiry>;
 
-export default meta;
-
 type Story = StoryObj<typeof meta>;
 
+export default meta;
+
 export const WithoutInitialState: Story = {
+  decorators: [EnquiryDecorator],
   parameters: {
     mocks: [
       http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry', () => {
@@ -76,6 +84,7 @@ export const WithoutInitialState: Story = {
 };
 
 export const WithInitialState: Story = {
+  decorators: [EnquiryDecorator],
   parameters: {
     mocks: [
       http.get('/applications/b6f96670-11bd-3208-ad85-45b300577aaf/forms/enquiry', () => {

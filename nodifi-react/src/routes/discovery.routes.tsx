@@ -1,5 +1,15 @@
 import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
+import { FinancialScorecard } from '@/features';
 import { AddBusiness, AddPerson, AddSpv, EditDetails, NoPrimaryBorrower, RoleTree, RoleTreeLayout } from '@/pages';
+import {
+  BusinessValue,
+  CashFlow,
+  FinancialAnalysisLayout,
+  FundingAndDebtServicing,
+  IndustryAnalytics,
+  Observations,
+} from '@/pages/CommercialLending/Discovery/FinancialAnalysis';
+import { Profitability } from '@/pages/CommercialLending/Discovery/FinancialAnalysis/Profitability.page';
 import { HttpClientInterface } from '@/utils';
 import { RouteObject, redirect } from 'react-router-dom';
 
@@ -54,7 +64,6 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
             {
               path: 'consolidated-group',
               id: 'role-tree/consolidated-group',
-              element: <ConsolidatedGroupOverview />,
               loader: async ({ params }) => {
                 const roleTreeData = await client.get<
                   App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData,
@@ -71,6 +80,50 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
 
                 return roleTreeData;
               },
+              children: [
+                {
+                  index: true,
+                  element: <ConsolidatedGroupOverview />,
+                },
+                {
+                  path: 'financial-data',
+                  element: <FinancialScorecard />,
+                },
+                {
+                  path: 'financial-analysis',
+                  element: <FinancialAnalysisLayout />,
+                  children: [
+                    {
+                      index: true,
+                      loader: () => redirect('./profitability'),
+                    },
+                    {
+                      path: 'profitability',
+                      element: <Profitability />,
+                    },
+                    {
+                      path: 'cash-flow',
+                      element: <CashFlow />,
+                    },
+                    {
+                      path: 'funding-debt-servicing',
+                      element: <FundingAndDebtServicing />,
+                    },
+                    {
+                      path: 'business-value',
+                      element: <BusinessValue />,
+                    },
+                    {
+                      path: 'industry-analytics',
+                      element: <IndustryAnalytics />,
+                    },
+                    {
+                      path: 'observations',
+                      element: <Observations />,
+                    },
+                  ],
+                },
+              ],
             },
             {
               path: ':structure/:node/business/create',
@@ -83,6 +136,49 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
             {
               path: ':structure/:node/details',
               element: <EditDetails />,
+            },
+            {
+              path: ':node',
+              children: [
+                {
+                  path: 'financial-data',
+                  element: <FinancialScorecard />,
+                },
+                {
+                  path: 'financial-analysis',
+                  element: <FinancialAnalysisLayout />,
+                  children: [
+                    {
+                      index: true,
+                      loader: () => redirect('./profitability'),
+                    },
+                    {
+                      path: 'profitability',
+                      element: <Profitability />,
+                    },
+                    {
+                      path: 'cash-flow',
+                      element: <CashFlow />,
+                    },
+                    {
+                      path: 'funding-debt-servicing',
+                      element: <FundingAndDebtServicing />,
+                    },
+                    {
+                      path: 'business-value',
+                      element: <BusinessValue />,
+                    },
+                    {
+                      path: 'industry-analytics',
+                      element: <IndustryAnalytics />,
+                    },
+                    {
+                      path: 'observations',
+                      element: <Observations />,
+                    },
+                  ],
+                },
+              ],
             },
           ],
         },

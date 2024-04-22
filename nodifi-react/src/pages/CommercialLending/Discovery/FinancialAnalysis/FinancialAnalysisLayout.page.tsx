@@ -1,0 +1,96 @@
+import { useBusiness, useFinancialAnalysis, useNode } from '@/hooks';
+import { Stack, Tab, Tabs } from '@mui/material';
+import { useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { Link, Outlet, useParams } from 'react-router-dom';
+import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
+
+export const FinancialAnalysisLayout = () => {
+  const [currentTab, setCurrentTab] = useState<string | false>(false);
+  const { application, node: nodeId } = useParams();
+  const node = useNode(application, nodeId);
+  const business = useBusiness(application, node.data?.entity.id);
+  const financialAnalysis = useFinancialAnalysis(application, business.data?.financialScorecardId);
+
+  const methods = useForm<EditFinancialAnalysisSchemaType>({
+    defaultValues: {
+      id: '',
+      profitabilityCharts: {
+        revenueGrowth: false,
+        grossProfitMargin: false,
+        netProfitMargin: false,
+        ebitdao: false,
+        returnOnTotalAssets: false,
+        returnOnTotalEquity: false,
+      },
+      profitabilityComments: '',
+      cashFlowCharts: {
+        receivableDays: false,
+        inventoryDays: false,
+        payableDays: false,
+        workingCapitalDays: false,
+      },
+      cashFlowComments: '',
+      fundingAndServicingCharts: {
+        debtToAssets: false,
+        debtToEquity: false,
+        debtToEbitdao: false,
+        interestCover: false,
+      },
+      fundingAndServicingComments: '',
+      businessValue: '',
+      industryAnalysis: '',
+      observations: '',
+    },
+    ...(financialAnalysis.isSuccess ? { values: financialAnalysis.data } : {}),
+  });
+
+  const tabs = [
+    {
+      label: 'Profitability',
+      to: './profitability',
+      value: 'profitability',
+    },
+    {
+      label: 'Cash Flow',
+      to: './cash-flow',
+      value: 'cash-flow',
+    },
+    {
+      label: 'Funding & Debt Servicing',
+      to: './funding-debt-servicing',
+      value: 'funding-debt-servicing',
+    },
+    {
+      label: 'Business Value',
+      to: './business-value',
+      value: 'business-value',
+    },
+    {
+      label: 'Industry Analytics',
+      to: './industry-analytics',
+      value: 'industry-analytics',
+    },
+    {
+      label: 'Observations',
+      to: './observations',
+      value: 'observations',
+    },
+  ];
+
+  return (
+    <Stack height={'100%'}>
+      <Stack direction="row" justifyContent="space-between" sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
+          {tabs.map((tab) => (
+            <Tab key={tab.value} label={tab.label} component={Link} to={tab.to} value={tab.value} />
+          ))}
+        </Tabs>
+      </Stack>
+
+      <FormProvider {...methods}>
+        <Outlet context={[setCurrentTab]} />
+      </FormProvider>
+    </Stack>
+  );
+};

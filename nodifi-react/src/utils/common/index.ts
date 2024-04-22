@@ -4,6 +4,7 @@ export * from './formatAbnAcn';
 export * from './formatCurrency';
 export * from './generateQuarters';
 export * from './generateYearsOptions';
+export * from './getColorSwatches';
 export * from './getFinancialYearEnd';
 export * from './getFinancialYearStart';
 export * from './getKindById';

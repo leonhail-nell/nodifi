@@ -1,5 +1,5 @@
+import { isNumber } from '@/utils';
 import { describe, expect, it } from 'vitest';
-import { isNumber } from '../common/isNumber';
 
 describe('isNumber function', () => {
   it('should return true for numbers', () => {
