@@ -10,3 +10,6 @@ databaseEnable: false
 
 # databaseSeed determines whether to migrate and seed the database
 databaseSeed: false
+
+# mailpitEnable determines if a mailpit instance will also be started when deploying this application
+mailpitEnable: false

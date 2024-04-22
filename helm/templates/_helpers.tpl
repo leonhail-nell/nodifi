@@ -44,3 +44,23 @@ Selector labels for `nodifi`
 app.kubernetes.io/name: mysql
 app.kubernetes.io/instance: mysql-8-{{ .Values.tag }}
 {{- end }}
+
+{{/*
+Common labels for `nodifi`
+*/}}
+{{- define "mailpit.labels" -}}
+helm.sh/chart: {{ .Chart.Name }}
+{{ include "mailpit.selectorLabels" . }}
+app.kubernetes.io/version: "latest"
+app.kubernetes.io/component: mail
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+app.kubernetes.io/part-of: {{ .Values.baseName | default "nodifi" }}
+{{- end }}
+
+{{/*
+Selector labels for `nodifi`
+*/}}
+{{- define "mailpit.selectorLabels" -}}
+app.kubernetes.io/name: mailpit
+app.kubernetes.io/instance: mailpit-latest-{{ .Values.tag }}
+{{- end }}

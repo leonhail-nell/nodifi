@@ -63,6 +63,10 @@
     "sleepTime": {
       "description": "How long to sleep in ArgoCD prior to attempting to start the main Pods",
       "type": "number"
+    },
+    "mailpitEnable": {
+      "description": "Enables a mailpit service accessible at <domain>/_mailpit/",
+      "type": "boolean"
     }
   },
   "required": [

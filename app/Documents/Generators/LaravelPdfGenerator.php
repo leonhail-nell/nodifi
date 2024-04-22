@@ -16,6 +16,8 @@ use Spatie\LaravelPdf\PdfBuilder;
 
 class LaravelPdfGenerator implements PdfGeneratorInterface
 {
+    private const DEFAULT_PUPPETEER_ARGS = ['--disable-web-security', '--no-sandbox'];
+
     public function __construct(
         private PdfBuilder $pdfBuilder,
         private Factory $view,
@@ -38,9 +40,14 @@ class LaravelPdfGenerator implements PdfGeneratorInterface
                 left: 15,
             )
             ->withBrowsershot(function (Browsershot $browsershot) {
-                $browsershot->newHeadless();
-                $browsershot->setOption('args', ['--disable-web-security', '--no-sandbox']);
+                $args = self::DEFAULT_PUPPETEER_ARGS;
 
+                if (config('puppeteer.chrome_profile_path')) {
+                    $args[] = sprintf('--user-data-dir=%s', config('puppeteer.chrome_profile_path'));
+                }
+
+                $browsershot->newHeadless();
+                $browsershot->setOption('args', $args);
                 $browsershot->setNodeBinary(config('puppeteer.node_binary_path'));
                 $browsershot->setNpmBinary(config('puppeteer.npm_binary_path'));
             });

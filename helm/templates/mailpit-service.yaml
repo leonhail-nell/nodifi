@@ -1,0 +1,21 @@
+{{- if .Values.mailpitEnable | default false -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nodifi.instanceName" . }}-mailpit
+  labels:
+    {{- include "mailpit.labels" . | nindent 4 }}
+spec:
+  type: NodePort
+  ports:
+    - port: 1025
+      targetPort: smtp
+      protocol: TCP
+      name: smtp
+    - port: 8025
+      targetPort: ui
+      protocol: TCP
+      name: ui
+  selector:
+    {{- include "mailpit.selectorLabels" . | nindent 6 }}
+{{- end }}
