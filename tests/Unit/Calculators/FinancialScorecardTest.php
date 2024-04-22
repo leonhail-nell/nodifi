@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
+use App\Calculators\FinancialScorecard\Data\Annualisation\BalanceSheet as AnnualisedBalanceSheet;
+use App\Calculators\FinancialScorecard\Data\Annualisation\BalanceSheetReview;
+use App\Calculators\FinancialScorecard\Data\Annualisation\Variations;
+use App\Calculators\FinancialScorecard\Data\AnnualisationCommentary;
 use App\Calculators\FinancialScorecard\Data\BalanceSheet;
 use App\Calculators\FinancialScorecard\Data\BusinessValuationData;
 use App\Calculators\FinancialScorecard\Data\CashFlow;
@@ -238,6 +242,65 @@ describe('Financial Scorecard calculator', function () {
     it('only allows annualising interim periods', function () {
         period('2024', DataType::Draft, '3')->annualise();
     })->throws(InvalidArgumentException::class);
+
+    it('allows annualisation commentary when data type is annualised', function () {
+        $period = period('2024', DataType::Annualised, '3', new AnnualisationCommentary(
+            variations: new Variations(
+                price: 'this is some price variation',
+                cogs: 'this is some cogs variation',
+                overheads: 'these are some overheads variations',
+                sales: 'this is some sales variation',
+            ),
+            balanceSheet: new AnnualisedBalanceSheet(
+                creditorTermsOfTrade: new BalanceSheetReview(
+                    days: '90',
+                    comments: 'these are some creditor comments',
+                ),
+                debitorTermsOfTrade: new BalanceSheetReview(
+                    days: '90',
+                    comments: 'these are some debitor comments',
+                ),
+                inventoryTurnover: new BalanceSheetReview(
+                    days: '90',
+                    comments: 'these are some inventory turnover comments',
+                ),
+            )
+        ));
+
+        expect($period->annualisationCommentary)
+            ->variations->toBeInstanceOf(Variations::class)
+            ->balanceSheet->toBeInstanceOf(AnnualisedBalanceSheet::class)
+            ->balanceSheet->creditorTermsOfTrade->toBeInstanceOf(BalanceSheetReview::class)
+            ->balanceSheet->debitorTermsOfTrade->toBeInstanceOf(BalanceSheetReview::class)
+            ->balanceSheet->inventoryTurnover->toBeInstanceOf(BalanceSheetReview::class);
+    });
+
+    it('disallows annualisation commentary unless data type is annualised', function () {
+        $period = period('2024', DataType::Draft, '3', new AnnualisationCommentary(
+            variations: new Variations(
+                price: 'this is some price variation',
+                cogs: 'this is some cogs variation',
+                overheads: 'these are some overheads variations',
+                sales: 'this is some sales variation',
+            ),
+            balanceSheet: new AnnualisedBalanceSheet(
+                creditorTermsOfTrade: new BalanceSheetReview(
+                    days: '90',
+                    comments: 'these are some creditor comments',
+                ),
+                debitorTermsOfTrade: new BalanceSheetReview(
+                    days: '90',
+                    comments: 'these are some debitor comments',
+                ),
+                inventoryTurnover: new BalanceSheetReview(
+                    days: '90',
+                    comments: 'these are some inventory turnover comments',
+                ),
+            )
+        ));
+
+        expect($period->annualisationCommentary)->toBeNull();
+    });
 });
 
 function periodCle2020(): Period
@@ -308,8 +371,12 @@ function periodCle2021(): Period
     );
 }
 
-function period(string $year, DataType $dataType = DataType::Draft, string $numberOfMonths = '12'): Period
-{
+function period(
+    string $year,
+    DataType $dataType = DataType::Draft,
+    string $numberOfMonths = '12',
+    ?AnnualisationCommentary $annualisationCommentary = null,
+): Period {
     return new Period(
         year: $year,
         dataType: $dataType,
@@ -338,6 +405,7 @@ function period(string $year, DataType $dataType = DataType::Draft, string $numb
         lending: new Lending(
             currentLoans: Money::make(rand(0, 100_000)),
             nonCurrentLoans: Money::make(rand(0, 100_000)),
-        )
+        ),
+        annualisationCommentary: $annualisationCommentary
     );
 }

@@ -518,7 +518,6 @@ it('creates a calculator for an application with input if present', function (
             expect($response)
                 ->toHaveDataStructure(CalculatorData::class)
                 ->and($response->json())
-                ->dump()
                 ->type->toBe($type->value)
                 ->input->toMatchArray($inputType::from($input)->toArray())
                 ->isForConsolidatedGroup->toBeTrue()

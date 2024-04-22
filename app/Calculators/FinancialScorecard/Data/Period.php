@@ -45,6 +45,7 @@ class Period extends Data
         public Money $dividends,
         public ?BalanceSheet $balanceSheet = null,
         public ?Lending $lending = null,
+        public ?AnnualisationCommentary $annualisationCommentary = null,
     ) {
         $this->grossMargin = $this->grossMargin();
         $this->netProfitAfterTax = $this->netProfitAfterTax();
@@ -52,6 +53,10 @@ class Period extends Data
         $this->numberOfDays = $this->numberOfDays();
         $this->operatingExpenses = $this->operatingExpenses();
         $this->cashRatio = CashRatio::fromPeriod($this);
+
+        if ($this->dataType !== DataType::Annualised) {
+            $this->annualisationCommentary = null;
+        }
     }
 
     public function annualise(): static
