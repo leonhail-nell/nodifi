@@ -1,4 +1,5 @@
 import { ActionsMenu, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import { DateFormat } from '@/constants';
 import { useCreateCreditPaper, useCreditPapers, useDeleteCreditPaper } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { Add, DeleteOutlined, DownloadOutlined, EditOutlined, VisibilityOutlined } from '@mui/icons-material';
@@ -13,6 +14,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { format } from 'date-fns';
 import { ReactElement, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -78,10 +80,8 @@ export const CreditPapersIndex = (): ReactElement => {
             }),
         }
       );
-
-      navigate(`./${creditPaper}`);
     },
-    [application, deleteCreditPaper, navigate, notification]
+    [application, deleteCreditPaper, notification]
   );
 
   const referenceActions = useCallback(
@@ -118,7 +118,7 @@ export const CreditPapersIndex = (): ReactElement => {
         {
           icon: EditOutlined,
           title: 'Edit',
-          onClick: () => navigate(`./${creditPaper}`),
+          onClick: () => navigate(`./${creditPaper}/edit`),
         },
         // {
         //   icon: ContentCopyOutlined,
@@ -172,7 +172,7 @@ export const CreditPapersIndex = (): ReactElement => {
                     </Stack>
                   </TableCell>
                   <TableCell>
-                    <Typography>{creditPaper.updatedAt}</Typography>
+                    <Typography>{format(creditPaper.updatedAt, DateFormat.DAY_MONTH_YEAR)}</Typography>
                   </TableCell>
                   <TableCell size={'small'}>
                     <ActionsMenu

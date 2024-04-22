@@ -1,7 +1,7 @@
 import { CheckboxField } from '@/components';
+import { DateFormat } from '@/constants';
 import { CreditPaperWizardSchemaType } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.schema';
 import {
-  Checkbox,
   Divider,
   FormControlLabel,
   Stack,
@@ -14,115 +14,27 @@ import {
   Typography,
 } from '@mui/material';
 import { grey } from '@mui/material/colors';
-import { Fragment, useCallback } from 'react';
+import { format } from 'date-fns';
+import { Fragment } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-const businesses = [
-  {
-    id: '1',
-    name: 'Grapes Co. Pty Ltd',
-    calculators: [
-      {
-        id: 'c1',
-        name: 'Property Development Funding Worksheet',
-        description: '123, Some Street, Adelaide, South Australia 5000',
-        dateCreated: '01/01/2023',
-      },
-    ],
-  },
-  {
-    id: '2',
-    name: 'Beers Co. Pty Ltd',
-    calculators: [
-      {
-        id: 'c2',
-        name: 'Property Development Funding Worksheet',
-        description: '123, Some Street, Adelaide, South Australia 5000',
-        dateCreated: '01/01/2023',
-      },
-    ],
-  },
-];
-
-const people = [
-  {
-    id: '3',
-    name: 'Bob Jones',
-    calculators: [
-      {
-        id: 'c3',
-        name: 'Big BAS Calculator',
-        description: '123, Some Street, Adelaide, South Australia 5000',
-        dateCreated: '01/01/2023',
-      },
-      {
-        id: 'c5',
-        name: 'Financial scorecard',
-        description: '123, Some Street, Adelaide, South Australia 5000',
-        dateCreated: '01/01/2023',
-      },
-    ],
-  },
-  {
-    id: '4',
-    name: 'John Wick',
-    calculators: [
-      {
-        id: 'c4',
-        name: 'My first calculation',
-        description: '123, Some Street, Adelaide, South Australia 5000',
-        dateCreated: '01/01/2023',
-      },
-    ],
-  },
-];
-
 export const CreditPaperAnnexures = () => {
-  const { control, watch, setValue, register } = useFormContext<CreditPaperWizardSchemaType>();
+  const { control } = useFormContext<CreditPaperWizardSchemaType>();
 
   const { fields: peopleFields } = useFieldArray({
     control,
     name: 'annexures.peopleDetails',
   });
 
-  const businessFeasibilities = watch('annexures.businessFeasibilities');
-  const personFeasibilities = watch('annexures.personFeasibilities');
+  const { fields: businessFeasibilitiesFields } = useFieldArray({
+    control,
+    name: 'annexures.businessFeasibilities',
+  });
 
-  const isBusinessSelected = useCallback(
-    (id: string) => businessFeasibilities.indexOf(id) !== -1,
-    [businessFeasibilities]
-  );
-
-  const isPersonSelected = useCallback((id: string) => personFeasibilities.indexOf(id) !== -1, [personFeasibilities]);
-
-  const handleClickBusinessRow = useCallback(
-    (calculator: string) => {
-      setValue(
-        'annexures.businessFeasibilities',
-        isBusinessSelected(calculator)
-          ? businessFeasibilities.filter((id) => id !== calculator)
-          : [...businessFeasibilities, calculator]
-      );
-    },
-    [businessFeasibilities, isBusinessSelected, setValue]
-  );
-
-  const handleClickPersonRow = useCallback(
-    (calculator: string) => {
-      setValue(
-        'annexures.personFeasibilities',
-        isPersonSelected(calculator)
-          ? personFeasibilities.filter((id) => id !== calculator)
-          : [...personFeasibilities, calculator]
-      );
-    },
-    [personFeasibilities, isPersonSelected, setValue]
-  );
-
-  // Register field that does that have a physical input
-  register('annexures.businessFeasibilities');
-
-  register('annexures.personFeasibilities');
+  const { fields: personFeasibilitiesFields } = useFieldArray({
+    control,
+    name: 'annexures.personFeasibilities',
+  });
 
   return (
     <Stack spacing={2}>
@@ -140,21 +52,24 @@ export const CreditPaperAnnexures = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {businesses.map((business) => (
+            {businessFeasibilitiesFields.map((business, businessIndex) => (
               <Fragment key={business.id}>
                 <TableRow key={business.id}>
                   <TableCell colSpan={3}>
                     <Typography variant={'body2'}>{business.name}</Typography>
                   </TableCell>
                 </TableRow>
-                {business.calculators.map((calculator) => (
-                  <TableRow key={calculator.id} onClick={() => handleClickBusinessRow(calculator.id)}>
+                {business.calculators.map((calculator, calculatorIndex) => (
+                  <TableRow key={calculator.id}>
                     <TableCell>
-                      <Checkbox size={'small'} checked={isBusinessSelected(calculator.id)} />
+                      <CheckboxField
+                        control={control}
+                        name={`annexures.businessFeasibilities.${businessIndex}.calculators.${calculatorIndex}.enabled`}
+                      />
                       {calculator.name}
                     </TableCell>
                     <TableCell>{calculator.description}</TableCell>
-                    <TableCell>{calculator.dateCreated}</TableCell>
+                    <TableCell>{format(calculator.createdAt, DateFormat.DAY_MONTH_YEAR)}</TableCell>
                   </TableRow>
                 ))}
               </Fragment>
@@ -175,21 +90,24 @@ export const CreditPaperAnnexures = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {people.map((people) => (
+            {personFeasibilitiesFields.map((people, personIndex) => (
               <Fragment key={people.id}>
                 <TableRow>
                   <TableCell colSpan={3}>
                     <Typography variant={'body2'}>{people.name}</Typography>
                   </TableCell>
                 </TableRow>
-                {people.calculators.map((calculator) => (
-                  <TableRow key={calculator.id} onClick={() => handleClickPersonRow(calculator.id)}>
+                {people.calculators.map((calculator, calculatorIndex) => (
+                  <TableRow key={calculator.id}>
                     <TableCell>
-                      <Checkbox size={'small'} checked={isPersonSelected(calculator.id)} />
+                      <CheckboxField
+                        control={control}
+                        name={`annexures.personFeasibilities.${personIndex}.calculators.${calculatorIndex}.enabled`}
+                      />
                       {calculator.name}
                     </TableCell>
                     <TableCell>{calculator.description}</TableCell>
-                    <TableCell>{calculator.dateCreated}</TableCell>
+                    <TableCell>{format(calculator.createdAt, DateFormat.DAY_MONTH_YEAR)}</TableCell>
                   </TableRow>
                 ))}
               </Fragment>

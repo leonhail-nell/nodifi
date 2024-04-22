@@ -27,6 +27,7 @@ export const creditPaperWizardSchema = z.object({
     roleTree: z.boolean(),
     businessDetails: z.array(
       z.object({
+        id: z.string(),
         name: z.string(),
         details: z.boolean(),
         financialScorecard: z.boolean(),
@@ -39,10 +40,39 @@ export const creditPaperWizardSchema = z.object({
     commentary: z.boolean(),
   }),
   annexures: z.object({
-    businessFeasibilities: z.array(z.string()),
-    personFeasibilities: z.array(z.string()),
+    businessFeasibilities: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        calculators: z.array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+            description: z.string(),
+            createdAt: z.string(),
+            enabled: z.boolean(),
+          })
+        ),
+      })
+    ),
+    personFeasibilities: z.array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        calculators: z.array(
+          z.object({
+            id: z.string(),
+            name: z.string(),
+            description: z.string(),
+            createdAt: z.string(),
+            enabled: z.boolean(),
+          })
+        ),
+      })
+    ),
     peopleDetails: z.array(
       z.object({
+        id: z.string(),
         name: z.string(),
         personalDetails: z.boolean(),
         idInformation: z.boolean(),

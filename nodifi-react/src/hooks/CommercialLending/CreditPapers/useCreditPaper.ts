@@ -29,6 +29,7 @@ const transformResponse = (
       },
       roleTree: data.reportData.structure.treeStructure,
       businessDetails: data.reportData.businessDetails.map((businessDetails) => ({
+        id: businessDetails.id,
         name: businessDetails.name,
         details: businessDetails.details,
         financialScorecard: businessDetails.financialScorecard,
@@ -40,9 +41,10 @@ const transformResponse = (
       commentary: data.reportData.proposedScenario.commentary,
     },
     annexures: {
-      businessFeasibilities: data.reportData.businessFeasibilities.map((businessFeasibility) => businessFeasibility.id),
-      personFeasibilities: data.reportData.personFeasibilities.map((personFeasibility) => personFeasibility.id),
+      businessFeasibilities: data.reportData.businessFeasibilities,
+      personFeasibilities: data.reportData.personFeasibilities,
       peopleDetails: data.reportData.personDetails.map((personDetails) => ({
+        id: personDetails.id,
         name: personDetails.name,
         personalDetails: personDetails.personalDetails,
         idInformation: personDetails.idInformation,

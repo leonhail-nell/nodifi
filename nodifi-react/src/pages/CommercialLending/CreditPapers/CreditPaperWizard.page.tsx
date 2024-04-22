@@ -11,6 +11,8 @@ import {
   Steps,
 } from '@/components';
 import { useCompleteCreditPaper, useCreditPaper, useStepper } from '@/hooks';
+import { useUpdateCreditPaper } from '@/hooks/CommercialLending/CreditPapers/useUpdateCreditPaper';
+import { useNotifications } from '@/providers';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -22,6 +24,8 @@ export const CreditPaperWizard = (): ReactElement => {
   const { application, creditPaper: creditPaperId } = useParams();
   const creditPaper = useCreditPaper(application, creditPaperId);
   const { mutate: completeCreditPaper } = useCompleteCreditPaper();
+  const { mutate: updateCreditPaper } = useUpdateCreditPaper();
+  const notification = useNotifications();
 
   const methods = useForm<CreditPaperWizardSchemaType>({
     resolver: zodResolver(creditPaperWizardSchema),
@@ -84,6 +88,7 @@ export const CreditPaperWizard = (): ReactElement => {
     },
     ...(creditPaper.isSuccess && { values: creditPaper.data }),
   });
+  const { handleSubmit } = methods;
 
   type Step = {
     back?: () => void;
@@ -123,6 +128,30 @@ export const CreditPaperWizard = (): ReactElement => {
       subtitle: 'Annexures',
     },
   });
+
+  const handleUpdateCreditPaper = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        updateCreditPaper(
+          {
+            application: application ?? '',
+            creditPaper: creditPaperId ?? '',
+            data,
+          },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () =>
+              notification.addNotification({
+                title: 'Failed to update draft',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      // TODO: Remove after integration
+      (errors) => console.log(errors)
+    )();
+  }, [application, creditPaperId, handleSubmit, navigate, notification, updateCreditPaper]);
 
   const handleBack = useCallback(() => {
     if (stepper.isFirst) {
@@ -167,7 +196,7 @@ export const CreditPaperWizard = (): ReactElement => {
             buttonProps: {
               variant: 'light',
             },
-            onClick: () => console.log('Save Draft'),
+            onClick: handleUpdateCreditPaper,
           },
         })}
         tertiaryAction={{
