@@ -103,7 +103,7 @@ describe(GetAvailableScorecardsController::class, function () {
             ->assertOk()
             ->tap(function (TestResponse $response) {
                 expect($response->json())
-                    ->toHaveCount(1)
+                    ->toHaveCount(2)
                     ->{0}->id->toBe($this->business->id);
             });
     });

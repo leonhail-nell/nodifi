@@ -1,4 +1,5 @@
 import { useHttpClientContext } from '@/providers';
+import { transformBusinessDataResponse } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 export const useScenario = (application?: string, scenario?: string) => {
@@ -9,5 +10,9 @@ export const useScenario = (application?: string, scenario?: string) => {
     queryFn: (): Promise<App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData> =>
       client.get(`applications/${application}/forms/commercial-scenarios/${scenario}`),
     enabled: !!application && !!scenario,
+    select: (data) => ({
+      ...data,
+      debtServicingBusinesses: data.debtServicingBusinesses.map((business) => transformBusinessDataResponse(business)),
+    }),
   });
 };

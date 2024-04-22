@@ -12,24 +12,44 @@ import {
   PageTitle,
   TextEditorField,
 } from '@/components';
-import { useDeleteScenario, useScenario, useUpdateScenario } from '@/hooks';
+import {
+  useAvailableScorecards,
+  useDebtServicingRatios,
+  useDeleteScenario,
+  useScenario,
+  useUpdateScenario,
+} from '@/hooks';
 import { useNotifications } from '@/providers';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DeleteOutlined } from '@mui/icons-material';
 import { Stack, TextField } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { EditScenarioSchemaType, editScenarioSchema } from './EditScenario.schema';
 
 export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
   const scenario = useScenario(application, scenarioId);
+  const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
   const updateScenario = useUpdateScenario();
   const deleteScenario = useDeleteScenario();
   const notification = useNotifications();
-  const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
+
+  const [formState, setFormState] = useState<
+    Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingBusinesses'>
+  >({
+    debtServicingMethod: scenario?.data?.debtServicingMethod ?? null,
+    debtServicingBusinesses: scenario?.data?.debtServicingBusinesses?.map((business) => business.id) ?? [],
+  });
+  const { data: debtRatios } = useDebtServicingRatios({
+    application,
+    scenario: scenarioId,
+    data: formState,
+  });
 
   const methods = useForm<EditScenarioSchemaType>({
     defaultValues: {
@@ -54,10 +74,7 @@ export const EditScenario = () => {
             proposedPricing: scenario.data.proposedPricing,
             recommendations: scenario.data.recommendations,
             debtServicingMethod: scenario.data.debtServicingMethod,
-            debtServicingBusinesses: scenario.data.debtServicingBusinesses.map((business) => ({
-              name: business.legalEntityName,
-              id: business.id,
-            })),
+            debtServicingBusinesses: scenario.data.debtServicingBusinesses.map((business) => business.id),
           },
         }
       : null),
@@ -67,23 +84,19 @@ export const EditScenario = () => {
   const { control, register, watch, handleSubmit } = methods;
 
   const handleSaveScenario = useCallback(() => {
-    handleSubmit(
-      (data) => {
-        updateScenario.mutate(
-          {
-            application,
-            scenario: scenarioId,
-            data,
-          },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () => notification.addNotification({ title: 'Failed to update scenario', severity: 'error' }),
-          }
-        );
-      },
-      // TODO: Keep until integration finished
-      (errors) => console.log('EditScenario Errors: ', errors)
-    )();
+    handleSubmit((data) => {
+      updateScenario.mutate(
+        {
+          application,
+          scenario: scenarioId,
+          data,
+        },
+        {
+          onSuccess: () => navigate('../'),
+          onError: () => notification.addNotification({ title: 'Failed to update scenario', severity: 'error' }),
+        }
+      );
+    })();
   }, [application, handleSubmit, navigate, notification, scenarioId, updateScenario]);
 
   const handleDeleteScenario = useCallback(() => {
@@ -107,6 +120,19 @@ export const EditScenario = () => {
   const handleAddBorrowingEntity = useCallback(() => {
     navigate(`./create`);
   }, [navigate]);
+
+  useEffect(() => {
+    const formWatch = watch(() => {
+      handleSubmit((values) => {
+        setFormState({
+          debtServicingMethod: values?.debtServicingMethod ?? null,
+          debtServicingBusinesses: values?.debtServicingBusinesses ?? [],
+        });
+      })();
+    });
+
+    return () => formWatch.unsubscribe();
+  }, [watch, handleSubmit, setFormState]);
 
   const scenarioName = watch('name');
 
@@ -158,7 +184,7 @@ export const EditScenario = () => {
               }}
             />
 
-            <DebtServicingRatios scorecards={undefined} />
+            <DebtServicingRatios debtRatios={debtRatios} scorecards={availableScorecards} />
 
             <CommentaryFields />
           </Stack>

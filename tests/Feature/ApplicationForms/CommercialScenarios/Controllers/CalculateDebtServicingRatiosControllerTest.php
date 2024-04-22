@@ -71,7 +71,16 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ],
             $this->authenticateAsActor()
         )
-            ->assertNoContent();
+            ->assertOk()
+            ->tap(
+                fn ($response) => expect($response)
+                    ->toHaveDataStructure(DebtServicingRatioOutput::class)
+                    ->and($response->json())
+                    ->existingServicingRatios
+                    ->years->toHaveLength(0)
+                    ->proposedServicingRatios
+                    ->years->toHaveLength(0)
+            );
     });
 
     it('handles the calculation of multiple business scorecards of matching financial periods', function () {
@@ -103,7 +112,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                     ->and($response->json())
                     ->existingServicingRatios
                     ->years->toHaveLength($scorecardPeriodLength)
-                    ->servicingExercise->{0}
+                    ->availableServicing->{0}
                     ->years->toHaveLength($scorecardPeriodLength)
                     ->proposedServicingRatios
                     ->years->toHaveLength($scorecardPeriodLength)
@@ -141,7 +150,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                     ->and($response->json())
                     ->existingServicingRatios
                     ->years->toHaveLength($initialLength - 1)
-                    ->servicingExercise->{0}
+                    ->availableServicing->{0}
                     ->years->toHaveLength($initialLength - 1)
                     ->proposedServicingRatios
                     ->years->toHaveLength($initialLength - 1)

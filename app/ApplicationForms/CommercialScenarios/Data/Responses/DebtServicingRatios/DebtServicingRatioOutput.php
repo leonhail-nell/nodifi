@@ -18,7 +18,10 @@ class DebtServicingRatioOutput extends Data
     public function __construct(
         public ServicingRatios $existingServicingRatios,
         #[DataCollectionOf(ServicingExercise::class)]
-        public DataCollection $servicingExercise,
+        public DataCollection $availableServicing,
+        #[DataCollectionOf(ServicingExercise::class)]
+        public DataCollection $commitments,
+        public ServicingExercise $surplusOrDeficit,
         public ServicingRatios $proposedServicingRatios,
     ) {
     }
@@ -40,17 +43,18 @@ class DebtServicingRatioOutput extends Data
 
         return new static(
             existingServicingRatios: ServicingRatios::from($debtServicingPeriods->map->existingServicingRatio, $years),
-            servicingExercise: ServicingExercise::collection([
+            availableServicing: ServicingExercise::collection([
                 ...$availableServicingByBusiness->map(
                     fn (Collection $availableServicings) => ServicingExercise::from($availableServicings, $years)
                 ),
                 ServicingExercise::from($debtServicingPeriods->map->totalAvailableForServicing, $years, ServicingExercise::AVAILABLE_SERVICING),
-                ...$debtServicingRatio->proposedCommitments->map(
-                    fn (ProposedCommitment $proposedCommitment) => ServicingExercise::from($proposedCommitment, $years)
-                ),
-                ServicingExercise::from($debtServicingPeriods->map->totalCommitments, $years, ServicingExercise::TOTAL_COMMITMENTS),
-                ServicingExercise::from($debtServicingPeriods->map->surplusOrDeficit, $years, ServicingExercise::SURPLUS_CALCULATION),
             ]),
+            commitments: ServicingExercise::collection([...$debtServicingRatio->proposedCommitments->map(
+                fn (ProposedCommitment $proposedCommitment) => ServicingExercise::from($proposedCommitment, $years)
+            ),
+                ServicingExercise::from($debtServicingPeriods->map->totalCommitments, $years, ServicingExercise::TOTAL_COMMITMENTS),
+            ]),
+            surplusOrDeficit: ServicingExercise::from($debtServicingPeriods->map->surplusOrDeficit, $years, ServicingExercise::SURPLUS_CALCULATION),
             proposedServicingRatios: ServicingRatios::fromProposedServicingRatios($debtServicingPeriods->map->proposedServicingRatio, $years),
         );
     }

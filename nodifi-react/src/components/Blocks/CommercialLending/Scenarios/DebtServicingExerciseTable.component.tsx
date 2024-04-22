@@ -1,36 +1,45 @@
-import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import { StyledTableRow } from './';
+import { ServicingExerciseTable, StyledTableRow } from '@/components';
+import { Stack, Table, TableBody, TableCell, Typography } from '@mui/material';
 
-// TODO: Add data when available from backend
-export const DebtServicingExerciseTable = () => {
+interface DebtServicingExerciseTableProps {
+  availableServicing?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise[];
+  commitments?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise[];
+  surplusOrDeficit?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise;
+}
+
+export const DebtServicingExerciseTable = ({
+  availableServicing,
+  commitments,
+  surplusOrDeficit,
+}: DebtServicingExerciseTableProps) => {
   return (
     <Stack spacing={2}>
       <Typography variant="h4">Debt Servicing Exercise</Typography>
 
-      <TableContainer>
-        <Table aria-label="collapsible table" id="securities-table">
-          <TableHead>
-            <TableRow sx={{ cursor: 'auto' }}>
-              <TableCell>Borrowing Entity A</TableCell>
-              <TableCell align={'right'}>2019</TableCell>
-              <TableCell align={'right'}>2020</TableCell>
-              <TableCell align={'right'}>2021</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {[1, 2, 3].map((_, index) => (
-              <StyledTableRow key={index}>
+      <ServicingExerciseTable servicingExercises={availableServicing} />
+
+      <Typography variant="h6">Less Commitments</Typography>
+
+      <ServicingExerciseTable servicingExercises={commitments} />
+
+      <Table>
+        <TableBody>
+          {surplusOrDeficit?.data.map((data) => {
+            return (
+              <StyledTableRow>
                 <TableCell>
-                  <Typography>Net Profit Before Tax</Typography>
+                  <Typography variant={'body2'}>{data.label}</Typography>
                 </TableCell>
-                <TableCell align="right">$15,000,000</TableCell>
-                <TableCell align="right">$15,000,000</TableCell>
-                <TableCell align="right">$15,000,000</TableCell>
+                {data.values.map((value) => (
+                  <TableCell align="right">
+                    <Typography variant={'body2'}>{value.data.currency}</Typography>
+                  </TableCell>
+                ))}
               </StyledTableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+            );
+          })}
+        </TableBody>
+      </Table>
     </Stack>
   );
 };

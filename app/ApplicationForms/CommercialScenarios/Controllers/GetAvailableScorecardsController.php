@@ -8,6 +8,7 @@ use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
+use App\Nodifi\Support\PartTree\PartTree;
 
 class GetAvailableScorecardsController
 {
@@ -21,7 +22,7 @@ class GetAvailableScorecardsController
         ])
             ->financialScorecards()
             ->forApplication($application)
-            ->forBusinesses(...$commercialScenario->businesses)
+            ->forBusinesses(...PartTree::make($application)->businesses())
             ->get()
             ->filter(fn ($scorecard) => $scorecard->isForBusiness()
                 && $scorecard->businesses->filter->isInPartTree()->isNotEmpty()

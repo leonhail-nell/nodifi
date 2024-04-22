@@ -1,6 +1,7 @@
 import { addressFieldFormSchema } from '@/components';
 import {
   EnumsCommercialLendingAnzsicDescription,
+  EnumsCommercialLendingDebtServicingMethod,
   EnumsCommercialLendingProduct,
   NodifiEnumKindsBusiness,
 } from '@/types/enums';
@@ -58,7 +59,7 @@ export const scenarioSchema = z.object({
   recommendations: z.string(),
   proposedLending: z.string(),
   entities: z.array(commercialScenarioEntitySchema),
-  debtServicingMethod: z.union([z.literal('consolidated-group'), z.literal('businesses')]).nullable(),
+  debtServicingMethod: z.nativeEnum(EnumsCommercialLendingDebtServicingMethod).or(z.null()),
   selectServicingScorecard: z.array(z.string()),
 });
 
@@ -75,13 +76,8 @@ export const editScenarioSchema = z.object({
   proposedCreditConditions: z.string(),
   proposedPricing: z.string(),
   recommendations: z.string(),
-  debtServicingMethod: z.union([z.literal('Consolidated Group'), z.literal('Select Businesses')]).nullable(),
-  debtServicingBusinesses: z.array(
-    z.object({
-      name: z.string(),
-      id: z.string(),
-    })
-  ),
+  debtServicingMethod: z.nativeEnum(EnumsCommercialLendingDebtServicingMethod).or(z.null()),
+  debtServicingBusinesses: z.array(z.string()),
 });
 
 export type EditScenarioSchemaType = z.infer<typeof editScenarioSchema>;

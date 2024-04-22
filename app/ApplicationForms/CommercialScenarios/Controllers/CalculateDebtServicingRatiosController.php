@@ -31,7 +31,9 @@ class CalculateDebtServicingRatiosController extends Controller
         DebtServicingRatioRequest $request,
     ) {
         if (is_null($request->debtServicingMethod)) {
-            return response()->noContent();
+            return response(DebtServicingRatioOutput::from(
+                $calculateDebtServicingRatios($commercialScenario, collect([]))
+            ));
         }
 
         $calculators = DebtServicingMethod::from($request->debtServicingMethod) === DebtServicingMethod::ConsolidatedGroup

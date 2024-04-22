@@ -25,6 +25,7 @@ export const useCreateScenarioEntity = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useScenario'] });
       queryClient.invalidateQueries({ queryKey: ['useScenarioEntity'] });
+      queryClient.invalidateQueries({ queryKey: ['getDebtServicingRatios'] });
     },
   });
 };
