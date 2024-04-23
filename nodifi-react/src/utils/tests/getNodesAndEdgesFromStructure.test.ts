@@ -25,7 +25,7 @@ describe('getRoleTreeNodes & createNodeEdges', () => {
           },
           kindName: 'Partnership',
           kindId: '5-3',
-          partKindName: 'Primary Borrower',
+          partKindName: 'Primary Entity',
           partKindId: '3-2',
         },
         draggable: false,

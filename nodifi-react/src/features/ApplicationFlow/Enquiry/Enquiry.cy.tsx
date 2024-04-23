@@ -130,10 +130,10 @@ describe('Enquiry', () => {
     cy.get('[data-testid="page-borrower-button-change"]').should('not.exist');
     cy.get('[data-testid="page-borrower-button-set"]').should('exist').click();
 
-    cy.contains('Add Primary Borrower');
+    cy.contains('Add Primary Entity');
   });
 
-  describe('With Primary Borrower Selected', () => {
+  describe('With Primary Entity Selected', () => {
     before(() => {
       cy.mockEndpoint([
         http.get(`http://localhost/applications/${application}/forms/enquiry`, () => {
@@ -163,7 +163,7 @@ describe('Enquiry', () => {
     it('can navigate to the edit borrower view', () => {
       cy.get('[data-testid="page-borrower-button-edit"]').should('exist').click();
 
-      cy.contains('Edit Primary Borrower');
+      cy.contains('Edit Primary Entity');
     });
   });
 

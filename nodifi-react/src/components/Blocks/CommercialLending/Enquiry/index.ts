@@ -4,6 +4,6 @@ export * from './EntitySearchDrawer';
 export * from './KeyContactTable';
 export * from './LendersBanking';
 export * from './PersonalDetails';
-export * from './PrimaryBorrowerSummary';
+export * from './PrimaryEntitySummary';
 export * from './QuestionnaireBlock';
 export * from './RelatedEntitiesTable';

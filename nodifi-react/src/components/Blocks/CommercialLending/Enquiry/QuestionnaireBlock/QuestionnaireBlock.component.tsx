@@ -104,6 +104,7 @@ export const QuestionnaireBlock = () => {
                 name={'questionBlock.numberOfEmployees'}
                 control={control}
                 error={error}
+                maxValue={10000000}
               />
             )}
           />

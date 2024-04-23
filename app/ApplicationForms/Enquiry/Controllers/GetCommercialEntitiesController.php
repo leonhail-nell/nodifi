@@ -19,6 +19,8 @@ class GetCommercialEntitiesController extends Controller
     #[Response(BusinessData::class, isCollection: true)]
     public function __invoke(Application $application)
     {
-        return BusinessData::collection($application->businesses->reject->isPrimaryBusiness()->values());
+        return BusinessData::collection(
+            $application->businesses->reject->isPrimaryBusiness()->sortBy('registered_business_name')->values()
+        );
     }
 }

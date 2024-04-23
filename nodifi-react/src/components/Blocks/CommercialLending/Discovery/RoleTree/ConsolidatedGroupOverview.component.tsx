@@ -108,7 +108,7 @@ export const ConsolidatedGroupOverview = () => {
 
       <PageContent>
         <Stack spacing={2}>
-          <Typography variant="h3">Primary Borrower and SPV's</Typography>
+          <Typography variant="h3">Primary Entity and SPVs</Typography>
 
           <Stack direction={'row'} spacing={2} marginBottom={2}>
             {data?.structures.map((structure, idx) => (
@@ -128,7 +128,7 @@ export const ConsolidatedGroupOverview = () => {
                   kindName: structure.entity.kind.name,
                   kindId: structure.entity.kind.id,
                   partKindName:
-                    structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Borrower' : structure.kind.name,
+                    structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Entity' : structure.kind.name,
                   partKindId: structure.kind.id,
                   abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
                   acn: 'acn' in structure.entity ? structure.entity.acn : undefined,

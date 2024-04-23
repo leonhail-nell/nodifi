@@ -1,11 +1,11 @@
 import { EnumsCommercialLendingAnzsicDescription, NodifiEnumKindsBusiness } from '@/types/enums';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { MemoryRouter } from 'react-router-dom';
-import { PrimaryBorrowerSummary } from './PrimaryBorrowerSummary.component';
+import { PrimaryEntitySummary } from './PrimaryEntitySummary.component';
 
 const meta = {
-  title: 'Components/Blocks/Commercial Lending/Enquiry/Primary Borrower Summary',
-  component: PrimaryBorrowerSummary,
+  title: 'Components/Blocks/Commercial Lending/Enquiry/Primary Entity Summary',
+  component: PrimaryEntitySummary,
   tags: ['autodocs', 'commercial-lending', 'blocks'],
   parameters: {
     design: {
@@ -13,7 +13,7 @@ const meta = {
       url: 'https://www.figma.com/file/oXRCluHx6Z8Au1KqOrurfN/Mui-Frontend?type=design&node-id=2826-155478&mode=dev',
     },
   },
-} satisfies Meta<typeof PrimaryBorrowerSummary>;
+} satisfies Meta<typeof PrimaryEntitySummary>;
 
 export default meta;
 

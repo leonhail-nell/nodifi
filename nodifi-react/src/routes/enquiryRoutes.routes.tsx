@@ -1,4 +1,4 @@
-import { AddKeyContact, EditKeyContact, EnquiryIndex, PrimaryBorrower } from '@/pages';
+import { AddKeyContact, EditKeyContact, EnquiryIndex, PrimaryEntity } from '@/pages';
 import { RouteObject } from 'react-router-dom';
 import { ErrorBoundary } from '..';
 
@@ -26,15 +26,15 @@ export const enquiryRoutes = (): RouteObject[] => {
           ],
         },
         {
-          path: 'primary-borrower',
+          path: 'primary-entity',
           children: [
             {
               path: 'create',
-              element: <PrimaryBorrower />,
+              element: <PrimaryEntity />,
             },
             {
               path: ':id/edit',
-              element: <PrimaryBorrower />,
+              element: <PrimaryEntity />,
             },
           ],
         },

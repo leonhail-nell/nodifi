@@ -1,6 +1,6 @@
 import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
 import { FinancialScorecard } from '@/features';
-import { AddBusiness, AddPerson, AddSpv, EditDetails, NoPrimaryBorrower, RoleTree, RoleTreeLayout } from '@/pages';
+import { AddBusiness, AddPerson, AddSpv, EditDetails, NoPrimaryEntity, RoleTree, RoleTreeLayout } from '@/pages';
 import {
   BusinessValue,
   CashFlow,
@@ -27,7 +27,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
             );
 
             if (roleTreeData.structures.length === 0) {
-              throw redirect('./no-primary-borrower');
+              throw redirect('./no-primary-entity');
             }
 
             if (roleTreeData.structures.at(0)?.id) {
@@ -71,7 +71,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                 >(`applications/${params.application}/forms/role-tree`);
 
                 if (roleTreeData.structures.length === 0) {
-                  throw redirect('../no-primary-borrower');
+                  throw redirect('../no-primary-entity');
                 }
 
                 if (roleTreeData.structures.length === 1) {
@@ -187,8 +187,8 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
           element: <AddSpv />,
         },
         {
-          path: 'no-primary-borrower',
-          element: <NoPrimaryBorrower />,
+          path: 'no-primary-entity',
+          element: <NoPrimaryEntity />,
         },
       ],
     },

@@ -15,7 +15,7 @@ export type NodeData = {
 export type PartData = {
   id: string;
   name: string;
-  type: 'primary-borrower' | 'spv';
+  type: 'primary-entity' | 'spv';
   kind: App.Data.KindData;
   entity: PersonData;
   children?: Omit<PartData, 'name' | 'type'>[];

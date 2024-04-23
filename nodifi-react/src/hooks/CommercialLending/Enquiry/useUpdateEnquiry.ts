@@ -1,9 +1,10 @@
 import { EnquiryFormSchemaType } from '@/pages';
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useUpdateEnquiry = (application?: string) => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationKey: ['updateEnquiry'],
@@ -12,5 +13,6 @@ export const useUpdateEnquiry = (application?: string) => {
         `applications/${application}/forms/enquiry`,
         data
       ),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
   });
 };

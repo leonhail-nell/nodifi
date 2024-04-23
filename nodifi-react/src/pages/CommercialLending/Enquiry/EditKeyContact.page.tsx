@@ -91,7 +91,7 @@ export const EditKeyContact = () => {
   }, [editKeyContact, handleSubmit, handleBack]);
 
   return (
-    <PageContainer>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label={'Enquiry'} onClick={handleBack} />
         <PageTitle title={'Edit Key Contact'} />

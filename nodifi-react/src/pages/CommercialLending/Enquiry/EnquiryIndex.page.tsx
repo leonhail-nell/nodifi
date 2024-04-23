@@ -7,7 +7,7 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
-  PrimaryBorrowerSummary,
+  PrimaryEntitySummary,
   QuestionnaireBlock,
 } from '@/components';
 import { Modal } from '@/constants';
@@ -72,7 +72,7 @@ export const EnquiryIndex = () => {
             isKeyContactsLoading={isEnquiryLoading}
           />
 
-          <PrimaryBorrowerSummary openModal={open} activeBorrower={enquiry?.primaryBorrower} />
+          <PrimaryEntitySummary openModal={open} activeBorrower={enquiry?.primaryBorrower} />
 
           {isEnquirySuccess && <QuestionnaireBlock />}
 

@@ -29,7 +29,7 @@ export const RoleTreeLayout = () => {
 
   const tabLabel = (node: App.ApplicationForms.RoleTree.Data.Responses.NodeData, index?: number) => {
     if (node.kind.id === NodifiEnumKindsPart.Applicant) {
-      return 'Primary Borrower';
+      return 'Primary Entity';
     }
 
     const entityName = node.entity.name ? node.entity.name : `Unrelated Entity ${index}`;

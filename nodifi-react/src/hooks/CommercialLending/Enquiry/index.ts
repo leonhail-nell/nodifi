@@ -1,5 +1,5 @@
 export * from './KeyContact';
-export * from './PrimaryBorrower';
+export * from './PrimaryEntity';
 export * from './useCommercialEntities';
 export * from './useCommercialLenders';
 export * from './useEnquiry';

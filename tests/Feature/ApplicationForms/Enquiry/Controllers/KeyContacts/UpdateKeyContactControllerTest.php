@@ -262,7 +262,7 @@ describe('the get application enquiry endpoint', function () {
                     ->toHaveDataStructure(KeyContactData::class)
                     ->and($response->json())
                     ->commercialRole->toBe('')
-                    ->personalDetails->fullName->toBe('')
+                    ->personalDetails->fullName->toBe(sprintf('Person %s', $this->keyContact->id))
                     ->personalDetails->phone->toBe('')
                     ->personalDetails->email->toBe('')
                     ->personalDetails->address->fullAddress->toBe('');

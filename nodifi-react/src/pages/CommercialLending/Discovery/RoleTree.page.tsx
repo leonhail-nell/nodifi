@@ -18,7 +18,7 @@ export const RoleTree = () => {
   const title =
     data.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle
       ? data.meta.purpose || 'Special Purpose Vehicle'
-      : 'Primary Borrower';
+      : 'Primary Entity';
 
   const isSpv = data.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle;
 

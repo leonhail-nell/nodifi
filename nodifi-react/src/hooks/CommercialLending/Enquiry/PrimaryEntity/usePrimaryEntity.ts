@@ -2,14 +2,14 @@ import { useHttpClientContext } from '@/providers';
 import { transformBusinessDataResponse } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const usePrimaryBorrower = (application?: string, primaryBorrower?: string) => {
+export const usePrimaryEntity = (application?: string, primaryEntity?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['getPrimaryBorrower', application, primaryBorrower],
+    queryKey: ['getPrimaryEntity', application, primaryEntity],
     queryFn: (): Promise<App.ApplicationForms.Data.Responses.BusinessData> =>
-      client.get(`applications/${application}/forms/enquiry/business/${primaryBorrower}`),
-    enabled: !!application,
+      client.get(`applications/${application}/forms/enquiry/business/${primaryEntity}`),
+    enabled: !!application && !!primaryEntity,
     select: (data) => transformBusinessDataResponse(data),
   });
 };

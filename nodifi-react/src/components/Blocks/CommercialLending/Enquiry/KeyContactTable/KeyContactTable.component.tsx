@@ -76,16 +76,21 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
 
   const KeyContactRow = memo(({ row }: { row: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData }) => {
     const {
+      id,
       commercialRole,
       personalDetails: { fullName, phone, email },
     } = row;
+
+    const handleOnEdit = (contactId: string) => {
+      navigate(`./key-contacts/${contactId}/edit`);
+    };
 
     const referenceActions = useMemo(() => {
       return [
         {
           icon: Edit,
           title: 'Edit',
-          onClick: () => navigate(`./key-contacts/${row.id}/edit`, { relative: 'path' }),
+          onClick: () => handleOnEdit(id),
         },
         {
           icon: Delete,
@@ -93,10 +98,10 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
           onClick: () => handleClickOpen(row),
         },
       ];
-    }, [row]);
+    }, [row, id]);
 
     return (
-      <TableRow>
+      <TableRow onClick={() => handleOnEdit(id)}>
         <TableCell>
           <Typography>{commercialRole}</Typography>
         </TableCell>
@@ -153,7 +158,9 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
             </TableRow>
           )}
 
-          {isKeyContactsSuccess && !!keyContacts.length && sortedRows.map((contact) => <KeyContactRow row={contact} />)}
+          {isKeyContactsSuccess &&
+            !!keyContacts.length &&
+            sortedRows.map((contact) => <KeyContactRow key={contact.id} row={contact} />)}
         </TableBody>
       </Table>
       <DeleteDialog

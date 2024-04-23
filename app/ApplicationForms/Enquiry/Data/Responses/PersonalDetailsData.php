@@ -27,7 +27,7 @@ class PersonalDetailsData extends Data
             firstName: $person->first_name ?: '',
             middleName: $person->middle_name ?: '',
             lastName: $person->last_name ?: '',
-            fullName: $person->name ?: '',
+            fullName: $person->name ?: sprintf('Person %s', $person->id),
             phone: $person->mobile_phone ?: '',
             email: $person->email ?: '',
             address: AddressData::tryFrom($person->current_address),

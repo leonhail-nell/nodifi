@@ -13,6 +13,9 @@ export const useEditKeyContact = (application?: string) => {
         `applications/${application}/forms/enquiry/key-contacts/${data.personId}`,
         data
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] });
+      queryClient.invalidateQueries({ queryKey: ['getKeyContact', application, data.id] });
+    },
   });
 };

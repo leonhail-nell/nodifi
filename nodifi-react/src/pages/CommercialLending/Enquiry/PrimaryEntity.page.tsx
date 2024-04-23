@@ -9,19 +9,19 @@ import {
   PageTitle,
   commercialEntityFormSchema,
 } from '@/components';
-import { useAddPrimaryBorrower, useEditPrimaryBorrower, usePrimaryBorrower } from '@/hooks';
+import { useAddPrimaryEntity, useEditPrimaryEntity, usePrimaryEntity } from '@/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
-export const PrimaryBorrower = () => {
+export const PrimaryEntity = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
 
-  const { data: primaryBorrower } = usePrimaryBorrower(application, id);
-  const addPrimaryBorrower = useAddPrimaryBorrower(application);
-  const editPrimaryBorrower = useEditPrimaryBorrower();
+  const { data: primaryEntity } = usePrimaryEntity(application, id);
+  const addPrimaryEntity = useAddPrimaryEntity(application);
+  const editPrimaryEntity = useEditPrimaryEntity();
   const isExisting = !!id;
   const handleBack = useCallback(
     () => navigate(isExisting ? '../../../../enquiry' : '../../../enquiry', { relative: 'path' }),
@@ -32,7 +32,7 @@ export const PrimaryBorrower = () => {
     resolver: zodResolver(commercialEntityFormSchema),
     defaultValues: {
       id: '',
-      entityType: null,
+      entityType: undefined,
       abn: '',
       acn: '',
       legalEntityName: '',
@@ -55,30 +55,30 @@ export const PrimaryBorrower = () => {
       purpose: '',
       selectExisting: false,
     },
-    ...(primaryBorrower
+    ...(primaryEntity
       ? {
-          values: primaryBorrower,
+          values: primaryEntity,
         }
       : null),
-    mode: 'onChange',
+    mode: 'onSubmit',
   });
 
   const handleSave = useCallback(() => {
     methods.handleSubmit((data: CommercialEntitySchemaType) => {
       if (isExisting) {
-        editPrimaryBorrower.mutate({ application, business: id, data });
+        editPrimaryEntity.mutate({ application, business: id, data });
       } else {
-        addPrimaryBorrower.mutate(data);
+        addPrimaryEntity.mutate(data);
       }
       handleBack();
     })();
-  }, [addPrimaryBorrower, editPrimaryBorrower, methods, handleBack, isExisting, application, id]);
+  }, [addPrimaryEntity, editPrimaryEntity, methods, handleBack, isExisting, application, id]);
 
   return (
-    <PageContainer size="lg" disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label={'Enquiry'} onClick={handleBack} />
-        <PageTitle title={`${isExisting ? 'Edit' : 'Add'} Primary Borrower`} />
+        <PageTitle title={`${isExisting ? 'Edit' : 'Add'} Primary Entity`} />
       </PageHeader>
 
       <PageContent>

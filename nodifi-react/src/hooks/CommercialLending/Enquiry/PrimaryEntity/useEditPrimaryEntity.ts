@@ -8,17 +8,20 @@ interface EditBusinessParams {
   data: CommercialEntitySchemaType;
 }
 
-export const useEditPrimaryBorrower = () => {
+export const useEditPrimaryEntity = () => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationKey: ['updatePrimaryBorrower'],
+    mutationKey: ['updatePrimaryEntity'],
     mutationFn: ({ application, business, data }: EditBusinessParams) =>
       client.patch<App.ApplicationForms.Data.Responses.BusinessData, CommercialEntitySchemaType>(
         `applications/${application}/forms/enquiry/business/${business}`,
         data
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
+    onSuccess: () => [
+      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
+      queryClient.invalidateQueries({ queryKey: ['getPrimaryEntity'] }),
+    ],
   });
 };

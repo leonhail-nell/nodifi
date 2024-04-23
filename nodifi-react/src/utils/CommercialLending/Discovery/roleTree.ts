@@ -61,7 +61,7 @@ export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.R
         kindName: structure.entity.kind.name,
         entityName: structure.entity.name,
         kindId: structure.entity.kind.id,
-        partKindName: structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Borrower' : structure.kind.name,
+        partKindName: structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Entity' : structure.kind.name,
         partKindId: structure.kind.id,
         abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
         acn: 'acn' in structure.entity ? structure.entity.acn : undefined,

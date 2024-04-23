@@ -1,18 +1,19 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
+import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { Edit, Shuffle } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
-export interface PrimaryBorrowerSummaryProps {
+export interface PrimaryEntitySummaryProps {
   openModal: () => void;
   activeBorrower?: App.ApplicationForms.Data.Responses.BusinessData | null;
 }
 
-export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBorrowerSummaryProps) => {
+export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
-        <Typography variant={'h4'}>Primary Borrower</Typography>
+        <Typography variant={'h4'}>Primary Entity</Typography>
 
         {activeBorrower ? (
           <Button
@@ -24,9 +25,9 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
             Change
           </Button>
         ) : (
-          <Link to={`primary-borrower/create`}>
+          <Link to={`primary-entity/create`}>
             <Button variant={'contained'} data-testid={'page-borrower-button-set'}>
-              Set Primary Borrower
+              Set Primary Entity
             </Button>
           </Link>
         )}
@@ -49,7 +50,7 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
                 {activeBorrower.legalEntityName}
               </Typography>
 
-              <Link to={`primary-borrower/${activeBorrower.id}/edit`} data-testid={'page-borrower-button-edit'}>
+              <Link to={`primary-entity/${activeBorrower.id}/edit`} data-testid={'page-borrower-button-edit'}>
                 <Button key={'Borrower'} variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />}>
                   Edit
                 </Button>
@@ -66,7 +67,9 @@ export const PrimaryBorrowerSummary = ({ openModal, activeBorrower }: PrimaryBor
           </LayoutGridItem>
 
           <LayoutGridItem xs={6} sm={3}>
-            <KeyValue keyText={'ACN'} valueText={activeBorrower.acn} />
+            {activeBorrower.entityType?.id === NodifiEnumKindsBusiness.Company && (
+              <KeyValue keyText={'ACN'} valueText={activeBorrower.acn} />
+            )}
           </LayoutGridItem>
 
           <LayoutGridItem xs={12} md={3}>
