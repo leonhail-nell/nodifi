@@ -22,7 +22,7 @@ class BusinessValuationData extends Data
         public string $year = '',
         public float $ebitdaoMultiplier = 1,
     ) {
-        $period->year;
+        $this->year = $year ?: $period->year;
         $this->ebitdao = $period->ebitdao;
         $this->adjustedEbitdao = $this->adjustedEbitdao();
         $this->indicativeValuation = $this->indicativeValuation();

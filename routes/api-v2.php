@@ -42,6 +42,7 @@ use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\Calculators\AnnualiseFinancialPeriodController;
 use App\Http\Controllers\Api\Calculators\CalculateBasController;
 use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
+use App\Http\Controllers\Api\Calculators\CalculateIndicativeValuation;
 use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
@@ -194,6 +195,8 @@ Route::middleware([
                         ->name('financial-analysis.show');
                     Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
                         ->name('financial-analysis.update');
+                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', CalculateIndicativeValuation::class)
+                        ->name('calculate-indicative-valuation');
                 });
             });
         });
