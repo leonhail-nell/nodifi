@@ -92,6 +92,46 @@ it('correctly sets owner user name', function (): void {
     expect($application->commissions->first()->owner_user_name)->toBe('John Doe');
 });
 
+it('correctly connects the activity log', function (): void {
+    $commission = Commission::factory()->create();
+    $activity = $commission->activities->last();
+
+    expect($activity)
+        ->subject_id->toBe($commission->id)
+        ->subject_type->toBe('commissions');
+});
+
+it('correctly logs model create activity', function (): void {
+    $commission = Commission::factory()->create();
+    $activity = $commission->activities->last();
+
+    expect($activity)
+        ->subject_id->toBe($commission->id)
+        ->subject_type->toBe('commissions')
+        ->description->toBe('This model has been created');
+});
+
+it('correctly logs model update activity', function (): void {
+    $commission = Commission::factory()->create([
+        'supplier_name' => 'Vianca Aquino',
+        'supplier_reference' => 'Original reference name',
+    ]);
+    $commission->update([
+        'supplier_name' => 'Denice Aquino',
+        'supplier_reference' => 'Reference name changed',
+    ]);
+    $activity = $commission->activities->last();
+
+    expect($activity)
+        ->subject_id->toBe($commission->id)
+        ->subject_type->toBe('commissions')
+        ->description->toBe('This model has been updated');
+    expect($activity->changes->first()['supplier_name'])->toBe('Vianca Aquino');
+    expect($activity->changes->first()['supplier_reference'])->toBe('Original reference name');
+    expect($activity->changes->last()['supplier_name'])->toBe('Denice Aquino');
+    expect($activity->changes->last()['supplier_reference'])->toBe('Reference name changed');
+});
+
 dataset('commissionKindProvider', function () {
     yield 'Aggregator Commission' => [fn () => CommissionKind::aggregatorCommission(), 'Aggregator Commission'];
     yield 'Brokerage' => [fn () => CommissionKind::brokerage(), 'Brokerage'];

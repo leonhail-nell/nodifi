@@ -13,6 +13,8 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * @property \App\Nodifi\Money\Money|null $gst
@@ -30,6 +32,7 @@ class Commission extends Model
     use CastsEnums;
     use HasFactory;
     use HasSnowflakes;
+    use LogsActivity;
 
     protected $guarded = [];
 
@@ -149,5 +152,13 @@ class Commission extends Model
         return Attribute::make(
             get: fn () => $this->application->owner?->name
         );
+    }
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->setDescriptionForEvent(fn (string $eventName) => "This model has been {$eventName}")
+            ->logAll()
+            ->logOnlyDirty();
     }
 }
