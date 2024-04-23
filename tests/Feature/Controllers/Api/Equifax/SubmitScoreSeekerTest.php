@@ -156,6 +156,7 @@ it('it handles score seeker not found', function () {
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
         'status' => Status::Failed,
+        'equifax_id' => '240224-69E4F-C8248',
     ]))
         ->request->not->toBeNull()
         ->response->not->toBeNull();
@@ -193,6 +194,7 @@ it('handles unsupported scorecard error', function () {
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::ScoreSeeker,
         'status' => Status::Failed,
+        'equifax_id' => '240226-B8E0E-462C8',
     ]))
         ->request->not->toBeNull()
         ->response->not->toBeNull();

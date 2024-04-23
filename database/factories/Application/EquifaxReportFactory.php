@@ -26,9 +26,6 @@ class EquifaxReportFactory extends Factory
      */
     public function definition()
     {
-        $requestPath = base_path('tests/fixtures/xml/equifax/equifax-report-request.xml');
-        $responsePath = base_path('tests/fixtures/xml/equifax/equifax-report-response.xml');
-
         return [
             'user_id' => User::factory(),
             'group_id' => Group::factory()->canOwnApplications(),
@@ -36,8 +33,8 @@ class EquifaxReportFactory extends Factory
             'report_type' => ReportType::ScoreSeeker,
             'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
             'status' => Status::Pending,
-            'request' => file_get_contents($requestPath),
-            'response' => file_get_contents($responsePath),
+            'request' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-request.xml'),
+            'response' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-response.xml'),
             'score_seeker_report_type' => ScoreSeekerReportType::Behavioural,
             'account_type' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
             'enquiry_amount' => $this->faker->randomFloat(),
@@ -60,5 +57,10 @@ class EquifaxReportFactory extends Factory
         return $this->state([
             'status' => Status::Complete,
         ]);
+    }
+
+    private function loadXml(string $path): string
+    {
+        return preg_replace("/>[\\s\r\n]*</", '><', file_get_contents(base_path($path)));
     }
 }

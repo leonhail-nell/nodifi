@@ -28,3 +28,21 @@ it('ensure proper encryption for xml', function () {
         ->response->toBe($this->xmlFixture('equifax/equifax-report-response'))
         ->getRawOriginal('response')->not->toBe($this->xmlFixture('equifax/equifax-report-response'));
 });
+
+it('identifies equifax id if response is empty', function () {
+    $equifax = EquifaxReport::factory()->make([
+        'equifax_id' => null,
+        'response' => null,
+    ]);
+
+    expect($equifax->equifax_id)->toBeNull();
+});
+
+it('identifies equifax id if response is not a valid xml', function () {
+    $equifax = EquifaxReport::factory()->make([
+        'equifax_id' => null,
+        'response' => 'this is a phrase',
+    ]);
+
+    expect($equifax->equifax_id)->toBeNull();
+});

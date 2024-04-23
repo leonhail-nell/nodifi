@@ -16,9 +16,7 @@ class PreviousEnquiryResponse extends Data
 
     public static function fromString(string $xml): self
     {
-        $result = XmlToArray::convert(
-            preg_replace("/>[\\s\r\n]*</", '><', $xml)
-        )['soapenv:Envelope']['soapenv:Body'] ?? [];
+        $result = XmlToArray::convert($xml)['soapenv:Envelope']['soapenv:Body'] ?? [];
 
         return static::fromPreviousEnquiry($result);
     }

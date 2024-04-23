@@ -168,6 +168,7 @@ it('handles unsupported scorecard error', function () {
         'group_id' => $this->user->default_group_id,
         'report_type' => ReportType::Apply,
         'status' => Status::Failed,
+        'equifax_id' => '240326-FA8C4-BE851',
     ]))
         ->request->not->toBeNull()
         ->response->not->toBeNull();

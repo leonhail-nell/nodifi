@@ -37,10 +37,11 @@ class SubmitEquifaxApply implements ShouldQueue
         ]);
 
         try {
+            /** @var \App\Equifax\Responses\EquifaxResponse */
             $response = $request->send();
 
-            $this->report->update([
-                'equifax_id' => $response->dto()->equifaxId,
+            $this->report->fill([
+                'equifax_id' => $response->equifaxId(),
                 'response' => $response->body(),
             ]);
 
@@ -48,15 +49,18 @@ class SubmitEquifaxApply implements ShouldQueue
                 SubmitPreviousEnquiry::dispatch($this->report);
             }
         } catch (RequestException $e) {
-            $this->report->update([
+            $this->report->fill([
+                'equifax_id' => $e->getResponse()->equifaxId(),
                 'status' => Status::Failed,
                 'response' => $e->getResponse()->body(),
             ]);
         } catch (EquifaxClientException $e) {
-            $this->report->update([
+            $this->report->fill([
                 'status' => Status::Failed,
                 'response' => $e->getResponse(),
             ]);
         }
+
+        $this->report->save();
     }
 }

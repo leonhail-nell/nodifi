@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace App\Equifax\Connectors;
 
+use App\Equifax\Responses\EquifaxResponse;
 use Saloon\Http\Connector;
 use Saloon\Traits\Plugins\AlwaysThrowOnErrors;
 
 class EquifaxConnector extends Connector
 {
     use AlwaysThrowOnErrors;
+
+    protected ?string $response = EquifaxResponse::class;
 
     public function resolveBaseUrl(): string
     {

@@ -39,6 +39,7 @@ trait HasPayloads
             Assert::markTestIncomplete("Please check that the `{$fixture}` payload exists at `{$path}`.");
         }
 
-        return file_get_contents($path);
+        // Remove formatting when loading fixtures
+        return preg_replace("/>[\\s\r\n]*</", '><', file_get_contents($path));
     }
 }

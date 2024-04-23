@@ -14,7 +14,7 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
-it('it returns the completed score seeker data correctly', function () {
+it('returns the completed score seeker data correctly', function () {
     Date::setTestNow('2024-03-23 03:40:21');
 
     $actor = $this->resolveActor('user');

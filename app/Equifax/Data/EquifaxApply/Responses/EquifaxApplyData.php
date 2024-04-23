@@ -31,9 +31,7 @@ class EquifaxApplyData extends Data
      */
     private static function ensureValidResponse(string $xml)
     {
-        $result = XmlToArray::convert(
-            preg_replace("/>[\\s\r\n]*</", '><', $xml)
-        )['soapenv:Envelope']['soapenv:Body'] ?? [];
+        $result = XmlToArray::convert($xml)['soapenv:Envelope']['soapenv:Body'] ?? [];
 
         throw_if(
             Arr::exists($result, 'soapenv:Fault'),
