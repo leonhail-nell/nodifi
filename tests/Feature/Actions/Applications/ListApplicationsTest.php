@@ -12,6 +12,7 @@ use App\Models\Application\Business;
 use App\Models\Application\Lead;
 use App\Models\Application\Person;
 use App\User;
+use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Http\Request;
 use Tests\Concerns\MocksSnowflakes;
@@ -103,6 +104,30 @@ class ListApplicationsTest extends TenantedTestCase
             ->__invoke($this->request, ApplicationList::from($list));
 
         $this->assertEquals(2, $applications->count());
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider applicationListDataProvider
+     */
+    public function it_filters_out_commercial_applications(string $list, string $state)
+    {
+        $this->seed(CommercialLendingSeeder::class);
+        $commercialApp = Application::first();
+        $commercialApp->owner_user_id = $this->resolveActor('user')->id;
+        $commercialApp->save();
+
+        Application::factory()->withLoan()->$state()->create([
+            'owner_user_id' => $this->resolveActor('user'),
+        ]);
+
+        $applications = $this
+            ->configureRequest([], $this->resolveActor('user'))
+            ->action
+            ->__invoke($this->request, ApplicationList::from($list));
+
+        $this->assertEquals(1, $applications->count());
     }
 
     /**

@@ -643,6 +643,7 @@ return [
         'Unsecured',
         'Novated Lease',
         'Unknown',
+        'Commercial Lending',
     ],
     'app_loan_types' => [
         'Commercial Asset',

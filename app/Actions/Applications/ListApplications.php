@@ -26,7 +26,8 @@ class ListApplications
             'leads',
             'loan',
         ])
-            ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()));
+            ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()))
+            ->notCommercialLending();
 
         if (filled($request->nameFilter())) {
             $applications->whereNameLike($request->nameFilter());

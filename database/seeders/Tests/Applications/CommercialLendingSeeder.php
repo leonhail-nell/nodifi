@@ -60,7 +60,7 @@ class CommercialLendingSeeder extends Seeder
         $application->loan()->save(
             Loan::factory()->create([
                 'kind_id' => Kinds\Loan::company()->value,
-                'loan_type' => LoanType::unknown(),
+                'loan_type' => LoanType::commercialLending()->value,
                 'finance_for_business_purposes' => YesNo::Yes->value,
             ])
         );
