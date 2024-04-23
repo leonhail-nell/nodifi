@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Jobs\Ultimo;
+namespace App\Jobs\NodifiCrm;
 
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Application;
@@ -14,7 +14,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 
-class SyncApplicationToUltimo extends UltimoJob implements ShouldQueue
+class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
@@ -24,14 +24,14 @@ class SyncApplicationToUltimo extends UltimoJob implements ShouldQueue
 
     public function handle(Client $salesforce): void
     {
-        if (! $this->application->group->usesUltimoCrm()) {
+        if (! $this->application->group->usesNodifiCrm()) {
             return;
         }
 
         $opportunityId = data_get($salesforce->sobjects("Opportunity/NodifiApplicationExternalID__c/{$this->application->id}"), 'Id');
 
         if (! $opportunityId) {
-            Log::error("SyncToUltimo: Opportunity for {$this->application->id} not found.");
+            Log::error("Opportunity for {$this->application->id} not found.");
 
             return;
         }

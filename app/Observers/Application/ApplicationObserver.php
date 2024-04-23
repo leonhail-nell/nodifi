@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\Jobs\PopulateActualFromQuotedFields;
-use App\Jobs\Ultimo\SyncApplicationToUltimo;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 
@@ -19,8 +19,8 @@ class ApplicationObserver
             ]);
         }
 
-        if ($application->group?->usesUltimoCrm() && $application->isDirty(['status', 'stage'])) {
-            SyncApplicationToUltimo::dispatch($application);
+        if ($application->group?->usesNodifiCrm() && $application->isDirty(['status', 'stage'])) {
+            SyncApplicationToNodifiCrm::dispatch($application);
         }
 
         if ($application->isDirty('status') &&

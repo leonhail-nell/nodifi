@@ -2,8 +2,8 @@
 
 namespace App\Providers;
 
-use App\Jobs\Ultimo\PushLeadToUltimo;
-use App\Jobs\Ultimo\SyncApplicationToUltimo;
+use App\Jobs\NodifiCrm\PushLeadToNodifiCrm;
+use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\Salesforce\Salesforce;
 use Illuminate\Contracts\Foundation\Application;
@@ -28,10 +28,10 @@ class SalesforceServiceProvider extends ServiceProvider
             return $forrest;
         });
 
-        $this->app->bind('forrest.ultimo', function (Application $app) {
+        $this->app->bind('forrest.nodificrm', function (Application $app) {
             /** @var \Omniphx\Forrest\Client */
             $forrest = $app->make('forrest');
-            $forrest->setCredentials($app['config']->get('forrest.ultimo_credentials'));
+            $forrest->setCredentials($app['config']->get('forrest.nodificrm_credentials'));
             $forrest->authenticate(null);
 
             return $forrest;
@@ -43,8 +43,8 @@ class SalesforceServiceProvider extends ServiceProvider
     private function contextuallyBindForrest(): void
     {
         foreach ([
-            SyncApplicationToUltimo::class => 'forrest.ultimo',
-            PushLeadToUltimo::class => 'forrest.ultimo',
+            SyncApplicationToNodifiCrm::class => 'forrest.nodificrm',
+            PushLeadToNodifiCrm::class => 'forrest.nodificrm',
             CreateEngagementForApplication::class => 'forrest.levin',
         ] as $concrete => $binding) {
             $this->app->when($concrete)

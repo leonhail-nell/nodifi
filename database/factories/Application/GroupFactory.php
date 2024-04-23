@@ -54,10 +54,10 @@ class GroupFactory extends Factory
         ]);
     }
 
-    public function ultimoCrm()
+    public function nodifiCrm()
     {
         return $this->state(fn () => [
-            'crm' => Crm::Ultimo,
+            'crm' => Crm::NodifiCRM,
         ]);
     }
 

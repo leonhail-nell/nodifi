@@ -59,12 +59,12 @@ class SalesforceCanvasMiddleware
     private function ensureSecretConfigured(): void
     {
         abort_unless(
-            config('services.salesforce_ultimo.canvas_secret'),
+            config('services.salesforce_nodificrm.canvas_secret'),
             Response::HTTP_INTERNAL_SERVER_ERROR,
             'Integration not configured',
         );
 
-        $this->signingSecrets = explode(',', config('services.salesforce_ultimo.canvas_secret'));
+        $this->signingSecrets = explode(',', config('services.salesforce_nodificrm.canvas_secret'));
     }
 
     /**

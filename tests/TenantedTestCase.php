@@ -48,7 +48,7 @@ abstract class TenantedTestCase extends TestCase
         // Don't send any SalesForce requests by default. Subsequent calls will override the default mock.
         $this->mockForrest(binding: 'forrest');
         $this->mockForrest(binding: 'forrest.levin');
-        $this->mockForrest(binding: 'forrest.ultimo');
+        $this->mockForrest(binding: 'forrest.nodificrm');
 
         $this->beforeInitialisingUniversalTenant();
 

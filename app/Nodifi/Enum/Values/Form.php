@@ -24,7 +24,7 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isAgilityReferral(int|string $value = null)
  * @method static bool isNodifiCx(int|string $value = null)
  * @method static bool isQuickQuote(int|string $value = null)
- * @method static bool isNodifiCRM(int|string $value = null)
+ * @method static bool isNodifiCrm(int|string $value = null)
  * @method static bool isEmbr(int|string $value = null)
  */
 class Form extends Value

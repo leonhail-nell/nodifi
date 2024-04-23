@@ -207,9 +207,9 @@ class Group extends Model implements LodataReadonly
         return $this->crm === Crm::MyCRM;
     }
 
-    public function usesUltimoCrm(): bool
+    public function usesNodifiCrm(): bool
     {
-        return $this->crm === Crm::Ultimo;
+        return $this->crm === Crm::NodifiCRM;
     }
 
     public function logoPath(): ?string

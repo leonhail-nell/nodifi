@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
+use App\Jobs\NodifiCrm\PushLeadToNodifiCrm;
 use App\Models\Application\Lead;
 use App\MyCRM\Jobs\CreateEngagementForApplication;
 use App\Nodifi\CalculationEngine;
@@ -15,6 +16,7 @@ class LeadObserver
     public function created(Lead $lead): void
     {
         CreateEngagementForApplication::dispatch($lead);
+        PushLeadToNodifiCrm::dispatch($lead);
     }
 
     public function saving(Lead $lead): void

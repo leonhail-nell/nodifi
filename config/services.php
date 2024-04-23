@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
@@ -257,7 +256,7 @@ return [
         'api-secret' => env('MACQUARIE_API_SECRET'),
     ],
 
-    'salesforce_ultimo' => [
-        'canvas_secret' => env('SALESFORCE_ULTIMO_CANVAS_SECRET'),
+    'salesforce_nodificrm' => [
+        'canvas_secret' => env('SALESFORCE_NODIFICRM_CANVAS_SECRET'),
     ],
 ];

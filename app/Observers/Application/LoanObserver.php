@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Observers\Application;
 
-use App\Jobs\Ultimo\SyncApplicationToUltimo;
+use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\Models\Application as Models;
 
 class LoanObserver
@@ -27,8 +27,8 @@ class LoanObserver
 
     public function updated(Models\Loan $loan): void
     {
-        if ($loan->application?->group?->usesUltimoCrm() && $loan->isDirty()) {
-            SyncApplicationToUltimo::dispatch($loan->application);
+        if ($loan->application?->group?->usesNodifiCrm() && $loan->isDirty()) {
+            SyncApplicationToNodifiCrm::dispatch($loan->application);
         }
     }
 }

@@ -8,5 +8,5 @@ enum Crm: string
 {
     case MyCRM = 'mycrm';
 
-    case Ultimo = 'ultimo';
+    case NodifiCRM = 'nodificrm';
 }

@@ -12,7 +12,7 @@ trait MocksForrest
     /**
      * @param (callable($mock): void) $callback
      */
-    public function mockForrest(?callable $callback = null, ?string $binding = 'forrest.ultimo'): void
+    public function mockForrest(?callable $callback = null, ?string $binding = 'forrest.nodificrm'): void
     {
         $callback ??= fn () => true;
 

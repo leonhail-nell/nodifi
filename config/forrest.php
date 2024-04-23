@@ -30,17 +30,17 @@ return [
         'privateKey' => '',
     ],
 
-    'ultimo_credentials' => [
+    'nodificrm_credentials' => [
         //Required:
-        'consumerKey' => env('SALESFORCE_ULTIMO_API_CLIENT_ID'),
-        'consumerSecret' => env('SALESFORCE_ULTIMO_API_CLIENT_SECRET'),
-        'callbackURI' => env('SALESFORCE_ULTIMO_CALLBACK_URL'),
-        'loginURL' => env('SALESFORCE_ULTIMO_URL'),
+        'consumerKey' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID'),
+        'consumerSecret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET'),
+        'callbackURI' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
+        'loginURL' => env('SALESFORCE_NODIFICRM_URL'),
 
         // Only required for UserPassword authentication:
-        'username' => env('SALESFORCE_ULTIMO_USERNAME'),
+        'username' => env('SALESFORCE_NODIFICRM_USERNAME'),
         // Security token might need to be amended to password unless IP Address is whitelisted
-        'password' => env('SALESFORCE_ULTIMO_PASSWORD'),
+        'password' => env('SALESFORCE_NODIFICRM_PASSWORD'),
         // Only required for OAuthJWT authentication:
         'privateKey' => '',
     ],

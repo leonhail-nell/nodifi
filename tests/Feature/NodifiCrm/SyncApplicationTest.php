@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Ultimo;
+namespace Tests\Feature\NodifiCrm;
 
 use App\Enums\Crm;
-use App\Jobs\Ultimo\SyncApplicationToUltimo;
+use App\Jobs\NodifiCrm\SyncApplicationToNodifiCrm;
 use App\Models\Application\Application;
 use App\Models\Application\Lender;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -18,7 +18,7 @@ uses(
     TenantedTestCase::class,
     MocksForrest::class,
 )
-    ->group('SalesforceUltimo');
+    ->group('SalesforceNodifiCrm');
 
 it('syncs application information to an opportunity', function () {
     $this->mockForrest(function ($mock) {
@@ -59,12 +59,12 @@ it('syncs application information to an opportunity', function () {
     ])->save();
 
     $application->group->forceFill([
-        'crm' => Crm::Ultimo,
+        'crm' => Crm::NodifiCRM,
     ])->save();
 
-    $application->group->forceFill(['crm' => Crm::Ultimo])->save();
+    $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
 
-    SyncApplicationToUltimo::dispatch($application);
+    SyncApplicationToNodifiCrm::dispatch($application);
 });
 
 it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
@@ -87,7 +87,7 @@ it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
 
     $application->update(['status' => ApplicationStatus::approved()]);
 
-    $sync ? Bus::assertDispatched(SyncApplicationToUltimo::class) : Bus::assertNotDispatched(SyncApplicationToUltimo::class);
+    $sync ? Bus::assertDispatched(SyncApplicationToNodifiCrm::class) : Bus::assertNotDispatched(SyncApplicationToNodifiCrm::class);
 })->with(function () {
     yield [
         'crm' => Crm::MyCRM,
@@ -95,7 +95,7 @@ it('only syncs to ultimo crm', function (Crm $crm, bool $sync) {
     ];
 
     yield [
-        'crm' => Crm::Ultimo,
+        'crm' => Crm::NodifiCRM,
         'sync' => true,
     ];
 });
@@ -139,10 +139,10 @@ it('syncs application information to an opportunity with no settlement date', fu
     ])->save();
 
     $application->group->forceFill([
-        'crm' => Crm::Ultimo,
+        'crm' => Crm::NodifiCRM,
     ])->save();
 
-    $application->group->forceFill(['crm' => Crm::Ultimo])->save();
+    $application->group->forceFill(['crm' => Crm::NodifiCRM])->save();
 
-    SyncApplicationToUltimo::dispatch($application);
+    SyncApplicationToNodifiCrm::dispatch($application);
 });

@@ -12,7 +12,7 @@ use Tests\TenantedTestCase;
  * @group Slow
  * @group SalesforceCanvas
  */
-class SalesforceUltimoCanvasTest extends TenantedTestCase
+class SalesforceNodifiCrmCanvasTest extends TenantedTestCase
 {
     use AuthenticatesApiUsers;
 
@@ -179,7 +179,7 @@ class SalesforceUltimoCanvasTest extends TenantedTestCase
     }
     private function signPayload(string $payload)
     {
-        $secret = config('services.salesforce_ultimo.canvas_secret');
+        $secret = config('services.salesforce_nodificrm.canvas_secret');
 
         return base64_encode(
             hash_hmac('sha256', $payload, $secret, true)
@@ -201,7 +201,7 @@ class SalesforceUltimoCanvasTest extends TenantedTestCase
 
     private function withSalesforceSecret(?string $secret = null): self
     {
-        config()->set('services.salesforce_ultimo.canvas_secret', $secret);
+        config()->set('services.salesforce_nodificrm.canvas_secret', $secret);
 
         return $this;
     }
