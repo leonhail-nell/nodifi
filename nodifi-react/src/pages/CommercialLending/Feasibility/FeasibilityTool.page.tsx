@@ -1,10 +1,12 @@
 import {
   BASCalculatorForm,
+  NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   PropertyDevelopmentFundingWorksheetForm,
   StatementOfPositionForm,
 } from '@/components';
@@ -31,8 +33,11 @@ export type AvailableToolsType = Exclude<
 export const FeasibilityTool = () => {
   const { toolType } = useParams();
   const { methods: statementOfPositionMethods, store: statementOfPositionStore } = useStatementOfPositionForm();
-  const { methods: businessActivityStatementMethods, store: businessActivityStatementStore } =
-    useBusinessActivityStatementForm();
+  const {
+    methods: businessActivityStatementMethods,
+    store: businessActivityStatementStore,
+    handleExport: businessActivityStatementExport,
+  } = useBusinessActivityStatementForm();
   const { methods: propertyDevelopmentFundingWorksheetMethods, store: propertyDevelopmentFundingWorksheetStore } =
     usePropertyDevelopmentFundingWorksheetForm();
 
@@ -40,12 +45,19 @@ export const FeasibilityTool = () => {
 
   const AvailableTools: Record<
     AvailableToolsType,
-    { title: TypeOfCalculatorsEnumsCalculatorType; handleSave: () => void; Component: () => ReactNode }
+    {
+      title: TypeOfCalculatorsEnumsCalculatorType;
+      handleSave: () => void;
+      handleExport?: () => void;
+      exportDisabled: boolean;
+      Component: () => ReactNode;
+    }
   > = useMemo(
     () => ({
       ['StatementOfPosition']: {
         title: CalculatorsEnumsCalculatorType.StatementOfPosition,
         handleSave: statementOfPositionStore,
+        exportDisabled: true,
         Component: () => (
           <FormProvider {...statementOfPositionMethods}>
             <StatementOfPositionForm />
@@ -55,6 +67,8 @@ export const FeasibilityTool = () => {
       ['BusinessActivityStatement']: {
         title: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
         handleSave: businessActivityStatementStore,
+        handleExport: businessActivityStatementExport,
+        exportDisabled: businessActivityStatementMethods.getValues('input.name') === '',
         Component: () => (
           <FormProvider {...businessActivityStatementMethods}>
             <BASCalculatorForm />
@@ -65,6 +79,7 @@ export const FeasibilityTool = () => {
       ['PropertyDevelopmentFundingWorksheet']: {
         title: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
         handleSave: propertyDevelopmentFundingWorksheetStore,
+        exportDisabled: true,
         Component: () => (
           <FormProvider {...propertyDevelopmentFundingWorksheetMethods}>
             <PropertyDevelopmentFundingWorksheetForm />
@@ -77,17 +92,31 @@ export const FeasibilityTool = () => {
       statementOfPositionStore,
       businessActivityStatementMethods,
       businessActivityStatementStore,
+      businessActivityStatementExport,
       propertyDevelopmentFundingWorksheetMethods,
       propertyDevelopmentFundingWorksheetStore,
     ]
   );
 
-  const { title, handleSave, Component } = AvailableTools[toPascalCase(toolType || '') as AvailableToolsType];
+  const { title, handleSave, handleExport, exportDisabled, Component } =
+    AvailableTools[toPascalCase(toolType || '') as AvailableToolsType];
+
+  const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
+    return [
+      {
+        label: 'Export',
+        onClick: handleExport,
+        variant: 'light',
+        disabled: exportDisabled || !handleExport,
+      },
+    ];
+  }, [exportDisabled, handleExport]);
 
   return (
     <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
-        <PageTitle title={title} />
+        <NavigationBack label={'Feasibility'} buttonProps={{ onClick: () => navigate(-1) }} />
+        <PageTitle title={title} actions={pageTitleActions} />
       </PageHeader>
 
       <PageContent>
