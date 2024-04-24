@@ -9,13 +9,9 @@ use App\Nodifi\Money\Money;
 
 class BusinessValuationData extends Data
 {
-    public Money $ebitdao;
+    public readonly Money $ebitdao;
 
-    public Money $adjustedEbitdao;
-
-    public Money $indicativeValuation;
-
-    public Money $totalIncomeExpenseAdjustments;
+    public readonly Money $indicativeValuation;
 
     public function __construct(
         private Period $period,
@@ -24,9 +20,7 @@ class BusinessValuationData extends Data
     ) {
         $this->year = $year ?: $period->year;
         $this->ebitdao = $period->ebitdao;
-        $this->adjustedEbitdao = $this->adjustedEbitdao();
         $this->indicativeValuation = $this->indicativeValuation();
-        $this->totalIncomeExpenseAdjustments = $period->totalIncomeExpenseAdjustments;
     }
 
     public static function fromPeriod(Period $period): static
@@ -34,13 +28,8 @@ class BusinessValuationData extends Data
         return new static(period: $period);
     }
 
-    private function adjustedEbitdao(): Money
-    {
-        return $this->period->ebitdao->add($this->period->totalIncomeExpenseAdjustments);
-    }
-
     private function indicativeValuation(): Money
     {
-        return $this->adjustedEbitdao()->toRational()->multipliedBy($this->ebitdaoMultiplier)->toMoney();
+        return $this->ebitdao->toRational()->multipliedBy($this->ebitdaoMultiplier)->toMoney();
     }
 }

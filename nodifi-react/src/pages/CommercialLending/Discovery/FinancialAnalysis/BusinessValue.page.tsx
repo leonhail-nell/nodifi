@@ -48,22 +48,6 @@ export const BusinessValueTable = ({
               value: String(period.ebitdao.currency),
             })) || [],
         },
-        {
-          label: 'Normalisation Adjustments',
-          values:
-            data?.map((period) => ({
-              year: period.year,
-              value: String(period.totalIncomeExpenseAdjustments.currency),
-            })) || [],
-        },
-        {
-          label: 'Adjusted EBITDAO',
-          values:
-            data?.map((period) => ({
-              year: period.year,
-              value: String(period.adjustedEbitdao.currency),
-            })) || [],
-        },
       ],
     }),
     [data]

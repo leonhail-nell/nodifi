@@ -94,7 +94,7 @@ describe(CalculateIndicativeValuation::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructureInCollection(BusinessValuationData::class)
                 ->and($response->json()[0])
-                ->indicativeValuation->value->toEqual(3_392_720)
+                ->indicativeValuation->value->toEqual(3_507_720)
             );
     });
 });

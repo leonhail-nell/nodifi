@@ -222,8 +222,7 @@ describe('Financial Scorecard calculator', function () {
 
     it('calculates business valuation', function () {
         expect(new BusinessValuationData(periodCle2020(), '2020', 5.0))
-            ->adjustedEbitdao->toEqual(Money::make(766_432))
-            ->indicativeValuation->toEqual(Money::make(3_832_160));
+            ->indicativeValuation->toEqual(Money::make(3_432_160));
     });
 
     it('can annualise an interim period', function () {
