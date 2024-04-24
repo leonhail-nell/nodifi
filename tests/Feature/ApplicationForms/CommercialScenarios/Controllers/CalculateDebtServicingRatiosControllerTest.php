@@ -31,7 +31,7 @@ beforeEach(function () {
         ->withEntity()
         ->create();
 
-    $this->businesses = $this->scenario->commercialScenarioEntities->map->business;
+    $this->businesses = $this->scenario->commercialScenarioEntities->pluck('business');
 
     // Generate the financial scorecards for the each Business in the scenario
     $this->businesses->each(
@@ -84,14 +84,6 @@ describe(CalculateDebtServicingRatiosController::class, function () {
     });
 
     it('handles the calculation of multiple business scorecards of matching financial periods', function () {
-        $scorecardPeriodLength = Calculator::financialScorecards()
-            ->forApplication($this->application)
-            ->forBusinesses(...$this->businesses->pluck('id'))
-            ->get()
-            ->map->input
-            ->first()
-            ->periods->count();
-
         postJson(
             route(
                 'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
@@ -111,11 +103,11 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                     ->toHaveDataStructure(DebtServicingRatioOutput::class)
                     ->and($response->json())
                     ->existingServicingRatios
-                    ->years->toHaveLength($scorecardPeriodLength)
+                    ->years->toHaveLength(4)
                     ->availableServicing->{0}
-                    ->years->toHaveLength($scorecardPeriodLength)
+                    ->years->toHaveLength(4)
                     ->proposedServicingRatios
-                    ->years->toHaveLength($scorecardPeriodLength)
+                    ->years->toHaveLength(4)
             );
     });
 

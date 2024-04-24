@@ -6,6 +6,7 @@ namespace App\Calculators\Actions;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Enums\Kind;
 use App\Models\Application\Application;
@@ -17,20 +18,23 @@ class StoreCalculatorAction
         StoreCalculatorRequest $request,
         Application $application,
     ): Calculator {
-        return tap($application->calculators()->make([
+        $calculator = $application->calculators()->make([
             'type' => $type = $request->enum('type', CalculatorType::class),
             'input' => CalculatorInput::fromCalculatorInputRequest($request->input('input'), $type),
             'aggregate_children' => $request->collect('aggregateChildren')->toArray(),
-        ]), function (Calculator $calculator) use ($request) {
-            $calculator->save();
+        ]);
+        $calculator->save();
 
-            $calculator->people()->attach(
-                $request->collect('parties')->where('kind_id', Kind::Person->value)->pluck('id')
-            );
+        $calculator->people()->attach(
+            $request->collect('parties')->where('kind_id', Kind::Person->value)->pluck('id')
+        );
 
-            $calculator->businesses()->attach(
-                $request->collect('parties')->where('kind_id', Kind::Business->value)->pluck('id')
-            );
-        });
+        $calculator->businesses()->attach(
+            $request->collect('parties')->where('kind_id', Kind::Business->value)->pluck('id')
+        );
+
+        ApplicationCalculatorWasCreated::dispatch($calculator);
+
+        return $calculator->fresh();
     }
 }

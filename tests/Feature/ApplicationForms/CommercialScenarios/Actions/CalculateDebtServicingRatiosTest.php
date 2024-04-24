@@ -47,7 +47,7 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
 
         expect($this->action->__invoke($scenario, $scorecards->map->input))
             ->toBeInstanceOf(DebtServicingRatios::class)
-            ->years->toHaveLength($scorecards->map->input->count());
+            ->years->toHaveCount(4);
     });
 
     it('limits the debt servicing ratio calculation to a maximum of four most recent periods', function () {

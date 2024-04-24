@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\Actions;
 
 use App\Calculators\Data\CalculatorInput;
+use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Requests\UpdateCalculatorRequest;
 use App\Enums\Kind;
 use App\Models\Application\Calculator;
@@ -29,6 +30,8 @@ class UpdateCalculatorAction
         );
 
         $calculator->save();
+
+        ApplicationCalculatorWasUpdated::dispatch($calculator);
 
         return $calculator->refresh();
     }

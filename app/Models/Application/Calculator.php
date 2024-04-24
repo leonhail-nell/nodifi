@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Support\Collection;
 
 /**
  * @property-read string|null $name
@@ -55,6 +56,11 @@ class Calculator extends Model
         return $this->morphedByMany(Person::class, 'calculatable');
     }
 
+    public function isAggregateRoot(): bool
+    {
+        return ! empty($this->aggregate_children);
+    }
+
     public function isFinancialScorecard(): bool
     {
         return $this->type === CalculatorType::FinancialScorecard;
@@ -73,6 +79,40 @@ class Calculator extends Model
     public function isForPerson(): bool
     {
         return $this->people->isNotEmpty();
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Collection<\App\Models\Application\Calculator>
+     */
+    public function children(): Collection
+    {
+        if (! $this->isAggregateRoot()) {
+            return collect();
+        }
+
+        return $this->newModelQuery()
+            ->financialScorecards()
+            ->whereIn('id', $this->aggregate_children)
+            ->get();
+    }
+
+    public function parent(): ?Calculator
+    {
+        return $this->newModelQuery()
+            ->financialScorecards()
+            ->forApplication(Application::make()->forceFill(['id' => $this->application_id]))
+            ->whereJsonContains('aggregate_children', $this->id)
+            ->first();
+    }
+
+    public function shouldAggregate(): bool
+    {
+        return $this->isFinancialScorecard() && $this->isForApplication();
+    }
+
+    public function scopeAggregateRoot(Builder $query): void
+    {
+        $query->whereNotNull('aggregate_children');
     }
 
     public function scopeFinancialScorecards(Builder $query)

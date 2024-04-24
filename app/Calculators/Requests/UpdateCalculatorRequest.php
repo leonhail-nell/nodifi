@@ -16,6 +16,7 @@ use App\OpenApi\Values\Schema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -62,6 +63,17 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
                     })->where('application_id', $this->application?->id),
                 ];
             }),
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                if ($this->calculator->isAggregateRoot() && filled($this->input('input'))) {
+                    $validator->errors()->add('calculator', 'You may not update a Financial Scorecard that is automatically updated.');
+                }
+            },
         ];
     }
 

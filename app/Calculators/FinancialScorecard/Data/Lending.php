@@ -19,4 +19,16 @@ class Lending extends Data
     ) {
         $this->totalExistingLending = $currentLoans->add($nonCurrentLoans);
     }
+
+    public function aggregate(?Lending $lending): static
+    {
+        if (! $lending) {
+            return $this;
+        }
+
+        return new static(
+            currentLoans: $this->currentLoans->add($lending->currentLoans),
+            nonCurrentLoans: $this->nonCurrentLoans->add($lending->nonCurrentLoans),
+        );
+    }
 }

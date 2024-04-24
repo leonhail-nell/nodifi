@@ -7,6 +7,7 @@ namespace App\Calculators\FinancialScorecard\Data;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Calculators\FinancialScorecard\Requests\FinancialScorecardRequest;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
@@ -30,6 +31,41 @@ class Scorecard extends CalculatorInput
             numberOfPeriods: $request->input('numberOfPeriods'),
             periodType: $request->enum('periodType', PeriodType::class),
             periods: Period::collection($request->input('periods')),
+        );
+    }
+
+    public function aggregate(Scorecard $scorecard): static
+    {
+        $periods = $this->periods->toCollection()
+            ->concat($scorecard->periods)
+            ->groupBy('year')
+            ->sortKeysDesc()
+            ->take(4);
+
+        return new static(
+            businessName: $this->businessName,
+            businessId: $this->businessId,
+            numberOfPeriods: (string) $periods->count(),
+            periodType: $this->periodType,
+            periods: Period::collection(
+                $periods->transform(fn (Collection $periods) => $periods->reduce(
+                    fn (Period $carry, Period $period) => $carry->aggregate($period),
+                    Period::blank()
+                ))->values()
+            )
+        );
+    }
+
+    public static function blank(): static
+    {
+        return new static(
+            businessName: '',
+            businessId: '',
+            numberOfPeriods: '1',
+            periodType: PeriodType::Financial,
+            periods: Period::collection([
+                Period::blank(),
+            ])
         );
     }
 }

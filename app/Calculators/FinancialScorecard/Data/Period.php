@@ -7,6 +7,7 @@ namespace App\Calculators\FinancialScorecard\Data;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
 use Spatie\LaravelData\Attributes\WithoutValidation;
 
@@ -79,6 +80,44 @@ class Period extends Data
             totalIncomeExpenseAdjustments: $this->toAnnual($this->totalIncomeExpenseAdjustments),
             ownersSalaryAdjustments: $this->toAnnual($this->ownersSalaryAdjustments),
             dividends: $this->toAnnual($this->dividends),
+        );
+    }
+
+    public static function blank(): static
+    {
+        return new static(
+            year: (string) Date::today()->year,
+            dataType: DataType::Draft,
+            numberOfMonths: '12',
+            operatingRevenue: Money::make(0),
+            costOfGoodsSold: Money::make(0),
+            netProfitBeforeTax: Money::make(0),
+            taxPaid: Money::make(0),
+            interestPaid: Money::make(0),
+            depreciationAmount: Money::make(0),
+            totalIncomeExpenseAdjustments: Money::make(0),
+            ownersSalaryAdjustments: Money::make(0),
+            dividends: Money::make(0),
+        );
+    }
+
+    public function aggregate(Period $period): static
+    {
+        return new static(
+            year: $period->year,
+            dataType: $period->dataType === $this->dataType ? $this->dataType : DataType::Draft,
+            numberOfMonths: $this->numberOfMonths,
+            operatingRevenue: $this->operatingRevenue->add($period->operatingRevenue),
+            costOfGoodsSold: $this->costOfGoodsSold->add($period->costOfGoodsSold),
+            netProfitBeforeTax: $this->netProfitBeforeTax->add($period->netProfitBeforeTax),
+            taxPaid: $this->taxPaid->add($period->taxPaid),
+            interestPaid: $this->interestPaid->add($period->interestPaid),
+            depreciationAmount: $this->depreciationAmount->add($period->depreciationAmount),
+            totalIncomeExpenseAdjustments: $this->totalIncomeExpenseAdjustments->add($period->totalIncomeExpenseAdjustments),
+            ownersSalaryAdjustments: $this->ownersSalaryAdjustments->add($period->ownersSalaryAdjustments),
+            dividends: $this->dividends->add($period->dividends),
+            balanceSheet: $this->balanceSheet?->aggregate($period->balanceSheet) ?: $period->balanceSheet,
+            lending: $this->lending?->aggregate($period->lending) ?: $period->lending,
         );
     }
 

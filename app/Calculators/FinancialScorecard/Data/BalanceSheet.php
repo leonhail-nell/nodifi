@@ -28,6 +28,26 @@ class BalanceSheet extends Data
         $this->netPosition = $this->netPosition();
     }
 
+    public function aggregate(?BalanceSheet $balanceSheet): static
+    {
+        if (! $balanceSheet) {
+            return $this;
+        }
+
+        return new static(
+            numberOfMonths: $this->numberOfMonths,
+            cash: $this->cash->add($balanceSheet->cash),
+            accountsReceivable: $this->accountsReceivable->add($balanceSheet->accountsReceivable),
+            inventory: $this->inventory->add($balanceSheet->inventory),
+            fixedAssets: $this->fixedAssets->add($balanceSheet->fixedAssets),
+            totalAssets: $this->totalAssets->add($balanceSheet->totalAssets),
+            totalCurrentAssets: $this->totalCurrentAssets->add($balanceSheet->totalCurrentAssets),
+            accountsPayable: $this->accountsPayable->add($balanceSheet->accountsPayable),
+            totalLiabilities: $this->totalLiabilities->add($balanceSheet->totalLiabilities),
+            totalCurrentLiabilities: $this->totalCurrentLiabilities->add($balanceSheet->totalCurrentLiabilities),
+        );
+    }
+
     private function netPosition(): Money
     {
         return $this->totalAssets->minus($this->totalLiabilities);

@@ -112,4 +112,40 @@ describe(Calculator::class, function () {
 
         expect(Calculator::forConsolidatedGroup()->where('id', $calculator->id))->exists()->toBeFalse();
     });
+
+    it('identifies whether or not a calculator should be aggregated', function () {
+        expect(Calculator::factory()->make())
+            ->shouldAggregate()
+            ->toBeFalse();
+
+        expect(Calculator::factory()->financialScorecard()->hasAttached(Business::factory())->create())
+            ->shouldAggregate()
+            ->toBeFalse();
+
+        expect(Calculator::factory()->financialScorecard()->hasAttached(Person::factory())->create())
+            ->shouldAggregate()
+            ->toBeFalse();
+
+        expect(Calculator::factory()->financialScorecard()->create())
+            ->shouldAggregate()
+            ->toBeTrue();
+    });
+
+    it('identifies an aggregate root', function () {
+        expect(Calculator::factory()->financialScorecard()->withAggregateChildren()->create())
+            ->isAggregateRoot()
+            ->toBeTrue();
+
+        expect(Calculator::factory()->financialScorecard()->make())
+            ->isAggregateRoot()
+            ->toBeFalse();
+    });
+
+    it('identifies the parent of an aggregate child calculator', function () {
+        $parent = Calculator::factory()->financialScorecard()->withAggregateChildren()->create();
+        $child = Calculator::find($parent->aggregate_children[0]);
+
+        expect($child)->parent()->is($parent)->toBeTrue();
+        expect($parent)->children()->contains($child)->toBeTrue();
+    });
 });

@@ -301,6 +301,108 @@ describe('Financial Scorecard calculator', function () {
 
         expect($period->annualisationCommentary)->toBeNull();
     });
+
+    it('can aggregate scorecards', function () {
+        $consolidatedGroup = new Scorecard('Consolidated Group', 'id', '12', PeriodType::Financial, Period::collection([
+            periodCle2020(),
+            periodCle2021(),
+        ]));
+
+        $aggregateChild = new Scorecard('Aggregated Child', 'id', '12', PeriodType::Financial, Period::collection([
+            periodCle2021(),
+            period('2022', DataType::Finalised),
+        ]));
+
+        expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
+            ->numberOfPeriods->toBe('3')
+            ->periods->toHaveCount(3)
+
+            // 2022 aggregated data
+            ->and($aggregated->periods[0])
+            ->year->toBe('2022')
+            ->dataType->toBe(DataType::Draft)
+            ->numberOfMonths->toBe('12')
+            ->operatingRevenue->toEqual(Money::make(100_000))
+            ->costOfGoodsSold->toEqual(Money::make(40_000))
+            ->netProfitBeforeTax->toEqual(Money::make(60_000))
+            ->taxPaid->toEqual(Money::make(15_000))
+            ->interestPaid->toEqual(Money::make(0))
+            ->depreciationAmount->toEqual(Money::make(8_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(12_000))
+            ->ownersSalaryAdjustments->toEqual(Money::make(30_000))
+            ->dividends->toEqual(Money::make(5_000))
+
+            ->and($aggregated->periods[0]->balanceSheet)
+            ->cash->toEqual(Money::make(100_000))
+            ->accountsReceivable->toEqual(Money::make(50_000))
+            ->inventory->toEqual(Money::make(60_000))
+            ->fixedAssets->toEqual(Money::make(40_000))
+            ->totalAssets->toEqual(Money::make(75_000))
+            ->totalCurrentAssets->toEqual(Money::make(70_000))
+            ->accountsPayable->toEqual(Money::make(30_000))
+            ->totalLiabilities->toEqual(Money::make(35_000))
+            ->totalCurrentLiabilities->toEqual(Money::make(30_000))
+
+            ->and($aggregated->periods[0]->lending)
+            ->currentLoans->toEqual(Money::make(100_000))
+            ->nonCurrentLoans->toEqual(Money::make(65_000))
+
+            // 2021 aggregated data
+            ->and($aggregated->periods[1])
+            ->year->toBe('2021')
+            ->dataType->toBe(DataType::Draft)
+            ->numberOfMonths->toBe('12')
+            ->operatingRevenue->toEqual(Money::make(10_000_000))
+            ->costOfGoodsSold->toEqual(Money::make(2_950_000))
+            ->netProfitBeforeTax->toEqual(Money::make(1_560_000))
+            ->taxPaid->toEqual(Money::make(350_000))
+            ->interestPaid->toEqual(Money::make(164_000))
+            ->depreciationAmount->toEqual(Money::make(25_088))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(-46_000))
+            ->ownersSalaryAdjustments->toEqual(Money::make(-300_000))
+            ->dividends->toEqual(Money::make(250_000))
+
+            ->and($aggregated->periods[1]->balanceSheet)
+            ->cash->toEqual(Money::make(112_676))
+            ->accountsReceivable->toEqual(Money::make(820_000))
+            ->inventory->toEqual(Money::make(460_000))
+            ->fixedAssets->toEqual(Money::make(90_000))
+            ->totalAssets->toEqual(Money::make(6_742_164))
+            ->totalCurrentAssets->toEqual(Money::make(1_600_000))
+            ->accountsPayable->toEqual(Money::make(550_000))
+            ->totalLiabilities->toEqual(Money::make(5_600_000))
+            ->totalCurrentLiabilities->toEqual(Money::make(850_000))
+
+            ->and($aggregated->periods[1]->lending)
+            ->currentLoans->toEqual(Money::make(200_000))
+            ->nonCurrentLoans->toEqual(Money::make(60_000))
+
+            // 2020 aggregated data
+            ->and($aggregated->periods[2])
+            ->year->toBe('2020')
+            ->operatingRevenue->toEqual(Money::make(4_000_000))
+            ->costOfGoodsSold->toEqual(Money::make(950_000))
+            ->netProfitBeforeTax->toEqual(Money::make(670_000))
+            ->taxPaid->toEqual(Money::make(130_000))
+            ->interestPaid->toEqual(Money::make(80_000))
+            ->depreciationAmount->toEqual(Money::make(6_432))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(80_000))
+            ->ownersSalaryAdjustments->toEqual(Money::make(-150_000))
+            ->dividends->toEqual(Money::make(175_000))
+            ->and($aggregated->periods[2]->balanceSheet)
+            ->cash->toEqual(Money::make(62_300))
+            ->accountsReceivable->toEqual(Money::make(220_000))
+            ->inventory->toEqual(Money::make(100_000))
+            ->fixedAssets->toEqual(Money::make(130_000))
+            ->totalAssets->toEqual(Money::make(3_197_163))
+            ->totalCurrentAssets->toEqual(Money::make(650_000))
+            ->accountsPayable->toEqual(Money::make(134_500))
+            ->totalLiabilities->toEqual(Money::make(2_600_000))
+            ->totalCurrentLiabilities->toEqual(Money::make(236_566))
+            ->and($aggregated->periods[2]->lending)
+            ->currentLoans->toEqual(Money::make(100_000))
+            ->nonCurrentLoans->toEqual(Money::make(1_800_000));
+    });
 });
 
 function periodCle2020(): Period
@@ -323,7 +425,7 @@ function periodCle2020(): Period
             cash: Money::make(62_300),
             accountsReceivable: Money::make(220_000),
             inventory: Money::make(100_000),
-            fixedAssets: Money::make(rand(0, 100_000)),
+            fixedAssets: Money::make(130_000),
             totalAssets: Money::make(3_197_163),
             totalCurrentAssets: Money::make(650_000),
             accountsPayable: Money::make(134_500),
@@ -365,8 +467,8 @@ function periodCle2021(): Period
             totalCurrentLiabilities: Money::make(425_000),
         ),
         lending: new Lending(
-            currentLoans: Money::make(rand(0, 100_000)),
-            nonCurrentLoans: Money::make(rand(0, 100_000))
+            currentLoans: Money::make(100_000),
+            nonCurrentLoans: Money::make(30_000)
         )
     );
 }
@@ -392,19 +494,19 @@ function period(
         dividends: Money::make(5_000),
         balanceSheet: new BalanceSheet(
             numberOfMonths: '12',
-            cash: Money::make(rand(0, 100_000)),
-            accountsReceivable: Money::make(rand(0, 100_000)),
-            inventory: Money::make(rand(0, 100_000)),
-            fixedAssets: Money::make(rand(0, 100_000)),
-            totalAssets: Money::make(rand(0, 100_000)),
-            totalCurrentAssets: Money::make(rand(0, 100_000)),
-            accountsPayable: Money::make(rand(0, 100_000)),
-            totalLiabilities: Money::make(rand(0, 100_000)),
-            totalCurrentLiabilities: Money::make(rand(0, 100_000)),
+            cash: Money::make(100_000),
+            accountsReceivable: Money::make(50_000),
+            inventory: Money::make(60_000),
+            fixedAssets: Money::make(40_000),
+            totalAssets: Money::make(75_000),
+            totalCurrentAssets: Money::make(70_000),
+            accountsPayable: Money::make(30_000),
+            totalLiabilities: Money::make(35_000),
+            totalCurrentLiabilities: Money::make(30_000),
         ),
         lending: new Lending(
-            currentLoans: Money::make(rand(0, 100_000)),
-            nonCurrentLoans: Money::make(rand(0, 100_000)),
+            currentLoans: Money::make(100_000),
+            nonCurrentLoans: Money::make(65_000),
         ),
         annualisationCommentary: $annualisationCommentary
     );

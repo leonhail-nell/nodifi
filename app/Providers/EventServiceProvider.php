@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\ApplicationForms\RoleTree\Listeners\CreateFinancialScorecardRecord;
+use App\Calculators\Events\ApplicationCalculatorWasCreated;
+use App\Calculators\Events\ApplicationCalculatorWasUpdated;
+use App\Calculators\Listeners\AggregateFinancialScorecard;
 use App\Listeners\ApplicationEventSubscriber;
 use App\Listeners\BidSubscriber;
 use App\Listeners\CommitmentEventSubscriber;
@@ -41,6 +44,12 @@ class EventServiceProvider extends ServiceProvider
         ],
         BusinessAddedToRoleTree::class => [
             CreateFinancialScorecardRecord::class,
+        ],
+        ApplicationCalculatorWasCreated::class => [
+            AggregateFinancialScorecard::class,
+        ],
+        ApplicationCalculatorWasUpdated::class => [
+            AggregateFinancialScorecard::class,
         ],
     ];
 
