@@ -19,6 +19,7 @@ use Illuminate\Support\Collection;
 
 /**
  * @property-read string|null $name
+ * @property-read string $description
  */
 class Calculator extends Model
 {
@@ -64,6 +65,21 @@ class Calculator extends Model
     public function isFinancialScorecard(): bool
     {
         return $this->type === CalculatorType::FinancialScorecard;
+    }
+
+    public function isBusinessActivityStatement(): bool
+    {
+        return $this->type === CalculatorType::BusinessActivityStatement;
+    }
+
+    public function isStatementOfPosition(): bool
+    {
+        return $this->type === CalculatorType::StatementOfPosition;
+    }
+
+    public function isPropertyDevelopmentFundingWorksheet(): bool
+    {
+        return $this->type === CalculatorType::PropertyDevelopmentFundingWorksheet;
     }
 
     public function isForApplication(): bool

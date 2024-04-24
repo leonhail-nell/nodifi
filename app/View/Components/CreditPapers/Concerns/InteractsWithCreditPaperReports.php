@@ -1,0 +1,102 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\View\Components\CreditPapers\Concerns;
+
+use App\Calculators\Enums\CalculatorType;
+use App\Data\CreditPapers\BusinessData;
+use App\Data\CreditPapers\CalculatorData;
+use App\Data\CreditPapers\PersonData;
+use App\Models\Application\Calculator;
+use App\Models\Application\CommercialScenario;
+use App\Models\Application\CreditPaper;
+use App\Nodifi\Support\PartTree\PartTree;
+use Illuminate\Support\Collection;
+
+trait InteractsWithCreditPaperReports
+{
+    protected function displayableCalculators(CreditPaper $creditPaper): Collection
+    {
+        return $creditPaper->report_data->businessFeasibilities->toCollection()
+            ->concat($creditPaper->report_data->personFeasibilities)
+            ->map(fn ($feasibility) => $feasibility->calculators->toCollection())
+            ->flatten()
+            ->filter->enabled
+            ->map(fn (CalculatorData $data) => $creditPaper->application->calculators->find($data->id))
+            ->filter(fn ($calculator) => in_array($calculator?->type, [
+                CalculatorType::StatementOfPosition,
+                CalculatorType::BusinessActivityStatement,
+                CalculatorType::PropertyDevelopmentFundingWorksheet,
+            ]));
+    }
+
+    protected function displayableScenario(CreditPaper $creditPaper): ?CommercialScenario
+    {
+        return $creditPaper->application->commercialScenarios->find(
+            $creditPaper->report_data->proposedScenario->id
+        );
+    }
+
+    public function consolidatedGroupScorecard(CreditPaper $creditPaper): ?Calculator
+    {
+        return Calculator::query()
+            ->financialScorecards()
+            ->forApplication($creditPaper->application)
+            ->get()
+            ->first->isForApplication();
+    }
+
+    protected function shouldDisplayCalculators(CreditPaper $creditPaper): bool
+    {
+        return $this->displayableCalculators($creditPaper)->isNotEmpty();
+    }
+
+    protected function shouldDisplayPeople(CreditPaper $creditPaper): bool
+    {
+        return $creditPaper
+            ->report_data
+            ->personDetails
+            ->toCollection()
+            ->filter(fn (PersonData $data) => $creditPaper->application->people->find($data->id))
+            ->isNotEmpty();
+    }
+
+    protected function shouldDisplayBusinesses(CreditPaper $creditPaper): bool
+    {
+        return $creditPaper
+            ->report_data
+            ->businessDetails
+            ->toCollection()
+            ->filter(fn (BusinessData $data) => $creditPaper->application->businesses->find($data->id))
+            ->isNotEmpty();
+    }
+
+    protected function shouldDisplayProposedFacilities(CreditPaper $creditPaper): bool
+    {
+        return $creditPaper->report_data->proposedScenario->includeScenario && $this->displayableScenario($creditPaper);
+    }
+
+    public function shouldDisplayEntityStructures(CreditPaper $creditPaper, PartTree $partTree): bool
+    {
+        return $creditPaper->report_data->structure->treeStructure
+            && $partTree->primaryStructure();
+    }
+
+    public function shouldDisplayConsolidatedGroup(CreditPaper $creditPaper): bool
+    {
+        return
+            $creditPaper->application->loan->hasConsolidatedGroup()
+            && $this->consolidatedGroupScorecard($creditPaper)
+            && (
+                $creditPaper->report_data->structure->scorecard
+                || $creditPaper->report_data->structure->annualisedDataComments
+                || $creditPaper->report_data->structure->financialAnalysis
+            );
+    }
+
+    public function shouldDisplayIntroduction(CreditPaper $creditPaper): bool
+    {
+        return $creditPaper->report_data->introduction->enabled;
+    }
+}

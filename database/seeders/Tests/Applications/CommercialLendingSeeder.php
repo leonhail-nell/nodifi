@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace Database\Seeders\Tests\Applications;
 
 use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
+use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\Data\Bas\FiscalQuarter;
+use App\Calculators\Enum\FinancialAnalysis\CashFlowChart;
+use App\Calculators\Enum\FinancialAnalysis\FundingAndServicingChart;
+use App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\BalanceSheet;
 use App\Calculators\FinancialScorecard\Data\Lending;
@@ -12,6 +17,12 @@ use App\Calculators\FinancialScorecard\Data\Period;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Acquisition;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Development;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\DevelopmentCosts;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\IndividualCost;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input as DataInput;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\PropertyData;
 use App\Calculators\StatementOfPosition\Data\Applicant;
 use App\Calculators\StatementOfPosition\Data\ApplicantType;
 use App\Calculators\StatementOfPosition\Data\Asset;
@@ -24,6 +35,7 @@ use App\Data\CommercialScenarios\SecurityData;
 use App\Data\CreditPapers;
 use App\Enums\CommercialLending\AnzsicCode;
 use App\Enums\CommercialLending\ConductRating;
+use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Enums\CommercialLending\Product;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
@@ -34,6 +46,7 @@ use App\Models\Application\CommercialEnquiry;
 use App\Models\Application\CommercialScenario;
 use App\Models\Application\CommercialScenarioEntity;
 use App\Models\Application\CreditPaper;
+use App\Models\Application\FinancialAnalysis;
 use App\Models\Application\Loan;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
@@ -43,6 +56,7 @@ use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 
 class CommercialLendingSeeder extends Seeder
@@ -481,6 +495,35 @@ class CommercialLendingSeeder extends Seeder
 
         $primaryBorrowerFinancialScorecard->businesses()->save($primaryBorrower);
 
+        $primaryBorrowerFinancialScorecard->analysis()->save(new FinancialAnalysis([
+            'profitability_charts' => [
+                ProfitabilityChart::Ebitdao,
+                ProfitabilityChart::ReturnOnTotalEquity,
+                ProfitabilityChart::NetProfitMarginPercentage,
+                ProfitabilityChart::GrossProfitMarginPercentage,
+                ProfitabilityChart::RevenueGrowthPercentage,
+                ProfitabilityChart::ReturnOnTotalAssetsPercentage,
+            ],
+            'profitability_comments' => '<p>Profitability has increased damatically in the last financial year, allowing for an increase in lending serviceability.</p>',
+            'cash_flow_charts' => [
+                CashFlowChart::PayablesDays,
+                CashFlowChart::InventoryDays,
+                CashFlowChart::ReceivableDays,
+                CashFlowChart::WorkingCapitalDays,
+            ],
+            'cash_flow_comments' => '<p>As mentioned, increase in business has created an increase in cash flow.</p></p>',
+            'funding_and_servicing_charts' => [
+                FundingAndServicingChart::DebtToAssets,
+                FundingAndServicingChart::DebtToEquity,
+                FundingAndServicingChart::DebtToEbitdao,
+                FundingAndServicingChart::InterestCover,
+            ],
+            'funding_and_servicing_comments' => '<p>Smith Scaffolding has potential for increased funding based on growth in the last financial year.</p>',
+            'business_value' => '<p>Smith Scaffolding, along with associated business entities, show a trending increase in value.</p>',
+            'industry_analysis' => '<p>An increase in business post-COVID that appears to be a continuing trend.</p>',
+            'observations' => '<p>None of issue.</p>',
+        ]));
+
         // Scorecard for Spv1.
         $spv1FinancialScorecard = $application->calculators()->save(Calculator::factory()->make([
             'application_id' => $application->id,
@@ -659,13 +702,19 @@ class CommercialLendingSeeder extends Seeder
             CommercialScenario::factory()
                 ->make([
                     'name' => 'Proposed Financial Structure',
-                    'description' => 'Cash flow projection has been provided by the client showing performance to June 2024 and respective financial performance and measures.',
-                    'security_comments' => '',
-                    'proposed_credit_conditions' => '',
-                    'proposed_pricing' => '',
-                    'recommendations' => '',
+                    'description' => '<p>Cash flow projection has been provided by the client showing performance to June 2024 and respective financial performance and measures.</p>',
+                    'security_comments' => '<p>Smith Scaffolding has a number of securities attached to existing loans.</p>',
+                    'proposed_credit_conditions' => '<p>No conditions mentioned</p>',
+                    'proposed_pricing' => '<p>A broker fee may be attached to the approval of the proposed loan.</p>',
+                    'recommendations' => '<p>This proposed scenario should be actioned three or less months from the date of this document in order for it to remain relevant</p>',
+                    'debt_servicing_method' => DebtServicingMethod::SelectBusinesses,
                 ])
         );
+
+        $primaryBorrowerCommercialScenario->businesses()->saveMany([
+            $primaryBorrower,
+            $spv2,
+        ]);
 
         // Scenario Entity for primary borrower.
         $primaryBorrowerCommercialScenario->commercialScenarioEntities()->save(
@@ -758,12 +807,96 @@ class CommercialLendingSeeder extends Seeder
                 ])
         );
 
+        // A business Activity Statement.
+        $primaryBorrower->calculators()->save(Calculator::factory()->create([
+            'type' => CalculatorType::BusinessActivityStatement,
+            'application_id' => $application->id,
+            'input' => new BasCalculatorInput(
+                name: 'Business Activity Statement for Smith Scaffolding.',
+                description: 'Outlines the previous two fiscal quarters.',
+                fiscalQuarters: FiscalQuarter::collection([
+                    new FiscalQuarter(
+                        endDate: CarbonImmutable::parse('2023-06-30'),
+                        totalSalesExGst: Money::make(1_204_230),
+                        gstOnSales: Money::make(193_492),
+                        totalPurchasesExGst: Money::make(134_946),
+                        gstOnPurchases: Money::make(12_467),
+                        adjustments: Money::make(1_735),
+                        salariesAndWages: Money::make(251_729),
+                    ),
+                    new FiscalQuarter(
+                        endDate: CarbonImmutable::parse('2023-03-31'),
+                        totalSalesExGst: Money::make(1_000_893),
+                        gstOnSales: Money::make(344_467),
+                        totalPurchasesExGst: Money::make(134_356),
+                        gstOnPurchases: Money::make(12_749),
+                        adjustments: Money::make(1_639),
+                        salariesAndWages: Money::make(252_352),
+                    ),
+                ])
+            ),
+        ]));
+
+        // A property development functing worksheet
+        $fixedCost = new IndividualCost(
+            totalCost: Money::make(100000),
+            contributions: Money::make(25000),
+        );
+        $primaryBorrower->calculators()->save(Calculator::factory()->create([
+            'type' => CalculatorType::PropertyDevelopmentFundingWorksheet,
+            'application_id' => $application->id,
+            'input' => new DataInput(
+                businessId: $primaryBorrower->id,
+                calculatorName: 'Property Worksheet',
+                address: '123 Fake Street',
+                description: 'A summary of Smith Scaffolding property investments.',
+                sellingPercentage: 13,
+                totalPresales: Money::make(50000),
+                properties: PropertyData::collection([
+                    new PropertyData(
+                        index: 0,
+                        typeOfProperty: 'Apartment',
+                        units: '3',
+                        unitValue: Money::make(200000)
+                    ),
+                    new PropertyData(
+                        index: 3,
+                        typeOfProperty: 'House',
+                        units: '1',
+                        unitValue: Money::make(1000000)
+                    ),
+                ]),
+                developmentCosts: new DevelopmentCosts(
+                    acquisition: new Acquisition(
+                        landValuation: $fixedCost,
+                        acquisitionCosts: $fixedCost,
+                        approvalCosts: $fixedCost,
+                        otherCosts: $fixedCost,
+                    ),
+                    development: new Development(
+                        constructionCosts: $fixedCost,
+                        contingency: $fixedCost,
+                        councilFees: $fixedCost,
+                        statutoryCosts: $fixedCost,
+                        consultants: $fixedCost,
+                        strataCosts: $fixedCost,
+                        managementFees: $fixedCost,
+                        marketing: $fixedCost,
+                        sellingCosts: $fixedCost,
+                        financingCosts: $fixedCost,
+                        openSpaceFees: $fixedCost,
+                    ),
+                    gst: $fixedCost,
+                    capitalisedInterest: $fixedCost,
+                )),
+        ]));
+
         // Credit paper proposing new financing.
         $creditPaper = CreditPaper::make([
             'name' => 'Proposal for increasing overdraft facility.',
             'report_data' => new CreditPapers\CreditPaperReportData(
                 introduction: new CreditPapers\TextData(
-                    text: '<p>We submit the following finance application for approval of:</p><ul><li>1. Refinance of existing Commercial Term Loan for the property situated at 123 Fake Street Brisbane QLD</li><li>2. Refinance and increase in the Overdraft facility for Smith Scaffolding Pty Ltd</li><li>3. Refinance of the two existing business loans in the name of Smith Scaffolding Backup Pty Ltd established to purchase scaffolding</li><li>4. Additional $3.5m Equipment Finance funding (via a master limit is preferable) to allow for the immediate funding of circa $2m in scaffolding acquired from Other Scaffolding. The remaining available EF limit to be applied to further scaffolding or vehicle/forklift purchases as required.</li></ul><li>3. Refinance of the two existing business loans in the name of Smith Scaffolding Backup Pty Ltd established to purchase scaffolding</li>',
+                    text: '<p>We submit the following finance application for approval of:</p><ul><li>Refinance of existing Commercial Term Loan for the property situated at 123 Fake Street Brisbane QLD</li><li>Refinance and increase in the Overdraft facility for Smith Scaffolding Pty Ltd</li><li>Refinance of the two existing business loans in the name of Smith Scaffolding Backup Pty Ltd established to purchase scaffolding</li><li>Additional $3.5m Equipment Finance funding (via a master limit is preferable) to allow for the immediate funding of circa $2m in scaffolding acquired from Other Scaffolding. The remaining available EF limit to be applied to further scaffolding or vehicle/forklift purchases as required.</li></ul><p>Refinance of the two existing business loans in the name of Smith Scaffolding Backup Pty Ltd established to purchase scaffolding</p>',
                     enabled: true,
                 ),
                 businessBackground: new CreditPapers\TextData(
@@ -771,11 +904,13 @@ class CommercialLendingSeeder extends Seeder
                     enabled: true,
                 ),
                 managementExperience: new CreditPapers\TextData(
-                    text: "Gary Smith is the Business Owner and driver of the business. He commenced in the construction industry, working for his father's business and eventually took over the running of the scaffolding component of the business. From there, he decided to start his own scaffolding business and since 2013, has leveraged his knowledge and industry contacts to build the business to where it is today.</p>",
+                    text: "<p>Gary Smith is the Business Owner and driver of the business. He commenced in the construction industry, working for his father's business and eventually took over the running of the scaffolding component of the business. From there, he decided to start his own scaffolding business and since 2013, has leveraged his knowledge and industry contacts to build the business to where it is today.</p>",
                     enabled: true,
                 ),
                 structure: CreditPapers\StructureData::from(),
-                proposedScenario: CreditPapers\ProposedScenarioData::from(),
+                proposedScenario: new CreditPapers\ProposedScenarioData(
+                    id: $primaryBorrowerCommercialScenario->id
+                ),
                 businessDetails: CreditPapers\BusinessData::collection([]),
                 personDetails: CreditPapers\PersonData::collection([]),
                 businessFeasibilities: CreditPapers\FeasibilityData::collection([]),

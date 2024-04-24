@@ -83,4 +83,9 @@ class CommercialEnquiry extends Model
                 })
         );
     }
+
+    public function primaryBankName(): string
+    {
+        return $this->primaryBank?->name ?: $this->other_bank ?: '';
+    }
 }

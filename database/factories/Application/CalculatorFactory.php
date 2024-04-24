@@ -51,7 +51,7 @@ class CalculatorFactory extends Factory
             'type' => CalculatorType::FinancialScorecard,
             'input' => Scorecard::from([
                 'businessName' => $this->faker->company(),
-                'businessId' => 'something maybe an abn?',
+                'businessId' => $this->faker->uuid,
                 'description' => 'something maybe an abn?',
                 'toYear' => '2024',
                 'numberOfPeriods' => '2',

@@ -294,6 +294,20 @@ describe(UpdateCreditPaperController::class, function () {
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],
+                                    [
+                                        'id' => $this->application->calculators->get(3)->id,
+                                        'name' => 'Business Activity Statement',
+                                        'description' => 'Outlines the previous two fiscal quarters.',
+                                        'createdAt' => '2023-04-01T00:00:00+00:00',
+                                        'enabled' => true,
+                                    ],
+                                    [
+                                        'id' => $this->application->calculators->get(4)->id,
+                                        'name' => 'Property Development Funding Worksheet',
+                                        'description' => 'A summary of Smith Scaffolding property investments.',
+                                        'createdAt' => '2023-04-01T00:00:00+00:00',
+                                        'enabled' => true,
+                                    ],
                                 ],
                             ],
                             [

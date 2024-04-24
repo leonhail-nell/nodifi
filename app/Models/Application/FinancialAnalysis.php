@@ -31,4 +31,74 @@ class FinancialAnalysis extends Model
     {
         return $this->belongsTo(Calculator::class);
     }
+
+    public function hasProfitabilityChartEbitdao(): bool
+    {
+        return $this->profitability_charts?->contains(ProfitabilityChart::Ebitdao) ?: false;
+    }
+
+    public function hasProfitabilityChartReturnOnTotalEquity(): bool
+    {
+        return $this->profitability_charts?->contains(ProfitabilityChart::ReturnOnTotalEquity) ?: false;
+    }
+
+    public function hasProfitabilityChartNetProfitMarginPercentage(): bool
+    {
+        return $this->profitability_charts?->contains(ProfitabilityChart::NetProfitMarginPercentage) ?: false;
+    }
+
+    public function hasProfitabilityChartGrossProfitMarginPercentage(): bool
+    {
+        return $this->profitability_charts?->contains(ProfitabilityChart::GrossProfitMarginPercentage) ?: false;
+    }
+
+    public function hasProfitabilityChartRevenueGrowthPercentage(): bool
+    {
+        return $this->profitability_charts?->contains(ProfitabilityChart::RevenueGrowthPercentage) ?: false;
+    }
+
+    public function hasProfitabilityChartReturnOnTotalAssetsPercentage(): bool
+    {
+        return $this->profitability_charts?->contains(ProfitabilityChart::ReturnOnTotalAssetsPercentage) ?: false;
+    }
+
+    public function hasCashFlowChartPayablesDays(): bool
+    {
+        return $this->cash_flow_charts?->contains(CashFlowChart::PayablesDays) ?: false;
+    }
+
+    public function hasCashFlowChartInventoryDays(): bool
+    {
+        return $this->cash_flow_charts?->contains(CashFlowChart::InventoryDays) ?: false;
+    }
+
+    public function hasCashFlowChartReceivableDays(): bool
+    {
+        return $this->cash_flow_charts?->contains(CashFlowChart::ReceivableDays) ?: false;
+    }
+
+    public function hasCashFlowChartWorkingCapitalDays(): bool
+    {
+        return $this->cash_flow_charts?->contains(CashFlowChart::WorkingCapitalDays) ?: false;
+    }
+
+    public function hasFundingAndServicingChartDebtToAssets(): bool
+    {
+        return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::DebtToAssets) ?: false;
+    }
+
+    public function hasFundingAndServicingChartDebtToEquity(): bool
+    {
+        return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::DebtToEquity) ?: false;
+    }
+
+    public function hasFundingAndServicingChartDebtToEbitdao(): bool
+    {
+        return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::DebtToEbitdao) ?: false;
+    }
+
+    public function hasFundingAndServicingChartInterestCover(): bool
+    {
+        return $this->funding_and_servicing_charts?->contains(FundingAndServicingChart::InterestCover) ?: false;
+    }
 }

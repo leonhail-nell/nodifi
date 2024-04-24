@@ -63,7 +63,7 @@ describe(CompleteCreditPaperController::class, function () {
             $this->application->guid,
             $this->creditPaper->id,
             $this->application->applicationName(),
-            $this->creditPaper->name,
+            trim($this->creditPaper->name, "\n\r\t\v\0."),
         ));
     })->skip(
         conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',

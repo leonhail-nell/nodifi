@@ -23,6 +23,6 @@ class CompleteCreditPaperController
         CreditPaper $creditPaper,
         CompleteCreditPaper $completeCreditPaper,
     ) {
-        return CreditPaperData::from($completeCreditPaper($application, $creditPaper));
+        return CreditPaperData::from($completeCreditPaper($creditPaper));
     }
 }

@@ -6,15 +6,12 @@ namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Data;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Requests\PropertyDevelopmentFundingWorksheetRequest;
-use App\Data\Concerns\ResolvesFromRequests;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
 class Input extends CalculatorInput
 {
-    use ResolvesFromRequests;
-
     public function __construct(
         public ?string $businessId,
         public ?string $calculatorName,

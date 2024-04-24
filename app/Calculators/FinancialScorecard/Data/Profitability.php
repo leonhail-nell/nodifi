@@ -36,6 +36,10 @@ class Profitability extends Data
 
     private function netProfitMarginPercentage(): float
     {
+        if ($this->period2->operatingRevenue->isZero()) {
+            return 100.0;
+        }
+
         return $this->period2->netProfitBeforeTax->toRational()
             ->dividedBy($this->period2->operatingRevenue)
             ->multipliedBy(100)
@@ -45,6 +49,10 @@ class Profitability extends Data
 
     public function grossProfitMarginPercentage(): float
     {
+        if ($this->period2->operatingRevenue->isZero()) {
+            return 100.0;
+        }
+
         return $this->period2->grossMargin->toRational()
             ->dividedBy($this->period2->operatingRevenue)
             ->multipliedBy(100)
@@ -56,6 +64,10 @@ class Profitability extends Data
     {
         if (is_null($this->period1)) {
             return 0;
+        }
+
+        if ($this->period2->operatingRevenue->isZero()) {
+            return 100.0;
         }
 
         return $this->period2->operatingRevenue
@@ -106,10 +118,7 @@ class Profitability extends Data
         }
 
         return $this->period2->netProfitAfterTax->toRational()
-            ->dividedBy(
-                $this->period2->balanceSheet->netPosition
-                    ->add($this->period1->balanceSheet->netPosition->toRational()->dividedBy(2)->toMoney())
-            )
+            ->dividedBy($divisor)
             ->multipliedBy(100)
             ->toMoney()
             ->toFloat();

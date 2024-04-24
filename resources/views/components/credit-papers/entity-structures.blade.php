@@ -1,5 +1,4 @@
-<section class="consolidated-group left">
-
+<section id="toc-entity-structure" class="consolidated-group left">
     <div class="section-header">
         <p>Overview</p>
         <h1>Business Structure</h1>

@@ -6,7 +6,6 @@ namespace App\ApplicationForms\CreditPapers\Actions;
 
 use App\Documents\CreditPaperDocument;
 use App\Documents\Documents;
-use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 
 readonly class CompleteCreditPaper
@@ -18,7 +17,6 @@ readonly class CompleteCreditPaper
     }
 
     public function __invoke(
-        Application $application,
         CreditPaper $creditPaper,
     ): CreditPaper {
         if ($creditPaper->isPublished()) {
@@ -26,7 +24,6 @@ readonly class CompleteCreditPaper
         }
 
         $document = new CreditPaperDocument(
-            application: $application,
             creditPaper: $this->syncReportData->__invoke($creditPaper)
         );
 
@@ -34,7 +31,7 @@ readonly class CompleteCreditPaper
             $this->documents
                 ->generatePdf($document)
                 ->save(
-                    sprintf('application-pdf/%s/%s.pdf', $application->guid, $document->name())
+                    sprintf('application-pdf/%s/%s.pdf', $creditPaper->application->guid, $document->name())
                 )
         );
 

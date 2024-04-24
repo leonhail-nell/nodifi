@@ -12,6 +12,7 @@ use App\Nodifi\Money\Money;
 class AvailableServicing extends Data
 {
     public function __construct(
+        public string $id,
         public string $name,
         public Money $netProfitBeforeTax,
         public Money $depreciation,
@@ -26,6 +27,7 @@ class AvailableServicing extends Data
         $period = $scorecard->periods->first(fn (Period $period) => $period->year === $year);
 
         return new static(
+            id: $scorecard->businessId,
             name: $scorecard->businessName,
             netProfitBeforeTax: $period->netProfitBeforeTax,
             depreciation: $period->depreciationAmount,

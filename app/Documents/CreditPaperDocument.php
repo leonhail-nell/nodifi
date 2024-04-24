@@ -4,21 +4,42 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;
 use App\Models\Application\Application;
-use App\Models\Application\CreditPaper as CreditPaperModel;
+use App\Models\Application\CreditPaper;
 use App\Nodifi\Support\PartTree\PartTree;
-use App\View\Components\ApexTree\Node as ApexTreeData;
 
 class CreditPaperDocument implements Document, CanGeneratePdf
 {
+    const DEFAULT_COLOUR = '#327E73';
+
+    private Application $application;
+
     public function __construct(
-        private Application $application,
-        private CreditPaperModel $creditPaper,
+        private CreditPaper $creditPaper,
     ) {
+        // Generating this PDF requires traversing almost every commercial
+        // lending relationship on an application. Let's eager load as
+        // much as possible.
+        $this->creditPaper->load([
+            'application.group',
+            'application.loan.childParts',
+            'application.businesses.calculators.analysis',
+            'application.businesses.addresses',
+            'application.businesses.parentParts',
+            'application.people.calculators',
+            'application.people.parentParts',
+            'application.people.occupancies.address',
+            'application.calculators.analysis',
+            'application.calculators.businesses',
+            'application.calculators.people',
+            'application.commercialEnquiry',
+            'application.commercialScenarios.commercialScenarioEntities',
+        ]);
+
+        $this->application = $creditPaper->application;
     }
 
     public function pdfTemplate(): string
@@ -40,18 +61,10 @@ class CreditPaperDocument implements Document, CanGeneratePdf
     {
         $partTree = PartTree::make($this->application);
 
-        $primaryBorrowerRoleTree = ApexTreeData::fromNodeData(
-            NodeData::fromPart($partTree->primaryStructure())
-        );
-
-        $otherStructuresRoleTree = $partTree
-            ->specialPurposeVehicles()
-            ->map(NodeData::fromPart(...))
-            ->map(ApexTreeData::fromNodeData(...));
-
         return [
-            'primaryBorrowerRoleTree' => $primaryBorrowerRoleTree,
-            'otherStructuresRoleTree' => $otherStructuresRoleTree,
+            'primaryColour' => $this->application->group->settings->theme->primaryColour ?? static::DEFAULT_COLOUR,
+            'creditPaper' => $this->creditPaper,
+            'partTree' => $partTree,
         ];
     }
 

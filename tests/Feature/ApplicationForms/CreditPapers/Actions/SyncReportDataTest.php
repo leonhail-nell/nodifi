@@ -33,7 +33,7 @@ describe(SyncReportData::class, function () {
             ->businessDetails->toHaveCount(4)
             ->personDetails->toHaveCount(4)
             ->businessFeasibilities->toHaveCount(4)
-            ->businessFeasibilities->first()->calculators->toHaveCount(1)
+            ->businessFeasibilities->first()->calculators->toHaveCount(3)
             ->businessFeasibilities->last()->calculators->toHaveCount(1)
             ->personFeasibilities->toHaveCount(1)
             ->personFeasibilities->first()->calculators->toHaveCount(1);
@@ -74,7 +74,7 @@ describe(SyncReportData::class, function () {
             ->businessDetails->toHaveCount(5)
             ->personDetails->toHaveCount(5)
             ->businessFeasibilities->toHaveCount(5)
-            ->businessFeasibilities->first()->calculators->toHaveCount(2)
+            ->businessFeasibilities->first()->calculators->toHaveCount(4)
             ->businessFeasibilities->toCollection()->get(1)->calculators->toHaveCount(1)
             ->businessFeasibilities->last()->calculators->toHaveCount(1)
             ->personFeasibilities->toHaveCount(2)
@@ -97,7 +97,7 @@ describe(SyncReportData::class, function () {
             ->businessDetails->toHaveCount(4)
             ->personDetails->toHaveCount(4)
             ->businessFeasibilities->toHaveCount(4)
-            ->businessFeasibilities->first()->calculators->toHaveCount(1)
+            ->businessFeasibilities->first()->calculators->toHaveCount(3)
             ->businessFeasibilities->last()->calculators->toHaveCount(1)
             ->personFeasibilities->toHaveCount(1)
             ->personFeasibilities->first()->calculators->toHaveCount(1);
@@ -112,7 +112,7 @@ describe(SyncReportData::class, function () {
             ->businessDetails->toHaveCount(4)
             ->personDetails->toHaveCount(4)
             ->businessFeasibilities->toHaveCount(4)
-            ->businessFeasibilities->first()->calculators->toHaveCount(1)
+            ->businessFeasibilities->first()->calculators->toHaveCount(3)
             ->businessFeasibilities->last()->calculators->toHaveCount(1)
             ->personFeasibilities->toHaveCount(1)
             ->personFeasibilities->first()->calculators->toHaveCount(1);

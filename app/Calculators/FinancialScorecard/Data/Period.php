@@ -153,6 +153,11 @@ class Period extends Data
         return $this->grossMargin->minus($this->ebitdao);
     }
 
+    public function isAnnualised(): bool
+    {
+        return $this->dataType === DataType::Annualised;
+    }
+
     private function toAnnual(Money $value): Money
     {
         return $value->toRational()->dividedBy($this->numberOfMonths)->multipliedBy(12)->toMoney();

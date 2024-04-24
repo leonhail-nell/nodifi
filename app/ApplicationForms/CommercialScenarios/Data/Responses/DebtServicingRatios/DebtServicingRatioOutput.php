@@ -38,7 +38,7 @@ class DebtServicingRatioOutput extends Data
 
         $availableServicingByBusiness = $debtServicingPeriods
             ->flatMap(fn (Period $period) => $period->availableServicings->toCollection())
-            ->groupBy(fn (AvailableServicing $availableServicing) => $availableServicing->name)
+            ->groupBy(fn (AvailableServicing $availableServicing) => $availableServicing->id)
             ->values();
 
         return new static(

@@ -25,7 +25,7 @@ class CalculatePropertyDevelopmentFundingWorksheetController extends Controller
         PropertyDevelopmentFundingWorksheetRequest $request,
     ) {
         return response($propertyDevelopmentFundingWorksheet(
-            Input::from($request)
+            Input::fromPropertyDevelopmentFundingWorksheetRequest($request)
         ));
     }
 }
