@@ -23,7 +23,7 @@ export const CreditPaperWizard = (): ReactElement => {
   const navigate = useNavigate();
   const { application, creditPaper: creditPaperId } = useParams();
   const creditPaper = useCreditPaper(application, creditPaperId);
-  const { mutate: completeCreditPaper } = useCompleteCreditPaper();
+  const { mutate: completeCreditPaper, isLoading: completeCreditPaperIsLoading } = useCompleteCreditPaper();
   const { mutate: updateCreditPaper } = useUpdateCreditPaper();
   const notification = useNotifications();
 
@@ -110,8 +110,18 @@ export const CreditPaperWizard = (): ReactElement => {
   };
 
   const handleComplete = useCallback(() => {
-    completeCreditPaper({ application, creditPaper: creditPaperId });
-  }, [application, completeCreditPaper, creditPaperId]);
+    completeCreditPaper(
+      { application, creditPaper: creditPaperId },
+      {
+        onSuccess: (data) => navigate(`../${data.id}`),
+        onError: () =>
+          notification.addNotification({
+            title: 'Failed to create credit paper PDF',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [application, completeCreditPaper, creditPaperId, navigate, notification]);
 
   const stepper = useStepper<CreateCreditPaperWizardStepper>({
     documentSetup: {
@@ -161,6 +171,30 @@ export const CreditPaperWizard = (): ReactElement => {
     stepper.goToPrevious();
   }, [navigate, stepper]);
 
+  const handleNext = useCallback(() => {
+    handleSubmit(
+      (data) => {
+        updateCreditPaper(
+          {
+            application: application ?? '',
+            creditPaper: creditPaperId ?? '',
+            data,
+          },
+          {
+            onSuccess: stepper.goToNext,
+            onError: () =>
+              notification.addNotification({
+                title: 'Failed to update draft',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      // TODO: Remove after integration
+      (errors) => console.log(errors)
+    )();
+  }, [application, creditPaperId, handleSubmit, notification, stepper, updateCreditPaper]);
+
   return (
     <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
@@ -188,7 +222,10 @@ export const CreditPaperWizard = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: stepper.current.nextLabel ?? 'Next',
-          onClick: stepper.isLast ? handleComplete : stepper.goToNext,
+          onClick: stepper.isLast ? handleComplete : handleNext,
+          buttonProps: {
+            loading: stepper.isLast && completeCreditPaperIsLoading ? true : false,
+          },
         }}
         {...(stepper.isLast && {
           secondaryAction: {

@@ -7,7 +7,9 @@ export const useCompleteCreditPaper = () => {
 
   return useMutation({
     mutationFn: ({ application, creditPaper }: { application?: string; creditPaper?: string }) =>
-      client.put(`applications/${application}/forms/credit-papers/${creditPaper}`),
+      client.put<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData, unknown>(
+        `applications/${application}/forms/credit-papers/${creditPaper}`
+      ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useCreditPapers'] }),
   });
 };

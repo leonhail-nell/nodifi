@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const creditPaperWizardSchema = z.object({
+  reportUrl: z.string().optional(),
   documentSetup: z.object({
     documentName: z.string(),
     introduction: z.object({

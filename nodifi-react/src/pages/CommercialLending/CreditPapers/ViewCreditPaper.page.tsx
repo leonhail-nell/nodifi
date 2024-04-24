@@ -1,22 +1,31 @@
 import { NavigationBack, PageHeader, PageTitle, PageTitleProps, PdfEmbed } from '@/components';
+import { useCreditPaper } from '@/hooks';
 import { DownloadOutlined } from '@mui/icons-material';
 import { Box } from '@mui/material';
+import { format } from 'date-fns';
 import { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const ViewCreditPaper = () => {
   const navigate = useNavigate();
+  const { application, creditPaper: creditPaperId } = useParams();
+  const creditPaper = useCreditPaper(application, creditPaperId);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
         label: 'Download Pdf',
-        onClick: () => console.log('download'),
+        onClick: () => {
+          const link = document.createElement('a');
+          link.href = creditPaper.data?.reportUrl || '';
+          link.download = `credit-paper-${format(new Date(), 'yyyyMMddss')}.pdf`;
+          link.click();
+        },
         icon: DownloadOutlined,
         variant: 'light',
       },
     ];
-  }, []);
+  }, [creditPaper.data?.reportUrl]);
 
   return (
     <Box height={'100%'}>
@@ -26,7 +35,7 @@ export const ViewCreditPaper = () => {
         <PageTitle title="${Credit Paper Name}" actions={pageActions} />
       </PageHeader>
 
-      <PdfEmbed file={'/assets/credit-paper-example.pdf'} />
+      <PdfEmbed file={creditPaper.data?.reportUrl || ''} />
     </Box>
   );
 };
