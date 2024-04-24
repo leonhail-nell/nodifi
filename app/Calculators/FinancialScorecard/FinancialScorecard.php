@@ -11,6 +11,6 @@ class FinancialScorecard
 {
     public function __invoke(FinancialScorecardRequest $request): Scorecard
     {
-        return Scorecard::from($request);
+        return Scorecard::fromRequest($request);
     }
 }

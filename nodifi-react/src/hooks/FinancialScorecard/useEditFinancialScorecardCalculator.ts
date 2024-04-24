@@ -1,5 +1,4 @@
 import { useHttpClientContext } from '@/providers';
-import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { useMutation } from '@tanstack/react-query';
 import { FinancialScorecardCalculatorSchemaType } from './useFinancialScorecardForm';
 
@@ -18,7 +17,7 @@ export const useEditFinancialScorecardCalculator = () => {
     }) =>
       client.patch(`applications/${application}/forms/calculators/${calculator}`, {
         ...data,
-        parties: [{ id: data?.input?.businessId, kind_id: NodifiEnumKindsBusiness.Business }],
+        parties: data?.input?.selectedBusiness ? [data.input.selectedBusiness] : [],
       }),
   });
 };

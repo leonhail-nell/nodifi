@@ -1,13 +1,13 @@
+import { partySchema } from '@/schemas';
 import {
   CalculatorsStatementOfPositionDataAssetCategory,
   CalculatorsStatementOfPositionDataLiabilityCategory,
 } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
-import { partyData } from '../PropertyDevelopmentFundingWorksheet';
 
 export const statementOfPositionFormSchema = z.object({
-  parties: z.array(partyData),
+  parties: z.array(partySchema),
   name: z.string(),
   description: z.string(),
   assets: z.object({

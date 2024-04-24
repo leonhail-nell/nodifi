@@ -1,3 +1,4 @@
+import { partySchema } from '@/schemas';
 import {
   CalculatorsFinancialScorecardEnumsDataType,
   CalculatorsFinancialScorecardEnumsPeriodType,
@@ -121,12 +122,13 @@ export const periodFormSchema = z.object({
 });
 
 export const financialScorecardFormSchema = z.object({
+  selectedBusiness: partySchema.optional(),
   businessId: z.string(),
   businessName: z.string(),
   numberOfPeriods: z.string(),
   periodType: z.nativeEnum(CalculatorsFinancialScorecardEnumsPeriodType),
   periods: z.array(periodFormSchema),
-  description: z.string(),
+  description: z.string().optional(),
   toYear: z.string(),
 });
 

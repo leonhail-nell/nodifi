@@ -1,34 +1,24 @@
 import { NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '@/constants';
-import { useExistingBusinesses } from '@/hooks';
 import { CalculatorsFinancialScorecardEnumsPeriodType } from '@/types/enums';
 import { generateYearOptions } from '@/utils';
-import { Autocomplete, ListItem, ListItemText, TextField, createFilterOptions } from '@mui/material';
+import { Autocomplete, TextField } from '@mui/material';
 import { addYears, format } from 'date-fns';
-import { memo, useCallback, useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 import { FieldWrapper } from '../Forms';
 import { LayoutGrid, LayoutGridItem } from '../common';
 import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
-const ExistingBusinessOption = memo(
-  ({ option, ...props }: { option: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData }) => (
-    <ListItem {...props} disablePadding>
-      <ListItemText primary={option.name} />
-    </ListItem>
-  )
-);
-
 export const FinancialScorecardDescription = () => {
   const { application } = useParams();
-
-  const { data: businessOptions } = useExistingBusinesses(application);
 
   const {
     control,
     formState: { errors },
     register,
     getValues,
+    watch,
   } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
   const {
@@ -41,9 +31,9 @@ export const FinancialScorecardDescription = () => {
     name: 'input.periods',
   });
 
-  const toYearOptions = generateYearOptions();
+  const business = watch('input.selectedBusiness');
 
-  const filter = createFilterOptions<App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData>();
+  const toYearOptions = generateYearOptions();
 
   const updatePeriodFieldAtIndex = useCallback(
     ({ toYear, numberOfPeriods }: { toYear?: string; numberOfPeriods?: string }) => {
@@ -106,32 +96,9 @@ export const FinancialScorecardDescription = () => {
           <FieldWrapper
             fieldId={'existingBusiness'}
             label={'Entity'}
-            error={!!errors.input?.businessId}
-            errorMessage={errors.input?.businessId?.message}
-            renderField={(error) => (
-              <Controller
-                control={control}
-                name={'input.businessId'}
-                render={({ field: { value, onChange, ref, ...field } }) => (
-                  <Autocomplete
-                    id={'existingBusiness'}
-                    getOptionLabel={(option) => option.name}
-                    isOptionEqualToValue={(option, value) => option.id === value.id}
-                    value={businessOptions?.find((business) => business.id === value) ?? null}
-                    onChange={(_, selected) => {
-                      onChange(selected?.id ?? '');
-                    }}
-                    renderOption={(props, option) => (
-                      <ExistingBusinessOption key={option.id} {...props} option={option} />
-                    )}
-                    options={businessOptions || []}
-                    {...field}
-                    filterOptions={(options, params) => filter(options, params)}
-                    renderInput={(params) => <TextField {...params} error={error} inputRef={ref} />}
-                  />
-                )}
-              />
-            )}
+            error={!!errors.input?.selectedBusiness}
+            errorMessage={errors.input?.selectedBusiness?.message}
+            renderField={(error) => <TextField value={business?.name} error={error} disabled />}
           />
         </LayoutGridItem>
       )}

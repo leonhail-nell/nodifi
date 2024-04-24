@@ -1,16 +1,6 @@
+import { partySchema } from '@/schemas';
 import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
-
-export const partyData = z
-  .object({
-    id: z.string(),
-    kind: z.object({
-      id: z.string(),
-      name: z.string(),
-    }),
-    name: z.string(),
-  })
-  .optional();
 
 export const individualCost = z.object({
   totalCost: z.string().transform(removeNonNumeric),
@@ -18,7 +8,7 @@ export const individualCost = z.object({
 });
 
 export const propertyDevelopmentFundingWorksheetFormSchema = z.object({
-  selectedBusiness: partyData,
+  selectedBusiness: partySchema.optional(),
   calculatorName: z.string(),
   address: z.string(),
   description: z.string(),

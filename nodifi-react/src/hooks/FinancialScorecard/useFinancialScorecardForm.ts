@@ -7,6 +7,7 @@ import {
   useGetFinancialScorecardCalculator,
   useNode,
 } from '@/hooks';
+import { partySchema } from '@/schemas';
 import {
   CalculatorsEnumsCalculatorType,
   CalculatorsFinancialScorecardEnumsDataType,
@@ -14,19 +15,14 @@ import {
 } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getYear } from 'date-fns';
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 
 export const financialScorecardCalculatorSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),
-  parties: z.array(
-    z.object({
-      id: z.string(),
-      kind_id: z.string(),
-    })
-  ),
+  parties: z.array(partySchema),
   input: financialScorecardFormSchema,
 });
 
@@ -48,7 +44,7 @@ export const useFinancialScorecardForm = () => {
       type: CalculatorsEnumsCalculatorType.FinancialScorecard,
       parties: [],
       input: {
-        businessId: business?.id || '',
+        businessId: '',
         businessName: '',
         numberOfPeriods: NumberOfPeriodsOptions[0],
         periodType: CalculatorsFinancialScorecardEnumsPeriodType.Financial,
@@ -61,14 +57,11 @@ export const useFinancialScorecardForm = () => {
       ? {
           values: {
             type: CalculatorsEnumsCalculatorType.FinancialScorecard,
-            parties:
-              data?.parties?.map((party) => ({
-                id: party.id,
-                kind_id: party.kind.id,
-              })) || [],
+            parties: data?.parties || [],
             input: {
-              businessId: data?.parties?.[0]?.id || data?.input?.businessId,
-              businessName: data?.input?.businessName || '',
+              selectedBusiness: data?.parties?.at(0) || undefined,
+              businessId: data?.parties?.at(0)?.id || '',
+              businessName: data?.parties?.at(0)?.name || '',
               numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
               periodType: data?.input?.periodType || CalculatorsFinancialScorecardEnumsPeriodType.Financial,
               periods:
@@ -152,14 +145,7 @@ export const useFinancialScorecardForm = () => {
     mode: 'onChange',
   });
 
-  const { setValue, handleSubmit } = methods;
-
-  useEffect(() => {
-    if (business) {
-      setValue('input.businessId', business.id);
-    }
-    setValue;
-  }, [setValue, business]);
+  const { handleSubmit } = methods;
 
   const store = useCallback(
     () =>

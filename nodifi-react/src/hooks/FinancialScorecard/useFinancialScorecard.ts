@@ -125,8 +125,7 @@ export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSche
     queryKey: ['getFinancialScorecard', data?.input.periods],
     queryFn: (): Promise<App.Calculators.FinancialScorecard.Data.Scorecard> =>
       client.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
-    enabled:
-      !!data?.input.description && !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,
+    enabled: !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,
     keepPreviousData: true,
   });
 };

@@ -1,12 +1,10 @@
-import {
-  partyData,
-  propertyDevelopmentFundingWorksheetFormSchema,
-} from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
+import { propertyDevelopmentFundingWorksheetFormSchema } from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
 import {
   useCreatePropertyDevelopmentFundingWorksheetCalculator,
   useEditPropertyDevelopmentFundingWorksheetCalculator,
   useGetPropertyDevelopmentFundingWorksheetCalculator,
 } from '@/hooks';
+import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
@@ -16,7 +14,7 @@ import { z } from 'zod';
 
 export const propertyDevelopmentFundingWorksheetCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet),
-  parties: z.array(partyData),
+  parties: z.array(partySchema),
   input: propertyDevelopmentFundingWorksheetFormSchema,
 });
 

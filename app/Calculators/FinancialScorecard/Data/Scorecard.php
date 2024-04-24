@@ -33,13 +33,13 @@ class Scorecard extends CalculatorInput
         return $properties;
     }
 
-    protected static function fromRequest(FinancialScorecardRequest $request): static
+    public static function fromRequest(FinancialScorecardRequest $request): static
     {
         return new static(
             businessName: $request->input('businessName') ?? '',
             businessId: $request->input('businessId'),
             numberOfPeriods: $request->input('numberOfPeriods'),
-            description: $request->input('description'),
+            description: $request->input('description') ?? '',
             toYear: $request->input('toYear'),
             periodType: $request->enum('periodType', PeriodType::class),
             periods: Period::collection($request->input('periods')),
