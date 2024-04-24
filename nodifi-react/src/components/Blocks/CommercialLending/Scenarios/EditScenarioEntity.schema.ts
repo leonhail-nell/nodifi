@@ -1,3 +1,4 @@
+import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
 
 export const securitySchema = z.object({
@@ -15,10 +16,10 @@ export const facilitySchema = z.object({
       label: z.string(),
     })
     .nullable(),
-  existingLoan: z.string(),
-  existingRepayment: z.string(),
-  proposedLoan: z.string(),
-  proposedRepayment: z.string(),
+  existingLoan: z.string().transform(removeNonNumeric),
+  existingRepayment: z.string().transform(removeNonNumeric),
+  proposedLoan: z.string().transform(removeNonNumeric),
+  proposedRepayment: z.string().transform(removeNonNumeric),
   securedBy: z.array(z.object({ key: z.string() })),
 });
 
