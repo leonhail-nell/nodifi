@@ -179,6 +179,7 @@ Route::middleware([
                     Route::patch('/', RoleTree\UpdateRoleTreeController::class)->name('update');
 
                     Route::get('/businesses', RoleTree\GetBusinessesController::class)->name('businesses');
+                    Route::get('/businesses/attached', RoleTree\GetAttachedBusinessesController::class)->name('businesses.attached');
                     Route::get('/people', RoleTree\GetPeopleController::class)->name('people');
 
                     Route::post('/spv', RoleTree\AddSpvToRoleTreeController::class)->name('spvs.store');
