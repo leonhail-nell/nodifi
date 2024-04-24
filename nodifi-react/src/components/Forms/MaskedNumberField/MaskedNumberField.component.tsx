@@ -58,7 +58,7 @@ export const MaskedNumberField = <
           {...field}
           inputProps={{ style: { textAlign: leftAligned ? 'left' : 'right' } }}
           InputProps={{
-            ref,
+            inputRef: ref,
           }}
           {...rest}
         />

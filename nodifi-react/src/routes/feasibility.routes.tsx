@@ -6,7 +6,7 @@ export const feasibilityRoutes = (): RouteObject[] => {
   return [
     {
       path: 'feasibility',
-      ErrorBoundary: ErrorBoundary,
+      errorElement: <ErrorBoundary />,
       children: [
         {
           index: true,

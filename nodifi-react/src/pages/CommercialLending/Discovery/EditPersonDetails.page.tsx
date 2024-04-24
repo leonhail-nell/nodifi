@@ -6,17 +6,18 @@ import { useNotifications } from '@/providers';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from './editPersonDetails.schema';
 
 export const EditPersonDetailsPage = () => {
+  const navigate = useNavigate();
+  const notifications = useNotifications();
   const updatePerson = useUpdatePerson();
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);
   const addresses = usePersonAddresses(application, node.data?.entity.id);
   const deleteAddress = useDeleteAddress();
   const person = usePerson(application, node.data?.entity.id);
-  const notifications = useNotifications();
   const [idOptions, setIdOptions] = useState({
     driversLicence: false,
     medicare: false,
@@ -100,14 +101,25 @@ export const EditPersonDetailsPage = () => {
   const handleUpdate = () => {
     handleSubmit(
       (data) => {
-        updatePerson.mutate({
-          application,
-          person: node.data?.entity.id,
-          data: {
-            ...data,
-            idInformation: getIdInformation(),
+        updatePerson.mutate(
+          {
+            application,
+            person: node.data?.entity.id,
+            data: {
+              ...data,
+              idInformation: getIdInformation(),
+            },
           },
-        });
+          {
+            onSuccess: () => navigate('../..'),
+            onError: () => {
+              notifications.addNotification({
+                title: 'Person details failed to update',
+                severity: 'error',
+              });
+            },
+          }
+        );
       },
       (errors) => {
         // TODO: Remove errors after integration
@@ -161,7 +173,7 @@ export const EditPersonDetailsPage = () => {
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: () => handleUpdate(),
+          onClick: handleUpdate,
         }}
       />
     </PageContainer>

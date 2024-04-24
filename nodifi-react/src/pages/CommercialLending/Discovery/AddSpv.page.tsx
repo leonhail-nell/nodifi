@@ -68,7 +68,7 @@ export const AddSpv = () => {
         },
       },
       {
-        onSuccess: () => navigate(`../`),
+        onSuccess: (data) => navigate(`../role-tree/${data.id}`),
         onError: () => {
           notifications.addNotification({
             description: 'Something went wrong. Please try again',
@@ -91,7 +91,7 @@ export const AddSpv = () => {
         },
       },
       {
-        onSuccess: () => navigate(`../`),
+        onSuccess: (data) => navigate(`../role-tree/${data.id}`),
         onError: () => {
           notifications.addNotification({
             description: 'Something went wrong. Please try again',

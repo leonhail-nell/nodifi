@@ -6,7 +6,7 @@ export const enquiryRoutes = (): RouteObject[] => {
   return [
     {
       path: 'enquiry',
-      ErrorBoundary: ErrorBoundary,
+      errorElement: <ErrorBoundary />,
       children: [
         {
           index: true,

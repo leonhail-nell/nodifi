@@ -102,14 +102,14 @@ class CreditPaperReportData extends Data
                     )
                 )
             ),
-            personFeasibilities: FeasibilityData::collection(FeasibilityData::collection(
+            personFeasibilities: FeasibilityData::collection(
                 $personFeasibilities->map(
                     fn (CreditPapers\FeasibilityData $FeasibilityData) => FeasibilityData::from(
                         $people->find($FeasibilityData->id),
                         $FeasibilityData,
                     )
                 )
-            ))
+            )
         );
     }
 }

@@ -31,9 +31,12 @@ export const useAddSpv = () => {
 
   return useMutation({
     mutationFn: ({ application, data }: AddSpvRequest) =>
-      client.post(`applications/${application}/forms/role-tree/spv`, {
-        ...data,
-      }),
+      client.post<App.ApplicationForms.RoleTree.Data.Responses.NodeData, unknown>(
+        `applications/${application}/forms/role-tree/spv`,
+        {
+          ...data,
+        }
+      ),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
   });
 };

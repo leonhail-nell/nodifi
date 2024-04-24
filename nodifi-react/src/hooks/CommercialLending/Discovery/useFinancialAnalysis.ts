@@ -69,6 +69,12 @@ const transformResponse = (
     fundingAndServicingComments: data.fundingAndServicing.comments,
     businessValueData: data.businessValue.data,
     businessValue: data.businessValue.comments,
+    indicativeValuation: data.businessValue.data.map((period) => ({
+      year: period.year,
+      ebitdaoMultiplier: String(period.ebitdaoMultiplier),
+      indicativeValuation: period.indicativeValuation.currency,
+      indicativeValuationAverageEbitdao: data.businessValue.indicativeValuationAveEbitdao.currency,
+    })),
     industryAnalysis: data.industryAnalysis,
     observations: data.observations,
   };

@@ -14,13 +14,6 @@ class ShowFinancialAnalysisRequest extends FormRequest implements HasOpenApiSche
 {
     use ResolvesOpenApiSchema;
 
-    public function authorize(): bool
-    {
-        return true;
-        // TODO: I don't think this is working?
-        // return $this->user()->can('view', $this->calculator?->analysis);
-    }
-
     /**
      * Get the validation rules that apply to the request.
      *

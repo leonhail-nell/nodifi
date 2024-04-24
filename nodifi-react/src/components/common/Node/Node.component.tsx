@@ -51,6 +51,7 @@ const NodeCard = styled(Stack, { shouldForwardProp: (prop) => prop !== 'primary'
     borderColor: primary ? theme.palette.primary.main : theme.palette.grey[400],
     borderRadius: 4,
     zIndex: 10,
+    minWidth: 0,
     backgroundColor: 'white',
     position: 'relative',
     transition: 'all 0.150s ease-in-out',
@@ -75,6 +76,7 @@ export const NodeCardContent = ({ onClick, children }: { onClick: () => void; ch
       spacing={0.75}
       flexGrow={1}
       padding={1.5}
+      minWidth={0}
       onClick={(e) => {
         e.preventDefault();
         onClick();

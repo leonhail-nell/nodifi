@@ -40,6 +40,7 @@ export const FinancialAnalysisLayout = () => {
       fundingAndServicingComments: '',
       businessValue: '',
       industryAnalysis: '',
+      indicativeValuation: [],
       observations: '',
     },
     ...(financialAnalysis.isSuccess ? { values: financialAnalysis.data } : {}),

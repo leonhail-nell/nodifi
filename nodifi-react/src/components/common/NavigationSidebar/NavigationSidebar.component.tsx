@@ -3,7 +3,7 @@ import { ApplicationNavigationItems, ConsolidatedGroupNavigationItems, NodeNavig
 import { useNavigationContext } from '@/providers';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
 import { Node } from '../Node/Node.component';
 
 const ConsolidatedGroupList = () => {
@@ -81,10 +81,10 @@ export const NavigationSidebar = () => {
       direction="column"
       spacing={2}
       sx={(theme) => ({
-        minWidth: 256,
         paddingX: theme.spacing(2),
         paddingY: theme.spacing(3),
         width: theme.spacing(32),
+        flexShrink: 0,
         backgroundColor: theme.palette.grey[100],
       })}
     >
@@ -99,7 +99,7 @@ export const NavigationSidebar = () => {
       {nodeNavigation && (
         <Node
           primary
-          onClickBack={() => navigate(-1)}
+          onClickBack={() => navigate(resolvePath('../..', pathname).pathname)}
           showBackButton
           hideDeleteAction
           data={{
@@ -120,7 +120,7 @@ export const NavigationSidebar = () => {
       {isConsolidatedGroup && (
         <Node
           primary
-          onClickBack={() => navigate(-1)}
+          onClickBack={() => navigate(resolvePath('../..', pathname).pathname)}
           showBackButton
           hideDeleteAction
           data={{

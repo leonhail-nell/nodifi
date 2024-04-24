@@ -11,6 +11,7 @@ export * from './useDeleteNode';
 export * from './useExistingBusinesses';
 export * from './useExistingPerson';
 export * from './useFinancialAnalysis';
+export * from './useIndicativeValuation';
 export * from './usePersonAddresses';
 export * from './useRoleTree';
 export * from './useStructure';

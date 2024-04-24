@@ -2,14 +2,18 @@ import { ErrorBoundary } from '@/components';
 import { NavigationProvider } from '@/providers/NavigationProvider';
 import { creditPaperRoutes, discoveryRoutes, enquiryRoutes, feasibilityRoutes, scenariosRoutes } from '@/routes';
 import { HttpClientInterface } from '@/utils';
-import { RouteObject } from 'react-router-dom';
+import { RouteObject, redirect } from 'react-router-dom';
 
 export const applicationRoutes = (client: HttpClientInterface): RouteObject[] => [
   {
     path: '/v2/applications/:application',
     element: <NavigationProvider />,
-    ErrorBoundary: ErrorBoundary,
+    errorElement: <ErrorBoundary />,
     children: [
+      {
+        index: true,
+        loader: () => redirect('./enquiry'),
+      },
       ...enquiryRoutes(),
       ...discoveryRoutes(client),
       ...scenariosRoutes(),

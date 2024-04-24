@@ -10,7 +10,7 @@ export const transformRequest = (
 ) => {
   return {
     ...data,
-    ...(method === HTTP_METHODS.PATCH && { businessId: data?.businessId }),
+    ...(method === HTTP_METHODS.PATCH ? { businessId: undefined } : { businessId: data?.businessId }),
     facilities: data?.facilities.map((facility) => ({
       ...facility,
       lender: facility.lender?.label,

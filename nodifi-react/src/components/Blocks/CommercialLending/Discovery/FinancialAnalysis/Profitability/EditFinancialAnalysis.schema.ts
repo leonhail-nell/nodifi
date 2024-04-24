@@ -26,6 +26,14 @@ export const editFinancialAnalysisSchema = z.object({
   }),
   fundingAndServicingComments: z.string(),
   businessValue: z.string(),
+  indicativeValuation: z.array(
+    z.object({
+      year: z.string(),
+      ebitdaoMultiplier: z.string(),
+      indicativeValuation: z.string(),
+      indicativeValuationAverageEbitdao: z.string(),
+    })
+  ),
   industryAnalysis: z.string(),
   observations: z.string(),
 });

@@ -67,12 +67,22 @@ export const NodeMenu = ({ nodeId, type, anchorEl, onClose }: NodeMenuProps) => 
         },
       },
       {
-        label: 'Beneficial Owner',
+        label: 'Beneficial Owner (Business)',
+        to: `${nodeId}/business/create`,
+        state: {
+          partKind: {
+            id: NodifiEnumKindsPart.BeneficialOwner,
+            name: 'Beneficial Owner (Business)',
+          },
+        },
+      },
+      {
+        label: 'Beneficial Owner (Individual)',
         to: `${nodeId}/person/create`,
         state: {
           partKind: {
             id: NodifiEnumKindsPart.BeneficialOwner,
-            name: 'Beneficial Owner',
+            name: 'Beneficial Owner (Individual)',
           },
         },
       },

@@ -18,13 +18,6 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
 {
     use ResolvesOpenApiSchema;
 
-    public function authorize(): bool
-    {
-        return true;
-        // TODO: I don't think this is working?
-        // return $this->user()->can('update', $this->calculator?->analysis);
-    }
-
     /**
      * Get the validation rules that apply to the request.
      *

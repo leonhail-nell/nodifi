@@ -17,7 +17,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
   return [
     {
       path: 'discovery',
-      ErrorBoundary: ErrorBoundary,
+      errorElement: <ErrorBoundary />,
       children: [
         {
           index: true,
