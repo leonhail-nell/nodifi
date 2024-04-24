@@ -1,4 +1,7 @@
-import { propertyDevelopmentFundingWorksheetFormSchema } from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
+import {
+  partyData,
+  propertyDevelopmentFundingWorksheetFormSchema,
+} from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
 import {
   useCreatePropertyDevelopmentFundingWorksheetCalculator,
   useEditPropertyDevelopmentFundingWorksheetCalculator,
@@ -13,16 +16,7 @@ import { z } from 'zod';
 
 export const propertyDevelopmentFundingWorksheetCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet),
-  parties: z.array(
-    z.object({
-      id: z.string(),
-      kind: z.object({
-        id: z.string(),
-        name: z.string(),
-      }),
-      name: z.string(),
-    })
-  ),
+  parties: z.array(partyData),
   input: propertyDevelopmentFundingWorksheetFormSchema,
 });
 
@@ -46,7 +40,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
       type: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
       parties: [],
       input: {
-        businessId: '',
+        selectedBusiness: undefined,
         calculatorName: '',
         description: '',
         address: '',
@@ -136,6 +130,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
             parties: data?.parties || [],
             input: {
               ...data?.input,
+              selectedBusiness: data?.parties.at(0) || undefined,
               properties: [...data.input.properties, { typeOfProperty: '', units: '', unitValue: '' }],
             },
           },

@@ -12,6 +12,7 @@ export const useBASCalculatorExport = () => {
       client.post<string, BusinessActivityStatementFormSchemaType>(
         `calculators/business-activity-statement/download`,
         {
+          selectedBusiness: formData?.selectedBusiness,
           description: formData?.description,
           name: formData?.name,
           fiscalQuarters: formData?.fiscalQuarters.map((quarter) => {

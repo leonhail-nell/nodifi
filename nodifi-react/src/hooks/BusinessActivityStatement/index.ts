@@ -1,3 +1,3 @@
-export * from './useCreateBusinessActivityStatmentCalculator';
+export * from './useCreateBusinessActivityStatementCalculator';
 export * from './useEditBusinessActivityStatementCalculator';
 export * from './useGetBusinessActivityStatementCalculator';

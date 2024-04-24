@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Requests;
 
-use App\Models\Application\Business;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -17,15 +15,10 @@ class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements 
     public function rules()
     {
         return [
-            'businessId' => [
-                'nullable',
-                Rule::exists(Business::class, 'id'),
-                'required_if:calculatorName,null',
-            ],
             'calculatorName' => [
                 'nullable',
                 'string',
-                'required_if:businessId,null',
+                'required',
             ],
             'description' => [
                 'nullable',

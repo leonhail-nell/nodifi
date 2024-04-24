@@ -1,11 +1,11 @@
 import { useHttpClientContext } from '@/providers';
-import { NodifiEnumKindsBusiness } from '@/types/enums';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { mapWithIndexAndFilterInvalidRows } from './usePropertyDevelopmentFundingWorksheet';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
 
 export const useCreatePropertyDevelopmentFundingWorksheetCalculator = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
@@ -17,11 +17,14 @@ export const useCreatePropertyDevelopmentFundingWorksheetCalculator = () => {
     }) =>
       client.post(`applications/${application}/forms/calculators`, {
         ...data,
+        parties: data?.input?.selectedBusiness ? [data?.input?.selectedBusiness] : [],
         input: {
           ...data?.input,
           properties: [...mapWithIndexAndFilterInvalidRows(data?.input?.properties)],
         },
-        parties: [{ id: data?.input?.businessId, kind_id: NodifiEnumKindsBusiness.Business }],
       }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+    },
   });
 };

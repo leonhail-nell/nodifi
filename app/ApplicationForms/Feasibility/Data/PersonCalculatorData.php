@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\Feasibility\Data;
+
+use App\ApplicationForms\RoleTree\Data\Responses\PersonEntityData;
+use App\Calculators\CalculatorData;
+use App\Data\Data;
+use App\Models\Application\Person;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
+
+class PersonCalculatorData extends Data
+{
+    public function __construct(
+        public PersonEntityData $person,
+        #[DataCollectionOf(CalculatorData::class)]
+        public DataCollection $calculators,
+    ) {
+    }
+
+    public static function fromPerson(Person $person): self
+    {
+        return new static(
+            person: PersonEntityData::from($person),
+            calculators: CalculatorData::collection($person->calculators),
+        );
+    }
+}

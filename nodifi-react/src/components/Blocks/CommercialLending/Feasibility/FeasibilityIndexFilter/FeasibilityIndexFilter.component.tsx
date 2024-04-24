@@ -57,12 +57,11 @@ export const FeasibilityIndexFilter = ({ filters, onChange, anchorEl }: Feasibil
           label="Tool Type"
           renderField={() => (
             <Select
-              value={filters.tool}
+              value={filters.tool ?? ''}
               onChange={(e) => {
                 handleApplyFilter(FeasibilityIndexFilterFields.tool, e.target.value);
               }}
             >
-              <MenuItem value={FEASIBILITY_FILTER_TOOL_DEFAULT_VALUE}>All Tools</MenuItem>
               {Object.values(CalculatorsEnumsCalculatorType).map((tool) => (
                 <MenuItem value={tool} key={tool}>
                   {tool}

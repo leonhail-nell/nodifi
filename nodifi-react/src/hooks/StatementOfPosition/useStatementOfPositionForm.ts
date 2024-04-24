@@ -1,3 +1,4 @@
+import { partyData } from '@/components';
 import { statementOfPositionFormSchema } from '@/components/StatementOfPosition/StatementOfPosition.schema';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,16 +12,7 @@ import { useGetStatementOfPositionCalculator } from './useGetStatementOfPosition
 
 export const statementOfPositionCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),
-  parties: z.array(
-    z.object({
-      id: z.string(),
-      kind: z.object({
-        id: z.string(),
-        name: z.string(),
-      }),
-      name: z.string(),
-    })
-  ),
+  parties: z.array(partyData),
   input: statementOfPositionFormSchema,
 });
 
@@ -40,8 +32,8 @@ export const useStatementOfPositionForm = () => {
       type: CalculatorsEnumsCalculatorType.StatementOfPosition,
       parties: [],
       input: {
-        applicants: [],
-        nameOfApplicant: '',
+        parties: [],
+        name: '',
         description: '',
         assets: {
           cashInBank: [],
@@ -67,8 +59,8 @@ export const useStatementOfPositionForm = () => {
             type: CalculatorsEnumsCalculatorType.StatementOfPosition,
             parties: data?.parties || [],
             input: {
-              applicants: data.input.applicants || [],
-              nameOfApplicant: data.input.applicants[0]?.name || '',
+              name: data.input.name || '',
+              parties: data?.parties || [],
               description: data.input.description || '',
               assets: {
                 cashInBank: data?.input?.assets?.cashInBank?.filter((item) => item.amount && item.description),

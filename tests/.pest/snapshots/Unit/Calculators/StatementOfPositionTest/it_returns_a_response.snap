@@ -1,11 +1,4 @@
 {
-    "applicants": [
-        {
-            "name": "Sam Greenwood",
-            "applicantType": "People",
-            "identifier": null
-        }
-    ],
     "assets": [
         {
             "category": "Property",

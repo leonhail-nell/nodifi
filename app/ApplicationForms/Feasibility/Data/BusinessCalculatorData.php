@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\Feasibility\Data;
+
+use App\ApplicationForms\Data\Responses\BusinessData;
+use App\Calculators\CalculatorData;
+use App\Data\Data;
+use App\Models\Application\Business;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
+
+class BusinessCalculatorData extends Data
+{
+    public function __construct(
+        public BusinessData $business,
+        #[DataCollectionOf(CalculatorData::class)]
+        public DataCollection $calculators,
+    ) {
+    }
+
+    public static function fromBusiness(Business $business): self
+    {
+        return new static(
+            business: BusinessData::from($business),
+            calculators: CalculatorData::collection($business->calculators),
+        );
+    }
+}

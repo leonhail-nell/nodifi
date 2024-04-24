@@ -15,10 +15,10 @@ export const transformStatementOfPositionCalculator = (
 ): StatementOfPositionCalculatorFormSchemaType => {
   return {
     type: CalculatorsEnumsCalculatorType.StatementOfPosition,
-    parties: data.parties || [],
+    parties: data?.parties || [],
     input: {
-      applicants: data.input?.applicants || [],
-      nameOfApplicant: data.input?.applicants?.[0] ? data.input?.applicants?.[0]?.name : '',
+      parties: data?.parties || [],
+      name: data.input?.name ?? data?.parties?.map((party) => party.name).join() ?? '',
       description: data.input?.description,
       assets: {
         cashInBank: data.input?.assets

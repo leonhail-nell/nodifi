@@ -1,17 +1,10 @@
 import { StatementOfPositionFormSchemaType } from '@/components';
 
-export const parseStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
+export const transformStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
   if (!data) return null;
 
   return {
     ...data.input,
-    applicants: [
-      {
-        id: null,
-        name: data.input.applicants[0]?.name || data.input.nameOfApplicant,
-        applicantType: 'People',
-      },
-    ],
     assets: [
       ...data.input.assets.cashInBank.map((item) => ({
         category: item.category,

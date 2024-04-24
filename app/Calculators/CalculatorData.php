@@ -31,6 +31,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
         public ?FinancialAnalysisData $analysis = null,
         #[DataCollectionOf(PartyData::class)]
         public ?DataCollection $parties = null,
+        public string $description = '',
     ) {
     }
 
@@ -47,6 +48,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
             ),
             isForConsolidatedGroup: $calculator->isForApplication(),
             aggregateChildren: $calculator->aggregate_children ?: [],
+            description: $calculator->input->description ?? '',
         );
     }
 }

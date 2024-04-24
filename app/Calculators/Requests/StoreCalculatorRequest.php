@@ -48,12 +48,12 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'numeric',
                 Rule::exists(Calculator::class, 'id')->where('application_id', $this->application?->id),
             ],
-            'parties:kind_id,id' => [
+            'parties:kind,id' => [
                 'array',
                 'nullable',
                 'sometimes',
             ],
-            'parties.*.kind_id' => [
+            'parties.*.kind.id' => [
                 Rule::enum(Kind::class),
             ],
             'parties.*.id' => Rule::forEach(function (string|null $value, string $attribute, array $data) {
@@ -61,7 +61,7 @@ class StoreCalculatorRequest extends FormRequest implements HasOpenApiSchema
 
                 return [
                     'integer',
-                    (match ($data["{$position}.kind_id"]) {
+                    (match ($data["{$position}.kind.id"]) {
                         Kind::Business->value => Rule::exists(Business::class),
                         Kind::Person->value => Rule::exists(Person::class),
                     })->where('application_id', $this->application?->id),

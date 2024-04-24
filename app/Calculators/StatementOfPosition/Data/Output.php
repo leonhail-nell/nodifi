@@ -17,8 +17,6 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 class Output extends Data
 {
     public function __construct(
-        #[DataCollectionOf(Applicant::class)]
-        public DataCollection $applicants,
         #[DataCollectionOf(Asset::class)]
         public DataCollection $assets,
         #[DataCollectionOf(Liability::class)]

@@ -1,3 +1,4 @@
+import { partyData } from '@/components';
 import { removeNonNumeric } from '@/utils';
 import z from 'zod';
 
@@ -12,6 +13,7 @@ export const businessActivityStatementQuarterSchema = z.object({
 });
 
 export const businessActivityStatementFormSchema = z.object({
+  selectedBusiness: partyData,
   name: z.string({
     required_error: 'Name Required',
   }),

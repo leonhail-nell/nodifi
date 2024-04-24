@@ -16,6 +16,7 @@ use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryBorrow
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryBorrowerController;
 use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
+use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
@@ -157,6 +158,10 @@ Route::middleware([
                         Route::patch('{business:id}', UpdatePrimaryBorrowerController::class)->name('update');
                         Route::patch('{business:id}/make-primary', ChangePrimaryBorrowerController::class)->name('make-primary');
                     });
+                });
+
+                Route::prefix('feasibility')->name('feasibility.')->group(function () {
+                    Route::get('/', GetFeasibilityController::class)->name('index');
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {

@@ -24,7 +24,6 @@ class StatementOfPosition
         $this->input = $input;
 
         return new Output(
-            applicants: $this->input->applicants,
             assets: $this->input->assets,
             liabilities: $this->input->liabilities,
             assetTotals: AssetTotal::collection($this->assetTotals()),

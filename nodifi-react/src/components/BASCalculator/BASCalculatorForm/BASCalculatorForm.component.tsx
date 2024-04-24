@@ -1,7 +1,12 @@
-import { CurrencyField, FieldWrapper } from '@/components';
-import { BusinessActivityStatementFormSchemaType } from '@/components/BASCalculator/BASCalculatorForm/BASCalculatorForm.schema';
+import {
+  BusinessActivityStatementFormSchemaType,
+  BusinessNameAndDescription,
+  CurrencyField,
+  FieldWrapper,
+} from '@/components';
 import { defaultFiscalQuarter, quarterOptions } from '@/constants';
-import { useBASCalculator, useDebounce } from '@/hooks';
+import { useBASCalculator, useDebounce, useGetCalculatorApplicants } from '@/hooks';
+import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Add, RemoveCircleOutline } from '@mui/icons-material';
 import {
   Autocomplete,
@@ -21,6 +26,7 @@ import {
 } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
 const StyledTableCell = styled(TableCell)<TableCellProps>(({ theme }) => ({
   zIndex: 1,
@@ -35,17 +41,15 @@ const StickyTableCell = styled(TableCell)<TableCellProps>(({ theme }) => ({
 }));
 
 export const BASCalculatorForm = () => {
+  const { application } = useParams();
   const [formState, setFormState] = useState<{ input: BusinessActivityStatementFormSchemaType }>();
-
+  const { data: existingBusinesses } = useGetCalculatorApplicants(
+    application,
+    CalculatorsEnumsCalculatorType.BusinessActivityStatement
+  );
   const debouncedFormState = useDebounce(formState, 100);
 
-  const {
-    formState: { errors },
-    register,
-    control,
-    watch,
-    handleSubmit,
-  } = useFormContext<{
+  const { control, watch, handleSubmit } = useFormContext<{
     input: BusinessActivityStatementFormSchemaType;
   }>();
 
@@ -98,20 +102,8 @@ export const BASCalculatorForm = () => {
 
   return (
     <Stack mb={2}>
-      <FieldWrapper
-        fieldId="name"
-        label="Name"
-        error={!!errors.input?.name}
-        errorMessage={errors.input?.name?.message}
-        renderField={(error) => <TextField {...register('input.name')} error={error} />}
-      />
-      <FieldWrapper
-        fieldId="description"
-        label="Description"
-        error={!!errors.input?.description}
-        errorMessage={errors.input?.description?.message}
-        renderField={(error) => <TextField {...register('input.description')} multiline rows={1} error={error} />}
-      />
+      <BusinessNameAndDescription existingBusinesses={existingBusinesses?.availableApplicants} />
+
       <TableContainer sx={{ width: '100%', margin: 'auto' }}>
         <Table stickyHeader>
           <TableHead sx={(theme) => ({ backgroundColor: theme.palette.grey[100] })}>

@@ -108,8 +108,7 @@ beforeEach(function () {
 describe(CalculatorApplicantsController::class, function () {
     it('returns correct applicants for the given calculators', function (
         CalculatorType $type,
-        int $businessCount,
-        int $peopleCount,
+        int $applicantCount,
     ) {
         Passport::actingAs(test()->application->owner);
 
@@ -117,48 +116,40 @@ describe(CalculatorApplicantsController::class, function () {
             uri: route('api.v2.applications.calculators.possible-applicants', [test()->application, $type])
         )
             ->assertOk()
-            ->tap(function (TestResponse $response) use ($businessCount, $peopleCount) {
+            ->tap(function (TestResponse $response) use ($applicantCount) {
                 expect($response)
                     ->toHaveDataStructure(CalculatorApplicantsData::class)
                     ->and($response->json())
-                    ->businesses->toHaveCount($businessCount)
-                    ->people->toHaveCount($peopleCount);
+                    ->availableApplicants->toHaveCount($applicantCount);
             });
     })->with([
         'Business activity statement' => [
             CalculatorType::BusinessActivityStatement,
             6,
-            0,
         ],
         'Financial scorecard' => [
             CalculatorType::FinancialScorecard,
             6,
-            0,
         ],
         'Statement of position' => [
             CalculatorType::StatementOfPosition,
-            6,
-            5,
+            11,
         ],
         'Business plan' => [
             CalculatorType::BusinessPlan,
             6,
-            0,
         ],
         'Property development funding worksheet' => [
             CalculatorType::PropertyDevelopmentFundingWorksheet,
             6,
-            0,
         ],
         'Weighted average lease expiry' => [
             CalculatorType::WeightedAverageLeaseExpiry,
             6,
-            0,
         ],
         'Tenancy schedule' => [
             CalculatorType::TenancySchedule,
             6,
-            0,
         ],
     ]);
 });

@@ -1,10 +1,11 @@
 import { useHttpClientContext } from '@/providers';
-import { parseStatementOfPosition } from '@/utils';
-import { useMutation } from '@tanstack/react-query';
+import { transformStatementOfPosition } from '@/utils';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { StatementOfPositionCalculatorFormSchemaType } from './useStatementOfPositionForm';
 
 export const useEditStatementOfPositionCalculator = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
@@ -18,8 +19,11 @@ export const useEditStatementOfPositionCalculator = () => {
     }) =>
       client.patch(`applications/${application}/forms/calculators/${calculator}`, {
         ...data,
-        parties: data?.parties.map((party) => party.id),
-        input: parseStatementOfPosition(data),
+        parties: data?.input.parties,
+        input: transformStatementOfPosition(data),
       }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+    },
   });
 };

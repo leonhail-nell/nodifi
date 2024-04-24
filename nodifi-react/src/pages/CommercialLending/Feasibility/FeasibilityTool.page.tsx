@@ -33,11 +33,8 @@ export type AvailableToolsType = Exclude<
 export const FeasibilityTool = () => {
   const { toolType } = useParams();
   const { methods: statementOfPositionMethods, store: statementOfPositionStore } = useStatementOfPositionForm();
-  const {
-    methods: businessActivityStatementMethods,
-    store: businessActivityStatementStore,
-    handleExport: businessActivityStatementExport,
-  } = useBusinessActivityStatementForm();
+  const { methods: businessActivityStatementMethods, store: businessActivityStatementStore } =
+    useBusinessActivityStatementForm();
   const { methods: propertyDevelopmentFundingWorksheetMethods, store: propertyDevelopmentFundingWorksheetStore } =
     usePropertyDevelopmentFundingWorksheetForm();
 
@@ -67,7 +64,6 @@ export const FeasibilityTool = () => {
       ['BusinessActivityStatement']: {
         title: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
         handleSave: businessActivityStatementStore,
-        handleExport: businessActivityStatementExport,
         exportDisabled: businessActivityStatementMethods.getValues('input.name') === '',
         Component: () => (
           <FormProvider {...businessActivityStatementMethods}>
@@ -92,7 +88,6 @@ export const FeasibilityTool = () => {
       statementOfPositionStore,
       businessActivityStatementMethods,
       businessActivityStatementStore,
-      businessActivityStatementExport,
       propertyDevelopmentFundingWorksheetMethods,
       propertyDevelopmentFundingWorksheetStore,
     ]
@@ -105,7 +100,7 @@ export const FeasibilityTool = () => {
     return [
       {
         label: 'Export',
-        onClick: handleExport,
+        onClick: handleExport ?? (() => {}),
         variant: 'light',
         disabled: exportDisabled || !handleExport,
       },

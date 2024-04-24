@@ -8,7 +8,7 @@ import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 import {
-  useCreateBusinessActivityStatmentCalculator,
+  useCreateBusinessActivityStatementCalculator,
   useEditBusinessActivityStatementCalculator,
   useGetBusinessActivityStatementCalculator,
 } from '../BusinessActivityStatement';
@@ -42,7 +42,7 @@ const endOfFirstFiscalQuarter = format(
 export const useBusinessActivityStatementForm = () => {
   const { application, calculator } = useParams();
   const { data, isSuccess } = useGetBusinessActivityStatementCalculator(application, calculator);
-  const { mutate: createCalculatorMutation } = useCreateBusinessActivityStatmentCalculator();
+  const { mutate: createCalculatorMutation } = useCreateBusinessActivityStatementCalculator();
   const { mutate: editCalculatorMutation } = useEditBusinessActivityStatementCalculator();
 
   const navigate = useNavigate();
@@ -53,6 +53,14 @@ export const useBusinessActivityStatementForm = () => {
       type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
       parties: [],
       input: {
+        selectedBusiness: {
+          id: '',
+          kind: {
+            id: '',
+            name: '',
+          },
+          name: '',
+        },
         name: '',
         description: '',
         fiscalQuarters: [

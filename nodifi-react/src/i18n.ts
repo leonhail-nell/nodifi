@@ -41,6 +41,7 @@ i18n.use(initReactI18next).init({
           keyContact: 'You must select an existing person to add as a key contact',
           ownerId: 'You must select an owner for this credit paper application',
           groupId: 'You must select a group for this credit paper application',
+          parties: 'You must select an entity',
         },
       },
     },

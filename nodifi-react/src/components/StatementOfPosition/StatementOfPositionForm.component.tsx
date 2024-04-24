@@ -8,18 +8,24 @@ import {
   StatementOfPositionTotals,
   VehiclesAndEquipmentTable,
 } from '@/components';
-import { useDebounce, useStatementOfPosition } from '@/hooks';
+import { useDebounce, useGetCalculatorApplicants, useStatementOfPosition } from '@/hooks';
 import {
+  CalculatorsEnumsCalculatorType,
   CalculatorsStatementOfPositionDataAssetCategory,
   CalculatorsStatementOfPositionDataLiabilityCategory,
 } from '@/types/enums';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { StatementOfPositionFormSchemaType } from './StatementOfPosition.schema';
 
 export const StatementOfPositionForm = () => {
+  const { application } = useParams();
   const [formState, setFormState] = useState<{ input: StatementOfPositionFormSchemaType }>();
-
+  const { data: calculatorApplicants } = useGetCalculatorApplicants(
+    application,
+    CalculatorsEnumsCalculatorType.StatementOfPosition
+  );
   const debouncedFormState = useDebounce(formState, 100);
 
   const { handleSubmit, watch } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
@@ -38,7 +44,7 @@ export const StatementOfPositionForm = () => {
 
   return (
     <>
-      <ApplicantAndDescription />
+      <ApplicantAndDescription availableApplicants={calculatorApplicants?.availableApplicants} />
 
       <StatementOfPositionTotals
         netPosition={data?.netPosition.currency}

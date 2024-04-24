@@ -23,7 +23,7 @@ class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
     public function rules(): array
     {
         return [
-            'nameOfApplicant' => [
+            'name' => [
                 'required',
                 'string',
             ],

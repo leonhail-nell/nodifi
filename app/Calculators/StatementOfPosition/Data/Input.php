@@ -17,8 +17,6 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 class Input extends CalculatorInput
 {
     public function __construct(
-        #[DataCollectionOf(Applicant::class)]
-        public DataCollection $applicants,
         public string $description,
         #[DataCollectionOf(Asset::class)]
         public DataCollection $assets,
@@ -30,10 +28,6 @@ class Input extends CalculatorInput
     public static function fromRequest(StatementOfPositionRequest $request): self
     {
         return new static(
-            applicants: Applicant::collection([[
-                'name' => $request->input('nameOfApplicant'),
-                'applicantType' => ApplicantType::People,
-            ]]),
             description: $request->input('description'),
             assets: Asset::collection($request->input('assets')),
             liabilities: Liability::collection($request->input('liabilities'))

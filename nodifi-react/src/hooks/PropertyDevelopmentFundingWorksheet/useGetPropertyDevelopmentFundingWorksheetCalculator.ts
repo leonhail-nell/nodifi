@@ -14,9 +14,10 @@ export const transformPropertyDevelopmentFundingWorksheetCalculator = (
     parties: data.parties || [],
     input: {
       ...data.input,
-      businessId: data.input.businessId || '',
+      selectedBusiness: data.parties?.at(0) || undefined,
       calculatorName: data.input.calculatorName || '',
       address: data.input.address || '',
+      description: data.input.description || '',
       sellingPercentage: String(data.input.sellingPercentage) || '',
       totalPresales: data.input.totalPresales?.currency || '',
       properties: [

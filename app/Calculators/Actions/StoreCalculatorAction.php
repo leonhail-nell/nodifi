@@ -26,11 +26,11 @@ class StoreCalculatorAction
         $calculator->save();
 
         $calculator->people()->attach(
-            $request->collect('parties')->where('kind_id', Kind::Person->value)->pluck('id')
+            $request->collect('parties')->where('kind.id', Kind::Person->value)->pluck('id')
         );
 
         $calculator->businesses()->attach(
-            $request->collect('parties')->where('kind_id', Kind::Business->value)->pluck('id')
+            $request->collect('parties')->where('kind.id', Kind::Business->value)->pluck('id')
         );
 
         ApplicationCalculatorWasCreated::dispatch($calculator);

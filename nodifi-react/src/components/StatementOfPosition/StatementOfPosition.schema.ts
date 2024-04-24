@@ -4,16 +4,11 @@ import {
 } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
+import { partyData } from '../PropertyDevelopmentFundingWorksheet';
 
 export const statementOfPositionFormSchema = z.object({
-  applicants: z.array(
-    z.object({
-      identifier: z.number().nullable(),
-      name: z.string(),
-      applicantType: z.string(),
-    })
-  ),
-  nameOfApplicant: z.string(),
+  parties: z.array(partyData),
+  name: z.string(),
   description: z.string(),
   assets: z.object({
     cashInBank: z.array(

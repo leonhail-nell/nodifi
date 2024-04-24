@@ -23,8 +23,6 @@ use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\DevelopmentCosts;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\IndividualCost;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input as DataInput;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\PropertyData;
-use App\Calculators\StatementOfPosition\Data\Applicant;
-use App\Calculators\StatementOfPosition\Data\ApplicantType;
 use App\Calculators\StatementOfPosition\Data\Asset;
 use App\Calculators\StatementOfPosition\Data\AssetCategory;
 use App\Calculators\StatementOfPosition\Data\Input;
@@ -668,22 +666,17 @@ class CommercialLendingSeeder extends Seeder
             'type' => CalculatorType::StatementOfPosition,
             'input' => new Input(
                 description: "Gary Smith's assets and liabilities.",
-                applicants: Applicant::collection([
-                    ['name' => 'Gary Smith', 'applicantType' => ApplicantType::People],
-                ]),
-                assets: Asset::collection(
-                    [
-                        new Asset(
-                            category: AssetCategory::Property,
-                            description: 'Owner occupied home.',
-                            amount: Money::make(878_000),
-                        ),
-                        new Asset(
-                            category: AssetCategory::CashInBank,
-                            description: 'Gary keeps "rainy day" savings.',
-                            amount: Money::make(103_121),
-                        ),
-                    ]
+                assets: Asset::collection([
+                    new Asset(
+                        category: AssetCategory::Property,
+                        description: 'Owner occupied home.',
+                        amount: Money::make(878_000),
+                    ),
+                    new Asset(
+                        category: AssetCategory::CashInBank,
+                        description: 'Gary keeps "rainy day" savings.',
+                        amount: Money::make(103_121),
+                    )]
                 ),
                 liabilities: Liability::collection([
                     new Liability(
@@ -846,7 +839,6 @@ class CommercialLendingSeeder extends Seeder
             'type' => CalculatorType::PropertyDevelopmentFundingWorksheet,
             'application_id' => $application->id,
             'input' => new DataInput(
-                businessId: $primaryBorrower->id,
                 calculatorName: 'Property Worksheet',
                 address: '123 Fake Street',
                 description: 'A summary of Smith Scaffolding property investments.',

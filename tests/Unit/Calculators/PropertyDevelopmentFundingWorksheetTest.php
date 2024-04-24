@@ -25,7 +25,6 @@ it('calculates correct values from input', function () {
     );
 
     $input = new Input(
-        businessId: null,
         calculatorName: '',
         address: '',
         description: '',
@@ -106,7 +105,6 @@ it('returns zero percentage calculation if divisor would be zero', function () {
     );
 
     $input = new Input(
-        businessId: null,
         calculatorName: '',
         address: '',
         description: '',

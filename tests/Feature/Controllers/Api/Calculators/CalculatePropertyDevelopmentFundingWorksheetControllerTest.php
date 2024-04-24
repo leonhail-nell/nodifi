@@ -128,7 +128,6 @@ describe('Calculate Property Development Funding Worksheet Endpoint', function (
 
         postJson(
             route('api.v2.calculators.property-development-funding-worksheet'), [
-                'businessId' => null,
                 'calculatorName' => null,
                 'properties' => [
                     [

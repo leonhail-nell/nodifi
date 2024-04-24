@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
-use App\Calculators\StatementOfPosition\Data\Applicant;
-use App\Calculators\StatementOfPosition\Data\ApplicantType;
 use App\Calculators\StatementOfPosition\Data\Asset;
 use App\Calculators\StatementOfPosition\Data\AssetCategory;
 use App\Calculators\StatementOfPosition\Data\Input;
@@ -45,9 +43,6 @@ it('calculates correct values', function () {
     $calculator = app(StatementOfPosition::class);
 
     $statmentOfPosition = $calculator(new Input(
-        applicants: Applicant::collection([
-            ['name' => 'Sam Grenwood', 'applicantType' => ApplicantType::People],
-        ]),
         description: 'Description of Calculator',
         assets: $assets,
         liabilities: $liabilities
@@ -76,7 +71,7 @@ it('returns a response', function () {
     Passport::actingAs($this->resolveActor('user'));
 
     $request = [
-        'nameOfApplicant' => 'Sam Greenwood',
+        'name' => 'Sam Greenwood',
         'description' => 'Position for Mr. Greenwood',
         'assets' => [
             [

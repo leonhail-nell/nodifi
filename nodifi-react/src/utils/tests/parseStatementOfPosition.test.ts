@@ -1,23 +1,26 @@
 import { StatementOfPositionFormSchemaType } from '@/components';
-import { parseStatementOfPosition } from '@/utils';
 import { describe, expect, it } from 'vitest';
+import { transformStatementOfPosition } from '../StatementOfPosition';
 
-describe('parseStatementOfPosition function', () => {
+describe('transformStatementOfPosition function', () => {
   it('should return null when data is undefined', () => {
-    expect(parseStatementOfPosition()).toBeNull();
+    expect(transformStatementOfPosition()).toBeNull();
   });
 
   it('should return parsed data', () => {
     const data: { input: StatementOfPositionFormSchemaType } = {
       input: {
-        applicants: [
+        parties: [
           {
-            identifier: null,
+            id: '1',
             name: 'John Doe',
-            applicantType: 'People',
+            kind: {
+              id: '4-1',
+              name: 'Individual',
+            },
           },
         ],
-        nameOfApplicant: 'John Doe',
+        name: 'John Doe',
         description: 'Description',
         assets: {
           cashInBank: [
@@ -110,15 +113,18 @@ describe('parseStatementOfPosition function', () => {
       },
     };
 
-    expect(parseStatementOfPosition(data)).toEqual({
-      applicants: [
+    expect(transformStatementOfPosition(data)).toEqual({
+      parties: [
         {
-          id: null,
+          id: '1',
           name: 'John Doe',
-          applicantType: 'People',
+          kind: {
+            id: '4-1',
+            name: 'Individual',
+          },
         },
       ],
-      nameOfApplicant: 'John Doe',
+      name: 'John Doe',
       description: 'Description',
       assets: [
         {

@@ -216,7 +216,10 @@ describe('Create application calculators', function () {
             'type' => CalculatorType::FinancialScorecard->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Person->value,
+                    'kind' => [
+                        'id' => Kind::Person->value,
+                        'name' => Kind::Person->name,
+                    ],
                     'id' => $person->id,
                 ],
             ],
@@ -246,7 +249,10 @@ describe('Create application calculators', function () {
             'type' => CalculatorType::FinancialScorecard->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Person->value,
+                    'kind' => [
+                        'id' => Kind::Person->value,
+                        'name' => Kind::Person->name,
+                    ],
                     'id' => $person->id,
                 ],
             ],
@@ -269,7 +275,10 @@ describe('Create application calculators', function () {
             'type' => CalculatorType::FinancialScorecard->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Business->value,
+                    'kind' => [
+                        'id' => Kind::Business->value,
+                        'name' => Kind::Business->name,
+                    ],
                     'id' => $business->id,
                 ],
             ],
@@ -299,7 +308,10 @@ describe('Create application calculators', function () {
             'type' => CalculatorType::FinancialScorecard->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Business->value,
+                    'kind' => [
+                        'id' => Kind::Business->value,
+                        'name' => Kind::Business->name,
+                    ],
                     'id' => $business->id,
                 ],
             ],
@@ -434,7 +446,10 @@ describe('Update application calculators', function () {
             'type' => CalculatorType::BusinessActivityStatement->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Person->value,
+                    'kind' => [
+                        'id' => Kind::Person->value,
+                        'name' => Kind::Person->name,
+                    ],
                     'id' => $person->id,
                 ],
             ],
@@ -473,7 +488,10 @@ describe('Update application calculators', function () {
             'type' => CalculatorType::BusinessActivityStatement->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Person->value,
+                    'kind' => [
+                        'id' => Kind::Person->value,
+                        'name' => Kind::Person->name,
+                    ],
                     'id' => $person->id,
                 ],
             ],
@@ -508,7 +526,10 @@ describe('Update application calculators', function () {
             'type' => CalculatorType::BusinessActivityStatement->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Business->value,
+                    'kind' => [
+                        'id' => Kind::Business->value,
+                        'name' => Kind::Business->name,
+                    ],
                     'id' => $business->id,
                 ],
             ],
@@ -548,7 +569,10 @@ describe('Update application calculators', function () {
             'type' => CalculatorType::BusinessActivityStatement->value,
             'parties' => [
                 [
-                    'kind_id' => Kind::Business->value,
+                    'kind' => [
+                        'id' => Kind::Business->value,
+                        'name' => Kind::Business->name,
+                    ],
                     'id' => $business->id,
                 ],
             ],

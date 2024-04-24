@@ -1,29 +1,27 @@
-import { FieldWrapper, LayoutGrid } from '@/components';
+import { FieldWrapper, LayoutGrid, PropertyDevelopmentFundingWorksheetSchemaType } from '@/components';
 import { Autocomplete, ListItem, ListItemText, TextField, createFilterOptions } from '@mui/material';
 import { memo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { PropertyDevelopmentFundingWorksheetSchemaType } from '../PropertyDevelopmentFundingWorksheet.schema';
 
 export interface BusinessApplicantAndDescriptionProps {
-  existingBusinesses?: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData[];
+  existingBusinesses?: App.Calculators.Data.PartyData[];
 }
 
-const ExistingBusinessOption = memo(
-  ({ option, ...props }: { option: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData }) => (
-    <ListItem {...props} disablePadding>
-      <ListItemText primary={option.name} />
-    </ListItem>
-  )
-);
+const ExistingBusinessOption = memo(({ option, ...props }: { option: App.Calculators.Data.PartyData }) => (
+  <ListItem {...props} disablePadding>
+    <ListItemText primary={option.name} />
+  </ListItem>
+));
 
 export const BusinessApplicantAndDescription = ({ existingBusinesses }: BusinessApplicantAndDescriptionProps) => {
   const {
+    setValue,
     formState: { errors },
     register,
     control,
   } = useFormContext<{ input: PropertyDevelopmentFundingWorksheetSchemaType }>();
 
-  const filter = createFilterOptions<App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData>();
+  const filter = createFilterOptions<App.Calculators.Data.PartyData>();
 
   return (
     <LayoutGrid container breakPoints={{ xs: 12 }} columnSpacing={3} rowSpacing={1}>
@@ -31,20 +29,21 @@ export const BusinessApplicantAndDescription = ({ existingBusinesses }: Business
         <FieldWrapper
           fieldId={'existingBusiness'}
           label={'Entity'}
-          error={!!errors.input?.businessId}
-          errorMessage={errors.input?.businessId?.message}
+          error={!!errors.input?.selectedBusiness}
+          errorMessage={errors.input?.selectedBusiness?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name={'input.businessId'}
+              name={'input.selectedBusiness'}
               render={({ field: { value, onChange, ref, ...field } }) => (
                 <Autocomplete
-                  id={'existingBusiness'}
+                  id={'selectedBusiness'}
                   getOptionLabel={(option) => option.name}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
-                  value={existingBusinesses.find((business) => business.id === value) ?? null}
+                  value={value ?? null}
                   onChange={(_, selected) => {
-                    onChange(selected?.id ?? '');
+                    onChange(selected || null);
+                    setValue('input.calculatorName', selected?.name ?? '');
                   }}
                   renderOption={(props, option) => (
                     <ExistingBusinessOption key={option.id} {...props} option={option} />
@@ -73,8 +72,8 @@ export const BusinessApplicantAndDescription = ({ existingBusinesses }: Business
       <FieldWrapper
         fieldId={'address'}
         label={'Address'}
-        error={!!errors.input?.description}
-        errorMessage={errors.input?.description?.message}
+        error={!!errors.input?.address}
+        errorMessage={errors.input?.address?.message}
         renderField={(error) => <TextField error={error} id={'address'} {...register('input.address')} />}
       />
       <FieldWrapper

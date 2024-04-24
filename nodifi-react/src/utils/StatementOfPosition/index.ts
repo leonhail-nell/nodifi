@@ -1,1 +1,1 @@
-export * from './parseStatementOfPosition';
+export * from './transformStatementOfPosition';

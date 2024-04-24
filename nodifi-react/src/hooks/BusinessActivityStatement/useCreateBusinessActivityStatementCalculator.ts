@@ -1,9 +1,10 @@
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { BusinessActivityStatementCalculatorFormSchemaType } from '../common';
 
-export const useCreateBusinessActivityStatmentCalculator = () => {
+export const useCreateBusinessActivityStatementCalculator = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
@@ -15,7 +16,10 @@ export const useCreateBusinessActivityStatmentCalculator = () => {
     }) =>
       client.post(`applications/${application}/forms/calculators`, {
         ...data,
-        parties: data?.parties.map((party) => party.id),
+        parties: data?.input?.selectedBusiness ? [data?.input?.selectedBusiness] : [],
       }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+    },
   });
 };

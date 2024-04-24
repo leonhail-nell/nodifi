@@ -13,8 +13,7 @@ use Spatie\LaravelData\DataCollection;
 class Input extends CalculatorInput
 {
     public function __construct(
-        public ?string $businessId,
-        public ?string $calculatorName,
+        public string $calculatorName,
         public ?string $address,
         public ?string $description,
         public float $sellingPercentage,
@@ -28,7 +27,6 @@ class Input extends CalculatorInput
     public static function fromPropertyDevelopmentFundingWorksheetRequest(PropertyDevelopmentFundingWorksheetRequest $request): self
     {
         return new static(
-            businessId: $request->input('businessId'),
             calculatorName: $request->input('calculatorName'),
             address: $request->input('address'),
             description: $request->input('description'),
@@ -36,6 +34,19 @@ class Input extends CalculatorInput
             totalPresales: Money::make($request->input('totalPresales')),
             properties: PropertyData::collection($request->collect('properties')),
             developmentCosts: DevelopmentCosts::from($request->input('developmentCosts')),
+        );
+    }
+
+    public static function fromCalculatorInputArray(array $input): self
+    {
+        return new static(
+            calculatorName: $input['calculatorName'],
+            address: $input['address'],
+            description: $input['description'],
+            sellingPercentage: floatval($input['sellingPercentage']),
+            totalPresales: Money::make($input['totalPresales']),
+            properties: PropertyData::collection($input['properties']),
+            developmentCosts: DevelopmentCosts::from($input['developmentCosts']),
         );
     }
 }
