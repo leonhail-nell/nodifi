@@ -41,7 +41,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
             type: $calculator->type,
             createdAt: $calculator->created_at,
             input: $calculator->input,
-            analysis: FinancialAnalysisData::optional($calculator->analysis),
+            analysis: $calculator->input ? FinancialAnalysisData::optional($calculator->analysis) : null,
             parties: PartyData::collection(
                 $calculator->businesses->merge($calculator->people),
             ),

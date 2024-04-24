@@ -31,7 +31,8 @@ it('calculates correct values', function () {
             category: AssetCategory::CashInBank,
             description: 'Fat Stacks',
             amount: Money::make(100_000),
-        )]);
+        ),
+    ]);
 
     $liabilities = Liability::collection([
         new Liability(

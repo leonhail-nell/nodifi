@@ -11,7 +11,7 @@ use Spatie\LaravelData\Attributes\WithoutValidation;
 class Lending extends Data
 {
     #[WithoutValidation]
-    public Money $totalExistingLending;
+    public readonly Money $totalExistingLending;
 
     public function __construct(
         public Money $currentLoans,

@@ -290,7 +290,7 @@ describe(UpdateCreditPaperController::class, function () {
                                     [
                                         'id' => $this->application->calculators->get(0)->id,
                                         'name' => 'Financial Scorecard',
-                                        'description' => '',
+                                        'description' => 'description',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],
@@ -303,7 +303,7 @@ describe(UpdateCreditPaperController::class, function () {
                                     [
                                         'id' => $this->application->calculators->get(1)->id,
                                         'name' => 'Financial Scorecard',
-                                        'description' => '',
+                                        'description' => 'description',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],
@@ -316,7 +316,7 @@ describe(UpdateCreditPaperController::class, function () {
                                     [
                                         'id' => $this->application->calculators->get(0)->id,
                                         'name' => 'Financial Scorecard',
-                                        'description' => '',
+                                        'description' => 'description',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],
@@ -329,7 +329,7 @@ describe(UpdateCreditPaperController::class, function () {
                                     [
                                         'id' => $this->application->calculators->get(0)->id,
                                         'name' => 'Financial Scorecard',
-                                        'description' => '',
+                                        'description' => 'description',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],

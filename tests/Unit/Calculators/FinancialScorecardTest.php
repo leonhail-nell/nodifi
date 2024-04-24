@@ -35,6 +35,8 @@ describe('Financial Scorecard calculator', function () {
             'id',
             '2',
             PeriodType::Financial,
+            "Ben's Elite Crayon Emporium",
+            '2024',
             Period::collection([periodCle2020(), periodCle2021()])
         );
 
@@ -303,15 +305,31 @@ describe('Financial Scorecard calculator', function () {
     });
 
     it('can aggregate scorecards', function () {
-        $consolidatedGroup = new Scorecard('Consolidated Group', 'id', '12', PeriodType::Financial, Period::collection([
-            periodCle2020(),
-            periodCle2021(),
-        ]));
+        $consolidatedGroup = new Scorecard(
+            businessName: 'Consolidated Group',
+            businessId: 'id',
+            numberOfPeriods: '12',
+            periodType: PeriodType::Financial,
+            description: 'description',
+            toYear: '2022',
+            periods: Period::collection([
+                periodCle2020(),
+                periodCle2021(),
+            ]),
+        );
 
-        $aggregateChild = new Scorecard('Aggregated Child', 'id', '12', PeriodType::Financial, Period::collection([
-            periodCle2021(),
-            period('2022', DataType::Finalised),
-        ]));
+        $aggregateChild = new Scorecard(
+            businessName: 'Aggregated Child',
+            businessId: 'id',
+            numberOfPeriods: '12',
+            periodType: PeriodType::Financial,
+            description: 'child description',
+            toYear: '2023',
+            periods: Period::collection([
+                periodCle2021(),
+                period('2022', DataType::Finalised),
+            ])
+        );
 
         expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))
             ->numberOfPeriods->toBe('3')

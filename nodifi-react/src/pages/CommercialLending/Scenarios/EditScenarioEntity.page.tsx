@@ -62,7 +62,6 @@ export const EditScenarioEntity = () => {
 
   const handleCreateScenarioEntity = useCallback(
     (data: EditScenarioEntitySchemaType) => {
-      console.log('here', data);
       createScenarioEntity.mutate(
         { application, scenario, data },
         {

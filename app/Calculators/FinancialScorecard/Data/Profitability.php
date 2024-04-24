@@ -73,6 +73,12 @@ class Profitability extends Data
             return 0;
         }
 
+        $averageAssetValue = $this->combinedAssets()->toRational()->dividedBy(2);
+
+        if ($averageAssetValue->isZero()) {
+            return 0;
+        }
+
         return $this->period2->netProfitBeforeTax->toRational()
             ->dividedBy($this->combinedAssets()->toRational()->dividedBy(2))
             ->multipliedBy(100)
@@ -90,6 +96,13 @@ class Profitability extends Data
     {
         if (is_null($this->period1)) {
             return 0;
+        }
+
+        $divisor = $this->period2->balanceSheet->netPosition
+            ->add($this->period1->balanceSheet->netPosition->toRational()->dividedBy(2)->toMoney());
+
+        if ($divisor->isZero()) {
+            return 100.0;
         }
 
         return $this->period2->netProfitAfterTax->toRational()

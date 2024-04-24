@@ -14,21 +14,33 @@ use Spatie\LaravelData\DataCollection;
 class Scorecard extends CalculatorInput
 {
     public function __construct(
-        public string $businessName,
+        public ?string $businessName,
         public string $businessId,
         public string $numberOfPeriods,
         public PeriodType $periodType,
+        public string $description,
+        public string $toYear,
         #[DataCollectionOf(Period::class)]
         public DataCollection $periods,
     ) {
     }
 
+    public static function prepareForPipeline(Collection $properties): Collection
+    {
+        $properties['businessName'] = $properties->get('businessName') ?: '';
+        $properties['businessId'] = $properties->get('businessId') ?: '';
+
+        return $properties;
+    }
+
     protected static function fromRequest(FinancialScorecardRequest $request): static
     {
         return new static(
-            businessName: $request->input('businessName'),
+            businessName: $request->input('businessName') ?? '',
             businessId: $request->input('businessId'),
             numberOfPeriods: $request->input('numberOfPeriods'),
+            description: $request->input('description'),
+            toYear: $request->input('toYear'),
             periodType: $request->enum('periodType', PeriodType::class),
             periods: Period::collection($request->input('periods')),
         );
@@ -47,6 +59,8 @@ class Scorecard extends CalculatorInput
             businessId: $this->businessId,
             numberOfPeriods: (string) $periods->count(),
             periodType: $this->periodType,
+            description: $this->description,
+            toYear: (string) $periods->keys()->max(),
             periods: Period::collection(
                 $periods->transform(fn (Collection $periods) => $periods->reduce(
                     fn (Period $carry, Period $period) => $carry->aggregate($period),
@@ -63,6 +77,8 @@ class Scorecard extends CalculatorInput
             businessId: '',
             numberOfPeriods: '1',
             periodType: PeriodType::Financial,
+            description: '',
+            toYear: '',
             periods: Period::collection([
                 Period::blank(),
             ])

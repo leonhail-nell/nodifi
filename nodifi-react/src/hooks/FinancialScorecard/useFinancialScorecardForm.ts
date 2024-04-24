@@ -1,0 +1,178 @@
+import { financialScorecardFormSchema } from '@/components/FinancialScorecard/FinancialScorecard.schema';
+import { NumberOfPeriodsOptions } from '@/constants';
+import {
+  useBusiness,
+  useCreateFinancialScorecardCalculator,
+  useEditFinancialScorecardCalculator,
+  useGetFinancialScorecardCalculator,
+  useNode,
+} from '@/hooks';
+import {
+  CalculatorsEnumsCalculatorType,
+  CalculatorsFinancialScorecardEnumsDataType,
+  CalculatorsFinancialScorecardEnumsPeriodType,
+} from '@/types/enums';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { getYear } from 'date-fns';
+import { useCallback, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+import { z } from 'zod';
+
+export const financialScorecardCalculatorSchema = z.object({
+  type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),
+  parties: z.array(
+    z.object({
+      id: z.string(),
+      kind_id: z.string(),
+    })
+  ),
+  input: financialScorecardFormSchema,
+});
+
+export type FinancialScorecardCalculatorSchemaType = z.infer<typeof financialScorecardCalculatorSchema>;
+
+export const useFinancialScorecardForm = () => {
+  const { application, node: nodeId } = useParams();
+  const { data: node } = useNode(application, nodeId);
+  const { data: business } = useBusiness(application, node?.entity.id);
+  const { data, isSuccess } = useGetFinancialScorecardCalculator(application, business?.financialScorecardId);
+  const { mutate: createCalculatorMutation } = useCreateFinancialScorecardCalculator();
+  const { mutate: editCalculatorMutation } = useEditFinancialScorecardCalculator();
+
+  const navigate = useNavigate();
+
+  const methods = useForm<FinancialScorecardCalculatorSchemaType>({
+    resolver: zodResolver(financialScorecardCalculatorSchema),
+    defaultValues: {
+      type: CalculatorsEnumsCalculatorType.FinancialScorecard,
+      parties: [],
+      input: {
+        businessId: business?.id || '',
+        businessName: '',
+        numberOfPeriods: NumberOfPeriodsOptions[0],
+        periodType: CalculatorsFinancialScorecardEnumsPeriodType.Financial,
+        periods: [],
+        description: '',
+        toYear: getYear(new Date()).toString(),
+      },
+    },
+    ...(isSuccess && data
+      ? {
+          values: {
+            type: CalculatorsEnumsCalculatorType.FinancialScorecard,
+            parties:
+              data?.parties?.map((party) => ({
+                id: party.id,
+                kind_id: party.kind.id,
+              })) || [],
+            input: {
+              businessId: data?.parties?.[0]?.id || data?.input?.businessId,
+              businessName: data?.input?.businessName || '',
+              numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
+              periodType: data?.input?.periodType || CalculatorsFinancialScorecardEnumsPeriodType.Financial,
+              periods:
+                data?.input?.periods?.map((period) => ({
+                  ...period,
+                  grossMargin: period.grossMargin.value,
+                  netProfitAfterTax: period.netProfitAfterTax.value,
+                  ebitdao: period.ebitdao.value,
+                  operatingExpenses: period.operatingExpenses.value,
+                  operatingRevenue: period.operatingRevenue.value,
+                  costOfGoodsSold: period.costOfGoodsSold.value,
+                  taxPaid: period.taxPaid.value,
+                  netProfitBeforeTax: period.netProfitBeforeTax.value,
+                  interestPaid: period.interestPaid.value,
+                  depreciationAmount: period.depreciationAmount.value,
+                  totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
+                  ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
+                  dividends: period.dividends.value,
+                  balanceSheet: {
+                    numberOfMonths: period.balanceSheet?.numberOfMonths || '',
+                    cash: period.balanceSheet?.cash.value || '',
+                    accountsReceivable: period.balanceSheet?.accountsReceivable.value || '',
+                    accountsPayable: period.balanceSheet?.accountsPayable.value || '',
+                    totalLiabilities: period.balanceSheet?.totalLiabilities.value || '',
+                    totalCurrentLiabilities: period.balanceSheet?.totalCurrentLiabilities.value || '',
+                    inventory: period.balanceSheet?.inventory.value || '',
+                    fixedAssets: period.balanceSheet?.fixedAssets.value || '',
+                    totalAssets: period.balanceSheet?.totalAssets.value || '',
+                    totalCurrentAssets: period.balanceSheet?.totalCurrentAssets.value || '',
+                  },
+                  lending: {
+                    totalExistingLending: period.lending?.totalExistingLending.value || '',
+                    currentLoans: period.lending?.currentLoans.value || '',
+                    nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
+                  },
+                  cashRatio: period.cashRatio,
+                  annualisationCommentary: period.annualisationCommentary,
+                  annualised: {
+                    ...period,
+                    year: period.year,
+                    dataType: CalculatorsFinancialScorecardEnumsDataType.Interim,
+                    grossMargin: period.grossMargin.value,
+                    netProfitAfterTax: period.netProfitAfterTax.value,
+                    ebitdao: period.ebitdao.value,
+                    operatingExpenses: period.operatingExpenses.value,
+                    operatingRevenue: period.operatingRevenue.value,
+                    costOfGoodsSold: period.costOfGoodsSold.value,
+                    taxPaid: period.taxPaid.value,
+                    netProfitBeforeTax: period.netProfitBeforeTax.value,
+                    interestPaid: period.interestPaid.value,
+                    depreciationAmount: period.depreciationAmount.value,
+                    totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
+                    ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
+                    dividends: period.dividends.value,
+                    balanceSheet: {
+                      numberOfMonths: period.balanceSheet?.numberOfMonths || '',
+                      cash: period.balanceSheet?.cash.value || '',
+                      accountsReceivable: period.balanceSheet?.accountsReceivable.value || '',
+                      accountsPayable: period.balanceSheet?.accountsPayable.value || '',
+                      totalLiabilities: period.balanceSheet?.totalLiabilities.value || '',
+                      totalCurrentLiabilities: period.balanceSheet?.totalCurrentLiabilities.value || '',
+                      inventory: period.balanceSheet?.inventory.value || '',
+                      fixedAssets: period.balanceSheet?.fixedAssets.value || '',
+                      totalAssets: period.balanceSheet?.totalAssets.value || '',
+                      totalCurrentAssets: period.balanceSheet?.totalCurrentAssets.value || '',
+                    },
+                    lending: {
+                      totalExistingLending: period.lending?.totalExistingLending.value || '',
+                      currentLoans: period.lending?.currentLoans.value || '',
+                      nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
+                    },
+                    annualisationCommentary: period?.annualisationCommentary,
+                  },
+                })) || [],
+              description: data?.input?.description,
+              toYear: data?.input?.toYear,
+            },
+          },
+        }
+      : {}),
+    mode: 'onChange',
+  });
+
+  const { setValue, handleSubmit } = methods;
+
+  useEffect(() => {
+    if (business) {
+      setValue('input.businessId', business.id);
+    }
+    setValue;
+  }, [setValue, business]);
+
+  const store = useCallback(
+    () =>
+      handleSubmit((data) => {
+        business?.financialScorecardId
+          ? editCalculatorMutation(
+              { application, calculator: business?.financialScorecardId, data },
+              { onSuccess: () => navigate('../../../') }
+            )
+          : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
+      })(),
+    [application, business, editCalculatorMutation, createCalculatorMutation, navigate, handleSubmit]
+  );
+
+  return { methods, store };
+};

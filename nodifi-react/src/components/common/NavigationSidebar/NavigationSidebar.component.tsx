@@ -43,13 +43,17 @@ const ApplicationList = () => {
 };
 
 const NodeList = () => {
-  const { application, node } = useNavigationContext();
+  const { application, structure, node } = useNavigationContext();
 
   const createPath = useCallback(
     (route: string) => {
-      return `discovery/role-tree/${node?.id}/${route}`;
+      if (route.includes('details')) {
+        return `discovery/role-tree/${structure?.id}/${node?.id}/${route}`;
+      } else {
+        return `discovery/role-tree/${node?.id}/${route}`;
+      }
     },
-    [node?.id]
+    [structure, node?.id]
   );
 
   if (!application || !application.applicationType || !node) return null;

@@ -30,29 +30,23 @@ export const EditConsolidatedGroupNameDialog = ({
   const revalidator = useRevalidator();
 
   const handleSave = () => {
-    handleSubmit(
-      (data) => {
-        updateRoleTree.mutate(
-          { application, consolidatedGroupName: data.name },
-          {
-            onSuccess: () => {
-              revalidator.revalidate();
-            },
-            onError: () => {
-              notifications.addNotification({
-                description: 'Error updating consolidated group name',
-                severity: 'error',
-              });
-            },
-          }
-        );
-        onClose();
-      },
-      (errors) => {
-        // TODO: Remove after integration has been tested
-        console.log('EditConsolidatedGroupNameDialog errors', errors);
-      }
-    )();
+    handleSubmit((data) => {
+      updateRoleTree.mutate(
+        { application, consolidatedGroupName: data.name },
+        {
+          onSuccess: () => {
+            revalidator.revalidate();
+          },
+          onError: () => {
+            notifications.addNotification({
+              description: 'Error updating consolidated group name',
+              severity: 'error',
+            });
+          },
+        }
+      );
+      onClose();
+    })();
   };
 
   return (

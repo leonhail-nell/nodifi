@@ -1,7 +1,6 @@
 import {
   DeleteDialog,
-  FinancialScorecardDescription,
-  FinancialScorecardTable,
+  FinancialScorecardForm,
   PageActions,
   PageContainer,
   PageContent,
@@ -9,40 +8,15 @@ import {
   PageTitle,
   PageTitleProps,
 } from '@/components';
-import {
-  FinancialScorecardFormSchemaType,
-  financialScorecardFormSchema,
-} from '@/components/FinancialScorecard/FinancialScorecard.schema';
-import { Modal, NumberOfPeriodsOptions } from '@/constants';
-import { useDebounce, useFinancialScorecard, useModal } from '@/hooks';
-import { CalculatorsFinancialScorecardEnumsPeriodType } from '@/types/enums';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { Modal } from '@/constants';
+import { useFinancialScorecardForm, useModal } from '@/hooks';
 import { DeleteOutline } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
-import { getYear } from 'date-fns';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { useCallback, useMemo } from 'react';
+import { FormProvider } from 'react-hook-form';
 
 export const FinancialScorecard = () => {
-  const [formState, setFormState] = useState<FinancialScorecardFormSchemaType>();
-
-  const debouncedFormState = useDebounce(formState, 100);
-
-  const methods = useForm<FinancialScorecardFormSchemaType>({
-    resolver: zodResolver(financialScorecardFormSchema),
-    defaultValues: {
-      description: '',
-      periodType: CalculatorsFinancialScorecardEnumsPeriodType.Financial,
-      numberOfPeriods: NumberOfPeriodsOptions[0],
-      toYear: getYear(new Date()).toString(),
-      periods: [],
-    },
-    mode: 'onChange',
-  });
-
-  const { watch, handleSubmit } = methods;
-
-  const { data } = useFinancialScorecard(debouncedFormState);
+  const { methods } = useFinancialScorecardForm();
 
   const [setOpen, setClose, isOpen] = useModal(Modal.FinancialScorecardDelete);
 
@@ -63,16 +37,6 @@ export const FinancialScorecard = () => {
     ];
   }, []);
 
-  useEffect(() => {
-    const formWatch = watch(() => {
-      handleSubmit((values) => {
-        setFormState(values);
-      });
-    });
-
-    return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit]);
-
   return (
     <PageContainer>
       <PageHeader>
@@ -80,10 +44,7 @@ export const FinancialScorecard = () => {
       </PageHeader>
       <PageContent>
         <FormProvider {...methods}>
-          <Stack spacing={2}>
-            <FinancialScorecardDescription />
-            <FinancialScorecardTable scorecardData={data} />
-          </Stack>
+          <FinancialScorecardForm />
         </FormProvider>
       </PageContent>
 

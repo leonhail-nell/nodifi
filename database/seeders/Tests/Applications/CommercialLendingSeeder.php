@@ -98,15 +98,16 @@ class CommercialLendingSeeder extends Seeder
                 ->create()
         );
 
-        $keyContact = $application->people()->save(Person::factory()
-            ->create([
-                'first_name' => 'Gary',
-                'middle_name' => '',
-                'last_name' => 'Smith',
-                'mobile_phone' => '0400000000',
-                'email' => 'gary.smith@smithscaffolding.com',
-                'commercial_role' => 'Director',
-            ])
+        $keyContact = $application->people()->save(
+            Person::factory()
+                ->create([
+                    'first_name' => 'Gary',
+                    'middle_name' => '',
+                    'last_name' => 'Smith',
+                    'mobile_phone' => '0400000000',
+                    'email' => 'gary.smith@smithscaffolding.com',
+                    'commercial_role' => 'Director',
+                ])
         );
 
         $keyContact->occupancies()->save($keyContactOccupancy);
@@ -118,15 +119,16 @@ class CommercialLendingSeeder extends Seeder
             ->save();
 
         // Key Contact 2.
-        $keyContact2 = $application->people()->save(Person::factory()
-            ->create([
-                'first_name' => 'Jenny',
-                'middle_name' => '',
-                'last_name' => 'Smith',
-                'mobile_phone' => '0400000000',
-                'email' => 'jenny.smith@smithscaffolding.com',
-                'commercial_role' => 'Director',
-            ])
+        $keyContact2 = $application->people()->save(
+            Person::factory()
+                ->create([
+                    'first_name' => 'Jenny',
+                    'middle_name' => '',
+                    'last_name' => 'Smith',
+                    'mobile_phone' => '0400000000',
+                    'email' => 'jenny.smith@smithscaffolding.com',
+                    'commercial_role' => 'Director',
+                ])
         );
 
         AddApplicationPart::make($application)
@@ -349,6 +351,8 @@ class CommercialLendingSeeder extends Seeder
                 businessName: 'Smith Scaffolding Pty Ltd',
                 businessId: $primaryBorrower->id,
                 numberOfPeriods: '4',
+                description: 'description',
+                toYear: '2024',
                 periodType: PeriodType::Financial,
                 periods: Period::collection([
                     new Period(
@@ -485,6 +489,8 @@ class CommercialLendingSeeder extends Seeder
                 businessName: 'Smith Scaffolding Pty Ltd HR',
                 businessId: $spv1->id,
                 numberOfPeriods: '4',
+                description: 'description',
+                toYear: '2024',
                 periodType: PeriodType::Financial,
                 periods: Period::collection([
                     new Period(
@@ -622,17 +628,19 @@ class CommercialLendingSeeder extends Seeder
                 applicants: Applicant::collection([
                     ['name' => 'Gary Smith', 'applicantType' => ApplicantType::People],
                 ]),
-                assets: Asset::collection([
-                    new Asset(
-                        category: AssetCategory::Property,
-                        description: 'Owner occupied home.',
-                        amount: Money::make(878_000),
-                    ),
-                    new Asset(
-                        category: AssetCategory::CashInBank,
-                        description: 'Gary keeps "rainy day" savings.',
-                        amount: Money::make(103_121),
-                    )]
+                assets: Asset::collection(
+                    [
+                        new Asset(
+                            category: AssetCategory::Property,
+                            description: 'Owner occupied home.',
+                            amount: Money::make(878_000),
+                        ),
+                        new Asset(
+                            category: AssetCategory::CashInBank,
+                            description: 'Gary keeps "rainy day" savings.',
+                            amount: Money::make(103_121),
+                        ),
+                    ]
                 ),
                 liabilities: Liability::collection([
                     new Liability(

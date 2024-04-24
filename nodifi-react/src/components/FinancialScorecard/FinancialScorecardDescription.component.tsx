@@ -1,21 +1,35 @@
 import { NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '@/constants';
+import { useExistingBusinesses } from '@/hooks';
 import { CalculatorsFinancialScorecardEnumsPeriodType } from '@/types/enums';
 import { generateYearOptions } from '@/utils';
-import { Autocomplete, MenuItem, Select, SelectChangeEvent, TextField } from '@mui/material';
+import { Autocomplete, ListItem, ListItemText, TextField, createFilterOptions } from '@mui/material';
 import { addYears, format } from 'date-fns';
-import { useCallback, useEffect } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 import { FieldWrapper } from '../Forms';
 import { LayoutGrid, LayoutGridItem } from '../common';
 import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
+const ExistingBusinessOption = memo(
+  ({ option, ...props }: { option: App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData }) => (
+    <ListItem {...props} disablePadding>
+      <ListItemText primary={option.name} />
+    </ListItem>
+  )
+);
+
 export const FinancialScorecardDescription = () => {
+  const { application } = useParams();
+
+  const { data: businessOptions } = useExistingBusinesses(application);
+
   const {
     control,
     formState: { errors },
     register,
     getValues,
-  } = useFormContext<FinancialScorecardFormSchemaType>();
+  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
   const {
     fields: periods,
@@ -24,17 +38,19 @@ export const FinancialScorecardDescription = () => {
     update: updatePeriodField,
   } = useFieldArray({
     control,
-    name: 'periods',
+    name: 'input.periods',
   });
 
   const toYearOptions = generateYearOptions();
 
+  const filter = createFilterOptions<App.ApplicationForms.RoleTree.Data.Responses.BusinessEntityData>();
+
   const updatePeriodFieldAtIndex = useCallback(
     ({ toYear, numberOfPeriods }: { toYear?: string; numberOfPeriods?: string }) => {
       const startYear =
-        Number(toYear || getValues('toYear')) - Number(numberOfPeriods || getValues('numberOfPeriods')) + 1;
+        Number(toYear || getValues('input.toYear')) - Number(numberOfPeriods || getValues('input.numberOfPeriods')) + 1;
 
-      getValues('periods').forEach((_, index) => {
+      getValues('input.periods').forEach((_, index) => {
         updatePeriodField(index, {
           ...defaultFinancialScorecardItem,
           year: format(addYears(startYear.toString(), index), 'yyyy'),
@@ -45,8 +61,8 @@ export const FinancialScorecardDescription = () => {
   );
 
   const handleNumberOfPeriods = useCallback(
-    (event: SelectChangeEvent<string>) => {
-      Array.from({ length: Number(event.target.value) - getValues('periods').length }, () => {
+    (value: string | null) => {
+      Array.from({ length: Number(value) - getValues('input.periods').length }, () => {
         appendPeriodField(
           {
             ...defaultFinancialScorecardItem,
@@ -57,27 +73,27 @@ export const FinancialScorecardDescription = () => {
         );
       });
 
-      if (getValues('periods').length > Number(event.target.value)) {
-        Array.from({ length: periods.length - Number(event.target.value) }, (_, index) => {
+      if (getValues('input.periods').length > Number(value)) {
+        Array.from({ length: periods.length - Number(value) }, (_, index) => {
           removePeriodField(periods.length - index - 1);
         });
       }
 
-      updatePeriodFieldAtIndex({ numberOfPeriods: event.target.value });
+      updatePeriodFieldAtIndex({ numberOfPeriods: value || '1' });
     },
     [appendPeriodField, removePeriodField, updatePeriodFieldAtIndex, getValues, periods.length]
   );
 
   const handleToYear = useCallback(
-    (event: SelectChangeEvent<string>) => {
-      updatePeriodFieldAtIndex({ toYear: event.target.value });
+    (value: string | null) => {
+      updatePeriodFieldAtIndex({ toYear: value || format(new Date(), 'yyyy') });
     },
     [updatePeriodFieldAtIndex]
   );
 
   useEffect(() => {
-    if (getValues('periods').length === 0) {
-      Array.from({ length: Number(getValues('numberOfPeriods')) - periods.length }, () => {
+    if (getValues('input.periods').length === 0) {
+      Array.from({ length: Number(getValues('input.numberOfPeriods')) - periods.length }, () => {
         appendPeriodField(defaultFinancialScorecardItem);
       });
     }
@@ -85,26 +101,61 @@ export const FinancialScorecardDescription = () => {
 
   return (
     <LayoutGrid spacing={2} breakPoints={{ xs: 12, md: 4 }}>
+      {!!application && (
+        <LayoutGridItem breakPoints={{ xs: 12 }}>
+          <FieldWrapper
+            fieldId={'existingBusiness'}
+            label={'Entity'}
+            error={!!errors.input?.businessId}
+            errorMessage={errors.input?.businessId?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'input.businessId'}
+                render={({ field: { value, onChange, ref, ...field } }) => (
+                  <Autocomplete
+                    id={'existingBusiness'}
+                    getOptionLabel={(option) => option.name}
+                    isOptionEqualToValue={(option, value) => option.id === value.id}
+                    value={businessOptions?.find((business) => business.id === value) ?? null}
+                    onChange={(_, selected) => {
+                      onChange(selected?.id ?? '');
+                    }}
+                    renderOption={(props, option) => (
+                      <ExistingBusinessOption key={option.id} {...props} option={option} />
+                    )}
+                    options={businessOptions || []}
+                    {...field}
+                    filterOptions={(options, params) => filter(options, params)}
+                    renderInput={(params) => <TextField {...params} error={error} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+        </LayoutGridItem>
+      )}
+
       <LayoutGridItem breakPoints={{ xs: 12 }}>
         <FieldWrapper
-          fieldId="description"
+          fieldId="input.description"
           label="Description"
-          error={!!errors.description}
-          errorMessage={errors.description?.message}
+          error={!!errors.input?.description}
+          errorMessage={errors.input?.description?.message}
           renderField={(error) => (
-            <TextField error={error} id={'description'} {...register('description')} multiline rows={2} />
+            <TextField error={error} id={'description'} {...register('input.description')} multiline rows={2} />
           )}
         />
       </LayoutGridItem>
       <FieldWrapper
         fieldId="financialPeriodType"
         label="Financial Period Type"
-        error={!!errors.periodType}
-        errorMessage={errors.periodType?.message}
+        error={!!errors.input?.periodType}
+        errorMessage={errors.input?.periodType?.message}
         renderField={(error) => (
           <Controller
             control={control}
-            name="periodType"
+            name="input.periodType"
             render={({ field: { ref, onChange, value, ...field } }) => (
               <Autocomplete
                 id="financialPeriodType"
@@ -120,39 +171,50 @@ export const FinancialScorecardDescription = () => {
       <FieldWrapper
         fieldId="numberOfPeriods"
         label={'Number of Financial Periods'}
-        error={!!errors.numberOfPeriods}
-        errorMessage={errors.numberOfPeriods?.message}
+        error={!!errors.input?.numberOfPeriods}
+        errorMessage={errors.input?.numberOfPeriods?.message}
         renderField={(error) => (
-          <Select
-            id="numberOfPeriods"
-            error={error}
-            {...register('numberOfPeriods')}
-            defaultValue={'1'}
-            onChange={handleNumberOfPeriods}
-          >
-            {NumberOfPeriodsOptions.map((item) => (
-              <MenuItem value={item}>{item}</MenuItem>
-            ))}
-          </Select>
+          <Controller
+            control={control}
+            name={'input.numberOfPeriods'}
+            render={({ field: { value, onChange, ref, ...field } }) => (
+              <Autocomplete
+                id="numberOfPeriods"
+                onChange={(_, selected) => {
+                  handleNumberOfPeriods(selected);
+                  onChange(selected);
+                }}
+                value={NumberOfPeriodsOptions.find((period) => period === value)}
+                options={NumberOfPeriodsOptions}
+                renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+              />
+            )}
+          />
         )}
       />
       <FieldWrapper
         fieldId="toYear"
         label="To Year"
-        error={!!errors.toYear}
-        errorMessage={errors.toYear?.message}
+        error={!!errors.input?.toYear}
+        errorMessage={errors.input?.toYear?.message}
         renderField={(error) => (
-          <Select
-            id="toYear"
-            error={error}
-            {...register('toYear')}
-            defaultValue={format(new Date(), 'yyyy')}
-            onChange={handleToYear}
-          >
-            {toYearOptions.map((item) => (
-              <MenuItem value={item}>{item}</MenuItem>
-            ))}
-          </Select>
+          <Controller
+            control={control}
+            name={'input.toYear'}
+            render={({ field: { value, onChange, ref, ...field } }) => (
+              <Autocomplete
+                id="toYear"
+                defaultValue={format(new Date(), 'yyyy')}
+                onChange={(_, selected) => {
+                  handleToYear(selected);
+                  onChange(selected);
+                }}
+                value={toYearOptions.find((year) => year === value)}
+                options={toYearOptions}
+                renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+              />
+            )}
+          />
         )}
       />
     </LayoutGrid>

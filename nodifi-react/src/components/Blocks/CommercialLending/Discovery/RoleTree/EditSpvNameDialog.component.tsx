@@ -27,29 +27,23 @@ export const EditSpvNameDialog = ({ title, purpose, actions, onClose, ...rest }:
   const revalidator = useRevalidator();
 
   const handleSave = () => {
-    handleSubmit(
-      (data) => {
-        updateSpv.mutate(
-          { application, spv: structure, purpose: data.purpose },
-          {
-            onSuccess: () => {
-              revalidator.revalidate();
-            },
-            onError: () => {
-              notifications.addNotification({
-                description: 'Error updating single purpose vehicle purpose',
-                severity: 'error',
-              });
-            },
-          }
-        );
-        onClose();
-      },
-      (errors) => {
-        // TODO: Remove after integration has been tested
-        console.log('EditSpvPurposeDialog errors', errors);
-      }
-    )();
+    handleSubmit((data) => {
+      updateSpv.mutate(
+        { application, spv: structure, purpose: data.purpose },
+        {
+          onSuccess: () => {
+            revalidator.revalidate();
+          },
+          onError: () => {
+            notifications.addNotification({
+              description: 'Error updating single purpose vehicle purpose',
+              severity: 'error',
+            });
+          },
+        }
+      );
+      onClose();
+    })();
   };
 
   return (

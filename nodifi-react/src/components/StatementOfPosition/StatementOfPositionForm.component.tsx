@@ -28,12 +28,9 @@ export const StatementOfPositionForm = () => {
 
   useEffect(() => {
     const formWatch = watch(() => {
-      handleSubmit(
-        (values) => {
-          setFormState(values);
-        },
-        (error) => console.log('hook form error: ', error)
-      )();
+      handleSubmit((values) => {
+        setFormState(values);
+      })();
     });
 
     return () => formWatch.unsubscribe();

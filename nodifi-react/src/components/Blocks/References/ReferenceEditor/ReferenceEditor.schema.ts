@@ -1,6 +1,6 @@
 import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@/types/enums';
 import { businessNameRequiredAndExists } from '@/utils/References';
-import { isValidAustralianPhoneNumber } from '@/utils/common/validation';
+import { isValidAustralianPhoneNumber } from '@/utils/common/isValidAustralianPhoneNumber';
 import { z } from 'zod';
 
 export const baseReferenceEditorSchema = z.object({

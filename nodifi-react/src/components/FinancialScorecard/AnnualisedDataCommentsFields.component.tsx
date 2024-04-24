@@ -22,13 +22,13 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           </Stack>
           <FieldWrapper
             fieldId={`periods.${currentPeriodIndex}.comments.price`}
-            error={!!errors.periods?.[currentPeriodIndex]?.comments?.price}
-            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.price?.message}
+            error={!!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.price}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.price?.message}
             renderField={(error) => (
               <TextField
                 error={error}
                 id={'comments.price'}
-                {...register(`periods.${currentPeriodIndex}.comments.price`)}
+                {...register(`periods.${currentPeriodIndex}.annualisationCommentary.variations.price`)}
                 placeholder="Comments"
                 multiline
                 rows={2}
@@ -44,13 +44,13 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           </Stack>
           <FieldWrapper
             fieldId={`periods.${currentPeriodIndex}.comments.cogs`}
-            error={!!errors.periods?.[currentPeriodIndex]?.comments?.cogs}
-            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.cogs?.message}
+            error={!!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.cogs}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.cogs?.message}
             renderField={(error) => (
               <TextField
                 error={error}
                 id={'comments.cogs'}
-                {...register(`periods.${currentPeriodIndex}.comments.cogs`)}
+                {...register(`periods.${currentPeriodIndex}.annualisationCommentary.variations.cogs`)}
                 placeholder="Comments"
                 multiline
                 rows={2}
@@ -66,13 +66,13 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           </Stack>
           <FieldWrapper
             fieldId="comments.overheads"
-            error={!!errors.periods?.[currentPeriodIndex]?.comments?.overheads}
-            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.overheads?.message}
+            error={!!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.overheads}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.overheads?.message}
             renderField={(error) => (
               <TextField
                 error={error}
                 id={'comments.overheads'}
-                {...register(`periods.${currentPeriodIndex}.comments.overheads`)}
+                {...register(`periods.${currentPeriodIndex}.annualisationCommentary.variations.overheads`)}
                 placeholder="Comments"
                 multiline
                 rows={2}
@@ -88,13 +88,13 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           </Stack>
           <FieldWrapper
             fieldId="comments.sales"
-            error={!!errors.periods?.[currentPeriodIndex]?.comments?.sales}
-            errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.sales?.message}
+            error={!!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.sales}
+            errorMessage={errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.variations?.sales?.message}
             renderField={(error) => (
               <TextField
                 error={error}
                 id={'comments.sales'}
-                {...register(`periods.${currentPeriodIndex}.comments.sales`)}
+                {...register(`periods.${currentPeriodIndex}.annualisationCommentary.variations.sales`)}
                 placeholder="Comments"
                 multiline
                 rows={2}
@@ -117,13 +117,21 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           <Stack spacing={1}>
             <FieldWrapper
               fieldId="comments.termsOfTradeCreditorsDays"
-              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditorsDays}
-              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditorsDays?.message}
+              error={
+                !!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.creditorTermsOfTrade
+                  ?.days
+              }
+              errorMessage={
+                errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.creditorTermsOfTrade?.days
+                  ?.message
+              }
               renderField={(error) => (
                 <TextField
                   error={error}
                   id={'comments.termsOfTradeCreditorsDays'}
-                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeCreditorsDays`)}
+                  {...register(
+                    `periods.${currentPeriodIndex}.annualisationCommentary.balanceSheet.creditorTermsOfTrade.days`
+                  )}
                   placeholder="0"
                   inputProps={{
                     sx: { textAlign: 'right', '&::placeholder': { textAlign: 'right' } },
@@ -134,13 +142,21 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
             />
             <FieldWrapper
               fieldId="comments.termsOfTradeCreditors"
-              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditors}
-              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeCreditors?.message}
+              error={
+                !!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.creditorTermsOfTrade
+                  ?.comments
+              }
+              errorMessage={
+                errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.creditorTermsOfTrade
+                  ?.comments?.message
+              }
               renderField={(error) => (
                 <TextField
                   error={error}
                   id={'comments.termsOfTradeCreditors'}
-                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeCreditors`)}
+                  {...register(
+                    `periods.${currentPeriodIndex}.annualisationCommentary.balanceSheet.creditorTermsOfTrade.comments`
+                  )}
                   placeholder="Comments"
                   multiline
                   rows={2}
@@ -158,13 +174,20 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           <Stack spacing={1}>
             <FieldWrapper
               fieldId="comments.termsOfTradeDebitorsDays"
-              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitorsDays}
-              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitorsDays?.message}
+              error={
+                !!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.debitorTermsOfTrade?.days
+              }
+              errorMessage={
+                errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.debitorTermsOfTrade?.days
+                  ?.message
+              }
               renderField={(error) => (
                 <TextField
                   error={error}
                   id={'comments.termsOfTradeDebitorsDays'}
-                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeDebitorsDays`)}
+                  {...register(
+                    `periods.${currentPeriodIndex}.annualisationCommentary.balanceSheet.debitorTermsOfTrade.days`
+                  )}
                   placeholder="0"
                   inputProps={{ sx: { textAlign: 'right', '&::placeholder': { textAlign: 'right' } } }}
                   InputProps={{ endAdornment: <InputAdornment position="end">Days</InputAdornment> }}
@@ -173,13 +196,21 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
             />
             <FieldWrapper
               fieldId="comments.termsOfTradeDebitors"
-              error={!!errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitors}
-              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.termsOfTradeDebitors?.message}
+              error={
+                !!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.debitorTermsOfTrade
+                  ?.comments
+              }
+              errorMessage={
+                errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.debitorTermsOfTrade
+                  ?.comments?.message
+              }
               renderField={(error) => (
                 <TextField
                   error={error}
                   id={'comments.termsOfTradeDebitors'}
-                  {...register(`periods.${currentPeriodIndex}.comments.termsOfTradeDebitors`)}
+                  {...register(
+                    `periods.${currentPeriodIndex}.annualisationCommentary.balanceSheet.debitorTermsOfTrade.comments`
+                  )}
                   placeholder="Comments"
                   multiline
                   rows={2}
@@ -197,13 +228,20 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           <Stack spacing={1}>
             <FieldWrapper
               fieldId="comments.inventoryTurnoverDays"
-              error={!!errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnoverDays}
-              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnoverDays?.message}
+              error={
+                !!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.inventoryTurnover?.days
+              }
+              errorMessage={
+                errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.inventoryTurnover?.days
+                  ?.message
+              }
               renderField={(error) => (
                 <TextField
                   error={error}
                   id={'comments.inventoryTurnoverDays'}
-                  {...register(`periods.${currentPeriodIndex}.comments.inventoryTurnoverDays`)}
+                  {...register(
+                    `periods.${currentPeriodIndex}.annualisationCommentary.balanceSheet.inventoryTurnover.days`
+                  )}
                   placeholder="0"
                   inputProps={{ sx: { textAlign: 'right', '&::placeholder': { textAlign: 'right' } } }}
                   InputProps={{ endAdornment: <InputAdornment position="end">Days</InputAdornment> }}
@@ -212,13 +250,21 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
             />
             <FieldWrapper
               fieldId="comments.inventoryTurnover"
-              error={!!errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnover}
-              errorMessage={errors.periods?.[currentPeriodIndex]?.comments?.inventoryTurnover?.message}
+              error={
+                !!errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.inventoryTurnover
+                  ?.comments
+              }
+              errorMessage={
+                errors.periods?.[currentPeriodIndex]?.annualisationCommentary?.balanceSheet?.inventoryTurnover?.comments
+                  ?.message
+              }
               renderField={(error) => (
                 <TextField
                   error={error}
                   id={'comments.inventoryTurnover'}
-                  {...register(`periods.${currentPeriodIndex}.comments.inventoryTurnover`)}
+                  {...register(
+                    `periods.${currentPeriodIndex}.annualisationCommentary.balanceSheet.inventoryTurnover.comments`
+                  )}
                   placeholder="Comments"
                   multiline
                   rows={2}

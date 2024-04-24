@@ -174,6 +174,16 @@ export const ConsolidatedGroupOverview = () => {
             >
               Configure Summarised Financials
             </Button>
+
+            <Button
+              color={'inherit'}
+              variant={'light'}
+              startIcon={<Settings />}
+              sx={{ minWidth: 280, justifyContent: 'start' }}
+              onClick={openConfigureSummarisedFinancials}
+            >
+              Configure Summarised Financials
+            </Button>
           </Stack>
         </Stack>
       </PageContent>

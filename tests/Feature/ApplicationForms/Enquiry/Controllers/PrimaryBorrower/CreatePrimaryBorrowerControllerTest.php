@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\People\Controllers;
 
 use App\ApplicationForms\Data\Responses\BusinessData;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -53,21 +55,26 @@ describe('the update primary borrower controller endpoint', function () {
         postJson(
             route('api.v2.applications.forms.enquiry.business.store', [
                 'application' => $this->application->guid,
-            ]), [
+            ]),
+            [
                 'entityType' => null,
-            ], $this->authenticateAsActor()
+            ],
+            $this->authenticateAsActor()
         )
             ->assertBadRequest();
     });
 
     it('creates a primary business record with only some fields provided', function () {
+        Event::fake();
         postJson(
             route('api.v2.applications.forms.enquiry.business.store', [
                 'application' => $this->application->guid,
-            ]), [
+            ]),
+            [
                 'entityType' => BusinessKind::company(),
                 'legalEntityName' => 'Gilly Industries',
-            ], $this->authenticateAsActor()
+            ],
+            $this->authenticateAsActor()
         )
             ->assertCreated()
             ->tap(function ($response) {
@@ -78,13 +85,16 @@ describe('the update primary borrower controller endpoint', function () {
                     ->and(Business::latest()->first())
                     ->business_legal_name->toBe('Gilly Industries');
             });
+
+        Event::assertDispatched(BusinessAddedToRoleTree::class);
     });
 
     it('creates a primary business record with all fields on the request', function () {
         postJson(
             route('api.v2.applications.forms.enquiry.business.store', [
                 'application' => $this->application->guid,
-            ]), [
+            ]),
+            [
                 'entityType' => BusinessKind::company(),
                 'industry' => AnzsicDescription::AdultCommunityAndOtherEducationNec->value,
                 'abn' => '49109875756',
@@ -103,7 +113,8 @@ describe('the update primary borrower controller endpoint', function () {
                     'postcode' => '5037',
                     'state' => State::southAustralia(),
                 ],
-            ], $this->authenticateAsActor()
+            ],
+            $this->authenticateAsActor()
         )
             ->assertCreated()
             ->tap(function ($response) {

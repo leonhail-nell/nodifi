@@ -14,22 +14,22 @@ use Spatie\LaravelData\Attributes\WithoutValidation;
 class Period extends Data
 {
     #[WithoutValidation]
-    public Money $grossMargin;
+    public readonly Money $grossMargin;
 
     #[WithoutValidation]
-    public Money $netProfitAfterTax;
+    public readonly Money $netProfitAfterTax;
 
     #[WithoutValidation]
-    public Money $ebitdao;
+    public readonly Money $ebitdao;
 
     #[WithoutValidation]
-    public float $numberOfDays;
+    public readonly float $numberOfDays;
 
     #[WithoutValidation]
-    public Money $operatingExpenses;
+    public readonly Money $operatingExpenses;
 
     #[WithoutValidation]
-    public CashRatio $cashRatio;
+    public readonly CashRatio $cashRatio;
 
     public function __construct(
         public string $year,
@@ -53,7 +53,7 @@ class Period extends Data
         $this->ebitdao = $this->ebitdao();
         $this->numberOfDays = $this->numberOfDays();
         $this->operatingExpenses = $this->operatingExpenses();
-        $this->cashRatio = CashRatio::fromPeriod($this);
+        $this->cashRatio = CashRatio::from($this);
 
         if ($this->dataType !== DataType::Annualised) {
             $this->annualisationCommentary = null;

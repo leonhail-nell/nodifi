@@ -147,11 +147,6 @@ export const CommercialLendingNodeBusinessNavigationItems = [
     title: 'Financial Analysis',
     icon: AnalyticsOutlined,
   },
-  // {
-  //   route: 'documents',
-  //   title: 'Documents',
-  //   icon: FolderOpenOutlined,
-  // },
 ];
 
 export const CommercialLendingNodePeopleNavigationItems = [
@@ -160,26 +155,6 @@ export const CommercialLendingNodePeopleNavigationItems = [
     title: 'Details',
     icon: BusinessOutlined,
   },
-  // {
-  //   route: 'assets-liabilities',
-  //   title: 'Assets & Liabilties',
-  //   icon: HouseOutlined,
-  // },
-  // {
-  //   route: 'general-expenses',
-  //   title: 'General Expenses',
-  //   icon: ReceiptOutlined,
-  // },
-  // {
-  //   route: 'relationships',
-  //   title: 'Relationships',
-  //   icon: AccountTreeOutlined,
-  // },
-  // {
-  //   route: 'documents',
-  //   title: 'Documents',
-  //   icon: FolderOpenOutlined,
-  // },
 ];
 
 export const filterForBusiness = (node: string, navigationItems: ListItemType[]) => {

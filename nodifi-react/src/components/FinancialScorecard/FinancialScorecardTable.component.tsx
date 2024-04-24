@@ -1,7 +1,6 @@
 import { AnnualiseDataDrawer, AnnualisedDataCommentsDrawer, CurrencyField, FieldWrapper } from '@/components';
 import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { ScorecardData } from '@/types';
 import { CalculatorsFinancialScorecardEnumsDataType } from '@/types/enums';
 import { formatCurrency } from '@/utils';
 import {
@@ -21,7 +20,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
 export interface FinancialScorecardTableProps {
-  scorecardData?: ScorecardData;
+  scorecardData?: App.Calculators.FinancialScorecard.Data.Scorecard;
 }
 
 export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTableProps) => {
@@ -34,16 +33,16 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
     getValues,
     setValue,
     formState: { errors },
-  } = useFormContext<FinancialScorecardFormSchemaType>();
+  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
   const [setCommentsOpen, closeComments, isCommentsOpen] = useModal(Modal.FinancialScorecardComments);
   const [setAnnualiseDataOpen, closeAnnualiseData, isAnnualiseDataOpen] = useModal(
     Modal.FinancialScorecardAnnualiseData
   );
 
-  const periods = getValues('periods');
+  const periods = getValues('input.periods');
 
-  const allPeriods = watch('periods');
+  const allPeriods = watch('input.periods');
 
   const handleAnnualiseDataDrawerOpen = useCallback(
     (index: number) => {
@@ -90,28 +89,30 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`data-type-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.dataType`}
-                  error={!!errors.periods?.[index]?.dataType}
-                  errorMessage={errors.periods?.[index]?.dataType?.message}
+                  error={!!errors.input?.periods?.[index]?.dataType}
+                  errorMessage={errors.input?.periods?.[index]?.dataType?.message}
                   renderField={(error) => (
                     <Controller
                       control={control}
-                      name={`periods.${index}.dataType`}
+                      name={`input.periods.${index}.dataType`}
                       render={({ field: { ref, onChange, value, ...field } }) => (
                         <Autocomplete
-                          id={`periods.${index}.dataType`}
+                          id={`input.periods.${index}.dataType`}
                           onChange={(_, data) => {
                             if (data === CalculatorsFinancialScorecardEnumsDataType.Interim) {
-                              setValue(`periods.${index}.numberOfMonths`, '6');
+                              setValue(`input.periods.${index}.numberOfMonths`, '6');
                             }
 
                             if (data === CalculatorsFinancialScorecardEnumsDataType.Annualised) {
-                              setValue(`periods.${index}.numberOfMonths`, '12');
+                              setValue(`input.periods.${index}.numberOfMonths`, '12');
                             }
 
                             onChange(data);
                           }}
                           value={value ?? null}
-                          options={Object.values(CalculatorsFinancialScorecardEnumsDataType)}
+                          options={Object.values(CalculatorsFinancialScorecardEnumsDataType).filter(
+                            (type) => type !== CalculatorsFinancialScorecardEnumsDataType.Annualised
+                          )}
                           renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                         />
                       )}
@@ -129,14 +130,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                 {allPeriods?.[index]?.dataType === CalculatorsFinancialScorecardEnumsDataType.Interim ? (
                   <Stack direction={'row'} spacing={2} justifyContent={'center'}>
                     <FieldWrapper
-                      fieldId={`periods.${index}.numberOfMonths`}
-                      error={!!errors.periods?.[index]?.numberOfMonths}
-                      errorMessage={errors.periods?.[index]?.numberOfMonths?.message}
+                      fieldId={`input.periods.${index}.numberOfMonths`}
+                      error={!!errors.input?.periods?.[index]?.numberOfMonths}
+                      errorMessage={errors.input?.periods?.[index]?.numberOfMonths?.message}
                       renderField={(error) => (
                         <TextField
-                          id={`periods.${index}.numberOfMonths`}
+                          id={`input.periods.${index}.numberOfMonths`}
                           error={error}
-                          {...register(`periods.${index}.numberOfMonths`)}
+                          {...register(`input.periods.${index}.numberOfMonths`)}
                         />
                       )}
                       disableHelperText
@@ -154,16 +155,16 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                   </Stack>
                 ) : (
                   <FieldWrapper
-                    fieldId={`periods.${index}.numberOfMonths`}
-                    error={!!errors.periods?.[index]?.numberOfMonths}
-                    errorMessage={errors.periods?.[index]?.numberOfMonths?.message}
+                    fieldId={`input.periods.${index}.numberOfMonths`}
+                    error={!!errors.input?.periods?.[index]?.numberOfMonths}
+                    errorMessage={errors.input?.periods?.[index]?.numberOfMonths?.message}
                     renderField={(error) => (
                       <TextField
-                        id={`periods.${index}.numberOfMonths`}
+                        id={`input.periods.${index}.numberOfMonths`}
                         error={error}
-                        {...register(`periods.${index}.numberOfMonths`)}
+                        {...register(`input.periods.${index}.numberOfMonths`)}
                         disabled={
-                          getValues(`periods.${index}.dataType`) ===
+                          getValues(`input.periods.${index}.dataType`) ===
                           CalculatorsFinancialScorecardEnumsDataType.Annualised
                         }
                       />
@@ -186,14 +187,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`operating-revenue-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.operatingRevenue`}
-                  error={!!errors.periods?.[index]?.operatingRevenue}
-                  errorMessage={errors.periods?.[index]?.operatingRevenue?.message}
+                  fieldId={`input.periods.${index}.operatingRevenue`}
+                  error={!!errors.input?.periods?.[index]?.operatingRevenue}
+                  errorMessage={errors.input?.periods?.[index]?.operatingRevenue?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.operatingRevenue`}
-                      name={`periods.${index}.operatingRevenue`}
+                      id={`input.periods.${index}.operatingRevenue`}
+                      name={`input.periods.${index}.operatingRevenue`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -209,14 +210,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`cost-of-goods-sold-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.costOfGoodsSold`}
-                  error={!!errors.periods?.[index]?.costOfGoodsSold}
-                  errorMessage={errors.periods?.[index]?.costOfGoodsSold?.message}
+                  fieldId={`input.periods.${index}.costOfGoodsSold`}
+                  error={!!errors.input?.periods?.[index]?.costOfGoodsSold}
+                  errorMessage={errors.input?.periods?.[index]?.costOfGoodsSold?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.costOfGoodsSold`}
-                      name={`periods.${index}.costOfGoodsSold`}
+                      id={`input.periods.${index}.costOfGoodsSold`}
+                      name={`input.periods.${index}.costOfGoodsSold`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -242,10 +243,10 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <Typography variant="body2">Net Profit Before Tax</Typography>
             </TableCell>
             {periods.map((_, index) => (
-              <TableCell>
+              <TableCell key={`net-profit-before-tax-${index}`}>
                 <CurrencyField
                   control={control}
-                  name={`periods.${index}.netProfitBeforeTax`}
+                  name={`input.periods.${index}.netProfitBeforeTax`}
                   value={scorecardData?.periods?.[index]?.netProfitBeforeTax.currency || null}
                   placeholder="0"
                   decimalScale={0}
@@ -266,14 +267,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`tax-paid-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.taxPaid`}
-                  error={!!errors.periods?.[index]?.taxPaid}
-                  errorMessage={errors.periods?.[index]?.taxPaid?.message}
+                  fieldId={`input.periods.${index}.taxPaid`}
+                  error={!!errors.input?.periods?.[index]?.taxPaid}
+                  errorMessage={errors.input?.periods?.[index]?.taxPaid?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.taxPaid`}
-                      name={`periods.${index}.taxPaid`}
+                      id={`input.periods.${index}.taxPaid`}
+                      name={`input.periods.${index}.taxPaid`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -300,13 +301,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`interest-paid-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.interestPaid`}
-                  error={!!errors.periods?.[index]?.interestPaid}
-                  errorMessage={errors.periods?.[index]?.interestPaid?.message}
+                  error={!!errors.input?.periods?.[index]?.interestPaid}
+                  errorMessage={errors.input?.periods?.[index]?.interestPaid?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.interestPaid`}
-                      name={`periods.${index}.interestPaid`}
+                      id={`input.periods.${index}.interestPaid`}
+                      name={`input.periods.${index}.interestPaid`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -323,13 +324,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`depreciation-and-amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.decpriciationAmount`}
-                  error={!!errors.periods?.[index]?.depreciationAmount}
-                  errorMessage={errors.periods?.[index]?.depreciationAmount?.message}
+                  error={!!errors.input?.periods?.[index]?.depreciationAmount}
+                  errorMessage={errors.input?.periods?.[index]?.depreciationAmount?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.depreciationAmount`}
-                      name={`periods.${index}.depreciationAmount`}
+                      id={`input.periods.${index}.depreciationAmount`}
+                      name={`input.periods.${index}.depreciationAmount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -346,13 +347,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`total-income-expense-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.totalIncomeExpenseAdjustments`}
-                  error={!!errors.periods?.[index]?.totalIncomeExpenseAdjustments}
-                  errorMessage={errors.periods?.[index]?.totalIncomeExpenseAdjustments?.message}
+                  error={!!errors.input?.periods?.[index]?.totalIncomeExpenseAdjustments}
+                  errorMessage={errors.input?.periods?.[index]?.totalIncomeExpenseAdjustments?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.totalIncomeExpenseAdjustments`}
-                      name={`periods.${index}.totalIncomeExpenseAdjustments`}
+                      id={`input.periods.${index}.totalIncomeExpenseAdjustments`}
+                      name={`input.periods.${index}.totalIncomeExpenseAdjustments`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -369,13 +370,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`owners-salary-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.ownersSalaryAdjustments`}
-                  error={!!errors.periods?.[index]?.ownersSalaryAdjustments}
-                  errorMessage={errors.periods?.[index]?.ownersSalaryAdjustments?.message}
+                  error={!!errors.input?.periods?.[index]?.ownersSalaryAdjustments}
+                  errorMessage={errors.input?.periods?.[index]?.ownersSalaryAdjustments?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.ownersSalaryAdjustments`}
-                      name={`periods.${index}.ownersSalaryAdjustments`}
+                      id={`input.periods.${index}.ownersSalaryAdjustments`}
+                      name={`input.periods.${index}.ownersSalaryAdjustments`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -391,14 +392,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`dividends-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.dividends`}
-                  error={!!errors.periods?.[index]?.dividends}
-                  errorMessage={errors.periods?.[index]?.dividends?.message}
+                  fieldId={`input.periods.${index}.dividends`}
+                  error={!!errors.input?.periods?.[index]?.dividends}
+                  errorMessage={errors.input?.periods?.[index]?.dividends?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.dividends`}
-                      name={`periods.${index}.dividends`}
+                      id={`input.periods.${index}.dividends`}
+                      name={`input.periods.${index}.dividends`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -441,14 +442,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`total-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.totalAssets`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.totalAssets}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.totalAssets?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.totalAssets`}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.totalAssets}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.totalAssets?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.totalAssets`}
-                      name={`periods.${index}.balanceSheet.totalAssets`}
+                      id={`input.periods.${index}.balanceSheet.totalAssets`}
+                      name={`input.periods.${index}.balanceSheet.totalAssets`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -464,14 +465,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`cash-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.cash`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.cash}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.cash?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.cash`}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.cash}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.cash?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.cash`}
-                      name={`periods.${index}.balanceSheet.cash`}
+                      id={`input.periods.${index}.balanceSheet.cash`}
+                      name={`input.periods.${index}.balanceSheet.cash`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -488,36 +489,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`accounts-receivable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.accountsReceivable`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.accountsReceivable}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.accountsReceivable?.message}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.accountsReceivable}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.accountsReceivable?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.accountsReceivable`}
-                      name={`periods.${index}.balanceSheet.accountsReceivable`}
-                      decimalScale={0}
-                      placeholder="0"
-                      error={error}
-                    />
-                  )}
-                  disableHelperText
-                />
-              </TableCell>
-            ))}
-          </TableRow>
-          <TableRow>
-            <TableCell>Accounts Receivable</TableCell>
-            {periods.map((_, index) => (
-              <TableCell key={`accounts-receivable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-                <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.accountsReceivable`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.accountsReceivable}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.accountsReceivable?.message}
-                  renderField={(error) => (
-                    <CurrencyField
-                      control={control}
-                      id={`periods.${index}.balanceSheet.accountsReceivable`}
-                      name={`periods.${index}.balanceSheet.accountsReceivable`}
+                      id={`input.periods.${index}.balanceSheet.accountsReceivable`}
+                      name={`input.periods.${index}.balanceSheet.accountsReceivable`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -534,13 +512,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`inventory-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.inventory`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.inventory}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.inventory?.message}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.inventory}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.inventory?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.inventory`}
-                      name={`periods.${index}.balanceSheet.inventory`}
+                      id={`input.periods.${index}.balanceSheet.inventory`}
+                      name={`input.periods.${index}.balanceSheet.inventory`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -556,14 +534,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`fixed-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.fixedAssets`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.fixedAssets}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.fixedAssets?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.fixedAssets`}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.fixedAssets}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.fixedAssets?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.fixedAssets`}
-                      name={`periods.${index}.balanceSheet.fixedAssets`}
+                      id={`input.periods.${index}.balanceSheet.fixedAssets`}
+                      name={`input.periods.${index}.balanceSheet.fixedAssets`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -579,14 +557,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`total-current-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.totalCurrentAssets`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.totalCurrentAssets}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.totalCurrentAssets?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.totalCurrentAssets}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.totalCurrentAssets?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.totalCurrentAssets`}
-                      name={`periods.${index}.balanceSheet.totalCurrentAssets`}
+                      id={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
+                      name={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -605,13 +583,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`total-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.totalLiabilities`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.totalLiabilities}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.totalLiabilities?.message}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.totalLiabilities}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.totalLiabilities?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.totalLiabilities`}
-                      name={`periods.${index}.balanceSheet.totalLiabilities`}
+                      id={`input.periods.${index}.balanceSheet.totalLiabilities`}
+                      name={`input.periods.${index}.balanceSheet.totalLiabilities`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -627,14 +605,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`accounts-payable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.accountsPayable`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.accountsPayable}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.accountsPayable?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.accountsPayable`}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.accountsPayable}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.accountsPayable?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.accountsPayable`}
-                      name={`periods.${index}.balanceSheet.accountsPayable`}
+                      id={`input.periods.${index}.balanceSheet.accountsPayable`}
+                      name={`input.periods.${index}.balanceSheet.accountsPayable`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -651,13 +629,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               <TableCell key={`total-current-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.totalCurrentLiabilisites`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.totalCurrentLiabilities}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.totalCurrentLiabilities?.message}
+                  error={!!errors.input?.periods?.[index]?.balanceSheet?.totalCurrentLiabilities}
+                  errorMessage={errors.input?.periods?.[index]?.balanceSheet?.totalCurrentLiabilities?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.totalCurrentLiabilities`}
-                      name={`periods.${index}.balanceSheet.totalCurrentLiabilities`}
+                      id={`input.periods.${index}.balanceSheet.totalCurrentLiabilities`}
+                      name={`input.periods.${index}.balanceSheet.totalCurrentLiabilities`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -680,14 +658,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`loans-current-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.loansCurrent`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.loansCurrent}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.loansCurrent?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.loansCurrent`}
+                  error={!!errors.input?.periods?.[index]?.lending?.currentLoans}
+                  errorMessage={errors.input?.periods?.[index]?.lending?.currentLoans?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.loansCurrent`}
-                      name={`periods.${index}.balanceSheet.loansCurrent`}
+                      id={`input.periods.${index}.lending.currentLoans`}
+                      name={`input.periods.${index}.lending.currentLoans`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -703,14 +681,14 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`loans-current-non-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
-                  fieldId={`periods.${index}.balanceSheet.loansNonCurrent`}
-                  error={!!errors.periods?.[index]?.balanceSheet?.loansNonCurrent}
-                  errorMessage={errors.periods?.[index]?.balanceSheet?.loansNonCurrent?.message}
+                  fieldId={`input.periods.${index}.balanceSheet.loansNonCurrent`}
+                  error={!!errors.input?.periods?.[index]?.lending?.nonCurrentLoans}
+                  errorMessage={errors.input?.periods?.[index]?.lending?.nonCurrentLoans?.message}
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`periods.${index}.balanceSheet.loansNonCurrent`}
-                      name={`periods.${index}.balanceSheet.loansNonCurrent`}
+                      id={`input.periods.${index}.balanceSheet.loansNonCurrent`}
+                      name={`input.periods.${index}.lending.nonCurrentLoans`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -734,7 +712,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             {periods.map((_, index) => (
               <TableCell key={`total-existing-lending-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {scorecardData?.periods?.[index]?.totalExistingLending.currency || formatCurrency(0)}
+                  {scorecardData?.periods?.[index]?.lending?.totalExistingLending.currency || formatCurrency(0)}
                 </Typography>
               </TableCell>
             ))}
@@ -755,7 +733,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                     </Button>
                   </TableCell>
                 ) : (
-                  <TableCell></TableCell>
+                  <TableCell key={`total-existing-lending-${index}`}></TableCell>
                 )
               )}
             </TableRow>
@@ -773,6 +751,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
         isOpen={isAnnualiseDataOpen}
         onClose={handleAnnualiseDataDrawerClose}
         currentPeriodIndex={currentPeriodIndex}
+        scorecardData={scorecardData}
       />
     </>
   );

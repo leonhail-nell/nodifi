@@ -1,71 +1,85 @@
 import { AnnualisedDataCommentsFields, BaseDrawer, CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
-import { useDebounce } from '@/hooks';
-import { useFinancialScorecard } from '@/hooks/FinancialScorecard/useFinancialScorecard';
+import { useAnnualiseFinancialScorecard, useDebounce } from '@/hooks';
 import { formatCurrency } from '@/utils';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { RestoreOutlined } from '@mui/icons-material';
 import { Button, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useForm, useFormContext } from 'react-hook-form';
-import { FinancialScorecardFormSchemaType, PeriodFormSchemaType, periodFormSchema } from './FinancialScorecard.schema';
+import { useFormContext } from 'react-hook-form';
+import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from './FinancialScorecard.schema';
 
 export interface AnnualisedDataDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   currentPeriodIndex: number;
+  scorecardData?: App.Calculators.FinancialScorecard.Data.Scorecard;
 }
 
-const defaultPeriodData = {
-  numberOfMonths: '12',
-  operatingRevenue: undefined,
-  costOfGoodsSold: undefined,
-  netProfitBeforeTax: undefined,
-  taxPaid: undefined,
-  interestPaid: undefined,
-  depreciationAmount: undefined,
-  totalIncomeExpenseAdjustments: undefined,
-  ownersSalaryAdjustments: undefined,
-  dividends: undefined,
+export const transformResponse = (
+  data: App.Calculators.FinancialScorecard.Data.Period
+): Partial<PeriodFormSchemaType> => {
+  return {
+    year: data?.year,
+    dataType: data?.dataType,
+    numberOfMonths: data?.numberOfMonths,
+    operatingRevenue: data?.operatingRevenue.value,
+    costOfGoodsSold: data?.costOfGoodsSold.value,
+    taxPaid: data?.taxPaid.value,
+    netProfitBeforeTax: data?.netProfitBeforeTax.value,
+    interestPaid: data?.interestPaid.value,
+    depreciationAmount: data?.depreciationAmount.value,
+    totalIncomeExpenseAdjustments: data?.totalIncomeExpenseAdjustments.value,
+    ownersSalaryAdjustments: data?.ownersSalaryAdjustments.value,
+    dividends: data?.dividends.value,
+    cashRatio: data?.cashRatio,
+  };
 };
 
-export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: AnnualisedDataDrawerProps) => {
-  const [formState] = useState<FinancialScorecardFormSchemaType>();
+export const AnnualiseDataDrawer = ({
+  isOpen,
+  onClose,
+  currentPeriodIndex,
+  scorecardData,
+}: AnnualisedDataDrawerProps) => {
+  const [formState, setFormState] = useState<{ input: FinancialScorecardFormSchemaType }>();
 
   const debouncedFormState = useDebounce(formState, 100);
 
-  const methods = useForm<PeriodFormSchemaType>({
-    resolver: zodResolver(periodFormSchema),
-    defaultValues: defaultPeriodData,
-  });
-
   const {
-    register: annualiseRegister,
-    watch,
-    control: annualiseControl,
-    handleSubmit,
-    formState: { errors: annualiseErrors, dirtyFields },
-    resetField,
-  } = methods;
-
-  const {
-    control,
     register,
-    formState: { errors },
+    control,
+    handleSubmit,
+    watch,
     setValue,
     getValues,
-  } = useFormContext<FinancialScorecardFormSchemaType>();
+    resetField,
+    formState: { errors, dirtyFields },
+  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
-  const { data: scorecardData } = useFinancialScorecard(debouncedFormState);
+  const { data, isSuccess } = useAnnualiseFinancialScorecard(
+    debouncedFormState?.input?.periods?.[currentPeriodIndex],
+    isOpen
+  );
+
+  const currentPeriod = watch(`input.periods.${currentPeriodIndex}`);
+
+  useEffect(() => {
+    if (isSuccess && data) {
+      setValue(`input.periods.${currentPeriodIndex}.annualised`, {
+        ...currentPeriod,
+        ...transformResponse(data),
+      });
+    }
+  }, [setValue, data, isSuccess, currentPeriodIndex, getValues, currentPeriod]);
 
   useEffect(() => {
     const formWatch = watch(() => {
       handleSubmit((values) => {
-        setValue(`periods.${currentPeriodIndex}`, { ...getValues(`periods.${currentPeriodIndex}`), ...values });
-      });
+        setFormState(values);
+      })();
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit, setValue, getValues, currentPeriodIndex]);
+  }, [watch, handleSubmit, data, currentPeriodIndex, setValue, getValues, isSuccess]);
 
   return (
     <BaseDrawer
@@ -76,7 +90,10 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
       primaryAction={{
         text: 'Save Annualised Data',
         onClick: () => {
-          // TODO: Implement save annualised data
+          setValue(`input.periods.${currentPeriodIndex}`, {
+            ...currentPeriod,
+            ...getValues(`input.periods.${currentPeriodIndex}.annualised`),
+          });
           onClose();
         },
       }}
@@ -107,13 +124,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.numberOfMonths`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.numberOfMonths}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.numberOfMonths?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.numberOfMonths}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.numberOfMonths?.message}
                     renderField={(error) => (
                       <TextField
                         id={`periods.${currentPeriodIndex}.numberOfMonths`}
                         error={error}
-                        {...register(`periods.${currentPeriodIndex}.numberOfMonths`)}
+                        {...register(`input.periods.${currentPeriodIndex}.numberOfMonths`)}
                         inputProps={{ sx: { textAlign: 'right' } }}
                         disabled
                       />
@@ -124,13 +141,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`numberOfMonths`}
-                    error={!!annualiseErrors.numberOfMonths}
-                    errorMessage={annualiseErrors.numberOfMonths?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.numberOfMonths}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.numberOfMonths?.message}
                     renderField={(error) => (
                       <TextField
                         id={`numberOfMonths`}
                         error={error}
-                        {...annualiseRegister(`numberOfMonths`)}
+                        {...register(`input.periods.${currentPeriodIndex}.annualised.numberOfMonths`)}
                         inputProps={{ sx: { textAlign: 'right' } }}
                         disabled
                       />
@@ -152,13 +169,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.operatingRevenue`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.operatingRevenue}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.operatingRevenue?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.operatingRevenue}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.operatingRevenue?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.operatingRevenue`}
-                        name={`periods.${currentPeriodIndex}.operatingRevenue`}
+                        name={`input.periods.${currentPeriodIndex}.operatingRevenue`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -171,13 +188,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`operatingRevenue`}
-                    error={!!annualiseErrors.operatingRevenue}
-                    errorMessage={annualiseErrors.operatingRevenue?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.operatingRevenue}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.operatingRevenue?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`operatingRevenue`}
-                        name={`operatingRevenue`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.operatingRevenue`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -187,8 +204,10 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell width={40}>
-                  {dirtyFields.operatingRevenue && (
-                    <Button onClick={() => resetField('operatingRevenue')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.operatingRevenue && (
+                    <Button
+                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.operatingRevenue`)}
+                    >
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -198,14 +217,14 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell>Cost of Goods Sold</TableCell>
                 <TableCell width={150}>
                   <FieldWrapper
-                    fieldId={`periods.${currentPeriodIndex}.costOfGoodsSold`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.costOfGoodsSold}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.costOfGoodsSold?.message}
+                    fieldId={`input.periods.${currentPeriodIndex}.costOfGoodsSold`}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.costOfGoodsSold}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.costOfGoodsSold?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.costOfGoodsSold`}
-                        name={`periods.${currentPeriodIndex}.costOfGoodsSold`}
+                        name={`input.periods.${currentPeriodIndex}.costOfGoodsSold`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -218,13 +237,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`costOfGoodsSold`}
-                    error={!!annualiseErrors.costOfGoodsSold}
-                    errorMessage={annualiseErrors.costOfGoodsSold?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.costOfGoodsSold}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.costOfGoodsSold?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`costOfGoodsSold`}
-                        name={`costOfGoodsSold`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.costOfGoodsSold`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -234,8 +253,10 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell width={40}>
-                  {dirtyFields.costOfGoodsSold && (
-                    <Button onClick={() => resetField('costOfGoodsSold')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.costOfGoodsSold && (
+                    <Button
+                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.costOfGoodsSold`)}
+                    >
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -249,9 +270,7 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   </Typography>
                 </TableCell>
                 <TableCell width={150}>
-                  <Typography align="right">
-                    {scorecardData?.periods?.[currentPeriodIndex]?.grossMargin.currency || formatCurrency(0)}
-                  </Typography>
+                  <Typography align="right">{data?.grossMargin.currency || formatCurrency(0)}</Typography>
                 </TableCell>
                 <TableCell width={40}></TableCell>
               </TableRow>
@@ -262,13 +281,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.netProfitBeforeTax`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.netProfitBeforeTax}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.netProfitBeforeTax?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.netProfitBeforeTax}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.netProfitBeforeTax?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.netProfitBeforeTax`}
-                        name={`periods.${currentPeriodIndex}.netProfitBeforeTax`}
+                        name={`input.periods.${currentPeriodIndex}.netProfitBeforeTax`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -280,13 +299,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`netProfitBeforeTax`}
-                    error={!!annualiseErrors.netProfitBeforeTax}
-                    errorMessage={annualiseErrors.netProfitBeforeTax?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.netProfitBeforeTax}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.netProfitBeforeTax?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`netProfitBeforeTax`}
-                        name={`netProfitBeforeTax`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.netProfitBeforeTax`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -295,8 +314,10 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell width={40}>
-                  {dirtyFields.netProfitBeforeTax && (
-                    <Button onClick={() => resetField('netProfitBeforeTax')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.netProfitBeforeTax && (
+                    <Button
+                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.netProfitBeforeTax`)}
+                    >
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -314,13 +335,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.taxPaid`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.taxPaid}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.taxPaid?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.taxPaid}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.taxPaid?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.taxPaid`}
-                        name={`periods.${currentPeriodIndex}.taxPaid`}
+                        name={`input.periods.${currentPeriodIndex}.taxPaid`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -333,13 +354,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`taxPaid`}
-                    error={!!annualiseErrors.taxPaid}
-                    errorMessage={annualiseErrors.taxPaid?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.taxPaid}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.taxPaid?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`taxPaid`}
-                        name={`taxPaid`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.taxPaid`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -349,8 +370,8 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.taxPaid && (
-                    <Button onClick={() => resetField('taxPaid')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.taxPaid && (
+                    <Button onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.taxPaid`)}>
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -364,9 +385,7 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   </Typography>
                 </TableCell>
                 <TableCell width={150}>
-                  <Typography align="right">
-                    {scorecardData?.periods?.[currentPeriodIndex]?.netProfitAfterTax.currency || formatCurrency(0)}
-                  </Typography>
+                  <Typography align="right">{data?.netProfitAfterTax.currency || formatCurrency(0)}</Typography>
                 </TableCell>
                 <TableCell></TableCell>
               </TableRow>
@@ -375,13 +394,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.interestPaid`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.interestPaid}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.interestPaid?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.interestPaid}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.interestPaid?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.interestPaid`}
-                        name={`periods.${currentPeriodIndex}.interestPaid`}
+                        name={`input.periods.${currentPeriodIndex}.interestPaid`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -394,13 +413,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`interestPaid`}
-                    error={!!annualiseErrors.interestPaid}
-                    errorMessage={annualiseErrors.interestPaid?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.interestPaid}
+                    errorMessage={errors?.input?.periods?.[currentPeriodIndex]?.annualised?.interestPaid?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`interestPaid`}
-                        name={`interestPaid`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.interestPaid`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -410,8 +429,8 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.interestPaid && (
-                    <Button onClick={() => resetField('interestPaid')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.interestPaid && (
+                    <Button onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.interestPaid`)}>
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -422,13 +441,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.depreciationAmount`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.depreciationAmount}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.depreciationAmount?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.depreciationAmount}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.depreciationAmount?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.depreciationAmount`}
-                        name={`periods.${currentPeriodIndex}.depreciationAmount`}
+                        name={`input.periods.${currentPeriodIndex}.depreciationAmount`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -441,13 +460,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`depreciationAmount`}
-                    error={!!annualiseErrors.depreciationAmount}
-                    errorMessage={annualiseErrors.depreciationAmount?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.depreciationAmount}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.depreciationAmount?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`depreciationAmount`}
-                        name={`depreciationAmount`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.depreciationAmount`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -457,8 +476,10 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.depreciationAmount && (
-                    <Button onClick={() => resetField('depreciationAmount')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.depreciationAmount && (
+                    <Button
+                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.depreciationAmount`)}
+                    >
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -469,13 +490,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
-                        name={`periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
+                        name={`input.periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -488,13 +509,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`totalIncomeExpenseAdjustments`}
-                    error={!!annualiseErrors.totalIncomeExpenseAdjustments}
-                    errorMessage={annualiseErrors.totalIncomeExpenseAdjustments?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.totalIncomeExpenseAdjustments}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.totalIncomeExpenseAdjustments?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`totalIncomeExpenseAdjustments`}
-                        name={`totalIncomeExpenseAdjustments`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -504,8 +525,12 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.totalIncomeExpenseAdjustments && (
-                    <Button onClick={() => resetField('totalIncomeExpenseAdjustments')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.totalIncomeExpenseAdjustments && (
+                    <Button
+                      onClick={() =>
+                        resetField(`input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`)
+                      }
+                    >
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -516,13 +541,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.ownersSalaryAdjustments`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.ownersSalaryAdjustments}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.ownersSalaryAdjustments?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.ownersSalaryAdjustments}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.ownersSalaryAdjustments?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.ownersSalaryAdjustments`}
-                        name={`periods.${currentPeriodIndex}.ownersSalaryAdjustments`}
+                        name={`input.periods.${currentPeriodIndex}.ownersSalaryAdjustments`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -535,13 +560,15 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`ownersSalaryAdjustments`}
-                    error={!!annualiseErrors.ownersSalaryAdjustments}
-                    errorMessage={annualiseErrors.ownersSalaryAdjustments?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.ownersSalaryAdjustments}
+                    errorMessage={
+                      errors.input?.periods?.[currentPeriodIndex]?.annualised?.ownersSalaryAdjustments?.message
+                    }
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`ownersSalaryAdjustments`}
-                        name={`ownersSalaryAdjustments`}
+                        name={`input.periods.${currentPeriodIndex}.annualised.ownersSalaryAdjustments`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -551,8 +578,12 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.ownersSalaryAdjustments && (
-                    <Button onClick={() => resetField('ownersSalaryAdjustments')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.ownersSalaryAdjustments && (
+                    <Button
+                      onClick={() =>
+                        resetField(`input.periods.${currentPeriodIndex}.annualised.ownersSalaryAdjustments`)
+                      }
+                    >
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -563,13 +594,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`periods.${currentPeriodIndex}.dividends`}
-                    error={!!errors.periods?.[currentPeriodIndex]?.dividends}
-                    errorMessage={errors.periods?.[currentPeriodIndex]?.dividends?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.dividends}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.dividends?.message}
                     renderField={(error) => (
                       <CurrencyField
                         control={control}
                         id={`periods.${currentPeriodIndex}.dividends`}
-                        name={`periods.${currentPeriodIndex}.dividends`}
+                        name={`input.periods.${currentPeriodIndex}.dividends`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -582,13 +613,13 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                 <TableCell width={150}>
                   <FieldWrapper
                     fieldId={`dividends`}
-                    error={!!annualiseErrors.dividends}
-                    errorMessage={annualiseErrors.dividends?.message}
+                    error={!!errors.input?.periods?.[currentPeriodIndex]?.annualised?.dividends}
+                    errorMessage={errors.input?.periods?.[currentPeriodIndex]?.annualised?.dividends?.message}
                     renderField={(error) => (
                       <CurrencyField
-                        control={annualiseControl}
+                        control={control}
                         id={`dividends`}
-                        name={`dividends`}
+                        name={`input.periods.${currentPeriodIndex}.dividends`}
                         decimalScale={0}
                         placeholder="0"
                         error={error}
@@ -598,8 +629,8 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.dividends && (
-                    <Button onClick={() => resetField('dividends')}>
+                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.dividends && (
+                    <Button onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.dividends`)}>
                       <RestoreOutlined />
                     </Button>
                   )}
@@ -613,9 +644,7 @@ export const AnnualiseDataDrawer = ({ isOpen, onClose, currentPeriodIndex }: Ann
                   </Typography>
                 </TableCell>
                 <TableCell width={150}>
-                  <Typography align="right">
-                    {scorecardData?.periods?.[currentPeriodIndex]?.ebitdao.currency || formatCurrency(0)}
-                  </Typography>
+                  <Typography align="right">{data?.ebitdao.currency || formatCurrency(0)}</Typography>
                 </TableCell>
                 <TableCell></TableCell>
               </TableRow>

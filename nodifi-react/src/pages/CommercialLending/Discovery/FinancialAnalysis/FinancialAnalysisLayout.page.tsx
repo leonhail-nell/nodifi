@@ -1,6 +1,6 @@
 import { useBusiness, useFinancialAnalysis, useNode } from '@/hooks';
 import { Stack, Tab, Tabs } from '@mui/material';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Outlet, useParams } from 'react-router-dom';
 import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
@@ -46,38 +46,41 @@ export const FinancialAnalysisLayout = () => {
     ...(financialAnalysis.isSuccess ? { values: financialAnalysis.data } : {}),
   });
 
-  const tabs = [
-    {
-      label: 'Profitability',
-      to: './profitability',
-      value: 'profitability',
-    },
-    {
-      label: 'Cash Flow',
-      to: './cash-flow',
-      value: 'cash-flow',
-    },
-    {
-      label: 'Funding & Debt Servicing',
-      to: './funding-debt-servicing',
-      value: 'funding-debt-servicing',
-    },
-    {
-      label: 'Business Value',
-      to: './business-value',
-      value: 'business-value',
-    },
-    {
-      label: 'Industry Analytics',
-      to: './industry-analytics',
-      value: 'industry-analytics',
-    },
-    {
-      label: 'Observations',
-      to: './observations',
-      value: 'observations',
-    },
-  ];
+  const tabs = useMemo(
+    () => [
+      {
+        label: 'Profitability',
+        to: './profitability',
+        value: 'profitability',
+      },
+      {
+        label: 'Cash Flow',
+        to: './cash-flow',
+        value: 'cash-flow',
+      },
+      {
+        label: 'Funding & Debt Servicing',
+        to: './funding-debt-servicing',
+        value: 'funding-debt-servicing',
+      },
+      {
+        label: 'Business Value',
+        to: './business-value',
+        value: 'business-value',
+      },
+      {
+        label: 'Industry Analytics',
+        to: './industry-analytics',
+        value: 'industry-analytics',
+      },
+      {
+        label: 'Observations',
+        to: './observations',
+        value: 'observations',
+      },
+    ],
+    []
+  );
 
   return (
     <Stack height={'100%'}>

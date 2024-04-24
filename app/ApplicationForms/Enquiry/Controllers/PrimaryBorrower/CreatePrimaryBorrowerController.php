@@ -8,6 +8,7 @@ use App\ApplicationForms\Data\Responses\BusinessData;
 use App\ApplicationForms\Enquiry\Actions\CreateOrUpdatePrimaryBorrower;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enums\ApiGroup;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes\Operation;
@@ -27,11 +28,15 @@ class CreatePrimaryBorrowerController extends Controller
         Application $application,
         CreateOrUpdatePrimaryBorrower $createPrimaryBorrower,
     ) {
+        $business = $createPrimaryBorrower(
+            $request,
+            $application,
+        );
+
+        BusinessAddedToRoleTree::dispatch($application, $business->parentParts->first());
+
         return response(
-            BusinessData::from($createPrimaryBorrower(
-                $request,
-                $application,
-            )),
+            BusinessData::from($business),
             HttpResponse::HTTP_CREATED
         );
     }

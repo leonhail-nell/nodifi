@@ -1,17 +1,132 @@
 import { FinancialScorecardFormSchemaType } from '@/components/FinancialScorecard/FinancialScorecard.schema';
 import { useHttpClientContext } from '@/providers';
-import { ScorecardData } from '@/types';
 import { useQuery } from '@tanstack/react-query';
 
-export const useFinancialScorecard = (data?: FinancialScorecardFormSchemaType) => {
+const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {
+  return {
+    ...data,
+    periods: data?.periods.map((period) => ({
+      numberOfDays: period.numberOfDays,
+      year: period?.year,
+      dataType: period?.dataType,
+      numberOfMonths: period?.numberOfMonths,
+      operatingRevenue: period?.operatingRevenue,
+      costOfGoodsSold: period?.costOfGoodsSold,
+      taxPaid: period?.taxPaid,
+      netProfitBeforeTax: period?.netProfitBeforeTax,
+      interestPaid: period?.interestPaid,
+      depreciationAmount: period?.depreciationAmount,
+      totalIncomeExpenseAdjustments: period?.totalIncomeExpenseAdjustments,
+      ownersSalaryAdjustments: period?.ownersSalaryAdjustments,
+      dividends: period?.dividends,
+      cashRatio: {
+        ...period?.cashRatio,
+        year: period.year,
+      },
+      balanceSheet: {
+        numberOfMonths: period?.balanceSheet?.numberOfMonths,
+        cash: period?.balanceSheet?.cash,
+        accountsReceivable: period?.balanceSheet?.accountsReceivable,
+        accountsPayable: period?.balanceSheet?.accountsPayable,
+        totalLiabilities: period?.balanceSheet?.totalLiabilities,
+        totalCurrentLiabilities: period?.balanceSheet?.totalCurrentLiabilities,
+        inventory: period?.balanceSheet?.inventory,
+        fixedAssets: period?.balanceSheet?.fixedAssets,
+        totalAssets: period?.balanceSheet?.totalAssets,
+        totalCurrentAssets: period?.balanceSheet?.totalCurrentAssets,
+      },
+      lending: {
+        currentLoans: period?.lending?.currentLoans,
+        nonCurrentLoans: period?.lending?.nonCurrentLoans,
+      },
+    })),
+  };
+};
+
+export const transformFinancialDataResponse = (
+  data: App.Calculators.FinancialScorecard.Data.Scorecard
+): FinancialScorecardFormSchemaType['periods'] => {
+  return data?.periods?.map((period) => ({
+    ...period,
+    grossMargin: period.grossMargin.value,
+    netProfitAfterTax: period.netProfitAfterTax.value,
+    ebitdao: period.ebitdao.value,
+    operatingExpenses: period.operatingExpenses.value,
+    operatingRevenue: period.operatingRevenue.value,
+    costOfGoodsSold: period.costOfGoodsSold.value,
+    taxPaid: period.taxPaid.value,
+    netProfitBeforeTax: period.netProfitBeforeTax.value,
+    interestPaid: period.interestPaid.value,
+    depreciationAmount: period.depreciationAmount.value,
+    totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
+    ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
+    dividends: period.dividends.value,
+    cashRatio: period.cashRatio,
+    balanceSheet: {
+      numberOfMonths: period.balanceSheet?.numberOfMonths || '',
+      cash: period.balanceSheet?.cash.value || '',
+      accountsReceivable: period.balanceSheet?.accountsReceivable.value || '',
+      accountsPayable: period.balanceSheet?.accountsPayable.value || '',
+      totalLiabilities: period.balanceSheet?.totalLiabilities.value || '',
+      totalCurrentLiabilities: period.balanceSheet?.totalCurrentLiabilities.value || '',
+      inventory: period.balanceSheet?.inventory.value || '',
+      fixedAssets: period.balanceSheet?.fixedAssets.value || '',
+      totalAssets: period.balanceSheet?.totalAssets.value || '',
+      totalCurrentAssets: period.balanceSheet?.totalCurrentAssets.value || '',
+    },
+    lending: {
+      totalExistingLending: period.lending?.totalExistingLending.value || '',
+      currentLoans: period.lending?.currentLoans.value || '',
+      nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
+    },
+    annualisationCommentary: period.annualisationCommentary,
+    annualised: {
+      ...period,
+      year: period.year,
+      dataType: period.dataType,
+      grossMargin: period.grossMargin.value,
+      netProfitAfterTax: period.netProfitAfterTax.value,
+      ebitdao: period.ebitdao.value,
+      operatingExpenses: period.operatingExpenses.value,
+      operatingRevenue: period.operatingRevenue.value,
+      costOfGoodsSold: period.costOfGoodsSold.value,
+      taxPaid: period.taxPaid.value,
+      netProfitBeforeTax: period.netProfitBeforeTax.value,
+      interestPaid: period.interestPaid.value,
+      depreciationAmount: period.depreciationAmount.value,
+      totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
+      ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
+      dividends: period.dividends.value,
+      balanceSheet: {
+        numberOfMonths: period.balanceSheet?.numberOfMonths || '',
+        cash: period.balanceSheet?.cash.value || '',
+        accountsReceivable: period.balanceSheet?.accountsReceivable.value || '',
+        accountsPayable: period.balanceSheet?.accountsPayable.value || '',
+        totalLiabilities: period.balanceSheet?.totalLiabilities.value || '',
+        totalCurrentLiabilities: period.balanceSheet?.totalCurrentLiabilities.value || '',
+        inventory: period.balanceSheet?.inventory.value || '',
+        fixedAssets: period.balanceSheet?.fixedAssets.value || '',
+        totalAssets: period.balanceSheet?.totalAssets.value || '',
+        totalCurrentAssets: period.balanceSheet?.totalCurrentAssets.value || '',
+      },
+      lending: {
+        totalExistingLending: period.lending?.totalExistingLending.value || '',
+        currentLoans: period.lending?.currentLoans.value || '',
+        nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
+      },
+    },
+  }));
+};
+
+export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSchemaType }) => {
   const { client } = useHttpClientContext();
 
-  return useQuery<ScorecardData>({
-    queryKey: ['getFinancialScorecard', data?.periods],
-    queryFn: () => {
-      return client.post('calculators/financial-scorecard', data);
-    },
-    enabled: !!data?.description && !!data?.periodType && !!data?.numberOfPeriods && !!data.toYear,
+  return useQuery({
+    queryKey: ['getFinancialScorecard', data?.input.periods],
+    queryFn: (): Promise<App.Calculators.FinancialScorecard.Data.Scorecard> =>
+      client.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
+    enabled:
+      !!data?.input.description && !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,
     keepPreviousData: true,
   });
 };

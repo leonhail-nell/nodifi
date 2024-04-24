@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\Data\FinancialAnalysis;
 
 use App\Calculators\FinancialScorecard\Data\CashFlow;
-use App\Calculators\FinancialScorecard\Data\CashRatio;
+use App\Calculators\FinancialScorecard\Data\FinancialAnalysisCashRatio;
 use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
@@ -24,7 +24,7 @@ class CashFlowData extends Data
         public string $comments,
         #[DataCollectionOf(CashFlow::class)]
         public DataCollection $cashFlowData,
-        #[DataCollectionOf(CashRatio::class)]
+        #[DataCollectionOf(FinancialAnalysisCashRatio::class)]
         public DataCollection $cashRatioData,
     ) {
     }

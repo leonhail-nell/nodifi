@@ -25,8 +25,8 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
     {
         return [
             'businessName' => [
-                'required',
                 'string',
+                'nullable',
             ],
             'businessId' => [
                 'required',
@@ -49,7 +49,7 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
                 'required',
                 'date_format:Y',
                 'after_or_equal:'.Date::today()->startOfYear()->subYears(4),
-                'before_or_equal:'.Date::today()->endOfYear()->addYear(),
+                'before_or_equal:'.Date::today()->endOfYear()->addYear(4),
             ],
             'periods.*.dataType' => [
                 'required',
@@ -145,9 +145,9 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
                 'min:0',
             ],
             'periods.*.balanceSheet.totalCurrentLiabilities' => [
-                'required',
                 'numeric',
                 'min:0',
+                'nullable',
             ],
             'periods.*.lending.currentLoans' => [
                 'required',

@@ -30,6 +30,8 @@ describe(CalculateFinancialScorecardController::class, function () {
         postJson(route('api.v2.calculators.financial-scorecard'), [
             'businessName' => "Ben's Crayon Emporium",
             'businessId' => 'something maybe an abn?',
+            'description' => 'something maybe an abn?',
+            'toYear' => '2021',
             'numberOfPeriods' => '1',
             'periodType' => PeriodType::Financial->value,
             'periods' => [
@@ -80,6 +82,8 @@ describe(CalculateFinancialScorecardController::class, function () {
             [
                 'businessName' => "Ben's Crayon Emporium",
                 'businessId' => 'something maybe an abn?',
+                'description' => '',
+                'toYear' => '2024',
                 'numberOfPeriods' => '1',
                 'periodType' => PeriodType::Financial->value,
                 'periods' => [

@@ -349,6 +349,8 @@ describe('Create application calculators', function () {
                 'businessId' => 'some business id',
                 'numberOfPeriods' => '1',
                 'periodType' => PeriodType::Financial->value,
+                'description' => 'somme calculator description',
+                'toYear' => '2024',
                 'periods' => [
                     [
                         'year' => '2024',
@@ -748,6 +750,8 @@ describe('Update application calculators', function () {
                 'businessId' => 'some business id',
                 'numberOfPeriods' => '1',
                 'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2024',
                 'periods' => [
                     [
                         'year' => '2024',

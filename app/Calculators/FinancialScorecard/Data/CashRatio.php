@@ -11,7 +11,6 @@ class CashRatio extends Data
     public readonly float $workingCapitalDays;
 
     public function __construct(
-        public readonly string $year,
         public readonly float $receivableDays,
         public readonly float $inventoryDays,
         public readonly float $payablesDays,
@@ -22,7 +21,6 @@ class CashRatio extends Data
     public static function fromPeriod(Period $period): self
     {
         return new static(
-            year: $period->year,
             receivableDays: static::receivableDays($period),
             inventoryDays: static::inventoryDays($period),
             payablesDays: static::payablesDays($period),

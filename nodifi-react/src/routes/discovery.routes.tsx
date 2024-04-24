@@ -1,15 +1,21 @@
 import { ConsolidatedGroupOverview, ErrorBoundary } from '@/components';
-import { FinancialScorecard } from '@/features';
-import { AddBusiness, AddPerson, AddSpv, EditDetails, NoPrimaryEntity, RoleTree, RoleTreeLayout } from '@/pages';
 import {
+  AddBusiness,
+  AddPerson,
+  AddSpv,
   BusinessValue,
   CashFlow,
+  EditDetails,
   FinancialAnalysisLayout,
+  FinancialData,
   FundingAndDebtServicing,
   IndustryAnalytics,
+  NoPrimaryEntity,
   Observations,
-} from '@/pages/CommercialLending/Discovery/FinancialAnalysis';
-import { Profitability } from '@/pages/CommercialLending/Discovery/FinancialAnalysis/Profitability.page';
+  Profitability,
+  RoleTree,
+  RoleTreeLayout,
+} from '@/pages';
 import { HttpClientInterface } from '@/utils';
 import { RouteObject, redirect } from 'react-router-dom';
 
@@ -87,7 +93,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                 },
                 {
                   path: 'financial-data',
-                  element: <FinancialScorecard />,
+                  element: <FinancialData />,
                 },
                 {
                   path: 'financial-analysis',
@@ -142,7 +148,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
               children: [
                 {
                   path: 'financial-data',
-                  element: <FinancialScorecard />,
+                  element: <FinancialData />,
                 },
                 {
                   path: 'financial-analysis',
