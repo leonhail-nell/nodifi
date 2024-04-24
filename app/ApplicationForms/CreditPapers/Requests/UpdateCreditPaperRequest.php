@@ -20,7 +20,7 @@ class UpdateCreditPaperRequest extends FormRequest implements HasOpenApiSchema
     {
         return [
             'name' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'reportData' => [

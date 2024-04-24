@@ -29,8 +29,6 @@ beforeEach(function () {
     $this->application = Application::first();
     $this->application->owner()->associate($this->actor)->save();
 
-    ray($this->application->calculators);
-
     $this->paper = CreditPaper::first();
 });
 
@@ -376,24 +374,6 @@ describe(UpdateCreditPaperController::class, function () {
                 'creditPaper' => $this->paper->id,
             ]),
             data: [
-                'reportData' => [
-                    'introduction' => [
-                        'enabled' => true,
-                    ],
-                ],
-            ]
-        )
-            ->assertBadRequest()
-            ->assertValidationFields(
-                'name',
-            );
-
-        patchJson(
-            uri: route('api.v2.applications.forms.credit-papers.update', [
-                'application' => $this->application->guid,
-                'creditPaper' => $this->paper->id,
-            ]),
-            data: [
                 'name' => 'Foo',
                 'reportData' => [
                     'introduction' => [
@@ -404,17 +384,64 @@ describe(UpdateCreditPaperController::class, function () {
         )
             ->assertBadRequest()
             ->assertValidationFields(
-                'introduction.text',
                 'businessBackground',
-                'businessBackground.text',
                 'businessDetails',
                 'businessFeasibilities',
                 'managementExperience',
-                'managementExperience.text',
                 'personDetails',
                 'personFeasibilities',
                 'proposedScenario',
                 'structure'
             );
+    });
+
+    it('updates a blank text field', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.credit-papers.update', [
+                'application' => $this->application->guid,
+                'creditPaper' => $this->paper->id,
+            ]),
+            data: [
+                'name' => '',
+                'reportData' => [
+                    'introduction' => [
+                        'text' => '',
+                        'enabled' => true,
+                    ],
+                    'businessBackground' => [
+                        'text' => '',
+                        'enabled' => true,
+                    ],
+                    'managementExperience' => [
+                        'text' => '',
+                        'enabled' => true,
+                    ],
+                    'structure' => [
+                        'hasConsolidatedGroup' => true,
+                        'scorecard' => true,
+                        'annualisedDataComments' => true,
+                        'financialAnalysis' => true,
+                        'treeStructure' => true,
+                    ],
+                    'proposedScenario' => [
+                        'includeScenario' => true,
+                        'id' => CommercialScenario::first()->id,
+                        'servicing' => true,
+                        'commentary' => true,
+                    ],
+                    'businessDetails' => [],
+                    'personDetails' => [],
+                    'businessFeasibilities' => [],
+                    'personFeasibilities' => [],
+                ],
+            ]
+        )
+            ->assertOk();
+
+        expect($this->paper->refresh())
+            ->name->toBe('')
+            ->report_data->introduction->text->toBe('')
+            ->report_data->businessBackground->text->toBe('')
+            ->report_data->managementExperience->text->toBe('');
     });
 });
