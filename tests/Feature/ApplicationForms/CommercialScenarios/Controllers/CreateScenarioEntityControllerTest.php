@@ -489,4 +489,36 @@ describe(CreateScenarioEntityController::class, function () {
 
         expect(CommercialScenarioEntity::count())->toBe(2);
     });
+
+    it('creates a scenario entity for a business with previously deleted scenario entities', function () {
+        $entity = $this->scenario->commercialScenarioEntities->first();
+
+        $business = $entity->business;
+
+        $entity->delete();
+
+        postJson(
+            uri: route('api.v2.applications.forms.commercial-scenarios.commercial-scenario-entities.store', [
+                'application' => $this->application->guid,
+                'commercialScenario' => $this->scenario->id,
+            ]),
+            data: [
+                'businessId' => $business->id,
+            ]
+        )
+            ->assertCreated()
+            ->tap(function (TestResponse $response) use ($business) {
+                expect($response->json())
+                    ->id->not->toBeNull()
+                    ->business->id->toBe($business->id)
+                    ->existingLending->value->toBe('0.00')
+                    ->existingRepayment->value->toBe('0.00')
+                    ->proposedLending->value->toBe('0.00')
+                    ->proposedRepayment->value->toBe('0.00')
+                    ->facilities->toEqualCanonicalizing([])
+                    ->securities->toEqualCanonicalizing([]);
+            });
+
+        expect(CommercialScenarioEntity::count())->toBe(2);
+    });
 });

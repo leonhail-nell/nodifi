@@ -6,6 +6,7 @@ namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\CalculateDebtServicingRatiosController;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
+use App\Data\CommercialScenarios\FacilityData;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
@@ -93,7 +94,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->toArray(),
+                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
             ],
             $this->authenticateAsActor()
         )
@@ -131,7 +132,7 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->toArray(),
+                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
             ],
             $this->authenticateAsActor()
         )
@@ -191,7 +192,39 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             ),
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
-                'debtServicingBusinesses' => $this->businesses->pluck('id')->toArray(),
+                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
+            ],
+            $this->authenticateAsActor()
+        )
+            ->assertOk();
+    });
+
+    it('calculates when empty facilities are present', function () {
+        $this->scenario->commercialScenarioEntities->first()->update([
+            'facilities' => [
+                new FacilityData(
+                    key: 'F1',
+                    product: null,
+                    lender: '',
+                    existingLoan: null,
+                    existingRepayment: null,
+                    proposedLoan: null,
+                    proposedRepayment: null,
+                    securedBy: [],
+                ),
+            ],
+        ]);
+
+        postJson(
+            route(
+                'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
+                    'application' => $this->application->guid,
+                    'commercialScenario' => $this->scenario->id,
+                ]
+            ),
+            [
+                'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
+                'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
             ],
             $this->authenticateAsActor()
         )

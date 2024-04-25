@@ -126,8 +126,8 @@ class CalculateDebtServicingRatios
         return Money::make(0)
             ->add(...$commercialScenarioEntities
                 ->flatMap(fn ($entity) => $entity->facilities->toCollection())
-                ->map->proposedRepayment
-            )
-            ->multipliedBy(12); // Facility data is persisted in months.
+                ->map->proposedRepaymentInYears()
+                ->filter()
+            );
     }
 }

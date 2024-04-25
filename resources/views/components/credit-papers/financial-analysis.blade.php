@@ -420,20 +420,6 @@
                 @endforeach
             </tr>
             <tr>
-                <td>Normalisation Adjustments (+/-)</td>
-
-                @foreach($businessValues as $businessValue)
-                    <td class="text-right">{{ $businessValue->totalIncomeExpenseAdjustments->toDollars() }}</td>
-                @endforeach
-            </tr>
-            <tr>
-                <td>Adjusted EBITDAO</td>
-
-                @foreach($businessValues as $businessValue)
-                    <td class="text-right">{{ $businessValue->adjustedEbitdao->toDollars() }}</td>
-                @endforeach
-            </tr>
-            <tr>
                 <td>EBITDAO Multiplier</td>
 
                 @foreach($businessValues as $businessValue)

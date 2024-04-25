@@ -22,7 +22,7 @@ class UpdatePersonData extends Data
         public Optional|string|null $first_name,
         public Optional|string|null $middle_name,
         public Optional|string|null $last_name,
-        public Optional|string|null $date_of_birth,
+        public Optional|DateTimeInterface|null $date_of_birth,
         public Optional|string|null $mobile_phone,
         public Optional|string|null $other_phone,
         public Optional|string|null $email,
@@ -71,7 +71,10 @@ class UpdatePersonData extends Data
             first_name: $request->optional('personalDetails.firstName'),
             middle_name: $request->optional('personalDetails.middleName'),
             last_name: $request->optional('personalDetails.lastName'),
-            date_of_birth: $request->optional('personalDetails.dateOfBirth'),
+            date_of_birth: $request->optional(
+                'personalDetails.dateOfBirth',
+                fn ($value) => Date::parse($value)->startOfDay()
+            ),
             mobile_phone: $request->optional('personalDetails.phone'),
             other_phone: $request->optional('personalDetails.otherPhone'),
             email: $request->optional('personalDetails.email'),

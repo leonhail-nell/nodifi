@@ -24,8 +24,8 @@
             @foreach($entity->facilities as $facility)
                 <tr>
                     <td>{{ $facility->key }}</td>
-                    <td>{{ $facility->product->value }}</td>
-                    <td>{{ $facility->lender }}</td>
+                    <td>{{ $facility->product?->value ?: '-'}}</td>
+                    <td>{{ $facility->lender ?: '-' }}</td>
                     <td class="text-right">{{ $facility->existingLoan?->toDollars() ?: '-' }}</td>
                     <td class="text-right">{{ $facility->existingRepayment?->toDollars() ?: '-' }}</td>
                     <td class="text-right">{{ $facility->proposedLoan?->toDollars() ?: '-' }}</td>
@@ -160,11 +160,10 @@
 
                 @foreach($commitment->facilities as $facility)
                     <tr>
-                        <td>{{ $facility->product->value }}</td>
+                        <td>{{ $facility->product?->value ?: '-' }}</td>
 
                         @foreach ($debtServicingRatios->years as $year)
-                            {{-- This data is persisted in months. We multiply by 12 as we need it yearly --}}
-                            <td class="text-right">{{ $facility->proposedRepayment->multipliedBy(12)->toDollars() }}</td>
+                            <td class="text-right">{{ $facility->proposedRepaymentInYears() }}</td>
                         @endforeach
                     </tr>
                 @endforeach

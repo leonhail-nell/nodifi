@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\NodeData;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -32,6 +33,8 @@ class AddSpvToRoleTreeController extends RoleTreeController
             ->toLoan()
             ->as(Kinds\Part::specialPurposeVehicle())
             ->save();
+
+        BusinessAddedToRoleTree::dispatch($application, $part);
 
         if ($request->has('purpose')) {
             $part->update([

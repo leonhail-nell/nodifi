@@ -14,8 +14,8 @@ class BasCalculatorInput extends CalculatorInput
     public function __construct(
         #[DataCollectionOf(FiscalQuarter::class)]
         public DataCollection $fiscalQuarters,
-        public string $name = '',
-        public string $description = '',
+        public ?string $name = '',
+        public ?string $description = '',
     ) {
     }
 

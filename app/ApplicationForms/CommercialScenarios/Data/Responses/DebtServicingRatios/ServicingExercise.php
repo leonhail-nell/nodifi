@@ -73,9 +73,9 @@ class ServicingExercise extends Data
             data: ServicingExerciseData::collection(
                 $proposedCommitment->facilities->map(
                     fn (FacilityData $facility) => ServicingExerciseData::from(
-                        collect($years)->map(fn () => $facility->proposedRepayment->multipliedBy(12)),
+                        collect($years)->map(fn () => $facility->proposedRepaymentInYears()),
                         $years,
-                        $facility->product->value,
+                        $facility->product?->value ?: '',
                     ),
                 ),
             ),

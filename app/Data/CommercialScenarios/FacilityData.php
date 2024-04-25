@@ -22,4 +22,9 @@ class FacilityData extends Data
         public array $securedBy = [],
     ) {
     }
+
+    public function proposedRepaymentInYears(): Money
+    {
+        return $this->proposedRepayment?->multipliedBy(12) ?: Money::make(0);
+    }
 }

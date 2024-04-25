@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\RoleTree\Controllers\AddSpvToRoleTreeController;
+use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -12,6 +13,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\postJson;
@@ -48,6 +50,8 @@ describe(AddSpvToRoleTreeController::class, function () {
     });
 
     it('adds an spv as a new business', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         postJson(
             uri: route('api.v2.applications.forms.role-tree.spvs.store', [
                 'application' => $this->application->guid,
@@ -67,9 +71,15 @@ describe(AddSpvToRoleTreeController::class, function () {
 
         expect($this->application->loan->childParts->first()->child)
             ->kind_type->toBe(Kinds\Business::trust());
+
+        Event::assertDispatched(
+            fn (BusinessAddedToRoleTree $event) => $event->business->kind_id === Kinds\Business::trust()->value
+        );
     });
 
     it('adds an spv as an existing business', function () {
+        Event::fake(BusinessAddedToRoleTree::class);
+
         $this->application->businesses()->save($business = Business::factory()->withAddress()->create());
 
         postJson(
@@ -132,6 +142,10 @@ describe(AddSpvToRoleTreeController::class, function () {
             ->postcode->toBe('5000')
             ->state->toBe(State::southAustralia()->value)
             ->country->toBe(Country::australia()->value);
+
+        Event::assertDispatched(
+            fn (BusinessAddedToRoleTree $event) => $event->business->is($business)
+        );
     });
 
     it('adds an spv with a null purpose', function () {

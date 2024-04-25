@@ -130,7 +130,7 @@ describe('the update person controller endpoint', function () {
                 'firstName' => 'Foo',
                 'middleName' => 'Bar',
                 'lastName' => 'Baz',
-                'dateOfBirth' => '1994-06-24',
+                'dateOfBirth' => '1994-06-24T00:00:00.000Z',
                 'phone' => '0411 222 333',
                 'otherPhone' => '0422 333 444',
                 'email' => 'foo@barbaz.com',

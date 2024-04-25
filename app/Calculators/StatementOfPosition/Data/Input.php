@@ -17,7 +17,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 class Input extends CalculatorInput
 {
     public function __construct(
-        public string $description,
+        public ?string $description,
         #[DataCollectionOf(Asset::class)]
         public DataCollection $assets,
         #[DataCollectionOf(Liability::class)]

@@ -816,6 +816,25 @@ describe('Update application calculators', function () {
             CalculatorType::BusinessActivityStatement,
             BasCalculatorInput::class,
         ],
+        'BAS Calculator With no Description' => [
+            [
+                'name' => '',
+                'description' => '',
+                'fiscalQuarters' => [
+                    [
+                        'endDate' => '2023-06-30',
+                        'totalSalesExGst' => '0',
+                        'gstOnSales' => '0',
+                        'totalPurchasesExGst' => '0',
+                        'gstOnPurchases' => '0',
+                        'adjustments' => '0',
+                        'salariesAndWages' => '0',
+                    ],
+                ],
+            ],
+            CalculatorType::BusinessActivityStatement,
+            BasCalculatorInput::class,
+        ],
         'Statement of Position' => [
             [
                 'applicants' => [
@@ -826,6 +845,22 @@ describe('Update application calculators', function () {
                     ],
                 ],
                 'description' => 'My statement of position',
+                'assets' => [],
+                'liabilities' => [],
+            ],
+            CalculatorType::StatementOfPosition,
+            Input::class,
+        ],
+        'Statement of Position With no Description' => [
+            [
+                'description' => '',
+                'applicants' => [
+                    [
+                        'name' => 'Michael Dyrynda',
+                        'applicantType' => ApplicantType::People->value,
+                        'identifier' => 903110920857751552,
+                    ],
+                ],
                 'assets' => [],
                 'liabilities' => [],
             ],
