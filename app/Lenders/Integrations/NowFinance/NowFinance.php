@@ -5,6 +5,7 @@ namespace App\Lenders\Integrations\NowFinance;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\CommonHelper;
 use App\Lenders\Integrations\NowFinance\Enum\StreetType;
+use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Kinds\Income;
@@ -248,8 +249,12 @@ trait NowFinance
 
         foreach ($liabilities as $liability) {
             if (in_array($liability->kind->name, $enums['mortgage_repayment_periodic_amount'])) {
-                $expenses = $liability->expenses()->pluck('payment_amount')->toArray();
-                $details['mortgage_repayment_periodic_amount'] += array_sum($expenses);
+                $details['mortgage_repayment_periodic_amount'] = $liability->expenses
+                    ->map(fn (Expense $expense) => $this->getMonthlyPayment(
+                        $expense->payment_frequency,
+                        $expense->payment_amount
+                    ))
+                    ->sum();
             }
 
             if (in_array($liability->kind->name, $enums['credit_card_limit'])) {
@@ -326,11 +331,15 @@ trait NowFinance
 
     public function getMonthlyPayment($repaymentFrequency, $repaymentAmount)
     {
-        if ($repaymentFrequency == 'weekly') {
+        $frequency = Str::lower($repaymentFrequency);
+
+        if ($frequency == 'weekly') {
             return ($repaymentAmount * 52) / 12;
-        } elseif ($repaymentFrequency == 'fortnightly') {
+        } elseif ($frequency == 'fortnightly') {
             return ($repaymentAmount * 26) / 12;
         }
+
+        return $repaymentAmount;
     }
 
     public function getAdditionalLoanPurpose($loan, $applicants, $numOfDebts)

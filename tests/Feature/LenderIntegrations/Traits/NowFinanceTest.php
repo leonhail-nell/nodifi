@@ -14,6 +14,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Money\Money;
 use Database\Seeders\Tests\Applications\Consumer\NowFinanceSeeder;
@@ -789,6 +790,38 @@ it('correctly gets living expenses without shared amount', function () {
         'other_living_expenses' => 400.0,
         'monthly_rental_repayments' => 800.0,
     ]);
+});
+
+it('correctly returns monthly mortgage repayments', function () {
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->liabilities()->delete();
+
+    $application->liabilities()->save(
+        $liability = NodifiLiability::factory()->mortgageInvestment()->create()
+    );
+
+    $expense1 = $application->expenses()->save(
+        Expense::factory()->mortgageInvestment()->create([
+            'payment_frequency' => Frequency::fortnightly()->value,
+            'payment_amount' => 2000,
+        ])
+    );
+
+    $liability->expenses()->save($expense1);
+
+    $expense2 = $application->expenses()->save(
+        Expense::factory()->mortgageInvestment()->create([
+            'payment_frequency' => Frequency::fortnightly()->value,
+            'payment_amount' => 1500,
+        ])
+    );
+
+    $liability->expenses()->save($expense2);
+
+    $enums = LenderHelpers::getEnumValues('NowFinance');
+    $nfDebts = $this->getAccommodationExpensesDetails($application->liabilities, $enums);
+
+    $this->assertSame(7583, $nfDebts['mortgage_repayment_periodic_amount']);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {
