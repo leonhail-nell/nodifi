@@ -9,6 +9,7 @@ use App\Calculators\Enum\FinancialAnalysis\FundingAndServicingChart;
 use App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\AsCollection;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +26,7 @@ class FinancialAnalysis extends Model
         'profitability_charts' => AsEnumCollection::class.':'.ProfitabilityChart::class,
         'cash_flow_charts' => AsEnumCollection::class.':'.CashFlowChart::class,
         'funding_and_servicing_charts' => AsEnumCollection::class.':'.FundingAndServicingChart::class,
+        'earnings_multiple' => AsCollection::class,
     ];
 
     public function calculator(): BelongsTo

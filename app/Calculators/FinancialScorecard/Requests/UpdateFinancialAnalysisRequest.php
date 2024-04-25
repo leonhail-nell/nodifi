@@ -11,6 +11,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
@@ -26,48 +27,48 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
     public function rules(): array
     {
         return [
-            'profitability_charts' => [
+            'profitabilityCharts' => [
                 'sometimes',
                 'array',
             ],
-            'profitability_charts.*' => [
+            'profitabilityCharts.*' => [
                 Rule::enum(ProfitabilityChart::class),
             ],
-            'profitability_comments' => [
+            'profitabilityComments' => [
                 'sometimes',
                 'nullable',
                 'string',
             ],
-            'cash_flow_charts' => [
+            'cashFlowCharts' => [
                 'sometimes',
                 'array',
             ],
-            'cash_flow_charts.*' => [
+            'cashFlowCharts.*' => [
                 Rule::enum(CashFlowChart::class),
             ],
-            'cash_flow_comments' => [
+            'cashFlowComments' => [
                 'sometimes',
                 'nullable',
                 'string',
             ],
-            'funding_and_servicing_charts' => [
+            'fundingAndServicingCharts' => [
                 'sometimes',
                 'array',
             ],
-            'funding_and_servicing_charts.*' => [
+            'fundingAndServicingCharts.*' => [
                 Rule::enum(FundingAndServicingChart::class),
             ],
-            'funding_and_servicing_comments' => [
+            'fundingAndServicingComments' => [
                 'sometimes',
                 'nullable',
                 'string',
             ],
-            'business_value' => [
+            'businessValue' => [
                 'sometimes',
                 'nullable',
                 'string',
             ],
-            'industry_analysis' => [
+            'industryAnalysis' => [
                 'sometimes',
                 'nullable',
                 'string',
@@ -76,6 +77,22 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
                 'sometimes',
                 'nullable',
                 'string',
+            ],
+            'earningsMultiple' => [
+                'sometimes',
+                'nullable',
+                'array',
+            ],
+            'earningsMultiple.*.year' => [
+                'required',
+                'date_format:Y',
+                'afterOrEqual:'.Date::today()->startOfYear()->subYears(4),
+                'beforeOrEqual:'.Date::today()->endOfYear()->addYear(),
+            ],
+            'earningsMultiple.*.ebitdaoMultiplier' => [
+                'required',
+                'numeric',
+                'min:0',
             ],
         ];
     }

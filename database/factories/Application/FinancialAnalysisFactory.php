@@ -28,6 +28,12 @@ class FinancialAnalysisFactory extends Factory
             'business_value' => $this->faker->sentence(),
             'industry_analysis' => $this->faker->sentence(),
             'observations' => $this->faker->sentence(),
+            'earnings_multiple' => [
+                [
+                    'year' => '2021',
+                    'ebitdao_multiplier' => '5.0',
+                ],
+            ],
         ];
     }
 }

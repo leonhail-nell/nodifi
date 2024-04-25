@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
+use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
 use App\Calculators\FinancialScorecard\Data\Annualisation\BalanceSheet as AnnualisedBalanceSheet;
 use App\Calculators\FinancialScorecard\Data\Annualisation\BalanceSheetReview;
 use App\Calculators\FinancialScorecard\Data\Annualisation\Variations;
@@ -21,6 +22,8 @@ use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\FinancialScorecard\Data\ServicingRatios;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Models\Application\Calculator;
+use App\Models\Application\FinancialAnalysis;
 use App\Nodifi\Money\Money;
 use InvalidArgumentException;
 use Tests\TenantedTestCase;
@@ -419,6 +422,44 @@ describe('Financial Scorecard calculator', function () {
             ->and($aggregated->periods[2]->lending)
             ->currentLoans->toEqual(Money::make(100_000))
             ->nonCurrentLoans->toEqual(Money::make(1_800_000));
+    });
+
+    it('can determine business value', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create();
+
+        expect(BusinessValueData::from($analysis))
+            ->comments->toBe($analysis->business_value)
+            ->data->toHaveCount(4)
+            ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(913_544))
+            ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(913_544))
+            ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(913_544))
+            // The financial scorecard factory state sets the ebitdao_multiplier for 2021 to 5
+            ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(3_507_720))
+            ->indicativeValuationAveEbitdao->toEqual(Money::make(1_562_088));
+    });
+
+    it('respected earnings multiple set on financial analysis', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create([
+                'earnings_multiple' => [
+                    ['year' => '2024', 'ebitdao_multiplier' => '2.9'],
+                    ['year' => '2023', 'ebitdao_multiplier' => '2.7'],
+                    ['year' => '2022', 'ebitdao_multiplier' => '2.5'],
+                    ['year' => '2021', 'ebitdao_multiplier' => '2.3'],
+                ],
+            ]);
+
+        expect(BusinessValueData::from($analysis))
+            ->comments->toBe($analysis->business_value)
+            ->data->toHaveCount(4)
+            ->data->where('year', '2024')->first()->indicativeValuation->toEqual(Money::make(2_649_277.60))
+            ->data->where('year', '2023')->first()->indicativeValuation->toEqual(Money::make(2_466_568.80))
+            ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(2_283_860))
+            ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(1_613_551.20))
+            ->indicativeValuationAveEbitdao->toEqual(Money::make(2_253_314.40));
     });
 });
 

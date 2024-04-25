@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Calculators\FinancialScorecard\Data\BusinessValuationData;
+use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
 use App\Http\Controllers\Api\Calculators\CalculateIndicativeValuation;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
@@ -92,9 +92,9 @@ describe(CalculateIndicativeValuation::class, function () {
         ])
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructureInCollection(BusinessValuationData::class)
-                ->and($response->json()[0])
-                ->indicativeValuation->value->toEqual(3_507_720)
+                ->toHaveDataStructure(BusinessValueData::class)
+                ->and($response->json('data'))
+                ->{0}->indicativeValuation->value->toEqual(3_507_720)
             );
     });
 });

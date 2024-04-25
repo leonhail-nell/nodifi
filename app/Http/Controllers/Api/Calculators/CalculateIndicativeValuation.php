@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api\Calculators;
 
+use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
 use App\Calculators\FinancialScorecard\Data\BusinessValuationData;
 use App\Calculators\FinancialScorecard\Data\Period;
 use App\Calculators\FinancialScorecard\Requests\IndicativeValuationRequest;
@@ -26,8 +27,9 @@ class CalculateIndicativeValuation
         $periods = $request->collect('periods');
 
         return response(
-            content: BusinessValuationData::collection(
-                $calculator->input->periods->filter(
+            content: new BusinessValueData(
+                comments: '',
+                data: $calculator->input->periods->filter(
                     fn (Period $period) => $periods->pluck('year')->contains($period->year)
                 )->map(fn (Period $period) => new BusinessValuationData(
                     period: $period,

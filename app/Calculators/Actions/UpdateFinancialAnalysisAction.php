@@ -14,7 +14,7 @@ class UpdateFinancialAnalysisAction
         FinancialAnalysis $analysis,
     ): FinancialAnalysis {
         return tap($analysis, fn (FinancialAnalysis $analysis) => $analysis->update(
-            $request->validated()
+            $request->safeSnake()
         ));
     }
 }

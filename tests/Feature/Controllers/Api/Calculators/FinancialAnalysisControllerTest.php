@@ -134,21 +134,27 @@ describe('Update Financial Analysis', function () {
             'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
         ]), [
-            'profitability_charts' => [
+            'profitabilityCharts' => [
                 ProfitabilityChart::RevenueGrowthPercentage,
             ],
-            'profitability_comments' => 'This is profitability commentary',
-            'cash_flow_charts' => [
+            'profitabilityComments' => 'This is profitability commentary',
+            'cashFlowCharts' => [
                 CashFlowChart::ReceivableDays,
             ],
-            'cash_flow_comments' => 'This is cash flow commentary',
-            'funding_and_servicing_charts' => [
+            'cashFlowComments' => 'This is cash flow commentary',
+            'fundingAndServicingCharts' => [
                 FundingAndServicingChart::DebtToAssets,
             ],
-            'funding_and_servicing_comments' => 'This is funding and servicing commentary',
-            'business_value' => 'This is the business value',
-            'industry_analysis' => 'This is the industry analysis',
+            'fundingAndServicingComments' => 'This is funding and servicing commentary',
+            'businessValue' => 'This is the business value',
+            'industryAnalysis' => 'This is the industry analysis',
             'observations' => 'These are the observations',
+            'earningsMultiple' => [
+                [
+                    'year' => '2021',
+                    'ebitdaoMultiplier' => '5.0',
+                ],
+            ],
         ])
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)->toHaveDataStructure(FinancialAnalysisData::class));
@@ -168,7 +174,13 @@ describe('Update Financial Analysis', function () {
             ->funding_and_servicing_comments->toBe('This is funding and servicing commentary')
             ->business_value->toBe('This is the business value')
             ->industry_analysis->toBe('This is the industry analysis')
-            ->observations->toBe('These are the observations');
+            ->observations->toBe('These are the observations')
+            ->earnings_multiple->toMatchArray([
+                [
+                    'year' => '2021',
+                    'ebitdaoMultiplier' => '5.0',
+                ],
+            ]);
     });
 
     it('can partially update a financial analysis record', function () {
@@ -194,11 +206,11 @@ describe('Update Financial Analysis', function () {
             'application' => $analysis->calculator->application,
             'calculator' => $analysis->calculator,
         ]), [
-            'profitability_charts' => [
+            'profitabilityCharts' => [
                 ProfitabilityChart::RevenueGrowthPercentage,
             ],
-            'profitability_comments' => 'This is profitability commentary',
-            'funding_and_servicing_charts' => [],
+            'profitabilityComments' => 'This is profitability commentary',
+            'fundingAndServicingCharts' => [],
         ])
             ->assertOk()
             ->tap(function (TestResponse $response) {

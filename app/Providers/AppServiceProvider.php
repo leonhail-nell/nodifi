@@ -10,6 +10,7 @@ use CloudCreativity\LaravelJsonApi\LaravelJsonApi;
 use Exception;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Support\Arr;
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Telescope\TelescopeServiceProvider as LaravelTelescopeServiceProvider;
@@ -146,6 +148,20 @@ class AppServiceProvider extends ServiceProvider
             }
 
             return $array;
+        });
+
+        /**
+         * In order to allow the frontend to pass us camelCased input, but store it in the database
+         * seamlessly, which is using snake_cased keys, provide a macro that takes the validated
+         * input, re-key those values to snake_cased values, and return them all in one array.
+         *
+         * @return array<string, mixed>
+         */
+        FormRequest::macro('safeSnake', function () {
+            /** @var \Illuminate\Foundation\Http\FormRequest $this */
+            return $this->safe()->collect()->mapWithKeys(fn (mixed $value, string $key) => [
+                Str::of($key)->snake()->toString() => $value,
+            ])->all();
         });
     }
 
