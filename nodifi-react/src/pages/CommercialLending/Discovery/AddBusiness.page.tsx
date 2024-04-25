@@ -24,7 +24,7 @@ export const AddBusiness = () => {
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const addBusiness = useAddBusiness();
   const notifications = useNotifications();
-  const existingBusinesses = useExistingBusinesses(application);
+  const existingBusinesses = useExistingBusinesses(application, node);
 
   const methods = useForm<CommercialEntitySchemaType>({
     defaultValues: {

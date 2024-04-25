@@ -8,6 +8,7 @@ use App\ApplicationForms\RoleTree\Controllers\GetPeopleController;
 use App\ApplicationForms\RoleTree\Data\Responses\PersonEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -62,6 +63,26 @@ describe(GetPeopleController::class, function () {
 
                 expect($response)
                     ->toHaveDataStructureInCollection(PersonEntityData::class);
+            });
+    });
+
+    it('excludes people that create cyclic dependencies', function () {
+        $part = AddApplicationPart::make($this->application)
+            ->add(Person::factory()->create())
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.people', [
+                'parentPartId' => $part->id,
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->toHaveCount(0);
             });
     });
 });

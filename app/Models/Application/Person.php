@@ -8,6 +8,7 @@ use App\Enums\Applications\BankruptcyClaimed;
 use App\Enums\Applications\BankruptcyStatus;
 use App\Enums\Person\Title;
 use App\Enums\YesNo;
+use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
@@ -61,6 +62,7 @@ class Person extends Model implements Nameable, FamResource
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
+    use AttachesToPartTree;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'people_id';

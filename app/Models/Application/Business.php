@@ -6,6 +6,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Business as LenderBusiness;
 use App\Enums\CommercialLending\AnzsicCode;
+use App\Models\Application\Concerns\AttachesToPartTree;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CalculatesAge;
@@ -60,6 +61,7 @@ class Business extends Model implements FamResource
     use HasFactory;
     use HasSnowflakes;
     use CalculatesAge;
+    use AttachesToPartTree;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'business_id';

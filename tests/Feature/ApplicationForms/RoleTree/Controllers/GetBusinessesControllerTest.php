@@ -8,6 +8,7 @@ use App\ApplicationForms\RoleTree\Controllers\GetBusinessesController;
 use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 
@@ -62,6 +63,26 @@ describe(GetBusinessesController::class, function () {
 
                 expect($response)
                     ->toHaveDataStructureInCollection(BusinessEntityData::class);
+            });
+    });
+
+    it('excludes businesses that create cyclic dependencies', function () {
+        $part = AddApplicationPart::make($this->application)
+            ->add(Business::factory()->primaryCompanyBusiness()->create())
+            ->toLoan()
+            ->asPrimaryApplicant()
+            ->save();
+
+        getJson(
+            uri: route('api.v2.applications.forms.role-tree.businesses', [
+                'parentPartId' => $part->id,
+                'application' => $this->application->guid,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function (TestResponse $response) {
+                expect($response->json())->toHaveCount(0);
             });
     });
 });

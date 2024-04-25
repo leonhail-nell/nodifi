@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application\Concerns;
+
+use App\Models\Application\Business;
+use App\Models\Application\Loan;
+use App\Models\Application\Person;
+use App\Models\Application\Reference;
+
+trait AttachesToPartTree
+{
+    /**
+     * Detects if adding the $this model to the $parent model would create
+     * a cyclic dependency.
+     */
+    public function detectCyclicDependency(Person|Business|Reference|Loan|null $parent): bool
+    {
+        return match (true) {
+            is_null($parent) || is_null($parent->parentParts) => false,
+            $parent->id === $this->id => true,
+            default => $parent->parentParts->reduce(
+                fn ($acc, $part) => $acc || (filled($part->parent) && $this->detectCyclicDependency($part->parent)),
+                false
+            ),
+        };
+    }
+}
