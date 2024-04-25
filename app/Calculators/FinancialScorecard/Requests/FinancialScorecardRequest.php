@@ -29,7 +29,7 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
                 'nullable',
             ],
             'businessId' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'numberOfPeriods' => [
@@ -41,14 +41,13 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
                 Rule::enum(PeriodType::class),
             ],
             'periods' => [
-                'required',
+                'present',
                 'array',
-                'min:1',
             ],
             'periods.*.year' => [
                 'required',
                 'date_format:Y',
-                'after_or_equal:'.Date::today()->startOfYear()->subYears(4),
+                'after_or_equal:'.Date::create(year: 2000)->startOfYear(),
                 'before_or_equal:'.Date::today()->endOfYear()->addYear(4),
             ],
             'periods.*.dataType' => [

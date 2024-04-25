@@ -88,7 +88,7 @@ describe(CalculateFinancialScorecardController::class, function () {
                 'periodType' => PeriodType::Financial->value,
                 'periods' => [
                     [
-                        'year' => '2019',
+                        'year' => '1999',
                         'dataType' => DataType::Draft->value,
                         'numberOfMonths' => '12',
                         'operatingRevenue' => 5_000_000,
@@ -162,5 +162,31 @@ describe(CalculateFinancialScorecardController::class, function () {
             ],
             ['periods.0.balanceSheet.numberOfMonths'],
         ],
+        'missing period' => [
+            [
+                'businessName' => '',
+                'businessId' => '',
+                'description' => '',
+                'toYear' => '2021',
+                'numberOfPeriods' => '0',
+                'periodType' => PeriodType::Financial->value,
+            ],
+            ['periods'],
+        ],
     ]);
+
+    it('calculates with an empty scorecard', function () {
+        Passport::actingAs(test()->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.financial-scorecard'), [
+            'businessName' => '',
+            'businessId' => '',
+            'description' => '',
+            'toYear' => '2021',
+            'numberOfPeriods' => '0',
+            'periodType' => PeriodType::Financial->value,
+            'periods' => [],
+        ])
+            ->assertOk();
+    });
 });

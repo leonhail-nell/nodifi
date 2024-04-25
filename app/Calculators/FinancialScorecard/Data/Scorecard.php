@@ -18,7 +18,7 @@ class Scorecard extends CalculatorInput
         public string $businessId,
         public string $numberOfPeriods,
         public PeriodType $periodType,
-        public string $description,
+        public ?string $description,
         public string $toYear,
         #[DataCollectionOf(Period::class)]
         public DataCollection $periods,
@@ -37,7 +37,7 @@ class Scorecard extends CalculatorInput
     {
         return new static(
             businessName: $request->input('businessName') ?? '',
-            businessId: $request->input('businessId'),
+            businessId: $request->input('businessId') ?? '',
             numberOfPeriods: $request->input('numberOfPeriods'),
             description: $request->input('description') ?? '',
             toYear: $request->input('toYear'),
