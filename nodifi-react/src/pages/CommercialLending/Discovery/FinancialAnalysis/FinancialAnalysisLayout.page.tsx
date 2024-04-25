@@ -1,4 +1,4 @@
-import { useBusiness, useFinancialAnalysis, useNode } from '@/hooks';
+import { useBusiness, useFinancialAnalysis, useNode, useRoleTree } from '@/hooks';
 import { Stack, Tab, Tabs } from '@mui/material';
 import { useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -8,9 +8,13 @@ import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/C
 export const FinancialAnalysisLayout = () => {
   const [currentTab, setCurrentTab] = useState<string | false>(false);
   const { application, node: nodeId } = useParams();
+  const { data: roleTree } = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
-  const financialAnalysis = useFinancialAnalysis(application, business.data?.financialScorecardId);
+  const financialAnalysis = useFinancialAnalysis(
+    application,
+    business.data?.financialScorecardId ?? roleTree?.financialScorecardId
+  );
 
   const methods = useForm<EditFinancialAnalysisSchemaType>({
     defaultValues: {

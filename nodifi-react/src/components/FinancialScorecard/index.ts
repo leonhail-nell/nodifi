@@ -3,4 +3,5 @@ export * from './AnnualisedDataCommentsDrawer.component';
 export * from './AnnualisedDataCommentsFields.component';
 export * from './FinancialScorecardDescription.component';
 export * from './FinancialScorecardForm.component';
+export * from './FinancialScorecardReadOnly.component';
 export * from './FinancialScorecardTable.component';

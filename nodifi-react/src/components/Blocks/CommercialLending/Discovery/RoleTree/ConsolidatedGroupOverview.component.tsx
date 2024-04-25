@@ -142,38 +142,31 @@ export const ConsolidatedGroupOverview = () => {
           <Typography variant="h3">Summarised Financials</Typography>
 
           <Stack direction={'row'} spacing={3}>
-            {/* TODO: Buttons need to hide when no configuration data set */}
-            <Link to={'./financial-data'}>
-              <Button
-                color={'inherit'}
-                variant="contained"
-                startIcon={<AttachMoney />}
-                sx={{ minWidth: 280, justifyContent: 'start' }}
-              >
-                Financials
-              </Button>
-            </Link>
+            {data.financialScorecardId && (
+              <>
+                <Link to={'./financial-data'}>
+                  <Button
+                    color={'inherit'}
+                    variant="contained"
+                    startIcon={<AttachMoney />}
+                    sx={{ minWidth: 280, justifyContent: 'start' }}
+                  >
+                    Financials
+                  </Button>
+                </Link>
 
-            <Link to={'./financial-analysis'}>
-              <Button
-                color={'inherit'}
-                variant={'contained'}
-                startIcon={<Analytics />}
-                sx={{ minWidth: 280, justifyContent: 'start' }}
-              >
-                Financial Analysis
-              </Button>
-            </Link>
-
-            <Button
-              color={'inherit'}
-              variant={'light'}
-              startIcon={<Settings />}
-              sx={{ minWidth: 280, justifyContent: 'start' }}
-              onClick={openConfigureSummarisedFinancials}
-            >
-              Configure Summarised Financials
-            </Button>
+                <Link to={'./financial-analysis'}>
+                  <Button
+                    color={'inherit'}
+                    variant={'contained'}
+                    startIcon={<Analytics />}
+                    sx={{ minWidth: 280, justifyContent: 'start' }}
+                  >
+                    Financial Analysis
+                  </Button>
+                </Link>
+              </>
+            )}
 
             <Button
               color={'inherit'}

@@ -6,6 +6,6 @@ export const useBusinesses = (application?: string) => {
 
   return useQuery<App.ApplicationForms.Data.Responses.BusinessData[]>({
     queryKey: ['getBusinesses', application],
-    queryFn: () => client.get(`applications/${application}/forms/businesses`),
+    queryFn: () => client.get(`applications/${application}/forms/role-tree/businesses/attached`),
   });
 };

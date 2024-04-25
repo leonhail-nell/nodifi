@@ -6,9 +6,11 @@ import {
   useEditFinancialScorecardCalculator,
   useGetFinancialScorecardCalculator,
   useNode,
+  useRoleTree,
 } from '@/hooks';
 import { partySchema } from '@/schemas';
 import {
+  CalculatorsEnumsAggregationMethod,
   CalculatorsEnumsCalculatorType,
   CalculatorsFinancialScorecardEnumsDataType,
   CalculatorsFinancialScorecardEnumsPeriodType,
@@ -23,16 +25,23 @@ import { z } from 'zod';
 export const financialScorecardCalculatorSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),
   parties: z.array(partySchema),
-  input: financialScorecardFormSchema,
+  input: financialScorecardFormSchema.nullable(),
+  aggregationMethod: z
+    .enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual])
+    .nullable(),
 });
 
 export type FinancialScorecardCalculatorSchemaType = z.infer<typeof financialScorecardCalculatorSchema>;
 
 export const useFinancialScorecardForm = () => {
   const { application, node: nodeId } = useParams();
+  const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
   const { data: business } = useBusiness(application, node?.entity.id);
-  const { data, isSuccess } = useGetFinancialScorecardCalculator(application, business?.financialScorecardId);
+  const { data, isSuccess } = useGetFinancialScorecardCalculator(
+    application,
+    business?.financialScorecardId ?? roleTree?.financialScorecardId
+  );
   const { mutate: createCalculatorMutation } = useCreateFinancialScorecardCalculator();
   const { mutate: editCalculatorMutation } = useEditFinancialScorecardCalculator();
 
@@ -42,6 +51,7 @@ export const useFinancialScorecardForm = () => {
     resolver: zodResolver(financialScorecardCalculatorSchema),
     defaultValues: {
       type: CalculatorsEnumsCalculatorType.FinancialScorecard,
+      aggregationMethod: CalculatorsEnumsAggregationMethod.Automatic,
       parties: [],
       input: {
         businessId: '',
@@ -58,9 +68,10 @@ export const useFinancialScorecardForm = () => {
           values: {
             type: CalculatorsEnumsCalculatorType.FinancialScorecard,
             parties: data?.parties || [],
+            aggregationMethod: data?.aggregationMethod,
             input: {
               selectedBusiness: data?.parties?.at(0) || undefined,
-              businessId: data?.parties?.at(0)?.id || '',
+              businessId: data?.parties?.at(0)?.id || data?.id,
               businessName: data?.parties?.at(0)?.name || '',
               numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
               periodType: data?.input?.periodType || CalculatorsFinancialScorecardEnumsPeriodType.Financial,

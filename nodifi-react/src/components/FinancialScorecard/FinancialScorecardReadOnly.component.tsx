@@ -1,0 +1,297 @@
+import { DEFAULT_COLUMN_WIDTH } from '@/constants';
+import { useGetFinancialScorecardCalculator, useRoleTree } from '@/hooks';
+import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
+import { useParams } from 'react-router-dom';
+import { StyledTableRow } from '../Tables';
+
+export interface FinancialScorecardReadOnlyProps {
+  scorecardData?: App.Calculators.FinancialScorecard.Data.Scorecard;
+}
+
+export const FinancialScorecardReadOnly = () => {
+  const { application } = useParams();
+  const { data: roleTree } = useRoleTree(application);
+  const { data } = useGetFinancialScorecardCalculator(application, roleTree?.financialScorecardId);
+
+  const periods = data?.input.periods ?? [];
+
+  return (
+    <Table
+      data-testid="financial-scorecard-table"
+      stickyHeader
+      sx={{ '& .MuiTableRow-root': { cursor: 'auto', '&:hover': { background: 'transparent' } } }}
+    >
+      <TableHead>
+        <TableRow>
+          <TableCell></TableCell>
+          {!!periods.length &&
+            periods.map((period, index) => (
+              <TableCell key={`period-${index}`} width={DEFAULT_COLUMN_WIDTH} align={'right'}>
+                {period.year}
+              </TableCell>
+            ))}
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        <TableRow>
+          <TableCell>Data Type</TableCell>
+          {periods.map((p, index) => (
+            <TableCell key={`data-type-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{p.dataType}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Number of Months</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.numberOfMonths}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell colSpan={periods?.length + 1}>
+            <Typography variant="body2" paddingTop={3}>
+              Profit and Loss
+            </Typography>
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Operating Revenue</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`operating-revenue-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.operatingRevenue.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Cost of Goods Sold</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`cost-of-goods-sold-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.costOfGoodsSold.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Gross Margin</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`gross-margin-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.grossMargin.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
+          <TableCell>
+            <Typography variant="body2">Net Profit Before Tax</Typography>
+          </TableCell>
+          {periods.map((period) => (
+            <TableCell>
+              <Typography align="right">{period.netProfitBeforeTax.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell colSpan={periods?.length + 1}>
+            <Typography variant="body2" paddingTop={3}>
+              Normalisation Adjustments
+            </Typography>
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Tax Paid</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`tax-paid-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.taxPaid.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Net Profit After Tax</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.netProfitAfterTax.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Interest Paid</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`interest-paid-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.interestPaid.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Depreciation & Amortisation</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`depreciation-and-amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.depreciationAmount.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Total Income/(Expense) Adjustments*</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`total-income-expense-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.totalIncomeExpenseAdjustments.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Owners' Salary Adjustments (+ / -)</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`owners-salary-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.ownersSalaryAdjustments.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Dividends</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`dividends-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.dividends.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow sx={{ '& > .MuiTableCell-root': { borderBottom: 'none' } }}>
+          <TableCell>EBITDAO</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.ebitdao.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell colSpan={periods?.length + 1}>
+            <Typography variant="body2" paddingTop={3}>
+              Balance Sheet
+            </Typography>
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Number of Months</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.numberOfMonths}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>
+            <Typography variant="body2">Total Assets</Typography>
+          </TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`total-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.totalAssets.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Cash</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`cash-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.cash.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Accounts Receivable</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`accounts-receivable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.accountsReceivable.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Accounts Receivable</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`accounts-receivable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.accountsReceivable.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Inventory</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`inventory-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.inventory.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Fixed Assets</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`fixed-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.fixedAssets.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Total Current Assets</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`total-current-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.totalCurrentAssets.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>
+            <Typography variant="body2">Total Liabilities</Typography>
+          </TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`total-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.totalLiabilities.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Accounts Payable</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`accounts-payable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.accountsPayable.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow sx={{ '& > MuiTableCell-root': { borderBottom: 'none' } }}>
+          <TableCell>Total Current Liabilities</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`total-current-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.balanceSheet?.totalCurrentLiabilities.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell colSpan={periods?.length + 1}>
+            <Typography variant="body2" paddingTop={3}>
+              Lending (Included in Total Liabilities)
+            </Typography>
+          </TableCell>
+        </TableRow>
+        <TableRow>
+          <TableCell>Loans - Current</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`loans-current-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.lending?.currentLoans.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <TableRow>
+          <TableCell>Loans - Non Current</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`loans-current-non-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.lending?.nonCurrentLoans.currency}</Typography>
+            </TableCell>
+          ))}
+        </TableRow>
+        <StyledTableRow>
+          <TableCell>Total Existing Lending</TableCell>
+          {periods.map((period, index) => (
+            <TableCell key={`total-existing-lending-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+              <Typography align="right">{period.lending?.totalExistingLending.currency}</Typography>
+            </TableCell>
+          ))}
+        </StyledTableRow>
+      </TableBody>
+    </Table>
+  );
+};

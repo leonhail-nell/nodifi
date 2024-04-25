@@ -1,11 +1,12 @@
-import { FinancialScorecardDescription, FinancialScorecardTable } from '@/components';
+import { FinancialScorecardDescription, FinancialScorecardReadOnly, FinancialScorecardTable } from '@/components';
 import { transformFinancialDataResponse, useDebounce, useFinancialScorecard } from '@/hooks';
+import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
-export const FinancialScorecardForm = () => {
+export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsEnumsAggregationMethod | null }) => {
   const [formState, setFormState] = useState<{ input: FinancialScorecardFormSchemaType }>();
 
   const debouncedFormState = useDebounce(formState, 100);
@@ -31,9 +32,15 @@ export const FinancialScorecardForm = () => {
   }, [watch, handleSubmit]);
 
   return (
-    <Stack spacing={2}>
-      <FinancialScorecardDescription />
-      <FinancialScorecardTable scorecardData={data} />
-    </Stack>
+    <>
+      {method === CalculatorsEnumsAggregationMethod.Automatic ? (
+        <FinancialScorecardReadOnly />
+      ) : (
+        <Stack spacing={2}>
+          <FinancialScorecardDescription />
+          <FinancialScorecardTable scorecardData={data} />
+        </Stack>
+      )}
+    </>
   );
 };
