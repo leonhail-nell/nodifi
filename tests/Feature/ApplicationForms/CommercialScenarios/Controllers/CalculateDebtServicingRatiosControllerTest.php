@@ -171,4 +171,30 @@ describe(CalculateDebtServicingRatiosController::class, function () {
                     ->toHaveDataStructure(DebtServicingRatioOutput::class)
             );
     });
+
+    it('handles null input on scorecard', function () {
+        $firstScorecard = Calculator::financialScorecards()
+            ->forApplication($this->application)
+            ->forBusinesses(...$this->businesses->pluck('id'))
+            ->first();
+
+        $firstScorecard->update([
+            'input' => null,
+        ]);
+
+        postJson(
+            route(
+                'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
+                    'application' => $this->application->guid,
+                    'commercialScenario' => $this->scenario->id,
+                ]
+            ),
+            [
+                'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
+                'debtServicingBusinesses' => $this->businesses->pluck('id')->toArray(),
+            ],
+            $this->authenticateAsActor()
+        )
+            ->assertOk();
+    });
 });

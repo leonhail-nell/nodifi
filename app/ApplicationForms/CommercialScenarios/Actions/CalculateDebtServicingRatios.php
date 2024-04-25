@@ -25,6 +25,9 @@ class CalculateDebtServicingRatios
      */
     public function __invoke(CommercialScenario $scenario, Collection $scorecards): DebtServicingRatios
     {
+        // Reject nulls.
+        $scorecards = $scorecards->filter();
+
         $scorecardPeriodsByYear = $scorecards
             ->flatMap(fn ($scorecard) => $scorecard->periods->toCollection())
             ->groupBy('year')
