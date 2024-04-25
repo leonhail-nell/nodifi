@@ -1,5 +1,6 @@
 import {
   FeasibilityIndexFilter,
+  FeasibilityRow,
   PageActions,
   PageContainer,
   PageContent,
@@ -7,12 +8,10 @@ import {
   PageTitle,
   PageTitleProps,
   SearchField,
-  StyledTableRow,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useFeasibility, useModal } from '@/hooks';
 import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
-import { filterFeasibilityBusinesses, filterFeasibilityPeople } from '@/utils';
 import { Add, FilterList } from '@mui/icons-material';
 import {
   Box,
@@ -27,86 +26,12 @@ import {
   Tabs,
   Typography,
 } from '@mui/material';
-import { format } from 'date-fns';
-import { Fragment, MouseEvent, ReactElement, useCallback, useEffect, useMemo, useState } from 'react';
+import { MouseEvent, ReactElement, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export type FeasibilityFilters = {
   tool?: TypeOfCalculatorsEnumsCalculatorType;
   createdAt?: string;
-};
-
-const CalculatorRows = ({
-  data,
-  selectedType,
-}: {
-  data:
-    | (
-        | App.ApplicationForms.Feasibility.Data.BusinessCalculatorData
-        | App.ApplicationForms.Feasibility.Data.PersonCalculatorData
-      )[]
-    | undefined;
-  selectedType?: TypeOfCalculatorsEnumsCalculatorType;
-}) => {
-  const navigate = useNavigate();
-
-  const CalculatorTypeSlug: Record<TypeOfCalculatorsEnumsCalculatorType, string> = useMemo(
-    () => ({
-      [CalculatorsEnumsCalculatorType.StatementOfPosition]: 'statement-of-position',
-      [CalculatorsEnumsCalculatorType.BusinessActivityStatement]: 'business-activity-statement',
-      [CalculatorsEnumsCalculatorType.BusinessPlan]: 'business-plan',
-      [CalculatorsEnumsCalculatorType.FinancialScorecard]: 'financial-scorecard',
-      [CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet]: 'property-development-funding-worksheet',
-      [CalculatorsEnumsCalculatorType.WeightedAverageLeaseExpiry]: 'weighted-average-lease-expiry',
-      [CalculatorsEnumsCalculatorType.TenancySchedule]: 'tenancy-schedule',
-    }),
-    []
-  );
-
-  const checkFilter = (
-    entity:
-      | App.ApplicationForms.Feasibility.Data.BusinessCalculatorData
-      | App.ApplicationForms.Feasibility.Data.PersonCalculatorData
-  ) => !selectedType || entity.calculators.some((value: App.Calculators.CalculatorData) => value.type === selectedType);
-
-  return data?.length && data.length > 0 && data.some((entity) => checkFilter(entity)) ? (
-    data?.map((entity, index) =>
-      checkFilter(entity) ? (
-        <Fragment key={index}>
-          <StyledTableRow>
-            <TableCell colSpan={4}>
-              <Typography variant={'body2'}>
-                {'business' in entity ? entity.business.legalEntityName : entity.person.name}
-              </Typography>
-            </TableCell>
-          </StyledTableRow>
-          {entity.calculators.map((calculator, index) =>
-            !selectedType || calculator.type === selectedType ? (
-              <TableRow
-                key={`tool-${index}`}
-                onClick={() => navigate(`tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`)}
-              >
-                <TableCell>
-                  <Typography>{calculator.type}</Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography>{calculator.description}</Typography>
-                </TableCell>
-                <TableCell>{format(calculator.createdAt, 'dd/MM/yyyy')}</TableCell>
-                <TableCell size={'small'} width={50}></TableCell>
-              </TableRow>
-            ) : undefined
-          )}
-        </Fragment>
-      ) : undefined
-    )
-  ) : (
-    <TableRow>
-      <TableCell colSpan={12}>
-        <Typography align={'center'}>No tools found.</Typography>
-      </TableCell>
-    </TableRow>
-  );
 };
 
 const FeasibilityTabs = {
@@ -125,14 +50,6 @@ export const FeasibilityIndex = (): ReactElement => {
     tool: undefined,
     createdAt: undefined,
   });
-
-  const [tableData, setTableData] = useState<
-    | (
-        | App.ApplicationForms.Feasibility.Data.BusinessCalculatorData
-        | App.ApplicationForms.Feasibility.Data.PersonCalculatorData
-      )[]
-    | undefined
-  >();
 
   const [open] = useModal(Modal.FeasibilityToolFilterModal);
 
@@ -173,26 +90,40 @@ export const FeasibilityIndex = (): ReactElement => {
     return Object.values(filters).filter((value) => !!value).length;
   }, [filters]);
 
-  const resultsCount = tableData?.reduce((acc, curr) => {
-    return acc + curr.calculators.length;
-  }, 0);
+  const filteredBySearchTerm = useMemo(
+    () =>
+      tabValue === FeasibilityTabs.people
+        ? feasibility?.people?.filter((item: App.ApplicationForms.Feasibility.Data.PersonCalculatorData) =>
+            item.person.name.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
+          )
+        : feasibility?.businesses.filter((item: App.ApplicationForms.Feasibility.Data.BusinessCalculatorData) =>
+            item.business.legalEntityName.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
+          ),
+    [feasibility?.businesses, feasibility?.people, searchTerm, tabValue]
+  );
 
-  useEffect(() => {
-    if (tabValue === FeasibilityTabs.people) {
-      setTableData(
-        feasibility?.people?.filter((item: App.ApplicationForms.Feasibility.Data.PersonCalculatorData) =>
-          filterFeasibilityPeople(item, searchTerm)
-        ) ?? []
-      );
-      return;
-    }
+  const filteredByTool = useMemo(
+    () =>
+      filteredBySearchTerm
+        ?.map((entity) => ({
+          ...entity,
+          calculators: filters.tool
+            ? entity.calculators.filter(
+                (c) => c.type === filters.tool && c.type !== CalculatorsEnumsCalculatorType.FinancialScorecard
+              )
+            : entity.calculators.filter((c) => c.type !== CalculatorsEnumsCalculatorType.FinancialScorecard),
+        }))
+        .filter((entity) => entity.calculators.length),
+    [filteredBySearchTerm, filters.tool]
+  );
 
-    setTableData(
-      feasibility?.businesses.filter((item: App.ApplicationForms.Feasibility.Data.BusinessCalculatorData) =>
-        filterFeasibilityBusinesses(item, searchTerm)
-      ) ?? []
-    );
-  }, [feasibility?.businesses, feasibility?.people, tabValue, searchTerm]);
+  const resultsCount = useMemo(
+    () =>
+      filteredByTool?.reduce((acc, curr) => {
+        return acc + curr.calculators.length;
+      }, 0),
+    [filteredByTool]
+  );
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -237,7 +168,15 @@ export const FeasibilityIndex = (): ReactElement => {
             </TableRow>
           </TableHead>
           <TableBody>
-            <CalculatorRows data={tableData ?? []} selectedType={filters?.tool} />
+            {filteredByTool?.length ? (
+              filteredByTool.map((entity, index) => <FeasibilityRow index={index} entity={entity} />)
+            ) : (
+              <TableRow>
+                <TableCell colSpan={12}>
+                  <Typography align={'center'}>No tools found.</Typography>
+                </TableCell>
+              </TableRow>
+            )}
           </TableBody>
         </Table>
       </PageContent>

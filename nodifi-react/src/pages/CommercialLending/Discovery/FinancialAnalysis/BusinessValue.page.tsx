@@ -26,7 +26,9 @@ import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/C
 
 export const BusinessValueTable = ({
   data,
+  isLoading = false,
 }: {
+  isLoading: boolean;
   data?: App.Calculators.Data.FinancialAnalysisData['businessValue']['data'];
 }) => {
   const { control } = useFormContext<EditFinancialAnalysisSchemaType>();
@@ -97,6 +99,7 @@ export const BusinessValueTable = ({
             {fields.map((field, index) => (
               <TableCell key={field.id}>
                 <MaskedNumberField
+                  disabled={isLoading}
                   key={field.id}
                   id={`ebitdaoMultiplier-${index}`}
                   control={control}
@@ -146,7 +149,7 @@ export const BusinessValue = () => {
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
   const navigate = useNavigate();
-  const { mutate: updateIndicativeValuation } = useIndicativeValuation();
+  const { mutate: updateIndicativeValuation, isLoading } = useIndicativeValuation();
   const financialAnalysis = useFinancialAnalysis(application, business.data?.financialScorecardId);
   const debounceMutation = debounce(updateIndicativeValuation, 500);
 
@@ -195,14 +198,14 @@ export const BusinessValue = () => {
             })),
           },
           {
-            onSuccess: (data) => {
+            onSuccess: (response) => {
               setValue(
                 'indicativeValuation',
-                data.map((period) => ({
+                response.data.map((period) => ({
                   year: period.year,
                   ebitdaoMultiplier: String(period.ebitdaoMultiplier),
                   indicativeValuation: period.indicativeValuation.currency,
-                  indicativeValuationAverageEbitdao: '',
+                  indicativeValuationAverageEbitdao: response.indicativeValuationAveEbitdao.currency,
                 }))
               );
 
@@ -238,7 +241,7 @@ export const BusinessValue = () => {
 
       <PageContent>
         <Stack spacing={2}>
-          <BusinessValueTable data={financialAnalysis.data?.businessValueData} />
+          <BusinessValueTable data={financialAnalysis.data?.businessValueData} isLoading={isLoading} />
 
           <Controller
             control={control}

@@ -56,6 +56,11 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
           children: [
             {
               index: true,
+              loader: async () => {
+                return redirect('../');
+              },
+            },
+            {
               path: ':structure',
               element: <RoleTree />,
               id: 'role-tree/:structure',

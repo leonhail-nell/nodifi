@@ -128,7 +128,11 @@ export const NavigationSidebar = () => {
       {isConsolidatedGroup && (
         <Node
           primary
-          onClickBack={() => navigate(resolvePath('../..', pathname).pathname)}
+          onClickBack={() =>
+            pathname.includes('financial-data')
+              ? navigate(resolvePath('../', pathname).pathname)
+              : navigate(resolvePath('../..', pathname).pathname)
+          }
           showBackButton
           hideDeleteAction
           data={{

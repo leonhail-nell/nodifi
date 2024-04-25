@@ -44,6 +44,10 @@ export const FeasibilityIndexFilter = ({ filters, onChange, anchorEl }: Feasibil
     close();
   }, [close, onChange]);
 
+  const filteredCalculators = Object.values(CalculatorsEnumsCalculatorType).filter(
+    (tool) => tool !== CalculatorsEnumsCalculatorType.FinancialScorecard
+  );
+
   return (
     <Popover
       anchorEl={anchorEl}
@@ -62,7 +66,7 @@ export const FeasibilityIndexFilter = ({ filters, onChange, anchorEl }: Feasibil
                 handleApplyFilter(FeasibilityIndexFilterFields.tool, e.target.value);
               }}
             >
-              {Object.values(CalculatorsEnumsCalculatorType).map((tool) => (
+              {filteredCalculators.map((tool) => (
                 <MenuItem value={tool} key={tool}>
                   {tool}
                 </MenuItem>

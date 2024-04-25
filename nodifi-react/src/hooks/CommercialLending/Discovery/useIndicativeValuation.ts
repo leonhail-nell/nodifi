@@ -12,7 +12,7 @@ export const useIndicativeValuation = () => {
 
   return useMutation({
     mutationFn: ({ application, calculator, data }: IndicativeValuationRequest) =>
-      client.post<App.Calculators.FinancialScorecard.Data.BusinessValuationData[], unknown>(
+      client.post<App.Calculators.Data.FinancialAnalysis.BusinessValueData, unknown>(
         `applications/${application}/forms/discovery/financial-scorecard/${calculator}/financial-analysis/indicative-valuation`,
         { periods: data }
       ),

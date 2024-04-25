@@ -8,15 +8,16 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type UpdateFinancialAnalysisRequest = {
-  profitability_charts: string[];
-  profitability_comments: string;
-  cash_flow_charts: string[];
-  cash_flow_comments: string;
-  funding_and_servicing_charts: string[];
-  funding_and_servicing_comments: string;
-  business_value: string;
-  industry_analysis: string;
+  profitabilityCharts: string[];
+  profitabilityComments: string;
+  cashFlowCharts: string[];
+  cashFlowComments: string;
+  fundingAndServicingCharts: string[];
+  fundingAndServicingComments: string;
+  businessValue: string;
+  industryAnalysis: string;
   observations: string;
+  earningsMultiple: { year: string; ebitdaoMultiplier: string }[];
 };
 
 const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancialAnalysisRequest => {
@@ -44,21 +45,25 @@ const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancia
   };
 
   return {
-    profitability_charts: Object.entries(data.profitabilityCharts)
+    profitabilityCharts: Object.entries(data.profitabilityCharts)
       .map(([key, value]) => (value ? profitabilityChartMap[key] : undefined))
       .filter((value) => !!value) as string[],
-    profitability_comments: data.profitabilityComments,
-    cash_flow_charts: Object.entries(data.cashFlowCharts)
+    profitabilityComments: data.profitabilityComments,
+    cashFlowCharts: Object.entries(data.cashFlowCharts)
       .map(([key, value]) => (value ? cashFlowChartsMap[key] : undefined))
       .filter((value) => !!value) as string[],
-    cash_flow_comments: data.cashFlowComments,
-    funding_and_servicing_charts: Object.entries(data.fundingAndServicingCharts)
+    cashFlowComments: data.cashFlowComments,
+    fundingAndServicingCharts: Object.entries(data.fundingAndServicingCharts)
       .map(([key, value]) => (value ? fundingAndServicingCharts[key] : undefined))
       .filter((value) => !!value) as string[],
-    funding_and_servicing_comments: data.fundingAndServicingComments,
-    business_value: data.businessValue,
-    industry_analysis: data.industryAnalysis,
+    fundingAndServicingComments: data.fundingAndServicingComments,
+    businessValue: data.businessValue,
+    industryAnalysis: data.industryAnalysis,
     observations: data.observations,
+    earningsMultiple: data.indicativeValuation.map(({ year, ebitdaoMultiplier }) => ({
+      year,
+      ebitdaoMultiplier,
+    })),
   };
 };
 
