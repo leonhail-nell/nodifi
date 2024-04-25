@@ -33,7 +33,7 @@ class AggregateFinancialScorecard implements ShouldQueue
         $this->when($this->calculator?->shouldAggregate(), function () {
             $this->calculator->update([
                 'input' => $this->childScorecards()->reduce(
-                    fn (Scorecard $carry, Scorecard $child) => $carry->aggregate($child),
+                    fn (Scorecard $carry, ?Scorecard $child) => $carry->aggregate($child ?: Scorecard::blank()),
                     // Use the existing scorecard input as root aggregate, else use a blank one
                     $this->calculator->input ?: Scorecard::blank()
                 ),

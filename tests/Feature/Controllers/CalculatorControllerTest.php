@@ -164,8 +164,11 @@ describe('Create application calculators', function () {
         postJson(route('api.v2.applications.forms.calculators.store', $application), [
             'type' => CalculatorType::FinancialScorecard->value,
             'input' => null,
+            'parties' => [],
             'aggregateChildren' => [
-                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create())->id,
+                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create([
+                    'input' => null,
+                ]))->id,
             ],
         ])
             ->assertCreated()
