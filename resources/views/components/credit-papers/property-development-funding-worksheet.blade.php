@@ -1,5 +1,8 @@
 <section id="toc-calculator-{{ $calculatorId }}" class="property-development-funding-worksheet page-break">
     <div class="section-header section-header-tool">
+        @if ($logoPath)
+            <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />
+        @endif
         <h2>Property Development Funding Worksheet</h2>
         <p>{{ $calculatorName }}</p>
     </div>
@@ -18,9 +21,9 @@
         <thead>
             <tr>
                 <th>Type</th>
-                <th class="text-right" style="width: 40px;">Qty</th>
-                <th class="text-right" style="width: 80px;">Value</th>
-                <th class="text-right" style="width: 120px;">Gross Realisable Value</th>
+                <th class="text-right" style="width: 60px;">Qty</th>
+                <th class="text-right" style="width: 100px;">Value</th>
+                <th class="text-right" style="width: 140px;">Gross Realisable Value</th>
             </tr>
         </thead>
         <tbody>

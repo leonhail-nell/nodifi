@@ -216,6 +216,14 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '12',
+      href: route('inertia.property-development-funding-worksheet'),
+      linkElement: Link,
+      label: 'Property Development Funding Worksheet',
+      children: [],
+      icon: CalculatorIcon,
+    },
+    {
+      id: '13',
       href: '/simplekyc',
       linkElement: Link,
       label: 'SimpleKYC',

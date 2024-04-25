@@ -75,7 +75,9 @@ export const FeasibilityTool = () => {
       ['PropertyDevelopmentFundingWorksheet']: {
         title: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
         handleSave: propertyDevelopmentFundingWorksheetStore,
-        exportDisabled: true,
+        exportDisabled:
+          Object.keys(propertyDevelopmentFundingWorksheetMethods.formState.errors).length > 0 ||
+          propertyDevelopmentFundingWorksheetMethods.getValues('input.calculatorName') === '',
         Component: () => (
           <FormProvider {...propertyDevelopmentFundingWorksheetMethods}>
             <PropertyDevelopmentFundingWorksheetForm />

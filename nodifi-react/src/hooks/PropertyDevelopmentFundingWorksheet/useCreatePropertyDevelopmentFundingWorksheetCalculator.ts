@@ -25,6 +25,7 @@ export const useCreatePropertyDevelopmentFundingWorksheetCalculator = () => {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
     },
   });
 };

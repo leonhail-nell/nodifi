@@ -16,7 +16,7 @@ export const useCreateStatementOfPositionCalculator = () => {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
-      queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
     },
   });
 };

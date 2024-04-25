@@ -20,6 +20,7 @@ export const useCreateBusinessActivityStatementCalculator = () => {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
     },
   });
 };

@@ -47,6 +47,7 @@ use App\Http\Controllers\Api\Calculators\CalculateIndicativeValuation;
 use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
+use App\Http\Controllers\Api\Calculators\DownloadPropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\FinancialAnalysisController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
@@ -218,6 +219,8 @@ Route::middleware([
                 ->name('statement-of-position');
             Route::post('property-development-funding-worksheet', CalculatePropertyDevelopmentFundingWorksheetController::class)
                 ->name('property-development-funding-worksheet');
+            Route::post('property-development-funding-worksheet/download', DownloadPropertyDevelopmentFundingWorksheetController::class)
+                ->name('property-development-funding-worksheet.download');
             Route::post('financial-scorecard', CalculateFinancialScorecardController::class)
                 ->name('financial-scorecard');
             Route::post('financial-scorecard/annualise', AnnualiseFinancialPeriodController::class)

@@ -24,6 +24,7 @@ export const useEditStatementOfPositionCalculator = () => {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });
+      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
     },
   });
 };
