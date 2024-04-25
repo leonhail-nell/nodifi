@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use App\Models\Application\Purchase;
-use App\Nodifi\Enum\Kinds\Purchase as KindsPurchase;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -23,7 +22,7 @@ it('uses kind name for not motor vehicle', function () {
         ->withApplication()
         ->create();
 
-    $this->assertSame(KindsPurchase::boatTrailered()->label, $p->formatted_description);
+    expect($p->formatted_description)->toBe('Purchase Leisure Goods Boat (Trailered)');
 });
 
 it('sets required loan amount correctly when purchase cash deposit is updated', function () {

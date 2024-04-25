@@ -287,7 +287,10 @@ class Purchase extends Model
         return Attribute::make(
             get: fn () => match (true) {
                 $this->isMotorVehicle() => Str::of(collect([$this->year_of_manufacture, $this->make, $this->model, $this->variant])->implode(' '))->trim()->toString(),
-                default => $this->purchase_kind?->label,
+                default => Str::of(vsprintf('Purchase %s %s', [
+                    $this->kind?->parent?->name,
+                    $this->purchase_kind?->label,
+                ]))->squish()->toString(),
             });
     }
 
