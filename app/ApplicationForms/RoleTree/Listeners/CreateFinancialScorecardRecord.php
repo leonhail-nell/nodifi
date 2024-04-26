@@ -6,6 +6,7 @@ namespace App\ApplicationForms\RoleTree\Listeners;
 
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Calculators\Enums\CalculatorType;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Models\Application\Calculator;
 
 class CreateFinancialScorecardRecord
@@ -28,6 +29,7 @@ class CreateFinancialScorecardRecord
         return $event->business->calculators()->create([
             'application_id' => $event->application->id,
             'type' => CalculatorType::FinancialScorecard,
+            'input' => Scorecard::blank(),
         ]);
     }
 }

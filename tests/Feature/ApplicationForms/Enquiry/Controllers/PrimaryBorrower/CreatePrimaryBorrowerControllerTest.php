@@ -66,6 +66,7 @@ describe('the update primary borrower controller endpoint', function () {
 
     it('creates a primary business record with only some fields provided', function () {
         Event::fake();
+
         postJson(
             route('api.v2.applications.forms.enquiry.business.store', [
                 'application' => $this->application->guid,
@@ -126,5 +127,12 @@ describe('the update primary borrower controller endpoint', function () {
                     ->acn_number->toBe('000250000')
                     ->current_address->fullAddress()->toBe('262 Marion Road, Netley, South Australia, 5037');
             });
+
+        expect(Business::latest()
+            ->first()
+            ->calculators()
+            ->financialScorecards()
+            ->first()->input
+        )->not->toBeNull();
     });
 });
