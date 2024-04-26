@@ -48,7 +48,7 @@ class CashFlow extends Data
     public function cashReceivedFromCustomers(): Money
     {
         return $this->period2->operatingRevenue
-            ->minus($this->period2->balanceSheet->accountsReceivable)
+            ->minus($this->period2->balanceSheet?->accountsReceivable ?: Money::make(0))
             ->add($this->period1?->balanceSheet?->accountsReceivable ?: Money::make(0));
     }
 
@@ -56,8 +56,8 @@ class CashFlow extends Data
     {
         return $this->period2->costOfGoodsSold
             ->add($this->period1?->balanceSheet?->accountsPayable ?: Money::make(0))
-            ->minus($this->period2->balanceSheet->accountsPayable)
-            ->add($this->period2->balanceSheet->inventory)
+            ->minus($this->period2->balanceSheet?->accountsPayable ?: Money::make(0))
+            ->add($this->period2->balanceSheet?->inventory ?: Money::make(0))
             ->minus($this->period1?->balanceSheet?->inventory ?: Money::make(0));
     }
 

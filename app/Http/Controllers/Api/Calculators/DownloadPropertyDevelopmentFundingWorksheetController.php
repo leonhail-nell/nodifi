@@ -30,7 +30,7 @@ class DownloadPropertyDevelopmentFundingWorksheetController
         return $documents
             ->generatePdf(new PropertyDevelopmentFundingWorksheet(
                 calculatorName: $request->calculatorName ?: '',
-                input: Input::from($request),
+                input: Input::fromPropertyDevelopmentFundingWorksheetRequest($request),
                 logoPath: Auth::user()?->defaultGroup?->logoPath(),
             ))
             ->download();

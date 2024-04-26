@@ -1,7 +1,3 @@
-@php
-    $scorecard = $consolidatedGroupScorecard;
-@endphp
-
 @if ($scorecard)
     <section id="toc-consolidated-group" class="consolidated-group">
         <div class="section-header">
@@ -20,11 +16,8 @@
         {{--     @include ('pdf.credit-paper.annualised-data-comments') --}}
         {{-- @endif --}}
 
-        @if ($shouldDisplayAnalysis && $analysis = $scorecard->analysis)
-            @include ('pdf.credit-paper.financial-analysis', [
-                'scorecard' => $scorecard,
-                'analysis' => $analysis
-            ])
+        @if ($shouldDisplayAnalysis && $analysis)
+            <x-credit-papers.financial-analysis :financialAnalysis="$analysis" />
         @endif
     </section><!-- /.consolidated-group -->
 @endif

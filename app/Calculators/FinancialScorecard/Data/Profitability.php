@@ -66,8 +66,12 @@ class Profitability extends Data
             return 0;
         }
 
-        if ($this->period2->operatingRevenue->isZero()) {
+        if ($this->period1->operatingRevenue->isZero()) {
             return 100.0;
+        }
+
+        if ($this->period2->operatingRevenue->isZero()) {
+            return 0;
         }
 
         return $this->period2->operatingRevenue
@@ -100,8 +104,8 @@ class Profitability extends Data
 
     private function combinedAssets(): Money
     {
-        return $this->period1->balanceSheet->totalAssets
-            ->add($this->period2->balanceSheet->totalAssets);
+        return ($this->period1->balanceSheet?->totalAssets ?: Money::make(0))
+            ->add($this->period2->balanceSheet?->totalAssets ?: Money::make(0));
     }
 
     private function returnOnEquity(): float
@@ -110,8 +114,12 @@ class Profitability extends Data
             return 0;
         }
 
-        $divisor = $this->period2->balanceSheet->netPosition
-            ->add($this->period1->balanceSheet->netPosition->toRational()->dividedBy(2)->toMoney());
+        $divisor = ($this->period2->balanceSheet?->netPosition ?: Money::make(0))
+            ->add(($this->period1->balanceSheet?->netPosition ?: Money::make(0))
+                ->toRational()
+                ->dividedBy(2)
+                ->toMoney()
+            );
 
         if ($divisor->isZero()) {
             return 100.0;

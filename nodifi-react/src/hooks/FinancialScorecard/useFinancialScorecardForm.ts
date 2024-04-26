@@ -148,7 +148,7 @@ export const useFinancialScorecardForm = () => {
                   },
                 })) || [],
               description: data?.input?.description,
-              toYear: data?.input?.toYear,
+              toYear: data?.input?.toYear || getYear(new Date()).toString(),
             },
           },
         }

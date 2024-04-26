@@ -42,9 +42,9 @@ trait InteractsWithCreditPaperReports
     {
         return Calculator::query()
             ->financialScorecards()
+            ->forConsolidatedGroup()
             ->forApplication($creditPaper->application)
-            ->get()
-            ->first->isForApplication();
+            ->first();
     }
 
     protected function shouldDisplayCalculators(CreditPaper $creditPaper): bool
@@ -87,7 +87,7 @@ trait InteractsWithCreditPaperReports
     {
         return
             $creditPaper->application->loan->hasConsolidatedGroup()
-            && $this->consolidatedGroupScorecard($creditPaper)
+            && $this->consolidatedGroupScorecard($creditPaper)?->input
             && (
                 $creditPaper->report_data->structure->scorecard
                 || $creditPaper->report_data->structure->annualisedDataComments

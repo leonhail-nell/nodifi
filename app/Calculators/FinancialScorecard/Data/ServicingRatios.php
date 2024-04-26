@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Calculators\FinancialScorecard\Data;
 
 use App\Data\Data;
+use App\Nodifi\Money\Money;
 
 class ServicingRatios extends Data
 {
@@ -34,11 +35,12 @@ class ServicingRatios extends Data
 
     private function debtToAssets(): float
     {
-        if ($this->period->balanceSheet->totalAssets->isZero()) {
+        if ($this->period->balanceSheet?->totalAssets->isZero() || is_null($this->period->lending)) {
             return 0;
         }
 
-        return $this->period->lending->totalExistingLending->toRational()
+        return $this->period->lending->totalExistingLending
+            ->toRational()
             ->dividedBy($this->period->balanceSheet->totalAssets)
             ->toMoney()
             ->toFloat();
@@ -46,9 +48,11 @@ class ServicingRatios extends Data
 
     private function debtToEquity(): float
     {
-        $divisor = $this->period->balanceSheet->totalAssets->minus(
-            $this->period->balanceSheet->totalLiabilities
-        );
+        $divisor = $this->period->balanceSheet
+            ? $this->period->balanceSheet->totalAssets->minus(
+                $this->period->balanceSheet->totalLiabilities
+            )
+            : Money::make(0);
 
         if ($divisor->isZero()) {
             return 0;
@@ -63,6 +67,10 @@ class ServicingRatios extends Data
     private function debtToEbitdao(): float
     {
         if ($this->period->ebitdao->isZero()) {
+            return 0;
+        }
+
+        if (is_null($this->period->lending)) {
             return 0;
         }
 

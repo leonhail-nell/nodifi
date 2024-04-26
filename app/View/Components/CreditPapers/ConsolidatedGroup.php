@@ -27,10 +27,13 @@ class ConsolidatedGroup extends Component
             return '';
         }
 
+        $scorecard = $this->consolidatedGroupScorecard($this->creditPaper);
+
         return view('components.credit-papers.consolidated-group', [
             'name' => $this->partTree->consolidatedGroupName() ?: 'Consolidated Group',
             'shouldDisplayScorecard' => $this->creditPaper->report_data->structure->scorecard,
-            'scorecard' => $this->consolidatedGroupScorecard($this->creditPaper),
+            'scorecard' => $scorecard->input,
+            'analysis' => $scorecard->analysis,
             'shouldDisplayAnalysis' => $this->creditPaper->report_data->structure->financialAnalysis,
         ]);
     }

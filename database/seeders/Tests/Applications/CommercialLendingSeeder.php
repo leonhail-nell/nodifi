@@ -883,6 +883,44 @@ class CommercialLendingSeeder extends Seeder
                 )),
         ]));
 
+        // Scorecard for consolidated group.
+        $consolidatedGroupScorecard = $application->calculators()->save(Calculator::factory()->make([
+            'application_id' => $application->id,
+            'type' => CalculatorType::FinancialScorecard,
+            'input' => Scorecard::blank()
+                ->aggregate($primaryBorrowerFinancialScorecard->input)
+                ->aggregate($spv1FinancialScorecard->input),
+        ]));
+
+        $consolidatedGroupScorecard->analysis()->save(new FinancialAnalysis([
+            'profitability_charts' => [
+                ProfitabilityChart::Ebitdao,
+                ProfitabilityChart::ReturnOnTotalEquity,
+                ProfitabilityChart::NetProfitMarginPercentage,
+                ProfitabilityChart::GrossProfitMarginPercentage,
+                ProfitabilityChart::RevenueGrowthPercentage,
+                ProfitabilityChart::ReturnOnTotalAssetsPercentage,
+            ],
+            'profitability_comments' => '<p>Profitability has increased damatically in the last financial year, allowing for an increase in lending serviceability.</p>',
+            'cash_flow_charts' => [
+                CashFlowChart::PayablesDays,
+                CashFlowChart::InventoryDays,
+                CashFlowChart::ReceivableDays,
+                CashFlowChart::WorkingCapitalDays,
+            ],
+            'cash_flow_comments' => '<p>As mentioned, increase in business has created an increase in cash flow.</p></p>',
+            'funding_and_servicing_charts' => [
+                FundingAndServicingChart::DebtToAssets,
+                FundingAndServicingChart::DebtToEquity,
+                FundingAndServicingChart::DebtToEbitdao,
+                FundingAndServicingChart::InterestCover,
+            ],
+            'funding_and_servicing_comments' => '<p>Smith Scaffolding has potential for increased funding based on growth in the last financial year.</p>',
+            'business_value' => '<p>Smith Scaffolding, along with associated business entities, show a trending increase in value.</p>',
+            'industry_analysis' => '<p>An increase in business post-COVID that appears to be a continuing trend.</p>',
+            'observations' => '<p>None of issue.</p>',
+        ]));
+
         // Credit paper proposing new financing.
         $creditPaper = CreditPaper::make([
             'name' => 'Proposal for increasing overdraft facility.',

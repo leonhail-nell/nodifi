@@ -34,7 +34,7 @@ class TableOfContents extends Component
             'hasCalculators' => $this->shouldDisplayCalculators($this->creditPaper),
             'hasPeople' => $this->shouldDisplayPeople($this->creditPaper),
             // data
-            'consolidatedGroupName' => $this->creditPaper->application->loan->consolidatedGroupName() ?: 'Consolidated Group',
+            'consolidatedGroupName' => $this->creditPaper->application->loan->consolidated_group_name ?: 'Consolidated Group',
             'businessDetails' => $this->creditPaper->report_data->businessDetails,
             'businesses' => $this->creditPaper->application->businesses,
             'calculators' => $this->displayableCalculators($this->creditPaper),
