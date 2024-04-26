@@ -30,7 +30,6 @@ export const transformResponse = (
     totalIncomeExpenseAdjustments: data?.totalIncomeExpenseAdjustments.value,
     ownersSalaryAdjustments: data?.ownersSalaryAdjustments.value,
     dividends: data?.dividends.value,
-    cashRatio: data?.cashRatio,
   };
 };
 
@@ -55,23 +54,18 @@ export const AnnualiseDataDrawer = ({
     formState: { errors, dirtyFields },
   } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
-  const { data, isSuccess } = useAnnualiseFinancialScorecard(
-    debouncedFormState?.input?.periods?.[currentPeriodIndex],
-    isOpen
-  );
+  const { data } = useAnnualiseFinancialScorecard(debouncedFormState?.input?.periods?.[currentPeriodIndex], isOpen);
 
-  const currentPeriod = watch(`input.periods.${currentPeriodIndex}`);
+  const watchAnnualised = watch(`input.periods.${currentPeriodIndex}.annualised`);
 
   useEffect(() => {
-    if (isSuccess && data) {
+    if (data) {
       setValue(`input.periods.${currentPeriodIndex}.annualised`, {
-        ...currentPeriod,
+        ...getValues(`input.periods.${currentPeriodIndex}`),
         ...transformResponse(data),
       });
     }
-  }, [setValue, data, isSuccess, currentPeriodIndex, getValues, currentPeriod]);
 
-  useEffect(() => {
     const formWatch = watch(() => {
       handleSubmit((values) => {
         setFormState(values);
@@ -79,7 +73,7 @@ export const AnnualiseDataDrawer = ({
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit, data, currentPeriodIndex, setValue, getValues, isSuccess]);
+  }, [watch, handleSubmit, data, currentPeriodIndex, setValue, getValues]);
 
   return (
     <BaseDrawer
@@ -91,8 +85,9 @@ export const AnnualiseDataDrawer = ({
         text: 'Save Annualised Data',
         onClick: () => {
           setValue(`input.periods.${currentPeriodIndex}`, {
-            ...currentPeriod,
-            ...getValues(`input.periods.${currentPeriodIndex}.annualised`),
+            ...getValues(`input.periods.${currentPeriodIndex}`),
+            ...watchAnnualised,
+            dataType: 'Annualised',
           });
           onClose();
         },

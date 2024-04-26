@@ -32,45 +32,32 @@ export const lendingSchema = z.object({
   nonCurrentLoans: z.string().transform((val) => removeNonNumeric(val) || '0'),
 });
 
-export const commentsSchema = z.object({
-  price: z.string(),
-  cogs: z.string(),
-  overheads: z.string(),
-  sales: z.string(),
-  termsOfTradeCreditors: z.string(),
-  termsOfTradeCreditorsDays: z.string(),
-  termsOfTradeDebitors: z.string(),
-  termsOfTradeDebitorsDays: z.string(),
-  inventoryTurnover: z.string(),
-  inventoryTurnoverDays: z.string(),
-});
-
 export const balanceSheetComment = z
   .object({
-    days: z.string(),
-    comments: z.string(),
+    days: z.string().nullable(),
+    comments: z.string().nullable(),
   })
-  .nullable();
+  .optional();
 
 export const annualisationCommentary = z
   .object({
     variations: z
       .object({
-        price: z.string(),
-        cogs: z.string(),
-        overheads: z.string(),
-        sales: z.string(),
+        price: z.string().nullable(),
+        cogs: z.string().nullable(),
+        overheads: z.string().nullable(),
+        sales: z.string().nullable(),
       })
-      .nullable(),
+      .optional(),
     balanceSheet: z
       .object({
         creditorTermsOfTrade: balanceSheetComment,
         debitorTermsOfTrade: balanceSheetComment,
         inventoryTurnover: balanceSheetComment,
       })
-      .nullable(),
+      .optional(),
   })
-  .nullable();
+  .optional();
 
 export const periodFormSchema = z.object({
   grossMargin: z.string(),
@@ -116,7 +103,6 @@ export const periodFormSchema = z.object({
       dividends: z.string().transform((val) => removeNonNumeric(val) || '0'),
       balanceSheet: balanceSheetSchema,
       lending: lendingSchema,
-      annualisationCommentary: annualisationCommentary,
     })
     .optional(),
 });

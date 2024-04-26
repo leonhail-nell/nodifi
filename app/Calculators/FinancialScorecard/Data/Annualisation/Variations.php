@@ -9,10 +9,10 @@ use App\Data\Data;
 class Variations extends Data
 {
     public function __construct(
-        public string $price = '',
-        public string $cogs = '',
-        public string $overheads = '',
-        public string $sales = '',
+        public ?string $price = '',
+        public ?string $cogs = '',
+        public ?string $overheads = '',
+        public ?string $sales = '',
     ) {
     }
 }

@@ -1,5 +1,5 @@
 import { FinancialScorecardDescription, FinancialScorecardReadOnly, FinancialScorecardTable } from '@/components';
-import { transformFinancialDataResponse, useDebounce, useFinancialScorecard } from '@/hooks';
+import { useDebounce, useFinancialScorecard } from '@/hooks';
 import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';
@@ -11,15 +11,9 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
 
   const debouncedFormState = useDebounce(formState, 100);
 
-  const { watch, handleSubmit, setValue } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+  const { watch, handleSubmit } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
-  const { data, isSuccess } = useFinancialScorecard(debouncedFormState);
-
-  useEffect(() => {
-    if (isSuccess && data) {
-      setValue('input.periods', transformFinancialDataResponse(data));
-    }
-  }, [data, isSuccess, setValue]);
+  const { data } = useFinancialScorecard(debouncedFormState);
 
   useEffect(() => {
     const formWatch = watch(() => {

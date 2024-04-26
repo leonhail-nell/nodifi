@@ -8,7 +8,6 @@ use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 
 class AnnualiseFinancialPeriodRequest extends FormRequest implements HasOpenApiSchema
@@ -26,8 +25,6 @@ class AnnualiseFinancialPeriodRequest extends FormRequest implements HasOpenApiS
             'year' => [
                 'required',
                 'date_format:Y',
-                'after_or_equal:'.Date::today()->startOfYear()->subYear(),
-                'before_or_equal:'.Date::today()->endOfYear()->addYear(),
             ],
             'dataType' => [
                 'required',

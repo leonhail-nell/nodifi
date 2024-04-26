@@ -109,7 +109,7 @@ export const useFinancialScorecardForm = () => {
                     nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
                   },
                   cashRatio: period.cashRatio,
-                  annualisationCommentary: period.annualisationCommentary,
+                  annualisationCommentary: period?.annualisationCommentary || {},
                   annualised: {
                     ...period,
                     year: period.year,
@@ -144,7 +144,6 @@ export const useFinancialScorecardForm = () => {
                       currentLoans: period.lending?.currentLoans.value || '',
                       nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
                     },
-                    annualisationCommentary: period?.annualisationCommentary,
                   },
                 })) || [],
               description: data?.input?.description,
@@ -161,14 +160,14 @@ export const useFinancialScorecardForm = () => {
   const store = useCallback(
     () =>
       handleSubmit((data) => {
-        business?.financialScorecardId
+        business?.financialScorecardId || roleTree?.financialScorecardId
           ? editCalculatorMutation(
-              { application, calculator: business?.financialScorecardId, data },
+              { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
               { onSuccess: () => navigate('../../../') }
             )
           : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
       })(),
-    [application, business, editCalculatorMutation, createCalculatorMutation, navigate, handleSubmit]
+    [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, navigate, handleSubmit]
   );
 
   return { methods, store };

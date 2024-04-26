@@ -48,7 +48,28 @@ export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['pe
     currentLoans: '',
     nonCurrentLoans: '',
   },
-  annualisationCommentary: null,
+  annualisationCommentary: {
+    variations: {
+      price: '',
+      cogs: '',
+      overheads: '',
+      sales: '',
+    },
+    balanceSheet: {
+      creditorTermsOfTrade: {
+        days: '',
+        comments: '',
+      },
+      debitorTermsOfTrade: {
+        days: '',
+        comments: '',
+      },
+      inventoryTurnover: {
+        days: '',
+        comments: '',
+      },
+    },
+  },
   annualised: {
     year: '',
     dataType: CalculatorsFinancialScorecardEnumsDataType.Interim,
@@ -90,6 +111,5 @@ export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['pe
       currentLoans: '',
       nonCurrentLoans: '',
     },
-    annualisationCommentary: null,
   },
 };

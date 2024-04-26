@@ -50,23 +50,6 @@ describe(AnnualiseFinancialPeriodController::class, function () {
             ->assertBadRequest()
             ->tap(fn (TestResponse $response) => expect($response->json('fields'))->toMatchArray($fields));
     })->with([
-        'Bad year' => [
-            [
-                'year' => '2022',
-                'dataType' => DataType::Interim->value,
-                'numberOfMonths' => '3',
-                'operatingRevenue' => 100_000,
-                'costOfGoodsSold' => 40_000,
-                'taxPaid' => 15_000,
-                'netProfitBeforeTax' => 60_000,
-                'interestPaid' => 0,
-                'depreciationAmount' => 8_000,
-                'totalIncomeExpenseAdjustments' => 12_000,
-                'ownersSalaryAdjustments' => 30_000,
-                'dividends' => 5_000,
-            ],
-            ['year'],
-        ],
         'Bad data type' => [
             [
                 'year' => '2023',

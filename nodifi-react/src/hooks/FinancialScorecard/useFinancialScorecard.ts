@@ -79,7 +79,28 @@ export const transformFinancialDataResponse = (
       currentLoans: period.lending?.currentLoans.value || '',
       nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
     },
-    annualisationCommentary: period.annualisationCommentary,
+    annualisationCommentary: {
+      variations: {
+        price: period.annualisationCommentary?.variations?.price || '',
+        cogs: period.annualisationCommentary?.variations?.cogs || '',
+        overheads: period.annualisationCommentary?.variations?.overheads || '',
+        sales: period.annualisationCommentary?.variations?.sales || '',
+      },
+      balanceSheet: {
+        creditorTermsOfTrade: {
+          days: period.annualisationCommentary?.balanceSheet?.creditorTermsOfTrade?.days || '',
+          comments: period.annualisationCommentary?.balanceSheet?.creditorTermsOfTrade?.comments || '',
+        },
+        debitorTermsOfTrade: {
+          days: period.annualisationCommentary?.balanceSheet?.debitorTermsOfTrade?.days || '',
+          comments: period.annualisationCommentary?.balanceSheet?.debitorTermsOfTrade?.comments || '',
+        },
+        inventoryTurnover: {
+          days: period.annualisationCommentary?.balanceSheet?.inventoryTurnover?.days || '',
+          comments: period.annualisationCommentary?.balanceSheet?.inventoryTurnover?.comments || '',
+        },
+      },
+    },
     annualised: {
       ...period,
       year: period.year,

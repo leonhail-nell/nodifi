@@ -9,8 +9,8 @@ use App\Data\Data;
 class BalanceSheetReview extends Data
 {
     public function __construct(
-        public string $days = '',
-        public string $comments = '',
+        public ?string $days = '',
+        public ?string $comments = '',
     ) {
     }
 }
