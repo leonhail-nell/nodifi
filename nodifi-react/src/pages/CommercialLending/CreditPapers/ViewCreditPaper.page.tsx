@@ -32,7 +32,7 @@ export const ViewCreditPaper = () => {
       <PageHeader paddingLeft={3} paddingRight={3}>
         <NavigationBack label="Papers" buttonProps={{ onClick: () => navigate('../') }} />
 
-        <PageTitle title="${Credit Paper Name}" actions={pageActions} />
+        <PageTitle title={creditPaper.data?.documentSetup.documentName ?? 'Credit Paper'} actions={pageActions} />
       </PageHeader>
 
       <PdfEmbed file={creditPaper.data?.reportUrl || ''} />

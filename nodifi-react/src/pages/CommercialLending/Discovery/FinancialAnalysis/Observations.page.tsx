@@ -89,7 +89,7 @@ export const Observations = () => {
 
           <Controller
             control={control}
-            name={'industryAnalysis'}
+            name={'observations'}
             render={({ field }) => (
               <TextEditorField
                 {...field}

@@ -137,6 +137,9 @@ export const useUpdateCreditPaper = () => {
       data: CreditPaperWizardSchemaType;
     }): Promise<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData> =>
       client.patch(`applications/${application}/forms/credit-papers/${creditPaper}`, transformRequest(data)),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useCreditPaper'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useCreditPapers'] });
+      queryClient.invalidateQueries({ queryKey: ['useCreditPaper'] });
+    },
   });
 };

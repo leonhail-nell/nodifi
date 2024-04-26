@@ -62,7 +62,7 @@ export const useCreditPaper = (application?: string, creditPaper?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
-    queryKey: ['useCreditPaper', application],
+    queryKey: ['useCreditPaper', application, creditPaper],
     queryFn: (): Promise<App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData> =>
       client.get(`applications/${application}/forms/credit-papers/${creditPaper}`),
     enabled: !!application && !!creditPaper,
