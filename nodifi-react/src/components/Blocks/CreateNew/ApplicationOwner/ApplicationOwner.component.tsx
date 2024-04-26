@@ -77,6 +77,7 @@ export const ApplicationOwner = ({
                       value={groups?.find((o) => o.id === value) ?? null}
                       getOptionLabel={(option) => option.name}
                       options={groups ?? []}
+                      getOptionKey={(option) => option.id}
                       renderOption={(props, option) => (
                         <ListItem {...props} disablePadding>
                           <ListItemText
@@ -117,6 +118,7 @@ export const ApplicationOwner = ({
                       onChange={(_, data) => onChange(data?.id)}
                       value={users?.find((o) => o.id === value) ?? null}
                       options={users ?? []}
+                      getOptionKey={(option) => option.id}
                       renderOption={(props, option) => (
                         <ListItem {...props} disablePadding>
                           <ListItemText

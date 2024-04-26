@@ -45,6 +45,7 @@ export const BusinessApplicantAndDescription = ({ existingBusinesses }: Business
                     onChange(selected || null);
                     setValue('input.calculatorName', selected?.name ?? '');
                   }}
+                  getOptionKey={(option) => option.id}
                   renderOption={(props, option) => (
                     <ExistingBusinessOption key={option.id} {...props} option={option} />
                   )}

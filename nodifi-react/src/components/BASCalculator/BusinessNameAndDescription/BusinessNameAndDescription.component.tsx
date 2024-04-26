@@ -45,6 +45,7 @@ export const BusinessNameAndDescription = ({ existingBusinesses }: BusinessNameA
                     onChange(selected || null);
                     setValue('input.name', selected?.name ?? '');
                   }}
+                  getOptionKey={(option) => option.id}
                   renderOption={(props, option) => (
                     <ExistingBusinessOption key={option.id} {...props} option={option} />
                   )}

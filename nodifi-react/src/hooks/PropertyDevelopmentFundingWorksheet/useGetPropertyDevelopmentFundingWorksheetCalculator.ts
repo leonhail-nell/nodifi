@@ -20,12 +20,12 @@ export const transformPropertyDevelopmentFundingWorksheetCalculator = (
       description: data.input.description || '',
       sellingPercentage: String(data.input.sellingPercentage) || '',
       totalPresales: data.input.totalPresales?.currency || '',
-      properties: [
-        ...data.input.properties.map((property) => ({
-          ...property,
-          unitValue: property.unitValue.value,
-        })),
-      ],
+      properties: data.input.properties
+        ? data.input.properties.map((property) => ({
+            ...property,
+            unitValue: property.unitValue.value,
+          }))
+        : [],
       developmentCosts: {
         ...data.input.developmentCosts,
         capitalisedInterest: {

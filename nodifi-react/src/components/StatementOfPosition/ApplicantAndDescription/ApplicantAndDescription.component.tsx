@@ -47,6 +47,7 @@ export const ApplicantAndDescription = ({ availableApplicants }: ApplicantAndDes
                     onChange(selected);
                     setValue('input.name', selected.map((party) => party.name).join() ?? '');
                   }}
+                  getOptionKey={(option) => option.id}
                   renderOption={(props, option) => (
                     <ExistingApplicantOption key={option.id} {...props} option={option} />
                   )}

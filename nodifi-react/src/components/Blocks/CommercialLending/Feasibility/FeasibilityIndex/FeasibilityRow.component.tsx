@@ -9,16 +9,16 @@ export type FeasibilityFilters = {
 };
 
 export const FeasibilityRow = ({
-  index,
   entity,
+  onClickDelete,
 }: {
-  index: number;
   entity:
     | App.ApplicationForms.Feasibility.Data.BusinessCalculatorData
     | App.ApplicationForms.Feasibility.Data.PersonCalculatorData;
+  onClickDelete?: (calculator: string) => void;
 }) => {
   return (
-    <Fragment key={index}>
+    <Fragment>
       <StyledTableRow>
         <TableCell colSpan={4}>
           <Typography variant={'body2'}>
@@ -27,8 +27,8 @@ export const FeasibilityRow = ({
         </TableCell>
       </StyledTableRow>
 
-      {entity.calculators.map((calculator, index) => (
-        <CalculatorRow index={index} calculator={calculator} />
+      {entity.calculators.map((calculator) => (
+        <CalculatorRow key={calculator.id} calculator={calculator} onClickDelete={onClickDelete} />
       ))}
     </Fragment>
   );

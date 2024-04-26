@@ -1,10 +1,11 @@
 import { partySchema } from '@/schemas';
-import { removeNonNumeric } from '@/utils';
+import { emptyStringToZero } from '@/utils/common/emptyStringToZero';
+import { removeNonNumeric } from '@/utils/common/removeNonNumeric';
 import { z } from 'zod';
 
 export const individualCost = z.object({
-  totalCost: z.string().transform(removeNonNumeric),
-  contributions: z.string().transform(removeNonNumeric),
+  totalCost: z.string().transform(removeNonNumeric).transform(emptyStringToZero),
+  contributions: z.string().transform(removeNonNumeric).transform(emptyStringToZero),
 });
 
 export const propertyDevelopmentFundingWorksheetFormSchema = z.object({
@@ -16,7 +17,7 @@ export const propertyDevelopmentFundingWorksheetFormSchema = z.object({
     .array(
       z.object({
         typeOfProperty: z.string(),
-        units: z.string(),
+        units: z.string().transform(removeNonNumeric),
         unitValue: z.string().transform(removeNonNumeric),
       })
     )

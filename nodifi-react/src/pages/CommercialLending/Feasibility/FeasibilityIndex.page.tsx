@@ -1,4 +1,5 @@
 import {
+  DeleteDialog,
   FeasibilityIndexFilter,
   FeasibilityRow,
   PageActions,
@@ -10,7 +11,8 @@ import {
   SearchField,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useFeasibility, useModal } from '@/hooks';
+import { useDeleteCalculator, useFeasibility, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Add, FilterList } from '@mui/icons-material';
 import {
@@ -50,8 +52,12 @@ export const FeasibilityIndex = (): ReactElement => {
     tool: undefined,
     createdAt: undefined,
   });
+  const { mutate: deleteCalculator } = useDeleteCalculator();
+  const notification = useNotifications();
 
   const [open] = useModal(Modal.FeasibilityToolFilterModal);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [feasibilityId, setFeasibilityId] = useState('');
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -125,6 +131,26 @@ export const FeasibilityIndex = (): ReactElement => {
     [filteredByTool]
   );
 
+  const handleClickDelete = useCallback((calculator: string) => {
+    setDeleteDialogOpen(true);
+    setFeasibilityId(calculator);
+  }, []);
+
+  const handleDelete = useCallback(() => {
+    deleteCalculator(
+      { application, calculator: feasibilityId },
+      {
+        onError: () => {
+          notification.addNotification({
+            title: 'Failed to delete feasibility',
+            severity: 'error',
+          });
+        },
+        onSettled: () => setFeasibilityId(''),
+      }
+    );
+  }, [application, deleteCalculator, feasibilityId, notification]);
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -169,7 +195,9 @@ export const FeasibilityIndex = (): ReactElement => {
           </TableHead>
           <TableBody>
             {filteredByTool?.length ? (
-              filteredByTool.map((entity, index) => <FeasibilityRow index={index} entity={entity} />)
+              filteredByTool.map((entity, index) => (
+                <FeasibilityRow key={index} entity={entity} onClickDelete={handleClickDelete} />
+              ))
             ) : (
               <TableRow>
                 <TableCell colSpan={12}>
@@ -193,6 +221,15 @@ export const FeasibilityIndex = (): ReactElement => {
       />
 
       <FeasibilityIndexFilter onChange={handleChangeFilter} anchorEl={anchorEl} filters={filters} />
+
+      <DeleteDialog
+        onDelete={() => handleDelete()}
+        onClose={() => setDeleteDialogOpen(false)}
+        onCancel={() => setDeleteDialogOpen(false)}
+        open={deleteDialogOpen}
+        title={'Delete Feasibility?'}
+        description={`Are you sure you want to delete this feasibility from the application?`}
+      />
     </PageContainer>
   );
 };

@@ -1,0 +1,19 @@
+import { useHttpClientContext } from '@/providers';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+interface DeleteCalculatorParams {
+  application?: string;
+  calculator?: string;
+}
+
+export const useDeleteCalculator = () => {
+  const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationKey: ['useDeleteCalculator'],
+    mutationFn: ({ application, calculator }: DeleteCalculatorParams) =>
+      client.delete(`applications/${application}/forms/calculators/${calculator}`),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useFeasibility'] }),
+  });
+};

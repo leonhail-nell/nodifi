@@ -19,7 +19,7 @@ export const addPersonSchema = z
       });
     }
 
-    if (!selectExisting && !isValidAustralianPhoneNumber(personalDetails.phone)) {
+    if (!selectExisting && personalDetails.phone !== '' && !isValidAustralianPhoneNumber(personalDetails.phone)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: t('string.phone', { ns: 'fields' }),

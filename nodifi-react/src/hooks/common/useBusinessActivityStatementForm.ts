@@ -53,14 +53,7 @@ export const useBusinessActivityStatementForm = () => {
       type: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
       parties: [],
       input: {
-        selectedBusiness: {
-          id: '',
-          kind: {
-            id: '',
-            name: '',
-          },
-          name: '',
-        },
+        selectedBusiness: undefined,
         name: '',
         description: '',
         fiscalQuarters: [

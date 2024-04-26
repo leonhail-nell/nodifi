@@ -88,7 +88,10 @@ export const TextEditorStyleOverrides = () => {
 };
 
 export const TextEditorExtensions = [
-  StarterKit,
+  StarterKit.configure({
+    paragraph: false,
+    heading: false,
+  }),
   Underline,
   TextAlign.configure({
     types: ['heading', 'paragraph'],
