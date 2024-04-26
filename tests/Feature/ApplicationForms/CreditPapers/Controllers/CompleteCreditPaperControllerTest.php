@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
-
 use App\ApplicationForms\CreditPapers\Controllers\CompleteCreditPaperController;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;

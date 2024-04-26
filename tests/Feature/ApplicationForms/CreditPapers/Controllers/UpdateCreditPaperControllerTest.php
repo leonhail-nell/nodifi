@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\CreditPapers\Controllers;
-
 use App\ApplicationForms\CreditPapers\Controllers\UpdateCreditPaperController;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
@@ -326,9 +324,9 @@ describe(UpdateCreditPaperController::class, function () {
                                 'name' => 'Smith Backup Scaffolding',
                                 'calculators' => [
                                     [
-                                        'id' => $this->application->calculators->get(0)->id,
+                                        'id' => $this->application->calculators->get(6)->id,
                                         'name' => 'Financial Scorecard',
-                                        'description' => 'description',
+                                        'description' => '',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],
@@ -339,9 +337,9 @@ describe(UpdateCreditPaperController::class, function () {
                                 'name' => 'Smith & Smith Scaffolding',
                                 'calculators' => [
                                     [
-                                        'id' => $this->application->calculators->get(0)->id,
+                                        'id' => $this->application->calculators->get(7)->id,
                                         'name' => 'Financial Scorecard',
-                                        'description' => 'description',
+                                        'description' => '',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],

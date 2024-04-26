@@ -33,12 +33,19 @@ describe(BusinessData::class, function () {
 
     it('returns financial scorecard id if present', function () {
         $business = Business::factory()
-            ->for(Application::factory())
+            ->for($application = Application::factory()->create())
+            ->create();
+
+        // Attach another financial scorecard belonging to a different business on this application
+        Calculator::factory()
+            ->financialScorecard()
+            ->for($application)
+            ->hasAttached(Business::factory()->for($application))
             ->create();
 
         $scorecard = Calculator::factory()
             ->financialScorecard()
-            ->for($business->application)
+            ->for($application)
             ->hasAttached($business)
             ->create();
 

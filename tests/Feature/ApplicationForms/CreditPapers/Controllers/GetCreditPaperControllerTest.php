@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
-
 use App\ApplicationForms\CreditPapers\Controllers\GetCreditPaperController;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
 use App\Models\Application\Application;

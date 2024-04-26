@@ -48,6 +48,22 @@ class BalanceSheet extends Data
         );
     }
 
+    public static function blank(): static
+    {
+        return new static(
+            numberOfMonths: '12',
+            cash: Money::make(0),
+            accountsReceivable: Money::make(0),
+            inventory: Money::make(0),
+            fixedAssets: Money::make(0),
+            totalAssets: Money::make(0),
+            totalCurrentAssets: Money::make(0),
+            accountsPayable: Money::make(0),
+            totalLiabilities: Money::make(0),
+            totalCurrentLiabilities: Money::make(0),
+        );
+    }
+
     private function netPosition(): Money
     {
         return $this->totalAssets->minus($this->totalLiabilities);

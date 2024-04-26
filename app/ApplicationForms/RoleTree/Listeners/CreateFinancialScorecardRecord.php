@@ -12,11 +12,22 @@ class CreateFinancialScorecardRecord
 {
     public function handle(BusinessAddedToRoleTree $event): void
     {
-        tap($event->business->calculators()->firstOrCreate([
+        $this->findOrCreateScorecard($event)->analysis()->firstOrCreate();
+    }
+
+    private function findOrCreateScorecard(BusinessAddedToRoleTree $event): Calculator
+    {
+        if ($scorecard = $event->business->calculators()
+            ->forApplication($event->application)
+            ->financialScorecards()
+            ->first()
+        ) {
+            return $scorecard;
+        }
+
+        return $event->business->calculators()->create([
             'application_id' => $event->application->id,
             'type' => CalculatorType::FinancialScorecard,
-        ]), function (Calculator $calculator) {
-            $calculator->analysis()->firstOrCreate();
-        });
+        ]);
     }
 }

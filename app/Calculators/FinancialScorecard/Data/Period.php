@@ -98,6 +98,7 @@ class Period extends Data
             totalIncomeExpenseAdjustments: Money::make(0),
             ownersSalaryAdjustments: Money::make(0),
             dividends: Money::make(0),
+            balanceSheet: BalanceSheet::blank(),
         );
     }
 
