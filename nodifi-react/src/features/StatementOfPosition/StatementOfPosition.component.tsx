@@ -11,19 +11,18 @@ import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 
 export const StatementOfPosition = () => {
-  const { methods } = useStatementOfPositionForm();
+  const { methods, handleExport } = useStatementOfPositionForm();
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
         label: 'Export',
         variant: 'light',
-        onClick: () => {
-          /* TODO: Implement export functionality */
-        },
+        onClick: handleExport,
+        disabled: !methods.getValues('input.description'),
       },
     ];
-  }, []);
+  }, [handleExport, methods]);
 
   return (
     <PageContainer size="lg">

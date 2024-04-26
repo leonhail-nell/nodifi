@@ -1,14 +1,18 @@
 import { statementOfPositionFormSchema } from '@/components/StatementOfPosition/StatementOfPosition.schema';
+import { DateFormat } from '@/constants';
 import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback } from 'react';
+import { format } from 'date-fns';
+import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
+import { useDownloadBlob } from '../common';
 import { useCreateStatementOfPositionCalculator } from './useCreateStatementOfPositionCalculator';
 import { useEditStatementOfPositionCalculator } from './useEditStatementOfPositionCalculator';
 import { useGetStatementOfPositionCalculator } from './useGetStatementOfPositionCalculator';
+import { useStatementOfPositionExport } from './useStatementOfPositionExport';
 
 export const statementOfPositionCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),
@@ -23,6 +27,13 @@ export const useStatementOfPositionForm = () => {
   const { data, isSuccess } = useGetStatementOfPositionCalculator(application, calculator);
   const { mutate: createCalculatorMutation } = useCreateStatementOfPositionCalculator();
   const { mutate: editCalculatorMutation } = useEditStatementOfPositionCalculator();
+  const [blobFile, setBlobFile] = useState('');
+  const calculatorExport = useStatementOfPositionExport();
+
+  const downloadBlob = useDownloadBlob(
+    blobFile,
+    `statement-of-position-${format(new Date(), DateFormat.YEAR_MONTH_DAY)}`
+  );
 
   const navigate = useNavigate();
 
@@ -111,5 +122,16 @@ export const useStatementOfPositionForm = () => {
     [createCalculatorMutation, editCalculatorMutation, application, calculator, navigate, handleSubmit]
   );
 
-  return { methods, store };
+  const handleExport = useCallback(() => {
+    handleSubmit((values: StatementOfPositionCalculatorFormSchemaType) => {
+      calculatorExport.mutate(values, {
+        onSuccess: (file) => {
+          setBlobFile(file);
+          downloadBlob();
+        },
+      });
+    })();
+  }, [handleSubmit, downloadBlob, calculatorExport]);
+
+  return { methods, store, handleExport };
 };

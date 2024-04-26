@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Controllers\Api\Calculators;
+
+use App\Calculators\StatementOfPosition\Data\Input;
+use App\Calculators\StatementOfPosition\Requests\StatementOfPositionRequest;
+use App\Documents\Documents;
+use App\Documents\StatementOfPosition;
+use App\OpenApi\Attributes\Operation;
+use App\OpenApi\Attributes\Request;
+use App\OpenApi\Attributes\Response;
+use App\OpenApi\Attributes\Tag;
+use Illuminate\Support\Facades\Auth;
+
+class DownloadStatementOfPositionController
+{
+    #[Operation('Download Statement of Position')]
+    #[Tag('Calculators')]
+    #[Request(StatementOfPositionRequest::class)]
+    #[Response(
+        description: 'A download response containing the PDF.',
+        type: 'application/pdf'
+    )]
+    public function __invoke(
+        StatementOfPositionRequest $request,
+        Documents $documents,
+    ) {
+        return $documents
+            ->generatePdf(new StatementOfPosition(
+                name: $request->name ?: '',
+                input: Input::from($request),
+                logoPath: Auth::user()?->defaultGroup?->logoPath(),
+            ))
+            ->download();
+    }
+}

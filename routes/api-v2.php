@@ -48,6 +48,7 @@ use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWork
 use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
 use App\Http\Controllers\Api\Calculators\DownloadPropertyDevelopmentFundingWorksheetController;
+use App\Http\Controllers\Api\Calculators\DownloadStatementOfPositionController;
 use App\Http\Controllers\Api\Calculators\FinancialAnalysisController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
@@ -217,6 +218,8 @@ Route::middleware([
                 ->name('business-activity-statement.download');
             Route::post('statement-of-position', CalculateStatementOfPositionController::class)
                 ->name('statement-of-position');
+            Route::post('statement-of-position/download', DownloadStatementOfPositionController::class)
+                ->name('statement-of-position.download');
             Route::post('property-development-funding-worksheet', CalculatePropertyDevelopmentFundingWorksheetController::class)
                 ->name('property-development-funding-worksheet');
             Route::post('property-development-funding-worksheet/download', DownloadPropertyDevelopmentFundingWorksheetController::class)

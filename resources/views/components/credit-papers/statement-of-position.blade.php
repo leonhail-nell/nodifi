@@ -1,5 +1,8 @@
 <section id="toc-calculator-{{ $calculatorId }}" class="statement-of-position page-break">
     <div class="section-header section-header-tool">
+        @if ($logoPath)
+            <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />
+        @endif
         <h1>Statement of Position</h1>
         <p>{{ $calculatorName }}</p>
     </div>
@@ -22,16 +25,27 @@
                     </td>
                 </tr>
 
-                @foreach($output->assetTotals as $total)
+                @foreach($assetCategories as $category)
+                    @php
+                        $assets = $output->assets->filter(fn ($asset) => $asset->category === $category)->toCollection();
+                        $total = $output->assetTotals->first(fn ($total) => $total->category === $category);
+                    @endphp
+
                     <tr>
-                        <th>{{ $total->category }}</th>
-                        <th class="text-right">{{ $total->amount->toDollars() }}</th>
+                        <th>{{ $category }}</th>
+                        <th class="text-right">{{ is_null($total) ? \App\Nodifi\Money\Money::make(0)->toDollars() : $total->amount->toDollars()  }}</th>
                     </tr>
 
-                    @foreach($output->assets->filter(fn ($asset) => $asset->category === $total->category) as $asset)
-                        <td>{{ $asset->description }}</td>
-                        <td class="text-right">{{ $asset->amount->toDollars() }}</td>
-                    @endforeach
+                    @if ($assets->isEmpty())
+                        <tr>
+                            <td class="text-muted">No {{ $category }}</td>
+                        </tr>
+                    @else
+                        @foreach($assets as $asset)
+                            <td>{{ $asset->description }}</td>
+                            <td class="text-right">{{ $asset->amount->toDollars() }}</td>
+                        @endforeach
+                    @endif
                 @endforeach
             </tbody>
         </table>
@@ -47,16 +61,27 @@
                     </td>
                 </tr>
 
-                @foreach($output->liabilityTotals as $total)
+                @foreach($liabilityCategories as $category)
+                    @php
+                        $liabilities = $output->liabilities->filter(fn ($liability) => $liability->category === $category)->toCollection();
+                        $total = $output->liabilityTotals->first(fn ($total) => $total->category === $category);
+                    @endphp
+
                     <tr>
-                        <th>{{ $total->category }}</th>
-                        <th class="text-right">{{ $total->amount->toDollars() }}</th>
+                        <th>{{ $category }}</th>
+                        <th class="text-right">{{ is_null($total) ? \App\Nodifi\Money\Money::make(0)->toDollars() : $total->amount->toDollars()  }}</th>
                     </tr>
 
-                    @foreach($output->liabilities->filter(fn ($liability) => $liability->category === $total->category) as $liability)
-                        <td>{{ $liability->description }}</td>
-                        <td class="text-right">{{ $liability->amount->toDollars() }}</td>
-                    @endforeach
+                    @if ($liabilities->isEmpty())
+                        <tr>
+                            <td class="text-muted">No {{ $category }}</td>
+                        </tr>
+                    @else
+                        @foreach($liabilities as $liability)
+                            <td>{{ $liability->description }}</td>
+                            <td class="text-right">{{ $liability->amount->toDollars() }}</td>
+                        @endforeach
+                    @endif
                 @endforeach
             </tbody>
         </table>

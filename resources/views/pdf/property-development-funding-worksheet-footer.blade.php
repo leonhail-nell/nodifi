@@ -1,7 +1,7 @@
 @extends('pdf.shared.footer-layout')
 
 @section('left')
-    <p class="meta" style="padding-left: 50px; font-size: 9px; line-height: 14px; margin: 0; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif;"><span class="font-bold">Property Development Funding Worksheet •</span> Generated {{ date('m/d/Y') }}</p>
+    <p class="meta" style="padding-left: 50px; font-size: 9px; line-height: 14px; margin: 0; font-family: 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif;"><span class="font-bold">Property Development Funding Worksheet •</span> Generated {{ date('d/m/Y') }}</p>
 @endsection
 
 @section('right')
