@@ -5,14 +5,17 @@ declare(strict_types=1);
 namespace App\Calculators\Controllers;
 
 use App\ApplicationForms\Enums\ApiGroup;
+use App\Calculators\Actions\DeleteCalculatorAction;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Actions\UpdateCalculatorAction;
 use App\Calculators\CalculatorData;
+use App\Calculators\Requests\DeleteCalculatorRequest;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Calculators\Requests\UpdateCalculatorRequest;
 use App\Models;
 use App\OpenApi\Attributes;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Spatie\LaravelData\PaginatedDataCollection;
 
 class CalculatorController
@@ -69,5 +72,19 @@ class CalculatorController
         return CalculatorData::from(
             $action($request, $calculator),
         );
+    }
+
+    #[Attributes\Operation('Delete Application Calculator')]
+    #[Attributes\Tag(ApiGroup::Calculations->value)]
+    #[Attributes\Response(status: Response::HTTP_NO_CONTENT)]
+    public function destroy(
+        DeleteCalculatorRequest $request,
+        Models\Application\Application $application,
+        Models\Application\Calculator $calculator,
+        DeleteCalculatorAction $action,
+    ): Response {
+        $action($calculator);
+
+        return response()->noContent();
     }
 }

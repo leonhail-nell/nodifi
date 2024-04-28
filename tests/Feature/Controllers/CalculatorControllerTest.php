@@ -21,6 +21,9 @@ use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
+use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\assertDatabaseMissing;
+use function Pest\Laravel\deleteJson;
 use function Pest\Laravel\getJson;
 use function Pest\Laravel\patchJson;
 use function Pest\Laravel\postJson;
@@ -892,5 +895,115 @@ describe('Update application calculators', function () {
             );
 
         Event::assertDispatched(fn (FinancialScorecardWasAggregated $event) => $event->calculator->is($parent));
+    });
+});
+
+describe('Delete application calculators', function () {
+    it('authorises deleting a calculator for an application', function () {
+        $calculator = Models\Calculator::factory()->create();
+
+        deleteJson(route('api.v2.applications.forms.calculators.destroy', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))->assertUnauthorized();
+    });
+
+    it('prevents deleting a calculator the user cannot access', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()->for(Models\Application::factory())->create();
+
+        deleteJson(route('api.v2.applications.forms.calculators.destroy', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))->assertForbidden();
+    });
+
+    it('deletes a calculator', function () {
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for(Models\Application::factory()->owned($user))
+            ->hasAttached($business = Models\Business::factory()->create())
+            ->hasAttached($person = Models\Person::factory()->create())
+            ->create();
+
+        deleteJson(route('api.v2.applications.forms.calculators.destroy', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))->assertNoContent();
+
+        assertDatabaseMissing('calculatables', [
+            'calculator_id' => $calculator->id,
+            'calculatable_type' => 'businesses',
+            'calculatable_id' => $business->id,
+        ]);
+
+        assertDatabaseHas('businesses', [
+            'id' => $business->id,
+        ]);
+
+        assertDatabaseMissing('calculatables', [
+            'calculator_id' => $calculator->id,
+            'calculatable_type' => 'people',
+            'calculatable_id' => $person->id,
+        ]);
+
+        assertDatabaseHas('people', [
+            'id' => $person->id,
+        ]);
+
+        assertDatabaseMissing('calculators', [
+            'id' => $calculator->id,
+        ]);
+    });
+
+    it('deletes a financial scorecard calculator', function () {
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for(Models\Application::factory()->owned($user))
+            ->has(Models\FinancialAnalysis::factory(), 'analysis')
+            ->hasAttached($business = Models\Business::factory()->create())
+            ->create();
+
+        deleteJson(route('api.v2.applications.forms.calculators.destroy', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))->assertNoContent();
+
+        assertDatabaseMissing('calculatables', [
+            'calculator_id' => $calculator->id,
+            'calculatable_type' => 'businesses',
+            'calculatable_id' => $business->id,
+        ]);
+
+        assertDatabaseHas('businesses', [
+            'id' => $business->id,
+        ]);
+
+        assertDatabaseMissing('financial_analyses', [
+            'calculator_id' => $calculator->id,
+        ]);
+
+        assertDatabaseMissing('calculators', [
+            'id' => $calculator->id,
+        ]);
+    });
+
+    it('prevents deleting financial scorecards', function () {
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->financialScorecard()
+            ->for(Models\Application::factory()->owned($user))
+            ->create();
+
+        deleteJson(route('api.v2.applications.forms.calculators.destroy', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]))
+            ->assertBadRequest()
+            ->assertJsonFragment(['fields' => ['calculator']]);
     });
 });

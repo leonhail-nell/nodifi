@@ -140,6 +140,7 @@ Route::middleware([
                     Route::post('/', [CalculatorController::class, 'store'])->name('store');
                     Route::get('{calculator:id}', [CalculatorController::class, 'show'])->name('show');
                     Route::patch('{calculator:id}', [CalculatorController::class, 'update'])->name('update');
+                    Route::delete('{calculator:id}', [CalculatorController::class, 'destroy'])->name('destroy');
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
