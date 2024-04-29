@@ -87,6 +87,7 @@ export const equifaxStateOptions = [
   { label: 'South Australia', value: EquifaxEnumsState.SouthAustralia },
   { label: 'Tasmania', value: EquifaxEnumsState.Tasmania },
   { label: 'Victoria', value: EquifaxEnumsState.Victoria },
+  { label: 'Western Australia', value: EquifaxEnumsState.WesternAustralia },
 ];
 
 export const equifaxGenderOptions = [
