@@ -36,7 +36,7 @@ export const EditSpvNameDialog = ({ title, purpose, actions, onClose, ...rest }:
           },
           onError: () => {
             notifications.addNotification({
-              description: 'Error updating single purpose vehicle purpose',
+              description: 'Error updating additional entity',
               severity: 'error',
             });
           },
@@ -69,7 +69,7 @@ export const EditSpvNameDialog = ({ title, purpose, actions, onClose, ...rest }:
       {...rest}
     >
       <Stack spacing={2}>
-        <Typography>Please enter a purpose for the special purpose vehicle.</Typography>
+        <Typography>Please enter a purpose for the additional entity.</Typography>
 
         <TextField fullWidth {...register('purpose')} />
       </Stack>

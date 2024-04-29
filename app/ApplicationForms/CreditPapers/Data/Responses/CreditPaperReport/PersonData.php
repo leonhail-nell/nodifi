@@ -28,7 +28,7 @@ class PersonData extends Data
     ): self {
         return new static(
             id: $person->id,
-            name: $person->fullname() ?: 'Person',
+            name: $person->fullname() ?: "Person $person->id",
             personalDetails: $personData->personalDetails,
             idInformation: $personData->idInformation,
             creditInformation: $personData->creditInformation,

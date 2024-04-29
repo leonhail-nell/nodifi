@@ -1,9 +1,10 @@
 import { EditPersonDetailsSchemaType } from '@/pages/CommercialLending/Discovery/editPersonDetails.schema';
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useUpdatePerson = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
@@ -14,6 +15,13 @@ export const useUpdatePerson = () => {
       application?: string;
       person?: string;
       data?: EditPersonDetailsSchemaType;
-    }) => client.patch(`applications/${application}/forms/people/${person}`, data),
+    }) =>
+      client.patch<App.ApplicationForms.People.Data.Responses.PersonData, unknown>(
+        `applications/${application}/forms/people/${person}`,
+        data
+      ),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['usePerson', data.id] });
+    },
   });
 };

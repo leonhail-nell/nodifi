@@ -108,7 +108,7 @@ export const ConsolidatedGroupOverview = () => {
 
       <PageContent>
         <Stack spacing={2}>
-          <Typography variant="h3">Primary Entity and SPVs</Typography>
+          <Typography variant="h3">Primary Entity and Additional Entities</Typography>
 
           <Stack direction={'row'} spacing={2} marginBottom={2} flexWrap={'wrap'}>
             {data?.structures.map((structure, idx) => (

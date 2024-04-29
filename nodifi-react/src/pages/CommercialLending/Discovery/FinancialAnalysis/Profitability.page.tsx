@@ -18,6 +18,7 @@ import { useBusiness, useFinancialAnalysis, useNode, useUpdateFinancialAnalysis 
 import { useNotifications } from '@/providers';
 import { FinancialAnalysisTableData } from '@/types';
 import {
+  Box,
   FormControlLabel,
   Stack,
   Table,
@@ -179,37 +180,43 @@ export const Profitability = () => {
           <Stack spacing={2}>
             <Typography variant="h6">Charts</Typography>
 
-            <Stack spacing={2} direction={'row'} flexWrap={'wrap'}>
+            <Box>
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Revenue Growth %'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.revenueGrowth'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Gross Profit Margin %'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.grossProfitMargin'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Net Profit Margin %'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.netProfitMargin'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'EBITDAO'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.ebitdao'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Return on Total Assets %'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.returnOnTotalAssets'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Return on Total Equity'}
                 control={<CheckboxField control={control} name={'profitabilityCharts.returnOnTotalEquity'} />}
               />
-            </Stack>
+            </Box>
 
             {profitabilityCharts.revenueGrowth && (
               <RevenueGrowthChart data={financialAnalysis.data?.profitabilityData} />

@@ -17,6 +17,7 @@ import { useBusiness, useFinancialAnalysis, useNode, useUpdateFinancialAnalysis 
 import { useNotifications } from '@/providers';
 import { FinancialAnalysisTableData } from '@/types';
 import {
+  Box,
   FormControlLabel,
   Stack,
   Table,
@@ -164,27 +165,31 @@ export const FundingAndDebtServicing = () => {
 
           <Typography variant="h6">Charts</Typography>
 
-          <Stack spacing={2} direction={'row'} flexWrap={'wrap'}>
+          <Box>
             <FormControlLabel
+              sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Debt To Assets'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToAssets'} />}
             />
 
             <FormControlLabel
+              sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Debt to Equity'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToEquity'} />}
             />
 
             <FormControlLabel
+              sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Debt to EBITDAO'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.debtToEbitdao'} />}
             />
 
             <FormControlLabel
+              sx={{ marginRight: 3, marginLeft: 0 }}
               label={'Interest Cover'}
               control={<CheckboxField control={control} name={'fundingAndServicingCharts.interestCover'} />}
             />
-          </Stack>
+          </Box>
 
           {fundingAndServicingCharts.debtToAssets && (
             <DebtToAssetsChart data={financialAnalysis.data?.fundingAndServicingData} />

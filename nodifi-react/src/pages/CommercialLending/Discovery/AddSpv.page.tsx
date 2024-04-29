@@ -123,7 +123,7 @@ export const AddSpv = () => {
           <NavigationBack label="Discovery" />
         </Link>
 
-        <PageTitle title={'Add Special Purpose Vehicle'} />
+        <PageTitle title={'Add Additional Entity'} />
       </PageHeader>
 
       <PageContent paddingX={2}>

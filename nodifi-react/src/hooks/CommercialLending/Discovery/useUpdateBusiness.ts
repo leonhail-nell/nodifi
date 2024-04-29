@@ -1,9 +1,10 @@
 import { CommercialEntitySchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useUpdateBusiness = () => {
   const { client } = useHttpClientContext();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: ({
@@ -14,6 +15,13 @@ export const useUpdateBusiness = () => {
       application?: string;
       business?: string;
       data?: CommercialEntitySchemaType;
-    }) => client.patch(`applications/${application}/forms/businesses/${business}`, data),
+    }) =>
+      client.patch<App.ApplicationForms.Data.Responses.BusinessData, unknown>(
+        `applications/${application}/forms/businesses/${business}`,
+        data
+      ),
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['getBusiness', data.id] });
+    },
   });
 };

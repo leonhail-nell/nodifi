@@ -146,7 +146,10 @@ export const FeasibilityIndex = (): ReactElement => {
             severity: 'error',
           });
         },
-        onSettled: () => setFeasibilityId(''),
+        onSettled: () => {
+          setFeasibilityId('');
+          setDeleteDialogOpen(false);
+        },
       }
     );
   }, [application, deleteCalculator, feasibilityId, notification]);
@@ -223,12 +226,12 @@ export const FeasibilityIndex = (): ReactElement => {
       <FeasibilityIndexFilter onChange={handleChangeFilter} anchorEl={anchorEl} filters={filters} />
 
       <DeleteDialog
-        onDelete={() => handleDelete()}
+        onDelete={handleDelete}
         onClose={() => setDeleteDialogOpen(false)}
         onCancel={() => setDeleteDialogOpen(false)}
         open={deleteDialogOpen}
-        title={'Delete Feasibility?'}
-        description={`Are you sure you want to delete this feasibility from the application?`}
+        title={'Archive Feasibility?'}
+        description={`Are you sure you want to archive this feasibility?`}
       />
     </PageContainer>
   );

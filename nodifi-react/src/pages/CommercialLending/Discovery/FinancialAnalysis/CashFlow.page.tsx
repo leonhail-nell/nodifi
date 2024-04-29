@@ -16,6 +16,7 @@ import { useBusiness, useFinancialAnalysis, useNode, useUpdateFinancialAnalysis 
 import { useNotifications } from '@/providers';
 import { FinancialAnalysisTableData } from '@/types';
 import {
+  Box,
   FormControlLabel,
   Stack,
   Table,
@@ -257,27 +258,31 @@ export const CashFlow = () => {
           <Stack spacing={2}>
             <Typography variant="h6">Charts</Typography>
 
-            <Stack spacing={2} direction={'row'} flexWrap={'wrap'}>
+            <Box>
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Receivable Days'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.receivableDays'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Inventory Days'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.inventoryDays'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Payable Days'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.payableDays'} />}
               />
 
               <FormControlLabel
+                sx={{ marginRight: 3, marginLeft: 0 }}
                 label={'Working Capital Days'}
                 control={<CheckboxField control={control} name={'cashFlowCharts.workingCapitalDays'} />}
               />
-            </Stack>
+            </Box>
 
             {cashFlowCharts.receivableDays && <ReceivableDaysChart data={financialAnalysis.data?.cashRatioData} />}
 

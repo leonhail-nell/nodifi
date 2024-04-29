@@ -80,7 +80,7 @@ export const RoleTreeLayout = () => {
             }
           >
             <Button variant={'text'} startIcon={<Add />}>
-              SPV
+              Entity
             </Button>
           </Link>
         </Stack>

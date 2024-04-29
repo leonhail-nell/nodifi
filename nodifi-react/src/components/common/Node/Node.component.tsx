@@ -104,7 +104,7 @@ export const NodeCardFooter = ({ children }: { children: string }) => {
   return (
     <Stack className="nodeCardFooter" flex={'row'} justifyContent={'center'} alignItems={'center'} paddingY={0.5}>
       <Typography fontSize={10.5} fontWeight={700} color={'inherit'}>
-        {children}
+        {children || '\u00A0'}
       </Typography>
     </Stack>
   );
@@ -185,7 +185,7 @@ export const Node = ({
           )}
         </NodeCardContent>
 
-        {partKindName && <NodeCardFooter>{partKindName}</NodeCardFooter>}
+        {(partKindName || partKindName === '') && <NodeCardFooter>{partKindName}</NodeCardFooter>}
 
         {renderBottomHandle}
 

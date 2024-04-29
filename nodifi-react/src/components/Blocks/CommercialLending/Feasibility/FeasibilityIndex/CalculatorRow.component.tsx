@@ -1,6 +1,6 @@
 import { ActionsMenu } from '@/components/common';
 import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
-import { EditOutlined } from '@mui/icons-material';
+import { DeleteOutlined, EditOutlined } from '@mui/icons-material';
 import { TableCell, TableRow, Typography } from '@mui/material';
 import { format } from 'date-fns';
 import { useCallback, useMemo } from 'react';
@@ -36,17 +36,15 @@ export const CalculatorRow = ({
           title: 'Edit',
           onClick: () => navigate(`../tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`),
         },
-        // TODO: Add back in when we have a backend endpoint
-        // {
-        //   icon: DeleteOutlined,
-        //   title: 'Archive',
-        //   onClick: () => onClickDelete?.(calculator.id),
-        // },
+        {
+          icon: DeleteOutlined,
+          title: 'Archive',
+          onClick: () => onClickDelete?.(calculator.id),
+        },
       ];
     },
-    [CalculatorTypeSlug, navigate]
+    [CalculatorTypeSlug, navigate, onClickDelete]
   );
-  onClickDelete;
 
   return (
     <TableRow onClick={() => navigate(`../tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`)}>

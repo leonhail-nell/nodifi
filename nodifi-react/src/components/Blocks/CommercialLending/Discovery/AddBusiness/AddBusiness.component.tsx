@@ -36,7 +36,7 @@ export const AddBusiness = ({
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <FieldWrapper
               fieldId={'purpose'}
-              label={'What is the purpose of this SPV'}
+              label={'What is the purpose of this entity?'}
               error={!!errors.selectExisting}
               errorMessage={errors.selectExisting?.message}
               renderField={() => <TextField {...register('purpose')} />}

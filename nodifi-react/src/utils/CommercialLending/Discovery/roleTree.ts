@@ -50,6 +50,17 @@ export function getNodesAndEdgesFromStructure(structure: App.ApplicationForms.Ro
 }
 
 export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData): Node<NodeData>[] {
+  const getPartKindName = (structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
+    if (structure.kind.id === NodifiEnumKindsPart.Applicant) {
+      return 'Primary Entity';
+    }
+    if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
+      return structure.meta.purpose || '';
+    }
+
+    return structure.kind.name;
+  };
+
   let nodes: Node<NodeData>[] = [
     {
       id: structure.id,
@@ -61,7 +72,7 @@ export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.R
         kindName: structure.entity.kind.name,
         entityName: structure.entity.name,
         kindId: structure.entity.kind.id,
-        partKindName: structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Entity' : structure.kind.name,
+        partKindName: getPartKindName(structure),
         partKindId: structure.kind.id,
         abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
         acn: 'acn' in structure.entity ? structure.entity.acn : undefined,
