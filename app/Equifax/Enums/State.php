@@ -27,4 +27,6 @@ enum State: string
     case Tasmania = 'TAS';
 
     case Victoria = 'VIC';
+
+    case WesternAustralia = 'WA';
 }
