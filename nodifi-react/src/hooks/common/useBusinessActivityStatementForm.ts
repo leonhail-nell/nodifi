@@ -3,7 +3,7 @@ import { DateFormat } from '@/constants';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { endOfQuarter, format } from 'date-fns';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
@@ -12,8 +12,6 @@ import {
   useEditBusinessActivityStatementCalculator,
   useGetBusinessActivityStatementCalculator,
 } from '../BusinessActivityStatement';
-import { useBASCalculatorExport } from './useBASCalculatorExport';
-import { useDownloadBlob } from './useDownloadBlob';
 
 export const businessActivityStatementCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.BusinessActivityStatement),
@@ -93,20 +91,5 @@ export const useBusinessActivityStatementForm = () => {
     [createCalculatorMutation, editCalculatorMutation, application, calculator, navigate, handleSubmit]
   );
 
-  const [blobFile, setBlobFile] = useState('');
-  const calculatorExport = useBASCalculatorExport();
-  const downloadBlob = useDownloadBlob(blobFile, `business-activity-statement-${format(new Date(), 'yyyyMMddss')}`);
-
-  const handleExport = useCallback(async () => {
-    const file = await calculatorExport.mutateAsync({
-      name: getValues('input.name'),
-      description: getValues('input.description'),
-      fiscalQuarters: getValues('input.fiscalQuarters'),
-    });
-
-    setBlobFile(file);
-    downloadBlob();
-  }, [getValues, downloadBlob, calculatorExport]);
-
-  return { methods, store, handleExport, getValues };
+  return { methods, store, getValues };
 };

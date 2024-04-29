@@ -1,20 +1,13 @@
+import { propertyDevelopmentFundingWorksheetFormSchema } from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
 import {
-  propertyDevelopmentFundingWorksheetFormSchema,
-  PropertyDevelopmentFundingWorksheetSchemaType,
-} from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
-import {
-  mapWithIndexAndFilterInvalidRows,
   useCreatePropertyDevelopmentFundingWorksheetCalculator,
-  useDownloadBlob,
   useEditPropertyDevelopmentFundingWorksheetCalculator,
   useGetPropertyDevelopmentFundingWorksheetCalculator,
-  usePropertyDevelopmentFundingWorksheetExport,
 } from '@/hooks';
 import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { format } from 'date-fns';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
@@ -36,7 +29,6 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
     useCreatePropertyDevelopmentFundingWorksheetCalculator();
   const { mutate: editPropertyDevelopmentFundingWorksheetMutation } =
     useEditPropertyDevelopmentFundingWorksheetCalculator();
-
   const navigate = useNavigate();
 
   const methods = useForm<PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType>({
@@ -169,33 +161,5 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
     ]
   );
 
-  const [blobFile, setBlobFile] = useState('');
-
-  const downloadBlob = useDownloadBlob(
-    blobFile,
-    `property-development-funding-worksheet-${format(new Date(), 'yyyyMMddss')}`
-  );
-  const calculatorExport = usePropertyDevelopmentFundingWorksheetExport();
-
-  const handleExport = useCallback(() => {
-    handleSubmit((values: { input: PropertyDevelopmentFundingWorksheetSchemaType }) => {
-      values.input.properties.pop();
-      calculatorExport.mutate(
-        {
-          ...values.input,
-          properties: {
-            ...mapWithIndexAndFilterInvalidRows(values?.input.properties),
-          },
-        },
-        {
-          onSuccess: (file) => {
-            setBlobFile(file);
-            downloadBlob();
-          },
-        }
-      );
-    })();
-  }, [handleSubmit, downloadBlob, calculatorExport]);
-
-  return { handleExport, methods, store };
+  return { methods, store };
 };

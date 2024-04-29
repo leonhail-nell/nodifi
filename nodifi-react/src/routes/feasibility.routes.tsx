@@ -1,8 +1,9 @@
 import { ErrorBoundary } from '@/components';
-import { FeasibilityAddTool, FeasibilityIndex, FeasibilityTool } from '@/pages';
-import { RouteObject } from 'react-router-dom';
+import { FeasibilityAddTool, FeasibilityIndex, FeasibilityTool, NoPrimaryEntity } from '@/pages';
+import { HttpClientInterface } from '@/utils';
+import { RouteObject, redirect } from 'react-router-dom';
 
-export const feasibilityRoutes = (): RouteObject[] => {
+export const feasibilityRoutes = (client: HttpClientInterface): RouteObject[] => {
   return [
     {
       path: 'feasibility',
@@ -10,6 +11,20 @@ export const feasibilityRoutes = (): RouteObject[] => {
       children: [
         {
           index: true,
+          loader: async ({ params }) => {
+            const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
+              `applications/${params.application}/forms/role-tree`
+            );
+
+            if (roleTreeData.structures.length === 0) {
+              throw redirect('./no-primary-entity');
+            }
+
+            throw redirect('./index');
+          },
+        },
+        {
+          path: 'index',
           element: <FeasibilityIndex />,
         },
         {
@@ -33,6 +48,10 @@ export const feasibilityRoutes = (): RouteObject[] => {
               ],
             },
           ],
+        },
+        {
+          path: 'no-primary-entity',
+          element: <NoPrimaryEntity priorToDescription={'adding feasibility tools'} />,
         },
       ],
     },

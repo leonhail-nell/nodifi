@@ -17,7 +17,7 @@ export const applicationRoutes = (client: HttpClientInterface): RouteObject[] =>
       ...enquiryRoutes(),
       ...discoveryRoutes(client),
       ...scenariosRoutes(),
-      ...feasibilityRoutes(),
+      ...feasibilityRoutes(client),
       ...creditPaperRoutes(),
     ],
   },

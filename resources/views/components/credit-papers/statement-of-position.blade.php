@@ -42,8 +42,10 @@
                         </tr>
                     @else
                         @foreach($assets as $asset)
+                        <tr>
                             <td>{{ $asset->description }}</td>
                             <td class="text-right">{{ $asset->amount->toDollars() }}</td>
+                        </tr>
                         @endforeach
                     @endif
                 @endforeach
@@ -78,8 +80,10 @@
                         </tr>
                     @else
                         @foreach($liabilities as $liability)
+                        <tr>
                             <td>{{ $liability->description }}</td>
                             <td class="text-right">{{ $liability->amount->toDollars() }}</td>
+                        </tr>
                         @endforeach
                     @endif
                 @endforeach

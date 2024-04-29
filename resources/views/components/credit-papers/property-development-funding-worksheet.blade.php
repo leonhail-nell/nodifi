@@ -210,7 +210,7 @@
 
     <p class="h3">Other Inputs</p>
 
-    <dl class="row">
+    <dl class="row page-break">
         <div class="col-3 mb-3">
             <dt>Selling Costs</dt>
             <dd>{{ $input->sellingPercentage }}%</dd>

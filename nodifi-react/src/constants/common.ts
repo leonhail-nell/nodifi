@@ -15,6 +15,7 @@ export const DateFormat = {
   DAY_MONTH_YEAR_TIME: "dd/MM/yyyy 'at' hh:mm aaa",
   MONTH_YEAR: 'MM/yyyy',
   YEAR_MONTH_DAY: 'yyyy-MM-dd',
+  YEAR_MONTH_DAY_SECOND: 'yymmddss',
 };
 
 export const SortOrder = {

@@ -6,12 +6,16 @@ import {
   PageTitleProps,
   StatementOfPositionForm,
 } from '@/components';
-import { useStatementOfPositionForm } from '@/hooks';
+import { useStatementOfPositionForm, useStatementOfPositionFormExport } from '@/hooks';
 import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 
 export const StatementOfPosition = () => {
-  const { methods, handleExport } = useStatementOfPositionForm();
+  const { methods } = useStatementOfPositionForm();
+
+  const { getValues, handleSubmit } = methods;
+
+  const { handleExport } = useStatementOfPositionFormExport(getValues, handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -19,10 +23,10 @@ export const StatementOfPosition = () => {
         label: 'Export',
         variant: 'light',
         onClick: handleExport,
-        disabled: !methods.getValues('input.description'),
+        disabled: getValues('input.name') === '' || getValues('input.description') === '',
       },
     ];
-  }, [handleExport, methods]);
+  }, [handleExport, getValues]);
 
   return (
     <PageContainer size="lg">

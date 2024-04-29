@@ -34,7 +34,7 @@ export const CalculatorRow = ({
         {
           icon: EditOutlined,
           title: 'Edit',
-          onClick: () => navigate(`tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`),
+          onClick: () => navigate(`../tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`),
         },
         // TODO: Add back in when we have a backend endpoint
         // {
@@ -49,7 +49,7 @@ export const CalculatorRow = ({
   onClickDelete;
 
   return (
-    <TableRow onClick={() => navigate(`tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`)}>
+    <TableRow onClick={() => navigate(`../tools/${CalculatorTypeSlug[calculator.type]}/${calculator.id}/edit`)}>
       <TableCell>
         <Typography>{calculator.type}</Typography>
       </TableCell>

@@ -64,7 +64,7 @@ export const FeasibilityIndex = (): ReactElement => {
       {
         label: 'Tool',
         icon: Add,
-        onClick: () => navigate('tools'),
+        onClick: () => navigate('../tools'),
       },
     ];
   }, [navigate]);
@@ -212,11 +212,11 @@ export const FeasibilityIndex = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../scenarios', { relative: 'path' }),
+          onClick: () => navigate('../../scenarios'),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../discovery', { relative: 'path' }),
+          onClick: () => navigate('../../discovery'),
         }}
       />
 

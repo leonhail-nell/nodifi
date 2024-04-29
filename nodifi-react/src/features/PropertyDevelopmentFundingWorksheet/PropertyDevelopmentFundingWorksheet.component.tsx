@@ -6,16 +6,20 @@ import {
   PageTitleProps,
   PropertyDevelopmentFundingWorksheetForm,
 } from '@/components';
-import { usePropertyDevelopmentFundingWorksheetForm } from '@/hooks';
+import { usePropertyDevelopmentFundingWorksheetForm, usePropertyDevelopmentFundingWorksheetFormExport } from '@/hooks';
 import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 
 export const PropertyDevelopmentFundingWorksheet = () => {
-  const { methods, handleExport } = usePropertyDevelopmentFundingWorksheetForm();
+  const { methods } = usePropertyDevelopmentFundingWorksheetForm();
+
   const {
-    getValues,
     formState: { errors },
+    getValues,
+    handleSubmit,
   } = methods;
+
+  const { handleExport } = usePropertyDevelopmentFundingWorksheetFormExport(getValues, handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [

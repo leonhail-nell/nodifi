@@ -6,7 +6,7 @@ export const usePropertyDevelopmentFundingWorksheetExport = () => {
   const { client } = useHttpClientContext();
 
   return useMutation({
-    mutationKey: ['generatePropertyDevelopmentFundingWorksheetPdf'],
+    mutationKey: ['usePropertyDevelopmentFundingWorksheetExport'],
     mutationFn: (formData: PropertyDevelopmentFundingWorksheetSchemaType) =>
       client.post<string, PropertyDevelopmentFundingWorksheetSchemaType>(
         `calculators/property-development-funding-worksheet/download`,

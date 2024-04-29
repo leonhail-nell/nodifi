@@ -199,7 +199,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
         },
         {
           path: 'no-primary-entity',
-          element: <NoPrimaryEntity />,
+          element: <NoPrimaryEntity priorToDescription={'completing the discovery'} />,
         },
       ],
     },

@@ -1,10 +1,11 @@
 import { BASCalculatorForm, PageContainer, PageContent, PageHeader, PageTitle, PageTitleProps } from '@/components';
-import { useBusinessActivityStatementForm } from '@/hooks';
+import { useBusinessActivityStatementForm, useBusinessActivityStatementFormExport } from '@/hooks';
 import { useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
 
 export const BASCalculator = () => {
-  const { methods, handleExport, getValues } = useBusinessActivityStatementForm();
+  const { methods, getValues } = useBusinessActivityStatementForm();
+  const { handleExport } = useBusinessActivityStatementFormExport(getValues);
 
   const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -12,7 +13,7 @@ export const BASCalculator = () => {
         label: 'Export',
         onClick: handleExport,
         variant: 'light',
-        disabled: !getValues('input.name'),
+        disabled: getValues('input.name') === '',
       },
     ];
   }, [handleExport, getValues]);
