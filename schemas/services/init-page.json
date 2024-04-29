@@ -61,6 +61,7 @@
               "can-select-quote": 0,
               "can-select-application": 0,
               "can-select-app-inspector": 0,
+              "can-select-credit-papers": 0,
               "asset-broker": 0,
               "restrict-to-lightning-lenders": [
                 "nod-asset-angle",
@@ -434,6 +435,10 @@
                       "type": "integer"
                     },
                     "can-select-integrations": {
+                      "type": ["integer", "null"],
+                      "enum": [null, 1, 0]
+                    },
+                    "can-select-credit-papers": {
                       "type": ["integer", "null"],
                       "enum": [null, 1, 0]
                     },

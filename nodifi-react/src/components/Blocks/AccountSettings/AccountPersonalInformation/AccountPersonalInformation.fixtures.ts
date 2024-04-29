@@ -63,6 +63,7 @@ export const AccountPersonalInformationData = {
     canSelectAppCommercialFunding: false,
     canSelectAppInspector: false,
     canSelectIntegrations: true,
+    canSelectCreditPapers: false,
     assetBroker: false,
     internal: true,
   },

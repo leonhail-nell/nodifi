@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\Data\Data;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
@@ -11,7 +12,6 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
 use DateTimeImmutable;
-use Spatie\LaravelData\Data;
 
 class ApplicationListData extends Data
 {

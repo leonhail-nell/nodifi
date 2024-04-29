@@ -4,15 +4,23 @@ declare(strict_types=1);
 
 namespace App\Enums\Applications;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum ApplicationList: string
 {
-    case drafts = 'drafts';
+    case Drafts = 'drafts';
 
-    case submissions = 'submissions';
+    case Submissions = 'submissions';
 
-    case settled = 'settled';
+    case Settled = 'settled';
 
-    case lost = 'lost';
+    case Lost = 'lost';
 
-    case archived = 'archived';
+    case Archived = 'archived';
+
+    case CommercialLending = 'commercialLending';
 }

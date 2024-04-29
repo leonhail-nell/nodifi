@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
+use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\BrokerBibleController;
 use App\Http\Controllers\Api\Calculators\AnnualiseFinancialPeriodController;
@@ -97,8 +98,9 @@ Route::middleware([
         });
 
         Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {
+            Route::get('/', GetApplicationsController::class)->name('index');
+            Route::get('{application:guid}', GetApplicationController::class)->name('show');
             Route::post('/', CreateApplicationController::class)->name('store');
-            Route::get('{application:guid}', GetApplicationController::class)->name('index');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {

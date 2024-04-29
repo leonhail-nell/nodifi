@@ -111,14 +111,14 @@ class ListApplicationsTest extends TenantedTestCase
      *
      * @dataProvider applicationListDataProvider
      */
-    public function it_filters_out_commercial_applications(string $list, string $state)
+    public function it_filters_out_commercial_applications_by_default(string $list, string $state)
     {
         $this->seed(CommercialLendingSeeder::class);
         $commercialApp = Application::first();
         $commercialApp->owner_user_id = $this->resolveActor('user')->id;
         $commercialApp->save();
 
-        Application::factory()->withLoan()->$state()->create([
+        Application::factory()->withLoan()->{$state}()->create([
             'owner_user_id' => $this->resolveActor('user'),
         ]);
 
@@ -299,6 +299,56 @@ class ListApplicationsTest extends TenantedTestCase
 
         $this->assertEquals(1, $applications->count());
         $this->assertEquals($app->id, $applications->all()[0]->id);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider applicationListDataProvider
+     */
+    public function it_filters_by_applications_type(string $list, string $state)
+    {
+        if ($state === 'draft') {
+            $state = 'drafts';
+        }
+
+        $this->seed(CommercialLendingSeeder::class);
+        $commercialApp = Application::first();
+        $commercialApp->owner_user_id = $this->resolveActor('user')->id;
+        $commercialApp->save();
+
+        Application::factory()->withLoan()->{$state}()->create([
+            'owner_user_id' => $this->resolveActor('user'),
+        ]);
+
+        $applications = $this
+            ->configureRequest([
+                'type' => $state,
+            ], $this->resolveActor('admin'))
+            ->action
+            ->__invoke($this->request);
+
+        $this->assertEquals(1, $applications->count());
+    }
+
+    /**
+     * @test
+     */
+    public function it_filters_by_applications_type_with_data_set_commercial_lending(): void
+    {
+        $this->seed(CommercialLendingSeeder::class);
+        $commercialApp = Application::first();
+        $commercialApp->owner_user_id = $this->resolveActor('user')->id;
+        $commercialApp->save();
+
+        $applications = $this
+            ->configureRequest([
+                'type' => ApplicationList::CommercialLending->value,
+            ], $this->resolveActor('admin'))
+            ->action
+            ->__invoke($this->request);
+
+        $this->assertEquals(1, $applications->count());
     }
 
     /**

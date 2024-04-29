@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Concerns;
 
+use App\Enums\Applications\ApplicationList;
 use App\Rules\UserAccessible;
 use Illuminate\Validation\Rule;
 
@@ -25,6 +26,11 @@ trait FiltersApplications
                 Rule::exists('users', 'id'),
                 $userAccessible,
             ],
+            'type' => [
+                'sometimes',
+                'nullable',
+                Rule::enum(ApplicationList::class),
+            ],
         ];
     }
 
@@ -36,5 +42,10 @@ trait FiltersApplications
     public function userFilter(): string
     {
         return (string) $this->string('user', '');
+    }
+
+    public function typeFilter(): ?ApplicationList
+    {
+        return $this->enum('type', ApplicationList::class);
     }
 }

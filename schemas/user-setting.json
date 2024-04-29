@@ -24,7 +24,8 @@
         "can-select-app-consumer-asset": null,
         "can-select-app-consumer-personal": null,
         "can-select-app-commercial-asset": null,
-        "can-select-app-commercial-funding": null
+        "can-select-app-commercial-funding": null,
+        "can-select-credit-papers": null
       },
       "relationships": {
         "owner": {
@@ -213,6 +214,17 @@
           "type": [
             "integer",
             "null"
+          ]
+        },
+        "can-select-credit-papers": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "enum": [
+            null,
+            1,
+            0
           ]
         },
         "asset-broker": {

@@ -25,6 +25,7 @@ class Factory extends BaseFactory<App.Data.UserSettingData> {
       canSelectAppCommercialFunding: faker.datatype.boolean(),
       canSelectAppInspector: faker.datatype.boolean(),
       canSelectIntegrations: faker.datatype.boolean(),
+      canSelectCreditPapers: faker.datatype.boolean(),
       assetBroker: faker.datatype.boolean(),
       internal: faker.datatype.boolean(),
     };

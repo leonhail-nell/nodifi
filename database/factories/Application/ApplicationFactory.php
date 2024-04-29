@@ -160,6 +160,11 @@ class ApplicationFactory extends Factory
         });
     }
 
+    public function drafts()
+    {
+        return $this->draft();
+    }
+
     public function submitted()
     {
         return $this->afterCreating(function (Application $application) {

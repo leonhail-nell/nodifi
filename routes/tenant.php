@@ -30,6 +30,7 @@ use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
 use App\Http\Controllers\Pages\CreateCreditPaperController;
+use App\Http\Controllers\Pages\CreditPaperController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Controllers\Pages\EquifaxController;
 use App\Http\Controllers\Pages\FinancialScorecardController;
@@ -102,6 +103,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('/contacts', ContactPageController::class)->name('contacts');
 
             // Applications.
+            Route::get('credit-paper', CreditPaperController::class)->name('credit-papers');
             Route::get('credit-paper/create', CreateCreditPaperController::class)->name('credit-paper');
             Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
                 ->name('scenarios.convert.show')

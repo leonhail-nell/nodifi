@@ -6,6 +6,7 @@ export * from './useAddressAutocomplete';
 export * from './useAddressDetails';
 export * from './useApplication';
 export * from './useApplicationOwnerAccess';
+export * from './useApplications';
 export * from './useBASCalculator';
 export * from './useBASCalculatorExport';
 export * from './useBoxToken';

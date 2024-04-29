@@ -3,7 +3,6 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
-use App\Enums\YesNo;
 use App\Events\Application\UpdatedWebhook;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
@@ -24,7 +23,6 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LenderSubmissionStatus;
-use App\Nodifi\Enum\Values\LoanType;
 use App\Observers\Application\ApplicationObserver;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -999,14 +997,11 @@ class Application extends Model
         );
     }
 
-    public function scopeNotCommercialLending(Builder $query): void
+    public function scopeCommercialLending(Builder $query): void
     {
         $query
-            ->whereDoesntHave('loan',
-                fn (Builder $query) => $query
-                    ->where('finance_for_business_purposes', '=', YesNo::Yes)
-                    ->Where('loan_type', '=', LoanType::commercialLending())
-            );
+            ->whereNotNull('type')
+            ->where('type', ApplicationType::commercialLending());
     }
 
     /**************************************************

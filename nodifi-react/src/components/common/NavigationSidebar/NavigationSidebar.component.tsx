@@ -3,7 +3,7 @@ import { ApplicationNavigationItems, ConsolidatedGroupNavigationItems, NodeNavig
 import { useNavigationContext } from '@/providers';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
 import { Node } from '../Node/Node.component';
 
 const ConsolidatedGroupList = () => {
@@ -158,22 +158,24 @@ export const NavigationSidebar = () => {
         <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>{nodeNavigation ? <NodeList /> : <ApplicationList />}</Stack>
       )}
 
-      <Stack>
-        <Button
-          variant="contained"
-          disableRipple
-          disableElevation
-          sx={(theme) => ({
-            color: theme.palette.text.primary,
-            backgroundColor: theme.palette.grey[200],
-            '&:hover': {
-              backgroundColor: theme.palette.grey[300],
-            },
-          })}
-        >
-          <Typography variant="body2">Save & Exit</Typography>
-        </Button>
-      </Stack>
+      <Link to={'/credit-paper'} reloadDocument>
+        <Stack>
+          <Button
+            variant="contained"
+            disableRipple
+            disableElevation
+            sx={(theme) => ({
+              color: theme.palette.text.primary,
+              backgroundColor: theme.palette.grey[200],
+              '&:hover': {
+                backgroundColor: theme.palette.grey[300],
+              },
+            })}
+          >
+            <Typography variant="body2">Exit</Typography>
+          </Button>
+        </Stack>
+      </Link>
     </Stack>
   );
 };

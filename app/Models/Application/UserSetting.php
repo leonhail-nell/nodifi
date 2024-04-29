@@ -50,6 +50,7 @@ class UserSetting extends Model
         'can_select_app_commercial_funding',
         'can_select_app_inspector',
         'can_select_integrations',
+        'can_select_credit_papers',
         'asset_broker',
         'restrict_to_lightning_lenders',
     ];
@@ -84,6 +85,7 @@ class UserSetting extends Model
         'can_select_app_commercial_funding' => 'integer',
         'can_select_app_inspector' => 'integer',
         'can_select_integrations' => 'integer',
+        'can_select_credit_papers' => 'integer',
         'asset_broker' => 'integer',
         'restrict_to_lightning_lenders' => 'array',
     ];

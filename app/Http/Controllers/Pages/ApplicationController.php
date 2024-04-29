@@ -79,7 +79,7 @@ class ApplicationController extends Controller
         GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListDraftsPage', [
-            'applications' => fn () => $listApplications($request, ApplicationList::drafts),
+            'applications' => fn () => $listApplications($request, ApplicationList::Drafts),
             'users' => fn () => $getAccessibleUsers(Auth::user()),
         ]);
     }
@@ -90,7 +90,7 @@ class ApplicationController extends Controller
         GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListSettledPage', [
-            'applications' => fn () => $listApplications($request, ApplicationList::settled),
+            'applications' => fn () => $listApplications($request, ApplicationList::Settled),
             'users' => fn () => $getAccessibleUsers(Auth::user()),
         ]);
     }
@@ -101,7 +101,7 @@ class ApplicationController extends Controller
         GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListLostPage', [
-            'applications' => fn () => $listApplications($request, ApplicationList::lost),
+            'applications' => fn () => $listApplications($request, ApplicationList::Lost),
             'users' => fn () => $getAccessibleUsers(Auth::user()),
         ]);
     }
@@ -112,7 +112,7 @@ class ApplicationController extends Controller
         GetAccessibleUsers $getAccessibleUsers,
     ) {
         return Inertia::render('Applications/ListArchivedPage', [
-            'applications' => fn () => $listApplications($request, ApplicationList::archived),
+            'applications' => fn () => $listApplications($request, ApplicationList::Archived),
             'users' => fn () => $getAccessibleUsers(Auth::user()),
         ]);
     }

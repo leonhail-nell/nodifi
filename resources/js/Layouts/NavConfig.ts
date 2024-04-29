@@ -28,21 +28,12 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
     { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
     {
       id: '1',
-      href: '/quotes',
-      linkElement: Link,
-      label: 'Quotes',
-      children: [],
-      icon: ChatBubbleLeftEllipsisIcon,
-      visible: features.selectQuote(user),
-    },
-    {
-      id: '2',
       href: '#',
       linkElement: 'a',
       label: 'New',
       children: [
         {
-          id: '2-0',
+          id: '1-0',
           href: '/quotes/create',
           linkElement: Link,
           label: 'Quote',
@@ -51,7 +42,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           visible: features.selectQuote(user),
         },
         {
-          id: '2-1',
+          id: '1-1',
           href: route('inertia.applications.create'),
           linkElement: Link,
           label: 'Application',
@@ -59,7 +50,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: PencilSquareIcon,
         },
         {
-          id: '2-2',
+          id: '1-2',
           href: '/credit-paper/create',
           linkElement: Link,
           label: 'Credit Paper',
@@ -67,7 +58,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: ClipboardIcon,
         },
         {
-          id: '2-3',
+          id: '1-3',
           href: route('inertia.tickflick.index'),
           linkElement: Link,
           label: 'Tick n Flick',
@@ -76,7 +67,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           visible: features.selectTickNFlick(user),
         },
         {
-          id: '2-4',
+          id: '1-4',
           href: route('inertia.scenarios.create'),
           linkElement: Link,
           label: 'Scenario',
@@ -88,13 +79,13 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       icon: PlusIcon,
     },
     {
-      id: '3',
+      id: '2',
       href: '#',
       linkElement: 'a',
       label: 'MyApps',
       children: [
         {
-          id: '3-0',
+          id: '2-0',
           href: route('inertia.scenarios.index'),
           linkElement: Link,
           label: 'Scenarios',
@@ -103,7 +94,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           visible: features.selectScenario(user),
         },
         {
-          id: '3-1',
+          id: '2-1',
           href: route('inertia.applications.drafts'),
           linkElement: Link,
           label: 'Drafts',
@@ -111,7 +102,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: PencilIcon,
         },
         {
-          id: '3-2',
+          id: '2-2',
           href: route('inertia.applications.submissions'),
           linkElement: Link,
           label: 'Submissions',
@@ -119,7 +110,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: PaperAirplaneIcon,
         },
         {
-          id: '3-3',
+          id: '2-3',
           href: route('inertia.applications.settled'),
           linkElement: Link,
           label: 'Settled',
@@ -127,7 +118,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: CheckBadgeIcon,
         },
         {
-          id: '3-4',
+          id: '2-4',
           href: route('inertia.applications.lost'),
           linkElement: Link,
           label: 'Lost',
@@ -135,7 +126,7 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           icon: XCircleIcon,
         },
         {
-          id: '3-5',
+          id: '2-5',
           href: route('inertia.applications.archived'),
           linkElement: Link,
           label: 'Archived',
@@ -146,7 +137,25 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       icon: FolderIcon,
     },
     {
+      id: '3',
+      href: '/quotes',
+      linkElement: Link,
+      label: 'Quotes',
+      children: [],
+      icon: ChatBubbleLeftEllipsisIcon,
+      visible: features.selectQuote(user),
+    },
+    {
       id: '4',
+      href: '/credit-paper',
+      linkElement: Link,
+      label: 'Credit Papers',
+      children: [],
+      icon: ClipboardIcon,
+      visible: features.selectCreditPapers(user),
+    },
+    {
+      id: '5',
       href: route('inertia.contacts'),
       linkElement: Link,
       label: 'Contacts',

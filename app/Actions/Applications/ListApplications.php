@@ -13,10 +13,13 @@ use Illuminate\Database\Eloquent\Builder;
 class ListApplications
 {
     /**
-     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Scenarios\ApplicationData>
+     * @return \Spatie\LaravelData\PaginatedDataCollection<array-key, \App\Data\Applications\ApplicationListData>
      */
-    public function __invoke(ListApplicationsRequest $request, ApplicationList $list)
+    public function __invoke(ListApplicationsRequest $request, ?ApplicationList $list = null)
     {
+        // Overwrite the $list from the `type` parameter in the query string
+        $list ??= $request->enum('type', ApplicationList::class);
+
         $applications = Application::with([
             'owner',
             'lenderSubmissions.lender',
@@ -27,17 +30,19 @@ class ListApplications
             'loan',
         ])
             ->whereHas('owner', fn ($query) => $query->active()->accessible($request->user()))
-            ->notCommercialLending();
-
-        if (filled($request->nameFilter())) {
-            $applications->whereNameLike($request->nameFilter());
-        }
-
-        if (filled($request->userFilter())) {
-            $applications->where('owner_user_id', $request->userFilter());
-        }
-
-        $this->filterByApplicationList($applications, $list);
+            ->when(filled($request->nameFilter()),
+                fn (Builder $applications) => $applications->whereNameLike($request->nameFilter())
+            )
+            ->when(filled($request->userFilter()),
+                fn (Builder $applications) => $applications->where('owner_user_id', $request->userFilter())
+            )
+            // By default filter out all commercial lending applications
+            ->when($list !== ApplicationList::CommercialLending,
+                fn (Builder $applications) => $applications->whereNot(
+                    fn (Builder $applications) => $applications->commercialLending()
+                )
+            )
+            ->when($list, fn (Builder $applications) => $this->filterByApplicationList($applications, $list));
 
         return ApplicationListData::collection($applications
             ->orderBy($request->sortField('created_at'), $request->sortOrder())
@@ -45,27 +50,19 @@ class ListApplications
                 perPage: $request->rowsPerPage(),
                 page: $request->page()
             )
+            ->withQueryString()
         );
     }
 
-    private function filterByApplicationList(Builder $query, ApplicationList $list): void
+    private function filterByApplicationList(Builder $applications, ApplicationList $list): void
     {
-        switch ($list) {
-            case ApplicationList::drafts:
-                $query->drafts();
-                break;
-            case ApplicationList::submissions:
-                $query->submissions();
-                break;
-            case ApplicationList::settled:
-                $query->settled();
-                break;
-            case ApplicationList::lost:
-                $query->lost();
-                break;
-            case ApplicationList::archived:
-                $query->archived();
-                break;
-        }
+        match ($list) {
+            ApplicationList::Drafts => $applications->drafts(),
+            ApplicationList::Submissions => $applications->submissions(),
+            ApplicationList::Settled => $applications->settled(),
+            ApplicationList::Lost => $applications->lost(),
+            ApplicationList::Archived => $applications->archived(),
+            ApplicationList::CommercialLending => $applications->commercialLending(),
+        };
     }
 }

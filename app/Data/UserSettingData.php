@@ -31,6 +31,7 @@ class UserSettingData extends Data
         public readonly bool $canSelectAppCommercialFunding,
         public readonly bool $canSelectAppInspector,
         public readonly bool $canSelectIntegrations,
+        public readonly bool $canSelectCreditPapers,
         public readonly bool $assetBroker,
         public readonly bool $internal,
     ) {
@@ -60,6 +61,7 @@ class UserSettingData extends Data
             boolval($userSetting->can_select_app_commercial_funding),
             boolval($userSetting->can_select_app_inspector),
             boolval($userSetting->can_select_integrations),
+            boolval($userSetting->can_select_credit_papers),
             boolval($userSetting->asset_broker),
             boolval($userSetting->owner->isInternal()),
         );

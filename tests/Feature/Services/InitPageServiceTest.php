@@ -66,6 +66,7 @@ it('should be able to list authenticated users settings', function () {
                     'can-select-tnf' => $user->userSetting->can_select_tnf,
                     'can-submit-app-others' => $user->userSetting->can_submit_app_others,
                     'can-submit-app-own' => $user->userSetting->can_submit_app_own,
+                    'can-select-credit-papers' => $user->userSetting->can_select_credit_papers,
                     'locked-discount' => $user->userSetting->locked_discount,
                     'locked-rate' => $user->userSetting->locked_rate,
                     'asset-broker' => $user->userSetting->asset_broker,

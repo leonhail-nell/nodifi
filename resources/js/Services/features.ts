@@ -11,6 +11,7 @@ export const features = {
   selectTickNFlick: (user: App.Data.UserData) => user.userSettings?.canSelectTnf,
   selectScenario: (user: App.Data.UserData) => user.userSettings?.canSelectScenario,
   selectQuote: (user: App.Data.UserData) => user.userSettings?.canSelectQuote,
+  selectCreditPapers: (user: App.Data.UserData) => user.userSettings?.canSelectCreditPapers,
 } as const;
 
 /**
