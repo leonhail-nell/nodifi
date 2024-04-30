@@ -47,6 +47,7 @@ use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
 use App\Http\Controllers\Api\Calculators\CalculateIndicativeValuation;
 use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
+use App\Http\Controllers\Api\Calculators\CalculateWaleController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
 use App\Http\Controllers\Api\Calculators\DownloadPropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\DownloadStatementOfPositionController;
@@ -231,6 +232,8 @@ Route::middleware([
                 ->name('financial-scorecard');
             Route::post('financial-scorecard/annualise', AnnualiseFinancialPeriodController::class)
                 ->name('annualise-financial-period');
+            Route::post('weighted-average-lease-expiry', CalculateWaleController::class)
+                ->name('weighted-average-lease-expiry');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

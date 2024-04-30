@@ -82,6 +82,11 @@ class Calculator extends Model
         return $this->type === CalculatorType::PropertyDevelopmentFundingWorksheet;
     }
 
+    public function isWeightedAverageLeaseExpiry(): bool
+    {
+        return $this->type === CalculatorType::WeightedAverageLeaseExpiry;
+    }
+
     public function isForApplication(): bool
     {
         return ! ($this->isForPerson() || $this->isForBusiness());

@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\WALE\Data;
+
+use App\Data\Data;
+use App\Nodifi\Money\Money;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
+
+class LeaseTotal extends Data
+{
+    public function __construct(
+        public float $areaPercentage,
+        public float $annualRentPercentage,
+        public float $remainingTermMonths,
+    ) {
+    }
+
+    public static function fromLease(Lease $leaseData, BigDecimal $totalArea, Money $totalRent): self
+    {
+        $calculatedArea = $totalArea->isZero()
+            ? $totalArea
+            : $totalArea = BigDecimal::of($leaseData->lettableArea)
+                ->multipliedBy(100)
+                ->dividedBy($totalArea, 2, RoundingMode::HALF_UP);
+
+        return new static(
+            areaPercentage: $calculatedArea->toFloat(),
+            annualRentPercentage: $leaseData->annualRent->percentageOf($totalRent)->toFloat(),
+            remainingTermMonths: BigDecimal::of($leaseData->remainingTerm)->multipliedBy(12)->toScale(2, RoundingMode::HALF_UP)->toFloat(),
+        );
+    }
+}

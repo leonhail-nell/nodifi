@@ -1,0 +1,40 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\WALE\Data;
+
+use App\Calculators\Data\CalculatorInput;
+use App\Calculators\WALE\Requests\WaleCalculatorRequest;
+use App\Nodifi\Money\Money;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
+
+class Input extends CalculatorInput
+{
+    public function __construct(
+        #[DataCollectionOf(Lease::class)]
+        public DataCollection $leases,
+        public ?string $name = '',
+        public ?string $description = '',
+    ) {
+    }
+
+    public static function fromWaleCalculatorRequest(WaleCalculatorRequest $request): self
+    {
+        return new static(
+            name: $request->input('name') ?: '',
+            description: $request->input('description') ?: '',
+            leases: Lease::collection(
+                $request->collect('leases')->map(
+                    fn (array $lease) => new Lease(
+                        address: $lease['address'] ?? '',
+                        lettableArea: intval($lease['lettableArea'] ?? 0),
+                        annualRent: Money::make($lease['annualRent'] ?? 0),
+                        remainingTerm: floatval($lease['remainingTerm'] ?? 0),
+                    ),
+                ),
+            ),
+        );
+    }
+}

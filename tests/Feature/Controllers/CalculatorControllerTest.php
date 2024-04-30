@@ -14,6 +14,7 @@ use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
 use App\Calculators\StatementOfPosition\Data\ApplicantType;
 use App\Calculators\StatementOfPosition\Data\Input;
+use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Enums\Kind;
 use App\Models\Application as Models;
 use Illuminate\Support\Facades\Event;
@@ -424,6 +425,29 @@ describe('Create application calculators', function () {
             CalculatorType::StatementOfPosition,
             Input::class,
             false, // statement of position is not aggregated
+        ],
+        'Weighted Average Lease Expiry' => [
+            [
+                'name' => 'Wale Calculator',
+                'description' => 'My wale calculator persistence',
+                'leases' => [
+                    [
+                        'address' => '123 Fake Street',
+                        'lettableArea' => '100',
+                        'annualRent' => '1000',
+                        'remainingTerm' => '1',
+                    ],
+                    [
+                        'address' => '45 Fake Street',
+                        'lettableArea' => '100',
+                        'annualRent' => '1000',
+                        'remainingTerm' => '1',
+                    ],
+                ],
+            ],
+            CalculatorType::WeightedAverageLeaseExpiry,
+            WaleInput::class,
+            false, // weighted average lease expiry is not aggregated
         ],
     ]);
 });
@@ -869,6 +893,47 @@ describe('Update application calculators', function () {
             ],
             CalculatorType::StatementOfPosition,
             Input::class,
+        ],
+        'Weighted Average Lease Expiry' => [
+            [
+                'name' => 'Wale Calculator',
+                'description' => 'My weighted average lease expiry',
+                'leases' => [
+                    [
+                        'address' => '123 Fake Street',
+                        'lettableArea' => '100',
+                        'annualRent' => '1000',
+                        'remainingTerm' => '1',
+                    ],
+                ],
+            ],
+            CalculatorType::WeightedAverageLeaseExpiry,
+            WaleInput::class,
+        ],
+        'Weighted Average Lease Expiry no Description or Leases' => [
+            [
+                'name' => 'Wale Calculator',
+                'description' => '',
+                'leases' => [],
+            ],
+            CalculatorType::WeightedAverageLeaseExpiry,
+            WaleInput::class,
+        ],
+        'Weighted Average Lease Expiry with null Leases' => [
+            [
+                'name' => 'Wale Calculator',
+                'description' => 'Cool beans',
+                'leases' => [
+                    [
+                        'address' => null,
+                        'lettableArea' => null,
+                        'annualRent' => null,
+                        'remainingTerm' => null,
+                    ],
+                ],
+            ],
+            CalculatorType::WeightedAverageLeaseExpiry,
+            WaleInput::class,
         ],
     ]);
 

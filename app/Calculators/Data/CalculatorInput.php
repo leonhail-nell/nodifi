@@ -9,6 +9,7 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input as PropertyDevelopmentFundingWorksheetInput;
 use App\Calculators\StatementOfPosition\Data\Input;
+use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Data\Data;
 use InvalidArgumentException;
 
@@ -27,6 +28,7 @@ abstract class CalculatorInput extends Data
             CalculatorType::FinancialScorecard => Scorecard::class,
             CalculatorType::StatementOfPosition => Input::class,
             CalculatorType::PropertyDevelopmentFundingWorksheet => PropertyDevelopmentFundingWorksheetInput::class,
+            CalculatorType::WeightedAverageLeaseExpiry => WaleInput::class,
             default => throw new InvalidArgumentException("Unhandled calculator type `{$type->value}`."),
         };
 
