@@ -163,7 +163,7 @@
                         <td>{{ $facility->product?->value ?: '-' }}</td>
 
                         @foreach ($debtServicingRatios->years as $year)
-                            <td class="text-right">{{ $facility->proposedRepaymentInYears() }}</td>
+                            <td class="text-right">{{ $facility->proposedRepaymentInYears()->toDollars() }}</td>
                         @endforeach
                     </tr>
                 @endforeach
