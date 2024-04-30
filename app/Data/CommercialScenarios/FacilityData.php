@@ -27,4 +27,35 @@ class FacilityData extends Data
     {
         return $this->proposedRepayment?->multipliedBy(12) ?: Money::make(0);
     }
+
+    public function withKey(string $key): self
+    {
+        return new static(
+            key: $key,
+            product: $this->product,
+            existingLoan: $this->existingLoan,
+            existingRepayment: $this->existingRepayment,
+            proposedLoan: $this->proposedLoan,
+            proposedRepayment: $this->proposedRepayment,
+            lender: $this->lender,
+            securedBy: $this->securedBy,
+        );
+    }
+
+    public function replaceSecurity(string $securityToReplace, string $replaceWith): self
+    {
+        return new static(
+            key: $this->key,
+            product: $this->product,
+            existingLoan: $this->existingLoan,
+            existingRepayment: $this->existingRepayment,
+            proposedLoan: $this->proposedLoan,
+            proposedRepayment: $this->proposedRepayment,
+            lender: $this->lender,
+            securedBy: array_map(
+                fn ($key) => $key === $securityToReplace ? $replaceWith : $key,
+                $this->securedBy
+            ),
+        );
+    }
 }

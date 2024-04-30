@@ -13,4 +13,12 @@ class SecurityData extends Data
         public string $description = '',
     ) {
     }
+
+    public function withKey(string $key): self
+    {
+        return new static(
+            key: $key,
+            description: $this->description
+        );
+    }
 }

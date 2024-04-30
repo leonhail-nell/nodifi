@@ -173,4 +173,65 @@ describe(CommercialScenario::class, function () {
 
         expect($scenario->refresh()->commercialScenarioEntities->filter->isInPartTree())->toHaveCount(1);
     });
+
+    it('rekeys facilities and securities', function () {
+        $entity = CommercialScenarioEntity::factory()
+            ->for(CommercialScenario::factory()->for(Application::factory()))
+            ->for(Business::factory())
+            ->create([
+                'securities' => [
+                    new SecurityData(key: 'RUBBISH', description: 'Test Security 1'),
+                    new SecurityData(key: 'ALSO RUBBISH', description: 'Test Security 2'),
+                ],
+                'facilities' => [
+                    new FacilityData(
+                        key: 'GARBAGE',
+                        product: Product::Overdraft,
+                        lender: 'ANZ',
+                        existingLoan: Money::make(100000),
+                        existingRepayment: Money::make(200000),
+                        proposedLoan: Money::make(300000),
+                        proposedRepayment: Money::make(400000),
+                        securedBy: ['RUBBISH', 'ALSO RUBBISH'],
+                    ),
+                    new FacilityData(
+                        key: 'ITS ALL GARBAGE',
+                        product: Product::CommercialTermLoan,
+                        lender: 'Westpac',
+                        existingLoan: Money::make(500000),
+                        existingRepayment: Money::make(600000),
+                        proposedLoan: Money::make(700000),
+                        proposedRepayment: Money::make(800000),
+                        securedBy: ['ALSO RUBBISH'],
+                    ),
+                    new FacilityData(
+                        key: 'F3',
+                        product: Product::CommercialTermLoan,
+                        lender: 'Westpac',
+                        existingLoan: Money::make(500000),
+                        existingRepayment: Money::make(600000),
+                        proposedLoan: Money::make(700000),
+                        proposedRepayment: Money::make(800000),
+                        securedBy: ['RUBBISH'],
+                    ),
+                ],
+            ]);
+
+        expect($entity->securitiesWithPrettyKeys()->map->key->toArray())->toBe([
+            'S1',
+            'S2',
+        ]);
+
+        expect($entity->facilitiesWithPrettyKeys()->map->key->toArray())->toBe([
+            'F1',
+            'F2',
+            'F3',
+        ]);
+
+        expect($entity->facilitiesWithPrettyKeys()->map->securedBy->toArray())->toBe([
+            ['S1', 'S2'],
+            ['S2'],
+            ['S1'],
+        ]);
+    });
 });

@@ -21,7 +21,7 @@
                 <th style="width: 12%">Secured By</th>
             </tr>
 
-            @foreach($entity->facilities as $facility)
+            @foreach($entity->facilitiesWithPrettyKeys() as $facility)
                 <tr>
                     <td>{{ $facility->key }}</td>
                     <td>{{ $facility->product?->value ?: '-'}}</td>
@@ -38,7 +38,7 @@
         <p class="h3">Securities</p>
 
         <table class="table">
-            @foreach($entity->securities as $security)
+            @foreach($entity->securitiesWithPrettyKeys() as $security)
                 <tr>
                     <td>{{ $security->key }}</td>
                     <td>{{ $security->description }}</td>

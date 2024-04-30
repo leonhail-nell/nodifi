@@ -12,6 +12,7 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\DataCollection;
 
 class CommercialScenarioEntity extends Model
@@ -46,5 +47,38 @@ class CommercialScenarioEntity extends Model
     public function isInPartTree(): bool
     {
         return PartTree::make($this->commercialScenario->application)->has($this->business);
+    }
+
+    public function facilitiesWithPrettyKeys(): Collection
+    {
+        return $this
+            ->facilities
+            ->map(fn ($facility, $index) => $this
+                ->securityMappings()
+                ->reduce(fn ($facility, $newKey, $oldKey) => $facility->replaceSecurity($oldKey, $newKey), $facility)
+                ->withKey(sprintf('F%s', $index + 1))
+            )
+            ->toCollection();
+    }
+
+    public function securitiesWithPrettyKeys(): Collection
+    {
+        return $this
+            ->securities
+            ->map(fn ($security) => $security->withKey(
+                $this->securityMappings()->get($security->key)
+            ))
+            ->toCollection();
+    }
+
+    private function securityMappings(): Collection
+    {
+        // Remaps the keys of each security to S1, S2, etc...
+        return $this
+            ->securities
+            ->toCollection()
+            ->mapWithKeys(
+                fn ($security, $index) => [$security->key => sprintf('S%s', $index + 1)]
+            );
     }
 }
