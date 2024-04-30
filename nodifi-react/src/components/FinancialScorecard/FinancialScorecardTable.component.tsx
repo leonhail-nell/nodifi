@@ -38,7 +38,6 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
   const {
     watch,
     control,
-    register,
     getValues,
     setValue,
     formState: { errors },
@@ -146,10 +145,22 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       error={!!errors.input?.periods?.[index]?.numberOfMonths}
                       errorMessage={errors.input?.periods?.[index]?.numberOfMonths?.message}
                       renderField={(error) => (
-                        <TextField
+                        <MaskedNumberField
+                          control={control}
                           id={`input.periods.${index}.numberOfMonths`}
+                          name={`input.periods.${index}.numberOfMonths`}
                           error={error}
-                          {...register(`input.periods.${index}.numberOfMonths`)}
+                          maxValue={12}
+                          minValue={1}
+                          disabled={[
+                            CalculatorsFinancialScorecardEnumsDataType.Annualised,
+                            CalculatorsFinancialScorecardEnumsDataType.Finalised,
+                          ].includes(
+                            getValues(`input.periods.${index}.dataType`) as Extract<
+                              TypeOfCalculatorsFinancialScorecardEnumsDataType,
+                              'Finalised' | 'Annualised'
+                            >
+                          )}
                         />
                       )}
                       disableHelperText
