@@ -197,6 +197,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.operatingRevenue`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -220,6 +222,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.costOfGoodsSold`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -250,6 +254,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                   value={scorecardData?.periods?.[index]?.netProfitBeforeTax.currency || null}
                   placeholder="0"
                   decimalScale={0}
+                  allowNegative={true}
                   fullWidth
                 />
               </TableCell>
@@ -277,6 +282,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.taxPaid`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -310,6 +317,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.interestPaid`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -333,6 +342,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.depreciationAmount`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -356,6 +367,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.totalIncomeExpenseAdjustments`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -379,6 +392,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.ownersSalaryAdjustments`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -402,6 +417,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.dividends`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -452,6 +469,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.totalAssets`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -475,6 +494,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.cash`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -498,6 +519,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.accountsReceivable`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -521,6 +544,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.inventory`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -544,6 +569,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.fixedAssets`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -567,6 +594,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -592,6 +621,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.totalLiabilities`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -615,6 +646,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.accountsPayable`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -638,6 +671,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.balanceSheet.totalCurrentLiabilities`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -668,6 +703,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.lending.currentLoans`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -691,6 +728,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                       name={`input.periods.${index}.lending.nonCurrentLoans`}
                       decimalScale={0}
                       placeholder="0"
+                      allowNegative={true}
+                      maxValue={10000000000}
                       error={error}
                     />
                   )}

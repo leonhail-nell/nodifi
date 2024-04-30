@@ -174,6 +174,8 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         error={error}
+                        allowNegative={true}
+                        maxValue={10000000000}
                         disabled
                       />
                     )}
@@ -192,6 +194,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.operatingRevenue`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -222,6 +226,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.costOfGoodsSold`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -241,6 +247,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.costOfGoodsSold`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -285,6 +293,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.netProfitBeforeTax`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -303,6 +313,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.netProfitBeforeTax`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -339,6 +351,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.taxPaid`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -358,6 +372,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.taxPaid`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -398,6 +414,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.interestPaid`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -417,6 +435,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.interestPaid`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -445,6 +465,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.depreciationAmount`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -464,6 +486,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.depreciationAmount`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -494,6 +518,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.totalIncomeExpenseAdjustments`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -513,6 +539,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -545,6 +573,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.ownersSalaryAdjustments`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -565,6 +595,8 @@ export const AnnualiseDataDrawer = ({
                         id={`ownersSalaryAdjustments`}
                         name={`input.periods.${currentPeriodIndex}.annualised.ownersSalaryAdjustments`}
                         decimalScale={0}
+                        allowNegative={true}
+                        maxValue={10000000000}
                         placeholder="0"
                         error={error}
                       />
@@ -598,6 +630,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.dividends`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -617,6 +651,8 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.dividends`}
                         decimalScale={0}
                         placeholder="0"
+                        allowNegative={true}
+                        maxValue={10000000000}
                         error={error}
                       />
                     )}

@@ -57,32 +57,26 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
             'periods.*.operatingRevenue' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.costOfGoodsSold' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.taxPaid' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.netProfitBeforeTax' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.interestPaid' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.depreciationAmount' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.totalIncomeExpenseAdjustments' => [
                 'required',
@@ -95,7 +89,6 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
             'periods.*.dividends' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.numberOfMonths' => [
                 'required',
@@ -106,57 +99,46 @@ class FinancialScorecardRequest extends CalculatorInputRequest implements HasOpe
             'periods.*.balanceSheet.cash' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.accountsReceivable' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.inventory' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.fixedAssets' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.totalAssets' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.totalCurrentAssets' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.accountsPayable' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.totalLiabilities' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.balanceSheet.totalCurrentLiabilities' => [
                 'numeric',
-                'min:0',
                 'nullable',
             ],
             'periods.*.lending.currentLoans' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
             'periods.*.lending.nonCurrentLoans' => [
                 'required',
                 'numeric',
-                'min:0',
             ],
         ];
     }

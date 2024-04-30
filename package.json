@@ -8,9 +8,10 @@
     "pdf": "npx mix",
     "generate": "php artisan app:generate-typescript && php artisan trail:generate",
     "lint": "yarn workspace nodifi-react lint && yarn workspace nodifi-inertia lint",
+    "lint:fix": "yarn workspace nodifi-react lint --fix && yarn workspace nodifi-inertia lint --fix",
     "typecheck": "yarn generate && yarn workspace nodifi-react typecheck && yarn workspace nodifi-react build && yarn workspace nodifi-inertia typecheck",
-    "build:nodifi": "yarn workspace nodifi-inertia build",
-    "build:nodiif-react": "yarn workspace nodifi-react build",
+    "build:nodifi-inertia": "yarn workspace nodifi-inertia build",
+    "build:nodifi-react": "yarn workspace nodifi-react build",
     "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-react watch",
     "app:nodifi-react": "yarn workspace nodifi-react storybook"
   }

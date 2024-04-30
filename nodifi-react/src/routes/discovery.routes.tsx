@@ -9,7 +9,7 @@ import {
   FinancialAnalysisLayout,
   FinancialData,
   FundingAndDebtServicing,
-  IndustryAnalytics,
+  IndustryAnalysis,
   NoPrimaryEntity,
   Observations,
   Profitability,
@@ -125,8 +125,8 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                       element: <BusinessValue />,
                     },
                     {
-                      path: 'industry-analytics',
-                      element: <IndustryAnalytics />,
+                      path: 'industry-analysis',
+                      element: <IndustryAnalysis />,
                     },
                     {
                       path: 'observations',
@@ -180,8 +180,8 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                       element: <BusinessValue />,
                     },
                     {
-                      path: 'industry-analytics',
-                      element: <IndustryAnalytics />,
+                      path: 'industry-analysis',
+                      element: <IndustryAnalysis />,
                     },
                     {
                       path: 'observations',

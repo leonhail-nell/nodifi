@@ -7,7 +7,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 
-export const IndustryAnalytics = () => {
+export const IndustryAnalysis = () => {
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
   const node = useNode(application, nodeId);
@@ -38,13 +38,13 @@ export const IndustryAnalytics = () => {
   }, [application, business, handleSubmit, navigate, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
-    setCurrentTab('industry-analytics');
+    setCurrentTab('industry-analysis');
   }, [setCurrentTab]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
       <PageHeader>
-        <PageTitle title={'Industry Analytics'} />
+        <PageTitle title={'Industry Analysis'} />
       </PageHeader>
 
       <PageContent>

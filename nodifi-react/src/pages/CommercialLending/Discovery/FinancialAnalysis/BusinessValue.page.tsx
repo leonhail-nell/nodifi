@@ -162,7 +162,7 @@ export const BusinessValue = () => {
         updateFinancialAnalysis(
           { application, calculator: business.data?.financialScorecardId, data },
           {
-            onSuccess: () => navigate('../industry-analytics'),
+            onSuccess: () => navigate('../industry-analysis'),
             onError: () =>
               notification.addNotification({
                 title: 'Failed to update financial analysis',

@@ -73,9 +73,9 @@ export const FinancialAnalysisLayout = () => {
         value: 'business-value',
       },
       {
-        label: 'Industry Analytics',
-        to: './industry-analytics',
-        value: 'industry-analytics',
+        label: 'Industry Analysis',
+        to: './industry-analysis',
+        value: 'industry-analysis',
       },
       {
         label: 'Observations',
