@@ -1,4 +1,5 @@
 import { EnumsCommercialLendingAnzsicDescription, NodifiEnumKindsBusiness } from '@/types/enums';
+import { dateInUtc } from '@/utils/common/dateInUtc';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -23,11 +24,13 @@ export const commercialEntityFormSchema = z.object({
   abnRegistrationDate: z
     .date()
     .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
-    .or(z.null()),
+    .or(z.null())
+    .transform(dateInUtc),
   gstRegistrationDate: z
     .date()
     .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
-    .or(z.null()),
+    .or(z.null())
+    .transform(dateInUtc),
   businessNotes: z.string(),
   purpose: z.string().optional(),
   selectExisting: z.boolean(),

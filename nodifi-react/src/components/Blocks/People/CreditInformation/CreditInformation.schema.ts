@@ -1,5 +1,6 @@
 import { EnumsApplicationsBankruptcyClaimed, NodifiEnumValuesCreditStatus } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
+import { dateInUtc } from '@/utils/common/dateInUtc';
 import { isBefore, isPast } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -28,8 +29,9 @@ export const creditInformationSchema = z
     bankruptcyDeclaredDate: z
       .date()
       .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })
-      .or(z.null()),
-    bankruptcyDischargedDate: z.date().or(z.null()),
+      .or(z.null())
+      .transform(dateInUtc),
+    bankruptcyDischargedDate: z.date().or(z.null()).transform(dateInUtc),
   })
   .superRefine(({ bankruptcyDischargedDate, bankruptcyDeclaredDate }, ctx) => {
     if (

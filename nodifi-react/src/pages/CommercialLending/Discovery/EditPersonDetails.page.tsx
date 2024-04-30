@@ -1,4 +1,5 @@
 import { EditPersonDetails, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import { idInformationSchema } from '@/components/Blocks/People/IdInformation/IdInformation.schema';
 import { IdInformationDefaultValues } from '@/constants';
 import { useDeleteAddress, useNode, usePersonAddresses, useUpdatePerson } from '@/hooks';
 import { usePerson } from '@/hooks/CommercialLending/Discovery/usePerson';
@@ -88,13 +89,13 @@ export const EditPersonDetailsPage = () => {
   };
 
   const getIdInformation = useCallback((): EditPersonDetailsSchemaType['idInformation'] => {
+    const values = idInformationSchema.parse(getValues('idInformation'));
+
     return {
-      driversLicence: idOptions.driversLicence
-        ? getValues('idInformation.driversLicence')
-        : IdInformationDefaultValues.driversLicence,
-      medicare: idOptions.medicare ? getValues('idInformation.medicare') : IdInformationDefaultValues.medicare,
-      passport: idOptions.passport ? getValues('idInformation.passport') : IdInformationDefaultValues.passport,
-      proofOfAge: idOptions.proofOfAge ? getValues('idInformation.proofOfAge') : IdInformationDefaultValues.proofOfAge,
+      driversLicence: idOptions.driversLicence ? values.driversLicence : IdInformationDefaultValues.driversLicence,
+      medicare: idOptions.medicare ? values.medicare : IdInformationDefaultValues.medicare,
+      passport: idOptions.passport ? values.passport : IdInformationDefaultValues.passport,
+      proofOfAge: idOptions.proofOfAge ? values.proofOfAge : IdInformationDefaultValues.proofOfAge,
     };
   }, [getValues, idOptions]);
 
