@@ -14,7 +14,7 @@ export const ViewCreditPaper = () => {
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
       {
-        label: 'Download Pdf',
+        label: 'Download PDF',
         onClick: () => {
           const link = document.createElement('a');
           link.href = creditPaper.data?.reportUrl || '';
