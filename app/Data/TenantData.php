@@ -8,15 +8,17 @@ use Spatie\LaravelData\Data;
 
 class TenantData extends Data
 {
+    public string $nodifiDataUrl;
+
     public function __construct(
         public string $id,
         public string $name,
         public string $subdomain,
         public string $nodifiCloudUrl,
-        public string $nodifiDataUrl,
         public ThemeData $theme,
         public FeatureData $features,
     ) {
+        $this->nodifiDataUrl = $this->nodifiDataUrl();
     }
 
     public static function fromTenant(Tenant $tenant): TenantData
@@ -26,9 +28,17 @@ class TenantData extends Data
             $tenant->name,
             Str::of($tenant->domains->pluck('domain')->first() ?: '')->before('.'),
             getNodifiCloudUrl(),
-            getNodifiDataUrl(),
             ThemeData::from($tenant),
             FeatureData::fromConfig(),
         );
+    }
+
+    private function nodifiDataUrl(): string
+    {
+        $protocol = config('app.nodifi_cloud_protocol');
+        $subDomain = getCurrentTenantSubDomain();
+        $domains = collect(config('tenancy.central_domains'))->map(fn ($domain) => "$protocol://$subDomain.$domain");
+
+        return $domains->doesntContain(request()->root()) ? getNodifiDataUrl() : request()->root();
     }
 }
