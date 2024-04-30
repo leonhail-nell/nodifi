@@ -378,7 +378,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             ))}
           </TableRow>
           <TableRow>
-            <TableCell>Owners' Salary Adjuements</TableCell>
+            <TableCell>Owners' Salary Adjustments</TableCell>
             {periods.map((_, index) => (
               <TableCell key={`owners-salary-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
