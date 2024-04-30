@@ -1,0 +1,206 @@
+{
+    "calculatorName": "Property Worksheet",
+    "address": "123 Fake Street",
+    "description": "A summary of Smith Scaffolding property investments.",
+    "sellingPercentage": 13,
+    "totalPresales": {
+        "value": "50000.00",
+        "currency": "$50,000.00"
+    },
+    "properties": [
+        {
+            "index": 0,
+            "typeOfProperty": "Apartment",
+            "units": "3",
+            "unitValue": {
+                "value": "200000.00",
+                "currency": "$200,000.00"
+            }
+        },
+        {
+            "index": 3,
+            "typeOfProperty": "House",
+            "units": "1",
+            "unitValue": {
+                "value": "1000000.00",
+                "currency": "$1,000,000.00"
+            }
+        }
+    ],
+    "developmentCosts": {
+        "acquisition": {
+            "landValuation": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "acquisitionCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "approvalCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "otherCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            }
+        },
+        "development": {
+            "constructionCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "contingency": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "councilFees": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "statutoryCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "consultants": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "strataCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "managementFees": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "marketing": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "sellingCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "financingCosts": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            },
+            "openSpaceFees": {
+                "totalCost": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "contributions": {
+                    "value": "25000.00",
+                    "currency": "$25,000.00"
+                }
+            }
+        },
+        "gst": {
+            "totalCost": {
+                "value": "100000.00",
+                "currency": "$100,000.00"
+            },
+            "contributions": {
+                "value": "25000.00",
+                "currency": "$25,000.00"
+            }
+        },
+        "capitalisedInterest": {
+            "totalCost": {
+                "value": "100000.00",
+                "currency": "$100,000.00"
+            },
+            "contributions": {
+                "value": "25000.00",
+                "currency": "$25,000.00"
+            }
+        }
+    }
+}

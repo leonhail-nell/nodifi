@@ -24,7 +24,10 @@ class PersonCalculatorData extends Data
     {
         return new static(
             person: PersonEntityData::from($person),
-            calculators: CalculatorData::collection($person->calculators),
+            calculators: CalculatorData::collection($person
+                ->calculators
+                ->reject->isFinancialScorecard()
+            ),
         );
     }
 }

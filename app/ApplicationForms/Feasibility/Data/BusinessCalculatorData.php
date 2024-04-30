@@ -24,7 +24,11 @@ class BusinessCalculatorData extends Data
     {
         return new static(
             business: BusinessData::from($business),
-            calculators: CalculatorData::collection($business->calculators),
+            calculators: CalculatorData::collection($business
+                ->calculators
+                ->reject->isFinancialScorecard()
+                ->values()
+            ),
         );
     }
 }

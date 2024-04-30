@@ -33,7 +33,7 @@ beforeEach(function () {
     $calculator = Calculator::factory()
         ->for(Application::factory())
         ->create([
-            'type' => EnumsCalculatorType::FinancialScorecard,
+            'type' => EnumsCalculatorType::BusinessActivityStatement,
         ]);
 
     $calculator->businesses()->attach($this->business);
@@ -71,35 +71,66 @@ describe(GetFeasibilityController::class, function () {
             ]);
     });
 
-    it('it returns business with calculator', function () {
-        getJson(route('api.v2.applications.forms.feasibility.index', [
-            'application' => $this->application->guid,
-        ]))
-            ->assertOk()
-            ->assertJsonStructure(FeasibilityData::structure())
-            ->assertJsonFragment([
-                'id' => $this->business->id,
-            ]);
-    });
-
-    it('it returns person with calculator', function () {
-        $person = Person::factory()
-            ->for($this->application)
-            ->createOne();
-
-        $calculator = Calculator::factory()
+    it('it returns business with calculator without scorecards', function () {
+        $scorecard = Calculator::factory()
             ->for(Application::factory())
             ->create([
                 'type' => EnumsCalculatorType::FinancialScorecard,
             ]);
 
-        $calculator->people()->attach($person);
+        $scorecard2 = Calculator::factory()
+            ->for(Application::factory())
+            ->create([
+                'type' => EnumsCalculatorType::FinancialScorecard,
+            ]);
+
+        $scorecard->businesses()->attach($this->business);
+        $scorecard2->businesses()->attach($this->business);
 
         getJson(route('api.v2.applications.forms.feasibility.index', [
             'application' => $this->application->guid,
         ]))
             ->assertOk()
             ->assertJsonStructure(FeasibilityData::structure())
+            ->assertJsonCount(1, 'businesses.0.calculators')
+            ->assertJsonFragment([
+                'id' => $this->business->id,
+            ]);
+    });
+
+    it('it returns person with calculator without scorecards', function () {
+        $person = Person::factory()
+            ->for($this->application)
+            ->createOne();
+
+        $scorecard = Calculator::factory()
+            ->for(Application::factory())
+            ->create([
+                'type' => EnumsCalculatorType::FinancialScorecard,
+            ]);
+
+        $scorecard2 = Calculator::factory()
+            ->for(Application::factory())
+            ->create([
+                'type' => EnumsCalculatorType::FinancialScorecard,
+            ]);
+
+        $calculator = Calculator::factory()
+            ->for(Application::factory())
+            ->create([
+                'type' => EnumsCalculatorType::StatementOfPosition,
+            ]);
+
+        $calculator->people()->attach($person);
+        $scorecard->people()->attach($person);
+        $scorecard2->people()->attach($person);
+
+        getJson(route('api.v2.applications.forms.feasibility.index', [
+            'application' => $this->application->guid,
+        ]))
+            ->assertOk()
+            ->assertJsonStructure(FeasibilityData::structure())
+            ->assertJsonCount(1, 'people.0.calculators')
             ->assertJsonFragment([
                 'id' => $person->id,
             ]);

@@ -12,6 +12,7 @@ use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Output;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\PropertyData;
 use App\Calculators\PropertyDevelopmentFundingWorksheet\PropertyDevelopmentFundingWorksheet;
+use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
 
@@ -157,4 +158,10 @@ it('returns zero percentage calculation if divisor would be zero', function () {
         ->profitCalculations->totalDevelopmentCostsExcluding->toEqual(Money::make(100000))
         ->profitCalculations->debtCover->toBe(0.0)
         ->profitCalculations->lvr->toBe(0.0);
+});
+
+it('serialises from the database', function () {
+    $calculator = Calculator::factory()->propertyDevelopmentFundingWorksheet()->create();
+
+    expect($calculator->input)->toMatchSnapshot();
 });

@@ -11,6 +11,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
@@ -24,12 +25,33 @@ class ChangePrimaryBorrowerController extends Controller
     {
         $application->primaryBusiness()->parentParts()->where('kind_id', PartKind::applicant())->delete();
 
+        $this
+            ->removeBusinessAsSpv($application, $business)
+            ->addBusinessAsPrimaryBorrower($application, $business);
+
+        return BusinessData::from($business);
+    }
+
+    private function removeBusinessAsSpv(Application $application, Business $business): self
+    {
+        $partTree = PartTree::make($application);
+
+        $business
+            ->parentParts
+            ->filter->isSpecialPurposeVehicle()
+            ->each(fn ($part) => $partTree->remove($part));
+
+        return $this;
+    }
+
+    private function addBusinessAsPrimaryBorrower(Application $application, Business $business): self
+    {
         AddApplicationPart::make($application)
             ->add($business)
             ->toLoan()
             ->asPrimaryApplicant()
             ->save();
 
-        return BusinessData::from($business);
+        return $this;
     }
 }

@@ -36,17 +36,4 @@ class Input extends CalculatorInput
             developmentCosts: DevelopmentCosts::from($request->input('developmentCosts')),
         );
     }
-
-    public static function fromCalculatorInputArray(array $input): self
-    {
-        return new static(
-            calculatorName: $input['calculatorName'],
-            address: $input['address'],
-            description: $input['description'],
-            sellingPercentage: floatval($input['sellingPercentage']),
-            totalPresales: Money::make($input['totalPresales']),
-            properties: PropertyData::collection($input['properties']),
-            developmentCosts: DevelopmentCosts::from($input['developmentCosts']),
-        );
-    }
 }

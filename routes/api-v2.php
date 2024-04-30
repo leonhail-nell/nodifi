@@ -145,6 +145,15 @@ Route::middleware([
                     Route::delete('{calculator:id}', [CalculatorController::class, 'destroy'])->name('destroy');
                 });
 
+                Route::prefix('discovery')->name('discovery.')->group(function () {
+                    Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'show'])
+                        ->name('financial-analysis.show');
+                    Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
+                        ->name('financial-analysis.update');
+                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', CalculateIndicativeValuation::class)
+                        ->name('calculate-indicative-valuation');
+                });
+
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
                     Route::get('/', GetEnquiryController::class)->name('index');
                     Route::patch('/', UpdateEnquiryController::class)->name('update');
@@ -199,15 +208,6 @@ Route::middleware([
                     Route::post('{part:id}/add-person', RoleTree\AddPersonToRoleTreeController::class)->name('nodes.store-person');
                     Route::post('{part:id}/add-business', RoleTree\AddBusinessToRoleTreeController::class)->name('nodes.store-business');
                     Route::delete('{part:id}', RoleTree\RemoveNodeFromRoleTreeController::class)->name('nodes.destroy');
-                });
-
-                Route::prefix('discovery')->name('discovery.')->group(function () {
-                    Route::get('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'show'])
-                        ->name('financial-analysis.show');
-                    Route::patch('financial-scorecard/{calculator:id}/financial-analysis', [FinancialAnalysisController::class, 'update'])
-                        ->name('financial-analysis.update');
-                    Route::post('financial-scorecard/{calculator:id}/financial-analysis/indicative-valuation', CalculateIndicativeValuation::class)
-                        ->name('calculate-indicative-valuation');
                 });
             });
         });

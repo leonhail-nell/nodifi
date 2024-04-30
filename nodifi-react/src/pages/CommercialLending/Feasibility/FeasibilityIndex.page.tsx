@@ -13,7 +13,7 @@ import {
 import { Modal } from '@/constants';
 import { useDeleteCalculator, useFeasibility, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { CalculatorsEnumsCalculatorType, TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
+import { TypeOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Add, FilterList } from '@mui/icons-material';
 import {
   Box,
@@ -113,11 +113,7 @@ export const FeasibilityIndex = (): ReactElement => {
       filteredBySearchTerm
         ?.map((entity) => ({
           ...entity,
-          calculators: filters.tool
-            ? entity.calculators.filter(
-                (c) => c.type === filters.tool && c.type !== CalculatorsEnumsCalculatorType.FinancialScorecard
-              )
-            : entity.calculators.filter((c) => c.type !== CalculatorsEnumsCalculatorType.FinancialScorecard),
+          calculators: filters.tool ? entity.calculators.filter((c) => c.type === filters.tool) : entity.calculators,
         }))
         .filter((entity) => entity.calculators.length),
     [filteredBySearchTerm, filters.tool]

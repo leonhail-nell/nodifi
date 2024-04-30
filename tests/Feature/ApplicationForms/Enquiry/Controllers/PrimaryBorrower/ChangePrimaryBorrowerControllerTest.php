@@ -7,6 +7,9 @@ namespace Tests\Feature\ApplicationForms\Enquiry\Controllers\PrimaryBorrower;
 use App\ApplicationForms\Data\Responses\BusinessData;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use App\Nodifi\Support\PartTree\PartTree;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\patchJson;
@@ -69,5 +72,24 @@ describe('the change primary borrower endpoint', function () {
                 expect($this->application)
                     ->primaryBusiness()->id->toBe($this->alternate->id);
             });
+    });
+
+    it('removes the business as spvs when making it a primary borrower', function () {
+        AddApplicationPart::make($this->application)
+            ->add($this->alternate)
+            ->toLoan()
+            ->as(Part::specialPurposeVehicle())
+            ->save();
+
+        patchJson(
+            uri: route('api.v2.applications.forms.enquiry.business.make-primary', [
+                'application' => $this->application->guid,
+                'business' => $this->alternate->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )->assertOk();
+
+        expect(PartTree::make($this->application)->refresh()->specialPurposeVehicles())
+            ->toBeEmpty();
     });
 });

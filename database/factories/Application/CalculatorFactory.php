@@ -8,6 +8,12 @@ use App\Calculators\Enums\CalculatorType;
 use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Acquisition;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Development;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\DevelopmentCosts;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\IndividualCost;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input;
+use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\PropertyData;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
@@ -225,5 +231,60 @@ class CalculatorFactory extends Factory
                 )->pluck('id')->values(),
             ]);
         });
+    }
+
+    public function propertyDevelopmentFundingWorksheet(): static
+    {
+        $fixedCost = new IndividualCost(
+            totalCost: Money::make(100000),
+            contributions: Money::make(25000),
+        );
+
+        return $this->state([
+            'type' => CalculatorType::PropertyDevelopmentFundingWorksheet,
+            'input' => new Input(
+                calculatorName: 'Property Worksheet',
+                address: '123 Fake Street',
+                description: 'A summary of Smith Scaffolding property investments.',
+                sellingPercentage: 13,
+                totalPresales: Money::make(50000),
+                properties: PropertyData::collection([
+                    new PropertyData(
+                        index: 0,
+                        typeOfProperty: 'Apartment',
+                        units: '3',
+                        unitValue: Money::make(200000)
+                    ),
+                    new PropertyData(
+                        index: 3,
+                        typeOfProperty: 'House',
+                        units: '1',
+                        unitValue: Money::make(1000000)
+                    ),
+                ]),
+                developmentCosts: new DevelopmentCosts(
+                    acquisition: new Acquisition(
+                        landValuation: $fixedCost,
+                        acquisitionCosts: $fixedCost,
+                        approvalCosts: $fixedCost,
+                        otherCosts: $fixedCost,
+                    ),
+                    development: new Development(
+                        constructionCosts: $fixedCost,
+                        contingency: $fixedCost,
+                        councilFees: $fixedCost,
+                        statutoryCosts: $fixedCost,
+                        consultants: $fixedCost,
+                        strataCosts: $fixedCost,
+                        managementFees: $fixedCost,
+                        marketing: $fixedCost,
+                        sellingCosts: $fixedCost,
+                        financingCosts: $fixedCost,
+                        openSpaceFees: $fixedCost,
+                    ),
+                    gst: $fixedCost,
+                    capitalisedInterest: $fixedCost,
+                )),
+        ]);
     }
 }

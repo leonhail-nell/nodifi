@@ -7,6 +7,7 @@ namespace App\Calculators\Actions;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Enums\Kind;
 use App\Models\Application\Application;
@@ -32,6 +33,13 @@ class StoreCalculatorAction
         $calculator->businesses()->attach(
             $request->collect('parties')->where('kind.id', Kind::Business->value)->pluck('id')
         );
+
+        if ($calculator->isFinancialScorecard()) {
+            $calculator->analysis()->firstOrCreate();
+            $calculator->update([
+                'input' => $calculator->input ?: Scorecard::blank(),
+            ]);
+        }
 
         ApplicationCalculatorWasCreated::dispatch($calculator);
 

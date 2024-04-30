@@ -6,11 +6,16 @@ namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\CalculateDebtServicingRatiosController;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
+use App\Calculators\FinancialScorecard\Data\Period;
+use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecard\Enums\PeriodType;
 use App\Data\CommercialScenarios\FacilityData;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
+use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
+use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -229,5 +234,51 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             $this->authenticateAsActor()
         )
             ->assertOk();
+    });
+
+    it('selects the recent consolidated group scorecard when there are many', function () {
+        $this->seed(CommercialLendingSeeder::class);
+
+        $application = Application::all()->last();
+        $application->forceFill([
+            'owner_user_id' => $this->actor->id,
+        ]);
+        $application->save();
+
+        $scorecard = Calculator::forApplication($application)
+            ->forConsolidatedGroup()
+            ->first();
+
+        $anotherScorecard = $scorecard->replicate(['id', 'created_at', 'updated_at']);
+        $anotherScorecard->forceFill([
+            'input' => new Scorecard(
+                businessName: '',
+                description: '',
+                businessId: '',
+                numberOfPeriods: '1',
+                periodType: PeriodType::Financial,
+                periods: Period::collection([$scorecard->input->periods->first()]),
+                toYear: '2024',
+            ),
+            'created_at' => Date::now()->addDay(),
+        ]);
+        $anotherScorecard->save();
+
+        postJson(
+            route(
+                'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
+                    'application' => $application->guid,
+                    'commercialScenario' => $application->commercialScenarios->first()->id,
+                ]
+            ),
+            [
+                'debtServicingMethod' => DebtServicingMethod::ConsolidatedGroup,
+            ],
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response->json('existingServicingRatios.years'))->toHaveCount(1);
+            });
     });
 });

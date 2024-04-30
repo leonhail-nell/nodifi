@@ -39,8 +39,10 @@ class CalculateDebtServicingRatiosController extends Controller
         $calculators = DebtServicingMethod::from($request->debtServicingMethod) === DebtServicingMethod::ConsolidatedGroup
             ? Calculator::financialScorecards()
                 ->forApplication($application)
+                ->forConsolidatedGroup()
+                ->latest()
+                ->take(1)
                 ->get()
-                ->filter->isForApplication()
             : Calculator::financialScorecards()
                 ->forApplication($application)
                 ->forBusinesses(...$request->input('debtServicingBusinesses', []))

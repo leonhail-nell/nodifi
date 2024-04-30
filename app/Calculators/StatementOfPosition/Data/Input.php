@@ -6,14 +6,9 @@ namespace App\Calculators\StatementOfPosition\Data;
 
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\StatementOfPosition\Requests\StatementOfPositionRequest;
-use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
-use Spatie\TypeScriptTransformer\Attributes\TypeScript;
-use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
-#[TypeScript]
-#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class Input extends CalculatorInput
 {
     public function __construct(
