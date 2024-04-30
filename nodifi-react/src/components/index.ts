@@ -17,5 +17,6 @@ export * from './SimpleKYC';
 export * from './StatementOfPosition';
 export * from './Tables';
 export * from './TaxInvoiceRequest';
+export * from './WeightedAverageLeaseExpiry';
 export * from './YTDPayCalculator';
 export * from './common';

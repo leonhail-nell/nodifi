@@ -29,9 +29,9 @@ class Input extends CalculatorInput
                 $request->collect('leases')->map(
                     fn (array $lease) => new Lease(
                         address: $lease['address'] ?? '',
-                        lettableArea: intval($lease['lettableArea'] ?? 0),
+                        lettableArea: (string) ($lease['lettableArea'] ?? 0),
                         annualRent: Money::make($lease['annualRent'] ?? 0),
-                        remainingTerm: floatval($lease['remainingTerm'] ?? 0),
+                        remainingTerm: (string) ($lease['remainingTerm'] ?? 0),
                     ),
                 ),
             ),

@@ -17,7 +17,9 @@ class WaleCalculator
 {
     public function __invoke(Input $input): Output
     {
-        $totalSquareMetres = BigDecimal::of($input->leases->toCollection()->map->lettableArea->sum());
+        $totalSquareMetres = BigDecimal::of(
+            $input->leases->toCollection()->sum->lettableArea
+        );
         $totalRentCost = Money::make(0)->add(...$input->leases->toCollection()->map->annualRent);
 
         return new Output(

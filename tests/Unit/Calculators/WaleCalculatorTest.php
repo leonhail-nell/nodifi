@@ -18,15 +18,15 @@ it('calculates correct values', function () {
     $currentLeases = Lease::collection([
         new Lease(
             address: '123 Fake Street',
-            lettableArea: 100,
+            lettableArea: '100',
             annualRent: Money::make(100_000),
-            remainingTerm: 1.5,
+            remainingTerm: '1.5',
         ),
         new Lease(
             address: '23 Fake Street',
-            lettableArea: 200,
+            lettableArea: '200',
             annualRent: Money::make(300_000),
-            remainingTerm: 2.25,
+            remainingTerm: '2.25',
         ),
     ]);
 
@@ -52,15 +52,15 @@ it('handles if the totals sum to zero', function () {
     $currentLeases = Lease::collection([
         new Lease(
             address: '123 Fake Street',
-            lettableArea: 0,
+            lettableArea: '0',
             annualRent: Money::make(0),
-            remainingTerm: 1.5,
+            remainingTerm: '1.5',
         ),
         new Lease(
             address: '23 Fake Street',
-            lettableArea: 0,
+            lettableArea: '0',
             annualRent: Money::make(0),
-            remainingTerm: 2.25,
+            remainingTerm: '2.25',
         ),
     ]);
 

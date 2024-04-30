@@ -22,7 +22,7 @@ class LeaseTotal extends Data
     {
         $calculatedArea = $totalArea->isZero()
             ? $totalArea
-            : $totalArea = BigDecimal::of($leaseData->lettableArea)
+            : BigDecimal::of($leaseData->lettableArea)
                 ->multipliedBy(100)
                 ->dividedBy($totalArea, 2, RoundingMode::HALF_UP);
 

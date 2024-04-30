@@ -24,8 +24,8 @@ class WaleCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 'string',
             ],
             'leases' => [
-                'required',
                 'array',
+                'nullable',
             ],
             'leases.*.address' => [
                 'nullable',

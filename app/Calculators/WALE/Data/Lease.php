@@ -12,8 +12,8 @@ class Lease extends Data
     public function __construct(
         public ?Money $annualRent,
         public ?string $address = '',
-        public ?int $lettableArea = 0,
-        public ?float $remainingTerm = 0,
+        public ?string $lettableArea = '',
+        public ?string $remainingTerm = '',
     ) {
     }
 }

@@ -1,5 +1,5 @@
 import { isNumber } from '@/utils';
-import { TextField } from '@mui/material';
+import { InputAdornment, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, FieldPath, FieldValues } from 'react-hook-form';
 import { NumberFormatValues, NumericFormat } from 'react-number-format';
@@ -14,6 +14,7 @@ export const MaskedNumberField = <
   control,
   maxAllowedLength,
   name,
+  suffix,
   decimalScale = 0,
   thousandSeparator = ',',
   allowNegative = false,
@@ -58,6 +59,7 @@ export const MaskedNumberField = <
           {...field}
           inputProps={{ style: { textAlign: leftAligned ? 'left' : 'right' } }}
           InputProps={{
+            ...(suffix && { endAdornment: <InputAdornment position={'end'}>{suffix}</InputAdornment> }),
             inputRef: ref,
           }}
           {...rest}

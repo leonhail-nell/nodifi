@@ -64,4 +64,18 @@ describe(CalculateWaleController::class, function () {
             ->assertOk()
             ->tap(fn ($response) => expect($response)->toMatchSnapshot());
     });
+
+    it('returns handles leases being null in the request', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(
+            route('api.v2.calculators.weighted-average-lease-expiry'), [
+                'name' => null,
+                'description' => null,
+                'leases' => null,
+            ]
+        )
+            ->assertOk()
+            ->tap(fn ($response) => expect($response)->toMatchSnapshot());
+    });
 });

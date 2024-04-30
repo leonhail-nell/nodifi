@@ -23,6 +23,11 @@ export const FeasibilityToolSelector = ({
         label: 'Property Development Funding Worksheet',
         value: 'property-development-funding-worksheet',
       },
+      {
+        id: 'weightedAverageLeaseExpiry',
+        label: 'Weighted Average Lease Expiry',
+        value: 'weighted-average-lease-expiry',
+      },
     ],
     []
   );

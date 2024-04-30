@@ -9,6 +9,7 @@ import {
   PageTitleProps,
   PropertyDevelopmentFundingWorksheetForm,
   StatementOfPositionForm,
+  WeightedAverageLeaseExpiryForm,
 } from '@/components';
 import {
   useBusinessActivityStatementForm,
@@ -17,6 +18,8 @@ import {
   usePropertyDevelopmentFundingWorksheetFormExport,
   useStatementOfPositionForm,
   useStatementOfPositionFormExport,
+  useWeightedAverageLeaseExpiryForm,
+  useWeightedAverageLeaseExpiryFormExport,
 } from '@/hooks';
 import {
   CalculatorsEnumsCalculatorType,
@@ -30,7 +33,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 export type AvailableToolsType = Exclude<
   KeyOfCalculatorsEnumsCalculatorType,
-  'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule' | 'WeightedAverageLeaseExpiry'
+  'FinancialScorecard' | 'BusinessPlan' | 'TenancySchedule'
 >;
 
 export const FeasibilityTool = () => {
@@ -43,6 +46,8 @@ export const FeasibilityTool = () => {
   } = useBusinessActivityStatementForm();
   const { methods: propertyDevelopmentFundingWorksheetMethods, store: propertyDevelopmentFundingWorksheetStore } =
     usePropertyDevelopmentFundingWorksheetForm();
+  const { methods: weightedAverageLeaseExpiryMethods, store: weightedAverageLeaseExpiryStore } =
+    useWeightedAverageLeaseExpiryForm();
 
   const { handleExport: statementOfPositionExport } = useStatementOfPositionFormExport(
     statementOfPositionMethods.getValues,
@@ -54,6 +59,11 @@ export const FeasibilityTool = () => {
   const { handleExport: propertyDevelopmentFundingWorksheetExport } = usePropertyDevelopmentFundingWorksheetFormExport(
     propertyDevelopmentFundingWorksheetMethods.getValues,
     propertyDevelopmentFundingWorksheetMethods.handleSubmit
+  );
+
+  const { handleExport: weightedAverageLeaseExpiryExport } = useWeightedAverageLeaseExpiryFormExport(
+    weightedAverageLeaseExpiryMethods.getValues,
+    weightedAverageLeaseExpiryMethods.handleSubmit
   );
 
   const navigate = useNavigate();
@@ -85,13 +95,21 @@ export const FeasibilityTool = () => {
           </FormProvider>
         ),
       },
-
       ['PropertyDevelopmentFundingWorksheet']: {
         title: CalculatorsEnumsCalculatorType.PropertyDevelopmentFundingWorksheet,
         handleSave: propertyDevelopmentFundingWorksheetStore,
         Component: () => (
           <FormProvider {...propertyDevelopmentFundingWorksheetMethods}>
             <PropertyDevelopmentFundingWorksheetForm />
+          </FormProvider>
+        ),
+      },
+      ['WeightedAverageLeaseExpiry']: {
+        title: CalculatorsEnumsCalculatorType.WeightedAverageLeaseExpiry,
+        handleSave: weightedAverageLeaseExpiryStore,
+        Component: () => (
+          <FormProvider {...weightedAverageLeaseExpiryMethods}>
+            <WeightedAverageLeaseExpiryForm />
           </FormProvider>
         ),
       },
@@ -103,6 +121,8 @@ export const FeasibilityTool = () => {
       businessActivityStatementStore,
       propertyDevelopmentFundingWorksheetMethods,
       propertyDevelopmentFundingWorksheetStore,
+      weightedAverageLeaseExpiryMethods,
+      weightedAverageLeaseExpiryStore,
     ]
   );
 
@@ -115,6 +135,9 @@ export const FeasibilityTool = () => {
     propertyDevelopmentFundingWorksheetMethods.getValues('input.calculatorName') === '';
 
   const businessActivityStatementExportDisabled = getBusinessActivityStatementValues('input.name') === '';
+
+  const weightedAverageLeaseExpiryExportDisabled =
+    true || weightedAverageLeaseExpiryMethods.getValues('input.name') === ''; // Disable export button until endpoint is available
 
   const ExportTools: Record<
     AvailableToolsType,
@@ -136,6 +159,10 @@ export const FeasibilityTool = () => {
         exportDisabled: propertyDevelopmentExportDisabled,
         handleExport: propertyDevelopmentFundingWorksheetExport,
       },
+      ['WeightedAverageLeaseExpiry']: {
+        exportDisabled: weightedAverageLeaseExpiryExportDisabled,
+        handleExport: weightedAverageLeaseExpiryExport,
+      },
     }),
     [
       propertyDevelopmentFundingWorksheetExport,
@@ -144,6 +171,8 @@ export const FeasibilityTool = () => {
       statementOfPositionExportDisabled,
       businessActivityStatementExport,
       businessActivityStatementExportDisabled,
+      weightedAverageLeaseExpiryExport,
+      weightedAverageLeaseExpiryExportDisabled,
     ]
   );
 
