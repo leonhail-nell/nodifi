@@ -183,7 +183,7 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
       <Typography>Add all existing and new borrowing facilities for the business.</Typography>
 
       <TableContainer>
-        <Table id="edit-business-scenario">
+        <Table id="edit-business-scenario" sx={{ minWidth: 1500 }}>
           <TableHead>
             <TableRow>
               <TableCell>Facility</TableCell>
