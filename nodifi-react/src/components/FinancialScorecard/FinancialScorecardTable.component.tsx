@@ -1,7 +1,16 @@
-import { AnnualiseDataDrawer, AnnualisedDataCommentsDrawer, CurrencyField, FieldWrapper } from '@/components';
+import {
+  AnnualiseDataDrawer,
+  AnnualisedDataCommentsDrawer,
+  CurrencyField,
+  FieldWrapper,
+  MaskedNumberField,
+} from '@/components';
 import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { CalculatorsFinancialScorecardEnumsDataType } from '@/types/enums';
+import {
+  CalculatorsFinancialScorecardEnumsDataType,
+  TypeOfCalculatorsFinancialScorecardEnumsDataType,
+} from '@/types/enums';
 import { formatCurrency } from '@/utils';
 import {
   Autocomplete,
@@ -103,7 +112,10 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                               setValue(`input.periods.${index}.numberOfMonths`, '6');
                             }
 
-                            if (data === CalculatorsFinancialScorecardEnumsDataType.Annualised) {
+                            if (
+                              data === CalculatorsFinancialScorecardEnumsDataType.Annualised ||
+                              data === CalculatorsFinancialScorecardEnumsDataType.Finalised
+                            ) {
                               setValue(`input.periods.${index}.numberOfMonths`, '12');
                             }
 
@@ -159,14 +171,22 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                     error={!!errors.input?.periods?.[index]?.numberOfMonths}
                     errorMessage={errors.input?.periods?.[index]?.numberOfMonths?.message}
                     renderField={(error) => (
-                      <TextField
+                      <MaskedNumberField
+                        control={control}
                         id={`input.periods.${index}.numberOfMonths`}
+                        name={`input.periods.${index}.numberOfMonths`}
                         error={error}
-                        {...register(`input.periods.${index}.numberOfMonths`)}
-                        disabled={
-                          getValues(`input.periods.${index}.dataType`) ===
-                          CalculatorsFinancialScorecardEnumsDataType.Annualised
-                        }
+                        maxValue={12}
+                        minValue={1}
+                        disabled={[
+                          CalculatorsFinancialScorecardEnumsDataType.Annualised,
+                          CalculatorsFinancialScorecardEnumsDataType.Finalised,
+                        ].includes(
+                          getValues(`input.periods.${index}.dataType`) as Extract<
+                            TypeOfCalculatorsFinancialScorecardEnumsDataType,
+                            'Finalised' | 'Annualised'
+                          >
+                        )}
                       />
                     )}
                     disableHelperText
@@ -657,7 +677,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             ))}
           </TableRow>
           <TableRow sx={{ '& > MuiTableCell-root': { borderBottom: 'none' } }}>
-            <TableCell>Total Current Liabiliites</TableCell>
+            <TableCell>Total Current Liabilities</TableCell>
             {periods.map((_, index) => (
               <TableCell key={`total-current-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
