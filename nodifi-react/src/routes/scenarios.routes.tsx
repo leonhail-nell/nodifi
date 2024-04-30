@@ -1,4 +1,5 @@
 import { EditScenario, EditScenarioEntity, ScenariosIndex } from '@/pages';
+import { updateDocumentTitle } from '@/utils';
 import { RouteObject } from 'react-router-dom';
 
 export const scenariosRoutes = (): RouteObject[] => {
@@ -9,6 +10,7 @@ export const scenariosRoutes = (): RouteObject[] => {
         {
           index: true,
           element: <ScenariosIndex />,
+          loader: () => updateDocumentTitle('Credit Paper - Scenarios'),
         },
         {
           path: ':scenario',

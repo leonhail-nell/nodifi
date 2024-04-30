@@ -23,3 +23,4 @@ export * from './pascalToSentence';
 export * from './removeNonNumeric';
 export * from './toPascalCase';
 export * from './transformNumberToCurrency';
+export * from './updateDocumentTitle';

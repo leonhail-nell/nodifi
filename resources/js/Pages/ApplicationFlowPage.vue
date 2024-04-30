@@ -21,7 +21,7 @@ defineProps<{
 </script>
 
 <template>
-  <Head title="Statement Of Position" />
+  <Head title="Credit Paper" />
 
   <ReactWrapper :token="nodifiCloudAccessToken" :component="ApplicationFlow" :router="true" />
 </template>

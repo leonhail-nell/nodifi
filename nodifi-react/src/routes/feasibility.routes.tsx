@@ -1,6 +1,6 @@
 import { ErrorBoundary } from '@/components';
 import { FeasibilityAddTool, FeasibilityIndex, FeasibilityTool, NoPrimaryEntity } from '@/pages';
-import { HttpClientInterface } from '@/utils';
+import { HttpClientInterface, updateDocumentTitle } from '@/utils';
 import { RouteObject, redirect } from 'react-router-dom';
 
 export const feasibilityRoutes = (client: HttpClientInterface): RouteObject[] => {
@@ -12,6 +12,8 @@ export const feasibilityRoutes = (client: HttpClientInterface): RouteObject[] =>
         {
           index: true,
           loader: async ({ params }) => {
+            updateDocumentTitle('Credit Paper - Feasibility');
+
             const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
               `applications/${params.application}/forms/role-tree`
             );

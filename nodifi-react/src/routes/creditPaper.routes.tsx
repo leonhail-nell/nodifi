@@ -1,5 +1,6 @@
 import { CreditPapersIndex, ViewCreditPaper } from '@/pages';
 import { CreditPaperWizard } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.page';
+import { updateDocumentTitle } from '@/utils';
 import { RouteObject } from 'react-router-dom';
 
 export const creditPaperRoutes = (): RouteObject[] => {
@@ -10,6 +11,7 @@ export const creditPaperRoutes = (): RouteObject[] => {
         {
           index: true,
           element: <CreditPapersIndex />,
+          loader: () => updateDocumentTitle('Credit Paper - Credit Papers'),
         },
         {
           path: 'create',

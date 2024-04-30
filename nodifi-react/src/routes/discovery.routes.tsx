@@ -16,7 +16,7 @@ import {
   RoleTree,
   RoleTreeLayout,
 } from '@/pages';
-import { HttpClientInterface } from '@/utils';
+import { HttpClientInterface, updateDocumentTitle } from '@/utils';
 import { RouteObject, redirect } from 'react-router-dom';
 
 export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
@@ -28,6 +28,8 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
         {
           index: true,
           loader: async ({ params }) => {
+            updateDocumentTitle('Credit Paper - Discovery');
+
             const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
               `applications/${params.application}/forms/role-tree`
             );
