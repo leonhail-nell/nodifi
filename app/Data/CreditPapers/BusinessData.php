@@ -23,4 +23,9 @@ class BusinessData extends Data
             id: $business->id,
         );
     }
+
+    public function shouldDisplayBusiness(): bool
+    {
+        return $this->details || $this->financialScorecard || $this->financialAnalysis;
+    }
 }

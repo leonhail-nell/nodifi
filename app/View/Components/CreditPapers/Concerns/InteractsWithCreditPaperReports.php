@@ -68,6 +68,7 @@ trait InteractsWithCreditPaperReports
             ->report_data
             ->businessDetails
             ->toCollection()
+            ->filter->shouldDisplayBusiness()
             ->filter(fn (BusinessData $data) => $creditPaper->application->businesses->find($data->id))
             ->isNotEmpty();
     }

@@ -11,12 +11,14 @@
 
         @continue(blank($business))
 
+        @continue(! $details->shouldDisplayBusiness())
+
         <h2 id="toc-business-details-{{ $business->id }}">{{ $business->name ?: 'Business' }}</h2>
 
         @if ($details->details)
             @if ($business->abn_number || $business->acn_number)
                 <p>
-                    <strong>Partnership</strong><br />
+                    <strong>{{ $business->kind->name }}</strong><br />
                     <span class="text-muted">
                         @if ($business->abn_number) ABN: {{ $business->abn_number }} @endif
                         @if ($business->abn_number || $business->acn_number) &nbsp; @endif
@@ -72,9 +74,9 @@
         @endif
 
         @if ($scorecard = $business->financialScorecard())
-            <p class="h2">Financial Scorecard</p>
-
             @if ($details->financialScorecard)
+                <p class="h2">Financial Scorecard</p>
+
                 <x-credit-papers.financial-scorecard :scorecard="$scorecard->input" />
             @endif
 

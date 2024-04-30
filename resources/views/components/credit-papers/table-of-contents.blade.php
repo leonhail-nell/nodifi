@@ -26,6 +26,8 @@
                 <a href="#toc-business-details">Business Details</a>
                 <ul>
                     @foreach($businessDetails as $details)
+                        @continue(! ($details->shouldDisplayBusiness()))
+
                         <li><a href="#toc-business-details-{{ $details->id }}">{{ $businesses->find($details->id)?->name ?: 'Business' }}</a></li>
                     @endforeach
                 </ul>
