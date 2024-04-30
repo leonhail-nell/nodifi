@@ -51,6 +51,17 @@ export const ConsolidatedGroupOverview = () => {
     setCurrentTab('consolidated-group');
   }, [setCurrentTab]);
 
+  const getPartKindName = useCallback((structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
+    if (structure.kind.id === NodifiEnumKindsPart.Applicant) {
+      return 'Primary Entity';
+    }
+    if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
+      return structure.meta.purpose || 'Entity';
+    }
+
+    return structure.kind.name;
+  }, []);
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <DeleteDialog
@@ -127,8 +138,7 @@ export const ConsolidatedGroupOverview = () => {
                   entityName: structure.entity.name,
                   kindName: structure.entity.kind.name,
                   kindId: structure.entity.kind.id,
-                  partKindName:
-                    structure.kind.id === NodifiEnumKindsPart.Applicant ? 'Primary Entity' : structure.kind.name,
+                  partKindName: getPartKindName(structure),
                   partKindId: structure.kind.id,
                   abn: 'abn' in structure.entity ? structure.entity.abn : undefined,
                   acn: 'acn' in structure.entity ? structure.entity.acn : undefined,

@@ -104,7 +104,7 @@ export const NodeCardFooter = ({ children }: { children: string }) => {
   return (
     <Stack className="nodeCardFooter" flex={'row'} justifyContent={'center'} alignItems={'center'} paddingY={0.5}>
       <Typography fontSize={10.5} fontWeight={700} color={'inherit'}>
-        {children || '\u00A0'}
+        {children}
       </Typography>
     </Stack>
   );
@@ -154,7 +154,12 @@ export const Node = ({
       <NodeCard primary={primary}>
         {renderTopHandle}
 
-        <NodeCardContent onClick={() => onClick?.()}>
+        <NodeCardContent
+          onClick={() => {
+            onClickBack?.();
+            onClick?.();
+          }}
+        >
           <Typography variant="body2" noWrap>
             {entityName}
           </Typography>
@@ -185,7 +190,7 @@ export const Node = ({
           )}
         </NodeCardContent>
 
-        {(partKindName || partKindName === '') && <NodeCardFooter>{partKindName}</NodeCardFooter>}
+        {partKindName && <NodeCardFooter>{partKindName}</NodeCardFooter>}
 
         {renderBottomHandle}
 

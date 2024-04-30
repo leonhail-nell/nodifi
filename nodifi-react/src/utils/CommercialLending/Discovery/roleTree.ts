@@ -55,7 +55,7 @@ export function getRoleTreeNodes(structure: App.ApplicationForms.RoleTree.Data.R
       return 'Primary Entity';
     }
     if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-      return structure.meta.purpose || '';
+      return structure.meta.purpose || 'Entity';
     }
 
     return structure.kind.name;
