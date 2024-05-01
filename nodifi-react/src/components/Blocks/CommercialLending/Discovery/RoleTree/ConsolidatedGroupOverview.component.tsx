@@ -52,14 +52,14 @@ export const ConsolidatedGroupOverview = () => {
   }, [setCurrentTab]);
 
   const getPartKindName = useCallback((structure: App.ApplicationForms.RoleTree.Data.Responses.NodeData) => {
-    if (structure.kind.id === NodifiEnumKindsPart.Applicant) {
-      return 'Primary Entity';
+    switch (structure.kind.id) {
+      case NodifiEnumKindsPart.Applicant:
+        return 'Primary Entity';
+      case NodifiEnumKindsPart.SpecialPurposeVehicle:
+        return structure.meta.purpose || 'Entity';
+      default:
+        return structure.kind.name;
     }
-    if (structure.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle) {
-      return structure.meta.purpose || 'Entity';
-    }
-
-    return structure.kind.name;
   }, []);
 
   return (

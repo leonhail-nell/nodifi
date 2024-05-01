@@ -1,8 +1,7 @@
 import { PageActions } from '@/components';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
-import { Button, Container, Stack, Tab, Tabs } from '@mui/material';
-import { truncate } from 'lodash';
+import { Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useState } from 'react';
 import { Link, Outlet, useLoaderData, useMatch, useNavigate } from 'react-router-dom';
 
@@ -27,16 +26,6 @@ export const RoleTreeLayout = () => {
 
   const isFinancialDataRoute = useMatch('/v2/applications/:application/discovery/role-tree/:node/financial-data');
 
-  const tabLabel = (node: App.ApplicationForms.RoleTree.Data.Responses.NodeData, index?: number) => {
-    if (node.kind.id === NodifiEnumKindsPart.Applicant) {
-      return 'Primary Entity';
-    }
-
-    const entityName = node.entity.name ? node.entity.name : `Unrelated Entity ${index}`;
-
-    return node.meta.purpose ? `${truncate(node.meta.purpose)} - ${entityName}` : entityName;
-  };
-
   const isRoute =
     isNodeDetailsRoute ||
     isCreateBusinessRoute ||
@@ -48,10 +37,19 @@ export const RoleTreeLayout = () => {
     <Stack height={'100%'}>
       {!isRoute && (
         <Stack direction={'row'} justifyContent={'space-between'} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-          <Tabs value={currentTab}>
+          <Tabs value={currentTab} variant={'scrollable'} scrollButtons={'auto'}>
             {data?.hasConsolidatedGroup && (
               <Tab
-                label="Consolidated Group"
+                label={
+                  <Stack alignItems={'self-start'} width={'100%'}>
+                    <Typography align={'left'} variant={'body2'} width={'100%'} noWrap>
+                      Consolidated Group
+                    </Typography>
+                    <Typography align={'left'} variant={'caption'} width={'100%'} noWrap>
+                      Overview
+                    </Typography>
+                  </Stack>
+                }
                 disabled={!data?.hasConsolidatedGroup}
                 component={Link}
                 to={'./consolidated-group'}
@@ -64,25 +62,39 @@ export const RoleTreeLayout = () => {
                 key={index}
                 component={Link}
                 to={`./${structure.id}`}
-                label={tabLabel(structure, index)}
+                sx={{ maxWidth: '250px' }}
+                label={
+                  <Stack alignItems={'self-start'} width={'100%'}>
+                    <Typography align={'left'} variant={'body2'} width={'100%'} noWrap>
+                      {structure.kind.id === NodifiEnumKindsPart.Applicant
+                        ? 'Primary Entity'
+                        : structure.meta.purpose || 'Entity'}
+                    </Typography>
+                    <Typography align={'left'} variant={'caption'} width={'100%'} noWrap>
+                      {structure.entity.name}
+                    </Typography>
+                  </Stack>
+                }
                 value={structure.id}
               />
             ))}
           </Tabs>
 
-          <Link
-            to={`../spv/create`}
-            relative="path"
-            state={
-              {
-                partKind: { name: 'Special Purpose Vehicle', id: NodifiEnumKindsPart.SpecialPurposeVehicle },
-              } satisfies { partKind: App.Data.KindData }
-            }
-          >
-            <Button variant={'text'} startIcon={<Add />}>
-              Entity
-            </Button>
-          </Link>
+          <Stack justifyContent={'center'} alignItems={'center'} marginRight={2}>
+            <Link
+              to={`../spv/create`}
+              relative="path"
+              state={
+                {
+                  partKind: { name: 'Special Purpose Vehicle', id: NodifiEnumKindsPart.SpecialPurposeVehicle },
+                } satisfies { partKind: App.Data.KindData }
+              }
+            >
+              <Button variant={'text'} startIcon={<Add />}>
+                Entity
+              </Button>
+            </Link>
+          </Stack>
         </Stack>
       )}
 

@@ -22,6 +22,7 @@ export const useUpdateBusiness = () => {
       ),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['getBusiness', data.id] });
+      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
     },
   });
 };
