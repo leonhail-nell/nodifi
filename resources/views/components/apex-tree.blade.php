@@ -27,20 +27,46 @@
     })).render({{ $data }});
 
     /**
-     * Modifies the viewbox to zoom out a little bit as by default ApexTree zooms in too far and can cut
-     * off the bottom of the lower nodes
+     * Modifies the viewbox of all roletree SVGs to be the same viewBox settings as the largest instance
+     * of a roletree.
      */
     {
         const roleTree = document.querySelector('#svg-tree-{{ $key }} svg');
-        const existingViewBox = roleTree.getAttribute('viewBox');
-        const split = existingViewBox.split(' ');
 
-        const minX = split[0];
-        const minY = split[1];
-        const width = parseInt(split[2]) + 40;
-        const height = parseInt(split[3]) + 40;
+        window.addEventListener('DOMContentLoaded', () => {
+            const viewBoxes = Array.from(document.querySelectorAll('#apexTreeWrapper svg'))
+                .map(svg => ({
+                    instance: svg,
+                    viewBox: svg.getAttribute('viewBox')
+                }));
 
-        roleTree.setAttribute('viewBox', `${minX} ${minY} ${width} ${height}`)
+            const largestInstance = findLargestInstance(viewBoxes);
+
+            if(largestInstance !== null) {
+                roleTree.setAttribute('viewBox', largestInstance.getAttribute('viewBox'))
+            }
+        });
+
+        const findLargestInstance = (viewBoxes) => {
+            let largest = 0;
+            let instance = null;
+
+            viewBoxes.forEach((viewBox) => {
+                const largeness = viewBox
+                    .viewBox
+                    .split(' ')
+                    .map(parseFloat)
+                    // Sum all numbers in a `viewBox` specification to compute the "largeness"
+                    .reduce((a, v) => a + v, 0)
+
+                // Compare against previous "largeness" values
+                if(largeness >= largest) {
+                    largest = largeness
+                    instance = viewBox.instance
+                }
+            })
+
+            return instance
+        }
     }
-
 </script>
