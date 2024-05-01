@@ -1,16 +1,6 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper, MaskedNumberField, StyledTableRow } from '@/components';
 import { Add, DeleteOutlineSharp } from '@mui/icons-material';
-import {
-  Button,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableFooter,
-  TableHead,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Button, Table, TableBody, TableCell, TableFooter, TableHead, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import { WeightedAverageLeaseExpiryFormSchemaType } from '../WeightedAverageLeaseExpiry.schema';
@@ -58,26 +48,24 @@ export const PropertiesAndLeasesTable = ({ leaseTotals }: PropertiesAndLeasesTab
     <>
       <Typography variant={'h3'}>Properties and Leases</Typography>
 
-      <CalculatorTableContainer sx={{ width: '100%' }}>
-        <Table data-testid={'leaseTable'}>
+      <CalculatorTableContainer>
+        <Table data-testid={'leaseTable'} sx={{ minWidth: 1100 }}>
           <TableHead>
             <StyledTableRow>
-              <TableCell size={'small'} width={375}>
-                Lease
-              </TableCell>
-              <TableCell size={'small'} align={'right'}>
+              <TableCell>Lease</TableCell>
+              <TableCell align={'right'} width={155}>
                 Lettable Area
               </TableCell>
-              <TableCell size={'small'} align={'center'} width={80}>
+              <TableCell align={'center'} width={80}>
                 Area %
               </TableCell>
-              <TableCell size={'small'} align={'right'}>
+              <TableCell align={'right'} width={155}>
                 Annual Rent
               </TableCell>
-              <TableCell size={'small'} align={'center'} width={80}>
+              <TableCell align={'center'} width={80}>
                 Rent %
               </TableCell>
-              <TableCell size={'small'} align={'center'}>
+              <TableCell align={'right'} colSpan={2}>
                 Remaining Lease Term
               </TableCell>
               <TableCell width={55} />
@@ -110,6 +98,7 @@ export const PropertiesAndLeasesTable = ({ leaseTotals }: PropertiesAndLeasesTab
                         control={control}
                         error={error}
                         suffix={'m²'}
+                        maxValue={10000000}
                       />
                     )}
                   />
@@ -130,6 +119,7 @@ export const PropertiesAndLeasesTable = ({ leaseTotals }: PropertiesAndLeasesTab
                         control={control}
                         error={error}
                         placeholder={''}
+                        maxValue={10000000}
                       />
                     )}
                   />
@@ -137,25 +127,26 @@ export const PropertiesAndLeasesTable = ({ leaseTotals }: PropertiesAndLeasesTab
                 <TableCell size={'small'} align={'right'}>
                   {leaseTotals?.[index]?.annualRentPercentage ?? 0}%
                 </TableCell>
-                <TableCell size={'small'}>
-                  <Stack direction={'row'} spacing={2} alignItems={'center'}>
-                    <FieldWrapper
-                      fieldId={'remainingLease'}
-                      error={!!errors.input?.leases?.[index]?.remainingTerm}
-                      errorMessage={errors.input?.leases?.[index]?.remainingTerm?.message}
-                      disableHelperText
-                      renderField={(error) => (
-                        <MaskedNumberField
-                          id={'remainingLease'}
-                          name={`input.leases.${index}.remainingTerm`}
-                          control={control}
-                          error={error}
-                          suffix={'years'}
-                        />
-                      )}
-                    />
-                    <Typography width={130}>{leaseTotals?.[index]?.remainingTermMonths ?? 0} months</Typography>
-                  </Stack>
+                <TableCell size={'small'} align={'right'} width={135}>
+                  <FieldWrapper
+                    fieldId={'remainingLease'}
+                    error={!!errors.input?.leases?.[index]?.remainingTerm}
+                    errorMessage={errors.input?.leases?.[index]?.remainingTerm?.message}
+                    disableHelperText
+                    renderField={(error) => (
+                      <MaskedNumberField
+                        id={'remainingLease'}
+                        name={`input.leases.${index}.remainingTerm`}
+                        control={control}
+                        error={error}
+                        suffix={'years'}
+                        maxValue={1000}
+                      />
+                    )}
+                  />
+                </TableCell>
+                <TableCell size={'small'} align={'right'} width={120}>
+                  <Typography>{leaseTotals?.[index]?.remainingTermMonths ?? 0} months</Typography>
                 </TableCell>
                 <TableCell>
                   <Button
@@ -184,6 +175,7 @@ export const PropertiesAndLeasesTable = ({ leaseTotals }: PropertiesAndLeasesTab
             }}
           >
             <StyledTableRow>
+              <TableCell></TableCell>
               <TableCell></TableCell>
               <TableCell></TableCell>
               <TableCell></TableCell>
