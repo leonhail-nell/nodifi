@@ -32,8 +32,9 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
         return [
             'input' => [
                 'sometimes',
-                'required',
-                'array',
+                Rule::unless($this->calculator?->isAggregateRoot(), [
+                    'array',
+                ]),
             ],
             'aggregateChildren' => [
                 'sometimes',
@@ -70,7 +71,7 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
     {
         return [
             function (Validator $validator) {
-                if ($this->calculator->isAggregateRoot() && filled($this->input('input'))) {
+                if ($this->calculator->isAggregateRoot() && $this->filled('input')) {
                     $validator->errors()->add('calculator', 'You may not update a Financial Scorecard that is automatically updated.');
                 }
             },

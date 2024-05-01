@@ -765,6 +765,27 @@ describe('Update application calculators', function () {
         Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
     });
 
+    it('allows updating aggregate rule as long as input is not present', function () {
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()->financialScorecard()->withAggregateChildren()->for(
+            Models\Application::factory()->owned($user)
+        )->create();
+
+        patchJson(route('api.v2.applications.forms.calculators.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]), [
+            'input' => null,
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->input->not->toBeNull()
+            );
+    });
+
     /**
      * @param  class-string<\App\Calculators\Data\CalculatorInput>  $inputType
      */
