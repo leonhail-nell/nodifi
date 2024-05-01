@@ -86,14 +86,14 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'dependants.numberOfDependants' => [
                 'nullable',
                 'integer',
-                'max:10',
+                'max:99',
                 'min:0',
             ],
             'dependants.ageOfDependants' => [
                 'nullable',
-                'array:age',
+                'array',
             ],
-            'dependants.ageOfDependants.*' => [
+            'dependants.ageOfDependants.age' => [
                 'numeric',
             ],
             'citizenshipInformation.primaryCountryOfCitizenship' => [

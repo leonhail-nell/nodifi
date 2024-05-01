@@ -6,13 +6,146 @@ import {
   CalculatorsStatementOfPositionDataLiabilityCategory,
 } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
+import { zipWith } from 'lodash';
 import { StatementOfPositionCalculatorFormSchemaType } from './useStatementOfPositionForm';
+
+type Form = {
+  cash: { cashInBank: LineItem; creditCardsAndOverdrafts: LineItem }[];
+  property: { property: LineItem; mortgages: LineItem }[];
+  investment: { investmentsAndSuperannuation: LineItem; investmentAndMarginLoans: LineItem }[];
+  vehicle: { vehiclesAndEquipment: LineItem; vehiclesAndEquipmentLoans: LineItem }[];
+  business: { businessInvestments: LineItem; businessLoans: LineItem }[];
+  other: { otherAssets: LineItem; otherLoans: LineItem }[];
+};
+
+type LineItem = {
+  category: string;
+  description: string;
+  amount: string;
+};
+
+type AssetOrLiability =
+  | App.Calculators.StatementOfPosition.Data.Asset
+  | App.Calculators.StatementOfPosition.Data.Liability
+  | undefined;
 
 export const transformStatementOfPositionCalculator = (
   data: App.Calculators.CalculatorData & {
     input: BaseCalculatorInput & App.Calculators.StatementOfPosition.Data.Output;
   }
 ): StatementOfPositionCalculatorFormSchemaType => {
+  const cash = zipWith<AssetOrLiability, Form['cash'][number]>(
+    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank),
+    data.input.liabilities.filter(
+      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
+    ),
+    (asset, liability) => ({
+      cashInBank: {
+        description: asset?.description ?? '',
+        amount: asset?.amount.value ?? '',
+        category: asset?.category ?? '',
+      },
+      creditCardsAndOverdrafts: {
+        description: liability?.description ?? '',
+        amount: liability?.amount.value ?? '',
+        category: liability?.category ?? '',
+      },
+    })
+  );
+
+  const vehicle = zipWith<AssetOrLiability, Form['vehicle'][number]>(
+    data.input.assets.filter(
+      (a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment
+    ),
+    data.input.liabilities.filter(
+      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans
+    ),
+    (asset, liability) => ({
+      vehiclesAndEquipment: {
+        description: asset?.description ?? '',
+        amount: asset?.amount.value ?? '',
+        category: asset?.category ?? '',
+      },
+      vehiclesAndEquipmentLoans: {
+        description: liability?.description ?? '',
+        amount: liability?.amount.value ?? '',
+        category: liability?.category ?? '',
+      },
+    })
+  );
+
+  const property = zipWith<AssetOrLiability, Form['property'][number]>(
+    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.Property),
+    data.input.liabilities.filter((a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages),
+    (asset, liability) => ({
+      property: {
+        description: asset?.description ?? '',
+        amount: asset?.amount.value ?? '',
+        category: asset?.category ?? '',
+      },
+      mortgages: {
+        description: liability?.description ?? '',
+        amount: liability?.amount.value ?? '',
+        category: liability?.category ?? '',
+      },
+    })
+  );
+
+  const business = zipWith<AssetOrLiability, Form['business'][number]>(
+    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments),
+    data.input.liabilities.filter(
+      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans
+    ),
+    (asset, liability) => ({
+      businessInvestments: {
+        description: asset?.description ?? '',
+        amount: asset?.amount.value ?? '',
+        category: asset?.category ?? '',
+      },
+      businessLoans: {
+        description: liability?.description ?? '',
+        amount: liability?.amount.value ?? '',
+        category: liability?.category ?? '',
+      },
+    })
+  );
+
+  const investment = zipWith<AssetOrLiability, Form['investment'][number]>(
+    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank),
+    data.input.liabilities.filter(
+      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
+    ),
+    (asset, liability) => ({
+      investmentsAndSuperannuation: {
+        description: asset?.description ?? '',
+        amount: asset?.amount.value ?? '',
+        category: asset?.category ?? '',
+      },
+      investmentAndMarginLoans: {
+        description: liability?.description ?? '',
+        amount: liability?.amount.value ?? '',
+        category: liability?.category ?? '',
+      },
+    })
+  );
+
+  const other = zipWith<AssetOrLiability, Form['other'][number]>(
+    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.OtherAssets),
+    data.input.liabilities.filter((a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans),
+    (asset, liability) => ({
+      otherAssets: {
+        description: asset?.description ?? '',
+        amount: asset?.amount.value ?? '',
+        category: asset?.category ?? '',
+      },
+      otherLoans: {
+        description: liability?.description ?? '',
+        amount: liability?.amount.value ?? '',
+        category: liability?.category ?? '',
+      },
+    })
+  );
+
   return {
     type: CalculatorsEnumsCalculatorType.StatementOfPosition,
     parties: data?.parties || [],
@@ -20,100 +153,54 @@ export const transformStatementOfPositionCalculator = (
       parties: data?.parties || [],
       name: data.input?.name ?? data?.parties?.map((party) => party.name).join() ?? '',
       description: data.input?.description,
-      assets: {
-        cashInBank: data.input?.assets
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataAssetCategory.CashInBank,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        property: data.input?.assets
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.Property)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataAssetCategory.Property,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        investmentsAndSuperannuation: data.input?.assets
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        vehiclesAndEquipment: data.input?.assets
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        businessInvestments: data.input?.assets
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        otherAssets: data.input?.assets
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataAssetCategory.OtherAssets)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataAssetCategory.OtherAssets,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-      },
-      liabilities: {
-        creditCardsAndOverdrafts: data.input?.liabilities
-          ?.filter(
-            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
-          )
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        mortgages: data.input?.liabilities
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        investmentAndMarginLoans: data.input?.liabilities
-          ?.filter(
-            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans
-          )
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        vehicleAndEquipmentLoans: data.input?.liabilities
-          ?.filter(
-            (item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans
-          )
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        businessLoans: data.input?.liabilities
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-        otherLoans: data.input?.liabilities
-          ?.filter((item) => item.category === CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans)
-          .map((item) => ({
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans,
-            description: item.description,
-            amount: item.amount.currency,
-          })),
-      },
+      cash: cash.length
+        ? cash
+        : [
+            {
+              cashInBank: { description: '', amount: '' },
+              creditCardsAndOverdrafts: { description: '', amount: '' },
+            },
+          ],
+      property: property.length
+        ? property
+        : [
+            {
+              property: { description: '', amount: '' },
+              mortgages: { description: '', amount: '' },
+            },
+          ],
+      investment: investment.length
+        ? investment
+        : [
+            {
+              investmentsAndSuperannuation: { description: '', amount: '' },
+              investmentAndMarginLoans: { description: '', amount: '' },
+            },
+          ],
+      vehicle: vehicle.length
+        ? vehicle
+        : [
+            {
+              vehiclesAndEquipment: { description: '', amount: '' },
+              vehiclesAndEquipmentLoans: { description: '', amount: '' },
+            },
+          ],
+      business: business.length
+        ? business
+        : [
+            {
+              businessInvestments: { description: '', amount: '' },
+              businessLoans: { description: '', amount: '' },
+            },
+          ],
+      other: other.length
+        ? other
+        : [
+            {
+              otherAssets: { description: '', amount: '' },
+              otherLoans: { description: '', amount: '' },
+            },
+          ],
     },
   };
 };

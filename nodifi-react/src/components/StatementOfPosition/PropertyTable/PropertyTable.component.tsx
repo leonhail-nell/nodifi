@@ -1,103 +1,42 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper, StatementOfPositionTableProps } from '@/components';
-import { defaultStatementOfPositionItem } from '@/constants';
-import {
-  CalculatorsStatementOfPositionDataAssetCategory,
-  CalculatorsStatementOfPositionDataLiabilityCategory,
-} from '@/types/enums';
 import { formatCurrency } from '@/utils';
-import { DeleteOutlineSharp } from '@mui/icons-material';
+import { AddOutlined, DeleteOutlineSharp } from '@mui/icons-material';
 import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import { StatementOfPositionFormSchemaType } from '../StatementOfPosition.schema';
 
 export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPositionTableProps) => {
   const {
-    watch,
     control,
     register,
     formState: { errors },
   } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 
-  const {
-    fields: assets,
-    append: appendAssetsField,
-    remove: removeAssetsField,
-  } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
-    name: 'input.assets.property',
+    name: 'input.property',
   });
 
-  const {
-    fields: liabilities,
-    append: appendLiabilitiesField,
-    remove: removeLiabilitiesField,
-  } = useFieldArray({
-    control,
-    name: 'input.liabilities.mortgages',
-  });
-
-  const assetsFields = watch('input.assets.property');
-  const liabilitiesFields = watch('input.liabilities.mortgages');
-
-  const shouldAppendField = useCallback(
-    (index: number) => {
-      return (
-        (!assetsFields[index + 1] && (assetsFields[index]?.amount || assetsFields[index]?.description)) ||
-        (!liabilitiesFields[index + 1] && (liabilitiesFields[index]?.amount || liabilitiesFields[index]?.description))
-      );
-    },
-    [assetsFields, liabilitiesFields]
-  );
-
-  const handleAddFieldArray = useCallback(
-    (index: number) => {
-      if (shouldAppendField(index)) {
-        appendAssetsField(
-          {
-            ...defaultStatementOfPositionItem,
-            category: CalculatorsStatementOfPositionDataAssetCategory.Property,
-          },
-          { shouldFocus: false }
-        );
-        appendLiabilitiesField(
-          {
-            ...defaultStatementOfPositionItem,
-            category: CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages,
-          },
-          { shouldFocus: false }
-        );
-      }
-    },
-    [appendAssetsField, appendLiabilitiesField, shouldAppendField]
-  );
+  const handleAppendField = useCallback(() => {
+    append({
+      property: {
+        amount: '',
+        description: '',
+      },
+      mortgages: {
+        amount: '',
+        description: '',
+      },
+    });
+  }, [append]);
 
   const handleRemoveFieldArray = useCallback(
     (index: number) => {
-      removeAssetsField(index);
-      removeLiabilitiesField(index);
+      remove(index);
     },
-    [removeAssetsField, removeLiabilitiesField]
+    [remove]
   );
-
-  useEffect(() => {
-    if (!assets.length && !liabilities.length) {
-      appendAssetsField(
-        {
-          ...defaultStatementOfPositionItem,
-          category: CalculatorsStatementOfPositionDataAssetCategory.Property,
-        },
-        { shouldFocus: false }
-      );
-      appendLiabilitiesField(
-        {
-          ...defaultStatementOfPositionItem,
-          category: CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages,
-        },
-        { shouldFocus: false }
-      );
-    }
-  }, [appendAssetsField, appendLiabilitiesField, assets, liabilities]);
 
   return (
     <CalculatorTableContainer sx={{ width: '100%' }}>
@@ -120,19 +59,18 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
           </TableRow>
         </TableHead>
         <TableBody>
-          {assets.map((field, index) => (
+          {fields.map((field, index) => (
             <TableRow key={field.id}>
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="property"
-                  error={!!errors.input?.assets?.property?.[index]?.description}
-                  errorMessage={errors.input?.assets?.property?.[index]?.description?.message}
-                  onChange={() => handleAddFieldArray(index)}
+                  error={!!errors.input?.property?.[index]?.property?.description}
+                  errorMessage={errors.input?.property?.[index]?.property?.description?.message}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="property-description"
-                      {...register(`input.assets.property.${index}.description`)}
+                      {...register(`input.property.${index}.property.description`)}
                       error={error}
                     />
                   )}
@@ -141,15 +79,14 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="property"
-                  error={!!errors.input?.assets?.property?.[index]?.amount}
-                  errorMessage={errors.input?.assets?.property?.[index]?.amount?.message}
-                  onChange={() => handleAddFieldArray(index)}
+                  error={!!errors.input?.property?.[index]?.property?.amount}
+                  errorMessage={errors.input?.property?.[index]?.property?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`assets.property.${index}.amount`}
-                      name={`input.assets.property.${index}.amount`}
+                      name={`input.property.${index}.property.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -160,14 +97,13 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="mortgages"
-                  error={!!errors.input?.liabilities?.mortgages?.[index]?.description}
-                  errorMessage={errors.input?.liabilities?.mortgages?.[index]?.description?.message}
-                  onChange={() => handleAddFieldArray(index)}
+                  error={!!errors.input?.property?.[index]?.mortgages?.description}
+                  errorMessage={errors.input?.property?.[index]?.mortgages?.description?.message}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="property-description"
-                      {...register(`input.liabilities.mortgages.${index}.description`)}
+                      {...register(`input.property.${index}.mortgages.description`)}
                       error={error}
                     />
                   )}
@@ -176,15 +112,14 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="mortgages"
-                  error={!!errors.input?.liabilities?.mortgages?.[index]?.amount}
-                  errorMessage={errors.input?.liabilities?.mortgages?.[index]?.amount?.message}
-                  onChange={() => handleAddFieldArray(index)}
+                  error={!!errors.input?.property?.[index]?.mortgages?.amount}
+                  errorMessage={errors.input?.property?.[index]?.mortgages?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`liabilities.mortgages.${index}.amount`}
-                      name={`input.liabilities.mortgages.${index}.amount`}
+                      name={`input.property.${index}.mortgages.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -193,14 +128,19 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
                 />
               </TableCell>
               <TableCell width={55}>
-                {index + 1 !== assetsFields?.length && (
-                  <Button variant="text" onClick={() => handleRemoveFieldArray(index)} sx={{ minWidth: 'auto', p: 0 }}>
-                    <DeleteOutlineSharp fontSize="small" color="error" />
-                  </Button>
-                )}
+                <Button variant="text" onClick={() => handleRemoveFieldArray(index)} sx={{ minWidth: 'auto', p: 0 }}>
+                  <DeleteOutlineSharp fontSize="small" color="error" />
+                </Button>
               </TableCell>
             </TableRow>
           ))}
+          <TableRow>
+            <TableCell colSpan={5} align={'right'}>
+              <Button variant={'light'} startIcon={<AddOutlined />} onClick={handleAppendField}>
+                Add
+              </Button>
+            </TableCell>
+          </TableRow>
         </TableBody>
       </Table>
     </CalculatorTableContainer>

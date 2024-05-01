@@ -1,8 +1,4 @@
 import { partySchema } from '@/schemas';
-import {
-  CalculatorsStatementOfPositionDataAssetCategory,
-  CalculatorsStatementOfPositionDataLiabilityCategory,
-} from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
 
@@ -10,94 +6,78 @@ export const statementOfPositionFormSchema = z.object({
   parties: z.array(partySchema),
   name: z.string(),
   description: z.string(),
-  assets: z.object({
-    cashInBank: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataAssetCategory.CashInBank),
+  cash: z.array(
+    z.object({
+      cashInBank: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    property: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataAssetCategory.Property),
+      }),
+      creditCardsAndOverdrafts: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    investmentsAndSuperannuation: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper),
+      }),
+    })
+  ),
+  property: z.array(
+    z.object({
+      property: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    vehiclesAndEquipment: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment),
+      }),
+      mortgages: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    businessInvestments: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments),
+      }),
+    })
+  ),
+  investment: z.array(
+    z.object({
+      investmentsAndSuperannuation: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    otherAssets: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataAssetCategory.OtherAssets),
+      }),
+      investmentAndMarginLoans: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-  }),
-  liabilities: z.object({
-    creditCardsAndOverdrafts: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts),
+      }),
+    })
+  ),
+  vehicle: z.array(
+    z.object({
+      vehiclesAndEquipment: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    mortgages: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages),
+      }),
+      vehiclesAndEquipmentLoans: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    investmentAndMarginLoans: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans),
+      }),
+    })
+  ),
+  business: z.array(
+    z.object({
+      businessInvestments: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    vehicleAndEquipmentLoans: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans),
+      }),
+      businessLoans: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    businessLoans: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans),
+      }),
+    })
+  ),
+  other: z.array(
+    z.object({
+      otherAssets: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-    otherLoans: z.array(
-      z.object({
-        category: z.literal(CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans),
+      }),
+      otherLoans: z.object({
         description: z.string(),
         amount: z.string().transform(removeNonNumeric),
-      })
-    ),
-  }),
+      }),
+    })
+  ),
 });
 
 export type StatementOfPositionFormSchemaType = z.infer<typeof statementOfPositionFormSchema>;

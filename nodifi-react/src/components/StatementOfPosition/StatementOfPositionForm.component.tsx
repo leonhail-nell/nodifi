@@ -26,7 +26,7 @@ export const StatementOfPositionForm = () => {
     application,
     CalculatorsEnumsCalculatorType.StatementOfPosition
   );
-  const debouncedFormState = useDebounce(formState, 100);
+  const debouncedFormState = useDebounce(formState, 200);
 
   const { handleSubmit, watch } = useFormContext<{ input: StatementOfPositionFormSchemaType }>();
 

@@ -297,14 +297,14 @@ describe('the update person controller endpoint', function () {
             'dependants' => [
                 'numberOfDependants' => 3,
                 'ageOfDependants' => [
-                    'age' => 'not numeric',
+                    'age' => '!!!!!',
                 ],
             ],
         ], $this->authenticateAsActor())
             ->assertBadRequest()
             ->assertJson([
                 'status' => 'error',
-                'message' => ['The dependants.ageOfDependants.age must be a number.'],
+                'message' => ['The dependants.age of dependants.age must be a number.'],
                 'fields' => [
                     'dependants.ageOfDependants.age',
                 ],

@@ -35,22 +35,26 @@ export const useStatementOfPositionForm = () => {
         parties: [],
         name: '',
         description: '',
-        assets: {
-          cashInBank: [],
-          property: [],
-          investmentsAndSuperannuation: [],
-          vehiclesAndEquipment: [],
-          businessInvestments: [],
-          otherAssets: [],
-        },
-        liabilities: {
-          creditCardsAndOverdrafts: [],
-          mortgages: [],
-          investmentAndMarginLoans: [],
-          vehicleAndEquipmentLoans: [],
-          businessLoans: [],
-          otherLoans: [],
-        },
+        cash: [
+          { cashInBank: { description: '', amount: '' }, creditCardsAndOverdrafts: { description: '', amount: '' } },
+        ],
+        property: [{ property: { description: '', amount: '' }, mortgages: { description: '', amount: '' } }],
+        investment: [
+          {
+            investmentsAndSuperannuation: { description: '', amount: '' },
+            investmentAndMarginLoans: { description: '', amount: '' },
+          },
+        ],
+        vehicle: [
+          {
+            vehiclesAndEquipment: { description: '', amount: '' },
+            vehiclesAndEquipmentLoans: { description: '', amount: '' },
+          },
+        ],
+        business: [
+          { businessInvestments: { description: '', amount: '' }, businessLoans: { description: '', amount: '' } },
+        ],
+        other: [{ otherAssets: { description: '', amount: '' }, otherLoans: { description: '', amount: '' } }],
       },
     },
     ...(isSuccess && data
@@ -59,39 +63,10 @@ export const useStatementOfPositionForm = () => {
             type: CalculatorsEnumsCalculatorType.StatementOfPosition,
             parties: data?.parties || [],
             input: {
+              ...data.input,
               name: data.input.name || '',
               parties: data?.parties || [],
               description: data.input.description || '',
-              assets: {
-                cashInBank: data?.input?.assets?.cashInBank?.filter((item) => item.amount && item.description),
-                property: data?.input?.assets?.property?.filter((item) => item.amount && item.description),
-                investmentsAndSuperannuation: data?.input?.assets?.investmentsAndSuperannuation?.filter(
-                  (item) => item.amount && item.description
-                ),
-                vehiclesAndEquipment: data?.input?.assets?.vehiclesAndEquipment?.filter(
-                  (item) => item.amount && item.description
-                ),
-                businessInvestments: data?.input?.assets?.businessInvestments?.filter(
-                  (item) => item.amount && item.description
-                ),
-                otherAssets: data?.input?.assets?.otherAssets?.filter((item) => item.amount && item.description),
-              },
-              liabilities: {
-                creditCardsAndOverdrafts: data?.input?.liabilities?.creditCardsAndOverdrafts?.filter(
-                  (item) => item.amount && item.description
-                ),
-                mortgages: data?.input?.liabilities?.mortgages?.filter((item) => item.amount && item.description),
-                investmentAndMarginLoans: data?.input?.liabilities?.investmentAndMarginLoans?.filter(
-                  (item) => item.amount && item.description
-                ),
-                vehicleAndEquipmentLoans: data?.input?.liabilities?.vehicleAndEquipmentLoans?.filter(
-                  (item) => item.amount && item.description
-                ),
-                businessLoans: data?.input?.liabilities?.businessLoans?.filter(
-                  (item) => item.amount && item.description
-                ),
-                otherLoans: data?.input?.liabilities?.otherLoans?.filter((item) => item.amount && item.description),
-              },
             },
           },
         }

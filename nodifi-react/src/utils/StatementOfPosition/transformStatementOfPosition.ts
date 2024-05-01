@@ -1,4 +1,8 @@
 import { StatementOfPositionFormSchemaType } from '@/components';
+import {
+  CalculatorsStatementOfPositionDataAssetCategory,
+  CalculatorsStatementOfPositionDataLiabilityCategory,
+} from '@/types/enums';
 
 export const transformStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
   if (!data) return null;
@@ -6,67 +10,55 @@ export const transformStatementOfPosition = (data?: { input: StatementOfPosition
   return {
     ...data.input,
     assets: [
-      ...data.input.assets.cashInBank.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.cash.map((item) => ({
+        ...item.cashInBank,
+        category: CalculatorsStatementOfPositionDataAssetCategory.CashInBank,
       })),
-      ...data.input.assets.property.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.property.map((item) => ({
+        ...item.property,
+        category: CalculatorsStatementOfPositionDataAssetCategory.Property,
       })),
-      ...data.input.assets.investmentsAndSuperannuation.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.investment.map((item) => ({
+        ...item.investmentsAndSuperannuation,
+        category: CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper,
       })),
-      ...data.input.assets.vehiclesAndEquipment.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.vehicle.map((item) => ({
+        ...item.vehiclesAndEquipment,
+        category: CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment,
       })),
-      ...data.input.assets.businessInvestments.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.business.map((item) => ({
+        ...item.businessInvestments,
+        category: CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments,
       })),
-      ...data.input.assets.otherAssets.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.other.map((item) => ({
+        ...item.otherAssets,
+        category: CalculatorsStatementOfPositionDataAssetCategory.OtherAssets,
       })),
     ].filter((item) => item.amount && item.description),
     liabilities: [
-      ...data.input.liabilities.creditCardsAndOverdrafts.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.cash.map((item) => ({
+        ...item.creditCardsAndOverdrafts,
+        category: CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts,
       })),
-      ...data.input.liabilities.mortgages.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.property.map((item) => ({
+        ...item.mortgages,
+        category: CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages,
       })),
-      ...data.input.liabilities.investmentAndMarginLoans.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.investment.map((item) => ({
+        ...item.investmentAndMarginLoans,
+        category: CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans,
       })),
-      ...data.input.liabilities.vehicleAndEquipmentLoans.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.vehicle.map((item) => ({
+        ...item.vehiclesAndEquipmentLoans,
+        category: CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans,
       })),
-      ...data.input.liabilities.businessLoans.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.business.map((item) => ({
+        ...item.businessLoans,
+        category: CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans,
       })),
-      ...data.input.liabilities.otherLoans.map((item) => ({
-        category: item.category,
-        description: item.description,
-        amount: item.amount,
+      ...data.input.other.map((item) => ({
+        ...item.otherLoans,
+        category: CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans,
       })),
     ].filter((item) => item.amount && item.description),
   };
