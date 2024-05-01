@@ -97,7 +97,7 @@ export const BusinessValueTable = ({
             </TableCell>
 
             {fields.map((field, index) => (
-              <TableCell key={field.id}>
+              <TableCell key={field.id} align="right">
                 <MaskedNumberField
                   disabled={isLoading}
                   key={field.id}

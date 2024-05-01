@@ -12,15 +12,15 @@ class CashFlow extends Data
 {
     public string $year;
 
-    public Money $cashReceivedFromCustomers;
+    public ?Money $cashReceivedFromCustomers;
 
-    public Money $cashPaidToSuppliers;
+    public ?Money $cashPaidToSuppliers;
 
-    public Money $grossCashMargin;
+    public ?Money $grossCashMargin;
 
-    public Money $netCashProfit;
+    public ?Money $netCashProfit;
 
-    public Money $differenceBetweenEbitdaoAndProfit;
+    public ?Money $differenceBetweenEbitdaoAndProfit;
 
     public function __construct(
         public ?Period $period1,
@@ -31,7 +31,7 @@ class CashFlow extends Data
         $this->cashPaidToSuppliers = $this->cashPaidToSuppliers();
         $this->grossCashMargin = $this->grossCashMargin();
         $this->netCashProfit = $this->netCashProfit();
-        $this->differenceBetweenEbitdaoAndProfit = $this->differenceBetweenEbitdaoAndProfit();
+        $this->differenceBetweenEbitdaoAndProfit = $this->netCashProfit?->minus($period2->ebitdao) ?: null;
     }
 
     /**
@@ -45,10 +45,10 @@ class CashFlow extends Data
         )));
     }
 
-    public function cashReceivedFromCustomers(): Money
+    public function cashReceivedFromCustomers(): ?Money
     {
         if (! $this->period1) {
-            return Money::make(0);
+            return null;
         }
 
         return $this->period2->operatingRevenue
@@ -56,10 +56,10 @@ class CashFlow extends Data
             ->minus($this->period2->balanceSheet?->accountsReceivable ?: Money::make(0));
     }
 
-    public function cashPaidToSuppliers(): Money
+    public function cashPaidToSuppliers(): ?Money
     {
         if (! $this->period1) {
-            return Money::make(0);
+            return null;
         }
 
         return $this->period2->costOfGoodsSold
@@ -69,31 +69,22 @@ class CashFlow extends Data
             ->minus($this->period1->balanceSheet?->inventory ?: Money::make(0));
     }
 
-    public function grossCashMargin(): Money
+    public function grossCashMargin(): ?Money
     {
         if (! $this->period1) {
-            return Money::make(0);
+            return null;
         }
 
         return $this->cashReceivedFromCustomers
             ->minus($this->cashPaidToSuppliers);
     }
 
-    public function netCashProfit(): Money
+    public function netCashProfit(): ?Money
     {
         if (! $this->period1) {
-            return Money::make(0);
+            return null;
         }
 
         return $this->grossCashMargin->minus($this->period2->operatingExpenses);
-    }
-
-    private function differenceBetweenEbitdaoAndProfit(): Money
-    {
-        if (! $this->period1) {
-            return Money::make(0);
-        }
-
-        return $this->netCashProfit->minus($this->period2->ebitdao);
     }
 }

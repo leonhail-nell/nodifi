@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Calculators;
 
 use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
+use App\Calculators\Data\FinancialAnalysis\CashFlowData;
 use App\Calculators\FinancialScorecard\Data\Annualisation\BalanceSheet as AnnualisedBalanceSheet;
 use App\Calculators\FinancialScorecard\Data\Annualisation\BalanceSheetReview;
 use App\Calculators\FinancialScorecard\Data\Annualisation\Variations;
@@ -442,6 +443,18 @@ describe('Financial Scorecard calculator', function () {
             ->indicativeValuationAveEbitdao->toEqual(Money::make(1_562_088));
     });
 
+    it('orders business value ascending by year', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create();
+
+        expect(BusinessValueData::from($analysis))
+            ->comments->toBe($analysis->business_value)
+            ->data->toHaveCount(4)
+            ->data->first()->year->toBe('2021')
+            ->data->last()->year->toBe('2024');
+    });
+
     it('respected earnings multiple set on financial analysis', function () {
         $analysis = FinancialAnalysis::factory()
             ->for(Calculator::factory()->financialScorecard())
@@ -462,6 +475,20 @@ describe('Financial Scorecard calculator', function () {
             ->data->where('year', '2022')->first()->indicativeValuation->toEqual(Money::make(2_283_860))
             ->data->where('year', '2021')->first()->indicativeValuation->toEqual(Money::make(1_613_551.20))
             ->indicativeValuationAveEbitdao->toEqual(Money::make(2_253_314.40));
+    });
+
+    it('ignores the cash flow comparison for the first financial period', function () {
+        $analysis = FinancialAnalysis::factory()
+            ->for(Calculator::factory()->financialScorecard())
+            ->create();
+
+        expect(CashFlowData::fromFinancialAnalysis($analysis, FinancialAnalysisData::fromScorecard($analysis->calculator->input)))
+            ->cashFlowData->toHaveCount(5)
+            ->cashFlowData->first()->year->toBe('2020')
+            ->cashFlowData->first()->cashReceivedFromCustomers->toBeNull()
+            ->cashFlowData->first()->cashPaidToSuppliers->toBeNull()
+            ->cashFlowData->first()->grossCashMargin->toBeNull()
+            ->cashFlowData->first()->netCashProfit->toBeNull();
     });
 });
 

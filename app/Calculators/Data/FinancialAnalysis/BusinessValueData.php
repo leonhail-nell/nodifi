@@ -48,6 +48,7 @@ class BusinessValueData extends Data
                         year: $period->year,
                         ebitdaoMultiplier: (float) data_get($analysis->earnings_multiple?->firstWhere('year', $period->year), 'ebitdao_multiplier') ?: 1
                     ))
+                    ->reverse()
                     ->values()
             ),
         );

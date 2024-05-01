@@ -130,7 +130,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period.cashReceivedFromCustomers.currency,
+              value: period?.cashReceivedFromCustomers?.currency || '',
             })) || [],
         },
         {
@@ -138,7 +138,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period.cashPaidToSuppliers.currency,
+              value: period?.cashPaidToSuppliers?.currency || '',
             })) || [],
         },
         {
@@ -146,7 +146,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period.grossCashMargin.currency,
+              value: period?.grossCashMargin?.currency || '',
             })) || [],
         },
         {
@@ -154,7 +154,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period.netCashProfit.currency,
+              value: period?.netCashProfit?.currency || '',
             })) || [],
         },
         {
@@ -162,7 +162,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period.differenceBetweenEbitdaoAndProfit.currency,
+              value: period?.differenceBetweenEbitdaoAndProfit?.currency || '',
             })) || [],
         },
       ],

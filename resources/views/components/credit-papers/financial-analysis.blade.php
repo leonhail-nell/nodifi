@@ -257,35 +257,35 @@
                 <td>Cash Received from Customers</td>
 
                 @foreach($cashFlows as $cashFlow)
-                    <td class="text-right">{{ $cashFlow->cashReceivedFromCustomers->toDollars() }}</td>
+                    <td class="text-right">{{ $cashFlow->cashReceivedFromCustomers?->toDollars() }}</td>
                 @endforeach
             </tr>
             <tr>
                 <td>Cash Paid to Suppliers</td>
 
                 @foreach($cashFlows as $cashFlow)
-                    <td class="text-right">{{ $cashFlow->cashPaidToSuppliers->toDollars() }}</td>
+                    <td class="text-right">{{ $cashFlow->cashPaidToSuppliers?->toDollars() }}</td>
                 @endforeach
             </tr>
             <tr>
                 <td>Gross Cash Margin</td>
 
                 @foreach($cashFlows as $cashFlow)
-                    <td class="text-right">{{ $cashFlow->grossCashMargin->toDollars() }}</td>
+                    <td class="text-right">{{ $cashFlow->grossCashMargin?->toDollars() }}</td>
                 @endforeach
             </tr>
             <tr>
                 <td>Net Cash Profit</td>
 
                 @foreach($cashFlows as $cashFlow)
-                    <td class="text-right">{{ $cashFlow->netCashProfit->toDollars() }}</td>
+                    <td class="text-right">{{ $cashFlow->netCashProfit?->toDollars() }}</td>
                 @endforeach
             </tr>
             <tr>
                 <td class="strong">Difference Between EBITDAO &amp; Profit</td>
 
                 @foreach($cashFlows as $cashFlow)
-                    <td class="strong text-right">{{ $cashFlow->differenceBetweenEbitdaoAndProfit->toDollars() }}</td>
+                    <td class="strong text-right">{{ $cashFlow->differenceBetweenEbitdaoAndProfit?->toDollars() }}</td>
                 @endforeach
             </tr>
         </table>
