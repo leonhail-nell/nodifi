@@ -13,6 +13,7 @@ import {
   useFinancialAnalysis,
   useIndicativeValuation,
   useNode,
+  useRoleTree,
   useUpdateFinancialAnalysis,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
@@ -145,12 +146,16 @@ export const BusinessValueTable = ({
 export const BusinessValue = () => {
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
+  const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
   const navigate = useNavigate();
   const { mutate: updateIndicativeValuation, isLoading } = useIndicativeValuation();
-  const financialAnalysis = useFinancialAnalysis(application, business.data?.financialScorecardId);
+  const financialAnalysis = useFinancialAnalysis(
+    application,
+    business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId
+  );
   const debounceMutation = debounce(updateIndicativeValuation, 500);
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();

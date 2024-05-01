@@ -13,7 +13,7 @@ import {
   TextEditorField,
 } from '@/components';
 import { EditFinancialAnalysisSchemaType } from '@/components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
-import { useBusiness, useFinancialAnalysis, useNode, useUpdateFinancialAnalysis } from '@/hooks';
+import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { FinancialAnalysisTableData } from '@/types';
 import {
@@ -119,11 +119,15 @@ export const ExistingServicingRatiosTable = ({
 export const FundingAndDebtServicing = () => {
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
+  const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
   const navigate = useNavigate();
-  const financialAnalysis = useFinancialAnalysis(application, business.data?.financialScorecardId);
+  const financialAnalysis = useFinancialAnalysis(
+    application,
+    business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId
+  );
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, handleSubmit, watch } = useFormContext<EditFinancialAnalysisSchemaType>();

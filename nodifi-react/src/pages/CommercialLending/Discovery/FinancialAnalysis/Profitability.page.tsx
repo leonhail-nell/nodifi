@@ -14,7 +14,7 @@ import {
   StyledTableRow,
   TextEditorField,
 } from '@/components';
-import { useBusiness, useFinancialAnalysis, useNode, useUpdateFinancialAnalysis } from '@/hooks';
+import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { FinancialAnalysisTableData } from '@/types';
 import {
@@ -129,12 +129,16 @@ export const ProfitabilityTable = ({
 export const Profitability = () => {
   const navigate = useNavigate();
   const { application, node: nodeId } = useParams();
+  const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, watch, handleSubmit } = useFormContext<EditFinancialAnalysisSchemaType>();
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
-  const financialAnalysis = useFinancialAnalysis(application, business.data?.financialScorecardId);
+  const financialAnalysis = useFinancialAnalysis(
+    application,
+    business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId
+  );
 
   const profitabilityCharts = watch('profitabilityCharts');
 
