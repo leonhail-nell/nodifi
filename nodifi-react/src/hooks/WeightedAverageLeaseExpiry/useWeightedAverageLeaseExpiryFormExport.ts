@@ -1,4 +1,4 @@
-import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/components/WeightedAverageLeaseExpiry/WeightedAverageLeaseExpiryForm.schema';
+import { type WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/components';
 import { DateFormat } from '@/constants';
 import { useDownloadBlob, useWeightedAverageLeaseExpiryExport } from '@/hooks';
 import { format } from 'date-fns';
@@ -19,21 +19,12 @@ export const useWeightedAverageLeaseExpiryFormExport = (
   const handleExport = useCallback(
     () =>
       handleSubmit((values: WeightedAverageLeaseExpiryCalculatorFormSchemaType) => {
-        values.input.leases.pop();
-        calculatorExport.mutate(
-          {
-            ...values.input,
-            leases: {
-              ...values.input.leases,
-            },
+        calculatorExport.mutate(values.input, {
+          onSuccess: (file) => {
+            setBlobFile(file);
+            downloadBlob();
           },
-          {
-            onSuccess: (file) => {
-              setBlobFile(file);
-              downloadBlob();
-            },
-          }
-        );
+        });
       })(),
     [handleSubmit, downloadBlob, calculatorExport]
   );

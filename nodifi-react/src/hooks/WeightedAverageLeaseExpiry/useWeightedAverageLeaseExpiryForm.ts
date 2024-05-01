@@ -1,6 +1,6 @@
 import {
-  WeightedAverageLeaseExpiryCalculatorFormSchemaType,
   weightedAverageLeaseExpiryCalculatorFormSchema,
+  type WeightedAverageLeaseExpiryCalculatorFormSchemaType,
 } from '@/components/WeightedAverageLeaseExpiry';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';

@@ -28,6 +28,7 @@ trait InteractsWithCreditPaperReports
                 CalculatorType::StatementOfPosition,
                 CalculatorType::BusinessActivityStatement,
                 CalculatorType::PropertyDevelopmentFundingWorksheet,
+                CalculatorType::WeightedAverageLeaseExpiry,
             ]));
     }
 

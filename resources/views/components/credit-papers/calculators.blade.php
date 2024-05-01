@@ -22,4 +22,12 @@
             :calculatorId="$calculator->id"
         />
     @endif
+
+    @if ($calculator->isWeightedAverageLeaseExpiry())
+        <x-credit-papers.weighted-average-lease-expiry
+            :input="$calculator->input"
+            :calculatorName="$calculator->name"
+            :calculatorId="$calculator->id"
+        />
+    @endif
 @endforeach

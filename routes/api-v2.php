@@ -51,6 +51,7 @@ use App\Http\Controllers\Api\Calculators\CalculateWaleController;
 use App\Http\Controllers\Api\Calculators\DownloadBasController;
 use App\Http\Controllers\Api\Calculators\DownloadPropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Api\Calculators\DownloadStatementOfPositionController;
+use App\Http\Controllers\Api\Calculators\DownloadWaleController;
 use App\Http\Controllers\Api\Calculators\FinancialAnalysisController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
@@ -234,6 +235,8 @@ Route::middleware([
                 ->name('annualise-financial-period');
             Route::post('weighted-average-lease-expiry', CalculateWaleController::class)
                 ->name('weighted-average-lease-expiry');
+            Route::post('weighted-average-lease-expiry/download', DownloadWaleController::class)
+                ->name('weighted-average-lease-expiry.download');
         });
 
         Route::prefix('documents')->name('documents.')->group(function () {

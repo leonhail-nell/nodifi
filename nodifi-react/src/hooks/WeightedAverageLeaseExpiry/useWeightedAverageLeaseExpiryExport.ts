@@ -1,4 +1,4 @@
-import { WeightedAverageLeaseExpiryFormSchemaType } from '@/components';
+import { type WeightedAverageLeaseExpiryFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
 import { useMutation } from '@tanstack/react-query';
 

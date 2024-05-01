@@ -136,8 +136,7 @@ export const FeasibilityTool = () => {
 
   const businessActivityStatementExportDisabled = getBusinessActivityStatementValues('input.name') === '';
 
-  const weightedAverageLeaseExpiryExportDisabled =
-    true || weightedAverageLeaseExpiryMethods.getValues('input.name') === ''; // Disable export button until endpoint is available
+  const weightedAverageLeaseExpiryExportDisabled = weightedAverageLeaseExpiryMethods.getValues('input.name') === '';
 
   const ExportTools: Record<
     AvailableToolsType,

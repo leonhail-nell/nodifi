@@ -233,6 +233,14 @@ function toolConfig(): NavItemType[] {
     },
     {
       id: '13',
+      href: route('inertia.weighted-average-lease-expiry'),
+      linkElement: Link,
+      label: 'Weighted Average Lease Expiry',
+      children: [],
+      icon: CalculatorIcon,
+    },
+    {
+      id: '14',
       href: '/simplekyc',
       linkElement: Link,
       label: 'SimpleKYC',
