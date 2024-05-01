@@ -68,13 +68,6 @@
                 @endforeach
             </tr>
             <tr>
-                <td>Debt Service Cover ("DSC")</td>
-
-                @foreach ($debtServicingRatios->years as $year)
-                    <td class="text-right" style="width: 100px">{{ $year->existingServicingRatio->debtServiceCover }}</td>
-                @endforeach
-            </tr>
-            <tr>
                 <td>Interest Cover ("ICR")</td>
 
                 @foreach ($debtServicingRatios->years as $year)
