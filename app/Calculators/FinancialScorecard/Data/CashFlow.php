@@ -31,7 +31,7 @@ class CashFlow extends Data
         $this->cashPaidToSuppliers = $this->cashPaidToSuppliers();
         $this->grossCashMargin = $this->grossCashMargin();
         $this->netCashProfit = $this->netCashProfit();
-        $this->differenceBetweenEbitdaoAndProfit = $this->netCashProfit->minus($period2->ebitdao);
+        $this->differenceBetweenEbitdaoAndProfit = $this->differenceBetweenEbitdaoAndProfit();
     }
 
     /**
@@ -86,5 +86,14 @@ class CashFlow extends Data
         }
 
         return $this->grossCashMargin->minus($this->period2->operatingExpenses);
+    }
+
+    private function differenceBetweenEbitdaoAndProfit(): Money
+    {
+        if (! $this->period1) {
+            return Money::make(0);
+        }
+
+        return $this->netCashProfit->minus($this->period2->ebitdao);
     }
 }
