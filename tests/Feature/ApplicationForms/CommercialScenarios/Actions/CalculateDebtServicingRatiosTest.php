@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatios;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios;
+use App\Calculators\FinancialScorecard\Data\Lending;
 use App\Calculators\FinancialScorecard\Data\Period;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Models\Application\Application;
@@ -80,6 +81,10 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
                 totalIncomeExpenseAdjustments: Money::make(0),
                 ownersSalaryAdjustments: Money::make(0),
                 dividends: Money::make(0),
+                lending: new Lending(
+                    currentLoans: Money::make(10000),
+                    nonCurrentLoans: Money::make(10000),
+                )
             );
         });
 
@@ -91,5 +96,48 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
             ->toBeInstanceOf(DebtServicingRatios::class)
             ->years->toHaveLength(4)
             ->years->last()->year->toBe('2027');
+    });
+
+    it('still handles debt servicing ratio calculation if lending is null', function () {
+        $application = Application::factory()->withLoan()->create();
+
+        $scenario = CommercialScenario::factory()
+            ->for($application)
+            ->withEntity()
+            ->create();
+
+        $business = $scenario->commercialScenarioEntities->first()->business;
+
+        $scorecard = Calculator::factory()
+            ->financialScorecard()
+            ->for($application)
+            ->hasAttached($business)
+            ->create();
+
+        $periods = collect(['2025', '2026', '2027'])->map(function ($year) {
+            return new Period(
+                year: $year,
+                dataType: DataType::Draft,
+                numberOfMonths: '12',
+                operatingRevenue: Money::make(0),
+                costOfGoodsSold: Money::make(0),
+                netProfitBeforeTax: Money::make(0),
+                taxPaid: Money::make(0),
+                interestPaid: Money::make(0),
+                depreciationAmount: Money::make(0),
+                totalIncomeExpenseAdjustments: Money::make(0),
+                ownersSalaryAdjustments: Money::make(0),
+                dividends: Money::make(0),
+                lending: null,
+            );
+        });
+
+        $scorecard->input->periods->toCollection()->push(
+            ...$periods,
+        );
+
+        expect($this->action->__invoke($scenario, collect([$scorecard->input])))
+            ->toBeInstanceOf(DebtServicingRatios::class)
+            ->years->toHaveLength(4);
     });
 });

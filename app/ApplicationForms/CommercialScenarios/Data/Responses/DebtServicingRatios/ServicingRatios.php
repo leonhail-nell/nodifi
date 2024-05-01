@@ -34,11 +34,6 @@ class ServicingRatios extends Data
                     ServicingRatioData::EBITDAO_DEBT
                 ),
                 ServicingRatioData::from(
-                    $existingServicingRatios->map->debtServiceCover,
-                    $years,
-                    ServicingRatioData::SERVICE_DEBT
-                ),
-                ServicingRatioData::from(
                     $existingServicingRatios->map->interestCover,
                     $years,
                     ServicingRatioData::INTEREST_DEBT

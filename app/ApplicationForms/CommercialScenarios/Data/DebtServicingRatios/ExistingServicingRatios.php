@@ -10,7 +10,6 @@ class ExistingServicingRatios extends Data
 {
     public function __construct(
         public string $debtToEbitdao,
-        public string $debtServiceCover,
         public string $interestCover,
     ) {
     }
