@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatios;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\DebtServicingRatios;
+use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
 use App\Calculators\FinancialScorecard\Data\Lending;
 use App\Calculators\FinancialScorecard\Data\Period;
 use App\Calculators\FinancialScorecard\Enums\DataType;
 use App\Models\Application\Application;
+use App\Models\Application\Business;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
+use App\Models\Application\CommercialScenarioEntity;
 use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;
 
@@ -139,5 +142,19 @@ describe('the calculation of debt servicing ratios for the proposed scenario', f
         expect($this->action->__invoke($scenario, collect([$scorecard->input])))
             ->toBeInstanceOf(DebtServicingRatios::class)
             ->years->toHaveLength(4);
+    });
+
+    it('handles null business name', function () {
+        $entity = CommercialScenarioEntity::factory()
+            ->for(CommercialScenario::factory()
+                ->for(Application::factory())
+            )
+            ->for(Business::factory()->create([
+                'business_legal_name' => null,
+                'registered_business_name' => null,
+            ]))
+            ->create();
+
+        expect(ProposedCommitment::fromCommercialScenarioEntity($entity))->name->toBe('Business '.$entity->business->id);
     });
 });

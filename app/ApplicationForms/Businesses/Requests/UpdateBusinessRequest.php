@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Businesses\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
-use App\Nodifi\Enum\Kinds\Business as BusinessKind;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
-use App\Rules\AcceptedEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateBusinessRequest extends FormRequest implements HasOpenApiSchema
@@ -17,11 +15,6 @@ class UpdateBusinessRequest extends FormRequest implements HasOpenApiSchema
 
     public function rules()
     {
-        return [
-            ...Ruleset::business(),
-            'entityType' => [
-                new AcceptedEnum(BusinessKind::class),
-            ],
-        ];
+        return Ruleset::business();
     }
 }

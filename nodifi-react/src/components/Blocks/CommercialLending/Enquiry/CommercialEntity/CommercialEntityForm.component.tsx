@@ -10,6 +10,7 @@ import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions 
 import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { Autocomplete, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean }) => {
@@ -22,7 +23,11 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
 
   const entityType = watch('entityType');
 
+  const id = watch('id');
+
   const typeOptions = isTrust ? trustEntityTypeOptions : entityTypeOptions;
+
+  const canUpdateEntityType = useMemo(() => id.length === 0, [id]);
 
   return (
     <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -42,6 +47,7 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
+                  disabled={!canUpdateEntityType}
                   value={typeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.label === value.label}
                   options={typeOptions}

@@ -51,7 +51,7 @@ class Scorecard extends CalculatorInput
         $periods = $this->periods->toCollection()
             ->concat($scorecard->periods)
             ->groupBy('year')
-            ->sortKeysDesc()
+            ->sortKeys()
             ->take(4);
 
         return new static(

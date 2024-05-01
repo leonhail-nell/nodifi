@@ -7,6 +7,7 @@ namespace App\ApplicationForms\Enquiry\Actions;
 use App\ApplicationForms\Actions\SaveAddressForBusiness;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateBusinessData;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\Exceptions\ApplicationException;
 use App\Models\Application\Application;
@@ -21,7 +22,7 @@ class CreateOrUpdatePrimaryBorrower
     }
 
     public function __invoke(
-        UpdatePrimaryBorrowerRequest $request,
+        UpdatePrimaryBorrowerRequest|CreatePrimaryBorrowerRequest $request,
         Application $application,
         Business $business = null,
     ): Business {

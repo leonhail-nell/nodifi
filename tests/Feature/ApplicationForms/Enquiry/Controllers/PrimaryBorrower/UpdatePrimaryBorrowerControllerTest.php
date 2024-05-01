@@ -70,18 +70,6 @@ describe('the update primary borrower controller endpoint', function () {
             ->assertNotFound();
     });
 
-    it('fails when the entity type is null', function () {
-        patchJson(
-            route('api.v2.applications.forms.enquiry.business.update', [
-                'application' => $this->application->guid,
-                'business' => $this->primaryBorrower->id,
-            ]), [
-                'entityType' => null,
-            ], $this->authenticateAsActor()
-        )
-            ->assertBadRequest();
-    });
-
     it('updates a field on the business record and returns the updated record', function () {
         patchJson(
             route('api.v2.applications.forms.enquiry.business.update', [

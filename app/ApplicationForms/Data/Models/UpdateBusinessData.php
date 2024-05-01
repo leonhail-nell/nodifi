@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\RoleTree\Requests\AddBusinessToRoleTreeRequest;
 use App\ApplicationForms\RoleTree\Requests\AddSpvToRoleTreeRequest;
@@ -36,6 +37,31 @@ class UpdateBusinessData extends Data
     public static function fromUpdateBusinessRequest(
         UpdateBusinessRequest
         |UpdatePrimaryBorrowerRequest $request,
+    ): self {
+        return static::defaultOptional([
+            'business_legal_name' => $request->optional('legalEntityName'),
+            'abn_number' => $request->optional('abn'),
+            'acn_number' => $request->optional('acn'),
+            'registered_business_name' => $request->optional('businessName'),
+            'date_registered_abn' => $request->optional(
+                'abnRegistrationDate',
+                fn ($date) => Date::parse($date)
+            ),
+            'date_registered_gst' => $request->optional(
+                'gstRegistrationDate',
+                fn ($date) => Date::parse($date)
+            ),
+            'anzsic_code' => $request->optional(
+                'industry',
+                fn ($value) => AnzsicDescription::tryFromNull($value)?->toCode()
+            ),
+            'website' => $request->optional('website'),
+            'notes' => $request->optional('businessNotes'),
+        ]);
+    }
+
+    public static function fromCreateBusinessRequest(
+        CreatePrimaryBorrowerRequest $request,
     ): self {
         return static::defaultOptional([
             'kind_id' => $request->optional(

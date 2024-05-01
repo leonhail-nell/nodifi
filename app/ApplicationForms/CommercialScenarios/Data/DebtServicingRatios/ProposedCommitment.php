@@ -22,7 +22,7 @@ class ProposedCommitment extends Data
     public static function fromCommercialScenarioEntity(CommercialScenarioEntity $commercialScenarioEntity): self
     {
         return new static(
-            name: $commercialScenarioEntity->business->name,
+            name: $commercialScenarioEntity->business?->name ?: "Business {$commercialScenarioEntity->business->id}",
             facilities: $commercialScenarioEntity->facilities
         );
     }

@@ -78,11 +78,14 @@ class SyncReportData
 
     private function syncCalculators(?Data\FeasibilityData $FeasibilityData, Collection $calculators)
     {
-        return Data\CalculatorData::collection($calculators->map(fn ($calculator) => $FeasibilityData
-            ?->calculators
-            ->filter(fn ($b) => $b->id === $calculator->id)
-            ->first() ?: Data\CalculatorData::from($calculator)
-        ));
+        return Data\CalculatorData::collection($calculators
+            ->reject->isFinancialScorecard()
+            ->values()
+            ->map(fn ($calculator) => $FeasibilityData
+                ?->calculators
+                ->filter(fn ($b) => $b->id === $calculator->id)
+                ->first() ?: Data\CalculatorData::from($calculator)
+            ));
     }
 
     private function syncBusinessFeasibilities(CreditPaper $creditPaper, Collection $businesses): DataCollection

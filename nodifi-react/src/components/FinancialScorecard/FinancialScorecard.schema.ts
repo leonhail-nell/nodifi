@@ -114,7 +114,7 @@ export const financialScorecardFormSchema = z.object({
   numberOfPeriods: z.string(),
   periodType: z.nativeEnum(CalculatorsFinancialScorecardEnumsPeriodType),
   periods: z.array(periodFormSchema),
-  description: z.string().optional(),
+  description: z.string().optional().nullable(),
   toYear: z.string(),
 });
 

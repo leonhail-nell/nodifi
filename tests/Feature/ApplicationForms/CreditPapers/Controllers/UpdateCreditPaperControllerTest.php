@@ -284,13 +284,6 @@ describe(UpdateCreditPaperController::class, function () {
                                 'name' => 'Smith Scaffolding',
                                 'calculators' => [
                                     [
-                                        'id' => $this->application->calculators->get(0)->id,
-                                        'name' => 'Financial Scorecard',
-                                        'description' => 'description',
-                                        'createdAt' => '2023-04-01T00:00:00+00:00',
-                                        'enabled' => true,
-                                    ],
-                                    [
                                         'id' => $this->application->calculators->get(3)->id,
                                         'name' => 'Business Activity Statement',
                                         'description' => 'Outlines the previous two fiscal quarters.',
@@ -301,45 +294,6 @@ describe(UpdateCreditPaperController::class, function () {
                                         'id' => $this->application->calculators->get(4)->id,
                                         'name' => 'Property Development Funding Worksheet',
                                         'description' => 'A summary of Smith Scaffolding property investments.',
-                                        'createdAt' => '2023-04-01T00:00:00+00:00',
-                                        'enabled' => true,
-                                    ],
-                                ],
-                            ],
-                            [
-                                'id' => $this->application->businesses->get(1)->id,
-                                'name' => 'Smith Scaffolding HR',
-                                'calculators' => [
-                                    [
-                                        'id' => $this->application->calculators->get(1)->id,
-                                        'name' => 'Financial Scorecard',
-                                        'description' => 'description',
-                                        'createdAt' => '2023-04-01T00:00:00+00:00',
-                                        'enabled' => true,
-                                    ],
-                                ],
-                            ],
-                            [
-                                'id' => $this->application->businesses->get(2)->id,
-                                'name' => 'Smith Backup Scaffolding',
-                                'calculators' => [
-                                    [
-                                        'id' => $this->application->calculators->get(6)->id,
-                                        'name' => 'Financial Scorecard',
-                                        'description' => '',
-                                        'createdAt' => '2023-04-01T00:00:00+00:00',
-                                        'enabled' => true,
-                                    ],
-                                ],
-                            ],
-                            [
-                                'id' => $this->application->businesses->get(3)->id,
-                                'name' => 'Smith & Smith Scaffolding',
-                                'calculators' => [
-                                    [
-                                        'id' => $this->application->calculators->get(7)->id,
-                                        'name' => 'Financial Scorecard',
-                                        'description' => '',
                                         'createdAt' => '2023-04-01T00:00:00+00:00',
                                         'enabled' => true,
                                     ],

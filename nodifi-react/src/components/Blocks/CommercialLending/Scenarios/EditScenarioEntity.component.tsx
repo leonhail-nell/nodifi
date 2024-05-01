@@ -207,7 +207,7 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                     name={`facilities.${index}.product`}
                     render={({ field: { ref, onChange, value, ...field } }) => (
                       <Autocomplete
-                        id={'lender'}
+                        id={'product'}
                         onChange={(_, data) => {
                           onChange(data);
                         }}
@@ -238,8 +238,8 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                         onChange={(_, newValue) => {
                           if (newValue && newValue.created) {
                             onChange({
+                              ...newValue,
                               label: newValue.value,
-                              value: newValue.value,
                             });
                           } else {
                             onChange(newValue);
@@ -252,8 +252,9 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                     )}
                   />
                 </TableCell>
-                <TableCell>
+                <TableCell width={180}>
                   <CurrencyField
+                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.existingLoan`}
                     control={control}
@@ -261,8 +262,9 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                     placeholder={'0'}
                   />
                 </TableCell>
-                <TableCell>
+                <TableCell width={180}>
                   <CurrencyField
+                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.existingRepayment`}
                     control={control}
@@ -270,8 +272,9 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                     placeholder={'0'}
                   />
                 </TableCell>
-                <TableCell>
+                <TableCell width={180}>
                   <CurrencyField
+                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.proposedLoan`}
                     control={control}
@@ -279,8 +282,9 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                     placeholder={'0'}
                   />
                 </TableCell>
-                <TableCell>
+                <TableCell width={180}>
                   <CurrencyField
+                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.proposedRepayment`}
                     control={control}

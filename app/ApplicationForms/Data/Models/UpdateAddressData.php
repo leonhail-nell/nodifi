@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
+use App\ApplicationForms\Enquiry\Requests\CreatePrimaryBorrowerRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
 use App\ApplicationForms\Enquiry\Requests\UpdatePrimaryBorrowerRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
@@ -31,6 +32,7 @@ class UpdateAddressData extends Data
         UpdateBusinessRequest
         |AddBusinessToRoleTreeRequest
         |UpdatePrimaryBorrowerRequest
+        |CreatePrimaryBorrowerRequest
         |UpdateAddressRequest
         |AddSpvToRoleTreeRequest $request,
     ): self {

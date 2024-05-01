@@ -92,7 +92,7 @@ describe(UpdateBusinessController::class, function () {
             });
 
         expect($this->application->refresh()->businesses->first())
-            ->kind_type->toBe(Kinds\Business::trust())
+            ->kind_type->toBe(Kinds\Business::company())
             ->abn_number->toBe('19619419028')
             ->acn_number->toBe('619419028')
             ->business_legal_name->toBe('Bees Pty Ltd')
@@ -124,12 +124,32 @@ describe(UpdateBusinessController::class, function () {
         )
             ->assertBadRequest()
             ->assertValidationFields(
-                'entityType',
                 'industry',
                 'address.postcode',
                 'address.state',
                 'abnRegistrationDate',
                 'gstRegistrationDate'
             );
+    });
+
+    it('cannot update the entity type', function () {
+        patchJson(
+            uri: route('api.v2.applications.forms.businesses.update', [
+                'application' => $this->application->guid,
+                'business' => $this->application->businesses->first()->id,
+            ]),
+            data: [
+                'entityType' => Kinds\Business::trust()->value,
+            ],
+            headers: $this->authenticateAsActor()
+        )
+            ->assertOk();
+
+        expect($this->application
+            ->businesses
+            ->first()
+            ->refresh()
+            ->kind_type
+        )->toBe(Kinds\Business::company());
     });
 });
