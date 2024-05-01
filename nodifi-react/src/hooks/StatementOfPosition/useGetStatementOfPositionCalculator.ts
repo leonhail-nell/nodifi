@@ -111,9 +111,9 @@ export const transformStatementOfPositionCalculator = (
   );
 
   const investment = zipWith<AssetOrLiability, Form['investment'][number]>(
-    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank),
+    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper),
     data.input.liabilities.filter(
-      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
+      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans
     ),
     (asset, liability) => ({
       investmentsAndSuperannuation: {
