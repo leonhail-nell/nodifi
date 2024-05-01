@@ -6,6 +6,12 @@
     html {
         line-height: 1;
     }
+
+    ul,
+    ol {
+        padding-inline-start: 20px;
+        list-style: revert;
+    }
 }
 
 #app {
