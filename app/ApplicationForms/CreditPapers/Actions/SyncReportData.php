@@ -104,6 +104,7 @@ class SyncReportData
                 );
             })
             ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
+            ->values()
         );
     }
 
@@ -123,6 +124,7 @@ class SyncReportData
                 );
             })
             ->filter(fn (Data\FeasibilityData $feasibility) => filled($feasibility->calculators))
+            ->values()
         );
     }
 
