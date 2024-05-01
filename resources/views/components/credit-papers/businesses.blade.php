@@ -16,9 +16,10 @@
         <h2 id="toc-business-details-{{ $business->id }}">{{ $business->name ?: 'Business' }}</h2>
 
         @if ($details->details)
+            <strong>{{ $business->kind->name }}</strong><br />
+
             @if ($business->abn_number || $business->acn_number)
                 <p>
-                    <strong>{{ $business->kind->name }}</strong><br />
                     <span class="text-muted">
                         @if ($business->abn_number) ABN: {{ $business->abn_number }} @endif
                         @if ($business->abn_number || $business->acn_number) &nbsp; @endif
@@ -34,7 +35,7 @@
                     </div>
                 @endif
 
-                @if ($business->current_address)
+                @if ($business->current_address && $business->current_address->fullAddress())
                     <div class="col-12 mb-3">
                         <dt>Primary Business Location</dt>
                         <dd>{{ $business->current_address->fullAddress() }}</dd>
