@@ -33,6 +33,7 @@ export const MedicareIdInformation = () => {
               thousandSeparator={false}
               allowLeadingZeros
               maxAllowedLength={10}
+              leftAligned={true}
             />
           )}
         />
@@ -50,6 +51,7 @@ export const MedicareIdInformation = () => {
               id={'medicareCardPosition'}
               maxValue={9}
               error={error}
+              leftAligned={true}
             />
           )}
         />
