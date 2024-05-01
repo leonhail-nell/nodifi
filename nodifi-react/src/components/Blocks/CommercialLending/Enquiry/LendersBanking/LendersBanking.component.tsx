@@ -92,6 +92,7 @@ export const LendersBanking = () => {
                 control={control}
                 error={error}
                 maxValue={100}
+                suffix={'years'}
               />
             )}
           />
