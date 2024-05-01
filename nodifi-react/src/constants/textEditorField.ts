@@ -2,8 +2,10 @@ import { LinkMenuHandler } from '@/components/Forms/TextEditorField';
 import { typography } from '@/themes';
 import { TextEditorAlignOptions, TextEditorHeadingOptions } from '@/types';
 import { FormatAlignCenter, FormatAlignJustify, FormatAlignLeft, FormatAlignRight } from '@mui/icons-material';
+import BulletList from '@tiptap/extension-bullet-list';
 import Heading from '@tiptap/extension-heading';
 import Link from '@tiptap/extension-link';
+import OrderedList from '@tiptap/extension-ordered-list';
 import Paragraph from '@tiptap/extension-paragraph';
 import TextAlign from '@tiptap/extension-text-align';
 import Underline from '@tiptap/extension-underline';
@@ -58,6 +60,7 @@ export const TextEditorStyleOverrides = () => {
     `${key.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()}: ${value};`;
   const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
   const newLineMargin = 'margin: 14px 0;';
+  const listStyles = 'padding-inline-start: 20px; list-style: revert;';
 
   return [
     Paragraph.configure({
@@ -84,6 +87,18 @@ export const TextEditorStyleOverrides = () => {
         ];
       },
     }).configure({ levels: [1, 2, 3, 4, 5, 6] }),
+
+    OrderedList.configure({
+      HTMLAttributes: {
+        style: listStyles,
+      },
+    }),
+
+    BulletList.configure({
+      HTMLAttributes: {
+        style: listStyles,
+      },
+    }),
   ];
 };
 
@@ -91,6 +106,8 @@ export const TextEditorExtensions = [
   StarterKit.configure({
     paragraph: false,
     heading: false,
+    orderedList: false,
+    bulletList: false,
   }),
   Underline,
   TextAlign.configure({
