@@ -21,11 +21,7 @@ import {
   useWeightedAverageLeaseExpiryForm,
   useWeightedAverageLeaseExpiryFormExport,
 } from '@/hooks';
-import {
-  CalculatorsEnumsCalculatorType,
-  KeyOfCalculatorsEnumsCalculatorType,
-  TypeOfCalculatorsEnumsCalculatorType,
-} from '@/types/enums';
+import { CalculatorsEnumsCalculatorType, KeyOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { toPascalCase } from '@/utils';
 import { ReactNode, useMemo } from 'react';
 import { FormProvider } from 'react-hook-form';
@@ -71,7 +67,7 @@ export const FeasibilityTool = () => {
   const AvailableTools: Record<
     AvailableToolsType,
     {
-      title: TypeOfCalculatorsEnumsCalculatorType;
+      title: string;
       handleSave: () => void;
       Component: () => ReactNode;
     }
@@ -87,7 +83,7 @@ export const FeasibilityTool = () => {
         ),
       },
       ['BusinessActivityStatement']: {
-        title: CalculatorsEnumsCalculatorType.BusinessActivityStatement,
+        title: 'BAS Profit Calculator',
         handleSave: businessActivityStatementStore,
         Component: () => (
           <FormProvider {...businessActivityStatementMethods}>

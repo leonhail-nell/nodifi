@@ -25,7 +25,7 @@ import { z } from 'zod';
 export const financialScorecardCalculatorSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.FinancialScorecard),
   parties: z.array(partySchema),
-  input: financialScorecardFormSchema.nullable(),
+  input: financialScorecardFormSchema.optional().nullable(),
   aggregationMethod: z
     .enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual])
     .nullable(),

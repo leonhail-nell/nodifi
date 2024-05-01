@@ -16,6 +16,7 @@ use App\OpenApi\Contracts\HasOpenApiSchema;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
 class CalculatorData extends Data implements HasOpenApiSchema
 {
@@ -29,6 +30,7 @@ class CalculatorData extends Data implements HasOpenApiSchema
         public bool $isAggregable,
         public ?CalculatorInput $input,
         public bool $isForConsolidatedGroup,
+        #[TypeScriptType('string[]')]
         /** @var array<array-key, string> */
         public array $aggregateChildren,
         public ?FinancialAnalysisData $analysis = null,

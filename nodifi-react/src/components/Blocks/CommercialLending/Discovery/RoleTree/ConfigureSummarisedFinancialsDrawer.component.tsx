@@ -3,7 +3,8 @@ import { Modal } from '@/constants';
 import { useBusinesses, useModal, useSummarisedFinancialsForm } from '@/hooks';
 import { CalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Checkbox, FormControlLabel, Radio, RadioGroup, Stack, Typography } from '@mui/material';
-import { FormProvider, useFieldArray } from 'react-hook-form';
+import { useCallback } from 'react';
+import { FormProvider } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const ConfigureSummarisedFinancialsDrawer = () => {
@@ -12,14 +13,25 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
   const { data: businesses } = useBusinesses(application);
   const { methods, store } = useSummarisedFinancialsForm();
 
-  const { control, watch, register } = methods;
-
-  const { append, remove } = useFieldArray({
-    control,
-    name: 'businesses',
-  });
+  const { setValue, watch, register } = methods;
 
   const selectedMethod = watch('method');
+  const selectedBusinesses = watch('businesses');
+
+  const handleBusinessChange = useCallback(
+    (event: React.ChangeEvent<HTMLInputElement>) => {
+      if (selectedBusinesses.includes(event.target.value)) {
+        setValue(
+          'businesses',
+          selectedBusinesses.filter((id) => id !== event.target.value)
+        );
+      }
+
+      setValue('businesses', [...selectedBusinesses, event.target.value]);
+    },
+    [selectedBusinesses, setValue]
+  );
+
   return (
     <BaseDrawer
       title={'Configure Summarised Financials'}
@@ -55,6 +67,7 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
                         <Radio
                           id="Automatic"
                           value={CalculatorsEnumsAggregationMethod.Automatic}
+                          checked={selectedMethod === CalculatorsEnumsAggregationMethod.Automatic}
                           {...register('method')}
                         />
                       }
@@ -73,10 +86,16 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
 
                 <FieldWrapper
                   fieldId="manual"
+                  onChange={() => setValue('businesses', [])}
                   renderField={() => (
                     <FormControlLabel
                       control={
-                        <Radio id="Manual" value={CalculatorsEnumsAggregationMethod.Manual} {...register('method')} />
+                        <Radio
+                          id="Manual"
+                          value={CalculatorsEnumsAggregationMethod.Manual}
+                          checked={selectedMethod === CalculatorsEnumsAggregationMethod.Manual}
+                          {...register('method')}
+                        />
                       }
                       label={
                         <Stack>
@@ -100,7 +119,13 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
                 {businesses?.map((business, index) => (
                   <FormControlLabel
                     key={`${business.businessName}-${index}`}
-                    control={<Checkbox onChange={(checked) => (checked ? append(business) : remove(index))} />}
+                    control={
+                      <Checkbox
+                        value={business.financialScorecardId}
+                        checked={selectedBusinesses.includes(business.financialScorecardId)}
+                        onChange={handleBusinessChange}
+                      />
+                    }
                     label={
                       <Stack>
                         <Typography variant="body2">{business.legalEntityName}</Typography>

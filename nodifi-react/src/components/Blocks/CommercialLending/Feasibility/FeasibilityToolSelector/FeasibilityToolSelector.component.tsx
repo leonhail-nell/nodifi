@@ -15,7 +15,7 @@ export const FeasibilityToolSelector = ({
       },
       {
         id: 'basCalculator',
-        label: 'Business Activity Statement',
+        label: 'BAS Profit Calculator',
         value: 'business-activity-statement',
       },
       {
