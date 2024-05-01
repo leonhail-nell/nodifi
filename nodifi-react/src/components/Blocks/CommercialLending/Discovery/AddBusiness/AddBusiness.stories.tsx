@@ -1,4 +1,5 @@
 import { AddBusiness, CommercialEntitySchemaType } from '@/components';
+import { RoleTreeBusinessEntityDataFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -56,4 +57,8 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  args: {
+    existingBusinessOptions: RoleTreeBusinessEntityDataFactory.createMany(10),
+  },
+};

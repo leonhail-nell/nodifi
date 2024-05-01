@@ -82,10 +82,10 @@ export const AddBusiness = ({
                     <ListItemText
                       key={option.id}
                       primary={option.name}
+                      secondary={option.abn ? `${option.kind.name} • ABN: ${option.abn}` : `${option.kind.name}`}
                       primaryTypographyProps={{
                         variant: 'body1',
                       }}
-                      secondary={`• ABN: ${option.abn}`}
                       secondaryTypographyProps={{
                         variant: 'small',
                       }}
