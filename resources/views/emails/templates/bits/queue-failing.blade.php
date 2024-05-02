@@ -19,23 +19,26 @@
 					message: {{ $body['data']['error_message'] ?? 'N/A'  }}<br>
 					tenant: {{ $body['data']['domain'] }}
 				</p>
-				<h4>Application</h4>
-				<p>
-					id: {{ $body['data']['app_id'] }}<br>
-					guid: {{ $body['data']['app_guid'] }}
-				</p>
-				<h4>Application Owner</h4>
-				<p>
-					id: {{ $body['data']['app_owner_id'] }}<br>
-					username: {{ $body['data']['app_owner_username'] }}<br>
-					email: {{ $body['data']['app_owner_email'] }}
-				</p>
-				<h4>Application Submitter</h4>
-				<p>
-					id: {{ $body['data']['app_submitter_id'] }}<br>
-					username: {{ $body['data']['app_submitter_username'] }}<br>
-					email: {{ $body['data']['app_submitter_email'] }}
-				</p>
+				
+				@if($body['data']['app_id'])
+					<h4>Application</h4>
+					<p>
+						id: {{ $body['data']['app_id'] }}<br>
+						guid: {{ $body['data']['app_guid'] }}
+					</p>
+					<h4>Application Owner</h4>
+					<p>
+						id: {{ $body['data']['app_owner_id'] }}<br>
+						username: {{ $body['data']['app_owner_username'] }}<br>
+						email: {{ $body['data']['app_owner_email'] }}
+					</p>
+					<h4>Application Submitter</h4>
+					<p>
+						id: {{ $body['data']['app_submitter_id'] }}<br>
+						username: {{ $body['data']['app_submitter_username'] }}<br>
+						email: {{ $body['data']['app_submitter_email'] }}
+					</p>
+				@endif
 				<br />
 			@endif
 
