@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\ApplicationForms\CreditPapers\Controllers\GetCreditPapersController;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
+use App\Data\Transformers\DateTransformer;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
@@ -60,8 +61,8 @@ describe(GetCreditPapersController::class, function () {
                     ->name->toBe('')
                     ->isDraft->toBeTrue()
                     ->generatedAt->toBeNull()
-                    ->createdAt->toBe(Date::now()->format(DATE_ATOM))
-                    ->updatedAt->toBe(Date::now()->format(DATE_ATOM));
+                    ->createdAt->toBe(Date::now()->format(DateTransformer::FORMAT))
+                    ->updatedAt->toBe(Date::now()->format(DateTransformer::FORMAT));
 
                 expect($response)->toHaveDataStructure(CreditPaperData::class);
             });

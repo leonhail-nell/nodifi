@@ -9,7 +9,7 @@
     retail: { value: '40300.00', currency: '$40,300.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14

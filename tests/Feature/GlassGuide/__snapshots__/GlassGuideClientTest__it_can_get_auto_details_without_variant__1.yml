@@ -9,7 +9,7 @@
     retail: { value: '36400.00', currency: '$36,400.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
@@ -25,7 +25,7 @@
     retail: { value: '40300.00', currency: '$40,300.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
@@ -41,7 +41,7 @@
     retail: { value: '35300.00', currency: '$35,300.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
@@ -57,7 +57,7 @@
     retail: { value: '40100.00', currency: '$40,100.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
@@ -73,7 +73,7 @@
     retail: { value: '42400.00', currency: '$42,400.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
@@ -89,7 +89,7 @@
     retail: { value: '54900.00', currency: '$54,900.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14
@@ -105,7 +105,7 @@
     retail: { value: '45800.00', currency: '$45,800.00' }
     classCode: PAS
     className: 'PASSENGER VEHICLE'
-    releaseDate: '2021-02-01T00:00:00+11:00'
+    releaseDate: '2021-02-01'
     averageKilometers: 15
     averageKilometersFor: 3
     averageKilometersThen: 14

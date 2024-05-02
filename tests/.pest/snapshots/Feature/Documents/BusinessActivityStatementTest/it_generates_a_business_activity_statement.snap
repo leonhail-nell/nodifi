@@ -1,223 +1,37 @@
 {
-    "logoPath": null,
-    "name": "Company Name Pty Ltd",
-    "description": "Description ... Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc eu eros at urna consequat consectetur id vitae erat. Praesent eget diam non felis dignissim pellentesque vel nec tortor.",
-    "calculations": {
-        "quarterlyTotals": [
+    "logoPath": "",
+    "calculatorName": "Happy Hogan",
+    "input": {
+        "fiscalQuarters": [
             {
-                "endDate": "2024-01-01",
+                "endDate": "2023-06-30",
                 "totalSalesExGst": {
+                    "value": "1000000.00",
+                    "currency": "$1,000,000.00"
+                },
+                "gstOnSales": {
                     "value": "100000.00",
                     "currency": "$100,000.00"
                 },
-                "gstOnSales": {
+                "totalPurchasesExGst": {
+                    "value": "100000.00",
+                    "currency": "$100,000.00"
+                },
+                "gstOnPurchases": {
+                    "value": "10000.00",
+                    "currency": "$10,000.00"
+                },
+                "adjustments": {
                     "value": "1000.00",
                     "currency": "$1,000.00"
                 },
-                "salesIncGst": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                },
-                "totalPurchasesExGst": {
-                    "value": "200000.00",
-                    "currency": "$200,000.00"
-                },
-                "gstOnPurchases": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "purchasesIncGst": {
-                    "value": "199000.00",
-                    "currency": "$199,000.00"
-                },
-                "adjustments": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
                 "salariesAndWages": {
-                    "value": "40000.00",
-                    "currency": "$40,000.00"
-                },
-                "totalExpensesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "basProfit": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                }
-            },
-            {
-                "endDate": "2024-01-01",
-                "totalSalesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "gstOnSales": {
-                    "value": "1000.00",
-                    "currency": "$1,000.00"
-                },
-                "salesIncGst": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                },
-                "totalPurchasesExGst": {
-                    "value": "200000.00",
-                    "currency": "$200,000.00"
-                },
-                "gstOnPurchases": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "purchasesIncGst": {
-                    "value": "199000.00",
-                    "currency": "$199,000.00"
-                },
-                "adjustments": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "salariesAndWages": {
-                    "value": "40000.00",
-                    "currency": "$40,000.00"
-                },
-                "totalExpensesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "basProfit": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                }
-            },
-            {
-                "endDate": "2024-01-01",
-                "totalSalesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "gstOnSales": {
-                    "value": "1000.00",
-                    "currency": "$1,000.00"
-                },
-                "salesIncGst": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                },
-                "totalPurchasesExGst": {
-                    "value": "200000.00",
-                    "currency": "$200,000.00"
-                },
-                "gstOnPurchases": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "purchasesIncGst": {
-                    "value": "199000.00",
-                    "currency": "$199,000.00"
-                },
-                "adjustments": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "salariesAndWages": {
-                    "value": "40000.00",
-                    "currency": "$40,000.00"
-                },
-                "totalExpensesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "basProfit": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                }
-            },
-            {
-                "endDate": "2024-01-01",
-                "totalSalesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "gstOnSales": {
-                    "value": "1000.00",
-                    "currency": "$1,000.00"
-                },
-                "salesIncGst": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
-                },
-                "totalPurchasesExGst": {
-                    "value": "200000.00",
-                    "currency": "$200,000.00"
-                },
-                "gstOnPurchases": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "purchasesIncGst": {
-                    "value": "199000.00",
-                    "currency": "$199,000.00"
-                },
-                "adjustments": {
-                    "value": "2000.00",
-                    "currency": "$2,000.00"
-                },
-                "salariesAndWages": {
-                    "value": "40000.00",
-                    "currency": "$40,000.00"
-                },
-                "totalExpensesExGst": {
-                    "value": "100000.00",
-                    "currency": "$100,000.00"
-                },
-                "basProfit": {
-                    "value": "99000.00",
-                    "currency": "$99,000.00"
+                    "value": "250000.00",
+                    "currency": "$250,000.00"
                 }
             }
         ],
-        "totals": {
-            "totalSalesExGst": {
-                "value": "100000.00",
-                "currency": "$100,000.00"
-            },
-            "gstOnSales": {
-                "value": "1000.00",
-                "currency": "$1,000.00"
-            },
-            "salesIncGst": {
-                "value": "99000.00",
-                "currency": "$99,000.00"
-            },
-            "totalPurchasesExGst": {
-                "value": "200000.00",
-                "currency": "$200,000.00"
-            },
-            "gstOnPurchases": {
-                "value": "2000.00",
-                "currency": "$2,000.00"
-            },
-            "purchasesIncGst": {
-                "value": "199000.00",
-                "currency": "$199,000.00"
-            },
-            "adjustments": {
-                "value": "2000.00",
-                "currency": "$2,000.00"
-            },
-            "salariesAndWages": {
-                "value": "40000.00",
-                "currency": "$40,000.00"
-            },
-            "totalExpensesExGst": {
-                "value": "100000.00",
-                "currency": "$100,000.00"
-            },
-            "basProfit": {
-                "value": "99000.00",
-                "currency": "$99,000.00"
-            }
-        }
+        "name": "Happy Hogan",
+        "description": "This is a test of the ship's navigation computer."
     }
 }

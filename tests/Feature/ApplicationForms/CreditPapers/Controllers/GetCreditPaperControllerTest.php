@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\ApplicationForms\CreditPapers\Controllers\GetCreditPaperController;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
+use App\Data\Transformers\DateTransformer;
 use App\Models\Application\Application;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Date;
@@ -57,8 +58,8 @@ describe(GetCreditPaperController::class, function () {
                     ->name->toBe('Proposal for increasing overdraft facility.')
                     ->isDraft->toBeTrue()
                     ->generatedAt->toBeNull()
-                    ->createdAt->toBe(Date::now()->format(DATE_ATOM))
-                    ->updatedAt->toBe(Date::now()->format(DATE_ATOM));
+                    ->createdAt->toBe(Date::now()->format(DateTransformer::FORMAT))
+                    ->updatedAt->toBe(Date::now()->format(DateTransformer::FORMAT));
 
                 expect($response->json())->id->toBe($this->paper->id);
 
