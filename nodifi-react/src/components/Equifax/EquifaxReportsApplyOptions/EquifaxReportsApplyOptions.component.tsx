@@ -7,7 +7,11 @@ import {
   LayoutGridProps,
 } from '@/components';
 import { equifaxConsumerAccountTypeOptions } from '@/constants';
-import { EquifaxEnumsConsentAndReport, EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
+import {
+  EquifaxEnumsConsentAndReport,
+  EquifaxEnumsFormRequestPermissionType,
+  EquifaxEnumsInterfaceScoreCard,
+} from '@/types/enums';
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
 import { useCallback } from 'react';
@@ -36,6 +40,7 @@ export const EquifaxReportsApplyOptions = ({
 
   const scorecardId = watch('reportsApplyOptions.scorecardId');
   const consentAndReport = watch('reportsApplyOptions.consentAndReport');
+  const permissionType = watch('reportsApplyOptions.permissionType');
 
   const checkScorecard = useCallback(
     (name: string): boolean => {
@@ -146,7 +151,12 @@ export const EquifaxReportsApplyOptions = ({
             errorMessage={errors.reportsApplyOptions?.consentAndReport?.message}
             renderField={() => (
               <>
-                {Object.values(EquifaxEnumsConsentAndReport).map((option) => (
+                {[
+                  EquifaxEnumsConsentAndReport.Default,
+                  permissionType === EquifaxEnumsFormRequestPermissionType.Consumer
+                    ? EquifaxEnumsConsentAndReport.ConsumerCommercial
+                    : EquifaxEnumsConsentAndReport.CommercialConsumer,
+                ].map((option) => (
                   <Controller
                     name={`reportsApplyOptions.consentAndReport`}
                     control={control}
