@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\Observers\Application\LoanObserver;
 use Flat3\Lodata\Attributes\LodataRelationship;
@@ -21,6 +22,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
+/**
+ * @property-read \App\Nodifi\Money\Money $total_commissions
+ */
 #[ObservedBy(LoanObserver::class)]
 class Loan extends Model
 {
@@ -414,5 +418,12 @@ class Loan extends Model
             ->childParts
             ->filter->isSpecialPurposeVehicle()
             ->isNotEmpty();
+    }
+
+    protected function totalCommissions(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make($this->actual_broker_commission_inc_gst)->plus(Money::make($this->actual_broker_fee))->toFloat()
+        );
     }
 }

@@ -30,8 +30,8 @@ it('syncs application information to an opportunity', function () {
             'method' => 'PATCH',
             'body' => [
                 'Lender__c' => 'ANZ',
-                'Amount' => 5673.23,
-                'NetAmountFinanced__c' => 36113.0,
+                'Amount' => 6673.23,
+                'NetAmountFinanced__c' => 36123.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => '2024-02-28',
@@ -53,6 +53,7 @@ it('syncs application information to an opportunity', function () {
 
     $application->loan->forceFill([
         'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_broker_fee' => 1000,
         'actual_lender_id' => $lender->id,
         'actual_term_months' => 72,
         'actual_balloon' => 999.99,
@@ -110,8 +111,8 @@ it('syncs application information to an opportunity with no settlement date', fu
             'method' => 'PATCH',
             'body' => [
                 'Lender__c' => 'ANZ',
-                'Amount' => 5673.23,
-                'NetAmountFinanced__c' => 36113.0,
+                'Amount' => 6673.23,
+                'NetAmountFinanced__c' => 36123.0,
                 'StageName' => 'Draft',
                 'SubStage__c' => 'Active',
                 'SettlementDate__c' => null,
@@ -133,6 +134,7 @@ it('syncs application information to an opportunity with no settlement date', fu
 
     $application->loan->forceFill([
         'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_broker_fee' => 1000,
         'actual_lender_id' => $lender->id,
         'actual_term_months' => 60,
         'actual_balloon' => null,

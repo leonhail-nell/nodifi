@@ -318,6 +318,36 @@ it('checks for a consolidated group when there is one', function () {
         ->childParts->first()->metadata->consolidatedGroupName->toBe('My Consolidated Group');
 });
 
+it('correctly gets total commissions', function () {
+    $loan = Loan::factory()->for(Application::factory())->create([
+        'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_broker_fee' => 1000,
+    ]);
+
+    expect($loan->total_commissions)
+        ->toBeFloat()
+        ->toBe(6673.23);
+});
+
+it('updates total commissions if related fields are updated', function () {
+    $loan = Loan::factory()->for(Application::factory())->create([
+        'actual_broker_commission_inc_gst' => 5673.23,
+        'actual_broker_fee' => 1000,
+    ]);
+
+    expect($loan->total_commissions)
+        ->toBeFloat()
+        ->toBe(6673.23);
+
+    $loan->update([
+        'actual_broker_fee' => 1500,
+    ]);
+
+    expect($loan->refresh()->total_commissions)
+        ->toBeFloat()
+        ->toBe(7173.23);
+});
+
 dataset('totalAmountFinancedProvider', function () {
     yield 'null' => [null, 1000];
     yield 'zero' => [0, 1000];

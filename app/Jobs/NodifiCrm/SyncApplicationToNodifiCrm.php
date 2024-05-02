@@ -40,7 +40,7 @@ class SyncApplicationToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'method' => 'PATCH',
             'body' => [
                 'Lender__c' => $this->application->loan?->actualLender?->name,
-                'Amount' => $this->application->loan?->actual_broker_commission_inc_gst,
+                'Amount' => $this->application->loan?->total_commissions,
                 'NetAmountFinanced__c' => $this->application->loan?->actual_naf,
                 'StageName' => $this->application->status?->value,
                 'SubStage__c' => $this->application->stage?->value,
