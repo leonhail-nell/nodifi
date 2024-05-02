@@ -1,5 +1,8 @@
 <section id="toc-calculator-{{ $calculatorId }}" class="tool-bas-profit-calculator page-break">
     <div class="section-header section-header-tool">
+        @if ($logoPath)
+            <img class="width-auto" style="height: 40px; margin-bottom: 24px;" src="{{ $logoPath }}" />
+        @endif
         <h2>Business Activity Statement Profit Calculator</h2>
         <p>{{ $calculatorName }}</p>
     </div>

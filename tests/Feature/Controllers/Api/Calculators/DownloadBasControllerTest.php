@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\Calculators;
-
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -46,7 +44,10 @@ it('returns a download response', function () {
         ])
         ->assertOk()
         ->assertDownload();
-});
+})->skip(
+    conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
+    message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
+);
 
 it('validates bas input data', function ($payload, $fields) {
     Passport::actingAs($this->resolveActor('user'));

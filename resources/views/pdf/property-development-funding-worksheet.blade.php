@@ -10,7 +10,7 @@
     <x-credit-papers.property-development-funding-worksheet
         :input="$input"
         :calculatorName="$calculatorName"
-        :calculatorId="$id"
+        calculatorId="standalone-pdf"
         :logoPath="$logoPath"
     />
 </body>

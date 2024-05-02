@@ -12,18 +12,14 @@ use App\Documents\Enums\PdfGenerator;
 class PropertyDevelopmentFundingWorksheet implements Document, CanGeneratePdf
 {
     public function __construct(
-        private string $calculatorName,
-        private ?string $logoPath,
         private Input $input,
+        private ?string $logoPath,
     ) {
     }
 
     public function name(): string
     {
-        return sprintf(
-            'Property Development Funding Worksheet for %s',
-            $this->calculatorName
-        );
+        return "Property Development Funding Worksheet for {$this->input->calculatorName}";
     }
 
     public function pdfTemplate(): string
@@ -35,7 +31,7 @@ class PropertyDevelopmentFundingWorksheet implements Document, CanGeneratePdf
     {
         return [
             'logoPath' => $this->logoPath ?: '',
-            'calculatorName' => $this->calculatorName,
+            'calculatorName' => $this->input->calculatorName,
             'input' => $this->input,
             'id' => 'standalone',
         ];

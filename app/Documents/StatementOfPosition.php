@@ -20,10 +20,7 @@ class StatementOfPosition implements Document, CanGeneratePdf
 
     public function name(): string
     {
-        return sprintf(
-            'Statement of Position for %s',
-            $this->name
-        );
+        return "Statement of Position for {$this->name}";
     }
 
     public function pdfTemplate(): string

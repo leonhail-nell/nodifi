@@ -12,7 +12,6 @@ use App\Documents\Enums\PdfGenerator;
 class WeightedAverageLeaseExpiry implements Document, CanGeneratePdf
 {
     public function __construct(
-        private string $name,
         private ?string $logoPath,
         private Input $input,
     ) {
@@ -20,7 +19,7 @@ class WeightedAverageLeaseExpiry implements Document, CanGeneratePdf
 
     public function name(): string
     {
-        return "Weighted Average Lease Expiry for {$this->name}";
+        return "Weighted Average Lease Expiry for {$this->input->name}";
     }
 
     public function pdfTemplate(): string
@@ -32,7 +31,7 @@ class WeightedAverageLeaseExpiry implements Document, CanGeneratePdf
     {
         return [
             'logoPath' => $this->logoPath ?: '',
-            'calculatorName' => $this->name,
+            'calculatorName' => $this->input->name,
             'input' => $this->input,
             'id' => 'standalone',
         ];
