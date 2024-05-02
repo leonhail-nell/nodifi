@@ -17,6 +17,7 @@ import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,
   EquifaxEnumsFormRequestCountryCodeType,
+  EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsInterfaceScoreCard,
 } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -41,6 +42,7 @@ export const EquifaxNewApplyReportPage = () => {
       reportsApplyOptions: {
         accountTypeCode: 'AL',
         consentAndReport: [],
+        permissionType: EquifaxEnumsFormRequestPermissionType.Consumer,
         scorecardId: [
           EquifaxEnumsInterfaceScoreCard.OneScore,
           EquifaxEnumsInterfaceScoreCard.Comprehensive,
@@ -49,6 +51,19 @@ export const EquifaxNewApplyReportPage = () => {
       },
       reportRequestDetails: {
         reportMethod: EquifaxReportMethodEnum.PersonalDetails,
+        currentAddress: {
+          placeId: '',
+          streetNumber: '',
+          streetName: '',
+          streetType: '',
+          suburb: '',
+          state: '',
+          postcode: '',
+          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
+          unitNumber: '',
+          type: EquifaxEnumsAddressType.Current,
+          fullAddress: '',
+        },
         previousAddress: {
           placeId: '',
           streetNumber: '',
