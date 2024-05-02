@@ -71,9 +71,8 @@ export const useFinancialScorecardForm = () => {
             aggregationMethod: data?.aggregationMethod,
             input: {
               selectedBusiness:
-                data?.parties?.at(0) || data?.isAggregable
-                  ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group' }
-                  : undefined,
+                data?.parties?.at(0) ??
+                (data?.isAggregable ? { id: '', kind: { id: '', name: '' }, name: 'Consolidated Group' } : undefined),
               businessId: data?.parties?.at(0)?.id || data?.id,
               businessName: data?.parties?.at(0)?.name || '',
               numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
