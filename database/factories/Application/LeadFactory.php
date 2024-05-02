@@ -58,6 +58,13 @@ class LeadFactory extends Factory
         ]);
     }
 
+    public function nodifiCrm()
+    {
+        return $this->state(fn () => [
+            'form' => (string) Form::nodifiCRM(),
+        ]);
+    }
+
     public function scenario()
     {
         return $this->state(fn () => [

@@ -32,7 +32,6 @@ it('pushes a lead into salesforce', function () {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'PreferredLoanAmount__c' => null,
                 'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
                 'NodifiIntroducer__c' => '885043203943370752',
                 'NodifiIntroducerGroup__c' => '885043016017580032',
@@ -68,5 +67,19 @@ it('pushes a lead into salesforce', function () {
         'person_1_last_name' => 'Ruecker',
         'person_1_mobile' => '0400000000',
         'application_id' => $application->id,
+    ]);
+});
+
+it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldNotHaveBeenCalled();
+    });
+
+    Lead::factory()->nodifiCrm()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => '0400000000',
     ]);
 });

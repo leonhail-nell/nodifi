@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Jobs\NodifiCrm;
 
+use App\Enums\YesNo;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\Lead;
+use App\Nodifi\Enum\Values\Form;
 use Exception;
+use GuzzleHttp\Exception\ClientException;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -25,6 +28,10 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
     public function handle(Client $salesforce): void
     {
+        if ($this->lead->form === Form::nodifiCRM()) {
+            return;
+        }
+
         if (! $this->lead->application) {
             return;
         }
@@ -38,12 +45,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             $this->lead->refresh();
         }
 
-        $data = [
+        $data = array_filter([
             'BrokerGroupId__c' => $this->lead->application->group->id,
-            'ApplicationType__c' => $this->lead->application_type,
+            'ApplicationType__c' => $this->lead->application_type->value,
             'LoanType__c' => $this->lead->loan_type,
             'Email' => $this->lead->person_1_email,
-            'FinanceForBusinessUse__c' => $this->lead->finance_for_business_purposes,
+            'FinanceForBusinessUse__c' => $this->lead->finance_for_business_purposes ?: YesNo::No->value,
             'IndividualEmail__c' => $this->lead->person_1_email,
             'FirstName' => $this->lead->person_1_first_name,
             'LastName' => $this->lead->person_1_last_name,
@@ -58,17 +65,19 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'NodifiIntroducerGroup__c' => (string) $this->lead->application->group_id,
             'NodifiIntroducerName__c' => $this->lead->application->owner->name,
             'NodifiIntroducerEmail__c' => $this->lead->application->owner->email,
-        ];
+        ]);
 
         try {
-            $salesforce->sobjects('Lead', [
+            $response = $salesforce->sobjects('Lead', [
                 'method' => 'POST',
                 'body' => $data,
             ]);
+            Log::info('Lead Pushed to NodifiCRM', ['response' => $response]);
         } catch (Exception $e) {
             Log::error('Error pushing lead to NodifiCrm', [
                 'data' => $data,
                 'message' => $e->getMessage(),
+                'response' => $e instanceof ClientException ? $e->getResponse()->getBody() : '',
             ]);
         }
     }

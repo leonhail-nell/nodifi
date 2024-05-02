@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Lodata\Models as Lodata;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LeadType;
@@ -80,6 +81,10 @@ it('correctly identifies the lead type', function (
 
     EnumAssertions::assertSameEnum(LeadType::$leadType(), $lead->lead_type);
 })->with('leadTypeProvider');
+
+it('sets the lead form is using the odata model', function () {
+    expect(Lodata\Lead::create())->form->toBe(Form::nodifiCRM());
+});
 
 dataset('leadOpportunityLoanTypeProvider', function () {
     return [
