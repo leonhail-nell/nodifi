@@ -1,8 +1,8 @@
-export const getPersonPrimaryLabel = (option: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData) => {
+export const getPersonPrimaryLabel = (option: App.ApplicationForms.Data.Responses.PersonData) => {
   return option.name.length > 0 ? option.name : `Person ${option.id}`;
 };
 
-export const getPersonSecondaryLabel = (option: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData) => {
+export const getPersonSecondaryLabel = (option: App.ApplicationForms.Data.Responses.PersonData) => {
   const additional = Object.entries(option).map((e) => {
     switch (e[0]) {
       case 'email':
@@ -18,7 +18,7 @@ export const getPersonSecondaryLabel = (option: App.ApplicationForms.RoleTree.Da
   return additional.filter((n) => n).length > 0 ? `${additional.filter((n) => n).join(' • ')}` : null;
 };
 
-export const handlePersonOption = (option: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData) => {
+export const handlePersonOption = (option: App.ApplicationForms.Data.Responses.PersonData) => {
   const primary = getPersonPrimaryLabel(option);
   const secondary = getPersonSecondaryLabel(option);
   return secondary ? `${primary} - ${secondary}` : primary;

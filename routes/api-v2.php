@@ -4,18 +4,8 @@ use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
-use App\ApplicationForms\Enquiry\Controllers\GetCommercialEntitiesController;
+use App\ApplicationForms\Enquiry\Controllers as Enquiry;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
-use App\ApplicationForms\Enquiry\Controllers\GetEnquiryController;
-use App\ApplicationForms\Enquiry\Controllers\KeyContacts\CreateKeyContactController;
-use App\ApplicationForms\Enquiry\Controllers\KeyContacts\DeleteKeyContactController;
-use App\ApplicationForms\Enquiry\Controllers\KeyContacts\GetKeyContactController;
-use App\ApplicationForms\Enquiry\Controllers\KeyContacts\UpdateKeyContactController;
-use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\ChangePrimaryBorrowerController;
-use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\CreatePrimaryBorrowerController;
-use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\GetPrimaryBorrowerController;
-use App\ApplicationForms\Enquiry\Controllers\PrimaryBorrower\UpdatePrimaryBorrowerController;
-use App\ApplicationForms\Enquiry\Controllers\UpdateEnquiryController;
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
@@ -157,22 +147,23 @@ Route::middleware([
                 });
 
                 Route::prefix('enquiry')->name('enquiry.')->group(function () {
-                    Route::get('/', GetEnquiryController::class)->name('index');
-                    Route::patch('/', UpdateEnquiryController::class)->name('update');
-                    Route::get('/commercial-entities', GetCommercialEntitiesController::class)->name('commercial-entities');
+                    Route::get('/', Enquiry\GetEnquiryController::class)->name('index');
+                    Route::patch('/', Enquiry\UpdateEnquiryController::class)->name('update');
+                    Route::get('/commercial-entities', Enquiry\GetCommercialEntitiesController::class)->name('commercial-entities');
+                    Route::get('/people', Enquiry\GetPeopleController::class)->name('people');
 
                     Route::prefix('key-contacts')->name('key-contacts.')->group(function () {
-                        Route::post('/', CreateKeyContactController::class)->name('store');
-                        Route::get('{person:id}', GetKeyContactController::class)->name('show');
-                        Route::patch('{person:id}', UpdateKeyContactController::class)->name('update');
-                        Route::delete('{person:id}', DeleteKeyContactController::class)->name('destroy');
+                        Route::post('/', Enquiry\KeyContacts\CreateKeyContactController::class)->name('store');
+                        Route::get('{person:id}', Enquiry\KeyContacts\GetKeyContactController::class)->name('show');
+                        Route::patch('{person:id}', Enquiry\KeyContacts\UpdateKeyContactController::class)->name('update');
+                        Route::delete('{person:id}', Enquiry\KeyContacts\DeleteKeyContactController::class)->name('destroy');
                     });
 
                     Route::prefix('business')->name('business.')->group(function () {
-                        Route::post('/', CreatePrimaryBorrowerController::class)->name('store');
-                        Route::get('{business:id}', GetPrimaryBorrowerController::class)->name('show');
-                        Route::patch('{business:id}', UpdatePrimaryBorrowerController::class)->name('update');
-                        Route::patch('{business:id}/make-primary', ChangePrimaryBorrowerController::class)->name('make-primary');
+                        Route::post('/', Enquiry\PrimaryBorrower\CreatePrimaryBorrowerController::class)->name('store');
+                        Route::get('{business:id}', Enquiry\PrimaryBorrower\GetPrimaryBorrowerController::class)->name('show');
+                        Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryBorrowerController::class)->name('update');
+                        Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
                     });
                 });
 

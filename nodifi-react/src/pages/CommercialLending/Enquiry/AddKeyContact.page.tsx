@@ -9,7 +9,7 @@ import {
   PageTitle,
   addPersonSchema,
 } from '@/components';
-import { useAddKeyContact, usePeople } from '@/hooks';
+import { useAddKeyContact, useEnquiryPeople } from '@/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -19,7 +19,7 @@ export const AddKeyContact = () => {
   const { application } = useParams();
   const navigate = useNavigate();
   const addKeyContact = useAddKeyContact();
-  const { data: getExistingPeople } = usePeople(application);
+  const { data: getExistingPeople } = useEnquiryPeople(application);
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),

@@ -7,38 +7,27 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '@/utils';
-import {
-  Autocomplete,
-  ListItem,
-  ListItemText,
-  Stack,
-  TextField,
-  ToggleButton,
-  Typography,
-  createFilterOptions,
-} from '@mui/material';
+import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export interface PersonAddProps {
   showRoleField?: boolean;
-  existingPeople?: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData[];
+  existingPeople?: App.ApplicationForms.Data.Responses.PersonData[];
 }
 
-const ExistingContactOption = memo(
-  ({ option }: { option: App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData }) => {
-    return (
-      <ListItemText
-        key={option.id}
-        primary={getPersonPrimaryLabel(option)}
-        secondary={getPersonSecondaryLabel(option)}
-        secondaryTypographyProps={{
-          variant: 'small',
-        }}
-      />
-    );
-  }
-);
+const ExistingContactOption = memo(({ option }: { option: App.ApplicationForms.Data.Responses.PersonData }) => {
+  return (
+    <ListItemText
+      key={option.id}
+      primary={getPersonPrimaryLabel(option)}
+      secondary={getPersonSecondaryLabel(option)}
+      secondaryTypographyProps={{
+        variant: 'small',
+      }}
+    />
+  );
+});
 
 export const AddPerson = ({ showRoleField = false, existingPeople = [] }: PersonAddProps) => {
   const {
@@ -50,8 +39,6 @@ export const AddPerson = ({ showRoleField = false, existingPeople = [] }: Person
   } = useFormContext<AddPersonSchemaType>();
 
   const selectExisting = watch('selectExisting');
-
-  const filter = createFilterOptions<App.ApplicationForms.RoleTree.Data.Responses.PersonEntityData>();
 
   return (
     <LayoutGrid rowSpacing={1} breakPoints={{ xs: 12 }}>
@@ -87,7 +74,6 @@ export const AddPerson = ({ showRoleField = false, existingPeople = [] }: Person
                   </ListItem>
                 )}
                 options={existingPeople}
-                filterOptions={(options, params) => filter(options, params)}
                 renderInput={(params) => <TextField {...params} error={error} />}
               />
             )}
