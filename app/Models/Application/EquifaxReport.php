@@ -10,11 +10,16 @@ use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application\Builders\EquifaxReportBuilder;
 use App\Models\Model;
+use App\Nodifi\Money\Money;
 use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property \App\Nodifi\Money\Money|null $price
+ */
 class EquifaxReport extends Model
 {
     use HasFactory;
@@ -45,6 +50,7 @@ class EquifaxReport extends Model
         'first_name' => 'string',
         'last_name' => 'string',
         'pdf_path' => 'string',
+        'form_request' => 'encrypted:array',
     ];
 
     public function user(): BelongsTo
@@ -60,5 +66,13 @@ class EquifaxReport extends Model
     public function newEloquentBuilder($query)
     {
         return new EquifaxReportBuilder($query);
+    }
+
+    protected function price(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => is_null($value) ? $value : Money::make($value / 100),
+            set: fn (Money|null $value) => is_null($value) ? $value : $value->getMinorAmount()->toInt(),
+        );
     }
 }

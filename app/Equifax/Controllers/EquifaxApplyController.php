@@ -6,6 +6,7 @@ namespace App\Equifax\Controllers;
 
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
@@ -31,13 +32,11 @@ class EquifaxApplyController extends Controller
         $equifaxReport = $request->user()->equifaxReports()->create([
             'group_id' => $request->user()->default_group_id,
             'status' => Status::Pending,
-            'report_type' => ReportType::Apply,
-            'account_type' => $request->input('accountTypeCode'),
-            'enquiry_amount' => $request->float('enquiryAmount'),
-            'file_number' => $request->input('fileNumber'),
-            'first_name' => $request->input('firstGivenName'),
-            'last_name' => $request->input('familyName'),
-            'current_address' => $request->input('fullCurrentAddress'),
+            'report_type' => $report = ReportType::fromPermissionType(
+                $request->enum('permissionType', PermissionType::class)
+            ),
+            'price' => $report->toProduct()->price(),
+            'form_request' => $request->validated(),
         ]);
 
         SubmitEquifaxApply::dispatch($equifaxReport, EquifaxApplyData::from($request->merge([

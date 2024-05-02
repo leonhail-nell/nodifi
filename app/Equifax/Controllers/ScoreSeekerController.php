@@ -6,8 +6,6 @@ namespace App\Equifax\Controllers;
 
 use App\Equifax\Data\EquifaxReportData;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
-use App\Equifax\Enums\FormRequest\PermissionType;
-use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\Requests\ScoreSeekerFormRequest;
@@ -32,16 +30,10 @@ class ScoreSeekerController extends Controller
 
         $equifaxReport = $request->user()->equifaxReports()->create([
             'group_id' => $request->user()->default_group_id,
-            'report_type' => ReportType::ScoreSeeker,
+            'report_type' => $report = ReportType::ScoreSeeker,
             'status' => Status::Pending,
-            'score_seeker_report_type' => $request->enum('reportType', ScoreSeekerReportType::class),
-            'account_type' => $request->input('accountTypeCode'),
-            'enquiry_amount' => $request->input('enquiryAmount'),
-            'file_number' => $request->input('fileNumber'),
-            'permission_type' => $request->enum('permissionType', PermissionType::class),
-            'first_name' => $request->input('firstGivenName'),
-            'last_name' => $request->input('familyName'),
-            'current_address' => $request->input('fullCurrentAddress'),
+            'price' => $report->toProduct()->price(),
+            'form_request' => $request->validated(),
         ]);
 
         SubmitScoreSeeker::dispatch($equifaxReport, ScoreSeekerData::from($request->merge([

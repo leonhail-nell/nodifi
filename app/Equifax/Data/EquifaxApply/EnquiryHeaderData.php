@@ -8,6 +8,7 @@ use App\Data\Data;
 use App\Equifax\Data\EquifaxApply\Mapper\EquifaxApplyCaseMapper;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\DataLevel;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\PermissionTypeCode;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\MapOutputName;
@@ -28,9 +29,10 @@ class EnquiryHeaderData extends Data
 
     public static function prepareForPipeline(Collection $properties): Collection
     {
-        $properties['permissionTypeCode'] = ConsentAndReport::fromCollection($properties->only('consentAndReport'))->toCode();
+        $properties['permissionTypeCode'] = ConsentAndReport::fromCollection($properties->only('consentAndReport'))
+            ->toCode(PermissionType::from($properties['permissionType']));
         $properties['productDataLevelCode'] = DataLevel::Comprehensive;
-        $properties['requestedScores'] = ScorecardIdData::from($properties->only('scorecardId', 'consentAndReport'));
+        $properties['requestedScores'] = ScorecardIdData::from($properties->only('scorecardId', 'consentAndReport', 'permissionType'));
 
         return $properties;
     }

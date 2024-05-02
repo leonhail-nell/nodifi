@@ -8,6 +8,7 @@ use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
@@ -31,6 +32,7 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                     'postcode' => '2011',
                     'countryCode' => CountryCodeType::Australia->value,
                     'type' => AddressType::Current->value,
+                    'placeId' => '12ADFSE',
                 ],
                 'previousAddress' => [
                     'unitNumber' => '1',
@@ -51,12 +53,14 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                     InterfaceScoreCard::Comprehensive->value,
                 ],
                 'consentAndReport' => [
-                    ConsentAndReport::Consumer->value,
+                    ConsentAndReport::Default->value,
                 ],
                 'fileNumber' => null,
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500,
-                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
+                'permissionType' => PermissionType::Consumer->value,
+                'userId' => '1',
+                'reportMethod' => 'Personal Details',
             ], $attributes));
 
         $this->setMethod('POST');

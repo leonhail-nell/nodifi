@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Data\ScoreSeeker\Responses;
 
 use App\Data\Data;
+use App\Data\FullAddress;
 use App\Equifax\Data\AccountType;
 use App\Equifax\Data\CommercialAccountType;
 use App\Equifax\Data\ConsumerAccountType;
@@ -33,18 +34,18 @@ class ScoreSeekerData extends Data
     public static function fromModel(EquifaxReport $equifax): self
     {
         return new static(
-            reportType: $equifax->score_seeker_report_type,
-            accountType: match ($equifax->permission_type) {
-                PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->account_type ?? ''),
-                PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->account_type ?? ''),
+            reportType: ScoreSeekerReportType::from($equifax->form_request['scoreSeekerReportType']),
+            accountType: match (PermissionType::from($equifax->form_request['permissionType'])) {
+                PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->form_request['accountType'] ?? ''),
+                PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->form_request['accountType'] ?? ''),
             },
-            enquiryAmount: Money::make($equifax->enquiry_amount),
-            fileNumber: (string) $equifax->file_number,
+            enquiryAmount: Money::make($equifax->form_request['enquiryAmount']),
+            fileNumber: (string) $equifax->form_request['fileNumber'],
             user: $equifax->user->username,
             dateCreated: $equifax->created_at,
             scorecard: ScorecardData::from($equifax->response),
-            fullName: Str::of("{$equifax->first_name} {$equifax->last_name}")->squish()->toString(),
-            currentAddress: (string) $equifax->current_address,
+            fullName: Str::of("{$equifax->form_request['firstGivenName']} {$equifax->form_request['familyName']}")->squish()->toString(),
+            currentAddress: (string) FullAddress::from($equifax->form_request['currentAddress'] ?? []),
         );
     }
 }

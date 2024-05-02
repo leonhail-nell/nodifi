@@ -22,8 +22,6 @@ it('returns failed data correctly', function (
         'id' => '896943654378926080',
         'equifax_id' => '6461-4102-7247',
         'response' => $this->xmlFixture("equifax/errors/{$xmlPath}"),
-        'first_name' => 'Anne',
-        'last_name' => 'Hunt',
         'created_at' => '2024-03-25 12:46:00',
     ]);
 

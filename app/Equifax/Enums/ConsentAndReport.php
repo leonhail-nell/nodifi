@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Enums;
 
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -13,15 +14,42 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum ConsentAndReport: string
 {
-    case Consumer = 'I have obtained written consent to access this individuals credit file on their behalf';
+    case Default = 'I have obtained written consent to access this individuals credit file on their behalf';
 
     case ConsumerCommercial = 'Consent obtained to include consumer and commercial data';
 
-    public function toCode(): PermissionTypeCode
+    case CommercialConsumer = 'Consent obtained to include commercial and consumer data';
+
+    public function toCode(PermissionType $permissionType): PermissionTypeCode
+    {
+        if ($permissionType === PermissionType::Commercial) {
+            return match ($this) {
+                self::CommercialConsumer => PermissionTypeCode::CommercialConsumer,
+                default => PermissionTypeCode::Commercial
+            };
+        }
+
+        return match ($this) {
+            self::ConsumerCommercial => PermissionTypeCode::ConsumerCommercial,
+            default => PermissionTypeCode::Consumer
+        };
+    }
+
+    /**
+     * @return \App\Equifax\Enums\InterfaceScoreCard[]
+     */
+    public function toCommercialScorecard(): array
     {
         return match ($this) {
-            self::Consumer => PermissionTypeCode::Consumer,
-            self::ConsumerCommercial => PermissionTypeCode::ConsumerCommercial,
+            self::CommercialConsumer => [
+                InterfaceScoreCard::Negative->value,
+                InterfaceScoreCard::Veda->value,
+                InterfaceScoreCard::Comprehensive->value,
+            ],
+            default => [
+                InterfaceScoreCard::Negative->value,
+                InterfaceScoreCard::Veda->value,
+            ]
         };
     }
 
@@ -30,10 +58,10 @@ enum ConsentAndReport: string
      */
     public static function fromCollection(Collection $collection): self
     {
-        if (in_array(self::ConsumerCommercial->value, $collection['consentAndReport'])) {
-            return self::ConsumerCommercial;
-        }
-
-        return self::Consumer;
+        return match (true) {
+            in_array(self::CommercialConsumer->value, $collection['consentAndReport']) => self::CommercialConsumer,
+            in_array(self::ConsumerCommercial->value, $collection['consentAndReport']) => self::ConsumerCommercial,
+            default => self::Default,
+        };
     }
 }

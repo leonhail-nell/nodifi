@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Enums\ConsentAndReport;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\Enums\Product;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
@@ -18,8 +20,8 @@ use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
-use Tests\TenantedTestCase;
 
+use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
@@ -171,5 +173,94 @@ it('handles unsupported scorecard error', function () {
         'equifax_id' => '240326-FA8C4-BE851',
     ]))
         ->request->not->toBeNull()
+        ->response->not->toBeNull();
+});
+
+it('returns request fields correctly', function () {
+    Date::setTestNow('2024-03-27 03:00:48');
+    Bus::fake(SubmitEquifaxApply::class);
+
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response'),
+    ]);
+
+    $request = new FakeEquifaxApplyRequest([
+        'user' => $this->user,
+        'otherGivenName' => 'Doe',
+        'dateOfBirth' => '1970-01-26',
+        'employerName' => 'Company HR',
+        'driversLicenceNumber' => '123ABC',
+    ]);
+
+    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+        $this->authenticateAs($this->user)
+    )->assertCreated();
+
+    expect(Arr::except(
+        $body = $response->json(), ['id']
+    ))
+        ->toMatchSnapshot()
+        ->and($body)
+        ->id->toBe($body['id'])
+        ->formRequest->toBeArray()
+        ->success->toBeNull()
+        ->failure->toBeNull()
+        ->equifaxId->toBeNull();
+
+    $equifaxRecord = EquifaxReport::find($body['id']);
+
+    expect($equifaxRecord)
+        ->price->toEqual(Product::EquifaxApply->price())
+        ->and($equifaxRecord->form_request)
+        ->otherGivenName->toBe('Doe')
+        ->driversLicenceNumber->toBe('123ABC')
+        ->dateOfBirth->toBe('1970-01-26')
+        ->employerName->toBe('Company HR')
+        ->consentAndReport->toBeArray()
+        ->scorecardId->toBeArray()
+        ->currentAddress->toBeArray()
+        ->previousAddress->toBeArray()
+        ->previousAddress->unitNumber->toBe('1');
+
+    Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
+        return $job->report->id === $body['id']
+            && $job->data->request->enquiryHeader->operatorId === '5'
+            && $job->data->request->enquiryHeader->clientReference === $body['id'];
+    });
+});
+
+it('can submit a commercial consumer apply to Equifax', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/commercial-consumer-apply-response'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-consumer-previous-enquiry-response'),
+    ]);
+
+    $request = new FakeEquifaxApplyRequest([
+        'permissionType' => PermissionType::Commercial->value,
+        'consentAndReport' => [
+            ConsentAndReport::Default->value,
+            ConsentAndReport::CommercialConsumer->value,
+        ],
+    ]);
+
+    $report = $this->user->equifaxReports()->create([
+        'group_id' => $this->user->default_group_id,
+        'report_type' => ReportType::CommercialApply,
+        'status' => Status::Pending,
+        'request' => null,
+        'response' => null,
+        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
+    ]);
+
+    SubmitEquifaxApply::dispatch($report, EquifaxApplyData::from($request->merge([
+        'clientReference' => $report->id,
+        'operatorId' => '1',
+    ])));
+
+    expect($report->refresh())
+        ->request->not->toBeNull()
+        ->equifax_id->toBe('240409-0DA6B-45DBA')
+        ->status->toBe(Status::Complete)
+        ->pdf_path->toBe('equifax/apply/240409-0DA6B-45DBA.pdf')
         ->response->not->toBeNull();
 });

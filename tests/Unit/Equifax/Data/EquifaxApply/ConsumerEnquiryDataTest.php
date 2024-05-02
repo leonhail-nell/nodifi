@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Data\EquifaxApply\ConsumerEnquiryData;
+use App\Equifax\Data\Enquiry\ConsumerEnquiryData;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Nodifi\Money\Money;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;

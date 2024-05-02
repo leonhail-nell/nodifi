@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Equifax\Data\Enquiry\ConsumerEnquiryData;
 use App\Equifax\Data\EquifaxApply\BureauReferenceData;
-use App\Equifax\Data\EquifaxApply\ConsumerEnquiryData;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
 use Tests\TenantedTestCase;
 

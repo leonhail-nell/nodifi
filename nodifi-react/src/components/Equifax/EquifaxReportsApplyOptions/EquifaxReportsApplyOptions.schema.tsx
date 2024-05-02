@@ -7,7 +7,7 @@ export const EquifaxReportsApplyOptionsSchema = z.object({
   scorecardId: z.array(z.string()).min(1, { message: 'Please select atleast 1 scorecard.' }),
   consentAndReport: z.array(z.string()).refine(
     (value) => {
-      return value.includes(EquifaxEnumsConsentAndReport.Consumer);
+      return value.includes(EquifaxEnumsConsentAndReport.Default);
     },
     {
       message: 'Please accept the written consent to access',

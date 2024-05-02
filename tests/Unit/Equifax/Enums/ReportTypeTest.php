@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\ReportType;
 use Tests\TenantedTestCase;
 
@@ -18,4 +19,14 @@ it('returns proper enum value for report type', function (
 })->with([
     [ReportType::PpsrSearch, 'PPSR Search'],
     [ReportType::ScoreSeeker, 'Score Seeker'],
+]);
+
+it('identifies report type of equifax apply', function (
+    PermissionType $permissionType,
+    $expected,
+) {
+    expect(ReportType::fromPermissionType($permissionType))->toBe($expected);
+})->with([
+    [PermissionType::Consumer, ReportType::Apply],
+    [PermissionType::Commercial, ReportType::CommercialApply],
 ]);

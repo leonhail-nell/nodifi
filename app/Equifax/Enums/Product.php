@@ -37,10 +37,10 @@ enum Product: string
         return match ($this) {
             self::ScoreSeeker => Money::make(2.37),
             self::EquifaxApply => Money::make(7.95),
-            self::EquifaxCommercialApply => null,
-            self::CompanyFileCurrent => null,
-            self::CompanyFileComprehensive => null,
-            self::PPSRSearch => null,
+            self::EquifaxCommercialApply => Money::make(14.99),
+            self::CompanyFileCurrent => Money::make(21.99),
+            self::CompanyFileComprehensive => Money::make(33.99),
+            self::PPSRSearch => Money::make(9.99),
         };
     }
 }

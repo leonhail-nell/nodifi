@@ -40,6 +40,6 @@ it('returns null price', function () {
         ->tap(function ($response) {
             expect($response->json())
                 ->{2}->title->toBe(Product::EquifaxCommercialApply->value)
-                ->{2}->price->toBeNull();
+                ->{2}->price->not->toBeNull();
         });
 });

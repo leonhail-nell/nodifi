@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application\EquifaxReport;
@@ -70,8 +73,15 @@ it('returns specific equifax report data for enabled user', function () {
         'user_id' => $actor->id,
         'group_id' => $actor->defaultGroup->id,
         'status' => Status::Complete,
-        'first_name' => 'John Equi',
-        'last_name' => 'Fox',
+        'form_request' => [
+            'scoreSeekerReportType' => ScoreSeekerReportType::Behavioural->value,
+            'firstGivenName' => 'John Equi',
+            'familyName' => 'Fox',
+            'permissionType' => PermissionType::ConsumerCommercial->value,
+            'accountType' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+            'enquiryAmount' => 1500,
+            'fileNumber' => 12345,
+        ],
     ]);
 
     getJson(

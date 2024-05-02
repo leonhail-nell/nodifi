@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Enums;
 
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
@@ -20,5 +21,27 @@ enum ReportType: string
 
     case PpsrSearch = 'PPSR Search';
 
-    case CompanyExtract = 'Company Extract';
+    case CompanyFileCurrent = 'Company File Current';
+
+    case CompanyFileComprehensive = 'Company File Comprehensive';
+
+    public function toProduct(): Product
+    {
+        return match ($this) {
+            self::CommercialApply => Product::EquifaxCommercialApply,
+            self::Apply => Product::EquifaxApply,
+            self::PpsrSearch => Product::PPSRSearch,
+            self::CompanyFileCurrent => Product::CompanyFileCurrent,
+            self::CompanyFileComprehensive => Product::CompanyFileComprehensive,
+            default => Product::ScoreSeeker,
+        };
+    }
+
+    public static function fromPermissionType(PermissionType $permissionType): self
+    {
+        return match ($permissionType) {
+            PermissionType::Commercial => self::CommercialApply,
+            default => self::Apply,
+        };
+    }
 }

@@ -17,11 +17,17 @@ enum PermissionType: string
 
     case CommercialConsumer = 'Commercial + Consumer';
 
+    case Commercial = 'Commercial';
+
+    case Consumer = 'Consumer';
+
     public function toCode(): PermissionTypeCode
     {
         return match ($this) {
             self::ConsumerCommercial => PermissionTypeCode::ConsumerCommercial,
             self::CommercialConsumer => PermissionTypeCode::CommercialConsumer,
+            self::Commercial => PermissionTypeCode::Commercial,
+            default => PermissionTypeCode::Consumer
         };
     }
 }

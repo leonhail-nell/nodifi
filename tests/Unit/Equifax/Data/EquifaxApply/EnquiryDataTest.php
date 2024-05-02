@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Data\EquifaxApply\ConsumerEnquiryData;
+use App\Equifax\Data\Enquiry\ConsumerEnquiryData;
 use App\Equifax\Data\EquifaxApply\EnquiryData;
 use App\Equifax\Data\EquifaxApply\IndividualData;
 use App\Equifax\Enums\ConsumerAccountTypeCode;

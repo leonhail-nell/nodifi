@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\Status;
 use App\Models\Application\EquifaxReport;
@@ -25,12 +26,26 @@ it('returns the completed score seeker data correctly', function () {
         'user_id' => $actor->id,
         'group_id' => $actor->defaultGroup->id,
         'status' => Status::Complete,
-        'enquiry_amount' => 1500,
-        'file_number' => 'SBehRef01',
+        'form_request' => [
+            'scoreSeekerReportType' => ScoreSeekerReportType::Behavioural->value,
+            'firstGivenName' => 'John Equi',
+            'familyName' => 'Fox',
+            'permissionType' => PermissionType::ConsumerCommercial->value,
+            'accountType' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+            'enquiryAmount' => 1500,
+            'fileNumber' => 'SBehRef01',
+            'currentAddress' => [
+                'unitNumber' => '12',
+                'streetNumber' => '4',
+                'streetName' => 'Hunstman',
+                'streetType' => 'CTR',
+                'suburb' => 'Pyrmont',
+                'state' => 'NSW',
+                'countryCode' => 'AU',
+                'postcode' => '2011',
+            ],
+        ],
         'response' => $this->xmlFixture('equifax/multiple-score-responses'),
-        'first_name' => 'Anne',
-        'last_name' => 'Hunt',
-        'current_address' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
     ]);
 
     expect($dto = ScoreSeekerData::from($equifaxReport))
@@ -43,6 +58,6 @@ it('returns the completed score seeker data correctly', function () {
         ->scorecard->not->toBeEmpty()
         ->scorecard->equifaxId->toBe('171128-V3M2L-000DY')
         ->scorecard->scores->toHaveCount(3)
-        ->fullName->toBe('Anne Hunt')
+        ->fullName->toBe('John Equi Fox')
         ->currentAddress->toBe('12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011');
 });

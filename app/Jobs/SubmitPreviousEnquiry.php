@@ -39,21 +39,23 @@ class SubmitPreviousEnquiry implements ShouldQueue
 
             $this->ensureFilePathExists($filePath, base64_decode($response->data->binaryId));
 
-            $this->equifaxReport->update([
+            $this->equifaxReport->fill([
                 'status' => Status::Complete,
                 'pdf_path' => $filePath,
             ]);
         } catch (RequestException $e) {
-            $this->equifaxReport->update([
+            $this->equifaxReport->fill([
                 'status' => Status::Failed,
                 'response' => $e->getResponse(),
             ]);
         } catch (EquifaxClientException $e) {
-            $this->equifaxReport->update([
+            $this->equifaxReport->fill([
                 'status' => Status::Failed,
                 'response' => $e->getResponse(),
             ]);
         }
+
+        $this->equifaxReport->save();
     }
 
     public static function ensureFilePathExists($filePath, $fileContents)

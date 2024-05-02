@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
+use App\Data\FullAddress;
 use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreData;
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
@@ -17,6 +18,7 @@ use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
+use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
 
 class EquifaxReportData extends Data implements HasOpenApiSchema
 {
@@ -29,6 +31,8 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         public string $description,
         public Status $status,
         public ?string $equifaxId,
+        #[LiteralTypeScriptType('Array<string>')]
+        public array $formRequest,
         /** @var array<string, string> */
         public ?array $links,
         public CarbonImmutable $createdAt,
@@ -39,17 +43,21 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
 
     public static function fromModel(Models\EquifaxReport $equifax): self
     {
+        $formRequest = $equifax->form_request;
+        $fullName = Str::of("{$formRequest['firstGivenName']} {$formRequest['familyName']}")->squish()->toString();
+        $address = (string) FullAddress::from($formRequest['currentAddress'] ?? []);
+
         return new static(
             id: $equifax->id,
-            fullName: Str::of("{$equifax->first_name} {$equifax->last_name}")->squish()->toString(),
+            fullName: $fullName,
             reportType: $equifax->report_type,
-            description: vsprintf('%s %s%s', [
-                $equifax->first_name,
-                $equifax->last_name,
-                filled($equifax->current_address) ? sprintf(' - %s', $equifax->current_address) : null,
+            description: vsprintf('%s%s', [
+                $fullName,
+                filled($address) ? sprintf(' - %s', $address) : null,
             ]),
             status: $equifax->status ?: Status::Pending,
             equifaxId: $equifax->equifax_id,
+            formRequest: $formRequest ?: [],
             links: [
                 'pdf' => $equifax->pdf_path ? static::fileUrl($equifax->pdf_path, 10) : null,
             ],
@@ -86,26 +94,55 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
             $builder->body('equifaxId')->example('240324-D72E8-10111');
             $builder->body('success')->example(json_encode([
                 'reportType' => 'Behavioural',
-                'accountType' => [
-                    'code' => 'BF',
-                ],
-                'enquiryAmount' => [
-                    'value' => '1500.00',
-                    'currency' => '$1,500.00',
-                ],
-                'fileNumber' => 'test file',
                 'user' => 'test user',
                 'dateCreated' => '2024-03-24T16:23:24+10:30',
-                'scorecard' => [
-                    'equifaxId' => '240324-D72E8-10111',
-                    'scores' => [
-                        'scoreCardId' => 'Comprehensive',
-                        'riskOdd' => '0.66',
-                        'score' => '140',
+                'formRequest' => [
+                    'fullName' => 'Applicant Name',
+                    'firstGivenName' => 'Maria',
+                    'familyName' => 'Joe',
+                    'otherGivenName' => 'John',
+                    'driversLicenceNumber' => '123ABC',
+                    'gender' => 'Male',
+                    'dateOfBirth' => '2000-01-01',
+                    'employerName' => 'Company Name',
+                    'consentAndReport' => 'Test content',
+                    'currentAddress' => [
+                        'unitNumber' => '12',
+                        'streetNumber' => '4',
+                        'streetName' => 'Hunstman',
+                        'streetType' => 'Ctr',
+                        'suburb' => 'Pyrmont',
+                        'state' => 'NSW',
+                        'postcode' => '2011',
+                        'countryCode' => 'AU',
                     ],
+                    'previousAddress' => [
+                        'unitNumber' => '12',
+                        'streetNumber' => '4',
+                        'streetName' => 'Hunstman',
+                        'streetType' => 'Ctr',
+                        'suburb' => 'Pyrmont',
+                        'state' => 'NSW',
+                        'postcode' => '2011',
+                        'countryCode' => 'AU',
+                    ],
+                    'scorecard' => [
+                        'equifaxId' => '240324-D72E8-10111',
+                        'scores' => [
+                            'scoreCardId' => 'Comprehensive',
+                            'riskOdd' => '0.66',
+                            'score' => '140',
+                        ],
+                    ],
+                    'accountType' => [
+                        'code' => 'BF',
+                    ],
+                    'enquiryAmount' => [
+                        'value' => '1500.00',
+                        'currency' => '$1,500.00',
+                    ],
+                    'fileNumber' => 'test file',
                 ],
-                'fullName' => 'Applicant Name',
-                'address' => 'Sample address',
             ]));
             $builder->body('failure')->example(json_encode([
                 'title' => 'Invalid Request',

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\InterfaceScoreCard;
+use App\Equifax\Enums\Product;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\ScoreSeekerRequest;
@@ -19,8 +20,8 @@ use Laravel\Passport\Passport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeScoreSeekerRequest;
-use Tests\TenantedTestCase;
 
+use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class)
@@ -89,6 +90,9 @@ it('returns the score seeker correctly', function () {
             && $job->data->request->enquiryHeader->operatorId === '5'
             && $job->data->request->enquiryHeader->clientReference === $body['id'];
     });
+
+    expect(EquifaxReport::find($body['id']))
+        ->price->toEqual(Product::ScoreSeeker->price());
 });
 
 it('stores the returned score seeker response', function () {
@@ -241,5 +245,55 @@ it('allows internal user', function () {
 
     Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($response) {
         return $job->report->id === $response->json()['id'];
+    });
+});
+
+it('returns request fields correctly', function () {
+    Date::setTestNow('2024-03-01 03:00:48');
+    Bus::fake(SubmitScoreSeeker::class);
+
+    Saloon::fake([
+        ScoreSeekerRequest::class => MockResponse::fixture('equifax/scoreseeker-response'),
+    ]);
+
+    $request = new FakeScoreSeekerRequest([
+        'user' => $this->user,
+        'otherGivenName' => 'Doe',
+        'dateOfBirth' => '1970-01-26',
+        'employerName' => 'Company HR',
+        'driversLicenceNumber' => '123ABC',
+    ]);
+
+    $response = postJson(route('api.v2.equifax-reports.score-seeker'), $request->all(),
+        $this->authenticateAs($this->user)
+    )->assertCreated();
+
+    expect(Arr::except(
+        $body = $response->json(), ['id']
+    ))
+        ->toMatchSnapshot()
+        ->and($body)
+        ->id->toBe($body['id'])
+        ->formRequest->toBeArray()
+        ->success->toBeNull()
+        ->failure->toBeNull()
+        ->equifaxId->toBeNull();
+
+    $equifaxRecord = EquifaxReport::find($body['id']);
+
+    expect($equifaxRecord->form_request)
+        ->otherGivenName->toBe('Doe')
+        ->driversLicenceNumber->toBe('123ABC')
+        ->dateOfBirth->toBe('1970-01-26')
+        ->employerName->toBe('Company HR')
+        ->scorecardId->toBeArray()
+        ->currentAddress->toBeArray()
+        ->previousAddress->toBeArray()
+        ->previousAddress->unitNumber->toBe('1');
+
+    Bus::assertDispatched(function (SubmitScoreSeeker $job) use ($body) {
+        return $job->report->id === $body['id']
+            && $job->data->request->enquiryHeader->operatorId === '5'
+            && $job->data->request->enquiryHeader->clientReference === $body['id'];
     });
 });

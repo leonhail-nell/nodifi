@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
@@ -26,7 +27,6 @@ it('returns the equifax apply response correctly', function () {
     $request = new EquifaxApplyRequest(
         EquifaxApplyData::from(new FakeEquifaxApplyRequest([
             'operatorId' => '1',
-            'operatorName' => 'testing.admin',
             'clientReference' => '123',
         ])),
     );
@@ -41,13 +41,12 @@ it('ensures matches the equifax apply xml request', function (
     InterfaceScoreCard $scorecardId,
 ) {
     $consent = match ($consentAndReport) {
-        ConsentAndReport::Consumer->name => ConsentAndReport::Consumer->value,
         ConsentAndReport::ConsumerCommercial->name => ConsentAndReport::ConsumerCommercial->value,
+        'Consumer' => ConsentAndReport::Default->value,
     };
 
     $request = new FakeEquifaxApplyRequest([
         'operatorId' => '1',
-        'operatorName' => 'testing.admin',
         'clientReference' => '123',
         'consentAndReport' => [$consent],
         'scorecardId' => [
@@ -60,10 +59,10 @@ it('ensures matches the equifax apply xml request', function (
     )->body()->toMatchSnapshot();
 })->with([
     'Consumer' => [
-        ConsentAndReport::Consumer->name,
+        'Consumer',
         InterfaceScoreCard::Comprehensive,
     ],
-    'Consumer Commercial' => [
+    'ConsumerCommercial' => [
         ConsentAndReport::ConsumerCommercial->name,
         InterfaceScoreCard::Comprehensive,
     ],
@@ -85,7 +84,6 @@ it('throws an error if score card id is not supported', function () {
             InterfaceScoreCard::Veda->value,
         ],
         'operatorId' => '1',
-        'operatorName' => 'testing.admin',
         'clientReference' => '123',
         'driversLicenceNumber' => 'DL8518',
         'dateOfBirth' => '1987-05-04',
@@ -109,17 +107,17 @@ it('can submit to equifax apply with file number', function () {
             'firstGivenName' => 'Ruth',
             'otherGivenName' => null,
             'operatorId' => '1',
-            'operatorName' => 'testing.admin',
             'clientReference' => '123',
             'fileNumber' => '203220818',
             'scorecardId' => [
                 InterfaceScoreCard::Comprehensive->value,
             ],
             'consentAndReport' => [
-                ConsentAndReport::Consumer->value,
+                ConsentAndReport::Default->value,
             ],
             'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
             'enquiryAmount' => 1500,
+            'permissionType' => PermissionType::Consumer->value,
         ])),
     );
 
@@ -135,7 +133,6 @@ it('throws error if file is banned', function () {
     $request = (new EquifaxApplyRequest(
         EquifaxApplyData::from(new FakeEquifaxApplyRequest([
             'operatorId' => '1',
-            'operatorName' => 'testing.admin',
             'clientReference' => '123',
             'fileNumber' => '168893508',
         ])),

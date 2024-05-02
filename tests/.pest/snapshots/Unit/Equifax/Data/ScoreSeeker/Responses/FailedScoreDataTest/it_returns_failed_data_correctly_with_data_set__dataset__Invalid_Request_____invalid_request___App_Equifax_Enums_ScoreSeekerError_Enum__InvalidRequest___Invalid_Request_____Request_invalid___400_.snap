@@ -5,6 +5,25 @@
     "description": "Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",
     "status": "Failed",
     "equifaxId": "6461-4102-7247",
+    "formRequest": {
+        "scoreSeekerReportType": "Behavioural",
+        "accountType": "BF",
+        "enquiryAmount": 1500,
+        "fileNumber": "SBehRef01",
+        "permissionType": "Consumer + Commercial",
+        "firstGivenName": "Anne",
+        "familyName": "Hunt",
+        "currentAddress": {
+            "unitNumber": "12",
+            "streetNumber": "4",
+            "streetName": "Hunstman",
+            "streetType": "CTR",
+            "suburb": "Pyrmont",
+            "state": "NSW",
+            "countryCode": "AU",
+            "postcode": "2011"
+        }
+    },
     "links": {
         "pdf": null
     },

@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace App\Equifax\Data\EquifaxApply;
 
 use App\Data\Data;
+use App\Equifax\Data\Enquiry\CommercialEnquiryData;
+use App\Equifax\Data\Enquiry\ConsumerEnquiryData;
+use App\Equifax\Data\Enquiry\EnquiryData as BaseEnquiryData;
 use App\Equifax\Data\EquifaxApply\Mapper\EquifaxApplyCaseMapper;
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
 use Spatie\LaravelData\Attributes\MapOutputName;
 use Spatie\LaravelData\Attributes\WithoutValidation;
@@ -17,7 +21,7 @@ class EnquiryData extends Data
         #[WithoutValidation]
         public IndividualData $individual,
         #[WithoutValidation]
-        public ConsumerEnquiryData $enquiry,
+        public BaseEnquiryData $enquiry,
     ) {
     }
 
@@ -25,7 +29,10 @@ class EnquiryData extends Data
     {
         return new static(
             individual: IndividualData::from($request),
-            enquiry: ConsumerEnquiryData::from($request),
+            enquiry: match ($request->enum('permissionType', PermissionType::class)) {
+                PermissionType::Consumer => ConsumerEnquiryData::from($request),
+                PermissionType::Commercial => CommercialEnquiryData::from($request),
+            }
         );
     }
 }

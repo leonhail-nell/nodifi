@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Equifax\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
-use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
@@ -49,6 +48,11 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
                 'array',
             ],
             ...Ruleset::address('currentAddress.'),
+            'currentAddress.unitNumber' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
             'currentAddress.streetType' => [
                 'nullable',
                 Rule::enum(StreetType::class),
@@ -144,12 +148,5 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
                 ),
             ],
         ];
-    }
-
-    protected function passedValidation()
-    {
-        $this->merge([
-            'fullCurrentAddress' => (string) FullAddress::from($this),
-        ]);
     }
 }

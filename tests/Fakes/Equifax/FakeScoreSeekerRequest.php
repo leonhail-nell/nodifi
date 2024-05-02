@@ -34,6 +34,7 @@ class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
                     'postcode' => '2011',
                     'countryCode' => CountryCodeType::Australia->value,
                     'type' => AddressType::Current->value,
+                    'placeId' => 'ASCR34',
                 ],
                 'previousAddress' => [
                     'unitNumber' => '1',
@@ -59,9 +60,7 @@ class FakeScoreSeekerRequest extends ScoreSeekerFormRequest
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => '1500',
                 'userId' => '1',
-                'fullCurrentAddress' => '12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
                 'operatorId' => '1',
-                'operatorName' => 'testing.admin',
             ], $attributes));
 
         $this->setMethod('POST');

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Data;
 
-use App\Equifax\Requests\EquifaxApplyFormRequest;
-use App\Equifax\Requests\ScoreSeekerFormRequest;
 use App\Models\Application as Models;
 use Illuminate\Support\Str;
 use Stringable;
@@ -37,17 +35,17 @@ class FullAddress extends Data implements Stringable
         );
     }
 
-    public static function fromFormRequest(ScoreSeekerFormRequest|EquifaxApplyFormRequest $request)
+    public static function fromArray(array $address): static
     {
         return new static(
-            unitNumber: $request->input('currentAddress.unitNumber'),
-            streetNumber: $request->input('currentAddress.streetNumber'),
-            streetName: $request->input('currentAddress.streetName'),
-            streetType: $request->input('currentAddress.streetType'),
-            suburb: $request->input('currentAddress.suburb'),
-            state: $request->input('currentAddress.state'),
-            postcode: $request->input('currentAddress.postcode'),
-            country: $request->input('currentAddress.countryCode'),
+            unitNumber: $address['unitNumber'] ?? null,
+            streetNumber: $address['streetNumber'] ?? null,
+            streetName: $address['streetName'] ?? null,
+            streetType: $address['streetType'] ?? null,
+            suburb: $address['suburb'] ?? null,
+            state: $address['state'] ?? null,
+            postcode: $address['postcode'] ?? null,
+            country: $address['countryCode'] ?? null,
         );
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Equifax\Enums;
 
+use App\Equifax\Enums\FormRequest\PermissionType;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Illuminate\Support\Collection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -29,11 +30,31 @@ enum EquifaxApplyScorecardId: string
 
     case ConsumerCommercialVeda = 'VS_1.1_XY_NR';
 
-    public static function resolvePermissionType(InterfaceScoreCard $scorecard, ConsentAndReport $consentAndReport): self
-    {
+    case CommercialNegative = 'CCAI_2.0_Y_NR';
+
+    case CommercialVeda = 'VS_1.1_Y_NR';
+
+    case CommercialConsumerComprehensive = 'CCAI_2.0_YX_CR';
+
+    case CommercialConsumerNegative = 'CCAI_2.0_YX_NR';
+
+    case CommercialConsumerVeda = 'VS_1.1_YX_NR';
+
+    public static function resolvePermissionType(
+        InterfaceScoreCard $scorecard,
+        ConsentAndReport $consentAndReport,
+        PermissionType $permissionType,
+    ): self {
+        if ($permissionType === PermissionType::Commercial) {
+            return match ($consentAndReport) {
+                ConsentAndReport::CommercialConsumer => self::resolveCommercialConsumerFromScorecard($scorecard),
+                default => self::resolveCommercialFromScorecard($scorecard)
+            };
+        }
+
         return match ($consentAndReport) {
             ConsentAndReport::ConsumerCommercial => self::resolveConsumerCommercialFromScorecard($scorecard),
-            ConsentAndReport::Consumer => self::resolveConsumerFromScorecard($scorecard),
+            default => self::resolveConsumerFromScorecard($scorecard)
         };
     }
 
@@ -57,6 +78,23 @@ enum EquifaxApplyScorecardId: string
         };
     }
 
+    protected static function resolveCommercialConsumerFromScorecard(InterfaceScoreCard $scorecard): self
+    {
+        return match ($scorecard) {
+            InterfaceScoreCard::Comprehensive => self::CommercialConsumerComprehensive,
+            InterfaceScoreCard::Negative => self::CommercialConsumerNegative,
+            InterfaceScoreCard::Veda => self::CommercialConsumerVeda,
+        };
+    }
+
+    protected static function resolveCommercialFromScorecard(InterfaceScoreCard $scorecard): self
+    {
+        return match ($scorecard) {
+            InterfaceScoreCard::Negative => self::CommercialNegative,
+            InterfaceScoreCard::Veda => self::CommercialVeda,
+        };
+    }
+
     public function toInterfaceScoreCard(): InterfaceScoreCard
     {
         return match ($this) {
@@ -67,6 +105,11 @@ enum EquifaxApplyScorecardId: string
             self::ConsumerNegative => InterfaceScoreCard::Negative,
             self::ConsumerCommercialNegative => InterfaceScoreCard::Negative,
             self::ConsumerVeda => InterfaceScoreCard::Veda,
+            self::CommercialNegative => InterfaceScoreCard::Negative,
+            self::CommercialVeda => InterfaceScoreCard::Veda,
+            self::CommercialConsumerComprehensive => InterfaceScoreCard::Comprehensive,
+            self::CommercialConsumerNegative => InterfaceScoreCard::Negative,
+            self::CommercialConsumerVeda => InterfaceScoreCard::Veda,
             default => InterfaceScoreCard::Veda,
         };
     }
@@ -76,11 +119,21 @@ enum EquifaxApplyScorecardId: string
      */
     public static function fromCollection(Collection $collection): array
     {
-        return collect($collection['scorecardId'])
+        $permissionType = PermissionType::from($collection['permissionType']);
+
+        $consentAndReport = ConsentAndReport::fromCollection($collection);
+
+        $scorecard = match ($permissionType) {
+            PermissionType::Commercial => $consentAndReport->toCommercialScorecard(),
+            default => $collection['scorecardId'],
+        };
+
+        return collect($scorecard)
             ->map(fn (string $scorecard) => InterfaceScoreCard::from($scorecard))
             ->map(fn (InterfaceScoreCard $scorecard) => self::resolvePermissionType(
                 $scorecard,
-                ConsentAndReport::fromCollection($collection)
+                $consentAndReport,
+                $permissionType
             ))
             ->map(fn (EquifaxApplyScorecardId $id) => $id->value)
             ->toArray();
