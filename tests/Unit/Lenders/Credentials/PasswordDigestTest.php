@@ -3,13 +3,14 @@
 declare(strict_types=1);
 
 use App\Lenders\Credentials\PasswordDigest;
-use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 uses(TestCase::class);
 
+beforeEach(fn () => test()->freezeTime());
+
 it('generates digest timestamp', function () {
-    Carbon::setTestNow('2023-06-28 14:45:00.123456');
+    test()->travelTo('2023-06-28 14:45:00.123456');
 
     $digest = new PasswordDigest('username', 'password');
 
@@ -17,7 +18,7 @@ it('generates digest timestamp', function () {
 });
 
 it('generates packed values', function () {
-    Carbon::setTestNow('2023-06-28 14:45:00.123456');
+    test()->travelTo('2023-06-28 14:45:00.123456');
 
     $digest = new PasswordDigest('username', 'password');
 
@@ -34,7 +35,7 @@ it('can specify the nonce generator', function () {
 });
 
 it('generates password digest', function () {
-    Carbon::setTestNow('2023-06-28 14:45:00.123456');
+    test()->travelTo('2023-06-28 14:45:00.123456');
 
     $digest = new PasswordDigest('username', 'password', fn () => 'A1B2C3D4E5F6');
 
