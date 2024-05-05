@@ -1,5 +1,6 @@
 import {
   BASCalculatorForm,
+  DeleteDialog,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -14,6 +15,7 @@ import {
 import {
   useBusinessActivityStatementForm,
   useBusinessActivityStatementFormExport,
+  useDeleteCalculator,
   usePropertyDevelopmentFundingWorksheetForm,
   usePropertyDevelopmentFundingWorksheetFormExport,
   useStatementOfPositionForm,
@@ -21,9 +23,12 @@ import {
   useWeightedAverageLeaseExpiryForm,
   useWeightedAverageLeaseExpiryFormExport,
 } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { CalculatorsEnumsCalculatorType, KeyOfCalculatorsEnumsCalculatorType } from '@/types/enums';
 import { toPascalCase } from '@/utils';
-import { ReactNode, useMemo } from 'react';
+import { Delete } from '@mui/icons-material';
+import { Stack, Typography } from '@mui/material';
+import { ReactNode, useCallback, useMemo, useState } from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -33,7 +38,12 @@ export type AvailableToolsType = Exclude<
 >;
 
 export const FeasibilityTool = () => {
-  const { toolType } = useParams();
+  const { application, toolType, calculator } = useParams();
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+
+  const notification = useNotifications();
+  const { mutate: deleteCalculator } = useDeleteCalculator();
+
   const { methods: statementOfPositionMethods, store: statementOfPositionStore } = useStatementOfPositionForm();
   const {
     methods: businessActivityStatementMethods,
@@ -186,6 +196,24 @@ export const FeasibilityTool = () => {
     ];
   }, [handleExport, exportDisabled]);
 
+  const handleDelete = useCallback(() => {
+    deleteCalculator(
+      { application, calculator },
+      {
+        onError: () => {
+          notification.addNotification({
+            title: `Failed to delete ${title}`,
+            severity: 'error',
+          });
+        },
+        onSettled: () => {
+          setDeleteDialogOpen(false);
+          navigate('../../../index');
+        },
+      }
+    );
+  }, [application, deleteCalculator, calculator, notification, navigate, title]);
+
   return (
     <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
@@ -206,7 +234,30 @@ export const FeasibilityTool = () => {
           text: 'Cancel',
           onClick: () => navigate(-1),
         }}
+        tertiaryAction={{
+          text: 'Delete ',
+          onClick: () => setDeleteDialogOpen(true),
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+          icon: Delete,
+        }}
       />
+
+      <DeleteDialog
+        title={`Delete ${title}`}
+        onDelete={handleDelete}
+        onClose={() => setDeleteDialogOpen(false)}
+        onCancel={() => setDeleteDialogOpen(false)}
+        open={deleteDialogOpen}
+      >
+        <Stack spacing={4}>
+          <Typography>
+            Are you sure you want to delete this {title} Calculator? This action can not be undone.
+          </Typography>
+        </Stack>
+      </DeleteDialog>
     </PageContainer>
   );
 };
