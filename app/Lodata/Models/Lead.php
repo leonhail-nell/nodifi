@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lodata\Models;
 
 use App\Models\Application as Models;
+use App\Observers\Application\LeadObserver;
 use Flat3\Lodata\Attributes\LodataBoolean;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
@@ -12,6 +13,7 @@ use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataRelationship;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[
@@ -58,6 +60,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     LodataString(name: 'notes', source: 'notes'),
     LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
     LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
+    ObservedBy(LeadObserver::class)
 ]
 class Lead extends Models\Lead
 {
