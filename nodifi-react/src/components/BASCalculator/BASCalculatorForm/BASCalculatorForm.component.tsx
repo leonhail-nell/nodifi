@@ -147,7 +147,7 @@ export const BASCalculatorForm = () => {
                   <Stack direction="row" justifyContent="flex-end">
                     <FieldWrapper
                       fieldId="quarterSelect"
-                      sx={{ width: 140 }}
+                      sx={{ width: 180 }}
                       renderField={() => (
                         <Controller
                           control={control}
@@ -201,13 +201,13 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`totalSalesExGst-${index}`} align="right">
                   <CurrencyField
-                    maxValue={999999999}
+                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.totalSalesExGst`}
                     name={`input.fiscalQuarters.${index}.totalSalesExGst`}
                     control={control}
                     placeholder="0"
                     sx={{
-                      width: '140px',
+                      width: '180px',
                       alignSelf: 'end',
                     }}
                   />
@@ -230,12 +230,12 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`totalPurchasesExGst-${index}`} align="right">
                   <CurrencyField
-                    maxValue={999999999}
+                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.totalPurchasesExGst`}
                     name={`input.fiscalQuarters.${index}.totalPurchasesExGst`}
                     fullWidth
                     sx={{
-                      width: '140px',
+                      width: '180px',
                       alignSelf: 'end',
                     }}
                     control={control}
@@ -254,12 +254,12 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`adjustements-${index}`} align="right">
                   <CurrencyField
-                    maxValue={999999999}
+                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.adjustments`}
                     name={`input.fiscalQuarters.${index}.adjustments`}
                     fullWidth
                     sx={{
-                      width: '140px',
+                      width: '180px',
                       alignSelf: 'end',
                     }}
                     control={control}
@@ -279,12 +279,12 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`salariesAndWages-${index}`} align="right">
                   <CurrencyField
-                    maxValue={999999999}
+                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.salariesAndWages`}
                     name={`input.fiscalQuarters.${index}.salariesAndWages`}
                     fullWidth
                     sx={{
-                      width: '140px',
+                      width: '180px',
                       alignSelf: 'end',
                     }}
                     control={control}

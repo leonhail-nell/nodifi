@@ -14,6 +14,8 @@ export const useCreateFinancialScorecardCalculator = () => {
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
+      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
+      queryClient.invalidateQueries({ queryKey: ['useFinancialAnalysis'] });
     },
   });
 };

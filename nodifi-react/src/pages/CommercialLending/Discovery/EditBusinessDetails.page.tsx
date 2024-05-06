@@ -5,6 +5,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   commercialEntityFormSchema,
 } from '@/components';
@@ -85,6 +86,8 @@ export const EditBusinessDetails = () => {
       </PageHeader>
 
       <PageContent>
+        <PageLoader isLoading={!!business.isFetching} />
+
         <FormProvider {...methods}>
           <CommercialEntityForm />
         </FormProvider>

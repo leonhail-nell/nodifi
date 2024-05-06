@@ -21,13 +21,13 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
   const handleBusinessChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
       if (selectedBusinesses.includes(event.target.value)) {
-        setValue(
+        return setValue(
           'businesses',
           selectedBusinesses.filter((id) => id !== event.target.value)
         );
       }
 
-      setValue('businesses', [...selectedBusinesses, event.target.value]);
+      return setValue('businesses', [...selectedBusinesses, event.target.value]);
     },
     [selectedBusinesses, setValue]
   );

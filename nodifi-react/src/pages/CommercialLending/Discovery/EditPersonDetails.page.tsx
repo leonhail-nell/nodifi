@@ -1,4 +1,12 @@
-import { EditPersonDetails, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import {
+  EditPersonDetails,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+} from '@/components';
 import { idInformationSchema } from '@/components/Blocks/People/IdInformation/IdInformation.schema';
 import { IdInformationDefaultValues } from '@/constants';
 import { useDeleteAddress, useNode, usePersonAddresses, useUpdatePerson } from '@/hooks';
@@ -100,33 +108,27 @@ export const EditPersonDetailsPage = () => {
   }, [getValues, idOptions]);
 
   const handleUpdate = () => {
-    handleSubmit(
-      (data) => {
-        updatePerson.mutate(
-          {
-            application,
-            person: node.data?.entity.id,
-            data: {
-              ...data,
-              idInformation: getIdInformation(),
-            },
+    handleSubmit((data) => {
+      updatePerson.mutate(
+        {
+          application,
+          person: node.data?.entity.id,
+          data: {
+            ...data,
+            idInformation: getIdInformation(),
           },
-          {
-            onSuccess: () => navigate('../..'),
-            onError: () => {
-              notifications.addNotification({
-                title: 'Person details failed to update',
-                severity: 'error',
-              });
-            },
-          }
-        );
-      },
-      (errors) => {
-        // TODO: Remove errors after integration
-        console.log('Update Person Errors: ', errors);
-      }
-    )();
+        },
+        {
+          onSuccess: () => navigate('../..'),
+          onError: () => {
+            notifications.addNotification({
+              title: 'Person details failed to update',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    })();
   };
 
   useEffect(() => {
@@ -161,6 +163,8 @@ export const EditPersonDetailsPage = () => {
       </PageHeader>
 
       <PageContent>
+        <PageLoader isLoading={!!person.isFetching} />
+
         <FormProvider {...methods}>
           <EditPersonDetails
             idOptionsState={idOptions}
