@@ -6,7 +6,7 @@
     "status": "Failed",
     "equifaxId": "6461-4102-7247",
     "formRequest": {
-        "scoreSeekerReportType": "Behavioural",
+        "reportType": "Behavioural",
         "accountTypeCode": "BF",
         "enquiryAmount": 1500,
         "fileNumber": "SBehRef01",

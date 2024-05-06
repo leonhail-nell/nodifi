@@ -27,7 +27,7 @@ it('returns the completed score seeker data correctly', function () {
         'group_id' => $actor->defaultGroup->id,
         'status' => Status::Complete,
         'form_request' => [
-            'scoreSeekerReportType' => ScoreSeekerReportType::Behavioural->value,
+            'reportType' => ScoreSeekerReportType::Behavioural->value,
             'firstGivenName' => 'John Equi',
             'familyName' => 'Fox',
             'permissionType' => PermissionType::ConsumerCommercial->value,

@@ -34,7 +34,7 @@ class ScoreSeekerData extends Data
     public static function fromModel(EquifaxReport $equifax): self
     {
         return new static(
-            reportType: ScoreSeekerReportType::from($equifax->form_request['scoreSeekerReportType']),
+            reportType: ScoreSeekerReportType::from($equifax->form_request['reportType']),
             accountType: match (PermissionType::from($equifax->form_request['permissionType'])) {
                 PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
                 PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
