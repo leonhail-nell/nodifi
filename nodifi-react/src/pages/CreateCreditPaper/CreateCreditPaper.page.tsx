@@ -16,12 +16,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useEffect, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
 
 export const CreateCreditPaper = () => {
   const applicationOwnerAccess = useApplicationOwnerAccess();
   const createCreditPaper = useCreateApplication();
-  const navigate = useNavigate();
 
   const methods = useForm<ApplicationOwnerSchemaType>({
     resolver: zodResolver(applicationOwnerSchema),
@@ -30,17 +28,23 @@ export const CreateCreditPaper = () => {
       groupId: undefined,
       ownerId: undefined,
     },
+    ...(applicationOwnerAccess.isFetched
+      ? {
+          values: {
+            owner: applicationOwnerAccess.canSelectSelf ? Owner.Me : Owner.OtherUser,
+            groupId: applicationOwnerAccess.defaultUserGroupId,
+            ownerId: applicationOwnerAccess.defaultUserId,
+          },
+        }
+      : null),
     mode: 'onChange',
   });
 
   const { handleSubmit, setValue } = methods;
 
-  const handleSuccess = useCallback(
-    (data: App.Data.Applications.ApplicationData) => {
-      navigate(`/v2/applications/${data.guid}/enquiry`, { replace: true });
-    },
-    [navigate]
-  );
+  const handleSuccess = useCallback((data: App.Data.Applications.ApplicationData) => {
+    window.location.href = `/v2/applications/${data.guid}`;
+  }, []);
 
   const onCreate = useCallback(
     (data: ApplicationOwnerSchemaType) => {
