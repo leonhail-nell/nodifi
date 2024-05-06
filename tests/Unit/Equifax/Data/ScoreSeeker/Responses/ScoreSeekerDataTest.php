@@ -31,7 +31,7 @@ it('returns the completed score seeker data correctly', function () {
             'firstGivenName' => 'John Equi',
             'familyName' => 'Fox',
             'permissionType' => PermissionType::ConsumerCommercial->value,
-            'accountType' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+            'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
             'enquiryAmount' => 1500,
             'fileNumber' => 'SBehRef01',
             'currentAddress' => [

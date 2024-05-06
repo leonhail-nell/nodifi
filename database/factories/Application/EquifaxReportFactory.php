@@ -36,7 +36,7 @@ class EquifaxReportFactory extends Factory
             'response' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-response.xml'),
             'form_request' => [
                 'scoreSeekerReportType' => ScoreSeekerReportType::Behavioural->value,
-                'accountType' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+                'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500.0,
                 'fileNumber' => 'SBehRef01',
                 'permissionType' => PermissionType::ConsumerCommercial->value,

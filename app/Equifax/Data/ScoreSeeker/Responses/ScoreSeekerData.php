@@ -36,8 +36,8 @@ class ScoreSeekerData extends Data
         return new static(
             reportType: ScoreSeekerReportType::from($equifax->form_request['scoreSeekerReportType']),
             accountType: match (PermissionType::from($equifax->form_request['permissionType'])) {
-                PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->form_request['accountType'] ?? ''),
-                PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->form_request['accountType'] ?? ''),
+                PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
+                PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
             },
             enquiryAmount: Money::make($equifax->form_request['enquiryAmount']),
             fileNumber: (string) $equifax->form_request['fileNumber'],

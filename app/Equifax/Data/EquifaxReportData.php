@@ -44,7 +44,10 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
     public static function fromModel(Models\EquifaxReport $equifax): self
     {
         $formRequest = $equifax->form_request;
-        $fullName = Str::of("{$formRequest['firstGivenName']} {$formRequest['familyName']}")->squish()->toString();
+        $fullName = Str::of(vsprintf('%s %s', [
+            $formRequest['firstGivenName'] ?? '',
+            $formRequest['familyName'] ?? '',
+        ]))->squish()->toString();
         $address = (string) FullAddress::from($formRequest['currentAddress'] ?? []);
 
         return new static(

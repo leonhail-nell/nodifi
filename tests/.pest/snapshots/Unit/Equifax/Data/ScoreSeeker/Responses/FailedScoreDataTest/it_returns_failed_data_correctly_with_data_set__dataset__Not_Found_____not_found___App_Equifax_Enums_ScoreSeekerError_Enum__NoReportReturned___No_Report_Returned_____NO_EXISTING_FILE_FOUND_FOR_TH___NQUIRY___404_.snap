@@ -7,7 +7,7 @@
     "equifaxId": "6461-4102-7247",
     "formRequest": {
         "scoreSeekerReportType": "Behavioural",
-        "accountType": "BF",
+        "accountTypeCode": "BF",
         "enquiryAmount": 1500,
         "fileNumber": "SBehRef01",
         "permissionType": "Consumer + Commercial",
