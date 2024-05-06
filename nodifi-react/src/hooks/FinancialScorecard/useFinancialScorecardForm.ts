@@ -8,6 +8,7 @@ import {
   useNode,
   useRoleTree,
 } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { partySchema } from '@/schemas';
 import {
   CalculatorsEnumsAggregationMethod,
@@ -19,7 +20,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { getYear } from 'date-fns';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { z } from 'zod';
 
 export const financialScorecardCalculatorSchema = z.object({
@@ -35,6 +36,7 @@ export type FinancialScorecardCalculatorSchemaType = z.infer<typeof financialSco
 
 export const useFinancialScorecardForm = () => {
   const { application, node: nodeId } = useParams();
+  const notification = useNotifications();
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
   const { data: business } = useBusiness(application, node?.entity.id);
@@ -44,8 +46,6 @@ export const useFinancialScorecardForm = () => {
   );
   const { mutate: createCalculatorMutation } = useCreateFinancialScorecardCalculator();
   const { mutate: editCalculatorMutation } = useEditFinancialScorecardCalculator();
-
-  const navigate = useNavigate();
 
   const methods = useForm<FinancialScorecardCalculatorSchemaType>({
     resolver: zodResolver(financialScorecardCalculatorSchema),
@@ -165,11 +165,26 @@ export const useFinancialScorecardForm = () => {
         business?.financialScorecardId || roleTree?.financialScorecardId
           ? editCalculatorMutation(
               { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
-              { onSuccess: () => navigate('../../../') }
+              {
+                onSuccess: () =>
+                  notification.addNotification({
+                    title: 'Saved Successfully',
+                    severity: 'success',
+                  }),
+              }
             )
-          : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
+          : createCalculatorMutation(
+              { application, data },
+              {
+                onSuccess: () =>
+                  notification.addNotification({
+                    title: 'Saved Successfully',
+                    severity: 'success',
+                  }),
+              }
+            );
       })(),
-    [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, navigate, handleSubmit]
+    [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, notification]
   );
 
   return { methods, store };

@@ -33,6 +33,9 @@ export const useAddPerson = () => {
       client.post(`applications/${application}/forms/role-tree/${node}/add-person`, {
         ...data,
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
+      queryClient.invalidateQueries({ queryKey: ['useEnquiryPeople'] });
+    },
   });
 };

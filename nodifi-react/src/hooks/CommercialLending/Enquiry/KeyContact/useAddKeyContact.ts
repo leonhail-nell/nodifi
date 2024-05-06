@@ -28,12 +28,15 @@ export const useAddKeyContact = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationKey: ['addKeyContact'],
+    mutationKey: ['useAddKeyContact'],
     mutationFn: (request: AddKeyContactRequest) =>
       client.post<App.ApplicationForms.Enquiry.Data.Responses.KeyContactData, AddKeyContactRequest['data']>(
         `applications/${request.application}/forms/enquiry/key-contacts/`,
         request.data
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] });
+      queryClient.invalidateQueries({ queryKey: ['useEnquiryPeople'] });
+    },
   });
 };
