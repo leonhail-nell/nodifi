@@ -46,10 +46,7 @@ enum EquifaxApplyScorecardId: string
         PermissionType $permissionType,
     ): self {
         if ($permissionType === PermissionType::Commercial) {
-            return match ($consentAndReport) {
-                ConsentAndReport::CommercialConsumer => self::resolveCommercialConsumerFromScorecard($scorecard),
-                default => self::resolveCommercialFromScorecard($scorecard)
-            };
+            return self::resolveCommercialConsumerFromScorecard($scorecard);
         }
 
         return match ($consentAndReport) {

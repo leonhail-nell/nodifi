@@ -14,7 +14,7 @@ import {
 } from '@/types/enums';
 import { Autocomplete, Checkbox, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import Grid from '@mui/material/Unstable_Grid2';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 const MAX_SELECTED_SCORECARD = 3;
@@ -41,6 +41,14 @@ export const EquifaxReportsApplyOptions = ({
   const scorecardId = watch('reportsApplyOptions.scorecardId');
   const consentAndReport = watch('reportsApplyOptions.consentAndReport');
   const permissionType = watch('reportsApplyOptions.permissionType');
+
+  const consentAndReportOptions: string[] = useMemo(
+    () =>
+      permissionType === EquifaxEnumsFormRequestPermissionType.Consumer
+        ? [EquifaxEnumsConsentAndReport.Default, EquifaxEnumsConsentAndReport.ConsumerCommercial]
+        : [EquifaxEnumsConsentAndReport.Default],
+    [permissionType]
+  );
 
   const checkScorecard = useCallback(
     (name: string): boolean => {
@@ -151,12 +159,7 @@ export const EquifaxReportsApplyOptions = ({
             errorMessage={errors.reportsApplyOptions?.consentAndReport?.message}
             renderField={() => (
               <>
-                {[
-                  EquifaxEnumsConsentAndReport.Default,
-                  permissionType === EquifaxEnumsFormRequestPermissionType.Consumer
-                    ? EquifaxEnumsConsentAndReport.ConsumerCommercial
-                    : EquifaxEnumsConsentAndReport.CommercialConsumer,
-                ].map((option) => (
+                {consentAndReportOptions.map((option) => (
                   <Controller
                     name={`reportsApplyOptions.consentAndReport`}
                     control={control}

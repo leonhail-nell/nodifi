@@ -76,36 +76,22 @@ it('correctly identifies score card', function (
         EquifaxApplyScorecardId::ConsumerVeda,
     ],
 
-    'Commercial Negative' => [
-        ConsentAndReport::Default,
-        InterfaceScoreCard::Negative,
-        PermissionType::Commercial,
-        EquifaxApplyScorecardId::CommercialNegative,
-    ],
-
-    'Commercial Veda' => [
-        ConsentAndReport::Default,
-        InterfaceScoreCard::Veda,
-        PermissionType::Commercial,
-        EquifaxApplyScorecardId::CommercialVeda,
-    ],
-
     'Commercial + Consumer Comprehensive' => [
-        ConsentAndReport::CommercialConsumer,
+        ConsentAndReport::Default,
         InterfaceScoreCard::Comprehensive,
         PermissionType::Commercial,
         EquifaxApplyScorecardId::CommercialConsumerComprehensive,
     ],
 
     'Commercial + Consumer Negative' => [
-        ConsentAndReport::CommercialConsumer,
+        ConsentAndReport::Default,
         InterfaceScoreCard::Negative,
         PermissionType::Commercial,
         EquifaxApplyScorecardId::CommercialConsumerNegative,
     ],
 
     'Commercial + Consumer Veda' => [
-        ConsentAndReport::CommercialConsumer,
+        ConsentAndReport::Default,
         InterfaceScoreCard::Veda,
         PermissionType::Commercial,
         EquifaxApplyScorecardId::CommercialConsumerVeda,
@@ -152,15 +138,8 @@ it('returns the correct scorecard id of commercial apply', function (
 
     expect(EquifaxApplyScorecardId::fromCollection($collection))->toMatchArray($expected);
 })->with([
-    'Commercial' => [
-        ConsentAndReport::Default,
-        [
-            EquifaxApplyScorecardId::CommercialNegative->value,
-            EquifaxApplyScorecardId::CommercialVeda->value,
-        ],
-    ],
     'Commercial Consumer' => [
-        ConsentAndReport::CommercialConsumer,
+        ConsentAndReport::Default,
         [
             EquifaxApplyScorecardId::CommercialConsumerNegative->value,
             EquifaxApplyScorecardId::CommercialConsumerVeda->value,

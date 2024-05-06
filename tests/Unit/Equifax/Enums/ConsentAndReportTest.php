@@ -33,11 +33,4 @@ it('identifies consent and report value from request', function (
         ],
         ConsentAndReport::ConsumerCommercial,
     ],
-    'Commercial Consumer' => [
-        [
-            ConsentAndReport::Default->value,
-            ConsentAndReport::CommercialConsumer->value,
-        ],
-        ConsentAndReport::CommercialConsumer,
-    ],
 ]);

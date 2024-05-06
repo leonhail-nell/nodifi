@@ -239,7 +239,6 @@ it('can submit a commercial consumer apply to Equifax', function () {
         'permissionType' => PermissionType::Commercial->value,
         'consentAndReport' => [
             ConsentAndReport::Default->value,
-            ConsentAndReport::CommercialConsumer->value,
         ],
     ]);
 

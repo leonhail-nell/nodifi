@@ -46,7 +46,6 @@ it('maps enquiry header data of commercial apply', function () {
         'scorecardId' => null,
         'consentAndReport' => [
             ConsentAndReport::Default->value,
-            ConsentAndReport::CommercialConsumer->value,
         ],
         'permissionType' => PermissionType::Commercial->value,
     ]));
