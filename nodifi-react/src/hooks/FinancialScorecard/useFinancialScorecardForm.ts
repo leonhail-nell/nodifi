@@ -36,7 +36,7 @@ export type FinancialScorecardCalculatorSchemaType = z.infer<typeof financialSco
 
 export const useFinancialScorecardForm = () => {
   const { application, node: nodeId } = useParams();
-  const notification = useNotifications();
+  const { addNotification } = useNotifications();
   const { data: roleTree } = useRoleTree(application);
   const { data: node } = useNode(application, nodeId);
   const { data: business } = useBusiness(application, node?.entity.id);
@@ -167,7 +167,7 @@ export const useFinancialScorecardForm = () => {
               { application, calculator: business?.financialScorecardId ?? roleTree?.financialScorecardId, data },
               {
                 onSuccess: () =>
-                  notification.addNotification({
+                  addNotification({
                     title: 'Saved Successfully',
                     severity: 'success',
                   }),
@@ -177,14 +177,14 @@ export const useFinancialScorecardForm = () => {
               { application, data },
               {
                 onSuccess: () =>
-                  notification.addNotification({
+                  addNotification({
                     title: 'Saved Successfully',
                     severity: 'success',
                   }),
               }
             );
       })(),
-    [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, notification]
+    [application, business, roleTree, editCalculatorMutation, createCalculatorMutation, handleSubmit, addNotification]
   );
 
   return { methods, store };

@@ -1,6 +1,8 @@
 @php
     $profitabilities = $data->profitability->data;
 
+    $filteredYears = $profitabilities->filter(fn ($p) => $p->revenueGrowth)->toCollection()->map->year;
+
     $cashRatios = $data->cashFlow->cashRatioData;
 
     $cashFlows = $data->cashFlow->cashFlowData;
@@ -42,7 +44,7 @@
                 <td>Revenue Growth %</td>
 
                 @foreach($profitabilities as $profitability)
-                    <td class="text-right">{{ "$profitability->revenueGrowth%" }}</td>
+                    <td class="text-right">{{ $profitability->revenueGrowth? "$profitability->revenueGrowth%" : '' }}</td>
                 @endforeach
             </tr>
             <tr>
@@ -63,14 +65,14 @@
                 <td>Return on Total Assets %</td>
 
                 @foreach($profitabilities as $profitability)
-                    <td class="text-right">{{ "$profitability->returnOnAssets%" }}</td>
+                    <td class="text-right">{{ $profitability->returnOnAssets ? "$profitability->returnOnAssets%" : '' }}</td>
                 @endforeach
             </tr>
             <tr>
                 <td>Return on Total Equity %</td>
 
                 @foreach($profitabilities as $profitability)
-                    <td class="text-right">{{ "$profitability->returnOnEquity%" }}</td>
+                    <td class="text-right">{{ $profitability->returnOnEquity ? "$profitability->returnOnEquity%" : '' }}</td>
                 @endforeach
             </tr>
         </table>
@@ -81,8 +83,8 @@
                     <p class="h4">Revenue Growth</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->revenueGrowth"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$profitabilities->toCollection()->map->revenueGrowth->filter()"
+                        :labels="$filteredYears"
                         :formatAsPercentage="true"
                     />
                 </div>
@@ -112,13 +114,24 @@
                 </div>
             @endif
 
+            @if ($analysis->hasProfitabilityChartEbitdao())
+                <div class="col-6 mb-3 avoid-break">
+                    <p class="h4">EBITDAO</p>
+
+                    <x-credit-papers.chart
+                        :data="$profitabilities->toCollection()->map->ebitdao->map->toFloat()"
+                        :labels="$profitabilities->toCollection()->map->year"
+                    />
+                </div>
+            @endif
+
             @if ($analysis->hasProfitabilityChartReturnOnTotalAssetsPercentage())
                 <div class="col-6 mb-3 avoid-break">
                     <p class="h4">Return on Total Assets</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->returnOnAssets"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$profitabilities->toCollection()->map->returnOnAssets->filter()"
+                        :labels="$filteredYears"
                         :formatAsPercentage="true"
                     />
                 </div>
@@ -129,8 +142,8 @@
                     <p class="h4">Return on Total Equity</p>
 
                     <x-credit-papers.chart
-                        :data="$profitabilities->toCollection()->map->returnOnEquity"
-                        :labels="$profitabilities->toCollection()->map->year"
+                        :data="$profitabilities->toCollection()->map->returnOnEquity->filter()"
+                        :labels="$filteredYears"
                         :formatAsPercentage="true"
                     />
                 </div>

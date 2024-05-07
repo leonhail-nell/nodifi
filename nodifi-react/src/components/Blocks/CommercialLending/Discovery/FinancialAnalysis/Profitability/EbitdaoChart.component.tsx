@@ -1,3 +1,4 @@
+import { formatCurrency } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import ApexCharts from 'apexcharts';
 import { useMemo } from 'react';
@@ -13,7 +14,7 @@ export const EbitdaoChart = ({
       series: [
         {
           name: 'EBITDAO',
-          data: data?.map((period) => period.returnOnEquity) || [],
+          data: data?.map((period) => Number(period?.ebitdao?.value)) || [],
         },
       ],
       xaxis: {
@@ -30,7 +31,7 @@ export const EbitdaoChart = ({
       },
       dataLabels: {
         enabled: true,
-        formatter: (val) => `${val}%`,
+        formatter: (val) => formatCurrency(`${val}`, 0),
         offsetY: -25,
         style: {
           colors: ['#304758'],
@@ -43,7 +44,7 @@ export const EbitdaoChart = ({
       },
       yaxis: {
         labels: {
-          formatter: (val) => `${val}%`,
+          formatter: (val) => formatCurrency(val, 0),
         },
       },
       fill: {

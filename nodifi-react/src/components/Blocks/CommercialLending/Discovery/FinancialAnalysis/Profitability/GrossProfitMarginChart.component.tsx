@@ -13,7 +13,7 @@ export const GrossProfitMarginChart = ({
       series: [
         {
           name: 'Gross Profit Margin',
-          data: data?.map((period) => period.revenueGrowth) || [],
+          data: data?.map((period) => period.grossProfitMarginPercentage) || [],
         },
       ],
       xaxis: {

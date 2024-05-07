@@ -92,11 +92,11 @@ export const EfficiencyAndCashRatiosTable = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          <TableRow>
+          <StyledTableRow>
             <TableCell colSpan={5}>
               <Typography variant="h6">Efficiency & Cash Ratios</Typography>
             </TableCell>
-          </TableRow>
+          </StyledTableRow>
 
           {transformedData.rows.map((row, index) => (
             <StyledTableRow key={index}>
@@ -184,11 +184,11 @@ export const ProfitToCashFlowComparisonTable = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          <TableRow>
+          <StyledTableRow>
             <TableCell colSpan={5}>
               <Typography variant="h6">Profit to Cash Flow Comparison</Typography>
             </TableCell>
-          </TableRow>
+          </StyledTableRow>
 
           {transformedData.rows.map((row, index) => (
             <StyledTableRow key={index}>

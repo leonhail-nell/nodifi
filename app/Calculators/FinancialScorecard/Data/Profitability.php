@@ -12,15 +12,17 @@ class Profitability extends Data
 {
     public string $year;
 
-    public ?float $grossProfitMarginPercentage;
+    public float $grossProfitMarginPercentage;
 
-    public ?float $netProfitMarginPercentage;
+    public float $netProfitMarginPercentage;
 
     public ?float $revenueGrowth;
 
     public ?float $returnOnAssets;
 
     public ?float $returnOnEquity;
+
+    public ?Money $ebitdao;
 
     public function __construct(
         public ?Period $period1,
@@ -32,6 +34,7 @@ class Profitability extends Data
         $this->revenueGrowth = $this->revenueGrowth();
         $this->returnOnAssets = $this->returnOnAssets();
         $this->returnOnEquity = $this->returnOnEquity();
+        $this->ebitdao = $period2->ebitdao;
     }
 
     private function netProfitMarginPercentage(): float
@@ -60,10 +63,10 @@ class Profitability extends Data
             ->toFloat();
     }
 
-    private function revenueGrowth(): float
+    private function revenueGrowth(): ?float
     {
         if (is_null($this->period1)) {
-            return 0;
+            return null;
         }
 
         if ($this->period1->operatingRevenue->isZero()) {
@@ -83,10 +86,10 @@ class Profitability extends Data
             ->toFloat();
     }
 
-    private function returnOnAssets(): float
+    private function returnOnAssets(): ?float
     {
         if (is_null($this->period1)) {
-            return 0;
+            return null;
         }
 
         $averageAssetValue = $this->combinedAssets()->toRational()->dividedBy(2);
@@ -108,10 +111,10 @@ class Profitability extends Data
             ->add($this->period2->balanceSheet?->totalAssets ?: Money::make(0));
     }
 
-    private function returnOnEquity(): float
+    private function returnOnEquity(): ?float
     {
         if (is_null($this->period1)) {
-            return 0;
+            return null;
         }
 
         $divisor = ($this->period2->balanceSheet?->netPosition ?: Money::make(0))

@@ -12,7 +12,7 @@ export const WorkingDaysChart = ({
     () => ({
       series: [
         {
-          name: 'Receivable Days',
+          name: 'Working Capital Days',
           data: data?.map((period) => Number(period.workingCapitalDays.toFixed(2))) || [],
         },
       ],

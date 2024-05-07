@@ -12,8 +12,8 @@ export const ReturnOnTotalAssetsChart = ({
     () => ({
       series: [
         {
-          name: 'Return On Total Equity',
-          data: data?.map((period) => period.returnOnEquity) || [],
+          name: 'Return On Total Assets',
+          data: data?.map((period) => period.returnOnAssets) || [],
         },
       ],
       xaxis: {

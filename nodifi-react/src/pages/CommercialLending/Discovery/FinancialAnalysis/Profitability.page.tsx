@@ -48,7 +48,7 @@ export const ProfitabilityTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.revenueGrowth),
+              value: period.revenueGrowth !== null ? `${period.revenueGrowth}%` : '',
             })) || [],
         },
         {
@@ -56,15 +56,15 @@ export const ProfitabilityTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.grossProfitMarginPercentage),
+              value: `${period.grossProfitMarginPercentage}%`,
             })) || [],
         },
         {
-          label: 'Net Profit Margin',
+          label: 'Net Profit Margin %',
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.netProfitMarginPercentage),
+              value: `${period.netProfitMarginPercentage}%`,
             })) || [],
         },
         {
@@ -72,7 +72,7 @@ export const ProfitabilityTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.returnOnAssets),
+              value: period.returnOnAssets !== null ? `${period.returnOnAssets}%` : '',
             })) || [],
         },
         {
@@ -80,7 +80,7 @@ export const ProfitabilityTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.returnOnEquity),
+              value: period.returnOnEquity !== null ? `${period.returnOnEquity}%` : '',
             })) || [],
         },
       ],
@@ -102,11 +102,11 @@ export const ProfitabilityTable = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          <TableRow>
+          <StyledTableRow>
             <TableCell colSpan={5}>
               <Typography variant="h6">Profitability Ratios</Typography>
             </TableCell>
-          </TableRow>
+          </StyledTableRow>
 
           {transformedData.rows.map((row, index) => (
             <StyledTableRow key={index}>
@@ -115,7 +115,7 @@ export const ProfitabilityTable = ({
               </TableCell>
               {row.values.map((value, index) => (
                 <TableCell key={index} align="right">
-                  {value.value} %
+                  {value.value}
                 </TableCell>
               ))}
             </StyledTableRow>
@@ -223,7 +223,9 @@ export const Profitability = () => {
             </Box>
 
             {profitabilityCharts.revenueGrowth && (
-              <RevenueGrowthChart data={financialAnalysis.data?.profitabilityData} />
+              <RevenueGrowthChart
+                data={financialAnalysis.data?.profitabilityData.filter((val) => val.revenueGrowth !== null)}
+              />
             )}
 
             {profitabilityCharts.grossProfitMargin && (
@@ -237,11 +239,15 @@ export const Profitability = () => {
             {profitabilityCharts.ebitdao && <EbitdaoChart data={financialAnalysis.data?.profitabilityData} />}
 
             {profitabilityCharts.returnOnTotalAssets && (
-              <ReturnOnTotalAssetsChart data={financialAnalysis.data?.profitabilityData} />
+              <ReturnOnTotalAssetsChart
+                data={financialAnalysis.data?.profitabilityData.filter((val) => val.returnOnAssets !== null)}
+              />
             )}
 
             {profitabilityCharts.returnOnTotalEquity && (
-              <ReturnOnTotalEquityChart data={financialAnalysis.data?.profitabilityData} />
+              <ReturnOnTotalEquityChart
+                data={financialAnalysis.data?.profitabilityData.filter((val) => val.returnOnEquity !== null)}
+              />
             )}
 
             <Controller
