@@ -4,7 +4,7 @@ import {
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
-  MaskedNumberField,
+  MaskedField,
 } from '@/components';
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
@@ -68,16 +68,7 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
           error={!!errors.abn}
           errorMessage={errors.abn?.message}
           renderField={(error) => (
-            <MaskedNumberField
-              id={'abn'}
-              control={control}
-              name={'abn'}
-              error={error}
-              thousandSeparator={false}
-              allowLeadingZeros
-              leftAligned
-              maxAllowedLength={11}
-            />
+            <MaskedField id={'abn'} control={control} name={'abn'} error={error} format={'### ### ### ##'} />
           )}
         />
       </LayoutGridItem>
@@ -90,16 +81,7 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
             error={!!errors.acn}
             errorMessage={errors.acn?.message}
             renderField={(error) => (
-              <MaskedNumberField
-                id={'acn'}
-                control={control}
-                name={'acn'}
-                error={error}
-                thousandSeparator={false}
-                allowLeadingZeros
-                leftAligned
-                maxAllowedLength={9}
-              />
+              <MaskedField id={'acn'} control={control} name={'acn'} error={error} format={'### ### ###'} />
             )}
           />
         </LayoutGridItem>

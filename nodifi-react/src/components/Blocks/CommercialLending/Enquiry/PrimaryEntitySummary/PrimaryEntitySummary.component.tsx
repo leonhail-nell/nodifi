@@ -1,5 +1,6 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
+import { formatAbn, formatAcn } from '@/utils';
 import { Edit, Shuffle } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
@@ -63,12 +64,12 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
           </LayoutGridItem>
 
           <LayoutGridItem xs={6} sm={3}>
-            <KeyValue keyText={'ABN'} valueText={activeBorrower.abn} />
+            <KeyValue keyText={'ABN'} valueText={formatAbn(activeBorrower.abn)} />
           </LayoutGridItem>
 
           <LayoutGridItem xs={6} sm={3}>
             {activeBorrower.entityType?.id === NodifiEnumKindsBusiness.Company && (
-              <KeyValue keyText={'ACN'} valueText={activeBorrower.acn} />
+              <KeyValue keyText={'ACN'} valueText={formatAcn(activeBorrower.acn)} />
             )}
           </LayoutGridItem>
 

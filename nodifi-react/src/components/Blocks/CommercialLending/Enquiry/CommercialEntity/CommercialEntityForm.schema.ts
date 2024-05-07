@@ -1,4 +1,5 @@
 import { EnumsCommercialLendingAnzsicDescription, NodifiEnumKindsBusiness } from '@/types/enums';
+import { removeNonNumeric } from '@/utils';
 import { dateInUtc } from '@/utils/common/dateInUtc';
 import { isPast } from 'date-fns';
 import { t } from 'i18next';
@@ -11,11 +12,13 @@ export const commercialEntityFormSchema = z.object({
   abn: z
     .string()
     .min(11, { message: t('maskedNumber.abn', { ns: 'fields' }) })
-    .or(z.literal('')),
+    .or(z.literal(''))
+    .transform(removeNonNumeric),
   acn: z
     .string()
     .min(9, { message: t('maskedNumber.acn', { ns: 'fields' }) })
-    .or(z.literal('')),
+    .or(z.literal(''))
+    .transform(removeNonNumeric),
   legalEntityName: z.string(),
   businessName: z.string(),
   industry: z.nativeEnum(EnumsCommercialLendingAnzsicDescription).or(z.null()),

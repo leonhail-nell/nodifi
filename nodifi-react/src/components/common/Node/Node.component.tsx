@@ -1,6 +1,6 @@
 import { NodeData } from '@/types';
 import { NodifiEnumKindsPerson } from '@/types/enums';
-import { NODE_HEIGHT, NODE_WIDTH } from '@/utils';
+import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn } from '@/utils';
 import { ChevronLeft, DeleteOutline } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
 import { styled } from '@mui/system';
@@ -141,8 +141,8 @@ export const Node = ({
       if (email) details.push(email);
       if (mobileNumber) details.push(mobileNumber);
     } else {
-      if (abn) details.push(`ABN: ${abn}`);
-      if (acn) details.push(`ACN: ${acn}`);
+      if (abn) details.push(`ABN: ${formatAbn(abn)}`);
+      if (acn) details.push(`ACN: ${formatAcn(acn)}`);
     }
 
     return details;
