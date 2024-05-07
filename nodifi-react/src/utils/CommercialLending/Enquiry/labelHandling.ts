@@ -25,8 +25,7 @@ export const handlePersonOption = (option: App.ApplicationForms.Data.Responses.P
 };
 
 export const getBusinessPrimaryLabel = (option: App.ApplicationForms.Data.Responses.BusinessData) => {
-  const name = option.businessName.length === 0 ? option.legalEntityName : option.businessName;
-  return name.length > 0 ? name : `Business ${option.id}`;
+  return option.name;
 };
 
 export const getBusinessSecondaryLabel = (option: App.ApplicationForms.Data.Responses.BusinessData) => {

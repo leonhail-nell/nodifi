@@ -13,7 +13,7 @@
 
         @continue(! $details->shouldDisplayBusiness())
 
-        <h2 id="toc-business-details-{{ $business->id }}">{{ $business->name ?: 'Business' }}</h2>
+        <h2 id="toc-business-details-{{ $business->id }}">{{ $business->display_name }}</h2>
 
         @if ($details->details)
             <strong>{{ $business->kind->name }}</strong><br />

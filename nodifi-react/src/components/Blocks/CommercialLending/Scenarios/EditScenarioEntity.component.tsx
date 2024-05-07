@@ -169,7 +169,7 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
               id={'business'}
               options={availableBusinesses.data ?? []}
               getOptionKey={(option) => option.id}
-              getOptionLabel={(option) => option.legalEntityName}
+              getOptionLabel={(option) => option.name}
               isOptionEqualToValue={(option, value) => option.id === value.id}
               onChange={(_, value) => {
                 setValue('businessId', value?.id ?? '');

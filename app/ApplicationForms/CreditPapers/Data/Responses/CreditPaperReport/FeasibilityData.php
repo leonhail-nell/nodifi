@@ -27,7 +27,7 @@ class FeasibilityData extends Data
     ): self {
         return new static(
             id: $business->id,
-            name: $business->name ?: 'Business',
+            name: $business->display_name,
             calculators: CalculatorData::collection(
                 $FeasibilityData->calculatorsForModel($business)->map(
                     fn (CreditPapers\CalculatorData $calculatorData) => CalculatorData::from(
@@ -45,7 +45,7 @@ class FeasibilityData extends Data
     ): self {
         return new static(
             id: $person->id,
-            name: $person->fullname() ?: 'Person',
+            name: $person->display_name,
             calculators: CalculatorData::collection(
                 $FeasibilityData->calculatorsForModel($person)->map(
                     fn (CreditPapers\CalculatorData $calculatorData) => CalculatorData::from(

@@ -47,7 +47,7 @@ export const BorrowingEntities = ({
               borrowingEntities.map((entity) => (
                 <TableRow key={entity.id} onClick={() => onClickBorrowingEntity?.(entity)}>
                   <TableCell>
-                    <Typography>{entity.business.legalEntityName}</Typography>
+                    <Typography>{entity.business.name}</Typography>
                   </TableCell>
                   <TableCell align="right">{entity.existingLending.currency}</TableCell>
                   <TableCell align="right">{entity.existingRepayment.currency}</TableCell>

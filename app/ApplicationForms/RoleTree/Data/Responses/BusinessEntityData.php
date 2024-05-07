@@ -26,7 +26,7 @@ class BusinessEntityData extends Data
             id: (string) $business->id,
             kind: KindData::from($business->kind),
             parentKind: KindData::from($business->kind->parent),
-            name: $business->name ?: "Business $business->id",
+            name: $business->display_name,
             abn: $business->abn_number ?: '',
             acn: $business->acn_number ?: ''
         );

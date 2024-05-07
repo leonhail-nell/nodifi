@@ -1,10 +1,4 @@
-import {
-  CommercialEntitySchemaType,
-  DebtServicingExerciseTable,
-  FieldWrapper,
-  ServiceRatiosTable,
-  ToggleButtonField,
-} from '@/components';
+import { DebtServicingExerciseTable, FieldWrapper, ServiceRatiosTable, ToggleButtonField } from '@/components';
 import { EditScenarioSchemaType } from '@/pages/CommercialLending/Scenarios/EditScenario.schema';
 import { EnumsCommercialLendingDebtServicingMethod } from '@/types/enums';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
@@ -12,7 +6,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 interface DebtServicingRatiosProps {
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
-  scorecards?: CommercialEntitySchemaType[];
+  scorecards?: App.ApplicationForms.Data.Responses.BusinessData[];
 }
 
 export const DebtServicingRatios = ({ debtRatios, scorecards = [] }: DebtServicingRatiosProps) => {
@@ -57,7 +51,7 @@ export const DebtServicingRatios = ({ debtRatios, scorecards = [] }: DebtServici
                     }}
                     value={scorecards.filter((scorecard) => value.includes(scorecard.id))}
                     getOptionKey={(option) => option.id}
-                    getOptionLabel={(option) => option.legalEntityName}
+                    getOptionLabel={(option) => option.name}
                     isOptionEqualToValue={(option, value) => option.id === value.id}
                     options={scorecards ?? []}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}

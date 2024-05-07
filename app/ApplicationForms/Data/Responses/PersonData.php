@@ -24,7 +24,7 @@ class PersonData extends Data
         return new static(
             id: $person->id,
             kind: KindData::from($person->kind),
-            name: $person->name ?: "Person $person->id",
+            name: $person->display_name,
             phone: $person->mobile_phone ?: $person->other_phone ?: '',
             email: $person->email ?: ''
         );

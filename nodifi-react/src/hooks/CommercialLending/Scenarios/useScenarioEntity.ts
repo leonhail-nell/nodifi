@@ -39,7 +39,7 @@ const transformScenarioEntity = (
 ): EditScenarioEntitySchemaType => {
   return {
     businessId: entity.business.id,
-    name: entity.business.legalEntityName,
+    name: entity.business.name,
     facilities: entity.facilities.map(transformFacility),
     securities: entity.securities.map(transformSecurity),
   };

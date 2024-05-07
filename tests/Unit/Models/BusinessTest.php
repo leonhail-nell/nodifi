@@ -253,6 +253,41 @@ it('gets the financial scorecard for a business', function () {
         ->financialScorecard()->id->toBe($business->calculators->first->isFinancialScorecard()->id);
 });
 
+it('resolves a display name', function (array $attributes, string $displayName) {
+    expect(Business::factory()->make($attributes)->display_name)->toBe($displayName);
+})->with([
+    'nothing' => [
+        'attributes' => [
+            'id' => null,
+            'business_legal_name' => null,
+            'registered_business_name' => null,
+        ],
+        'displayName' => 'Business',
+    ],
+    'id' => [
+        'attributes' => [
+            'id' => '1234',
+            'business_legal_name' => null,
+            'registered_business_name' => null,
+        ],
+        'displayName' => 'Business 1234',
+    ],
+    'legal name' => [
+        'attributes' => [
+            'business_legal_name' => 'My Business Pty Ltd',
+            'registered_business_name' => 'My Business',
+        ],
+        'displayName' => 'My Business Pty Ltd',
+    ],
+    'business name' => [
+        'attributes' => [
+            'business_legal_name' => null,
+            'registered_business_name' => 'My Business',
+        ],
+        'displayName' => 'My Business',
+    ],
+]);
+
 dataset('abnProvider', function () {
     yield 'No spaces' => ['89105230019'];
     yield 'With spaces in between' => ['89 105 230 019'];

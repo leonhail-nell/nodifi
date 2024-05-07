@@ -5,7 +5,7 @@
     </div>
 
     @if ($primaryBorrower)
-        <p class="h2 mb-0">{{ $primaryBorrower->name ?: 'Business' }}</p>
+        <p class="h2 mb-0">{{ $primaryBorrower->display_name }}</p>
         <p class="text-muted">Primary Borrower</p>
 
         <dl class="row">

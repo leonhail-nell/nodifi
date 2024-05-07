@@ -128,7 +128,7 @@ export const ConfigureSummarisedFinancialsDrawer = () => {
                     }
                     label={
                       <Stack>
-                        <Typography variant="body2">{business.legalEntityName}</Typography>
+                        <Typography variant="body2">{business.name}</Typography>
 
                         <Typography>
                           {business.entityType?.name}{' '}

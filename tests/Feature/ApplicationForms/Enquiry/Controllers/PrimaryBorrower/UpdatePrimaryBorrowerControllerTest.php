@@ -104,7 +104,7 @@ describe('the update primary borrower controller endpoint', function () {
                 expect($response)
                     ->toHaveDataStructure(BusinessData::class)
                     ->and($response->json())
-                    ->legalEntityName->toBe(sprintf('Business %s', $this->primaryBorrower->id))
+                    ->legalEntityName->toBe('')
                     ->and(Business::latest()->first())
                     ->business_legal_name->toBeNull();
             });

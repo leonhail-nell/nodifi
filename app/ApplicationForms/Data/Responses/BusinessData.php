@@ -18,6 +18,7 @@ class BusinessData extends Data
         public ?AnzsicDescription $industry,
         public string $abn,
         public string $acn,
+        public string $name,
         public string $legalEntityName,
         public string $businessName,
         public string $website,
@@ -32,19 +33,20 @@ class BusinessData extends Data
     public static function fromBusiness(Business $business): self
     {
         return new static(
-            $business->id,
-            KindData::tryFrom($business->kind),
-            $business->anzsic_code?->toDescription(),
-            $business->abn_number ?: '',
-            $business->acn_number ?: '',
-            $business->business_legal_name ?: "Business $business->id",
-            $business->registered_business_name ?: '',
-            $business->website ?: '',
-            $business->date_registered_abn,
-            $business->date_registered_gst,
-            $business->notes ?: '',
-            AddressData::tryFrom($business->current_address),
-            $business->financialScorecard()?->id ?: '',
+            id: $business->id,
+            entityType: KindData::tryFrom($business->kind),
+            industry: $business->anzsic_code?->toDescription(),
+            abn: $business->abn_number ?: '',
+            acn: $business->acn_number ?: '',
+            name: $business->display_name,
+            legalEntityName: $business->business_legal_name ?: '',
+            businessName: $business->registered_business_name ?: '',
+            website: $business->website ?: '',
+            abnRegistrationDate: $business->date_registered_abn,
+            gstRegistrationDate: $business->date_registered_gst,
+            businessNotes: $business->notes ?: '',
+            address: AddressData::tryFrom($business->current_address),
+            financialScorecardId: $business->financialScorecard()?->id ?: '',
         );
     }
 }

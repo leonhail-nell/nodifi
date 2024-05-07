@@ -7,6 +7,7 @@ export const business: App.ApplicationForms.Data.Responses.BusinessData = {
   industry: null,
   abn: '',
   acn: '',
+  name: 'Business Name 1',
   legalEntityName: 'Legal Entity Name 1',
   businessName: 'Business Name 1',
   website: '',

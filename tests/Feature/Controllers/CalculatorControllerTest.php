@@ -297,7 +297,7 @@ describe('Create application calculators', function () {
                 ->type->toBe(CalculatorType::FinancialScorecard->value)
                 ->isForConsolidatedGroup->toBeFalse()
                 ->parties->{0}->id->toBe($business->id)
-                ->parties->{0}->name->toBe('Business')
+                ->parties->{0}->name->toBe('Business '.$business->id)
             );
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);

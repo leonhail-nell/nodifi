@@ -36,6 +36,7 @@ use Illuminate\Support\Str;
  * @property string|null $abn_number
  * @property string|null $acn_number
  * @property string|null $previous_abn
+ * @property-read string|null $name
  * @property \App\DataTransferObjects\Lender\Business $lender
  * @property-read \App\Models\Application\Address|null $current_address
  */
@@ -416,6 +417,13 @@ class Business extends Model implements FamResource
     {
         return Attribute::make(
             get: fn () => $this->getEnum(Kinds\Business::class, $this->kind_id)
+        );
+    }
+
+    protected function displayName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => trim($this->name ?: "Business {$this->id}")
         );
     }
 }

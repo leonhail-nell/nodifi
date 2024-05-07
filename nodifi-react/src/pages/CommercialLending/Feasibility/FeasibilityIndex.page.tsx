@@ -103,7 +103,7 @@ export const FeasibilityIndex = (): ReactElement => {
             item.person.name.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
           )
         : feasibility?.businesses.filter((item: App.ApplicationForms.Feasibility.Data.BusinessCalculatorData) =>
-            item.business.legalEntityName.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
+            item.business.name.toLowerCase().trim().includes(searchTerm.toLowerCase().trim())
           ),
     [feasibility?.businesses, feasibility?.people, searchTerm, tabValue]
   );

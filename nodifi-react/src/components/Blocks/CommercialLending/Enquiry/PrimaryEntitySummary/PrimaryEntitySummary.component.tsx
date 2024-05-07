@@ -48,7 +48,7 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
           <LayoutGridItem xs={12}>
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography data-testid={'primary-borrower-business-name'} variant={'body2'}>
-                {activeBorrower.legalEntityName}
+                {activeBorrower.name}
               </Typography>
 
               <Link to={`primary-entity/${activeBorrower.id}/edit`} data-testid={'page-borrower-button-edit'}>

@@ -25,7 +25,7 @@ class BusinessData extends Data
     ): self {
         return new static(
             id: $business->id,
-            name: $business->name ?: 'Business',
+            name: $business->display_name,
             details: $businessData->details,
             financialScorecard: $businessData->financialScorecard,
             financialAnalysis: $businessData->financialAnalysis

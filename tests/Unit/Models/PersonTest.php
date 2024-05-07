@@ -470,6 +470,37 @@ it('gets orphaned people', function () {
         ]);
 });
 
+it('resolves a display name', function (array $attributes, string $displayName) {
+    expect(Person::factory()->make($attributes)->display_name)->toBe($displayName);
+})->with([
+    'nothing' => [
+        'attributes' => [
+            'id' => null,
+            'first_name' => null,
+            'middle_name' => null,
+            'last_name' => null,
+        ],
+        'displayName' => 'Person',
+    ],
+    'id' => [
+        'attributes' => [
+            'id' => '1234',
+            'first_name' => null,
+            'middle_name' => null,
+            'last_name' => null,
+        ],
+        'displayName' => 'Person 1234',
+    ],
+    'full name' => [
+        'attributes' => [
+            'first_name' => 'Scooby',
+            'middle_name' => 'Dooby',
+            'last_name' => 'Doo',
+        ],
+        'displayName' => 'Scooby Dooby Doo',
+    ],
+]);
+
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [
         [

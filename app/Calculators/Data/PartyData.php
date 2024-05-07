@@ -24,7 +24,7 @@ class PartyData extends Data
         return new static(
             id: $business->id,
             kind: new KindData(Kind::Business->value, Kind::Business->name),
-            name: $business->name ?: 'Business',
+            name: $business->display_name,
         );
     }
 

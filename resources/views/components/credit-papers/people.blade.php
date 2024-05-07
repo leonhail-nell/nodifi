@@ -12,7 +12,7 @@
         @continue(blank($person))
 
         <div class="avoid-break">
-            <p class="h3">{{ $person->fullname() ?: '-' }}</p>
+            <p class="h3">{{ $person->display_name }}</p>
 
             @if ($details->personalDetails)
                 <dl class="row mb-4">

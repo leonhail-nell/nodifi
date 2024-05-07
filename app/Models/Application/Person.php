@@ -40,6 +40,9 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
+/**
+ * @property-read string $name
+ */
 #[
     LodataIdentifier('People'),
     LodataTypeIdentifier('People'),
@@ -703,6 +706,13 @@ class Person extends Model implements Nameable, FamResource
     {
         return Attribute::make(
             get: fn () => $this->getEnum(Kinds\Person::class, $this->kind_id)
+        );
+    }
+
+    protected function displayName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => trim($this->name ?: "Person {$this->id}")
         );
     }
 }

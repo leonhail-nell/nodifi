@@ -21,9 +21,7 @@ export const FeasibilityRow = ({
     <Fragment>
       <StyledTableRow>
         <TableCell colSpan={4}>
-          <Typography variant={'body2'}>
-            {'business' in entity ? entity.business.legalEntityName : entity.person.name}
-          </Typography>
+          <Typography variant={'body2'}>{'business' in entity ? entity.business.name : entity.person.name}</Typography>
         </TableCell>
       </StyledTableRow>
 
