@@ -46,13 +46,7 @@ const NodeList = () => {
   const { application, structure, node } = useNavigationContext();
 
   const createPath = useCallback(
-    (route: string) => {
-      if (route.includes('details')) {
-        return `discovery/role-tree/${structure?.id}/${node?.id}/${route}`;
-      } else {
-        return `discovery/role-tree/${node?.id}/${route}`;
-      }
-    },
+    (route: string) => `discovery/role-tree/${structure?.id}/${node?.id}/${route}`,
     [structure, node?.id]
   );
 
@@ -104,8 +98,8 @@ export const NavigationSidebar = () => {
         <Node
           primary
           onClickBack={() =>
-            pathname.includes('financial-data')
-              ? navigate(resolvePath('../', pathname).pathname)
+            pathname.includes('financial-analysis')
+              ? navigate(resolvePath('../../..', pathname).pathname)
               : navigate(resolvePath('../..', pathname).pathname)
           }
           showBackButton
@@ -129,9 +123,9 @@ export const NavigationSidebar = () => {
         <Node
           primary
           onClickBack={() =>
-            pathname.includes('financial-data')
-              ? navigate(resolvePath('../', pathname).pathname)
-              : navigate(resolvePath('../..', pathname).pathname)
+            pathname.includes('financial-analysis')
+              ? navigate(resolvePath('../..', pathname).pathname)
+              : navigate(resolvePath('..', pathname).pathname)
           }
           showBackButton
           hideDeleteAction

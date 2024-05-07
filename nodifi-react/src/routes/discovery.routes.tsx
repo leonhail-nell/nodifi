@@ -64,8 +64,6 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
             },
             {
               path: ':structure',
-              element: <RoleTree />,
-              id: 'role-tree/:structure',
               loader: async ({ params }) => {
                 const nodeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
                   `applications/${params.application}/forms/role-tree/${params.structure}`
@@ -73,6 +71,79 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
 
                 return nodeData;
               },
+              children: [
+                {
+                  index: true,
+                  loader: async ({ params }) => {
+                    const nodeData = await client.get<
+                      App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData,
+                      unknown
+                    >(`applications/${params.application}/forms/role-tree/${params.structure}`);
+
+                    return nodeData;
+                  },
+                  element: <RoleTree />,
+                },
+                {
+                  path: ':node',
+                  children: [
+                    {
+                      index: true,
+                      loader: () => redirect('./details'),
+                    },
+                    {
+                      path: 'details',
+                      element: <EditDetails />,
+                    },
+                    {
+                      path: 'financial-data',
+                      element: <FinancialData />,
+                    },
+                    {
+                      path: 'person/create',
+                      element: <AddPerson />,
+                    },
+                    {
+                      path: 'business/create',
+                      element: <AddBusiness />,
+                    },
+                    {
+                      path: 'financial-analysis',
+                      element: <FinancialAnalysisLayout />,
+                      children: [
+                        {
+                          index: true,
+                          loader: () => redirect('./profitability'),
+                        },
+                        {
+                          path: 'profitability',
+                          element: <Profitability />,
+                        },
+                        {
+                          path: 'cash-flow',
+                          element: <CashFlow />,
+                        },
+                        {
+                          path: 'funding-debt-servicing',
+                          element: <FundingAndDebtServicing />,
+                        },
+                        {
+                          path: 'business-value',
+                          element: <BusinessValue />,
+                        },
+                        {
+                          path: 'industry-analysis',
+                          element: <IndustryAnalysis />,
+                        },
+                        {
+                          path: 'observations',
+                          element: <Observations />,
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
             },
             {
               path: 'consolidated-group',
@@ -98,61 +169,6 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                   index: true,
                   element: <ConsolidatedGroupOverview />,
                 },
-                {
-                  path: 'financial-data',
-                  element: <FinancialData />,
-                },
-                {
-                  path: 'financial-analysis',
-                  element: <FinancialAnalysisLayout />,
-                  children: [
-                    {
-                      index: true,
-                      loader: () => redirect('./profitability'),
-                    },
-                    {
-                      path: 'profitability',
-                      element: <Profitability />,
-                    },
-                    {
-                      path: 'cash-flow',
-                      element: <CashFlow />,
-                    },
-                    {
-                      path: 'funding-debt-servicing',
-                      element: <FundingAndDebtServicing />,
-                    },
-                    {
-                      path: 'business-value',
-                      element: <BusinessValue />,
-                    },
-                    {
-                      path: 'industry-analysis',
-                      element: <IndustryAnalysis />,
-                    },
-                    {
-                      path: 'observations',
-                      element: <Observations />,
-                    },
-                  ],
-                },
-              ],
-            },
-            {
-              path: ':structure/:node/business/create',
-              element: <AddBusiness />,
-            },
-            {
-              path: ':structure/:node/person/create',
-              element: <AddPerson />,
-            },
-            {
-              path: ':structure/:node/details',
-              element: <EditDetails />,
-            },
-            {
-              path: ':node',
-              children: [
                 {
                   path: 'financial-data',
                   element: <FinancialData />,

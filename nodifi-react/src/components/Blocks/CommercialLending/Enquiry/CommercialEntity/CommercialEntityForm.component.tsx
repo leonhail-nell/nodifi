@@ -68,7 +68,7 @@ export const CommercialEntityForm = ({ isTrust = false }: { isTrust?: boolean })
           error={!!errors.abn}
           errorMessage={errors.abn?.message}
           renderField={(error) => (
-            <MaskedField id={'abn'} control={control} name={'abn'} error={error} format={'### ### ### ##'} />
+            <MaskedField id={'abn'} control={control} name={'abn'} error={error} format={'## ### ### ###'} />
           )}
         />
       </LayoutGridItem>
