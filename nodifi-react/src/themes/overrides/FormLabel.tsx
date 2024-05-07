@@ -6,6 +6,9 @@ export const FormLabel = (theme: Theme) => {
       styleOverrides: {
         root: {
           fontWeight: theme.typography.fontWeightMedium,
+          '&.Mui-focused': {
+            color: theme.palette.text.primary,
+          },
         },
       },
     },

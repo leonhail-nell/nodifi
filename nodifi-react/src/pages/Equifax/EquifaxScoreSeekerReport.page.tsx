@@ -54,8 +54,7 @@ export const EquifaxScoreSeekerReportPage = () => {
               title={reportData?.failure?.title}
               message={reportData?.failure?.message ?? ''}
               code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
-              equifaxId={reportData?.equifaxId ?? ''}
-              buttonProps={{ onClick: () => navigate(`/equifax/score-seeker`) }}
+              buttonProps={{ onClick: () => navigate(`/equifax/score-seeker/${params?.id}/edit`) }}
             />
           )}
         </>

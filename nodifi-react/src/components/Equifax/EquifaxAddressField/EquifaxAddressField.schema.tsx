@@ -2,17 +2,17 @@ import { EquifaxEnumsAddressType } from '@/types/enums';
 import z from 'zod';
 
 export const equifaxAddressFieldFormSchema = z.object({
-  placeId: z.string(),
-  streetNumber: z.string(),
-  streetName: z.string(),
-  streetType: z.string(),
-  suburb: z.string(),
-  state: z.string(),
-  postcode: z.string(),
-  countryCode: z.string(),
-  unitNumber: z.string(),
+  placeId: z.string().optional(),
+  streetNumber: z.string().nullable(),
+  streetName: z.string().optional(),
+  streetType: z.string().nullable(),
+  suburb: z.string().optional(),
+  state: z.string().optional(),
+  postcode: z.string().nullable(),
+  countryCode: z.string().nullable(),
+  unitNumber: z.string().nullable(),
   type: z.nativeEnum(EquifaxEnumsAddressType),
-  fullAddress: z.string(),
+  fullAddress: z.string().optional(),
 });
 
 export type EquifaxAddressFieldFormSchemaType = z.infer<typeof equifaxAddressFieldFormSchema>;

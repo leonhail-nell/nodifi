@@ -12,18 +12,19 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useEquifaxApplyReport } from '@/hooks';
+import { useEquifaxApplyReport, useEquifaxGetApplyReport } from '@/hooks';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,
-  EquifaxEnumsFormRequestCountryCodeType,
+  EquifaxEnumsConsumerAccountTypeCode,
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsInterfaceScoreCard,
 } from '@/types/enums';
+import { filterReportRequestDetailsFields, getEquifaxDefaultAddressValues } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 
 const newScoreSeekerReportSchema = z.object({
@@ -35,12 +36,15 @@ export const EquifaxNewApplyReportPage = () => {
   const [loading, setLoading] = useState(false);
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
   const navigate = useNavigate();
+  const params = useParams();
+  const [applyReportFetched, setApplyReportFetched] = useState(true);
+  const { data: reportData, isFetched } = useEquifaxGetApplyReport(params?.id, applyReportFetched);
 
   const methods = useForm<EquifaxReportsApplyOptions & EquifaxReportRequestDetails>({
     resolver: zodResolver(newScoreSeekerReportSchema),
     defaultValues: {
       reportsApplyOptions: {
-        accountTypeCode: 'AL',
+        accountTypeCode: EquifaxEnumsConsumerAccountTypeCode.AutoLoan,
         consentAndReport: [],
         permissionType: EquifaxEnumsFormRequestPermissionType.Consumer,
         scorecardId: [
@@ -51,38 +55,14 @@ export const EquifaxNewApplyReportPage = () => {
       },
       reportRequestDetails: {
         reportMethod: EquifaxReportMethodEnum.PersonalDetails,
-        currentAddress: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
-          unitNumber: '',
-          type: EquifaxEnumsAddressType.Current,
-          fullAddress: '',
-        },
-        previousAddress: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
-          unitNumber: '',
-          type: EquifaxEnumsAddressType.Previous,
-          fullAddress: '',
-        },
+        currentAddress: getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current),
+        previousAddress: getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Previous),
       },
     },
     mode: 'onSubmit',
   });
 
-  const { handleSubmit, setValue, watch, unregister, getValues } = methods;
+  const { handleSubmit, setValue, getValues, watch } = methods;
 
   const applyEquifaxReport = useEquifaxApplyReport();
 
@@ -103,10 +83,12 @@ export const EquifaxNewApplyReportPage = () => {
       !!previousAddress?.suburb &&
       !!previousAddress?.unitNumber;
 
+    const reportRequestDetails = filterReportRequestDetailsFields(reportMethodValue, values.reportRequestDetails);
+
     await applyEquifaxReport
       .mutateAsync({
         ...values.reportsApplyOptions,
-        ...values.reportRequestDetails,
+        ...reportRequestDetails,
         previousAddress: isPreviousAddressComplete ? previousAddress : undefined,
       })
       .then((response) => {
@@ -117,40 +99,45 @@ export const EquifaxNewApplyReportPage = () => {
       });
   };
 
-  useEffect(() => {
-    if (reportMethodValue === EquifaxReportMethodEnum.FileNumber) {
-      unregister([
-        'reportRequestDetails.currentAddress',
-        'reportRequestDetails.firstGivenName',
-        'reportRequestDetails.familyName',
-        'reportRequestDetails.gender',
-        'reportRequestDetails.driversLicenceNumber',
-        'reportRequestDetails.dateOfBirth',
-        'reportRequestDetails.employerName',
-        'reportRequestDetails.otherGivenName',
-      ]);
-    } else {
-      setValue('reportRequestDetails.currentAddress', {
-        placeId: '',
-        streetName: '',
-        suburb: '',
-        state: '',
-        streetNumber: '',
-        streetType: '',
-        postcode: '',
-        unitNumber: '',
-        countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
-        type: EquifaxEnumsAddressType.Current,
-        fullAddress: '',
+  const setFormValues = useCallback(() => {
+    if (reportData) {
+      setApplyReportFetched(false);
+      setValue('reportsApplyOptions', {
+        ...getValues('reportsApplyOptions'),
+        accountTypeCode: reportData.formRequest.accountTypeCode,
+        enquiryAmount: reportData.formRequest.enquiryAmount.toString(),
+        scorecardId: reportData.formRequest.scorecardId,
+        consentAndReport: reportData.formRequest.consentAndReport,
       });
+
+      setValue('reportRequestDetails', {
+        ...getValues('reportRequestDetails'),
+        reportMethod: reportData.formRequest.reportMethod ?? EquifaxReportMethodEnum.PersonalDetails,
+        firstGivenName: reportData.formRequest.firstGivenName,
+        familyName: reportData.formRequest.familyName,
+        otherGivenName: reportData.formRequest.otherGivenName,
+        gender: reportData.formRequest.gender,
+        driversLicenceNumber: reportData.formRequest.driversLicenceNumber,
+        dateOfBirth: new Date(reportData.formRequest.dateOfBirth ?? ''),
+        employerName: reportData.formRequest.employerName,
+        currentAddress: reportData.formRequest.currentAddress,
+      });
+
+      if (reportData.formRequest.previousAddress) {
+        setValue('reportRequestDetails.previousAddress', reportData.formRequest.previousAddress);
+      }
     }
-  }, [reportMethodValue, unregister, setValue]);
+  }, [reportData, setApplyReportFetched, setValue, getValues]);
+
+  useEffect(() => {
+    if (params?.id && isFetched) setFormValues();
+  }, [params?.id, isFetched, setFormValues]);
 
   return (
     <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
-        <PageTitle title={loading ? 'New Equifax Apply Report' : 'Equifax Apply Report'} />
+        <PageTitle title={`${loading ? '' : 'New '}Equifax Apply Report`} />
       </PageHeader>
       {loading ? (
         requestError ? (

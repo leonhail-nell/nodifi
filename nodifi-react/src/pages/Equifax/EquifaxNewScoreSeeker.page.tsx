@@ -12,19 +12,20 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useCurrentUser, useEquifaxRunScoreSeeker } from '@/hooks';
+import { useCurrentUser, useEquifaxGetScoreSeekerReport, useEquifaxRunScoreSeeker } from '@/hooks';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,
-  EquifaxEnumsFormRequestCountryCodeType,
+  EquifaxEnumsConsumerAccountTypeCode,
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsFormRequestScoreSeekerReportType,
   EquifaxEnumsInterfaceScoreCard,
 } from '@/types/enums';
+import { getEquifaxDefaultAddressValues } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
 
 const newScoreSeekerReportSchema = z.object({
@@ -37,13 +38,16 @@ export const EquifaxNewScoreSeekerPage = () => {
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
   const { data: userData, isSuccess: isUserSuccess } = useCurrentUser();
   const navigate = useNavigate();
+  const params = useParams();
+  const [scoreSeekerReportFetched, setScoreSeekerReportFetched] = useState(true);
+  const { data: reportData, isFetched } = useEquifaxGetScoreSeekerReport(params?.id, scoreSeekerReportFetched);
 
   const methods = useForm<EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails>({
     resolver: zodResolver(newScoreSeekerReportSchema),
     defaultValues: {
       scoreSeekerOptions: {
         reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
-        accountTypeCode: 'AL',
+        accountTypeCode: EquifaxEnumsConsumerAccountTypeCode.AutoLoan,
         permissionType: EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
         scorecardId: [
           EquifaxEnumsInterfaceScoreCard.OneScore,
@@ -53,38 +57,14 @@ export const EquifaxNewScoreSeekerPage = () => {
       },
       reportRequestDetails: {
         reportMethod: EquifaxReportMethodEnum.PersonalDetails,
-        currentAddress: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
-          unitNumber: '',
-          type: EquifaxEnumsAddressType.Current,
-          fullAddress: '',
-        },
-        previousAddress: {
-          placeId: '',
-          streetNumber: '',
-          streetName: '',
-          streetType: '',
-          suburb: '',
-          state: '',
-          postcode: '',
-          countryCode: EquifaxEnumsFormRequestCountryCodeType.Australia,
-          unitNumber: '',
-          type: EquifaxEnumsAddressType.Previous,
-          fullAddress: '',
-        },
+        currentAddress: getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Current),
+        previousAddress: getEquifaxDefaultAddressValues(EquifaxEnumsAddressType.Previous),
       },
     },
     mode: 'onSubmit',
   });
 
-  const { handleSubmit, getValues } = methods;
+  const { handleSubmit, getValues, setValue } = methods;
 
   const createEquifaxScoreSeeker = useEquifaxRunScoreSeeker();
 
@@ -117,6 +97,39 @@ export const EquifaxNewScoreSeekerPage = () => {
       });
   };
 
+  const setFormValues = useCallback(() => {
+    if (isFetched && reportData) {
+      setScoreSeekerReportFetched(false);
+      setValue('scoreSeekerOptions', {
+        reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
+        accountTypeCode: reportData.formRequest.accountTypeCode,
+        enquiryAmount: reportData.formRequest.enquiryAmount.toString(),
+        scorecardId: reportData.formRequest.scorecardId,
+        permissionType: reportData.formRequest.permissionType,
+      });
+
+      setValue('reportRequestDetails', {
+        ...getValues('reportRequestDetails'),
+        firstGivenName: reportData.formRequest.firstGivenName,
+        familyName: reportData.formRequest.familyName,
+        otherGivenName: reportData.formRequest.otherGivenName,
+        gender: reportData.formRequest.gender,
+        driversLicenceNumber: reportData.formRequest.driversLicenceNumber,
+        dateOfBirth: new Date(reportData.formRequest.dateOfBirth ?? ''),
+        employerName: reportData.formRequest.employerName,
+        currentAddress: reportData.formRequest.currentAddress,
+      });
+
+      if (reportData.formRequest.previousAddress) {
+        setValue('reportRequestDetails.previousAddress', reportData.formRequest.previousAddress);
+      }
+    }
+  }, [reportData, isFetched, setScoreSeekerReportFetched, setValue, getValues]);
+
+  useEffect(() => {
+    if (params?.id) setFormValues();
+  }, [params?.id, setFormValues]);
+
   useEffect(() => {
     if (isUserSuccess && !userData.user.userSettings.internal) {
       navigate(`/equifax`);
@@ -127,7 +140,7 @@ export const EquifaxNewScoreSeekerPage = () => {
     <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
-        <PageTitle title={loading ? 'Score Seeker Report' : 'New Score Seeker Report'} />
+        <PageTitle title={`${loading ? '' : 'New '}Score Seeker Report`} />
       </PageHeader>
       {loading ? (
         requestError ? (

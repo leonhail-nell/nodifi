@@ -1,4 +1,8 @@
-// TODO: Swap these enums and move the constant to its folder once the BE part is ready.
+import {
+  TypeOfEquifaxEnumsCommercialAccountTypeCode,
+  TypeOfEquifaxEnumsConsumerAccountTypeCode,
+  TypeOfEquifaxEnumsReportType,
+} from '@/types/enums';
 
 export interface EquifaxBaseProps {
   canUseEquifax?: boolean;
@@ -47,3 +51,12 @@ export interface EquifaxReportHistoryResponseMeta {
   total: number;
   last_page: number;
 }
+
+export type EquifaxAccountTypeCodeOptionsType = {
+  label: string;
+  value: TypeOfEquifaxEnumsCommercialAccountTypeCode | TypeOfEquifaxEnumsConsumerAccountTypeCode;
+};
+
+export type EquifaxReportTypeRouteMapType = {
+  [key in TypeOfEquifaxEnumsReportType]: string;
+};

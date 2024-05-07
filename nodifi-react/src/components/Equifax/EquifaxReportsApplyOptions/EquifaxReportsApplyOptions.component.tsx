@@ -6,7 +6,8 @@ import {
   LayoutGridItem,
   LayoutGridProps,
 } from '@/components';
-import { equifaxConsumerAccountTypeOptions } from '@/constants';
+import { equifaxCommercialAccountTypeOptions, equifaxConsumerAccountTypeOptions } from '@/constants';
+import { EquifaxAccountTypeCodeOptionsType } from '@/types';
 import {
   EquifaxEnumsConsentAndReport,
   EquifaxEnumsFormRequestPermissionType,
@@ -41,6 +42,14 @@ export const EquifaxReportsApplyOptions = ({
   const scorecardId = watch('reportsApplyOptions.scorecardId');
   const consentAndReport = watch('reportsApplyOptions.consentAndReport');
   const permissionType = watch('reportsApplyOptions.permissionType');
+
+  const accountTypeCodeOptions: EquifaxAccountTypeCodeOptionsType[] = useMemo(
+    () =>
+      permissionType === EquifaxEnumsFormRequestPermissionType.Consumer
+        ? equifaxConsumerAccountTypeOptions
+        : equifaxCommercialAccountTypeOptions,
+    [permissionType]
+  );
 
   const consentAndReportOptions: string[] = useMemo(
     () =>
@@ -77,9 +86,9 @@ export const EquifaxReportsApplyOptions = ({
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  value={equifaxConsumerAccountTypeOptions.find((o) => o.value === value) ?? null}
+                  value={accountTypeCodeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={equifaxConsumerAccountTypeOptions}
+                  options={accountTypeCodeOptions}
                   renderInput={(params) => (
                     <TextField {...params} error={error} {...field} placeholder="Select" inputRef={ref} />
                   )}
@@ -95,60 +104,56 @@ export const EquifaxReportsApplyOptions = ({
           error={!!errors.reportsApplyOptions?.enquiryAmount}
           errorMessage={errors.reportsApplyOptions?.enquiryAmount?.message}
           renderField={(error) => (
-            <CurrencyField
-              name="reportsApplyOptions.enquiryAmount"
-              thousandSeparator={''}
-              control={control}
-              error={error}
-              decimalScale={2}
-            />
+            <CurrencyField name="reportsApplyOptions.enquiryAmount" control={control} error={error} placeholder="0" />
           )}
         />
 
-        <LayoutGridItem breakPoints={{ xs: 12 }}>
-          <FieldWrapper
-            fieldId={'scorecardId'}
-            label={"Scorecard ID's"}
-            fullWidth
-            error={!!errors.reportsApplyOptions?.scorecardId}
-            errorMessage={errors.reportsApplyOptions?.scorecardId?.message}
-            renderField={() => (
-              <>
-                <Grid container spacing={2}>
-                  {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
-                    <Grid {...breakPoints} key={scorecard}>
-                      <Controller
-                        name={`reportsApplyOptions.scorecardId`}
-                        control={control}
-                        render={({ field: { onChange, ...field } }) => (
-                          <FormControlLabel
-                            label={scorecard}
-                            disabled={checkScorecard(scorecard)}
-                            control={
-                              <Checkbox
-                                {...field}
-                                checked={scorecardId?.includes(scorecard)}
-                                value={scorecard}
-                                onChange={(e, d) =>
-                                  onChange(
-                                    d
-                                      ? [...scorecardId, e.currentTarget.value]
-                                      : scorecardId.filter((s) => s !== e.currentTarget.value)
-                                  )
-                                }
-                              />
-                            }
-                          />
-                        )}
-                      />
-                    </Grid>
-                  ))}
-                </Grid>
-                <Typography variant="small">A maximum of 3 scorecards can be selected to run per report.</Typography>
-              </>
-            )}
-          />
-        </LayoutGridItem>
+        {permissionType === EquifaxEnumsFormRequestPermissionType.Consumer && (
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <FieldWrapper
+              fieldId={'scorecardId'}
+              label={"Scorecard ID's"}
+              fullWidth
+              error={!!errors.reportsApplyOptions?.scorecardId}
+              errorMessage={errors.reportsApplyOptions?.scorecardId?.message}
+              renderField={() => (
+                <>
+                  <Grid container spacing={2}>
+                    {Object.values(EquifaxEnumsInterfaceScoreCard).map((scorecard) => (
+                      <Grid {...breakPoints} key={scorecard}>
+                        <Controller
+                          name={`reportsApplyOptions.scorecardId`}
+                          control={control}
+                          render={({ field: { onChange, ...field } }) => (
+                            <FormControlLabel
+                              label={scorecard}
+                              disabled={checkScorecard(scorecard)}
+                              control={
+                                <Checkbox
+                                  {...field}
+                                  checked={scorecardId?.includes(scorecard)}
+                                  value={scorecard}
+                                  onChange={(e, d) =>
+                                    onChange(
+                                      d
+                                        ? [...scorecardId, e.currentTarget.value]
+                                        : scorecardId.filter((s) => s !== e.currentTarget.value)
+                                    )
+                                  }
+                                />
+                              }
+                            />
+                          )}
+                        />
+                      </Grid>
+                    ))}
+                  </Grid>
+                  <Typography variant="small">A maximum of 3 scorecards can be selected to run per report.</Typography>
+                </>
+              )}
+            />
+          </LayoutGridItem>
+        )}
 
         <LayoutGridItem breakPoints={{ xs: 12 }}>
           <FieldWrapper

@@ -1,9 +1,11 @@
 import { NavigationCardProps } from '@/components';
+import { EquifaxReportTypeRouteMapType } from '@/types';
 import {
   EquifaxEnumsCommercialAccountTypeCode,
   EquifaxEnumsConsumerAccountTypeCode,
   EquifaxEnumsFormRequestCountryCodeType,
   EquifaxEnumsGender,
+  EquifaxEnumsReportType,
   EquifaxEnumsState,
   EquifaxEnumsStreetType,
   KeyOfEquifaxEnumsStreetType,
@@ -19,61 +21,55 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
   {
     title: 'Score Seeker',
     type: 'vertical',
-    description: 'Small summary report that only returns credit scores.',
     route: 'score-seeker',
     icon: Star,
     chip: {
-      label: '$2.37',
+      label: '$0',
     },
   },
   {
     title: 'Equifax Apply',
     type: 'vertical',
-    description: 'In depth report of an individuals credit history.',
     icon: DirectionsCarOutlined,
     route: 'apply',
     chip: {
-      label: '$7.95',
+      label: '$0',
     },
   },
   {
     title: 'Equifax Commercial Apply',
     type: 'vertical',
-    description: 'In depth credit report optimised for commercial customers.',
     icon: BusinessOutlined,
-    disabled: true,
+    route: 'commercial-apply',
     chip: {
-      label: 'Coming Soon',
+      label: '$0',
     },
   },
   {
     title: 'Company File (Current)',
     type: 'vertical',
-    description: 'Retrieve detailed company details to understand a company you are working with.',
     disabled: true,
     icon: Star,
     chip: {
-      label: 'Coming Soon',
+      label: '$0',
     },
   },
   {
     title: 'Company File (Comprehensive)',
     type: 'vertical',
-    description: "Company File (Current) plus previous places of business and previous key people's details.",
     disabled: true,
     icon: Star,
     chip: {
-      label: 'Coming Soon',
+      label: '$0',
     },
   },
   {
     title: 'PPSR Search',
     type: 'vertical',
-    description: 'Retrieve information from the Personal Property Securities Register.',
     disabled: true,
     icon: Star,
     chip: {
-      label: 'Coming Soon',
+      label: '$0',
     },
   },
 ];
@@ -113,17 +109,17 @@ export const equifaxStreetTypeOptions = Object.keys(EquifaxEnumsStreetType).map(
 });
 
 export const equifaxConsumerAccountTypeOptions = [
-  { label: 'AutoLoan', value: EquifaxEnumsConsumerAccountTypeCode.AutoLoan },
-  { label: 'BuyNowPayLaterFacility', value: EquifaxEnumsConsumerAccountTypeCode.BuyNowPayLaterFacility },
-  { label: 'BuyNowPayLaterTransaction', value: EquifaxEnumsConsumerAccountTypeCode.BuyNowPayLaterTransaction },
-  { label: 'ContinuingCreditContract', value: EquifaxEnumsConsumerAccountTypeCode.ContinuingCreditContract },
-  { label: 'ChargeCard', value: EquifaxEnumsConsumerAccountTypeCode.ChargeCard },
+  { label: 'Auto Loan', value: EquifaxEnumsConsumerAccountTypeCode.AutoLoan },
+  { label: 'Buy Now Pay Later Facility', value: EquifaxEnumsConsumerAccountTypeCode.BuyNowPayLaterFacility },
+  { label: 'Buy Now Pay Later Transaction', value: EquifaxEnumsConsumerAccountTypeCode.BuyNowPayLaterTransaction },
+  { label: 'Continuing Credit Contract', value: EquifaxEnumsConsumerAccountTypeCode.ContinuingCreditContract },
+  { label: 'Charge Card', value: EquifaxEnumsConsumerAccountTypeCode.ChargeCard },
   { label: 'Overdraft', value: EquifaxEnumsConsumerAccountTypeCode.Overdraft },
-  { label: 'PersonalLoanFixedTerm', value: EquifaxEnumsConsumerAccountTypeCode.PersonalLoanFixedTerm },
-  { label: 'PersonalLoanRevolving', value: EquifaxEnumsConsumerAccountTypeCode.PersonalLoanRevolving },
-  { label: 'EquipmentHireOrRental', value: EquifaxEnumsConsumerAccountTypeCode.EquipmentHireOrRental },
-  { label: 'RealPropertyMortgage', value: EquifaxEnumsConsumerAccountTypeCode.RealPropertyMortgage },
-  { label: 'TelecommunicationsServices', value: EquifaxEnumsConsumerAccountTypeCode.TelecommunicationsServices },
+  { label: 'Personal Loan Fixed Term', value: EquifaxEnumsConsumerAccountTypeCode.PersonalLoanFixedTerm },
+  { label: 'Personal Loan Revolving', value: EquifaxEnumsConsumerAccountTypeCode.PersonalLoanRevolving },
+  { label: 'Equipment Hire Or Rental', value: EquifaxEnumsConsumerAccountTypeCode.EquipmentHireOrRental },
+  { label: 'Real Property Mortgage', value: EquifaxEnumsConsumerAccountTypeCode.RealPropertyMortgage },
+  { label: 'Telecommunications Services', value: EquifaxEnumsConsumerAccountTypeCode.TelecommunicationsServices },
   { label: 'Utilities', value: EquifaxEnumsConsumerAccountTypeCode.Utilities },
 ];
 
@@ -163,4 +159,13 @@ export const equifaxCountryCodeOptions = [
 export const EquifaxTabs = {
   AvailableReports: '1',
   ReportHistory: '2',
+};
+
+export const EquifaxReportTypeRouteMap: EquifaxReportTypeRouteMapType = {
+  [EquifaxEnumsReportType.ScoreSeeker]: 'score-seeker',
+  [EquifaxEnumsReportType.Apply]: 'apply',
+  [EquifaxEnumsReportType.CommercialApply]: 'commercial-apply',
+  [EquifaxEnumsReportType.PpsrSearch]: 'ppsr',
+  [EquifaxEnumsReportType.CompanyFileComprehensive]: 'comprehensive',
+  [EquifaxEnumsReportType.CompanyFileCurrent]: 'current',
 };

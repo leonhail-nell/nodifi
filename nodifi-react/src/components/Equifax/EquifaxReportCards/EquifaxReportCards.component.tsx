@@ -1,6 +1,6 @@
 import { LayoutGrid, NavigationCard } from '@/components';
 import { EquifaxReportTypeMap } from '@/constants';
-import { useCurrentUser } from '@/hooks';
+import { useCurrentUser, useEquifaxProducts } from '@/hooks';
 import { EquifaxBaseProps } from '@/types';
 import { EquifaxEnumsReportType } from '@/types/enums';
 import { styled } from '@mui/material/styles';
@@ -17,13 +17,21 @@ const StyledLink = styled(Link)<StyledLinkProps>(({ disabled }) => ({
 
 export const EquifaxReportCards = ({ canUseEquifax = false }: EquifaxBaseProps) => {
   const { data } = useCurrentUser();
+  const { data: products, isFetched } = useEquifaxProducts();
 
   const FilteredEquifaxReportTypeMap = useMemo(() => {
-    return EquifaxReportTypeMap.filter((report) => {
-      if (data?.user.userSettings.internal) return true;
-      return report.title !== EquifaxEnumsReportType.ScoreSeeker;
-    });
-  }, [data?.user.userSettings.internal]);
+    if (!isFetched) return [];
+    return EquifaxReportTypeMap.map((report, index) => {
+      return {
+        ...report,
+        title: products?.[index]?.title,
+        description: products?.[index]?.description,
+        chip: {
+          label: products?.[index]?.price?.currency,
+        },
+      };
+    }).filter((report) => data?.user.userSettings.internal || report.title !== EquifaxEnumsReportType.ScoreSeeker);
+  }, [data?.user.userSettings.internal, isFetched, products]);
 
   return (
     <LayoutGrid columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>

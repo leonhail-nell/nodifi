@@ -28,6 +28,9 @@ export const EquifaxPage = () => {
 
   const handleSave = () => {
     enableEquifax.mutate(undefined, {
+      onSuccess() {
+        close();
+      },
       onError: () => {
         addNotification({
           title: 'Unauthorised, please ask a group owner to enable this feature.',
@@ -58,7 +61,7 @@ export const EquifaxPage = () => {
         {canUseEquifax ? (
           <Stack>
             <TabContext value={tabValue}>
-              <TabList onChange={handleChangeTab}>
+              <TabList onChange={handleChangeTab} sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <Tab label="Available Reports" value={EquifaxTabs.AvailableReports} />
                 <Tab label="Report History" value={EquifaxTabs.ReportHistory} />
               </TabList>

@@ -110,12 +110,7 @@ export const EquifaxReportsScoreSeekerOptions = ({
           error={!!errors.scoreSeekerOptions?.enquiryAmount}
           errorMessage={errors.scoreSeekerOptions?.enquiryAmount?.message}
           renderField={(error) => (
-            <CurrencyField
-              name="scoreSeekerOptions.enquiryAmount"
-              thousandSeparator={''}
-              control={control}
-              error={error}
-            />
+            <CurrencyField name="scoreSeekerOptions.enquiryAmount" control={control} error={error} placeholder="0" />
           )}
         />
 
@@ -134,7 +129,10 @@ export const EquifaxReportsScoreSeekerOptions = ({
                 render={({ field }) => (
                   <RadioGroup {...field}>
                     <LayoutGrid spacing={2} breakPoints={breakPoints}>
-                      {Object.values(EquifaxEnumsFormRequestPermissionType).map((type) => (
+                      {[
+                        EquifaxEnumsFormRequestPermissionType.ConsumerCommercial,
+                        EquifaxEnumsFormRequestPermissionType.CommercialConsumer,
+                      ].map((type) => (
                         <FormControlLabel value={type} control={<Radio />} label={type} key={type} />
                       ))}
                     </LayoutGrid>

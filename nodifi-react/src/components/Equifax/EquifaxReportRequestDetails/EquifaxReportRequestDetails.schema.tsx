@@ -1,6 +1,6 @@
 import { equifaxAddressFieldFormSchema } from '@/components';
 import { EquifaxReportMethodEnum } from '@/types';
-import { EquifaxEnumsAddressType, EquifaxEnumsGender } from '@/types/enums';
+import { EquifaxEnumsGender } from '@/types/enums';
 import { sub } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -8,13 +8,13 @@ import z from 'zod';
 export const EquifaxReportRequestDetailsSchema = z
   .object({
     reportMethod: z.nativeEnum(EquifaxReportMethodEnum, { required_error: 'Report Method is required' }),
-    fileNumber: z.string().optional(),
-    firstGivenName: z.string().min(1, { message: 'First name is required' }).or(z.undefined()),
-    otherGivenName: z.string().optional(),
-    familyName: z.string().min(1, { message: 'Last name is required' }).or(z.undefined()),
-    gender: z.nativeEnum(EquifaxEnumsGender).or(z.undefined()),
-    driversLicenceNumber: z.string().optional(),
-    employerName: z.string().optional(),
+    fileNumber: z.string().optional().nullable(),
+    firstGivenName: z.string().optional(),
+    otherGivenName: z.string().optional().nullable(),
+    familyName: z.string().optional(),
+    gender: z.nativeEnum(EquifaxEnumsGender).or(z.undefined()).nullable(),
+    driversLicenceNumber: z.string().optional().nullable(),
+    employerName: z.string().optional().nullable(),
     dateOfBirth: z
       .date()
       .refine(
@@ -26,31 +26,24 @@ export const EquifaxReportRequestDetailsSchema = z
           message: t('date.over18', { ns: 'fields' }),
         }
       )
-      .or(z.undefined()),
-    currentAddress: z
-      .object({
-        placeId: z.string(),
-        streetNumber: z.string(),
-        streetName: z.string().min(1, { message: 'Required' }),
-        streetType: z.string(),
-        suburb: z.string().min(1, { message: 'Required' }),
-        state: z.string().min(1, { message: 'Required' }),
-        postcode: z.string(),
-        countryCode: z.string().min(1, { message: 'Required' }),
-        unitNumber: z.string(),
-        type: z.nativeEnum(EquifaxEnumsAddressType),
-        fullAddress: z.string(),
-      })
-      .or(z.undefined()),
+      .optional(),
+    currentAddress: equifaxAddressFieldFormSchema,
     previousAddress: equifaxAddressFieldFormSchema,
   })
   .superRefine((data, ctx) => {
     if (data.reportMethod === EquifaxReportMethodEnum.PersonalDetails) {
-      if (!data?.currentAddress?.streetName || !data?.currentAddress.suburb || !data?.currentAddress.state) {
+      if (!data.firstGivenName) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Please complete the required address fields',
-          path: ['currentAddress.root'],
+          message: 'First name is required',
+          path: ['firstGivenName'],
+        });
+      }
+      if (!data.familyName) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Last name is required',
+          path: ['familyName'],
         });
       }
       if (!data.gender) {
@@ -65,6 +58,41 @@ export const EquifaxReportRequestDetailsSchema = z
           code: z.ZodIssueCode.custom,
           message: 'Date of birth is required',
           path: ['dateOfBirth'],
+        });
+      }
+      if (!data?.currentAddress?.streetName || !data?.currentAddress.suburb || !data?.currentAddress.state) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Please complete the required address fields',
+          path: ['currentAddress.root'],
+        });
+      }
+      if (!data.currentAddress?.streetName) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Required',
+          path: ['currentAddress.streetName'],
+        });
+      }
+      if (!data.currentAddress?.suburb) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Required',
+          path: ['currentAddress.suburb'],
+        });
+      }
+      if (!data.currentAddress?.state) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Required',
+          path: ['currentAddress.state'],
+        });
+      }
+      if (!data.currentAddress?.countryCode) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Required',
+          path: ['currentAddress.countryCode'],
         });
       }
     } else {

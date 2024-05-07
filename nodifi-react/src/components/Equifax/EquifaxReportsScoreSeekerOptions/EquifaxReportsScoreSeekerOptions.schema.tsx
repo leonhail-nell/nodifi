@@ -3,6 +3,7 @@ import {
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsFormRequestScoreSeekerReportType,
 } from '@/types/enums';
+import { removeNonNumeric } from '@/utils';
 import z from 'zod';
 
 export const EquifaxReportsScoreSeekerOptionsSchema = z
@@ -11,7 +12,7 @@ export const EquifaxReportsScoreSeekerOptionsSchema = z
       required_error: 'Report Type is required',
     }),
     accountTypeCode: z.nativeEnum(EquifaxEnumsConsumerAccountTypeCode, { required_error: 'Account Type is required' }),
-    enquiryAmount: z.string(),
+    enquiryAmount: z.string().transform((val) => removeNonNumeric(val) || '0'),
     permissionType: z.nativeEnum(EquifaxEnumsFormRequestPermissionType, {
       required_error: 'Permission Type is required',
     }),

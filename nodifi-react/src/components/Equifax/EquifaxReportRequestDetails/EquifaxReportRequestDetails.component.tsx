@@ -161,6 +161,7 @@ export const EquifaxReportRequestDetails = ({
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <EquifaxAddressField
               fieldId="currentAddress"
+              id="currentAddress"
               error={!!errors.reportRequestDetails?.currentAddress}
               errorMessage={errors.reportRequestDetails?.currentAddress?.root?.message}
               name="reportRequestDetails.currentAddress"
@@ -172,6 +173,7 @@ export const EquifaxReportRequestDetails = ({
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <EquifaxAddressField
               fieldId="previousAddress"
+              id="previousAddress"
               name="reportRequestDetails.previousAddress"
               label={'Previous Address'}
               breakPoints={breakPoints}

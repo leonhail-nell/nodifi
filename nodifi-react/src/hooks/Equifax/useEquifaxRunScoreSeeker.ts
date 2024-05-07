@@ -16,11 +16,11 @@ interface RunScoreSeekerRequest {
   reportMethod: TypeOfEquifaxReportMethodEnum;
   enquiryAmount: string;
   firstGivenName?: string;
-  otherGivenName?: string;
+  otherGivenName?: string | null;
   familyName?: string;
-  gender?: string;
-  driversLicenceNumber?: string;
-  employerName?: string;
+  gender?: string | null;
+  driversLicenceNumber?: string | null;
+  employerName?: string | null;
   dateOfBirth?: Date | string;
   currentAddress?: EquifaxAddressFieldFormSchemaType;
   previousAddress?: EquifaxAddressFieldFormSchemaType;
