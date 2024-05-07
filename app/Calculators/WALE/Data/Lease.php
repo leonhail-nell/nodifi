@@ -6,7 +6,9 @@ namespace App\Calculators\WALE\Data;
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Lease extends Data
 {
     public function __construct(

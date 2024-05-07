@@ -14,7 +14,9 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Enum\Values\SaleType;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class LoanData extends Data
 {
     public function __construct(

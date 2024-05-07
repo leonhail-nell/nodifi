@@ -6,7 +6,9 @@ namespace App\Data;
 
 use App\Models\Application\UserSetting;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class UserSettingData extends Data
 {
     public function __construct(

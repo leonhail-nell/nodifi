@@ -6,7 +6,9 @@ namespace App\Data\Applications;
 
 use App\Data\Data;
 use App\Models\Application\Address;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AddressData extends Data
 {
     public function __construct(

@@ -9,7 +9,9 @@ use App\Data\KindData;
 use App\Enums\Kind;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class PartyData extends Data
 {
     public function __construct(

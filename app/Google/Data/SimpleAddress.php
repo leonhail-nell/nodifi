@@ -10,7 +10,9 @@ use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
 use Spatie\LaravelData\Attributes\MapInputName;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class SimpleAddress extends Data
 {
     use ResolvesOpenApiSchema;

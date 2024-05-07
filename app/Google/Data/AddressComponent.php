@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Google\Data;
 
 use App\Data\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AddressComponent extends Data
 {
     public function __construct(

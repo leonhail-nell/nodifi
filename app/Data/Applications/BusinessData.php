@@ -12,7 +12,9 @@ use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessData extends Data implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;

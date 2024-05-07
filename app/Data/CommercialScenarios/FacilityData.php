@@ -7,7 +7,9 @@ namespace App\Data\CommercialScenarios;
 use App\Data\Data;
 use App\Enums\CommercialLending\Product;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class FacilityData extends Data
 {
     public function __construct(

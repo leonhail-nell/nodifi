@@ -8,7 +8,9 @@ use App\Nodifi\Money\Money;
 use App\OpenApi\Builders\PropertiesBuilder;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class MoneyData extends Data
 {
     public function __construct(

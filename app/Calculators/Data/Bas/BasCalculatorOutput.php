@@ -7,7 +7,9 @@ namespace App\Calculators\Data\Bas;
 use App\Data\Data;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BasCalculatorOutput extends Data
 {
     public function __construct(

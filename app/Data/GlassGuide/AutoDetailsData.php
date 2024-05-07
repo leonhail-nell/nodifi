@@ -9,7 +9,9 @@ use App\Nodifi\Money\Money;
 use Carbon\CarbonImmutable;
 use SimpleXMLElement;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AutoDetailsData extends Data
 {
     use CalculatesAverageKilometers;

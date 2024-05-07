@@ -9,7 +9,9 @@ use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class OccupancyData extends Data
 {
     public function __construct(

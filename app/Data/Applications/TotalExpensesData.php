@@ -8,7 +8,9 @@ use App\Data\MoneyData;
 use App\Nodifi\Support\SumOfExpenses;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class TotalExpensesData extends Data
 {
     public function __construct(

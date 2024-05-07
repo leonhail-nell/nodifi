@@ -10,8 +10,10 @@ use App\Data\UserData;
 use App\Models\Application\Group;
 use App\User;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Stancl\Tenancy\Contracts\Tenant;
 
+#[TypeScript]
 class InitialData extends Data
 {
     public function __construct(

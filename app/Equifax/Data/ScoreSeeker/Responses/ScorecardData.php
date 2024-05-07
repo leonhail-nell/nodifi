@@ -8,8 +8,10 @@ use App\Data\Data;
 use Illuminate\Support\Arr;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Vyuldashev\XmlToArray\XmlToArray;
 
+#[TypeScript]
 class ScorecardData extends Data
 {
     public function __construct(

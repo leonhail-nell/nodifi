@@ -8,7 +8,9 @@ use App\Enums\YesNo;
 use App\Models\Application\Application;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ScenarioData extends Data
 {
     public function __construct(

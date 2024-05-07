@@ -9,7 +9,9 @@ use App\Data\Data;
 use App\Models\Application\CreditPaper;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CreditPaperData extends Data
 {
     use GeneratesPdfUrl;

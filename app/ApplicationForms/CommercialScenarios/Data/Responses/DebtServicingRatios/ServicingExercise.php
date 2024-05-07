@@ -10,7 +10,9 @@ use App\Data\Data;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ServicingExercise extends Data
 {
     const AVAILABLE_SERVICING = 'Total Available for Servicing';

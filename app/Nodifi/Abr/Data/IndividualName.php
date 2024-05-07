@@ -7,7 +7,9 @@ namespace App\Nodifi\Abr\Data;
 use App\Nodifi\Abr\Casts\AbrDateCast;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\WithCast;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualName extends Individual
 {
     #[WithCast(AbrDateCast::class)]

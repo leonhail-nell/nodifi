@@ -10,7 +10,9 @@ use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Casts\EnumCast;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class EntityStatus extends Data
 {
     #[WithCast(EnumCast::class)]

@@ -9,7 +9,9 @@ use App\Data\KindData;
 use App\Enums\CommercialLending\AnzsicDescription;
 use App\Models\Application\Business;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessData extends Data
 {
     public function __construct(

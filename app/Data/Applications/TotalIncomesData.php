@@ -9,7 +9,9 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Income;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class TotalIncomesData extends Data
 {
     public function __construct(

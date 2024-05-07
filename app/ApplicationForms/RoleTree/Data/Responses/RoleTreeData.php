@@ -10,7 +10,9 @@ use App\Models\Application\Calculator;
 use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class RoleTreeData extends Data
 {
     public function __construct(

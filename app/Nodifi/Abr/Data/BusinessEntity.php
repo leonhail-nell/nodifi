@@ -9,7 +9,9 @@ use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessEntity extends Data
 {
     #[WithCast(AbrDateCast::class)]

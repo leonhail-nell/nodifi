@@ -14,7 +14,9 @@ use Brick\Math\RoundingMode;
 use Illuminate\Support\Arr;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ResultData extends Data implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;

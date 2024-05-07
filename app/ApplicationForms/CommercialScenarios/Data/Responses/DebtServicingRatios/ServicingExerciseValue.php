@@ -6,7 +6,9 @@ namespace App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingR
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ServicingExerciseValue extends Data
 {
     public function __construct(

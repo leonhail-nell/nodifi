@@ -11,7 +11,9 @@ use DateTimeImmutable;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class QuoteSettingData extends Data implements HasOpenApiSchema
 {
     use ResolvesOpenApiSchema;

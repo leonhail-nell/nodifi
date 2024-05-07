@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Data\CommercialScenarios;
 
 use App\Data\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class SecurityData extends Data
 {
     public function __construct(

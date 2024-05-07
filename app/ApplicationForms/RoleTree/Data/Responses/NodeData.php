@@ -16,7 +16,9 @@ use App\OpenApi\Values\Schema;
 use RuntimeException;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class NodeData extends Data
 {
     public function __construct(

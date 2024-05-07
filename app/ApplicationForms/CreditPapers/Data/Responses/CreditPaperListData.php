@@ -7,7 +7,9 @@ namespace App\ApplicationForms\CreditPapers\Data\Responses;
 use App\Data\Data;
 use App\Models\Application\CreditPaper;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CreditPaperListData extends Data
 {
     public function __construct(

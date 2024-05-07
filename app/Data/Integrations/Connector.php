@@ -6,7 +6,9 @@ namespace App\Data\Integrations;
 
 use App\Models\Application\Connector as ConnectorModel;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Connector extends Data
 {
     public function __construct(

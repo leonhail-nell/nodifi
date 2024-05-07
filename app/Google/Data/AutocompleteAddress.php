@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\OpenApi\Builders\PropertiesBuilder;
 use App\OpenApi\OpenApi;
 use App\OpenApi\Values\Schema;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AutocompleteAddress extends Data
 {
     public function __construct(

@@ -10,7 +10,9 @@ use App\Models\Application\Application;
 use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessAndFacilityDetailsData extends Data
 {
     public function __construct(

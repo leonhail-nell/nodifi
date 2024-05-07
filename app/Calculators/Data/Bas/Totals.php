@@ -6,7 +6,9 @@ namespace App\Calculators\Data\Bas;
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Totals extends Data
 {
     public function __construct(

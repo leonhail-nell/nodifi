@@ -10,7 +10,9 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Identifier extends Data
 {
     public ?string $identifierValue;

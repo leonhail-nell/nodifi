@@ -6,7 +6,9 @@ namespace App\Nodifi\Abr\Data;
 
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class SearchResult extends Data
 {
     /** @var \App\Nodifi\Abr\Data\IdentifierSummary[] */

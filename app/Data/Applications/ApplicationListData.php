@@ -12,7 +12,9 @@ use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\AppLoanType;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ApplicationListData extends Data
 {
     public function __construct(

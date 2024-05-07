@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Data;
 
 use App\Models\Application\Kind;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class KindData extends Data
 {
     public function __construct(

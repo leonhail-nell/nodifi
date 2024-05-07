@@ -7,7 +7,9 @@ namespace App\Calculators\FinancialScorecard\Data;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\WithoutValidation;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Lending extends Data
 {
     #[WithoutValidation]

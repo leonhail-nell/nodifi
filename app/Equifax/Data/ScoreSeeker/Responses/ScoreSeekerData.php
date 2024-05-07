@@ -15,7 +15,9 @@ use App\Models\Application\EquifaxReport;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
 use Illuminate\Support\Str;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ScoreSeekerData extends Data
 {
     public function __construct(

@@ -7,7 +7,9 @@ namespace App\Data\Applications;
 use App\Models\Application\AssisterSubmission;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AssisterSubmissionData extends Data
 {
     public function __construct(

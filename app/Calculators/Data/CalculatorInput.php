@@ -12,7 +12,9 @@ use App\Calculators\StatementOfPosition\Data\Input;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Data\Data;
 use InvalidArgumentException;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 abstract class CalculatorInput extends Data
 {
     public static function fromCalculatorInputRequest(

@@ -12,7 +12,9 @@ use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IncomeData extends Data
 {
     public function __construct(

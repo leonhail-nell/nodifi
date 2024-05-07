@@ -6,7 +6,9 @@ namespace App\Calculators\StatementOfPosition\Data;
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Asset extends Data
 {
     public function __construct(

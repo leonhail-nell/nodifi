@@ -6,7 +6,9 @@ namespace App\Data\GlassGuide;
 
 use Spatie\LaravelData\Data;
 use Spatie\LaravelData\Optional;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class GlassGuidePageRequestData extends Data
 {
     public function __construct(

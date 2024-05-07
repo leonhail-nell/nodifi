@@ -7,7 +7,9 @@ namespace App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperReport;
 use App\Data\CreditPapers;
 use App\Data\Data;
 use App\Models\Application\Person;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class PersonData extends Data
 {
     public function __construct(

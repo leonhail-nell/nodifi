@@ -10,8 +10,10 @@ use App\Equifax\Exceptions\EquifaxClientException;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Vyuldashev\XmlToArray\XmlToArray;
 
+#[TypeScript]
 class FailedScoreData extends Data
 {
     public function __construct(

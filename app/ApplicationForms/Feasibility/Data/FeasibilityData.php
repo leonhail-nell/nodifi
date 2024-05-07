@@ -10,7 +10,9 @@ use App\Models\Application\Business;
 use App\Models\Application\Person;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class FeasibilityData extends Data
 {
     public function __construct(

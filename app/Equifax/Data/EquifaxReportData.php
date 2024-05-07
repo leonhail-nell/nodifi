@@ -19,7 +19,9 @@ use App\OpenApi\Values\Schema;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
 use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class EquifaxReportData extends Data implements HasOpenApiSchema
 {
     use GeneratesPdfUrl;

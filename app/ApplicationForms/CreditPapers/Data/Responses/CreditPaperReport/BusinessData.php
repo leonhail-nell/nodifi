@@ -7,7 +7,9 @@ namespace App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperReport;
 use App\Data\CreditPapers;
 use App\Data\Data;
 use App\Models\Application\Business;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessData extends Data
 {
     public function __construct(

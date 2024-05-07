@@ -7,7 +7,9 @@ namespace App\Equifax\Data;
 use App\Data\Data;
 use App\Equifax\Enums\Product;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ProductData extends Data
 {
     public function __construct(

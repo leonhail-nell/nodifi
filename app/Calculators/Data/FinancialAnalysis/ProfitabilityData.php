@@ -11,7 +11,9 @@ use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ProfitabilityData extends Data
 {
     /**

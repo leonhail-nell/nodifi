@@ -8,7 +8,9 @@ use App\Data\KindData;
 use App\Models\Application\Reference;
 use App\Nodifi\Enum\Values\Relationship;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ReferenceData extends Data
 {
     public function __construct(

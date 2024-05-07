@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Storage;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\Attributes\MapInputName;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class GroupData extends Data
 {
     use ResolvesOpenApiSchema;

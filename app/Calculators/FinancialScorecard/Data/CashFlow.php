@@ -7,7 +7,9 @@ namespace App\Calculators\FinancialScorecard\Data;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CashFlow extends Data
 {
     public string $year;

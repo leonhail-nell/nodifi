@@ -10,7 +10,9 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use InvalidArgumentException;
 use Spatie\LaravelData\Attributes\WithoutValidation;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Period extends Data
 {
     #[WithoutValidation]

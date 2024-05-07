@@ -15,7 +15,9 @@ use App\Nodifi\Enum\Values\AppLoanType;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ApplicationData extends Data
 {
     public function __construct(

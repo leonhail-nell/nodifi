@@ -6,7 +6,9 @@ namespace App\Data\Groups;
 
 use App\Enums\Widget\Target;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class GroupWidgetData extends Data
 {
     public function __construct(

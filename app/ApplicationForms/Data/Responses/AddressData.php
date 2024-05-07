@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Models\Application\Address;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\State;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AddressData extends Data
 {
     public function __construct(

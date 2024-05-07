@@ -9,8 +9,10 @@ use App\Lenders\Credentials\Credentials;
 use App\Models\Application\ConnectorType as ConnectorTypeModel;
 use Illuminate\Support\Str;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptType;
 
+#[TypeScript]
 class ConnectorType extends Data
 {
     public function __construct(

@@ -11,7 +11,9 @@ use App\Models\Application\FinancialAnalysis;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessValueData extends Data
 {
     public readonly Money $indicativeValuationAveEbitdao;

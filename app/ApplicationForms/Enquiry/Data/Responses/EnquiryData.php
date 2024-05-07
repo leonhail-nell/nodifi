@@ -10,7 +10,9 @@ use App\Enums\CommercialLending\ConductRating;
 use App\Models\Application\Application;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class EnquiryData extends Data
 {
     public function __construct(

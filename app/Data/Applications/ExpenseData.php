@@ -11,7 +11,9 @@ use App\Models\Application\Expense;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ExpenseData extends Data
 {
     public function __construct(

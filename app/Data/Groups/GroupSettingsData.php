@@ -7,7 +7,9 @@ namespace App\Data\Groups;
 use App\Casts\GroupSettingsCast;
 use Illuminate\Contracts\Database\Eloquent\Castable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class GroupSettingsData extends Data implements Castable
 {
     public function __construct(

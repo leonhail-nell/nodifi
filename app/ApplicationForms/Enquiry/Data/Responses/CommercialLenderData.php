@@ -7,7 +7,9 @@ namespace App\ApplicationForms\Enquiry\Data\Responses;
 use App\ApplicationForms\Enquiry\Requests\UpdateEnquiryRequest;
 use App\Data\Data;
 use App\Models\Application\Lender;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CommercialLenderData extends Data
 {
     public function __construct(

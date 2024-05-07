@@ -9,7 +9,9 @@ use App\Calculators\PropertyDevelopmentFundingWorksheet\Requests\PropertyDevelop
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Input extends CalculatorInput
 {
     public function __construct(

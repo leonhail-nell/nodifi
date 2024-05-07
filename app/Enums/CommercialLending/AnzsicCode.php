@@ -6,9 +6,7 @@ namespace App\Enums\CommercialLending;
 
 use App\Enums\Concerns\TriesFromNull;
 use RuntimeException;
-use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
-#[TypeScript]
 enum AnzsicCode: string
 {
     use TriesFromNull;

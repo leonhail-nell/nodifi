@@ -15,7 +15,9 @@ use App\Nodifi\Money\Money;
 use App\Nodifi\Support\SumOfExpenses;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class PersonData extends Data
 {
     public function __construct(

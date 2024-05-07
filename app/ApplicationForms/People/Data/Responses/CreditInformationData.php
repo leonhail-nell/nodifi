@@ -9,7 +9,9 @@ use App\Enums\Applications\BankruptcyClaimed;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\CreditStatus;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CreditInformationData extends Data
 {
     public function __construct(

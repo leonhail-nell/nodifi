@@ -6,7 +6,9 @@ namespace App\Data\Groups;
 
 use Spatie\LaravelData\Data;
 use Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class GroupLenderData extends Data
 {
     public function __construct(

@@ -8,7 +8,9 @@ use App\Data\CreditPapers;
 use App\Data\Data;
 use App\Models\Application\Calculator;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CalculatorData extends Data
 {
     public function __construct(

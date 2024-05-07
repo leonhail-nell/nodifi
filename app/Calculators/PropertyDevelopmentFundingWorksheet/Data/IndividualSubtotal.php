@@ -7,7 +7,9 @@ namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Data;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualSubtotal extends Data
 {
     public function __construct(

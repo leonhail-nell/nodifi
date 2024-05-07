@@ -7,7 +7,9 @@ namespace App\ApplicationForms\People\Data\Responses;
 use App\Data\Data;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\State;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ProofOfAgeData extends Data
 {
     public function __construct(

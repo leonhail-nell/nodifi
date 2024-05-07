@@ -12,7 +12,9 @@ use App\Data\Data;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class DebtServicingRatioOutput extends Data
 {
     public function __construct(

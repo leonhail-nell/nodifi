@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Equifax\Enums\ConsumerAccountTypeCode;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ConsumerAccountType extends AccountType
 {
     public function __construct(

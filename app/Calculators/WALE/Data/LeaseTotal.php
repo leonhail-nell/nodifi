@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigDecimal;
 use Brick\Math\RoundingMode;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class LeaseTotal extends Data
 {
     public function __construct(

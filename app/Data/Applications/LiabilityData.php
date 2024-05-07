@@ -10,7 +10,9 @@ use App\Enums\YesNo;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class LiabilityData extends Data
 {
     public function __construct(

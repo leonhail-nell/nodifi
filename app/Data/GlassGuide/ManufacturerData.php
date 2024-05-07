@@ -6,7 +6,9 @@ namespace App\Data\GlassGuide;
 
 use SimpleXMLElement;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ManufacturerData extends Data
 {
     public function __construct(

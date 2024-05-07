@@ -7,7 +7,9 @@ namespace App\Data\ServicingCalculator;
 use App\Data\MoneyData;
 use App\Nodifi\Serviceability\Calculator\Calculator;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class LenderData extends Data
 {
     public function __construct(

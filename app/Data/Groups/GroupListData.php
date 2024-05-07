@@ -6,7 +6,9 @@ namespace App\Data\Groups;
 
 use App\Models\Application\Group;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class GroupListData extends Data
 {
     public function __construct(

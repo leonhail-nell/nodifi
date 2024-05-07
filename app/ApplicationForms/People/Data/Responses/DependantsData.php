@@ -7,7 +7,9 @@ namespace App\ApplicationForms\People\Data\Responses;
 use App\Data\Data;
 use App\Models\Application\Person;
 use Illuminate\Support\Str;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class DependantsData extends Data
 {
     public function __construct(

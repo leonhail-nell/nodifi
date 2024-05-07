@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class MedicareData extends Data
 {
     public function __construct(

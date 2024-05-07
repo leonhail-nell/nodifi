@@ -6,7 +6,9 @@ namespace App\Calculators\PropertyDevelopmentFundingWorksheet\Data;
 
 use App\Data\Data;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualCost extends Data
 {
     public function __construct(

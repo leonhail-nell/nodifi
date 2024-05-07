@@ -7,7 +7,9 @@ namespace App\ApplicationForms\RoleTree\Data\Responses;
 use App\Data\Data;
 use App\Data\KindData;
 use App\Models\Application\Business;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BusinessEntityData extends Data
 {
     public function __construct(

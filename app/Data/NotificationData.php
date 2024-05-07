@@ -6,7 +6,9 @@ namespace App\Data;
 
 use App\Enums\NotificationType;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class NotificationData extends Data
 {
     public function __construct(

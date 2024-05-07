@@ -11,7 +11,9 @@ use App\Models\Application\CommercialScenario;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CommercialScenarioData extends Data
 {
     public function __construct(

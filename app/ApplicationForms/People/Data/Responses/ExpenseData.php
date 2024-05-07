@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Models\Application\Expense;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ExpenseData extends Data
 {
     public function __construct(

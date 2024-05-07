@@ -8,7 +8,9 @@ use App\Nodifi\Abr\Enums\EntityStatusCode;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Casts\EnumCast;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IdentifierSummary extends Data
 {
     public ?string $identifierValue;

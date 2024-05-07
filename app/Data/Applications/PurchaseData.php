@@ -15,7 +15,9 @@ use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\State;
 use DateTimeImmutable;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class PurchaseData extends Data
 {
     public function __construct(

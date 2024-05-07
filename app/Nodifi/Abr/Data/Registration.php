@@ -8,7 +8,9 @@ use App\Nodifi\Abr\Casts\AbrDateCast;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Attributes\WithCast;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Registration extends Data
 {
     public ?string $status;

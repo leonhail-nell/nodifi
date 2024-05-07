@@ -9,7 +9,9 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\Visa;
 use DateTimeImmutable;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CitizenshipInformationData extends Data
 {
     public function __construct(

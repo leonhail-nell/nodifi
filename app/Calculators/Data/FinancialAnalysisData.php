@@ -11,7 +11,9 @@ use App\Calculators\Data\FinancialAnalysis\ProfitabilityData;
 use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData as ScorecardAnalysisData;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class FinancialAnalysisData extends Data
 {
     public function __construct(

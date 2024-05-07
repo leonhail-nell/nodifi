@@ -6,7 +6,9 @@ namespace App\ApplicationForms\People\Data\Responses;
 
 use App\Data\Data;
 use App\Models\Application\Person;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IdInformationData extends Data
 {
     public function __construct(

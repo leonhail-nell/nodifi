@@ -4,7 +4,9 @@ namespace App\Data;
 
 use App\User;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class UserListData extends Data
 {
     public function __construct(

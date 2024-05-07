@@ -6,7 +6,9 @@ namespace App\Data;
 
 use App\Tenant;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ThemeData extends Data
 {
     public function __construct(

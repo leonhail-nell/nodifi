@@ -12,12 +12,14 @@ use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CashFlowData extends Data
 {
     /**
      * @param  \Illuminate\Support\Collection<\App\Calculators\Enum\FinancialAnalysis\CashFlowChart>  $charts
-     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecard\Data\CashFlow>  $data
+     * @param  \Spatie\LaravelData\DataCollection<\App\Calculators\FinancialScorecard\Data\FinancialAnalysisCashRatio>  $data
      */
     public function __construct(
         public Collection $charts,

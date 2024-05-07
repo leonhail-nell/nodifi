@@ -6,7 +6,9 @@ namespace App\Data\Applications;
 
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ApplicationStatusData extends Data
 {
     public function __construct(

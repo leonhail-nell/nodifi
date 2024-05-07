@@ -8,7 +8,9 @@ use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Requests\BasCalculatorRequest;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class BasCalculatorInput extends CalculatorInput
 {
     public function __construct(

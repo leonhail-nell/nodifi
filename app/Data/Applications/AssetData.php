@@ -9,7 +9,9 @@ use App\Data\MoneyData;
 use App\Models\Application\Asset;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AssetData extends Data
 {
     public function __construct(

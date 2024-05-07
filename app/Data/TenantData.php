@@ -5,7 +5,9 @@ namespace App\Data;
 use App\Tenant;
 use Illuminate\Support\Str;
 use Spatie\LaravelData\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class TenantData extends Data
 {
     public string $nodifiDataUrl;

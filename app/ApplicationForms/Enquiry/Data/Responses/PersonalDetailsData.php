@@ -7,7 +7,9 @@ namespace App\ApplicationForms\Enquiry\Data\Responses;
 use App\ApplicationForms\Data\Responses\AddressData;
 use App\Data\Data;
 use App\Models\Application\Person;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class PersonalDetailsData extends Data
 {
     public function __construct(

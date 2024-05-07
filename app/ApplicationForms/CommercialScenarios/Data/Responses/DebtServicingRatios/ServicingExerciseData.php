@@ -9,7 +9,9 @@ use App\Nodifi\Money\Money;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ServicingExerciseData extends Data
 {
     const NET_PROFIT_BEFORE_TAX = 'Net Profit Before Tax';

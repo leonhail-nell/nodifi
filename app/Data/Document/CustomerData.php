@@ -8,7 +8,9 @@ use App\Data\Applications\AddressData;
 use App\Data\Data;
 use App\Models\Application\Business;
 use App\Models\Application\Person;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class CustomerData extends Data
 {
     public function __construct(

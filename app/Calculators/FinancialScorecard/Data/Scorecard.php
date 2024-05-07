@@ -10,7 +10,9 @@ use App\Calculators\FinancialScorecard\Requests\FinancialScorecardRequest;
 use Illuminate\Support\Collection;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class Scorecard extends CalculatorInput
 {
     public function __construct(

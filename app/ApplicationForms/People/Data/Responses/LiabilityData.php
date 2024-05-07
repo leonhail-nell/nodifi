@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class LiabilityData extends Data
 {
     public function __construct(

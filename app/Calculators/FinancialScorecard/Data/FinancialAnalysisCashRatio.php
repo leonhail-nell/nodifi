@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Calculators\FinancialScorecard\Data;
 
 use App\Data\Data;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class FinancialAnalysisCashRatio extends Data
 {
     public readonly float $workingCapitalDays;
