@@ -12,5 +12,10 @@ export const useApplications = (
     path += `?type=${applicationList}`;
   }
 
-  return usePaginated<App.Data.Applications.ApplicationListData>(path, page, rows);
+  return usePaginated<App.Data.Applications.ApplicationListData>(
+    path,
+    ['useApplications', applicationList, page, rows],
+    page,
+    rows
+  );
 };

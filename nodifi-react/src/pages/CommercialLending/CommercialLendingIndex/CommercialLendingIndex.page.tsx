@@ -1,21 +1,61 @@
-import { PageContainer, PageHeader, PageTitle } from '@/components';
+import { DeleteDialog, PageContainer, PageHeader, PageTitle } from '@/components';
 import { DateFormat } from '@/constants';
-import { useApplications } from '@/hooks';
+import { useApplications, useArchiveApplication } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { EnumsApplicationsApplicationList } from '@/types/enums';
-import { Add } from '@mui/icons-material';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
+import { Add, DeleteOutlineSharp } from '@mui/icons-material';
+import {
+  Button,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TablePagination,
+  TableRow,
+} from '@mui/material';
 import { format } from 'date-fns';
-import { useCallback, useMemo, useState } from 'react';
+import { MouseEvent, useCallback, useMemo, useState } from 'react';
 
 export const CommercialLendingIndex = () => {
   const [page, setPage] = useState(1);
+  const [open, setOpen] = useState(false);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationListData>();
+
+  const { addNotification } = useNotifications();
+  const deleteApplication = useArchiveApplication();
 
   const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(
     page,
     rowsPerPage,
     EnumsApplicationsApplicationList.CommercialLending
   );
+
+  const handleDeleteApplication = useCallback(() => {
+    deleteApplication.mutate(selectedApplication?.guid, {
+      onSuccess: () => {
+        addNotification({
+          title: 'Successfully deleted application',
+          severity: 'success',
+        });
+        setOpen(false);
+      },
+      onError: () => {
+        addNotification({
+          title: 'Failed to delete application',
+          severity: 'error',
+        });
+        setOpen(false);
+      },
+    });
+  }, [selectedApplication, deleteApplication, addNotification]);
+
+  const handleClickOpen = (application: App.Data.Applications.ApplicationListData, event: MouseEvent) => {
+    event.stopPropagation();
+    setOpen(true);
+    setSelectedApplication(application);
+  };
 
   const handleClickCreditPaper = useCallback((application: string) => {
     window.location.href = `/v2/applications/${application}`;
@@ -44,6 +84,7 @@ export const CommercialLendingIndex = () => {
               <TableCell>Name</TableCell>
               <TableCell>Owner</TableCell>
               <TableCell>Date Created</TableCell>
+              <TableCell />
             </TableRow>
           </TableHead>
           <TableBody>
@@ -53,6 +94,15 @@ export const CommercialLendingIndex = () => {
                 <TableCell>{application.ownerName}</TableCell>
                 <TableCell>
                   {application.createdAt ? format(application.createdAt, DateFormat.DAY_MONTH_YEAR) : ''}
+                </TableCell>
+                <TableCell size={'small'} width={60}>
+                  <Button
+                    variant={'text'}
+                    onClick={(event) => handleClickOpen(application, event)}
+                    sx={{ minWidth: 'auto', p: 0 }}
+                  >
+                    <DeleteOutlineSharp fontSize={'small'} color={'error'} />
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}
@@ -81,6 +131,16 @@ export const CommercialLendingIndex = () => {
           }}
         />
       </TableContainer>
+
+      <DeleteDialog
+        onDelete={handleDeleteApplication}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        open={open}
+        title={'Delete Credit Paper?'}
+        description={`Are you sure you want to delete the credit paper ${selectedApplication?.name}?`}
+        primaryActionText={'Delete Paper'}
+      />
     </PageContainer>
   );
 };

@@ -26,6 +26,7 @@ use App\Features\InternalUser;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleGroupsController;
 use App\Http\Controllers\Api\AccessibleUsersController;
+use App\Http\Controllers\Api\Application\ArchiveApplicationController;
 use App\Http\Controllers\Api\Application\CreateApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
@@ -93,6 +94,7 @@ Route::middleware([
             Route::get('/', GetApplicationsController::class)->name('index');
             Route::get('{application:guid}', GetApplicationController::class)->name('show');
             Route::post('/', CreateApplicationController::class)->name('store');
+            Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {

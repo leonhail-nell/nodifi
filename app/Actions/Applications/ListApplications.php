@@ -62,7 +62,7 @@ class ListApplications
             ApplicationList::Settled => $applications->settled(),
             ApplicationList::Lost => $applications->lost(),
             ApplicationList::Archived => $applications->archived(),
-            ApplicationList::CommercialLending => $applications->commercialLending(),
+            ApplicationList::CommercialLending => $applications->commercialLending()->whereNull('archived_at'),
         };
     }
 }

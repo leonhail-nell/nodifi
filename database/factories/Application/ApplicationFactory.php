@@ -38,6 +38,7 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Service;
@@ -234,6 +235,14 @@ class ApplicationFactory extends Factory
                 'status' => null,
                 'stage' => null,
             ]);
+        });
+    }
+
+    public function commercialLending()
+    {
+        return $this->afterCreating(function (Application $application) {
+            $application->type = ApplicationType::commercialLending();
+            $application->save();
         });
     }
 

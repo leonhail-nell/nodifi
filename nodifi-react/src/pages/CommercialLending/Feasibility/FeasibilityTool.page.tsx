@@ -234,15 +234,18 @@ export const FeasibilityTool = () => {
           text: 'Cancel',
           onClick: () => navigate(-1),
         }}
-        tertiaryAction={{
-          text: 'Delete ',
-          onClick: () => setDeleteDialogOpen(true),
-          buttonProps: {
-            variant: 'text',
-            color: 'error',
-          },
-          icon: Delete,
-        }}
+        tertiaryAction={
+          (calculator && {
+            text: 'Delete',
+            onClick: () => setDeleteDialogOpen(true),
+            buttonProps: {
+              variant: 'text',
+              color: 'error',
+            },
+            icon: Delete,
+          }) ||
+          undefined
+        }
       />
 
       <DeleteDialog

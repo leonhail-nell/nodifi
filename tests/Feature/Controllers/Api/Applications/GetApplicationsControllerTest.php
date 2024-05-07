@@ -2,8 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\Applications;
-
+use App\Enums\Applications\ApplicationList;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Models\Application\Application;
 use Tests\TenantedTestCase;
@@ -28,12 +27,35 @@ describe(GetApplicationsController::class, function () {
 
         $response = getJson(
             uri: route('api.v2.applications.index', [
-                'type' => 'drafts',
+                'type' => ApplicationList::Drafts->value,
             ]),
             headers: $this->authenticateAsActor(),
         )->assertOk();
 
         expect($response->json())
             ->meta->total->toBe(1);
+    });
+
+    it('will ignore archived commercial lending applications', function () {
+        $this->actor = $this->resolveActor('admin');
+
+        $applications = Application::factory()->count(3)->withLoan()->commercialLending()->create([
+            'owner_user_id' => $this->actor->id,
+        ]);
+
+        $applications->first()->update([
+            'archived_at' => now(),
+        ]);
+
+        $response = getJson(
+            uri: route('api.v2.applications.index', [
+                'type' => ApplicationList::CommercialLending->value,
+            ]),
+            headers: $this->authenticateAsActor(),
+        )->assertOk();
+
+        expect($response->json())
+            ->meta->total->toBe(2)
+            ->and(Application::commercialLending()->whereNotNull('archived_at'))->count()->toBeOne();
     });
 });

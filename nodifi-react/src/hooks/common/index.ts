@@ -7,6 +7,7 @@ export * from './useAddressDetails';
 export * from './useApplication';
 export * from './useApplicationOwnerAccess';
 export * from './useApplications';
+export * from './useArchiveApplication';
 export * from './useBASCalculator';
 export * from './useBASCalculatorExport';
 export * from './useBoxToken';

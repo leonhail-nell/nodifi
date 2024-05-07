@@ -1,14 +1,14 @@
 import { useHttpClientContext } from '@/providers';
 import { Paginator } from '@/types';
-import { useQuery } from '@tanstack/react-query';
+import { QueryKey, useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-export function usePaginated<TData>(path: string, page: number = 1, rows: number = 10) {
+export function usePaginated<TData>(path: string, queryKey: QueryKey, page: number = 1, rows: number = 10) {
   const { client } = useHttpClientContext();
 
   const query = useQuery<Paginator<TData>>({
     keepPreviousData: true,
-    queryKey: [`get-${path}`, page, rows],
+    queryKey,
     queryFn: () => {
       const params = new URLSearchParams();
       params.set('page', page.toString());
