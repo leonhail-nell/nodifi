@@ -42,7 +42,7 @@ class ScoreSeekerData extends Data
                 PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
             },
             enquiryAmount: Money::make($equifax->form_request['enquiryAmount']),
-            fileNumber: (string) $equifax->form_request['fileNumber'],
+            fileNumber: (string) $equifax->form_request['fileNumber'] ?? '',
             user: $equifax->user->username,
             dateCreated: $equifax->created_at,
             scorecard: ScorecardData::from($equifax->response),
