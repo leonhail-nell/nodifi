@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataString(name: 'notes', source: 'notes'),
     LodataString(name: 'finance_for_business_purposes', source: 'finance_for_business_purposes', computed: true),
     LodataString(name: 'loan_type', source: 'loan_type', computed: true),
-    LodataString(name: 'application_type', source: 'application_type', computed: true),
+    LodataString(name: 'application_type', source: 'type', computed: true),
     LodataString(name: 'lender', source: 'lender', computed: true),
     LodataInt64(name: 'term_months', source: 'actual_term_months', computed: true),
     LodataInt64(name: 'base_rate', source: 'actual_base_rate', computed: true),
@@ -86,13 +86,6 @@ class Application extends NodifiApplication
     {
         return Attribute::make(
             get: fn () => $this->loan?->loan_type,
-        );
-    }
-
-    public function applicationType(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->calculation?->application_type
         );
     }
 

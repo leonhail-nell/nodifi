@@ -11,8 +11,12 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class);
 
 it('expands when lodata lead model is updated', function () {
+    $this->actingAs($this->resolveActor('admin'));
+
     $app = Application::factory()->create();
-    $lead = OdataLead::create([
+
+    $this->postJson('/odata/Leads', [
+        'application_id' => $app->id,
         'application_type' => 'Consumer - Individual',
         'loan_type' => 'Asset Finance',
         'expanded' => 0,
@@ -24,17 +28,16 @@ it('expands when lodata lead model is updated', function () {
         'person_1_mobile' => '0449001508',
         'person_1_other_phone' => '0449001508',
         'form' => 'Nodifi CRM',
-    ]);
+    ])->assertCreated();
 
-    $lead->application()->associate($app);
-
-    $lead->update([
+    $this->patchJson("/odata/Leads/{$app->lead->id}", [
         'should_expand' => true,
-    ]);
+    ])->assertOk();
 
-    expect($lead->expanded)->toBe(1);
-    expect($lead->application->people->count())->toBe(1);
-    expect($lead->application->calculation->count())->toBe(1);
+    expect($app->refresh())
+        ->lead->expanded->toBe(1)
+        ->people->toHaveCount(1)
+        ->calculation->not->toBeNull();
 });
 
 it('does not expands when should expand is not set to true', function () {

@@ -18,6 +18,9 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property-read string $lead_name
+ */
 #[ObservedBy(LeadObserver::class)]
 class Lead extends Model implements FamResource
 {
@@ -85,9 +88,6 @@ class Lead extends Model implements FamResource
     protected $casts = [
         'id' => 'string',
         'application_id' => 'string',
-        'application_type' => 'string',
-        'loan_type' => 'string',
-        'form' => 'string',
         'form_version' => 'integer',
         'expanded' => 'integer',
         'should_expand' => 'boolean',
@@ -120,7 +120,6 @@ class Lead extends Model implements FamResource
         'name' => 'string',
         'description' => 'string',
         'strengths' => 'string',
-        'lead_type' => 'string',
         'concerns' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
@@ -221,7 +220,7 @@ class Lead extends Model implements FamResource
         return $this->getEnum(ApplicationType::class, data_get($this->attributes, 'application_type'));
     }
 
-    public function leadName(): Attribute
+    protected function leadName(): Attribute
     {
         return Attribute::make(
             get: fn () => trim(sprintf('%s %s', $this->person_1_first_name, $this->person_1_last_name))
