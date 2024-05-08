@@ -37,6 +37,7 @@ class EquifaxApplyController extends Controller
             ),
             'price' => $report->toProduct()->price(),
             'form_request' => $request->validated(),
+            'description' => $request->description(),
         ]);
 
         SubmitEquifaxApply::dispatch($equifaxReport, EquifaxApplyData::from($request->merge([

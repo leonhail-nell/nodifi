@@ -31,6 +31,7 @@ class EquifaxReportFactory extends Factory
             'group_id' => Group::factory()->canOwnApplications(),
             'equifax_id' => $this->faker->numerify('####-####-####'),
             'report_type' => ReportType::ScoreSeeker,
+            'description' => 'Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011',
             'status' => Status::Pending,
             'request' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-request.xml'),
             'response' => $this->loadXml('tests/fixtures/xml/equifax/equifax-report-response.xml'),

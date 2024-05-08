@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
+use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsentAndReport;
@@ -65,7 +66,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 Rule::enum(StreetType::class),
             ],
             'currentAddress.state' => [
-                'required',
+                'sometimes',
                 Rule::enum(State::class),
             ],
             'currentAddress.countryCode' => [
@@ -114,7 +115,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'max:50',
             ],
             'gender' => [
-                'required',
+                'sometimes',
                 'nullable',
                 Rule::enum(Gender::class),
             ],
@@ -171,5 +172,18 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'max:255',
             ],
         ];
+    }
+
+    public function description(): string
+    {
+        if (filled($this->fileNumber)) {
+            return $this->fileNumber;
+        }
+
+        return vsprintf('%s %s%s', [
+            $this->firstGivenName,
+            $this->familyName,
+            filled($this->currentAddress) ? sprintf(' - %s', (string) FullAddress::from($this->currentAddress ?? [])) : null,
+        ]);
     }
 }

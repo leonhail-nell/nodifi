@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Requests;
 
 use App\ApplicationForms\Rules\Ruleset;
+use App\Data\FullAddress;
 use App\Equifax\Enums\AddressType;
 use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
@@ -148,5 +149,14 @@ class ScoreSeekerFormRequest extends FormRequest implements HasOpenApiSchema
                 ),
             ],
         ];
+    }
+
+    public function description(): string
+    {
+        return vsprintf('%s %s%s', [
+            $this->firstGivenName,
+            $this->familyName,
+            filled($this->currentAddress) ? sprintf(' - %s', (string) FullAddress::from($this->currentAddress ?? [])) : null,
+        ]);
     }
 }

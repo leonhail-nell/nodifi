@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
-use App\Data\FullAddress;
 use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreData;
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
@@ -46,20 +45,15 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
     public static function fromModel(Models\EquifaxReport $equifax): self
     {
         $formRequest = $equifax->form_request;
-        $fullName = Str::of(vsprintf('%s %s', [
-            $formRequest['firstGivenName'] ?? '',
-            $formRequest['familyName'] ?? '',
-        ]))->squish()->toString();
-        $address = (string) FullAddress::from($formRequest['currentAddress'] ?? []);
 
         return new static(
             id: $equifax->id,
-            fullName: $fullName,
+            fullName: Str::of(vsprintf('%s %s', [
+                $formRequest['firstGivenName'] ?? '',
+                $formRequest['familyName'] ?? '',
+            ]))->squish()->toString(),
             reportType: $equifax->report_type,
-            description: vsprintf('%s%s', [
-                $fullName,
-                filled($address) ? sprintf(' - %s', $address) : null,
-            ]),
+            description: $equifax->description,
             status: $equifax->status ?: Status::Pending,
             equifaxId: $equifax->equifax_id,
             formRequest: $formRequest ?: [],

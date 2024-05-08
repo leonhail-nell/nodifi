@@ -34,6 +34,7 @@ class ScoreSeekerController extends Controller
             'status' => Status::Pending,
             'price' => $report->toProduct()->price(),
             'form_request' => $request->validated(),
+            'description' => $request->description(),
         ]);
 
         SubmitScoreSeeker::dispatch($equifaxReport, ScoreSeekerData::from($request->merge([

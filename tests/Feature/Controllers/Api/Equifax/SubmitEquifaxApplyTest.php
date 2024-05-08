@@ -205,7 +205,8 @@ it('returns request fields correctly', function () {
         ->formRequest->toBeArray()
         ->success->toBeNull()
         ->failure->toBeNull()
-        ->equifaxId->toBeNull();
+        ->equifaxId->toBeNull()
+        ->description->toBe('Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011');
 
     $equifaxRecord = EquifaxReport::find($body['id']);
 
