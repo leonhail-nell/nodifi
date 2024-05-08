@@ -40,14 +40,9 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             return;
         }
 
-        if (! $this->lead->expanded) {
-            $this->lead->update(['should_expand' => true]);
-            $this->lead->refresh();
-        }
-
         $data = array_filter([
             'BrokerGroupId__c' => $this->lead->application->group->id,
-            'ApplicationType__c' => $this->lead->application_type->value,
+            'ApplicationType__c' => $this->lead->application_type?->value,
             'LoanType__c' => $this->lead->loan_type,
             'Email' => $this->lead->person_1_email,
             'FinanceForBusinessUse__c' => $this->lead->finance_for_business_purposes ?: YesNo::No->value,
@@ -61,10 +56,6 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'LeadType__c' => 'Individual',
             'PreferredLoanAmount__c' => $this->lead->application->loan?->lead_loan_amount,
             'NodifiApplicationExternalID__c' => $this->lead->application->guid,
-            'NodifiIntroducer__c' => (string) $this->lead->application->owner->id,
-            'NodifiIntroducerGroup__c' => (string) $this->lead->application->group_id,
-            'NodifiIntroducerName__c' => $this->lead->application->owner->name,
-            'NodifiIntroducerEmail__c' => $this->lead->application->owner->email,
         ]);
 
         try {

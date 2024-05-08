@@ -33,10 +33,6 @@ it('pushes a lead into salesforce', function () {
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
                 'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
-                'NodifiIntroducer__c' => '885043203943370752',
-                'NodifiIntroducerGroup__c' => '885043016017580032',
-                'NodifiIntroducerName__c' => 'Distinguished Introducer',
-                'NodifiIntroducerEmail__c' => 'distinguished.introducer@lmgaf.test',
             ],
         ])->once();
     });

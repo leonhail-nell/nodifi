@@ -10,6 +10,7 @@ use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
 use Tests\Concerns\AuthenticatesApiUsers;
+use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseEmpty;
@@ -19,6 +20,7 @@ use function Pest\Laravel\postJson;
 uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
+    MocksForrest::class,
 );
 
 it('forbids unauthorised lead creation', function () {
@@ -64,6 +66,8 @@ it('wont create lead without all required information', function () {
 });
 
 it('can create a lead', function () {
+    test()->mockForrest(fn ($mock) => $mock->shouldReceive('sobjects')->once());
+
     postJson(
         uri: route('api.v2.client.embr.leads.create'),
         data: [
@@ -83,7 +87,7 @@ it('can create a lead', function () {
             'vehicle_model' => 'Monte Carlo',
             'submission_date' => '2024-03-18 16:11:00',
             'submission_ip' => '127.0.0.1',
-            'broker_id' => ($user = User::factory()->hasAttached(Group::factory()->canOwnApplications())->create())->id,
+            'broker_id' => ($user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create())->id,
             'broker_group_id' => $user->groups->first()->id,
         ],
         headers: $this->authenticateAsGuest(null, Scope::SubmitLeads)
