@@ -1,4 +1,5 @@
 export * from './createId';
+export * from './dateInUtc';
 export * from './emptyStringToZero';
 export * from './filterAccordionItems';
 export * from './formatAbn';

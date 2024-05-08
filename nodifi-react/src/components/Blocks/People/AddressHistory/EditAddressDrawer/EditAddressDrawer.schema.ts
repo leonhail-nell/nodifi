@@ -1,4 +1,4 @@
-import { removeNonNumeric } from '@/utils/common/removeNonNumeric';
+import { removeNonNumeric } from '@/utils';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import { z } from 'zod';

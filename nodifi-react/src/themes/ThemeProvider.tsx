@@ -1,6 +1,6 @@
 import { useCurrentUser } from '@/hooks';
 import { breakpoints, componentsOverride, palette, shadows, typography } from '@/themes';
-import { getColorSwatches } from '@/utils/common/getColorSwatches';
+import { getColorSwatches } from '@/utils';
 import {
   CircularProgress,
   CssBaseline,

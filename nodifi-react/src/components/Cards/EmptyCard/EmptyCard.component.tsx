@@ -1,5 +1,5 @@
+import { EmptyCardProps } from '@/components';
 import { Box, Card, CardProps, Typography, alpha, styled } from '@mui/material';
-import { EmptyCardProps } from '.';
 
 const StyledCard = styled(Card)<CardProps>(({ theme }) => ({
   transitionProperty: 'all',

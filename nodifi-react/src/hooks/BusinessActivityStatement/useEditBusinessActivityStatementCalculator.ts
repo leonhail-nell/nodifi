@@ -1,6 +1,6 @@
+import { BusinessActivityStatementCalculatorFormSchemaType } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { BusinessActivityStatementCalculatorFormSchemaType } from '../common';
 
 export const useEditBusinessActivityStatementCalculator = () => {
   const { client } = useHttpClientContext();

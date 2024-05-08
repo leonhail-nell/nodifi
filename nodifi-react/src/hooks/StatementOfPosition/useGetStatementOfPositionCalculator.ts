@@ -1,3 +1,4 @@
+import { StatementOfPositionCalculatorFormSchemaType } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
 import { BaseCalculatorInput } from '@/types';
 import {
@@ -7,7 +8,6 @@ import {
 } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 import { zipWith } from 'lodash';
-import { StatementOfPositionCalculatorFormSchemaType } from './useStatementOfPositionForm';
 
 type Form = {
   cash: { cashInBank: LineItem; creditCardsAndOverdrafts: LineItem }[];

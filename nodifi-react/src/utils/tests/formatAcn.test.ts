@@ -1,4 +1,4 @@
-import { formatAcn } from '@/utils/common';
+import { formatAcn } from '@/utils';
 import { describe, expect, it } from 'vitest';
 
 describe('calls formatAcn', () => {

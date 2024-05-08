@@ -1,15 +1,15 @@
+import {
+  PropertiesAndLeasesTable,
+  WaleCalculation,
+  WaleNameAndDescription,
+  WeightedAverageLeaseExpiryFormSchemaType,
+} from '@/components';
 import { useDebounce, useGetCalculatorApplicants, useWeightedAverageLeaseExpiry } from '@/hooks';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import {
-  PropertiesAndLeasesTable,
-  WaleCalculation,
-  WaleNameAndDescription,
-  WeightedAverageLeaseExpiryFormSchemaType,
-} from './';
 
 export const WeightedAverageLeaseExpiryForm = () => {
   const { application } = useParams();

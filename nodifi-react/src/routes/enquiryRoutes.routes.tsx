@@ -1,7 +1,7 @@
+import { ErrorBoundary } from '@/components';
 import { AddKeyContact, EditKeyContact, EnquiryIndex, PrimaryEntity } from '@/pages';
 import { updateDocumentTitle } from '@/utils';
 import { RouteObject } from 'react-router-dom';
-import { ErrorBoundary } from '..';
 
 export const enquiryRoutes = (): RouteObject[] => {
   return [

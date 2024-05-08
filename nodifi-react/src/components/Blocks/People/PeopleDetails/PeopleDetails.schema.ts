@@ -1,6 +1,5 @@
 import { NodifiEnumValuesGender, NodifiEnumValuesMaritalStatus } from '@/types/enums';
-import { isValidAustralianPhoneNumber } from '@/utils';
-import { dateInUtc } from '@/utils/common/dateInUtc';
+import { dateInUtc, isValidAustralianPhoneNumber } from '@/utils';
 import z from 'zod';
 
 export const peopleDetailsSchema = z.object({

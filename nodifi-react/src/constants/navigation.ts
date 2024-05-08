@@ -1,3 +1,4 @@
+import { ListItemType } from '@/components';
 import { NodifiEnumValuesApplicationType, TypeOfNodifiEnumValuesApplicationType } from '@/types/enums';
 import {
   AccountBalanceOutlined,
@@ -14,7 +15,6 @@ import {
   PeopleOutline,
   ReceiptOutlined,
 } from '@mui/icons-material';
-import { ListItemType } from '..';
 
 export const ConsumerNavigationItems = [
   {

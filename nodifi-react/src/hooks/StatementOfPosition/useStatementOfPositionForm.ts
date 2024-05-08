@@ -1,4 +1,9 @@
 import { statementOfPositionFormSchema } from '@/components/StatementOfPosition/StatementOfPosition.schema';
+import {
+  useCreateStatementOfPositionCalculator,
+  useEditStatementOfPositionCalculator,
+  useGetStatementOfPositionCalculator,
+} from '@/hooks';
 import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,9 +11,6 @@ import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
-import { useCreateStatementOfPositionCalculator } from './useCreateStatementOfPositionCalculator';
-import { useEditStatementOfPositionCalculator } from './useEditStatementOfPositionCalculator';
-import { useGetStatementOfPositionCalculator } from './useGetStatementOfPositionCalculator';
 
 export const statementOfPositionCalculatorFormSchema = z.object({
   type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),

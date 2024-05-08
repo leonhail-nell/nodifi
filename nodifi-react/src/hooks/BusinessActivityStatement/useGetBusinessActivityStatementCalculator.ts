@@ -1,8 +1,8 @@
+import { BusinessActivityStatementCalculatorFormSchemaType } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
 import { BaseCalculatorInput } from '@/types';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
-import { BusinessActivityStatementCalculatorFormSchemaType } from '../common';
 
 export const transformBusinessActivityStatementCalculator = (
   data: App.Calculators.CalculatorData & {

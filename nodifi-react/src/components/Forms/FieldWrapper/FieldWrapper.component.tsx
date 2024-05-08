@@ -1,6 +1,6 @@
+import { FieldWrapperProps } from '@/components';
 import { InfoOutlined } from '@mui/icons-material';
 import { FormControl, FormHelperText, FormLabel, Stack, Tooltip } from '@mui/material';
-import { FieldWrapperProps } from './';
 import { Counter } from './FieldWrapperCounter.component';
 
 export const FieldWrapper = ({
