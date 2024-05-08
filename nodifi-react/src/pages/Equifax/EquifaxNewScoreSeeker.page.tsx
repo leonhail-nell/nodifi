@@ -103,9 +103,9 @@ export const EquifaxNewScoreSeekerPage = () => {
       setValue('scoreSeekerOptions', {
         reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
         accountTypeCode: reportData.formRequest.accountTypeCode,
-        enquiryAmount: reportData.formRequest.enquiryAmount.toString(),
-        scorecardId: reportData.formRequest.scorecardId,
-        permissionType: reportData.formRequest.permissionType,
+        enquiryAmount: reportData.formRequest.enquiryAmount ?? '',
+        scorecardId: reportData.formRequest.scorecardId ?? [],
+        permissionType: reportData.formRequest.permissionType ?? [],
       });
 
       setValue('reportRequestDetails', {

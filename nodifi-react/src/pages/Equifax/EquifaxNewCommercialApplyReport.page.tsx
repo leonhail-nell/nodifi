@@ -105,8 +105,8 @@ export const EquifaxNewCommercialApplyReportPage = () => {
       setValue('reportsApplyOptions', {
         ...getValues('reportsApplyOptions'),
         accountTypeCode: reportData.formRequest.accountTypeCode,
-        enquiryAmount: reportData.formRequest.enquiryAmount.toString(),
-        consentAndReport: reportData.formRequest.consentAndReport,
+        enquiryAmount: reportData.formRequest.enquiryAmount ?? '',
+        consentAndReport: reportData.formRequest.consentAndReport ?? [],
       });
 
       setValue('reportRequestDetails', {
