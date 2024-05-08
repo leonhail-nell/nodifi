@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Data\FullAddress;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -15,7 +16,8 @@ return new class extends Migration
             $table->text('description')->nullable()->after('report_type');
         });
 
-        EquifaxReport::all()
+        EquifaxReport::whereNull('description')
+            ->orWhere('description', '')
             ->each(fn ($report) => $report->update([
                 'description' => $this->resolveDescription($report),
             ]));
@@ -32,9 +34,9 @@ return new class extends Migration
         }
 
         return vsprintf('%s %s%s', [
-            trim($report->first_name) ?: trim($report->form_request['firstGivenName'] ?? ''),
-            trim($report->last_name) ?: trim($report->form_request['familyName'] ?? ''),
-            filled($report->current_address ?: $report->form_request['currentAddress'] ?? '') ? sprintf(' - %s', $report->current_address ?: $report->form_request['currentAddress'] ?? '') : null,
+            trim($report->form_request['firstGivenName'] ?? ''),
+            trim($report->form_request['familyName'] ?? ''),
+            filled($report->current_address) ? sprintf(' - %s', $report->current_address) : sprintf(' - %s', (string) FullAddress::from($report->form_request['currentAddress'] ?? [])),
         ]);
     }
 };
