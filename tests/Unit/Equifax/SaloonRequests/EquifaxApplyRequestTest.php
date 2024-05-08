@@ -6,6 +6,7 @@ use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
 use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
@@ -103,9 +104,6 @@ it('can submit to equifax apply with file number', function () {
 
     $request = new EquifaxApplyRequest(
         EquifaxApplyData::from(new EquifaxApplyFormRequest([
-            'familyName' => 'Orlando',
-            'firstGivenName' => 'Ruth',
-            'otherGivenName' => null,
             'operatorId' => '1',
             'clientReference' => '123',
             'fileNumber' => '203220818',
@@ -118,6 +116,7 @@ it('can submit to equifax apply with file number', function () {
             'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
             'enquiryAmount' => 1500,
             'permissionType' => PermissionType::Consumer->value,
+            'reportMethod' => ReportMethod::FileNumber->value,
         ])),
     );
 

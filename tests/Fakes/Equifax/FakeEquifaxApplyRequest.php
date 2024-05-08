@@ -9,6 +9,7 @@ use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Requests\EquifaxApplyFormRequest;
@@ -60,7 +61,7 @@ class FakeEquifaxApplyRequest extends EquifaxApplyFormRequest
                 'enquiryAmount' => 1500,
                 'permissionType' => PermissionType::Consumer->value,
                 'userId' => '1',
-                'reportMethod' => 'Personal Details',
+                'reportMethod' => ReportMethod::PersonalDetails->value,
             ], $attributes));
 
         $this->setMethod('POST');

@@ -39,7 +39,7 @@ class EquifaxReportFactory extends Factory
                 'reportType' => ScoreSeekerReportType::Behavioural->value,
                 'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
                 'enquiryAmount' => 1500.0,
-                'fileNumber' => 'SBehRef01',
+                'fileNumber' => '',
                 'permissionType' => PermissionType::ConsumerCommercial->value,
                 'firstGivenName' => 'Anne',
                 'familyName' => 'Hunt',

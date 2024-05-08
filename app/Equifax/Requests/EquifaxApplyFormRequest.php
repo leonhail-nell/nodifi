@@ -12,6 +12,7 @@ use App\Equifax\Enums\ConsentAndReport;
 use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\FormRequest\CountryCodeType;
 use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Enums\State;
@@ -29,12 +30,12 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
     {
         return [
             'familyName' => [
-                'required',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'string',
                 'max:100',
             ],
             'firstGivenName' => [
-                'required',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'string',
                 'max:100',
             ],
@@ -44,7 +45,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'max:100',
             ],
             'currentAddress' => [
-                'sometimes',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'array',
             ],
             ...Ruleset::address('currentAddress.'),
@@ -55,18 +56,17 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'max:255',
             ],
             'currentAddress.streetName' => [
-                'required',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'nullable',
                 'string',
                 'max:255',
             ],
             'currentAddress.streetType' => [
-                'sometimes',
                 'nullable',
                 Rule::enum(StreetType::class),
             ],
             'currentAddress.state' => [
-                'sometimes',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 Rule::enum(State::class),
             ],
             'currentAddress.countryCode' => [
@@ -75,12 +75,13 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 Rule::enum(CountryCodeType::class),
             ],
             'currentAddress.type' => [
-                'sometimes',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'nullable',
                 Rule::enum(AddressType::class),
             ],
             'previousAddress' => [
                 'array',
+                'nullable',
             ],
             ...Ruleset::address('previousAddress.'),
             'previousAddress.unitNumber' => [
@@ -115,12 +116,12 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 'max:50',
             ],
             'gender' => [
-                'sometimes',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'nullable',
                 Rule::enum(Gender::class),
             ],
             'dateOfBirth' => [
-                'sometimes',
+                Rule::requiredIf($this->isPersonalDetailsReport()),
                 'string',
                 'date_format:Y-m-d',
             ],
@@ -138,6 +139,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 Rule::enum(InterfaceScoreCard::class),
             ],
             'fileNumber' => [
+                Rule::requiredIf($this->isFileNumberReport()),
                 'nullable',
                 'string',
                 'max:10',
@@ -152,6 +154,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
                 Rule::enum(PermissionType::class),
             ],
             'accountTypeCode' => [
+                'required',
                 Rule::when($this->enum('permissionType', PermissionType::class) === PermissionType::Consumer,
                     [Rule::enum(ConsumerAccountTypeCode::class)],
                     [Rule::enum(CommercialAccountTypeCode::class)]
@@ -167,9 +170,7 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             ],
             'reportMethod' => [
                 'required',
-                'nullable',
-                'string',
-                'max:255',
+                Rule::enum(ReportMethod::class),
             ],
         ];
     }
@@ -185,5 +186,15 @@ class EquifaxApplyFormRequest extends FormRequest implements HasOpenApiSchema
             $this->familyName,
             filled($this->currentAddress) ? sprintf(' - %s', (string) FullAddress::from($this->currentAddress ?? [])) : null,
         ]);
+    }
+
+    private function isPersonalDetailsReport(): bool
+    {
+        return $this->enum('reportMethod', ReportMethod::class) === ReportMethod::PersonalDetails;
+    }
+
+    private function isFileNumberReport(): bool
+    {
+        return $this->enum('reportMethod', ReportMethod::class) === ReportMethod::FileNumber;
     }
 }

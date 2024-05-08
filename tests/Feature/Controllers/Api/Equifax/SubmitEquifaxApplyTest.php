@@ -3,13 +3,17 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxApply\EquifaxApplyData;
+use App\Equifax\Enums\CommercialAccountTypeCode;
 use App\Equifax\Enums\ConsentAndReport;
+use App\Equifax\Enums\ConsumerAccountTypeCode;
 use App\Equifax\Enums\FormRequest\PermissionType;
+use App\Equifax\Enums\FormRequest\ReportMethod;
 use App\Equifax\Enums\Gender;
 use App\Equifax\Enums\InterfaceScoreCard;
 use App\Equifax\Enums\Product;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
+use App\Equifax\Requests\EquifaxApplyFormRequest;
 use App\Equifax\SaloonRequests\EquifaxApplyRequest;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Jobs\SubmitEquifaxApply;
@@ -18,9 +22,9 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\Date;
 use Saloon\Http\Faking\MockResponse;
+
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakeEquifaxApplyRequest;
-
 use Tests\TenantedTestCase;
 use function Pest\Laravel\postJson;
 
@@ -262,5 +266,156 @@ it('can submit a commercial consumer apply to Equifax', function () {
         ->equifax_id->toBe('240409-0DA6B-45DBA')
         ->status->toBe(Status::Complete)
         ->pdf_path->toBe('equifax/apply/240409-0DA6B-45DBA.pdf')
+        ->response->not->toBeNull();
+});
+
+it('throws error if required fields are missing and report method is personal details', function () {
+    Bus::fake(SubmitEquifaxApply::class);
+
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response'),
+    ]);
+
+    $request = new EquifaxApplyFormRequest([
+        'consentAndReport' => [
+            ConsentAndReport::ConsumerCommercial->value,
+        ],
+        'scorecardId' => [
+            InterfaceScoreCard::OneScore->value,
+            InterfaceScoreCard::Negative->value,
+            InterfaceScoreCard::Veda->value,
+        ],
+        'permissionType' => PermissionType::Consumer->value,
+        'reportMethod' => ReportMethod::PersonalDetails->value,
+    ]);
+
+    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+        $this->authenticateAs($this->user)
+    )->assertStatus(400);
+
+    expect($response->json('fields'))->toMatchArray([
+        'familyName',
+        'firstGivenName',
+        'currentAddress',
+        'currentAddress.streetName',
+        'currentAddress.state',
+        'currentAddress.type',
+        'gender',
+        'dateOfBirth',
+        'accountTypeCode',
+    ]);
+
+    Bus::assertNotDispatched(SubmitEquifaxApply::class);
+});
+
+it('requires file number if report method is file number', function () {
+    Bus::fake(SubmitEquifaxApply::class);
+
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response'),
+    ]);
+
+    $request = new EquifaxApplyFormRequest([
+        'consentAndReport' => [
+            ConsentAndReport::ConsumerCommercial->value,
+        ],
+        'scorecardId' => [
+            InterfaceScoreCard::OneScore->value,
+            InterfaceScoreCard::Negative->value,
+            InterfaceScoreCard::Veda->value,
+        ],
+        'reportMethod' => ReportMethod::FileNumber->value,
+        'permissionType' => PermissionType::Consumer->value,
+    ]);
+
+    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+        $this->authenticateAs($this->user)
+    )
+        ->assertStatus(400)
+        ->assertJsonPath('status', 'error')
+        ->assertJsonPath('message.0', 'The file number field is required.')
+        ->assertJsonPath('fields.0', 'fileNumber');
+
+    Bus::assertNotDispatched(SubmitEquifaxApply::class);
+});
+
+it('can submit to equifax apply if report method is file number', function () {
+    Bus::fake(SubmitEquifaxApply::class);
+
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/apply-response-with-file'),
+    ]);
+
+    $request = new EquifaxApplyFormRequest([
+        'consentAndReport' => [
+            ConsentAndReport::Default->value,
+            ConsentAndReport::ConsumerCommercial->value,
+        ],
+        'scorecardId' => [
+            InterfaceScoreCard::Comprehensive->value,
+        ],
+        'reportMethod' => ReportMethod::FileNumber->value,
+        'accountTypeCode' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
+        'enquiryAmount' => 1500,
+        'fileNumber' => '203220818',
+        'permissionType' => PermissionType::Consumer->value,
+    ]);
+
+    $response = postJson(route('api.v2.equifax-reports.apply'), $request->all(),
+        $this->authenticateAs($this->user)
+    )->assertCreated();
+
+    expect($body = $response->json())
+        ->id->toBe($body['id'])
+        ->reportType->toBe(ReportType::Apply->value)
+        ->status->toBe(Status::Pending->value)
+        ->success->toBeNull()
+        ->failure->toBeNull()
+        ->equifaxId->toBeNull();
+
+    Bus::assertDispatched(function (SubmitEquifaxApply $job) use ($body) {
+        return $job->report->id === $body['id']
+            && $job->data->request->enquiryHeader->operatorId === '5'
+            && $job->data->request->enquiryHeader->clientReference === $body['id'];
+    });
+});
+
+it('can submit a commercial apply using a file number', function () {
+    Saloon::fake([
+        EquifaxApplyRequest::class => MockResponse::fixture('equifax/commercial-file-number-apply-response'),
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/commercial-file-number-previous-enquiry-response'),
+    ]);
+
+    $request = new EquifaxApplyFormRequest([
+        'fileNumber' => '203220818',
+        'scorecardId' => [
+            InterfaceScoreCard::Comprehensive->value,
+        ],
+        'consentAndReport' => [
+            ConsentAndReport::Default->value,
+        ],
+        'accountTypeCode' => CommercialAccountTypeCode::BillOfSale->value,
+        'enquiryAmount' => 1500,
+        'permissionType' => PermissionType::Commercial->value,
+    ]);
+
+    $report = $this->user->equifaxReports()->create([
+        'group_id' => $this->user->default_group_id,
+        'report_type' => ReportType::CommercialApply,
+        'status' => Status::Pending,
+        'request' => null,
+        'response' => null,
+    ]);
+
+    SubmitEquifaxApply::dispatch($report, EquifaxApplyData::from($request->merge([
+        'clientReference' => $report->id,
+        'operatorId' => '1',
+    ])));
+
+    expect($report->refresh())
+        ->request->not->toBeNull()
+        ->equifax_id->toBe('240506-B541D-F359A')
+        ->status->toBe(Status::Complete)
+        ->pdf_path->toBe('equifax/apply/240506-B541D-F359A.pdf')
         ->response->not->toBeNull();
 });

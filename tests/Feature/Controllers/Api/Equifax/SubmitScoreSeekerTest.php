@@ -66,6 +66,7 @@ it('returns the score seeker correctly', function () {
 
     $request = new FakeScoreSeekerRequest([
         'user' => $this->user,
+        'fileNumber' => null,
     ]);
 
     $response = postJson(route('api.v2.equifax-reports.score-seeker'), $request->all(),
@@ -104,6 +105,7 @@ it('stores the returned score seeker response', function () {
 
     $request = new FakeScoreSeekerRequest([
         'user' => $this->user,
+        'file_number' => null,
     ]);
 
     $report = $this->user->equifaxReports()->create([
@@ -262,6 +264,7 @@ it('returns request fields correctly', function () {
         'dateOfBirth' => '1970-01-26',
         'employerName' => 'Company HR',
         'driversLicenceNumber' => '123ABC',
+        'fileNumber' => null,
     ]);
 
     $response = postJson(route('api.v2.equifax-reports.score-seeker'), $request->all(),

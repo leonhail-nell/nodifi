@@ -36,7 +36,7 @@
         "employerName": "DATA FISH PTY LTD",
         "permissionType": "Consumer + Commercial",
         "reportType": "Behavioural",
-        "fileNumber": "SBehRef01",
+        "fileNumber": null,
         "enquiryAmount": "1500",
         "accountTypeCode": "BF",
         "scorecardId": [
