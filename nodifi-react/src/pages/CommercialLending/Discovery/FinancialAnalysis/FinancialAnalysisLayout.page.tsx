@@ -87,8 +87,19 @@ export const FinancialAnalysisLayout = () => {
   );
 
   return (
-    <Stack height={'100%'}>
-      <Stack direction="row" justifyContent="space-between" sx={{ borderBottom: 1, borderColor: 'divider' }}>
+    <Stack height={'auto'}>
+      <Stack
+        direction="row"
+        justifyContent="space-between"
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
+          position: 'sticky',
+          top: 0,
+          backgroundColor: 'white',
+          zIndex: 20,
+        }}
+      >
         <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
           {tabs.map((tab) => (
             <Tab key={tab.value} label={tab.label} component={Link} to={tab.to} value={tab.value} />
