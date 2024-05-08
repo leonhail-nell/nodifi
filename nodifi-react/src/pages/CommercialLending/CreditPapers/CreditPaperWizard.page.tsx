@@ -110,20 +110,6 @@ export const CreditPaperWizard = (): ReactElement => {
     [Key in CreateCreditPaperStepsType]: Step;
   };
 
-  const handleComplete = useCallback(() => {
-    completeCreditPaper(
-      { application, creditPaper: creditPaperId },
-      {
-        onSuccess: (data) => navigate(`../${data.id}`),
-        onError: () =>
-          addNotification({
-            title: 'Failed to create credit paper PDF',
-            severity: 'error',
-          }),
-      }
-    );
-  }, [application, completeCreditPaper, creditPaperId, navigate, addNotification]);
-
   const stepper = useStepper<CreateCreditPaperWizardStepper>({
     documentSetup: {
       subtitle: 'Document Setup',
@@ -139,34 +125,6 @@ export const CreditPaperWizard = (): ReactElement => {
       subtitle: 'Annexures',
     },
   });
-
-  const handleUpdateCreditPaper = useCallback(() => {
-    handleSubmit((data) => {
-      updateCreditPaper(
-        {
-          application: application ?? '',
-          creditPaper: creditPaperId ?? '',
-          data,
-        },
-        {
-          onSuccess: () => navigate('../'),
-          onError: () =>
-            addNotification({
-              title: 'Failed to update draft',
-              severity: 'error',
-            }),
-        }
-      );
-    })();
-  }, [application, creditPaperId, handleSubmit, navigate, addNotification, updateCreditPaper]);
-
-  const handleBack = useCallback(() => {
-    if (stepper.isFirst) {
-      navigate('../');
-    }
-
-    stepper.goToPrevious();
-  }, [navigate, stepper]);
 
   const isBusinessAndFacilityDetailsValid = useCallback(() => {
     const data = getValues('businessAndFacilityDetails');
@@ -190,27 +148,58 @@ export const CreditPaperWizard = (): ReactElement => {
     return isBusinessAndFacilityDetailsValid();
   }, [isBusinessAndFacilityDetailsValid]);
 
+  const handleUpdateCreditPaper = useCallback(
+    (onSuccess?: () => void) => {
+      handleSubmit((data) => {
+        if (validate()) {
+          updateCreditPaper(
+            {
+              application: application ?? '',
+              creditPaper: creditPaperId ?? '',
+              data,
+            },
+            {
+              onSuccess: onSuccess ?? (() => navigate('../')),
+              onError: () =>
+                addNotification({
+                  title: 'Failed to update draft',
+                  severity: 'error',
+                }),
+            }
+          );
+        }
+      })();
+    },
+    [application, creditPaperId, handleSubmit, navigate, addNotification, validate, updateCreditPaper]
+  );
+
+  const handleComplete = useCallback(() => {
+    handleUpdateCreditPaper(() =>
+      completeCreditPaper(
+        { application, creditPaper: creditPaperId },
+        {
+          onSuccess: (data) => navigate(`../${data.id}`),
+          onError: () =>
+            addNotification({
+              title: 'Failed to create credit paper PDF',
+              severity: 'error',
+            }),
+        }
+      )
+    );
+  }, [application, completeCreditPaper, creditPaperId, navigate, addNotification, handleUpdateCreditPaper]);
+
+  const handleBack = useCallback(() => {
+    if (stepper.isFirst) {
+      navigate('../');
+    }
+
+    stepper.goToPrevious();
+  }, [navigate, stepper]);
+
   const handleNext = useCallback(() => {
-    handleSubmit((data) => {
-      if (validate()) {
-        updateCreditPaper(
-          {
-            application: application ?? '',
-            creditPaper: creditPaperId ?? '',
-            data,
-          },
-          {
-            onSuccess: stepper.goToNext,
-            onError: () =>
-              addNotification({
-                title: 'Failed to update draft',
-                severity: 'error',
-              }),
-          }
-        );
-      }
-    })();
-  }, [application, creditPaperId, handleSubmit, addNotification, stepper, validate, updateCreditPaper]);
+    handleUpdateCreditPaper(() => stepper.goToNext());
+  }, [handleUpdateCreditPaper, stepper]);
 
   return (
     <PageContainer size="lg" disableGutters={false}>
