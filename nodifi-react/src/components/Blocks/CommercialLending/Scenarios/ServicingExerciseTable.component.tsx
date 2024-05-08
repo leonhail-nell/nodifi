@@ -1,22 +1,41 @@
 import { StyledTableRow } from '@/components';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import {
+  styled,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableFooter,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
 
 interface ServicingExerciseTableProps {
   servicingExercises?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise[];
+  surplusOrDeficit?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise;
 }
 
-export const ServicingExerciseTable = ({ servicingExercises }: ServicingExerciseTableProps) => {
+export const StyledTableFooter = styled(TableFooter)(() => ({
+  '& .MuiTableRow-root .MuiTableCell-root': {
+    background: 'none',
+    borderBottom: 'none',
+    borderTop: 'none',
+  },
+}));
+
+export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }: ServicingExerciseTableProps) => {
   return (
     <TableContainer>
-      <Table aria-label="collapsible table" id="securities-table">
-        {servicingExercises?.map((exercise) => (
+      <Table>
+        {servicingExercises?.map((exercise, index) => (
           <>
             {exercise.businessName && (
               <TableHead>
                 <TableRow sx={{ cursor: 'auto' }}>
                   <TableCell>{exercise.businessName}&nbsp;</TableCell>
                   {exercise.years.map((year) => (
-                    <TableCell align="right">
+                    <TableCell align={'right'}>
                       <Typography>{year}</Typography>
                     </TableCell>
                   ))}
@@ -27,12 +46,12 @@ export const ServicingExerciseTable = ({ servicingExercises }: ServicingExercise
               {exercise?.data.map((data) => {
                 const totalsRowStyle = exercise.businessName ? 'body1' : 'body2';
                 return (
-                  <StyledTableRow>
+                  <StyledTableRow key={data.label}>
                     <TableCell>
                       <Typography variant={totalsRowStyle}>{data.label}</Typography>
                     </TableCell>
                     {data.values.map((value) => (
-                      <TableCell align="right">
+                      <TableCell align={'right'}>
                         <Typography variant={totalsRowStyle}>{value.data.currency}</Typography>
                       </TableCell>
                     ))}
@@ -40,6 +59,31 @@ export const ServicingExerciseTable = ({ servicingExercises }: ServicingExercise
                 );
               })}
             </TableBody>
+            <StyledTableFooter>
+              {index === servicingExercises.length - 1 &&
+                surplusOrDeficit?.data.map((data) => {
+                  return (
+                    <>
+                      <StyledTableRow key={'spacer-row'}>
+                        <TableCell />
+                        {data.values.map(() => (
+                          <TableCell />
+                        ))}
+                      </StyledTableRow>
+                      <StyledTableRow key={data.label}>
+                        <TableCell>
+                          <Typography variant={'body2'}>{data.label}</Typography>
+                        </TableCell>
+                        {data.values.map((value) => (
+                          <TableCell align={'right'}>
+                            <Typography variant={'body2'}>{value.data.currency}</Typography>
+                          </TableCell>
+                        ))}
+                      </StyledTableRow>
+                    </>
+                  );
+                })}
+            </StyledTableFooter>
           </>
         ))}
       </Table>

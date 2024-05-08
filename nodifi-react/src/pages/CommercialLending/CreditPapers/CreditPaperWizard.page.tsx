@@ -14,6 +14,7 @@ import { useCompleteCreditPaper, useCreditPaper, useStepper } from '@/hooks';
 import { useUpdateCreditPaper } from '@/hooks/CommercialLending/CreditPapers/useUpdateCreditPaper';
 import { useNotifications } from '@/providers';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -25,7 +26,7 @@ export const CreditPaperWizard = (): ReactElement => {
   const creditPaper = useCreditPaper(application, creditPaperId);
   const { mutate: completeCreditPaper, isLoading: completeCreditPaperIsLoading } = useCompleteCreditPaper();
   const { mutate: updateCreditPaper } = useUpdateCreditPaper();
-  const notification = useNotifications();
+  const { addNotification } = useNotifications();
 
   const methods = useForm<CreditPaperWizardSchemaType>({
     resolver: zodResolver(creditPaperWizardSchema),
@@ -88,7 +89,7 @@ export const CreditPaperWizard = (): ReactElement => {
     },
     ...(creditPaper.isSuccess && { values: creditPaper.data }),
   });
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError, getValues } = methods;
 
   type Step = {
     back?: () => void;
@@ -115,13 +116,13 @@ export const CreditPaperWizard = (): ReactElement => {
       {
         onSuccess: (data) => navigate(`../${data.id}`),
         onError: () =>
-          notification.addNotification({
+          addNotification({
             title: 'Failed to create credit paper PDF',
             severity: 'error',
           }),
       }
     );
-  }, [application, completeCreditPaper, creditPaperId, navigate, notification]);
+  }, [application, completeCreditPaper, creditPaperId, navigate, addNotification]);
 
   const stepper = useStepper<CreateCreditPaperWizardStepper>({
     documentSetup: {
@@ -140,28 +141,24 @@ export const CreditPaperWizard = (): ReactElement => {
   });
 
   const handleUpdateCreditPaper = useCallback(() => {
-    handleSubmit(
-      (data) => {
-        updateCreditPaper(
-          {
-            application: application ?? '',
-            creditPaper: creditPaperId ?? '',
-            data,
-          },
-          {
-            onSuccess: () => navigate('../'),
-            onError: () =>
-              notification.addNotification({
-                title: 'Failed to update draft',
-                severity: 'error',
-              }),
-          }
-        );
-      },
-      // TODO: Remove after integration
-      (errors) => console.log(errors)
-    )();
-  }, [application, creditPaperId, handleSubmit, navigate, notification, updateCreditPaper]);
+    handleSubmit((data) => {
+      updateCreditPaper(
+        {
+          application: application ?? '',
+          creditPaper: creditPaperId ?? '',
+          data,
+        },
+        {
+          onSuccess: () => navigate('../'),
+          onError: () =>
+            addNotification({
+              title: 'Failed to update draft',
+              severity: 'error',
+            }),
+        }
+      );
+    })();
+  }, [application, creditPaperId, handleSubmit, navigate, addNotification, updateCreditPaper]);
 
   const handleBack = useCallback(() => {
     if (stepper.isFirst) {
@@ -171,9 +168,31 @@ export const CreditPaperWizard = (): ReactElement => {
     stepper.goToPrevious();
   }, [navigate, stepper]);
 
+  const isBusinessAndFacilityDetailsValid = useCallback(() => {
+    const data = getValues('businessAndFacilityDetails');
+    const isInvalid =
+      stepper.isCurrent(CreateCreditPaperSteps.businessAndFacilityDetails) &&
+      data.includeScenario &&
+      (data.scenario === '' || !data.scenario);
+
+    if (isInvalid) {
+      setError(
+        'businessAndFacilityDetails.scenario',
+        { type: 'custom', message: t('autocomplete.scenario', { ns: 'fields' }) },
+        { shouldFocus: true }
+      );
+    }
+
+    return !isInvalid;
+  }, [setError, stepper, CreateCreditPaperSteps.businessAndFacilityDetails, getValues]);
+
+  const validate = useCallback(() => {
+    return isBusinessAndFacilityDetailsValid();
+  }, [isBusinessAndFacilityDetailsValid]);
+
   const handleNext = useCallback(() => {
-    handleSubmit(
-      (data) => {
+    handleSubmit((data) => {
+      if (validate()) {
         updateCreditPaper(
           {
             application: application ?? '',
@@ -183,17 +202,15 @@ export const CreditPaperWizard = (): ReactElement => {
           {
             onSuccess: stepper.goToNext,
             onError: () =>
-              notification.addNotification({
+              addNotification({
                 title: 'Failed to update draft',
                 severity: 'error',
               }),
           }
         );
-      },
-      // TODO: Remove after integration
-      (errors) => console.log(errors)
-    )();
-  }, [application, creditPaperId, handleSubmit, notification, stepper, updateCreditPaper]);
+      }
+    })();
+  }, [application, creditPaperId, handleSubmit, addNotification, stepper, validate, updateCreditPaper]);
 
   return (
     <PageContainer size="lg" disableGutters={false}>

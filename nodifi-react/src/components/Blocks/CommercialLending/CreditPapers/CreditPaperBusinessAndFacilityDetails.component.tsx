@@ -7,7 +7,11 @@ import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
 export const CreditPaperBusinessAndFacilityDetails = () => {
-  const { watch, control } = useFormContext<CreditPaperWizardSchemaType>();
+  const {
+    watch,
+    control,
+    formState: { errors },
+  } = useFormContext<CreditPaperWizardSchemaType>();
   const { application } = useParams();
   const scenarios = useScenarios(application);
 
@@ -122,7 +126,9 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
             <FieldWrapper
               label={'Scenario'}
               fieldId={'scenario'}
-              renderField={() => (
+              error={!!errors.businessAndFacilityDetails?.scenario}
+              errorMessage={errors.businessAndFacilityDetails?.scenario?.message}
+              renderField={(error) => (
                 <Controller
                   control={control}
                   name={'businessAndFacilityDetails.scenario'}
@@ -136,7 +142,9 @@ export const CreditPaperBusinessAndFacilityDetails = () => {
                       options={scenarios.data || []}
                       value={scenarios.data?.find((scenario) => scenario.id === value) || null}
                       onChange={(_, data) => onChange(data?.id || '')}
-                      renderInput={(params) => <TextField {...params} id={'scenario'} size={'small'} inputRef={ref} />}
+                      renderInput={(params) => (
+                        <TextField {...params} id={'scenario'} size={'small'} inputRef={ref} error={error} />
+                      )}
                     />
                   )}
                 />

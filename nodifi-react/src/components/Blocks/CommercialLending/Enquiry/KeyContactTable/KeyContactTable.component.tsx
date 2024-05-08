@@ -153,7 +153,7 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
           {isKeyContactsSuccess && !keyContacts.length && (
             <TableRow>
               <TableCell colSpan={12}>
-                <Typography>No key contacts found.</Typography>
+                <Typography align={'center'}>No key contacts found.</Typography>
               </TableCell>
             </TableRow>
           )}

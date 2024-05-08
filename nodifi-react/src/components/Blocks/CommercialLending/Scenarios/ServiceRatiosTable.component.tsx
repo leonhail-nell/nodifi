@@ -12,7 +12,7 @@ export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTablePr
       <Typography variant="h4">{label} Servicing Ratios</Typography>
 
       <TableContainer>
-        <Table aria-label="collapsible table" id="securities-table">
+        <Table>
           <TableHead>
             <TableRow sx={{ cursor: 'auto' }}>
               <TableCell>&nbsp;</TableCell>
@@ -25,7 +25,7 @@ export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTablePr
           </TableHead>
           <TableBody>
             {serviceRatio?.data.map((data) => (
-              <StyledTableRow>
+              <StyledTableRow key={data.label}>
                 <TableCell>
                   <Typography>{data.label}</Typography>
                 </TableCell>

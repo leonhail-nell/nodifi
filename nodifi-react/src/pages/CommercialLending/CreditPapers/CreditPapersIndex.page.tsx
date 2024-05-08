@@ -152,6 +152,14 @@ export const CreditPapersIndex = (): ReactElement => {
               </TableRow>
             </TableHead>
             <TableBody>
+              {creditPapers.isSuccess && !creditPapers.data.length && (
+                <TableRow>
+                  <TableCell colSpan={12}>
+                    <Typography align={'center'}>No credit papers found.</Typography>
+                  </TableCell>
+                </TableRow>
+              )}
+
               {creditPapers.data?.map((creditPaper) => (
                 <TableRow
                   key={creditPaper.id}
