@@ -71,7 +71,7 @@ export const CreateCreditPaper = () => {
   }, [applicationOwnerAccess]);
 
   useEffect(() => {
-    if (shouldSkip && !createCreditPaper.isLoading) {
+    if (shouldSkip && createCreditPaper.isIdle) {
       onCreate({
         owner: Owner.Me,
         groupId: applicationOwnerAccess.defaultUserGroupId,
@@ -87,7 +87,7 @@ export const CreateCreditPaper = () => {
       setValue('ownerId', applicationOwnerAccess.defaultUserId);
       setValue('owner', Owner.Me);
     }
-  }, [shouldSkip, onCreate, setValue, applicationOwnerAccess, createCreditPaper.isLoading]);
+  }, [shouldSkip, onCreate, setValue, applicationOwnerAccess, createCreditPaper.isIdle]);
 
   return shouldSkip ? (
     <PageLoader isLoading />
