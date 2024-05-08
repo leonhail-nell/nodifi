@@ -24,7 +24,7 @@ export function useHttp(): {
   getAccessibleGroups: (user?: string, filter?: string) => Promise<App.Data.Groups.GroupListData[]>;
   getApplicationStatuses: () => Promise<App.Data.Applications.ApplicationStatusData>;
   getLenders: () => Promise<App.Data.LenderData[]>;
-  getApplicationPrivacy: (guid: string) => Promise<{ status: number }>;
+  getApplicationPrivacy: (guid: string) => Promise<{ message: string }>;
   sendPrivacyDisclosure: (
     application: string,
     person: string,
@@ -70,7 +70,7 @@ export function useHttp(): {
   };
 
   const getApplicationPrivacy = async (guid: string) => {
-    return await http.post(route('api.v2.applications.valid-credit-license', guid));
+    return (await http.post(route('api.v2.applications.valid-credit-license', guid))).data;
   };
 
   const sendPrivacyDisclosure = async (application: string, person: string, payload: PrivacyDisclosurePayload) => {

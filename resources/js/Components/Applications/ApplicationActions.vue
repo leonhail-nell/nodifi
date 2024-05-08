@@ -33,6 +33,7 @@ const props = defineProps<{
 
 const DEFAULT_INDEX = 0;
 const SUCCESS_STATUS = 200;
+const VALID_CREDIT_LICENSE = 'Valid credit license details';
 
 const statusMap = ref();
 const showInviteModal = ref(false);
@@ -205,7 +206,7 @@ onMounted(async () => {
     if (action.label === ApplicationPages.SendPrivacy) {
       return {
         label: ApplicationPages.SendPrivacy,
-        disabled: !(privacy?.status === SUCCESS_STATUS),
+        disabled: !(privacy?.message === VALID_CREDIT_LICENSE),
         command: () => (showSendPrivacyModal.value = true),
       };
     }
