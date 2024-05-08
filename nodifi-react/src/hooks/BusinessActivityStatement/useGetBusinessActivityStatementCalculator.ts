@@ -5,8 +5,8 @@ import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 export const transformBusinessActivityStatementCalculator = (
-  data: App.Calculators.CalculatorData & {
-    input: BaseCalculatorInput & App.Calculators.Data.Bas.BasCalculatorInput;
+  data: App.Calculators.Data.CalculatorData & {
+    input: BaseCalculatorInput & App.Calculators.BusinessActivityStatements.Data.BasCalculatorInput;
   }
 ): BusinessActivityStatementCalculatorFormSchemaType => {
   return {
@@ -35,7 +35,9 @@ export const useGetBusinessActivityStatementCalculator = (application?: string, 
   return useQuery({
     queryKey: ['getCalculators', application, id],
     queryFn: (): Promise<
-      App.Calculators.CalculatorData & { input: BaseCalculatorInput & App.Calculators.Data.Bas.BasCalculatorInput }
+      App.Calculators.Data.CalculatorData & {
+        input: BaseCalculatorInput & App.Calculators.BusinessActivityStatements.Data.BasCalculatorInput;
+      }
     > => client.get(`applications/${application}/forms/calculators/${id}`),
     enabled: !!application && !!id,
     select: transformBusinessActivityStatementCalculator,

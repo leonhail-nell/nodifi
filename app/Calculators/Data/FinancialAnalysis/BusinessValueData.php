@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data\FinancialAnalysis;
 
-use App\Calculators\FinancialScorecard\Data\BusinessValuationData;
-use App\Calculators\FinancialScorecard\Data\Period;
+use App\Calculators\FinancialScorecards\Data\BusinessValuationData;
+use App\Calculators\FinancialScorecards\Data\Period;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use App\Nodifi\Money\Money;
@@ -19,7 +19,7 @@ class BusinessValueData extends Data
     public readonly Money $indicativeValuationAveEbitdao;
 
     /**
-     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecard\Data\BusinessValuation>  $data
+     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecards\Data\BusinessValuation>  $data
      */
     public function __construct(
         public string $comments,

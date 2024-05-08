@@ -10,8 +10,21 @@ use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
+use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
+use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
 use App\Calculators\Controllers\CalculatorApplicantsController;
 use App\Calculators\Controllers\CalculatorController;
+use App\Calculators\FinancialScorecards\Controllers\AnnualiseFinancialPeriodController;
+use App\Calculators\FinancialScorecards\Controllers\CalculateFinancialScorecardController;
+use App\Calculators\FinancialScorecards\Controllers\CalculateIndicativeValuation;
+use App\Calculators\FinancialScorecards\Controllers\FinancialAnalysisController;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\CalculatePropertyDevelopmentFundingWorksheetController;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Controllers\DownloadPropertyDevelopmentFundingWorksheetController;
+use App\Calculators\StatementsOfPosition\Controllers\CalculateStatementOfPositionController;
+use App\Calculators\StatementsOfPosition\Controllers\DownloadStatementOfPositionController;
+use App\Calculators\WALE\Controllers\CalculateWaleController;
+use App\Calculators\WALE\Controllers\DownloadWaleController;
+use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
 use App\Embr\Http\Controllers\Api\CreateEmbrLeadController;
 use App\Enums\ClientApi\Scope;
 use App\Equifax\Controllers\CheckGroupEquifaxStatusController;
@@ -32,18 +45,6 @@ use App\Http\Controllers\Api\Application\GetApplicationController;
 use App\Http\Controllers\Api\Application\GetApplicationsController;
 use App\Http\Controllers\Api\Application\SecuritiesController;
 use App\Http\Controllers\Api\BrokerBibleController;
-use App\Http\Controllers\Api\Calculators\AnnualiseFinancialPeriodController;
-use App\Http\Controllers\Api\Calculators\CalculateBasController;
-use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
-use App\Http\Controllers\Api\Calculators\CalculateIndicativeValuation;
-use App\Http\Controllers\Api\Calculators\CalculatePropertyDevelopmentFundingWorksheetController;
-use App\Http\Controllers\Api\Calculators\CalculateStatementOfPositionController;
-use App\Http\Controllers\Api\Calculators\CalculateWaleController;
-use App\Http\Controllers\Api\Calculators\DownloadBasController;
-use App\Http\Controllers\Api\Calculators\DownloadPropertyDevelopmentFundingWorksheetController;
-use App\Http\Controllers\Api\Calculators\DownloadStatementOfPositionController;
-use App\Http\Controllers\Api\Calculators\DownloadWaleController;
-use App\Http\Controllers\Api\Calculators\FinancialAnalysisController;
 use App\Http\Controllers\Api\ConnectorsController;
 use App\Http\Controllers\Api\ConnectorTypesController;
 use App\Http\Controllers\Api\Document\BrokerageAndOriginationInvoice\SuggestedTargetController;
@@ -61,7 +62,6 @@ use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
-use App\Http\Controllers\YTDWageCalculatorController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
@@ -208,7 +208,7 @@ Route::middleware([
         });
 
         Route::prefix('calculators')->name('calculators.')->group(function () {
-            Route::post('ytd-wage', YTDWageCalculatorController::class)
+            Route::post('ytd-wage', CalculateYearToDateWageController::class)
                 ->name('ytd-wage');
             Route::post('business-activity-statement', CalculateBasController::class)
                 ->name('business-activity-statement');

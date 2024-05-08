@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\View\Components\CreditPapers;
 
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Output;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\PropertyDevelopmentFundingWorksheet as PropertyDevelopmentFundingWorksheetCalculator;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Output;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\PropertyDevelopmentFundingWorksheet as PropertyDevelopmentFundingWorksheetCalculator;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
 

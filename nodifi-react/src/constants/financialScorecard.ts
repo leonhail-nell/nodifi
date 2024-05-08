@@ -1,5 +1,5 @@
 import { FinancialScorecardFormSchemaType } from '@/components/FinancialScorecard/FinancialScorecard.schema';
-import { CalculatorsFinancialScorecardEnumsDataType } from '@/types/enums';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
 import { format } from 'date-fns';
 
 export const DEFAULT_COLUMN_WIDTH = 256 as const;
@@ -14,7 +14,7 @@ export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['pe
   numberOfDays: 0,
   operatingExpenses: '',
   year: format(Date.now(), 'yyyy'),
-  dataType: CalculatorsFinancialScorecardEnumsDataType.Draft,
+  dataType: CalculatorsFinancialScorecardsEnumsDataType.Draft,
   numberOfMonths: '12',
   operatingRevenue: '',
   costOfGoodsSold: '',
@@ -72,7 +72,7 @@ export const defaultFinancialScorecardItem: FinancialScorecardFormSchemaType['pe
   },
   annualised: {
     year: '',
-    dataType: CalculatorsFinancialScorecardEnumsDataType.Interim,
+    dataType: CalculatorsFinancialScorecardsEnumsDataType.Interim,
     grossMargin: '',
     netProfitAfterTax: '',
     ebitdao: '',

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Feasibility\Data;
 
 use App\ApplicationForms\Data\Responses\BusinessData;
-use App\Calculators\CalculatorData;
+use App\Calculators\Data\CalculatorData;
 use App\Data\Data;
 use App\Models\Application\Business;
 use Spatie\LaravelData\Attributes\DataCollectionOf;

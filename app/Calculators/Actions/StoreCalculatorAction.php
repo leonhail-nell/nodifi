@@ -7,7 +7,7 @@ namespace App\Calculators\Actions;
 use App\Calculators\Data\CalculatorInput;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Enums\Kind;
 use App\Models\Application\Application;

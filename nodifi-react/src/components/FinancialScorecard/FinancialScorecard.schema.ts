@@ -1,7 +1,7 @@
 import { partySchema } from '@/schemas';
 import {
-  CalculatorsFinancialScorecardEnumsDataType,
-  CalculatorsFinancialScorecardEnumsPeriodType,
+  CalculatorsFinancialScorecardsEnumsDataType,
+  CalculatorsFinancialScorecardsEnumsPeriodType,
 } from '@/types/enums';
 import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
@@ -67,7 +67,7 @@ export const periodFormSchema = z.object({
   operatingExpenses: z.string().transform(removeNonNumeric),
   cashRatio: cashRatioSchema,
   year: z.string(),
-  dataType: z.nativeEnum(CalculatorsFinancialScorecardEnumsDataType),
+  dataType: z.nativeEnum(CalculatorsFinancialScorecardsEnumsDataType),
   numberOfMonths: z.string(),
   operatingRevenue: z.string().transform((val) => removeNonNumeric(val) || '0'),
   costOfGoodsSold: z.string().transform((val) => removeNonNumeric(val) || '0'),
@@ -90,7 +90,7 @@ export const periodFormSchema = z.object({
       operatingExpenses: z.string().transform(removeNonNumeric),
       cashRatio: cashRatioSchema,
       year: z.string(),
-      dataType: z.nativeEnum(CalculatorsFinancialScorecardEnumsDataType),
+      dataType: z.nativeEnum(CalculatorsFinancialScorecardsEnumsDataType),
       numberOfMonths: z.string(),
       operatingRevenue: z.string().transform((val) => removeNonNumeric(val) || '0'),
       costOfGoodsSold: z.string().transform((val) => removeNonNumeric(val) || '0'),
@@ -112,7 +112,7 @@ export const financialScorecardFormSchema = z.object({
   businessId: z.string(),
   businessName: z.string(),
   numberOfPeriods: z.string(),
-  periodType: z.nativeEnum(CalculatorsFinancialScorecardEnumsPeriodType),
+  periodType: z.nativeEnum(CalculatorsFinancialScorecardsEnumsPeriodType),
   periods: z.array(periodFormSchema),
   description: z.string().optional().nullable(),
   toYear: z.string(),

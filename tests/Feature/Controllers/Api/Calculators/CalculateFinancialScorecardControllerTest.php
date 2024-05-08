@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Calculators\FinancialScorecard\Enums\DataType;
-use App\Calculators\FinancialScorecard\Enums\PeriodType;
-use App\Http\Controllers\Api\Calculators\CalculateFinancialScorecardController;
+use App\Calculators\FinancialScorecards\Controllers\CalculateFinancialScorecardController;
+use App\Calculators\FinancialScorecards\Enums\DataType;
+use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;

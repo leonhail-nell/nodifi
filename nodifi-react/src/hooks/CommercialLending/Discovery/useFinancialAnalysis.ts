@@ -1,9 +1,9 @@
 import { EditFinancialAnalysisSchemaType } from '@/components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 import { useHttpClientContext } from '@/providers';
 import {
-  CalculatorsEnumFinancialAnalysisCashFlowChart,
-  CalculatorsEnumFinancialAnalysisFundingAndServicingChart,
-  CalculatorsEnumFinancialAnalysisProfitabilityChart,
+  CalculatorsFinancialScorecardsEnumsCashFlowChart,
+  CalculatorsFinancialScorecardsEnumsFundingAndServicingChart,
+  CalculatorsFinancialScorecardsEnumsProfitabilityChart,
 } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
@@ -22,30 +22,30 @@ const transformResponse = (
     id: data.id,
     profitabilityCharts: {
       revenueGrowth: data.profitability.charts.includes(
-        CalculatorsEnumFinancialAnalysisProfitabilityChart.RevenueGrowthPercentage
+        CalculatorsFinancialScorecardsEnumsProfitabilityChart.RevenueGrowthPercentage
       ),
       grossProfitMargin: data.profitability.charts.includes(
-        CalculatorsEnumFinancialAnalysisProfitabilityChart.GrossProfitMarginPercentage
+        CalculatorsFinancialScorecardsEnumsProfitabilityChart.GrossProfitMarginPercentage
       ),
       netProfitMargin: data.profitability.charts.includes(
-        CalculatorsEnumFinancialAnalysisProfitabilityChart.NetProfitMarginPercentage
+        CalculatorsFinancialScorecardsEnumsProfitabilityChart.NetProfitMarginPercentage
       ),
-      ebitdao: data.profitability.charts.includes(CalculatorsEnumFinancialAnalysisProfitabilityChart.Ebitdao),
+      ebitdao: data.profitability.charts.includes(CalculatorsFinancialScorecardsEnumsProfitabilityChart.Ebitdao),
       returnOnTotalAssets: data.profitability.charts.includes(
-        CalculatorsEnumFinancialAnalysisProfitabilityChart.ReturnOnTotalAssetsPercentage
+        CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalAssetsPercentage
       ),
       returnOnTotalEquity: data.profitability.charts.includes(
-        CalculatorsEnumFinancialAnalysisProfitabilityChart.ReturnOnTotalEquity
+        CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalEquity
       ),
     },
     profitabilityData: data.profitability.data,
     profitabilityComments: data.profitability.comments,
     cashFlowCharts: {
-      receivableDays: data.cashFlow.charts.includes(CalculatorsEnumFinancialAnalysisCashFlowChart.ReceivableDays),
-      inventoryDays: data.cashFlow.charts.includes(CalculatorsEnumFinancialAnalysisCashFlowChart.InventoryDays),
-      payableDays: data.cashFlow.charts.includes(CalculatorsEnumFinancialAnalysisCashFlowChart.PayablesDays),
+      receivableDays: data.cashFlow.charts.includes(CalculatorsFinancialScorecardsEnumsCashFlowChart.ReceivableDays),
+      inventoryDays: data.cashFlow.charts.includes(CalculatorsFinancialScorecardsEnumsCashFlowChart.InventoryDays),
+      payableDays: data.cashFlow.charts.includes(CalculatorsFinancialScorecardsEnumsCashFlowChart.PayablesDays),
       workingCapitalDays: data.cashFlow.charts.includes(
-        CalculatorsEnumFinancialAnalysisCashFlowChart.WorkingCapitalDays
+        CalculatorsFinancialScorecardsEnumsCashFlowChart.WorkingCapitalDays
       ),
     },
     cashFlowData: data.cashFlow.cashFlowData,
@@ -53,16 +53,16 @@ const transformResponse = (
     cashFlowComments: data.cashFlow.comments,
     fundingAndServicingCharts: {
       debtToAssets: data.fundingAndServicing.charts.includes(
-        CalculatorsEnumFinancialAnalysisFundingAndServicingChart.DebtToAssets
+        CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToAssets
       ),
       debtToEquity: data.fundingAndServicing.charts.includes(
-        CalculatorsEnumFinancialAnalysisFundingAndServicingChart.DebtToEquity
+        CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEquity
       ),
       debtToEbitdao: data.fundingAndServicing.charts.includes(
-        CalculatorsEnumFinancialAnalysisFundingAndServicingChart.DebtToEbitdao
+        CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEbitdao
       ),
       interestCover: data.fundingAndServicing.charts.includes(
-        CalculatorsEnumFinancialAnalysisFundingAndServicingChart.InterestCover
+        CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.InterestCover
       ),
     },
     fundingAndServicingData: data.fundingAndServicing.data,

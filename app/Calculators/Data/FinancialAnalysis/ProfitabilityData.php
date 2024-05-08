@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data\FinancialAnalysis;
 
-use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData;
-use App\Calculators\FinancialScorecard\Data\Profitability;
+use App\Calculators\FinancialScorecards\Data\FinancialAnalysisData;
+use App\Calculators\FinancialScorecards\Data\Profitability;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
@@ -17,8 +17,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class ProfitabilityData extends Data
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart>  $charts
-     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecard\Data\Profitability>  $data
+     * @param  \Illuminate\Support\Collection<\App\Calculators\FinancialScorecards\Enums\ProfitabilityChart>  $charts
+     * @param  \Spatie\LaravelData\Attributes\DataCollectionOf<\App\Calculators\FinancialScorecards\Data\Profitability>  $data
      */
     public function __construct(
         public Collection $charts,

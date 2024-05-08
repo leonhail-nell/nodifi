@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Calculators\Enum\FinancialAnalysis\CashFlowChart;
-use App\Calculators\Enum\FinancialAnalysis\FundingAndServicingChart;
-use App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart;
+use App\Calculators\FinancialScorecards\Enums\CashFlowChart;
+use App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart;
+use App\Calculators\FinancialScorecards\Enums\ProfitabilityChart;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\AsCollection;

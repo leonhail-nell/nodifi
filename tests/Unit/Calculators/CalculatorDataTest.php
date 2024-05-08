@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Calculators\CalculatorData;
+use App\Calculators\Data\CalculatorData;
 use App\Calculators\Enums\AggregationMethod;
 use App\Models\Application\Calculator;
 use Tests\TenantedTestCase;

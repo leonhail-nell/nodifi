@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\Actions;
 
-use App\Calculators\FinancialScorecard\Requests\UpdateFinancialAnalysisRequest;
+use App\Calculators\FinancialScorecards\Requests\UpdateFinancialAnalysisRequest;
 use App\Models\Application\FinancialAnalysis;
 
 class UpdateFinancialAnalysisAction

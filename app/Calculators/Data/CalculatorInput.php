@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data;
 
-use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\Enums\CalculatorType;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input as PropertyDevelopmentFundingWorksheetInput;
-use App\Calculators\StatementOfPosition\Data\Input;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input as PropertyDevelopmentFundingWorksheetInput;
+use App\Calculators\StatementsOfPosition\Data\Input;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Data\Data;
 use InvalidArgumentException;

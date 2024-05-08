@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
-use App\Http\Controllers\Api\Calculators\CalculateIndicativeValuation;
+use App\Calculators\FinancialScorecards\Controllers\CalculateIndicativeValuation;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use Illuminate\Testing\TestResponse;

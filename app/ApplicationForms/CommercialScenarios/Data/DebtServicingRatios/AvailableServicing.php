@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios;
 
-use App\Calculators\FinancialScorecard\Data\Period;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Data\Period;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 
@@ -23,7 +23,7 @@ class AvailableServicing extends Data
 
     public static function fromScorecardAndYear(Scorecard $scorecard, string $year): self
     {
-        /** @var \App\Calculators\FinancialScorecard\Data\Period $period */
+        /** @var \App\Calculators\FinancialScorecards\Data\Period $period */
         $period = $scorecard->periods->first(fn (Period $period) => $period->year === $year);
 
         return new static(

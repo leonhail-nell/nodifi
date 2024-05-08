@@ -2,18 +2,18 @@
 
 namespace Database\Factories\Application;
 
-use App\Calculators\Data\Bas\BasCalculatorInput;
-use App\Calculators\Data\Bas\FiscalQuarter;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
+use App\Calculators\BusinessActivityStatements\Data\FiscalQuarter;
 use App\Calculators\Enums\CalculatorType;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
-use App\Calculators\FinancialScorecard\Enums\DataType;
-use App\Calculators\FinancialScorecard\Enums\PeriodType;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Acquisition;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Development;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\DevelopmentCosts;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\IndividualCost;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\PropertyData;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Enums\DataType;
+use App\Calculators\FinancialScorecards\Enums\PeriodType;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Acquisition;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Development;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\DevelopmentCosts;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\IndividualCost;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;

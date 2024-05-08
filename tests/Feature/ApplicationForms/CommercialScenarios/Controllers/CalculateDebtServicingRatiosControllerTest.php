@@ -6,9 +6,9 @@ namespace Tests\Feature\ApplicationForms\CommericalScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Controllers\CalculateDebtServicingRatiosController;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
-use App\Calculators\FinancialScorecard\Data\Period;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
-use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\FinancialScorecards\Data\Period;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Data\CommercialScenarios\FacilityData;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;

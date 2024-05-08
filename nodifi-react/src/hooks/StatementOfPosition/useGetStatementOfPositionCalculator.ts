@@ -3,8 +3,8 @@ import { useHttpClientContext } from '@/providers';
 import { BaseCalculatorInput } from '@/types';
 import {
   CalculatorsEnumsCalculatorType,
-  CalculatorsStatementOfPositionDataAssetCategory,
-  CalculatorsStatementOfPositionDataLiabilityCategory,
+  CalculatorsStatementsOfPositionDataAssetCategory,
+  CalculatorsStatementsOfPositionDataLiabilityCategory,
 } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 import { zipWith } from 'lodash';
@@ -25,19 +25,19 @@ type LineItem = {
 };
 
 type AssetOrLiability =
-  | App.Calculators.StatementOfPosition.Data.Asset
-  | App.Calculators.StatementOfPosition.Data.Liability
+  | App.Calculators.StatementsOfPosition.Data.Asset
+  | App.Calculators.StatementsOfPosition.Data.Liability
   | undefined;
 
 export const transformStatementOfPositionCalculator = (
-  data: App.Calculators.CalculatorData & {
-    input: BaseCalculatorInput & App.Calculators.StatementOfPosition.Data.Output;
+  data: App.Calculators.Data.CalculatorData & {
+    input: BaseCalculatorInput & App.Calculators.StatementsOfPosition.Data.Output;
   }
 ): StatementOfPositionCalculatorFormSchemaType => {
   const cash = zipWith<AssetOrLiability, Form['cash'][number]>(
-    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.CashInBank),
+    data.input.assets.filter((a) => a.category === CalculatorsStatementsOfPositionDataAssetCategory.CashInBank),
     data.input.liabilities.filter(
-      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
+      (a) => a.category === CalculatorsStatementsOfPositionDataLiabilityCategory.CreditCardsAndOverdrafts
     ),
     (asset, liability) => ({
       cashInBank: {
@@ -55,10 +55,10 @@ export const transformStatementOfPositionCalculator = (
 
   const vehicle = zipWith<AssetOrLiability, Form['vehicle'][number]>(
     data.input.assets.filter(
-      (a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.VehiclesAndEquipment
+      (a) => a.category === CalculatorsStatementsOfPositionDataAssetCategory.VehiclesAndEquipment
     ),
     data.input.liabilities.filter(
-      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans
+      (a) => a.category === CalculatorsStatementsOfPositionDataLiabilityCategory.VehicleAndEquipmentLoans
     ),
     (asset, liability) => ({
       vehiclesAndEquipment: {
@@ -75,8 +75,8 @@ export const transformStatementOfPositionCalculator = (
   );
 
   const property = zipWith<AssetOrLiability, Form['property'][number]>(
-    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.Property),
-    data.input.liabilities.filter((a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.Mortgages),
+    data.input.assets.filter((a) => a.category === CalculatorsStatementsOfPositionDataAssetCategory.Property),
+    data.input.liabilities.filter((a) => a.category === CalculatorsStatementsOfPositionDataLiabilityCategory.Mortgages),
     (asset, liability) => ({
       property: {
         description: asset?.description ?? '',
@@ -92,9 +92,11 @@ export const transformStatementOfPositionCalculator = (
   );
 
   const business = zipWith<AssetOrLiability, Form['business'][number]>(
-    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.BusinessInvestments),
+    data.input.assets.filter(
+      (a) => a.category === CalculatorsStatementsOfPositionDataAssetCategory.BusinessInvestments
+    ),
     data.input.liabilities.filter(
-      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.BusinessLoans
+      (a) => a.category === CalculatorsStatementsOfPositionDataLiabilityCategory.BusinessLoans
     ),
     (asset, liability) => ({
       businessInvestments: {
@@ -111,9 +113,11 @@ export const transformStatementOfPositionCalculator = (
   );
 
   const investment = zipWith<AssetOrLiability, Form['investment'][number]>(
-    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.InvestmentsAndSuper),
+    data.input.assets.filter(
+      (a) => a.category === CalculatorsStatementsOfPositionDataAssetCategory.InvestmentsAndSuper
+    ),
     data.input.liabilities.filter(
-      (a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.InvesementAndMarginLoans
+      (a) => a.category === CalculatorsStatementsOfPositionDataLiabilityCategory.InvesementAndMarginLoans
     ),
     (asset, liability) => ({
       investmentsAndSuperannuation: {
@@ -130,8 +134,10 @@ export const transformStatementOfPositionCalculator = (
   );
 
   const other = zipWith<AssetOrLiability, Form['other'][number]>(
-    data.input.assets.filter((a) => a.category === CalculatorsStatementOfPositionDataAssetCategory.OtherAssets),
-    data.input.liabilities.filter((a) => a.category === CalculatorsStatementOfPositionDataLiabilityCategory.OtherLoans),
+    data.input.assets.filter((a) => a.category === CalculatorsStatementsOfPositionDataAssetCategory.OtherAssets),
+    data.input.liabilities.filter(
+      (a) => a.category === CalculatorsStatementsOfPositionDataLiabilityCategory.OtherLoans
+    ),
     (asset, liability) => ({
       otherAssets: {
         description: asset?.description ?? '',
@@ -211,7 +217,9 @@ export const useGetStatementOfPositionCalculator = (application?: string, calcul
   return useQuery({
     queryKey: ['getCalculators', application, calculator],
     queryFn: (): Promise<
-      App.Calculators.CalculatorData & { input: BaseCalculatorInput & App.Calculators.StatementOfPosition.Data.Output }
+      App.Calculators.Data.CalculatorData & {
+        input: BaseCalculatorInput & App.Calculators.StatementsOfPosition.Data.Output;
+      }
     > => client.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,
     select: transformStatementOfPositionCalculator,

@@ -44,7 +44,7 @@ const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {
 };
 
 export const transformFinancialDataResponse = (
-  data: App.Calculators.FinancialScorecard.Data.Scorecard
+  data: App.Calculators.FinancialScorecards.Data.Scorecard
 ): FinancialScorecardFormSchemaType['periods'] => {
   return data?.periods?.map((period) => ({
     ...period,
@@ -144,7 +144,7 @@ export const useFinancialScorecard = (data?: { input: FinancialScorecardFormSche
 
   return useQuery({
     queryKey: ['getFinancialScorecard', data?.input.periods],
-    queryFn: (): Promise<App.Calculators.FinancialScorecard.Data.Scorecard> =>
+    queryFn: (): Promise<App.Calculators.FinancialScorecards.Data.Scorecard> =>
       client.post('calculators/financial-scorecard', { ...transformFinancialData(data?.input) }),
     enabled: !!data?.input.periodType && !!data?.input.numberOfPeriods && !!data.input.toYear,
     keepPreviousData: true,

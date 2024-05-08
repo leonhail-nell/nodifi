@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-use App\Calculators\CalculatorData;
-use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
+use App\Calculators\Data\CalculatorData;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Events\FinancialScorecardWasAggregated;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
-use App\Calculators\FinancialScorecard\Enums\DataType;
-use App\Calculators\FinancialScorecard\Enums\PeriodType;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Enums\DataType;
+use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
-use App\Calculators\StatementOfPosition\Data\ApplicantType;
-use App\Calculators\StatementOfPosition\Data\Input;
+use App\Calculators\StatementsOfPosition\Data\ApplicantType;
+use App\Calculators\StatementsOfPosition\Data\Input;
 use App\Calculators\WALE\Data\Input as WaleInput;
 use App\Enums\Kind;
 use App\Models\Application as Models;

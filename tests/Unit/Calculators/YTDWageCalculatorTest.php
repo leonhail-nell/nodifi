@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use App\Calculators\Enums\Frequency;
-use App\Calculators\Enums\Type;
-use App\Calculators\Requests\YTDWageCalculatorRequest;
-use App\Calculators\Responses\YTDWageCalculatorResponse;
-use App\Http\Controllers\YTDWageCalculatorController;
+use App\Calculators\YearToDateWages\Controllers\CalculateYearToDateWageController;
+use App\Calculators\YearToDateWages\Enums\Frequency;
+use App\Calculators\YearToDateWages\Enums\Type;
+use App\Calculators\YearToDateWages\Requests\YTDWageCalculatorRequest;
+use App\Calculators\YearToDateWages\Responses\YTDWageCalculatorResponse;
 use Illuminate\Http\Request;
 use Tests\TenantedTestCase;
 
@@ -107,7 +107,7 @@ function calculate(array $request = []): YTDWageCalculatorResponse
         'income' => 50000,
     ])->setUserResolver(fn () => test()->resolveActor('admin')));
 
-    return app()->get(YTDWageCalculatorController::class)->__invoke(
+    return app()->get(CalculateYearToDateWageController::class)->__invoke(
         app()->get(YTDWageCalculatorRequest::class)
     );
 }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Calculators\Data\FinancialAnalysis;
 
-use App\Calculators\FinancialScorecard\Data\CashFlow;
-use App\Calculators\FinancialScorecard\Data\FinancialAnalysisCashRatio;
-use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData;
+use App\Calculators\FinancialScorecards\Data\CashFlow;
+use App\Calculators\FinancialScorecards\Data\FinancialAnalysisCashRatio;
+use App\Calculators\FinancialScorecards\Data\FinancialAnalysisData;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use Illuminate\Support\Collection;
@@ -18,8 +18,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class CashFlowData extends Data
 {
     /**
-     * @param  \Illuminate\Support\Collection<\App\Calculators\Enum\FinancialAnalysis\CashFlowChart>  $charts
-     * @param  \Spatie\LaravelData\DataCollection<\App\Calculators\FinancialScorecard\Data\FinancialAnalysisCashRatio>  $data
+     * @param  \Illuminate\Support\Collection<\App\Calculators\FinancialScorecards\Enums\CashFlowChart>  $charts
+     * @param  \Spatie\LaravelData\DataCollection<\App\Calculators\FinancialScorecards\Data\FinancialAnalysisCashRatio>  $data
      */
     public function __construct(
         public Collection $charts,

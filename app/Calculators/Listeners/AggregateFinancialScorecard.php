@@ -7,7 +7,7 @@ namespace App\Calculators\Listeners;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Events\FinancialScorecardWasAggregated;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Models\Application\Calculator;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;

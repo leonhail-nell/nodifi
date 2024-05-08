@@ -8,7 +8,7 @@ use App\ApplicationForms\Enums\ApiGroup;
 use App\Calculators\Actions\DeleteCalculatorAction;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Actions\UpdateCalculatorAction;
-use App\Calculators\CalculatorData;
+use App\Calculators\Data\CalculatorData;
 use App\Calculators\Requests\DeleteCalculatorRequest;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Calculators\Requests\UpdateCalculatorRequest;

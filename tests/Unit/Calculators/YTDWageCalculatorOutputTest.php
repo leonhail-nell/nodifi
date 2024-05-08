@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Calculators\Enums\Frequency;
+use App\Calculators\YearToDateWages\Enums\Frequency;
 use Tests\Unit\Calculators\YTDWageCalculator;
 
 uses(YTDWageCalculator::class)

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;

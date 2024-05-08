@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Calculators\StatementsOfPosition\Data;
+
+use App\Calculators\Data\CalculatorInput;
+use App\Calculators\StatementsOfPosition\Requests\StatementOfPositionRequest;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class Input extends CalculatorInput
+{
+    public function __construct(
+        public ?string $description,
+        #[DataCollectionOf(Asset::class)]
+        public DataCollection $assets,
+        #[DataCollectionOf(Liability::class)]
+        public DataCollection $liabilities,
+    ) {
+    }
+
+    public static function fromRequest(StatementOfPositionRequest $request): self
+    {
+        return new static(
+            description: $request->input('description'),
+            assets: Asset::collection($request->input('assets')),
+            liabilities: Liability::collection($request->input('liabilities'))
+        );
+    }
+}

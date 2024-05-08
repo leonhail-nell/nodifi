@@ -1,1 +1,1 @@
-export type KeyOfYTDPayCalculatorOutput = keyof App.Calculators.Data.YTDWageCalculatorOutput;
+export type KeyOfYTDPayCalculatorOutput = keyof App.Calculators.YearToDateWages.Data.YTDWageCalculatorOutput;

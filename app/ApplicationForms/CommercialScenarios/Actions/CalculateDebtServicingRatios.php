@@ -11,7 +11,7 @@ use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\Period;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedCommitment;
 use App\ApplicationForms\CommercialScenarios\Data\DebtServicingRatios\ProposedServicingRatios;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioEntityData;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Money\Money;
 use Brick\Math\BigNumber;
@@ -21,7 +21,7 @@ use Illuminate\Support\Collection;
 class CalculateDebtServicingRatios
 {
     /**
-     * @var \Illuminate\Support\Collection<array-key, \App\Calculators\FinancialScorecard\Data\Scorecard>
+     * @var \Illuminate\Support\Collection<array-key, \App\Calculators\FinancialScorecards\Data\Scorecard>
      */
     public function __invoke(CommercialScenario $scenario, Collection $scorecards): DebtServicingRatios
     {

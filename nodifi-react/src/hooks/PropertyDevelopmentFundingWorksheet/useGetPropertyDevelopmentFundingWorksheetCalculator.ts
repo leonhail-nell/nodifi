@@ -5,8 +5,8 @@ import { useQuery } from '@tanstack/react-query';
 import { PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType } from './usePropertyDevelopmentFundingWorksheetForm';
 
 export const transformPropertyDevelopmentFundingWorksheetCalculator = (
-  data: App.Calculators.CalculatorData & {
-    input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheet.Data.Input;
+  data: App.Calculators.Data.CalculatorData & {
+    input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Input;
   }
 ): PropertyDevelopmentFundingWorksheetCalculatorFormSchemaType => {
   return {
@@ -113,8 +113,8 @@ export const useGetPropertyDevelopmentFundingWorksheetCalculator = (application?
   return useQuery({
     queryKey: ['getCalculators', application, calculator],
     queryFn: (): Promise<
-      App.Calculators.CalculatorData & {
-        input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheet.Data.Input;
+      App.Calculators.Data.CalculatorData & {
+        input: BaseCalculatorInput & App.Calculators.PropertyDevelopmentFundingWorksheets.Data.Input;
       }
     > => client.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Documents;
 
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
 use App\Documents\Contracts\CanGeneratePdf;
 use App\Documents\Contracts\Document;
 use App\Documents\Enums\PdfGenerator;

@@ -8,7 +8,7 @@ use App\Calculators\Data\FinancialAnalysis\BusinessValueData;
 use App\Calculators\Data\FinancialAnalysis\CashFlowData;
 use App\Calculators\Data\FinancialAnalysis\FundingAndServicingData;
 use App\Calculators\Data\FinancialAnalysis\ProfitabilityData;
-use App\Calculators\FinancialScorecard\Data\FinancialAnalysisData as ScorecardAnalysisData;
+use App\Calculators\FinancialScorecards\Data\FinancialAnalysisData as ScorecardAnalysisData;
 use App\Data\Data;
 use App\Models\Application\FinancialAnalysis;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
-use App\Calculators\StatementOfPosition\Data\Asset;
-use App\Calculators\StatementOfPosition\Data\AssetCategory;
-use App\Calculators\StatementOfPosition\Data\Input;
-use App\Calculators\StatementOfPosition\Data\Liability;
-use App\Calculators\StatementOfPosition\Data\LiabilityCategory;
-use App\Calculators\StatementOfPosition\StatementOfPosition;
+use App\Calculators\StatementsOfPosition\Data\Asset;
+use App\Calculators\StatementsOfPosition\Data\AssetCategory;
+use App\Calculators\StatementsOfPosition\Data\Input;
+use App\Calculators\StatementsOfPosition\Data\Liability;
+use App\Calculators\StatementsOfPosition\Data\LiabilityCategory;
+use App\Calculators\StatementsOfPosition\StatementOfPosition;
 use App\Nodifi\Money\Money;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;

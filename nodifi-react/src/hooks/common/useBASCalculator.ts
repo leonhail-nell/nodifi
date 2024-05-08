@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 export const useBASCalculator = (formData?: { input?: BusinessActivityStatementFormSchemaType }) => {
   const { client } = useHttpClientContext();
 
-  return useQuery<App.Calculators.Data.Bas.BasCalculatorOutput>({
+  return useQuery<App.Calculators.BusinessActivityStatements.Data.BasCalculatorOutput>({
     queryKey: ['getBASCalculator', formData?.input],
     queryFn: () => {
       return client.post('calculators/business-activity-statement', formData?.input);

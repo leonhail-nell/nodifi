@@ -11,11 +11,11 @@ export interface AnnualisedDataDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   currentPeriodIndex: number;
-  scorecardData?: App.Calculators.FinancialScorecard.Data.Scorecard;
+  scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
 }
 
 export const transformResponse = (
-  data: App.Calculators.FinancialScorecard.Data.Period
+  data: App.Calculators.FinancialScorecards.Data.Period
 ): Partial<PeriodFormSchemaType> => {
   return {
     year: data?.year,

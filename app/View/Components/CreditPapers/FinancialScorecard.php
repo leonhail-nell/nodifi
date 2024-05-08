@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\View\Components\CreditPapers;
 
-use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;

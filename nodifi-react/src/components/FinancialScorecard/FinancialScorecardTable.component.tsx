@@ -8,8 +8,8 @@ import {
 import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import {
-  CalculatorsFinancialScorecardEnumsDataType,
-  TypeOfCalculatorsFinancialScorecardEnumsDataType,
+  CalculatorsFinancialScorecardsEnumsDataType,
+  TypeOfCalculatorsFinancialScorecardsEnumsDataType,
 } from '@/types/enums';
 import { formatCurrency } from '@/utils';
 import {
@@ -29,7 +29,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
 export interface FinancialScorecardTableProps {
-  scorecardData?: App.Calculators.FinancialScorecard.Data.Scorecard;
+  scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
 }
 
 export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTableProps) => {
@@ -107,13 +107,13 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                         <Autocomplete
                           id={`input.periods.${index}.dataType`}
                           onChange={(_, data) => {
-                            if (data === CalculatorsFinancialScorecardEnumsDataType.Interim) {
+                            if (data === CalculatorsFinancialScorecardsEnumsDataType.Interim) {
                               setValue(`input.periods.${index}.numberOfMonths`, '6');
                             }
 
                             if (
-                              data === CalculatorsFinancialScorecardEnumsDataType.Annualised ||
-                              data === CalculatorsFinancialScorecardEnumsDataType.Finalised
+                              data === CalculatorsFinancialScorecardsEnumsDataType.Annualised ||
+                              data === CalculatorsFinancialScorecardsEnumsDataType.Finalised
                             ) {
                               setValue(`input.periods.${index}.numberOfMonths`, '12');
                             }
@@ -121,8 +121,8 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                             onChange(data);
                           }}
                           value={value ?? null}
-                          options={Object.values(CalculatorsFinancialScorecardEnumsDataType).filter(
-                            (type) => type !== CalculatorsFinancialScorecardEnumsDataType.Annualised
+                          options={Object.values(CalculatorsFinancialScorecardsEnumsDataType).filter(
+                            (type) => type !== CalculatorsFinancialScorecardsEnumsDataType.Annualised
                           )}
                           renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                         />
@@ -138,7 +138,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             <TableCell>Number of Months</TableCell>
             {periods.map((_, index) => (
               <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-                {allPeriods?.[index]?.dataType === CalculatorsFinancialScorecardEnumsDataType.Interim ? (
+                {allPeriods?.[index]?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Interim ? (
                   <Stack direction={'row'} spacing={2} justifyContent={'center'}>
                     <FieldWrapper
                       fieldId={`input.periods.${index}.numberOfMonths`}
@@ -153,11 +153,11 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                           maxValue={12}
                           minValue={1}
                           disabled={[
-                            CalculatorsFinancialScorecardEnumsDataType.Annualised,
-                            CalculatorsFinancialScorecardEnumsDataType.Finalised,
+                            CalculatorsFinancialScorecardsEnumsDataType.Annualised,
+                            CalculatorsFinancialScorecardsEnumsDataType.Finalised,
                           ].includes(
                             getValues(`input.periods.${index}.dataType`) as Extract<
-                              TypeOfCalculatorsFinancialScorecardEnumsDataType,
+                              TypeOfCalculatorsFinancialScorecardsEnumsDataType,
                               'Finalised' | 'Annualised'
                             >
                           )}
@@ -190,11 +190,11 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                         maxValue={12}
                         minValue={1}
                         disabled={[
-                          CalculatorsFinancialScorecardEnumsDataType.Annualised,
-                          CalculatorsFinancialScorecardEnumsDataType.Finalised,
+                          CalculatorsFinancialScorecardsEnumsDataType.Annualised,
+                          CalculatorsFinancialScorecardsEnumsDataType.Finalised,
                         ].includes(
                           getValues(`input.periods.${index}.dataType`) as Extract<
-                            TypeOfCalculatorsFinancialScorecardEnumsDataType,
+                            TypeOfCalculatorsFinancialScorecardsEnumsDataType,
                             'Finalised' | 'Annualised'
                           >
                         )}
@@ -772,7 +772,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
           <TableRow
             sx={{
               ...(periods.some(
-                (period) => period.dataType !== CalculatorsFinancialScorecardEnumsDataType.Annualised
+                (period) => period.dataType !== CalculatorsFinancialScorecardsEnumsDataType.Annualised
               ) && {
                 '& > .MuiTableCell-root': { borderBottom: 'none' },
               }),
@@ -787,11 +787,11 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               </TableCell>
             ))}
           </TableRow>
-          {periods.some((period) => period.dataType === CalculatorsFinancialScorecardEnumsDataType.Annualised) && (
+          {periods.some((period) => period.dataType === CalculatorsFinancialScorecardsEnumsDataType.Annualised) && (
             <TableRow>
               <TableCell>Annualisation Comments</TableCell>
               {periods.map((period, index) =>
-                period.dataType === CalculatorsFinancialScorecardEnumsDataType.Annualised ? (
+                period.dataType === CalculatorsFinancialScorecardsEnumsDataType.Annualised ? (
                   <TableCell key={`total-existing-lending-${index}`} width={DEFAULT_COLUMN_WIDTH} align="right">
                     <Button
                       variant="contained"

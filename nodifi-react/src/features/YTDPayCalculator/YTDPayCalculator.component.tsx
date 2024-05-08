@@ -8,7 +8,7 @@ import {
 } from '@/components';
 import { ytdPayCalculatorHeader } from '@/constants';
 import { useYTDPayCalculator } from '@/hooks';
-import { CalculatorsEnumsFrequency, CalculatorsEnumsType } from '@/types/enums';
+import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { ReactElement, useCallback, useState } from 'react';
@@ -25,9 +25,9 @@ export const YTDPayCalculator = (): ReactElement => {
     defaultValues: {
       financialYearStart: new Date().getFullYear().toString(),
       paidToDate: undefined,
-      payFrequency: CalculatorsEnumsFrequency.Monthly,
+      payFrequency: CalculatorsYearToDateWagesEnumsFrequency.Monthly,
       income: '',
-      type: CalculatorsEnumsType.Gross,
+      type: CalculatorsYearToDateWagesEnumsType.Gross,
     },
     mode: 'onChange',
   });

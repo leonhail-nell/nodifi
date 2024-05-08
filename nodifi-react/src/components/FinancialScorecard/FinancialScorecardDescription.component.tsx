@@ -1,5 +1,5 @@
 import { NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '@/constants';
-import { CalculatorsFinancialScorecardEnumsPeriodType } from '@/types/enums';
+import { CalculatorsFinancialScorecardsEnumsPeriodType } from '@/types/enums';
 import { generateYearOptions } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';
 import { addYears, format } from 'date-fns';
@@ -128,7 +128,7 @@ export const FinancialScorecardDescription = () => {
                 id="financialPeriodType"
                 onChange={(_, data) => onChange(data)}
                 value={value ?? null}
-                options={Object.values(CalculatorsFinancialScorecardEnumsPeriodType)}
+                options={Object.values(CalculatorsFinancialScorecardsEnumsPeriodType)}
                 renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
               />
             )}

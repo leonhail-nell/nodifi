@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import { StyledTableRow } from '../Tables';
 
 export interface FinancialScorecardReadOnlyProps {
-  scorecardData?: App.Calculators.FinancialScorecard.Data.Scorecard;
+  scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
 }
 
 export const FinancialScorecardReadOnly = () => {

@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 use App\Calculators\Data\FinancialAnalysisData;
-use App\Calculators\Enum\FinancialAnalysis\CashFlowChart;
-use App\Calculators\Enum\FinancialAnalysis\FundingAndServicingChart;
-use App\Calculators\Enum\FinancialAnalysis\ProfitabilityChart;
+use App\Calculators\FinancialScorecards\Enums\CashFlowChart;
+use App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart;
+use App\Calculators\FinancialScorecards\Enums\ProfitabilityChart;
 use App\Models\Application as Models;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;

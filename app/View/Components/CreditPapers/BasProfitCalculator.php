@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\View\Components\CreditPapers;
 
-use App\Calculators\BasCalculator;
-use App\Calculators\Data\Bas\BasCalculatorInput;
+use App\Calculators\BusinessActivityStatements\BusinessActivityStatement;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -13,7 +13,7 @@ use Illuminate\View\Component;
 class BasProfitCalculator extends Component
 {
     public function __construct(
-        private BasCalculator $calculator,
+        private BusinessActivityStatement $calculator,
         private BasCalculatorInput $input,
         private ?string $calculatorName = null,
         private ?string $calculatorId = null,

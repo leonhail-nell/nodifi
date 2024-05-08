@@ -1,9 +1,9 @@
 import { EditFinancialAnalysisSchemaType } from '@/components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 import { useHttpClientContext } from '@/providers';
 import {
-  CalculatorsEnumFinancialAnalysisCashFlowChart,
-  CalculatorsEnumFinancialAnalysisFundingAndServicingChart,
-  CalculatorsEnumFinancialAnalysisProfitabilityChart,
+  CalculatorsFinancialScorecardsEnumsCashFlowChart,
+  CalculatorsFinancialScorecardsEnumsFundingAndServicingChart,
+  CalculatorsFinancialScorecardsEnumsProfitabilityChart,
 } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
@@ -22,26 +22,26 @@ type UpdateFinancialAnalysisRequest = {
 
 const transformRequest = (data: EditFinancialAnalysisSchemaType): UpdateFinancialAnalysisRequest => {
   const profitabilityChartMap: Record<string, string> = {
-    revenueGrowth: CalculatorsEnumFinancialAnalysisProfitabilityChart.RevenueGrowthPercentage,
-    grossProfitMargin: CalculatorsEnumFinancialAnalysisProfitabilityChart.GrossProfitMarginPercentage,
-    netProfitMargin: CalculatorsEnumFinancialAnalysisProfitabilityChart.NetProfitMarginPercentage,
-    ebitdao: CalculatorsEnumFinancialAnalysisProfitabilityChart.Ebitdao,
-    returnOnTotalAssets: CalculatorsEnumFinancialAnalysisProfitabilityChart.ReturnOnTotalAssetsPercentage,
-    returnOnTotalEquity: CalculatorsEnumFinancialAnalysisProfitabilityChart.ReturnOnTotalEquity,
+    revenueGrowth: CalculatorsFinancialScorecardsEnumsProfitabilityChart.RevenueGrowthPercentage,
+    grossProfitMargin: CalculatorsFinancialScorecardsEnumsProfitabilityChart.GrossProfitMarginPercentage,
+    netProfitMargin: CalculatorsFinancialScorecardsEnumsProfitabilityChart.NetProfitMarginPercentage,
+    ebitdao: CalculatorsFinancialScorecardsEnumsProfitabilityChart.Ebitdao,
+    returnOnTotalAssets: CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalAssetsPercentage,
+    returnOnTotalEquity: CalculatorsFinancialScorecardsEnumsProfitabilityChart.ReturnOnTotalEquity,
   };
 
   const cashFlowChartsMap: Record<string, string> = {
-    receivableDays: CalculatorsEnumFinancialAnalysisCashFlowChart.ReceivableDays,
-    inventoryDays: CalculatorsEnumFinancialAnalysisCashFlowChart.InventoryDays,
-    payableDays: CalculatorsEnumFinancialAnalysisCashFlowChart.PayablesDays,
-    workingCapitalDays: CalculatorsEnumFinancialAnalysisCashFlowChart.WorkingCapitalDays,
+    receivableDays: CalculatorsFinancialScorecardsEnumsCashFlowChart.ReceivableDays,
+    inventoryDays: CalculatorsFinancialScorecardsEnumsCashFlowChart.InventoryDays,
+    payableDays: CalculatorsFinancialScorecardsEnumsCashFlowChart.PayablesDays,
+    workingCapitalDays: CalculatorsFinancialScorecardsEnumsCashFlowChart.WorkingCapitalDays,
   };
 
   const fundingAndServicingCharts: Record<string, string> = {
-    debtToAssets: CalculatorsEnumFinancialAnalysisFundingAndServicingChart.DebtToAssets,
-    debtToEquity: CalculatorsEnumFinancialAnalysisFundingAndServicingChart.DebtToEquity,
-    debtToEbitdao: CalculatorsEnumFinancialAnalysisFundingAndServicingChart.DebtToEbitdao,
-    interestCover: CalculatorsEnumFinancialAnalysisFundingAndServicingChart.InterestCover,
+    debtToAssets: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToAssets,
+    debtToEquity: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEquity,
+    debtToEbitdao: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.DebtToEbitdao,
+    interestCover: CalculatorsFinancialScorecardsEnumsFundingAndServicingChart.InterestCover,
   };
 
   return {

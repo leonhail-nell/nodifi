@@ -10,7 +10,7 @@ export const CalculatorRow = ({
   calculator,
   onClickDelete,
 }: {
-  calculator: App.Calculators.CalculatorData;
+  calculator: App.Calculators.Data.CalculatorData;
   onClickDelete?: (calculator: string) => void;
 }) => {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ export const CalculatorRow = ({
   );
 
   const referenceActions = useCallback(
-    (calculator: App.Calculators.CalculatorData) => {
+    (calculator: App.Calculators.Data.CalculatorData) => {
       return [
         {
           icon: EditOutlined,

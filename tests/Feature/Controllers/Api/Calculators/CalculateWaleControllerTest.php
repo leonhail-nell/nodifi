@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\Api\Calculators\CalculateWaleController;
+use App\Calculators\WALE\Controllers\CalculateWaleController;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 

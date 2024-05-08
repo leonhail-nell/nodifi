@@ -1,6 +1,6 @@
 import {
-  TypeOfCalculatorsFinancialScorecardEnumsDataType,
-  TypeOfCalculatorsFinancialScorecardEnumsPeriodType,
+  TypeOfCalculatorsFinancialScorecardsEnumsDataType,
+  TypeOfCalculatorsFinancialScorecardsEnumsPeriodType,
 } from './enums';
 
 // TODO: update type when we have BE outputs
@@ -34,7 +34,7 @@ export interface CommentsData {
 
 export interface PeriodData {
   year: string;
-  dataType: TypeOfCalculatorsFinancialScorecardEnumsDataType;
+  dataType: TypeOfCalculatorsFinancialScorecardsEnumsDataType;
   numberOfMonths: string;
   operatingRevenue: string;
   costOfGoodsSold: string;
@@ -55,7 +55,7 @@ export interface PeriodData {
 
 export interface ScorecardData {
   description: string;
-  periodType: TypeOfCalculatorsFinancialScorecardEnumsPeriodType;
+  periodType: TypeOfCalculatorsFinancialScorecardsEnumsPeriodType;
   numberOfPeriods: string;
   toYead: string;
   periods: PeriodData[];

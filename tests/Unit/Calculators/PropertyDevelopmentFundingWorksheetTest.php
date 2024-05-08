@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Acquisition;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Development;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\DevelopmentCosts;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\IndividualCost;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Input;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\Output;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\Data\PropertyData;
-use App\Calculators\PropertyDevelopmentFundingWorksheet\PropertyDevelopmentFundingWorksheet;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Acquisition;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Development;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\DevelopmentCosts;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\IndividualCost;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Output;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\PropertyDevelopmentFundingWorksheet;
 use App\Models\Application\Calculator;
 use App\Nodifi\Money\Money;
 use Tests\TenantedTestCase;

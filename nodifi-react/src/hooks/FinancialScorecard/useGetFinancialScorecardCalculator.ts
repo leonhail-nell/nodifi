@@ -8,8 +8,8 @@ export const useGetFinancialScorecardCalculator = (application?: string, calcula
   return useQuery({
     queryKey: ['getCalculators', application, calculator],
     queryFn: (): Promise<
-      App.Calculators.CalculatorData & {
-        input: BaseCalculatorInput & App.Calculators.FinancialScorecard.Data.Scorecard;
+      App.Calculators.Data.CalculatorData & {
+        input: BaseCalculatorInput & App.Calculators.FinancialScorecards.Data.Scorecard;
       }
     > => client.get(`applications/${application}/forms/calculators/${calculator}`),
     enabled: !!application && !!calculator,

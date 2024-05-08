@@ -6,7 +6,7 @@ namespace App\ApplicationForms\RoleTree\Listeners;
 
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
 use App\Calculators\Enums\CalculatorType;
-use App\Calculators\FinancialScorecard\Data\Scorecard;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Models\Application\Calculator;
 
 class CreateFinancialScorecardRecord

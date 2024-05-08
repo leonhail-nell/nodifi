@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
-use App\Calculators\Data\YTDWage;
-use App\Calculators\Enums\Frequency;
-use App\Calculators\Enums\Type;
-use App\Calculators\Requests\YTDWageCalculatorRequest;
-use App\Calculators\YTDWageCalculator as Output;
+use App\Calculators\YearToDateWages\Data\YTDWage;
+use App\Calculators\YearToDateWages\Enums\Frequency;
+use App\Calculators\YearToDateWages\Enums\Type;
+use App\Calculators\YearToDateWages\Requests\YTDWageCalculatorRequest;
+use App\Calculators\YearToDateWages\YearToDateWage as Output;
 use Illuminate\Http\Request;
 use Tests\TenantedTestCase;
 

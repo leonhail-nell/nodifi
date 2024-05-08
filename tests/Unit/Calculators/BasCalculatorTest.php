@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Calculators;
 
-use App\Calculators\BasCalculator;
-use App\Calculators\Data\Bas\BasCalculatorInput;
-use App\Calculators\Data\Bas\FiscalQuarter;
+use App\Calculators\BusinessActivityStatements\BusinessActivityStatement;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
+use App\Calculators\BusinessActivityStatements\Data\FiscalQuarter;
 use App\Nodifi\Money\Money;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
@@ -15,7 +15,7 @@ uses(TenantedTestCase::class)
     ->group('Calculators');
 
 it('calculates the correct values', function (BasCalculatorInput $input) {
-    $calculator = app(BasCalculator::class);
+    $calculator = app(BusinessActivityStatement::class);
 
     expect($calculator($input))->toMatchSnapshot();
 })->with([

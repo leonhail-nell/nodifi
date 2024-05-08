@@ -13,8 +13,8 @@ import { partySchema } from '@/schemas';
 import {
   CalculatorsEnumsAggregationMethod,
   CalculatorsEnumsCalculatorType,
-  CalculatorsFinancialScorecardEnumsDataType,
-  CalculatorsFinancialScorecardEnumsPeriodType,
+  CalculatorsFinancialScorecardsEnumsDataType,
+  CalculatorsFinancialScorecardsEnumsPeriodType,
 } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getYear } from 'date-fns';
@@ -57,7 +57,7 @@ export const useFinancialScorecardForm = () => {
         businessId: '',
         businessName: '',
         numberOfPeriods: NumberOfPeriodsOptions[0],
-        periodType: CalculatorsFinancialScorecardEnumsPeriodType.Financial,
+        periodType: CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
         periods: [],
         description: '',
         toYear: getYear(new Date()).toString(),
@@ -76,7 +76,7 @@ export const useFinancialScorecardForm = () => {
               businessId: data?.parties?.at(0)?.id || data?.id,
               businessName: data?.parties?.at(0)?.name || '',
               numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
-              periodType: data?.input?.periodType || CalculatorsFinancialScorecardEnumsPeriodType.Financial,
+              periodType: data?.input?.periodType || CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
               periods:
                 data?.input?.periods?.map((period) => ({
                   ...period,
@@ -115,7 +115,7 @@ export const useFinancialScorecardForm = () => {
                   annualised: {
                     ...period,
                     year: period.year,
-                    dataType: CalculatorsFinancialScorecardEnumsDataType.Interim,
+                    dataType: CalculatorsFinancialScorecardsEnumsDataType.Interim,
                     grossMargin: period.grossMargin.value,
                     netProfitAfterTax: period.netProfitAfterTax.value,
                     ebitdao: period.ebitdao.value,

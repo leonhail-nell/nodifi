@@ -5,7 +5,7 @@ import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 export const transformWeightAverageLeaseExpiryCalculator = (
-  data: App.Calculators.CalculatorData & {
+  data: App.Calculators.Data.CalculatorData & {
     input: BaseCalculatorInput & App.Calculators.WALE.Data.Input;
   }
 ): WeightedAverageLeaseExpiryCalculatorFormSchemaType => {
@@ -33,7 +33,7 @@ export const useGetWeightedAverageLeaseExpiryCalculator = (application?: string,
   return useQuery({
     queryKey: ['getCalculators', application, calculator],
     queryFn: (): Promise<
-      App.Calculators.CalculatorData & {
+      App.Calculators.Data.CalculatorData & {
         input: BaseCalculatorInput & App.Calculators.WALE.Data.Input;
       }
     > => client.get(`applications/${application}/forms/calculators/${calculator}`),
