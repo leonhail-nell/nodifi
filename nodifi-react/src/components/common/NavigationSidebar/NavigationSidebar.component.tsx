@@ -1,6 +1,7 @@
-import { NavigationItem } from '@/components';
+import { BugFeedbackButton, NavigationItem } from '@/components';
 import { ApplicationNavigationItems, ConsolidatedGroupNavigationItems, NodeNavigationItems } from '@/constants';
 import { useNavigationContext } from '@/providers';
+import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { Button, List, Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Link, NavLink, resolvePath, useLocation, useNavigate } from 'react-router-dom';
@@ -38,6 +39,15 @@ const ApplicationList = () => {
           {({ isActive }) => <NavigationItem title={item.title} icon={item.icon} isActive={isActive} />}
         </NavLink>
       ))}
+      {application.applicationType === NodifiEnumValuesApplicationType.CommercialLending && (
+        <Stack spacing={1}>
+          <Typography variant={'body2'}>Pilot</Typography>
+          <BugFeedbackButton
+            featureRequestUrl={'https://mycrm.canny.io/commercial-credit-papers'}
+            bugReportUrl={'https://forms.clickup.com/36826178/f/133v22-198496/2DSKWXORBFP636S0AY'}
+          />
+        </Stack>
+      )}
     </List>
   );
 };

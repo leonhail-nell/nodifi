@@ -2,6 +2,7 @@ export * from './AccordionSelector';
 export * from './ActionsMenu';
 export * from './BaseDialog';
 export * from './BaseDrawer';
+export * from './BugFeedbackModalNavigationButton';
 export * from './Buttons';
 export * from './CalculatorTableContainer';
 export * from './DeleteDialog';
