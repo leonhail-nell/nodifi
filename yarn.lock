@@ -12542,6 +12542,13 @@ mui-color-input@^2.0.3:
   dependencies:
     "@ctrl/tinycolor" "^4.0.3"
 
+mui-file-input@^4.0.4:
+  version "4.0.4"
+  resolved "https://registry.yarnpkg.com/mui-file-input/-/mui-file-input-4.0.4.tgz#7cb2b82b6337b180cf3a4425dc1e44b2510a4724"
+  integrity sha512-WYzPqKg4lahGyuUIt7674vwbgW6WS1CO066ujuvCwcvr7mw7IDPPhCCJ/rD6i36OhVN2f+1hlTMX5dmsCyYxrQ==
+  dependencies:
+    pretty-bytes "^6.1.1"
+
 multicast-dns@^7.2.5:
   version "7.2.5"
   resolved "https://registry.yarnpkg.com/multicast-dns/-/multicast-dns-7.2.5.tgz#77eb46057f4d7adbd16d9290fa7299f6fa64cced"
