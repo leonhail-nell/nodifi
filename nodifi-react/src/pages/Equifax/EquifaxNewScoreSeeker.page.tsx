@@ -118,11 +118,10 @@ export const EquifaxNewScoreSeekerPage = () => {
         dateOfBirth: new Date(reportData.formRequest.dateOfBirth ?? ''),
         employerName: reportData.formRequest.employerName,
         currentAddress: reportData.formRequest.currentAddress,
+        ...(reportData.formRequest.previousAddress && {
+          previousAddress: reportData.formRequest.previousAddress,
+        }),
       });
-
-      if (reportData.formRequest.previousAddress) {
-        setValue('reportRequestDetails.previousAddress', reportData.formRequest.previousAddress);
-      }
     }
   }, [reportData, isFetched, setScoreSeekerReportFetched, setValue, getValues]);
 

@@ -111,20 +111,25 @@ export const EquifaxNewCommercialApplyReportPage = () => {
 
       setValue('reportRequestDetails', {
         ...getValues('reportRequestDetails'),
-        reportMethod: reportData.formRequest.reportMethod ?? EquifaxReportMethodEnum.PersonalDetails,
-        firstGivenName: reportData.formRequest.firstGivenName,
-        familyName: reportData.formRequest.familyName,
-        otherGivenName: reportData.formRequest.otherGivenName,
-        gender: reportData.formRequest.gender,
-        driversLicenceNumber: reportData.formRequest.driversLicenceNumber,
-        dateOfBirth: new Date(reportData.formRequest.dateOfBirth ?? ''),
-        employerName: reportData.formRequest.employerName,
-        currentAddress: reportData.formRequest.currentAddress,
+        reportMethod: reportData.formRequest.reportMethod,
+        ...(reportData.formRequest.reportMethod === EquifaxReportMethodEnum.FileNumber
+          ? {
+              fileNumber: reportData.formRequest.fileNumber,
+            }
+          : {
+              firstGivenName: reportData.formRequest.firstGivenName,
+              familyName: reportData.formRequest.familyName,
+              otherGivenName: reportData.formRequest.otherGivenName,
+              gender: reportData.formRequest.gender,
+              driversLicenceNumber: reportData.formRequest.driversLicenceNumber,
+              dateOfBirth: new Date(reportData.formRequest.dateOfBirth ?? ''),
+              employerName: reportData.formRequest.employerName,
+              currentAddress: reportData.formRequest.currentAddress,
+            }),
+        ...(reportData.formRequest.previousAddress && {
+          previousAddress: reportData.formRequest.previousAddress,
+        }),
       });
-
-      if (reportData.formRequest.previousAddress) {
-        setValue('reportRequestDetails.previousAddress', reportData.formRequest.previousAddress);
-      }
     }
   }, [reportData, setApplyReportFetched, setValue, getValues]);
 
