@@ -2,30 +2,33 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\User;
-
 use Tests\TenantedTestCase;
 
-class CurrentUserTest extends TenantedTestCase
-{
-    /** @test */
-    public function it_returns_the_user(): void
-    {
-        $user = $this->resolveActor('user');
+uses(TenantedTestCase::class);
 
-        $this
-            ->getJson(route('api.v2.users.current-user'), $this->authenticateAs($user))
-            ->assertOk()
-            ->assertJsonFragment([
-                'id' => $user->id,
-            ]);
-    }
+it('returns_the_user', function () {
+    $user = $this->resolveActor('user');
 
-    /** @test */
-    public function it_is_authenticated(): void
-    {
-        $this
-            ->getJson(route('api.v2.users.current-user'))
-            ->assertUnauthorized();
-    }
-}
+    $this
+        ->getJson(route('api.v2.users.current-user'), $this->authenticateAs($user))
+        ->assertOk()
+        ->assertJsonFragment([
+            'id' => $user->id,
+            'features' => [
+                'applications' => false,
+                'tickAndFlicks' => false,
+                'quotes' => false,
+                'scenarios' => false,
+                'applicationForms' => false,
+                'equifax' => false,
+                'integrations' => false,
+                'internalUserFeatures' => true,
+            ],
+        ]);
+});
+
+it('is_authenticated', function () {
+    $this
+        ->getJson(route('api.v2.users.current-user'))
+        ->assertUnauthorized();
+});

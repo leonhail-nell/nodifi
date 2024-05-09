@@ -22,6 +22,7 @@ class UserData extends Data
         public DataCollection $groups,
         public UserSettingData $userSettings,
         public ?GroupData $defaultGroup,
+        public UserFeatureData $features,
     ) {
     }
 
@@ -38,6 +39,7 @@ class UserData extends Data
             $groups,
             UserSettingData::from($user->userSetting),
             $user->defaultGroup ? GroupData::from($user->defaultGroup) : null,
+            UserFeatureData::fromUser($user)
         );
     }
 }

@@ -39,6 +39,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Passport\HasApiTokens;
+use Laravel\Pennant\Concerns\HasFeatures;
 use Visanduma\NovaTwoFactor\ProtectWith2FA;
 
 /**
@@ -64,6 +65,7 @@ class User extends Authenticatable implements LodataReadonly
     use Notifiable;
     use ProtectWith2FA;
     use TwoFactorAuthenticatable;
+    use HasFeatures;
 
     // default `type`
     const TYPE = 'users';

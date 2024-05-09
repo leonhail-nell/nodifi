@@ -51,6 +51,7 @@ class UserSetting extends Model
         'can_select_app_inspector',
         'can_select_integrations',
         'can_select_credit_papers',
+        'can_use_application_forms',
         'asset_broker',
         'restrict_to_lightning_lenders',
     ];
@@ -86,6 +87,7 @@ class UserSetting extends Model
         'can_select_app_inspector' => 'integer',
         'can_select_integrations' => 'integer',
         'can_select_credit_papers' => 'integer',
+        'can_use_application_forms' => 'boolean',
         'asset_broker' => 'integer',
         'restrict_to_lightning_lenders' => 'array',
     ];

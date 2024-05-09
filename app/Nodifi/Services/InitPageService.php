@@ -125,6 +125,7 @@ class InitPageService extends Service
                     'settingable_type',
                     'created_at',
                     'updated_at',
+                    'can_use_application_forms',
                 ],
             ],
             [

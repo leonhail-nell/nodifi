@@ -12,6 +12,16 @@ class Factory extends BaseFactory<{ user: App.Data.UserData; tenant: App.Data.Te
         groups: GroupDataFactory.createMany(2),
         userSettings: UserSettingDataFactory.create(),
         defaultGroup: GroupDataFactory.create(),
+        features: {
+          applications: true,
+          tickAndFlicks: true,
+          quotes: true,
+          scenarios: true,
+          equifax: true,
+          integrations: true,
+          internalUserFeatures: true,
+          applicationForms: true,
+        },
       },
       tenant: {
         id: 'tenant',

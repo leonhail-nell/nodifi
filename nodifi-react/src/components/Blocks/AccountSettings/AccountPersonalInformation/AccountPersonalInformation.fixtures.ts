@@ -85,4 +85,14 @@ export const AccountPersonalInformationData = {
     widget: null,
     canUseEquifax: true,
   },
+  features: {
+    applications: true,
+    tickAndFlicks: true,
+    quotes: true,
+    scenarios: true,
+    equifax: true,
+    integrations: true,
+    internalUserFeatures: true,
+    applicationForms: true,
+  },
 };

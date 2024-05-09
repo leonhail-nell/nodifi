@@ -245,12 +245,14 @@ Route::middleware([
 
         Route::prefix('equifax')->name('equifax-reports.')->group(function () {
             Route::get('products', GetEquifaxProductController::class)->name('products.index');
+
             Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
                 Route::get('/', ListEquifaxReportsController::class)->name('index');
                 Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
                 Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
                 Route::post('apply', EquifaxApplyController::class)->name('apply');
             });
+
             Route::prefix('group')->group(function () {
                 Route::get('/check', CheckGroupEquifaxStatusController::class)->name('check');
                 Route::patch('/enable', EnableGroupEquifaxReportingController::class)->name('enable');
