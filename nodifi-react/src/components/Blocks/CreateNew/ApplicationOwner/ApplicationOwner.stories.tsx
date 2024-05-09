@@ -4,9 +4,8 @@ import {
   ApplicationOwnerManyUsers,
   ApplicationOwnerOneGroup,
   ApplicationOwnerOneUser,
-  ApplicationOwnerSchemaType,
-  applicationOwnerSchema,
 } from '@/components';
+import { ApplicationOwnerSchemaType, applicationOwnerSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';

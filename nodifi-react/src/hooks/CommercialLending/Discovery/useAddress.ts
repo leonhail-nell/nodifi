@@ -1,5 +1,5 @@
-import { EditAddressDrawerSchemaType } from '@/components/Blocks/People/AddressHistory/EditAddressDrawer/EditAddressDrawer.schema';
 import { useHttpClientContext } from '@/providers';
+import { EditAddressDrawerSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (

@@ -1,5 +1,5 @@
 import { DebtServicingExerciseTable, FieldWrapper, ServiceRatiosTable, ToggleButtonField } from '@/components';
-import { EditScenarioSchemaType } from '@/pages/CommercialLending/Scenarios/EditScenario.schema';
+import { EditScenarioSchemaType } from '@/schemas';
 import { EnumsCommercialLendingDebtServicingMethod } from '@/types/enums';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';

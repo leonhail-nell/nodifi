@@ -7,8 +7,8 @@ import {
   DevelopmentRows,
   FieldWrapper,
   MAX_MONETARY_VALUE,
-  PropertyDevelopmentFundingWorksheetSchemaType,
 } from '@/components';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';

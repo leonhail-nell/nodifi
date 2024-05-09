@@ -20,13 +20,13 @@ import {
   useUpdateScenario,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditScenarioSchemaType, editScenarioSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DeleteOutlined } from '@mui/icons-material';
 import { Stack, TextField } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { EditScenarioSchemaType, editScenarioSchema } from './EditScenario.schema';
 
 export const EditScenario = () => {
   const { application, scenario: scenarioId } = useParams();

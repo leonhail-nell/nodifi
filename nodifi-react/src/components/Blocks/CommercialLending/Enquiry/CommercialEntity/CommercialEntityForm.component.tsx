@@ -1,12 +1,6 @@
-import {
-  AddressField,
-  CommercialEntitySchemaType,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  MaskedField,
-} from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, MaskedField } from '@/components';
 import { DateFormat, entityTypeOptions, industryOptions, trustEntityTypeOptions } from '@/constants';
+import { CommercialEntitySchemaType } from '@/schemas';
 import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { Autocomplete, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';

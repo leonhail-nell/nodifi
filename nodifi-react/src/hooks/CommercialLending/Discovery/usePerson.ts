@@ -1,5 +1,5 @@
-import { EditPersonDetailsSchemaType } from '@/pages/CommercialLending/Discovery/editPersonDetails.schema';
 import { useHttpClientContext } from '@/providers';
+import { EditPersonDetailsSchemaType } from '@/schemas';
 import { NodifiEnumValuesCreditStatus, NodifiEnumValuesMaritalStatus } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 

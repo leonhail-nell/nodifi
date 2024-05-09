@@ -9,6 +9,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useModal, useSecurity } from '@/hooks';
+import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from '@/schemas';
 import { PurchaseParentKind } from '@/types';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { getKindById } from '@/utils';
@@ -16,7 +17,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { SecuritiesEditFormSchemaType, securitiesEditFormSchema } from './SecuritiesEditForm.schema';
 
 export const SecuritiesConsumerEdit = () => {
   const { application, security: id } = useParams();

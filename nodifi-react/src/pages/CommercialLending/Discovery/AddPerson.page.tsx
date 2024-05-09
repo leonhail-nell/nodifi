@@ -1,17 +1,15 @@
 import {
   AddPerson as AddPersonBlock,
-  AddPersonSchemaType,
   NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  addPersonSchema,
 } from '@/components';
-import { useExistingPeople } from '@/hooks';
-import { useAddPerson } from '@/hooks/CommercialLending/Discovery/useAddPerson';
+import { useAddPerson, useExistingPeople } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';

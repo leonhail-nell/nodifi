@@ -1,11 +1,5 @@
-import {
-  CommercialEntityForm,
-  CommercialEntitySchemaType,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  ToggleButtonField,
-} from '@/components';
+import { CommercialEntityForm, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
+import { CommercialEntitySchemaType } from '@/schemas';
 import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';

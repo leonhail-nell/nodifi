@@ -1,15 +1,14 @@
 import {
   CommercialEntityForm,
-  CommercialEntitySchemaType,
   NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  commercialEntityFormSchema,
 } from '@/components';
 import { useAddPrimaryEntity, useEditPrimaryEntity, usePrimaryEntity } from '@/hooks';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

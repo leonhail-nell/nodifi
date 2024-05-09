@@ -1,6 +1,5 @@
 import {
   AddBusiness as AddBusinessBlock,
-  CommercialEntitySchemaType,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -11,12 +10,12 @@ import {
 import { useExistingBusinesses } from '@/hooks';
 import { useAddBusiness } from '@/hooks/CommercialLending/Discovery/useAddBusiness';
 import { useNotifications } from '@/providers';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { commercialEntityFormSchema } from '../../../components/Blocks/CommercialLending/Enquiry/CommercialEntity/CommercialEntityForm.schema';
 
 export const AddBusiness = () => {
   const { application, structure, node } = useParams();

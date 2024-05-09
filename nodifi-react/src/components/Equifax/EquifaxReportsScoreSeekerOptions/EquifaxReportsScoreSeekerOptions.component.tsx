@@ -1,12 +1,6 @@
-import {
-  CurrencyField,
-  EquifaxReportsScoreSeekerOptionsSchemaType,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  LayoutGridProps,
-} from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, LayoutGridProps } from '@/components';
 import { equifaxConsumerAccountTypeOptions } from '@/constants';
+import { EquifaxReportsScoreSeekerOptionsSchemaType } from '@/schemas';
 import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import {
   Autocomplete,

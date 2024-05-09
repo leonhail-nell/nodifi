@@ -1,6 +1,5 @@
 import {
   EquifaxAddressField,
-  EquifaxReportRequestDetailsSchemaType,
   FieldWrapper,
   LayoutGrid,
   LayoutGridItem,
@@ -8,6 +7,7 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { DateFormat, equifaxGenderOptions } from '@/constants';
+import { EquifaxReportRequestDetailsSchemaType } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';

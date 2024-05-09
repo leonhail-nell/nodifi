@@ -1,9 +1,9 @@
 import { ApplicationOwnerProps, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { Owner } from '@/constants';
+import { ApplicationOwnerSchemaType } from '@/schemas';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { ApplicationOwnerSchemaType } from './ApplicationOwner.schema';
 
 export const ApplicationOwner = ({
   fieldBreakpoints = { xs: 6 },

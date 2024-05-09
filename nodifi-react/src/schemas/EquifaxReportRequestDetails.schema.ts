@@ -1,4 +1,4 @@
-import { equifaxAddressFieldFormSchema } from '@/components';
+import { equifaxAddressFieldFormSchema } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
 import { EquifaxEnumsGender } from '@/types/enums';
 import { sub } from 'date-fns';

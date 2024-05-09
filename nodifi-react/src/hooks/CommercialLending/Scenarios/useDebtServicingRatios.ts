@@ -1,5 +1,5 @@
-import { EditScenarioSchemaType } from '@/pages/CommercialLending/Scenarios/EditScenario.schema';
 import { useHttpClientContext } from '@/providers';
+import { EditScenarioSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 interface DebtServicingRatiosParams {

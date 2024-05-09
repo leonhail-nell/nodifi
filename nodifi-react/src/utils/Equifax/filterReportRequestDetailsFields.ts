@@ -1,4 +1,4 @@
-import { EquifaxReportRequestDetailsSchemaType } from '@/components';
+import { EquifaxReportRequestDetailsSchemaType } from '@/schemas';
 import { EquifaxReportMethodEnum, TypeOfEquifaxReportMethodEnum } from '@/types';
 
 export const filterReportRequestDetailsFields = (

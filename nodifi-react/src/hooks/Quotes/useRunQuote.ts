@@ -1,8 +1,8 @@
-import { QuoteFormSchemaType } from '@/pages';
+import { CreateQuoteRequest } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
+import { QuoteFormSchemaType } from '@/schemas';
 import { transformQuoteForMutation, transformRunQuoteResponse } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
-import { CreateQuoteRequest } from './useCreateQuote';
 
 export const useRunQuote = (params?: QuoteFormSchemaType) => {
   const { client } = useHttpClientContext();

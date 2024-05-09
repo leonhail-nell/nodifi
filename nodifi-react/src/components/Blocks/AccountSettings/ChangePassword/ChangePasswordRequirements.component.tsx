@@ -1,10 +1,10 @@
 import { PasswordRequiremets, PasswordRequiremetsText } from '@/constants';
+import { ChangePasswordSchemaType } from '@/schemas';
 import { CheckCircleOutline, HighlightOff } from '@mui/icons-material';
 import { FormLabel, LinearProgress, Stack, Typography } from '@mui/material';
 import { passwordStrength } from 'check-password-strength';
 import { useEffect, useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { ChangePasswordSchemaType } from './ChangePassword.schema';
 
 export const ChangePasswordRequirements = () => {
   const { setError, clearErrors, watch } = useFormContext<ChangePasswordSchemaType>();

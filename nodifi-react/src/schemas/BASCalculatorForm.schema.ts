@@ -1,6 +1,6 @@
-import { partySchema } from '@/schemas';
 import { removeNonNumeric } from '@/utils';
 import z from 'zod';
+import { partySchema } from './Party.schema';
 
 export const businessActivityStatementQuarterSchema = z.object({
   endDate: z.string(),
@@ -13,7 +13,7 @@ export const businessActivityStatementQuarterSchema = z.object({
 });
 
 export const businessActivityStatementFormSchema = z.object({
-  selectedBusiness: partySchema.optional(),
+  selectedBusiness: partySchema?.optional(),
   name: z.string({
     required_error: 'Name Required',
   }),

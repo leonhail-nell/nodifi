@@ -1,9 +1,10 @@
-import { EquifaxAddressFieldFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import { TypeOfEquifaxReportMethodEnum } from '@/types';
 import { TypeOfEquifaxEnumsFormRequestPermissionType } from '@/types/enums';
 import { useMutation } from '@tanstack/react-query';
 import { format } from 'date-fns';
+
 interface RunApplyReportResquest {
   accountTypeCode: string;
   permissionType: TypeOfEquifaxEnumsFormRequestPermissionType;

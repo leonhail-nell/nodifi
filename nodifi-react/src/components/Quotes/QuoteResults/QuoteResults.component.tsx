@@ -20,7 +20,7 @@ import {
 } from '@/components';
 import { BrokerageMethods, DateFormat, Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
+import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ContentCopyOutlined, Edit, InfoOutlined, SaveAsOutlined, SaveOutlined } from '@mui/icons-material';
 import { Box, Button, Stack, Typography, debounce } from '@mui/material';

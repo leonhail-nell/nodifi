@@ -1,11 +1,11 @@
 import {
   AddressAutocomplete,
-  EquifaxAddressFieldFormSchemaType,
   EquifaxManualAddressForm,
   FieldWrapper,
   FieldWrapperProps,
   LayoutGridProps,
 } from '@/components';
+import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import { Button, FormHelperText, Stack } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
@@ -64,8 +64,8 @@ export const EquifaxAddressField = ({
               }
             />
           )}
-          {/* 
-              NOTE: disabling autocomplete for the meantime while looking for solution 
+          {/*
+              NOTE: disabling autocomplete for the meantime while looking for solution
               regarding State and StreetType mapping.
           */}
           {false && (

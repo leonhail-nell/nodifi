@@ -1,12 +1,6 @@
-import {
-  CurrencyField,
-  FieldWrapper,
-  LayoutGrid,
-  LoanRequirementsCommercialFormSchemaType,
-  PercentageField,
-} from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
 import { LoanTermOptions } from '@/constants';
-import { QuoteFormSchemaType } from '@/pages';
+import { LoanRequirementsCommercialFormSchemaType, QuoteFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { transformNumberToCurrency } from '@/utils';
 import { maskitoParseNumber } from '@maskito/kit';

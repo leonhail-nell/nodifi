@@ -1,8 +1,8 @@
 import { CurrencyField, ExpenseItemProps } from '@/components';
+import { ExpensesSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
-import { ExpensesSchemaType } from '../../Expenses.schema';
 
 export const ExpenseItem = ({ title, name, value, indent = false, readonly = false }: ExpenseItemProps) => {
   const { control } = useFormContext<ExpensesSchemaType>();

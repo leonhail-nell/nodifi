@@ -1,12 +1,12 @@
 import { removeNonNumeric } from '@/utils';
 import { z } from 'zod';
 
-export const securitySchema = z.object({
+export const scenarioEntitySecuritySchema = z.object({
   key: z.string(),
   description: z.string(),
 });
 
-export const facilitySchema = z.object({
+export const scenarioEntityFacilitySchema = z.object({
   key: z.string(),
   product: z.string().nullable(),
   lender: z
@@ -26,10 +26,10 @@ export const facilitySchema = z.object({
 export const editScenarioEntitySchema = z.object({
   businessId: z.string(),
   name: z.string(),
-  facilities: z.array(facilitySchema),
-  securities: z.array(securitySchema),
+  facilities: z.array(scenarioEntityFacilitySchema),
+  securities: z.array(scenarioEntitySecuritySchema),
 });
 
 export type EditScenarioEntitySchemaType = z.infer<typeof editScenarioEntitySchema>;
-export type EditScenarioEntityFacilitySchemaType = z.infer<typeof facilitySchema>;
-export type EditScenarioEntitySecuritySchemaType = z.infer<typeof securitySchema>;
+export type EditScenarioEntityFacilitySchemaType = z.infer<typeof scenarioEntityFacilitySchema>;
+export type EditScenarioEntitySecuritySchemaType = z.infer<typeof scenarioEntitySecuritySchema>;

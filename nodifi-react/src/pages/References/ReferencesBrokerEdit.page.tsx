@@ -7,10 +7,10 @@ import {
   PageHeader,
   PageTitle,
   ReferenceEditor,
-  referenceEditorFormSchema,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useModal, useReference } from '@/hooks';
+import { referenceEditorFormSchema } from '@/schemas';
 import { TypeOfReferenceBaseTypes } from '@/types';
 import { TypeOfNodifiEnumKindsReference, TypeOfNodifiEnumValuesRelationship } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';

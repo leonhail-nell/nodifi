@@ -1,6 +1,7 @@
-import { BaseDrawer, EquifaxReportsScoreSeekerOptionsSchema } from '@/components';
+import { BaseDrawer, EquifaxReportsScoreSeekerOptions } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
+import { EquifaxReportsScoreSeekerOptionsSchema } from '@/schemas';
 import {
   EquifaxEnumsFormRequestPermissionType,
   EquifaxEnumsFormRequestScoreSeekerReportType,
@@ -11,7 +12,6 @@ import { Button, Typography } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { EquifaxReportsScoreSeekerOptions } from './EquifaxReportsScoreSeekerOptions.component';
 
 const scoreSeekerOptionsSchema = z.object({
   scoreSeekerOptions: EquifaxReportsScoreSeekerOptionsSchema,

@@ -1,4 +1,3 @@
-export * from './useScenarios';
 import { useHttpClientContext } from '@/providers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 

@@ -1,9 +1,9 @@
+import { useHttpClientContext } from '@/providers';
 import {
   EditScenarioEntityFacilitySchemaType,
   EditScenarioEntitySchemaType,
   EditScenarioEntitySecuritySchemaType,
-} from '@/components/Blocks/CommercialLending/Scenarios/EditScenarioEntity.schema';
-import { useHttpClientContext } from '@/providers';
+} from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformFacility = (

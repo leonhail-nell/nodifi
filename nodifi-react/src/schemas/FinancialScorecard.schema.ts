@@ -108,7 +108,7 @@ export const periodFormSchema = z.object({
 });
 
 export const financialScorecardFormSchema = z.object({
-  selectedBusiness: partySchema.optional(),
+  selectedBusiness: partySchema?.optional(),
   businessId: z.string(),
   businessName: z.string(),
   numberOfPeriods: z.string(),

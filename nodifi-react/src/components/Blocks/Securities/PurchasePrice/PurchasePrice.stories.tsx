@@ -1,9 +1,9 @@
+import { purchasePriceSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import z from 'zod';
 import { PurchasePrice } from './PurchasePrice.component';
-import { purchasePriceSchema } from './PurchasePrice.schema';
 
 const purchasePriceStorySchema = z.object({
   purchasePrice: purchasePriceSchema,

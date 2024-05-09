@@ -1,11 +1,11 @@
-import { ApplicantSituationFormCommercialSchemaType, FieldWrapper, LayoutGrid } from '@/components';
-import { MaskedNumberField } from '@/components/Forms/MaskedNumberField';
+import { FieldWrapper, LayoutGrid, MaskedNumberField } from '@/components';
 import {
   DateFormat,
   creditHistoryOptions,
   employmentTypeCommercialOptions,
   residentialStatusOptions,
 } from '@/constants';
+import { ApplicantSituationFormCommercialSchemaType } from '@/schemas';
 import { NodifiEnumValuesIncomeVerificationMethod, NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';

@@ -1,6 +1,7 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
 import { useAddresses, useCopyExistingAddress, useModal, useNode } from '@/hooks';
+import { CopyExistingAddressDrawerSchemaType, copyExistingAddressDrawerSchema } from '@/schemas';
 import { NodifiEnumValuesOccupancySituation, NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField } from '@mui/material';
@@ -8,10 +9,6 @@ import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useCallback } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import {
-  CopyExistingAddressDrawerSchemaType,
-  copyExistingAddressDrawerSchema,
-} from './CopyExistingAddressDrawer.schema';
 
 export const CopyExistingAddressDrawer = () => {
   const { application, node: nodeId } = useParams();
@@ -44,20 +41,17 @@ export const CopyExistingAddressDrawer = () => {
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
 
   const handleCopyExistingAddress = useCallback(() => {
-    handleSubmit(
-      (data) =>
-        copyExistingAddress.mutate(
-          {
-            application,
-            people: node.data?.entity.id,
-            data,
-          },
-          {
-            onSuccess: () => close(),
-          }
-        ),
-      // TODO: Remove after integration
-      (errors) => console.log('Copy existing address drawer errors: ', errors)
+    handleSubmit((data) =>
+      copyExistingAddress.mutate(
+        {
+          application,
+          people: node.data?.entity.id,
+          data,
+        },
+        {
+          onSuccess: () => close(),
+        }
+      )
     )();
   }, [handleSubmit, copyExistingAddress, application, node.data?.entity.id, close]);
 

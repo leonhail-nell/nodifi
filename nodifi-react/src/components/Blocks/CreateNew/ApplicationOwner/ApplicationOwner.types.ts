@@ -1,4 +1,4 @@
-import { LayoutGridProps } from '@/components/common';
+import { LayoutGridProps } from '@/components';
 
 export type ApplicationOwnerAccess = {
   isFetched: boolean;

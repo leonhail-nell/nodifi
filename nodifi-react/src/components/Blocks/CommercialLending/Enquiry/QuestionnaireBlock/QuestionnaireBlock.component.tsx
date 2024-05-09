@@ -1,7 +1,7 @@
 import { FieldWrapper, MaskedNumberField, PageContainer, TextEditorField } from '@/components';
+import { QuestionnaireBlockSchemaType } from '@/schemas';
 import { Grid } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
-import { QuestionnaireBlockSchemaType } from './QuestionnaireBlock.schema';
 
 export type QuestionnaireBlock = {
   questionBlock: QuestionnaireBlockSchemaType;

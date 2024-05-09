@@ -1,15 +1,17 @@
 import { Modal } from '@/constants';
+import {
+  useCreateFinancialScorecardCalculator,
+  useEditFinancialScorecardCalculator,
+  useGetFinancialScorecardCalculator,
+  useModal,
+  useRoleTree,
+} from '@/hooks';
 import { CalculatorsEnumsAggregationMethod, CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 import { z } from 'zod';
-import { useRoleTree } from '../CommercialLending';
-import { useModal } from '../common';
-import { useCreateFinancialScorecardCalculator } from './useCreateFinancialScorecardCalculator';
-import { useEditFinancialScorecardCalculator } from './useEditFinancialScorecardCalculator';
-import { useGetFinancialScorecardCalculator } from './useGetFinancialScorecardCalculator';
 
 export const summarisedFinancialsSchema = z.object({
   method: z.enum([CalculatorsEnumsAggregationMethod.Automatic, CalculatorsEnumsAggregationMethod.Manual]),

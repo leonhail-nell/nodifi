@@ -1,5 +1,6 @@
-import { AddressFieldFormSchemaType, FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
+import { FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
 import { stateOptions } from '@/constants';
+import { AddressFieldFormSchemaType } from '@/schemas';
 import { Autocomplete, Grid, TextField } from '@mui/material';
 import { useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';

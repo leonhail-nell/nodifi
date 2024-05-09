@@ -1,4 +1,4 @@
-import { AddPersonSchemaType } from '@/components';
+import { AddPersonSchemaType } from '@/schemas';
 
 export const transformKeyContactDataResponse = (
   data: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData

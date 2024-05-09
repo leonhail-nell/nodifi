@@ -10,15 +10,14 @@ import {
   PageTitle,
   Steps,
 } from '@/components';
-import { useCompleteCreditPaper, useCreditPaper, useStepper } from '@/hooks';
-import { useUpdateCreditPaper } from '@/hooks/CommercialLending/CreditPapers/useUpdateCreditPaper';
+import { useCompleteCreditPaper, useCreditPaper, useStepper, useUpdateCreditPaper } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { CreditPaperWizardSchemaType, creditPaperWizardSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CreditPaperWizardSchemaType, creditPaperWizardSchema } from './CreditPaperWizard.schema';
 
 export const CreditPaperWizard = (): ReactElement => {
   const navigate = useNavigate();

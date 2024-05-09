@@ -1,5 +1,4 @@
 import {
-  AddPersonSchemaType,
   DeleteDialog,
   FieldWrapper,
   NavigationBack,
@@ -9,10 +8,10 @@ import {
   PageHeader,
   PageTitle,
   PersonalDetails,
-  addPersonSchema,
 } from '@/components';
 import { Modal } from '@/constants';
 import { useDeleteKeyContact, useEditKeyContact, useKeyContact, useModal } from '@/hooks';
+import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
 import { Stack, TextField, Typography } from '@mui/material';

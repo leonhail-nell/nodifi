@@ -1,4 +1,5 @@
-import { BusinessActivityStatementFormSchemaType, FieldWrapper, LayoutGrid } from '@/components';
+import { FieldWrapper, LayoutGrid } from '@/components';
+import { BusinessActivityStatementFormSchemaType } from '@/schemas';
 import { Autocomplete, ListItem, ListItemText, TextField, createFilterOptions } from '@mui/material';
 import { memo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';

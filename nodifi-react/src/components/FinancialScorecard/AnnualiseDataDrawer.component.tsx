@@ -1,11 +1,11 @@
 import { AnnualisedDataCommentsFields, BaseDrawer, CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
 import { useAnnualiseFinancialScorecard, useDebounce } from '@/hooks';
+import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { RestoreOutlined } from '@mui/icons-material';
 import { Button, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from './FinancialScorecard.schema';
 
 export interface AnnualisedDataDrawerProps {
   isOpen: boolean;

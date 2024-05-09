@@ -1,15 +1,14 @@
 import {
   AddPerson,
-  AddPersonSchemaType,
   NavigationBack,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
-  addPersonSchema,
 } from '@/components';
 import { useAddKeyContact, useEnquiryPeople } from '@/hooks';
+import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

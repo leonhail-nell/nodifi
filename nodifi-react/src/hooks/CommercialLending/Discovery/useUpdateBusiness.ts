@@ -1,5 +1,5 @@
-import { CommercialEntitySchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { CommercialEntitySchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useUpdateBusiness = () => {

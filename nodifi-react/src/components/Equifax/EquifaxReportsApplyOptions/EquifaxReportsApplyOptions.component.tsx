@@ -1,12 +1,6 @@
-import {
-  CurrencyField,
-  EquifaxReportsApplyOptionsSchemaType,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  LayoutGridProps,
-} from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, LayoutGridProps } from '@/components';
 import { equifaxCommercialAccountTypeOptions, equifaxConsumerAccountTypeOptions } from '@/constants';
+import { EquifaxReportsApplyOptionsSchemaType } from '@/schemas';
 import { EquifaxAccountTypeCodeOptionsType } from '@/types';
 import {
   EquifaxEnumsConsentAndReport,

@@ -1,7 +1,7 @@
+import { ServiceabilityCalculator } from '@/features';
 import { BaseProvider } from '@/providers';
 import { LenderResultsDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
-import { ServiceabilityCalculator } from './ServiceabilityCalculator.component';
 
 describe('ServiceabilityCalculatorFormWrapper', () => {
   const WrappedComponent = () => (

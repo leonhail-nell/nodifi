@@ -1,9 +1,9 @@
-import { AddBusiness, CommercialEntitySchemaType } from '@/components';
+import { AddBusiness } from '@/components';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { RoleTreeBusinessEntityDataFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { commercialEntityFormSchema } from '../../';
 
 const meta = {
   title: 'Components/Blocks/Commercial Lending/Discover/Add Business',

@@ -1,4 +1,5 @@
-import { FieldWrapper, LayoutGrid, LayoutGridItem, VendorDetailsSchemaType } from '@/components';
+import { FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { VendorDetailsSchemaType } from '@/schemas';
 import { EnumsPurchasesVendorType } from '@/types/enums';
 import { Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { isNull } from 'lodash';

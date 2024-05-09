@@ -1,9 +1,5 @@
 import { HeadCell, QuoteResultsTableData, QuoteResultsTableHeaderProps } from '@/components';
-import { Box, Checkbox } from '@mui/material';
-import TableCell from '@mui/material/TableCell';
-import TableHead from '@mui/material/TableHead';
-import TableRow from '@mui/material/TableRow';
-import TableSortLabel from '@mui/material/TableSortLabel';
+import { Box, Checkbox, TableCell, TableHead, TableRow, TableSortLabel } from '@mui/material';
 import { visuallyHidden } from '@mui/utils';
 import React from 'react';
 

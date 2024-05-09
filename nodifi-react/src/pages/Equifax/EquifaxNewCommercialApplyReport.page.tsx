@@ -1,10 +1,8 @@
 import {
   EquifaxReportError,
   EquifaxReportRequestDetails,
-  EquifaxReportRequestDetailsSchema,
   EquifaxReportRunning,
   EquifaxReportsApplyOptions,
-  EquifaxReportsApplyOptionsSchema,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -13,6 +11,7 @@ import {
   PageTitle,
 } from '@/components';
 import { useEquifaxApplyReport, useEquifaxGetApplyReport } from '@/hooks';
+import { EquifaxReportRequestDetailsSchema, EquifaxReportsApplyOptionsSchema } from '@/schemas';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,

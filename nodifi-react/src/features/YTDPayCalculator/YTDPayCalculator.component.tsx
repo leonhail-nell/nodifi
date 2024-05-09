@@ -1,13 +1,7 @@
-import {
-  PageContainer,
-  PageHeader,
-  PageTitle,
-  YTDPayCalculatorForm,
-  YTDPayCalculatorFormSchema,
-  type YTDPayCalculatorFormSchemaType,
-} from '@/components';
+import { PageContainer, PageHeader, PageTitle, YTDPayCalculatorForm } from '@/components';
 import { ytdPayCalculatorHeader } from '@/constants';
 import { useYTDPayCalculator } from '@/hooks';
+import { YTDPayCalculatorFormSchema, type YTDPayCalculatorFormSchemaType } from '@/schemas';
 import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';

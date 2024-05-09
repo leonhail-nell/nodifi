@@ -1,9 +1,10 @@
+import { ReferenceEditor } from '@/components';
+import { referenceEditorFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import z from 'zod';
-import { ReferenceEditor, referenceEditorFormSchema } from '.';
 
 const referenceEditorStorySchema = z.object({
   referenceEditor: referenceEditorFormSchema,

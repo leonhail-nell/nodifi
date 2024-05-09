@@ -1,4 +1,5 @@
-import { CurrencyField, PurchasePriceSchemaType } from '@/components';
+import { CurrencyField } from '@/components';
+import { PurchasePriceSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Divider, FormHelperText, FormLabel, InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import currency from 'currency.js';

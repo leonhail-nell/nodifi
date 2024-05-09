@@ -1,13 +1,13 @@
 import { BaseDrawer, FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
 import { Modal, conditionOptions } from '@/constants';
 import { useModal } from '@/hooks';
+import { SecurityDetailsSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Search } from '@mui/icons-material';
 import { Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { memo, useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { SecurityDetailsSchemaType } from './SecurityDetails.schema';
 
 export type SecurityDetails = {
   securityDetails: SecurityDetailsSchemaType;

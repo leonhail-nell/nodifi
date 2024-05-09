@@ -1,4 +1,4 @@
-import { GroupSettingColorEditSchemaType } from '@/components';
+import { GroupSettingColorEditSchemaType } from '@/schemas';
 
 export interface GroupSettingColorEditProps {
   theme: App.Data.ThemeData;

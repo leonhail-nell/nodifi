@@ -1,4 +1,5 @@
-import { FieldWrapper, GroupSettingTopSixLenderSchemaType, groupSettingTopSixLenderSchema } from '@/components';
+import { FieldWrapper } from '@/components';
+import { GroupSettingTopSixLenderSchemaType, groupSettingTopSixLenderSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckBox, CheckBoxOutlineBlank, WarningAmber } from '@mui/icons-material';
 import { LoadingButton } from '@mui/lab';

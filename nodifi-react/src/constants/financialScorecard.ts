@@ -1,4 +1,4 @@
-import { FinancialScorecardFormSchemaType } from '@/components/FinancialScorecard/FinancialScorecard.schema';
+import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
 import { format } from 'date-fns';
 

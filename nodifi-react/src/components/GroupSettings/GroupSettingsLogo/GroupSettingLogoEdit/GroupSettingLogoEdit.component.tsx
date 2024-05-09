@@ -1,5 +1,6 @@
-import { FieldWrapper, GroupSettingLogoEditSchemaType, groupSettingLogoEditSchema } from '@/components';
+import { FieldWrapper } from '@/components';
 import { GroupLogoFallback, KeyOfGroupLogoFallback } from '@/constants';
+import { GroupSettingLogoEditSchemaType, groupSettingLogoEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoadingButton } from '@mui/lab';
 import { Box, Divider, FormLabel, Stack, Typography } from '@mui/material';

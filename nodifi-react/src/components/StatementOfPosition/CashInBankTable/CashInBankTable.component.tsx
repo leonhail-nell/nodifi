@@ -1,11 +1,10 @@
-import { CalculatorTableContainer, CurrencyField, FieldWrapper } from '@/components';
+import { CalculatorTableContainer, CurrencyField, FieldWrapper, StatementOfPositionTableProps } from '@/components';
+import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { AddOutlined, DeleteOutlineSharp } from '@mui/icons-material';
 import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { StatementOfPositionFormSchemaType } from '../StatementOfPosition.schema';
-import { StatementOfPositionTableProps } from '../StatementOfPosition.types';
 
 export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPositionTableProps) => {
   const {

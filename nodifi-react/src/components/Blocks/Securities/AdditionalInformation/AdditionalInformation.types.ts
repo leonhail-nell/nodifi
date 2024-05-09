@@ -1,4 +1,4 @@
-import { AdditionalInformationSchemaType } from './AdditionalInformation.schema';
+import { AdditionalInformationSchemaType } from '@/schemas';
 
 export interface AdditionalInformationProps {
   kindId: string;

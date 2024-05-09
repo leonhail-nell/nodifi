@@ -1,10 +1,10 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
 import { DateFormat } from '@/constants';
+import { IdInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesMedicareColourOfCard } from '@/types/enums';
 import { Box, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
-import { IdInformationSchemaType } from './IdInformation.schema';
 
 export const MedicareIdInformation = () => {
   const {

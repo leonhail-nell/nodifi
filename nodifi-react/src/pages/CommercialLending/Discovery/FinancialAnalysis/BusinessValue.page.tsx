@@ -17,13 +17,13 @@ import {
   useUpdateFinancialAnalysis,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
-import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 
 export const BusinessValueTable = ({
   data,

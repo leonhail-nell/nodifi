@@ -1,7 +1,6 @@
-export * from './useScenarios';
-import { EditScenarioEntitySchemaType } from '@/components/Blocks/CommercialLending/Scenarios/EditScenarioEntity.schema';
 import { transformRequest } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
+import { EditScenarioEntitySchemaType } from '@/schemas';
 import { HTTP_METHODS } from '@/types';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 

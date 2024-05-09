@@ -1,10 +1,9 @@
-import { propertyDevelopmentFundingWorksheetFormSchema } from '@/components/PropertyDevelopmentFundingWorksheet/PropertyDevelopmentFundingWorksheet.schema';
 import {
   useCreatePropertyDevelopmentFundingWorksheetCalculator,
   useEditPropertyDevelopmentFundingWorksheetCalculator,
   useGetPropertyDevelopmentFundingWorksheetCalculator,
 } from '@/hooks';
-import { partySchema } from '@/schemas';
+import { partySchema, propertyDevelopmentFundingWorksheetFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';

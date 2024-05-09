@@ -1,5 +1,4 @@
 export * from './AdditionalInformation.component';
-export * from './AdditionalInformation.schema';
 export * from './AdditionalInformation.types';
 export * from './AgriculturalMachinery';
 export * from './HeavyVehicles';

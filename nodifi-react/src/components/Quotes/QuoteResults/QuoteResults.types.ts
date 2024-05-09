@@ -1,5 +1,5 @@
 import { QuoteResultsTableData } from '@/components';
-import { QuoteFormSchemaType } from '@/pages';
+import { QuoteFormSchemaType } from '@/schemas';
 
 export interface BasicTermsAndFeesDrawerProps {
   lender?: QuoteResultsTableData & { paymentTerms?: string };

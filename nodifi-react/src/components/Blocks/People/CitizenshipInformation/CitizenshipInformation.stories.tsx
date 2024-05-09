@@ -1,9 +1,9 @@
 import { CitizenshipInformation } from '@/components';
+import { CitizenshipInformationSchemaType, citizenshipInformationSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { CitizenshipInformationSchemaType, citizenshipInformationSchema } from './CitizenshipInformation.schema';
 
 const citizenshipInformationStorySchema = z.object({
   citizenshipInformation: citizenshipInformationSchema,

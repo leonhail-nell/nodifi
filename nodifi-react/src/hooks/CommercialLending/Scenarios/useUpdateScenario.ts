@@ -1,6 +1,5 @@
-export * from './useScenarios';
-import { EditScenarioSchemaType } from '@/pages/CommercialLending/Scenarios/EditScenario.schema';
 import { useHttpClientContext } from '@/providers';
+import { EditScenarioSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface UpdateScenarioParams {

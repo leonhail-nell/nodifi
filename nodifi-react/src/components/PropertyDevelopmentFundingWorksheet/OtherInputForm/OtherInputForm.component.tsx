@@ -1,10 +1,5 @@
-import {
-  CurrencyField,
-  FieldWrapper,
-  LayoutGrid,
-  PercentageField,
-  PropertyDevelopmentFundingWorksheetSchemaType,
-} from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

@@ -1,10 +1,10 @@
 import { FinancialScorecardDescription, FinancialScorecardReadOnly, FinancialScorecardTable } from '@/components';
 import { useDebounce, useFinancialScorecard } from '@/hooks';
+import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
 export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsEnumsAggregationMethod | null }) => {
   const [formState, setFormState] = useState<{ input: FinancialScorecardFormSchemaType }>();

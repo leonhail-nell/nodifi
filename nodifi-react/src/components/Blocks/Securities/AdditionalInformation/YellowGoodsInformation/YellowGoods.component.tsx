@@ -1,6 +1,6 @@
-import { AdditionalInformationSchemaType, FieldWrapper, LayoutGrid, MaskedNumberField } from '@/components';
-import { MonthYearField } from '@/components/Forms/MonthYearField/MonthYearField.component';
+import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField } from '@/components';
 import { stateOptions } from '@/constants';
+import { AdditionalInformationSchemaType } from '@/schemas';
 import { Autocomplete, TextField } from '@mui/material';
 import { add } from 'date-fns';
 import { Controller, useFormContext } from 'react-hook-form';

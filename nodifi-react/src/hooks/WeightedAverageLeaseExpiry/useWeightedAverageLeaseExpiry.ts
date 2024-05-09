@@ -1,5 +1,5 @@
-import { type WeightedAverageLeaseExpiryFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { type WeightedAverageLeaseExpiryFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 export const useWeightedAverageLeaseExpiry = (data?: { input: WeightedAverageLeaseExpiryFormSchemaType }) => {

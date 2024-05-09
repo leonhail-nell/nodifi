@@ -1,11 +1,10 @@
+import { FieldWrapper, PercentageField } from '@/components';
+import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
 import {
-  FieldWrapper,
-  PercentageField,
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
-} from '@/components';
-import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
-import { QuoteFormSchemaType } from '@/pages';
+  QuoteFormSchemaType,
+} from '@/schemas';
 import { Grid, InputAdornment, TextField, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 import { NumericFormat } from 'react-number-format';

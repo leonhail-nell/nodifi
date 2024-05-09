@@ -1,10 +1,8 @@
 import {
   EquifaxReportError,
   EquifaxReportRequestDetails,
-  EquifaxReportRequestDetailsSchema,
   EquifaxReportRunning,
   EquifaxReportsScoreSeekerOptions,
-  EquifaxReportsScoreSeekerOptionsSchema,
   NavigationBack,
   PageActions,
   PageContainer,
@@ -13,6 +11,7 @@ import {
   PageTitle,
 } from '@/components';
 import { useCurrentUser, useEquifaxGetScoreSeekerReport, useEquifaxRunScoreSeeker } from '@/hooks';
+import { EquifaxReportRequestDetailsSchema, EquifaxReportsScoreSeekerOptionsSchema } from '@/schemas';
 import { EquifaxReportMethodEnum, EquifaxRequestErrorType } from '@/types';
 import {
   EquifaxEnumsAddressType,

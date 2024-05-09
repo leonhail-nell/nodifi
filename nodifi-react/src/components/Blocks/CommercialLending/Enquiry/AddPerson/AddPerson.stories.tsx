@@ -1,4 +1,5 @@
-import { AddPerson, AddPersonSchemaType, addPersonSchema } from '@/components';
+import { AddPerson } from '@/components';
+import { AddPersonSchemaType, addPersonSchema } from '@/schemas';
 import { AutocompleteAddressFactory, RoleDataFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';

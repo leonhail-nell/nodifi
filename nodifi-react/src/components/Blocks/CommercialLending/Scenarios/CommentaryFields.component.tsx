@@ -1,5 +1,5 @@
-import { FieldWrapper, TextEditorField } from '@/components/Forms';
-import { ScenarioSchemaType } from '@/pages/CommercialLending/Scenarios/EditScenario.schema';
+import { FieldWrapper, TextEditorField } from '@/components';
+import { ScenarioSchemaType } from '@/schemas';
 import { Stack, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 

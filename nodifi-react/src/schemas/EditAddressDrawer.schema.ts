@@ -1,8 +1,8 @@
+import { addressFieldFormSchema } from '@/schemas';
 import { removeNonNumeric } from '@/utils';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import { z } from 'zod';
-import { addressFieldFormSchema } from '../../../../Forms/AddressField/AddressField.schema';
 
 export const editAddressDrawerSchema = z
   .object({

@@ -1,5 +1,6 @@
 import { AutocompleteField, CurrencyField, FieldWrapper } from '@/components';
 import { useAvailableBusinesses, useCommercialLenders } from '@/hooks';
+import { EditScenarioEntitySchemaType } from '@/schemas';
 import { EnumsCommercialLendingProduct } from '@/types/enums';
 import { createId, formatCurrency, removeNonNumeric } from '@/utils';
 import { Add, AddCircleOutlineOutlined, DeleteOutline } from '@mui/icons-material';
@@ -27,7 +28,6 @@ import currency from 'currency.js';
 import { useCallback, useMemo, useState } from 'react';
 import { Controller, useFieldArray, useFormContext, useWatch } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { EditScenarioEntitySchemaType } from './EditScenarioEntity.schema';
 
 type LenderOption = App.ApplicationForms.Enquiry.Data.Responses.CommercialLenderData & { created: boolean };
 

@@ -1,8 +1,8 @@
+import { StyledTableRow } from '@/components';
 import { DEFAULT_COLUMN_WIDTH } from '@/constants';
 import { useGetFinancialScorecardCalculator, useRoleTree } from '@/hooks';
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
 import { useParams } from 'react-router-dom';
-import { StyledTableRow } from '../Tables';
 
 export interface FinancialScorecardReadOnlyProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;

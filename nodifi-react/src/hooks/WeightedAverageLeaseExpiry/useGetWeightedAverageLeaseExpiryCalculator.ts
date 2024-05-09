@@ -1,5 +1,5 @@
-import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/schemas';
 import { BaseCalculatorInput } from '@/types';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';

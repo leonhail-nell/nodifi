@@ -1,4 +1,4 @@
-import { EquifaxReportRequestDetailsSchemaType } from '@/components';
+import { EquifaxReportRequestDetailsSchemaType } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
 import { EquifaxEnumsFormRequestCountryCodeType } from '@/types/enums';
 import { filterReportRequestDetailsFields } from '@/utils';

@@ -1,12 +1,12 @@
 import { FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { DateFormat, GenderOptions, MartialStatusOptions } from '@/constants';
+import { PeopleDetailsSchemaType } from '@/schemas';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DateValidationError, DesktopDatePicker } from '@mui/x-date-pickers';
 import { sub } from 'date-fns';
 import { t } from 'i18next';
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { PeopleDetailsSchemaType } from './PeopleDetails.schema';
 
 export type PeopleDetails = {
   personalDetails: PeopleDetailsSchemaType;

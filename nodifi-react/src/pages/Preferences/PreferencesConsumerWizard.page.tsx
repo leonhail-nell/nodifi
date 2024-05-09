@@ -8,10 +8,9 @@ import {
   PageLoader,
   PageTitle,
   Steps,
-  customerPrioritiesFormSchema,
-  initialPreferencesFormSchema,
 } from '@/components';
 import { useApplication, useStepper } from '@/hooks';
+import { customerPrioritiesFormSchema, initialPreferencesFormSchema } from '@/schemas';
 import { Step } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';

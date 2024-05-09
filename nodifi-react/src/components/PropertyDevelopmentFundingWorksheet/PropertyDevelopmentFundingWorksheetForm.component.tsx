@@ -4,9 +4,9 @@ import {
   OtherInputsForm,
   ProfitCalculationSummary,
   PropertiesTable,
-  PropertyDevelopmentFundingWorksheetSchemaType,
 } from '@/components';
 import { useDebounce, useGetCalculatorApplicants, usePropertyDevelopmentFundingWorksheet } from '@/hooks';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';

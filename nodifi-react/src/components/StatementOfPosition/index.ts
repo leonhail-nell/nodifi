@@ -4,7 +4,6 @@ export * from './CashInBankTable';
 export * from './InvestmentsAndSuperannuationTable';
 export * from './OtherAssetsTable';
 export * from './PropertyTable';
-export * from './StatementOfPosition.schema';
 export * from './StatementOfPosition.types';
 export * from './StatementOfPositionForm.component';
 export * from './StatementOfPositionTotals';

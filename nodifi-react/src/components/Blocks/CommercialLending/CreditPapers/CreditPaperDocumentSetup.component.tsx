@@ -1,5 +1,5 @@
 import { CheckboxField, FieldWrapper, TextEditorField } from '@/components';
-import { CreditPaperWizardSchemaType } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.schema';
+import { CreditPaperWizardSchemaType } from '@/schemas';
 import { FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 

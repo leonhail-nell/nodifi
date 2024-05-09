@@ -1,16 +1,15 @@
 import {
   ApplicationOwner,
-  ApplicationOwnerSchemaType,
   PageActions,
   PageContainer,
   PageContent,
   PageHeader,
   PageLoader,
   PageTitle,
-  applicationOwnerSchema,
 } from '@/components';
 import { Owner } from '@/constants';
 import { useApplicationOwnerAccess, useCreateApplication } from '@/hooks';
+import { ApplicationOwnerSchemaType, applicationOwnerSchema } from '@/schemas';
 import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';

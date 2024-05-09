@@ -1,5 +1,5 @@
-import { YTDPayCalculatorFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { YTDPayCalculatorFormSchemaType } from '@/schemas';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';

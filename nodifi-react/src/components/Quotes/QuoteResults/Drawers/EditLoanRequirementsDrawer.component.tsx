@@ -1,7 +1,7 @@
 import { BaseDrawer, EditLoanRequirementsDrawerProps, LoanRequirementsForm } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/pages';
+import { QuoteFormSchemaType } from '@/schemas';
 import { Box, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

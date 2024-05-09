@@ -1,7 +1,7 @@
 import { MonthlyLivingExpenses } from '@/components';
+import { ExpensesSchemaType } from '@/schemas';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { ExpensesSchemaType } from '../Expenses.schema';
 
 const meta = {
   title: 'Components/Blocks/Expenses/Monthly Living Expenses',

@@ -1,11 +1,10 @@
-import { CurrencyField, FieldWrapper } from '@/components';
+import { CurrencyField, FieldWrapper, YTDPayCalculatorFormProps } from '@/components';
 import { DateFormat, ytdPayCalculatorFinancialYear, ytdPayCalculatorFrequency } from '@/constants';
+import { type YTDPayCalculatorFormSchemaType } from '@/schemas';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Stack, TextField } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
-import { type YTDPayCalculatorFormSchemaType } from './YTDPayCalculatorForm.schema';
-import { YTDPayCalculatorFormProps } from './YTDPayCalculatorForm.types';
 
 export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorFormProps) => {
   const {

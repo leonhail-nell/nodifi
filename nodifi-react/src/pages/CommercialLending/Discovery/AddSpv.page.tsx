@@ -9,14 +9,11 @@ import {
 } from '@/components';
 import { useAddSpv, useExistingBusinesses } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import {
-  CommercialEntitySchemaType,
-  commercialEntityFormSchema,
-} from '../../../components/Blocks/CommercialLending/Enquiry/CommercialEntity/CommercialEntityForm.schema';
 
 export const AddSpv = () => {
   const { application } = useParams();

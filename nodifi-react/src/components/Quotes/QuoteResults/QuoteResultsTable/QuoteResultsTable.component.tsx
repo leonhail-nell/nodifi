@@ -1,11 +1,17 @@
 import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
 import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug } from '@/constants';
-import { Box, Checkbox, CircularProgress, Stack, Typography } from '@mui/material';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableRow from '@mui/material/TableRow';
+import {
+  Box,
+  Checkbox,
+  CircularProgress,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableRow,
+  Typography,
+} from '@mui/material';
 import React, { useEffect, useMemo, useState } from 'react';
 
 function createData(

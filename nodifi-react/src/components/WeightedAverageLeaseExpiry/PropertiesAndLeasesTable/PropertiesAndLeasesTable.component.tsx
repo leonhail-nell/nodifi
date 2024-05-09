@@ -1,9 +1,9 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper, MaskedNumberField, StyledTableRow } from '@/components';
+import { WeightedAverageLeaseExpiryFormSchemaType } from '@/schemas';
 import { Add, DeleteOutlineSharp } from '@mui/icons-material';
 import { Button, Table, TableBody, TableCell, TableFooter, TableHead, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { WeightedAverageLeaseExpiryFormSchemaType } from '../WeightedAverageLeaseExpiry.schema';
 
 export interface PropertiesAndLeasesTableProps {
   leaseTotals?: App.Calculators.WALE.Data.LeaseTotal[];

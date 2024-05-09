@@ -1,12 +1,12 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
 import { BankruptcyPart9Options, BankruptcyStatusOptions, CreditDefaultOptions, DateFormat } from '@/constants';
+import { CreditInformationSchemaType } from '@/schemas';
 import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
 import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { CreditInformationSchemaType } from './CreditInformation.schema';
 
 export type CreditInformation = {
   creditInformation: CreditInformationSchemaType;

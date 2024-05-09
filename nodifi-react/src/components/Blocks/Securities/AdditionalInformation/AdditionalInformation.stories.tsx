@@ -1,4 +1,5 @@
-import { AdditionalInformation, AdditionalInformationType, additionalInformationSchema } from '@/components';
+import { AdditionalInformation, AdditionalInformationType } from '@/components';
+import { additionalInformationSchema } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';

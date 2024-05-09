@@ -1,5 +1,5 @@
-import { BusinessActivityStatementFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { BusinessActivityStatementFormSchemaType } from '@/schemas';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { useMutation } from '@tanstack/react-query';
 

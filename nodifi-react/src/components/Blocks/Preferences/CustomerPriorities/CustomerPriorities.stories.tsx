@@ -1,8 +1,8 @@
 import { CustomerPriorities } from '@/components';
+import { CustomerPrioritiesSchemaType, customerPrioritiesFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { CustomerPrioritiesSchemaType, customerPrioritiesFormSchema } from './CustomerPriorities.schema';
 
 const meta = {
   title: 'Components/Blocks/Preferences & Priorities/Customer Priorities',

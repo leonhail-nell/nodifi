@@ -1,5 +1,5 @@
-import { AddPersonSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { AddPersonSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useEditKeyContact = (application?: string) => {

@@ -1,6 +1,6 @@
 import { t } from 'i18next';
 import z from 'zod';
-import { personalDetailsSchema } from '../PersonalDetails/PersonalDetails.schema';
+import { personalDetailsSchema } from './PersonalDetails.schema';
 
 export const addPersonSchema = z
   .object({

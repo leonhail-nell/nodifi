@@ -1,10 +1,10 @@
-import { PersonalDetailsSchemaType, personalDetailsSchema } from '@/components';
+import { PersonalDetails } from '@/components';
+import { PersonalDetailsSchemaType, personalDetailsSchema } from '@/schemas';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
-import { PersonalDetails } from './PersonalDetails.component';
 
 const meta = {
   title: 'Components/Blocks/Commercial Lending/Enquiry/Personal Details',

@@ -7,6 +7,7 @@ import {
 } from '@/components';
 import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
 import { useModal } from '@/hooks';
+import { FinancialScorecardFormSchemaType } from '@/schemas';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
   TypeOfCalculatorsFinancialScorecardsEnumsDataType,
@@ -26,7 +27,6 @@ import {
 } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
 export interface FinancialScorecardTableProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;

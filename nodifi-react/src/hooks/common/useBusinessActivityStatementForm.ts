@@ -1,6 +1,5 @@
-import { businessActivityStatementFormSchema } from '@/components/BASCalculator/BASCalculatorForm';
 import { DateFormat } from '@/constants';
-import { partySchema } from '@/schemas';
+import { businessActivityStatementFormSchema, partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { endOfQuarter, format } from 'date-fns';

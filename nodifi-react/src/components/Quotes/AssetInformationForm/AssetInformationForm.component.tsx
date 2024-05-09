@@ -1,6 +1,6 @@
 import { BaseDrawer, FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
 import { assetConditionOptions, assetTypeOptions, subtypeOptions, vendorTypeOptions } from '@/constants';
-import { QuoteFormSchemaType } from '@/pages';
+import { QuoteFormSchemaType } from '@/schemas';
 import {
   EnumsQuoteAssetType,
   TypeOfEnumsQuoteAssetPurchaseType,

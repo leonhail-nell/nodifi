@@ -1,9 +1,9 @@
 import { Dependants } from '@/components';
+import { dependantsSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { dependantsSchema } from './Dependants.schema';
 
 const dependantsStorySchema = z.object({
   dependants: dependantsSchema,

@@ -1,8 +1,8 @@
+import { PeopleDetails } from '@/components';
+import { peopleDetailsSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { PeopleDetails } from './PeopleDetails.component';
-import { peopleDetailsSchema } from './PeopleDetails.schema';
 
 const meta = {
   title: 'Components/Blocks/People/People Details',

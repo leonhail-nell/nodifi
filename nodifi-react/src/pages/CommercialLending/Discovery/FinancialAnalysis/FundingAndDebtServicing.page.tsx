@@ -12,9 +12,9 @@ import {
   StyledTableRow,
   TextEditorField,
 } from '@/components';
-import { EditFinancialAnalysisSchemaType } from '@/components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
 import {
   Box,

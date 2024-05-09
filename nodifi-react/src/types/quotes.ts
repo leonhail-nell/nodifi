@@ -4,7 +4,7 @@ import {
   AssetInformationFormSchemaType,
   LoanRequirementsFormSchemaType,
   QuoteCustomisationFormSchemaType,
-} from '@/components';
+} from '@/schemas';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 
 export type QuoteForm = QuoteFormBase & (ApplicantSituationConsumer | ApplicantSituationCommercial);

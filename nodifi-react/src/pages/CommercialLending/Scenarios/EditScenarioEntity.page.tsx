@@ -8,12 +8,9 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import {
-  EditScenarioEntitySchemaType,
-  editScenarioEntitySchema,
-} from '@/components/Blocks/CommercialLending/Scenarios/EditScenarioEntity.schema';
 import { useCreateScenarioEntity, useDeleteScenarioEntity, useScenarioEntity, useUpdateScenarioEntity } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditScenarioEntitySchemaType, editScenarioEntitySchema } from '@/schemas';
 import { createId } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DeleteOutlined } from '@mui/icons-material';

@@ -1,10 +1,6 @@
-import {
-  PropertiesAndLeasesTable,
-  WaleCalculation,
-  WaleNameAndDescription,
-  WeightedAverageLeaseExpiryFormSchemaType,
-} from '@/components';
+import { PropertiesAndLeasesTable, WaleCalculation, WaleNameAndDescription } from '@/components';
 import { useDebounce, useGetCalculatorApplicants, useWeightedAverageLeaseExpiry } from '@/hooks';
+import { WeightedAverageLeaseExpiryFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Stack } from '@mui/material';
 import { useEffect, useState } from 'react';

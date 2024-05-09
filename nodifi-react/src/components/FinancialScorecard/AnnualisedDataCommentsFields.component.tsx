@@ -1,7 +1,7 @@
 import { FieldWrapper, LayoutGrid } from '@/components';
+import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { InputAdornment, Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
-import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
 export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPeriodIndex: number }) => {
   const {

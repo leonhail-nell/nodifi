@@ -1,10 +1,10 @@
+import { VendorDetails } from '@/components';
+import { vendorDetailsSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@mui/material';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import z from 'zod';
-import { VendorDetails } from './VendorDetails.component';
-import { vendorDetailsSchema } from './VendorDetails.schema';
 
 const vendorDetailsStorySchema = z.object({
   vendorDetails: vendorDetailsSchema,

@@ -1,5 +1,6 @@
-import { EquifaxAddressFieldFormSchemaType, FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
+import { FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
 import { equifaxCountryCodeOptions, equifaxStateOptions, equifaxStreetTypeOptions } from '@/constants';
+import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import { Autocomplete, Grid, TextField } from '@mui/material';
 import { get } from 'lodash';
 import { useEffect, useMemo } from 'react';

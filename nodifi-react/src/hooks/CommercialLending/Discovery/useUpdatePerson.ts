@@ -1,5 +1,5 @@
-import { EditPersonDetailsSchemaType } from '@/pages/CommercialLending/Discovery/editPersonDetails.schema';
 import { useHttpClientContext } from '@/providers';
+import { EditPersonDetailsSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useUpdatePerson = () => {

@@ -5,7 +5,7 @@ import {
   LoanRequirementsFormSchemaType,
   QuoteCustomisationFormSchemaType,
   TemplateDetailsFormSchemaType,
-} from '@/components';
+} from '@/schemas';
 
 export interface LoanPurposeStepProps {
   onClickPersonal: () => void;

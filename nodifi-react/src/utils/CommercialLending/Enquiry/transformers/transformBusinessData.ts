@@ -1,4 +1,4 @@
-import { CommercialEntitySchemaType } from '@/components';
+import { CommercialEntitySchemaType } from '@/schemas';
 import { TypeOfNodifiEnumKindsBusiness } from '@/types/enums';
 
 export const transformBusinessDataResponse = (

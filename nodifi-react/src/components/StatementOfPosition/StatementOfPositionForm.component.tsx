@@ -9,6 +9,7 @@ import {
   VehiclesAndEquipmentTable,
 } from '@/components';
 import { useDebounce, useGetCalculatorApplicants, useStatementOfPosition } from '@/hooks';
+import { StatementOfPositionFormSchemaType } from '@/schemas';
 import {
   CalculatorsEnumsCalculatorType,
   CalculatorsStatementsOfPositionDataAssetCategory,
@@ -17,7 +18,6 @@ import {
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { StatementOfPositionFormSchemaType } from './StatementOfPosition.schema';
 
 export const StatementOfPositionForm = () => {
   const { application } = useParams();

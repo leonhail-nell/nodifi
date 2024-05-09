@@ -1,9 +1,9 @@
 import { ExpenseHeading, ExpenseItem, ExpensesProps } from '@/components';
+import { ExpensesSchemaType } from '@/schemas';
 import { totalExpenses } from '@/utils';
 import { Divider, Stack } from '@mui/material';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { ExpensesSchemaType } from '../../Expenses.schema';
 
 export const InsuranceExpenses = ({ headerTotal, footerTotal, ...rest }: ExpensesProps) => {
   const { getValues, watch } = useFormContext<ExpensesSchemaType>();

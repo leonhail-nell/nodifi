@@ -1,10 +1,5 @@
-import {
-  FieldWrapper,
-  GroupSettingColorEditProps,
-  GroupSettingColorEditSchemaType,
-  LayoutGrid,
-  groupSettingColorEditSchema,
-} from '@/components';
+import { FieldWrapper, GroupSettingColorEditProps, LayoutGrid } from '@/components';
+import { GroupSettingColorEditSchemaType, groupSettingColorEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import RotateLeftIcon from '@mui/icons-material/RotateLeft';
 import { LoadingButton } from '@mui/lab';

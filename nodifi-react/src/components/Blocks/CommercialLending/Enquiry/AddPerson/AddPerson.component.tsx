@@ -1,11 +1,5 @@
-import {
-  AddPersonSchemaType,
-  FieldWrapper,
-  LayoutGrid,
-  LayoutGridItem,
-  PersonalDetails,
-  ToggleButtonField,
-} from '@/components';
+import { FieldWrapper, LayoutGrid, LayoutGridItem, PersonalDetails, ToggleButtonField } from '@/components';
+import { AddPersonSchemaType } from '@/schemas';
 import { getPersonPrimaryLabel, getPersonSecondaryLabel, handlePersonOption } from '@/utils';
 import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { memo } from 'react';

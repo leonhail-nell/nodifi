@@ -1,4 +1,5 @@
-import { CommercialEntityForm, CommercialEntitySchemaType, commercialEntityFormSchema } from '@/components';
+import { CommercialEntityForm } from '@/components';
+import { CommercialEntitySchemaType, commercialEntityFormSchema } from '@/schemas';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';

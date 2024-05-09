@@ -1,5 +1,5 @@
-import { FinancialScorecardFormSchemaType } from '@/components/FinancialScorecard/FinancialScorecard.schema';
 import { useHttpClientContext } from '@/providers';
+import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformFinancialData = (data?: FinancialScorecardFormSchemaType) => {

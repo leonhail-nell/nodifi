@@ -14,8 +14,8 @@ import {
   UtilitiesAndCommunicationExpenses,
   VehicleRunningCostExpenses,
 } from '@/components';
-import { ExpensesSchemaType } from '@/components/Blocks/Expenses/Expenses.schema';
 import { useStepper } from '@/hooks';
+import { ExpensesSchemaType } from '@/schemas';
 import { Box, Stack, Typography } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

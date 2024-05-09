@@ -1,6 +1,6 @@
-import { type WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/components';
 import { DateFormat } from '@/constants';
 import { useDownloadBlob, useWeightedAverageLeaseExpiryExport } from '@/hooks';
+import { type WeightedAverageLeaseExpiryCalculatorFormSchemaType } from '@/schemas';
 import { format } from 'date-fns';
 import { useCallback, useState } from 'react';
 import { UseFormGetValues, UseFormHandleSubmit } from 'react-hook-form';

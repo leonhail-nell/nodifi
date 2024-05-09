@@ -1,4 +1,4 @@
-import { StatementOfPositionFormSchemaType } from '@/components';
+import { StatementOfPositionFormSchemaType } from '@/schemas';
 import {
   CalculatorsStatementsOfPositionDataAssetCategory,
   CalculatorsStatementsOfPositionDataLiabilityCategory,

@@ -15,7 +15,7 @@ import {
 } from '@/components';
 import { BrokerageMethods, loanPurposeOptions } from '@/constants';
 import { useCreateQuote, useDeleteQuote, useEditQuote } from '@/hooks';
-import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
+import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
 import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Business, DeleteOutline, Person } from '@mui/icons-material';

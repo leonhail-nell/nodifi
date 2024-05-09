@@ -1,7 +1,7 @@
 import { AddressField, BaseDrawer, CurrencyField, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
-import { useAddress, useModal, useNode, useUpdateAddress } from '@/hooks';
-import { useAddAddress } from '@/hooks/CommercialLending/Discovery/useAddAddress';
+import { useAddAddress, useAddress, useModal, useNode, useUpdateAddress } from '@/hooks';
+import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from '@/schemas';
 import {
   NodifiEnumValuesFinancialInstitution,
   NodifiEnumValuesOccupancySituation,
@@ -13,7 +13,6 @@ import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useCallback } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from './EditAddressDrawer.schema';
 
 export const EditAddressDrawer = ({
   onClose,

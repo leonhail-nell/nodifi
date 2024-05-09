@@ -1,11 +1,7 @@
-import {
-  BusinessActivityStatementFormSchemaType,
-  BusinessNameAndDescription,
-  CurrencyField,
-  FieldWrapper,
-} from '@/components';
+import { BusinessNameAndDescription, CurrencyField, FieldWrapper } from '@/components';
 import { defaultFiscalQuarter, quarterOptions } from '@/constants';
 import { useBASCalculator, useDebounce, useGetCalculatorApplicants } from '@/hooks';
+import { BusinessActivityStatementFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { Add, RemoveCircleOutline } from '@mui/icons-material';
 import {

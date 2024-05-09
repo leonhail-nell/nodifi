@@ -1,5 +1,5 @@
 import { FinancialScorecardForm, PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { useFinancialScorecardForm } from '@/hooks/FinancialScorecard/useFinancialScorecardForm';
+import { useFinancialScorecardForm } from '@/hooks';
 import { FormProvider } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 

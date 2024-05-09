@@ -1,11 +1,10 @@
 import { FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
+import { IdInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesState } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
-import { IdInformationSchemaType } from './IdInformation.schema';
-
 export const DriversLicenceIdInformation = () => {
   const {
     control,

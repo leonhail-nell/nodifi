@@ -1,3 +1,4 @@
+export * from './useAddAddress';
 export * from './useAddBusiness';
 export * from './useAddPerson';
 export * from './useAddSpv';
@@ -12,6 +13,7 @@ export * from './useExistingBusinesses';
 export * from './useExistingPerson';
 export * from './useFinancialAnalysis';
 export * from './useIndicativeValuation';
+export * from './usePerson';
 export * from './usePersonAddresses';
 export * from './useRoleTree';
 export * from './useStructure';

@@ -1,6 +1,6 @@
-import { AdditionalInformationSchemaType, FieldWrapper, LayoutGrid, MaskedNumberField } from '@/components';
-import { MonthYearField } from '@/components/Forms/MonthYearField/MonthYearField.component';
+import { FieldWrapper, LayoutGrid, MaskedNumberField, MonthYearField } from '@/components';
 import { fuelTypeOptions, stateOptions, transmissionOptions } from '@/constants';
+import { AdditionalInformationSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';

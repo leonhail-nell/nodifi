@@ -1,4 +1,4 @@
-import { GroupSettingWidgetEditSchemaType } from '@/components';
+import { GroupSettingWidgetEditSchemaType } from '@/schemas';
 
 export interface GroupSettingWidgetEditProps {
   onSubmit: (data: GroupSettingWidgetEditSchemaType) => void;

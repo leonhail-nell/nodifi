@@ -9,8 +9,8 @@ import {
   ReferenceEditor,
   ReferencesTypeSelector,
 } from '@/components';
-import { ReferenceEditorSchemaType } from '@/components/Blocks/References/ReferenceEditor/ReferenceEditor.schema';
 import { ReferenceBaseTypeKinds } from '@/constants';
+import { ReferenceEditorSchemaType } from '@/schemas';
 import { TypeOfReferenceBaseTypes } from '@/types';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

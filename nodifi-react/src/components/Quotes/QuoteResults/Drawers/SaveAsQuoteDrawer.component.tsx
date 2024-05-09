@@ -1,7 +1,7 @@
 import { BaseDrawer, FieldWrapper, SaveAsQuoteDrawerProps } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
-import { QuoteFormSchemaType } from '@/pages';
+import { QuoteFormSchemaType } from '@/schemas';
 import { Box, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

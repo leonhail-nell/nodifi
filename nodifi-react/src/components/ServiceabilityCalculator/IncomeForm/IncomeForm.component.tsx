@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
-import { ServiceabilityCalculatorSchemaType } from '@/features';
+import { ServiceabilityCalculatorSchemaType } from '@/schemas';
 import { InfoOutlined } from '@mui/icons-material';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';

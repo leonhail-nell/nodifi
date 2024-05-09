@@ -1,4 +1,6 @@
+import { FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
 import { NumberOfPeriodsOptions, defaultFinancialScorecardItem } from '@/constants';
+import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsFinancialScorecardsEnumsPeriodType } from '@/types/enums';
 import { generateYearOptions } from '@/utils';
 import { Autocomplete, TextField } from '@mui/material';
@@ -6,9 +8,6 @@ import { addYears, format } from 'date-fns';
 import { useCallback, useEffect } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { FieldWrapper } from '../Forms';
-import { LayoutGrid, LayoutGridItem } from '../common';
-import { FinancialScorecardFormSchemaType } from './FinancialScorecard.schema';
 
 export const FinancialScorecardDescription = () => {
   const { application } = useParams();

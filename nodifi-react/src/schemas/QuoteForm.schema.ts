@@ -1,14 +1,12 @@
-import { applicantSituationFormSchema } from '@/components/Quotes/ApplicantSituationForm/ApplicantSituationForm.schema';
-import { applicantSituationFormCommercialSchema } from '@/components/Quotes/ApplicantSituationFormCommercial/ApplicantSituationFormCommercial.schema';
-import { assetInformationFormSchema } from '@/components/Quotes/AssetInformationForm/AssetInformationForm.schema';
 import {
+  applicantSituationFormCommercialSchema,
+  applicantSituationFormSchema,
+  assetInformationFormSchema,
   loanRequirementsCommercialFormSchema,
   loanRequirementsFormSchema,
-} from '@/components/Quotes/LoanRequirementsForm/LoanRequirementsForm.schema';
-import {
   quoteCustomisationCommercialFormSchema,
   quoteCustomisationFormSchema,
-} from '@/components/Quotes/QuoteCustomisationForm/QuoteCustomisationForm.schema';
+} from '@/schemas';
 
 import { QuoteType } from '@/constants';
 import { z } from 'zod';

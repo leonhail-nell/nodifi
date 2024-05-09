@@ -1,5 +1,4 @@
-import { weightedAverageLeaseExpiryFormSchema } from '@/components';
-import { partySchema } from '@/schemas';
+import { partySchema, weightedAverageLeaseExpiryFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { z } from 'zod';
 

@@ -12,7 +12,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useEnquiry, useModal, useUpdateEnquiry } from '@/hooks';
-import { EnquiryFormSchemaType, enquirySchema } from '@/pages';
+import { EnquiryFormSchemaType, enquirySchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';

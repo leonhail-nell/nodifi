@@ -1,11 +1,11 @@
 import { PageActions, PageContainer, PageContent, PageHeader, PageTitle, TextEditorField } from '@/components';
 import { useBusiness, useNode, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { Box, Stack, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
-import { EditFinancialAnalysisSchemaType } from '../../../../components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 
 export const IndustryAnalysis = () => {
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();

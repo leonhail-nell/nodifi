@@ -1,4 +1,5 @@
-import { FieldWrapper, LayoutGrid, StatementOfPositionFormSchemaType } from '@/components';
+import { FieldWrapper, LayoutGrid } from '@/components';
+import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { Autocomplete, ListItem, ListItemText, TextField } from '@mui/material';
 import { memo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';

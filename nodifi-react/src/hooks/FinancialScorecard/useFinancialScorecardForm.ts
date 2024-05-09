@@ -1,4 +1,3 @@
-import { financialScorecardFormSchema } from '@/components/FinancialScorecard/FinancialScorecard.schema';
 import { NumberOfPeriodsOptions } from '@/constants';
 import {
   useBusiness,
@@ -9,7 +8,7 @@ import {
   useRoleTree,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { partySchema } from '@/schemas';
+import { financialScorecardFormSchema, partySchema } from '@/schemas';
 import {
   CalculatorsEnumsAggregationMethod,
   CalculatorsEnumsCalculatorType,

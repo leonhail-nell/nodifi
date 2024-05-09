@@ -1,4 +1,5 @@
-import { LendersBanking, LendersBankingSchemaType, lendersBankingSchema } from '@/components';
+import { LendersBanking } from '@/components';
+import { LendersBankingSchemaType, lendersBankingSchema } from '@/schemas';
 import { LenderDataFactory } from '@/utils/Factories';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';

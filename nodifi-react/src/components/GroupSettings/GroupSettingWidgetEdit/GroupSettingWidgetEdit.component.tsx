@@ -2,13 +2,12 @@ import {
   CurrencyField,
   FieldWrapper,
   GroupSettingWidgetEditProps,
-  GroupSettingWidgetEditSchemaType,
   GroupSettingWidgetEditScript,
   LayoutGrid,
   LayoutGridItem,
   PercentageField,
-  groupSettingWidgetEditSchema,
 } from '@/components';
+import { GroupSettingWidgetEditSchemaType, groupSettingWidgetEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoadingButton } from '@mui/lab';
 import { Autocomplete, Box, ListItem, ListItemText, Stack, TextField, Typography } from '@mui/material';

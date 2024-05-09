@@ -8,14 +8,13 @@ import {
   GlassGuideVehicleSpecificationFixture,
   GlassGuideYears,
 } from '@/features';
+import { securityDetailsSchema } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { securityDetailsSchema } from './SecurityDetails.schema';
-
 const securityDetailsStorySchema = z.object({
   SecurityDetails: securityDetailsSchema,
 });

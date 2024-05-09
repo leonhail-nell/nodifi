@@ -38,6 +38,9 @@ declare global {
   }
 }
 
+Cypress.config('viewportWidth', 1280);
+Cypress.config('viewportHeight', 800);
+
 Cypress.Commands.add('mount', mount);
 
 MockService.startMockService();

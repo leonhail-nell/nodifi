@@ -8,10 +8,10 @@ import {
   PageTitle,
   ReferenceEditor,
   ReferencesTypeSelector,
-  referenceEditorFormSchema,
 } from '@/components';
 import { ReferenceBaseTypeKinds, RelationshipOptions } from '@/constants';
 import { useStepper } from '@/hooks';
+import { referenceEditorFormSchema } from '@/schemas';
 import { Step, TypeOfReferenceBaseTypes } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';

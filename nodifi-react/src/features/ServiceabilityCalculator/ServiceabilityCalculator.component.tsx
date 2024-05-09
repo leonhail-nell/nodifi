@@ -9,12 +9,9 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
-import {
-  ServiceabilityCalculatorHandle,
-  ServiceabilityCalculatorProps,
-  serviceabilityCalculatorSchema,
-} from '@/features';
+import { ServiceabilityCalculatorHandle, ServiceabilityCalculatorProps } from '@/features';
 import { useServiceabilityCalculator } from '@/hooks';
+import { serviceabilityCalculatorSchema } from '@/schemas';
 import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,

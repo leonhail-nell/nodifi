@@ -1,6 +1,6 @@
 import { BalloonMethods, BrokerageMethods, QuoteType, TypeOfBrokerageMethods } from '@/constants';
 import { CreateQuoteRequest } from '@/hooks';
-import { QuoteFormSchemaType } from '@/pages';
+import { QuoteFormSchemaType } from '@/schemas';
 import {
   NodifiEnumValuesAppLoanType,
   TypeOfEnumsQuoteAssetType,

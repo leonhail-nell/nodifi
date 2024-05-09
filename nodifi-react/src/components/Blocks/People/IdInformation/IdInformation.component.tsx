@@ -1,12 +1,12 @@
 import {
   DriversLicenceIdInformation,
+  IdInformationProps,
   MedicareIdInformation,
   PassportIdInformation,
   ProofOfAgeIdInformation,
 } from '@/components';
+import { IdInformationSchemaType } from '@/schemas';
 import { Checkbox, FormControlLabel, FormGroup, Stack, Typography } from '@mui/material';
-import { IdInformationSchemaType } from './IdInformation.schema';
-import { IdInformationProps } from './IdInformation.types';
 
 export type IdInformation = {
   idInformation: IdInformationSchemaType;

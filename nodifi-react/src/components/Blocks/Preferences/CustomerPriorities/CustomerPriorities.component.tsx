@@ -1,8 +1,8 @@
 import { FieldWrapper, PrioritySelector } from '@/components';
 import { CustomerPriorityOptions } from '@/constants';
+import { CustomerPrioritiesSchemaType } from '@/schemas';
 import { Box, FormHelperText, Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
-import { CustomerPrioritiesSchemaType } from './CustomerPriorities.schema';
 
 export const CustomerPriorities = () => {
   const {

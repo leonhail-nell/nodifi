@@ -1,11 +1,11 @@
 import { FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
+import { CitizenshipInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { CitizenshipInformationSchemaType } from './CitizenshipInformation.schema';
 
 export const CitizenshipInformation = () => {
   const {

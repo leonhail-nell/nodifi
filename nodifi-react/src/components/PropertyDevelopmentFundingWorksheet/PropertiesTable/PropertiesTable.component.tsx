@@ -5,8 +5,8 @@ import {
   MAX_MONETARY_VALUE,
   MaskedNumberField,
   PropertiesTableProps,
-  PropertyDevelopmentFundingWorksheetSchemaType,
 } from '@/components';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { DeleteOutlineSharp } from '@mui/icons-material';
 import {

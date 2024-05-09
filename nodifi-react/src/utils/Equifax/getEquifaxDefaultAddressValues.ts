@@ -1,4 +1,4 @@
-import { EquifaxAddressFieldFormSchemaType } from '@/components';
+import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import {
   EquifaxEnumsAddressType,
   EquifaxEnumsFormRequestCountryCodeType,

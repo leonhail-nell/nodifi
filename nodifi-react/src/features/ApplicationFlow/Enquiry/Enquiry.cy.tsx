@@ -1,5 +1,5 @@
-import { Enquiry } from '@/features';
-import { BaseProvider } from '@/providers';
+import { Enquiry } from '@/features/ApplicationFlow/Enquiry/Enquiry.component';
+import { BaseProvider } from '@/providers/BaseProvider';
 import { CommercialEntityDataFactory } from '@/utils/Factories';
 import { CommercialLenderDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/commercialLenderDataFactory';
 import { EnquiryDataFactory } from '@/utils/Factories/data/applicationForms/Enquiry/enquiryDataFactory';

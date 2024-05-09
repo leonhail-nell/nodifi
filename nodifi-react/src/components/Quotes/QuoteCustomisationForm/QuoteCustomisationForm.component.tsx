@@ -1,13 +1,10 @@
+import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
+import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
 import {
-  CurrencyField,
-  FieldWrapper,
-  LayoutGrid,
-  PercentageField,
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
-} from '@/components';
-import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
-import { QuoteFormSchemaType } from '@/pages';
+  QuoteFormSchemaType,
+} from '@/schemas';
 import { Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material';
 import { Controller, FieldErrorsImpl, useFormContext } from 'react-hook-form';
 

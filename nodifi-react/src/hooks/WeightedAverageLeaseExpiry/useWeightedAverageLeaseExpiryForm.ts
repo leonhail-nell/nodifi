@@ -1,12 +1,12 @@
 import {
-  weightedAverageLeaseExpiryCalculatorFormSchema,
-  type WeightedAverageLeaseExpiryCalculatorFormSchemaType,
-} from '@/components';
-import {
   useCreateWeightedAverageLeaseExpiryCalculator,
   useEditWeightedAverageLeaseExpiryCalculator,
   useGetWeightedAverageLeaseExpiryCalculator,
 } from '@/hooks';
+import {
+  weightedAverageLeaseExpiryCalculatorFormSchema,
+  type WeightedAverageLeaseExpiryCalculatorFormSchemaType,
+} from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';

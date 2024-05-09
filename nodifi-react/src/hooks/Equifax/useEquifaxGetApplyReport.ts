@@ -1,5 +1,5 @@
-import { EquifaxReportRequestDetailsSchemaType, EquifaxReportsApplyOptionsSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { EquifaxReportRequestDetailsSchemaType, EquifaxReportsApplyOptionsSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {

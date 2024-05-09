@@ -1,8 +1,7 @@
-import { EquifaxReportRequestDetailsSchema } from '@/components';
-// TODO: this EquifaxReportMethodEnum once the BE part is ready.
-import { BaseDrawer } from '@/components';
+import { BaseDrawer, EquifaxReportRequestDetails } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
+import { EquifaxReportRequestDetailsSchema } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
 import { EquifaxEnumsAddressType } from '@/types/enums';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
@@ -12,7 +11,6 @@ import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { EquifaxReportRequestDetails } from './EquifaxReportRequestDetails.component';
 
 const reportRequestDetailsSchema = z.object({
   reportRequestDetails: EquifaxReportRequestDetailsSchema,

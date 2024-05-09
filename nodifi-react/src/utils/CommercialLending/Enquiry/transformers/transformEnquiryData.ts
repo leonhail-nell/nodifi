@@ -1,4 +1,4 @@
-import { EnquiryFormSchemaType } from '@/pages';
+import { EnquiryFormSchemaType } from '@/schemas';
 
 export const transformEnquiryResponse = (
   data: App.ApplicationForms.Enquiry.Data.Responses.EnquiryData

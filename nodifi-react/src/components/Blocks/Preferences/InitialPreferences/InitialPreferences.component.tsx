@@ -1,12 +1,6 @@
-import {
-  CurrencyField,
-  FieldWrapper,
-  InitialPreferencesSchemaType,
-  LayoutGrid,
-  LayoutGridItem,
-  ToggleButtonField,
-} from '@/components';
+import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { frequencyOptions, loanReasonOptions, settlementOptions, termOptions } from '@/constants';
+import { InitialPreferencesSchemaType } from '@/schemas';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';

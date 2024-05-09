@@ -1,6 +1,6 @@
 import { CheckboxField } from '@/components';
 import { DateFormat } from '@/constants';
-import { CreditPaperWizardSchemaType } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.schema';
+import { CreditPaperWizardSchemaType } from '@/schemas';
 import {
   Divider,
   FormControlLabel,

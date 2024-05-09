@@ -1,5 +1,5 @@
-import { PeriodFormSchemaType } from '@/components/FinancialScorecard/FinancialScorecard.schema';
 import { useHttpClientContext } from '@/providers';
+import { PeriodFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformAnnualisedData = (data?: PeriodFormSchemaType) => {

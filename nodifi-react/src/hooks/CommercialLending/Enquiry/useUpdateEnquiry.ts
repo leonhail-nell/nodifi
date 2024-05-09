@@ -1,5 +1,5 @@
-import { EnquiryFormSchemaType } from '@/pages';
 import { useHttpClientContext } from '@/providers';
+import { EnquiryFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useUpdateEnquiry = (application?: string) => {

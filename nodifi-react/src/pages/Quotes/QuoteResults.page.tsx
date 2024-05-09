@@ -1,7 +1,7 @@
 import { PageContainer, QuoteResults } from '@/components';
 import { BrokerageMethods } from '@/constants';
 import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '@/hooks';
-import { QuoteFormSchemaType, quoteFormSchema } from '@/pages';
+import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
 import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useState } from 'react';

@@ -1,5 +1,5 @@
-import { EquifaxAddressFieldFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import { TypeOfEquifaxReportMethodEnum } from '@/types';
 import {
   TypeOfEquifaxEnumsFormRequestPermissionType,

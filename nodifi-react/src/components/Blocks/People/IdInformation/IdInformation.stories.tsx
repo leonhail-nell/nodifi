@@ -1,10 +1,10 @@
+import { idInformationSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { IdInformation } from './IdInformation.component';
-import { idInformationSchema } from './IdInformation.schema';
 
 const idInformationStorySchema = z.object({
   idInformation: idInformationSchema,

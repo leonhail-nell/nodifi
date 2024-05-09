@@ -1,4 +1,4 @@
-import { SimpleKYCReports, SimpleKYCSplashScreen } from '@/components/SimpleKYC';
+import { SimpleKYCReports, SimpleKYCSplashScreen } from '@/components';
 import { useSimpleKYCContext } from '@/providers';
 
 export const SimpleKYCPage = () => {

@@ -7,16 +7,14 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
-import { idInformationSchema } from '@/components/Blocks/People/IdInformation/IdInformation.schema';
 import { IdInformationDefaultValues } from '@/constants';
-import { useDeleteAddress, useNode, usePersonAddresses, useUpdatePerson } from '@/hooks';
-import { usePerson } from '@/hooks/CommercialLending/Discovery/usePerson';
+import { useDeleteAddress, useNode, usePerson, usePersonAddresses, useUpdatePerson } from '@/hooks';
 import { useNotifications } from '@/providers';
+import { EditPersonDetailsSchemaType, editPersonDetailsSchema, idInformationSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { EditPersonDetailsSchemaType, editPersonDetailsSchema } from './editPersonDetails.schema';
 
 export const EditPersonDetailsPage = () => {
   const navigate = useNavigate();

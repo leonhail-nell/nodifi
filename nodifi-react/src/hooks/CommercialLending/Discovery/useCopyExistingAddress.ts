@@ -1,5 +1,5 @@
-import { CopyExistingAddressDrawerSchemaType } from '@/components/Blocks/People/AddressHistory/CopyExistingAddressDrawer/CopyExistingAddressDrawer.schema';
 import { useHttpClientContext } from '@/providers';
+import { CopyExistingAddressDrawerSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 interface CopyExistingAddressParams {

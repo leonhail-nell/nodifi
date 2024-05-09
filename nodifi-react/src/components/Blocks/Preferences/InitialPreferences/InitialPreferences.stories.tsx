@@ -1,4 +1,5 @@
-import { InitialPreferences, initialPreferencesFormSchema } from '@/components';
+import { InitialPreferences } from '@/components';
+import { initialPreferencesFormSchema } from '@/schemas';
 import { NodifiEnumValuesAppLoanType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@mui/material';

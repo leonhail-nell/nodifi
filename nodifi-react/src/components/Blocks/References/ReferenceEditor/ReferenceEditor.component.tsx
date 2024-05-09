@@ -1,10 +1,10 @@
 import { FieldWrapper, LayoutGrid, LayoutGridItem, ReferenceEditorProps } from '@/components';
 import { RelationshipOptions } from '@/constants';
+import { ReferenceEditorSchemaType } from '@/schemas';
 import { NodifiEnumValuesRelationship } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { ReferenceEditorSchemaType } from './ReferenceEditor.schema';
 
 export type ReferenceEditor = {
   referenceEditor: ReferenceEditorSchemaType;

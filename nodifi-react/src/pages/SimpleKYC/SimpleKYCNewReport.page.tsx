@@ -1,8 +1,14 @@
-import { PageContainer, PageLoader, SearchField, Steps } from '@/components';
-import { SimpleKYCLoadingScreen, SimpleKYCReportOptions } from '@/components/SimpleKYC';
+import {
+  PageContainer,
+  PageLoader,
+  SearchField,
+  SimpleKYCLoadingScreen,
+  SimpleKYCReportOptions,
+  Steps,
+} from '@/components';
 import { LoadingStatus, ReportOptions, SortOrder, TypeOfReportOptions, TypeOfSortOrder } from '@/constants';
 import { useGenerateSimpleKYC, useGetIndividualSimpleKYC, useSimpleKYCSearch } from '@/hooks';
-import { SimpleKYSearchCData } from '@/pages/SimpleKYC';
+import { SimpleKYSearchCData } from '@/pages';
 import { useSimpleKYCContext } from '@/providers';
 import { ArrowDownward, ArrowUpward, ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { TabContext, TabList, TabPanel } from '@mui/lab';

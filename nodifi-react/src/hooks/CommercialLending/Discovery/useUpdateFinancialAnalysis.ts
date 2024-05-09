@@ -1,5 +1,5 @@
-import { EditFinancialAnalysisSchemaType } from '@/components/Blocks/CommercialLending/Discovery/FinancialAnalysis/Profitability/EditFinancialAnalysis.schema';
 import { useHttpClientContext } from '@/providers';
+import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import {
   CalculatorsFinancialScorecardsEnumsCashFlowChart,
   CalculatorsFinancialScorecardsEnumsFundingAndServicingChart,

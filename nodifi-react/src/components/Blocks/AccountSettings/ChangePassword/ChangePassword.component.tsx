@@ -1,10 +1,5 @@
-import {
-  ChangePasswordRequirements,
-  ChangePasswordSchemaType,
-  FieldWrapper,
-  LayoutGrid,
-  changePasswordSchema,
-} from '@/components';
+import { ChangePasswordRequirements, FieldWrapper, LayoutGrid } from '@/components';
+import { ChangePasswordSchemaType, changePasswordSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoadingButton } from '@mui/lab';
 import { Box, Stack, TextField, Typography } from '@mui/material';

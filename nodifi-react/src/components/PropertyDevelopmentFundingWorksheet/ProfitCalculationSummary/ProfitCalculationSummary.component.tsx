@@ -1,8 +1,5 @@
-import {
-  CalculatorTableContainer,
-  ProfitCalculationSummaryProps,
-  PropertyDevelopmentFundingWorksheetSchemaType,
-} from '@/components';
+import { CalculatorTableContainer, ProfitCalculationSummaryProps } from '@/components';
+import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Stack, Table, TableBody, TableCell, TableHead, TableRow, Typography, styled } from '@mui/material';
 import { ReactNode } from 'react';

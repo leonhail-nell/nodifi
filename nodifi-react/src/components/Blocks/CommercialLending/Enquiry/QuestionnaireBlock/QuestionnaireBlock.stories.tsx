@@ -1,8 +1,8 @@
+import { QuestionnaireBlock } from '@/components';
+import { QuestionnaireBlockSchemaType, questionnaireBlockSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { QuestionnaireBlock } from './QuestionnaireBlock.component';
-import { QuestionnaireBlockSchemaType, questionnaireBlockSchema } from './QuestionnaireBlock.schema';
 
 const meta = {
   title: 'Components/Blocks/Commercial Lending/Enquiry/Questionnaire Block',

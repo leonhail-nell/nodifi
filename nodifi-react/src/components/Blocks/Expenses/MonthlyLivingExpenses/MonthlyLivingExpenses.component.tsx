@@ -7,12 +7,12 @@ import {
   UtilitiesAndCommunicationExpenses,
   VehicleRunningCostExpenses,
 } from '@/components';
+import { ExpensesSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Divider, Stack } from '@mui/material';
 import currency from 'currency.js';
 import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { ExpensesSchemaType } from '../Expenses.schema';
 
 export const MonthlyLivingExpenses = ({ hideHeaderTotal = false }: { hideHeaderTotal?: boolean }) => {
   const methods = useFormContext<ExpensesSchemaType>();

@@ -1,5 +1,5 @@
-import { StatementOfPositionFormSchemaType } from '@/components';
 import { useHttpClientContext } from '@/providers';
+import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { transformStatementOfPosition } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 

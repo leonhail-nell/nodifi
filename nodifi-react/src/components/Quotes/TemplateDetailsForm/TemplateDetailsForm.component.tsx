@@ -1,4 +1,5 @@
-import { FieldWrapper, LayoutGrid, TemplateDetailsFormSchemaType } from '@/components';
+import { FieldWrapper, LayoutGrid } from '@/components';
+import { TemplateDetailsFormSchemaType } from '@/schemas';
 import { TextField } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

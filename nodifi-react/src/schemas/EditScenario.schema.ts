@@ -1,4 +1,4 @@
-import { addressFieldFormSchema } from '@/components';
+import { addressFieldFormSchema } from '@/schemas';
 import {
   EnumsCommercialLendingAnzsicDescription,
   EnumsCommercialLendingDebtServicingMethod,
@@ -7,7 +7,7 @@ import {
 } from '@/types/enums';
 import { z } from 'zod';
 
-export const commercialEntitySchema = z.object({
+export const scenarioCommercialEntitySchema = z.object({
   id: z.string(),
   entityType: z.nativeEnum(NodifiEnumKindsBusiness).nullable(),
   abn: z.string().or(z.literal('')),
@@ -22,7 +22,7 @@ export const commercialEntitySchema = z.object({
   businessNotes: z.string(),
 });
 
-export const facilitySchema = z.object({
+export const scenarioFacilitySchema = z.object({
   key: z.string(),
   product: z.nativeEnum(EnumsCommercialLendingProduct).or(z.null()),
   lender: z.string().nullable(),
@@ -33,20 +33,20 @@ export const facilitySchema = z.object({
   securedBy: z.array(z.string()),
 });
 
-export const securitySchema = z.object({
+export const scenarioSecuritySchema = z.object({
   key: z.string(),
   description: z.string(),
 });
 
 export const commercialScenarioEntitySchema = z.object({
   id: z.string(),
-  business: commercialEntitySchema,
+  business: scenarioCommercialEntitySchema,
   existingLending: z.string(),
   existingRepayment: z.string(),
   proposedLending: z.string(),
   proposedRepayment: z.string(),
-  facilities: z.array(facilitySchema),
-  securities: z.array(securitySchema),
+  facilities: z.array(scenarioFacilitySchema),
+  securities: z.array(scenarioSecuritySchema),
 });
 
 export const scenarioSchema = z.object({
@@ -63,9 +63,9 @@ export const scenarioSchema = z.object({
   selectServicingScorecard: z.array(z.string()),
 });
 
-export type FacilitySchemaType = z.infer<typeof facilitySchema>;
+export type ScenarioFacilitySchemaType = z.infer<typeof scenarioFacilitySchema>;
 export type ScenarioSchemaType = z.infer<typeof scenarioSchema>;
-export type CommercialEntitySchemaType = z.infer<typeof commercialEntitySchema>;
+export type ScenarioCommercialEntitySchemaType = z.infer<typeof scenarioCommercialEntitySchema>;
 export type ScenarioSchemaEntityType = z.infer<typeof commercialScenarioEntitySchema>;
 
 export const editScenarioSchema = z.object({

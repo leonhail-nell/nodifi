@@ -1,5 +1,5 @@
+import { ExpensesSchemaType } from '@/schemas';
 import { FieldPath } from 'react-hook-form';
-import { ExpensesSchemaType } from '../../Expenses.schema';
 
 export interface ExpenseItemProps {
   title: string;

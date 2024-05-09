@@ -1,5 +1,5 @@
 import { FieldWrapper, IncrementorField, LayoutGrid } from '@/components';
-import { ServiceabilityCalculatorSchemaType } from '@/features';
+import { ServiceabilityCalculatorSchemaType } from '@/schemas';
 import {
   EnumsAuState,
   NodifiServiceabilityEnumRelationshipStatus,

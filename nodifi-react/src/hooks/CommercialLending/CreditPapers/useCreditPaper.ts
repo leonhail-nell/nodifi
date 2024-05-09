@@ -1,5 +1,5 @@
-import { CreditPaperWizardSchemaType } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.schema';
 import { useHttpClientContext } from '@/providers';
+import { CreditPaperWizardSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (

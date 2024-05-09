@@ -1,9 +1,9 @@
-import { additionalInformationSchema } from '@/components/Blocks/Securities/AdditionalInformation';
-import { purchasePriceSchema } from '@/components/Blocks/Securities/PurchasePrice';
-import { securityDetailsSchema } from '@/components/Blocks/Securities/SecurityDetails';
-import { vendorDetailsSchema } from '@/components/Blocks/Securities/VendorDetails';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import { z } from 'zod';
+import { additionalInformationSchema } from './AdditionalInformation.schema';
+import { purchasePriceSchema } from './PurchasePrice.schema';
+import { securityDetailsSchema } from './SecurityDetails.schema';
+import { vendorDetailsSchema } from './VendorDetails.schema';
 
 export const securitiesEditFormSchema = z.discriminatedUnion('parentKindId', [
   z.object({

@@ -1,4 +1,5 @@
-import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, PersonalDetailsSchemaType } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
+import { PersonalDetailsSchemaType } from '@/schemas';
 import { Stack, TextField } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 

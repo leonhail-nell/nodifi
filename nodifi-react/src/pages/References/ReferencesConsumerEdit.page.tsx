@@ -8,9 +8,9 @@ import {
   PageTitle,
   ReferenceEditor,
 } from '@/components';
-import { ReferenceEditorSchemaType } from '@/components/Blocks/References/ReferenceEditor/ReferenceEditor.schema';
 import { Modal } from '@/constants';
 import { useModal, useReference } from '@/hooks';
+import { ReferenceEditorSchemaType } from '@/schemas';
 import { DeleteForever } from '@mui/icons-material';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';

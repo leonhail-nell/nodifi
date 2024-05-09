@@ -8,8 +8,8 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { ExpensesSchemaType } from '@/components/Blocks/Expenses/Expenses.schema';
 import { useExpenses } from '@/hooks';
+import { ExpensesSchemaType } from '@/schemas';
 import { Map } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';

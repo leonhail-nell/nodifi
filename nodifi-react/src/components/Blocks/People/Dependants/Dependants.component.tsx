@@ -1,9 +1,9 @@
 import { FieldWrapper, MaskedNumberField } from '@/components/Forms';
 import { LayoutGrid } from '@/components/common';
+import { DependantsSchemaType } from '@/schemas';
 import { Stack, Typography } from '@mui/material';
 import { useEffect } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { DependantsSchemaType } from './Dependants.schema';
 
 export type Dependants = {
   dependants: DependantsSchemaType;

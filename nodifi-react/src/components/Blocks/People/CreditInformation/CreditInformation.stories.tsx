@@ -1,9 +1,9 @@
 import { CreditInformation } from '@/components';
+import { creditInformationSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { creditInformationSchema } from './CreditInformation.schema';
 
 const creditInformationStorySchema = z.object({
   creditInformation: creditInformationSchema,

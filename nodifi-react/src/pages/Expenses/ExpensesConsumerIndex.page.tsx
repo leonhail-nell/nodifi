@@ -8,7 +8,7 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { ExpensesSchemaType } from '@/components/Blocks/Expenses/Expenses.schema';
+import { ExpensesSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 import { blue } from '@mui/material/colors';

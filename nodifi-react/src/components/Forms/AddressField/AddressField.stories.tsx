@@ -1,4 +1,5 @@
-import { AddressField, AddressFieldFormSchemaType } from '@/components';
+import { AddressField } from '@/components';
+import { AddressFieldFormSchemaType, addressFieldFormSchema } from '@/schemas';
 import { AutocompleteAddressFactory } from '@/utils/Factories';
 import { SimpleAddressFactory } from '@/utils/Factories/data/addressSearch/simpleAddressFactory';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -6,7 +7,6 @@ import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { FormProvider, useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { addressFieldFormSchema } from '../AddressField/AddressField.schema';
 
 const addressStorySchema = z.object({
   address: addressFieldFormSchema,

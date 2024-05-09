@@ -1,10 +1,9 @@
-import { statementOfPositionFormSchema } from '@/components/StatementOfPosition/StatementOfPosition.schema';
 import {
   useCreateStatementOfPositionCalculator,
   useEditStatementOfPositionCalculator,
   useGetStatementOfPositionCalculator,
 } from '@/hooks';
-import { partySchema } from '@/schemas';
+import { partySchema, statementOfPositionFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';

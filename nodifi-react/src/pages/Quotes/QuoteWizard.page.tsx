@@ -10,15 +10,19 @@ import {
   QuoteCustomisationForm,
   QuoteResults,
   Steps,
+} from '@/components';
+import { BrokerageMethods, DateFormat } from '@/constants';
+import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '@/hooks';
+import { QuoteWizardStepper, QuoteWizardSteps } from '@/pages';
+import {
+  QuoteFormSchemaType,
   applicantSituationFormCommercialSchema,
   applicantSituationFormSchema,
   assetInformationFormSchema,
   loanRequirementsFormSchema,
   quoteCustomisationFormSchema,
-} from '@/components';
-import { BrokerageMethods, DateFormat } from '@/constants';
-import { useCreateQuote, useGenerateQuotePdf, useRunQuote, useStepper } from '@/hooks';
-import { QuoteFormSchemaType, QuoteWizardStepper, QuoteWizardSteps, quoteFormSchema } from '@/pages';
+  quoteFormSchema,
+} from '@/schemas';
 import { transformQuoteForMutation } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Button, Stack, Typography } from '@mui/material';

@@ -1,6 +1,7 @@
-import { BaseDrawer, EquifaxReportsApplyOptions, EquifaxReportsApplyOptionsSchema } from '@/components';
+import { BaseDrawer, EquifaxReportsApplyOptions } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
+import { EquifaxReportsApplyOptionsSchema } from '@/schemas';
 import { EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Typography } from '@mui/material';

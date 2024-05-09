@@ -1,6 +1,6 @@
 import { CheckboxField, FieldWrapper } from '@/components';
 import { useScenarios } from '@/hooks';
-import { CreditPaperWizardSchemaType } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.schema';
+import { CreditPaperWizardSchemaType } from '@/schemas';
 import { Autocomplete, Divider, FormControlLabel, Stack, TextField, Typography } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
