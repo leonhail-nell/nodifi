@@ -41,12 +41,15 @@ class ScoreSeekerData extends Data
                 PermissionType::CommercialConsumer => CommercialAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
                 PermissionType::ConsumerCommercial => ConsumerAccountType::from($equifax->form_request['accountTypeCode'] ?? ''),
             },
-            enquiryAmount: Money::make($equifax->form_request['enquiryAmount']),
-            fileNumber: (string) $equifax->form_request['fileNumber'] ?? '',
+            enquiryAmount: Money::make($equifax->form_request['enquiryAmount'] ?? null),
+            fileNumber: $equifax->form_request['fileNumber'] ?? '',
             user: $equifax->user->username,
             dateCreated: $equifax->created_at,
             scorecard: ScorecardData::from($equifax->response),
-            fullName: Str::of("{$equifax->form_request['firstGivenName']} {$equifax->form_request['familyName']}")->squish()->toString(),
+            fullName: Str::of(vsprintf('%s %s', [
+                $equifax->form_request['firstGivenName'] ?? '',
+                $equifax->form_request['familyName'] ?? '',
+            ]))->squish()->toString(),
             currentAddress: (string) FullAddress::from($equifax->form_request['currentAddress'] ?? []),
         );
     }

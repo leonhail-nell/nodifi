@@ -80,7 +80,7 @@ it('returns specific equifax report data for enabled user', function () {
             'permissionType' => PermissionType::ConsumerCommercial->value,
             'accountType' => ConsumerAccountTypeCode::BuyNowPayLaterFacility->value,
             'enquiryAmount' => 1500,
-            'fileNumber' => 12345,
+            'fileNumber' => '12345',
         ],
     ]);
 

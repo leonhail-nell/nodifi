@@ -61,3 +61,23 @@ it('returns the completed score seeker data correctly', function () {
         ->fullName->toBe('John Equi Fox')
         ->currentAddress->toBe('12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011');
 });
+
+it('returns score seeker data if values are missing from form request', function () {
+    $report = EquifaxReport::factory()->create([
+        'id' => '896943654378926080',
+        'equifax_id' => '6461-4102-7247',
+        'status' => Status::Complete,
+        'form_request' => [
+            'reportType' => ScoreSeekerReportType::Behavioural->value,
+            'permissionType' => PermissionType::ConsumerCommercial->value,
+        ],
+    ]);
+
+    expect(ScoreSeekerData::from($report))
+        ->fullName->toBeEmpty()
+        ->currentAddress->toBeEmpty()
+        ->fileNumber->toBeEmpty()
+        ->reportType->toBe(ScoreSeekerReportType::Behavioural)
+        ->accountType->code->toBeNull()
+        ->enquiryAmount->toFloat()->toBe(0.0);
+});
