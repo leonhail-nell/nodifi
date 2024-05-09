@@ -37,6 +37,9 @@ spec:
               value: {{ .Values.tenantName | default "app" }}
             - name: REVIEW_TENANT_DOMAIN
               value: {{ .Values.tenantDomain | default "nodifi.local" }}
+          resources:
+            requests:
+              memory: '1G'
       {{- end }}
       containers:
         - name: {{ include "nodifi.instanceName" . }}-web
@@ -84,4 +87,4 @@ spec:
               value: {{ .Values.tenantProtocol | default "https" }}
           resources:
             requests:
-              memory: '2G'
+              memory: '1G'
