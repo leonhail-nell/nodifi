@@ -17,10 +17,10 @@
 				<h4>Summary</h4>
 				<p>
 					message: {{ $body['data']['error_message'] ?? 'N/A'  }}<br>
-					tenant: {{ $body['data']['domain'] }}
+					tenant: {{ $body['data']['domain'] ?? '' }}
 				</p>
 				
-				@if($body['data']['app_id'])
+				@if(isset($body['data']['app_id']))
 					<h4>Application</h4>
 					<p>
 						id: {{ $body['data']['app_id'] }}<br>

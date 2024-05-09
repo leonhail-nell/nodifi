@@ -116,6 +116,8 @@ class AppServiceProvider extends ServiceProvider
                 $data['error'] = $event->exception->getMessage();
             }
 
+            $data['domain'] = getCurrentTenantDomain();
+
             $env = ucfirst(config('app.env'));
             if ($env == 'Production' || $env == 'Dev') {
                 $body = json_decode($event->job->getRawBody());
@@ -172,7 +174,6 @@ class AppServiceProvider extends ServiceProvider
 
         if (is_array($data->data) && isset($data->data[0])) {
             return [
-                'domain' => getCurrentTenantDomain(),
                 'app_id' => $data->data[0]->flowStatus->application->id,
                 'app_guid' => $data->data[0]->flowStatus->application->guid,
                 'app_owner_id' => $data->data[0]->flowStatus->application->owner_user_id,
@@ -186,7 +187,6 @@ class AppServiceProvider extends ServiceProvider
         }
 
         return [
-            'domain' => getCurrentTenantDomain(),
             'error_message' => $event->exception->getMessage(),
         ];
     }
