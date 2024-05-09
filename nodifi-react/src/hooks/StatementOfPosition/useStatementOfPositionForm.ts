@@ -7,6 +7,7 @@ import {
 import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -76,16 +77,25 @@ export const useStatementOfPositionForm = () => {
     mode: 'onChange',
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
 
   const store = useCallback(
     () =>
       handleSubmit((data) => {
+        if (data.input.parties.length < 1) {
+          setError(
+            'input.parties',
+            { type: 'custom', message: t('autocomplete.parties', { ns: 'fields' }) },
+            { shouldFocus: true }
+          );
+          return;
+        }
+
         calculator
           ? editCalculatorMutation({ application, calculator, data }, { onSuccess: () => navigate('../../../') })
           : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
       })(),
-    [createCalculatorMutation, editCalculatorMutation, application, calculator, navigate, handleSubmit]
+    [createCalculatorMutation, editCalculatorMutation, application, calculator, navigate, handleSubmit, setError]
   );
 
   return { methods, store };

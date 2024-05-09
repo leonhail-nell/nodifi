@@ -1,1 +1,0 @@
-{"status":"error","message":["The calculator name field is required."],"fields":["calculatorName","developmentCosts.gst.contributions","developmentCosts.gst.totalCost","developmentCosts.capitalisedInterest.contributions","developmentCosts.capitalisedInterest.totalCost","properties.0.index","properties.0.unitValue"]}

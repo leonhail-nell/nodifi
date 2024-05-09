@@ -4,6 +4,7 @@ import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { endOfQuarter, format } from 'date-fns';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -71,16 +72,25 @@ export const useBusinessActivityStatementForm = () => {
     mode: 'onChange',
   });
 
-  const { handleSubmit, getValues } = methods;
+  const { handleSubmit, getValues, setError } = methods;
 
   const store = useCallback(
     () =>
       handleSubmit((data) => {
+        if (!data.input.selectedBusiness) {
+          setError(
+            'input.selectedBusiness',
+            { type: 'custom', message: t('autocomplete.business', { ns: 'fields' }) },
+            { shouldFocus: true }
+          );
+          return;
+        }
+
         calculator
           ? editCalculatorMutation({ application, calculator, data }, { onSuccess: () => navigate('../../../') })
           : createCalculatorMutation({ application, data }, { onSuccess: () => navigate('../../../') });
       })(),
-    [createCalculatorMutation, editCalculatorMutation, application, calculator, navigate, handleSubmit]
+    [createCalculatorMutation, editCalculatorMutation, application, calculator, navigate, handleSubmit, setError]
   );
 
   return { methods, store, getValues };

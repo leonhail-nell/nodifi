@@ -49,28 +49,32 @@ it('returns a download response', function () {
     message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
 );
 
-it('validates bas input data', function ($payload, $fields) {
+it('validates bas input data', function () {
     Passport::actingAs($this->resolveActor('user'));
 
-    $this
-        ->postJson(route('api.v2.calculators.business-activity-statement.download'), $payload)
-        ->assertBadRequest()
-        ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
-})->with([
-    'Bad characters' => [
+    $this->postJson(
+        route('api.v2.calculators.business-activity-statement.download'),
         [
             'fiscalQuarters' => [
                 [
-                    'endDate' => '2022-06-30',
+                    'endDate' => '2sdsa0',
                     'totalSalesExGst' => 'abc',
-                    'gstOnSales' => '10000',
-                    'totalPurchasesExGst' => '50000',
-                    'gstOnPurchases' => '5000',
-                    'adjustments' => '10000',
-                    'salariesAndWages' => '12000',
+                    'gstOnSales' => '1aa000',
+                    'totalPurchasesExGst' => '500d00',
+                    'gstOnPurchases' => '50xx00',
+                    'adjustments' => '100sda00',
+                    'salariesAndWages' => '11d2000',
                 ],
             ],
-        ],
-        ['fiscalQuarters.0.totalSalesExGst'],
-    ],
-]);
+        ]
+    )->assertBadRequest()
+        ->assertValidationFields(
+            'fiscalQuarters.0.endDate',
+            'fiscalQuarters.0.totalSalesExGst',
+            'fiscalQuarters.0.gstOnSales',
+            'fiscalQuarters.0.totalPurchasesExGst',
+            'fiscalQuarters.0.gstOnPurchases',
+            'fiscalQuarters.0.adjustments',
+            'fiscalQuarters.0.salariesAndWages',
+        );
+});

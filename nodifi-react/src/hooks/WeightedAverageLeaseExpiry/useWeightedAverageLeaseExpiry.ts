@@ -9,6 +9,5 @@ export const useWeightedAverageLeaseExpiry = (data?: { input: WeightedAverageLea
     queryKey: ['useWeightedAverageLeaseExpiry', data?.input],
     queryFn: () => client.post('calculators/weighted-average-lease-expiry', data?.input),
     keepPreviousData: true,
-    enabled: !!data?.input?.name,
   });
 };

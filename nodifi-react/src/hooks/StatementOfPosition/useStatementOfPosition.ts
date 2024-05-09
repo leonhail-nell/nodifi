@@ -11,7 +11,6 @@ export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSc
     queryFn: () => {
       return client.post('calculators/statement-of-position', transformStatementOfPosition(data));
     },
-    enabled: !!data?.input?.description,
     keepPreviousData: true,
   });
 };

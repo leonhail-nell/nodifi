@@ -24,11 +24,11 @@ class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
     {
         return [
             'name' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'description' => [
-                'required',
+                'nullable',
                 'string',
             ],
             'assets' => [

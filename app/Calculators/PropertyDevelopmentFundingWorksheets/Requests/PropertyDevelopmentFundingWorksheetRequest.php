@@ -18,7 +18,6 @@ class PropertyDevelopmentFundingWorksheetRequest extends FormRequest implements 
             'calculatorName' => [
                 'nullable',
                 'string',
-                'required',
             ],
             'description' => [
                 'nullable',

@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\Calculators;
-
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -49,20 +47,48 @@ describe('Calculate BAS Endpoint', function () {
             ->tap(fn ($response) => expect($response)->toMatchSnapshot());
     });
 
-    it('validates bas input data', function ($payload, $fields) {
+    it('validates bas input data', function () {
         Passport::actingAs($this->resolveActor('user'));
 
-        $this
-            ->postJson(route('api.v2.calculators.business-activity-statement'), $payload)
-            ->assertBadRequest()
-            ->tap(fn ($response) => $this->assertEqualsCanonicalizing($fields, $response->json()['fields']));
-    })->with([
-        'Bad characters' => [
+        $this->postJson(
+            route('api.v2.calculators.business-activity-statement'),
             [
                 'fiscalQuarters' => [
                     [
-                        'endDate' => '2022-06-30',
+                        'endDate' => '2sdsa0',
                         'totalSalesExGst' => 'abc',
+                        'gstOnSales' => '1aa000',
+                        'totalPurchasesExGst' => '500d00',
+                        'gstOnPurchases' => '50xx00',
+                        'adjustments' => '100sda00',
+                        'salariesAndWages' => '11d2000',
+                    ],
+                ],
+            ])
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'fiscalQuarters.0.endDate',
+                'fiscalQuarters.0.totalSalesExGst',
+                'fiscalQuarters.0.gstOnSales',
+                'fiscalQuarters.0.totalPurchasesExGst',
+                'fiscalQuarters.0.gstOnPurchases',
+                'fiscalQuarters.0.adjustments',
+                'fiscalQuarters.0.salariesAndWages',
+            );
+    });
+
+    it('handles an empty name and description', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        $this->postJson(
+            route('api.v2.calculators.business-activity-statement'),
+            [
+                'name' => '',
+                'description' => '',
+                'fiscalQuarters' => [
+                    [
+                        'endDate' => '2022-06-30',
+                        'totalSalesExGst' => '100000',
                         'gstOnSales' => '10000',
                         'totalPurchasesExGst' => '50000',
                         'gstOnPurchases' => '5000',
@@ -70,8 +96,8 @@ describe('Calculate BAS Endpoint', function () {
                         'salariesAndWages' => '12000',
                     ],
                 ],
-            ],
-            ['fiscalQuarters.0.totalSalesExGst'],
-        ],
-    ]);
+            ])
+            ->assertOk()
+            ->tap(fn ($response) => expect($response)->toMatchSnapshot());
+    });
 });

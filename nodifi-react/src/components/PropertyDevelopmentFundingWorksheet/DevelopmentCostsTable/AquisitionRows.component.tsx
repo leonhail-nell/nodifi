@@ -31,7 +31,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.landValuation.totalCost`}
                 name={`input.developmentCosts.acquisition.landValuation.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -49,7 +49,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.landValuation.contributions`}
                 name={`input.developmentCosts.acquisition.landValuation.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -76,7 +76,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.acquisitionCosts.totalCost`}
                 name={`input.developmentCosts.acquisition.acquisitionCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -94,7 +94,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.acquisitionCosts.contributions`}
                 name={`input.developmentCosts.acquisition.acquisitionCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -121,7 +121,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.approvalCosts.totalCost`}
                 name={`input.developmentCosts.acquisition.approvalCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -139,7 +139,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.approvalCosts.contributions`}
                 name={`input.developmentCosts.acquisition.approvalCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -166,7 +166,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.otherCosts.totalCost`}
                 name={`input.developmentCosts.acquisition.otherCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -184,7 +184,7 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 control={control}
                 id={`input.developmentCosts.acquisition.otherCosts.contributions`}
                 name={`input.developmentCosts.acquisition.otherCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />

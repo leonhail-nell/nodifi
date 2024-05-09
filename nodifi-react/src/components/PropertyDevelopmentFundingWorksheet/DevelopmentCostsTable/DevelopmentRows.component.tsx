@@ -31,7 +31,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.constructionCosts.totalCost`}
                 name={`input.developmentCosts.development.constructionCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -49,7 +49,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.constructionCosts.contributions`}
                 name={`input.developmentCosts.development.constructionCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -77,7 +77,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.contingency.totalCost`}
                 name={`input.developmentCosts.development.contingency.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -95,7 +95,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.contingency.contributions`}
                 name={`input.developmentCosts.development.contingency.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -123,7 +123,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.councilFees.totalCost`}
                 name={`input.developmentCosts.development.councilFees.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -141,7 +141,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.councilFees.contributions`}
                 name={`input.developmentCosts.development.councilFees.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -169,7 +169,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.statutoryCosts.totalCost`}
                 name={`input.developmentCosts.development.statutoryCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -187,7 +187,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.statutoryCosts.contributions`}
                 name={`input.developmentCosts.development.statutoryCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -215,7 +215,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.consultants.totalCost`}
                 name={`input.developmentCosts.development.consultants.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -233,7 +233,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.consultants.contributions`}
                 name={`input.developmentCosts.development.consultants.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -261,7 +261,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.strataCosts.totalCost`}
                 name={`input.developmentCosts.development.strataCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -279,7 +279,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.strataCosts.contributions`}
                 name={`input.developmentCosts.development.strataCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -307,7 +307,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.managementFees.totalCost`}
                 name={`input.developmentCosts.development.managementFees.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -325,7 +325,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.managementFees.contributions`}
                 name={`input.developmentCosts.development.managementFees.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -353,7 +353,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.marketing.totalCost`}
                 name={`input.developmentCosts.development.marketing.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -371,7 +371,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.marketing.contributions`}
                 name={`input.developmentCosts.development.marketing.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -399,7 +399,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.sellingCosts.totalCost`}
                 name={`input.developmentCosts.development.sellingCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -417,7 +417,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.sellingCosts.contributions`}
                 name={`input.developmentCosts.development.sellingCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -445,7 +445,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.financingCosts.totalCost`}
                 name={`input.developmentCosts.development.financingCosts.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -463,7 +463,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.financingCosts.contributions`}
                 name={`input.developmentCosts.development.financingCosts.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -491,7 +491,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.openSpaceFees.totalCost`}
                 name={`input.developmentCosts.development.openSpaceFees.totalCost`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />
@@ -509,7 +509,7 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 control={control}
                 id={`input.developmentCosts.development.openSpaceFees.contributions`}
                 name={`input.developmentCosts.development.openSpaceFees.contributions`}
-                placeholder={''}
+                placeholder={'0'}
                 error={error}
                 maxValue={MAX_MONETARY_VALUE}
               />

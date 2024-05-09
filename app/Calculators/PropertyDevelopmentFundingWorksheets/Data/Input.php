@@ -15,7 +15,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class Input extends CalculatorInput
 {
     public function __construct(
-        public string $calculatorName,
+        public ?string $calculatorName,
         public ?string $address,
         public ?string $description,
         public float $sellingPercentage,

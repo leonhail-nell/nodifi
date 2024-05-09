@@ -44,8 +44,8 @@ export const propertyDevelopmentFundingWorksheetFormSchema = z.object({
     gst: individualCost,
     capitalisedInterest: individualCost,
   }),
-  sellingPercentage: z.string(),
-  totalPresales: z.string().transform(removeNonNumeric),
+  sellingPercentage: z.string().transform(emptyStringToZero),
+  totalPresales: z.string().transform(removeNonNumeric).transform(emptyStringToZero),
 });
 
 export type IndividualCostSchemaType = z.infer<typeof individualCost>;

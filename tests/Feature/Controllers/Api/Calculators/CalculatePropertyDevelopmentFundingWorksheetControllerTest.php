@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Feature\Controllers\Api\Calculators;
-
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -140,6 +138,13 @@ describe('Calculate Property Development Funding Worksheet Endpoint', function (
             ]
         )
             ->assertBadRequest()
-            ->tap(fn ($response) => expect($response)->toMatchSnapshot());
+            ->assertValidationFields(
+                'developmentCosts.capitalisedInterest.contributions',
+                'developmentCosts.capitalisedInterest.totalCost',
+                'developmentCosts.gst.contributions',
+                'developmentCosts.gst.totalCost',
+                'properties.0.index',
+                'properties.0.unitValue',
+            );
     });
 });

@@ -9,6 +9,7 @@ import {
 } from '@/hooks';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -44,11 +45,20 @@ export const useWeightedAverageLeaseExpiryForm = () => {
     mode: 'onChange',
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
 
   const store = useCallback(
     () =>
       handleSubmit((data) => {
+        if (!data.input.selectedBusiness) {
+          setError(
+            'input.selectedBusiness',
+            { type: 'custom', message: t('autocomplete.business', { ns: 'fields' }) },
+            { shouldFocus: true }
+          );
+          return;
+        }
+
         calculator
           ? editWeightedAverageLeaseExpiryMutation(
               { application, calculator, data },
@@ -63,6 +73,7 @@ export const useWeightedAverageLeaseExpiryForm = () => {
       editWeightedAverageLeaseExpiryMutation,
       handleSubmit,
       navigate,
+      setError,
     ]
   );
 

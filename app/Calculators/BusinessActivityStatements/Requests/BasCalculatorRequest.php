@@ -25,6 +25,7 @@ class BasCalculatorRequest extends CalculatorInputRequest implements HasOpenApiS
         return [
             'name' => [
                 'string',
+                'nullable',
                 'max:100',
             ],
             'description' => [

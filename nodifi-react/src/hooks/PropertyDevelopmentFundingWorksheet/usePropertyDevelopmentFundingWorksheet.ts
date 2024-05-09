@@ -38,6 +38,6 @@ export const usePropertyDevelopmentFundingWorksheet = (data?: {
       });
     },
     keepPreviousData: true,
-    enabled: data?.input?.calculatorName !== '' && mapWithIndexAndFilterInvalidRows(data?.input?.properties).length > 0,
+    enabled: mapWithIndexAndFilterInvalidRows(data?.input?.properties).length > 0,
   });
 };

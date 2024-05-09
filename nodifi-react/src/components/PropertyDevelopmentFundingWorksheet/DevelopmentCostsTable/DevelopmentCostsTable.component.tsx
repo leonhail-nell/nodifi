@@ -63,7 +63,7 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       control={control}
                       id={`input.developmentCosts.gst.totalCost`}
                       name={`input.developmentCosts.gst.totalCost`}
-                      placeholder={''}
+                      placeholder={'0'}
                       error={error}
                       maxValue={MAX_MONETARY_VALUE}
                     />
@@ -81,7 +81,7 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       control={control}
                       id={`input.developmentCosts.gst.contributions`}
                       name={`input.developmentCosts.gst.contributions`}
-                      placeholder={''}
+                      placeholder={'0'}
                       error={error}
                       maxValue={MAX_MONETARY_VALUE}
                     />
@@ -109,7 +109,7 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       control={control}
                       id={`input.developmentCosts.capitalisedInterest.totalCost`}
                       name={`input.developmentCosts.capitalisedInterest.totalCost`}
-                      placeholder={''}
+                      placeholder={'0'}
                       error={error}
                       maxValue={MAX_MONETARY_VALUE}
                     />
@@ -127,7 +127,7 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       control={control}
                       id={`input.developmentCosts.capitalisedInterest.contributions`}
                       name={`input.developmentCosts.capitalisedInterest.contributions`}
-                      placeholder={''}
+                      placeholder={'0'}
                       error={error}
                       maxValue={MAX_MONETARY_VALUE}
                     />

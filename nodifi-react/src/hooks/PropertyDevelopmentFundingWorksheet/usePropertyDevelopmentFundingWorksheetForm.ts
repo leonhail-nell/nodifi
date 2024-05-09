@@ -7,6 +7,7 @@ import {
 import { partySchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -45,79 +46,79 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
         developmentCosts: {
           acquisition: {
             landValuation: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             acquisitionCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             approvalCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             otherCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
           },
           development: {
             constructionCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             contingency: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             councilFees: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             statutoryCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             consultants: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             strataCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             managementFees: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             marketing: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             sellingCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             financingCosts: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
             openSpaceFees: {
-              totalCost: '0',
-              contributions: '0',
+              totalCost: '',
+              contributions: '',
             },
           },
           gst: {
-            totalCost: '0',
-            contributions: '0',
+            totalCost: '',
+            contributions: '',
           },
           capitalisedInterest: {
-            totalCost: '0',
-            contributions: '0',
+            totalCost: '',
+            contributions: '',
           },
         },
-        sellingPercentage: '0',
-        totalPresales: '0',
+        sellingPercentage: '',
+        totalPresales: '',
       },
     },
     ...(isSuccess && data
@@ -136,11 +137,20 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
     mode: 'onChange',
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, setError } = methods;
 
   const store = useCallback(
     () =>
       handleSubmit((data) => {
+        if (!data.input.selectedBusiness) {
+          setError(
+            'input.selectedBusiness',
+            { type: 'custom', message: t('autocomplete.business', { ns: 'fields' }) },
+            { shouldFocus: true }
+          );
+          return;
+        }
+
         calculator
           ? editPropertyDevelopmentFundingWorksheetMutation(
               { application, calculator, data },
@@ -158,6 +168,7 @@ export const usePropertyDevelopmentFundingWorksheetForm = () => {
       editPropertyDevelopmentFundingWorksheetMutation,
       handleSubmit,
       navigate,
+      setError,
     ]
   );
 

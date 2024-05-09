@@ -43,6 +43,7 @@ i18n.use(initReactI18next).init({
           groupId: 'You must select a group for this credit paper application',
           parties: 'You must select an entity',
           scenario: 'Please select a scenario',
+          business: 'Please select a business entity',
         },
       },
     },
