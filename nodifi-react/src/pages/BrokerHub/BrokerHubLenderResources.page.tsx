@@ -8,8 +8,8 @@ import {
   PageTitle,
   SearchField,
 } from '@/components';
-import { LenderLogos, LoadingStatus } from '@/constants';
-import { useLenderResources } from '@/hooks';
+import { LenderLogos, LoadingStatus, NodifiIntegrations } from '@/constants';
+import { useEmbed, useLenderResources } from '@/hooks';
 import { KeyOfLenderLogos } from '@/types';
 import { Box, Typography } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
@@ -18,6 +18,8 @@ import { Link, useNavigate } from 'react-router-dom';
 export const BrokerHubLenderResourcesPage = () => {
   const [lenders, setLenders] = useState<LenderResource[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+
+  const { isContext } = useEmbed();
 
   const { data, status } = useLenderResources({ type: 'lender_hub' });
   const navigate = useNavigate();
@@ -48,8 +50,9 @@ export const BrokerHubLenderResourcesPage = () => {
   return (
     <PageContainer>
       <PageHeader>
-        <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />
-
+        {!isContext(NodifiIntegrations.salesforce) ? (
+          <NavigationBack label="Broker Hub" buttonProps={{ onClick: () => navigate(`/broker-hub`) }} />
+        ) : null}
         <PageTitle title="Lender Resources" />
       </PageHeader>
       <PageContent spacing={{ xs: 1, sm: 2, md: 3 }}>

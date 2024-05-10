@@ -9,7 +9,7 @@ export interface NavigationBackProps extends StackProps {
 export const NavigationBack = ({ label, buttonProps, ...rest }: NavigationBackProps) => {
   return (
     <Stack direction={'row'} {...rest}>
-      <Button variant="light" startIcon={<ChevronLeft />} {...buttonProps}>
+      <Button data-testid={'NavigationBackButton'} variant="light" startIcon={<ChevronLeft />} {...buttonProps}>
         {label || 'Back'}
       </Button>
     </Stack>

@@ -5,6 +5,36 @@ import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { data } from './BrokerHub.fixtures';
 
+describe('BrokerHub Lender Resources SalesForce Embed', () => {
+  const WrappedComponent = () => (
+    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <MemoryRouter initialEntries={['/broker-hub/lender-resources?embed="salesforce"']}>
+        <BrokerHub />
+      </MemoryRouter>
+    </BaseProvider>
+  );
+
+  before(() => {
+    cy.mockEndpoint([
+      http.get('http://localhost/lender-resources/broker-bible', () => {
+        return HttpResponse.json({ data });
+      }),
+    ]);
+  });
+
+  beforeEach(() => {
+    cy.mount(
+      <Container sx={{ display: 'flex', height: '100vh' }}>
+        <WrappedComponent />
+      </Container>
+    );
+  });
+
+  it('hide the back to broker hub button when access to saleforce canvas', () => {
+    cy.get('[data-testid="NavigationBackButton"]').should('not.exist');
+  });
+});
+
 describe('BrokerHub', () => {
   const WrappedComponent = () => (
     <BaseProvider baseUrl={'http://localhost/'} token={''}>
