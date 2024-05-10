@@ -31,7 +31,7 @@ readonly class CompleteCreditPaper
             $this->documents
                 ->generatePdf($document)
                 ->save(
-                    sprintf('application-pdf/%s/%s.pdf', $creditPaper->application->guid, $document->name())
+                    sprintf('credit-paper-pdf/%s/%s.pdf', $creditPaper->application->guid, $document->name())
                 )
         );
 

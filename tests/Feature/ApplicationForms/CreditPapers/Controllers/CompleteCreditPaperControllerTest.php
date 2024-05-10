@@ -57,7 +57,7 @@ describe(CompleteCreditPaperController::class, function () {
             ->report_uri->not->toBeEmpty();
 
         Storage::assertExists(sprintf(
-            'application-pdf/%s/Credit Paper (%s) - %s - %s.pdf',
+            'credit-paper-pdf/%s/Credit Paper (%s) - %s - %s.pdf',
             $this->application->guid,
             $this->creditPaper->id,
             $this->application->applicationName(),
