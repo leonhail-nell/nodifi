@@ -1,5 +1,5 @@
 import { Expenses } from '@/features';
-import { expenses } from '@/pages/Expenses/Expenses.fixture';
+import { expenses } from '@/pages/ConsumerAsset/Expenses/Expenses.fixture';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';

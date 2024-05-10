@@ -1,4 +1,5 @@
 export * from './applicationRoutes.routes';
+export * from './consumerApplication.routes';
 export * from './creditPaper.routes';
 export * from './discovery.routes';
 export * from './enquiryRoutes.routes';

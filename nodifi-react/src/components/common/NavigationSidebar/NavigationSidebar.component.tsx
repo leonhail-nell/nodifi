@@ -1,5 +1,10 @@
 import { BugFeedbackButton, NavigationItem } from '@/components';
-import { ApplicationNavigationItems, ConsolidatedGroupNavigationItems, NodeNavigationItems } from '@/constants';
+import {
+  ApplicationNavigationItems,
+  ConsolidatedGroupNavigationItems,
+  ExitApplicationTo,
+  NodeNavigationItems,
+} from '@/constants';
 import { useNavigationContext } from '@/providers';
 import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { Button, List, Stack, Typography } from '@mui/material';
@@ -162,7 +167,7 @@ export const NavigationSidebar = () => {
         <Stack sx={{ flexGrow: 1, overflow: 'auto' }}>{nodeNavigation ? <NodeList /> : <ApplicationList />}</Stack>
       )}
 
-      <Link to={'/credit-paper'} reloadDocument>
+      <Link to={ExitApplicationTo(application?.applicationType)} reloadDocument>
         <Stack>
           <Button
             variant="contained"

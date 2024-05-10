@@ -33,7 +33,7 @@ export const ConsumerNavigationItems = [
     icon: AttachMoneyOutlined,
   },
   {
-    route: 'assets-liabilites',
+    route: 'assets-and-liabilities',
     title: 'Assets & Liabilities',
     icon: HouseOutlined,
   },
@@ -206,5 +206,23 @@ export const NodeNavigationItems = (type: TypeOfNodifiEnumValuesApplicationType,
     case NodifiEnumValuesApplicationType.CommercialSoleTrader:
     default:
       return ConsumerNavigationItems;
+  }
+};
+
+export const ExitApplicationTo = (type?: TypeOfNodifiEnumValuesApplicationType | null) => {
+  switch (type) {
+    case NodifiEnumValuesApplicationType.CommercialLending:
+      return '/credit-paper';
+    case NodifiEnumValuesApplicationType.CommercialCompany:
+    case NodifiEnumValuesApplicationType.CommercialTrustCompanyTrustee:
+    case NodifiEnumValuesApplicationType.CommercialPAYGChattelMortgage:
+    case NodifiEnumValuesApplicationType.CommercialPartnership:
+    case NodifiEnumValuesApplicationType.ConsumerIndividual:
+    case NodifiEnumValuesApplicationType.ConsumerIndividualNonBorrowingSpouse:
+    case NodifiEnumValuesApplicationType.ConsumerJoint:
+    case NodifiEnumValuesApplicationType.CommercialTrustIndividualTrustee:
+    case NodifiEnumValuesApplicationType.CommercialSoleTrader:
+    default:
+      return '/applications/drafts';
   }
 };

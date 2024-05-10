@@ -1,7 +1,7 @@
 import { ErrorOutlined } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { useNavigate, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
 import { NavigationBack } from '../NavigationBack';
 import { PageContainer, PageContent } from '../Page';
 
@@ -9,26 +9,30 @@ export const ErrorBoundary = () => {
   const error = useRouteError();
   const navigate = useNavigate();
 
-  const getErrorMessage = useCallback(() => {
-    switch (error) {
-      case 401:
-        return "You're not authorized to view this page!";
-      case 503:
-        return 'Looks like our API is down! Please try again later.';
-      case 418:
-        return "I'm a teapot!";
-      case 404:
-      default:
-        return "This page doesn't exist.";
+  const getErrorMessage = useCallback((error: unknown) => {
+    if (isRouteErrorResponse(error)) {
+      switch (error.status) {
+        case 401:
+          return "You're not authorized to view this page!";
+        case 503:
+          return 'Looks like our API is down! Please try again later.';
+        case 418:
+          return "I'm a teapot!";
+        case 404:
+        default:
+          return "This page doesn't exist.";
+      }
     }
-  }, [error]);
+
+    return "This page doesn't exist.";
+  }, []);
 
   return (
     <PageContainer size="lg">
       <PageContent justifyContent={'center'}>
         <Stack spacing={4} justifyContent={'center'} alignItems={'center'}>
           <ErrorOutlined fontSize={'large'} color={'primary'} />
-          <Typography variant="h4">{getErrorMessage()}</Typography>
+          <Typography variant="h4">{getErrorMessage(error)}</Typography>
           <NavigationBack label="Go Back" buttonProps={{ onClick: () => navigate(-1) }} />
         </Stack>
       </PageContent>

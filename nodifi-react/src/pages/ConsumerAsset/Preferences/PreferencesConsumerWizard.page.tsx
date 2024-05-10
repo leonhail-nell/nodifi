@@ -84,7 +84,7 @@ export const PreferencesConsumerWizard = () => {
   }
 
   return (
-    <PageContainer size="md">
+    <PageContainer size="md" disableGutters={false}>
       <PageHeader>
         <PageTitle
           title="Preferences and Priorities"

@@ -72,7 +72,7 @@ export const ExpensesIndex = () => {
   const { data, isSuccess } = useExpenses(application || '');
 
   return (
-    <PageContainer size={'lg'}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
         <PageTitle title="Expenses" />
       </PageHeader>
