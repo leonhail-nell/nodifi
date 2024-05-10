@@ -10,7 +10,7 @@ use App\ApplicationForms\Businesses\Requests\UpdateBusinessRequest;
 use App\ApplicationForms\Data\Models\UpdateAddressData;
 use App\ApplicationForms\Data\Models\UpdateBusinessData;
 use App\ApplicationForms\Data\Responses\BusinessData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\OpenApi\Attributes\Operation;

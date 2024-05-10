@@ -6,7 +6,7 @@ namespace App\ApplicationForms\CreditPapers\Controllers;
 
 use App\ApplicationForms\CreditPapers\Actions\SyncReportData;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use App\OpenApi\Attributes\Operation;

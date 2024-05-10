@@ -6,8 +6,8 @@ namespace App\ApplicationForms\People\Controllers;
 
 use App\ApplicationForms\Actions\SaveOccupancyForPerson;
 use App\ApplicationForms\Data\Models\UpdateOccupancyData;
-use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\People\Requests\CopyAddressHistoryRequest;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;

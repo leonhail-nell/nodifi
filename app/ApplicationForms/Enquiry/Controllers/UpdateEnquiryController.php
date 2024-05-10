@@ -7,7 +7,7 @@ namespace App\ApplicationForms\Enquiry\Controllers;
 use App\ApplicationForms\Enquiry\Actions\UpdateCommercialEnquiry;
 use App\ApplicationForms\Enquiry\Data\Responses\EnquiryData;
 use App\ApplicationForms\Enquiry\Requests\UpdateEnquiryRequest;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes\Operation;

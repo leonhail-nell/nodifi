@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
-use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\RoleTreeData;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes;
 use App\OpenApi\Attributes\Operation;

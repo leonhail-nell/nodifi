@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
-use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\RoleTree\Data\Responses\BusinessEntityData;
 use App\ApplicationForms\RoleTree\Requests\GetBusinessesRequest;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Part;
 use App\OpenApi\Attributes\Operation;

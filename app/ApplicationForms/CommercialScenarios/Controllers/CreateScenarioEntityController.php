@@ -7,7 +7,7 @@ namespace App\ApplicationForms\CommercialScenarios\Controllers;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioEntityData;
 use App\ApplicationForms\CommercialScenarios\Requests\UpdateScenarioEntityRequest;
 use App\ApplicationForms\Data\Models\UpdateCommercialScenarioEntityData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 use App\OpenApi\Attributes\Operation;

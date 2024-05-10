@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ReferralHubs\Controllers;
 
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Http\Controllers\Controller;
 use App\OpenApi\Attributes\Operation;

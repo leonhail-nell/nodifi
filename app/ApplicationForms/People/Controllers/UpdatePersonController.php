@@ -6,9 +6,9 @@ namespace App\ApplicationForms\People\Controllers;
 
 use App\ApplicationForms\Data\Models\UpdateIncomeData;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
-use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\People\Data\Responses\PersonData;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
+use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Person;

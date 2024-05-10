@@ -6,7 +6,7 @@ namespace App\ApplicationForms\CreditPapers\Controllers;
 
 use App\ApplicationForms\CreditPapers\Actions\CreateEmptyCreditPaper;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response as OpenApiResponse;

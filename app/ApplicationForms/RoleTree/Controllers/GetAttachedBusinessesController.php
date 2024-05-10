@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\RoleTree\Controllers;
 
 use App\ApplicationForms\Data\Responses\BusinessData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Nodifi\Support\PartTree\PartTree;
 use App\OpenApi\Attributes\Operation;

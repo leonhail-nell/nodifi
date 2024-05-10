@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Enquiry\Controllers\KeyContacts;
 
 use App\ApplicationForms\Enquiry\Data\Responses\KeyContactData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Person;

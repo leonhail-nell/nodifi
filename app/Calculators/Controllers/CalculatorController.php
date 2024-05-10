@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Calculators\Controllers;
 
-use App\ApplicationForms\Enums\ApiGroup;
 use App\Calculators\Actions\DeleteCalculatorAction;
 use App\Calculators\Actions\StoreCalculatorAction;
 use App\Calculators\Actions\UpdateCalculatorAction;
@@ -12,6 +11,7 @@ use App\Calculators\Data\CalculatorData;
 use App\Calculators\Requests\DeleteCalculatorRequest;
 use App\Calculators\Requests\StoreCalculatorRequest;
 use App\Calculators\Requests\UpdateCalculatorRequest;
+use App\Enums\ApiGroup;
 use App\Models;
 use App\OpenApi\Attributes;
 use Illuminate\Http\Request;

@@ -6,7 +6,7 @@ namespace App\ApplicationForms\CommercialScenarios\Controllers;
 
 use App\ApplicationForms\CommercialScenarios\Actions\DuplicateCommercialScenario;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioData;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\CommercialScenario;
 use App\OpenApi\Attributes\Operation;

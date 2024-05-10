@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\PreferencesAndPriorities\Controllers;
 
-use App\ApplicationForms\Enums\ApiGroup;
 use App\ApplicationForms\PreferencesAndPriorities\Data\Responses\PreferencesAndPrioritiesData;
+use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response;

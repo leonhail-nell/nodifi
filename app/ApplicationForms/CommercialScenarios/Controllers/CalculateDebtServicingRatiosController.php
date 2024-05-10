@@ -7,7 +7,7 @@ namespace App\ApplicationForms\CommercialScenarios\Controllers;
 use App\ApplicationForms\CommercialScenarios\Actions\CalculateDebtServicingRatios;
 use App\ApplicationForms\CommercialScenarios\Data\Responses\DebtServicingRatios\DebtServicingRatioOutput;
 use App\ApplicationForms\CommercialScenarios\Requests\DebtServicingRatioRequest;
-use App\ApplicationForms\Enums\ApiGroup;
+use App\Enums\ApiGroup;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
