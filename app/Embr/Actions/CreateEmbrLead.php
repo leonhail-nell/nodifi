@@ -19,6 +19,9 @@ class CreateEmbrLead
     {
         // We create the application without events, otherwise the status and stage are overridden
         $application = Model::withoutEvents(fn () => Application::forceCreate([
+            // Because we create without events, we need to explicitly set the GUID.
+            // Failing to do so triggers SF to try and create another application.
+            'guid' => Str::uuid(),
             'owner_user_id' => $data->owner->id,
             'group_id' => $data->group->id,
             'status' => ApplicationStatus::draft(),

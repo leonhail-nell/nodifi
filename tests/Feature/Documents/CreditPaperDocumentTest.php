@@ -40,8 +40,8 @@ describe(CreditPaperDocument::class, function () {
 
         Storage::assertExists('full-commercial-lending-application.pdf');
     })->skip(
-        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
-        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
+        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true' || fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 
     it('generates from an empty commercial lending application', function () {
@@ -67,8 +67,8 @@ describe(CreditPaperDocument::class, function () {
 
         Storage::assertExists('empty-commercial-lending-application.pdf');
     })->skip(
-        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
-        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
+        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true' || fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 
     it('generates with empty facilities', function () {
@@ -102,7 +102,7 @@ describe(CreditPaperDocument::class, function () {
 
         Storage::assertExists('commercial-lending-application-with-empty-facility.pdf');
     })->skip(
-        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
-        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
+        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true' || fn () => config('puppeteer.skip_pdf_generation') === true,
+        message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 });

@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Enums\LeadSource;
+
 /**
  * @method static self startQuote()
  * @method static self tickNFlick()
@@ -15,6 +17,8 @@ namespace App\Nodifi\Enum\Values;
  * @method static self quickQuote()
  * @method static self nodifiCRM()
  * @method static self embr()
+ * @method static self preApproval()
+ * @method static self creditCheck()
  * @method static bool isTickNFlick(int|string $value = null)
  * @method static bool isScenario(int|string $value = null)
  * @method static bool isPriceMyCar(int|string $value = null)
@@ -26,7 +30,29 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isQuickQuote(int|string $value = null)
  * @method static bool isNodifiCrm(int|string $value = null)
  * @method static bool isEmbr(int|string $value = null)
+ * @method static bool isPreApproval(int|string $value = null)
+ * @method static bool isCreditCheck(int|string $value = null)
  */
 class Form extends Value
 {
+    public function toLeadSource(): LeadSource
+    {
+        return match ($this) {
+            self::agilityReferral() => LeadSource::PaidOther,
+            self::carBuyers() => LeadSource::PaidFacebook,
+            self::creditCheck() => LeadSource::ReferralEmployee,
+            self::dealercell() => LeadSource::PaidGoogle,
+            self::embr() => LeadSource::Purchased,
+            self::leadify() => LeadSource::PaidEmailCampaign,
+            self::nodifiCRM() => LeadSource::WebformContact,
+            self::nodifiCx() => LeadSource::Purchased,
+            self::preApproval() => LeadSource::ReferralWordOfMouth,
+            self::priceMyCar() => LeadSource::PaidNodifiCX,
+            self::quickQuote() => LeadSource::ReferralLMGIntroducer,
+            self::scenario() => LeadSource::RepeatClientEmailCampaign,
+            self::startQuote() => LeadSource::ReferralPrivateIntroducer,
+            self::tickNFlick() => LeadSource::RepeatClientReactive,
+            default => LeadSource::Other,
+        };
+    }
 }

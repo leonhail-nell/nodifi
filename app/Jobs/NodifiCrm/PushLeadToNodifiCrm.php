@@ -56,6 +56,7 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
             'LeadType__c' => 'Individual',
             'PreferredLoanAmount__c' => $this->lead->application->loan?->lead_loan_amount,
             'NodifiApplicationExternalID__c' => $this->lead->application->guid,
+            'LeadSource' => $this->lead->form?->toLeadSource()->value,
         ]);
 
         try {

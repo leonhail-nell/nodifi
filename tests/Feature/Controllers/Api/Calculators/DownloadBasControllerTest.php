@@ -45,8 +45,8 @@ it('returns a download response', function () {
         ->assertOk()
         ->assertDownload();
 })->skip(
-    conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true',
-    message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable'
+    conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true' || fn () => config('puppeteer.skip_pdf_generation') === true,
+    message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
 );
 
 it('validates bas input data', function () {

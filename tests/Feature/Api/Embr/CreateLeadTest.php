@@ -9,6 +9,7 @@ use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
+use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksForrest;
 use Tests\TenantedTestCase;
@@ -66,7 +67,29 @@ it('wont create lead without all required information', function () {
 });
 
 it('can create a lead', function () {
-    test()->mockForrest(fn ($mock) => $mock->shouldReceive('sobjects')->once());
+    $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create();
+
+    Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
+
+    test()->mockForrest(fn ($mock) => $mock->shouldReceive('sobjects')->with('Lead', [
+        'method' => 'POST',
+        'body' => [
+            'BrokerGroupId__c' => $user->groups->first()->id,
+            'LoanType__c' => 'Asset Finance',
+            'Email' => 'aceventura@petdetective.test',
+            'FinanceForBusinessUse__c' => 'No',
+            'IndividualEmail__c' => 'aceventura@petdetective.test',
+            'FirstName' => 'Ace',
+            'LastName' => 'Ventura',
+            'MobilePhone' => '0400000000',
+            'IndividualFirstName__c' => 'Ace',
+            'IndividualLastName__c' => 'Ventura',
+            'IndividualMobilePhone__c' => '0400000000',
+            'LeadType__c' => 'Individual',
+            'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+            'LeadSource' => 'Purchased',
+        ],
+    ])->once());
 
     postJson(
         uri: route('api.v2.client.embr.leads.create'),
@@ -87,7 +110,7 @@ it('can create a lead', function () {
             'vehicle_model' => 'Monte Carlo',
             'submission_date' => '2024-03-18 16:11:00',
             'submission_ip' => '127.0.0.1',
-            'broker_id' => ($user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create())->id,
+            'broker_id' => $user->id,
             'broker_group_id' => $user->groups->first()->id,
         ],
         headers: $this->authenticateAsGuest(null, Scope::SubmitLeads)
@@ -123,4 +146,6 @@ NOTES,
         'status' => ApplicationStatus::draft()->value,
         'stage' => ApplicationStage::new()->value,
     ]);
+
+    Str::createUuidsNormally();
 });

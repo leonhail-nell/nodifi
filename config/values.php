@@ -668,6 +668,8 @@ return [
         'NodifiCX',
         'Nodifi CRM',
         'EMBR',
+        'Pre-Approval',
+        'Credit Check',
     ],
     'loan_products' => [
         'Consumer Asset',
