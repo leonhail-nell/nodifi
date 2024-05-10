@@ -18,7 +18,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 export const AddBusiness = () => {
-  const { application, structure, node } = useParams();
+  const { application, node } = useParams();
   const navigate = useNavigate();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const addBusiness = useAddBusiness();
@@ -56,8 +56,8 @@ export const AddBusiness = () => {
   const { handleSubmit } = methods;
 
   const handleSuccess = useCallback(() => {
-    navigate(`../${structure}`);
-  }, [navigate, structure]);
+    navigate('../../../');
+  }, [navigate]);
 
   const handleError = useCallback(() => {
     notifications.addNotification({
@@ -127,7 +127,7 @@ export const AddBusiness = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={`../${structure}`}>
+        <Link to={`../../../`}>
           <NavigationBack label="Discovery" />
         </Link>
 
@@ -153,7 +153,7 @@ export const AddBusiness = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`../${structure}`),
+          onClick: () => navigate(`../../../`),
         }}
       />
     </PageContainer>

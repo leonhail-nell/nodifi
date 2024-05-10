@@ -18,7 +18,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { Link, Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 export const AddPerson = () => {
-  const { application, structure, node } = useParams();
+  const { application, node } = useParams();
   const location: Location<{ partKind: App.Data.KindData } | undefined> = useLocation();
   const navigate = useNavigate();
   const addPerson = useAddPerson();
@@ -53,8 +53,8 @@ export const AddPerson = () => {
   const { handleSubmit } = methods;
 
   const handleSuccess = useCallback(() => {
-    navigate(`../${structure}`);
-  }, [navigate, structure]);
+    navigate(`../../../`);
+  }, [navigate]);
 
   const handleError = useCallback(() => {
     notifications.addNotification({
@@ -122,7 +122,7 @@ export const AddPerson = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={3}>
-        <Link to={`../${structure}`}>
+        <Link to={`../../../`}>
           <NavigationBack label={'Discovery'} />
         </Link>
 
@@ -147,7 +147,7 @@ export const AddPerson = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`../${structure}`),
+          onClick: () => navigate(`../../../`),
         }}
       />
     </PageContainer>

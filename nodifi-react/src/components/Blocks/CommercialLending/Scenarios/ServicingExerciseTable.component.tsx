@@ -36,7 +36,7 @@ export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }:
                   <TableCell>{exercise.businessName}&nbsp;</TableCell>
                   {exercise.years.map((year) => (
                     <TableCell align={'right'}>
-                      <Typography>{year}</Typography>
+                      <Typography variant={'body2'}>{year}</Typography>
                     </TableCell>
                   ))}
                 </TableRow>
