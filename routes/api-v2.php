@@ -63,6 +63,7 @@ use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
+use App\ReferralHubs\Controllers\GetReferralHubsController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
@@ -299,6 +300,10 @@ Route::middleware([
             Route::patch('/{quoteSetting}', [QuotesController::class, 'edit'])->name('edit');
             Route::delete('/{quoteSetting}', [QuotesController::class, 'destroy'])->name('delete');
             Route::post('/{quoteSetting}/generate-pdf', [QuotesController::class, 'generatePDF'])->name('pdf');
+        });
+
+        Route::prefix('referral-hubs')->name('referral-hubs.')->group(function () {
+            Route::get('/', GetReferralHubsController::class)->name('index');
         });
 
         Route::prefix('securities')->name('securities.')->group(function () {

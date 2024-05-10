@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Models\Application\ReferralHub;
+use App\ReferralHubs\Controllers\GetReferralHubsController;
+use Tests\TenantedTestCase;
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class);
+
+describe(GetReferralHubsController::class, function () {
+    it('authenticates the endpoint', function () {
+        getJson(route('api.v2.referral-hubs.index'))->assertUnauthorized();
+    });
+
+    it('returns open referral hubs by default', function () {
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->closed()
+            ->create();
+
+        $response = getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk();
+
+        expect($response->json('data'))
+            ->toHaveCount(3);
+    });
+
+    it('can filter by loan type', function () {
+        ReferralHub::factory()
+            ->open()
+            ->withLoanType(ReferralHubLoanType::CommercialSecured)
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->withLoanType(ReferralHubLoanType::CommercialLending)
+            ->create();
+
+        $response = getJson(
+            uri: route('api.v2.referral-hubs.index', ['loan_type' => ReferralHubLoanType::CommercialLending]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk();
+
+        expect($response->json('data'))
+            ->toHaveCount(1);
+    });
+});

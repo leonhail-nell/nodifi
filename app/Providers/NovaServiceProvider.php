@@ -8,6 +8,7 @@ use App\Nova\Resources\Central\Lender;
 use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\Group;
+use App\Nova\Resources\Tenant\ReferralHub;
 use App\Nova\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
@@ -48,6 +49,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
                 MenuSection::resource(User::class)->icon('user'),
                 MenuSection::resource(Group::class)->icon('user-group'),
                 MenuSection::resource(Application::class)->icon('clipboard-list'),
+                MenuSection::resource(ReferralHub::class)->icon('collection'),
             ];
 
             $base = [

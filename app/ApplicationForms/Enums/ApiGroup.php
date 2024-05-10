@@ -8,6 +8,8 @@ enum ApiGroup: string
 {
     case Businesses = 'Application Forms - Businesses';
 
+    case Calculations = 'Application Forms - Calculators';
+
     case CommercialScenarios = 'Application Forms - Commercial Scenarios';
 
     case CreditPapers = 'Application Forms - Credit Papers';
@@ -20,7 +22,7 @@ enum ApiGroup: string
 
     case PreferencesAndPriorities = 'Application Forms - Preferences and Priorities';
 
-    case RoleTree = 'Application Forms - Role Tree';
+    case ReferralHubs = 'Referral Hubs';
 
-    case Calculations = 'Application Forms - Calculators';
+    case RoleTree = 'Application Forms - Role Tree';
 }

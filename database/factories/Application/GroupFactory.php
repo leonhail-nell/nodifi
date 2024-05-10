@@ -87,4 +87,15 @@ class GroupFactory extends Factory
             ]),
         ]);
     }
+
+    public function withThemeLogo(): self
+    {
+        return $this->state(fn () => [
+            'settings' => GroupSettingsData::fromArray([
+                'theme' => [
+                    'logoPath' => fake()->imageUrl(),
+                ],
+            ]),
+        ]);
+    }
 }

@@ -40,8 +40,7 @@ if [ "$num_tenants" -lt 1 ]; then
     php artisan tenants:migrate
     php artisan tenants:seed
     php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"
-#    php artisan tenants:seed --class="Database\Seeders\Flex\V1\FlexSeeder"
-#    php artisan tenants:seed --class="Database\Seeders\Flex\V1\Flows\FlowSeeder"
+    php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubSeeder"
 else
     echo "Tenant already created"
 fi
