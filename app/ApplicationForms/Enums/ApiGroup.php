@@ -18,6 +18,8 @@ enum ApiGroup: string
 
     case People = 'Application Forms - People';
 
+    case PreferencesAndPriorities = 'Application Forms - Preferences and Priorities';
+
     case RoleTree = 'Application Forms - Role Tree';
 
     case Calculations = 'Application Forms - Calculators';

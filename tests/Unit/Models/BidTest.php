@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Models\Application\Application;
 use App\Models\Application\Bid;
 use App\Models\Application\Part;
@@ -69,3 +70,128 @@ it('identifies bid borrowers', function () {
         $this->assertSame('janesmith@test.com', $person->email);
     });
 });
+
+it('parses customer priorities as typed data', function ($value, $expected) {
+    expect(Bid::factory()->make([
+        'customer_priorities_ratings' => $value,
+    ])->customer_priorities?->toArray())->toBe($expected);
+})->with([
+    'Expected Data' => [
+        'value' => '[Low Early Payout Fees,Loan Flexibility,Maximum Pre-Approval Limit,Fast Settlement,Lowest Repayments]',
+        'expected' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::MaximumPreapprovalLimit,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+    ],
+    'Missing Data' => [
+        'value' => '[Low Early Payout Fees,Loan Flexibility,Fast Settlement,Lowest Repayments]',
+        'expected' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+    ],
+    'Garbled Data' => [
+        'value' => 'asdf7*(&)',
+        'expected' => [],
+    ],
+    'Too Many Commas' => [
+        'value' => '[Low Early Payout Fees,Loan Flexibility,Fast Settlement,,,,Lowest Repayments]',
+        'expected' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+    ],
+    'Missing Brackets' => [
+        'value' => 'Low Early Payout Fees,Loan Flexibility,Fast Settlement,Lowest Repayments]',
+        'expected' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+    ],
+    'Wrong Enum Values' => [
+        'value' => '[Low Early Payout Fees,Loan Flexibility,asdfas,Fast Settlement,Lowest Repayments,akosdfgh]',
+        'expected' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+    ],
+    'Duplicate Enum Values' => [
+        'value' => '[Low Early Payout Fees,Low Early Payout Fees]',
+        'expected' => [
+            CustomerPriority::LowEarlyPayoutFees,
+        ],
+    ],
+    'Null' => [
+        'value' => null,
+        'expected' => null,
+    ],
+]);
+
+it('sets customer priorities from collection', function ($value, $expected) {
+    $bid = Bid::factory()->create();
+
+    $bid->customer_priorities = $value ? collect($value) : $value;
+
+    $bid->save();
+
+    expect($bid->customer_priorities?->toArray())->toBe($value);
+    expect($bid->customer_priorities_ratings)->toBe($expected);
+
+    $bid = Bid::factory()->create();
+
+    $bid->update([
+        'customer_priorities' => $value ? collect($value) : $value,
+    ]);
+
+    expect($bid->customer_priorities?->toArray())->toBe($value);
+    expect($bid->customer_priorities_ratings)->toBe($expected);
+})->with([
+    'Expected Data' => [
+        'value' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::MaximumPreapprovalLimit,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+        'expected' => '[Low Early Payout Fees,Loan Flexibility,Maximum Pre-Approval Limit,Fast Settlement,Lowest Repayments]',
+    ],
+    'Duplicate Data' => [
+        'value' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LowEarlyPayoutFees,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::MaximumPreapprovalLimit,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+        'expected' => '[Low Early Payout Fees,Loan Flexibility,Maximum Pre-Approval Limit,Fast Settlement,Lowest Repayments]',
+    ],
+    'With Nulls' => [
+        'value' => [
+            CustomerPriority::LowEarlyPayoutFees,
+            null,
+            CustomerPriority::LoanFlexibility,
+            CustomerPriority::MaximumPreapprovalLimit,
+            CustomerPriority::FastSettlement,
+            CustomerPriority::LowestRepayments,
+        ],
+        'expected' => '[Low Early Payout Fees,Loan Flexibility,Maximum Pre-Approval Limit,Fast Settlement,Lowest Repayments]',
+    ],
+    'Null' => [
+        'value' => null,
+        'expected' => null,
+    ],
+]);

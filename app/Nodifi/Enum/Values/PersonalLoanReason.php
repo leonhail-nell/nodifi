@@ -2,6 +2,11 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Enums\Concerns\TriesFromNull;
+use App\TypeScriptTransformer\AsConstEnumTransformer;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
+
 /**
  * @method static self debtConsolidation()
  * @method static self education()
@@ -34,7 +39,9 @@ namespace App\Nodifi\Enum\Values;
  * @method static bool isWedding(int|string $value = null)
  * @method static bool isVehicleRepairs(int|string $value = null)
  */
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 class PersonalLoanReason extends Value
 {
-    //
+    use TriesFromNull;
 }

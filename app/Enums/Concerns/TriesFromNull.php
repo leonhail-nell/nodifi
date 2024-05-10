@@ -8,7 +8,7 @@ use Spatie\LaravelData\Optional;
 
 trait TriesFromNull
 {
-    public static function tryFromNull(Optional|string|null $value): ?static
+    public static function tryFromNull(Optional|string|int|null $value): ?static
     {
         if (is_null($value) || $value instanceof Optional) {
             return null;

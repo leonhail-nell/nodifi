@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\ConsumerAsset\CustomerPriority;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -11,8 +12,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 
+/**
+ * @property \Illuminate\Support\Collection<array-key, \App\Enums\ConsumerAsset\CustomerPriority>|null $customer_priorities
+ */
 class Bid extends Model
 {
     use HasFactory;
@@ -35,6 +40,7 @@ class Bid extends Model
         'client_additional_payments',
         'client_settlement',
         'customer_priorities_ratings',
+        'customer_priorities',
         'other_priorities',
         'referral_partner_name',
         'referral_fee_estimate',
@@ -167,5 +173,30 @@ class Bid extends Model
     {
         return $this->application->people
             ->filter->isBorrower();
+    }
+
+    protected function customerPriorities(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => is_null($this->customer_priorities_ratings)
+                    ? null
+                    : Str::of($this->customer_priorities_ratings)
+                        ->trim('[]')
+                        ->explode(',')
+                        ->unique()
+                        ->map(CustomerPriority::tryFrom(...))
+                        ->filter()
+                        ->values(),
+            set: fn ($value) => [
+                'customer_priorities_ratings' => is_null($value)
+                    ? null
+                    : sprintf('[%s]', $value
+                        ->filter()
+                        ->map->value
+                        ->unique()
+                        ->join(',')
+                    ),
+            ]
+        );
     }
 }

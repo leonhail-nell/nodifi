@@ -4,8 +4,12 @@ declare(strict_types=1);
 
 namespace App\Enums;
 
+use App\Enums\Concerns\TriesFromNull;
+
 enum YesNo: string
 {
+    use TriesFromNull;
+
     case Yes = 'Yes';
 
     case No = 'No';

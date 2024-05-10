@@ -9,6 +9,7 @@ use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
+use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndPriorities;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
 use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
@@ -186,6 +187,10 @@ Route::middleware([
                     Route::post('{person:id}/addresses', People\CreateAddressController::class)->name('addresses.store');
                     Route::patch('{person:id}/addresses/{occupancy:id}', People\UpdateAddressController::class)->name('addresses.update');
                     Route::delete('{person:id}/addresses/{occupancy:id}', People\DeleteAddressController::class)->name('addresses.destroy');
+                });
+
+                Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {
+                    Route::get('/', PreferencesAndPriorities\GetPreferencesAndPrioritiesController::class)->name('index');
                 });
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {
