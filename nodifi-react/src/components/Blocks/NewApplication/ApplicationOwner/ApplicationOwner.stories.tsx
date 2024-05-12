@@ -11,7 +11,7 @@ import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 const meta = {
-  title: 'Components/Blocks/Create New/Application Owner',
+  title: 'Components/Blocks/New Application/Application Owner',
   component: ApplicationOwner,
   tags: ['components', 'autodocs', 'blocks'],
   decorators: [
