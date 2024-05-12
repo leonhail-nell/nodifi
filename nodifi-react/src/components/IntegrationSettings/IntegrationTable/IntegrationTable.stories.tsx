@@ -4,7 +4,7 @@ import { StoryFn } from '@storybook/react';
 import { ConnectorTypesData, UserConnectorTypesData } from './IntegrationTable.fixtures';
 
 const meta = {
-  title: 'Components/Blocks/Account Settings/Integration Table',
+  title: 'Components/Integration Settings/Integration Table',
   component: IntegrationTable,
   decorators: [
     (Story: StoryFn) => (

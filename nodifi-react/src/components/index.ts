@@ -9,6 +9,7 @@ export * from './FinancialScorecard';
 export * from './Forms';
 export * from './GlassGuide';
 export * from './GroupSettings';
+export * from './IntegrationSettings';
 export * from './PropertyDevelopmentFundingWorksheet';
 export * from './Quotes';
 export * from './References';

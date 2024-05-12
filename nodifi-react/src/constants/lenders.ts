@@ -133,7 +133,7 @@ export const LenderLogos = {
   ZIP: zip,
 } as const;
 
-export const LenderLogosFromSlug = {
+export const LenderLogosFromSlug: Record<string, string> = {
   acl: acl,
   afs: afs,
   'alex-bank': alexbank,
@@ -260,7 +260,7 @@ export const LenderResultsLogo = {
   zip_white: zipWhite,
 } as const;
 
-export const OtherLenderConnectorsLogo = {
+export const OtherLenderConnectorsLogo: Record<string, string> = {
   'connector-simple-kyc': simplekyc,
 };
 

@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\ConnectorTypeSlug;
 use App\Lenders\Credentials\Credentials;
 use App\Models\Application\Concerns\SupportsFeatures;
 use App\Models\Model;
@@ -14,34 +15,34 @@ class ConnectorType extends Model
     use HasFactory;
     use SupportsFeatures;
 
-    public const MORRIS = 'connector-submission-morris';
+    public const MORRIS = ConnectorTypeSlug::Morris->value;
 
-    public const NOW_FINANCE = 'connector-submission-now-finance';
+    public const NOW_FINANCE = ConnectorTypeSlug::NowFinance->value;
 
     // Applies to both Pepper Consumer and Pepper Commercial
-    public const PEPPER = 'connector-submission-pepper';
+    public const PEPPER = ConnectorTypeSlug::Pepper->value;
 
-    public const PLENTI_SECURED = 'connector-submission-plenti-secured';
+    public const PLENTI_SECURED = ConnectorTypeSlug::PlentiSecured->value;
 
-    public const PLENTI_UNSECURED = 'connector-submission-plenti-unsecured';
+    public const PLENTI_UNSECURED = ConnectorTypeSlug::PlentiUnsecured->value;
 
-    public const SOCIETY_ONE = 'connector-submission-society-one';
+    public const SOCIETY_ONE = ConnectorTypeSlug::SocietyOne->value;
 
-    public const WISR = 'connector-submission-wisr';
+    public const WISR = ConnectorTypeSlug::Wisr->value;
 
-    public const SIMPLE_KYC = 'connector-simple-kyc';
+    public const SIMPLE_KYC = ConnectorTypeSlug::SimpleKyc->value;
 
-    public const MONEY_PLACE = 'connector-submission-money-place';
+    public const MONEY_PLACE = ConnectorTypeSlug::MoneyPlace->value;
 
-    public const FINANCE_ONE = 'connector-submission-finance-one';
+    public const FINANCE_ONE = ConnectorTypeSlug::FinanceOne->value;
 
-    public const MONEY3 = 'connector-submission-money-3';
+    public const MONEY3 = ConnectorTypeSlug::Money3->value;
 
-    public const MACQUARIE = 'connector-submission-macquarie';
+    public const MACQUARIE = ConnectorTypeSlug::Macquarie->value;
 
-    public const WESTPAC = 'connector-submission-westpac';
+    public const WESTPAC = ConnectorTypeSlug::Westpac->value;
 
-    public const CAPITAL = 'connector-submission-capital';
+    public const CAPITAL = ConnectorTypeSlug::Capital->value;
 
     protected $fillable = [
         'name',

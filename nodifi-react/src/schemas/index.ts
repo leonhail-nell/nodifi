@@ -32,6 +32,7 @@ export * from './GroupSettingTopSixLenders.schema';
 export * from './GroupSettingWidgetEdit.schema';
 export * from './IdInformation.schema';
 export * from './InitialPreferences.schema';
+export * from './IntegrationSettings.schema';
 export * from './LendersBanking.schema';
 export * from './LoanRequirementsForm.schema';
 export * from './Party.schema';
