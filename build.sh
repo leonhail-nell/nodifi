@@ -41,6 +41,7 @@ if [ "$num_tenants" -lt 1 ]; then
     php artisan tenants:seed
     php artisan tenants:seed --class="Database\Seeders\Tenant\App\AppTenantSeeder"
     php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubSeeder"
+    php artisan tenants:seed --class="Database\Seeders\Tenant\App\ReferralHubsAgreementTermsSeeder"
 else
     echo "Tenant already created"
 fi

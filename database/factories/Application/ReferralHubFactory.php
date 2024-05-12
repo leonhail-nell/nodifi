@@ -32,7 +32,7 @@ class ReferralHubFactory extends Factory
             ),
             'description' => $this->faker->paragraph(),
             'availability' => $this->faker->randomElement(ReferralHubAvailability::cases()),
-            'deleted_at' => $this->faker->boolean(20) ? $this->faker->dateTimeThisYear() : null,
+            'deleted_at' => null,
         ];
     }
 
