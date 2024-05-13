@@ -1,4 +1,4 @@
-import { equifaxProducts, equifaxReports } from '@/components';
+import { EquifaxProductsData, equifaxReports } from '@/components';
 import { Equifax } from '@/features';
 import { BaseProvider } from '@/providers';
 import { Container } from '@mui/material';
@@ -24,7 +24,7 @@ describe('Equifax', () => {
         return HttpResponse.json(equifaxReports);
       }),
       http.get('http://localhost/equifax/products', () => {
-        return HttpResponse.json(equifaxProducts);
+        return HttpResponse.json(EquifaxProductsData);
       }),
       http.get('http://localhost/equifax/group/check', () => {
         return HttpResponse.json({ enabled: false });

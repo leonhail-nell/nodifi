@@ -1,6 +1,7 @@
-import { EquifaxReportCards } from '@/components';
+import { EquifaxProductsData, EquifaxReportCards } from '@/components';
 import { EquifaxThemeProvider } from '@/themes';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
+import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 
 const meta = {
@@ -8,6 +9,11 @@ const meta = {
   component: EquifaxReportCards,
   parameters: {
     layout: 'centered',
+    mocks: [
+      http.get('/equifax/products', () => {
+        return HttpResponse.json(EquifaxProductsData);
+      }),
+    ],
   },
   tags: ['autodocs', 'cards'],
   decorators: [

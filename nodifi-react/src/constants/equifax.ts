@@ -45,33 +45,6 @@ export const EquifaxReportTypeMap: NavigationCardProps[] = [
       label: '$0',
     },
   },
-  {
-    title: 'Company File (Current)',
-    type: 'vertical',
-    disabled: true,
-    icon: Star,
-    chip: {
-      label: '$0',
-    },
-  },
-  {
-    title: 'Company File (Comprehensive)',
-    type: 'vertical',
-    disabled: true,
-    icon: Star,
-    chip: {
-      label: '$0',
-    },
-  },
-  {
-    title: 'PPSR Search',
-    type: 'vertical',
-    disabled: true,
-    icon: Star,
-    chip: {
-      label: '$0',
-    },
-  },
 ];
 
 export const equifaxStateOptions = [

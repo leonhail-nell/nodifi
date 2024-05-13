@@ -1,4 +1,4 @@
-import { equifaxReports } from '@/components';
+import { EquifaxProductsData, equifaxReports } from '@/components';
 import { AutocompleteAddressFactory, SimpleAddressFactory } from '@/utils/Factories';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
@@ -54,6 +54,9 @@ const meta = {
       }),
       http.post('/equifax/apply', () => {
         return HttpResponse.json(equifaxScoreSeekerReport);
+      }),
+      http.get('/equifax/products', () => {
+        return HttpResponse.json(EquifaxProductsData);
       }),
       http.get('/equifax/**', () => {
         return HttpResponse.json(getRandomReportResponse());
