@@ -1,4 +1,5 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper, StatementOfPositionTableProps } from '@/components';
+import { defaultStatementOfPositionItem } from '@/constants';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { AddOutlined, DeleteOutlineSharp } from '@mui/icons-material';
@@ -6,7 +7,7 @@ import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } f
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPositionTableProps) => {
+export const CashInBankTable = ({ totals }: StatementOfPositionTableProps) => {
   const {
     control,
     register,
@@ -19,16 +20,7 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
   });
 
   const handleAppendField = useCallback(() => {
-    append({
-      cashInBank: {
-        amount: '',
-        description: '',
-      },
-      creditCardsAndOverdrafts: {
-        amount: '',
-        description: '',
-      },
-    });
+    append(defaultStatementOfPositionItem, { shouldFocus: false });
   }, [append]);
 
   const handleRemoveFieldArray = useCallback(
@@ -47,13 +39,13 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
               Cash in Bank
             </TableCell>
             <TableCell size="small" align="right">
-              {assetsTotals || formatCurrency(0)}
+              {totals?.assetTotal?.currency || formatCurrency(0)}
             </TableCell>
             <TableCell size="small" width={375}>
               Credit Cards & Overdrafts
             </TableCell>
             <TableCell size="small" align="right">
-              {liabilitiesTotals || formatCurrency(0)}
+              {totals?.liabilityTotal?.currency || formatCurrency(0)}
             </TableCell>
             <TableCell />
           </TableRow>
@@ -64,25 +56,25 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="cashInBank"
-                  error={!!errors.input?.cash?.[index]?.cashInBank?.description}
-                  errorMessage={errors.input?.cash?.[index]?.cashInBank?.description?.message}
+                  error={!!errors.input?.cash?.[index]?.asset?.description}
+                  errorMessage={errors.input?.cash?.[index]?.asset?.description?.message}
                   disableHelperText
                   renderField={(error) => (
-                    <TextField id="assets" {...register(`input.cash.${index}.cashInBank.description`)} error={error} />
+                    <TextField id="assets" {...register(`input.cash.${index}.asset.description`)} error={error} />
                   )}
                 />
               </TableCell>
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="cashInBank"
-                  error={!!errors.input?.cash?.[index]?.cashInBank?.amount}
-                  errorMessage={errors.input?.cash?.[index]?.cashInBank?.amount?.message}
+                  error={!!errors.input?.cash?.[index]?.asset?.amount}
+                  errorMessage={errors.input?.cash?.[index]?.asset?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`assets.cashInBank.${index}.amount`}
-                      name={`input.cash.${index}.cashInBank.amount`}
+                      id={`assets.asset.${index}.amount`}
+                      name={`input.cash.${index}.asset.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -93,29 +85,25 @@ export const CashInBankTable = ({ assetsTotals, liabilitiesTotals }: StatementOf
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="creditCardsAndOverdrafts"
-                  error={!!errors.input?.cash?.[index]?.creditCardsAndOverdrafts?.description}
-                  errorMessage={errors.input?.cash?.[index]?.creditCardsAndOverdrafts?.description?.message}
+                  error={!!errors.input?.cash?.[index]?.liability?.description}
+                  errorMessage={errors.input?.cash?.[index]?.liability?.description?.message}
                   disableHelperText
                   renderField={(error) => (
-                    <TextField
-                      id="assets"
-                      {...register(`input.cash.${index}.creditCardsAndOverdrafts.description`)}
-                      error={error}
-                    />
+                    <TextField id="assets" {...register(`input.cash.${index}.liability.description`)} error={error} />
                   )}
                 />
               </TableCell>
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="creditCardsAndOverdrafts"
-                  error={!!errors.input?.cash?.[index]?.creditCardsAndOverdrafts?.amount}
-                  errorMessage={errors.input?.cash?.[index]?.creditCardsAndOverdrafts?.amount?.message}
+                  error={!!errors.input?.cash?.[index]?.liability?.amount}
+                  errorMessage={errors.input?.cash?.[index]?.liability?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`liabilities.creditCardsAndOverdrafts.${index}.amount`}
-                      name={`input.cash.${index}.creditCardsAndOverdrafts.amount`}
+                      id={`liabilities.liability.${index}.amount`}
+                      name={`input.cash.${index}.liability.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}

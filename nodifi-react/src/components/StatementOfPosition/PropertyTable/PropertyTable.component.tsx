@@ -1,4 +1,5 @@
 import { CalculatorTableContainer, CurrencyField, FieldWrapper, StatementOfPositionTableProps } from '@/components';
+import { defaultStatementOfPositionItem } from '@/constants';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { AddOutlined, DeleteOutlineSharp } from '@mui/icons-material';
@@ -6,7 +7,7 @@ import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } f
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPositionTableProps) => {
+export const PropertyTable = ({ totals }: StatementOfPositionTableProps) => {
   const {
     control,
     register,
@@ -19,16 +20,7 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
   });
 
   const handleAppendField = useCallback(() => {
-    append({
-      property: {
-        amount: '',
-        description: '',
-      },
-      mortgages: {
-        amount: '',
-        description: '',
-      },
-    });
+    append(defaultStatementOfPositionItem, { shouldFocus: false });
   }, [append]);
 
   const handleRemoveFieldArray = useCallback(
@@ -47,13 +39,13 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               Property
             </TableCell>
             <TableCell size="small" align="right">
-              {assetsTotals || formatCurrency(0)}
+              {totals?.assetTotal?.currency || formatCurrency(0)}
             </TableCell>
             <TableCell size="small" width={375}>
               Mortgages
             </TableCell>
             <TableCell size="small" align="right">
-              {liabilitiesTotals || formatCurrency(0)}
+              {totals?.liabilityTotal?.currency || formatCurrency(0)}
             </TableCell>
             <TableCell />
           </TableRow>
@@ -64,13 +56,13 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="property"
-                  error={!!errors.input?.property?.[index]?.property?.description}
-                  errorMessage={errors.input?.property?.[index]?.property?.description?.message}
+                  error={!!errors.input?.property?.[index]?.asset?.description}
+                  errorMessage={errors.input?.property?.[index]?.asset?.description?.message}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="property-description"
-                      {...register(`input.property.${index}.property.description`)}
+                      {...register(`input.property.${index}.asset.description`)}
                       error={error}
                     />
                   )}
@@ -79,14 +71,14 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="property"
-                  error={!!errors.input?.property?.[index]?.property?.amount}
-                  errorMessage={errors.input?.property?.[index]?.property?.amount?.message}
+                  error={!!errors.input?.property?.[index]?.asset?.amount}
+                  errorMessage={errors.input?.property?.[index]?.asset?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
                       id={`assets.property.${index}.amount`}
-                      name={`input.property.${index}.property.amount`}
+                      name={`input.property.${index}.asset.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -97,13 +89,13 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="mortgages"
-                  error={!!errors.input?.property?.[index]?.mortgages?.description}
-                  errorMessage={errors.input?.property?.[index]?.mortgages?.description?.message}
+                  error={!!errors.input?.property?.[index]?.liability?.description}
+                  errorMessage={errors.input?.property?.[index]?.liability?.description?.message}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="property-description"
-                      {...register(`input.property.${index}.mortgages.description`)}
+                      {...register(`input.property.${index}.liability.description`)}
                       error={error}
                     />
                   )}
@@ -112,14 +104,14 @@ export const PropertyTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPo
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="mortgages"
-                  error={!!errors.input?.property?.[index]?.mortgages?.amount}
-                  errorMessage={errors.input?.property?.[index]?.mortgages?.amount?.message}
+                  error={!!errors.input?.property?.[index]?.liability?.amount}
+                  errorMessage={errors.input?.property?.[index]?.liability?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`liabilities.mortgages.${index}.amount`}
-                      name={`input.property.${index}.mortgages.amount`}
+                      id={`liabilities.liability.${index}.amount`}
+                      name={`input.property.${index}.liability.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}

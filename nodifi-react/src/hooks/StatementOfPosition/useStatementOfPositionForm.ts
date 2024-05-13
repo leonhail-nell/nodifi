@@ -3,22 +3,13 @@ import {
   useEditStatementOfPositionCalculator,
   useGetStatementOfPositionCalculator,
 } from '@/hooks';
-import { partySchema, statementOfPositionFormSchema } from '@/schemas';
+import { StatementOfPositionCalculatorFormSchemaType, statementOfPositionCalculatorFormSchema } from '@/schemas';
 import { CalculatorsEnumsCalculatorType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { z } from 'zod';
-
-export const statementOfPositionCalculatorFormSchema = z.object({
-  type: z.literal(CalculatorsEnumsCalculatorType.StatementOfPosition),
-  parties: z.array(partySchema),
-  input: statementOfPositionFormSchema,
-});
-
-export type StatementOfPositionCalculatorFormSchemaType = z.infer<typeof statementOfPositionCalculatorFormSchema>;
 
 export const useStatementOfPositionForm = () => {
   const { application, calculator } = useParams();
@@ -37,26 +28,22 @@ export const useStatementOfPositionForm = () => {
         parties: [],
         name: '',
         description: '',
-        cash: [
-          { cashInBank: { description: '', amount: '' }, creditCardsAndOverdrafts: { description: '', amount: '' } },
-        ],
-        property: [{ property: { description: '', amount: '' }, mortgages: { description: '', amount: '' } }],
+        cash: [{ asset: { description: '', amount: '' }, liability: { description: '', amount: '' } }],
+        property: [{ asset: { description: '', amount: '' }, liability: { description: '', amount: '' } }],
         investment: [
           {
-            investmentsAndSuperannuation: { description: '', amount: '' },
-            investmentAndMarginLoans: { description: '', amount: '' },
+            asset: { description: '', amount: '' },
+            liability: { description: '', amount: '' },
           },
         ],
         vehicle: [
           {
-            vehiclesAndEquipment: { description: '', amount: '' },
-            vehiclesAndEquipmentLoans: { description: '', amount: '' },
+            asset: { description: '', amount: '' },
+            liability: { description: '', amount: '' },
           },
         ],
-        business: [
-          { businessInvestments: { description: '', amount: '' }, businessLoans: { description: '', amount: '' } },
-        ],
-        other: [{ otherAssets: { description: '', amount: '' }, otherLoans: { description: '', amount: '' } }],
+        business: [{ asset: { description: '', amount: '' }, liability: { description: '', amount: '' } }],
+        other: [{ asset: { description: '', amount: '' }, liability: { description: '', amount: '' } }],
       },
     },
     ...(isSuccess && data

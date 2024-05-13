@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\Models;
-
 use App\Calculators\Enums\CalculatorType;
 use App\Models\Application\Application;
 use App\Models\Application\Business;

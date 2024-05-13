@@ -16,7 +16,7 @@ use App\OpenApi\Attributes\Tag;
 
 class CalculateStatementOfPositionController extends Controller
 {
-    #[Operation('Calculate StatementOfPosition')]
+    #[Operation('Calculate Statement Of Position')]
     #[Tag('Calculators')]
     #[Request(StatementOfPositionRequest::class)]
     #[Response(Output::class)]
@@ -24,8 +24,8 @@ class CalculateStatementOfPositionController extends Controller
         StatementOfPosition $statementOfPosition,
         StatementOfPositionRequest $request,
     ) {
-        return response($statementOfPosition(
-            Input::fromRequest($request))
+        return response(
+            $statementOfPosition(Input::fromRequest($request))
         );
     }
 }

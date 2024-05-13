@@ -15,20 +15,108 @@ describe(DownloadStatementOfPositionController::class, function () {
 
         $this
             ->postJson(route('api.v2.calculators.statement-of-position.download'), [
-                'name' => 'Sam Greenwood',
-                'description' => 'Position for Mr. Greenwood',
-                'assets' => [
+                'name' => 'Calculate ME!',
+                'description' => 'Lets see how we are going!',
+                'cash' => [
                     [
-                        'description' => '123 Fake Street Adelaide SA 5000',
-                        'category' => 'Property',
-                        'amount' => 1_000_000,
+                        'asset' => [
+                            'description' => 'Savings',
+                            'amount' => 1_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => 'Savings',
+                            'amount' => 42_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
                     ],
                 ],
-                'liabilities' => [
+                'property' => [
                     [
-                        'description' => 'Mortgage for 123 Fake Street Adelaide SA 5000',
-                        'category' => 'Mortgages',
-                        'amount' => 400_000,
+                        'asset' => [
+                            'description' => '123 Fake Street Adelaide SA 5000',
+                            'amount' => 1_000_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Mortgages',
+                            'amount' => 400_000,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => '132 Fake Street Adelaide SA 5000',
+                            'amount' => 1_200_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                    ],
+                ],
+                'investment' => [
+                    [
+                        'asset' => [
+                            'description' => 'Crypto',
+                            'amount' => 20_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Investment',
+                            'amount' => 15_000,
+                        ],
+                    ],
+                ],
+                'vehicle' => [
+                    [
+                        'asset' => [
+                            'description' => 'CAr',
+                            'amount' => 25_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Loan',
+                            'amount' => 10_000,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => 'Boat',
+                            'amount' => 50_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                    ],
+                ],
+                'business' => [
+                    [
+                        'asset' => [
+                            'description' => 'Cool Startup',
+                            'amount' => 1_000_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Investment',
+                            'amount' => 400_000,
+                        ],
+                    ],
+                ],
+                'other' => [
+                    [
+                        'asset' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                        'liability' => [
+                            'description' => 'Hospital Bills',
+                            'amount' => 10_000,
+                        ],
                     ],
                 ],
             ])
@@ -44,31 +132,28 @@ describe(DownloadStatementOfPositionController::class, function () {
 
         $this
             ->postJson(route('api.v2.calculators.statement-of-position.download'), [
-                'name' => '',
-                'description' => '',
-                'assets' => [
+                'name' => 'SOP Calculator',
+                'description' => 'This is my cool calculator',
+                'property' => [
                     [
-                        'description' => '',
-                        'category' => '',
-                        'amount' => null,
+                        'asset' => [
+                            'description' => 12,
+                            'amount' => '$1_000_000',
+                        ],
+                        'liability' => [
+                            'description' => 233,
+                            'amount' => '133dd400_000',
+                        ],
                     ],
                 ],
-                'liabilities' => [
-                    [
-                        'description' => '',
-                        'category' => '',
-                        'amount' => null,
-                    ],
-                ],
-            ])
+            ]
+            )
             ->assertBadRequest()
             ->assertValidationFields(
-                'assets.0.amount',
-                'assets.0.category',
-                'assets.0.description',
-                'liabilities.0.amount',
-                'liabilities.0.category',
-                'liabilities.0.description',
+                'property.0.asset.description',
+                'property.0.liability.description',
+                'property.0.asset.amount',
+                'property.0.liability.amount',
             );
     });
 
@@ -79,18 +164,106 @@ describe(DownloadStatementOfPositionController::class, function () {
             ->postJson(route('api.v2.calculators.statement-of-position.download'), [
                 'name' => '',
                 'description' => '',
-                'assets' => [
+                'cash' => [
                     [
-                        'description' => '123 Fake Street Adelaide SA 5000',
-                        'category' => 'Property',
-                        'amount' => 1_000_000,
+                        'asset' => [
+                            'description' => 'Savings',
+                            'amount' => 1_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => 'Savings',
+                            'amount' => 42_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
                     ],
                 ],
-                'liabilities' => [
+                'property' => [
                     [
-                        'description' => 'Mortgage for 123 Fake Street Adelaide SA 5000',
-                        'category' => 'Mortgages',
-                        'amount' => 400_000,
+                        'asset' => [
+                            'description' => '123 Fake Street Adelaide SA 5000',
+                            'amount' => 1_000_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Mortgages',
+                            'amount' => 400_000,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => '132 Fake Street Adelaide SA 5000',
+                            'amount' => 1_200_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                    ],
+                ],
+                'investment' => [
+                    [
+                        'asset' => [
+                            'description' => 'Crypto',
+                            'amount' => 20_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Investment',
+                            'amount' => 15_000,
+                        ],
+                    ],
+                ],
+                'vehicle' => [
+                    [
+                        'asset' => [
+                            'description' => 'CAr',
+                            'amount' => 25_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Loan',
+                            'amount' => 10_000,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => 'Boat',
+                            'amount' => 50_000,
+                        ],
+                        'liability' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                    ],
+                ],
+                'business' => [
+                    [
+                        'asset' => [
+                            'description' => 'Cool Startup',
+                            'amount' => 1_000_000,
+                        ],
+                        'liability' => [
+                            'description' => 'Investment',
+                            'amount' => 400_000,
+                        ],
+                    ],
+                ],
+                'other' => [
+                    [
+                        'asset' => [
+                            'description' => null,
+                            'amount' => null,
+                        ],
+                        'liability' => [
+                            'description' => 'Hospital Bills',
+                            'amount' => 10_000,
+                        ],
                     ],
                 ],
             ])

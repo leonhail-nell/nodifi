@@ -9,11 +9,11 @@ use App\Nodifi\Money\Money;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class LiabilityTotal extends Data
+class AssetLiabilityValue extends Data
 {
     public function __construct(
-        public LiabilityCategory $category,
-        public Money $amount,
+        public ?Money $amount,
+        public ?string $description = '',
     ) {
     }
 }

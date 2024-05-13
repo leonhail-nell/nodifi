@@ -7,7 +7,7 @@ import { Button, Table, TableBody, TableCell, TableHead, TableRow, TextField } f
 import { useCallback } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 
-export const BusinessInvestmentsTable = ({ assetsTotals, liabilitiesTotals }: StatementOfPositionTableProps) => {
+export const BusinessInvestmentsTable = ({ totals }: StatementOfPositionTableProps) => {
   const {
     control,
     register,
@@ -20,13 +20,7 @@ export const BusinessInvestmentsTable = ({ assetsTotals, liabilitiesTotals }: St
   });
 
   const handleAppendField = useCallback(() => {
-    append(
-      {
-        businessInvestments: defaultStatementOfPositionItem,
-        businessLoans: defaultStatementOfPositionItem,
-      },
-      { shouldFocus: false }
-    );
+    append(defaultStatementOfPositionItem, { shouldFocus: false });
   }, [append]);
 
   const handleRemoveFieldArray = useCallback(
@@ -45,13 +39,13 @@ export const BusinessInvestmentsTable = ({ assetsTotals, liabilitiesTotals }: St
               Business Investments
             </TableCell>
             <TableCell size="small" align="right">
-              {assetsTotals || formatCurrency(0)}
+              {totals?.assetTotal?.currency || formatCurrency(0)}
             </TableCell>
             <TableCell size="small" width={375}>
               Business Loans
             </TableCell>
             <TableCell size="small" align="right">
-              {liabilitiesTotals || formatCurrency(0)}
+              {totals?.liabilityTotal?.currency || formatCurrency(0)}
             </TableCell>
             <TableCell />
           </TableRow>
@@ -62,29 +56,25 @@ export const BusinessInvestmentsTable = ({ assetsTotals, liabilitiesTotals }: St
               <TableCell size="small" width={375}>
                 <FieldWrapper
                   fieldId="businessInvestments"
-                  error={!!errors.input?.business?.[index]?.businessInvestments?.description}
-                  errorMessage={errors.input?.business?.[index]?.businessInvestments?.description?.message}
+                  error={!!errors.input?.business?.[index]?.asset?.description}
+                  errorMessage={errors.input?.business?.[index]?.asset?.description?.message}
                   disableHelperText
                   renderField={(error) => (
-                    <TextField
-                      id="assets"
-                      {...register(`input.business.${index}.businessInvestments.description`)}
-                      error={error}
-                    />
+                    <TextField id="assets" {...register(`input.business.${index}.asset.description`)} error={error} />
                   )}
                 />
               </TableCell>
               <TableCell size="small">
                 <FieldWrapper
                   fieldId="businessInvestments"
-                  error={!!errors.input?.business?.[index]?.businessInvestments?.amount}
-                  errorMessage={errors.input?.business?.[index]?.businessInvestments?.amount?.message}
+                  error={!!errors.input?.business?.[index]?.asset?.amount}
+                  errorMessage={errors.input?.business?.[index]?.asset?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`assets.businessInvestments.${index}.amount`}
-                      name={`input.business.${index}.businessInvestments.amount`}
+                      id={`assets.asset.${index}.amount`}
+                      name={`input.business.${index}.asset.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}
@@ -94,14 +84,14 @@ export const BusinessInvestmentsTable = ({ assetsTotals, liabilitiesTotals }: St
               </TableCell>
               <TableCell size="small" width={375}>
                 <FieldWrapper
-                  fieldId="businessLoans"
-                  error={!!errors.input?.business?.[index]?.businessLoans?.description}
-                  errorMessage={errors.input?.business?.[index]?.businessLoans?.description?.message}
+                  fieldId="liability"
+                  error={!!errors.input?.business?.[index]?.liability?.description}
+                  errorMessage={errors.input?.business?.[index]?.liability?.description?.message}
                   disableHelperText
                   renderField={(error) => (
                     <TextField
                       id="assets"
-                      {...register(`input.business.${index}.businessLoans.description`)}
+                      {...register(`input.business.${index}.liability.description`)}
                       error={error}
                     />
                   )}
@@ -109,15 +99,15 @@ export const BusinessInvestmentsTable = ({ assetsTotals, liabilitiesTotals }: St
               </TableCell>
               <TableCell size="small">
                 <FieldWrapper
-                  fieldId="businessLoans"
-                  error={!!errors.input?.business?.[index]?.businessLoans?.amount}
-                  errorMessage={errors.input?.business?.[index]?.businessLoans?.amount?.message}
+                  fieldId="liability"
+                  error={!!errors.input?.business?.[index]?.liability?.amount}
+                  errorMessage={errors.input?.business?.[index]?.liability?.amount?.message}
                   disableHelperText
                   renderField={(error) => (
                     <CurrencyField
                       control={control}
-                      id={`liabilities.businessLoans.${index}.amount`}
-                      name={`input.business.${index}.businessLoans.amount`}
+                      id={`liabilities.liability.${index}.amount`}
+                      name={`input.business.${index}.liability.amount`}
                       decimalScale={0}
                       placeholder="0"
                       error={error}

@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace App\View\Components\CreditPapers;
 
-use App\Calculators\StatementsOfPosition\Data\AssetCategory;
 use App\Calculators\StatementsOfPosition\Data\Input;
-use App\Calculators\StatementsOfPosition\Data\LiabilityCategory;
 use App\Calculators\StatementsOfPosition\StatementOfPosition as StatementOfPositionCalculator;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -29,8 +27,6 @@ class StatementOfPosition extends Component
             'calculatorId' => $this->calculatorId ?: '',
             'calculatorName' => $this->calculatorName ?: 'Calculator',
             'logoPath' => $this->logoPath ?: '',
-            'assetCategories' => AssetCategory::cases(),
-            'liabilityCategories' => LiabilityCategory::cases(),
         ]);
     }
 }

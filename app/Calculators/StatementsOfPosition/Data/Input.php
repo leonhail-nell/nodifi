@@ -15,10 +15,18 @@ class Input extends CalculatorInput
 {
     public function __construct(
         public ?string $description,
-        #[DataCollectionOf(Asset::class)]
-        public DataCollection $assets,
-        #[DataCollectionOf(Liability::class)]
-        public DataCollection $liabilities,
+        #[DataCollectionOf(AssetLiability::class)]
+        public DataCollection $cash,
+        #[DataCollectionOf(AssetLiability::class)]
+        public DataCollection $property,
+        #[DataCollectionOf(AssetLiability::class)]
+        public DataCollection $business,
+        #[DataCollectionOf(AssetLiability::class)]
+        public DataCollection $investment,
+        #[DataCollectionOf(AssetLiability::class)]
+        public DataCollection $vehicle,
+        #[DataCollectionOf(AssetLiability::class)]
+        public DataCollection $other,
     ) {
     }
 
@@ -26,8 +34,12 @@ class Input extends CalculatorInput
     {
         return new static(
             description: $request->input('description'),
-            assets: Asset::collection($request->input('assets')),
-            liabilities: Liability::collection($request->input('liabilities'))
+            cash: AssetLiability::collection($request->input('cash')),
+            property: AssetLiability::collection($request->input('property')),
+            business: AssetLiability::collection($request->input('business')),
+            investment: AssetLiability::collection($request->input('investment')),
+            vehicle: AssetLiability::collection($request->input('vehicle')),
+            other: AssetLiability::collection($request->input('other')),
         );
     }
 }

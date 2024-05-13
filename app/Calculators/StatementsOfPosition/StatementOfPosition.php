@@ -4,74 +4,21 @@ declare(strict_types=1);
 
 namespace App\Calculators\StatementsOfPosition;
 
-use App\Calculators\StatementsOfPosition\Data\Asset;
-use App\Calculators\StatementsOfPosition\Data\AssetCategory;
-use App\Calculators\StatementsOfPosition\Data\AssetTotal;
+use App\Calculators\StatementsOfPosition\Data\AssetLiabilityTotal;
 use App\Calculators\StatementsOfPosition\Data\Input;
-use App\Calculators\StatementsOfPosition\Data\Liability;
-use App\Calculators\StatementsOfPosition\Data\LiabilityCategory;
-use App\Calculators\StatementsOfPosition\Data\LiabilityTotal;
 use App\Calculators\StatementsOfPosition\Data\Output;
-use App\Nodifi\Money\Money;
-use Illuminate\Support\Collection;
 
 class StatementOfPosition
 {
-    public Input $input;
-
     public function __invoke(Input $input): Output
     {
-        $this->input = $input;
-
         return new Output(
-            assets: $this->input->assets,
-            liabilities: $this->input->liabilities,
-            assetTotals: AssetTotal::collection($this->assetTotals()),
-            liabilityTotals: LiabilityTotal::collection($this->liabilityTotals()),
-            netPosition: $this->netPosition(),
-            assetsAmount: $this->assetsAmount(),
-            liabilitiesAmount: $this->liabilitiesAmount()
+            cash: AssetLiabilityTotal::fromCollection($input->cash->toCollection()),
+            property: AssetLiabilityTotal::fromCollection($input->property->toCollection()),
+            business: AssetLiabilityTotal::fromCollection($input->business->toCollection()),
+            investment: AssetLiabilityTotal::fromCollection($input->investment->toCollection()),
+            vehicle: AssetLiabilityTotal::fromCollection($input->vehicle->toCollection()),
+            other: AssetLiabilityTotal::fromCollection($input->other->toCollection()),
         );
-    }
-
-    private function assetTotals(): Collection
-    {
-        return $this->input->assets
-            ->toCollection()
-            ->groupBy(fn (Asset $asset) => $asset->category->value)
-            ->map(fn (Collection $assets) => Money::make(0)->add(...$assets->map->amount))
-            ->map(fn (Money $value, string $category) => new AssetTotal(
-                category: AssetCategory::from($category),
-                amount: $value,
-            ))
-            ->values();
-    }
-
-    private function assetsAmount(): Money
-    {
-        return Money::make(0)->add(...$this->assetTotals()->map->amount);
-    }
-
-    private function liabilitiesAmount(): Money
-    {
-        return Money::make(0)->add(...$this->liabilityTotals()->map->amount);
-    }
-
-    private function liabilityTotals()
-    {
-        return $this->input->liabilities
-            ->toCollection()
-            ->groupBy(fn (Liability $liability) => $liability->category->value)
-            ->map(fn (Collection $liabilities) => Money::make(0)->add(...$liabilities->map->amount))
-            ->map(fn (Money $value, string $category) => new LiabilityTotal(
-                category: LiabilityCategory::from($category),
-                amount: $value,
-            ))
-            ->values();
-    }
-
-    public function netPosition(): Money
-    {
-        return $this->liabilitiesAmount()->multipliedBy(-1)->add($this->assetsAmount());
     }
 }

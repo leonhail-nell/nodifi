@@ -1,4 +1,3 @@
 export interface StatementOfPositionTableProps {
-  assetsTotals?: string;
-  liabilitiesTotals?: string;
+  totals?: App.Calculators.StatementsOfPosition.Data.AssetLiabilityTotal;
 }

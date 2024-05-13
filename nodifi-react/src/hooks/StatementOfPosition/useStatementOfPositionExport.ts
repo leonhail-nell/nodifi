@@ -1,6 +1,5 @@
-import { StatementOfPositionCalculatorFormSchemaType } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
-import { transformStatementOfPosition } from '@/utils';
+import { StatementOfPositionCalculatorFormSchemaType } from '@/schemas';
 import { useMutation } from '@tanstack/react-query';
 
 export const useStatementOfPositionExport = () => {
@@ -9,12 +8,8 @@ export const useStatementOfPositionExport = () => {
   return useMutation({
     mutationKey: ['useStatementOfPositionExport'],
     mutationFn: (formData: StatementOfPositionCalculatorFormSchemaType) =>
-      client.post<string, unknown>(
-        `calculators/statement-of-position/download`,
-        transformStatementOfPosition({ input: formData.input }),
-        {
-          responseType: 'blob',
-        }
-      ),
+      client.post<string, unknown>(`calculators/statement-of-position/download`, formData.input, {
+        responseType: 'blob',
+      }),
   });
 };

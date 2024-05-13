@@ -49,6 +49,7 @@ export * from './SecuritiesEditForm.schema';
 export * from './SecurityDetails.schema';
 export * from './ServiceabilityCalculator.schema';
 export * from './StatementOfPosition.schema';
+export * from './StatementOfPositionForm.schema';
 export * from './TemplateDetailsForm.schema';
 export * from './TickFlickCustomerDetailsForm.schema';
 export * from './TwoFactorSetupQR.schema';

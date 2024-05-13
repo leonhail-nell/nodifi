@@ -23,11 +23,9 @@ use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\DevelopmentCosts;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\IndividualCost;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Input as DataInput;
 use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\PropertyData;
-use App\Calculators\StatementsOfPosition\Data\Asset;
-use App\Calculators\StatementsOfPosition\Data\AssetCategory;
+use App\Calculators\StatementsOfPosition\Data\AssetLiability;
+use App\Calculators\StatementsOfPosition\Data\AssetLiabilityValue;
 use App\Calculators\StatementsOfPosition\Data\Input;
-use App\Calculators\StatementsOfPosition\Data\Liability;
-use App\Calculators\StatementsOfPosition\Data\LiabilityCategory;
 use App\Data\CommercialScenarios\FacilityData;
 use App\Data\CommercialScenarios\SecurityData;
 use App\Data\CreditPapers;
@@ -666,25 +664,108 @@ class CommercialLendingSeeder extends Seeder
             'type' => CalculatorType::StatementOfPosition,
             'input' => new Input(
                 description: "Gary Smith's assets and liabilities.",
-                assets: Asset::collection([
-                    new Asset(
-                        category: AssetCategory::Property,
-                        description: 'Owner occupied home.',
-                        amount: Money::make(878_000),
-                    ),
-                    new Asset(
-                        category: AssetCategory::CashInBank,
-                        description: 'Gary keeps "rainy day" savings.',
-                        amount: Money::make(103_121),
-                    )]
-                ),
-                liabilities: Liability::collection([
-                    new Liability(
-                        category: LiabilityCategory::Mortgages,
-                        amount: Money::make(438_000),
-                        description: 'Owner occupied home.'
-                    ),
-                ])
+                cash: AssetLiability::collection([
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'Gary keeps "rainy day" savings.',
+                            amount: Money::make(103_121),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: null,
+                            description: null
+                        ),
+                    ],
+                ]),
+                property: AssetLiability::collection([
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'Owner occupied home.',
+                            amount: Money::make(878_000),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: Money::make(438_000),
+                            description: 'Owner occupied home.'
+                        ),
+                    ],
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'Special Dungeon',
+                            amount: Money::make(378_000),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: null,
+                            description: null
+                        ),
+                    ],
+                ]),
+                business: AssetLiability::collection([
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'Stock on Hand',
+                            amount: Money::make(478_000),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: Money::make(238_000),
+                            description: 'Stock Holding Cost'
+                        ),
+                    ],
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: null,
+                            amount: null,
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: Money::make(128_000),
+                            description: 'Annual Business Rent/Expenses'
+                        ),
+                    ],
+                ]),
+                investment: AssetLiability::collection([
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'DogeCoin',
+                            amount: Money::make(178_000),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: Money::make(338_000),
+                            description: 'Cost of DogeCoin'
+                        ),
+                    ],
+                ]),
+                vehicle: AssetLiability::collection([
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'Racing Car (Bed)',
+                            amount: Money::make(28_000),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: Money::make(18_000),
+                            description: 'Racing Car (Bed) Loan'
+                        ),
+                    ],
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: 'Seedy Van',
+                            amount: Money::make(28_000),
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: null,
+                            description: null
+                        ),
+                    ],
+                ]),
+                other: AssetLiability::collection([
+                    [
+                        'asset' => new AssetLiabilityValue(
+                            description: null,
+                            amount: null,
+                        ),
+                        'liability' => new AssetLiabilityValue(
+                            amount: Money::make(49_500),
+                            description: 'Personal Development Loan'
+                        ),
+                    ],
+                ]),
             ),
         ]));
 

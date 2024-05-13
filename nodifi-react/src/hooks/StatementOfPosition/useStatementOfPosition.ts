@@ -1,6 +1,5 @@
 import { useHttpClientContext } from '@/providers';
 import { StatementOfPositionFormSchemaType } from '@/schemas';
-import { transformStatementOfPosition } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSchemaType }) => {
@@ -9,7 +8,7 @@ export const useStatementOfPosition = (data?: { input: StatementOfPositionFormSc
   return useQuery<App.Calculators.StatementsOfPosition.Data.Output>({
     queryKey: ['getStatementOfPosition', data],
     queryFn: () => {
-      return client.post('calculators/statement-of-position', transformStatementOfPosition(data));
+      return client.post('calculators/statement-of-position', data?.input);
     },
     keepPreviousData: true,
   });

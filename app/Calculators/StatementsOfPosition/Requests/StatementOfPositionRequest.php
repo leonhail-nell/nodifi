@@ -4,12 +4,9 @@ declare(strict_types=1);
 
 namespace App\Calculators\StatementsOfPosition\Requests;
 
-use App\Calculators\StatementsOfPosition\Data\AssetCategory;
-use App\Calculators\StatementsOfPosition\Data\LiabilityCategory;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -31,37 +28,119 @@ class StatementOfPositionRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 'string',
             ],
-            'assets' => [
+            'cash' => [
                 'array',
             ],
-            'assets.*.description' => [
-                'required',
+            'cash.*.asset.description' => [
+                'nullable',
                 'string',
             ],
-            'assets.*.category' => [
-                'required',
-                Rule::enum(AssetCategory::class),
-            ],
-            'assets.*.amount' => [
-                'required',
+            'cash.*.asset.amount' => [
+                'nullable',
                 'numeric',
-                'min:0',
             ],
-            'liabilities' => [
+            'cash.*.liability.description' => [
+                'nullable',
+                'string',
+            ],
+            'cash.*.liability.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'property' => [
                 'array',
             ],
-            'liabilities.*.description' => [
-                'required',
+            'property.*.asset.description' => [
+                'nullable',
                 'string',
             ],
-            'liabilities.*.category' => [
-                'required',
-                Rule::enum(LiabilityCategory::class),
-            ],
-            'liabilities.*.amount' => [
-                'required',
+            'property.*.asset.amount' => [
+                'nullable',
                 'numeric',
-                'min:0',
+            ],
+            'property.*.liability.description' => [
+                'nullable',
+                'string',
+            ],
+            'property.*.liability.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'investment' => [
+                'array',
+            ],
+            'investment.*.asset.description' => [
+                'nullable',
+                'string',
+            ],
+            'investment.*.asset.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'investment.*.liability.description' => [
+                'nullable',
+                'string',
+            ],
+            'investment.*.liability.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'vehicle' => [
+                'array',
+            ],
+            'vehicle.*.asset.description' => [
+                'nullable',
+                'string',
+            ],
+            'vehicle.*.asset.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'vehicle.*.liability.description' => [
+                'nullable',
+                'string',
+            ],
+            'vehicle.*.liability.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'business' => [
+                'array',
+            ],
+            'business.*.asset.description' => [
+                'nullable',
+                'string',
+            ],
+            'business.*.asset.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'business.*.liability.description' => [
+                'nullable',
+                'string',
+            ],
+            'business.*.liability.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'other' => [
+                'array',
+            ],
+            'other.*.asset.description' => [
+                'nullable',
+                'string',
+            ],
+            'other.*.asset.amount' => [
+                'nullable',
+                'numeric',
+            ],
+            'other.*.liability.description' => [
+                'nullable',
+                'string',
+            ],
+            'other.*.liability.amount' => [
+                'nullable',
+                'numeric',
             ],
         ];
     }

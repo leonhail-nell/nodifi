@@ -132,7 +132,7 @@ export const FeasibilityTool = () => {
     ]
   );
 
-  const statementOfPositionExportDisabled = statementOfPositionMethods.getValues('input.name') === '';
+  const statementOfPositionExportDisabled = statementOfPositionMethods.getValues('input.parties').length < 1;
 
   const propertyDevelopmentExportDisabled =
     Object.keys(propertyDevelopmentFundingWorksheetMethods.formState.errors).length > 0 ||

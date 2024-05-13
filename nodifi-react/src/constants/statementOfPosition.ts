@@ -1,5 +1,10 @@
 export const defaultStatementOfPositionItem = {
-  category: '',
-  description: '',
-  amount: '',
+  asset: {
+    description: '',
+    amount: '',
+  },
+  liability: {
+    description: '',
+    amount: '',
+  },
 };

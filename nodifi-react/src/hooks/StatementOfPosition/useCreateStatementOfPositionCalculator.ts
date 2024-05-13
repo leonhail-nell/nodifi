@@ -1,6 +1,5 @@
-import { StatementOfPositionCalculatorFormSchemaType } from '@/hooks';
 import { useHttpClientContext } from '@/providers';
-import { transformStatementOfPosition } from '@/utils';
+import { StatementOfPositionCalculatorFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useCreateStatementOfPositionCalculator = () => {
@@ -12,7 +11,6 @@ export const useCreateStatementOfPositionCalculator = () => {
       client.post(`applications/${application}/forms/calculators`, {
         ...data,
         parties: data?.input.parties,
-        input: transformStatementOfPosition(data),
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useFeasibility'] });

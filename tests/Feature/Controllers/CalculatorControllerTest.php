@@ -418,9 +418,94 @@ describe('Create application calculators', function () {
                         'identifier' => 903110920857751552,
                     ],
                 ],
-                'description' => 'My statement of position',
-                'assets' => [],
-                'liabilities' => [],
+                'description' => 'Lets see how we are going!',
+                'cash' => [
+                    [
+                        'asset' => [
+                            'description' => 'Savings',
+                            'amount' => 1_000,
+                        ],
+                        'liability' => [],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => 'Savings',
+                            'amount' => 42_000,
+                        ],
+                        'liability' => [],
+                    ],
+                ],
+                'property' => [
+                    [
+                        'asset' => [
+                            'description' => '123 Fake Street Adelaide SA 5000',
+                            'amount' => 1_000_000,
+                        ],
+                        'liability' => [
+                            'category' => 'Mortgages',
+                            'amount' => 400_000,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => '132 Fake Street Adelaide SA 5000',
+                            'amount' => 1_200_000,
+                        ],
+                        'liability' => [],
+                    ],
+                ],
+                'investment' => [
+                    [
+                        'asset' => [
+                            'description' => 'Crypto',
+                            'amount' => 20_000,
+                        ],
+                        'liability' => [
+                            'category' => 'Investment',
+                            'amount' => 15_000,
+                        ],
+                    ],
+                ],
+                'vehicle' => [
+                    [
+                        'asset' => [
+                            'description' => 'CAr',
+                            'amount' => 25_000,
+                        ],
+                        'liability' => [
+                            'category' => 'Loan',
+                            'amount' => 10_000,
+                        ],
+                    ],
+                    [
+                        'asset' => [
+                            'description' => 'Boat',
+                            'amount' => 50_000,
+                        ],
+                        'liability' => [],
+                    ],
+                ],
+                'business' => [
+                    [
+                        'asset' => [
+                            'description' => 'Cool Startup',
+                            'amount' => 1_000_000,
+                        ],
+                        'liability' => [
+                            'category' => 'Investment',
+                            'amount' => 400_000,
+                        ],
+                    ],
+                ],
+                'other' => [
+                    [
+                        'asset' => [],
+                        'liability' => [
+                            'category' => 'Hospital Bills',
+                            'amount' => 10_000,
+                        ],
+                    ],
+                ],
             ],
             CalculatorType::StatementOfPosition,
             Input::class,
@@ -893,8 +978,12 @@ describe('Update application calculators', function () {
                     ],
                 ],
                 'description' => 'My statement of position',
-                'assets' => [],
-                'liabilities' => [],
+                'cash' => [],
+                'business' => [],
+                'investment' => [],
+                'property' => [],
+                'vehicle' => [],
+                'other' => [],
             ],
             CalculatorType::StatementOfPosition,
             Input::class,
@@ -909,8 +998,12 @@ describe('Update application calculators', function () {
                         'identifier' => 903110920857751552,
                     ],
                 ],
-                'assets' => [],
-                'liabilities' => [],
+                'cash' => [],
+                'business' => [],
+                'investment' => [],
+                'property' => [],
+                'vehicle' => [],
+                'other' => [],
             ],
             CalculatorType::StatementOfPosition,
             Input::class,
