@@ -13,6 +13,7 @@ export * from './IntegrationSettings';
 export * from './PropertyDevelopmentFundingWorksheet';
 export * from './Quotes';
 export * from './References';
+export * from './Scenarios';
 export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';
