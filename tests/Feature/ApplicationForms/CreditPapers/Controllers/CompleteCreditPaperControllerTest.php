@@ -64,7 +64,7 @@ describe(CompleteCreditPaperController::class, function () {
             trim($this->creditPaper->name, "\n\r\t\v\0."),
         ));
     })->skip(
-        conditionOrMessage: getenv('GITHUB_ACTIONS') === 'true' || fn () => config('puppeteer.skip_pdf_generation') === true,
+        conditionOrMessage: fn () => getenv('GITHUB_ACTIONS') === 'true' || config('puppeteer.skip_pdf_generation') === true,
         message: 'should not run in CI due to issues with getting browsershot/puppeteer installed and runnable, or explicitly skipped'
     );
 
