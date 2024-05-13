@@ -7,7 +7,6 @@ namespace App\Jobs\Salesforce;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\FlowStatus;
-use App\Nodifi\Salesforce\SalesforceException;
 use Exception;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -15,7 +14,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Date;
-use RuntimeException;
+use Illuminate\Support\Facades\Log;
 
 class UpdateSalesforceLeadFields implements ShouldQueue
 {
@@ -39,25 +38,33 @@ class UpdateSalesforceLeadFields implements ShouldQueue
             return;
         }
 
-        throw_if(is_null($leadId = $this->assisterSubmission->external_reference), new RuntimeException(
-            "No lead has been created for application {$this->flowStatus->application->guid}."
-        ));
+        if (is_null($leadId = $this->assisterSubmission->external_reference)) {
+            Log::error('Error updating salesforce lead', [
+                'application' => $this->flowStatus->application->guid,
+                'message' => "No lead has been created for application {$this->flowStatus->application->guid}.",
+            ]);
+
+            return;
+        }
+
+        $data = [
+            'B2C_Flow_Name__c' => $this->flowStatus->flow->slug,
+            'Current_Flow_Step__c' => $this->flowStatus->current_step,
+            'Max_Flow_Step__c' => $this->flowStatus->highest_step,
+            'Flow_Completed__c' => $this->flowStatus->completed,
+            'Updated_At__c' => Date::parse($this->flowStatus->updated_at)->toDateTimeString(),
+        ];
 
         try {
             $salesforce->sobjects("Lead/{$leadId}", [
                 'method' => 'PUT',
-                'body' => [
-                    'B2C_Flow_Name__c' => $this->flowStatus->flow->slug,
-                    'Current_Flow_Step__c' => $this->flowStatus->current_step,
-                    'Max_Flow_Step__c' => $this->flowStatus->highest_step,
-                    'Flow_Completed__c' => $this->flowStatus->completed,
-                    'Updated_At__c' => Date::parse($this->flowStatus->updated_at)->toDateTimeString(),
-                ],
+                'body' => $data,
             ]);
         } catch (Exception $e) {
-            throw SalesforceException::unableToUpdateLead(
-                $e->getMessage(), $leadId, $this->assisterSubmission->application
-            );
+            Log::error('Error updating salesforce lead', [
+                'data' => $data,
+                'message' => $e->getMessage(),
+            ]);
         }
     }
 }

@@ -9,10 +9,8 @@ use App\Models\Application\Application;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Flex\Flow;
 use App\Models\Flex\FlowStatus;
-use App\Nodifi\Salesforce\SalesforceException;
 use Illuminate\Foundation\Testing\WithFaker;
 use Mockery\MockInterface;
-use RuntimeException;
 use Tests\TenantedTestCase;
 
 uses(
@@ -44,6 +42,7 @@ it('will update salesforce fields', function () {
             )
         )
         ->create([
+            'completed' => '0',
             'current_step' => '1',
             'highest_step' => '7',
         ]);
@@ -51,32 +50,23 @@ it('will update salesforce fields', function () {
     UpdateSalesforceLeadFields::dispatch($flowStatus);
 });
 
-it('will error if there is no created lead', function () {
+it('does not push lead update when lead is not created', function () {
+    $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldNotHaveBeenCalled();
+    }, 'forrest.levin');
+
     $flowStatus = FlowStatus::factory()
-        ->for(Flow::factory()->make(['slug' => 'b2c-test-flow']))
-        ->for(
-            Application::factory()
-                ->has(AssisterSubmission::factory(['external_reference' => null])->active())
-        )
-        ->create();
-
-    $this->expectException(RuntimeException::class);
-    $this->expectExceptionMessageMatches('/No lead has been created for application/');
-
-    UpdateSalesforceLeadFields::dispatch($flowStatus);
-});
-
-it('will error if lead does not exist', function () {
-    $flowStatus = FlowStatus::factory()
-        ->for(Flow::factory()->make(['slug' => 'b2c-test-flow']))
+        ->for(Flow::factory(['slug' => 'b2c-test-flow']))
         ->for(
             Application::factory()->has(
-                AssisterSubmission::factory(['external_reference' => 'lead-id-not-exist'])->active()
+                AssisterSubmission::factory(['external_reference' => null])->active()
             )
         )
-        ->create();
-
-    $this->expectException(SalesforceException::class);
+        ->create([
+            'completed' => '0',
+            'current_step' => '1',
+            'highest_step' => '7',
+        ]);
 
     UpdateSalesforceLeadFields::dispatch($flowStatus);
 });
