@@ -192,6 +192,7 @@ Route::middleware([
 
                 Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {
                     Route::get('/', PreferencesAndPriorities\GetPreferencesAndPrioritiesController::class)->name('index');
+                    Route::patch('/', PreferencesAndPriorities\UpdatePreferencesAndPrioritiesController::class)->name('update');
                 });
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {

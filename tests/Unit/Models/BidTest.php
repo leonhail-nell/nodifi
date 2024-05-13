@@ -195,3 +195,16 @@ it('sets customer priorities from collection', function ($value, $expected) {
         'expected' => null,
     ],
 ]);
+
+it('sets customer priorities from empty collection', function () {
+    $bid = Bid::factory()->create();
+
+    $bid->customer_priorities = collect();
+
+    $bid->save();
+
+    expect($bid->customer_priorities?->toArray())->toBe([]);
+    expect($bid->customer_priorities_ratings)->toBe('[]');
+
+    $bid = Bid::factory()->create();
+});

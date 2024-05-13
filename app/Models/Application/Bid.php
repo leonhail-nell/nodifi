@@ -187,10 +187,10 @@ class Bid extends Model
                         ->map(CustomerPriority::tryFrom(...))
                         ->filter()
                         ->values(),
-            set: fn ($value) => [
+            set: fn (?iterable $value) => [
                 'customer_priorities_ratings' => is_null($value)
                     ? null
-                    : sprintf('[%s]', $value
+                    : sprintf('[%s]', collect($value)
                         ->filter()
                         ->map->value
                         ->unique()
