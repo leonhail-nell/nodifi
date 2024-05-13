@@ -112,16 +112,7 @@
                 },
                 "otherIncome": [],
                 "partnerTotalAnnualIncome": 0,
-                "personalLoans": [
-                    {
-                        "balance": 10000,
-                        "financialInstitution": "Resimac",
-                        "isForConsolidation": false,
-                        "isJointLoan": false,
-                        "repaymentAmount": 5860,
-                        "repaymentFrequency": "monthly"
-                    }
-                ],
+                "personalLoans": [],
                 "rent": null,
                 "taxableIncome": {
                     "income": [

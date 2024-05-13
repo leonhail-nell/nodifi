@@ -94,6 +94,7 @@ final class FinancialDetails extends DataTransferObject
     {
         return $person->liabilities
             ->reject(fn (Liability $liability) => $liability->isCreditCard() || $liability->isRealEstate())
+            ->filter->isToBePaidOut()
             ->map(fn (Liability $liability) => PersonalLoan::fromModel($liability))
             ->values()
             ->toArray();

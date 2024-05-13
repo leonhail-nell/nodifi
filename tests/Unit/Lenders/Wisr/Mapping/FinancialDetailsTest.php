@@ -185,6 +185,7 @@ it('handles non real estate and credit card liabilities as personal loan', funct
     $person->liabilities()->save(
         Liability::factory()->make([
             'kind_id' => LiabilityKind::$kind(),
+            'to_be_paid_out' => 'Yes',
         ])
     );
 
@@ -200,6 +201,7 @@ it('defaults financial institution to  n a when empty', function () {
         Liability::factory()->make([
             'kind_id' => LiabilityKind::HECSHELP(),
             'financial_institution' => null,
+            'to_be_paid_out' => 'Yes',
         ])
     );
 
@@ -232,6 +234,26 @@ it('returns benefit amount if gross annual income is null for non taxable income
     );
 
     $this->assertSame(500.0, FinancialDetails::fromModel($person)->toArray()['nonTaxableIncome']['income'][0]['incomeAmount']);
+});
+
+it('handles to be paid out personal loans details', function () {
+    $person = $this->traveler->getApplication()->getPrimaryPerson();
+    $person->liabilities()->delete();
+    $person->liabilities()->saveMany([
+        Liability::factory()->unsecuredPersonalLoan()->make([
+            'to_be_paid_out' => 'Yes',
+        ]),
+        Liability::factory()->unsecuredPersonalLoan()->make([
+            'to_be_paid_out' => 'No',
+        ]),
+        Liability::factory()->unsecuredPersonalLoan()->make([
+            'to_be_paid_out' => 'Yes',
+        ]),
+    ]);
+
+    $details = FinancialDetails::fromModel($person)->toArray();
+
+    expect(count($details['personalLoans']))->toBe(2);
 });
 
 dataset('nonMonthlyFrequencyProvider', function () {
