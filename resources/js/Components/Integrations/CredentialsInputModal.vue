@@ -5,6 +5,7 @@ import type { Method } from 'axios';
 import { camelCase, capitalize, lowerCase } from 'lodash';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
+import Dropdown from 'primevue/dropdown';
 import type { DynamicDialogOptions } from 'primevue/dynamicdialogoptions';
 import InputText from 'primevue/inputtext';
 import Message from 'primevue/message';
@@ -28,6 +29,15 @@ const form = useForm<{ 'connector-type': string; settings: object; users: number
   settings: {},
   users: [userId],
 });
+
+const aggregatorOptions = ref([
+  { label: 'Nodifi', value: 'nodifi' },
+  { label: 'LMG', value: 'lmg' },
+  { label: 'Fast', value: 'fast' },
+  { label: 'Plan', value: 'plan' },
+  { label: 'Choice', value: 'choice' },
+  { label: 'Loan Market', value: 'loanmarket' },
+]);
 
 function onClick(method: Method) {
   if (method === 'post') {
@@ -109,7 +119,15 @@ function deleteCredentials() {
       }}</label>
       <div class="mt-2 grid grid-cols-4">
         <div class="col-span-3">
-          <InputText class="w-full" v-model="fieldRefs[field]" />
+          <Dropdown
+            class="w-full"
+            v-model="fieldRefs[field]"
+            :options="aggregatorOptions"
+            option-value="value"
+            option-label="label"
+            v-if="field === 'aggregator'"
+          />
+          <InputText class="w-full" v-model="fieldRefs[field]" v-else />
           <small class="p-error" :id="`inputError${camelCase(field)}`">{{ form.errors[field] || '&nbsp;' }}</small>
         </div>
       </div>
