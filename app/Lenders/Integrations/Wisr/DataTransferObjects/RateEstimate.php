@@ -11,10 +11,13 @@ use App\Models\Application\Loan;
 use App\Nodifi\Enum\Values\Lookups\Wisr\LoanPurpose;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
 use App\Nodifi\Money\Money;
+use Illuminate\Support\Arr;
 use Spatie\DataTransferObject\DataTransferObject;
 
 final class RateEstimate extends DataTransferObject
 {
+    public const ALLOWED_DISCOUNTS = [0.00, 0.25, 0.50, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00];
+
     /** @var \App\Lenders\Integrations\Wisr\DataTransferObjects\RateEstimate\Applicant[] */
     public array $applicants;
 
@@ -81,7 +84,7 @@ final class RateEstimate extends DataTransferObject
 
     private static function getRateDiscount(float $discount): float
     {
-        return (float) ($discount < 2) ? $discount : 2.00;
+        return Arr::last(self::ALLOWED_DISCOUNTS, fn ($number) => $number <= $discount) ?? Arr::last(self::ALLOWED_DISCOUNTS);
     }
 
     private static function getLoanPurpose(Loan $loan): string

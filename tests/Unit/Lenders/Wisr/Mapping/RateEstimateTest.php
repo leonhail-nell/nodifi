@@ -27,10 +27,29 @@ it('returns null secured asset details when app is unsecured', function () {
     expect(RateEstimate::fromModel($application)->toArray()['securedAssetDetails'])->toBeNull();
 });
 
+it('correctly sets rate discount within allowed numbers', function (float $discount, float $expected) {
+    $application = $this->traveler->getApplication();
+    $application->loan->update([
+        'customer_discount_rate' => $discount,
+    ]);
+
+    expect(RateEstimate::fromModel($application)->rateDiscount)
+        ->toBeFloat()
+        ->toBe($expected);
+})->with('discountProvider');
+
 dataset('loanDataProvider', function () {
     return [
         'Secured' => ['Asset Finance', 'Motor or Leisure Vehicle', 'car'],
         'Unsecured' => ['Unsecured', 'Home Improvements', 'home-improvements'],
         'Unsecured - Vehicle Repairs' => ['Unsecured', 'Vehicle Repairs', 'car'],
+    ];
+});
+
+dataset('discountProvider', function () {
+    return [
+        'within allowed numbers' => [1.75, 1.75],
+        'in-between allowed numbers' => [1.6, 1.5],
+        'more than 2.0' => [5.5, 2.0],
     ];
 });
