@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Calculators\BusinessActivityStatements\BusinessActivityStatement;
+use App\Calculators\BusinessActivityStatements\Data\BasCalculatorOutput;
+use App\Calculators\Enums\CalculatorType;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
+use App\Calculators\FinancialScorecards\FinancialScorecard;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\Data\Output as PropertyDevelopmentFundingWorksheetOutput;
+use App\Calculators\PropertyDevelopmentFundingWorksheets\PropertyDevelopmentFundingWorksheet;
+use App\Calculators\StatementsOfPosition\Data\Output as StatementOfPositionOutput;
+use App\Calculators\StatementsOfPosition\StatementOfPosition;
+use App\Calculators\WALE\Data\Output as WaleOutput;
+use App\Calculators\WALE\WaleCalculator;
+use App\Models\Application\Calculator;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class);
+
+describe('the serialisation process of calculator inputs.', function () {
+    it('calculates a calculator from database input', function ($class, $type, $input, $output) {
+        $calculator = Calculator::factory()->create();
+
+        $calculator->setRawAttributes([
+            'type' => $type->value,
+            'input' => json_encode($this->fixture($input)),
+        ]);
+
+        $calculator->save();
+
+        // The scorecard works differently from the other ones.
+        if ($type === CalculatorType::FinancialScorecard) {
+            expect($calculator->input)->toBeInstanceOf($output);
+        } else {
+            expect(app($class)->__invoke($calculator->input))->toBeInstanceOf($output);
+        }
+    })
+        ->with([
+            'Business Activity Statement (Initial Data Structure)' => [
+                'class' => BusinessActivityStatement::class,
+                'type' => CalculatorType::BusinessActivityStatement,
+                'input' => 'calculators-business-activity-statement',
+                'output' => BasCalculatorOutput::class,
+            ],
+            'Financial Scorecard (Initial Data Structure)' => [
+                'class' => FinancialScorecard::class,
+                'type' => CalculatorType::FinancialScorecard,
+                'input' => 'calculators-financial-scorecard',
+                'output' => Scorecard::class,
+            ],
+            'WALE (Initial Data Structure)' => [
+                'class' => WaleCalculator::class,
+                'type' => CalculatorType::WeightedAverageLeaseExpiry,
+                'input' => 'calculators-wale',
+                'output' => WaleOutput::class,
+            ],
+            'Statement of Position (Initial Data Structure)' => [
+                'class' => StatementOfPosition::class,
+                'type' => CalculatorType::StatementOfPosition,
+                'input' => 'calculators-statement-of-position',
+                'output' => StatementOfPositionOutput::class,
+            ],
+            'Property Development Funding Worksheet (Initial Data Strcture)' => [
+                'class' => PropertyDevelopmentFundingWorksheet::class,
+                'type' => CalculatorType::PropertyDevelopmentFundingWorksheet,
+                'input' => 'calculators-property-development-funding-worksheet',
+                'output' => PropertyDevelopmentFundingWorksheetOutput::class,
+            ],
+        ]);
+});

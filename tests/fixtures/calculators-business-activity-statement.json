@@ -1,0 +1,90 @@
+{
+  "data": {
+    "name": "New Business Activity Statement",
+    "description": "One New Business Activity Statement",
+    "fiscalQuarters": [
+      {
+        "endDate": "2024-09-30",
+        "gstOnSales": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "adjustments": {
+          "value": "90.00",
+          "currency": "$90.00"
+        },
+        "gstOnPurchases": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "totalSalesExGst": {
+          "value": "1000.00",
+          "currency": "$1,000.00"
+        },
+        "salariesAndWages": {
+          "value": "90.00",
+          "currency": "$90.00"
+        },
+        "totalPurchasesExGst": {
+          "value": "80.00",
+          "currency": "$80.00"
+        }
+      },
+      {
+        "endDate": "2024-12-31",
+        "gstOnSales": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "adjustments": {
+          "value": "90.00",
+          "currency": "$90.00"
+        },
+        "gstOnPurchases": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "totalSalesExGst": {
+          "value": "1000.00",
+          "currency": "$1,000.00"
+        },
+        "salariesAndWages": {
+          "value": "9.00",
+          "currency": "$9.00"
+        },
+        "totalPurchasesExGst": {
+          "value": "90.00",
+          "currency": "$90.00"
+        }
+      },
+      {
+        "endDate": "2025-03-31",
+        "gstOnSales": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "adjustments": {
+          "value": "90.00",
+          "currency": "$90.00"
+        },
+        "gstOnPurchases": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "totalSalesExGst": {
+          "value": "0.00",
+          "currency": "$0.00"
+        },
+        "salariesAndWages": {
+          "value": "90.00",
+          "currency": "$90.00"
+        },
+        "totalPurchasesExGst": {
+          "value": "90.00",
+          "currency": "$90.00"
+        }
+      }
+    ]
+  },
+  "type": "Business Activity Statement"
+}

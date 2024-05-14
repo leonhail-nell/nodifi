@@ -1,0 +1,206 @@
+{
+"data": {
+  "cash": [
+    {
+      "asset": {
+        "amount": {
+          "value": "1000.00",
+          "currency": "$1,000.00"
+        },
+        "description": "123"
+      },
+      "liability": {
+        "amount": {
+          "value": "8767564.00",
+          "currency": "$8,767,564.00"
+        },
+        "description": "123"
+      }
+    },
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "678.00",
+          "currency": "$678.00"
+        },
+        "description": "123"
+      }
+    }
+  ],
+  "other": [
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": null,
+        "description": null
+      }
+    }
+  ],
+  "vehicle": [
+    {
+      "asset": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    },
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    },
+    {
+      "asset": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    },
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    },
+    {
+      "asset": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    }
+  ],
+  "business": [
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": null,
+        "description": null
+      }
+    }
+  ],
+  "property": [
+    {
+      "asset": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      },
+      "liability": {
+        "amount": null,
+        "description": null
+      }
+    },
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": null
+      }
+    },
+    {
+      "asset": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": null
+      },
+      "liability": {
+        "amount": null,
+        "description": null
+      }
+    },
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    }
+  ],
+  "investment": [
+    {
+      "asset": {
+        "amount": null,
+        "description": null
+      },
+      "liability": {
+        "amount": {
+          "value": "123.00",
+          "currency": "$123.00"
+        },
+        "description": "123"
+      }
+    }
+  ],
+  "description": "Test statement of position"
+},
+"type": "App\\Calculators\\StatementsOfPosition\\Data\\Input"
+}

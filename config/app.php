@@ -3,13 +3,14 @@
 use App\Providers\BladeDirectivesProvider;
 use App\Providers\BoxApiServiceProvider;
 use App\Providers\CollectionServiceProvider;
+use App\Providers\DocumentsServiceProvider;
 use App\Providers\FortifyServiceProvider;
 use App\Providers\GoogleDriveServiceProvider;
 use App\Providers\HealthCheckServiceProvider;
 use App\Providers\InertiaServiceProvider;
 use App\Providers\IntegrationsProvider;
+use App\Providers\LaravelDataProvider;
 use App\Providers\LodataServiceProvider;
-use App\Providers\DocumentsServiceProvider;
 use App\Providers\PennantServiceProvider;
 use App\Providers\StringableServiceProvider;
 use App\Providers\TenancyServiceProvider;
@@ -17,7 +18,6 @@ use App\Providers\TenantEncryptionProvider;
 use Illuminate\Support\Facades\Facade;
 
 return [
-
     /*
     |--------------------------------------------------------------------------
     | Application Name
@@ -200,7 +200,6 @@ return [
     */
 
     'providers' => [
-
         /*
          * Laravel Framework Service Providers...
          */
@@ -259,6 +258,7 @@ return [
         LodataServiceProvider::class,
         HealthCheckServiceProvider::class,
         DocumentsServiceProvider::class,
+        LaravelDataProvider::class,
     ],
 
     /*
@@ -279,5 +279,4 @@ return [
         'Resources' => App\Http\Helpers\JsonApi\Resources::class,
         'Salesforce' => App\Nodifi\Salesforce\Salesforce::class,
     ])->toArray(),
-
 ];
