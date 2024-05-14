@@ -8,7 +8,7 @@ import { Stack, Typography } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-interface IntegrationSettingsDrawerProps extends IntegrationSettingsProps {
+export interface IntegrationSettingsDrawerProps extends IntegrationSettingsProps {
   userConnectors: App.Data.Integrations.Connector[];
   onSave: (data: IntegrationSettingSchemaType) => void;
   onDelete?: (data: App.Data.Integrations.ConnectorType) => void;
