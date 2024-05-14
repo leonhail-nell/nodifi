@@ -57,7 +57,7 @@ class UpdateSalesforceLeadFields implements ShouldQueue
 
         try {
             $salesforce->sobjects("Lead/{$leadId}", [
-                'method' => 'PUT',
+                'method' => 'PATCH',
                 'body' => $data,
             ]);
         } catch (Exception $e) {

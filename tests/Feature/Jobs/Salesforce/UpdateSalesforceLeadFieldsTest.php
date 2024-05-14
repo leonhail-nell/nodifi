@@ -23,7 +23,7 @@ it('will update salesforce fields', function () {
 
     $this->mockForrest(function (MockInterface $mock) {
         $mock->shouldReceive('sobjects')->with('Lead/l113o00000018S0XYB', [
-            'method' => 'PUT',
+            'method' => 'PATCH',
             'body' => [
                 'B2C_Flow_Name__c' => 'b2c-test-flow',
                 'Current_Flow_Step__c' => 1,
@@ -31,6 +31,8 @@ it('will update salesforce fields', function () {
                 'Flow_Completed__c' => 0,
                 'Updated_At__c' => '2024-02-21 15:57:00',
             ],
+        ])->andReturn([
+            'Id' => 'l113o00000018S0XYB',
         ])->once();
     }, 'forrest.levin');
 
