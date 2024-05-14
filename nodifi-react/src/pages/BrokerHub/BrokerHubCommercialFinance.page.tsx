@@ -6,7 +6,7 @@ import {
   NodifiBrokerBibleEnumsLoanType,
   NodifiEnumValuesAppLoanType,
 } from '@/types/enums';
-import { DesignServices, Healing } from '@mui/icons-material';
+import { CurrencyExchange, DesignServices, Healing, HomeWork } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
@@ -41,6 +41,32 @@ export const BrokerHubCommercialFinancePage = () => {
               setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
               setLoanType(NodifiBrokerBibleEnumsLoanType.Facility);
               setClassification(NodifiBrokerBibleEnumsCategory.ProfessionalServices);
+              setLoanCategory(NodifiEnumValuesAppLoanType.CommercialAsset);
+            }}
+          />
+        </Link>
+        <Link to={'/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry'}>
+          <NavigationCard
+            id="propertyDevelopmentCategoryLink"
+            title={NodifiBrokerBibleEnumsCategory.PropertyDevelopment}
+            icon={HomeWork}
+            onClick={() => {
+              setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
+              setLoanType(NodifiBrokerBibleEnumsLoanType.Facility);
+              setClassification(NodifiBrokerBibleEnumsCategory.PropertyDevelopment);
+              setLoanCategory(NodifiEnumValuesAppLoanType.CommercialAsset);
+            }}
+          />
+        </Link>
+        <Link to={'/broker-hub/lmg-commercial-finance-knowledge/lmg-commercial-finance-industry'}>
+          <NavigationCard
+            id="commercialInvestmentCategoryLink"
+            title={NodifiBrokerBibleEnumsCategory.CommercialInvestment}
+            icon={CurrencyExchange}
+            onClick={() => {
+              setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
+              setLoanType(NodifiBrokerBibleEnumsLoanType.Facility);
+              setClassification(NodifiBrokerBibleEnumsCategory.CommercialInvestment);
               setLoanCategory(NodifiEnumValuesAppLoanType.CommercialAsset);
             }}
           />

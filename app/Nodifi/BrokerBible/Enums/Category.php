@@ -22,6 +22,10 @@ enum Category: string
 
     case ProfessionalServices = 'Professional Services';
 
+    case PropertyDevelopment = 'Property Development';
+
+    case CommercialInvestment = 'Commercial Investment';
+
     public function slug(): string
     {
         return Str::slug($this->value);

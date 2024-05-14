@@ -128,6 +128,57 @@ return [
                 'category' => Category::ProfessionalServices,
                 'industry' => Industry::RealEstate,
             ],
+            // Property Development
+            [
+                'document_id' => '1crQ41c9g5VjYFGs3744LIYtQ2XybtBdMrWOgKF_0eEw',
+                'id' => 0,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::PropertyDevelopment,
+                'industry' => Industry::CommercialConstruction,
+            ],
+            [
+                'document_id' => '1crQ41c9g5VjYFGs3744LIYtQ2XybtBdMrWOgKF_0eEw',
+                'id' => 1829144285,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::PropertyDevelopment,
+                'industry' => Industry::PreDevelopment,
+            ],
+            [
+                'document_id' => '1crQ41c9g5VjYFGs3744LIYtQ2XybtBdMrWOgKF_0eEw',
+                'id' => 1045145470,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::PropertyDevelopment,
+                'industry' => Industry::VacantLand,
+            ],
+            [
+                'document_id' => '1crQ41c9g5VjYFGs3744LIYtQ2XybtBdMrWOgKF_0eEw',
+                'id' => 781139420,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::PropertyDevelopment,
+                'industry' => Industry::ResidualStock,
+            ],
+            // Commercial Investment
+            [
+                'document_id' => '1v3VSBuQFiXtZiYm_XRpf0Sp26RUJJn-xneumybHoRq4',
+                'id' => 551354074,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::CommercialInvestment,
+                'industry' => Industry::LeaseDoc,
+            ],
+            [
+                'document_id' => '1v3VSBuQFiXtZiYm_XRpf0Sp26RUJJn-xneumybHoRq4',
+                'id' => 72265919,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::CommercialInvestment,
+                'industry' => Industry::SmallBusiness,
+            ],
+            [
+                'document_id' => '1v3VSBuQFiXtZiYm_XRpf0Sp26RUJJn-xneumybHoRq4',
+                'id' => 818323315,
+                'type' => Parser::COMMERCIAL_FACILITY,
+                'category' => Category::CommercialInvestment,
+                'industry' => Industry::Commercial,
+            ],
         ],
     ],
 ];

@@ -22,6 +22,9 @@ readonly class DocumentConfig
         $this->type = $type ?: Parser::CONSUMER_SECURED;
     }
 
+    /**
+     * @param  array<string, mixed>  $config
+     */
     public static function fromArray(array $config): self
     {
         return new self(

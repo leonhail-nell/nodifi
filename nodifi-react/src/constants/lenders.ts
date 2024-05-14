@@ -7,9 +7,11 @@ import alexbank from '../../../public/assets/lender/img/lender-logo-alexbank.png
 import ammf from '../../../public/assets/lender/img/lender-logo-ammf.png';
 import angle from '../../../public/assets/lender/img/lender-logo-angle.png';
 import anz from '../../../public/assets/lender/img/lender-logo-anz.png';
+import archfinance from '../../../public/assets/lender/img/lender-logo-archfinance.svg';
 import azora from '../../../public/assets/lender/img/lender-logo-azora.png';
 import azoraWhite from '../../../public/assets/lender/img/lender-logo-azora_white.png';
 import banjo from '../../../public/assets/lender/img/lender-logo-banjo.png';
+import bankofmelbourne from '../../../public/assets/lender/img/lender-logo-bankofmelbourne.svg';
 import bendigobank from '../../../public/assets/lender/img/lender-logo-bendigobank.svg';
 import bizcap from '../../../public/assets/lender/img/lender-logo-bizcap.png';
 import boqspecialist from '../../../public/assets/lender/img/lender-logo-boqspecialist.svg';
@@ -34,8 +36,10 @@ import geddamoney from '../../../public/assets/lender/img/lender-logo-geddamoney
 import greenlight from '../../../public/assets/lender/img/lender-logo-greenlight.png';
 import greenlightWhite from '../../../public/assets/lender/img/lender-logo-greenlight_white.png';
 import grow from '../../../public/assets/lender/img/lender-logo-grow.png';
+import ing from '../../../public/assets/lender/img/lender-logo-ing.svg';
 import judobank from '../../../public/assets/lender/img/lender-logo-judobank.png';
 import latitude from '../../../public/assets/lender/img/lender-logo-latitude.png';
+import latrobefinancial from '../../../public/assets/lender/img/lender-logo-latrobefinancial.svg';
 import liberty from '../../../public/assets/lender/img/lender-logo-liberty.png';
 import libertyWhite from '../../../public/assets/lender/img/lender-logo-liberty_white.png';
 import lmg from '../../../public/assets/lender/img/lender-logo-lmg.png';
@@ -57,12 +61,14 @@ import nodifi from '../../../public/assets/lender/img/lender-logo-nodifi.png';
 import nowfinance from '../../../public/assets/lender/img/lender-logo-now-finance.png';
 import ondeck from '../../../public/assets/lender/img/lender-logo-ondeck.png';
 import onlineloans from '../../../public/assets/lender/img/lender-logo-onlineloans.png';
+import pallascapital from '../../../public/assets/lender/img/lender-logo-pallascapital.svg';
 import pepper from '../../../public/assets/lender/img/lender-logo-pepper.png';
 import peppermoney2 from '../../../public/assets/lender/img/lender-logo-peppermoney_2.png';
 import plan from '../../../public/assets/lender/img/lender-logo-plan.png';
 import plenti from '../../../public/assets/lender/img/lender-logo-plenti.png';
 import plentiWhite from '../../../public/assets/lender/img/lender-logo-plenti_white.png';
 import prospa from '../../../public/assets/lender/img/lender-logo-prospa.png';
+import qualitas from '../../../public/assets/lender/img/lender-logo-qualitas.svg';
 import resimac from '../../../public/assets/lender/img/lender-logo-resimac.png';
 import scotpac from '../../../public/assets/lender/img/lender-logo-scotpac.png';
 import selfco from '../../../public/assets/lender/img/lender-logo-selfco.png';
@@ -73,6 +79,8 @@ import {
   default as societyOne,
   default as societyone,
 } from '../../../public/assets/lender/img/lender-logo-society-one.png';
+import suncorp from '../../../public/assets/lender/img/lender-logo-suncorp.svg';
+import thinktank from '../../../public/assets/lender/img/lender-logo-thinktank.svg';
 import thornmoney from '../../../public/assets/lender/img/lender-logo-thornmoney.png';
 import thornmoney2 from '../../../public/assets/lender/img/lender-logo-thornmoney_2.png';
 import westpac from '../../../public/assets/lender/img/lender-logo-westpac.png';
@@ -90,8 +98,10 @@ export const LenderLogos = {
   ANGLE: angle,
   AMMF: ammf,
   ANZ: anz,
+  'Arch Finance': archfinance,
   AZORA: azora,
   BANJO: banjo,
+  'Bank of Melbourne': bankofmelbourne,
   BIZCAP: bizcap,
   'BOQ Specialist': boqspecialist,
   'Bendigo Bank': bendigobank,
@@ -104,9 +114,11 @@ export const LenderLogos = {
   FLEXI: flexi,
   'Green Light Auto': greenlight,
   GROW: grow,
+  ING: ing,
   Dynamoney: dynamoney,
   'Judo Bank': judobank,
   Latitude: latitude,
+  'La Trobe Financial': latrobefinancial,
   Liberty: liberty,
   Macquarie: macquarie,
   Medfin: medfin,
@@ -119,14 +131,18 @@ export const LenderLogos = {
   NAB: nab,
   'Now Finance': nowfinance,
   ONDECK: ondeck,
+  'Pallas Capital': pallascapital,
   Pepper: pepper,
   Plenti: plenti,
   PROSPA: prospa,
+  Qualitas: qualitas,
   RESIMAC: resimac,
   Scotpac: scotpac,
   SELFCO: selfco,
   SHIFT: shift,
   'Society One': societyone,
+  SUNCORP: suncorp,
+  THINKTANK: thinktank,
   THORN: thornmoney,
   WESTPAC: westpac,
   WISR: wisr,
@@ -140,8 +156,10 @@ export const LenderLogosFromSlug: Record<string, string> = {
   angle: angle,
   ammf: ammf,
   anz: anz,
+  archfinance: archfinance,
   azora: azora,
   banjo: banjo,
+  'bank-of-melbourne': bankofmelbourne,
   bendigobank: bendigobank,
   bizcap: bizcap,
   boq: boqspecialist,
@@ -154,8 +172,10 @@ export const LenderLogosFromSlug: Record<string, string> = {
   flexi: flexi,
   greenlightauto: greenlight,
   grow: grow,
+  ing: ing,
   judobank: judobank,
   latitude: latitude,
+  'la-trobe-financial': latrobefinancial,
   liberty: liberty,
   macquarie: macquarie,
   medfin: medfin,
@@ -169,14 +189,18 @@ export const LenderLogosFromSlug: Record<string, string> = {
   dynamoney: dynamoney,
   'now-finance': nowfinance,
   ondeck: ondeck,
+  'pallas-capital': pallascapital,
   pepper: pepper,
   plenti: plenti,
   prospa: prospa,
+  qualitas: qualitas,
   resimac: resimac,
   scotpac: scotpac,
   selfco: selfco,
   shift: shift,
   'society-one': societyone,
+  suncorp: suncorp,
+  thinktank: thinktank,
   thorn: thornmoney,
   westpac: westpac,
   wisr: wisr,
@@ -282,5 +306,16 @@ export const IndustryEnumMap = {
     NodifiBrokerBibleEnumsIndustry.InsuranceBroking,
     NodifiBrokerBibleEnumsIndustry.FinanceBroking,
     NodifiBrokerBibleEnumsIndustry.RealEstate,
+  ],
+  [NodifiBrokerBibleEnumsCategory.PropertyDevelopment]: [
+    NodifiBrokerBibleEnumsIndustry.CommercialConstruction,
+    NodifiBrokerBibleEnumsIndustry.PreDevelopment,
+    NodifiBrokerBibleEnumsIndustry.VacantLand,
+    NodifiBrokerBibleEnumsIndustry.ResidualStock,
+  ],
+  [NodifiBrokerBibleEnumsCategory.CommercialInvestment]: [
+    NodifiBrokerBibleEnumsIndustry.LeaseDoc,
+    NodifiBrokerBibleEnumsIndustry.SmallBusiness,
+    NodifiBrokerBibleEnumsIndustry.Commercial,
   ],
 };

@@ -39,6 +39,13 @@ export const IndustryNameMap = {
   [NodifiBrokerBibleEnumsIndustry.InsuranceBroking]: 'Insurance Broking',
   [NodifiBrokerBibleEnumsIndustry.FinanceBroking]: 'Finance Broking',
   [NodifiBrokerBibleEnumsIndustry.RealEstate]: 'Real Estate Agent',
+  [NodifiBrokerBibleEnumsIndustry.CommercialConstruction]: 'Commercial Construction',
+  [NodifiBrokerBibleEnumsIndustry.PreDevelopment]: 'Pre-Development',
+  [NodifiBrokerBibleEnumsIndustry.VacantLand]: 'Vacant Land',
+  [NodifiBrokerBibleEnumsIndustry.ResidualStock]: 'Residual Stock',
+  [NodifiBrokerBibleEnumsIndustry.LeaseDoc]: 'Lease Doc',
+  [NodifiBrokerBibleEnumsIndustry.SmallBusiness]: 'Small Business',
+  [NodifiBrokerBibleEnumsIndustry.Commercial]: 'Commercial',
 } as const;
 
 export const ApplicantTypeMap: LoanMapType = {

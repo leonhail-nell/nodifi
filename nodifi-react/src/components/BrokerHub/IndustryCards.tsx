@@ -88,6 +88,55 @@ export const IndustryCards = () => {
         </>
       ),
     ],
+    [
+      NodifiBrokerBibleEnumsCategory.PropertyDevelopment,
+      () => (
+        <>
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.CommercialConstruction]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.CommercialConstruction)}
+            isListSelection
+          />
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.PreDevelopment]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.PreDevelopment)}
+            isListSelection
+          />
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.VacantLand]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.VacantLand)}
+            isListSelection
+          />
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.ResidualStock]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.ResidualStock)}
+            isListSelection
+          />
+        </>
+      ),
+    ],
+    [
+      NodifiBrokerBibleEnumsCategory.CommercialInvestment,
+      () => (
+        <>
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.LeaseDoc]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.LeaseDoc)}
+            isListSelection
+          />
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.SmallBusiness]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.SmallBusiness)}
+            isListSelection
+          />
+          <NavigationCard
+            title={IndustryNameMap[NodifiBrokerBibleEnumsIndustry.Commercial]}
+            onClick={() => handleClick(NodifiBrokerBibleEnumsIndustry.Commercial)}
+            isListSelection
+          />
+        </>
+      ),
+    ],
   ]);
 
   return <>{IndustryCardMap.get(classification as TypeOfNodifiBrokerBibleEnumsCategory)?.()}</>;

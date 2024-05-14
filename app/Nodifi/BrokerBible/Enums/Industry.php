@@ -36,6 +36,20 @@ enum Industry: string
 
     case Legal = 'Legal';
 
+    case CommercialConstruction = 'Commercial Construction';
+
+    case PreDevelopment = 'Pre-Development';
+
+    case VacantLand = 'Vacant Land';
+
+    case ResidualStock = 'Residual Stock';
+
+    case LeaseDoc = 'Lease Doc';
+
+    case SmallBusiness = 'Small Business';
+
+    case Commercial = 'Commercial';
+
     public function slug(): string
     {
         return Str::slug($this->value);
