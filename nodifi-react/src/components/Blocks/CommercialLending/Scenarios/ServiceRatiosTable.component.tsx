@@ -9,7 +9,7 @@ interface ServiceRatiosTableProps {
 export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTableProps) => {
   return (
     <Stack spacing={2}>
-      <Typography variant="h4">{label} Servicing Ratios</Typography>
+      <Typography variant={'h4'}>{label} Servicing Ratios</Typography>
 
       <TableContainer>
         <Table>
@@ -17,8 +17,8 @@ export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTablePr
             <TableRow sx={{ cursor: 'auto' }}>
               <TableCell>&nbsp;</TableCell>
               {serviceRatio?.years.map((year) => (
-                <TableCell align="right">
-                  <Typography>{year}</Typography>
+                <TableCell align={'right'}>
+                  <Typography variant={'body2'}>{year}</Typography>
                 </TableCell>
               ))}
             </TableRow>
@@ -30,7 +30,7 @@ export const ServiceRatiosTable = ({ serviceRatio, label }: ServiceRatiosTablePr
                   <Typography>{data.label}</Typography>
                 </TableCell>
                 {data.values.map((value) => (
-                  <TableCell align="right">
+                  <TableCell align={'right'}>
                     <Typography>{value.data}</Typography>
                   </TableCell>
                 ))}

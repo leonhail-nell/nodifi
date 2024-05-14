@@ -47,7 +47,7 @@ export const BugFeedbackButton = ({ featureRequestUrl, bugReportUrl }: BugFeedba
             startIcon={<RateReviewOutlined color={'info'} />}
             onClick={() => openInNewTab(featureRequestUrl)}
           >
-            Feature Request
+            Feature Request & Feedback
           </Button>
           <Button
             variant={'outlined'}
