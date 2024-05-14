@@ -140,7 +140,7 @@ describe('NodifiTools', () => {
     cy.get('#payCalculator').should('exist');
     cy.get('#payCalculator').click();
 
-    cy.contains('Financial Year Start').should('exist');
+    cy.contains('Financial Year').should('exist');
     cy.contains('Pay Period Ending').should('exist');
     cy.contains('Pay Frequency').should('exist');
     cy.contains('Year To Date Income').should('exist');

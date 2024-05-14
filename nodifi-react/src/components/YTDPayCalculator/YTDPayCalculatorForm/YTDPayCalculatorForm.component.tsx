@@ -27,7 +27,7 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
       >
         <FieldWrapper
           fieldId="financialYearStart"
-          label="Financial Year Start"
+          label="Financial Year"
           error={!!errors.financialYearStart}
           errorMessage={errors.financialYearStart?.message}
           renderField={(error) => (
@@ -38,13 +38,14 @@ export const YTDPayCalculatorForm = ({ loading, onCalculate }: YTDPayCalculatorF
                 <Autocomplete
                   id="financialYearStart"
                   onChange={(_, data) => {
-                    onChange(data);
+                    onChange(data.value);
                   }}
                   {...field}
                   disableClearable
-                  value={value ?? null}
-                  isOptionEqualToValue={(option, value) => option === value}
+                  value={ytdPayCalculatorFinancialYear.find((ytd) => ytd.value === value) ?? undefined}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
                   options={ytdPayCalculatorFinancialYear}
+                  getOptionLabel={(option) => option.label}
                   renderInput={(params) => <TextField {...params} {...field} inputRef={ref} error={error} />}
                 />
               )}

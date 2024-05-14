@@ -1,6 +1,6 @@
 import { YTDPayCalculator } from '@/features';
 import { BaseProvider } from '@/providers';
-import { format, setMonth, subYears } from 'date-fns';
+import { format, setMonth } from 'date-fns';
 import { HttpResponse, http } from 'msw';
 import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
@@ -31,7 +31,7 @@ describe('YTDPayCalculator', () => {
     cy.contains(
       'This calculator allows you to calculate the gross or net income for an individual based on a single payslip.'
     ).should('exist');
-    cy.contains('Financial Year Start').should('exist');
+    cy.contains('Financial Year').should('exist');
     cy.contains('Pay Period Ending').should('exist');
     cy.contains('Pay Frequency').should('exist');
     cy.contains('Year To Date Income').should('exist');
@@ -49,7 +49,7 @@ describe('YTDPayCalculator', () => {
     cy.contains('Calculate').click();
     cy.contains('Pay Period Ending must be from').should('exist');
     cy.get('#paidToDate').clear();
-    cy.get('#paidToDate').type(format(subYears(setMonth(currentYear, 0), 1), 'dd/mm/yyyy'));
+    cy.get('#paidToDate').type(format(setMonth(currentYear, 0), 'dd/mm/yyyy'));
     cy.contains('Calculate').click();
     cy.contains('Income must be Greater than 0').should('exist');
     cy.get('#income').type('23456');

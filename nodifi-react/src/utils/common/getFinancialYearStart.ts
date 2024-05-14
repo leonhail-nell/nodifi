@@ -1,4 +1,4 @@
-import { setMonth, startOfMonth, subYears } from 'date-fns';
+import { setMonth, startOfMonth } from 'date-fns';
 
 /**
  * get a the financial year start
@@ -7,5 +7,5 @@ import { setMonth, startOfMonth, subYears } from 'date-fns';
  * @returns The financial year start value.
  */
 export function getFinancialYearStart(year: string): Date {
-  return subYears(startOfMonth(setMonth(year, 6)), 1);
+  return startOfMonth(setMonth(year, 6));
 }

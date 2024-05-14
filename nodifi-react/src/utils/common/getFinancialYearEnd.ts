@@ -1,4 +1,4 @@
-import { endOfMonth, setMonth } from 'date-fns';
+import { addYears, endOfMonth, setMonth } from 'date-fns';
 
 /**
  * get a the financial year end
@@ -7,5 +7,5 @@ import { endOfMonth, setMonth } from 'date-fns';
  * @returns The financial year end value.
  */
 export function getFinancialYearEnd(year: string): Date {
-  return endOfMonth(setMonth(year, 5));
+  return addYears(endOfMonth(setMonth(year, 5)), 1);
 }
