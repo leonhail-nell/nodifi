@@ -23,7 +23,6 @@ export const datadog = () => {
     trackLongTasks: true,
     defaultPrivacyLevel: 'mask-user-input',
     allowedTracingUrls: [/https:\/\/.*\.nodifi.cloud\/api.+/],
-    useCrossSiteSessionCookie: true,
   });
 
   datadogRum.startSessionReplayRecording();
