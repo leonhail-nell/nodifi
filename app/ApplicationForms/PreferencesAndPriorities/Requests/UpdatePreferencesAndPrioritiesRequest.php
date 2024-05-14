@@ -6,6 +6,7 @@ namespace App\ApplicationForms\PreferencesAndPriorities\Requests;
 
 use App\ApplicationForms\Concerns\ValidatesApplicationRequests;
 use App\Enums\ConsumerAsset\CustomerPriority;
+use App\Enums\LoanTerm;
 use App\Enums\Settlement;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\PersonalLoanReason;
@@ -37,6 +38,10 @@ class UpdatePreferencesAndPrioritiesRequest extends FormRequest implements HasOp
             'preferences.personalLoanReason' => [
                 'nullable',
                 new AcceptedEnum(PersonalLoanReason::class),
+            ],
+            'preferences.preferredTerm' => [
+                'nullable',
+                new Enum(LoanTerm::class),
             ],
             'preferences.preferredSettlement' => [
                 'nullable',

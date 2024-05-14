@@ -14,7 +14,7 @@ export const ReferencesBrokerIndex = () => {
     isLoading: isReferencesLoading,
     isSuccess: isReferencesSuccess,
     isError: isReferencesError,
-  } = useReferences(application || '');
+  } = useReferences(application);
 
   const navigate = useNavigate();
 
@@ -129,7 +129,7 @@ export const ReferencesBrokerIndex = () => {
         primaryAction={{ text: 'Next', onClick: () => undefined }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => undefined,
+          onClick: () => navigate('../expenses'),
         }}
       />
     </PageContainer>

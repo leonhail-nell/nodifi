@@ -1,6 +1,6 @@
 import { InitialPreferences } from '@/components';
 import { initialPreferencesFormSchema } from '@/schemas';
-import { NodifiEnumValuesAppLoanType } from '@/types/enums';
+import { NodifiEnumValuesAppLoanType, NodifiEnumValuesLoanType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@mui/material';
 import type { StoryFn, StoryObj } from '@storybook/react';
@@ -56,7 +56,7 @@ export default meta;
 
 export const Default: Story = {
   args: {
-    loanType: NodifiEnumValuesAppLoanType.PersonalLoan,
+    loanType: NodifiEnumValuesLoanType.AssetFinance,
   },
   argTypes: {
     loanType: {

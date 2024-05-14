@@ -2,16 +2,32 @@ import { FieldWrapper, PrioritySelector } from '@/components';
 import { CustomerPriorityOptions } from '@/constants';
 import { CustomerPrioritiesSchemaType } from '@/schemas';
 import { Box, FormHelperText, Stack, TextField, Typography } from '@mui/material';
+import { useMemo } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const CustomerPriorities = () => {
   const {
     register,
     setValue,
+    getValues,
     formState: { errors },
-  } = useFormContext<CustomerPrioritiesSchemaType>();
+  } = useFormContext<{ customerPriorities: CustomerPrioritiesSchemaType }>();
 
-  register('customerPriorities');
+  const root = useMemo(
+    () =>
+      CustomerPriorityOptions.filter(
+        (option) => !getValues('customerPriorities.customerPriorities').includes(option.value)
+      ),
+    [getValues]
+  );
+
+  const container = useMemo(
+    () =>
+      CustomerPriorityOptions.filter((option) =>
+        getValues('customerPriorities.customerPriorities').includes(option.value)
+      ),
+    [getValues]
+  );
 
   return (
     <Stack spacing={3}>
@@ -25,11 +41,14 @@ export const CustomerPriorities = () => {
 
       <Box>
         <PrioritySelector
-          options={CustomerPriorityOptions}
+          options={{
+            root,
+            container,
+          }}
           rootLabel="Options"
           containerLabel="Customer Priorities"
           onChange={(options) =>
-            setValue('customerPriorities', options?.map((option) => option.value) ?? [], {
+            setValue('customerPriorities.customerPriorities', options?.map((option) => option.value) ?? [], {
               shouldDirty: true,
             })
           }
@@ -40,11 +59,11 @@ export const CustomerPriorities = () => {
       <FieldWrapper
         fieldId={'otherCustomerPriorities'}
         label="Other customer priorities"
-        error={!!errors.otherCustomerPriorities}
-        errorMessage={errors.otherCustomerPriorities?.message}
+        error={!!errors.customerPriorities?.otherCustomerPriorities}
+        errorMessage={errors.customerPriorities?.otherCustomerPriorities?.message}
         renderField={(error) => (
           <TextField
-            {...register('otherCustomerPriorities')}
+            {...register('customerPriorities.otherCustomerPriorities')}
             multiline
             minRows={6}
             maxRows={6}

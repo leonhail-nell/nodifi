@@ -1,6 +1,9 @@
 import { PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
+import { useNavigate } from 'react-router-dom';
 
 export const IncomeIndex = () => {
+  const navigate = useNavigate();
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
@@ -12,11 +15,11 @@ export const IncomeIndex = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => undefined,
+          onClick: () => navigate('../assets-and-liabilities'),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => undefined,
+          onClick: () => navigate('../people'),
         }}
       />
     </PageContainer>

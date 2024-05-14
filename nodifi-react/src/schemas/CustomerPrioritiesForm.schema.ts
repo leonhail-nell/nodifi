@@ -1,7 +1,8 @@
+import { EnumsConsumerAssetCustomerPriority } from '@/types/enums';
 import z from 'zod';
 
 export const customerPrioritiesFormSchema = z.object({
-  customerPriorities: z.array(z.string()).length(5),
+  customerPriorities: z.array(z.nativeEnum(EnumsConsumerAssetCustomerPriority)),
   otherCustomerPriorities: z.string(),
 });
 

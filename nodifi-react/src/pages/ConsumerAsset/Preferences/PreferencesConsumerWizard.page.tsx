@@ -9,20 +9,20 @@ import {
   PageTitle,
   Steps,
 } from '@/components';
-import { useApplication, useStepper } from '@/hooks';
-import { customerPrioritiesFormSchema, initialPreferencesFormSchema } from '@/schemas';
+import { useApplication, useEditPreferencesAndPriorities, usePreferencesAndPriorities, useStepper } from '@/hooks';
+import { useNotifications } from '@/providers';
+import {
+  EditPreferencesAndPrioritiesFormSchemaType,
+  customerPrioritiesFormSchema,
+  editPreferencesAndPrioritiesFormSchema,
+  initialPreferencesFormSchema,
+} from '@/schemas';
 import { Step } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
-import { z } from 'zod';
-
-export const preferencesEditFormSchema = z.object({
-  initialPreferences: initialPreferencesFormSchema,
-  customerPriorities: customerPrioritiesFormSchema,
-});
-
-export type PreferencesEditFormSchemaType = z.infer<typeof preferencesEditFormSchema>;
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const PreferencesWizardSteps = {
   preferences: 'preferences',
@@ -40,21 +40,25 @@ export type PreferencesWizardStepper = {
 };
 
 export const PreferencesConsumerWizard = () => {
+  const navigate = useNavigate();
   const { application } = useParams();
+  const { addNotification } = useNotifications();
+  const preferences = usePreferencesAndPriorities(application);
   const { data: applicationData, isSuccess: isApplicationSuccess } = useApplication(application || '');
+  const { mutate: editPreferences, isLoading: editPreferencesIsLoading } = useEditPreferencesAndPriorities(application);
 
-  const methods = useForm<PreferencesEditFormSchemaType, PreferencesEditFormSchemaType>({
-    resolver: zodResolver(preferencesEditFormSchema),
+  const methods = useForm<EditPreferencesAndPrioritiesFormSchemaType>({
+    resolver: zodResolver(editPreferencesAndPrioritiesFormSchema),
     defaultValues: {
       initialPreferences: {
         preferredLoanAmount: '',
         preferredBalloon: '',
-        personalLoanReason: '',
-        preferredTerm: '',
-        preferredSettlement: '',
+        personalLoanReason: null,
+        preferredTerm: null,
+        preferredSettlement: null,
         preferredPayment: '',
-        preferredFrequency: '',
-        additionalPayments: undefined,
+        preferredFrequency: null,
+        additionalPayments: null,
         preferredLender: '',
         lenderReason: '',
       },
@@ -64,6 +68,7 @@ export const PreferencesConsumerWizard = () => {
       },
     },
     mode: 'onChange',
+    ...(preferences.isSuccess && { values: preferences.data }),
   });
 
   const stepper = useStepper<PreferencesWizardStepper>({
@@ -78,6 +83,56 @@ export const PreferencesConsumerWizard = () => {
       nextLabel: 'Next',
     },
   });
+
+  const handlePreferencesNext = useCallback(async () => {
+    const result = await methods.trigger('initialPreferences');
+
+    if (result && application) {
+      editPreferences(
+        {
+          application,
+          preferences: initialPreferencesFormSchema.safeParse(methods.getValues('initialPreferences')).data,
+        },
+        {
+          onSuccess: () => stepper.goToNext(),
+          onError: () =>
+            addNotification({
+              severity: 'error',
+              title: t('error.update', { ns: 'notification', resource: 'initial preferences' }),
+            }),
+        }
+      );
+    }
+  }, [addNotification, application, editPreferences, methods, stepper]);
+
+  const handlePrioritiesNext = useCallback(async () => {
+    const result = await methods.trigger('customerPriorities');
+
+    if (result && application) {
+      editPreferences(
+        {
+          application,
+          priorities: customerPrioritiesFormSchema.safeParse(methods.getValues('customerPriorities')).data,
+        },
+        {
+          onSuccess: () => navigate(`../people`),
+          onError: () =>
+            addNotification({
+              severity: 'error',
+              title: t('error.update', { ns: 'notification', resource: 'customer priorities' }),
+            }),
+        }
+      );
+    }
+  }, [addNotification, application, editPreferences, methods, navigate]);
+
+  const handleNext = useCallback(() => {
+    if (stepper.isCurrent('preferences')) {
+      handlePreferencesNext();
+    } else if (stepper.isCurrent('priorities')) {
+      handlePrioritiesNext();
+    }
+  }, [handlePreferencesNext, handlePrioritiesNext, stepper]);
 
   if (!isApplicationSuccess) {
     return <PageLoader isLoading={true} />;
@@ -94,16 +149,23 @@ export const PreferencesConsumerWizard = () => {
       </PageHeader>
 
       <PageContent>
-        <FormProvider {...methods}>
-          {stepper.isCurrent('preferences') && <InitialPreferences loanType={applicationData?.type} />}
-          {stepper.isCurrent('priorities') && <CustomerPriorities />}
-        </FormProvider>
+        {preferences.isLoading ? (
+          <PageLoader isLoading={preferences.isLoading} />
+        ) : (
+          <FormProvider {...methods}>
+            {stepper.isCurrent('preferences') && <InitialPreferences loanType={applicationData?.loan?.loanType} />}
+            {stepper.isCurrent('priorities') && <CustomerPriorities />}
+          </FormProvider>
+        )}
       </PageContent>
 
       <PageActions
         primaryAction={{
           text: stepper.current.nextLabel ?? 'Next',
-          onClick: () => stepper.goToNext(),
+          onClick: handleNext,
+          buttonProps: {
+            loading: editPreferencesIsLoading,
+          },
         }}
         {...(!stepper.isFirst && {
           tertiaryAction: {

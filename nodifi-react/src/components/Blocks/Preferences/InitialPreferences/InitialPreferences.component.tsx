@@ -1,33 +1,24 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { frequencyOptions, loanReasonOptions, settlementOptions, termOptions } from '@/constants';
 import { InitialPreferencesSchemaType } from '@/schemas';
-import { NodifiEnumValuesAppLoanType } from '@/types/enums';
-import { itemExists } from '@/utils';
+import { NodifiEnumValuesLoanType } from '@/types/enums';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
-import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export type InitialPreferences = {
   initialPreferences: InitialPreferencesSchemaType;
 };
 
-export const InitialPreferences = (props: { loanType: App.Data.Applications.ApplicationData['type'] }) => {
-  const { loanType } = props;
+type InitialPreferencesProps = {
+  loanType?: App.Data.Applications.LoanData['loanType'];
+};
+
+export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
   const {
     formState: { errors },
     register,
     control,
   } = useFormContext<{ initialPreferences: InitialPreferencesSchemaType }>();
-
-  const UnsecuredLoanTypes = useMemo(
-    () => [NodifiEnumValuesAppLoanType.PersonalLoan, NodifiEnumValuesAppLoanType.BusinessFunding],
-    []
-  );
-
-  const SecuredLoanTypes = useMemo(
-    () => [NodifiEnumValuesAppLoanType.ConsumerAsset, NodifiEnumValuesAppLoanType.CommercialAsset],
-    []
-  );
 
   return (
     <LayoutGrid container columnSpacing={3} rowSpacing={1} breakPoints={{ xs: 12, sm: 6 }}>
@@ -47,7 +38,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
         )}
       />
 
-      {loanType && itemExists(SecuredLoanTypes, loanType) && (
+      {loanType === NodifiEnumValuesLoanType.AssetFinance && (
         <FieldWrapper
           fieldId={'preferredBalloon'}
           label={'Preferred Balloon'}
@@ -65,7 +56,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
         />
       )}
 
-      {loanType && itemExists(UnsecuredLoanTypes, loanType) && (
+      {loanType === NodifiEnumValuesLoanType.Unsecured && (
         <FieldWrapper
           fieldId={'personalLoanReason'}
           label={'Loan Reason'}
@@ -79,7 +70,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
                 <Autocomplete
                   id="personalLoanReason"
                   onChange={(_, data) => {
-                    onChange(data?.value);
+                    onChange(data?.value ?? null);
                   }}
                   value={loanReasonOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -105,7 +96,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
               <Autocomplete
                 id="preferredTerm"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={termOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -129,7 +120,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
               <Autocomplete
                 id="preferredSettlement"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={settlementOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -168,7 +159,7 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
               <Autocomplete
                 id="preferredFrequency"
                 onChange={(_, data) => {
-                  onChange(data?.value);
+                  onChange(data?.value ?? null);
                 }}
                 value={frequencyOptions.find((o) => o.value === value) ?? null}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -201,7 +192,12 @@ export const InitialPreferences = (props: { loanType: App.Data.Applications.Appl
         error={!!errors.initialPreferences?.preferredLender}
         errorMessage={errors.initialPreferences?.preferredLender?.message}
         renderField={(error) => (
-          <TextField id={'name'} error={error} {...register('initialPreferences.preferredLender')} />
+          <TextField
+            id={'preferredLender'}
+            error={error}
+            {...register('initialPreferences.preferredLender')}
+            inputProps={{ maxLength: 255 }}
+          />
         )}
       />
       <LayoutGridItem xs={12}>

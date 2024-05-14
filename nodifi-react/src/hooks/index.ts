@@ -2,6 +2,7 @@ export * from './BrokerHub';
 export * from './BusinessActivityStatement';
 export * from './Calculators';
 export * from './CommercialLending';
+export * from './ConsumerAsset';
 export * from './Equifax';
 export * from './FinancialScorecard';
 export * from './PropertyDevelopmentFundingWorksheet';

@@ -31,10 +31,5 @@ describe('Preferences and Priorities', () => {
     cy.contains('Preferences and Priorities').should('exist');
     cy.contains('Initial Preferences').should('exist');
     cy.contains('Step 1 of 2').should('exist');
-
-    cy.get('[data-testid="primaryAction"]').click();
-
-    cy.contains('Customer Priorities').should('exist');
-    cy.contains('Step 2 of 2').should('exist');
   });
 });

@@ -13,7 +13,7 @@ import { ExpensesSchemaType } from '@/schemas';
 import { Map } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export const ExpensesIndex = () => {
   const methods = useForm<ExpensesSchemaType>({
@@ -69,7 +69,8 @@ export const ExpensesIndex = () => {
     },
   });
   const { application } = useParams();
-  const { data, isSuccess } = useExpenses(application || '');
+  const { data, isSuccess } = useExpenses();
+  const navigate = useNavigate();
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -104,11 +105,11 @@ export const ExpensesIndex = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => undefined,
+          onClick: () => navigate('../references'),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => undefined,
+          onClick: () => navigate('../assets-and-liabilities'),
         }}
       />
     </PageContainer>

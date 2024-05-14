@@ -1,32 +1,33 @@
-import { EnumsLoanReason, EnumsQuoteTermRequested, EnumsSettlement, NodifiEnumValuesFrequency } from '@/types/enums';
+import {
+  EnumsConsumerAssetCustomerPriority,
+  EnumsLoanReason,
+  EnumsQuoteTermRequested,
+  EnumsSettlement,
+  NodifiEnumValuesFrequency,
+} from '@/types/enums';
 
-export const CustomerPriorityOptions = {
-  rootLabel: 'Options',
-  root: [
-    {
-      id: 'Fast Settlement',
-      value: 'fast-settlement',
-    },
-    {
-      id: 'Loan Flexibility',
-      value: 'loan-flexibility',
-    },
-    {
-      id: 'Lowest Repayments',
-      value: 'lowest-repayments',
-    },
-    {
-      id: 'Low Early Payout Fees',
-      value: 'low-early-payout-fees',
-    },
-    {
-      id: 'Maximum Pre-Approval Limit',
-      value: 'maximum-pre-approval-limit',
-    },
-  ],
-  containerLabel: 'Customer Priorities',
-  container: [],
-};
+export const CustomerPriorityOptions = [
+  {
+    id: 'Fast Settlement',
+    value: EnumsConsumerAssetCustomerPriority.FastSettlement,
+  },
+  {
+    id: 'Loan Flexibility',
+    value: EnumsConsumerAssetCustomerPriority.LoanFlexibility,
+  },
+  {
+    id: 'Lowest Repayments',
+    value: EnumsConsumerAssetCustomerPriority.LowestRepayments,
+  },
+  {
+    id: 'Low Early Payout Fees',
+    value: EnumsConsumerAssetCustomerPriority.LowEarlyPayoutFees,
+  },
+  {
+    id: 'Maximum Pre-Approval Limit',
+    value: EnumsConsumerAssetCustomerPriority.MaximumPreapprovalLimit,
+  },
+] as const;
 
 export const termOptions = [
   {
@@ -71,10 +72,6 @@ export const frequencyOptions = [
   {
     value: NodifiEnumValuesFrequency.Monthly,
     label: NodifiEnumValuesFrequency.Monthly,
-  },
-  {
-    value: NodifiEnumValuesFrequency.Annual,
-    label: NodifiEnumValuesFrequency.Annual,
   },
 ];
 

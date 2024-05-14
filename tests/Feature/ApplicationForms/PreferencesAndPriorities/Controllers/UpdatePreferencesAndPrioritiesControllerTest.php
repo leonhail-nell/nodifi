@@ -474,3 +474,17 @@ it('explodes when a loan is not on the application', function () {
             'application'
         );
 });
+
+it('preferredTerm should accept string', function () {
+    patchJson(
+        uri: route('api.v2.applications.forms.preferences-and-priorities.update', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'preferences' => [
+                'preferredTerm' => (string) LoanTerm::TERM_24_MONTHS->value,
+            ],
+        ]
+    )
+        ->assertOk();
+});

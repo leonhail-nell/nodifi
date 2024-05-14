@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useExpenses = (applicationGuid: string) => {
+export const useExpenses = (application?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<
@@ -13,7 +13,8 @@ export const useExpenses = (applicationGuid: string) => {
       monthlyAmount: string;
     }[]
   >({
-    queryKey: ['getReferences', applicationGuid],
-    queryFn: () => client.get(`expenses/${applicationGuid}`),
+    queryKey: ['useExpenses', application],
+    queryFn: () => client.get(`expenses/${application}`),
+    enabled: !!application,
   });
 };
