@@ -10,6 +10,10 @@ export const TextEditorLinkButtons = () => {
   const { editor } = useTextEditorFieldContext();
 
   const menuState = useMemo(() => editor?.storage.linkMenuHandler.state, [editor?.storage.linkMenuHandler.state]);
+  const showLinkMenu = useMemo(
+    () => menuState !== LinkMenuState.hidden && linkAnchorEl !== null,
+    [menuState, linkAnchorEl]
+  );
 
   const handleClickLink = useCallback(
     (event?: MouseEvent<HTMLElement>) => {
@@ -58,9 +62,7 @@ export const TextEditorLinkButtons = () => {
           );
         })}
       </ToggleButtonGroup>
-      {editor && (
-        <TextEditorLinkMenu open={menuState !== LinkMenuState.hidden} editor={editor} anchorEl={linkAnchorEl} />
-      )}
+      {editor && <TextEditorLinkMenu open={showLinkMenu} editor={editor} anchorEl={linkAnchorEl} />}
     </>
   );
 };

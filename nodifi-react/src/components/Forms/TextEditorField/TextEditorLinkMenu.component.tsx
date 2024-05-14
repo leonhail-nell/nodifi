@@ -85,6 +85,7 @@ export const TextEditorLinkMenu = ({ editor, ...rest }: TextEditorLinkMenuProps)
         },
       ]}
       transition
+      onClick={(e) => e.stopPropagation()}
       {...rest}
     >
       {({ TransitionProps }) => (
