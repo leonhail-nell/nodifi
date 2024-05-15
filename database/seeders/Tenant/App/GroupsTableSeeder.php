@@ -15,7 +15,7 @@ class GroupsTableSeeder extends GroupSeeder
                 'themes' => [1],
             ],
             [
-                'name' => 'LMG Asset Finace',
+                'name' => 'LMG Asset Finance',
                 'slug' => 'lmg-asset-finance',
                 'themes' => [1],
                 'settings' => [

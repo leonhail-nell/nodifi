@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -173,6 +174,11 @@ class Group extends Model implements LodataReadonly
     public function splits(): HasMany
     {
         return $this->hasMany(Split::class);
+    }
+
+    public function referralHub(): HasOne
+    {
+        return $this->hasOne(ReferralHub::class);
     }
 
     public static function foreignKeyName()

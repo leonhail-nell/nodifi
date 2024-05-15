@@ -63,7 +63,10 @@ use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
+use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
+use App\ReferralHubs\Controllers\GetReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
+use App\ReferralHubs\Controllers\ToggleOwnedReferralHubAvailabilityController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
@@ -308,6 +311,9 @@ Route::middleware([
 
         Route::prefix('referral-hubs')->name('referral-hubs.')->group(function () {
             Route::get('/', GetReferralHubsController::class)->name('index');
+            Route::get('/owned', GetOwnedReferralHubController::class)->name('owned');
+            Route::post('/owned/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('owned.toggle-availability');
+            Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
         });
 
         Route::prefix('securities')->name('securities.')->group(function () {

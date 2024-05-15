@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
-use App\Enums\ReferralHubs\ReferralHubAvailability;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
@@ -31,7 +30,7 @@ class ReferralHubFactory extends Factory
                 $this->faker->numberBetween(1, count(ReferralHubLoanType::cases()))
             ),
             'description' => $this->faker->paragraph(),
-            'availability' => $this->faker->randomElement(ReferralHubAvailability::cases()),
+            'available' => $this->faker->boolean(80),
             'deleted_at' => null,
         ];
     }
@@ -39,14 +38,14 @@ class ReferralHubFactory extends Factory
     public function open(): self
     {
         return $this->state(fn () => [
-            'availability' => ReferralHubAvailability::Open,
+            'available' => true,
         ]);
     }
 
     public function closed(): self
     {
         return $this->state(fn () => [
-            'availability' => ReferralHubAvailability::Closed,
+            'available' => false,
         ]);
     }
 

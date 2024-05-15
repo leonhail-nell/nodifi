@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
+use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
@@ -24,13 +25,12 @@ describe(GetReferralHubsController::class, function () {
             ->closed()
             ->create();
 
-        $response = getJson(
+        getJson(
             uri: route('api.v2.referral-hubs.index'),
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertOk();
-
-        expect($response->json('data'))
-            ->toHaveCount(3);
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(3)
+            );
     });
 
     it('can filter by loan type', function () {
@@ -44,12 +44,11 @@ describe(GetReferralHubsController::class, function () {
             ->withLoanType(ReferralHubLoanType::CommercialLending)
             ->create();
 
-        $response = getJson(
+        getJson(
             uri: route('api.v2.referral-hubs.index', ['loan_type' => ReferralHubLoanType::CommercialLending]),
             headers: $this->authenticateAs($this->resolveActor('user')),
-        )->assertOk();
-
-        expect($response->json('data'))
-            ->toHaveCount(1);
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1)
+            );
     });
 });

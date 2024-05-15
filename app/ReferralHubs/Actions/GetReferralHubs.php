@@ -17,7 +17,7 @@ class GetReferralHubs
     ): Paginator {
         return ReferralHub::orderBy('created_at', 'desc')
             // By default, only show referral hubs that are open to receiving referrals
-            ->hasOpenAvailability()
+            ->acceptingReferrals()
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
             ->paginate();
     }

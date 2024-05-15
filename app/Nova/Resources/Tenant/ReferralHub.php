@@ -4,14 +4,12 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
-use App\Enums\ReferralHubs\ReferralHubAvailability;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Nova\Resource;
-use Laravel\Nova\Fields\Badge;
 use Laravel\Nova\Fields\BelongsTo;
+use Laravel\Nova\Fields\Boolean;
 use Laravel\Nova\Fields\ID;
 use Laravel\Nova\Fields\MultiSelect;
-use Laravel\Nova\Fields\Select;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Fields\URL;
@@ -79,19 +77,8 @@ class ReferralHub extends Resource
             Trix::make('Description')
                 ->required(),
 
-            Badge::make('Availability')
-                ->filterable()
-                ->showOnIndex()
-                ->map([
-                    ReferralHubAvailability::Open->value => 'success',
-                    ReferralHubAvailability::Closed->value => 'danger',
-                ]),
-
-            Select::make('Availability')
-                ->required()
-                ->onlyOnForms()
-                ->options(array_flip(ReferralHubAvailability::options()))
-                ->displayUsingLabels(),
+            Boolean::make('Available')
+                ->required(),
         ];
     }
 

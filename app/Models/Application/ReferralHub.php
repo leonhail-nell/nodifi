@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
-use App\Enums\ReferralHubs\ReferralHubAvailability;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -22,9 +21,11 @@ class ReferralHub extends Model
     use SoftDeletes;
 
     protected $casts = [
-        'availability' => ReferralHubAvailability::class,
+        'available' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
     ];
+
+    protected $guarded = [];
 
     public function group(): BelongsTo
     {
@@ -38,8 +39,17 @@ class ReferralHub extends Model
         );
     }
 
-    public function scopeHasOpenAvailability(Builder $query): void
+    public function toggleAvailability(): self
     {
-        $query->where('availability', ReferralHubAvailability::Open);
+        $this->update([
+            'available' => ! $this->available,
+        ]);
+
+        return $this;
+    }
+
+    public function scopeAcceptingReferrals(Builder $query): void
+    {
+        $query->where('available', true);
     }
 }
