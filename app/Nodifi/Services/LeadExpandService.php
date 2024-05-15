@@ -9,8 +9,12 @@ use App\Models\Application\Kind;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Service;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class LeadExpandService extends Service
 {
@@ -103,28 +107,34 @@ class LeadExpandService extends Service
 
     /**
      * Expands the lead to a corresponding full app type.
-     *
-     * @param  int  $lead_id
      */
-    public function expandTo($lead): void
+    public function expandTo(Lead $lead): void
     {
-        $appType = $this->getAppType($lead);
+        Log::info('Preparing to expand lead `{lead}`', [
+            'lead' => $lead->id,
+        ]);
 
-        $this->isLeadFieldsSufficient($appType, $lead);
+        $applicationType = $this->getApplicationType($lead);
+
+        $this->ensureSufficientLeadData($applicationType, $lead);
 
         $application = $this->getApplicationThroughLead($lead);
 
-        AppTemplateService::makeTemplate($application, $appType);
+        AppTemplateService::makeTemplate($application, $applicationType);
 
-        $this->mapLeadDataToFam($lead, $application, $appType);
+        $this->mapLeadDataToFam($lead, $application, $applicationType);
+
+        Log::info('Lead `{lead}` has been successfully expanded.', [
+            'lead' => $lead->id,
+        ]);
     }
 
-    private function getAppType($record)
+    private function getApplicationType(Lead $lead)
     {
-        return $this->sanitizeAppType($record->application_type);
+        return $this->sanitiseApplicationType($lead->application_type);
     }
 
-    private function mapLeadDataToFam($lead, $application, $appType)
+    private function mapLeadDataToFam(Lead $lead, Application $application, string $applicationType)
     {
         // * Update Application Status and Stage if Scenario --------------------------------------------------------
         if (Form::tryFrom($lead->form)?->equals(Form::scenario()) ?: false) {
@@ -137,22 +147,20 @@ class LeadExpandService extends Service
         // * Update Loan --------------------------------------------------------------------------------
 
         $loan = $application->loan()->first();
-        $this->updateApplicationResource($loan, [
+        $loan->update([
             'loan_type' => $lead->loan_type,
             'finance_for_business_purposes' => $lead->finance_for_business_purposes,
         ]);
 
         // * Update Person --------------------------------------------------------------------------------
 
-        $person = $application->people()->first();
-
-        if (is_null($person)) {
+        if (is_null($person = $application->people()->first())) {
             $person = $application->people()->create([
                 'kind_id' => self::INDIVIDUAL_PEOPLE_RESOURCE_KIND,
             ]);
         }
 
-        $this->updateApplicationResource($person, [
+        $person->update([
             'first_name' => $lead->person_1_first_name,
             'last_name' => $lead->person_1_last_name,
             'email' => $lead->person_1_email,
@@ -162,45 +170,37 @@ class LeadExpandService extends Service
 
         // * Update Business --------------------------------------------------------------------------------
 
-        if (in_array($appType, self::APP_TYPES_FOR_BUSINESS_APPLICANTS)) {
+        if (in_array($applicationType, self::APP_TYPES_FOR_BUSINESS_APPLICANTS)) {
             $business = $application->businesses()->first();
             $businessCompany = null;
 
-            if ($appType == 'CommercialTrustCompanyTrustee') {
+            if ($applicationType == 'CommercialTrustCompanyTrustee') {
                 $business = $application->businesses()->where('kind_id', self::TRUST_BUSINESSES_RESOURCE_KIND)->first();
                 $businessCompany = $application->businesses()->where('kind_id', self::COMPANY_BUSINESSES_RESOURCE_KIND)->first();
             }
 
-            $this->updateApplicationResource($business, [
+            $business->update([
                 'abn_number' => $lead->business_1_abn_number,
                 'gst_registered' => $lead->business_1_gst_registered,
             ]);
 
-            switch ($appType) {
-                case 'CommercialCompany':
-                    TemplateHelpers::relateParts($application, $lead->person_1_part, $business, $person);
-                    break;
-                case 'CommercialPartnership':
-                    TemplateHelpers::relateParts($application, self::PARTNER_PARTS_RESOURCE_KIND, $business, $person);
-                    break;
-                case 'CommercialTrustIndividualTrustee':
-                    TemplateHelpers::relateParts($application, self::TRUSTEE_PARTS_RESOURCE_KIND, $business, $person);
-                    break;
-                case 'CommercialTrustCompanyTrustee':
-                    TemplateHelpers::relateParts($application, $lead->person_1_part, $businessCompany, $person);
-                    break;
-            }
+            match ($applicationType) {
+                'CommercialCompany' => TemplateHelpers::relateParts($application, $lead->person_1_part, $business, $person),
+                'CommercialPartnership' => TemplateHelpers::relateParts($application, self::PARTNER_PARTS_RESOURCE_KIND, $business, $person),
+                'CommercialTrustIndividualTrustee' => TemplateHelpers::relateParts($application, self::TRUSTEE_PARTS_RESOURCE_KIND, $business, $person),
+                'CommercialTrustCompanyTrustee' => TemplateHelpers::relateParts($application, $lead->person_1_part, $businessCompany, $person),
+                default => null
+            };
         }
 
         // * Conditionally Create Occupancy/Address ------------------------------------------------------------
 
         if ($this->hasLeadAddressFields($lead)) {
-            $address = $application->addresses()->make();
-            foreach (self::LEAD_ADDRESS_FIELDS as $leadField => $field) {
-                $address->$field = $lead->$leadField;
-            }
-
-            $address->save();
+            $address = $application->addresses()->create(
+                collect(self::LEAD_ADDRESS_FIELDS)->mapWithKeys(fn (string $field, string $leadField) => [
+                    $field => $lead->{$leadField},
+                ])->all()
+            );
 
             $occupancy = $application->occupancies()->create([
                 'occupancy_situation' => 'Current',
@@ -217,17 +217,15 @@ class LeadExpandService extends Service
         ]);
 
         if ($this->hasLeadPurchaseFields($lead, $kind)) {
-            $purchase = $application->purchases()->make();
-            foreach (self::LEAD_PURCHASE_FIELDS as $leadField => $field) {
-                $purchase->$field = $lead->$leadField;
-            }
-
-            $purchase->kind()->associate($kind);
-            $purchase->save();
+            $application->purchases()->create([
+                'kind_id' => $lead->purchase_1_kind,
+                ...collect(self::LEAD_PURCHASE_FIELDS)->mapWithKeys(fn (string $field, string $leadField) => [
+                    $field => $lead->{$leadField},
+                ])->all(),
+            ]);
         }
 
-        $lead->expanded = 1;
-        $lead->save();
+        $lead->update(['expanded' => 1]);
 
         event(new Expand($lead));
     }
@@ -235,30 +233,27 @@ class LeadExpandService extends Service
     /**
      * Checks if the required lead fields (based on application type) are met to expand to a full app.
      */
-    private function isLeadFieldsSufficient(string $appType, $lead): void
+    private function ensureSufficientLeadData(string $applicationType, Lead $lead): void
     {
-        $requiredFields = self::LEAD_REQUIRED_FIELDS;
+        $missing = collect(self::LEAD_REQUIRED_FIELDS)
+            ->when(
+                in_array($applicationType, [
+                    'CommercialCompany',
+                    'CommercialTrustCompanyTrustee',
+                ]),
+                fn (Collection $fields) => $fields->push('person_1_part')
+            )
+            ->mapWithKeys(fn (string $field) => [$field => str_replace('_', '-', $field)])
+            ->filter(fn ($_, string $field) => blank($lead->{$field}));
 
-        if (in_array($appType, ['CommercialCompany', 'CommercialTrustCompanyTrustee'])) {
-            $requiredFields[] = 'person_1_part';
+        if ($missing->isNotEmpty()) {
+            Log::info('Unable to expand lead `{lead}`: Missing required field(s) `{field}`.', [
+                'lead' => $lead->id,
+                'field' => $missing->values()->implode(', '),
+            ]);
+
+            abort(400, "Expansion failed. Lead data insufficient. (Missing required field: {$missing->values()->implode(', ')})");
         }
-
-        foreach ($requiredFields as $field) {
-            if (! isset($lead->$field)) {
-                $field = str_replace('_', '-', $field);
-
-                abort(400, "Expansion failed. Lead data insufficient. (Missing required field: $field)");
-            }
-        }
-    }
-
-    private function updateApplicationResource($resource, $attributes)
-    {
-        foreach ($attributes as $field => $value) {
-            $resource->$field = $value;
-        }
-
-        $resource->save();
     }
 
     private function hasLeadAddressFields($lead)
@@ -271,11 +266,14 @@ class LeadExpandService extends Service
         return $this->checkAvailableFields(self::LEAD_PURCHASE_FIELDS, $lead) > 0 && ! empty($kind);
     }
 
-    private function checkAvailableFields($attributes, $lead)
+    /**
+     * Determine the number of fields that are filled on the lead model.
+     *
+     * @param  array<array-key, mixed>  $attributes
+     */
+    private function checkAvailableFields(array $attributes, Lead $lead): int
     {
-        return count(array_filter(array_keys($attributes), function ($field) use ($lead) {
-            return ! is_null($lead->$field);
-        }));
+        return collect($attributes)->filter(fn ($_, string $field) => filled($lead->{$field}))->count();
     }
 
     /**
@@ -283,18 +281,23 @@ class LeadExpandService extends Service
      */
     private function getApplicationThroughLead(Lead $lead): Application
     {
-        return $lead->application()->first() ?? abort(400, 'Application for lead id '.$lead->id.' is not existing.');
-    }
+        if (! $application = $lead->application()->first()) {
+            Log::info('Unable to expand lead `{lead}`: No application associated.', [
+                'lead' => $lead->id,
+            ]);
 
-    private function sanitizeAppType($appType)
-    {
-        $appType = str_replace(' - ', '', $appType);
-        $appType = str_replace(' ', '', $appType);
-
-        if ($appType == 'CommercialPAYGChattelMortgage') {
-            $appType = 'CommercialPaygChattelMortgage';
+            abort(400, "Application for lead `{$lead->id}` does not exist.");
         }
 
-        return $appType;
+        return $application;
+    }
+
+    private function sanitiseApplicationType(?ApplicationType $applicationType): string
+    {
+        return Str::of((string) $applicationType)
+            ->replace(' - ', '')
+            ->replace(' ', '')
+            ->whenContains('CommercialPAYGChattelMortgage', fn () => Str::of('CommercialPaygChattelMortgage'))
+            ->toString();
     }
 }

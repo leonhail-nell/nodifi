@@ -10,7 +10,9 @@ use App\Models\Application\Part;
 use App\Nodifi\Enum\Kinds\Part as PartKind;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values\LoanType;
 use App\Nodifi\Services\LeadExpandService;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Http\Response;
@@ -57,9 +59,14 @@ it('should have expanded attribute to one when lead expand service is ran', func
 
 it('should validate lead required fields', function (string $databaseField, string $payloadField, string $applicationType = null) {
     /** @var \App\Models\Application\Lead $lead */
-    $lead = Lead::factory()->create([
+    $lead = Lead::factory()->create(array_merge([
+        'application_type' => ApplicationType::consumerIndividual()->value,
+        'loan_type' => LoanType::assetFinance()->value,
+        'person_1_first_name' => 'John',
+        'person_1_last_name' => 'Doe',
+    ], [
         $databaseField => null,
-    ]);
+    ]));
 
     if ($applicationType) {
         $lead->update(['application_type' => $applicationType]);

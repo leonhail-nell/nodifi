@@ -3,16 +3,12 @@
 namespace App\Nodifi\Services;
 
 use App\Events\Application\Template;
-use App\Http\Helpers\CommonHelpers;
 use App\Nodifi\Service;
+use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
 
 class AppTemplateService extends Service
 {
-    const TEMPLATE_PATH_WINDOWS = '\App\Http\Templates\\';
-
-    const TEMPLATE_PATH_LINUX = '/app/Http/Templates/';
-
     protected $name = 'template';
 
     protected function runService()
@@ -31,11 +27,14 @@ class AppTemplateService extends Service
     public static function makeTemplate($application, $template)
     {
         $template = str_replace('-', '', ucwords($template, '-'));
-        $path = CommonHelpers::isWindows() ? self::TEMPLATE_PATH_WINDOWS : self::TEMPLATE_PATH_LINUX;
 
         // absolute path is important so we can run this from processes initated from the browser
-        if (! file_exists($filename = base_path("{$path}{$template}.php"))) {
-            throw new InvalidArgumentException("Application template {$template} does not exist.");
+        if (! file_exists($filename = base_path("app/Http/Templates/{$template}.php"))) {
+            Log::info('Application template `{template}` does not exist.', [
+                'template' => $template,
+            ]);
+
+            throw new InvalidArgumentException("Application template `{$template}` does not exist.");
         }
 
         $build = require $filename;
