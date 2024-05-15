@@ -238,7 +238,7 @@ export const CreditPaperWizard = (): ReactElement => {
             buttonProps: {
               variant: 'light',
             },
-            onClick: handleUpdateCreditPaper,
+            onClick: () => handleUpdateCreditPaper(),
           },
         })}
         tertiaryAction={{

@@ -12,6 +12,7 @@ import {
 } from '@/components';
 import { Modal } from '@/constants';
 import { useEnquiry, useModal, useUpdateEnquiry } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { EnquiryFormSchemaType, enquirySchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCallback } from 'react';
@@ -21,6 +22,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const EnquiryIndex = () => {
   const { application } = useParams();
   const navigate = useNavigate();
+  const { addNotification } = useNotifications();
 
   const { data: enquiry, isSuccess: isEnquirySuccess, isLoading: isEnquiryLoading } = useEnquiry(application);
   const updateEnquiry = useUpdateEnquiry(application);
@@ -50,13 +52,22 @@ export const EnquiryIndex = () => {
     mode: 'onChange',
   });
 
+  const { handleSubmit } = methods;
   const [open] = useModal(Modal.ExistingEntitiesDrawer);
 
   const handleNext = useCallback(() => {
-    methods.handleSubmit((enquiry: EnquiryFormSchemaType) => {
-      updateEnquiry.mutate(enquiry, { onSuccess: () => navigate(`../discovery`) });
+    handleSubmit((enquiry: EnquiryFormSchemaType) => {
+      updateEnquiry.mutate(enquiry, { onSuccess: () => navigate('../discovery') });
     })();
-  }, [navigate, methods, updateEnquiry]);
+  }, [navigate, handleSubmit, updateEnquiry]);
+
+  const onNavigate = useCallback(() => {
+    handleSubmit((enquiry: EnquiryFormSchemaType) => {
+      updateEnquiry.mutate(enquiry, {
+        onError: () => addNotification({ title: 'Failed to update enquiry', severity: 'error' }),
+      });
+    })();
+  }, [handleSubmit, updateEnquiry, addNotification]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -70,9 +81,10 @@ export const EnquiryIndex = () => {
             keyContacts={enquiry?.keyContacts ?? []}
             isKeyContactsSuccess={isEnquirySuccess}
             isKeyContactsLoading={isEnquiryLoading}
+            onNavigate={onNavigate}
           />
 
-          <PrimaryEntitySummary openModal={open} activeBorrower={enquiry?.primaryBorrower} />
+          <PrimaryEntitySummary openModal={open} activeBorrower={enquiry?.primaryBorrower} onNavigate={onNavigate} />
 
           {isEnquirySuccess && <QuestionnaireBlock />}
 
@@ -85,7 +97,7 @@ export const EnquiryIndex = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => handleNext(),
+          onClick: handleNext,
         }}
       />
     </PageContainer>

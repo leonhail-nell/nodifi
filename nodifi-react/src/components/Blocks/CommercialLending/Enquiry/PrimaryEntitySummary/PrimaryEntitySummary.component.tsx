@@ -3,14 +3,31 @@ import { NodifiEnumKindsBusiness } from '@/types/enums';
 import { formatAbn, formatAcn } from '@/utils';
 import { Edit, Shuffle } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export interface PrimaryEntitySummaryProps {
   openModal: () => void;
   activeBorrower?: App.ApplicationForms.Data.Responses.BusinessData | null;
+  onNavigate?: () => void;
 }
 
-export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntitySummaryProps) => {
+export const PrimaryEntitySummary = ({ openModal, activeBorrower, onNavigate }: PrimaryEntitySummaryProps) => {
+  const navigate = useNavigate();
+
+  const handleSetPrimaryEntity = useCallback(() => {
+    onNavigate?.();
+    navigate('primary-entity/create');
+  }, [onNavigate, navigate]);
+
+  const handleEditPrimaryEntity = useCallback(
+    (primaryEntityId: string) => {
+      onNavigate?.();
+      navigate(`primary-entity/${primaryEntityId}/edit`);
+    },
+    [onNavigate, navigate]
+  );
+
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
@@ -26,11 +43,9 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
             Change
           </Button>
         ) : (
-          <Link to={`primary-entity/create`}>
-            <Button variant={'contained'} data-testid={'page-borrower-button-set'}>
-              Set Primary Entity
-            </Button>
-          </Link>
+          <Button variant={'contained'} data-testid={'page-borrower-button-set'} onClick={handleSetPrimaryEntity}>
+            Set Primary Entity
+          </Button>
         )}
       </Stack>
 
@@ -51,11 +66,16 @@ export const PrimaryEntitySummary = ({ openModal, activeBorrower }: PrimaryEntit
                 {activeBorrower.name}
               </Typography>
 
-              <Link to={`primary-entity/${activeBorrower.id}/edit`} data-testid={'page-borrower-button-edit'}>
-                <Button key={'Borrower'} variant={'text'} color={'info'} startIcon={<Edit fontSize={'small'} />}>
-                  Edit
-                </Button>
-              </Link>
+              <Button
+                key={'Borrower'}
+                variant={'text'}
+                data-testid={'page-borrower-button-edit'}
+                color={'info'}
+                startIcon={<Edit fontSize={'small'} />}
+                onClick={() => handleEditPrimaryEntity(activeBorrower.id)}
+              >
+                Edit
+              </Button>
             </Stack>
           </LayoutGridItem>
 

@@ -37,7 +37,7 @@ export const EditScenario = () => {
   const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
   const updateScenario = useUpdateScenario();
   const deleteScenario = useDeleteScenario();
-  const notification = useNotifications();
+  const { addNotification } = useNotifications();
 
   const [formState, setFormState] = useState<
     Pick<EditScenarioSchemaType, 'debtServicingMethod' | 'debtServicingBusinesses'>
@@ -81,7 +81,7 @@ export const EditScenario = () => {
     mode: 'onChange',
     resolver: zodResolver(editScenarioSchema),
   });
-  const { control, register, watch, handleSubmit } = methods;
+  const { control, register, watch, handleSubmit, getValues } = methods;
 
   const handleSaveScenario = useCallback(() => {
     handleSubmit((data) => {
@@ -93,11 +93,11 @@ export const EditScenario = () => {
         },
         {
           onSuccess: () => navigate('../'),
-          onError: () => notification.addNotification({ title: 'Failed to update scenario', severity: 'error' }),
+          onError: () => addNotification({ title: 'Failed to update scenario', severity: 'error' }),
         }
       );
     })();
-  }, [application, handleSubmit, navigate, notification, scenarioId, updateScenario]);
+  }, [application, handleSubmit, navigate, addNotification, scenarioId, updateScenario]);
 
   const handleDeleteScenario = useCallback(() => {
     if (!scenario) return;
@@ -107,7 +107,7 @@ export const EditScenario = () => {
       {
         onSuccess: () => navigate('../'),
         onError: () => {
-          notification.addNotification({
+          addNotification({
             title: 'Failed to delete scenario',
             severity: 'error',
           });
@@ -115,11 +115,21 @@ export const EditScenario = () => {
         },
       }
     );
-  }, [application, deleteScenario, notification, scenario, scenarioId, navigate]);
+  }, [application, deleteScenario, addNotification, scenario, scenarioId, navigate]);
 
   const handleAddBorrowingEntity = useCallback(() => {
+    updateScenario.mutate(
+      {
+        application,
+        scenario: scenarioId,
+        data: getValues(),
+      },
+      {
+        onError: () => addNotification({ title: 'Failed to update scenario', severity: 'error' }),
+      }
+    );
     navigate(`./create`);
-  }, [navigate]);
+  }, [updateScenario, application, scenarioId, getValues, navigate, addNotification]);
 
   useEffect(() => {
     const formWatch = watch(() => {

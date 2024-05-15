@@ -6,15 +6,21 @@ import { Add, Delete, Edit } from '@mui/icons-material';
 import { Button, Stack, Table, TableBody, TableCell, TableRow, Typography } from '@mui/material';
 import { orderBy } from 'lodash';
 import { memo, useCallback, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 export interface KeyContactTableProps {
   keyContacts: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData[];
   isKeyContactsSuccess?: boolean;
   isKeyContactsLoading?: boolean;
+  onNavigate?: () => void;
 }
 
-export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContactsSuccess }: KeyContactTableProps) => {
+export const KeyContactTable = ({
+  keyContacts,
+  isKeyContactsLoading,
+  isKeyContactsSuccess,
+  onNavigate,
+}: KeyContactTableProps) => {
   const { application } = useParams();
   const navigate = useNavigate();
   const [setOpen, setClose, isOpen] = useModal(Modal.KeyContactDeleteDialog);
@@ -72,6 +78,11 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
     },
   ];
 
+  const handleAddContact = useCallback(() => {
+    onNavigate?.();
+    navigate('./key-contacts/create');
+  }, [onNavigate, navigate]);
+
   const sortedRows = useMemo(() => orderBy(keyContacts, orderKey, order), [keyContacts, orderKey, order]);
 
   const KeyContactRow = memo(({ row }: { row: App.ApplicationForms.Enquiry.Data.Responses.KeyContactData }) => {
@@ -82,6 +93,7 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
     } = row;
 
     const handleOnEdit = (contactId: string) => {
+      onNavigate?.();
       navigate(`./key-contacts/${contactId}/edit`);
     };
 
@@ -126,11 +138,16 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
       <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
         <Typography variant={'h4'}>Key Contacts</Typography>
 
-        <Link to={'key-contacts/create'} data-testid={'page-contact-button'}>
-          <Button key={'Contact'} variant={'light'} color={'primary'} startIcon={<Add fontSize={'small'} />}>
-            Contact
-          </Button>
-        </Link>
+        <Button
+          key={'Contact'}
+          variant={'light'}
+          color={'primary'}
+          startIcon={<Add fontSize={'small'} />}
+          data-testid={'page-contact-button'}
+          onClick={handleAddContact}
+        >
+          Contact
+        </Button>
       </Stack>
 
       <Table data-testid={'key-contacts-table'}>
@@ -165,8 +182,8 @@ export const KeyContactTable = ({ keyContacts, isKeyContactsLoading, isKeyContac
       </Table>
       <DeleteDialog
         title={'Delete Key Contact'}
-        onCancel={() => setClose()}
-        onClose={() => setClose()}
+        onCancel={setClose}
+        onClose={setClose}
         onDelete={handleDelete}
         open={isOpen}
       >
