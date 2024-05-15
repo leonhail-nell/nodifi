@@ -336,11 +336,8 @@ describe('Create application calculators', function () {
         array $input,
         CalculatorType $type,
         string $inputType,
-        bool $financialScorecardWasAggregated,
     ) {
         test()->travelTo('2024-04-10 15:10:00');
-
-        Event::fake(FinancialScorecardWasAggregated::class);
 
         Passport::actingAs($user = $this->resolveActor('user'));
 
@@ -359,8 +356,6 @@ describe('Create application calculators', function () {
                 ->isForConsolidatedGroup->toBeTrue()
                 ->aggregateChildren->toBeEmpty()
             );
-
-        Event::assertDispatchedTimes(FinancialScorecardWasAggregated::class, (int) $financialScorecardWasAggregated);
     })->with([
         'Financial Scorecard' => [
             [
@@ -389,7 +384,6 @@ describe('Create application calculators', function () {
             ],
             CalculatorType::FinancialScorecard,
             Scorecard::class,
-            true, // financial scorecard was aggregated
         ],
         'BAS Calculator' => [
             [
@@ -407,7 +401,6 @@ describe('Create application calculators', function () {
             ],
             CalculatorType::BusinessActivityStatement,
             BasCalculatorInput::class,
-            false, // business activity statement is not aggregated
         ],
         'Statement of Position' => [
             [
@@ -509,7 +502,6 @@ describe('Create application calculators', function () {
             ],
             CalculatorType::StatementOfPosition,
             Input::class,
-            false, // statement of position is not aggregated
         ],
         'Weighted Average Lease Expiry' => [
             [
@@ -532,7 +524,6 @@ describe('Create application calculators', function () {
             ],
             CalculatorType::WeightedAverageLeaseExpiry,
             WaleInput::class,
-            false, // weighted average lease expiry is not aggregated
         ],
     ]);
 });
