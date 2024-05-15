@@ -12,7 +12,7 @@
     "widget:dev": "vite dev --config=vite.widget.config.ts"
   },
   "dependencies": {
-    "@datadog/browser-rum": "^4.42.2",
+    "@datadog/browser-rum": "^5.17.1",
     "@headlessui/vue": "^1.7.13",
     "@heroicons/vue": "^2.0.18",
     "@inertiajs/vue3": "^1.0.2",
@@ -48,7 +48,7 @@
     "ziggy-js": "^1.5.0"
   },
   "devDependencies": {
-    "@datadog/datadog-ci": "^2.12.0",
+    "@datadog/datadog-ci": "^2.34.0",
     "@tailwindcss/forms": "^0.5.3",
     "@types/axios": "^0.14.0",
     "@types/js-cookie": "^3.0.3",
