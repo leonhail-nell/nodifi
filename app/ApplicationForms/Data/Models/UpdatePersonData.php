@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Data\Models;
 
 use App\ApplicationForms\Enquiry\Requests\UpdateKeyContactRequest;
+use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\ApplicationForms\People\Requests\UpdatePersonRequest;
 use App\ApplicationForms\RoleTree\Requests\AddPersonToRoleTreeRequest;
 use App\Data\Data;
@@ -174,7 +175,7 @@ class UpdatePersonData extends Data
         ]);
     }
 
-    public static function fromAddPersonToRoleTreeRequest(AddPersonToRoleTreeRequest $request): self
+    public static function fromCreatePersonRequest(CreatePersonRequest|AddPersonToRoleTreeRequest $request): self
     {
         return static::defaultOptional([
             'first_name' => $request->optional('personalDetails.firstName'),

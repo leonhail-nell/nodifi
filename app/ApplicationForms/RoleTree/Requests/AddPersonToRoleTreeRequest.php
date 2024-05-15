@@ -16,7 +16,7 @@ class AddPersonToRoleTreeRequest extends FormRequest
     public function rules()
     {
         return [
-            ...Ruleset::person('personalDetails.'),
+            ...Ruleset::personWithAddress('personalDetails.'),
             'selectExisting' => [
                 'required',
                 'boolean',

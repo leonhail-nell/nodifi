@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\YesNo;
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
@@ -16,6 +17,7 @@ use App\Models\Application\Loan;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Models\Application\Purchase;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -828,7 +830,52 @@ it('will get related people parent parts', function (): void {
     $this->assertEquals(2, $application->relatedPeople()->get()->count());
 });
 
-it('has an application type that falls through to calculated application type', function () {
+it('resolves the application type', function ($application, $type) {
+    expect($application()->type)->toBe($type());
+})
+    ->with([
+        'Consumer Individual' => [
+            'application' => fn () => Application::factory()->consumerIndividual()->create(),
+            'type' => fn () => ApplicationType::consumerIndividual(),
+        ],
+        'Consumer Individual NBS' => [
+            'application' => fn () => Application::factory()->consumerIndividualNbs()->create(),
+            'type' => fn () => ApplicationType::consumerIndividualNonBorrowingSpouse(),
+        ],
+        'Consumer Joint' => [
+            'application' => fn () => Application::factory()->consumerJoint()->create(),
+            'type' => fn () => ApplicationType::consumerJoint(),
+        ],
+        'Commercial Company' => [
+            'application' => fn () => Application::factory()->withLoan([
+                'finance_for_business_purposes' => YesNo::Yes->value,
+                'kind_id' => Kinds\Loan::company()->value,
+            ])->create(),
+            'type' => fn () => ApplicationType::commercialCompany(),
+        ],
+        'Commercial Sole Trader' => [
+            'application' => fn () => Application::factory()->commercialSoleTrader()->create(),
+            'type' => fn () => ApplicationType::commercialSoleTrader(),
+        ],
+        'Commercial Partnership' => [
+            'application' => fn () => Application::factory()->commercialPartnership()->create(),
+            'type' => fn () => ApplicationType::commercialPartnership(),
+        ],
+        'Commercial PayG Chattel Mortgage' => [
+            'application' => fn () => Application::factory()->commercialPaygChattelMortgage()->create(),
+            'type' => fn () => ApplicationType::commercialPAYGChattelMortgage(),
+        ],
+        'Commercial Trust Individual Trustee' => [
+            'application' => fn () => Application::factory()->commercialTrustIndividualTrustee()->create(),
+            'type' => fn () => ApplicationType::commercialTrustIndividualTrustee(),
+        ],
+        'Commercial Lending' => [
+            'application' => fn () => Application::factory()->commercialLending()->create(),
+            'type' => fn () => ApplicationType::commercialLending(),
+        ],
+    ]);
+
+it('has an application type that falls through to computed application type', function () {
     $application = Application::create();
 
     expect($application->type)->toBeNull();
@@ -858,8 +905,8 @@ it('has an application type that falls through to calculated application type', 
         ])
         ->save();
 
-    expect($application->refresh()->type)->toBe(ApplicationType::consumerIndividual());
-    expect($application->applicationType())->toBe(ApplicationType::consumerIndividual()->value);
+    expect($application->refresh()->type)->toBeNull();
+    expect($application->applicationType())->toBeNull();
 });
 
 it('will reset the flow status if target is not assister', function (

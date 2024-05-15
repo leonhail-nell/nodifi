@@ -45,7 +45,7 @@ beforeEach(function () {
 
 describe('the update person controller endpoint', function () {
     it('authenticates the endpoint', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]))
@@ -53,7 +53,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('authorises the endpoint', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [], $this->authenticateAs($this->resolveActor('user')))
@@ -61,7 +61,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('fails when the person id is invalid', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => 'not-an-id',
         ]), [], $this->authenticateAsActor())
@@ -69,7 +69,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates a field on the person record and returns the updated record', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -86,7 +86,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates a field on the person record to null and returns the updated record', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -107,7 +107,7 @@ describe('the update person controller endpoint', function () {
             'first_name' => 'James',
         ]);
 
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -122,7 +122,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates all fields on the person record', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -199,7 +199,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('updates bankruptcy claimed field on the person record to never', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -276,7 +276,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('returns 400 and validation error when ageOfDependants element not numeric', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -312,7 +312,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('returns 400 and validation array when ageOfDependants not array', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -348,7 +348,7 @@ describe('the update person controller endpoint', function () {
     it('updates income fields with no income present', function () {
         $this->person->incomes()->delete();
 
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -370,7 +370,7 @@ describe('the update person controller endpoint', function () {
     });
 
     it('sets all fields on the person record to null', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [
@@ -440,37 +440,37 @@ describe('the update person controller endpoint', function () {
             });
     });
 
-    // it('parses the dates', function () {
-    //     patchJson(route('api.v2.applications.forms.people.store', [
-    //         'application' => $this->application->guid,
-    //         'person' => $this->person->id,
-    //     ]), [
-    //         'idInformation' => [
-    //             'driversLicence' => [
-    //                 'expiryDate' => '2999-12-31T13:30:00.000Z',
-    //             ],
-    //             'medicare' => [
-    //                 'expiryDate' => '2999-12-31T13:30:00.000Z',
-    //             ],
-    //             'passport' => [
-    //                 'issueDate' => '1999-12-31T13:30:00.000Z',
-    //                 'expiryDate' => '2999-12-31T13:30:00.000Z',
-    //             ],
-    //         ],
-    //         'creditInformation' => [
-    //             'bankruptcyDeclaredDate' => '1999-12-31T13:30:00.000Z',
-    //             'bankruptcyDischargedDate' => '1999-12-31T13:30:00.000Z',
-    //         ],
-    //     ], $this->authenticateAsActor())
-    //         ->assertCreated()
-    //         ->tap(function ($response) {
-    //             expect($response)
-    //                 ->toHaveDataStructure(PersonData::class);
-    //         });
-    // });
+    it('parses the dates', function () {
+        patchJson(route('api.v2.applications.forms.people.update', [
+            'application' => $this->application->guid,
+            'person' => $this->person->id,
+        ]), [
+            'idInformation' => [
+                'driversLicence' => [
+                    'expiryDate' => '2999-12-31T13:30:00.000Z',
+                ],
+                'medicare' => [
+                    'expiryDate' => '2999-12-31T13:30:00.000Z',
+                ],
+                'passport' => [
+                    'issueDate' => '1999-12-31T13:30:00.000Z',
+                    'expiryDate' => '2999-12-31T13:30:00.000Z',
+                ],
+            ],
+            'creditInformation' => [
+                'bankruptcyDeclaredDate' => '1999-12-31T13:30:00.000Z',
+                'bankruptcyDischargedDate' => '1999-12-31T13:30:00.000Z',
+            ],
+        ], $this->authenticateAsActor())
+            ->assertCreated()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(PersonData::class);
+            });
+    });
 
     it('saves partial id information', function () {
-        patchJson(route('api.v2.applications.forms.people.store', [
+        patchJson(route('api.v2.applications.forms.people.update', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]), [

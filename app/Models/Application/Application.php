@@ -666,8 +666,8 @@ class Application extends Model
 
     public function applicationType()
     {
-        if (filled($this->type)) {
-            return $this->type->value;
+        if ($this->attributes['type'] ?? null === ApplicationType::commercialLending()->value) {
+            return (string) $this->attributes['type'];
         }
 
         if ($this->isConsumer()) {
@@ -1310,7 +1310,7 @@ class Application extends Model
     protected function type(): Attribute
     {
         return Attribute::make(
-            get: fn () => ApplicationType::tryFromNull(data_get($this->attributes, 'type') ?: $this->calculation?->application_type),
+            get: fn () => ApplicationType::tryFromNull($this->applicationType()),
             set: fn ($value) => ApplicationType::tryFromNull($value),
         );
     }

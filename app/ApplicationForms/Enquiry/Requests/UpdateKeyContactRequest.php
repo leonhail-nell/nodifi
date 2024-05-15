@@ -18,7 +18,7 @@ class UpdateKeyContactRequest extends FormRequest implements HasOpenApiSchema
     public function rules()
     {
         return
-            Ruleset::person('personalDetails.')
+            Ruleset::personWithAddress('personalDetails.')
             + [
                 'selectExisting' => [
                     'required',

@@ -57,6 +57,36 @@ class Ruleset
 
     public static function person($prefix = '')
     {
+        return [
+            "{$prefix}firstName" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}lastName" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}middleName" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}email" => [
+                'nullable',
+                'email',
+                'max:255',
+            ],
+            "{$prefix}phone" => [
+                'nullable',
+                new AustralianPhone,
+            ],
+        ];
+    }
+
+    public static function personWithAddress($prefix = '')
+    {
         return
             static::address("{$prefix}address.")
             + [

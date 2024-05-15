@@ -1,0 +1,132 @@
+<?php
+
+declare(strict_types=1);
+
+use App\ApplicationForms\Data\Responses\PersonData;
+use App\Models\Application\Application;
+use App\Nodifi\Enum\Kinds\Part;
+use App\Nodifi\Enum\Values\ApplicationType;
+use Laravel\Passport\Passport;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\postJson;
+
+uses(TenantedTestCase::class)->group('ApplicationForms');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+
+    Passport::actingAs($this->actor);
+
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+});
+
+it('creates a person', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::applicant()->value,
+            'personalDetails' => [
+                'firstName' => 'Yeet',
+                'middleName' => 'Mc',
+                'lastName' => 'Yeetface',
+                'phone' => '0411111111',
+                'email' => 'yeet@example.com',
+            ],
+        ]
+    )
+        ->assertCreated()
+        ->tap(function ($response) {
+            expect($response)->toHaveDataStructure(PersonData::class);
+        });
+
+    expect($this->application->people->count())->toBeOne();
+
+    expect($this->application->people->first())
+        ->parentParts->first()->kind->id->toBe(Part::applicant()->value)
+        ->first_name->toBe('Yeet')
+        ->middle_name->toBe('Mc')
+        ->last_name->toBe('Yeetface')
+        ->mobile_phone->toBe('0411111111')
+        ->email->toBe('yeet@example.com');
+});
+
+it('creates an empty person', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::applicant()->value,
+        ]
+    )
+        ->assertCreated()
+        ->tap(function ($response) {
+            expect($response)->toHaveDataStructure(PersonData::class);
+        });
+
+    expect($this->application->people->count())->toBeOne();
+
+    expect($this->application->people->first())
+        ->parentParts->first()->kind->id->toBe(Part::applicant()->value)
+        ->first_name->toBeNull()
+        ->middle_name->toBeNull()
+        ->last_name->toBeNull()
+        ->mobile_phone->toBeNull()
+        ->email->toBeNull();
+});
+
+it('sets the application type', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::applicant()->value,
+        ]
+    )
+        ->assertCreated();
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::nonBorrowingSpouse()->value,
+        ]
+    )
+        ->assertCreated();
+
+    expect($this->application->refresh()->type->value)->toBe(ApplicationType::consumerIndividualNonBorrowingSpouse()->value);
+});
+
+it('validates the payload', function () {
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::specialPurposeVehicle()->value,
+            'personalDetails' => [
+                'firstName' => 'widsujjfrghpwdshjfgposdhfjgpiosdjhf;gkjhsdkf;jghsdl;hjfgp;wdhjgrf;sdhfgjnadskljfghlsdkfjhglksdjhfg;qlidshj;leakrjgnl;ksdfjg;lksdjfg;lkjsd;flgkjsd;klfgjsodifgjsdlikfjg;soidjgf;sldfjg;oisdjgirdjijgs;idfjg;sodijg;sldkfgja;iogj;sdeijg;dfjg;sjfg;sdoijfgsasdfasdfsdf',
+                'middleName' => 'widsujjfrghpwdshjfgposdhfjgpiosdjhf;gkjhsdkf;jghsdl;hjfgp;wdhjgrf;sdhfgjnadskljfghlsdkfjhglksdjhfg;qlidshj;leakrjgnl;ksdfjg;lksdjfg;lkjsd;flgkjsd;klfgjsodifgjsdlikfjg;soidjgf;sldfjg;oisdjgirdjijgs;idfjg;sodijg;sldkfgja;iogj;sdeijg;dfjg;sjfg;sdoijfgasdfasdfasds',
+                'lastName' => 'widsujjfrghpwdshjfgposdhfjgpiosdjhf;gkjhsdkf;jghsdl;hjfgp;wdhjgrf;sdhfgjnadskljfghlsdkfjhglksdjhfg;qlidshj;leakrjgnl;ksdfjg;lksdjfg;lkjsd;flgkjsd;klfgjsodifgjsdlikfjg;soidjgf;sldfjg;oisdjgirdjijgs;idfjg;sodijg;sldkfgja;iogj;sdeijg;dfjg;sjfg;sdoijfgsasdfasdffasd',
+                'phone' => '849735604635879089073456',
+                'email' => "Wait what? This isn't an email!",
+            ],
+        ]
+    )
+        ->assertBadRequest()
+        ->assertValidationFields(
+            'partKind',
+            'personalDetails.firstName',
+            'personalDetails.middleName',
+            'personalDetails.lastName',
+            'personalDetails.phone',
+            'personalDetails.email'
+        );
+});

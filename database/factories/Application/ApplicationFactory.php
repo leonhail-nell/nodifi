@@ -318,10 +318,10 @@ class ApplicationFactory extends Factory
         });
     }
 
-    public function withLoan()
+    public function withLoan(array $attributes = [])
     {
-        return $this->afterCreating(function (Application $application) {
-            $application->loan()->create();
+        return $this->afterCreating(function (Application $application) use ($attributes) {
+            $application->loan()->create($attributes);
         });
     }
 
@@ -1368,7 +1368,9 @@ class ApplicationFactory extends Factory
         return $this->afterCreating(function (Application $application) {
             /** @var \App\Models\Application\Loan $loan */
             $loan = $application->loan()->save(
-                Loan::factory()->commercialEntity()->make()
+                Loan::factory()->commercialEntity()->make([
+                    'kind_id' => Kinds\Loan::individual(),
+                ])
             );
 
             /** @var \App\Models\Application\Person $person */

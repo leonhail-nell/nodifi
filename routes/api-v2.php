@@ -177,11 +177,13 @@ Route::middleware([
 
                 Route::prefix('people')->name('people.')->group(function () {
                     Route::get('/', People\GetPeopleController::class)->name('index');
+                    Route::post('/', People\CreatePersonController::class)->name('store');
+                    Route::get('/applicants', People\GetApplicantsController::class)->name('applicants');
                     Route::get('/addresses', People\GetAddressesController::class)->name('addresses');
                     Route::get('/addresses/{occupancy:id}', People\GetAddressController::class)->name('address');
 
                     Route::get('{person:id}', People\GetPersonController::class)->name('show');
-                    Route::patch('{person:id}', People\UpdatePersonController::class)->name('store');
+                    Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
                     Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
                     Route::post('{person:id}/copy-address-history', People\CopyAddressHistoryController::class)->name('copy-address-history');
                     Route::get('{person:id}/addresses', People\GetAddressesForPersonController::class)->name('addresses.index');
@@ -202,6 +204,7 @@ Route::middleware([
                     Route::get('/businesses', RoleTree\GetBusinessesController::class)->name('businesses');
                     Route::get('/businesses/attached', RoleTree\GetAttachedBusinessesController::class)->name('businesses.attached');
                     Route::get('/people', RoleTree\GetPeopleController::class)->name('people');
+                    Route::get('/people/attached', RoleTree\GetAttachedPeopleController::class)->name('people.attached');
 
                     Route::post('/spv', RoleTree\AddSpvToRoleTreeController::class)->name('spvs.store');
                     Route::patch('/spv/{part:id}', RoleTree\UpdateSpvController::class)->name('spvs.update');
