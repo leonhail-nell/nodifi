@@ -315,6 +315,12 @@ class ApplicationController extends Controller
             'people.kind',
         ]);
 
+        if ($application->lead && $application->lead->expanded === 0) {
+            $application->lead->update(['should_expand' => 1]);
+            $application->refresh();
+            $application->lead->refresh();
+        }
+
         $people = $application->people->filter(fn ($person) => ! $person->isOrphan())->values();
 
         return Inertia::render('Applications/LoanDetailsPage', [
