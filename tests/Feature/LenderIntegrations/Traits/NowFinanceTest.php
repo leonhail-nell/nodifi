@@ -749,11 +749,11 @@ it('correctly gets the shared amount for living expenses', function () {
     $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
 
     expect($expense)->toEqualCanonicalizing([
-        'general_wellbeing' => 150.0,
-        'residence_cost' => 100.0,
-        'transport_insurance' => 50.0,
-        'other_living_expenses' => 200.0,
-        'monthly_rental_repayments' => 400.0,
+        'general_wellbeing' => 150,
+        'residence_cost' => 100,
+        'transport_insurance' => 50,
+        'other_living_expenses' => 200,
+        'monthly_rental_repayments' => 400,
     ]);
 });
 
@@ -784,11 +784,11 @@ it('correctly gets living expenses without shared amount', function () {
     $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
 
     expect($expense)->toEqualCanonicalizing([
-        'general_wellbeing' => 300.0,
-        'residence_cost' => 200.0,
-        'transport_insurance' => 100.0,
-        'other_living_expenses' => 400.0,
-        'monthly_rental_repayments' => 800.0,
+        'general_wellbeing' => 300,
+        'residence_cost' => 200,
+        'transport_insurance' => 100,
+        'other_living_expenses' => 400,
+        'monthly_rental_repayments' => 800,
     ]);
 });
 
@@ -822,6 +822,42 @@ it('correctly returns monthly mortgage repayments', function () {
     $nfDebts = $this->getAccommodationExpensesDetails($application->liabilities, $enums);
 
     $this->assertSame(7583, $nfDebts['mortgage_repayment_periodic_amount']);
+});
+
+it('correctly correctly round up the amount for living expenses', function () {
+    $application = Application::factory()->consumerNonBorrowingSpouse()->create();
+
+    $application->expenses()->saveMany([
+        $livingExpense = Expense::factory()->livingExpenses()->create([
+            'living_food_and_clothing' => 591.67,
+            'living_transport' => 500,
+            'living_utilities_and_rates' => 233,
+            'living_lifestyle' => 552.67,
+            'living_tv_and_communications' => 294,
+            'living_child_care_fees' => 100,
+            'living_family_maintenance' => 100,
+            'living_insurance' => 80.17,
+            'living_education' => 17,
+            'living_other_living_expenses' => 100,
+        ]),
+        $rentalExpense = Expense::factory()->renterAgent()->create([
+            'payment_amount' => 800,
+        ]),
+    ]);
+    $livingExpense->people()->attach($application->getNonBorrower());
+    $livingExpense->people()->attach($application->primaryApplicant());
+    $rentalExpense->people()->attach($application->getNonBorrower());
+    $rentalExpense->people()->attach($application->primaryApplicant());
+
+    $expense = $this->getLivingExpensesDetails($application->expenses, ['monthly_rental_repayments' => ['Renter - Agent']]);
+
+    expect($expense)->toEqualCanonicalizing([
+        'general_wellbeing' => 613,
+        'residence_cost' => 264,
+        'transport_insurance' => 250,
+        'other_living_expenses' => 159,
+        'monthly_rental_repayments' => 400,
+    ]);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {

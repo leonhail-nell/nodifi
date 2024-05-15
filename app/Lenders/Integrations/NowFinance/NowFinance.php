@@ -220,20 +220,20 @@ trait NowFinance
             ),
         ]);
 
-        $monthlyRentalExpenses = $expenses
+        $monthlyRentalExpenses = (int) ceil($expenses
             ->filter(fn ($expense) => in_array($expense->kind->name, $enums['monthly_rental_repayments']))
-            ->sum('shared_payment_amount');
+            ->sum('shared_payment_amount'));
 
         return $livingExpenses->merge(['monthly_rental_repayments' => $monthlyRentalExpenses])->toArray();
     }
 
-    private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): float
+    private function getSharedLivingExpenseAmount($sharedCount, $sumLivingExpenses): int
     {
-        return Money::make($sumLivingExpenses)
+        return (int) ceil(Money::make($sumLivingExpenses)
             ->toRational()
             ->dividedBy($sharedCount)
             ->toMoney()
-            ->toFloat();
+            ->toFloat());
     }
 
     public function getAccommodationExpensesDetails($liabilities, $enums)
