@@ -26,7 +26,9 @@ enum StreetType: string
 
     case Arcade = 'ARC';
 
-    case ART = 'ART';
+    case Artery = 'ART';
+
+    case Avenue = 'AVE';
 
     case Basin = 'BASN';
 
