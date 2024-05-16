@@ -215,7 +215,7 @@ export const FeasibilityTool = () => {
   return (
     <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Feasibility'} buttonProps={{ onClick: () => navigate(-1) }} />
+        <NavigationBack label={'Feasibility'} buttonProps={{ onClick: () => navigate('../../') }} />
         <PageTitle title={title} actions={pageTitleActions} />
       </PageHeader>
 
@@ -230,7 +230,7 @@ export const FeasibilityTool = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(-1),
+          onClick: () => navigate('../../'),
         }}
         tertiaryAction={
           (calculator && {

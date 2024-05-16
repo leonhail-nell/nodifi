@@ -131,11 +131,17 @@ export const BusinessValueTable = ({
               <Typography>Indicative Valuation - Ave. EBITDAO</Typography>
             </TableCell>
 
-            {fields.map((field) => (
-              <TableCell key={field.id} align={'right'}>
-                <Typography>{field.indicativeValuationAverageEbitdao}</Typography>
-              </TableCell>
-            ))}
+            {fields.map((field, index) => {
+              const lastColumn = index === fields.length - 1;
+
+              return lastColumn ? (
+                <TableCell key={field.id} align={'right'}>
+                  <Typography>{field.indicativeValuationAverageEbitdao}</Typography>
+                </TableCell>
+              ) : (
+                <TableCell key={field.id} align={'right'}></TableCell>
+              );
+            })}
           </StyledTableRow>
         </TableBody>
       </Table>

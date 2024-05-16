@@ -32,7 +32,7 @@ export const applicationRoutes = (client: HttpClientInterface, queryClient?: Que
       ...discoveryRoutes(client),
       ...scenariosRoutes(),
       ...feasibilityRoutes(client),
-      ...creditPaperRoutes(),
+      ...creditPaperRoutes(client),
       ...consumerApplicationRoutes(),
     ],
   },

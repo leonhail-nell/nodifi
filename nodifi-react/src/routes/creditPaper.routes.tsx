@@ -1,9 +1,9 @@
 import { CreditPapersIndex, ViewCreditPaper } from '@/pages';
 import { CreditPaperWizard } from '@/pages/CommercialLending/CreditPapers/CreditPaperWizard.page';
-import { updateDocumentTitle } from '@/utils';
-import { RouteObject } from 'react-router-dom';
+import { HttpClientInterface, updateDocumentTitle } from '@/utils';
+import { RouteObject, redirect } from 'react-router-dom';
 
-export const creditPaperRoutes = (): RouteObject[] => {
+export const creditPaperRoutes = (client: HttpClientInterface): RouteObject[] => {
   return [
     {
       path: 'credit-papers',
@@ -23,6 +23,18 @@ export const creditPaperRoutes = (): RouteObject[] => {
         },
         {
           path: ':creditPaper/edit',
+          loader: async ({ params }) => {
+            const exisitingPaper = await client.get<
+              App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData,
+              unknown
+            >(`applications/${params.application}/forms/credit-papers/${params.creditPaper}`);
+
+            if (!exisitingPaper.isDraft) {
+              throw redirect('../');
+            }
+
+            return exisitingPaper;
+          },
           element: <CreditPaperWizard />,
         },
       ],

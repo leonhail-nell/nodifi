@@ -103,7 +103,7 @@ export const ScenariosIndex = (): ReactElement => {
         {
           icon: EditOutlined,
           title: 'Edit',
-          onClick: () => navigate(`./${scenario}`),
+          onClick: () => navigate(`./${scenario.id}`),
         },
         {
           icon: ContentCopyOutlined,
