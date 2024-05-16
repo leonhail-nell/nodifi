@@ -9,10 +9,10 @@ export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculato
 ];
 
 export const ytdPayCalculatorFinancialYear: { label: string; value: string }[] = Array.from(
-  { length: 7 },
+  { length: 3 },
   (_, index) => ({
-    label: `${getYear(new Date()) - 1 + index}/${(getYear(new Date()) % 100) + index}`,
-    value: (getYear(new Date()) - 1 + index).toString(),
+    label: `${getYear(new Date()) - (index + 1)}/${(getYear(new Date()) - index) % 100}`,
+    value: (getYear(new Date()) - (index + 1)).toString(),
   })
 );
 
