@@ -1,4 +1,5 @@
 import { BaseDialog, BugFeedbackNavigationItem } from '@/components';
+import useCookie from '@/hooks/common/useCookie';
 import { BugReportOutlined, RateReviewOutlined } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useState } from 'react';
@@ -7,9 +8,11 @@ export interface BugFeedbackButtonProps {
   featureRequestUrl?: string;
   bugReportUrl?: string;
 }
+const DataDogCookie = '_dd_s';
 
 export const BugFeedbackButton = ({ featureRequestUrl, bugReportUrl }: BugFeedbackButtonProps) => {
   const [feedbackDialogOpen, setFeedbackDialogOpen] = useState(false);
+  const sessionId = useCookie(DataDogCookie)('id');
 
   const openInNewTab = useCallback(
     (url?: string) => {
@@ -41,6 +44,13 @@ export const BugFeedbackButton = ({ featureRequestUrl, bugReportUrl }: BugFeedba
       >
         <Stack spacing={2}>
           <Typography>Please select the type of feedback you would like to provide.</Typography>
+          {sessionId && (
+            <>
+              <Typography>Please include your session ID for bug reports to help us replicate your issue.</Typography>
+              <Typography color={'secondary'}>Session ID: {sessionId}</Typography>
+            </>
+          )}
+
           <Button
             variant={'outlined'}
             color={'info'}

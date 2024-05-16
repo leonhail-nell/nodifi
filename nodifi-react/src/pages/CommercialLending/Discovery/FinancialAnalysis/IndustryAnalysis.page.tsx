@@ -83,11 +83,6 @@ export const IndustryAnalysis = () => {
                 <Typography component="li">Competitor Analysis</Typography>
               </Stack>
             </Box>
-
-            <Typography>
-              Information can be sourced from publicly available information, IBIS resources section of CLE for certain
-              industries or information provided by the client.
-            </Typography>
           </Stack>
 
           <Controller

@@ -13,6 +13,7 @@ export * from './useBASCalculatorExport';
 export * from './useBoxToken';
 export * from './useBusinessActivityStatementForm';
 export * from './useContentExplorer';
+export * from './useCookie';
 export * from './useCurrentUser';
 export * from './useDebounce';
 export * from './useDefaultGroupUsers';
