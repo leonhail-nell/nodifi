@@ -36,19 +36,18 @@ describe(GetReferralHubsController::class, function () {
     it('can filter by loan type', function () {
         ReferralHub::factory()
             ->open()
-            ->withLoanType(ReferralHubLoanType::CommercialSecured)
+            ->withLoanType(ReferralHubLoanType::CommercialAsset)
             ->createMany(3);
 
         ReferralHub::factory()
             ->open()
-            ->withLoanType(ReferralHubLoanType::CommercialLending)
+            ->withLoanType(ReferralHubLoanType::ConsumerAsset)
             ->create();
 
         getJson(
-            uri: route('api.v2.referral-hubs.index', ['loan_type' => ReferralHubLoanType::CommercialLending]),
+            uri: route('api.v2.referral-hubs.index', ['loan_type' => ReferralHubLoanType::ConsumerAsset]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1)
-            );
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
 });

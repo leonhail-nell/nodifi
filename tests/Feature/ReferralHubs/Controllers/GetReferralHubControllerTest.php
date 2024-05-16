@@ -30,7 +30,6 @@ describe(GetReferralHubController::class, function () {
             ),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)->assertJsonPath('id', $hub->id)
-            );
+            ->tap(fn (TestResponse $response) => expect($response)->assertJsonPath('id', $hub->id));
     });
 });

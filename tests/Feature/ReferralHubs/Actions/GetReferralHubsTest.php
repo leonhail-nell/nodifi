@@ -22,22 +22,22 @@ describe(GetReferralHubs::class, function () {
     it('get by loan type', function () {
         ReferralHub::factory()
             ->open()
-            ->withLoanType(ReferralHubLoanType::CommercialLending)
+            ->withLoanType(ReferralHubLoanType::ConsumerAsset)
             ->createMany(3);
 
         ReferralHub::factory()
             ->open()
-            ->withLoanType(ReferralHubLoanType::CommercialSecured)
+            ->withLoanType(ReferralHubLoanType::CommercialAsset)
             ->create();
 
         $referralHubs = collect(
-            app(GetReferralHubs::class)->__invoke(loanType: ReferralHubLoanType::CommercialSecured)->items()
+            app(GetReferralHubs::class)->__invoke(loanType: ReferralHubLoanType::CommercialAsset)->items()
         );
 
         expect($referralHubs)
             ->toHaveCount(1)
             ->and($referralHubs->first())
             ->loan_types
-            ->toContain(ReferralHubLoanType::CommercialSecured);
+            ->toContain(ReferralHubLoanType::CommercialAsset);
     });
 });

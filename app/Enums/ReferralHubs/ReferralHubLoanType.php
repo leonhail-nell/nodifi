@@ -15,13 +15,11 @@ enum ReferralHubLoanType: string
 {
     use Options;
 
-    case CommercialLending = 'Commercial Lending';
+    case BusinessFunding = 'Business Funding';
 
-    case CommercialSecured = 'Commercial Secured';
+    case CommercialAsset = 'Commercial Asset';
 
-    case CommercialUnsecured = 'Commercial Unsecured';
+    case ConsumerAsset = 'Consumer Asset';
 
-    case ConsumerSecured = 'Consumer Secured';
-
-    case ConsumerUnsecured = 'Consumer Unsecured';
+    case PersonalLoan = 'Personal Loan';
 }

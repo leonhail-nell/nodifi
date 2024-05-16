@@ -13,7 +13,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class ReferralHubData extends Data
 {
     public function __construct(
-        public int $id,
+        public string $id,
         public string $name,
         public ?string $logoPath,
         /** @var \app\Enums\ReferralHubs\ReferralHubLoanType[] $loanTypes */

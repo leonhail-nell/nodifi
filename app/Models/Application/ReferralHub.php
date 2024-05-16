@@ -21,6 +21,7 @@ class ReferralHub extends Model
     use SoftDeletes;
 
     protected $casts = [
+        'id' => 'string',
         'available' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
     ];
