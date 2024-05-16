@@ -28,6 +28,8 @@ export * from './useLenders';
 export * from './useMenu';
 export * from './useModal';
 export * from './useNode';
+export * from './usePaginated';
+export * from './usePaginatedInfiniteScroll';
 export * from './useReference';
 export * from './useReferences';
 export * from './useRouter';

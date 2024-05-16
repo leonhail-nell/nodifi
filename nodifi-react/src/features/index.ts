@@ -14,6 +14,7 @@ export * from './PreferencesAndPriorities';
 export * from './PropertyDevelopmentFundingWorksheet';
 export * from './Quotes';
 export * from './References';
+export * from './ReferralHubs';
 export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';

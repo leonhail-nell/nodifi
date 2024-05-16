@@ -1,4 +1,4 @@
-import { usePaginated } from '@/hooks/common/usePaginated';
+import { usePaginated } from '@/hooks';
 import { TypeOfEnumsApplicationsApplicationList } from '@/types/enums';
 
 export const useApplications = (

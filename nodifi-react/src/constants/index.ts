@@ -21,6 +21,7 @@ export * from './people';
 export * from './preferences';
 export * from './quotes';
 export * from './references';
+export * from './referralHubs';
 export * from './securities';
 export * from './simplekyc';
 export * from './statementOfPosition';

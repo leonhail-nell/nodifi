@@ -7,6 +7,7 @@ export * from './Equifax';
 export * from './FinancialScorecard';
 export * from './PropertyDevelopmentFundingWorksheet';
 export * from './Quotes';
+export * from './ReferralHubs';
 export * from './SimpleKYC';
 export * from './StatementOfPosition';
 export * from './TaxInvoiceRequest';
