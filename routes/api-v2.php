@@ -187,6 +187,8 @@ Route::middleware([
 
                     Route::get('{person:id}', People\GetPersonController::class)->name('show');
                     Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
+                    Route::patch('{person:id}/remove', People\RemovePersonController::class)->name('remove');
+                    Route::patch('{person:id}/change-role', People\ChangeRoleController::class)->name('change-role');
                     Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
                     Route::post('{person:id}/copy-address-history', People\CopyAddressHistoryController::class)->name('copy-address-history');
                     Route::get('{person:id}/addresses', People\GetAddressesForPersonController::class)->name('addresses.index');

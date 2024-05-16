@@ -130,3 +130,22 @@ it('validates the payload', function () {
             'personalDetails.email'
         );
 });
+
+it('doesnt allow more than two people', function () {
+    $this->application = Application::factory()->consumerJoint()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::applicant()->value,
+        ]
+    )
+        ->assertBadRequest()
+        ->assertValidationFields('person');
+
+    expect($this->application->people)->toHaveCount(2);
+});

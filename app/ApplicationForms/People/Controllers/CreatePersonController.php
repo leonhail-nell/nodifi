@@ -7,15 +7,16 @@ namespace App\ApplicationForms\People\Controllers;
 use App\ApplicationForms\Actions\SavePersonForApplication;
 use App\ApplicationForms\Data\Models\UpdatePersonData;
 use App\ApplicationForms\Data\Responses\PersonData;
+use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Nodifi\Enum\Kinds\Part;
-use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
+use Illuminate\Validation\ValidationException;
 
 class CreatePersonController
 {
@@ -27,17 +28,21 @@ class CreatePersonController
         CreatePersonRequest $request,
         Application $application,
         SavePersonForApplication $savePerson,
+        ReattachPersonToLoan $attachPerson,
     ) {
+        throw_if(
+            $application->loan->childParts->filter->isPeople()->count() > 1,
+            ValidationException::withMessages([
+                'person' => 'An application cannot have more than two people.',
+            ])
+        );
+
         $person = $savePerson(
             application: $application,
             personData: UpdatePersonData::fromCreatePersonRequest($request)
         );
 
-        AddApplicationPart::make($application)
-            ->add($person)
-            ->toLoan()
-            ->as(Part::from($request->string('partKind')))
-            ->save();
+        $attachPerson($person, Part::from($request->input('partKind')));
 
         return PersonData::fromPerson($person);
     }
