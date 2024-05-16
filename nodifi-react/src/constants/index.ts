@@ -24,5 +24,6 @@ export * from './references';
 export * from './referralHubs';
 export * from './securities';
 export * from './simplekyc';
+export * from './staff';
 export * from './statementOfPosition';
 export * from './textEditorField';

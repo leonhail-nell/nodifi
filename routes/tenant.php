@@ -41,6 +41,7 @@ use App\Http\Controllers\Pages\NodifiToolsController;
 use App\Http\Controllers\Pages\PropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ScenarioController;
+use App\Http\Controllers\Pages\SecurityIncidentReportController;
 use App\Http\Controllers\Pages\ServicingCalculatorController;
 use App\Http\Controllers\Pages\Settings\GroupLogoController;
 use App\Http\Controllers\Pages\Settings\GroupPageController;
@@ -89,6 +90,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
         Route::post('salesforce/canvas/application', SalesforceApplicationController::class)->name('salesforce.canvas.application');
         Route::post('salesforce/canvas', SalesforceCanvasController::class)->name('salesforce.canvas');
     });
+
+    Route::get('/report-incident', SecurityIncidentReportController::class)->name('report-incident');
 
     Route::middleware(
         PreventAccessFromCentralDomains::class,

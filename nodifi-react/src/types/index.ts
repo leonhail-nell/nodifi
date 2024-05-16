@@ -15,5 +15,6 @@ export * from './quotes';
 export * from './references';
 export * from './roleTree';
 export * from './securities';
+export * from './staff';
 export * from './textEditorField';
 export * from './utils';

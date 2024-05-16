@@ -1,107 +1,74 @@
 [
   {
-    "team": "Sales Team",
-    "image": "assets/img/staff/Peter Fullwood.jpg",
+    "team": "Broker Success Managers",
+    "image": "PeterFullwood",
     "name": "Peter Fullwood",
-    "role": "State Manager, WA",
-    "phone": "0447 981 618",
+    "role": "Manager - WA",
     "email": "peter.fullwood@lmg.broker",
-    "tenants": [
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
+    "phone": "0447 981 618"
   },
   {
-    "team": "Sales Team",
-    "image": "assets/img/staff/Zoe Calderbank.jpg",
-    "name": "Zoe Calderbank",
-    "role": "BDM, NSW/ACT",
-    "phone": "0408 867 295",
-    "email": "zoe.calderbank@lmg.broker",
-    "tenants": [
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
-  },
-  {
-    "team": "Sales Team",
-    "image": "assets/img/staff/Michael Marafiote.jpg",
-    "name": "Michael Marafiote",
-    "role": "BDM, VIC/TAS",
-    "phone": "0418 971 036",
-    "email": "michael.marafiote@lmg.broker",
-    "tenants": [
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
-  },
-  {
-    "team": "Processing and Partner Support",
-    "image": "assets/img/staff/Jordan Mutton.jpg",
-    "name": "Jordan Mutton",
-    "role": "General Manager, Asset Finance",
-    "email": "jordan.mutton@lmg.broker",
-    "tenants": [
-      "Nodifi",
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
-  },
-  {
-    "team": "Processing and Partner Support",
-    "image": "assets/img/staff/Daniel Adams.jpg",
+    "team": "Broker Success Managers",
+    "image": "DanielAdams",
     "name": "Daniel Adams",
-    "role": "Head of Credit",
+    "role": "Manager - NSW & SA",
     "email": "daniel.adams@lmg.broker",
-    "tenants": [
-      "Nodifi",
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
+    "phone": "0455 399 741"
   },
   {
-    "team": "Processing and Partner Support",
-    "image": "assets/img/staff/Dee Mattaboni.jpg",
+    "team": "Broker Success Managers",
+    "image": "MichaelMarafiote",
+    "name": "Michael Marafiote",
+    "role": "Manager - VIC & QLD",
+    "email": "michael.marafiote@lmg.broker",
+    "phone": "0418 971 036"
+  },
+  {
+    "team": "Growth and Aggregation",
+    "image": "MattThompson",
+    "name": "Matt Thompson",
+    "role": "Manager - QLD",
+    "email": "matt.thompson@lmg.broker",
+    "phone": "0427 442 635"
+  },
+  {
+    "team": "Growth and Aggregation",
+    "image": "ClintHawthorne",
+    "name": "Clint Hawthorne",
+    "role": "Manager - NSW",
+    "email": "clint.hawthorne@lmg.broker",
+    "phone": "0429 371 260"
+  },
+  {
+    "team": "Growth and Aggregation",
+    "image": "DanielScollo",
+    "name": "Daniel Scollo",
+    "role": "Manager - VIC",
+    "email": "daniel.scollo@lmg.broker",
+    "phone": "0472 872 023"
+  },
+  {
+    "team": "Growth and Aggregation",
+    "image": "PeterFullwood",
+    "name": "Peter Fullwood",
+    "role": "Partner Operations Manager",
+    "email": "peter.fullwood@lmg.broker",
+    "phone": "0447 981 618"
+  },
+  {
+    "team": "Referral Hub Support",
+    "image": "TomMarshall",
+    "name": "Tom Marshall",
+    "role": "Head of Credit",
+    "email": "tom.marshall@lmg.broker",
+    "phone": null
+  },
+  {
+    "team": "Referral Hub Support",
+    "image": "DeeMattaboni",
     "name": "Dee Mattaboni",
     "role": "Head of Settlements",
     "email": "dee.mattaboni@lmg.broker",
-    "tenants": [
-      "Nodifi",
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
-  },
-  {
-    "team": "Processing and Partner Support",
-    "image": "assets/img/staff/Liam Sutcliffe.jpg",
-    "name": "Liam Sutcliffe",
-    "role": "Partner Operations Manager",
-    "email": "liam.sutcliffe@lmg.broker",
-    "tenants": [
-      "Nodifi",
-      "Plan",
-      "Choice",
-      "Fast",
-      "Loan Market",
-      "BYOB"
-    ]
+    "phone": null
   }
 ]
