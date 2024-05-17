@@ -3,12 +3,16 @@
 declare(strict_types=1);
 
 use App\ApplicationForms\RoleTree\Controllers\RemoveNodeFromRoleTreeController;
+use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Models\Application\Calculator;
 use App\Models\Application\Part;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Money\Money;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
+use Illuminate\Support\Facades\Event;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\deleteJson;
@@ -78,7 +82,9 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
         expect(Business::find($applicant->id))->not->toBeNull();
     });
 
-    it('deletes an spv from the role tree', function () {
+    it('deletes an spv from the role tree and triggers a removal event', function () {
+        Event::fake(SpvRemovedFromRoleTree::class);
+
         $part = AddApplicationPart::make($this->application)
             ->add($spv = Business::factory()->trust()->create())
             ->toLoan()
@@ -94,9 +100,11 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
         )
             ->assertNoContent();
 
-        expect(Part::find($part->id))->toBeNull();
-        expect($this->application->refresh()->loan)->not->toBeNull();
-        expect(Business::find($spv->id))->not->toBeNull();
+        Event::assertDispatched(SpvRemovedFromRoleTree::class);
+
+        expect(Part::find($part->id))->toBeNull()
+            ->and($this->application->refresh()->loan)->not->toBeNull()
+            ->and(Business::find($spv->id))->not->toBeNull();
     });
 
     it('does not delete a part that is not in the role tree', function () {
@@ -142,5 +150,36 @@ describe(RemoveNodeFromRoleTreeController::class, function () {
             ->assertValidationFields('node');
 
         expect(Part::find($applicantPart->id))->not->toBeNull();
+    });
+
+    it('removes an spv from the consolidated group financial scorecard if it is associated.', function () {
+        $part = AddApplicationPart::make($this->application)
+            ->add($spv = Business::factory()->trust()->create())
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        $consolidatedScorecard = Calculator::factory()
+            ->financialScorecard()
+            ->withAggregateChildren(3)
+            ->for($this->application)
+            ->create();
+
+        // Attach the spv to a single scorecard in the consolidated group calculator
+        Calculator::find($consolidatedScorecard->aggregate_children[0])->businesses()->attach($spv);
+
+        deleteJson(
+            uri: route('api.v2.applications.forms.role-tree.nodes.destroy', [
+                'application' => $this->application->guid,
+                'part' => $part->id,
+            ]),
+            headers: $this->authenticateAsActor()
+        )
+            ->assertNoContent();
+
+        expect($consolidatedScorecard->refresh())
+            ->aggregate_children->toHaveCount(2)
+            ->input->not->toBeNull()
+            ->input->periods->first()->operatingRevenue->toEqual(Money::make(10_000_000));
     });
 });

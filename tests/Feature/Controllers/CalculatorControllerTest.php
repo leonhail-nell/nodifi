@@ -211,6 +211,99 @@ describe('Create application calculators', function () {
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
     });
 
+    it('creates a calculator for a consolidated group only aggregating four most recent periods', function () {
+        Event::fake(FinancialScorecardWasAggregated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $application = Models\Application::factory()->for($user, 'owner')->create();
+
+        postJson(route('api.v2.applications.forms.calculators.store', $application), [
+            'type' => CalculatorType::FinancialScorecard->value,
+            'input' => null,
+            'parties' => [],
+            'aggregateChildren' => [
+                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create())->id,
+                Models\Calculator::factory()->financialScorecard()->for($application)->create()->id,
+            ],
+        ])
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toHaveCount(2)
+                ->input->not->toBeNull()
+                ->input->periods->toHaveCount(4)
+                ->input->periods->{0}->year->toBe('2021')
+                ->and($calculator->input->periods->toCollection()->pluck('year'))
+                ->toHaveCount(5)
+                ->first()->toBe('2020')
+            );
+
+        Event::assertDispatched(
+            fn (FinancialScorecardWasAggregated $event) => $event->calculator->application->is($application)
+        );
+    });
+
+    it('creates a calculator for a consolidated group and annualises the data if required for aggregation', function () {
+        Event::fake(FinancialScorecardWasAggregated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $application = Models\Application::factory()->for($user, 'owner')->create();
+
+        postJson(route('api.v2.applications.forms.calculators.store', $application), [
+            'type' => CalculatorType::FinancialScorecard->value,
+            'input' => null,
+            'parties' => [],
+            'aggregateChildren' => [
+                ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create([
+                    'input' => Scorecard::from([
+                        'businessName' => "Ben's Crayon Emporium",
+                        'businessId' => 'some business id',
+                        'numberOfPeriods' => '1',
+                        'periodType' => PeriodType::Financial->value,
+                        'description' => 'somme calculator description',
+                        'toYear' => '2024',
+                        'periods' => [
+                            [
+                                'year' => '2024',
+                                'dataType' => DataType::Interim->value,
+                                'numberOfMonths' => '2',
+                                'operatingRevenue' => '100000',
+                                'costOfGoodsSold' => '100000',
+                                'netProfitBeforeTax' => '100000',
+                                'taxPaid' => '100000',
+                                'interestPaid' => '100000',
+                                'depreciationAmount' => '100000',
+                                'totalIncomeExpenseAdjustments' => '100000',
+                                'ownersSalaryAdjustments' => '100000',
+                                'dividends' => '100000',
+                            ],
+                        ],
+                    ]),
+                ]))->id,
+                Models\Calculator::factory()->financialScorecard()->for($application)->create()->id,
+            ],
+        ])
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toHaveCount(2)
+                ->input->not->toBeNull()
+                ->input->periods->toHaveCount(4)
+                ->input->periods->{3}->year->toBe('2024')
+                ->input->periods->{3}->operatingRevenue->value->toBe('4600000.00')
+            );
+
+        Event::assertDispatched(
+            fn (FinancialScorecardWasAggregated $event) => $event->calculator->application->is($application)
+        );
+    });
+
     it('creates a calculator for an application with person if present', function () {
         Event::fake(FinancialScorecardWasAggregated::class);
 

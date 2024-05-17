@@ -62,10 +62,10 @@ class Period extends Data
         }
     }
 
-    public function annualise(): static
+    public function annualise(bool $forAggregation = false): static
     {
         throw_unless(
-            $this->dataType === DataType::Interim,
+            $this->dataType === DataType::Interim || $forAggregation,
             new InvalidArgumentException("{$this->dataType->value} cannot be annualised.")
         );
 
@@ -106,6 +106,10 @@ class Period extends Data
 
     public function aggregate(Period $period): static
     {
+        if ($period->numberOfMonths !== '12') {
+            $period = $period->annualise(true);
+        }
+
         return new static(
             year: $period->year,
             dataType: $period->dataType === $this->dataType ? $this->dataType : DataType::Draft,

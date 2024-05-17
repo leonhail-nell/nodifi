@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\ApplicationForms\RoleTree\Events\BusinessAddedToRoleTree;
+use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
 use App\ApplicationForms\RoleTree\Listeners\CreateFinancialScorecardRecord;
+use App\ApplicationForms\RoleTree\Listeners\RemoveFromConsolidatedGroupScorecard;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Listeners\AggregateFinancialScorecard;
@@ -44,6 +46,9 @@ class EventServiceProvider extends ServiceProvider
         ],
         BusinessAddedToRoleTree::class => [
             CreateFinancialScorecardRecord::class,
+        ],
+        SpvRemovedFromRoleTree::class => [
+            RemoveFromConsolidatedGroupScorecard::class,
         ],
         ApplicationCalculatorWasCreated::class => [
             AggregateFinancialScorecard::class,

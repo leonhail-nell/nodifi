@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Calculators\Listeners;
 
+use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
 use App\Calculators\Events\FinancialScorecardWasAggregated;
@@ -21,16 +22,21 @@ class AggregateFinancialScorecard implements ShouldQueue
 
     protected ?Calculator $calculator;
 
-    public function handle(ApplicationCalculatorWasCreated|ApplicationCalculatorWasUpdated $event): void
+    public function handle(ApplicationCalculatorWasCreated|ApplicationCalculatorWasUpdated|SpvRemovedFromRoleTree $event): void
     {
         $this->calculator = match (true) {
             $event instanceof ApplicationCalculatorWasCreated => $event->calculator,
             // When an aggregate root is updated, we assume it is to update aggregate children
             $event instanceof ApplicationCalculatorWasUpdated && $event->calculator->isAggregateRoot() => $event->calculator,
+            $event instanceof SpvRemovedFromRoleTree => $event->calculator,
             default => $event->calculator->parent(),
         };
 
-        $this->when($this->calculator?->shouldAggregate() && $this->calculator?->isAggregateRoot(), function () {
+        if (! $this->calculator) {
+            return;
+        }
+
+        $this->when($this->calculator->shouldAggregate() && $this->calculator->isAggregateRoot(), function () {
             $this->calculator->update([
                 'input' => $this->childScorecards()->reduce(
                     fn (Scorecard $carry, ?Scorecard $child) => $carry->aggregate($child ?: Scorecard::blank()),

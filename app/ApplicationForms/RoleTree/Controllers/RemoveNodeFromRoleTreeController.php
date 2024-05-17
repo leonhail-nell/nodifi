@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\RoleTree\Controllers;
 
+use App\ApplicationForms\RoleTree\Events\SpvRemovedFromRoleTree;
 use App\Enums\ApiGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
@@ -30,6 +31,8 @@ class RemoveNodeFromRoleTreeController extends Controller
                 'node' => sprintf("Cannot remove part node {$part->kind->name} as it is the applicant node."),
             ])
         );
+
+        SpvRemovedFromRoleTree::dispatchIf($part->isSpecialPurposeVehicle(), $application, $part->child);
 
         PartTree::make($application)->remove($part);
 

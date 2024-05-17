@@ -22,7 +22,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         $child = Calculator::find($parent->aggregate_children[0]);
 
-        $child->input->periods->first()->operatingRevenue = Money::make(100_000);
+        $child->input->periods->last()->operatingRevenue = Money::make(100_000);
 
         (new UpdateCalculatorAction)->__invoke(
             UpdateCalculatorRequest::create('', parameters: [
@@ -34,7 +34,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         expect($parent->refresh()->input)
             ->not->toBeNull()
-            ->and($parent->input->periods->toCollection()->first())
+            ->and($parent->input->periods->toCollection()->last())
             ->operatingRevenue->toEqual(Money::make(100_000));
     });
 
@@ -47,7 +47,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         $child = Calculator::find($parent->aggregate_children[0]);
 
-        $child->input->periods->first()->operatingRevenue = Money::make(100_000);
+        $child->input->periods->last()->operatingRevenue = Money::make(100_000);
 
         (new UpdateCalculatorAction)->__invoke(
             UpdateCalculatorRequest::create('', parameters: [
@@ -59,8 +59,8 @@ describe(UpdateCalculatorAction::class, function () {
 
         expect($parent->refresh()->input)
             ->not->toBeNull()
-            ->and($parent->input->periods->toCollection()->first())
-            ->operatingRevenue->toEqual(Money::make(5_100_000));
+            ->and($parent->input->periods->toCollection()->last())
+            ->operatingRevenue->toEqual(Money::make(4_100_000));
 
         $child2 = Calculator::find($parent->aggregate_children[1]);
 
@@ -74,7 +74,7 @@ describe(UpdateCalculatorAction::class, function () {
 
         expect($parent->refresh()->input)
             ->not->toBeNull()
-            ->and($parent->input->periods->toCollection()->first())
+            ->and($parent->input->periods->toCollection()->last())
             ->operatingRevenue->toEqual(Money::make(200_000));
     });
 });
