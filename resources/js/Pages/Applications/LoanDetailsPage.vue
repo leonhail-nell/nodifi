@@ -121,7 +121,6 @@ const LoanDetails = computed(() => ({
   [NodifiEnumValuesAppLoanType.ConsumerAsset]: application.value.loan.saleType,
   [NodifiEnumValuesAppLoanType.BusinessFunding]: null,
   [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.personalLoanReason,
-  [NodifiEnumValuesAppLoanType.NoDoc]: null,
   [NodifiEnumValuesAppLoanType.CommercialLending]: null,
 }));
 
@@ -130,7 +129,6 @@ const LoanAmount = computed(() => ({
   [NodifiEnumValuesAppLoanType.ConsumerAsset]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.BusinessFunding]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.PersonalLoan]: application.value.loan.requiredLoanAmount?.currency,
-  [NodifiEnumValuesAppLoanType.NoDoc]: application.value.loan.requiredLoanAmount?.currency,
   [NodifiEnumValuesAppLoanType.CommercialLending]: null,
 }));
 </script>

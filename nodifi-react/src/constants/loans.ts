@@ -1,5 +1,5 @@
 import { LoanMapType } from '@/types';
-import { NodifiBrokerBibleEnumsIndustry, NodifiEnumValuesAppLoanType } from '@/types/enums';
+import { NodifiBrokerBibleEnumsApplicationType, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
 import { Business, CarRental, Note, Person, Work } from '@mui/icons-material';
 
 export const LoanType = {
@@ -14,18 +14,18 @@ export const ApplicantType = {
 } as const;
 
 export const AppLoanTypeMap = {
-  [NodifiEnumValuesAppLoanType.ConsumerAsset]: 'Consumer',
-  [NodifiEnumValuesAppLoanType.PersonalLoan]: 'Consumer',
-  [NodifiEnumValuesAppLoanType.CommercialAsset]: 'Commercial',
-  [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Commercial',
+  [NodifiBrokerBibleEnumsApplicationType.ConsumerAsset]: 'Consumer',
+  [NodifiBrokerBibleEnumsApplicationType.PersonalLoan]: 'Consumer',
+  [NodifiBrokerBibleEnumsApplicationType.CommercialAsset]: 'Commercial',
+  [NodifiBrokerBibleEnumsApplicationType.BusinessFunding]: 'Commercial',
 };
 
 export const AppLoanTypeNameMap = {
-  [NodifiEnumValuesAppLoanType.ConsumerAsset]: 'Consumer Asset',
-  [NodifiEnumValuesAppLoanType.CommercialAsset]: 'Commercial Asset',
-  [NodifiEnumValuesAppLoanType.NoDoc]: 'Commercial Asset Low Doc',
-  [NodifiEnumValuesAppLoanType.PersonalLoan]: 'Unsecured Consumer',
-  [NodifiEnumValuesAppLoanType.BusinessFunding]: 'Unsecured Business Funding',
+  [NodifiBrokerBibleEnumsApplicationType.ConsumerAsset]: 'Consumer Asset',
+  [NodifiBrokerBibleEnumsApplicationType.CommercialAsset]: 'Commercial Asset',
+  [NodifiBrokerBibleEnumsApplicationType.NoDoc]: 'Commercial Asset Low Doc',
+  [NodifiBrokerBibleEnumsApplicationType.PersonalLoan]: 'Unsecured Consumer',
+  [NodifiBrokerBibleEnumsApplicationType.BusinessFunding]: 'Unsecured Business Funding',
 } as const;
 
 export const IndustryNameMap = {
@@ -49,27 +49,27 @@ export const IndustryNameMap = {
 } as const;
 
 export const ApplicantTypeMap: LoanMapType = {
-  [NodifiEnumValuesAppLoanType.ConsumerAsset]: {
+  [NodifiBrokerBibleEnumsApplicationType.ConsumerAsset]: {
     loanType: LoanType.Secured,
     applicantType: ApplicantType.Consumer,
     icon: CarRental,
   },
-  [NodifiEnumValuesAppLoanType.CommercialAsset]: {
+  [NodifiBrokerBibleEnumsApplicationType.CommercialAsset]: {
     loanType: LoanType.Secured,
     applicantType: ApplicantType.Commercial,
     icon: Business,
   },
-  [NodifiEnumValuesAppLoanType.NoDoc]: {
-    loanType: NodifiEnumValuesAppLoanType.NoDoc,
+  [NodifiBrokerBibleEnumsApplicationType.NoDoc]: {
+    loanType: LoanType.NoDoc,
     applicantType: ApplicantType.Commercial,
     icon: Note,
   },
-  [NodifiEnumValuesAppLoanType.PersonalLoan]: {
+  [NodifiBrokerBibleEnumsApplicationType.PersonalLoan]: {
     loanType: LoanType.Unsecured,
     applicantType: ApplicantType.Consumer,
     icon: Person,
   },
-  [NodifiEnumValuesAppLoanType.BusinessFunding]: {
+  [NodifiBrokerBibleEnumsApplicationType.BusinessFunding]: {
     loanType: LoanType.Unsecured,
     applicantType: ApplicantType.Commercial,
     icon: Work,

@@ -11,8 +11,8 @@ import { AppLoanTypeNameMap, DEFAULT_INDEX } from '@/constants';
 import { useBrokerHubContext } from '@/providers';
 import {
   NodifiBrokerBibleEnumsApplicantType,
+  NodifiBrokerBibleEnumsApplicationType,
   NodifiBrokerBibleEnumsLoanType,
-  NodifiEnumValuesAppLoanType,
 } from '@/types/enums';
 import { Business, CarRental, Note, Person, Work } from '@mui/icons-material';
 import { Box, Stack, Typography } from '@mui/material';
@@ -36,60 +36,60 @@ export const BrokerHubAssetFinancePage = () => {
 
             <NavigationCard
               id="consumerAssetLink"
-              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.ConsumerAsset]}
+              title={AppLoanTypeNameMap[NodifiBrokerBibleEnumsApplicationType.ConsumerAsset]}
               icon={CarRental}
               onClick={() => {
                 setApplicantType(NodifiBrokerBibleEnumsApplicantType.Consumer);
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
-                setLoanCategory(NodifiEnumValuesAppLoanType.ConsumerAsset);
+                setLoanCategory(NodifiBrokerBibleEnumsApplicationType.ConsumerAsset);
               }}
               isListSelection
             />
 
             <NavigationCard
               id="commercialAssetLink"
-              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.CommercialAsset]}
+              title={AppLoanTypeNameMap[NodifiBrokerBibleEnumsApplicationType.CommercialAsset]}
               icon={Business}
               onClick={() => {
                 setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Secured);
-                setLoanCategory(NodifiEnumValuesAppLoanType.CommercialAsset);
+                setLoanCategory(NodifiBrokerBibleEnumsApplicationType.CommercialAsset);
               }}
               isListSelection
             />
 
             <NavigationCard
               id="commericalAssetLowDocLink"
-              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.NoDoc]}
+              title={AppLoanTypeNameMap[NodifiBrokerBibleEnumsApplicationType.NoDoc]}
               icon={Note}
               onClick={() => {
                 setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
                 setLoanType(NodifiBrokerBibleEnumsLoanType.NoDoc);
-                setLoanCategory(NodifiBrokerBibleEnumsLoanType.NoDoc);
+                setLoanCategory(NodifiBrokerBibleEnumsApplicationType.NoDoc);
               }}
               isListSelection
             />
 
             <NavigationCard
               id="personalLoanLink"
-              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.PersonalLoan]}
+              title={AppLoanTypeNameMap[NodifiBrokerBibleEnumsApplicationType.PersonalLoan]}
               icon={Person}
               onClick={() => {
                 setApplicantType(NodifiBrokerBibleEnumsApplicantType.Consumer);
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Unsecured);
-                setLoanCategory(NodifiEnumValuesAppLoanType.PersonalLoan);
+                setLoanCategory(NodifiBrokerBibleEnumsApplicationType.PersonalLoan);
               }}
               isListSelection
             />
 
             <NavigationCard
               id="businessFundingLink"
-              title={AppLoanTypeNameMap[NodifiEnumValuesAppLoanType.BusinessFunding]}
+              title={AppLoanTypeNameMap[NodifiBrokerBibleEnumsApplicationType.BusinessFunding]}
               icon={Work}
               onClick={() => {
                 setApplicantType(NodifiBrokerBibleEnumsApplicantType.Commercial);
                 setLoanType(NodifiBrokerBibleEnumsLoanType.Unsecured);
-                setLoanCategory(NodifiEnumValuesAppLoanType.BusinessFunding);
+                setLoanCategory(NodifiBrokerBibleEnumsApplicationType.BusinessFunding);
               }}
               isListSelection
             />
