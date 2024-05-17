@@ -11,11 +11,10 @@ use App\Calculators\Events\FinancialScorecardWasAggregated;
 use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Models\Application\Calculator;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Traits\Conditionable;
 
-class AggregateFinancialScorecard implements ShouldQueue
+class AggregateFinancialScorecard
 {
     use Conditionable;
     use Queueable;
