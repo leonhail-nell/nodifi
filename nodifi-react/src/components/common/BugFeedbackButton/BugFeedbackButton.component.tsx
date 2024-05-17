@@ -47,7 +47,7 @@ export const BugFeedbackButton = ({ featureRequestUrl, bugReportUrl }: BugFeedba
           {sessionId && (
             <>
               <Typography>Please include your session ID for bug reports to help us replicate your issue.</Typography>
-              <Typography color={'secondary'}>Session ID: {sessionId}</Typography>
+              <Typography color={'text.secondary'}>Session ID: {sessionId}</Typography>
             </>
           )}
 

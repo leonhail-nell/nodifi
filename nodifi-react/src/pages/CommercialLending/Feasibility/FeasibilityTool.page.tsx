@@ -13,6 +13,7 @@ import {
   WeightedAverageLeaseExpiryForm,
 } from '@/components';
 import {
+  mapWithIndexAndFilterInvalidRows,
   useBusinessActivityStatementForm,
   useBusinessActivityStatementFormExport,
   useDeleteCalculator,
@@ -135,8 +136,8 @@ export const FeasibilityTool = () => {
   const statementOfPositionExportDisabled = statementOfPositionMethods.getValues('input.parties').length < 1;
 
   const propertyDevelopmentExportDisabled =
-    Object.keys(propertyDevelopmentFundingWorksheetMethods.formState.errors).length > 0 ||
-    propertyDevelopmentFundingWorksheetMethods.getValues('input.calculatorName') === '';
+    mapWithIndexAndFilterInvalidRows(propertyDevelopmentFundingWorksheetMethods.getValues('input.properties')).length <
+      1 || propertyDevelopmentFundingWorksheetMethods.getValues('input.calculatorName') === '';
 
   const businessActivityStatementExportDisabled = getBusinessActivityStatementValues('input.name') === '';
 
