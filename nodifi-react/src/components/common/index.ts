@@ -7,6 +7,7 @@ export * from './Buttons';
 export * from './CalculatorTableContainer';
 export * from './DeleteDialog';
 export * from './ErrorBoundary';
+export * from './FileNotAvailable';
 export * from './IconTile';
 export * from './ItemSelector';
 export * from './KeyValue';

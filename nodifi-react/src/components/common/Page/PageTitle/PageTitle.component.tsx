@@ -14,6 +14,7 @@ export interface PageTitleProps {
     component?: ButtonProps['component'];
     disabled?: ButtonProps['disabled'];
     href?: string;
+    download?: string;
   }[];
   subaction?: ReactNode;
   iconButton?: {
@@ -69,6 +70,7 @@ export const PageTitle = ({ title, logo, subtitle, actions, subaction, iconButto
                     component={action?.component ?? 'button'}
                     variant={action?.variant ?? 'contained'}
                     color="primary"
+                    download={action?.download}
                     onClick={action.onClick}
                     startIcon={action.icon && <action.icon fontSize="small" />}
                   >

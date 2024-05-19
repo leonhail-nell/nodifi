@@ -1,17 +1,21 @@
 import {
   EquifaxReportError,
   EquifaxReportRunning,
+  FileNotAvailable,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PageTitleProps,
   PdfEmbed,
 } from '@/components';
 import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxReportTypeRouteMap, EquifaxTabs } from '@/constants';
 import { useEquifaxGetApplyReport } from '@/hooks';
 import { EquifaxEnumsStatus, TypeOfEquifaxEnumsReportType } from '@/types/enums';
-import { useCallback, useEffect, useState } from 'react';
+import { DownloadOutlined } from '@mui/icons-material';
+import { format } from 'date-fns';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EquifaxApplyReportPage = () => {
@@ -26,6 +30,20 @@ export const EquifaxApplyReportPage = () => {
     },
     [navigate, params?.id]
   );
+
+  const pageActions = useMemo((): PageTitleProps['actions'] => {
+    return reportData?.links?.pdf
+      ? [
+          {
+            label: 'Download PDF',
+            href: reportData?.links?.pdf,
+            download: `equifax-apply-report${format(new Date(), 'yyyyMMddss')}.pdf`,
+            icon: DownloadOutlined,
+            variant: 'contained',
+          },
+        ]
+      : [];
+  }, [reportData]);
 
   useEffect(() => {
     if (
@@ -44,7 +62,7 @@ export const EquifaxApplyReportPage = () => {
           label="Equifax Reports"
           buttonProps={{ onClick: () => navigate(`/equifax`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
         />
-        <PageTitle title={'Equifax Apply Report'} />
+        <PageTitle title={'Equifax Apply Report'} actions={pageActions} />
       </PageHeader>
       {!isFetching && !!reportData && (
         <>
@@ -53,7 +71,7 @@ export const EquifaxApplyReportPage = () => {
           )}
           {reportData.status === EquifaxEnumsStatus.Complete && (
             <PageContent height={'100%'}>
-              <PdfEmbed file={reportData.links?.pdf ?? ''} />
+              {reportData.links?.pdf ? <PdfEmbed file={reportData.links.pdf} /> : <FileNotAvailable />}
             </PageContent>
           )}
           {(reportData.status === EquifaxEnumsStatus.Failed || isError) && (
