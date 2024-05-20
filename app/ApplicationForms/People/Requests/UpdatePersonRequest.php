@@ -109,7 +109,7 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
                 'date',
                 'after:'.date('Y-m-d', $now),
             ],
-            'citizenshipInformation.visaType' => [
+            'citizenshipInformation.visa' => [
                 'nullable',
                 new AcceptedEnum(Visa::class),
             ],

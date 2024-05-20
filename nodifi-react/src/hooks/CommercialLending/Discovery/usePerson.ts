@@ -93,6 +93,6 @@ export const usePerson = (application?: string, person?: string) => {
     queryFn: (): Promise<App.ApplicationForms.People.Data.Responses.PersonData> =>
       client.get(`applications/${application}/forms/people/${person}`),
     enabled: !!application && !!person,
-    select: (data) => transformResponse(data),
+    select: transformResponse,
   });
 };

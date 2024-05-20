@@ -12,9 +12,10 @@ import {
   PeopleDetails,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { useModal, useNode } from '@/hooks';
 import { Stack } from '@mui/material';
 import { useState } from 'react';
+import { useParams } from 'react-router-dom';
 
 export interface EditPersonDetailsProps {
   addresses?: App.ApplicationForms.People.Data.Responses.OccupancyData[];
@@ -34,6 +35,9 @@ export const EditPersonDetails = ({
   const [openCopyApplicantDrawer] = useModal(Modal.PeopleCopyApplicantAddressHistory);
   const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
   const [editAddressId, setEditAddressId] = useState<string>();
+  const { application, node: nodeId } = useParams();
+  const { data: node } = useNode(application, nodeId);
+  const personId = node?.entity.id;
 
   const handleOpenEditAddress = (id?: string | null) => {
     setEditAddressId(id ?? undefined);
@@ -63,10 +67,14 @@ export const EditPersonDetails = ({
         />
       </Stack>
 
-      <EditAddressDrawer addressId={editAddressId} onClose={() => setEditAddressId(undefined)} />
-      <EditAddressDrawer addAddress />
-      <CopyExistingAddressDrawer />
-      <CopyApplicantAddressHistoryDrawer />
+      <EditAddressDrawer
+        personId={node?.entity.id}
+        addressId={editAddressId}
+        onClose={() => setEditAddressId(undefined)}
+      />
+      <EditAddressDrawer personId={personId} addAddress />
+      <CopyExistingAddressDrawer personId={personId} />
+      <CopyApplicantAddressHistoryDrawer personId={personId} />
     </>
   );
 };

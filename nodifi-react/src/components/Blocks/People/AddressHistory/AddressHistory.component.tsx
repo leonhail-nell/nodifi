@@ -1,4 +1,4 @@
-import { ActionsMenu, SplitButton } from '@/components';
+import { ActionsMenu, SplitButton, StyledTableRow } from '@/components';
 import { DateFormat } from '@/constants';
 import { Add, Delete, Edit } from '@mui/icons-material';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
@@ -82,7 +82,7 @@ export const AddressHistory = ({
       </Stack>
 
       <TableContainer>
-        <Table id="expenses-table">
+        <Table id="addressHistoryTable">
           <TableHead>
             <TableRow>
               <TableCell>Type</TableCell>
@@ -94,19 +94,19 @@ export const AddressHistory = ({
           <TableBody>
             {addresses && addresses.length > 0 ? (
               addresses?.map((row) => (
-                <TableRow onClick={() => onEdit?.(row.id)} key={row.id}>
+                <StyledTableRow onClick={() => onEdit?.(row.id)} key={row.id}>
                   <TableCell>{row.type}</TableCell>
                   <TableCell>{row.address?.fullAddress}</TableCell>
                   <TableCell>{getDateText(row.startDate, row.endDate)}</TableCell>
                   <TableCell size={'small'} width={60}>
                     <ActionsMenu actions={referenceActions(row)} />
                   </TableCell>
-                </TableRow>
+                </StyledTableRow>
               ))
             ) : (
-              <TableRow>
+              <StyledTableRow noCursor noHover>
                 <TableCell colSpan={6}>No address history found.</TableCell>
-              </TableRow>
+              </StyledTableRow>
             )}
           </TableBody>
         </Table>

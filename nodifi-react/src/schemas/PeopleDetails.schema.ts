@@ -6,7 +6,7 @@ export const peopleDetailsSchema = z.object({
   firstName: z.string(),
   middleName: z.string(),
   lastName: z.string(),
-  dateOfBirth: z.date().or(z.null()).transform(dateInUtc),
+  dateOfBirth: z.date().nullable().transform(dateInUtc),
   phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   otherPhone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   email: z.string().email().or(z.literal('')),
@@ -16,14 +16,14 @@ export const peopleDetailsSchema = z.object({
       z.literal(NodifiEnumValuesGender.Female),
       z.literal(NodifiEnumValuesGender.Other),
     ])
-    .or(z.null()),
+    .nullable(),
   maritalStatus: z
     .union([
       z.literal(NodifiEnumValuesMaritalStatus.Single),
       z.literal(NodifiEnumValuesMaritalStatus.DeFacto),
       z.literal(NodifiEnumValuesMaritalStatus.Married),
     ])
-    .or(z.null()),
+    .nullable(),
 });
 
 export type PeopleDetailsSchemaType = z.infer<typeof peopleDetailsSchema>;

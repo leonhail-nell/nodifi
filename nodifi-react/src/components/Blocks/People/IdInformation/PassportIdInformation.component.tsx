@@ -28,7 +28,7 @@ export const PassportIdInformation = () => {
           error={!!errors.idInformation?.passport?.number}
           errorMessage={errors.idInformation?.message}
           renderField={(error) => (
-            <TextField id={'licenceNumber'} error={error} {...register('idInformation.passport.number')} />
+            <TextField id={'passportNumber'} error={error} {...register('idInformation.passport.number')} />
           )}
         />
 

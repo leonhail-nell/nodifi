@@ -18,6 +18,7 @@ export * from './isNonFutureDate';
 export * from './isNumber';
 export * from './isValidABN';
 export * from './isValidACN';
+export * from './isValidAustralianMobileNumber';
 export * from './isValidAustralianPhoneNumber';
 export * from './isValidVIN';
 export * from './itemExistsDoesNotExist';

@@ -32,7 +32,7 @@ export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterfac
       new QueryClient({
         defaultOptions: {
           queries: {
-            staleTime: 1000 * 20,
+            staleTime: 1000 * 60,
             refetchOnWindowFocus: false,
           },
         },

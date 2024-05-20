@@ -1,4 +1,5 @@
 export * from './AddPerson.schema';
+export * from './AddPersonConsumerForm.schema';
 export * from './AddScenarioForm.schema';
 export * from './AdditionalInformation.schema';
 export * from './AddressField.schema';

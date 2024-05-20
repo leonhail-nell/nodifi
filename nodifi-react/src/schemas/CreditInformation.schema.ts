@@ -16,15 +16,15 @@ export const creditInformationSchema = z
         z.literal(NodifiEnumValuesCreditStatus.PaidInfringements),
         z.literal(NodifiEnumValuesCreditStatus.UnpaidInfringements),
       ])
-      .or(z.null()),
+      .nullable(),
     bankruptcyClaimed: z
       .union([
         z.literal(EnumsApplicationsBankruptcyClaimed.Current),
         z.literal(EnumsApplicationsBankruptcyClaimed.Discharged),
         z.literal(EnumsApplicationsBankruptcyClaimed.Never),
       ])
-      .or(z.null()),
-    bankruptcyPart9: z.boolean().or(z.undefined()),
+      .nullable(),
+    bankruptcyPart9: z.boolean().nullable(),
     bankruptcyDeclaredDate: z
       .date()
       .refine((value) => (value ? isPast(value) : true), { message: t('date.past', { ns: 'fields' }) })

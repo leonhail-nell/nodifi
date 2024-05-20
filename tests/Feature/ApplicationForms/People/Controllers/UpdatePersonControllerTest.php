@@ -152,7 +152,7 @@ describe('the update person controller endpoint', function () {
                 'primaryCountryOfCitizenship' => Country::newZealand()->value,
                 'secondaryCountryOfCitizenship' => Country::australia()->value,
                 'visaExpiryDate' => '2026-01-28',
-                'visaType' => Visa::visa494()->value,
+                'visa' => Visa::visa494()->value,
             ],
             'idInformation' => [
                 'driversLicence' => [
@@ -229,7 +229,7 @@ describe('the update person controller endpoint', function () {
                 'primaryCountryOfCitizenship' => Country::newZealand()->value,
                 'secondaryCountryOfCitizenship' => Country::australia()->value,
                 'visaExpiryDate' => '2026-01-28',
-                'visaType' => Visa::visa494()->value,
+                'visa' => Visa::visa494()->value,
             ],
             'idInformation' => [
                 'driversLicence' => [
@@ -396,7 +396,7 @@ describe('the update person controller endpoint', function () {
                 'primaryCountryOfCitizenship' => null,
                 'secondaryCountryOfCitizenship' => null,
                 'visaExpiryDate' => null,
-                'visaType' => null,
+                'visa' => null,
             ],
             'idInformation' => [
                 'driversLicence' => [

@@ -1,6 +1,6 @@
 import { AddressField, BaseDrawer, CurrencyField, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
-import { useAddAddress, useAddress, useModal, useNode, useUpdateAddress } from '@/hooks';
+import { useAddAddress, useAddress, useModal, useUpdateAddress } from '@/hooks';
 import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from '@/schemas';
 import {
   NodifiEnumValuesFinancialInstitution,
@@ -14,21 +14,19 @@ import { useCallback } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
-export const EditAddressDrawer = ({
-  onClose,
-  addressId,
-  addAddress = false,
-}: {
+interface EditAddressDrawerProps {
   onClose?: () => void;
+  personId?: string;
   addressId?: string;
   addAddress?: boolean;
-}) => {
+}
+
+export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = false }: EditAddressDrawerProps) => {
   const [, close, isOpen] = useModal(addAddress ? Modal.PeopleAddAddress : Modal.PeopleEditAddress);
-  const { application, node: nodeId } = useParams();
+  const { application } = useParams();
   const updateAddressMutation = useUpdateAddress();
   const addAddressMutation = useAddAddress();
   const address = useAddress(application, addressId);
-  const node = useNode(application, nodeId);
 
   const methods = useForm<EditAddressDrawerSchemaType>({
     resolver: zodResolver(editAddressDrawerSchema),
@@ -102,7 +100,7 @@ export const EditAddressDrawer = ({
         addAddressMutation.mutate(
           {
             application,
-            people: node.data?.entity.id,
+            people: personId,
             data,
           },
           {
@@ -112,7 +110,7 @@ export const EditAddressDrawer = ({
       // TODO: Remove after integration
       (errors) => console.log('Edit Address Drawer Errors - Add Mutation: ', errors)
     )();
-  }, [handleSubmit, addAddressMutation, application, node.data?.entity.id, close]);
+  }, [handleSubmit, addAddressMutation, application, personId, close]);
 
   const handleUpdateAddress = useCallback(() => {
     handleSubmit(
@@ -120,7 +118,7 @@ export const EditAddressDrawer = ({
         updateAddressMutation.mutate(
           {
             application,
-            people: node.data?.entity.id,
+            people: personId,
             occupancy: addressId,
             data,
           },
@@ -131,7 +129,7 @@ export const EditAddressDrawer = ({
       // TODO: Remove after integration
       (errors) => console.log('Edit Address Drawer Errors - Update Mutation: ', errors)
     )();
-  }, [addressId, handleSubmit, updateAddressMutation, application, close, node.data?.entity.id]);
+  }, [handleSubmit, updateAddressMutation, application, personId, addressId, close]);
 
   const handleSave = useCallback(() => {
     if (addAddress) {

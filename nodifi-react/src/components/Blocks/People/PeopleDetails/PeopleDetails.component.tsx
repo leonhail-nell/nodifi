@@ -53,7 +53,7 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.firstName}
           errorMessage={errors.personalDetails?.firstName?.message}
           renderField={(error) => (
-            <TextField id={'firstName'} error={error} {...register('personalDetails.firstName')} />
+            <TextField id={'firstname'} error={error} {...register('personalDetails.firstName')} />
           )}
         />
 
@@ -135,7 +135,7 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.gender}
           errorMessage={errors.personalDetails?.gender?.message}
           renderField={() => (
-            <ToggleButtonField id="gender" name="personalDetails.gender" control={control}>
+            <ToggleButtonField id="gender" name="personalDetails.gender" control={control} clearable>
               {GenderOptions.map((option) => (
                 <ToggleButton key={option.value} value={option.value}>
                   {option.label}
@@ -151,7 +151,7 @@ export const PeopleDetails = () => {
           error={!!errors.personalDetails?.maritalStatus}
           errorMessage={errors.personalDetails?.maritalStatus?.message}
           renderField={() => (
-            <ToggleButtonField id="maritalStatus" name="personalDetails.maritalStatus" control={control}>
+            <ToggleButtonField id="maritalStatus" name="personalDetails.maritalStatus" control={control} clearable>
               {MartialStatusOptions.map((option) => (
                 <ToggleButton key={option.value} value={option.value}>
                   {option.label}

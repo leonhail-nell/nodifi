@@ -1,16 +1,19 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { Modal } from '@/constants';
-import { useCopyAddressHistory, useModal, useNode } from '@/hooks';
+import { useCopyAddressHistory, useModal } from '@/hooks';
 import { useApplicationPeople } from '@/hooks/CommercialLending/common/useApplicationPeople';
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-export const CopyApplicantAddressHistoryDrawer = () => {
+interface CopyApplicantAddressHistoryDrawerProps {
+  personId?: string;
+}
+
+export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAddressHistoryDrawerProps) => {
   const copyAddressHistory = useCopyAddressHistory();
-  const { application, node: nodeId } = useParams();
+  const { application } = useParams();
   const people = useApplicationPeople(application);
-  const node = useNode(application, nodeId);
   const [, close, isOpen] = useModal(Modal.PeopleCopyApplicantAddressHistory);
   const [selected, setSelected] = useState('');
 
@@ -20,14 +23,14 @@ export const CopyApplicantAddressHistoryDrawer = () => {
     copyAddressHistory.mutate(
       {
         application,
-        people: node.data?.entity.id,
+        people: personId,
         personId: selected,
       },
       {
         onSuccess: close,
       }
     );
-  }, [selected, copyAddressHistory, application, node.data?.entity.id, close]);
+  }, [selected, copyAddressHistory, application, personId, close]);
 
   const handleSave = useCallback(() => {
     handleCopyAddressHistory();

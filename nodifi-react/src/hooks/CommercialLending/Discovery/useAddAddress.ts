@@ -17,6 +17,9 @@ export const useAddAddress = () => {
       occupancy?: string;
       data?: EditAddressDrawerSchemaType;
     }) => client.post(`applications/${application}/forms/people/${people}/addresses`, { ...data }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useAddresses'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useAddresses'] });
+      queryClient.invalidateQueries({ queryKey: ['getPersonAddresses'] });
+    },
   });
 };

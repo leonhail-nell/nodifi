@@ -7,5 +7,6 @@ export interface ToggleButtonFieldProps<
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 > extends ComponentPropsWithRef<typeof ToggleButtonGroup> {
   name: TName;
+  clearable?: boolean;
   control: Control<TFieldValues>;
 }

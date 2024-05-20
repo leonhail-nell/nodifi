@@ -1,27 +1,340 @@
-import { PageActions, PageContainer, PageContent, PageHeader, PageTitle } from '@/components';
-import { useNavigate } from 'react-router-dom';
+import {
+  AddressHistory,
+  CitizenshipInformation,
+  CopyApplicantAddressHistoryDrawer,
+  CopyExistingAddressDrawer,
+  CreditInformation,
+  Dependants,
+  EditAddressDrawer,
+  IdInformation,
+  PageActions,
+  PageContent,
+  PageLoader,
+  PeopleDetails,
+} from '@/components';
+import { IdInformationDefaultValues, Modal } from '@/constants';
+import {
+  useApplicants,
+  useChangePersonRole,
+  useDeleteAddress,
+  useModal,
+  usePerson,
+  usePersonAddresses,
+  useRemovePerson,
+  useUpdatePerson,
+} from '@/hooks';
+import { useNotifications } from '@/providers';
+import { EditPersonDetailsSchemaType, editPersonDetailsSchema, idInformationSchema } from '@/schemas';
+import { NodifiEnumKindsPart } from '@/types/enums';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { RemoveCircleOutline, ShuffleOutlined } from '@mui/icons-material';
+import { Box, Button, Stack } from '@mui/material';
+import { grey } from '@mui/material/colors';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams, useRevalidator } from 'react-router-dom';
 
-export const PeopleIndex = () => {
-  const navigate = useNavigate();
+interface PeopleActionsProps {
+  onClickRemoveFromApplication: () => void;
+  onClickChangeToApplicant: () => void;
+  onClickChangeToNonBorrowingSpouse: () => void;
+  removeFromApplication?: boolean;
+  changeToApplicant?: boolean;
+  changeToNonBorrowingSpouse?: boolean;
+}
+
+const PeopleActions = ({
+  onClickRemoveFromApplication,
+  onClickChangeToApplicant,
+  onClickChangeToNonBorrowingSpouse,
+  removeFromApplication,
+  changeToApplicant,
+  changeToNonBorrowingSpouse,
+}: PeopleActionsProps) => {
+  const showActions = removeFromApplication || changeToApplicant || changeToNonBorrowingSpouse;
 
   return (
-    <PageContainer size={'lg'} disableGutters={false}>
-      <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <PageTitle title="People" />
-      </PageHeader>
+    showActions && (
+      <Stack
+        direction={'row'}
+        spacing={1}
+        alignItems={'self-start'}
+        padding={1}
+        border={'solid'}
+        borderColor={grey[300]}
+        borderRadius={1}
+        sx={{ borderWidth: 1 }}
+      >
+        {removeFromApplication && (
+          <Button startIcon={<RemoveCircleOutline />} color={'error'} onClick={onClickRemoveFromApplication}>
+            Remove From Application
+          </Button>
+        )}
+        {changeToApplicant && (
+          <Button startIcon={<ShuffleOutlined />} color={'info'} onClick={onClickChangeToApplicant}>
+            Change To Applicant
+          </Button>
+        )}
+        {changeToNonBorrowingSpouse && (
+          <Button startIcon={<ShuffleOutlined />} color={'info'} onClick={onClickChangeToNonBorrowingSpouse}>
+            Change To Non-Borrowing Spouse
+          </Button>
+        )}
+      </Stack>
+    )
+  );
+};
 
-      <PageContent>content</PageContent>
+export const PeopleIndex = () => {
+  const [openEditAddress] = useModal(Modal.PeopleEditAddress);
+  const [openAddAddress] = useModal(Modal.PeopleAddAddress);
+  const [openCopyApplicantDrawer] = useModal(Modal.PeopleCopyApplicantAddressHistory);
+  const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
+  const [editAddressId, setEditAddressId] = useState<string>();
+  const { application, person: personId } = useParams();
+  const person = usePerson(application, personId);
+  const addresses = usePersonAddresses(application, personId);
+  const { mutate: updatePerson } = useUpdatePerson();
+  const { mutate: changePersonRole } = useChangePersonRole();
+  const { mutate: deleteAddress } = useDeleteAddress();
+  const { addNotification } = useNotifications();
+  const revalidator = useRevalidator();
+  const navigate = useNavigate();
+  const applicants = useApplicants(application);
+  const { mutate: removePerson } = useRemovePerson();
+  const [idOptions, setIdOptions] = useState({
+    driversLicence: false,
+    medicare: false,
+    passport: false,
+    proofOfAge: false,
+  });
+
+  const initialiseData = useRef(false);
+
+  const methods = useForm<EditPersonDetailsSchemaType>({
+    defaultValues: {
+      personalDetails: {
+        firstName: '',
+        middleName: '',
+        lastName: '',
+        dateOfBirth: null,
+        phone: '',
+        otherPhone: '',
+        email: '',
+        gender: null,
+        maritalStatus: null,
+      },
+      dependants: {
+        numberOfDependants: '',
+        ageOfDependants: [],
+      },
+      citizenshipInformation: {
+        primaryCountryOfCitizenship: null,
+        secondaryCountryOfCitizenship: null,
+        visa: null,
+        visaExpiryDate: null,
+      },
+      idInformation: IdInformationDefaultValues,
+      creditInformation: {
+        comprehensiveCreditScore: '',
+        oneScore: '',
+        negativeDataScore: '',
+        oneToOneScore: '',
+        creditDefaults: undefined,
+        bankruptcyClaimed: undefined,
+        bankruptcyPart9: undefined,
+        bankruptcyDeclaredDate: null,
+        bankruptcyDischargedDate: null,
+      },
+    },
+    ...(person.isSuccess ? { values: person.data } : {}),
+    mode: 'onChange',
+    resolver: zodResolver(editPersonDetailsSchema),
+  });
+  const { handleSubmit, getValues } = methods;
+
+  const handleOpenEditAddress = (id?: string | null) => {
+    setEditAddressId(id ?? undefined);
+    openEditAddress();
+  };
+
+  const getIdInformation = useCallback((): EditPersonDetailsSchemaType['idInformation'] => {
+    const values = idInformationSchema.parse(getValues('idInformation'));
+
+    return {
+      driversLicence: idOptions.driversLicence ? values.driversLicence : IdInformationDefaultValues.driversLicence,
+      medicare: idOptions.medicare ? values.medicare : IdInformationDefaultValues.medicare,
+      passport: idOptions.passport ? values.passport : IdInformationDefaultValues.passport,
+      proofOfAge: idOptions.proofOfAge ? values.proofOfAge : IdInformationDefaultValues.proofOfAge,
+    };
+  }, [getValues, idOptions.driversLicence, idOptions.medicare, idOptions.passport, idOptions.proofOfAge]);
+
+  // Used to update id information checkboxes based on the person data that is asynchronously loaded
+  useEffect(() => {
+    if (person.data && !initialiseData.current) {
+      setIdOptions({
+        driversLicence: Object.values(person.data.idInformation.driversLicence).some((value) => !!value),
+        medicare: Object.values(person.data.idInformation.medicare).some((value) => !!value),
+        passport: Object.values(person.data.idInformation.passport).some((value) => !!value),
+        proofOfAge: Object.values(person.data.idInformation.proofOfAge).some((value) => !!value),
+      });
+
+      initialiseData.current = true;
+    }
+  }, [person]);
+
+  const handleDeleteAddress = useCallback(
+    (addressId?: string) => {
+      if (application && personId && addressId) {
+        deleteAddress(
+          { application: application, person: personId, occupancy: addressId },
+          {
+            onError: () => addNotification({ title: 'Failed to delete address', severity: 'error' }),
+          }
+        );
+      }
+    },
+    [addNotification, application, deleteAddress, personId]
+  );
+
+  const handleUpdate = useCallback(() => {
+    handleSubmit((data) => {
+      updatePerson(
+        {
+          application,
+          person: personId,
+          data: {
+            ...data,
+            idInformation: getIdInformation(),
+          },
+        },
+        {
+          onSuccess: () => navigate('../../income'),
+          onError: () => {
+            addNotification({
+              title: 'Person details failed to update',
+              severity: 'error',
+            });
+          },
+        }
+      );
+    })();
+  }, [addNotification, application, getIdInformation, handleSubmit, navigate, personId, updatePerson]);
+
+  const handleChangeToApplicant = useCallback(() => {
+    if (application && personId) {
+      changePersonRole(
+        { application: application, person: personId, partKind: NodifiEnumKindsPart.Applicant },
+        {
+          onSuccess: () => {
+            addNotification({ title: 'Successfully changed to applicant', severity: 'success' });
+            revalidator.revalidate();
+          },
+          onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
+        }
+      );
+    }
+  }, [addNotification, application, changePersonRole, personId, revalidator]);
+
+  const handleRemoveFromApplication = useCallback(() => {
+    if (application && personId) {
+      removePerson(
+        { application: application, person: personId },
+        {
+          onSuccess: () => navigate('../'),
+          onError: () => addNotification({ title: 'Failed to remove person from application', severity: 'error' }),
+        }
+      );
+    }
+  }, [addNotification, application, navigate, personId, removePerson]);
+
+  const handleChangeToNonBorrowingSpouse = useCallback(() => {
+    if (application && personId) {
+      changePersonRole(
+        { application: application, person: personId, partKind: NodifiEnumKindsPart.NonBorrowingSpouse },
+        {
+          onSuccess: () => {
+            addNotification({ title: 'Successfully changed to non borrowing spouse', severity: 'success' });
+            revalidator.revalidate();
+          },
+          onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
+        }
+      );
+    }
+  }, [addNotification, application, changePersonRole, personId, revalidator]);
+
+  const selectedApplicant = applicants.data?.find((applicant) => applicant.entity.id === personId);
+  const greaterThanOneApplicant = applicants.isSuccess && applicants.data?.length > 1;
+  const applicantIsNonBorrowingSpouse = selectedApplicant?.kind.id === NodifiEnumKindsPart.NonBorrowingSpouse;
+  const allPeopleAreApplicants =
+    applicants.isSuccess && applicants.data.every((applicant) => applicant.kind.id === NodifiEnumKindsPart.Applicant);
+
+  const canChangeToApplicant = applicants.isSuccess && greaterThanOneApplicant && applicantIsNonBorrowingSpouse;
+
+  const canChangeToNonBorrowingSpouse = applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants;
+
+  const canRemoveFromApplication =
+    applicants.isSuccess && greaterThanOneApplicant && allPeopleAreApplicants ? true : applicantIsNonBorrowingSpouse;
+
+  return (
+    <>
+      <PageContent>
+        <PageLoader isLoading={person.isLoading} />
+
+        <FormProvider {...methods}>
+          <Stack spacing={1}>
+            <PeopleDetails />
+
+            <Dependants />
+
+            <CitizenshipInformation />
+
+            <IdInformation state={idOptions} stateSetter={setIdOptions} />
+
+            <CreditInformation />
+
+            <Box marginBottom={2}>
+              <AddressHistory
+                addresses={addresses.data ?? []}
+                onEdit={handleOpenEditAddress}
+                onAddAddress={openAddAddress}
+                onCopyExistingAddress={openCopyExistingDrawer}
+                onCopyApplicantAddressHistory={openCopyApplicantDrawer}
+                onDelete={handleDeleteAddress}
+              />
+            </Box>
+
+            <PeopleActions
+              onClickChangeToApplicant={handleChangeToApplicant}
+              onClickRemoveFromApplication={handleRemoveFromApplication}
+              onClickChangeToNonBorrowingSpouse={handleChangeToNonBorrowingSpouse}
+              changeToApplicant={canChangeToApplicant}
+              changeToNonBorrowingSpouse={canChangeToNonBorrowingSpouse}
+              removeFromApplication={canRemoveFromApplication}
+            />
+          </Stack>
+
+          <EditAddressDrawer
+            personId={personId}
+            addressId={editAddressId}
+            onClose={() => setEditAddressId(undefined)}
+          />
+          <EditAddressDrawer personId={personId} addAddress />
+          <CopyExistingAddressDrawer personId={personId} />
+          <CopyApplicantAddressHistoryDrawer personId={personId} />
+        </FormProvider>
+      </PageContent>
 
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../income'),
+          onClick: handleUpdate,
         }}
         tertiaryAction={{
           text: 'Back',
           onClick: () => navigate('../preferences-and-priorities'),
         }}
       />
-    </PageContainer>
+    </>
   );
 };

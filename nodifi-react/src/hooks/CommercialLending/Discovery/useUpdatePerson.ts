@@ -21,8 +21,9 @@ export const useUpdatePerson = () => {
         data
       ),
     onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ['usePerson', data.id] });
       queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
+      queryClient.invalidateQueries({ queryKey: ['usePerson', data.id] });
+      queryClient.invalidateQueries({ queryKey: ['useApplicationApplicants', data.applicationGuid] });
     },
   });
 };

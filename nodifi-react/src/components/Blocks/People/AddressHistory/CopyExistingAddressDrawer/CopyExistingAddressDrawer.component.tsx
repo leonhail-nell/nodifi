@@ -1,6 +1,7 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
-import { useAddresses, useCopyExistingAddress, useModal, useNode } from '@/hooks';
+import { useAddresses, useCopyExistingAddress, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { CopyExistingAddressDrawerSchemaType, copyExistingAddressDrawerSchema } from '@/schemas';
 import { NodifiEnumValuesOccupancySituation, NodifiEnumValuesResidentialSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -10,12 +11,16 @@ import { useCallback } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
-export const CopyExistingAddressDrawer = () => {
-  const { application, node: nodeId } = useParams();
-  const node = useNode(application, nodeId);
+interface CopyExistingAddressDrawerProps {
+  personId?: string;
+}
+
+export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawerProps) => {
+  const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.PeopleCopyExistingAddress);
   const addresses = useAddresses(application);
   const copyExistingAddress = useCopyExistingAddress();
+  const { addNotification } = useNotifications();
   const methods = useForm<CopyExistingAddressDrawerSchemaType>({
     resolver: zodResolver(copyExistingAddressDrawerSchema),
     defaultValues: {
@@ -45,15 +50,20 @@ export const CopyExistingAddressDrawer = () => {
       copyExistingAddress.mutate(
         {
           application,
-          people: node.data?.entity.id,
+          people: personId,
           data,
         },
         {
           onSuccess: () => close(),
+          onError: () =>
+            addNotification({
+              title: 'Failed to copy existing address',
+              severity: 'error',
+            }),
         }
       )
     )();
-  }, [handleSubmit, copyExistingAddress, application, node.data?.entity.id, close]);
+  }, [handleSubmit, copyExistingAddress, application, personId, close, addNotification]);
 
   const handleSave = useCallback(() => {
     handleCopyExistingAddress();

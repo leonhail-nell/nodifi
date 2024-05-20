@@ -4,7 +4,7 @@ import { CitizenshipInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export const CitizenshipInformation = () => {
@@ -12,10 +12,16 @@ export const CitizenshipInformation = () => {
     control,
     formState: { errors },
     watch,
+    setValue,
   } = useFormContext<{ citizenshipInformation: CitizenshipInformationSchemaType }>();
 
   const primaryCountryOfCitizenship = watch('citizenshipInformation.primaryCountryOfCitizenship');
   const secondaryCountryOfCitizenship = watch('citizenshipInformation.secondaryCountryOfCitizenship');
+
+  const clearVisaFields = useCallback(() => {
+    setValue('citizenshipInformation.visa', null);
+    setValue('citizenshipInformation.visaExpiryDate', null);
+  }, [setValue]);
 
   const showVisaField = useMemo(() => {
     const selectedCountries = [primaryCountryOfCitizenship, secondaryCountryOfCitizenship];
@@ -30,6 +36,12 @@ export const CitizenshipInformation = () => {
 
     return true;
   }, [primaryCountryOfCitizenship, secondaryCountryOfCitizenship]);
+
+  const handleChangeCountryOfCitizenship = useCallback(() => {
+    if (!showVisaField) {
+      clearVisaFields();
+    }
+  }, [clearVisaFields, showVisaField]);
 
   return (
     <Box>
@@ -52,6 +64,7 @@ export const CitizenshipInformation = () => {
                   id="primaryCountryOfCitizenship"
                   onChange={(_, data) => {
                     onChange(data);
+                    handleChangeCountryOfCitizenship();
                   }}
                   value={value ?? null}
                   options={Object.values(NodifiEnumValuesCountry)}
@@ -76,6 +89,7 @@ export const CitizenshipInformation = () => {
                   id="secondaryCountryOfCitizenship"
                   onChange={(_, data) => {
                     onChange(data);
+                    handleChangeCountryOfCitizenship();
                   }}
                   value={value ?? null}
                   options={Object.values(NodifiEnumValuesCountry)}

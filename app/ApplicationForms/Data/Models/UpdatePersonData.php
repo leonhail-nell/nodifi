@@ -94,7 +94,7 @@ class UpdatePersonData extends Data
                 'citizenshipInformation.visaExpiryDate',
                 fn ($value) => Date::parse($value)->startOfDay()
             ),
-            visa: $request->optional('citizenshipInformation.visaType'),
+            visa: $request->optional('citizenshipInformation.visa'),
             drivers_licence_number: $request->optional('idInformation.driversLicence.licenceNumber'),
             drivers_licence_expiry: $request->optional(
                 'idInformation.driversLicence.expiryDate',

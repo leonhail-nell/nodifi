@@ -1,4 +1,4 @@
-import { CircularProgress, Container } from '@mui/material';
+import { Box, CircularProgress } from '@mui/material';
 import { memo } from 'react';
 
 interface PageLoaderProps {
@@ -9,8 +9,7 @@ export const PageLoader = memo(({ isLoading, ...rest }: PageLoaderProps) => {
   if (!isLoading) return null;
 
   return (
-    <Container
-      disableGutters
+    <Box
       sx={{
         background: 'rgba(255,255,255,0.6)',
         position: 'absolute',
@@ -19,12 +18,9 @@ export const PageLoader = memo(({ isLoading, ...rest }: PageLoaderProps) => {
         right: 0,
         bottom: 0,
         zIndex: 99999,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
       }}
     >
-      <CircularProgress {...rest} />
-    </Container>
+      <CircularProgress {...rest} sx={{ position: 'sticky', top: '50%', left: '50%' }} />
+    </Box>
   );
 });

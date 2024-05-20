@@ -31,7 +31,7 @@ export const Dependants = () => {
 
     if (newVal > oldVal) {
       for (let i = oldVal; i < newVal; i++) {
-        append({ age: '' });
+        append({ age: '' }, { shouldFocus: false });
       }
     } else {
       for (let i = oldVal; i > newVal; i--) {
@@ -51,7 +51,13 @@ export const Dependants = () => {
           error={!!errors.dependants?.numberOfDependants?.message}
           errorMessage={errors.dependants?.numberOfDependants?.message}
           renderField={(error) => (
-            <MaskedNumberField control={control} maxValue={20} name="dependants.numberOfDependants" error={error} />
+            <MaskedNumberField
+              id={'numberOfDependants'}
+              control={control}
+              maxValue={20}
+              name="dependants.numberOfDependants"
+              error={error}
+            />
           )}
         />
       </LayoutGrid>

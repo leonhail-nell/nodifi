@@ -1,4 +1,4 @@
-import { Theme } from '@mui/material/styles';
+import { Components, Theme } from '@mui/material/styles';
 
 declare module '@mui/material/TextField' {
   interface TextFieldPropsSizeOverrides {
@@ -6,7 +6,7 @@ declare module '@mui/material/TextField' {
   }
 }
 
-export const TextField = (theme: Theme) => {
+export const TextField = (theme: Theme): Pick<Components, 'MuiTextField'> => {
   return {
     MuiTextField: {
       styleOverrides: {
@@ -33,6 +33,11 @@ export const TextField = (theme: Theme) => {
             paddingTop: theme.spacing(1.618),
             paddingBottom: theme.spacing(1.618),
           },
+        },
+      },
+      defaultProps: {
+        inputProps: {
+          maxLength: 255,
         },
       },
     },

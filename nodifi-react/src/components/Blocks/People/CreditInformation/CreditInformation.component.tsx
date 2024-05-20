@@ -1,11 +1,17 @@
 import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
-import { BankruptcyPart9Options, BankruptcyStatusOptions, CreditDefaultOptions, DateFormat } from '@/constants';
+import {
+  BankruptcyPart9Options,
+  BankruptcyStatusOptions,
+  CreditDefaultOptions,
+  DateFormat,
+  MinMaxCreditScoreValues,
+} from '@/constants';
 import { CreditInformationSchemaType } from '@/schemas';
 import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
 import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export type CreditInformation = {
@@ -17,6 +23,7 @@ export const CreditInformation = () => {
     formState: { errors },
     control,
     watch,
+    setValue,
   } = useFormContext<{ creditInformation: CreditInformationSchemaType }>();
 
   const bankruptcyClaimed = watch('creditInformation.bankruptcyClaimed');
@@ -28,6 +35,16 @@ export const CreditInformation = () => {
       bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Discharged,
     [bankruptcyClaimed]
   );
+
+  const handleChangeBankruptcyClaimed = useCallback(() => {
+    if (bankruptcyClaimed === null || bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Never) {
+      setValue('creditInformation.bankruptcyPart9', null);
+      setValue('creditInformation.bankruptcyDeclaredDate', null);
+      setValue('creditInformation.bankruptcyDischargedDate', null);
+    } else if (bankruptcyClaimed === EnumsApplicationsBankruptcyClaimed.Current) {
+      setValue('creditInformation.bankruptcyDischargedDate', null);
+    }
+  }, [bankruptcyClaimed, setValue]);
 
   return (
     <Stack spacing={2}>
@@ -47,6 +64,7 @@ export const CreditInformation = () => {
                 name={'creditInformation.comprehensiveCreditScore'}
                 error={error}
                 allowNegative
+                {...MinMaxCreditScoreValues}
               />
             )}
           />
@@ -63,6 +81,7 @@ export const CreditInformation = () => {
                 name={'creditInformation.oneScore'}
                 error={error}
                 allowNegative
+                {...MinMaxCreditScoreValues}
               />
             )}
           />
@@ -79,6 +98,7 @@ export const CreditInformation = () => {
                 name={'creditInformation.negativeDataScore'}
                 error={error}
                 allowNegative
+                {...MinMaxCreditScoreValues}
               />
             )}
           />
@@ -95,6 +115,7 @@ export const CreditInformation = () => {
                 name={'creditInformation.oneToOneScore'}
                 error={error}
                 allowNegative
+                {...MinMaxCreditScoreValues}
               />
             )}
           />
@@ -107,7 +128,12 @@ export const CreditInformation = () => {
             error={!!errors.creditInformation?.creditDefaults}
             errorMessage={errors.creditInformation?.creditDefaults?.message}
             renderField={() => (
-              <ToggleButtonField id="creditDefaults" name="creditInformation.creditDefaults" control={control}>
+              <ToggleButtonField
+                id="creditDefaults"
+                name="creditInformation.creditDefaults"
+                control={control}
+                clearable
+              >
                 {CreditDefaultOptions.map((option, idx) => (
                   <ToggleButton key={idx} value={option.value}>
                     {option.label}
@@ -126,7 +152,13 @@ export const CreditInformation = () => {
               error={!!errors.creditInformation?.bankruptcyClaimed}
               errorMessage={errors.creditInformation?.bankruptcyClaimed?.message}
               renderField={() => (
-                <ToggleButtonField id="gender" name="creditInformation.bankruptcyClaimed" control={control}>
+                <ToggleButtonField
+                  id="gender"
+                  name="creditInformation.bankruptcyClaimed"
+                  control={control}
+                  clearable
+                  onChange={handleChangeBankruptcyClaimed}
+                >
                   {BankruptcyStatusOptions.map((option, idx) => (
                     <ToggleButton key={idx} value={option.value}>
                       {option.label}
@@ -146,7 +178,7 @@ export const CreditInformation = () => {
                   error={!!errors.creditInformation?.bankruptcyPart9}
                   errorMessage={errors.creditInformation?.bankruptcyPart9?.message}
                   renderField={() => (
-                    <ToggleButtonField id="gender" name="creditInformation.bankruptcyPart9" control={control}>
+                    <ToggleButtonField id="gender" name="creditInformation.bankruptcyPart9" control={control} clearable>
                       {BankruptcyPart9Options.map((option, idx) => (
                         <ToggleButton key={idx} value={option.value}>
                           {option.label}

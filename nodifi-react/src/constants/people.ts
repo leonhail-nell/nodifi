@@ -53,3 +53,8 @@ export const BankruptcyPart9Options = [
   { label: 'Yes', value: true },
   { label: 'No', value: false },
 ] as const;
+
+export const MinMaxCreditScoreValues = {
+  minValue: -9999,
+  maxValue: 9999,
+} as const;

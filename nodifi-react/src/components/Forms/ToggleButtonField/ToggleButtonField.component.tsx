@@ -9,17 +9,20 @@ export const ToggleButtonField = <
   control,
   name,
   children,
+  onChange,
+  clearable = false,
   ...rest
 }: ToggleButtonFieldProps<TFieldValues, TName>) => {
   return (
     <Controller
       control={control}
       name={name}
-      render={({ field: { onChange, ...field } }) => (
+      render={({ field: { onChange: setFormState, ...field } }) => (
         <ToggleButtonGroup
-          onChange={(_e, d) => {
-            if (d === null) return undefined;
-            onChange(d);
+          onChange={(e, d) => {
+            onChange?.(e, d);
+            if (d === null && !clearable) return undefined;
+            setFormState(d);
           }}
           fullWidth
           exclusive

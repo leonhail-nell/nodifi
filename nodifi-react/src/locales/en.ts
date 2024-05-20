@@ -1,4 +1,4 @@
-import { NodifiEnumKindsExpense } from '@/types/enums';
+import { NodifiEnumKindsExpense, NodifiEnumKindsPart } from '@/types/enums';
 import translation from 'zod-i18n-map/locales/en/zod.json';
 
 export default {
@@ -9,6 +9,8 @@ export default {
     [NodifiEnumKindsExpense.Boarder]: 'Boarder',
     [NodifiEnumKindsExpense.RenterAgent]: 'Renter - Agent',
     [NodifiEnumKindsExpense.RenterPrivate]: 'Renter - Private',
+    [NodifiEnumKindsPart.Applicant]: 'Applicant',
+    [NodifiEnumKindsPart.NonBorrowingSpouse]: 'Non Borrowing Spouse',
   },
   fields: {
     date: {
@@ -25,6 +27,7 @@ export default {
     },
     string: {
       phone: 'Invalid phone number',
+      mobileNumber: 'Invalid mobile number',
     },
     autocomplete: {
       keyContact: 'You must select an existing person to add as a key contact',

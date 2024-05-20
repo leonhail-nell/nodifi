@@ -176,7 +176,12 @@ export const InitialPreferences = ({ loanType }: InitialPreferencesProps) => {
         error={!!errors.initialPreferences?.additionalPayments}
         errorMessage={errors.initialPreferences?.additionalPayments?.message}
         renderField={() => (
-          <ToggleButtonField id="additionalPayments" name="initialPreferences.additionalPayments" control={control}>
+          <ToggleButtonField
+            id="additionalPayments"
+            name="initialPreferences.additionalPayments"
+            control={control}
+            clearable
+          >
             <ToggleButton sx={{ flexGrow: 1 }} value={true}>
               Yes
             </ToggleButton>
