@@ -7,21 +7,22 @@ namespace App\ReferralHubs\Data;
 use App\Data\Data;
 use App\Models\Application\ReferralHub;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
 class ReferralHubData extends Data
 {
     public function __construct(
-        public string $id,
-        public string $name,
-        public ?string $logoPath,
-        /** @var \app\Enums\ReferralHubs\ReferralHubLoanType[] $loanTypes */
-        public array $loanTypes,
-        public string $description,
-        public bool $hasAgreement,
-        public bool $available,
-        public CarbonInterface $createdAt,
+        public readonly string $id,
+        public readonly string $name,
+        public readonly ?string $logoPath,
+        /** @var \App\Enums\ReferralHubs\ReferralHubLoanType[] $loanTypes */
+        public readonly array $loanTypes,
+        public readonly string $description,
+        public readonly bool $available,
+        public readonly CarbonInterface $createdAt,
+        public readonly bool|Optional $hasAgreement,
     ) {
     }
 
@@ -33,9 +34,9 @@ class ReferralHubData extends Data
             logoPath: $referralHub->logo_path,
             loanTypes: $referralHub->loan_types?->all() ?? [],
             description: $referralHub->description,
-            hasAgreement: true,
             available: $referralHub->available,
             createdAt: $referralHub->created_at,
+            hasAgreement: true,
         );
     }
 }

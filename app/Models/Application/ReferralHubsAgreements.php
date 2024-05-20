@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Models\Model;
+use App\User;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class ReferralHubsAgreements extends Model
+{
+    use HasFactory;
+    use HasSnowflakes;
+    use SoftDeletes;
+
+    protected $guarded = [];
+
+    protected $casts = [
+        'executed_at' => 'datetime',
+        'terminated_at' => 'datetime',
+    ];
+
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
+    }
+
+    public function referralHub(): BelongsTo
+    {
+        return $this->belongsTo(ReferralHub::class);
+    }
+
+    public function terms(): BelongsTo
+    {
+        return $this->belongsTo(ReferralHubsAgreementTerms::class);
+    }
+
+    public function executedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function createdBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function terminatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function scopeForHubAndGroup(Builder $query, ReferralHub $hub, Group $group): void
+    {
+        $query
+            ->where('referral_hub_id', $hub->id)
+            ->where('group_id', $group->id);
+    }
+}

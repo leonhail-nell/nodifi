@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Models;
 
 use App\Models\Application\Group;
+use App\User;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -40,4 +41,24 @@ it('uses the slug when specified', function () {
     ]);
 
     expect($group)->slug->toBe('some-testing');
+});
+
+it('can find all principal email addresses', function () {
+    $group = Group::factory()->create();
+
+    $principal = User::factory()->groupAppManager()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $group->users()->saveMany([
+        $principal,
+        ...User::factory(3)->create([
+            'default_group_id' => $group->id,
+        ]),
+    ]);
+
+    expect($group->principalEmailAddresses())
+        ->toHaveCount(1)
+        ->first()->address->toBe($principal->email)
+        ->first()->name->toBe($principal->name);
 });

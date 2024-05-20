@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Exceptions;
 
 use App\User;
-use Exception;
+use RuntimeException;
 
-final class UserException extends Exception
+final class UserException extends RuntimeException
 {
     public static function hasNoDefaultGroup(User $user): self
     {

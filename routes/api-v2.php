@@ -63,6 +63,9 @@ use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
+use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
+use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
+use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
 use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
@@ -316,6 +319,12 @@ Route::middleware([
             Route::get('/owned', GetOwnedReferralHubController::class)->name('owned');
             Route::post('/owned/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('owned.toggle-availability');
             Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
+
+            Route::prefix('/{referralHub}/agreement')->name('agreement.')->group(function () {
+                Route::get('/', GetReferralHubAgreementController::class)->name('show');
+                Route::post('/execute', ExecuteReferralHubAgreementController::class)->name('execute');
+                Route::post('/send', SendReferralHubAgreementController::class)->name('send');
+            });
         });
 
         Route::prefix('securities')->name('securities.')->group(function () {

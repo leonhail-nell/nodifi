@@ -28,8 +28,15 @@ class ReferralHubsAgreementTermsFactory extends Factory
                 $this->faker->numberBetween(1, 9)
             ),
             'content' => $this->faker->paragraphs(10, true),
-            'available' => $this->faker->boolean(),
+            'available' => $this->faker->boolean(80),
             'deleted_at' => null,
         ];
+    }
+
+    public function available(): self
+    {
+        return $this->state(fn () => [
+            'available' => true,
+        ]);
     }
 }

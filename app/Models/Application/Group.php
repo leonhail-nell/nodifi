@@ -23,6 +23,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Mail\Mailables\Address as MailAddress;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -228,5 +230,17 @@ class Group extends Model implements LodataReadonly
     public function isEquifaxEnabled(): bool
     {
         return $this->settings->canUseEquifax ?? false;
+    }
+
+    /**
+     * @return Collection<MailAddress>
+     */
+    public function principalEmailAddresses(): Collection
+    {
+        return $this
+            ->users
+            ->filter->isPrincipalInGroup()
+            ->map(fn (User $user) => new MailAddress($user->email, $user->name))
+            ->collect();
     }
 }
