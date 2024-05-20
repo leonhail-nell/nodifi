@@ -15,7 +15,7 @@ export const ReferralHubAgreementCreate = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
+        <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
         <PageTitle title="Manage Referral Agreement" subtitle={data?.name} />
       </PageHeader>
 

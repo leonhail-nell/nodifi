@@ -40,6 +40,7 @@ use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\NodifiToolsController;
 use App\Http\Controllers\Pages\PropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Pages\QuoteController;
+use App\Http\Controllers\Pages\ReferralHubsController;
 use App\Http\Controllers\Pages\ScenarioController;
 use App\Http\Controllers\Pages\SecurityIncidentReportController;
 use App\Http\Controllers\Pages\ServicingCalculatorController;
@@ -163,6 +164,9 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
             Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
             Route::get('v2/applications/{applciation:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
+
+            // Referral Hubs
+            Route::get('referral-hubs{path?}', ReferralHubsController::class)->where('path', '.*')->name('referral-hubs');
 
             // Settings.
             Route::name('settings.')->group(function () {
