@@ -16,6 +16,7 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property \App\Nodifi\Money\Money|null $price
@@ -61,6 +62,11 @@ class EquifaxReport extends Model
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class, 'group_id');
+    }
+
+    public function ppsrDetails(): HasMany
+    {
+        return $this->hasMany(PpsrDetail::class);
     }
 
     public function newEloquentBuilder($query)

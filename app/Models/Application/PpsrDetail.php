@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Models\Model;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class PpsrDetail extends Model
+{
+    use HasFactory;
+    use HasSnowflakes;
+
+    protected $guarded = [];
+
+    /**
+     * The attributes that should be cast to native types.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'id' => 'string',
+        'equifax_report_id' => 'string',
+        'registration_number' => 'string',
+        'search_number' => 'string',
+        'search_certificate_number' => 'string',
+        'description' => 'string',
+        'file_path' => 'string',
+        'file_size' => 'string',
+    ];
+
+    public function equifaxReport(): BelongsTo
+    {
+        return $this->belongsTo(EquifaxReport::class);
+    }
+}
