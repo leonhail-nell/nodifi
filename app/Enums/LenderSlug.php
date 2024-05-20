@@ -31,13 +31,21 @@ enum LenderSlug: string
 
     case Banjo = 'banjo';
 
+    case BankOfMelbourne = 'bom';
+
     case BankOfQueensland = 'boq';
+
+    case BankWest = 'bank-west';
+
+    case BendigoBank = 'bendigo-bank';
 
     case Bizcap = 'bizcap';
 
     case Capital = 'capital';
 
     case CommonwealthBank = 'cba';
+
+    case Dynamoney = 'dynamoney';
 
     case Earlypay = 'earlypay';
 
@@ -49,7 +57,7 @@ enum LenderSlug: string
 
     case GreenLightAuto = 'green-light-auto';
 
-    case Dynamoney = 'dynamoney';
+    case Ing = 'ing';
 
     case JudoBank = 'judo-bank';
 
@@ -89,6 +97,8 @@ enum LenderSlug: string
 
     case Resimac = 'resimac';
 
+    case StGeorge = 'st-george';
+
     case Scotpac = 'scotpac';
 
     case SelfcoLeasing = 'selfco';
@@ -96,6 +106,8 @@ enum LenderSlug: string
     case Shift = 'shift';
 
     case SocietyOne = 'society-one';
+
+    case Suncorp = 'suncorp';
 
     case Westpac = 'westpac';
 

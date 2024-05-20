@@ -21,10 +21,9 @@ class GetCommercialLendersController extends Controller
     public function __invoke()
     {
         return CommercialLenderData::collection(
-            Lender::query()->supportsAny([
-                LenderFeature::CommercialSecured,
-                LenderFeature::CommercialUnsecured,
-            ])->get()
+            Lender::query()->supports(LenderFeature::CommercialLending)
+                ->orderBy('name')
+                ->get()
         );
     }
 }

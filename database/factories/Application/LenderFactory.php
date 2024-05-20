@@ -45,8 +45,7 @@ class LenderFactory extends Factory
     {
         return $this->state(fn () => [
             'features' => $this->faker->randomElement([
-                LenderFeature::CommercialSecured,
-                LenderFeature::CommercialUnsecured,
+                LenderFeature::CommercialLending,
             ]),
         ]);
     }

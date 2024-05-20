@@ -13,4 +13,6 @@ enum LenderFeature: int
     case ConsumerUnsecured = 1 << 3;
 
     case NovatedLease = 1 << 4;
+
+    case CommercialLending = 1 << 5;
 }

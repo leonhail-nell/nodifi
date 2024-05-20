@@ -64,12 +64,36 @@
         "Origination-banjo-commercial": "Customer"
     },
     {
+        "Brokerage-bom-consumer": "Customer",
+        "Brokerage-bom-commercial": "Customer"
+    },
+    {
+        "Origination-bom-consumer": "Customer",
+        "Origination-bom-commercial": "Customer"
+    },
+    {
         "Brokerage-boq-consumer": "Customer",
         "Brokerage-boq-commercial": "Customer"
     },
     {
         "Origination-boq-consumer": "Customer",
         "Origination-boq-commercial": "Customer"
+    },
+    {
+        "Brokerage-bank-west-consumer": "Customer",
+        "Brokerage-bank-west-commercial": "Customer"
+    },
+    {
+        "Origination-bank-west-consumer": "Customer",
+        "Origination-bank-west-commercial": "Customer"
+    },
+    {
+        "Brokerage-bendigo-bank-consumer": "Customer",
+        "Brokerage-bendigo-bank-commercial": "Customer"
+    },
+    {
+        "Origination-bendigo-bank-consumer": "Customer",
+        "Origination-bendigo-bank-commercial": "Customer"
     },
     {
         "Brokerage-bizcap-consumer": "Customer",
@@ -94,6 +118,14 @@
     {
         "Origination-cba-consumer": "Customer",
         "Origination-cba-commercial": "Customer"
+    },
+    {
+        "Brokerage-dynamoney-consumer": "Lender",
+        "Brokerage-dynamoney-commercial": "Lender"
+    },
+    {
+        "Origination-dynamoney-consumer": "Lender",
+        "Origination-dynamoney-commercial": "Lender"
     },
     {
         "Brokerage-earlypay-consumer": "Customer",
@@ -136,12 +168,12 @@
         "Origination-green-light-auto-commercial": "Customer"
     },
     {
-        "Brokerage-dynamoney-consumer": "Lender",
-        "Brokerage-dynamoney-commercial": "Lender"
+        "Brokerage-ing-consumer": "Customer",
+        "Brokerage-ing-commercial": "Customer"
     },
     {
-        "Origination-dynamoney-consumer": "Lender",
-        "Origination-dynamoney-commercial": "Lender"
+        "Origination-ing-consumer": "Customer",
+        "Origination-ing-commercial": "Customer"
     },
     {
         "Brokerage-judo-bank-consumer": "Customer",
@@ -296,6 +328,14 @@
         "Origination-resimac-commercial": "Customer"
     },
     {
+        "Brokerage-st-george-consumer": "Customer",
+        "Brokerage-st-george-commercial": "Customer"
+    },
+    {
+        "Origination-st-george-consumer": "Customer",
+        "Origination-st-george-commercial": "Customer"
+    },
+    {
         "Brokerage-scotpac-consumer": "Customer",
         "Brokerage-scotpac-commercial": "Customer"
     },
@@ -326,6 +366,14 @@
     {
         "Origination-society-one-consumer": "Customer",
         "Origination-society-one-commercial": "Customer"
+    },
+    {
+        "Brokerage-suncorp-consumer": "Customer",
+        "Brokerage-suncorp-commercial": "Customer"
+    },
+    {
+        "Origination-suncorp-consumer": "Customer",
+        "Origination-suncorp-commercial": "Customer"
     },
     {
         "Brokerage-westpac-consumer": "Lender",

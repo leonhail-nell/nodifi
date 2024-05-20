@@ -60,6 +60,7 @@ class LendersBaseData
                 'country' => 'Australia',
             ],
             'features' => [
+                Enums\LenderFeature::CommercialLending,
                 Enums\LenderFeature::CommercialSecured,
             ],
         ],
@@ -177,6 +178,7 @@ class LendersBaseData
                 'country' => 'Australia',
             ],
             'features' => [
+                Enums\LenderFeature::CommercialLending,
                 Enums\LenderFeature::CommercialSecured,
             ],
         ],
@@ -196,6 +198,7 @@ class LendersBaseData
                 'country' => 'Australia',
             ],
             'features' => [
+                Enums\LenderFeature::CommercialLending,
                 Enums\LenderFeature::CommercialSecured,
             ],
         ],
@@ -576,7 +579,9 @@ class LendersBaseData
             'business_name' => 'Commonwealth Bank of Australia',
             'website_url' => 'www.commbank.com.au',
             'address' => [],
-            'features' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
         ],
         [
             'name' => 'Earlypay',
@@ -603,7 +608,9 @@ class LendersBaseData
             'business_name' => 'Judo Bank',
             'website_url' => 'www.judo.bank',
             'address' => [],
-            'features' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
         ],
         [
             'name' => 'Medfin',
@@ -667,6 +674,72 @@ class LendersBaseData
             'website_url' => 'www.shift.com.au',
             'address' => [],
             'features' => [],
+        ],
+        [
+            'name' => 'Bank of Melbourne',
+            'slug' => Enums\LenderSlug::BankOfMelbourne->value,
+            'logo' => 'lender-logo-bankofmelbourne',
+            'business_name' => 'Bank of Melbourne',
+            'website_url' => 'www.bankofmelbourne.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
+        ],
+        [
+            'name' => 'Bank West',
+            'slug' => Enums\LenderSlug::BankWest->value,
+            'logo' => 'lender-logo-bankwest',
+            'business_name' => 'Bank West',
+            'website_url' => 'www.bankwest.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
+        ],
+        [
+            'name' => 'Bendigo Bank',
+            'slug' => Enums\LenderSlug::BendigoBank->value,
+            'logo' => 'lender-logo-bendigobank',
+            'business_name' => 'Bendigo and Adelaide Bank Ltd',
+            'website_url' => 'www.bendigobank.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
+        ],
+        [
+            'name' => 'ING',
+            'slug' => Enums\LenderSlug::Ing->value,
+            'logo' => 'lender-logo-ing',
+            'business_name' => 'ING Bank Pty Ltd',
+            'website_url' => 'www.ing.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
+        ],
+        [
+            'name' => 'St George',
+            'slug' => Enums\LenderSlug::StGeorge->value,
+            'logo' => 'lender-logo-st-george',
+            'business_name' => 'St. George Bank',
+            'website_url' => 'www.stgeorge.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
+        ],
+        [
+            'name' => 'Suncorp',
+            'slug' => Enums\LenderSlug::Suncorp->value,
+            'logo' => 'lender-logo-suncorp',
+            'business_name' => 'Suncorp Bank ',
+            'website_url' => 'www.suncorp.com.au',
+            'address' => [],
+            'features' => [
+                Enums\LenderFeature::CommercialLending,
+            ],
         ],
     ];
 }
