@@ -20,7 +20,7 @@ export const Default: Story = {
     team: 'Broker Success Managers',
     image: 'PeterFullwood',
     name: 'Peter Fullwood',
-    role: 'State Manager, WA',
+    role: 'Broker Success Manager',
     email: 'peter.fullwood@lmg.broker',
     phone: '1234 567 123',
   },

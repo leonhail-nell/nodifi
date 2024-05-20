@@ -2,7 +2,7 @@ import { ContactCardProps } from '@/components';
 import { Box, Card, Stack, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
 
-export const ContactCard = ({ name, team, role, email, phone, image, elevation = 0, ...rest }: ContactCardProps) => {
+export const ContactCard = ({ name, role, email, phone, image, elevation = 0, ...rest }: ContactCardProps) => {
   return (
     <Card elevation={elevation} {...rest}>
       <Stack direction="row" spacing={2}>
@@ -19,7 +19,6 @@ export const ContactCard = ({ name, team, role, email, phone, image, elevation =
         />
         <Stack>
           <Typography variant="h6">{name}</Typography>
-          <Typography>{team}</Typography>
           <Typography variant="small" mb={1}>
             {role}
           </Typography>
