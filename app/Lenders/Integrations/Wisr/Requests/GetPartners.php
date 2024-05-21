@@ -50,9 +50,14 @@ final class GetPartners extends Request
     public function createDtoFromResponse(Response $response): mixed
     {
         return collect(rescue(fn () => $response->json(), fn () => []))
-            ->map(fn ($data) => new Partner(...array_values(array_merge($data, [
-                $this->partnerCompanyId,
-            ]))))
+            ->map(fn ($data) => new Partner(
+                emailAddress: $data['emailAddress'],
+                partnerId: $data['partnerId'],
+                brokerageName: $data['brokerageName'],
+                isSuspended: $data['isSuspended'],
+                partnerCompanyId: $this->partnerCompanyId,
+                bdm: $data['bdm'],
+            ))
             ->toArray();
     }
 }
