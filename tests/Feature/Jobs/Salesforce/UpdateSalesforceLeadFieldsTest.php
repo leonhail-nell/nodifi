@@ -29,7 +29,7 @@ it('will update salesforce fields', function () {
                 'Current_Flow_Step__c' => 1,
                 'Max_Flow_Step__c' => 7,
                 'Flow_Completed__c' => 0,
-                'Updated_At__c' => '2024-02-21 15:57:00',
+                'Updated_At__c' => '02/21/2024 15:57:00',
             ],
         ])->andReturn([
             'Id' => 'l113o00000018S0XYB',

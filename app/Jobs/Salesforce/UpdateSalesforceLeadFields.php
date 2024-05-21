@@ -52,7 +52,7 @@ class UpdateSalesforceLeadFields implements ShouldQueue
             'Current_Flow_Step__c' => $this->flowStatus->current_step,
             'Max_Flow_Step__c' => $this->flowStatus->highest_step,
             'Flow_Completed__c' => $this->flowStatus->completed,
-            'Updated_At__c' => Date::parse($this->flowStatus->updated_at)->toDateTimeString(),
+            'Updated_At__c' => Date::parse($this->flowStatus->updated_at)->format('m/d/Y H:i:s'),
         ];
 
         try {
