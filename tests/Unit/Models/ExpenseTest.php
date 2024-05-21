@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Enums\LivingExpenseType;
 use App\Models\Application\Business;
 use App\Models\Application\Expense;
 use App\Models\Application\Liability;
+use App\Models\Application\LivingExpense;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Expense as KindsExpense;
+use App\Nodifi\Enum\Values\Frequency;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);
@@ -157,6 +160,19 @@ it('does split shared payment amount to the sum of related businesses and people
     '$2000' => [4000, 1000.0],
     '$123' => [123, 30.75],
 ]);
+
+it('can retrieve casted living expense information', function () {
+    $expense = Expense::factory()
+        ->has(LivingExpense::factory()->electricityBill())
+        ->create();
+
+    expect($expense->livingExpenses)
+        ->toHaveCount(1)
+        ->first()->type->toBe(LivingExpenseType::Electricity)
+        ->first()->frequency->value->toBe(Frequency::quarterly()->value)
+        ->first()->amount->toFloat()->toBe(356.82)
+        ->first()->monthly_amount->toFloat()->toBe(118.94);
+});
 
 dataset('livingExpensesProvider', function () {
     return [

@@ -4,6 +4,7 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
+use App\Models\Application\LivingExpense;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseKind;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -193,6 +194,15 @@ class ExpenseFactory extends Factory
             foreach (array_keys($expense->getAttributes()) as $attribute) {
                 $expense->setAttribute($attribute, null);
             }
+        });
+    }
+
+    public function withLivingExpenses()
+    {
+        return $this->afterCreating(function (Expense $expense) {
+            $expense->livingExpenses()->saveMany([
+                ...LivingExpense::factory()->times(3)->make(),
+            ]);
         });
     }
 }

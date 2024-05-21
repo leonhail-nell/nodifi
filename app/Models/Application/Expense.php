@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
@@ -229,6 +230,11 @@ class Expense extends Model
     public function validations(): MorphMany
     {
         return $this->morphMany(Validation::class, 'validatable');
+    }
+
+    public function livingExpenses(): HasMany
+    {
+        return $this->hasMany(LivingExpense::class);
     }
 
     public static function foreignKeyName()

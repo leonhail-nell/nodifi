@@ -6,7 +6,10 @@ namespace App\Nodifi\Money;
 
 use App\Data\MoneyData;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Contracts\AnnualisedFrequency;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Concerns\DecoratesMoney;
+use App\Nodifi\Support\NormalisePaymentFrequency;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\OpenApi\Values\Schema;
 use Brick\Math\BigDecimal;
@@ -16,6 +19,7 @@ use Brick\Money\AbstractMoney;
 use Brick\Money\Currency;
 use Brick\Money\Money as BaseMoney;
 use InvalidArgumentException;
+use RuntimeException;
 
 /**
  * @mixin \Brick\Money\Money
@@ -139,6 +143,24 @@ class Money extends AbstractMoney implements HasOpenApiSchema
     public function toRational(): RationalMoney
     {
         return new RationalMoney($this);
+    }
+
+    public function normaliseFrequency(
+        AnnualisedFrequency $current,
+        Frequency $new,
+    ): self {
+        $normaliser = NormalisePaymentFrequency::make(
+            $current,
+            $this
+        );
+
+        return static::make(match ($new) {
+            Frequency::weekly() => $normaliser->toWeekly(),
+            Frequency::fortnightly() => $normaliser->toFortnightly(),
+            Frequency::monthly() => $normaliser->toMonthly(),
+            Frequency::annual() => $normaliser->toAnnual(),
+            default => new RuntimeException("Cannot normalise unsupported frequency `{$new}`.")
+        });
     }
 
     public static function openApiSchema(): Schema
