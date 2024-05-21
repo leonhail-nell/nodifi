@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useApplicationTabs } from '@/Composables';
+import { ApplicationInertia } from '@/Constants';
 import {
   NodifiEnumValuesApplicationStage,
   NodifiEnumValuesApplicationStatus,
@@ -14,8 +14,6 @@ import { DropdownMenu } from '../Common';
 const props = defineProps<{
   application: App.Data.Applications.ApplicationListData;
 }>();
-
-const { applicationRoot } = useApplicationTabs(props.application);
 
 const items = ref<MenuItem[] & { available?: () => boolean }>([
   { label: 'Show', command: () => show(), available: () => !isArchived.value },
@@ -52,7 +50,7 @@ const isAssisterSubmission = computed(
 );
 
 function show() {
-  router.visit(applicationRoot.value);
+  router.visit(route(ApplicationInertia.LoanDetails, props.application.guid));
 }
 
 function edit() {
