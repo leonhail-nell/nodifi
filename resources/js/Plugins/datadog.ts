@@ -13,7 +13,7 @@ export const datadog = () => {
     clientToken: 'pubb3bf8dfda1f3aca4e1a4c10f698afae7',
     site: 'datadoghq.com',
     service: 'inertia-frontend',
-    env: import.meta.env.MODE,
+    env: 'prod',
     version: import.meta.env.VITE_APP_VERSION,
     sessionSampleRate: 100,
     sessionReplaySampleRate: 100,
