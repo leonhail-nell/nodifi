@@ -17,13 +17,18 @@ use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Str;
 
+/**
+ * @property-read string $reference
+ */
 #[
     LodataIdentifier('Commissions'),
     LodataTypeIdentifier('Commission'),
     LodataInt64(name: 'id', key: true, computed: true),
     LodataString(name: 'kind_id', source: 'kind_id', computed: true),
     LodataInt64(name: 'application_id', source: 'application_id', computed: true),
+    LodataString(name: 'reference', source: 'reference'),
     LodataString(name: 'description', source: 'description'),
     LodataString(name: 'kind_name', source: 'kind_name'),
     LodataString(name: 'supplier_name', source: 'supplier_name'),
@@ -78,5 +83,12 @@ class Commission extends NodifiCommission
     public function application(): BelongsTo
     {
         return parent::application();
+    }
+
+    public function reference(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => Str::of((string) $value)->padLeft(8, '0')->toString(),
+        );
     }
 }

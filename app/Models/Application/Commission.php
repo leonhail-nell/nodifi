@@ -39,6 +39,7 @@ class Commission extends Model
     protected $fillable = [
         'application_id',
         'kind_id',
+        'reference',
         'description',
         'supplier_name',
         'supplier_reference',
@@ -61,6 +62,7 @@ class Commission extends Model
     protected $casts = [
         'application_id' => 'string',
         'kind_id' => 'string',
+        'reference' => 'integer',
         'description' => 'string',
         'supplier_name' => 'string',
         'supplier_reference' => 'string',
