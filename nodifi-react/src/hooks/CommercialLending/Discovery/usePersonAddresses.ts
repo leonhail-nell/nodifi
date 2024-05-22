@@ -5,7 +5,7 @@ export const usePersonAddresses = (application?: string, person?: string) => {
   const { client } = useHttpClientContext();
 
   return useQuery<App.ApplicationForms.People.Data.Responses.OccupancyData[]>({
-    queryKey: ['getPersonAddresses', application, person],
+    queryKey: ['usePersonAddresses', application, person],
     queryFn: () => client.get(`applications/${application}/forms/people/${person}/addresses`),
     enabled: !!application && !!person,
   });

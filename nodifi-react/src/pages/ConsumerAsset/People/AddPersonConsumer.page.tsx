@@ -35,11 +35,13 @@ export const AddPersonConsumer = () => {
     resolver: zodResolver(addPersonConsumerFormSchema),
     defaultValues: {
       partKind: NodifiEnumKindsPart.Applicant,
-      firstName: '',
-      middleName: '',
-      lastName: '',
-      mobileNumber: '',
-      email: '',
+      personalDetails: {
+        firstName: '',
+        middleName: '',
+        lastName: '',
+        mobileNumber: '',
+        email: '',
+      },
     },
     mode: 'onBlur',
   });
@@ -118,10 +120,15 @@ export const AddPersonConsumer = () => {
             <FieldWrapper
               fieldId="firstName"
               label="First Name"
-              error={!!errors.firstName}
-              errorMessage={errors.firstName?.message}
+              error={!!errors.personalDetails?.firstName}
+              errorMessage={errors.personalDetails?.firstName?.message}
               renderField={(error) => (
-                <TextField id="firstName" {...register('firstName')} error={error} inputProps={{ maxLength: 255 }} />
+                <TextField
+                  id="firstName"
+                  {...register('personalDetails.firstName')}
+                  error={error}
+                  inputProps={{ maxLength: 255 }}
+                />
               )}
             />
           </Grid2>
@@ -130,10 +137,15 @@ export const AddPersonConsumer = () => {
             <FieldWrapper
               fieldId="middleName"
               label="Middle Name"
-              error={!!errors.middleName}
-              errorMessage={errors.middleName?.message}
+              error={!!errors.personalDetails?.middleName}
+              errorMessage={errors.personalDetails?.middleName?.message}
               renderField={(error) => (
-                <TextField id="middleName" {...register('middleName')} error={error} inputProps={{ maxLength: 255 }} />
+                <TextField
+                  id="middleName"
+                  {...register('personalDetails.middleName')}
+                  error={error}
+                  inputProps={{ maxLength: 255 }}
+                />
               )}
             />
           </Grid2>
@@ -142,10 +154,15 @@ export const AddPersonConsumer = () => {
             <FieldWrapper
               fieldId="lastName"
               label="Last Name"
-              error={!!errors.lastName}
-              errorMessage={errors.lastName?.message}
+              error={!!errors.personalDetails?.lastName}
+              errorMessage={errors.personalDetails?.lastName?.message}
               renderField={(error) => (
-                <TextField id="lastName" {...register('lastName')} error={error} inputProps={{ maxLength: 255 }} />
+                <TextField
+                  id="lastName"
+                  {...register('personalDetails.lastName')}
+                  error={error}
+                  inputProps={{ maxLength: 255 }}
+                />
               )}
             />
           </Grid2>
@@ -154,12 +171,12 @@ export const AddPersonConsumer = () => {
             <FieldWrapper
               fieldId="mobileNumber"
               label="Mobile Number"
-              error={!!errors.mobileNumber}
-              errorMessage={errors.mobileNumber?.message}
+              error={!!errors.personalDetails?.mobileNumber}
+              errorMessage={errors.personalDetails?.mobileNumber?.message}
               renderField={(error) => (
                 <MaskedField
                   control={control}
-                  name={'mobileNumber'}
+                  name={'personalDetails.mobileNumber'}
                   format={'##########'}
                   id="mobileNumber"
                   error={error}
@@ -172,10 +189,15 @@ export const AddPersonConsumer = () => {
             <FieldWrapper
               fieldId="email"
               label="Email"
-              error={!!errors.email}
-              errorMessage={errors.email?.message}
+              error={!!errors.personalDetails?.email}
+              errorMessage={errors.personalDetails?.email?.message}
               renderField={(error) => (
-                <TextField id="email" {...register('email')} error={error} inputProps={{ maxLength: 255 }} />
+                <TextField
+                  id="email"
+                  {...register('personalDetails.email')}
+                  error={error}
+                  inputProps={{ maxLength: 255 }}
+                />
               )}
             />
           </Grid2>

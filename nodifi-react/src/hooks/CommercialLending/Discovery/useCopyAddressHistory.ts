@@ -14,6 +14,6 @@ export const useCopyAddressHistory = () => {
   return useMutation({
     mutationFn: ({ application, people, personId }: CopyAddressHistoryParams) =>
       client.post(`applications/${application}/forms/people/${people}/copy-address-history`, { personId }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getPersonAddresses'] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['usePersonAddresses'] }),
   });
 };

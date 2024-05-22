@@ -1,7 +1,6 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { Modal } from '@/constants';
-import { useCopyAddressHistory, useModal } from '@/hooks';
-import { useApplicationPeople } from '@/hooks/CommercialLending/common/useApplicationPeople';
+import { useCopyAddressHistory, useCopyableAddressHistories, useModal } from '@/hooks';
 import { FormControlLabel, Radio, RadioGroup } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -13,7 +12,7 @@ interface CopyApplicantAddressHistoryDrawerProps {
 export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAddressHistoryDrawerProps) => {
   const copyAddressHistory = useCopyAddressHistory();
   const { application } = useParams();
-  const people = useApplicationPeople(application);
+  const people = useCopyableAddressHistories(application, personId);
   const [, close, isOpen] = useModal(Modal.PeopleCopyApplicantAddressHistory);
   const [selected, setSelected] = useState('');
 
@@ -66,12 +65,7 @@ export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAdd
             }}
           >
             {people?.data?.map((person) => (
-              <FormControlLabel
-                key={person.id}
-                value={person.id}
-                control={<Radio />}
-                label={`${person.personalDetails.firstName} ${person.personalDetails.lastName}`}
-              />
+              <FormControlLabel key={person.id} value={person.id} control={<Radio />} label={`${person.name}`} />
             ))}
           </RadioGroup>
         )}

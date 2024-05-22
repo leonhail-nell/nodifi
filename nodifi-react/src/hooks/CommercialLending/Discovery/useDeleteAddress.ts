@@ -16,8 +16,7 @@ export const useDeleteAddress = () => {
     mutationFn: ({ application, person, occupancy }: DeleteAddressParams) =>
       client.delete(`applications/${application}/forms/people/${person}/addresses/${occupancy}`),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useAddresses'] });
-      queryClient.invalidateQueries({ queryKey: ['getPersonAddresses'] });
+      queryClient.invalidateQueries({ queryKey: ['usePersonAddresses'] });
     },
   });
 };

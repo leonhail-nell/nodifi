@@ -185,14 +185,15 @@ Route::middleware([
                     Route::get('/', People\GetPeopleController::class)->name('index');
                     Route::post('/', People\CreatePersonController::class)->name('store');
                     Route::get('/applicants', People\GetApplicantsController::class)->name('applicants');
-                    Route::get('/addresses', People\GetAddressesController::class)->name('addresses');
                     Route::get('/addresses/{occupancy:id}', People\GetAddressController::class)->name('address');
 
                     Route::get('{person:id}', People\GetPersonController::class)->name('show');
                     Route::patch('{person:id}', People\UpdatePersonController::class)->name('update');
                     Route::patch('{person:id}/remove', People\RemovePersonController::class)->name('remove');
                     Route::patch('{person:id}/change-role', People\ChangeRoleController::class)->name('change-role');
+                    Route::get('{person:id}/copyable-addresses', People\GetCopyableAddressesController::class)->name('copyable-addresses');
                     Route::post('{person:id}/copy-address', People\CopyAddressController::class)->name('copy-address');
+                    Route::get('{person:id}/copyable-address-histories', People\GetCopyableAddressHistoriesController::class)->name('copyable-address-histories');
                     Route::post('{person:id}/copy-address-history', People\CopyAddressHistoryController::class)->name('copy-address-history');
                     Route::get('{person:id}/addresses', People\GetAddressesForPersonController::class)->name('addresses.index');
                     Route::post('{person:id}/addresses', People\CreateAddressController::class)->name('addresses.store');

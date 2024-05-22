@@ -16,6 +16,9 @@ export const useUpdateAddress = () => {
   return useMutation({
     mutationFn: ({ application, people, occupancy, data }: UpdateAddressRequest) =>
       client.patch(`applications/${application}/forms/people/${people}/addresses/${occupancy}`, data),
-    onSuccess: () => queryClient.invalidateQueries(['getPersonAddresses']),
+    onSuccess: () => {
+      queryClient.invalidateQueries(['usePersonAddresses']);
+      queryClient.invalidateQueries(['useCopyableAddresses']);
+    },
   });
 };

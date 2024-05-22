@@ -3,7 +3,6 @@ export * from './useAddBusiness';
 export * from './useAddPerson';
 export * from './useAddSpv';
 export * from './useAddress';
-export * from './useAddresses';
 export * from './useBusiness';
 export * from './useCopyAddressHistory';
 export * from './useCopyExistingAddress';

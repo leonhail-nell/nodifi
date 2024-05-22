@@ -1,6 +1,6 @@
 import { BaseDrawer, FieldWrapper } from '@/components';
 import { DateFormat, Modal } from '@/constants';
-import { useAddresses, useCopyExistingAddress, useModal } from '@/hooks';
+import { useCopyExistingAddress, useCopyableAddresses, useModal } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { CopyExistingAddressDrawerSchemaType, copyExistingAddressDrawerSchema } from '@/schemas';
 import { NodifiEnumValuesOccupancySituation, NodifiEnumValuesResidentialSituation } from '@/types/enums';
@@ -18,7 +18,7 @@ interface CopyExistingAddressDrawerProps {
 export const CopyExistingAddressDrawer = ({ personId }: CopyExistingAddressDrawerProps) => {
   const { application } = useParams();
   const [, close, isOpen] = useModal(Modal.PeopleCopyExistingAddress);
-  const addresses = useAddresses(application);
+  const addresses = useCopyableAddresses(application, personId);
   const copyExistingAddress = useCopyExistingAddress();
   const { addNotification } = useNotifications();
   const methods = useForm<CopyExistingAddressDrawerSchemaType>({
