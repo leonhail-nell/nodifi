@@ -414,3 +414,5 @@ export const LoanTermOptions = [
   { label: '72', value: EnumsQuoteTermRequested.TERM_72_MONTHS },
   { label: '84', value: EnumsQuoteTermRequested.TERM_84_MONTHS },
 ] as const;
+
+export const tableRowNumberValue: string[] = ['repayments', 'customerRate', 'balloon', 'totalCommission'] as const;

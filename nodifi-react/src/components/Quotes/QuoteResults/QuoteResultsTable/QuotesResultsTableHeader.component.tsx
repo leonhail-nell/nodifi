@@ -15,7 +15,7 @@ const headCells: readonly HeadCell[] = [
     label: 'Repayments',
   },
   {
-    id: 'rate',
+    id: 'customerRate',
     numeric: true,
     label: 'Rate',
   },
@@ -30,7 +30,7 @@ const headCells: readonly HeadCell[] = [
     label: 'Balloon',
   },
   {
-    id: 'commission',
+    id: 'totalCommission',
     numeric: true,
     label: 'Commission',
   },

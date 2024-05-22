@@ -1,5 +1,6 @@
 import { Order, QuoteResultsTableData, QuoteResultsTableProps, QuotesResultsTableHeader } from '@/components';
-import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug } from '@/constants';
+import { KeyOfLenderLogosFromSlug, LenderLogosFromSlug, tableRowNumberValue } from '@/constants';
+import { removeNonNumeric } from '@/utils';
 import {
   Box,
   Checkbox,
@@ -51,10 +52,17 @@ function createData(
 }
 
 function descendingComparator<T>(a: T, b: T, orderBy: keyof T) {
-  if (b[orderBy] < a[orderBy]) {
+  const aValue = tableRowNumberValue.includes(orderBy as string)
+    ? parseFloat(removeNonNumeric(a[orderBy] as string))
+    : a[orderBy];
+  const bValue = tableRowNumberValue.includes(orderBy as string)
+    ? parseFloat(removeNonNumeric(b[orderBy] as string))
+    : b[orderBy];
+
+  if (bValue < aValue) {
     return -1;
   }
-  if (b[orderBy] > a[orderBy]) {
+  if (bValue > aValue) {
     return 1;
   }
   return 0;
@@ -84,6 +92,7 @@ export function QuoteResultsTable({
 
   const handleRequestSort = (_event: React.MouseEvent<unknown>, property: keyof QuoteResultsTableData) => {
     const isAsc = orderBy === property && order === 'asc';
+
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
   };

@@ -349,12 +349,12 @@ export const GetQuote = {
       lenderQuoteAlgorithmSlug: 'nod-asset-macquarie',
       name: 'Macquarie',
       monthlyPayment: {
-        value: '4411.40',
-        currency: '$4411.40',
+        value: '945.40',
+        currency: '$945.40',
       },
       termInMonths: 12,
-      interestRate: '8.90',
-      customerRate: '8.90',
+      interestRate: '8.35',
+      customerRate: '8.35',
       comparisonRate: '7.86',
       loanAmount: {
         value: '0.00',
@@ -369,8 +369,8 @@ export const GetQuote = {
         currency: '$500.00',
       },
       totalCommission: {
-        value: '500.00',
-        currency: '$500.00',
+        value: '501.00',
+        currency: '$501.00',
       },
       bankSetupFee: {
         value: '250.00',
@@ -381,8 +381,8 @@ export const GetQuote = {
         currency: '$50750.00',
       },
       balloon: {
-        value: '0.00',
-        currency: '$0.00',
+        value: '24.00',
+        currency: '$24.00',
       },
       commission: {
         value: '0.00',
@@ -394,12 +394,12 @@ export const GetQuote = {
       lenderQuoteAlgorithmSlug: 'nod-asset-pepper-consumer',
       name: 'Pepper Consumer',
       monthlyPayment: {
-        value: '4411.40',
-        currency: '$4411.40',
+        value: '965.40',
+        currency: '$965.40',
       },
       termInMonths: 12,
-      interestRate: '8.90',
-      customerRate: '8.90',
+      interestRate: '18.90',
+      customerRate: '18.90',
       comparisonRate: '7.86',
       loanAmount: {
         value: '0.00',
@@ -410,8 +410,8 @@ export const GetQuote = {
         currency: '$500.00',
       },
       totalCommission: {
-        value: '500.00',
-        currency: '$500.00',
+        value: '5,000.00',
+        currency: '$5,000.00',
       },
       originationFee: {
         value: '500.00',
@@ -426,8 +426,8 @@ export const GetQuote = {
         currency: '$50750.00',
       },
       balloon: {
-        value: '0.00',
-        currency: '$0.00',
+        value: '11.00',
+        currency: '$11.00',
       },
       commission: {
         value: '0.00',
@@ -439,10 +439,10 @@ export const GetQuote = {
       lenderQuoteAlgorithmSlug: 'nod-asset-afs',
       name: 'AFS',
       monthlyPayment: {
-        value: '4411.40',
-        currency: '$4411.40',
+        value: '965.41',
+        currency: '$965.41',
       },
-      termInMonths: 12,
+      termInMonths: 15,
       interestRate: '8.90',
       customerRate: '8.90',
       comparisonRate: '7.86',
@@ -487,7 +487,7 @@ export const GetQuote = {
         value: '4411.40',
         currency: '$4411.40',
       },
-      termInMonths: 12,
+      termInMonths: 2,
       interestRate: '8.90',
       customerRate: '8.90',
       comparisonRate: '7.86',
