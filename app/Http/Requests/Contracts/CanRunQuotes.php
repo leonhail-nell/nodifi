@@ -33,7 +33,7 @@ interface CanRunQuotes
 
     public function amountRequired(): ?int;
 
-    public function balloonRequested(): ?int;
+    public function balloonRequested(): ?float;
 
     public function termRequestedInMonths(): TermRequested;
 

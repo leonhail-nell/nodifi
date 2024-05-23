@@ -62,7 +62,7 @@ class RunQuoteTest extends TenantedTestCase
                 'description' => 'quote description',
                 'loan_product' => LoanProduct::consumerAsset(),
                 'amount_required' => 30000,
-                'balloon_requested' => 1000,
+                'balloon_requested' => 1052.54,
                 'term_requested' => 48,
                 'asset_type' => AssetTypeLeisure::Jetski->value,
                 'asset_condition' => Condition::new(),
@@ -175,7 +175,7 @@ class MockCanRunQuotes implements CanRunQuotes
         return null;
     }
 
-    public function balloonRequested(): int
+    public function balloonRequested(): float
     {
         return $this->params['balloon_requested'];
     }

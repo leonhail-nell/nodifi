@@ -3,7 +3,7 @@ name: 'Test Quote.'
 loan_product: 'Consumer Asset'
 amount_required: 30000.0
 term_requested: '48'
-balloon_requested: 1000.0
+balloon_requested: 1052.54
 asset_type: 'Leisure Goods'
 sub_asset_type: Jetski
 vendor_type: Dealer

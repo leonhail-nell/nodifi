@@ -74,9 +74,9 @@ trait RunsQuotesFromWidget
         return $this->integer('amount_required');
     }
 
-    public function balloonRequested(): int
+    public function balloonRequested(): float
     {
-        return $this->integer('balloon_requested');
+        return $this->float('balloon_requested');
     }
 
     public function termRequestedInMonths(): TermRequested

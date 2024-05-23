@@ -131,9 +131,8 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
             ],
             'balloonRequested' => [
                 'required',
-                'int',
-                'min:0',
-                'max:10000000',
+                'numeric',
+                'gte:0',
             ],
             'paymentTerms' => [
                 'sometimes',

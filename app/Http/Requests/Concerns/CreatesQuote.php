@@ -72,9 +72,9 @@ trait CreatesQuote
         return $this->integer('amountRequired');
     }
 
-    public function balloonRequested(): ?int
+    public function balloonRequested(): ?float
     {
-        return $this->integer('balloonRequested');
+        return $this->float('balloonRequested');
     }
 
     public function termRequestedInMonths(): TermRequested

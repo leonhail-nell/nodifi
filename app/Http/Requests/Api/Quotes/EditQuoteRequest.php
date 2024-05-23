@@ -115,9 +115,8 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
             ],
             'balloonRequested' => [
                 'sometimes',
-                'int',
-                'min:0',
-                'max:10000000',
+                'numeric',
+                'gte:0',
             ],
             'paymentTerms' => [
                 'sometimes',
