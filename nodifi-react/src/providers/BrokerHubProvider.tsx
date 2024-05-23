@@ -39,7 +39,7 @@ export const BrokerHubProvider = ({ children }: BrokerHubProviderProps): ReactEl
   const [loanCategory, setLoanCategory] = useState<string | null>();
 
   const { data: lenders } = useLenderResources({
-    type: 'lender_hub',
+    type: 'knowledge',
     applicantType,
     loanType,
     classification,

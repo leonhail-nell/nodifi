@@ -59,7 +59,7 @@ export const BrokerHubLenderResourcesSinglePage = () => {
   return (
     <PageContainer>
       <PageHeader>
-        <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(`/broker-hub/lender-resources`) }} />
+        <NavigationBack label="Lenders" buttonProps={{ onClick: () => navigate(-1) }} />
 
         <PageTitle title={`${lender?.name ?? ''} Resources`} />
       </PageHeader>
@@ -80,8 +80,14 @@ export const BrokerHubLenderResourcesSinglePage = () => {
                 />
                 <Stack direction="row" spacing={1}>
                   {tags &&
-                    tags.map((tag) => (
-                      <Chip icon={<LocalOfferOutlined />} sx={{ pl: 0.5 }} color="primary" label={tag} />
+                    tags.map((tag, index) => (
+                      <Chip
+                        key={`chip-${index}`}
+                        icon={<LocalOfferOutlined />}
+                        sx={{ pl: 0.5 }}
+                        color="primary"
+                        label={tag}
+                      />
                     ))}
                 </Stack>
               </Stack>
