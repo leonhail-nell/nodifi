@@ -10,6 +10,10 @@ export const LoadingStatus = {
 
 export const DEFAULT_INDEX = 0;
 
+export const MAX_CURRENCY_VALUE = 9_999_999_999;
+export const MIN_CURRENCY_VALUE = -9_999_999_999;
+export const MAX_QUOTABLE_VALUE = 10_000_000;
+
 export const DateFormat = {
   DAY_MONTH_YEAR: 'dd/MM/yyyy',
   DAY_MONTH_YEAR_TIME: "dd/MM/yyyy 'at' hh:mm aaa",

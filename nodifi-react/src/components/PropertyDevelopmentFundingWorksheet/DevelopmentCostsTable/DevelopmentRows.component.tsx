@@ -1,10 +1,5 @@
-import {
-  CalculatedSubtotalRow,
-  CurrencyField,
-  DevelopmentRowsProps,
-  FieldWrapper,
-  MAX_MONETARY_VALUE,
-} from '@/components';
+import { CalculatedSubtotalRow, CurrencyField, DevelopmentRowsProps, FieldWrapper } from '@/components';
+
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { TableCell, TableRow } from '@mui/material';
@@ -33,7 +28,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.constructionCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -51,7 +45,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.constructionCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -79,7 +72,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.contingency.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -97,7 +89,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.contingency.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -125,7 +116,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.councilFees.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -143,7 +133,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.councilFees.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -171,7 +160,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.statutoryCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -189,7 +177,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.statutoryCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -217,7 +204,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.consultants.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -235,7 +221,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.consultants.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -263,7 +248,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.strataCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -281,7 +265,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.strataCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -309,7 +292,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.managementFees.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -327,7 +309,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.managementFees.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -355,7 +336,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.marketing.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -373,7 +353,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.marketing.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -401,7 +380,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.sellingCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -419,7 +397,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.sellingCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -447,7 +424,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.financingCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -465,7 +441,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.financingCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -493,7 +468,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.openSpaceFees.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -511,7 +485,6 @@ export const DevelopmentRows = ({ developmentCostsTotal }: DevelopmentRowsProps)
                 name={`input.developmentCosts.development.openSpaceFees.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />

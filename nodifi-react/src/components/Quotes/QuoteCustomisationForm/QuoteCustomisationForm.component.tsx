@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
-import { BrokerageMethods, TypeOfBrokerageMethods } from '@/constants';
+import { BrokerageMethods, MAX_QUOTABLE_VALUE, TypeOfBrokerageMethods } from '@/constants';
 import {
   QuoteCustomisationCommercialFormSchemaType,
   QuoteCustomisationFormSchemaType,
@@ -36,6 +36,7 @@ export const QuoteCustomisationForm = () => {
           control={control}
           name={'quoteCustomisation.brokerageAmount'}
           error={!!commercialErrors?.brokerageAmount}
+          maxValue={MAX_QUOTABLE_VALUE}
         />
       );
     }
@@ -68,6 +69,7 @@ export const QuoteCustomisationForm = () => {
               name={'quoteCustomisation.originationFee'}
               placeholder="0"
               error={error}
+              maxValue={MAX_QUOTABLE_VALUE}
             />
           )}
         />

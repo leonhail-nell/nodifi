@@ -2,10 +2,10 @@ import {
   CalculatorTableContainer,
   CurrencyField,
   FieldWrapper,
-  MAX_MONETARY_VALUE,
   MaskedNumberField,
   PropertiesTableProps,
 } from '@/components';
+
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { DeleteOutlineSharp } from '@mui/icons-material';
@@ -156,7 +156,6 @@ export const PropertiesTable = ({ propertyTotal }: PropertiesTableProps) => {
                         control={control}
                         id={`input.properties.${index}.unitValue`}
                         name={`input.properties.${index}.unitValue`}
-                        maxValue={MAX_MONETARY_VALUE}
                         placeholder={''}
                         error={error}
                         decimalScale={2}

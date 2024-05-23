@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, PercentageField } from '@/components';
-import { LoanTermOptions } from '@/constants';
+import { LoanTermOptions, MAX_QUOTABLE_VALUE } from '@/constants';
 import { LoanRequirementsCommercialFormSchemaType, QuoteFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesPaymentTerm } from '@/types/enums';
 import { transformNumberToCurrency } from '@/utils';
@@ -62,6 +62,7 @@ export const LoanRequirementsForm = () => {
             placeholder={'0'}
             control={control}
             name={'loanRequirements.purchasePrice'}
+            maxValue={MAX_QUOTABLE_VALUE}
           />
         )}
       />
@@ -79,6 +80,7 @@ export const LoanRequirementsForm = () => {
             control={control}
             error={error}
             placeholder={'0'}
+            maxValue={MAX_QUOTABLE_VALUE}
           />
         )}
       />
@@ -96,6 +98,7 @@ export const LoanRequirementsForm = () => {
             name={'loanRequirements.tradeInValue'}
             error={error}
             placeholder={'0'}
+            maxValue={MAX_QUOTABLE_VALUE}
           />
         )}
       />
@@ -113,6 +116,7 @@ export const LoanRequirementsForm = () => {
             id="payoutAmount"
             error={error}
             placeholder={'0'}
+            maxValue={MAX_QUOTABLE_VALUE}
           />
         )}
       />
@@ -131,6 +135,7 @@ export const LoanRequirementsForm = () => {
             value={requiredLoanAmount}
             error={error}
             decimalScale={2}
+            maxValue={MAX_QUOTABLE_VALUE}
             disabled
           />
         )}
@@ -196,6 +201,7 @@ export const LoanRequirementsForm = () => {
               name={'loanRequirements.balloon'}
               placeholder={'0'}
               error={error}
+              maxValue={MAX_QUOTABLE_VALUE}
             />
           ) : (
             <PercentageField

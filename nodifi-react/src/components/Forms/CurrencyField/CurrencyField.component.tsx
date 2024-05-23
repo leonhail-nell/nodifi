@@ -1,4 +1,5 @@
 import { CurrencyFieldProps } from '@/components';
+import { MAX_CURRENCY_VALUE, MIN_CURRENCY_VALUE } from '@/constants';
 import { isNumber } from '@/utils';
 import { InputAdornment, TextField } from '@mui/material';
 import { useCallback } from 'react';
@@ -9,8 +10,8 @@ export const CurrencyField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
 >({
-  maxValue = 10000000,
-  minValue,
+  maxValue = MAX_CURRENCY_VALUE,
+  minValue = MIN_CURRENCY_VALUE,
   control,
   name,
   decimalScale = 0,

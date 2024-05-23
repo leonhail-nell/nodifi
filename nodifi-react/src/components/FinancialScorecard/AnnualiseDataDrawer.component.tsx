@@ -1,4 +1,5 @@
 import { AnnualisedDataCommentsFields, BaseDrawer, CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
+
 import { useAnnualiseFinancialScorecard, useDebounce } from '@/hooks';
 import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
@@ -227,7 +228,6 @@ export const AnnualiseDataDrawer = ({
                         placeholder="0"
                         error={error}
                         allowNegative={true}
-                        maxValue={10000000000}
                         disabled
                       />
                     )}
@@ -247,7 +247,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -282,7 +281,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -303,7 +301,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -352,7 +349,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -372,7 +368,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -414,7 +409,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -435,7 +429,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -482,7 +475,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -503,7 +495,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -538,7 +529,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -559,7 +549,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -595,7 +584,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -616,7 +604,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}
@@ -653,7 +640,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -675,7 +661,6 @@ export const AnnualiseDataDrawer = ({
                         name={`input.periods.${currentPeriodIndex}.annualised.ownersSalaryAdjustments`}
                         decimalScale={0}
                         allowNegative={true}
-                        maxValue={10000000000}
                         placeholder="0"
                         error={error}
                       />
@@ -712,7 +697,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                         disabled
                       />
@@ -733,7 +717,6 @@ export const AnnualiseDataDrawer = ({
                         decimalScale={0}
                         placeholder="0"
                         allowNegative={true}
-                        maxValue={10000000000}
                         error={error}
                       />
                     )}

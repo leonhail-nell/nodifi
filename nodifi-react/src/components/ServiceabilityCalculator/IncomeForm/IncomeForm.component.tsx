@@ -1,4 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
+import { MAX_QUOTABLE_VALUE } from '@/constants';
 import { ServiceabilityCalculatorSchemaType } from '@/schemas';
 import { InfoOutlined } from '@mui/icons-material';
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
@@ -44,6 +45,7 @@ export const IncomeForm = ({
                 error={error}
                 thousandSeparator={''}
                 decimalScale={2}
+                maxValue={MAX_QUOTABLE_VALUE}
               />
             </Stack>
           )}
@@ -65,6 +67,7 @@ export const IncomeForm = ({
                   error={error}
                   thousandSeparator={''}
                   decimalScale={2}
+                  maxValue={MAX_QUOTABLE_VALUE}
                 />
               </Stack>
             )}
@@ -92,6 +95,7 @@ export const IncomeForm = ({
                   error={error}
                   thousandSeparator={''}
                   decimalScale={2}
+                  maxValue={MAX_QUOTABLE_VALUE}
                 />
               </Stack>
             )}

@@ -1,4 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
+import { MAX_QUOTABLE_VALUE } from '@/constants';
 import { ServiceabilityCalculatorSchemaType } from '@/schemas';
 import { InfoOutlined } from '@mui/icons-material';
 import { Stack, Tooltip, Typography } from '@mui/material';
@@ -37,6 +38,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 error={error}
                 thousandSeparator={''}
                 decimalScale={2}
+                maxValue={MAX_QUOTABLE_VALUE}
               />
             </Stack>
           )}
@@ -63,6 +65,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 error={error}
                 thousandSeparator={''}
                 decimalScale={2}
+                maxValue={MAX_QUOTABLE_VALUE}
               />
             </Stack>
           )}
@@ -91,6 +94,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 name={'otherLiabilityExpenses'}
                 thousandSeparator={''}
                 decimalScale={2}
+                maxValue={MAX_QUOTABLE_VALUE}
               />
             </Stack>
           )}
@@ -119,6 +123,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                 name={'generalLivingDeclared'}
                 thousandSeparator={''}
                 decimalScale={2}
+                maxValue={MAX_QUOTABLE_VALUE}
               />
             </Stack>
           )}
@@ -148,6 +153,7 @@ export const ExpensesForm = ({ isMortgage }: { isMortgage: boolean }) => {
                   error={error}
                   thousandSeparator={''}
                   decimalScale={2}
+                  maxValue={MAX_QUOTABLE_VALUE}
                 />
               </Stack>
             )}

@@ -197,7 +197,6 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`totalSalesExGst-${index}`} align="right">
                   <CurrencyField
-                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.totalSalesExGst`}
                     name={`input.fiscalQuarters.${index}.totalSalesExGst`}
                     control={control}
@@ -226,7 +225,6 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`totalPurchasesExGst-${index}`} align="right">
                   <CurrencyField
-                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.totalPurchasesExGst`}
                     name={`input.fiscalQuarters.${index}.totalPurchasesExGst`}
                     fullWidth
@@ -250,7 +248,6 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`adjustements-${index}`} align="right">
                   <CurrencyField
-                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.adjustments`}
                     name={`input.fiscalQuarters.${index}.adjustments`}
                     fullWidth
@@ -275,7 +272,6 @@ export const BASCalculatorForm = () => {
               {fields.map((_, index) => (
                 <StyledTableCell key={`salariesAndWages-${index}`} align="right">
                   <CurrencyField
-                    maxValue={10000000000}
                     id={`fiscalQuarters.${index}.salariesAndWages`}
                     name={`input.fiscalQuarters.${index}.salariesAndWages`}
                     fullWidth

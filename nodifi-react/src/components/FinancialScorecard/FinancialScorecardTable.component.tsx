@@ -230,7 +230,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -255,7 +254,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -315,7 +313,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -350,7 +347,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -375,7 +371,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -400,7 +395,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -425,7 +419,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -450,7 +443,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -502,7 +494,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -527,7 +518,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -552,7 +542,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -577,7 +566,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -602,7 +590,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -627,7 +614,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -654,7 +640,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -679,7 +664,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -704,7 +688,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -736,7 +719,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}
@@ -761,7 +743,6 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
-                      maxValue={10000000000}
                       error={error}
                     />
                   )}

@@ -1,10 +1,5 @@
-import {
-  AcquisitionRowsProps,
-  CalculatedSubtotalRow,
-  CurrencyField,
-  FieldWrapper,
-  MAX_MONETARY_VALUE,
-} from '@/components';
+import { AcquisitionRowsProps, CalculatedSubtotalRow, CurrencyField, FieldWrapper } from '@/components';
+
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { TableCell, TableRow } from '@mui/material';
@@ -33,7 +28,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.landValuation.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -51,7 +45,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.landValuation.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -78,7 +71,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.acquisitionCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -96,7 +88,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.acquisitionCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -123,7 +114,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.approvalCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -141,7 +131,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.approvalCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -168,7 +157,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.otherCosts.totalCost`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />
@@ -186,7 +174,6 @@ export const AcquisitionRows = ({ developmentCostsTotal }: AcquisitionRowsProps)
                 name={`input.developmentCosts.acquisition.otherCosts.contributions`}
                 placeholder={'0'}
                 error={error}
-                maxValue={MAX_MONETARY_VALUE}
               />
             )}
           />

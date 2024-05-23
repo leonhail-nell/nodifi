@@ -9,6 +9,9 @@ export const useDeleteNode = () => {
     mutationKey: ['useDeleteNode'],
     mutationFn: ({ application, node }: { application?: string; node?: string }) =>
       client.delete(`applications/${application}/forms/role-tree/${node}`),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
+      queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
+    },
   });
 };

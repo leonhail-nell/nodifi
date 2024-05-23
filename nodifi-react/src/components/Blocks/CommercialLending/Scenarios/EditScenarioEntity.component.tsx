@@ -1,4 +1,5 @@
 import { AutocompleteField, CurrencyField, FieldWrapper } from '@/components';
+
 import { useAvailableBusinesses, useCommercialLenders } from '@/hooks';
 import { EditScenarioEntitySchemaType } from '@/schemas';
 import { EnumsCommercialLendingProduct } from '@/types/enums';
@@ -254,7 +255,6 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                 </TableCell>
                 <TableCell width={180}>
                   <CurrencyField
-                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.existingLoan`}
                     control={control}
@@ -264,7 +264,6 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                 </TableCell>
                 <TableCell width={180}>
                   <CurrencyField
-                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.existingRepayment`}
                     control={control}
@@ -274,7 +273,6 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                 </TableCell>
                 <TableCell width={180}>
                   <CurrencyField
-                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.proposedLoan`}
                     control={control}
@@ -284,7 +282,6 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
                 </TableCell>
                 <TableCell width={180}>
                   <CurrencyField
-                    maxValue={10000000000}
                     fullWidth
                     name={`facilities.${index}.proposedRepayment`}
                     control={control}

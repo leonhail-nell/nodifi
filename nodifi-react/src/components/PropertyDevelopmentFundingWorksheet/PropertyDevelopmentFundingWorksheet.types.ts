@@ -1,5 +1,3 @@
-export const MAX_MONETARY_VALUE = 10000000000;
-
 export interface CalculatedSubtotalRowProps {
   label: string;
   additionalLabel?: string;

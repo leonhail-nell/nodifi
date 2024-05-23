@@ -7,6 +7,7 @@ import {
   LayoutGridItem,
   PercentageField,
 } from '@/components';
+import { MAX_QUOTABLE_VALUE } from '@/constants';
 import { GroupSettingWidgetEditSchemaType, groupSettingWidgetEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoadingButton } from '@mui/lab';
@@ -84,7 +85,13 @@ export const GroupSettingWidgetEdit = ({
               error={!!errors.originationFee}
               errorMessage={errors.originationFee?.message}
               renderField={(error) => (
-                <CurrencyField control={control} name="originationFee" error={error} decimalScale={2} />
+                <CurrencyField
+                  control={control}
+                  name="originationFee"
+                  error={error}
+                  decimalScale={2}
+                  maxValue={MAX_QUOTABLE_VALUE}
+                />
               )}
             />
             <FieldWrapper

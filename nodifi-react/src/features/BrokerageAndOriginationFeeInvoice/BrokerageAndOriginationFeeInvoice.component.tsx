@@ -1,4 +1,5 @@
 import { CurrencyField, FieldWrapper } from '@/components';
+import { MAX_QUOTABLE_VALUE } from '@/constants';
 import { useApplication, useLenders, useSuggestedTarget } from '@/hooks';
 import {
   EnumsDocumentsBrokerageAndOriginationInvoiceTarget,
@@ -338,6 +339,7 @@ export const BrokerageAndOriginationFeeInvoice = ({
                   required: 'Price is required',
                   min: 0,
                 }}
+                maxValue={MAX_QUOTABLE_VALUE}
               />
             )}
           />

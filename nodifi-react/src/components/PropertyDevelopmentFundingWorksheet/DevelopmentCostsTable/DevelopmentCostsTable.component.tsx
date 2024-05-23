@@ -6,8 +6,8 @@ import {
   DevelopmentCostsTableProps,
   DevelopmentRows,
   FieldWrapper,
-  MAX_MONETARY_VALUE,
 } from '@/components';
+
 import { PropertyDevelopmentFundingWorksheetSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Table, TableBody, TableCell, TableHead, TableRow, Typography } from '@mui/material';
@@ -65,7 +65,6 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       name={`input.developmentCosts.gst.totalCost`}
                       placeholder={'0'}
                       error={error}
-                      maxValue={MAX_MONETARY_VALUE}
                     />
                   )}
                 />
@@ -83,7 +82,6 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       name={`input.developmentCosts.gst.contributions`}
                       placeholder={'0'}
                       error={error}
-                      maxValue={MAX_MONETARY_VALUE}
                     />
                   )}
                 />
@@ -111,7 +109,6 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       name={`input.developmentCosts.capitalisedInterest.totalCost`}
                       placeholder={'0'}
                       error={error}
-                      maxValue={MAX_MONETARY_VALUE}
                     />
                   )}
                 />
@@ -129,7 +126,6 @@ export const DevelopmentCostsTable = ({ developmentCostsTotal }: DevelopmentCost
                       name={`input.developmentCosts.capitalisedInterest.contributions`}
                       placeholder={'0'}
                       error={error}
-                      maxValue={MAX_MONETARY_VALUE}
                     />
                   )}
                 />
