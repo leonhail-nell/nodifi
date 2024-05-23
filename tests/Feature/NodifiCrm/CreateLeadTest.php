@@ -16,6 +16,20 @@ uses(TenantedTestCase::class)
 
 it('pushes a lead into salesforce', function () {
     $this->mockForrest(function (MockInterface $mock) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ])->once();
+
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
             'body' => [
@@ -34,6 +48,7 @@ it('pushes a lead into salesforce', function () {
                 'LeadType__c' => 'Individual',
                 'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
                 'LeadSource' => 'Referral - Private Introducer',
+                'OwnerId' => '0059200000B4ZbxAAF',
             ],
         ])->once();
     });
@@ -80,3 +95,91 @@ it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
         'person_1_mobile' => '0400000000',
     ]);
 });
+
+it('pushes a lead with no found owner user from SF', function (array $query) {
+    $this->mockForrest(function (MockInterface $mock) use ($query) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
+
+        $mock->shouldReceive('sobjects')->with('Lead', [
+            'method' => 'POST',
+            'body' => [
+                'BrokerGroupId__c' => '885043016017580032',
+                'ApplicationType__c' => 'Consumer - Individual',
+                'LoanType__c' => 'Asset Finance',
+                'Email' => 'lorenza.ruecker@example.net',
+                'FinanceForBusinessUse__c' => 'No',
+                'IndividualEmail__c' => 'lorenza.ruecker@example.net',
+                'FirstName' => 'Lorenza',
+                'LastName' => 'Ruecker',
+                'MobilePhone' => '0400000000',
+                'IndividualFirstName__c' => 'Lorenza',
+                'IndividualLastName__c' => 'Ruecker',
+                'IndividualMobilePhone__c' => '0400000000',
+                'LeadType__c' => 'Individual',
+                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'LeadSource' => 'Referral - Private Introducer',
+            ],
+        ])->once();
+    });
+
+    $owner = User::factory()->create([
+        'id' => '885043203943370752',
+        'first_name' => 'OwnerUser',
+        'last_name' => 'NotFound',
+        'email' => 'notfound.owneruser@lmgaf.test',
+    ]);
+
+    $group = Group::factory()->nodifiCrm()->create([
+        'id' => '885043016017580032',
+    ]);
+
+    $application = Application::factory()->create([
+        'id' => '885042140821524480',
+        'guid' => '5f16935a-62df-471c-b492-01c5d3203c28',
+        'owner_user_id' => $owner->id,
+    ]);
+
+    $application->forceFill(['group_id' => $group->id])->save();
+
+    Lead::factory()->withoutApplication()->create([
+        'finance_for_business_purposes' => 'No',
+        'person_1_email' => 'lorenza.ruecker@example.net',
+        'person_1_first_name' => 'Lorenza',
+        'person_1_last_name' => 'Ruecker',
+        'person_1_mobile' => '0400000000',
+        'application_id' => $application->id,
+    ]);
+})->with([
+    'No users found' => [
+        [
+            'totalSize' => 0,
+            'done' => true,
+            'records' => [],
+        ],
+    ],
+    'No query response' => [
+        [],
+    ],
+    'Too many query results' => [
+        [
+            'totalSize' => 2,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZtestF',
+                    ],
+                    'Id' => '0059200000B4ZtestF',
+                ],
+            ],
+        ],
+    ],
+]);

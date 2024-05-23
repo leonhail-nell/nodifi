@@ -15,6 +15,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Omniphx\Forrest\Client;
 
@@ -60,6 +61,12 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         ]);
 
         try {
+            $sfUser = $salesforce->query(sprintf("SELECT Id FROM User WHERE NodifiUserId__c = '%s'", $this->lead->application->owner->id));
+
+            $ownerId = (data_get($sfUser, 'totalSize') === 1) ? data_get($sfUser, 'records.0.Id') : null;
+
+            $data = array_filter(Arr::add($data, 'OwnerId', $ownerId));
+
             $response = $salesforce->sobjects('Lead', [
                 'method' => 'POST',
                 'body' => $data,

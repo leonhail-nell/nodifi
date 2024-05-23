@@ -67,29 +67,48 @@ it('wont create lead without all required information', function () {
 });
 
 it('can create a lead', function () {
-    $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create();
+    $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create([
+        'id' => '885043203943370752',
+    ]);
 
     Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
 
-    test()->mockForrest(fn ($mock) => $mock->shouldReceive('sobjects')->with('Lead', [
-        'method' => 'POST',
-        'body' => [
-            'BrokerGroupId__c' => $user->groups->first()->id,
-            'LoanType__c' => 'Asset Finance',
-            'Email' => 'aceventura@petdetective.test',
-            'FinanceForBusinessUse__c' => 'No',
-            'IndividualEmail__c' => 'aceventura@petdetective.test',
-            'FirstName' => 'Ace',
-            'LastName' => 'Ventura',
-            'MobilePhone' => '0400000000',
-            'IndividualFirstName__c' => 'Ace',
-            'IndividualLastName__c' => 'Ventura',
-            'IndividualMobilePhone__c' => '0400000000',
-            'LeadType__c' => 'Individual',
-            'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
-            'LeadSource' => 'Purchased',
-        ],
-    ])->once());
+    test()->mockForrest(function ($mock) use ($user) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+            'totalSize' => 1,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+            ],
+        ])->once();
+
+        $mock->shouldReceive('sobjects')->with('Lead', [
+            'method' => 'POST',
+            'body' => [
+                'BrokerGroupId__c' => $user->groups->first()->id,
+                'LoanType__c' => 'Asset Finance',
+                'Email' => 'aceventura@petdetective.test',
+                'FinanceForBusinessUse__c' => 'No',
+                'IndividualEmail__c' => 'aceventura@petdetective.test',
+                'FirstName' => 'Ace',
+                'LastName' => 'Ventura',
+                'MobilePhone' => '0400000000',
+                'IndividualFirstName__c' => 'Ace',
+                'IndividualLastName__c' => 'Ventura',
+                'IndividualMobilePhone__c' => '0400000000',
+                'LeadType__c' => 'Individual',
+                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'LeadSource' => 'Purchased',
+                'OwnerId' => '0059200000B4ZbxAAF',
+            ],
+        ])->once();
+    });
 
     postJson(
         uri: route('api.v2.client.embr.leads.create'),
@@ -149,3 +168,126 @@ NOTES,
 
     Str::createUuidsNormally();
 });
+
+it('can create a lead with owner user not found in SF', function (array $query) {
+    $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create([
+        'id' => '885043203943370752',
+    ]);
+
+    Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
+
+    test()->mockForrest(function ($mock) use ($user, $query) {
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
+
+        $mock->shouldReceive('sobjects')->with('Lead', [
+            'method' => 'POST',
+            'body' => [
+                'BrokerGroupId__c' => $user->groups->first()->id,
+                'LoanType__c' => 'Asset Finance',
+                'Email' => 'aceventura@petdetective.test',
+                'FinanceForBusinessUse__c' => 'No',
+                'IndividualEmail__c' => 'aceventura@petdetective.test',
+                'FirstName' => 'Ace',
+                'LastName' => 'Ventura',
+                'MobilePhone' => '0400000000',
+                'IndividualFirstName__c' => 'Ace',
+                'IndividualLastName__c' => 'Ventura',
+                'IndividualMobilePhone__c' => '0400000000',
+                'LeadType__c' => 'Individual',
+                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'LeadSource' => 'Purchased',
+            ],
+        ])->once();
+    });
+
+    postJson(
+        uri: route('api.v2.client.embr.leads.create'),
+        data: [
+            'first_name' => 'Ace',
+            'last_name' => 'Ventura',
+            'mobile' => '0400 000 000',
+            'email' => 'aceventura@petdetective.test',
+            'city' => 'Netley',
+            'state' => 'South Australia',
+            'postcode' => '5037',
+            'employment_status' => 'Full Time',
+            'over_18_years' => true,
+            'australian_resident' => false,
+            'borrow_amount' => 50_000,
+            'credit_rating' => 'Poor',
+            'vehicle_make' => 'Chevrolet',
+            'vehicle_model' => 'Monte Carlo',
+            'submission_date' => '2024-03-18 16:11:00',
+            'submission_ip' => '127.0.0.1',
+            'broker_id' => $user->id,
+            'broker_group_id' => $user->groups->first()->id,
+        ],
+        headers: $this->authenticateAsGuest(null, Scope::SubmitLeads)
+    )->assertCreated();
+
+    assertDatabaseHas(Lead::class, [
+        'loan_type' => LoanType::assetFinance()->value,
+        'form' => Form::embr()->value,
+        'person_1_first_name' => 'Ace',
+        'person_1_last_name' => 'Ventura',
+        'person_1_mobile' => '0400000000',
+        'person_1_email' => 'aceventura@petdetective.test',
+        'person_1_address_1_suburb' => 'Netley',
+        'person_1_address_1_state' => 'South Australia',
+        'person_1_address_1_postcode' => '5037',
+        'purchase_1_make' => 'Chevrolet',
+        'purchase_1_model' => 'Monte Carlo',
+        'purchase_1_variant' => null,
+        'purchase_1_purchase_price' => '50000.00',
+        'notes' => <<<'NOTES'
+Credit Rating: Poor
+Over 18 Years: Yes
+Australian Resident: No
+Employment Status: Full Time
+Submission Date: 2024-03-18 16:11:00
+Submission Ip: 127.0.0.1
+NOTES,
+    ]);
+
+    assertDatabaseHas(Application::class, [
+        'owner_user_id' => $user->id,
+        'group_id' => $user->groups->first()->id,
+        'status' => ApplicationStatus::draft()->value,
+        'stage' => ApplicationStage::new()->value,
+    ]);
+
+    Str::createUuidsNormally();
+})->with([
+    'No users found' => [
+        [
+            'totalSize' => 0,
+            'done' => true,
+            'records' => [],
+        ],
+    ],
+    'No query response' => [
+        [],
+    ],
+    'Too many query results' => [
+        [
+            'totalSize' => 2,
+            'done' => true,
+            'records' => [
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZbxAAF',
+                    ],
+                    'Id' => '0059200000B4ZbxAAF',
+                ],
+                [
+                    'attributes' => [
+                        'type' => 'User',
+                        'url' => '/services/data/v61.0/sobjects/User/0059200000B4ZtestF',
+                    ],
+                    'Id' => '0059200000B4ZtestF',
+                ],
+            ],
+        ],
+    ],
+]);
