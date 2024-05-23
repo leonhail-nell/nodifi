@@ -1,9 +1,9 @@
-import { DeleteDialog, PageContainer, PageHeader, PageTitle } from '@/components';
-import { DateFormat } from '@/constants';
-import { useApplications, useArchiveApplication } from '@/hooks';
+import { DeleteDialog, PageContainer, PageHeader, PageTitle, PageTitleProps } from '@/components';
+import { DateFormat, NodifiIntegrations } from '@/constants';
+import { useApplications, useArchiveApplication, useEmbed } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EnumsApplicationsApplicationList } from '@/types/enums';
-import { Add, DeleteOutlineSharp } from '@mui/icons-material';
+import { Add, DeleteOutlineSharp, Settings } from '@mui/icons-material';
 import {
   Button,
   Table,
@@ -24,6 +24,9 @@ export const CommercialLendingIndex = () => {
   const [selectedApplication, setSelectedApplication] = useState<App.Data.Applications.ApplicationListData>();
 
   const { addNotification } = useNotifications();
+
+  const { embed } = useEmbed();
+
   const deleteApplication = useArchiveApplication();
 
   const { data, total, perPage, hasNextPage, hasPreviousPage } = useApplications(
@@ -61,7 +64,7 @@ export const CommercialLendingIndex = () => {
     window.location.href = `/v2/applications/${application}`;
   }, []);
 
-  const pageActions = useMemo(() => {
+  const pageActions: PageTitleProps['actions'] = useMemo(() => {
     return [
       {
         label: 'Credit Paper',
@@ -70,6 +73,14 @@ export const CommercialLendingIndex = () => {
       },
     ];
   }, []);
+
+  if (embed === NodifiIntegrations.mycrm && !pageActions.some((action) => action.label === 'Branding Settings')) {
+    pageActions.push({
+      label: 'Branding Settings',
+      icon: Settings,
+      onClick: () => (window.location.href = '/settings/group'),
+    });
+  }
 
   return (
     <PageContainer>

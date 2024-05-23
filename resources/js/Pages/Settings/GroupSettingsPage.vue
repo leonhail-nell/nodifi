@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { GroupLogo, GroupSelect, PageContainer, SettingsTabs } from '@/Components';
 import { Title } from '@/Components/Common/Page';
-import { useSharedData } from '@/Composables';
+import { useEmbed, useSharedData } from '@/Composables';
+import { NodifiIntegrations } from '@/Constants';
 import { UserSettingsPages } from '@/Constants/Settings';
 import { validHex } from '@/Rules/validHex';
 import { isLogo } from '@/Services/logo';
@@ -34,6 +35,7 @@ const props = defineProps<{
 const isLoading = ref(false);
 const selectedGroup = ref<App.Data.Groups.GroupListData>(props.group);
 const toast = useToast();
+const embed = useEmbed();
 
 onBeforeMount(() => {
   setColours(props.group);
@@ -243,19 +245,30 @@ function copyWidgetEmbed() {
 
   navigator.clipboard.writeText(props.widgetScript);
 }
+
+function onBack() {
+  window.location.href = route('inertia.credit-papers');
+}
 </script>
 
 <template>
   <Head title="Group Settings" />
 
   <PageContainer>
-    <Title page="Settings" sub-page="Group" />
+    <Title page="Settings" sub-page="Group">
+      <template #actions>
+        <Button class="!ml-auto" outline plain label="Back" @click="onBack" v-if="embed === NodifiIntegrations.mycrm" />
+      </template>
+    </Title>
 
-    <SettingsTabs :selected="UserSettingsPages.Group" />
+    <SettingsTabs :selected="UserSettingsPages.Group" v-if="embed !== NodifiIntegrations.mycrm" />
 
     <div class="mx-auto grid grid-cols-1 gap-y-6 divide-y divide-gray-100 md:grid-cols-4">
       <!-- SELECT A GROUP -->
-      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div
+        class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8"
+        v-if="embed !== NodifiIntegrations.mycrm"
+      >
         <div>
           <h2 class="text-base font-semibold leading-7 text-black">Select Group</h2>
           <p class="mt-1 text-sm leading-6 text-gray-400">
@@ -268,7 +281,12 @@ function copyWidgetEmbed() {
             Currently selected group: <span id="groupSettingsSelectedGroup">{{ group.name }}</span>
           </div>
           <div class="mb-2 text-sm font-medium leading-6 text-gray-900">Select a different group:</div>
-          <GroupSelect id="groupSettingsSelectGroupInput" v-model="selectedGroup" @update:model-value="onSelectGroup" />
+          <GroupSelect
+            id="groupSettingsSelectGroupInput"
+            v-model="selectedGroup"
+            @update:model-value="onSelectGroup"
+            v-if="embed !== NodifiIntegrations.mycrm"
+          />
         </div>
       </div>
 
@@ -527,7 +545,10 @@ function copyWidgetEmbed() {
       </div>
 
       <!-- WIDGET SETTINGS -->
-      <div class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div
+        class="col-span-4 grid max-w-7xl grid-cols-1 gap-x-8 gap-y-6 px-4 py-12 sm:px-6 md:grid-cols-3 lg:px-8"
+        v-if="embed !== NodifiIntegrations.mycrm"
+      >
         <div>
           <h2 class="text-base font-semibold leading-7 text-black">Widget Settings</h2>
           <p class="mt-1 text-sm leading-6 text-gray-400">
