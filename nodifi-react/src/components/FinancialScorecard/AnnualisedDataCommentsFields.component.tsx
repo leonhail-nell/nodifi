@@ -118,7 +118,7 @@ export const AnnualisedDataCommentsFields = ({ currentPeriodIndex }: { currentPe
           <Stack>
             <Typography variant="body2">Terms of trade Creditors</Typography>
             <Typography variant="small">
-              Average term (days) negotiated with business suppliers. Include insights sush as largest client, range or
+              Average term (days) negotiated with business suppliers. Include insights such as largest client, range or
               terms negotiated and whether any changes are expected changes in the next 12 months.
             </Typography>
           </Stack>

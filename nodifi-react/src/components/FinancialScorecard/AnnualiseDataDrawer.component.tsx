@@ -3,16 +3,43 @@ import { useAnnualiseFinancialScorecard, useDebounce } from '@/hooks';
 import { FinancialScorecardFormSchemaType, PeriodFormSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { RestoreOutlined } from '@mui/icons-material';
-import { Button, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField, Typography } from '@mui/material';
-import { useEffect, useState } from 'react';
+import {
+  IconButton,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+  Tooltip,
+  Typography,
+} from '@mui/material';
+import { Dispatch, SetStateAction, memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
+
+type ScorecardFormState = [
+  { input: FinancialScorecardFormSchemaType } | undefined,
+  Dispatch<SetStateAction<{ input: FinancialScorecardFormSchemaType } | undefined>>,
+];
 
 export interface AnnualisedDataDrawerProps {
   isOpen: boolean;
   onClose: () => void;
   currentPeriodIndex: number;
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
+  currentFormState?: ScorecardFormState;
 }
+
+const ResetAnnualisedButton = memo(({ onClick }: { onClick: () => void }) => {
+  return (
+    <Tooltip title={'Reset Annualised'}>
+      <IconButton onClick={onClick}>
+        <RestoreOutlined color={'primary'} />
+      </IconButton>
+    </Tooltip>
+  );
+});
 
 export const transformResponse = (
   data: App.Calculators.FinancialScorecards.Data.Period
@@ -38,58 +65,83 @@ export const AnnualiseDataDrawer = ({
   onClose,
   currentPeriodIndex,
   scorecardData,
+  currentFormState,
 }: AnnualisedDataDrawerProps) => {
-  const [formState, setFormState] = useState<{ input: FinancialScorecardFormSchemaType }>();
+  const [formState, setFormState] = currentFormState ?? [];
+  const [initialAnnualised, setInitialAnnualisedState] = useState<Partial<PeriodFormSchemaType>>();
+  const debounceFormState = useDebounce(formState, 200);
 
-  const debouncedFormState = useDebounce(formState, 100);
+  const { data, isFetchedAfterMount } = useAnnualiseFinancialScorecard(
+    debounceFormState?.input?.periods?.[currentPeriodIndex],
+    isOpen
+  );
 
   const {
     register,
     control,
-    handleSubmit,
     watch,
     setValue,
     getValues,
-    resetField,
-    formState: { errors, dirtyFields },
+    handleSubmit,
+    formState: { errors },
   } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
-  const { data } = useAnnualiseFinancialScorecard(debouncedFormState?.input?.periods?.[currentPeriodIndex], isOpen);
+  const resetForm = useCallback(() => {
+    setValue(`input.periods.${currentPeriodIndex}.annualised`, initialAnnualised?.annualised);
+    console.log('resetForm', initialAnnualised);
+    setInitialAnnualisedState(undefined);
+    onClose();
+  }, [currentPeriodIndex, initialAnnualised, onClose, setValue]);
+
+  const initialiseForm: boolean = useMemo(
+    () => !!data && isFetchedAfterMount && !initialAnnualised,
+    [data, initialAnnualised, isFetchedAfterMount]
+  );
 
   const watchAnnualised = watch(`input.periods.${currentPeriodIndex}.annualised`);
 
   useEffect(() => {
-    if (data) {
+    if (!isOpen) return;
+
+    if (initialiseForm) {
+      const annualisedResponse = transformResponse(data!);
+
       setValue(`input.periods.${currentPeriodIndex}.annualised`, {
         ...getValues(`input.periods.${currentPeriodIndex}`),
-        ...transformResponse(data),
+        ...annualisedResponse,
       });
+      setInitialAnnualisedState(transformResponse(data!));
+      return;
     }
 
-    const formWatch = watch(() => {
+    const formWatch = watch((_, { name }) => {
+      if (!name?.includes('annualised')) return;
+
       handleSubmit((values) => {
-        setFormState(values);
+        setFormState?.(values);
       })();
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit, data, currentPeriodIndex, setValue, getValues]);
+  }, [currentPeriodIndex, data, getValues, handleSubmit, initialiseForm, isOpen, setFormState, setValue, watch]);
 
   return (
     <BaseDrawer
       data-test-id={'annualised-data-drawer'}
       open={isOpen}
       title="Annualise Data"
-      onClose={onClose}
+      onClose={resetForm}
       primaryAction={{
         text: 'Save Annualised Data',
         onClick: () => {
           setValue(`input.periods.${currentPeriodIndex}`, {
             ...getValues(`input.periods.${currentPeriodIndex}`),
             ...watchAnnualised,
+            annualisationCommentary: getValues(`input.periods.${currentPeriodIndex}.annualisationCommentary`),
             dataType: 'Annualised',
           });
-          onClose();
+
+          resetForm();
         },
       }}
       PaperProps={{ sx: { width: '80%' } }}
@@ -203,12 +255,15 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell width={40}>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.operatingRevenue && (
-                    <Button
-                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.operatingRevenue`)}
-                    >
-                      <RestoreOutlined />
-                    </Button>
+                  {initialAnnualised && watchAnnualised?.operatingRevenue !== initialAnnualised.operatingRevenue && (
+                    <ResetAnnualisedButton
+                      onClick={() =>
+                        setValue(
+                          `input.periods.${currentPeriodIndex}.annualised.operatingRevenue`,
+                          initialAnnualised?.operatingRevenue ?? ''
+                        )
+                      }
+                    />
                   )}
                 </TableCell>
               </TableRow>
@@ -256,12 +311,15 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell width={40}>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.costOfGoodsSold && (
-                    <Button
-                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.costOfGoodsSold`)}
-                    >
-                      <RestoreOutlined />
-                    </Button>
+                  {initialAnnualised && watchAnnualised?.costOfGoodsSold !== initialAnnualised.costOfGoodsSold && (
+                    <ResetAnnualisedButton
+                      onClick={() =>
+                        setValue(
+                          `input.periods.${currentPeriodIndex}.annualised.costOfGoodsSold`,
+                          initialAnnualised?.costOfGoodsSold ?? ''
+                        )
+                      }
+                    />
                   )}
                 </TableCell>
               </TableRow>
@@ -321,13 +379,17 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell width={40}>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.netProfitBeforeTax && (
-                    <Button
-                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.netProfitBeforeTax`)}
-                    >
-                      <RestoreOutlined />
-                    </Button>
-                  )}
+                  {initialAnnualised &&
+                    watchAnnualised?.netProfitBeforeTax !== initialAnnualised.netProfitBeforeTax && (
+                      <ResetAnnualisedButton
+                        onClick={() =>
+                          setValue(
+                            `input.periods.${currentPeriodIndex}.annualised.netProfitBeforeTax`,
+                            initialAnnualised?.netProfitBeforeTax ?? ''
+                          )
+                        }
+                      />
+                    )}
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -381,10 +443,15 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.taxPaid && (
-                    <Button onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.taxPaid`)}>
-                      <RestoreOutlined />
-                    </Button>
+                  {initialAnnualised && watchAnnualised?.taxPaid !== initialAnnualised.taxPaid && (
+                    <ResetAnnualisedButton
+                      onClick={() =>
+                        setValue(
+                          `input.periods.${currentPeriodIndex}.annualised.taxPaid`,
+                          initialAnnualised?.taxPaid ?? ''
+                        )
+                      }
+                    />
                   )}
                 </TableCell>
               </TableRow>
@@ -444,10 +511,15 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.interestPaid && (
-                    <Button onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.interestPaid`)}>
-                      <RestoreOutlined />
-                    </Button>
+                  {initialAnnualised && watchAnnualised?.interestPaid !== initialAnnualised.interestPaid && (
+                    <ResetAnnualisedButton
+                      onClick={() =>
+                        setValue(
+                          `input.periods.${currentPeriodIndex}.annualised.interestPaid`,
+                          initialAnnualised?.interestPaid ?? ''
+                        )
+                      }
+                    />
                   )}
                 </TableCell>
               </TableRow>
@@ -495,13 +567,17 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.depreciationAmount && (
-                    <Button
-                      onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.depreciationAmount`)}
-                    >
-                      <RestoreOutlined />
-                    </Button>
-                  )}
+                  {initialAnnualised &&
+                    watchAnnualised?.depreciationAmount !== initialAnnualised.depreciationAmount && (
+                      <ResetAnnualisedButton
+                        onClick={() =>
+                          setValue(
+                            `input.periods.${currentPeriodIndex}.annualised.depreciationAmount`,
+                            initialAnnualised?.depreciationAmount ?? ''
+                          )
+                        }
+                      />
+                    )}
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -548,15 +624,18 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.totalIncomeExpenseAdjustments && (
-                    <Button
-                      onClick={() =>
-                        resetField(`input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`)
-                      }
-                    >
-                      <RestoreOutlined />
-                    </Button>
-                  )}
+                  {initialAnnualised &&
+                    watchAnnualised?.totalIncomeExpenseAdjustments !==
+                      initialAnnualised?.totalIncomeExpenseAdjustments && (
+                      <ResetAnnualisedButton
+                        onClick={() =>
+                          setValue(
+                            `input.periods.${currentPeriodIndex}.annualised.totalIncomeExpenseAdjustments`,
+                            initialAnnualised?.totalIncomeExpenseAdjustments ?? ''
+                          )
+                        }
+                      />
+                    )}
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -605,15 +684,17 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.ownersSalaryAdjustments && (
-                    <Button
-                      onClick={() =>
-                        resetField(`input.periods.${currentPeriodIndex}.annualised.ownersSalaryAdjustments`)
-                      }
-                    >
-                      <RestoreOutlined />
-                    </Button>
-                  )}
+                  {initialAnnualised &&
+                    watchAnnualised?.ownersSalaryAdjustments !== initialAnnualised.ownersSalaryAdjustments && (
+                      <ResetAnnualisedButton
+                        onClick={() =>
+                          setValue(
+                            `input.periods.${currentPeriodIndex}.annualised.ownersSalaryAdjustments`,
+                            initialAnnualised?.ownersSalaryAdjustments ?? ''
+                          )
+                        }
+                      />
+                    )}
                 </TableCell>
               </TableRow>
               <TableRow>
@@ -660,10 +741,15 @@ export const AnnualiseDataDrawer = ({
                   />
                 </TableCell>
                 <TableCell>
-                  {dirtyFields.input?.periods?.[currentPeriodIndex]?.annualised?.dividends && (
-                    <Button onClick={() => resetField(`input.periods.${currentPeriodIndex}.annualised.dividends`)}>
-                      <RestoreOutlined />
-                    </Button>
+                  {initialAnnualised && watchAnnualised?.dividends !== initialAnnualised.dividends && (
+                    <ResetAnnualisedButton
+                      onClick={() =>
+                        setValue(
+                          `input.periods.${currentPeriodIndex}.annualised.dividends`,
+                          initialAnnualised?.dividends ?? ''
+                        )
+                      }
+                    />
                   )}
                 </TableCell>
               </TableRow>

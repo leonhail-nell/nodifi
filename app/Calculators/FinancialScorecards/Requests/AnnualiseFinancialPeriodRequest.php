@@ -9,6 +9,7 @@ use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class AnnualiseFinancialPeriodRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -28,8 +29,7 @@ class AnnualiseFinancialPeriodRequest extends FormRequest implements HasOpenApiS
             ],
             'dataType' => [
                 'required',
-                Rule::enum(DataType::class),
-                Rule::in(DataType::Interim->value),
+                Rule::enum(DataType::class)->only([DataType::Interim, DataType::Annualised]),
             ],
             'numberOfMonths' => [
                 'required',
@@ -81,5 +81,21 @@ class AnnualiseFinancialPeriodRequest extends FormRequest implements HasOpenApiS
                 'min:0',
             ],
         ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                if ($this->alreadyAnnualised()) {
+                    $validator->errors()->forget('numberOfMonths');
+                }
+            },
+        ];
+    }
+
+    private function alreadyAnnualised(): bool
+    {
+        return $this->dataType === DataType::Annualised->value && $this->numberOfMonths === '12';
     }
 }

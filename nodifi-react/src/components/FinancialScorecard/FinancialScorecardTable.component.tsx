@@ -6,7 +6,7 @@ import {
   MaskedNumberField,
 } from '@/components';
 import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { UseModalReturn, useModal } from '@/hooks';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
@@ -30,13 +30,15 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 export interface FinancialScorecardTableProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
+  annualisedDrawerMethods: UseModalReturn;
 }
 
-export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTableProps) => {
+export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods }: FinancialScorecardTableProps) => {
   const [currentPeriodIndex, setCurrentPeriodIndex] = useState<number>(0);
+  const currentFormState = useState<{ input: FinancialScorecardFormSchemaType }>();
+  const [, setCurrentState] = currentFormState;
 
   const {
-    watch,
     control,
     getValues,
     setValue,
@@ -44,20 +46,17 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
   } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
   const [setCommentsOpen, closeComments, isCommentsOpen] = useModal(Modal.FinancialScorecardComments);
-  const [setAnnualiseDataOpen, closeAnnualiseData, isAnnualiseDataOpen] = useModal(
-    Modal.FinancialScorecardAnnualiseData
-  );
+  const [setAnnualiseDataOpen, closeAnnualiseData, isAnnualiseDataOpen] = annualisedDrawerMethods;
 
   const periods = getValues('input.periods');
 
-  const allPeriods = watch('input.periods');
-
   const handleAnnualiseDataDrawerOpen = useCallback(
     (index: number) => {
+      setCurrentState(getValues());
       setCurrentPeriodIndex(index);
       setAnnualiseDataOpen();
     },
-    [setAnnualiseDataOpen]
+    [getValues, setAnnualiseDataOpen, setCurrentState]
   );
 
   const handleCommentsOpen = useCallback(
@@ -69,8 +68,9 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
   );
 
   const handleAnnualiseDataDrawerClose = useCallback(() => {
+    setCurrentState(undefined);
     closeAnnualiseData();
-  }, [closeAnnualiseData]);
+  }, [closeAnnualiseData, setCurrentState]);
 
   return (
     <>
@@ -124,6 +124,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
                           options={Object.values(CalculatorsFinancialScorecardsEnumsDataType).filter(
                             (type) => type !== CalculatorsFinancialScorecardsEnumsDataType.Annualised
                           )}
+                          disableClearable
                           renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                         />
                       )}
@@ -138,7 +139,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
             <TableCell>Number of Months</TableCell>
             {periods.map((_, index) => (
               <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-                {allPeriods?.[index]?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Interim ? (
+                {periods?.[index]?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Interim ? (
                   <Stack direction={'row'} spacing={2} justifyContent={'center'}>
                     <FieldWrapper
                       fieldId={`input.periods.${index}.numberOfMonths`}
@@ -793,12 +794,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
               {periods.map((period, index) =>
                 period.dataType === CalculatorsFinancialScorecardsEnumsDataType.Annualised ? (
                   <TableCell key={`total-existing-lending-${index}`} width={DEFAULT_COLUMN_WIDTH} align="right">
-                    <Button
-                      variant="contained"
-                      onClick={() => handleCommentsOpen(index)}
-                      fullWidth
-                      sx={{ maxWidth: 256 }}
-                    >
+                    <Button variant="light" onClick={() => handleCommentsOpen(index)} fullWidth sx={{ maxWidth: 256 }}>
                       Comments
                     </Button>
                   </TableCell>
@@ -822,6 +818,7 @@ export const FinancialScorecardTable = ({ scorecardData }: FinancialScorecardTab
         onClose={handleAnnualiseDataDrawerClose}
         currentPeriodIndex={currentPeriodIndex}
         scorecardData={scorecardData}
+        currentFormState={currentFormState}
       />
     </>
   );

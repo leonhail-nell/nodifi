@@ -17,16 +17,13 @@ export const AnnualisedDataCommentsDrawer = ({
       data-testid={'annualised-commentary-drawer'}
       open={isOpen}
       title={'Annualised Data Commentary'}
-      onClose={() => onClose()}
+      onClose={onClose}
       primaryAction={{
         text: 'Close',
         buttonProps: {
           variant: 'light',
         },
-        onClick: () => {
-          // TODO: implement save comments
-          onClose();
-        },
+        onClick: onClose,
       }}
     >
       <Stack spacing={2}>

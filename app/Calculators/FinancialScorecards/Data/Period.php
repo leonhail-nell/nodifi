@@ -64,8 +64,12 @@ class Period extends Data
 
     public function annualise(bool $forAggregation = false): static
     {
+        if ($this->alreadyAnnualised()) {
+            return $this;
+        }
+
         throw_unless(
-            $this->dataType === DataType::Interim || $forAggregation,
+            $forAggregation || $this->dataType === DataType::Interim,
             new InvalidArgumentException("{$this->dataType->value} cannot be annualised.")
         );
 
@@ -168,5 +172,10 @@ class Period extends Data
     private function toAnnual(Money $value): Money
     {
         return $value->toRational()->dividedBy($this->numberOfMonths)->multipliedBy(12)->toMoney();
+    }
+
+    private function alreadyAnnualised(): bool
+    {
+        return $this->isAnnualised() && $this->numberOfMonths === '12';
     }
 }

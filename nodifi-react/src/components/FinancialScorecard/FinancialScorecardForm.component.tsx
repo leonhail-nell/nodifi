@@ -1,5 +1,6 @@
 import { FinancialScorecardDescription, FinancialScorecardReadOnly, FinancialScorecardTable } from '@/components';
-import { useDebounce, useFinancialScorecard } from '@/hooks';
+import { Modal } from '@/constants';
+import { useDebounce, useFinancialScorecard, useModal } from '@/hooks';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
@@ -13,17 +14,24 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
 
   const { watch, handleSubmit } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
+  const annualisedModal = useModal(Modal.FinancialScorecardAnnualiseData);
+  const drawerOpen = annualisedModal[2];
+
   const { data } = useFinancialScorecard(debouncedFormState);
 
   useEffect(() => {
-    const formWatch = watch(() => {
+    if (drawerOpen) return;
+
+    const formWatch = watch((_, { type }) => {
+      if (type !== 'change') return;
+
       handleSubmit((values) => {
         setFormState(values);
       })();
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit]);
+  }, [watch, handleSubmit, drawerOpen]);
 
   return (
     <>
@@ -32,7 +40,7 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
       ) : (
         <Stack spacing={2}>
           <FinancialScorecardDescription />
-          <FinancialScorecardTable scorecardData={data} />
+          <FinancialScorecardTable scorecardData={data} annualisedDrawerMethods={annualisedModal} />
         </Stack>
       )}
     </>

@@ -41,6 +41,42 @@ describe(AnnualiseFinancialPeriodController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)->toHaveDataStructure(Period::class));
     });
 
+    it('returns manually overridden annualised output', function () {
+        Passport::actingAs($this->resolveActor('user'));
+
+        postJson(route('api.v2.calculators.annualise-financial-period'), [
+            'year' => '2024',
+            'dataType' => DataType::Annualised->value,
+            'numberOfMonths' => '12',
+            'operatingRevenue' => 200_000,
+            'costOfGoodsSold' => 70_000,
+            'taxPaid' => 25_000,
+            'netProfitBeforeTax' => 90_000,
+            'interestPaid' => 100,
+            'depreciationAmount' => 8_000,
+            'totalIncomeExpenseAdjustments' => 12_000,
+            'ownersSalaryAdjustments' => 30_000,
+            'dividends' => 5_000,
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Period::class)
+                ->and($response->json())
+                ->operatingRevenue->value->toEqual(200_000)
+                ->costOfGoodsSold->value->toEqual(70_000)
+                ->taxPaid->value->toEqual(25_000)
+                ->netProfitBeforeTax->value->toEqual(90_000)
+                ->interestPaid->value->toEqual(100)
+                ->depreciationAmount->value->toEqual(8_000)
+                ->totalIncomeExpenseAdjustments->value->toEqual(12_000)
+                ->ownersSalaryAdjustments->value->toEqual(30_000)
+                ->dividends->value->toEqual(5_000)
+                ->ebitdao->value->toEqual(140_100)
+                ->netProfitAfterTax->value->toEqual(65_000)
+                ->grossMargin->value->toEqual(130_000)
+            );
+    });
+
     it('validates financial calculator input data', function ($payload, $fields) {
         test()->travelTo('2024-04-09 15:45:00');
 
@@ -71,7 +107,7 @@ describe(AnnualiseFinancialPeriodController::class, function () {
             [
                 'year' => '2023',
                 'dataType' => DataType::Interim->value,
-                'numberOfMonths' => '12',
+                'numberOfMonths' => '13',
                 'operatingRevenue' => 100_000,
                 'costOfGoodsSold' => 40_000,
                 'taxPaid' => 15_000,

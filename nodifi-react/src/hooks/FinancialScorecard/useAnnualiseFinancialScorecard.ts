@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { PeriodFormSchemaType } from '@/schemas';
+import { removeNonNumeric } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
 const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
@@ -7,15 +8,15 @@ const transformAnnualisedData = (data?: PeriodFormSchemaType) => {
     year: data?.year,
     dataType: data?.dataType,
     numberOfMonths: data?.numberOfMonths,
-    operatingRevenue: data?.operatingRevenue,
-    costOfGoodsSold: data?.costOfGoodsSold,
-    netProfitBeforeTax: data?.netProfitBeforeTax,
-    taxPaid: data?.taxPaid,
-    interestPaid: data?.interestPaid,
-    depreciationAmount: data?.depreciationAmount,
-    totalIncomeExpenseAdjustments: data?.totalIncomeExpenseAdjustments,
-    ownersSalaryAdjustments: data?.ownersSalaryAdjustments,
-    dividends: data?.dividends,
+    operatingRevenue: removeNonNumeric(data?.operatingRevenue || '0'),
+    costOfGoodsSold: removeNonNumeric(data?.costOfGoodsSold || '0'),
+    netProfitBeforeTax: removeNonNumeric(data?.netProfitBeforeTax || '0'),
+    taxPaid: removeNonNumeric(data?.taxPaid || '0'),
+    interestPaid: removeNonNumeric(data?.interestPaid || '0'),
+    depreciationAmount: removeNonNumeric(data?.depreciationAmount || '0'),
+    totalIncomeExpenseAdjustments: removeNonNumeric(data?.totalIncomeExpenseAdjustments || '0'),
+    ownersSalaryAdjustments: removeNonNumeric(data?.ownersSalaryAdjustments || '0'),
+    dividends: removeNonNumeric(data?.dividends || '0'),
   };
 };
 
@@ -23,8 +24,11 @@ export const useAnnualiseFinancialScorecard = (data?: PeriodFormSchemaType, isOp
   const { client } = useHttpClientContext();
 
   return useQuery<App.Calculators.FinancialScorecards.Data.Period>({
-    queryKey: ['getFinancialScorecard'],
-    queryFn: () => client.post('calculators/financial-scorecard/annualise', { ...transformAnnualisedData(data) }),
+    queryKey: ['useAnnualiseFinancialScorecard', data],
+    queryFn: () =>
+      client.post('calculators/financial-scorecard/annualise', {
+        ...transformAnnualisedData(data?.annualised?.dataType === 'Annualised' ? data?.annualised : data),
+      }),
     enabled: !!isOpen && !!data?.dataType && data?.operatingRevenue !== '0',
     keepPreviousData: true,
   });

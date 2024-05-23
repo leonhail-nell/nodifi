@@ -246,8 +246,27 @@ describe('Financial Scorecard calculator', function () {
             ->ebitdao->toEqual(Money::make(440_000));
     });
 
-    it('only allows annualising interim periods', function () {
+    it('can update an already annualised period', function () {
+        expect(period('2024', DataType::Annualised, '12')->annualise())
+            ->numberOfMonths->toBe('12')
+            ->operatingRevenue->toEqual(Money::make(100_000))
+            ->costOfGoodsSold->toEqual(Money::make(40_000))
+            ->grossMargin->toEqual(Money::make(60_000))
+            ->netProfitBeforeTax->toEqual(Money::make(60_000))
+            ->netProfitAfterTax->toEqual(Money::make(45_000))
+            ->interestPaid->toEqual(Money::make(0))
+            ->depreciationAmount->toEqual(Money::make(8_000))
+            ->totalIncomeExpenseAdjustments->toEqual(Money::make(12_000))
+            ->ownersSalaryAdjustments->toEqual(Money::make(30_000))
+            ->ebitdao->toEqual(Money::make(110_000));
+    });
+
+    it('only allows annualising interim or pre-annualised periods', function () {
         period('2024', DataType::Draft, '3')->annualise();
+    })->throws(InvalidArgumentException::class);
+
+    it('only allows overriding annualised periods if the months are set correctly', function () {
+        period('2024', DataType::Annualised, '3')->annualise();
     })->throws(InvalidArgumentException::class);
 
     it('allows annualisation commentary when data type is annualised', function () {
