@@ -12,7 +12,7 @@ class ProcessBoxSignWebhook extends SpatieProcessWebhookJob
 {
     public function handle()
     {
-        $signRequestId = data_get($this->webhookCall->payload, 'additional_info.sign_request_id');
+        $signRequestId = (int) data_get($this->webhookCall->payload, 'additional_info.sign_request_id');
 
         Tenant::each(fn (Tenant $tenant) => $tenant->run(fn () => MarkPrivacyAsSigned::dispatch($signRequestId)));
     }
