@@ -12,6 +12,7 @@ class Factory extends BaseFactory<App.ApplicationForms.Enquiry.Data.Responses.En
       initialRequirements: faker.lorem.paragraph(),
       customerBackground: faker.lorem.paragraph(),
       businessStrategy: faker.lorem.paragraph(),
+      managementExperience: faker.lorem.paragraph(),
       numberOfEmployees: null,
       primaryBank: null,
       tenureWithBank: null,

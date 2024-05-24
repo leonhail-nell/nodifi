@@ -9,7 +9,7 @@ use App\Models\Application\Application;
 use App\Models\Application\CreditPaper;
 use App\User;
 
-class CreateEmptyCreditPaper
+class CreateCreditPaper
 {
     public function __construct(
         private SyncReportData $syncReportData,
@@ -23,7 +23,7 @@ class CreateEmptyCreditPaper
         $creditPaper = tap(
             CreditPaper::make([
                 'name' => '',
-                'report_data' => CreditPaperReportData::from(),
+                'report_data' => CreditPaperReportData::fromCommercialEnquiry($application?->commercialEnquiry),
             ])
                 ->application()->associate($application)
                 ->user()->associate($user)

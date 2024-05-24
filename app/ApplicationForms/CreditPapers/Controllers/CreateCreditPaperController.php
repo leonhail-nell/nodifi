@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\CreditPapers\Controllers;
 
-use App\ApplicationForms\CreditPapers\Actions\CreateEmptyCreditPaper;
+use App\ApplicationForms\CreditPapers\Actions\CreateCreditPaper;
 use App\ApplicationForms\CreditPapers\Data\Responses\CreditPaperData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
@@ -22,7 +22,7 @@ class CreateCreditPaperController
     public function __invoke(
         Request $request,
         Application $application,
-        CreateEmptyCreditPaper $createCreditPaper,
+        CreateCreditPaper $createCreditPaper,
     ) {
         return CreditPaperData::from($createCreditPaper(
             application: $application,

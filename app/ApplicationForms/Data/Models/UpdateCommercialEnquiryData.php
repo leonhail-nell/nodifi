@@ -16,6 +16,7 @@ class UpdateCommercialEnquiryData extends Data
         public Optional|string|null $initial_requirements,
         public Optional|string|null $customer_background,
         public Optional|string|null $business_strategy,
+        public Optional|string|null $management_experience,
         public Optional|int|null $number_of_employees,
         public Optional|string|null $primary_bank_id,
         public Optional|int|null $tenure_with_primary_bank,
@@ -34,6 +35,7 @@ class UpdateCommercialEnquiryData extends Data
             initial_requirements: $request->optional('questionBlock.initialRequirements'),
             customer_background: $request->optional('questionBlock.customerBackground'),
             business_strategy: $request->optional('questionBlock.businessStrategy'),
+            management_experience: $request->optional('questionBlock.managementExperience'),
             number_of_employees: $request->optional(
                 'questionBlock.numberOfEmployees',
                 fn ($value) => intval($value)

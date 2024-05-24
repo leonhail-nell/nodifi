@@ -27,6 +27,7 @@ describe('the update commercial enquiry action', function () {
                 'initialRequirements' => 'my cool requirements',
                 'customerBackground' => 'I have a shady background',
                 'businessStrategy' => 'Go for the win',
+                'managementExperience' => 'This guy is good',
                 'numberOfEmployees' => 25,
             ],
             'lendersBanking' => [
@@ -59,6 +60,7 @@ describe('the update commercial enquiry action', function () {
             ->initial_requirements->toBe('my cool requirements')
             ->customer_background->toBe('I have a shady background')
             ->business_strategy->toBe('Go for the win')
+            ->management_experience->toBe('This guy is good')
             ->number_of_employees->toBe(25)
             ->other_bank->toBe('My Cool Bank')
             ->other_lenders->toMatchArray(['My Other Lender'])
@@ -77,6 +79,7 @@ describe('the update commercial enquiry action', function () {
                 'initialRequirements' => 'my cool requirements',
                 'customerBackground' => 'I have a shady background',
                 'businessStrategy' => 'Go for the win',
+                'managementExperience' => '',
                 'numberOfEmployees' => 25,
             ],
             'lendersBanking' => [
@@ -109,6 +112,7 @@ describe('the update commercial enquiry action', function () {
             ->initial_requirements->toBe('my cool requirements')
             ->customer_background->toBe('I have a shady background')
             ->business_strategy->toBe('Go for the win')
+            ->management_experience->toBe('')
             ->number_of_employees->toBe(25)
             ->primary_bank_id->toBe((string) $lender->id)
             ->other_lenders->toMatchArray(['First Lender', 'Second Lender'])

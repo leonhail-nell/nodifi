@@ -19,7 +19,7 @@ export const QuestionnaireBlock = () => {
         <FieldWrapper
           data-testid={'questionnaire-initial-requirements'}
           fieldId={'initialRequirements'}
-          label={'Initial Requirements'}
+          label={'Purpose'}
           renderField={(error) => (
             <Controller
               control={control}
@@ -74,6 +74,31 @@ export const QuestionnaireBlock = () => {
             <Controller
               control={control}
               name={'questionBlock.businessStrategy'}
+              render={({ field: { onChange, onBlur, ref, ...field } }) => (
+                <TextEditorField
+                  {...field}
+                  ref={ref}
+                  error={error}
+                  editable={true}
+                  onChange={onChange}
+                  onBlur={onBlur}
+                  sx={(theme) => ({
+                    minHeight: theme.spacing(25),
+                  })}
+                />
+              )}
+            />
+          )}
+        />
+
+        <FieldWrapper
+          data-testid={'questionnaire-management-experience'}
+          fieldId={'managementExperience'}
+          label={'Management Experience'}
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'questionBlock.managementExperience'}
               render={({ field: { onChange, onBlur, ref, ...field } }) => (
                 <TextEditorField
                   {...field}

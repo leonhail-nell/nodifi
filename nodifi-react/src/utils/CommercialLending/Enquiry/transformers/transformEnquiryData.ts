@@ -18,6 +18,7 @@ export const transformEnquiryResponse = (
       initialRequirements: data.initialRequirements,
       customerBackground: data.customerBackground,
       businessStrategy: data.businessStrategy,
+      managementExperience: data.managementExperience,
       numberOfEmployees: data.numberOfEmployees?.toString() ?? '',
     },
   };

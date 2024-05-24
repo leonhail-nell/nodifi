@@ -23,7 +23,7 @@ export const CreditPaperDocumentSetup = () => {
 
       <Stack spacing={1}>
         <FormControlLabel
-          label={<Typography variant={'h6'}>Introduction</Typography>}
+          label={<Typography variant={'h6'}>Purpose</Typography>}
           control={<CheckboxField control={control} name={'documentSetup.introduction.enabled'} />}
         />
         {introduction && (

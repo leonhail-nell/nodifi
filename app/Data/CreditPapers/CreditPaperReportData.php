@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\CreditPapers;
 
 use App\Data\Data;
+use App\Models\Application\CommercialEnquiry;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 
@@ -27,19 +28,19 @@ class CreditPaperReportData extends Data
     ) {
     }
 
-    public static function fromNothing(): self
+    public static function fromCommercialEnquiry(?CommercialEnquiry $commercialEnquiry): self
     {
         return new static(
             introduction: new TextData(
-                text: '',
+                text: $commercialEnquiry?->initial_requirements ?: '',
                 enabled: true,
             ),
             businessBackground: new TextData(
-                text: '',
+                text: $commercialEnquiry?->customer_background ?: '',
                 enabled: true,
             ),
             managementExperience: new TextData(
-                text: '',
+                text: $commercialEnquiry?->management_experience ?: '',
                 enabled: true,
             ),
             structure: StructureData::from(),

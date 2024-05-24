@@ -8,7 +8,7 @@
         <li><a href="#toc-contents">Contents</a></li>
 
         @if($hasIntroduction)
-            <li><a href="#toc-introduction">Introduction</a></li>
+            <li><a href="#toc-introduction">Purpose</a></li>
         @endif
 
         <li><a href="#toc-client-overview">Client Overview</a></li>

@@ -57,6 +57,7 @@ describe('the get application enquiry endpoint', function () {
                     'initialRequirements' => 'my cool requirements',
                     'customerBackground' => 'I have a shady background',
                     'businessStrategy' => 'Go for the win',
+                    'managementExperience' => 'This guy is good',
                     'numberOfEmployees' => 25,
                 ],
                 'lendersBanking' => [
@@ -91,6 +92,7 @@ describe('the get application enquiry endpoint', function () {
                     ->initialRequirements->toBe('my cool requirements')
                     ->customerBackground->toBe('I have a shady background')
                     ->businessStrategy->toBe('Go for the win')
+                    ->managementExperience->toBe('This guy is good')
                     ->numberOfEmployees->toBe(25)
                     ->primaryBank->value->toBe((string) $this->primary->id)
                     ->financialConduct->toBe(ConductRating::Good->value)

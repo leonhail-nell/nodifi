@@ -35,6 +35,10 @@ class UpdateEnquiryRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 'string',
             ],
+            'questionBlock.managementExperience' => [
+                'nullable',
+                'string',
+            ],
             'questionBlock.numberOfEmployees' => [
                 'nullable',
                 'numeric',
