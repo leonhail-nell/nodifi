@@ -8,6 +8,7 @@ import ammf from '../../../public/assets/lender/img/lender-logo-ammf.png';
 import angle from '../../../public/assets/lender/img/lender-logo-angle.png';
 import anz from '../../../public/assets/lender/img/lender-logo-anz.png';
 import archfinance from '../../../public/assets/lender/img/lender-logo-archfinance.svg';
+import assetlinecapital from '../../../public/assets/lender/img/lender-logo-assetlinecapital.svg';
 import azora from '../../../public/assets/lender/img/lender-logo-azora.png';
 import azoraWhite from '../../../public/assets/lender/img/lender-logo-azora_white.png';
 import banjo from '../../../public/assets/lender/img/lender-logo-banjo.png';
@@ -37,7 +38,7 @@ import greenlight from '../../../public/assets/lender/img/lender-logo-greenlight
 import greenlightWhite from '../../../public/assets/lender/img/lender-logo-greenlight_white.png';
 import grow from '../../../public/assets/lender/img/lender-logo-grow.png';
 import ing from '../../../public/assets/lender/img/lender-logo-ing.svg';
-import judobank from '../../../public/assets/lender/img/lender-logo-judobank.png';
+import judobank from '../../../public/assets/lender/img/lender-logo-judobank.svg';
 import latitude from '../../../public/assets/lender/img/lender-logo-latitude.png';
 import latrobefinancial from '../../../public/assets/lender/img/lender-logo-latrobefinancial.svg';
 import liberty from '../../../public/assets/lender/img/lender-logo-liberty.png';
@@ -99,6 +100,7 @@ export const LenderLogos = {
   AMMF: ammf,
   ANZ: anz,
   'Arch Finance': archfinance,
+  'Assetline Capital': assetlinecapital,
   AZORA: azora,
   BANJO: banjo,
   'Bank of Melbourne': bankofmelbourne,
@@ -116,7 +118,7 @@ export const LenderLogos = {
   GROW: grow,
   ING: ing,
   Dynamoney: dynamoney,
-  'Judo Bank': judobank,
+  Judo: judobank,
   Latitude: latitude,
   'La Trobe Financial': latrobefinancial,
   Liberty: liberty,
@@ -141,8 +143,8 @@ export const LenderLogos = {
   SELFCO: selfco,
   SHIFT: shift,
   'Society One': societyone,
-  SUNCORP: suncorp,
-  THINKTANK: thinktank,
+  Suncorp: suncorp,
+  ThinkTank: thinktank,
   THORN: thornmoney,
   WESTPAC: westpac,
   WISR: wisr,
@@ -157,6 +159,7 @@ export const LenderLogosFromSlug: Record<string, string> = {
   ammf: ammf,
   anz: anz,
   archfinance: archfinance,
+  assetlinecapital: assetlinecapital,
   azora: azora,
   banjo: banjo,
   'bank-of-melbourne': bankofmelbourne,
