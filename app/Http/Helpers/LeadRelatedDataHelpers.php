@@ -20,6 +20,7 @@ class LeadRelatedDataHelpers
         'Plan' => 'LOAN MARKET - PLAN',
         'Fast' => 'LOAN MARKET - FAST',
         'Choice' => 'LOAN MARKET - CHCE',
+        'App' => 'LOAN MARKET - APPS',
     ];
 
     public static function getKindName($resource, $kindId)
