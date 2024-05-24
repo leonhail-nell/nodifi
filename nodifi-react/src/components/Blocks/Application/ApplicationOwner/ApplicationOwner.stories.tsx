@@ -1,27 +1,35 @@
 import {
   ApplicationOwner,
+  ApplicationOwnerForm,
   ApplicationOwnerManyGroups,
   ApplicationOwnerManyUsers,
   ApplicationOwnerOneGroup,
   ApplicationOwnerOneUser,
 } from '@/components';
-import { ApplicationOwnerSchemaType, applicationOwnerSchema } from '@/schemas';
+import { applicationOwnerSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
+import z from 'zod';
+
+const applicationOwnerStorySchema = z.object({
+  applicationOwner: applicationOwnerSchema,
+});
 
 const meta = {
-  title: 'Components/Blocks/New Application/Application Owner',
+  title: 'Components/Blocks/Application/Application Owner',
   component: ApplicationOwner,
   tags: ['components', 'autodocs', 'blocks'],
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<ApplicationOwnerSchemaType>({
-        resolver: zodResolver(applicationOwnerSchema),
+      const methods = useForm<ApplicationOwnerForm>({
+        resolver: zodResolver(applicationOwnerStorySchema),
         defaultValues: {
-          owner: undefined,
-          groupId: undefined,
-          ownerId: undefined,
+          applicationOwner: {
+            owner: '',
+            groupId: '',
+            ownerId: '',
+          },
         },
         mode: 'onChange',
       });

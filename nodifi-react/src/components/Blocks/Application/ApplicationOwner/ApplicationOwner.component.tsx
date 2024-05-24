@@ -5,6 +5,10 @@ import { Autocomplete, ListItem, ListItemText, Stack, TextField, ToggleButton, T
 import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
+export type ApplicationOwnerForm = {
+  applicationOwner: ApplicationOwnerSchemaType;
+};
+
 export const ApplicationOwner = ({
   fieldBreakpoints = { xs: 6 },
   otherUserFieldBreakpoints = { xs: 12 },
@@ -15,21 +19,21 @@ export const ApplicationOwner = ({
     watch,
     setValue,
     formState: { errors },
-  } = useFormContext<ApplicationOwnerSchemaType>();
+  } = useFormContext<{ applicationOwner: ApplicationOwnerSchemaType }>();
 
-  const owner = watch('owner');
+  const owner = watch('applicationOwner.owner');
   const hideComponent = !showGroups && !showUser;
 
   const handleOwnerChange = useCallback(
     (owner: string) => {
       if (owner === Owner.OtherUser) {
-        setValue('owner', Owner.OtherUser, { shouldValidate: true });
-        setValue('groupId', '');
-        setValue('ownerId', '');
+        setValue('applicationOwner.owner', Owner.OtherUser, { shouldValidate: true });
+        setValue('applicationOwner.groupId', '');
+        setValue('applicationOwner.ownerId', '');
       } else {
-        setValue('owner', Owner.Me, { shouldValidate: true });
-        setValue('groupId', defaultUserGroupId, { shouldValidate: true });
-        setValue('ownerId', defaultUserId, { shouldValidate: true });
+        setValue('applicationOwner.owner', Owner.Me, { shouldValidate: true });
+        setValue('applicationOwner.groupId', defaultUserGroupId, { shouldValidate: true });
+        setValue('applicationOwner.ownerId', defaultUserId, { shouldValidate: true });
       }
     },
     [setValue, defaultUserId, defaultUserGroupId]
@@ -46,10 +50,14 @@ export const ApplicationOwner = ({
             <FieldWrapper
               fieldId={'owner'}
               label={'Owner'}
-              error={!!errors?.owner}
-              errorMessage={errors?.owner?.message}
+              error={!!errors?.applicationOwner?.owner}
+              errorMessage={errors?.applicationOwner?.owner?.message}
               renderField={() => (
-                <ToggleButtonField name="owner" control={control} onChange={(_, value) => handleOwnerChange(value)}>
+                <ToggleButtonField
+                  name="applicationOwner.owner"
+                  control={control}
+                  onChange={(_, value) => handleOwnerChange(value)}
+                >
                   <ToggleButton value={Owner.Me} disabled={!canSelectSelf}>
                     {Owner.Me}
                   </ToggleButton>
@@ -64,12 +72,12 @@ export const ApplicationOwner = ({
             <FieldWrapper
               label="Group"
               fieldId="groupId"
-              error={!!errors?.groupId}
-              errorMessage={errors?.groupId?.message}
+              error={!!errors?.applicationOwner?.groupId}
+              errorMessage={errors?.applicationOwner?.groupId?.message}
               renderField={(error) => (
                 <Controller
                   control={control}
-                  name="groupId"
+                  name="applicationOwner.groupId"
                   render={({ field: { value, onChange } }) => (
                     <Autocomplete
                       isOptionEqualToValue={(option, value) => option.id === value.id}
@@ -105,12 +113,12 @@ export const ApplicationOwner = ({
             <FieldWrapper
               label="Other User"
               fieldId="ownerId"
-              error={!!errors?.ownerId}
-              errorMessage={errors?.ownerId?.message}
+              error={!!errors?.applicationOwner?.ownerId}
+              errorMessage={errors?.applicationOwner?.ownerId?.message}
               renderField={(error) => (
                 <Controller
                   control={control}
-                  name="ownerId"
+                  name="applicationOwner.ownerId"
                   render={({ field: { value, onChange } }) => (
                     <Autocomplete
                       isOptionEqualToValue={(option, value) => option.id === value.id}

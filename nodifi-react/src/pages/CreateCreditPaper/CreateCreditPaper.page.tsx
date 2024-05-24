@@ -9,7 +9,7 @@ import {
 } from '@/components';
 import { Owner } from '@/constants';
 import { useApplicationOwnerAccess, useCreateApplication } from '@/hooks';
-import { ApplicationOwnerSchemaType, applicationOwnerSchema } from '@/schemas';
+import { CreateCreditPaperSchemaType, createCreditPaperSchema } from '@/schemas';
 import { NodifiEnumValuesApplicationType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
@@ -20,19 +20,23 @@ export const CreateCreditPaper = () => {
   const applicationOwnerAccess = useApplicationOwnerAccess();
   const createCreditPaper = useCreateApplication();
 
-  const methods = useForm<ApplicationOwnerSchemaType>({
-    resolver: zodResolver(applicationOwnerSchema),
+  const methods = useForm<CreateCreditPaperSchemaType>({
+    resolver: zodResolver(createCreditPaperSchema),
     defaultValues: {
-      owner: undefined,
-      groupId: undefined,
-      ownerId: undefined,
+      applicationOwner: {
+        owner: undefined,
+        groupId: undefined,
+        ownerId: undefined,
+      },
     },
     ...(applicationOwnerAccess.isFetched
       ? {
           values: {
-            owner: applicationOwnerAccess.canSelectSelf ? Owner.Me : Owner.OtherUser,
-            groupId: applicationOwnerAccess.defaultUserGroupId,
-            ownerId: applicationOwnerAccess.defaultUserId,
+            applicationOwner: {
+              owner: applicationOwnerAccess.canSelectSelf ? Owner.Me : Owner.OtherUser,
+              groupId: applicationOwnerAccess.defaultUserGroupId,
+              ownerId: applicationOwnerAccess.defaultUserId,
+            },
           },
         }
       : null),
@@ -46,11 +50,11 @@ export const CreateCreditPaper = () => {
   }, []);
 
   const onCreate = useCallback(
-    (data: ApplicationOwnerSchemaType) => {
+    (data: CreateCreditPaperSchemaType) => {
       createCreditPaper.mutate(
         {
-          owner_user_id: data.ownerId,
-          group_id: data.groupId,
+          owner_user_id: data.applicationOwner.ownerId,
+          group_id: data.applicationOwner.groupId,
           template: NodifiEnumValuesApplicationType.CommercialLending,
         },
         {
@@ -72,19 +76,21 @@ export const CreateCreditPaper = () => {
   useEffect(() => {
     if (shouldSkip && createCreditPaper.isIdle) {
       onCreate({
-        owner: Owner.Me,
-        groupId: applicationOwnerAccess.defaultUserGroupId,
-        ownerId: applicationOwnerAccess.defaultUserId,
+        applicationOwner: {
+          owner: Owner.Me,
+          groupId: applicationOwnerAccess.defaultUserGroupId,
+          ownerId: applicationOwnerAccess.defaultUserId,
+        },
       });
     }
 
     if (applicationOwnerAccess.isFetched && !applicationOwnerAccess.showGroups) {
-      setValue('groupId', applicationOwnerAccess.defaultUserGroupId);
+      setValue('applicationOwner.groupId', applicationOwnerAccess.defaultUserGroupId);
     }
 
     if (applicationOwnerAccess.isFetched && !applicationOwnerAccess.showUser) {
-      setValue('ownerId', applicationOwnerAccess.defaultUserId);
-      setValue('owner', Owner.Me);
+      setValue('applicationOwner.ownerId', applicationOwnerAccess.defaultUserId);
+      setValue('applicationOwner.owner', Owner.Me);
     }
   }, [shouldSkip, onCreate, setValue, applicationOwnerAccess, createCreditPaper.isIdle]);
 

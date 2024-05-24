@@ -4,7 +4,7 @@ import z from 'zod';
 
 export const applicationOwnerSchema = z
   .object({
-    owner: z.nativeEnum(Owner),
+    owner: z.nativeEnum(Owner).or(z.literal('')),
     groupId: z.string(),
     ownerId: z.string(),
   })
