@@ -1,6 +1,8 @@
 import {
+  ColorInputField,
   CurrencyField,
   FieldWrapper,
+  FileInputField,
   IncrementorField,
   MonthYearField,
   PercentageField,
@@ -223,6 +225,34 @@ export const Default: Story = {
                 fieldId="id"
                 label="Incrementor Field"
                 renderField={() => <IncrementorField name={''} control={methods.control} />}
+              />
+            </Box>
+          </Box>
+
+          <Box border={1} borderColor={grey[300]} boxShadow={3}>
+            <Box bgcolor={grey[100]} padding={1}>
+              <Typography variant="body2">Color Input Field</Typography>
+            </Box>
+
+            <Box padding={1} maxWidth={300}>
+              <FieldWrapper
+                fieldId="id"
+                label="Color Input Field Field"
+                renderField={() => <ColorInputField value="#000000" />}
+              />
+            </Box>
+          </Box>
+
+          <Box border={1} borderColor={grey[300]} boxShadow={3}>
+            <Box bgcolor={grey[100]} padding={1}>
+              <Typography variant="body2">File Input Field</Typography>
+            </Box>
+
+            <Box padding={1} maxWidth={300}>
+              <FieldWrapper
+                fieldId="id"
+                label="File Input Field Field"
+                renderField={() => <FileInputField value={null} />}
               />
             </Box>
           </Box>

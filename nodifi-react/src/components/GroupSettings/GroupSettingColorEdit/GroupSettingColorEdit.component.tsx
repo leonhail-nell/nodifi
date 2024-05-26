@@ -1,12 +1,11 @@
-import { FieldWrapper, GroupSettingColorEditProps, LayoutGrid } from '@/components';
+import { ColorInputField, FieldWrapper, GroupSettingColorEditProps, LayoutGrid } from '@/components';
 import { GroupSettingColorEditSchemaType, groupSettingColorEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import RotateLeftIcon from '@mui/icons-material/RotateLeft';
 import { LoadingButton } from '@mui/lab';
 import { Stack } from '@mui/material';
-import { MuiColorInput } from 'mui-color-input';
 import { useMemo } from 'react';
-import { FormProvider, useForm } from 'react-hook-form';
+import { Controller, FormProvider, useForm } from 'react-hook-form';
 
 export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }: GroupSettingColorEditProps) => {
   const colorDefaultValues = useMemo(
@@ -26,13 +25,7 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
     mode: 'onChange',
   });
 
-  const { handleSubmit, setValue, watch } = methods;
-
-  const primaryColour = watch('primaryColour');
-  const secondaryColour = watch('secondaryColour');
-  const tertiaryColour = watch('tertiaryColour');
-  const sidebarColour = watch('sidebarColour');
-  const sidebarTextColour = watch('sidebarTextColour');
+  const { handleSubmit, control } = methods;
 
   return (
     <Stack spacing={3}>
@@ -42,10 +35,10 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
             fieldId="primaryColour"
             label="Primary"
             renderField={() => (
-              <MuiColorInput
-                format="hex"
-                value={primaryColour}
-                onChange={(value) => setValue('primaryColour', value)}
+              <Controller
+                name="primaryColour"
+                control={control}
+                render={({ field }) => <ColorInputField {...field} />}
               />
             )}
           />
@@ -53,10 +46,10 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
             fieldId="secondaryColour"
             label="Secondary"
             renderField={() => (
-              <MuiColorInput
-                format="hex"
-                value={secondaryColour}
-                onChange={(value) => setValue('secondaryColour', value)}
+              <Controller
+                name="secondaryColour"
+                control={control}
+                render={({ field }) => <ColorInputField {...field} />}
               />
             )}
           />
@@ -64,10 +57,10 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
             fieldId="tertiaryColour"
             label="Tertiary"
             renderField={() => (
-              <MuiColorInput
-                format="hex"
-                value={tertiaryColour}
-                onChange={(value) => setValue('tertiaryColour', value)}
+              <Controller
+                name="tertiaryColour"
+                control={control}
+                render={({ field }) => <ColorInputField {...field} />}
               />
             )}
           />
@@ -75,10 +68,10 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
             fieldId="sidebarColour"
             label="Sidebar Background"
             renderField={() => (
-              <MuiColorInput
-                format="hex"
-                value={sidebarColour}
-                onChange={(value) => setValue('sidebarColour', value)}
+              <Controller
+                name="sidebarColour"
+                control={control}
+                render={({ field }) => <ColorInputField {...field} />}
               />
             )}
           />
@@ -86,10 +79,10 @@ export const GroupSettingColorEdit = ({ theme, group, saving, onSave, onReset }:
             fieldId="sidebarTextColour"
             label="Sidebar Text"
             renderField={() => (
-              <MuiColorInput
-                format="hex"
-                value={sidebarTextColour}
-                onChange={(value) => setValue('sidebarTextColour', value)}
+              <Controller
+                name="sidebarTextColour"
+                control={control}
+                render={({ field }) => <ColorInputField {...field} />}
               />
             )}
           />

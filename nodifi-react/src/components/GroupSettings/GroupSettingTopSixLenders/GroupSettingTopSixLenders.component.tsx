@@ -93,6 +93,9 @@ export const GroupSettingTopSixLenders = ({
                 getOptionDisabled={getOptionDisabled}
                 value={selectedTopSixLenders}
                 getOptionLabel={(option) => option.name}
+                ChipProps={{
+                  size: 'small',
+                }}
                 renderOption={(props, option, { selected }) => (
                   <ListItem {...props} disablePadding>
                     <ListItemIcon>

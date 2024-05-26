@@ -100,3 +100,5 @@ export const PasswordRequiremets = <PasswordRequiremetTypes[]>[
     valid: () => false,
   },
 ];
+
+export const ColorInputFallbackColor = '#000000';

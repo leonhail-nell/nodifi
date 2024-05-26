@@ -1,10 +1,9 @@
-import { FieldWrapper } from '@/components';
+import { FieldWrapper, FileInputField } from '@/components';
 import { GroupLogoFallback, KeyOfGroupLogoFallback } from '@/constants';
 import { GroupSettingLogoEditSchemaType, groupSettingLogoEditSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoadingButton } from '@mui/lab';
 import { Box, Divider, FormLabel, Stack, Typography } from '@mui/material';
-import { MuiFileInput } from 'mui-file-input';
 import { useCallback, useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
@@ -96,12 +95,13 @@ export const GroupSettingLogoEdit = ({
               errorMessage={errors.logoName?.message}
               helpText={'Supported file types: PNG, JPG, SVG. Maximum file size: 512KB.'}
               renderField={(error) => (
-                <MuiFileInput
+                <FileInputField
                   fullWidth
                   placeholder={'Select File'}
                   value={file}
                   onChange={(file) => setFile(file)}
                   error={error}
+                  showFileSize
                 />
               )}
             />

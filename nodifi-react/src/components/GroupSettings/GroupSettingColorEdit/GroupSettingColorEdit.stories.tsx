@@ -31,7 +31,7 @@ export const Default: Story = {
     theme: ThemeData,
     group: GroupData,
     saving: false,
-    onSave: (data) => data,
+    onSave: (data) => console.log(data),
     onReset: () => true,
   },
 };

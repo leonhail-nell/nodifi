@@ -152,7 +152,7 @@ export const GroupSettingWidgetEdit = ({
               />
             )}
           />
-          {widgetScript ? <GroupSettingWidgetEditScript widgetScript={widgetScript} /> : null}
+          {widgetScript && ownerId ? <GroupSettingWidgetEditScript widgetScript={widgetScript} /> : null}
         </Stack>
       </FormProvider>
     </Stack>
