@@ -10,8 +10,7 @@ import { useFormContext } from 'react-hook-form';
 
 export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }: GenerateQuotePdfDrawerProps) {
   const [, closeGenerateQuotePdf, generateQuotePdfIsOpen] = useModal(Modal.QuoteResultsGenerateQuotePdf);
-  const generateIsMutating = useIsMutating({ mutationKey: ['generateQuotePdf'] });
-  const createIsMutating = useIsMutating({ mutationKey: ['createQuote'] });
+  const isMutating = useIsMutating();
   const [selectedLenders, setSelectedLenders] = useState<string[]>([]);
   const {
     formState: { errors },
@@ -22,22 +21,16 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
 
   const handleSave = useCallback(
     async (data?: QuoteFormSchemaType) => {
-      if (onSave) {
-        await onSave(selectedLenders, data?.templateDetails.name, id);
-      }
-      closeGenerateQuotePdf();
+      await onSave(selectedLenders, data?.templateDetails.name, id, data);
     },
-    [closeGenerateQuotePdf, onSave, id, selectedLenders]
+    [onSave, selectedLenders, id]
   );
 
   const handleClickSave = useCallback(async () => {
-    if (isSaved) {
-      handleSave();
-      return;
-    }
-
     await handleSubmit(handleSave)();
-  }, [handleSubmit, isSaved, handleSave]);
+
+    closeGenerateQuotePdf();
+  }, [handleSubmit, handleSave, closeGenerateQuotePdf]);
 
   const handleCancel = useCallback(() => {
     closeGenerateQuotePdf();
@@ -62,7 +55,7 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
         onClick: handleClickSave,
         buttonProps: {
           loadingPosition: 'start',
-          loading: !!generateIsMutating || !!createIsMutating,
+          loading: !!isMutating,
           startIcon: isSaved ? <Add /> : <SaveAsOutlined />,
         },
       }}
@@ -71,7 +64,7 @@ export function GenerateQuotePdfDrawer({ id, isSaved = false, results, onSave }:
         onClick: handleCancel,
         buttonProps: {
           variant: 'light',
-          disabled: !!generateIsMutating || !!createIsMutating,
+          disabled: !!isMutating,
         },
       }}
     >

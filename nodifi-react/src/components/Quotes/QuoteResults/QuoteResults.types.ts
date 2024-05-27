@@ -79,5 +79,5 @@ export interface GenerateQuotePdfDrawerProps {
   name?: string;
   isSaved: boolean;
   results?: App.Data.Quotes.ResultData[];
-  onSave: (lenders: string[], name?: string, id?: string) => Promise<void> | void;
+  onSave: (lenders: string[], name?: string, id?: string, data?: QuoteFormSchemaType) => Promise<void> | void;
 }

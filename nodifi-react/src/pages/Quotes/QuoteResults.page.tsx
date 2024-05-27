@@ -1,4 +1,4 @@
-import { PageContainer, QuoteResults } from '@/components';
+import { GenerateQuotePdfDrawerProps, PageContainer, QuoteResults } from '@/components';
 import { BrokerageMethods } from '@/constants';
 import { useCreateQuote, useEditQuote, useGenerateQuotePdf, useGetQuote, useRunQuote } from '@/hooks';
 import { QuoteFormSchemaType, quoteFormSchema } from '@/schemas';
@@ -75,26 +75,22 @@ export const QuoteResultsPage = () => {
     },
     mode: 'onChange',
   });
-  const { getValues } = methods;
 
-  const handleGeneratePdf = useCallback(
-    (lenders: string[]) => {
-      if (id) {
-        editQuote.mutate(
-          transformQuoteForMutation({
-            ...getValues(),
-            id: id,
-          }),
+  const handleGeneratePdf: GenerateQuotePdfDrawerProps['onSave'] = useCallback(
+    async (lenders: string[], _name, quoteId, data) => {
+      if (saved && quoteId) {
+        await generateQuotePdf.mutateAsync({ id: quoteId, lenders });
+      } else if (data && id) {
+        await editQuote.mutateAsync(transformQuoteForMutation({ ...data, id }));
+        await generateQuotePdf.mutateAsync(
+          { id, lenders },
           {
-            onSuccess: () => {
-              generateQuotePdf.mutate({ id, lenders });
-              setSaved(true);
-            },
+            onSuccess: () => setSaved(true),
           }
         );
       }
     },
-    [id, getValues, setSaved, editQuote, generateQuotePdf]
+    [id, saved, generateQuotePdf, editQuote]
   );
 
   const handleChange = useCallback(
