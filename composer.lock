@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "13adb5136f3da2b095f974d2bff3ff56",
+    "content-hash": "754ad6e757760e144cab9ec3bf57a4c4",
     "packages": [
         {
             "name": "archtechx/enums",
@@ -9022,6 +9022,47 @@
                 "source": "https://github.com/socialiteproviders/providers"
             },
             "time": "2023-12-12T01:59:17+00:00"
+        },
+        {
+            "name": "socialiteproviders/salesforce",
+            "version": "4.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/SocialiteProviders/SalesForce.git",
+                "reference": "1fb0583a806d1cc00c33ef1874417bb91bf0b453"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/SocialiteProviders/SalesForce/zipball/1fb0583a806d1cc00c33ef1874417bb91bf0b453",
+                "reference": "1fb0583a806d1cc00c33ef1874417bb91bf0b453",
+                "shasum": ""
+            },
+            "require": {
+                "ext-json": "*",
+                "php": "^7.2 || ^8.0",
+                "socialiteproviders/manager": "~4.0"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "SocialiteProviders\\SalesForce\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Andy Wendt",
+                    "email": "andy@awendt.com"
+                }
+            ],
+            "description": "SalesForce OAuth2 Provider for Laravel Socialite",
+            "support": {
+                "source": "https://github.com/SocialiteProviders/SalesForce/tree/4.1.0"
+            },
+            "time": "2020-12-01T23:10:59+00:00"
         },
         {
             "name": "spatie/array-to-xml",
@@ -19045,5 +19086,5 @@
     "platform-overrides": {
         "php": "8.2.8"
     },
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.6.0"
 }

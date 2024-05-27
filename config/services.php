@@ -100,6 +100,11 @@ return [
         'client_secret' => env('OKTA_CLIENT_SECRET'),
         'base_url' => env('OKTA_BASE_URL'),
     ],
+    'salesforce' => [
+        'client_id' => env('SALESFORCE_NODIFICRM_API_CLIENT_ID'),
+        'client_secret' => env('SALESFORCE_NODIFICRM_API_CLIENT_SECRET'),
+        'redirect' => env('SALESFORCE_NODIFICRM_CALLBACK_URL'),
+    ],
 
     /**
      * Lenders

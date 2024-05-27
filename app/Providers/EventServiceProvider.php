@@ -28,6 +28,7 @@ use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvi
 use Laravel\Passport\Events\AccessTokenCreated;
 use SocialiteProviders\Manager\SocialiteWasCalled;
 use SocialiteProviders\Okta\OktaExtendSocialite;
+use SocialiteProviders\SalesForce\SalesForceExtendSocialite;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -43,6 +44,7 @@ class EventServiceProvider extends ServiceProvider
         SocialiteWasCalled::class => [
             // add your listeners (aka providers) here
             OktaExtendSocialite::class.'@handle',
+            SalesForceExtendSocialite::class.'@handle',
         ],
         BusinessAddedToRoleTree::class => [
             CreateFinancialScorecardRecord::class,

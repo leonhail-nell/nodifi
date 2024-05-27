@@ -48,6 +48,7 @@ const LogoList = {
   nodifi: 'nodifi',
   nodifi_logo: 'nodifi_logo',
   nodifi_white: 'nodifi_white',
+  nodifi_crm: 'nodifi_crm',
   'now-finance': 'now-finance',
   ondeck: 'ondeck',
   onlineloans: 'onlineloans',

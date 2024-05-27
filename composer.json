@@ -71,6 +71,7 @@
     "setasign/fpdf": "^1.8",
     "setasign/fpdi": "^2.3",
     "socialiteproviders/okta": "^4.2.1",
+    "socialiteproviders/salesforce": "^4.1",
     "spatie/array-to-xml": "^3.1",
     "spatie/data-transfer-object": "^2.8.4",
     "spatie/enum": "^3.13",

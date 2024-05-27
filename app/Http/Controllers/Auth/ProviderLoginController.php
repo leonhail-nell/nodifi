@@ -16,6 +16,7 @@ class ProviderLoginController
     /** @var string[] */
     protected $configuredProviders = [
         'okta',
+        'salesforce',
     ];
 
     /**
