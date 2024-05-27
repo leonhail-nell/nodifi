@@ -64,6 +64,7 @@ class EditQuote
         ?PaymentTerm $paymentTerms = null,
         ?float $tradeInValue = null,
         ?string $preferredRate = null,
+        ?string $assetBroker = null,
     ) {
         $quoteSetting->forceFill([
             'name' => $name,
@@ -100,6 +101,7 @@ class EditQuote
             'business_income_verification_method' => $businessIncomeVerificationMethod?->value,
             'payment_terms' => $paymentTerms,
             'trade_value' => $tradeInValue,
+            'asset_broker' => $assetBroker,
         ])->save();
 
         return $quoteSetting;

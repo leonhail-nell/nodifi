@@ -16,6 +16,7 @@ use App\Data\Quotes\QuoteSettingDetailedData;
 use App\Data\Quotes\ResultData;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\TermRequested;
+use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Quotes\EditQuoteRequest;
@@ -36,6 +37,7 @@ use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
 use Illuminate\Http\Response as HttpResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
 
 class QuotesController extends Controller
@@ -133,6 +135,7 @@ class QuotesController extends Controller
             abnRegisteredTerm: $request->abnRegisteredTerm,
             gstRegisteredTerm: $request->gstRegisteredTerm,
             preferredRate: $request->preferredRate,
+            assetBroker: YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
         );
 
         $proxy->runQuoteSetting($newQuoteSetting);

@@ -511,3 +511,61 @@ dataset('modifyQuotesProvider', function () {
         ],
     ];
 });
+
+it('can determine whether the user is asset broker or not', function (
+    ?int $assetBroker,
+    string $expected,
+): void {
+    $this->mockGuzzle([
+        new Response(200, [], json_encode(['data' => ['token' => 'thisisthetoken']])),
+        new Response(200, [], $this->fixture('lightning-response-run-quote-consumer-individual', false)),
+    ]);
+
+    $user = $this->resolveActor('user');
+
+    $user->userSetting->update([
+        'can_select_quote' => 1,
+        'asset_broker' => $assetBroker,
+    ]);
+
+    $quote = QuoteSetting::factory()->withQuote()->forJetski()->create([
+        'id' => 1,
+        'user_id' => $user->id,
+        'loan_product' => LoanProduct::commercialAsset()->value,
+    ]);
+
+    $result = $this
+        ->patchJson(route('api.v2.quotes.edit', $quote->id), [
+            'name' => 'Basil Fawlty',
+            'description' => 'whatever',
+            'loanProduct' => 'Consumer Asset',
+            'assetType' => AssetType::MotorVehicle->value,
+            'saleType' => SaleType::dealer()->value,
+            'assetCondition' => Condition::new()->value,
+            'purchasePrice' => 10000,
+            'amountRequired' => 10000,
+            'deposit' => 0,
+            'vehicleYear' => '2022',
+            'tradeInValue' => 0,
+            'payoutAmount' => 0,
+            'termRequested' => TermRequested::TERM_12_MONTHS->value,
+            'balloonRequested' => 0,
+            'employmentStatus' => EmploymentJobStatus::fullTime()->value,
+            'residentialStatus' => ResidentialSituation::boarder()->value,
+            'previouslyBankrupt' => false,
+            'propertyOwner' => false,
+            'creditStatus' => CreditStatus::noInfringements()->value,
+        ], $this->authenticateAs($user))
+        ->assertOk()
+        ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());
+
+    expect($result->json()['name'])->toBe('Basil Fawlty');
+    expect($quote->refresh()->asset_broker)->toBe($expected);
+})->with('assetBrokerProvider');
+
+dataset('assetBrokerProvider', function () {
+    return [
+        'Yes' => [1, 'Yes'],
+        'No' => [0, 'No'],
+    ];
+});

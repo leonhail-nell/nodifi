@@ -75,14 +75,26 @@ export const QuoteResultsPage = () => {
     },
     mode: 'onChange',
   });
+  const { getValues } = methods;
 
   const handleGeneratePdf = useCallback(
-    async (lenders: string[]) => {
+    (lenders: string[]) => {
       if (id) {
-        await generateQuotePdf.mutateAsync({ id, lenders });
+        editQuote.mutate(
+          transformQuoteForMutation({
+            ...getValues(),
+            id: id,
+          }),
+          {
+            onSuccess: () => {
+              generateQuotePdf.mutate({ id, lenders });
+              setSaved(true);
+            },
+          }
+        );
       }
     },
-    [id, generateQuotePdf]
+    [id, getValues, setSaved, editQuote, generateQuotePdf]
   );
 
   const handleChange = useCallback(
