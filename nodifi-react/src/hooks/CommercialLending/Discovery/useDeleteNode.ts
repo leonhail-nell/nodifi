@@ -12,6 +12,8 @@ export const useDeleteNode = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
       queryClient.invalidateQueries({ queryKey: ['getCalculators'] });
+      queryClient.invalidateQueries({ queryKey: ['useExistingBusinesses'] });
+      queryClient.invalidateQueries({ queryKey: ['useExistingPeople'] });
     },
   });
 };
