@@ -1,0 +1,17 @@
+{
+    "veda:validateVIN": "false",
+    "veda:continueUponVINValidationFailureOrServiceNotAvailable": "true",
+    "data:SearchBySerialNumberRequestType": {
+        "data:CustomersRequestMessageId": "123",
+        "data:CustomersUserDefinedFields": [],
+        "data:SearchCriteria": {
+            "data:IncludeArchived": "false",
+            "data:IncludeCurrent": "true",
+            "data:IncludeExpired": "false",
+            "data:IncludeRemoved": "false",
+            "data:SerialNumber": "test-serial-number",
+            "data:SerialNumberType": "MotorVehicleManufacturersNumber"
+        }
+    },
+    "veda:searchCertificateRequired": "true"
+}

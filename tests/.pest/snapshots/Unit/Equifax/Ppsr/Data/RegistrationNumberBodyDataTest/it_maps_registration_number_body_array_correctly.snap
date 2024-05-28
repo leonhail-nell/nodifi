@@ -1,0 +1,12 @@
+{
+    "v:registrationNumberSearchRequest": {
+        "data:SearchByRegistrationNumberRequestType": {
+            "data:CustomersRequestMessageId": "123",
+            "data:CustomersUserDefinedFields": [],
+            "data:SearchCriteria": {
+                "data:RegistrationNumber": "test-registration-number"
+            }
+        },
+        "veda:searchCertificateRequired": "true"
+    }
+}

@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Equifax\Ppsr\Data;
+
+use App\Data\Data;
+use App\Equifax\Ppsr\Data\Mapper\DataCaseMapper;
+use App\Models\Application\PpsrDetail;
+use Spatie\LaravelData\Attributes\MapOutputName;
+
+#[MapOutputName(DataCaseMapper::class)]
+class RetrieveSearchCertificateData extends Data
+{
+    public function __construct(
+        public RetrieveSearchCertificateRequestTypeData $retrieveSearchCertificateRequestType,
+    ) {
+    }
+
+    public static function fromModel(PpsrDetail $ppsrDetail): self
+    {
+        return new self(
+            retrieveSearchCertificateRequestType: RetrieveSearchCertificateRequestTypeData::fromModel($ppsrDetail),
+        );
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "v:retrieveSearchCertificateRequest": {
+        "data:RetrieveSearchCertificateRequestType": {
+            "data:CustomersRequestMessageId": "917307117410582528",
+            "data:CustomersUserDefinedFields": [],
+            "data:SearchCertificateNumber": "0000123456"
+        }
+    }
+}

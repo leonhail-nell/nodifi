@@ -1,0 +1,7 @@
+{
+    "v:clientReference": "test-client-reference",
+    "v:clientCode": "test-client-code",
+    "v:businessUnitCode": "123",
+    "v:securityCode": "test-security-code",
+    "v:version": 1
+}

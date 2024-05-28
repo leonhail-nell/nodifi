@@ -12,7 +12,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum SearchMethod: string
 {
-    case RegistrationNumber = 'SearchByRegistrationNumberRequestType';
+    case RegistrationNumber = 'Registration Number';
 
-    case SerialNumber = 'SearchBySerialNumberRequestType';
+    case SerialNumber = 'Serial Number';
 }
