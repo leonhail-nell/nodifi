@@ -13,26 +13,26 @@ export const IntegrationTable = ({
   userConnectors,
   onRowClick,
 }: {
-  connectorTypes: App.Data.Integrations.ConnectorType[];
-  userConnectors: App.Data.Integrations.Connector[];
+  connectorTypes?: App.Data.Integrations.ConnectorType[];
+  userConnectors?: App.Data.Integrations.Connector[];
   onRowClick: (data: App.Data.Integrations.ConnectorType) => void;
 }) => {
-  const activeConnectors = useMemo(() => userConnectors.map((connector) => connector.type.slug), [userConnectors]);
+  const activeConnectors = useMemo(() => userConnectors?.map((connector) => connector.type.slug), [userConnectors]);
 
   const lenderConnectorTypes = useMemo(
-    () => connectorTypes.filter((connectorType) => connectorType.lenderSlug !== null),
+    () => connectorTypes?.filter((connectorType) => connectorType.lenderSlug !== null),
     [connectorTypes]
   );
 
   const otherConnectorTypes = useMemo(
-    () => connectorTypes.filter((connectorType) => connectorType.lenderSlug === null),
+    () => connectorTypes?.filter((connectorType) => connectorType.lenderSlug === null),
     [connectorTypes]
   );
 
   const duplicateLender = useMemo(
     () =>
       connectorTypes
-        .filter((item, index, self) => self.findIndex((t) => t.lenderSlug === item.lenderSlug) !== index)
+        ?.filter((item, index, self) => self.findIndex((t) => t.lenderSlug === item.lenderSlug) !== index)
         .map((item) => item.lenderSlug),
     [connectorTypes]
   );
@@ -47,30 +47,33 @@ export const IntegrationTable = ({
               <TableRow>
                 <TableCell width={200}>Lender</TableCell>
                 <TableCell />
-                <TableCell width={110}>Api Status</TableCell>
+                <TableCell width={120}>API Status</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {lenderConnectorTypes.map((lender) => (
+              {lenderConnectorTypes?.map((lender) => (
                 <TableRow key={lender.id} onClick={() => onRowClick(lender)}>
                   <TableCell>
                     <Box
                       component={'img'}
                       maxWidth={100}
                       maxHeight={25}
+                      sx={{ display: 'block' }}
                       src={LenderLogosFromSlug[lender.lenderSlug as KeyOfLenderLogosFromSlug]}
                     ></Box>
                   </TableCell>
                   <TableCell>
-                    {duplicateLender.includes(lender.lenderSlug)
-                      ? lender.features.map((feature) => <Chip size="small" label={feature} />)
+                    {duplicateLender?.includes(lender.lenderSlug)
+                      ? lender.features.map((feature) => (
+                          <Chip key={`${feature}-${lender.id}`} size="small" label={feature} />
+                        ))
                       : null}
                   </TableCell>
                   <TableCell>
                     <Chip
                       size="small"
-                      variant={activeConnectors.includes(lender.slug) ? 'light' : 'error'}
-                      label={activeConnectors.includes(lender.slug) ? 'Enabled' : 'Disabled'}
+                      variant={activeConnectors?.includes(lender.slug) ? 'success' : 'error'}
+                      label={activeConnectors?.includes(lender.slug) ? 'Enabled' : 'Disabled'}
                     />
                   </TableCell>
                 </TableRow>
@@ -87,17 +90,18 @@ export const IntegrationTable = ({
               <TableRow>
                 <TableCell width={200}>Integration</TableCell>
                 <TableCell />
-                <TableCell width={110}>Api Status</TableCell>
+                <TableCell width={120}>API Status</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {otherConnectorTypes.map((lender) => (
+              {otherConnectorTypes?.map((lender) => (
                 <TableRow key={lender.id} onClick={() => onRowClick(lender)}>
                   <TableCell>
                     <Box
                       component={'img'}
                       maxWidth={100}
                       maxHeight={25}
+                      sx={{ display: 'block' }}
                       src={OtherLenderConnectorsLogo[lender.slug as KeyOfOtherLenderConnectorsLogo]}
                     ></Box>
                   </TableCell>
@@ -105,8 +109,8 @@ export const IntegrationTable = ({
                   <TableCell>
                     <Chip
                       size="small"
-                      variant={activeConnectors.includes(lender.slug) ? 'light' : 'error'}
-                      label={activeConnectors.includes(lender.slug) ? 'Enabled' : 'Disabled'}
+                      variant={activeConnectors?.includes(lender.slug) ? 'success' : 'error'}
+                      label={activeConnectors?.includes(lender.slug) ? 'Enabled' : 'Disabled'}
                     />
                   </TableCell>
                 </TableRow>

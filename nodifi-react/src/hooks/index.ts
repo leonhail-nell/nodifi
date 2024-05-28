@@ -1,3 +1,4 @@
+export * from './AccountSettings';
 export * from './BrokerHub';
 export * from './BusinessActivityStatement';
 export * from './Calculators';

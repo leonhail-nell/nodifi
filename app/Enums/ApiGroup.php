@@ -6,6 +6,8 @@ namespace App\Enums;
 
 enum ApiGroup: string
 {
+    case AccountSettings = 'Account Settings';
+
     case Businesses = 'Application Forms - Businesses';
 
     case Calculations = 'Application Forms - Calculators';

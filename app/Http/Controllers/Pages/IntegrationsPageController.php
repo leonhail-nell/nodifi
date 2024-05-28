@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Pages;
 
 use App\Actions\Integrations\GetConnectorTypes;
-use App\Data\Integrations\Connector;
 use App\Enums\NotificationType;
 use App\Http\Requests\Api\DeleteConnectorRequest;
 use App\Http\Requests\Api\StoreConnectorRequest;
@@ -20,8 +19,7 @@ class IntegrationsPageController
     public function index(Request $request, GetConnectorTypes $getConnectorTypes)
     {
         return Inertia::render('Settings/IntegrationsPage', [
-            'connectorTypes' => $getConnectorTypes(),
-            'userConnectors' => Connector::collection($request->user()->ownedConnectors),
+            'nodifiCloudAccessToken' => $request->user()->createToken('embed')->accessToken,
         ]);
     }
 

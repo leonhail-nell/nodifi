@@ -5,19 +5,22 @@ import { IntegrationSettingSchemaType, integrationSettingSchema } from '@/schema
 import { zodResolver } from '@hookform/resolvers/zod';
 import CloudOffIcon from '@mui/icons-material/CloudOff';
 import { Stack, Typography } from '@mui/material';
+import { isEmpty } from 'lodash';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 export interface IntegrationSettingsDrawerProps extends IntegrationSettingsProps {
-  userConnectors: App.Data.Integrations.Connector[];
-  onSave: (data: IntegrationSettingSchemaType) => void;
-  onDelete?: (data: App.Data.Integrations.ConnectorType) => void;
+  userConnectors?: App.Data.Integrations.Connector[];
+  onAddConnector: (data: IntegrationSettingSchemaType) => void;
+  onUpdateConnector: (data: IntegrationSettingSchemaType) => void;
+  onDeleteConnector?: () => void;
 }
 
 export const IntegrationSettingsDrawer = ({
   userConnectors,
-  onSave,
-  onDelete,
+  onAddConnector,
+  onUpdateConnector,
+  onDeleteConnector,
   ...rest
 }: IntegrationSettingsDrawerProps) => {
   const [, close, isOpen] = useModal(Modal.IntegrationSettingsDrawer);
@@ -36,7 +39,7 @@ export const IntegrationSettingsDrawer = ({
   const enabled = useMemo(
     () =>
       Boolean(
-        userConnectors.find(
+        userConnectors?.find(
           (connector) =>
             connector.type.slug === rest.connectorType.slug || connector.type.slug === rest.connectorType.lenderSlug
         )
@@ -44,30 +47,51 @@ export const IntegrationSettingsDrawer = ({
     [rest.connectorType, userConnectors]
   );
 
-  const handleSave = useCallback(() => {
-    handleSubmit(onSave)();
+  const handleClose = useCallback(() => {
+    close();
     reset();
-  }, [handleSubmit, reset, onSave]);
+  }, [close, reset]);
+
+  const handleAdd = useCallback(() => {
+    handleSubmit((data) => {
+      if (!isEmpty(data.credentials)) {
+        onAddConnector(data);
+        handleClose();
+      }
+    })();
+  }, [handleSubmit, onAddConnector, handleClose]);
+
+  const handleUpdate = useCallback(() => {
+    handleSubmit((data) => {
+      if (!isEmpty(data.credentials)) {
+        onUpdateConnector(data);
+        handleClose();
+      }
+    })();
+  }, [handleSubmit, onUpdateConnector, handleClose]);
+
+  const handleDelete = useCallback(() => {
+    onDeleteConnector?.();
+    closeDeleteDialog();
+    handleClose();
+  }, [onDeleteConnector, handleClose, closeDeleteDialog]);
 
   return (
     <BaseDrawer
       data-testid={'integration-settings-drawer'}
       open={isOpen}
       title={'Integration Settings'}
-      onClose={() => close()}
+      onClose={handleClose}
       primaryAction={{
-        text: 'Save',
-        onClick: handleSave,
+        text: enabled ? 'Update' : 'Save',
+        onClick: enabled ? handleUpdate : handleAdd,
         buttonProps: {
           variant: 'contained',
         },
       }}
       secondaryAction={{
         text: 'Cancel',
-        onClick: () => {
-          reset();
-          close();
-        },
+        onClick: handleClose,
         buttonProps: {
           variant: 'light',
         },
@@ -76,7 +100,7 @@ export const IntegrationSettingsDrawer = ({
         enabled
           ? {
               text: 'Disabled Integration',
-              onClick: () => openDeleteDialog(),
+              onClick: openDeleteDialog,
               buttonProps: {
                 variant: 'text',
                 color: 'error',
@@ -88,15 +112,15 @@ export const IntegrationSettingsDrawer = ({
       PaperProps={{ sx: { width: 630 } }}
     >
       <FormProvider {...methods}>
-        <IntegrationSettings connectorType={rest.connectorType} isLender={rest.isLender} enabled={enabled} />
+        <IntegrationSettings {...rest} enabled={enabled} />
       </FormProvider>
       <DeleteDialog
         open={isDeleteDialogOpen}
         title={'Disable Integration?'}
         primaryActionText={'Delete'}
-        onDelete={() => onDelete?.(rest.connectorType)}
-        onClose={() => closeDeleteDialog()}
-        onCancel={() => closeDeleteDialog()}
+        onDelete={handleDelete}
+        onClose={closeDeleteDialog}
+        onCancel={closeDeleteDialog}
       >
         <Stack spacing={2}>
           <Typography>Are you sure you want to disable this integration?</Typography>

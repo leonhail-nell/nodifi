@@ -33,7 +33,9 @@ const meta = {
               connectorType={connector}
               userConnectors={UserConnectorTypesData}
               isLender={true}
-              onSave={(data) => console.log(data)}
+              onAddConnector={(data) => console.log(data)}
+              onUpdateConnector={(data) => data}
+              onDeleteConnector={() => true}
             />
           ) : null}
         </Stack>

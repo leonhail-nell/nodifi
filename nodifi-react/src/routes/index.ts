@@ -1,3 +1,4 @@
+export * from './accountSettings.routes';
 export * from './applicationRoutes.routes';
 export * from './consumerApplication.routes';
 export * from './creditPaper.routes';

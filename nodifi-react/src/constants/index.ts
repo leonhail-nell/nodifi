@@ -1,5 +1,6 @@
 export * from './YTDPayCalculator';
 export * from './abn';
+export * from './accountSettings';
 export * from './applicationOwner';
 export * from './businessActivityStatement';
 export * from './commercialLending';

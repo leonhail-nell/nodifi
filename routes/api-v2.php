@@ -1,5 +1,6 @@
 <?php
 
+use App\AccountSettings\Integrations\Controllers as AccountSettings;
 use App\Actions\ServicingCalculator\CalculateServiceability;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
@@ -36,6 +37,7 @@ use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
 use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
+use App\Features\Integration;
 use App\Features\InternalUser;
 use App\Http\Controllers\Api\AbrSearchController;
 use App\Http\Controllers\Api\AccessibleGroupsController;
@@ -338,6 +340,15 @@ Route::middleware([
             Route::get('accessible-users', AccessibleUsersController::class)->name('accessible-users');
             Route::get('accessible-groups', AccessibleGroupsController::class)->name('accessible-groups');
             Route::get('default-group', DefaultGroupUsersController::class)->name('default-group');
+        });
+
+        Route::prefix('account-settings')->name('account.settings.')->group(function () {
+            Route::middleware(EnsureFeaturesAreActive::using(Integration::class))->prefix('integrations')->name('integrations.')->group(function () {
+                Route::get('/', AccountSettings\GetUserConnectorsController::class)->name('index');
+                Route::post('/add-connector', AccountSettings\AddUserConnectorController::class)->name('store');
+                Route::delete('{connector:id}', AccountSettings\DeleteUserConnectorController::class)->name('delete');
+                Route::put('{connector:id}', AccountSettings\UpdateUserConnectorController::class)->name('update');
+            });
         });
 
         Route::get('/abr/search/{type?}', AbrSearchController::class)->name('abr.search');
