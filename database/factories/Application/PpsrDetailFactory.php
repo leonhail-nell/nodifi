@@ -25,7 +25,7 @@ class PpsrDetailFactory extends Factory
             'search_number' => '0000123456',
             'search_certificate_number' => '0000123456',
             'description' => 'Search Certificate Number',
-            'file_path' => $this->faker->randomElement([null, $this->faker->imageUrl()]),
+            'file_path' => '/s3/ppsr-detail-certificate-pdf.pdf',
             'file_size' => '10MB',
         ];
     }

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope" xmlns:soapenc="http://www.w3.org/2003/05/soap-encoding" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soap:Header xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <v:identity xmlns:v="http://vedaadvantage.com/v_ppsr-v0-1-0.xsd">
+            <v:clientReference>Equifax-Test</v:clientReference>
+            <v:transactionReference>240520-31241-8B94A</v:transactionReference>
+        </v:identity>
+    </soap:Header>
+    <env:Body>
+        <env:Fault>
+            <Code xmlns="http://www.w3.org/2003/05/soap-envelope">
+                <Value>env:Sender</Value>
+            </Code>
+            <Reason xmlns="http://www.w3.org/2003/05/soap-envelope">
+                <env:Text xml:lang="en">Validation error</env:Text>
+            </Reason>
+            <Detail xmlns="http://www.w3.org/2003/05/soap-envelope">
+                <ns11:VedaValidationFaultDetail xmlns:ns10="http://veda.com/veda-validation-v0-1-0.xsd" xmlns:ns11="http://vedaadvantage.com/veda-ppsr-ws-faults-v0-1-0.xsd" xmlns:ns12="http://schemas.ppsr.gov.au/2011/04/services" xmlns:ns13="http://schemas.ppsr.gov.au/notifications" xmlns:ns6="http://schemas.ppsr.gov.au/2011/04/data" xmlns:ns7="http://vedaadvantage.com/veda-ppsr-v0-1-0.xsd" xmlns:ns8="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:ns9="http://www.vedaadvantage.com/etp/event">
+                    <ns9:header>
+                        <ns9:version>1</ns9:version>
+                        <ns9:priority>normal</ns9:priority>
+                        <ns9:userName/>
+                        <ns9:password/>
+                        <ns9:timestamp/>
+                        <ns9:type>PPSR</ns9:type>
+                        <ns9:subType/>
+                        <ns9:channel>06</ns9:channel>
+                        <ns9:messageReference>240520-31241-8B94A</ns9:messageReference>
+                        <ns9:clientReference>Equifax-Test</ns9:clientReference>
+                        <ns9:transactionReference>240520-31241-8B94A</ns9:transactionReference>
+                        <ns9:previousMessageReference/>
+                        <ns9:server/>
+                        <ns9:timeToLive>-1</ns9:timeToLive>
+                        <ns9:status/>
+                        <ns9:payloadType>xml</ns9:payloadType>
+                        <ns9:replyTo/>
+                        <ns9:destination/>
+                        <ns9:clientCode>A7JD</ns9:clientCode>
+                        <ns9:businessUnitCode>9996</ns9:businessUnitCode>
+                        <ns9:securityCode>TS</ns9:securityCode>
+                        <ns9:userCode/>
+                        <ns9:productCode/>
+                        <ns9:workstationAddressCode/>
+                        <ns9:pvgCode/>
+                        <ns9:clientChargeBackCode/>
+                        <ns9:state/>
+                    </ns9:header>
+                    <ns11:code>v00001</ns11:code>
+                    <ns11:message>XSD Validation Errors</ns11:message>
+                    <ns11:additionalDetails>v00001 : A validation rule has failed. # cvc-complex-type.2.4.a: Invalid content was found starting with element 'veda:continueUponVINValidationFailureOrServiceNotAvailable'. One of '{"http://vedaadvantage.com/veda-ppsr-v0-1-0.xsd":validateVIN}' is expected.</ns11:additionalDetails>
+                </ns11:VedaValidationFaultDetail>
+            </Detail>
+        </env:Fault>
+    </env:Body>
+</env:Envelope>

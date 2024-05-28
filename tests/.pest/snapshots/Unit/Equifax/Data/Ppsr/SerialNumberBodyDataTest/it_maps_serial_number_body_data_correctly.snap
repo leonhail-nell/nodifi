@@ -1,0 +1,19 @@
+<root>
+  <v:serialNumberSearchRequest>
+    <veda:validateVIN>false</veda:validateVIN>
+    <veda:continueUponVINValidationFailureOrServiceNotAvailable>true</veda:continueUponVINValidationFailureOrServiceNotAvailable>
+    <data:SearchBySerialNumberRequestType>
+      <data:CustomersRequestMessageId>123</data:CustomersRequestMessageId>
+      <data:CustomersUserDefinedFields/>
+      <data:SearchCriteria>
+        <data:IncludeArchived>false</data:IncludeArchived>
+        <data:IncludeCurrent>true</data:IncludeCurrent>
+        <data:IncludeExpired>false</data:IncludeExpired>
+        <data:IncludeRemoved>false</data:IncludeRemoved>
+        <data:SerialNumber>test-serial-number</data:SerialNumber>
+        <data:SerialNumberType>MotorVehicleManufacturersNumber</data:SerialNumberType>
+      </data:SearchCriteria>
+    </data:SearchBySerialNumberRequestType>
+    <veda:searchCertificateRequired>true</veda:searchCertificateRequired>
+  </v:serialNumberSearchRequest>
+</root>

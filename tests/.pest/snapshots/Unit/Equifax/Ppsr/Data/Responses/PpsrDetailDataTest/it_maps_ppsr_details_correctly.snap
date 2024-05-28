@@ -1,0 +1,18 @@
+{
+    "ppsrAttachments": [
+        {
+            "registrationNumber": "0000123456",
+            "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-search-certificate.pdf",
+            "fileSize": "10MB",
+            "fileName": "ppsr-search-certificate.pdf",
+            "description": "Search Certificate Number"
+        },
+        {
+            "registrationNumber": "0000123456",
+            "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-search-certificate.pdf",
+            "fileSize": "10MB",
+            "fileName": "ppsr-search-certificate.pdf",
+            "description": "Search Certificate Number"
+        }
+    ]
+}

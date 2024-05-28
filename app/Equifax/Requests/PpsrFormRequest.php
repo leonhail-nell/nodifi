@@ -58,4 +58,17 @@ class PpsrFormRequest extends FormRequest implements HasOpenApiSchema
     {
         return $this->enum('searchMethod', SearchMethod::class) === SearchMethod::SerialNumber;
     }
+
+    public function description(): string
+    {
+        if ($this->isRegistrationNumberReport()) {
+            return "Registration: {$this->searchTerm}";
+        }
+
+        return vsprintf('Serial: %s, %s, %s', [
+            $this->collateralClass,
+            $this->numberType,
+            $this->searchTerm,
+        ]);
+    }
 }

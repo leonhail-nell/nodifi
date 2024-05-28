@@ -16,10 +16,6 @@ it('maps identity correctly', function () {
         'businessUnitCode' => '123',
         'securityCode' => 'test-security-code',
     ])))
-        ->clientReference->toBe('test-client-reference')
-        ->clientCode->toBe('test-client-code')
-        ->businessUnitCode->toBe('123')
-        ->securityCode->toBe('test-security-code')
         ->version->toBe(1)
         ->toArray()
         ->toMatchSnapshot();

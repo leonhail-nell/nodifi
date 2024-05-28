@@ -1,0 +1,50 @@
+{
+    "id": "896943654378926080",
+    "fullName": "John Dope",
+    "reportType": "PPSR Search",
+    "description": "Anne Hunt - 12 4 Hunstman CTR, Pyrmont, NSW, AU, 2011",
+    "status": "Complete",
+    "equifaxId": "6461-4102-7247",
+    "formRequest": {
+        "reportType": "Behavioural",
+        "accountTypeCode": "BF",
+        "enquiryAmount": 1500,
+        "fileNumber": "",
+        "permissionType": "Consumer + Commercial",
+        "firstGivenName": "Anne",
+        "familyName": "Hunt",
+        "currentAddress": {
+            "unitNumber": "12",
+            "streetNumber": "4",
+            "streetName": "Hunstman",
+            "streetType": "CTR",
+            "suburb": "Pyrmont",
+            "state": "NSW",
+            "countryCode": "AU",
+            "postcode": "2011"
+        }
+    },
+    "links": {
+        "pdf": null
+    },
+    "createdAt": "2024-03-23",
+    "success": {
+        "ppsrAttachments": [
+            {
+                "registrationNumber": "0000123456",
+                "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
+                "fileSize": "10MB",
+                "fileName": "ppsr-detail-certificate-pdf.pdf",
+                "description": "Search Certificate Number"
+            },
+            {
+                "registrationNumber": "0000123456",
+                "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
+                "fileSize": "10MB",
+                "fileName": "ppsr-detail-certificate-pdf.pdf",
+                "description": "Search Certificate Number"
+            }
+        ]
+    },
+    "failure": null
+}

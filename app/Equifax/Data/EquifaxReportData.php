@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
-use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreData;
+use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreSeekerData;
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
+use App\Equifax\Ppsr\Data\Responses\FailedPpsrData;
+use App\Equifax\Ppsr\Data\Responses\PpsrDetailData;
 use App\Models\Application as Models;
 use App\Nodifi\MakeFile\pdf\Concerns\GeneratesPdfUrl;
 use App\OpenApi\Builders\PropertiesBuilder;
@@ -37,8 +39,8 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         /** @var array<string, string> */
         public ?array $links,
         public CarbonImmutable $createdAt,
-        public ?ScoreSeekerData $success = null,
-        public ?FailedScoreData $failure = null,
+        public ?EquifaxResponseData $success = null,
+        public ?EquifaxResponseData $failure = null,
     ) {
     }
 
@@ -48,10 +50,13 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
 
         return new static(
             id: $equifax->id,
-            fullName: Str::of(vsprintf('%s %s', [
-                $formRequest['firstGivenName'] ?? '',
-                $formRequest['familyName'] ?? '',
-            ]))->squish()->toString(),
+            fullName: match ($equifax->report_type) {
+                ReportType::PpsrSearch => $equifax->user->name,
+                default => Str::of(vsprintf('%s %s', [
+                    $formRequest['firstGivenName'] ?? '',
+                    $formRequest['familyName'] ?? '',
+                ]))->squish()->toString()
+            },
             reportType: $equifax->report_type,
             description: $equifax->description,
             status: $equifax->status ?: Status::Pending,
@@ -61,10 +66,7 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
                 'pdf' => $equifax->pdf_path ? static::fileUrl($equifax->pdf_path, 10) : null,
             ],
             success: self::success($equifax),
-            failure: match ($equifax->status) {
-                Status::Failed => FailedScoreData::from($equifax),
-                default => null
-            },
+            failure: self::failed($equifax),
             createdAt: $equifax->created_at,
         );
     }
@@ -77,6 +79,20 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
 
         return match ($equifax->report_type) {
             ReportType::ScoreSeeker => ScoreSeekerData::from($equifax),
+            ReportType::PpsrSearch => PpsrDetailData::from($equifax),
+            default => null
+        };
+    }
+
+    private static function failed($equifax): ?Data
+    {
+        if ($equifax->status !== Status::Failed) {
+            return null;
+        }
+
+        return match ($equifax->report_type) {
+            ReportType::ScoreSeeker => FailedScoreSeekerData::from($equifax),
+            ReportType::PpsrSearch => FailedPpsrData::from($equifax),
             default => null
         };
     }

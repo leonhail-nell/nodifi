@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace App\Equifax\Data\ScoreSeeker\Responses;
 
-use App\Data\Data;
 use App\Data\FullAddress;
 use App\Equifax\Data\AccountType;
 use App\Equifax\Data\CommercialAccountType;
 use App\Equifax\Data\ConsumerAccountType;
+use App\Equifax\Data\EquifaxResponseData;
 use App\Equifax\Enums\FormRequest\PermissionType;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Models\Application\EquifaxReport;
@@ -18,7 +18,7 @@ use Illuminate\Support\Str;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
-class ScoreSeekerData extends Data
+class ScoreSeekerData extends EquifaxResponseData
 {
     public function __construct(
         public ScoreSeekerReportType $reportType,
