@@ -14,7 +14,7 @@ class LoanSpecificDetails
 
     public function __invoke(Application $application, LoanSpecificDetailsRequest $request)
     {
-        $application->loan->forceFill(array_filter($request->only([
+        $application->loan->forceFill(collect($request->only([
             'actual_lender_id',
             'actual_lender_reference',
             'actual_term_months',
@@ -35,6 +35,6 @@ class LoanSpecificDetails
             'sale_type',
             'personal_loan_reason',
             'actual_required_loan_amount',
-        ])))->save();
+        ]))->reject(fn ($data) => is_null($data))->toArray())->save();
     }
 }
