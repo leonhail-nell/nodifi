@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Values",
+  "description": "Defines the accepted values for the Helm values.yaml file",
+  "type": "object",
+  "properties": {
+    "tag": {
+      "description": "The tag of the image to deploy.",
+      "type": "string"
+    },
+    "nodifi": {
+      "description": "Parameters that control the `nodifi-data` deployment",
+      "properties": {
+        "replicas": {
+          "description": "The number of replicas to run of `nodifi-data`",
+          "type": "number",
+          "default": 1
+        },
+        "config": {
+          "description": "ENV vars that will be created inside the ConfigMap",
+          "type": "object"
+        }
+      }
+    },
+    "review": {
+      "description": "Used to determine if this is a review instance of `nodifi-data`",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "description": "Enable a review environment, which also spins up MySQL and Mailpit instances",
+          "type": "boolean",
+          "default": false
+        },
+        "release": {
+          "description": "The name of the release, this will create a namespace matching the name and provision instances inside",
+          "type": "string"
+        },
+        "sleep": {
+          "description": "How long to sleep in ArgoCD prior to attempting to start the main Pods",
+          "type": "number",
+          "default": 480
+        },
+        "domain": {
+          "description": "The root domain under which reviews are hosted e.g. dev.nodifi.cloud",
+          "type": "string",
+          "default": "dev.nodifi.cloud"
+        }
+      },
+      "required": [
+        "release"
+      ]
+    }
+  },
+  "required": [
+    "tag"
+  ]
+}

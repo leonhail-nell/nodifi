@@ -54,7 +54,7 @@
           $docRoot,
           $configuration['command'],
           'default.target',
-        ], file_get_contents(__DIR__.'/deploy/stubs/worker.stub'));
+        ], file_get_contents(__DIR__.'/deployment/envoy/stubs/worker.stub'));
       @endphp
 
       echo 'Configuring systemd worker {{ $workerName }} for {{ $application }}...'

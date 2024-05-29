@@ -1,0 +1,12 @@
+{{- if .Values.review.enabled | default false -}}
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: "mysql-peer-policy"
+spec:
+  selector:
+    matchLabels:
+      {{- include "mysql.selectorLabels" . | trim | nindent 6 }}
+  mtls:
+    mode: DISABLE
+{{- end }}

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}
+data:
+  {{- range $key, $value := .Values.nodifi.configMap }}
+  {{- if $value }}
+  {{ $key }}: {{ $value | quote }}
+  {{- else }}
+  {{ $key }}: ''
+  {{- end }}
+  {{- end }}

@@ -1,0 +1,40 @@
+{{- if .Values.review.enabled | default false }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: build-{{ randAlphaNum 6 | lower }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  template:
+    metadata:
+      labels:
+        sidecar.istio.io/inject: "false"
+    spec:
+      imagePullSecrets:
+        - name: "ghcr"
+      containers:
+        - name: build
+          image: "ghcr.io/positivegroup/{{ .Chart.Name }}:{{ .Values.tag }}"
+          command:
+            - /bin/bash
+            - /var/www/html/build.sh
+          envFrom:
+            - configMapRef:
+                name: {{ .Chart.Name }}
+            - secretRef:
+                name: {{ .Chart.Name }}
+          env:
+            - name: DB_HOST
+              value: mysql
+            - name: CENTRAL_DB_HOST
+              value: mysql
+            - name: REVIEW_TENANT_NAME
+              value: {{ .Values.review.release }}
+            - name: REVIEW_TENANT_DOMAIN
+              value: {{ printf "%s-new.%s" .Values.review.release .Values.review.domain | default "dev.nodifi.cloud" }}
+          resources:
+            requests:
+              memory: '1G'
+      restartPolicy: Never
+{{- end }}

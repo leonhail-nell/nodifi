@@ -1,0 +1,21 @@
+{{- if .Values.review.enabled | default false -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: mailpit
+  labels:
+    {{- include "mailpit.labels" . | trim | nindent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - port: 1025
+      targetPort: smtp
+      protocol: TCP
+      name: smtp
+    - port: 8025
+      targetPort: ui
+      protocol: TCP
+      name: ui
+  selector:
+    {{- include "mailpit.selectorLabels" . | trim | nindent 6 }}
+{{- end }}

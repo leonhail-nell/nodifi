@@ -623,6 +623,6 @@ function logMessage($message) {
   echo "DD_SERVICE=laravel" >> datadog.env
 @endtask
 
-@import('deploy/tenants.blade.php')
-@import('deploy/workers.blade.php')
-@import('deploy/env.blade.php')
+@import('deployment/envoy/tenants.blade.php')
+@import('deployment/envoy/workers.blade.php')
+@import('deployment/envoy/env.blade.php')

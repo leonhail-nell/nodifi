@@ -24,7 +24,7 @@ resources/js/Types/enums.ts
 resources/js/Types/generated.d.ts
 database/telescope.sqlite
 phpstan-temp
-helm
+deployment/
 deploy
 .phpunit.cache
 .github

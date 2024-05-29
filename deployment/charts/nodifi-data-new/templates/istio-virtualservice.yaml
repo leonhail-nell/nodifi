@@ -1,0 +1,27 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: {{ .Chart.Name }}
+spec:
+  hosts:
+    - {{ .Values.review.release }}-new.{{ .Values.review.domain }}
+  gateways:
+    - default/default-gateway
+  http:
+    {{- if .Values.review.enabled | default false }}
+    - name: "mailpit"
+      match:
+      - uri:
+          prefix: "/_mailpit/"
+      route:
+      - destination:
+          host: mailpit
+          port:
+            number: 8025
+    {{- end }}
+    - name: {{ .Chart.Name }}
+      route:
+      - destination:
+          host: {{ .Chart.Name }}
+          port:
+            number: 80

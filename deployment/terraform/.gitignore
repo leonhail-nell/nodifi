@@ -1,0 +1,7 @@
+.terraform
+tfplan
+values.yaml
+*.tfvars
+*.tfstate
+*.tfstate.*
+*.tfbackend

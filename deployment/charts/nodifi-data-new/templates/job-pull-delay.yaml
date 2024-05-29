@@ -1,0 +1,21 @@
+{{- if .Values.review.enabled | default false -}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pull-delay
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  template:
+    metadata:
+      labels:
+        sidecar.istio.io/inject: "false"
+    spec:
+      containers:
+        - name: sleep
+          image: alpine:latest
+          command: ["sleep", "{{ .Values.review.sleep | default 480 }}"]
+      restartPolicy: Never
+{{- end }}
