@@ -10,6 +10,7 @@ use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
 use Flat3\Lodata\Attributes\LodataString;
 use Flat3\Lodata\Attributes\LodataTypeIdentifier;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -38,6 +39,7 @@ class Lender extends Model implements LodataReadonly
         'slug',
         'logo',
         'features',
+        'active',
     ];
 
     protected $table = 'lenders';
@@ -54,6 +56,7 @@ class Lender extends Model implements LodataReadonly
         'slug' => 'string',
         'logo' => 'string',
         'features' => 'integer',
+        'active' => 'boolean',
     ];
 
     public static function fromQuoteAlgorithmSlug(string $slug): ?self
@@ -116,5 +119,13 @@ class Lender extends Model implements LodataReadonly
                 ->values()
                 ->all()
         );
+    }
+
+    public function scopeForPrivacy(Builder $query): void
+    {
+        $query
+            ->whereNot('website_url', '')
+            ->where('active', true)
+            ->orderBy('name');
     }
 }

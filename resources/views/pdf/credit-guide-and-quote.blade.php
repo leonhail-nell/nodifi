@@ -24,7 +24,7 @@
 
         <p class="text-sm" style="margin-bottom: 8px;">We provide assistance with obtaining secured and unsecured finance via our panel of accredited financiers. We refer to this as providing credit assistance.</p>
 
-        <p class="text-sm" style="margin-bottom: 12px;">In some instances, we may also provide a support service to both regulated and non-regulated partners where we process credit applications for their customers. Our partners must inform you of this relationship, where the support services are used.</p>
+        <p class="text-sm" style="margin-bottom: 12px;">In some instances, we may also provide a support service to our referral partners where we process credit applications for their customers. Our partners must inform you of this relationship, where the support services are used.</p>
 
         <h2 style="margin-bottom: 8px;">Financiers we use</h2>
 
@@ -45,17 +45,17 @@
 
         <h2 style="margin-bottom: 8px;">Our credit assistance obligations</h2>
 
-        <p class="text-sm" style="margin-bottom: 8px;">We are required by law to ensure that any credit product with which we assist you can be deemed “not unsuitable” for you. To help us determine a credit is not unsuitable we must make an assessment that :</p>
+        <p class="text-sm" style="margin-bottom: 8px;">We are required by law to ensure that any credit product with which we assist you can be deemed “not unsuitable” for you. To help us determine a credit product is not unsuitable we must make an assessment that :</p>
 
         <ul class="list text-sm" style="margin-bottom: 12px;">
             <li>You can meet your financial obligations under the credit contract we provide credit assistance in obtaining without substantial hardship; and</li>
             <li>The credit meets your requirements and objectives.</li>
         </ul>
 
-        <h2 style="margin-bottom: 8px;">To help us make this assessment we will</h2>
+        <p class="text-sm" style="margin-bottom: 8px;">To help us make this assessment we will: </p>
 
         <ul class="list text-sm" style="margin-bottom: 8px;">
-            <li>Make inquiries about your financial situation and requirements and objectives that we believe are relevant to the credit you are applying for; and</li>
+            <li>Make inquiries about your financial situation and requirements and objectives that we believe are relevant to the credit product you are applying for; and</li>
             <li>Take reasonable steps to verify your financial information, including collecting evidence; and</li>
             <li>Use this information to determine whether the credit is unsuitable for you.</li>
         </ul>
@@ -74,7 +74,7 @@
     <div class="page-with-header">
         <h2 style="margin-bottom: 8px;">Commission</h2>
 
-        <p class="text-sm" style="margin-bottom: 8px;">The licensee and/or its employees, or Directors, or its related entities, may receive commissions from a credit provider where we have provided credit assistance to the applicant. These commissions are not fees payable by you.</p>
+        <p class="text-sm" style="margin-bottom: 8px;">We may receive commissions from a credit provider where we have provided credit assistance to you. These commissions are not fees payable by you.</p>
 
         <p class="text-sm" style="margin-bottom: 8px;">This commission may at times be passed on in full, or in part, to our related entities.</p>
 
@@ -86,11 +86,7 @@
 
         <h2 style="margin-bottom: 8px;">Referral fees</h2>
 
-        <p class="text-sm" style="margin-bottom: 12px;">In some cases, your business may have been referred to us from a third party. We deal with both regulated non-regulated third-party referrers. Where this happens, we may pay a referral fee to these parties. If we do pay a referral fee, then: 1) they should have told you about this; and 2) we will either disclose the actual fee in the Credit Proposal Disclosure Document we send to you or we will instruct you that, if you want to know, you can ask us about the fees and we will tell you how much was paid and how it was worked out.</p>
-
-        <h2 style="margin-bottom: 8px;">Conflict of interest</h2>
-
-        <p class="text-sm" style="margin-bottom: 8px;">While we have other services in our business that would benefit our clients, you are under no obligation to use these services.</p>
+        <p class="text-sm" style="margin-bottom: 12px;">In some cases, your business may have been referred to us from a third party. Where this happens, we may pay a referral fee to these parties. If we do pay a referral fee, we will disclose that fee in the credit proposal disclosure document we send to you. If you want to know more about the referral fees, you can ask us.</p>
 
         <h2 style="margin-bottom: 8px;">What if you are not happy with our service?</h2>
 
@@ -243,7 +239,7 @@
 
                 <h2 style="margin-bottom: 8px">Taking it further</h2>
 
-                <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if your concerns remain unresolved, or you have not heard from us within 45 days, then you can lodge a complaint with the Australian Financial</p>
+                <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if your concerns remain unresolved, or you have not heard from us within 30 days, then you can lodge a complaint with the Australian Financial</p>
 
                 <p class="text-sm" style="margin-bottom: 8px;">We hope that you will be satisfied with how we deal with your complaint. However, if you are not satisfied with the outcome, you may lodge a complaint with the Australian Financial Complaints Authority (AFCA). AFCA provides fair and independent financial services complaint resolutions that are free to consumers. AFCA can be contacted by:</p>
 
@@ -262,7 +258,7 @@
 
         <p class="text-sm" style="margin-bottom: 8px;">Before you are provided with credit assistance, your credit representative must provide you with a Credit Quote. This quote details the fee that may be payable by you to the credit representative, in return for the credit assistance they have provided.</p>
 
-        <p class="text-sm" style="margin-bottom: 16px;">The maximum fee the credit representative will charge for providing credit assistance is $8,000 inclusive of GST. In most cases, the fee will be included in the finance amount of your loan and will be shown on the loan contract, unless you instruct the credit representative otherwise. This fee is only payable once per credit contract where the credit representative has provided credit assistance. In the event your loan application is declined, or you choose not to accept an approval offer, the fee is not payable. Before you accept and sign any loan contract, the exact amount of the fee applicable to the assistance provided will be fully disclosed. If you have any questions relating to this fee, please ask the credit representative. </p>
+        <p class="text-sm" style="margin-bottom: 16px;">The maximum fee the credit representative will charge for providing credit assistance is $5,000 inclusive of GST. In most cases, the fee will be included in the finance amount of your loan and will be shown on the loan contract, unless you instruct the credit representative otherwise. This fee is only payable once per credit contract where the credit representative has provided credit assistance. In the event your loan application is declined, or you choose not to accept an approval offer, the fee is not payable. Before you accept and sign any loan contract, the exact amount of the fee applicable to the assistance provided will be fully disclosed. If you have any questions relating to this fee, please ask the credit representative. </p>
 
         <hr style="margin: 16px 0;" />
 

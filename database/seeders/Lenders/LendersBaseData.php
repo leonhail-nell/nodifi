@@ -24,6 +24,7 @@ class LendersBaseData
             'slug' => Enums\LenderSlug::Other->value,
             'logo' => 'lender-logo-other',
             'features' => [],
+            'active' => false,
         ],
         [
             'name' => 'Angle Finance',
@@ -43,6 +44,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'ANZ',
@@ -63,6 +65,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialLending,
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Macquarie',
@@ -83,6 +86,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialSecured,
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => false,
         ],
         [
             'name' => 'Pepper',
@@ -103,6 +107,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialSecured,
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Metro Finance/Metro CF Pty Ltd',
@@ -123,6 +128,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialSecured,
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Capital',
@@ -142,6 +148,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Firstmac',
@@ -161,6 +168,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'NAB',
@@ -181,6 +189,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialLending,
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Westpac',
@@ -201,6 +210,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialLending,
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Plenti',
@@ -221,6 +231,7 @@ class LendersBaseData
                 Enums\LenderFeature::ConsumerSecured,
                 Enums\LenderFeature::ConsumerUnsecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Liberty',
@@ -241,6 +252,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialSecured,
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'AMMF',
@@ -261,6 +273,7 @@ class LendersBaseData
                 Enums\LenderFeature::CommercialSecured,
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'AFS - Automotive Financial Services',
@@ -278,6 +291,7 @@ class LendersBaseData
                 'country' => 'Australia',
             ],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Latitude',
@@ -297,6 +311,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::ConsumerUnsecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Wisr',
@@ -317,6 +332,7 @@ class LendersBaseData
                 Enums\LenderFeature::ConsumerSecured,
                 Enums\LenderFeature::ConsumerUnsecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Resimac Asset Finance',
@@ -336,6 +352,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Morris Finance',
@@ -355,6 +372,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'SocietyOne',
@@ -374,6 +392,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::ConsumerUnsecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Now Finance',
@@ -394,6 +413,7 @@ class LendersBaseData
                 Enums\LenderFeature::ConsumerUnsecured,
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Dynamoney Limited',
@@ -413,6 +433,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'flexicommercial',
@@ -432,6 +453,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Selfco Leasing',
@@ -451,6 +473,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'FinanceOne',
@@ -471,6 +494,7 @@ class LendersBaseData
                 Enums\LenderFeature::ConsumerSecured,
                 Enums\LenderFeature::CommercialSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'MoneyPlace',
@@ -490,6 +514,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::ConsumerUnsecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Money3',
@@ -509,6 +534,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Alex Bank',
@@ -526,6 +552,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::ConsumerSecured,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Affordable Car Loans',
@@ -535,6 +562,7 @@ class LendersBaseData
             'website_url' => 'www.affordablecarloans.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Azora',
@@ -544,6 +572,7 @@ class LendersBaseData
             'website_url' => 'www.azora.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Banjo',
@@ -553,6 +582,7 @@ class LendersBaseData
             'website_url' => 'www.banjoloans.com',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Bank of Queensland',
@@ -562,6 +592,7 @@ class LendersBaseData
             'website_url' => 'www.boq.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Bizcap',
@@ -571,6 +602,7 @@ class LendersBaseData
             'website_url' => 'www.bizcap.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Commonwealth Bank',
@@ -582,6 +614,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialLending,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Earlypay',
@@ -591,6 +624,7 @@ class LendersBaseData
             'website_url' => 'www.earlypay.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Green Light Auto Finance',
@@ -600,6 +634,7 @@ class LendersBaseData
             'website_url' => 'www.greenlightauto.finance',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Judo Bank',
@@ -611,6 +646,7 @@ class LendersBaseData
             'features' => [
                 Enums\LenderFeature::CommercialLending,
             ],
+            'active' => true,
         ],
         [
             'name' => 'Medfin',
@@ -620,6 +656,7 @@ class LendersBaseData
             'website_url' => 'www.medfin.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Moula',
@@ -629,6 +666,7 @@ class LendersBaseData
             'website_url' => 'www.moula.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Multipli',
@@ -638,6 +676,7 @@ class LendersBaseData
             'website_url' => 'www.multipli.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'OnDeck',
@@ -647,6 +686,7 @@ class LendersBaseData
             'website_url' => 'www.ondeck.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Prospa',
@@ -656,6 +696,7 @@ class LendersBaseData
             'website_url' => 'www.prospa.com',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Scotpac',
@@ -665,6 +706,7 @@ class LendersBaseData
             'website_url' => 'www.scotpac.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Shift',
@@ -674,6 +716,7 @@ class LendersBaseData
             'website_url' => 'www.shift.com.au',
             'address' => [],
             'features' => [],
+            'active' => true,
         ],
         [
             'name' => 'Bank of Melbourne',

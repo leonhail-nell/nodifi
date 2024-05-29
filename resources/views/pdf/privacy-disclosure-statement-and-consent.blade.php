@@ -81,10 +81,10 @@
                         <li>Correct the information held if it is incorrect;</li>
                         <li>Provide copies of our Privacy Policy and this document, in a form that suits you (e.g. hard copy or email);</li>
                         <li>Not use your information for direct marketing assessment purposes, including pre-screening; and</li>
-                        <li>To not use of disclose your credit information if you believe on reasonable grounds that you have been, or are likely to be, a victim of fraud.</li>
+                        <li>Not use or disclose your credit information if you believe on reasonable grounds that you have been, or are likely to be, a victim of fraud.</li>
                     </ul>
 
-                    <p class="text-sm" style="margin-bottom: 12px;">You can access the information we hold about you by contact our Privacy Officer at {{ $partnerFullAddress }} or {{ $partnerPhone }}. In some cases, an administration fee may be charged to cover the cost of providing the information. Our Privacy Policy is available on our website or we will provide you with a copy if you ask us.</p>
+                    <p class="text-sm" style="margin-bottom: 12px;">You can access the information we hold about you by contacting us. In some cases, an administration fee may be charged to cover the cost of providing the information. Our Privacy Policy is available on our website or we will provide you with a copy if you ask us.</p>
 
                     <h2 style="font-size: 12px; margin-bottom: 8px;">Disclosure and Consent</h2>
 
@@ -93,14 +93,18 @@
                     <ul class="text-sm list" style="margin-bottom: 8px;">
                         <li>
                             Make a request on your behalf to obtain credit reporting information about your consumer and commercial credit worthiness from a CRB;
+                        </li>
+                        <li>
+                            Use your personal and credit information to:
                             <ul class="list">
-                                <li>Use your personal and credit information to:</li>
                                 <li>Assess your consumer or commercial credit and/or guarantee application and/or to assess a credit application by a company of which you are a director;</li>
                                 <li>Source any finances you require</li>
                                 <li>Source any insurances you require;</li>
                                 <li>Fulfil any obligations that the law authorises or requires.</li>
+                                <li>Verify your personal information with the document issuer or official record holder via third party systems for the purpose of confirming your identity.</li>
                             </ul>
                         </li>
+                                
                         <li>
                             Use electronic communications such that:
                             <ul class="list">
@@ -108,7 +112,7 @@
                                 <li>Electronic communications must be regularly checked by you for documents;</li>
                                 <li>Consent to the giving of documents by electronic communication may be withdrawn at any time;</li>
                                 <li>We may provide any or all information to you through electronic communication in accordance with the Electronic Transactions Act 1999 and the National Consumer Credit Protection Act 2009 ; and</li>
-                                <li>We may act on instructions you send us electronically, including but not limited to emails sent to the email address provided byus on our websites, or any other method of electronic communication permitted by law.</li>
+                                <li>We may act on instructions you send us electronically, including but not limited to emails sent to the email address provided by us on our websites, or any other method of electronic communication permitted by law.</li>
                             </ul>
                         </li>
                     </ul>
@@ -122,11 +126,15 @@
                         <li>Provide credit information about you to a guarantor;</li>
                         <li>Provide your, or the company of which you are a director, with offers or information of other goods or services we, or any of our associated entities, may be able to provide to you or the company, unless you tell us not to;</li>
                         <li>Disclose your personal and credit information to the extent permitted by law to other organisations that provide us with services, such as contractors, agents, printers, mail houses, lawyers, document custodians, securities and computer systems consultants or providers, so they can perform those services for us;</li>
-                        <li>Disclosure of your details by us (or a Credit Provider listed in the Schedule) to a CRB, including your name, address and date of birth, for the purpose of seeking and receiving an electronic identity verification assessment as to whether that personal information matches (in whole or in part) personal information held by that CRB (including on any database of Politically Exposed Persons), in accordance with:</li>
-                        <li>The Anti-Money Laundering and Counter-Terrorism Financing Act 2006;</li>
-                        <li>The National Consumer Credit Protection Act 2009.</li>
-                        <li>Any other relevant act which requires us to conduct verification of customer information.</li>
-                        <li>Disclose your personal information to any other organisation that may which to acquire, or has acquired, an interest in our business or any rights under your contract with us, or the contract with us of a company of which you are a director.</li>
+                        <li>
+                            Disclosure of your details by us (or a Credit Provider listed in the Schedule) to a CRB, including your name, address and date of birth, for the purpose of seeking and receiving an electronic identity verification assessment as to whether that personal information matches (in whole or in part) personal information held by that CRB (including on any database of Politically Exposed Persons), in accordance with:
+                            <ul class="list">
+                                <li>The Anti-Money Laundering and Counter-Terrorism Financing Act 2006;</li>
+                                <li>The National Consumer Credit Protection Act 2009.</li>
+                                <li>Any other relevant act which requires us to conduct verification of customer information.</li>
+                            </ul>
+                        </li>
+                        <li>Disclose your personal information to any other organisation that may wish to acquire, or has acquired, an interest in our business or any rights under your contract with us, or the contract with us of a company of which you are a director.</li>
                         <li>Record verbal communications, unless you ask us not to.</li>
                     </ul>
                 </td>
@@ -160,7 +168,12 @@
 
         <h2 style="font-size: 12px; margin-bottom: 8px;">Consent</h2>
 
-        <p class="text-sm" style="margin-bottom: 12px;">By signing this consent you are confirming that you have read, fully understand and accept the terms of this Privacy Disclosure Statement and Consent.</p>
+        <p class="text-sm" style="margin-bottom: 8px;">By signing this consent you confirm that you:</p>
+        
+        <ul class="text-sm list" style="margin-bottom: 16px;">
+            <li>Are authorised to provide the personal details presented;</li>
+            <li>Understand and accept the terms of this Privacy Disclosure Statement and Consent.</li>
+        </ul>
 
         <table>
             <tr>
@@ -191,7 +204,7 @@
         <table>
             <tr>
                 @php
-                    $allLenders = \App\Models\Application\Lender::where('website_url', '<>', '')->orderBy('name')->get();
+                    $allLenders = \App\Models\Application\Lender::forPrivacy()->get();
                     $chunkedLenders = $allLenders->chunk($allLenders->count() / 2)
                 @endphp
 
