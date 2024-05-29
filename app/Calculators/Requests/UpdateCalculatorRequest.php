@@ -52,6 +52,9 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
             ],
             'parties.*.kind.id' => [
                 Rule::enum(Kind::class),
+                Rule::when($this->calculator?->shouldAggregate(), [
+                    'nullable',
+                ]),
             ],
             'parties.*.id' => Rule::forEach(function (string|null $value, string $attribute, array $data) {
                 $position = Str::of($attribute)->beforeLast('.');
@@ -59,9 +62,10 @@ class UpdateCalculatorRequest extends FormRequest implements HasOpenApiSchema
                 return [
                     'integer',
                     (match ($data["{$position}.kind.id"]) {
-                        Kind::Business->value => Rule::exists(Business::class),
-                        Kind::Person->value => Rule::exists(Person::class),
-                    })->where('application_id', $this->application?->id),
+                        Kind::Business->value => Rule::exists(Business::class)->where('application_id', $this->application?->id),
+                        Kind::Person->value => Rule::exists(Person::class)->where('application_id', $this->application?->id),
+                        default => 'nullable',
+                    }),
                 ];
             }),
         ];

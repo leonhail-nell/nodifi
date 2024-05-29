@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Calculators\BusinessActivityStatements\Data\BasCalculatorInput;
 use App\Calculators\Data\CalculatorData;
+use App\Calculators\Enums\AggregationMethod;
 use App\Calculators\Enums\CalculatorType;
 use App\Calculators\Events\ApplicationCalculatorWasCreated;
 use App\Calculators\Events\ApplicationCalculatorWasUpdated;
@@ -930,6 +931,131 @@ describe('Update application calculators', function () {
         ])
             ->assertBadRequest()
             ->assertJsonFragment(['fields' => ['calculator']]);
+
+        Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
+    });
+
+    it('allows updating a financial scorecard if it is manually consolidated root', function () {
+        Event::fake(ApplicationCalculatorWasUpdated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for(Models\Application::factory()->for($user, 'owner'))
+            ->create([
+                'type' => CalculatorType::FinancialScorecard,
+            ]);
+
+        patchJson(route('api.v2.applications.forms.calculators.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]), [
+            'parties' => [
+                [
+                    'id' => null,
+                    'kind' => [
+                        'id' => null,
+                        'name' => null,
+                    ],
+                    'name' => 'Consolidated Group',
+                ],
+            ],
+            'input' => $input = [
+                'businessName' => "Ben's Crayon Emporium",
+                'businessId' => 'some business id',
+                'numberOfPeriods' => '1',
+                'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2024',
+                'periods' => [
+                    [
+                        'year' => '2024',
+                        'dataType' => DataType::Interim->value,
+                        'numberOfMonths' => '1',
+                        'operatingRevenue' => '0',
+                        'costOfGoodsSold' => '0',
+                        'netProfitBeforeTax' => '0',
+                        'taxPaid' => '0',
+                        'interestPaid' => '0',
+                        'depreciationAmount' => '0',
+                        'totalIncomeExpenseAdjustments' => '0',
+                        'ownersSalaryAdjustments' => '0',
+                        'dividends' => '0',
+                    ],
+                ],
+            ],
+        ])
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(CalculatorData::class)
+                ->and($response->json())
+                ->aggregationMethod->toBe(AggregationMethod::Manual->value)
+                ->type->toBe(CalculatorType::FinancialScorecard->value)
+                ->isForConsolidatedGroup->toBeTrue()
+                ->aggregateChildren->toBeEmpty()
+                ->input->numberOfPeriods->toBe('1')
+                ->input->toYear->toBe('2024')
+                ->input->periods->toHaveCount(1)
+            );
+
+        Event::assertDispatched(ApplicationCalculatorWasUpdated::class);
+    });
+
+    it('disallows parties with null kind ids if not an aggregate financial scorecard', function () {
+        Event::fake(ApplicationCalculatorWasUpdated::class);
+
+        Passport::actingAs($user = $this->resolveActor('user'));
+
+        $calculator = Models\Calculator::factory()
+            ->for($application = Models\Application::factory()->for($user, 'owner'))
+            ->has(Models\Business::factory()->for($application))
+            ->create([
+                'type' => CalculatorType::FinancialScorecard,
+            ]);
+
+        patchJson(route('api.v2.applications.forms.calculators.update', [
+            'application' => $calculator->application,
+            'calculator' => $calculator,
+        ]), [
+            'parties' => [
+                [
+                    'id' => null,
+                    'kind' => [
+                        'id' => null,
+                        'name' => null,
+                    ],
+                    'name' => 'Not a consolidated group',
+                ],
+            ],
+            'input' => $input = [
+                'businessName' => "Ben's Crayon Emporium",
+                'businessId' => 'some business id',
+                'numberOfPeriods' => '1',
+                'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2024',
+                'periods' => [
+                    [
+                        'year' => '2024',
+                        'dataType' => DataType::Interim->value,
+                        'numberOfMonths' => '1',
+                        'operatingRevenue' => '0',
+                        'costOfGoodsSold' => '0',
+                        'netProfitBeforeTax' => '0',
+                        'taxPaid' => '0',
+                        'interestPaid' => '0',
+                        'depreciationAmount' => '0',
+                        'totalIncomeExpenseAdjustments' => '0',
+                        'ownersSalaryAdjustments' => '0',
+                        'dividends' => '0',
+                    ],
+                ],
+            ],
+        ])
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'parties.0.kind.id',
+            );
 
         Event::assertNotDispatched(ApplicationCalculatorWasUpdated::class);
     });
