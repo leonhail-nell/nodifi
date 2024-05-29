@@ -53,7 +53,7 @@ class UpdateLivingExpenses
             'payment_amount' => $this->sumExpenses($expense),
             'living_food_and_clothing' => $this->sumExpenses($expense, [
                 LivingExpenseType::GroceriesFoodAndAlcohol,
-                LivingExpenseType::ClothingAndPersonalCase,
+                LivingExpenseType::ClothingAndPersonalCare,
             ]),
             'living_transport' => $this->sumExpenses($expense, [
                 LivingExpenseType::VehicleRunningCosts,
@@ -70,7 +70,7 @@ class UpdateLivingExpenses
                 LivingExpenseType::Electricity,
                 LivingExpenseType::Water,
                 LivingExpenseType::OwnerOccupiedCouncilRates,
-                LivingExpenseType::InvemtmentPropertyCouncilRates,
+                LivingExpenseType::InvestmentPropertyCouncilRates,
                 LivingExpenseType::BodyCorporateStrataLandTax,
             ]),
             'living_lifestyle' => $this->sumExpenses($expense, [
@@ -95,7 +95,7 @@ class UpdateLivingExpenses
                 LivingExpenseType::OtherVehicleInsurance,
                 LivingExpenseType::OtherInsurance,
                 LivingExpenseType::HealthInsurance,
-                LivingExpenseType::SickessAccidentIncomeLifeInsurance,
+                LivingExpenseType::SicknessAccidentIncomeLifeInsurance,
             ]),
             'living_education' => $this->sumExpenses($expense, [
                 LivingExpenseType::PublicSchooling,

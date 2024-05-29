@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Expenses\Data;
 
-use App\Data\Data;
 use App\Enums\LivingExpenseType;
 use App\Models\Application as Models;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 
-class LivingExpense extends Data
+class LivingExpense
 {
     public function __construct(
         public Frequency $frequency,

@@ -77,7 +77,7 @@ it('accurately updates the totals', function () {
         ),
         new LivingExpense(
             frequency: Frequency::annual(),
-            type: LivingExpenseType::ClothingAndPersonalCase,
+            type: LivingExpenseType::ClothingAndPersonalCare,
             amount: Money::make(120)
         ),
         new LivingExpense(
@@ -142,7 +142,7 @@ it('accurately updates the totals', function () {
         ),
         new LivingExpense(
             frequency: Frequency::annual(),
-            type: LivingExpenseType::InvemtmentPropertyCouncilRates,
+            type: LivingExpenseType::InvestmentPropertyCouncilRates,
             amount: Money::make(120)
         ),
         new LivingExpense(
@@ -217,7 +217,7 @@ it('accurately updates the totals', function () {
         ),
         new LivingExpense(
             frequency: Frequency::annual(),
-            type: LivingExpenseType::SickessAccidentIncomeLifeInsurance,
+            type: LivingExpenseType::SicknessAccidentIncomeLifeInsurance,
             amount: Money::make(120)
         ),
         new LivingExpense(
@@ -280,7 +280,7 @@ it('normalises the frequencies of living expenses when updating the total', func
         ),
         new LivingExpense(
             frequency: $frequency2(),
-            type: LivingExpenseType::ClothingAndPersonalCase,
+            type: LivingExpenseType::ClothingAndPersonalCare,
             amount: Money::make(100)
         ),
     );

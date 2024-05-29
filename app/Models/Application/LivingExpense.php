@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * @property \App\Nodifi\Enum\Values\Frequency $frequency
@@ -22,7 +21,6 @@ class LivingExpense extends Model
 {
     use HasSnowflakes;
     use HasFactory;
-    use SoftDeletes;
 
     protected $casts = [
         'id' => 'string',

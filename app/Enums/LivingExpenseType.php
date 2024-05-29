@@ -8,7 +8,7 @@ enum LivingExpenseType: string
 {
     case BodyCorporateStrataLandTax = 'Body Corporate, Strata, Land Tax';
 
-    case ClothingAndPersonalCase = 'Clothing and Personal Care';
+    case ClothingAndPersonalCare = 'Clothing and Personal Care';
 
     case EarlyChildhoodEducation = 'Early Childhood Education';
 
@@ -30,7 +30,7 @@ enum LivingExpenseType: string
 
     case HomeAndContentsInsurance = 'Home and Contents Insurance';
 
-    case InvemtmentPropertyCouncilRates = 'Investment Property Council Rates';
+    case InvestmentPropertyCouncilRates = 'Investment Property Council Rates';
 
     case InvestmentPropertyMaintenance = 'Investment Property Maintenance';
 
@@ -74,9 +74,15 @@ enum LivingExpenseType: string
 
     case RecreationAndEntertainment = 'Recreation and Entertainment';
 
-    case SickessAccidentIncomeLifeInsurance = 'Sickness, Accident, Income, Life Insurance';
+    case SicknessAccidentIncomeLifeInsurance = 'Sickness, Accident, Income, Life Insurance';
 
     case VehicleRunningCosts = 'Vehicle Running Costs';
 
     case Water = 'Water';
+
+    public static function fromName(string $name): self
+    {
+        return collect(self::cases())
+            ->firstOrFail(fn ($case) => strtolower($case->name) === strtolower($name));
+    }
 }

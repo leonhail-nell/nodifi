@@ -7,6 +7,7 @@ use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
 use App\ApplicationForms\Enquiry\Controllers as Enquiry;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
+use App\ApplicationForms\Expenses\Controllers as Expenses;
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
@@ -177,6 +178,13 @@ Route::middleware([
                         Route::patch('{business:id}', Enquiry\PrimaryBorrower\UpdatePrimaryBorrowerController::class)->name('update');
                         Route::patch('{business:id}/make-primary', Enquiry\PrimaryBorrower\ChangePrimaryBorrowerController::class)->name('make-primary');
                     });
+                });
+
+                Route::prefix('expenses')->name('expenses.')->group(function () {
+                    Route::get('/accommodation', Expenses\GetAccommodationExpensesController::class)->name('accommodation');
+                    Route::patch('/accommodation/{expense:id}', Expenses\UpdateAccommodationExpenseController::class)->name('accommodation.update');
+                    Route::get('/living', Expenses\GetLivingExpensesController::class)->name('living');
+                    Route::patch('/living/{expense:id}', Expenses\UpdateLivingExpenseController::class)->name('living.update');
                 });
 
                 Route::prefix('feasibility')->name('feasibility.')->group(function () {

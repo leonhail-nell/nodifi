@@ -11,6 +11,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Liability;
 use App\Models\Application\Occupancy;
 use App\Models\Application\Person;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Country;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
@@ -108,6 +109,7 @@ describe('the update address for application form endpoint', function () {
                     ->asset_value->toBe(124.46);
 
                 expect(Expense::first())
+                    ->kind_id->toBe(Kinds\Expense::mortgageOwnerOccupied()->value)
                     ->payment_amount->toBe(125.46);
 
                 expect(Liability::first())

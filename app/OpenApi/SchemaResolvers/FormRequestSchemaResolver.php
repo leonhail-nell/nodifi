@@ -97,6 +97,7 @@ class FormRequestSchemaResolver
             })
             ->map->collapse()
             ->map(fn ($value) => $this->mergeNestedProperties($value))
+            ->map->filter()
             ->map(fn ($value, $key) => match (true) {
                 // Converts the nested collections into a schema property.
                 $value->keys()->first() === '*' => (new PropertyBuilder(trim($key, '.*'), $this->propertyType))

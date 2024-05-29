@@ -3,7 +3,9 @@
 namespace App\Nodifi\Enum\Values;
 
 use App\Concerns\Enum\MakeWhenFilled;
+use App\Nodifi\Enum\Kinds\Expense;
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use RuntimeException;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -32,5 +34,19 @@ class ResidentialSituation extends Value
     public function isPropertyOwner(): bool
     {
         return $this->isOwnOutright() || $this->isMortgageOwnerOccupied();
+    }
+
+    public function toExpenseKind(): Expense
+    {
+        return match (true) {
+            $this->isMortgageOwnerOccupied() => Expense::mortgageOwnerOccupied(),
+            $this->isOwnOutright() => Expense::ownOutright(),
+            $this->isEmployerProvided() => Expense::employerProvided(),
+            $this->isRenterAgent() => Expense::renterAgent(),
+            $this->isRenterPrivate() => Expense::renterPrivate(),
+            $this->isLivingWithParents() => Expense::livingWithParents(),
+            $this->isBoarder() => Expense::boarder(),
+            default => throw new RuntimeException("Cannot map residential situation `{$this->label}` to expende kind!")
+        };
     }
 }

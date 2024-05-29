@@ -18,6 +18,8 @@ enum ApiGroup: string
 
     case Enquiry = 'Application Forms - Enquiry';
 
+    case Expenses = 'Application Forms - Expenses';
+
     case Feasibility = 'Application Forms - Feasibility';
 
     case People = 'Application Forms - People';

@@ -16,7 +16,7 @@ class KindData extends Data
     ) {
     }
 
-    public function fromKind(Kind $kind): KindData
+    public static function fromKind(Kind $kind): KindData
     {
         return new self(
             $kind->id,

@@ -7,6 +7,7 @@ use App\Models\Application\Concerns\ExternallyIdentifiable;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Expense as ExpenseEnum;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
  * @property \App\DataTransferObjects\Lender\Expense $lender
+ * @property-read \App\Nodifi\Money\Money $monthly_amount
  */
 class Expense extends Model
 {
@@ -316,6 +318,11 @@ class Expense extends Model
         return ExpenseEnum::tryFrom($this->kind_id)?->equals(ExpenseEnum::ownOutright()) ?: false;
     }
 
+    public function isLivingExpense(): bool
+    {
+        return $this->kind_id === ExpenseEnum::livingExpenses()->value;
+    }
+
     protected function sharedPaymentAmount(): Attribute
     {
         return Attribute::make(
@@ -330,5 +337,15 @@ class Expense extends Model
     public function doesntHaveLiability(): bool
     {
         return $this->liabilities->isEmpty();
+    }
+
+    protected function monthlyAmount(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make($this->payment_amount)->normaliseFrequency(
+                current: Frequency::tryFrom($this->payment_frequency) ?: Frequency::monthly(),
+                new: Frequency::monthly()
+            )
+        );
     }
 }
