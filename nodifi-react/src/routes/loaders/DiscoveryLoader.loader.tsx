@@ -13,7 +13,7 @@ export const DiscoveryLoader = () => {
   }
 
   if (data?.structures.length === 0) {
-    return <Navigate to={'../no-primary-entity'} />;
+    return <Navigate to={'./no-primary-entity'} />;
   }
 
   if (structure) {
