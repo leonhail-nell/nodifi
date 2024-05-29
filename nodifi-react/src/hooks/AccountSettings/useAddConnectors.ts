@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 interface AddConnectorsParam {
   'connector-type'?: string;
   settings: { [key: string]: string };
-  users: number[];
+  users?: string[];
 }
 
 export const useAddConnectors = () => {

@@ -47,7 +47,7 @@ class AddConnectorRequest extends FormRequest implements HasOpenApiSchema
                 Rule::exists('users', 'id')->where('active', '1'),
             ],
             'users.*' => [
-                'integer',
+                'string',
             ],
         ];
     }

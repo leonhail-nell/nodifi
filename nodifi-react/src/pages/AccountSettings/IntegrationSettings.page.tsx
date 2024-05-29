@@ -52,7 +52,7 @@ export const IntegrationSettingsIndex = () => {
   const handleAddConnectors = useCallback(
     (data: IntegrationSettingSchemaType) => {
       addConnectors(
-        { 'connector-type': connector?.slug, settings: data.credentials, users: [parseInt(userData?.user.id ?? '')] },
+        { 'connector-type': connector?.slug, settings: data.credentials, users: [userData?.user.id ?? ''] },
         {
           onSuccess: () =>
             notifications.addNotification({
