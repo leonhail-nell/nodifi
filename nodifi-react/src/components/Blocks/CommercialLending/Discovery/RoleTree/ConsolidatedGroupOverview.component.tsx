@@ -6,6 +6,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
 } from '@/components';
 import { Modal } from '@/constants';
@@ -61,6 +62,10 @@ export const ConsolidatedGroupOverview = () => {
         return structure.kind.name;
     }
   }, []);
+
+  if (!data) {
+    return <PageLoader isLoading={true} />;
+  }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

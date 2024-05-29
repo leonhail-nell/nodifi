@@ -16,10 +16,10 @@ import {
   RoleTree,
   RoleTreeLayout,
 } from '@/pages';
-import { HttpClientInterface, updateDocumentTitle } from '@/utils';
-import { RouteObject, redirect } from 'react-router-dom';
+import { DiscoveryLoader } from '@/routes';
+import { Navigate, RouteObject } from 'react-router-dom';
 
-export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
+export const discoveryRoutes = (): RouteObject[] => {
   return [
     {
       path: 'discovery',
@@ -27,61 +27,17 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
       children: [
         {
           index: true,
-          loader: async ({ params }) => {
-            updateDocumentTitle('Credit Paper - Discovery');
-
-            const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
-              `applications/${params.application}/forms/role-tree`
-            );
-
-            if (roleTreeData.structures.length === 0) {
-              throw redirect('./no-primary-entity');
-            }
-
-            if (roleTreeData.structures.at(0)?.id) {
-              throw redirect(`./role-tree/${roleTreeData.structures.at(0)?.id}`);
-            }
-
-            return roleTreeData;
-          },
+          element: <DiscoveryLoader />,
         },
         {
           path: 'role-tree',
           element: <RoleTreeLayout />,
-          loader: async ({ params }) => {
-            const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
-              `applications/${params.application}/forms/role-tree`
-            );
-
-            return roleTreeData;
-          },
           children: [
             {
-              index: true,
-              loader: async () => {
-                return redirect('../');
-              },
-            },
-            {
               path: ':structure',
-              loader: async ({ params }) => {
-                const nodeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
-                  `applications/${params.application}/forms/role-tree/${params.structure}`
-                );
-
-                return nodeData;
-              },
               children: [
                 {
                   index: true,
-                  loader: async ({ params }) => {
-                    const nodeData = await client.get<
-                      App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData,
-                      unknown
-                    >(`applications/${params.application}/forms/role-tree/${params.structure}`);
-
-                    return nodeData;
-                  },
                   element: <RoleTree />,
                 },
                 {
@@ -89,7 +45,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      loader: () => redirect('./details'),
+                      element: <Navigate to={'./details'} />,
                     },
                     {
                       path: 'details',
@@ -113,7 +69,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                       children: [
                         {
                           index: true,
-                          loader: () => redirect('./profitability'),
+                          element: <Navigate to={'./profitability'} />,
                         },
                         {
                           path: 'profitability',
@@ -148,22 +104,6 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
             {
               path: 'consolidated-group',
               id: 'role-tree/consolidated-group',
-              loader: async ({ params }) => {
-                const roleTreeData = await client.get<
-                  App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData,
-                  unknown
-                >(`applications/${params.application}/forms/role-tree`);
-
-                if (roleTreeData.structures.length === 0) {
-                  throw redirect('../no-primary-entity');
-                }
-
-                if (roleTreeData.structures.length === 1) {
-                  throw redirect(`../${roleTreeData.structures.at(0)?.id}`);
-                }
-
-                return roleTreeData;
-              },
               children: [
                 {
                   index: true,
@@ -179,7 +119,7 @@ export const discoveryRoutes = (client: HttpClientInterface): RouteObject[] => {
                   children: [
                     {
                       index: true,
-                      loader: () => redirect('./profitability'),
+                      element: <Navigate to={'./profitability'} />,
                     },
                     {
                       path: 'profitability',

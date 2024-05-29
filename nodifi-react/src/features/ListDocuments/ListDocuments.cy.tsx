@@ -9,7 +9,7 @@ describe('ListDocuments', () => {
     const [clicked, setClicked] = useState<string>('');
 
     return (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <>Clicked: {clicked}</>
         <ListDocuments
           applicationGuid="foobar"

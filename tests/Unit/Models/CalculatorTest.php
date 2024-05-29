@@ -75,23 +75,23 @@ describe(Calculator::class, function () {
     it('identifies a calculator for a person', function () {
         $calculator = Calculator::factory()
             ->hasAttached(Person::factory([
-                'first_name' => 'Ben',
+                'first_name' => 'Michael',
                 'middle_name' => null,
-                'last_name' => 'Zotti',
+                'last_name' => 'Dyrynda',
             ]))
             ->create();
 
-        expect($calculator)->name->toBe('Ben Zotti');
+        expect($calculator)->name->toBe('Michael Dyrynda');
     });
 
     it('identifies a calculator for a business', function () {
         $calculator = Calculator::factory()
             ->hasAttached(Business::factory([
-                'business_legal_name' => "Ben's Crayon Emporium",
+                'business_legal_name' => "Mike's Crayon Emporium",
             ]))
             ->create();
 
-        expect($calculator)->name->toBe("Ben's Crayon Emporium");
+        expect($calculator)->name->toBe("Mike's Crayon Emporium");
     });
 
     it('identifies a calculator for a consolidated group', function () {

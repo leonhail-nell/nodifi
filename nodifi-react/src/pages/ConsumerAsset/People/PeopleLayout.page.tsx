@@ -1,18 +1,19 @@
 import { PageContainer, PageHeader, PageTitle } from '@/components';
+import { useApplicants } from '@/hooks';
 import { Add } from '@mui/icons-material';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, Outlet, useLoaderData, useParams } from 'react-router-dom';
+import { Link, Outlet, useParams } from 'react-router-dom';
 
 export const PeopleLayout = () => {
-  const { person } = useParams();
+  const { application, person } = useParams();
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
-  const applicants = useLoaderData() as App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  const { data: applicants } = useApplicants(application);
 
-  const canAddApplicant = useMemo(() => applicants.length < 2, [applicants.length]);
+  const canAddApplicant = useMemo(() => applicants && applicants?.length < 2, [applicants]);
 
   const checkApplicantExists = useCallback(
-    (person: string | false) => applicants.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
+    (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
     [applicants]
   );
 
@@ -39,7 +40,7 @@ export const PeopleLayout = () => {
           }}
         >
           <Tabs value={checkApplicantExists(tabValue)} onChange={(_, value) => setCurrentTab(value)}>
-            {applicants.map((applicant) => (
+            {applicants?.map((applicant) => (
               <Tab
                 key={applicant.id}
                 label={

@@ -5,7 +5,7 @@ import { HttpResponse, http } from 'msw';
 
 describe('AbnLookupFeature', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <AbnLookupFeature />
     </BaseProvider>
   );

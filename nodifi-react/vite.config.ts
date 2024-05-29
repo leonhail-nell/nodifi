@@ -15,6 +15,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
   },
+  envDir: '../',
   build: {
     target: 'esnext',
     outDir: 'build',
@@ -31,11 +32,25 @@ export default defineConfig({
         chunkFileNames: `[name].js`,
         assetFileNames: `[name].[ext]`,
         manualChunks: {
-          'mui-material': ['@mui/material'],
-          'framer-motion': ['framer-motion'],
-          'date-fns': ['date-fns'],
-          'react-apexcharts': ['react-apexcharts'],
+          apexcharts: ['apexcharts', 'react-apexcharts'],
+          framermotion: ['framer-motion'],
           lodash: ['lodash'],
+          mui: [
+            '@mui/system',
+            '@mui/material',
+            '@mui/lab',
+            '@mui/x-date-pickers',
+            '@mui/x-data-grid',
+            '@mui/icons-material',
+          ],
+          reactflow: ['reactflow'],
+          tiptap: [
+            '@tiptap/react',
+            '@tiptap/extension-underline',
+            '@tiptap/extension-link',
+            '@tiptap/extension-text-align',
+            '@tiptap/starter-kit',
+          ],
         },
       },
       external: ['react', 'react-dom', 'react-router-dom'],
@@ -45,18 +60,5 @@ export default defineConfig({
     alias: {
       '@': '/src',
     },
-  },
-  optimizeDeps: {
-    include: [
-      '@mui/material',
-      '@mui/icons-material',
-      '@mui/x-data-grid',
-      'moment',
-      'react',
-      'react-dom',
-      'react-router-dom',
-      '@faker-js/faker',
-      '@mui/material/Unstable_Grid2',
-    ],
   },
 });

@@ -1,9 +1,6 @@
-import lmgaf from '../../../public/assets/lender/img/lender-logo-lmgaf.png';
-import nodifi from '../../../public/assets/lender/img/lender-logo-nodifi.png';
-
 export const GroupLogoFallback = {
-  nodifi: nodifi,
-  lmgaf: lmgaf,
+  nodifi: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nodifi.png`,
+  lmgaf: `${import.meta.env.VITE_S3_url}/lender/img/lender-logo-lmgaf.png`,
 } as const;
 
 export type KeyOfGroupLogoFallback = keyof typeof GroupLogoFallback;

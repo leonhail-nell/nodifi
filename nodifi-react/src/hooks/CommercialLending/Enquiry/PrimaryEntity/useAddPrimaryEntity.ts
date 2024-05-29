@@ -13,6 +13,9 @@ export const useAddPrimaryEntity = (application?: string) => {
         `applications/${application}/forms/enquiry/business/`,
         data
       ),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['getEnquiry'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['getEnquiry'] });
+      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
+    },
   });
 };

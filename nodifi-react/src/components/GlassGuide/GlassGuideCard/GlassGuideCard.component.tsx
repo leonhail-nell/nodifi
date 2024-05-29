@@ -12,7 +12,6 @@ import { InfoOutlined } from '@mui/icons-material';
 import { Box, Button, InputAdornment, Stack, Typography } from '@mui/material';
 import { debounce } from 'lodash';
 import { useForm } from 'react-hook-form';
-import noImage from '../../../../../public/assets/img/no-image.png';
 
 export const GlassGuideCard = ({
   selectedVehicle,
@@ -52,7 +51,7 @@ export const GlassGuideCard = ({
         borderRadius={2}
         sx={{ objectFit: 'cover', display: { xs: 'none', sm: 'block' } }}
         onError={({ currentTarget }) => {
-          currentTarget.src = noImage;
+          currentTarget.src = `${import.meta.env.VITE_S3_URL}/img/no-image.png`;
           currentTarget.onerror = null;
         }}
       />

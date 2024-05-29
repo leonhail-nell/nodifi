@@ -2,8 +2,7 @@ import { NodeData } from '@/types';
 import { NodifiEnumKindsPerson } from '@/types/enums';
 import { NODE_HEIGHT, NODE_WIDTH, formatAbn, formatAcn } from '@/utils';
 import { ChevronLeft, DeleteOutline } from '@mui/icons-material';
-import { IconButton, Stack, Typography } from '@mui/material';
-import { styled } from '@mui/system';
+import { IconButton, Stack, Typography, styled } from '@mui/material';
 import { ReactNode } from 'react';
 
 type Node = {

@@ -26,7 +26,7 @@ describe('CreateCreditPaper', () => {
   const WrappedComponent = () => {
     const router = useRouter(routes(), ['/credit-paper/create'], true);
     return (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <RouterProvider router={router} />
       </BaseProvider>
     );

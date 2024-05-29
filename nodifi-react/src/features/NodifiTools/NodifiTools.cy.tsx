@@ -14,7 +14,7 @@ import { NodifiTools } from './NodifiTools.component';
 
 describe('NodifiTools SalesForce Embed', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/tools?embed="salesforce"']}>
         <NodifiTools />
       </MemoryRouter>
@@ -49,7 +49,7 @@ describe('NodifiTools SalesForce Embed', () => {
 
 describe('NodifiTools', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/tools']}>
         <NodifiTools />
       </MemoryRouter>
@@ -175,7 +175,7 @@ describe('NodifiTools', () => {
 
 describe('Accessibility of Cards', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/tools']}>
         <NodifiTools />
       </MemoryRouter>

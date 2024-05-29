@@ -6,7 +6,7 @@ import { BASCalculatorOutput } from './BASCalculator.fixtures';
 
 describe('BASCalculator', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <BASCalculator />
     </BaseProvider>
   );

@@ -48,7 +48,7 @@ export default defineConfig(({ mode }) => {
           chunkFileNames: `[name].js`,
           assetFileNames: `[name].[ext]`,
           manualChunks: {
-            'nodifi-react': ['nodifi-react'],
+            nodifireact: ['nodifi-react'],
           },
         },
       },
@@ -56,7 +56,6 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': '/js',
-        '~': '/node_modules',
       },
     },
     test: {

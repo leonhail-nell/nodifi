@@ -1,26 +1,24 @@
 import { EditSpvNameDialog, PageLoader, RoleTree as RoleTreeBlock } from '@/components';
+import { useNode } from '@/hooks';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Box, Stack, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { useLoaderData, useOutletContext, useParams } from 'react-router-dom';
+import { useOutletContext, useParams } from 'react-router-dom';
 import { ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
 
 export const RoleTree = () => {
-  const { structure } = useParams();
+  const { application, structure } = useParams();
   const [open, setOpen] = useState(false);
-  const [setCurrentTab] =
-    useOutletContext<
-      [Dispatch<SetStateAction<string | false>>, App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData]
-    >();
-  const data = useLoaderData() as App.ApplicationForms.RoleTree.Data.Responses.NodeData;
+  const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
+  const { data } = useNode(application, structure, { useErrorBoundary: true });
 
   const title =
-    data.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle
+    data?.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle
       ? data.meta.purpose || 'Special Purpose Vehicle'
       : 'Primary Entity';
 
-  const isSpv = data.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle;
+  const isSpv = data?.kind.id === NodifiEnumKindsPart.SpecialPurposeVehicle;
 
   useEffect(() => {
     setCurrentTab(structure || '');
@@ -34,7 +32,7 @@ export const RoleTree = () => {
     <ReactFlowProvider>
       <EditSpvNameDialog
         title={'Edit Purpose'}
-        purpose={data.meta.purpose}
+        purpose={data?.meta.purpose}
         open={open}
         onClose={() => setOpen(false)}
       />

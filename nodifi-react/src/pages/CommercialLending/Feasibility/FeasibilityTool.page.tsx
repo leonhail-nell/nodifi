@@ -207,7 +207,7 @@ export const FeasibilityTool = () => {
         },
         onSettled: () => {
           setDeleteDialogOpen(false);
-          navigate('../../../index');
+          navigate('../../../');
         },
       }
     );
@@ -216,7 +216,10 @@ export const FeasibilityTool = () => {
   return (
     <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label={'Feasibility'} buttonProps={{ onClick: () => navigate('../../') }} />
+        <NavigationBack
+          label={'Feasibility'}
+          buttonProps={{ onClick: () => navigate(calculator ? '../../../' : '../../') }}
+        />
         <PageTitle title={title} actions={pageTitleActions} />
       </PageHeader>
 
@@ -231,7 +234,7 @@ export const FeasibilityTool = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../../'),
+          onClick: () => navigate(calculator ? '../../../' : '../../'),
         }}
         tertiaryAction={
           (calculator && {

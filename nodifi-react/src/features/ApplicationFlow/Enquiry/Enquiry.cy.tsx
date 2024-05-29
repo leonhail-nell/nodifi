@@ -11,7 +11,7 @@ describe('Enquiry', () => {
   const application = '69a93505-8f2b-4bc1-8dd5-0f1539660770';
 
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <Enquiry />
     </BaseProvider>
   );

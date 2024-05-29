@@ -9,7 +9,7 @@ import {
   createTheme,
 } from '@mui/material';
 import { ReactNode, useCallback, useMemo } from 'react';
-import '../globals.css';
+import '../globals.css?url';
 
 export type ThemeMode = 'light' | 'dark';
 

@@ -43,8 +43,10 @@ const FeasibilityTabs = {
 
 export const FeasibilityIndex = (): ReactElement => {
   const { application } = useParams();
-  const navigate = useNavigate();
   const { data: feasibility } = useFeasibility(application);
+
+  const navigate = useNavigate();
+
   const [tabValue, setTabValue] = useState(FeasibilityTabs.businesses);
   const [anchorEl, setAnchorEl] = useState<HTMLElement>();
   const [searchTerm, setSearchTerm] = useState('');
@@ -64,7 +66,7 @@ export const FeasibilityIndex = (): ReactElement => {
       {
         label: 'Tool',
         icon: Add,
-        onClick: () => navigate('../tools'),
+        onClick: () => navigate('./tools'),
       },
     ];
   }, [navigate]);
@@ -211,11 +213,11 @@ export const FeasibilityIndex = (): ReactElement => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../../scenarios'),
+          onClick: () => navigate('../scenarios'),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../../discovery'),
+          onClick: () => navigate('../discovery'),
         }}
       />
 

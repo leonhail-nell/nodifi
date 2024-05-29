@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 export const creditPaperWizardSchema = z.object({
+  isDraft: z.boolean(),
   reportUrl: z.string().optional(),
   documentSetup: z.object({
     documentName: z.string(),

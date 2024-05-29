@@ -7,7 +7,7 @@ import { data } from './BrokerHub.fixtures';
 
 describe('BrokerHub Lender Resources SalesForce Embed', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/broker-hub/lender-resources?embed="salesforce"']}>
         <BrokerHub />
       </MemoryRouter>
@@ -37,7 +37,7 @@ describe('BrokerHub Lender Resources SalesForce Embed', () => {
 
 describe('BrokerHub', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/broker-hub']}>
         <BrokerHub />
       </MemoryRouter>

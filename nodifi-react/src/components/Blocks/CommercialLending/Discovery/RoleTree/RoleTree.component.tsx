@@ -5,13 +5,13 @@ import ReactFlow, { Controls, NodeTypes, useEdgesState, useNodesState, useReactF
 import 'reactflow/dist/style.css';
 import { RoleTreeNode } from './RoleTreeNode.component';
 
-const nodeTypes: NodeTypes = {
-  roleTreeNode: RoleTreeNode,
-};
-
 interface RoleTreeProps {
   data?: App.ApplicationForms.RoleTree.Data.Responses.NodeData;
 }
+
+const nodeTypes: NodeTypes = {
+  roleTreeNode: RoleTreeNode,
+};
 
 export const RoleTree = ({ data }: RoleTreeProps) => {
   const { fitView } = useReactFlow();

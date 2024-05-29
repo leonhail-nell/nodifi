@@ -17,7 +17,7 @@ const reactRef = ref<ReactWrapperRoot | null>(null);
 
 onMounted(() => {
   reactRef.value = RenderWrapper(props.component, {
-    baseUrl: `${tenant.nodifiDataUrl}/api/v2`,
+    apiUrl: `${tenant.nodifiDataUrl}/api/v2`,
     token: props.token ?? '',
     data: props.data,
     root: reactRoot.value,

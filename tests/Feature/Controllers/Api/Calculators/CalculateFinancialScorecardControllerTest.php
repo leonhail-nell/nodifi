@@ -28,7 +28,7 @@ describe(CalculateFinancialScorecardController::class, function () {
         Passport::actingAs(test()->resolveActor('user'));
 
         postJson(route('api.v2.calculators.financial-scorecard'), [
-            'businessName' => "Ben's Crayon Emporium",
+            'businessName' => "Mike's Crayon Emporium",
             'businessId' => 'something maybe an abn?',
             'description' => 'something maybe an abn?',
             'toYear' => '2021',
@@ -80,7 +80,7 @@ describe(CalculateFinancialScorecardController::class, function () {
     })->with([
         'Bad year' => [
             [
-                'businessName' => "Ben's Crayon Emporium",
+                'businessName' => "Mike's Crayon Emporium",
                 'businessId' => 'something maybe an abn?',
                 'description' => '',
                 'toYear' => '2024',
@@ -123,7 +123,7 @@ describe(CalculateFinancialScorecardController::class, function () {
         ],
         'Bad balance sheet months' => [
             [
-                'businessName' => "Ben's Crayon Emporium",
+                'businessName' => "Mike's Crayon Emporium",
                 'businessId' => 'something maybe an abn?',
                 'numberOfPeriods' => '1',
                 'periodType' => PeriodType::Financial->value,

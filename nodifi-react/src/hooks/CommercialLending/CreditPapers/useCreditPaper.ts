@@ -6,6 +6,7 @@ const transformResponse = (
   data: App.ApplicationForms.CreditPapers.Data.Responses.CreditPaperData
 ): CreditPaperWizardSchemaType => {
   return {
+    isDraft: data.isDraft,
     reportUrl: data.reportUri,
     documentSetup: {
       documentName: data.name,

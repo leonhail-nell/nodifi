@@ -1,294 +1,204 @@
 import { NodifiBrokerBibleEnumsCategory, NodifiBrokerBibleEnumsIndustry } from '@/types/enums';
-import equifax from '../../../public/assets/lender/img/equifax.svg';
-import acl from '../../../public/assets/lender/img/lender-logo-acl.png';
-import afs from '../../../public/assets/lender/img/lender-logo-afs.png';
-import afsWhite from '../../../public/assets/lender/img/lender-logo-afs_white.png';
-import alexbank from '../../../public/assets/lender/img/lender-logo-alexbank.png';
-import ammf from '../../../public/assets/lender/img/lender-logo-ammf.png';
-import angle from '../../../public/assets/lender/img/lender-logo-angle.png';
-import anz from '../../../public/assets/lender/img/lender-logo-anz.png';
-import archfinance from '../../../public/assets/lender/img/lender-logo-archfinance.svg';
-import assetlinecapital from '../../../public/assets/lender/img/lender-logo-assetlinecapital.svg';
-import azora from '../../../public/assets/lender/img/lender-logo-azora.png';
-import azoraWhite from '../../../public/assets/lender/img/lender-logo-azora_white.png';
-import banjo from '../../../public/assets/lender/img/lender-logo-banjo.png';
-import bankofmelbourne from '../../../public/assets/lender/img/lender-logo-bankofmelbourne.svg';
-import bendigobank from '../../../public/assets/lender/img/lender-logo-bendigobank.svg';
-import bizcap from '../../../public/assets/lender/img/lender-logo-bizcap.png';
-import boqspecialist from '../../../public/assets/lender/img/lender-logo-boqspecialist.svg';
-import byob from '../../../public/assets/lender/img/lender-logo-byob.png';
-import byobLmg from '../../../public/assets/lender/img/lender-logo-byob_lmg.png';
-import capital from '../../../public/assets/lender/img/lender-logo-capital.png';
-import cba from '../../../public/assets/lender/img/lender-logo-cba.png';
-import cba2 from '../../../public/assets/lender/img/lender-logo-cba_2.png';
-import cfa from '../../../public/assets/lender/img/lender-logo-cfa.png';
-import choice from '../../../public/assets/lender/img/lender-logo-choice.png';
-import dynamoney from '../../../public/assets/lender/img/lender-logo-dynamoney.svg';
-import earlypay from '../../../public/assets/lender/img/lender-logo-earlypay.png';
-import earlypayWhite from '../../../public/assets/lender/img/lender-logo-earlypay_white.png';
-import emotor from '../../../public/assets/lender/img/lender-logo-emotor.png';
-import fast from '../../../public/assets/lender/img/lender-logo-fast.png';
-import financeone from '../../../public/assets/lender/img/lender-logo-finance-one.png';
-import financeoneWhite from '../../../public/assets/lender/img/lender-logo-financeone_white.png';
-import firstmac from '../../../public/assets/lender/img/lender-logo-first-mac.png';
-import firstmacWhite from '../../../public/assets/lender/img/lender-logo-firstmac_white.png';
-import flexi from '../../../public/assets/lender/img/lender-logo-flexicomm.png';
-import geddamoney from '../../../public/assets/lender/img/lender-logo-geddamoney.png';
-import greenlight from '../../../public/assets/lender/img/lender-logo-greenlight.png';
-import greenlightWhite from '../../../public/assets/lender/img/lender-logo-greenlight_white.png';
-import grow from '../../../public/assets/lender/img/lender-logo-grow.png';
-import ing from '../../../public/assets/lender/img/lender-logo-ing.svg';
-import judobank from '../../../public/assets/lender/img/lender-logo-judobank.svg';
-import latitude from '../../../public/assets/lender/img/lender-logo-latitude.png';
-import latrobefinancial from '../../../public/assets/lender/img/lender-logo-latrobefinancial.svg';
-import liberty from '../../../public/assets/lender/img/lender-logo-liberty.png';
-import libertyWhite from '../../../public/assets/lender/img/lender-logo-liberty_white.png';
-import lmg from '../../../public/assets/lender/img/lender-logo-lmg.png';
-import lmgaf from '../../../public/assets/lender/img/lender-logo-lmgaf.png';
-import loanmarket from '../../../public/assets/lender/img/lender-logo-loanmarket.png';
-import macquarie from '../../../public/assets/lender/img/lender-logo-macquarie.png';
-import medfin from '../../../public/assets/lender/img/lender-logo-medfinfinance.png';
-import metro from '../../../public/assets/lender/img/lender-logo-metro.png';
-import metroWhite from '../../../public/assets/lender/img/lender-logo-metro_white.png';
-import money3 from '../../../public/assets/lender/img/lender-logo-money-3.png';
-import moneyplace from '../../../public/assets/lender/img/lender-logo-money-place.png';
-import morris from '../../../public/assets/lender/img/lender-logo-morris.png';
-import moula from '../../../public/assets/lender/img/lender-logo-moula.png';
-import moulaWhite from '../../../public/assets/lender/img/lender-logo-moula_white.png';
-import multipli from '../../../public/assets/lender/img/lender-logo-multipli.png';
-import mycrm from '../../../public/assets/lender/img/lender-logo-mycrm.png';
-import nab from '../../../public/assets/lender/img/lender-logo-nab.png';
-import nodifi from '../../../public/assets/lender/img/lender-logo-nodifi.png';
-import nowfinance from '../../../public/assets/lender/img/lender-logo-now-finance.png';
-import ondeck from '../../../public/assets/lender/img/lender-logo-ondeck.png';
-import onlineloans from '../../../public/assets/lender/img/lender-logo-onlineloans.png';
-import pallascapital from '../../../public/assets/lender/img/lender-logo-pallascapital.svg';
-import pepper from '../../../public/assets/lender/img/lender-logo-pepper.png';
-import peppermoney2 from '../../../public/assets/lender/img/lender-logo-peppermoney_2.png';
-import plan from '../../../public/assets/lender/img/lender-logo-plan.png';
-import plenti from '../../../public/assets/lender/img/lender-logo-plenti.png';
-import plentiWhite from '../../../public/assets/lender/img/lender-logo-plenti_white.png';
-import prospa from '../../../public/assets/lender/img/lender-logo-prospa.png';
-import qualitas from '../../../public/assets/lender/img/lender-logo-qualitas.svg';
-import resimac from '../../../public/assets/lender/img/lender-logo-resimac.png';
-import scotpac from '../../../public/assets/lender/img/lender-logo-scotpac.png';
-import selfco from '../../../public/assets/lender/img/lender-logo-selfco.png';
-import shift from '../../../public/assets/lender/img/lender-logo-shift.png';
-import shiftWhite from '../../../public/assets/lender/img/lender-logo-shift_white.png';
-import simplekyc from '../../../public/assets/lender/img/lender-logo-simplekyc.png';
-import {
-  default as societyOne,
-  default as societyone,
-} from '../../../public/assets/lender/img/lender-logo-society-one.png';
-import suncorp from '../../../public/assets/lender/img/lender-logo-suncorp.svg';
-import thinktank from '../../../public/assets/lender/img/lender-logo-thinktank.svg';
-import thornmoney from '../../../public/assets/lender/img/lender-logo-thornmoney.png';
-import thornmoney2 from '../../../public/assets/lender/img/lender-logo-thornmoney_2.png';
-import westpac from '../../../public/assets/lender/img/lender-logo-westpac.png';
-import wisr from '../../../public/assets/lender/img/lender-logo-wisr.png';
-import wisrWhite from '../../../public/assets/lender/img/lender-logo-wisr_white.png';
-import zip from '../../../public/assets/lender/img/lender-logo-zip.png';
-import zipWhite from '../../../public/assets/lender/img/lender-logo-zip_white.png';
 
 export const LENDER_RESOURCES_FOLDER_ID = '219624292607';
 
 export const LenderLogos = {
-  ACL: acl,
-  AFS: afs,
-  'Alex Bank': alexbank,
-  ANGLE: angle,
-  AMMF: ammf,
-  ANZ: anz,
-  'Arch Finance': archfinance,
-  'Assetline Capital': assetlinecapital,
-  AZORA: azora,
-  BANJO: banjo,
-  'Bank of Melbourne': bankofmelbourne,
-  BIZCAP: bizcap,
-  'BOQ Specialist': boqspecialist,
-  'Bendigo Bank': bendigobank,
-  CAPITAL: capital,
-  CBA: cba,
-  'E-Motor': emotor,
-  Earlypay: earlypay,
-  'Finance 1': financeone,
-  Firstmac: firstmac,
-  FLEXI: flexi,
-  'Green Light Auto': greenlight,
-  GROW: grow,
-  ING: ing,
-  Dynamoney: dynamoney,
-  Judo: judobank,
-  Latitude: latitude,
-  'La Trobe Financial': latrobefinancial,
-  Liberty: liberty,
-  Macquarie: macquarie,
-  Medfin: medfin,
-  METRO: metro,
-  'Money 3': money3,
-  Moneyplace: moneyplace,
-  MORRIS: morris,
-  MOULA: moula,
-  MULTIPLI: multipli,
-  NAB: nab,
-  'Now Finance': nowfinance,
-  ONDECK: ondeck,
-  'Pallas Capital': pallascapital,
-  Pepper: pepper,
-  Plenti: plenti,
-  PROSPA: prospa,
-  Qualitas: qualitas,
-  RESIMAC: resimac,
-  Scotpac: scotpac,
-  SELFCO: selfco,
-  SHIFT: shift,
-  'Society One': societyone,
-  Suncorp: suncorp,
-  ThinkTank: thinktank,
-  THORN: thornmoney,
-  WESTPAC: westpac,
-  WISR: wisr,
-  ZIP: zip,
+  ACL: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-acl.png`,
+  AFS: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-afs.png`,
+  'Alex Bank': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-alexbank.png`,
+  ANGLE: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-angle.png`,
+  AMMF: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ammf.png`,
+  ANZ: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-anz.png`,
+  'Arch Finance': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-archfinance.svg`,
+  'Assetline Capital': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-assetlinecapital.svg`,
+  AZORA: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-azora.png`,
+  BANJO: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-banjo.png`,
+  'Bank of Melbourne': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bankofmelbourne.svg`,
+  BIZCAP: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bizcap.png`,
+  'BOQ Specialist': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-boqspecialist.svg`,
+  'Bendigo Bank': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bendigobank.svg`,
+  CAPITAL: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-capital.png`,
+  CBA: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-cba.png`,
+  'E-Motor': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-emotor.png`,
+  Earlypay: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-earlypay.png`,
+  'Finance 1': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-finance-one.png`,
+  Firstmac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-first-mac.png`,
+  FLEXI: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-flexicomm.png`,
+  'Green Light Auto': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-greenlight.png`,
+  GROW: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-grow.png`,
+  ING: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ing.svg`,
+  Dynamoney: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-dynamoney.svg`,
+  Judo: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-judobank.svg`,
+  Latitude: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-latitude.png`,
+  'La Trobe Financial': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-latrobefinancial.svg`,
+  Liberty: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-liberty.png`,
+  Macquarie: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-macquarie.png`,
+  Medfin: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-medfinfinance.png`,
+  METRO: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-metro.png`,
+  'Money 3': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-3.png`,
+  Moneyplace: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-place.png`,
+  MORRIS: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-morris.png`,
+  MOULA: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moula.png`,
+  MULTIPLI: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-multipli.png`,
+  NAB: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nab.png`,
+  'Now Finance': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-now-finance.png`,
+  ONDECK: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ondeck.png`,
+  'Pallas Capital': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-pallascapital.svg`,
+  Pepper: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-pepper.png`,
+  Plenti: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-plenti.png`,
+  PROSPA: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-prospa.png`,
+  Qualitas: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-qualitas.svg`,
+  RESIMAC: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-resimac.png`,
+  Scotpac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-scotpac.png`,
+  SELFCO: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-selfco.png`,
+  SHIFT: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-shift.png`,
+  'Society One': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-society-one.png`,
+  Suncorp: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-suncorp.svg`,
+  ThinkTank: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-thinktank.svg`,
+  THORN: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-thornmoney.png`,
+  WESTPAC: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-westpac.png`,
+  WISR: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-wisr.png`,
+  ZIP: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip.png`,
 } as const;
 
 export const LenderLogosFromSlug: Record<string, string> = {
-  acl: acl,
-  afs: afs,
-  'alex-bank': alexbank,
-  angle: angle,
-  ammf: ammf,
-  anz: anz,
-  archfinance: archfinance,
-  assetlinecapital: assetlinecapital,
-  azora: azora,
-  banjo: banjo,
-  'bank-of-melbourne': bankofmelbourne,
-  bendigobank: bendigobank,
-  bizcap: bizcap,
-  boq: boqspecialist,
-  capital: capital,
-  cba: cba,
-  'e-motor': emotor,
-  earlypay: earlypay,
-  'finance-one': financeone,
-  'first-mac': firstmac,
-  flexi: flexi,
-  greenlightauto: greenlight,
-  grow: grow,
-  ing: ing,
-  judobank: judobank,
-  latitude: latitude,
-  'la-trobe-financial': latrobefinancial,
-  liberty: liberty,
-  macquarie: macquarie,
-  medfin: medfin,
-  metro: metro,
-  'money-3': money3,
-  'money-place': moneyplace,
-  morris: morris,
-  moula: moula,
-  multipli: multipli,
-  nab: nab,
-  dynamoney: dynamoney,
-  'now-finance': nowfinance,
-  ondeck: ondeck,
-  'pallas-capital': pallascapital,
-  pepper: pepper,
-  plenti: plenti,
-  prospa: prospa,
-  qualitas: qualitas,
-  resimac: resimac,
-  scotpac: scotpac,
-  selfco: selfco,
-  shift: shift,
-  'society-one': societyone,
-  suncorp: suncorp,
-  thinktank: thinktank,
-  thorn: thornmoney,
-  westpac: westpac,
-  wisr: wisr,
-  zip: zip,
+  acl: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-acl.png`,
+  afs: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-afs.png`,
+  'alex-bank': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-alexbank.png`,
+  angle: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-angle.png`,
+  ammf: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ammf.png`,
+  anz: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-anz.png`,
+  archfinance: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-archfinance.svg`,
+  'Assetline Capital': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-assetlinecapital.svg`,
+  azora: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-azora.png`,
+  banjo: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-banjo.png`,
+  'bank-of-melbourne': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bankofmelbourne.svg`,
+  bendigobank: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bendigobank.svg`,
+  bizcap: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bizcap.png`,
+  boq: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-boqspecialist.svg`,
+  capital: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-capital.png`,
+  cba: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-cba.png`,
+  'e-motor': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-emotor.png`,
+  earlypay: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-earlypay.png`,
+  'finance-one': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-finance-one.png`,
+  'first-mac': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-first-mac.png`,
+  flexi: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-flexicomm.png`,
+  greenlightauto: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-greenlight.png`,
+  grow: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-grow.png`,
+  ing: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ing.svg`,
+  judobank: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-judobank.png`,
+  latitude: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-latitude.png`,
+  'la-trobe-financial': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-latrobefinancial.svg`,
+  liberty: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-liberty.png`,
+  macquarie: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-macquarie.png`,
+  medfin: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-medfinfinance.png`,
+  metro: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-metro.png`,
+  'money-3': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-3.png`,
+  'money-place': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-place.png`,
+  morris: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-morris.png`,
+  moula: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moula.png`,
+  multipli: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-multipli.png`,
+  nab: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nab.png`,
+  dynamoney: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-dynamoney.svg`,
+  'now-finance': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-now-finance.png`,
+  ondeck: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ondeck.png`,
+  'pallas-capital': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-pallascapital.svg`,
+  pepper: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-pepper.png`,
+  plenti: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-plenti.png`,
+  prospa: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-prospa.png`,
+  qualitas: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-qualitas.svg`,
+  resimac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-resimac.png`,
+  scotpac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-scotpac.png`,
+  selfco: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-selfco.png`,
+  shift: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-shift.png`,
+  'society-one': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-society-one.png`,
+  suncorp: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-suncorp.svg`,
+  thinktank: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-thinktank.svg`,
+  thorn: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-thornmoney.png`,
+  westpac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-westpac.png`,
+  wisr: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-wisr.png`,
+  zip: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip.png`,
 } as const;
 
 export const LenderResultsLogo = {
-  acl: acl,
-  afs: afs,
-  afs_white: afsWhite,
-  alexbank: alexbank,
-  yamaha: ammf,
-  angle: angle,
-  anz: anz,
-  azora: azora,
-  azora_white: azoraWhite,
-  banjo: banjo,
-  bendigobank: bendigobank,
-  bizcap: bizcap,
-  byob: byob,
-  byob_lmg: byobLmg,
-  cba: cba,
-  cba_2: cba2,
-  cfa: cfa,
-  choice: choice,
-  earlypay: earlypay,
-  earlypay_white: earlypayWhite,
-  equifax: equifax,
-  fast: fast,
-  finance1: financeone,
-  financeone_white: financeoneWhite,
-  'first-mac': firstmac,
-  firstmac_white: firstmacWhite,
-  flexi: flexi,
-  geddamoney: geddamoney,
-  gla: greenlight,
-  greenlight_white: greenlightWhite,
-  grow: grow,
-  latitude: latitude,
-  liberty: liberty,
-  liberty_white: libertyWhite,
-  lmg: lmg,
-  lmgaf: lmgaf,
-  dynamoney: dynamoney,
-  loanmarket: loanmarket,
-  macquarie: macquarie,
-  metro: metro,
-  metro_white: metroWhite,
-  money3: money3,
-  moneyplace: moneyplace,
-  morris: morris,
-  moula: moula,
-  moula_white: moulaWhite,
-  multipli: multipli,
-  mycrm: mycrm,
-  nab: nab,
-  nodifi: nodifi,
-  nodifi_logo: nodifi,
-  nodifi_white: nodifi,
-  'now-finance': nowfinance,
-  ondeck: ondeck,
-  onlineloans: onlineloans,
-  pepper: pepper,
-  peppermoney_2: peppermoney2,
-  plan: plan,
-  plenti: plenti,
-  plenti_white: plentiWhite,
-  prospa: prospa,
-  resimac: resimac,
-  selfco: selfco,
-  shift: shift,
-  shift_white: shiftWhite,
-  simplekyc: simplekyc,
-  'society-one': societyOne,
-  thornmoney: thornmoney,
-  thornmoney_2: thornmoney2,
-  westpac: westpac,
-  wisr: wisr,
-  wisr_white: wisrWhite,
-  zip: zip,
-  zip_white: zipWhite,
+  acl: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-acl.png`,
+  afs: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-afs.png`,
+  afs_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-afs_white.png`,
+  alexbank: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-alexbank.png`,
+  yamaha: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ammf.png`,
+  angle: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-angle.png`,
+  anz: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-anz.png`,
+  azora: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-azora.png`,
+  azora_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-azora_white.png`,
+  banjo: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-banjo.png`,
+  bendigobank: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bendigobank.svg`,
+  bizcap: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-bizcap.png`,
+  byob: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-byob.png`,
+  byob_lmg: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-byob_lmg.png`,
+  cba: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-cba.png`,
+  cba_2: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-cba_2.png`,
+  cfa: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-cfa.png`,
+  choice: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-choice.png`,
+  earlypay: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-earlypay.png`,
+  earlypay_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-earlypay_white.png`,
+  equifax: `${import.meta.env.VITE_S3_URL}/lender/img/equifax.svg`,
+  fast: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-fast.png`,
+  finance1: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-finance-one.png`,
+  financeone_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-financeone_white.png`,
+  'first-mac': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-first-mac.png`,
+  firstmac_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-firstmac_white.png`,
+  flexi: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-flexicomm.png`,
+  geddamoney: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-geddamoney.png`,
+  gla: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-greenlight.png`,
+  greenlight_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-greenlight_white.png`,
+  grow: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-grow.png`,
+  latitude: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-latitude.png`,
+  liberty: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-liberty.png`,
+  liberty_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-liberty_white.png`,
+  lmg: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-lmg.png`,
+  lmgaf: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-lmgaf.png`,
+  dynamoney: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-dynamoney.svg`,
+  loanmarket: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-loanmarket.png`,
+  macquarie: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-macquarie.png`,
+  metro: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-metro.png`,
+  metro_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-metro_white.png`,
+  money3: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-3.png`,
+  moneyplace: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-money-place.png`,
+  morris: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-morris.png`,
+  moula: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moula.png`,
+  moula_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-moula_white.png`,
+  multipli: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-multipli.png`,
+  mycrm: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-mycrm.png`,
+  nab: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nab.png`,
+  nodifi: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nodifi.png`,
+  nodifi_logo: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nodifi.png`,
+  nodifi_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-nodifi.png`,
+  'now-finance': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-now-finance.png`,
+  ondeck: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-ondeck.png`,
+  onlineloans: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-onlineloans.png`,
+  pepper: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-pepper.png`,
+  peppermoney_2: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-peppermoney_2.png`,
+  plan: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-plan.png`,
+  plenti: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-plenti.png`,
+  plenti_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-plenti_white.png`,
+  prospa: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-prospa.png`,
+  resimac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-resimac.png`,
+  selfco: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-selfco.png`,
+  shift: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-shift.png`,
+  shift_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-shift_white.png`,
+  simplekyc: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-simplekyc.png`,
+  'society-one': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-society-one.png`,
+  thornmoney: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-thornmoney.png`,
+  thornmoney_2: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-thornmoney_2.png`,
+  westpac: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-westpac.png`,
+  wisr: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-wisr.png`,
+  wisr_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-wisr_white.png`,
+  zip: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip.png`,
+  zip_white: `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-zip_white.png`,
 } as const;
 
 export const OtherLenderConnectorsLogo: Record<string, string> = {
-  'connector-simple-kyc': simplekyc,
+  'connector-simple-kyc': `${import.meta.env.VITE_S3_URL}/lender/img/lender-logo-simplekyc.png`,
 };
 
 export type KeyOfLenderLogosFromSlug = keyof typeof LenderLogosFromSlug;

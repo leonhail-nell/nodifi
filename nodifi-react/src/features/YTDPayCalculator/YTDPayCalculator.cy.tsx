@@ -6,7 +6,7 @@ import { YTDPayCalculatorOutput } from './YTDPayCalculator.fixtures';
 
 describe('YTDPayCalculator', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <YTDPayCalculator />
     </BaseProvider>
   );

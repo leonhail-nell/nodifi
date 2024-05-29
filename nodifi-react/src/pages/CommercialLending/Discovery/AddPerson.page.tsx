@@ -53,7 +53,7 @@ export const AddPerson = () => {
   const { handleSubmit } = methods;
 
   const handleSuccess = useCallback(() => {
-    navigate(`../../../`);
+    navigate(`../../`);
   }, [navigate]);
 
   const handleError = useCallback(() => {
@@ -122,7 +122,7 @@ export const AddPerson = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={3}>
-        <Link to={`../../../`}>
+        <Link to={`../../`}>
           <NavigationBack label={'Discovery'} />
         </Link>
 
@@ -147,7 +147,7 @@ export const AddPerson = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`../../../`),
+          onClick: () => navigate(`../../`),
         }}
       />
     </PageContainer>

@@ -26,7 +26,7 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     const handlePreviewStub = cy.stub();
 
     const WrappedComponent = () => (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <BrokerageAndOriginationFeeInvoice
           onClickPreview={handlePreviewStub}
           onClickDownload={handleDownloadStub}
@@ -121,7 +121,7 @@ describe('BrokerageAndOriginationFeeInvoice', () => {
     const handlePreviewStub = cy.stub();
 
     const WrappedComponent = () => (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <BrokerageAndOriginationFeeInvoice
           onClickPreview={handlePreviewStub}
           onClickDownload={handleDownloadStub}

@@ -1,15 +1,15 @@
 import { HttpClientProvider, LayoutProvider, NotificationsProvider } from '@/providers';
 import { ThemeProvider } from '@/themes';
 import { NodifiClient } from '@/utils';
-import '@fontsource/inter/100.css';
-import '@fontsource/inter/200.css';
-import '@fontsource/inter/300.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/inter/800.css';
-import '@fontsource/inter/900.css';
+import '@fontsource/inter/100.css?url';
+import '@fontsource/inter/200.css?url';
+import '@fontsource/inter/300.css?url';
+import '@fontsource/inter/400.css?url';
+import '@fontsource/inter/500.css?url';
+import '@fontsource/inter/600.css?url';
+import '@fontsource/inter/700.css?url';
+import '@fontsource/inter/800.css?url';
+import '@fontsource/inter/900.css?url';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -18,15 +18,15 @@ import { ReactNode, createContext, useState } from 'react';
 import '../i18n';
 
 interface BaseProvidersInterface {
-  baseUrl: string;
-  token: string;
-  children: ReactNode;
+  apiUrl: string;
+  token?: string;
+  children?: ReactNode;
 }
 
 export const BaseProvidersContext = createContext<BaseProvidersInterface | null>(null);
 
-export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterface) => {
-  const [nodifiClient] = useState(() => new NodifiClient({ baseUrl, token }));
+export const BaseProvider = ({ apiUrl, token, children }: BaseProvidersInterface) => {
+  const [nodifiClient] = useState(() => new NodifiClient({ apiUrl, token }));
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -34,6 +34,7 @@ export const BaseProvider = ({ baseUrl, token, children }: BaseProvidersInterfac
           queries: {
             staleTime: 1000 * 60,
             refetchOnWindowFocus: false,
+            retry: false,
           },
         },
       })

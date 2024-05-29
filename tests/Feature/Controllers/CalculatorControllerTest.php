@@ -82,12 +82,12 @@ describe('Display application calculators', function () {
         $calculator = Models\Calculator::factory()
             ->for(Models\Application::factory()->for($user, 'owner'))
             ->hasAttached(Models\Business::factory([
-                'business_legal_name' => 'Craypad',
+                'business_legal_name' => 'Pooppad',
             ]))
             ->hasAttached(Models\Person::factory([
-                'first_name' => 'Benjamin',
+                'first_name' => 'Mike',
                 'middle_name' => null,
-                'last_name' => 'Zotti',
+                'last_name' => 'Dyrynda',
             ]))
             ->create();
 
@@ -96,13 +96,14 @@ describe('Display application calculators', function () {
             'calculator' => $calculator,
         ]))
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->isForConsolidatedGroup->toBeFalse()
-                ->aggregateChildren->toBeEmpty()
-                ->parties->{0}->name->toBe('Craypad')
-                ->parties->{1}->name->toBe('Benjamin Zotti')
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->isForConsolidatedGroup->toBeFalse()
+                    ->aggregateChildren->toBeEmpty()
+                    ->parties->{0}->name->toBe('Pooppad')
+                    ->parties->{1}->name->toBe('Mike Dyrynda')
             );
     });
 });
@@ -140,13 +141,14 @@ describe('Create application calculators', function () {
             'input' => null,
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::BusinessActivityStatement->value)
-                ->input->toBeNull()
-                ->isForConsolidatedGroup->toBeTrue()
-                ->aggregateChildren->toBeEmpty()
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe(CalculatorType::BusinessActivityStatement->value)
+                    ->input->toBeNull()
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->aggregateChildren->toBeEmpty()
             );
 
         Event::assertDispatched(
@@ -177,14 +179,15 @@ describe('Create application calculators', function () {
             ],
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->input->not->toBeNull()
-                ->isForConsolidatedGroup->toBeTrue()
-                ->aggregateChildren->toMatchArray([
-                    $calculator->id,
-                ])
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->input->not->toBeNull()
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->aggregateChildren->toMatchArray([
+                        $calculator->id,
+                    ])
             );
 
         Event::assertDispatched(
@@ -229,17 +232,18 @@ describe('Create application calculators', function () {
             ],
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->isForConsolidatedGroup->toBeTrue()
-                ->aggregateChildren->toHaveCount(2)
-                ->input->not->toBeNull()
-                ->input->periods->toHaveCount(4)
-                ->input->periods->{0}->year->toBe('2021')
-                ->and($calculator->input->periods->toCollection()->pluck('year'))
-                ->toHaveCount(5)
-                ->first()->toBe('2020')
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->aggregateChildren->toHaveCount(2)
+                    ->input->not->toBeNull()
+                    ->input->periods->toHaveCount(4)
+                    ->input->periods->{0}->year->toBe('2021')
+                    ->and($calculator->input->periods->toCollection()->pluck('year'))
+                    ->toHaveCount(5)
+                    ->first()->toBe('2020')
             );
 
         Event::assertDispatched(
@@ -261,7 +265,7 @@ describe('Create application calculators', function () {
             'aggregateChildren' => [
                 ($calculator = Models\Calculator::factory()->financialScorecard()->for($application)->create([
                     'input' => Scorecard::from([
-                        'businessName' => "Ben's Crayon Emporium",
+                        'businessName' => "Mike's Crayon Emporium",
                         'businessId' => 'some business id',
                         'numberOfPeriods' => '1',
                         'periodType' => PeriodType::Financial->value,
@@ -289,15 +293,16 @@ describe('Create application calculators', function () {
             ],
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->isForConsolidatedGroup->toBeTrue()
-                ->aggregateChildren->toHaveCount(2)
-                ->input->not->toBeNull()
-                ->input->periods->toHaveCount(4)
-                ->input->periods->{3}->year->toBe('2024')
-                ->input->periods->{3}->operatingRevenue->value->toBe('4600000.00')
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->aggregateChildren->toHaveCount(2)
+                    ->input->not->toBeNull()
+                    ->input->periods->toHaveCount(4)
+                    ->input->periods->{3}->year->toBe('2024')
+                    ->input->periods->{3}->operatingRevenue->value->toBe('4600000.00')
             );
 
         Event::assertDispatched(
@@ -326,13 +331,14 @@ describe('Create application calculators', function () {
             ],
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->isForConsolidatedGroup->toBeFalse()
-                ->parties->{0}->id->toBe($person->id)
-                ->parties->{0}->name->toBe('Person')
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe(CalculatorType::FinancialScorecard->value)
+                    ->isForConsolidatedGroup->toBeFalse()
+                    ->parties->{0}->id->toBe($person->id)
+                    ->parties->{0}->name->toBe('Person')
             );
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
@@ -385,13 +391,14 @@ describe('Create application calculators', function () {
             ],
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->isForConsolidatedGroup->toBeFalse()
-                ->parties->{0}->id->toBe($business->id)
-                ->parties->{0}->name->toBe('Business '.$business->id)
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe(CalculatorType::FinancialScorecard->value)
+                    ->isForConsolidatedGroup->toBeFalse()
+                    ->parties->{0}->id->toBe($business->id)
+                    ->parties->{0}->name->toBe('Business '.$business->id)
             );
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
@@ -442,18 +449,19 @@ describe('Create application calculators', function () {
             'input' => $input,
         ])
             ->assertCreated()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe($type->value)
-                ->input->toMatchArray($inputType::from($input)->toArray())
-                ->isForConsolidatedGroup->toBeTrue()
-                ->aggregateChildren->toBeEmpty()
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe($type->value)
+                    ->input->toMatchArray($inputType::from($input)->toArray())
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->aggregateChildren->toBeEmpty()
             );
     })->with([
         'Financial Scorecard' => [
             [
-                'businessName' => "Ben's Crayon Emporium",
+                'businessName' => "Mike's Crayon Emporium",
                 'businessId' => 'some business id',
                 'numberOfPeriods' => '1',
                 'periodType' => PeriodType::Financial->value,
@@ -655,14 +663,15 @@ describe('Update application calculators', function () {
             ],
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->isForConsolidatedGroup->toBeFalse()
-                ->input->toMatchArray($calculator->input->toArray())
-                ->parties->{0}->id->toBe($person->id)
-                ->parties->{0}->name->toBe('Test User')
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe(CalculatorType::FinancialScorecard->value)
+                    ->isForConsolidatedGroup->toBeFalse()
+                    ->input->toMatchArray($calculator->input->toArray())
+                    ->parties->{0}->id->toBe($person->id)
+                    ->parties->{0}->name->toBe('Test User')
             );
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
@@ -735,15 +744,16 @@ describe('Update application calculators', function () {
             ],
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe(CalculatorType::FinancialScorecard->value)
-                ->input->toMatchArray($calculator->input->toArray())
-                ->isForConsolidatedGroup->toBeFalse()
-                ->people->toBeEmpty()
-                ->parties->{0}->id->toBe($business->id)
-                ->parties->{0}->name->toBe('Testing Emporium')
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe(CalculatorType::FinancialScorecard->value)
+                    ->input->toMatchArray($calculator->input->toArray())
+                    ->isForConsolidatedGroup->toBeFalse()
+                    ->people->toBeEmpty()
+                    ->parties->{0}->id->toBe($business->id)
+                    ->parties->{0}->name->toBe('Testing Emporium')
             );
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
@@ -833,9 +843,10 @@ describe('Update application calculators', function () {
             'parties' => [],
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->isForConsolidatedGroup->toBeTrue()
-                ->parties->toBeEmpty()
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->parties->toBeEmpty()
             );
 
         Event::assertNotDispatched(FinancialScorecardWasAggregated::class);
@@ -862,11 +873,12 @@ describe('Update application calculators', function () {
             ],
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response->json())
-                ->isForConsolidatedGroup->toBeTrue()
-                ->aggregateChildren->toMatchArray([
-                    $otherCalculator->id,
-                ])
+            ->tap(
+                fn (TestResponse $response) => expect($response->json())
+                    ->isForConsolidatedGroup->toBeTrue()
+                    ->aggregateChildren->toMatchArray([
+                        $otherCalculator->id,
+                    ])
             );
 
         Event::assertListening(
@@ -1074,10 +1086,11 @@ describe('Update application calculators', function () {
             'input' => null,
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->input->not->toBeNull()
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->input->not->toBeNull()
             );
     });
 
@@ -1107,16 +1120,17 @@ describe('Update application calculators', function () {
             'input' => $input,
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
-                ->and($response->json())
-                ->type->toBe($type->value)
-                ->input->toMatchArray($inputType::from($input)->toArray())
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
+                    ->and($response->json())
+                    ->type->toBe($type->value)
+                    ->input->toMatchArray($inputType::from($input)->toArray())
             );
     })->with([
         'Financial Scorecard' => [
             [
-                'businessName' => "Ben's Crayon Emporium",
+                'businessName' => "Mike's Crayon Emporium",
                 'businessId' => 'some business id',
                 'numberOfPeriods' => '1',
                 'periodType' => PeriodType::Financial->value,
@@ -1279,8 +1293,9 @@ describe('Update application calculators', function () {
             'calculator' => $child,
         ]), [])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)
-                ->toHaveDataStructure(CalculatorData::class)
+            ->tap(
+                fn (TestResponse $response) => expect($response)
+                    ->toHaveDataStructure(CalculatorData::class)
             );
 
         Event::assertDispatched(fn (FinancialScorecardWasAggregated $event) => $event->calculator->is($parent));

@@ -6,12 +6,10 @@ export default defineConfig({
   plugins: [
     react(),
     federation({
-      name: 'nodifi-react',
+      name: 'nodifi',
       filename: 'remoteEntry.js',
       exposes: {
-        './BrokerHub': './src/features/BrokerHub/BrokerHub.component',
-        './BaseProvider': './src/providers/BaseProvider',
-        './ApplicationFlow': './src/features/ApplicationFlow/ApplicationFlow.component.tsx',
+        './NodifiRoutes': './src/routes/exposedNodifiRoutes.routes.tsx',
       },
       shared: [
         'react',

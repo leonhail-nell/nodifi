@@ -56,7 +56,7 @@ export const AddBusiness = () => {
   const { handleSubmit } = methods;
 
   const handleSuccess = useCallback(() => {
-    navigate('../../../');
+    navigate('../../');
   }, [navigate]);
 
   const handleError = useCallback(() => {
@@ -127,7 +127,7 @@ export const AddBusiness = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={2}>
-        <Link to={`../../../`}>
+        <Link to={`../../`}>
           <NavigationBack label="Discovery" />
         </Link>
 
@@ -153,7 +153,7 @@ export const AddBusiness = () => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate(`../../../`),
+          onClick: () => navigate(`../../`),
         }}
       />
     </PageContainer>

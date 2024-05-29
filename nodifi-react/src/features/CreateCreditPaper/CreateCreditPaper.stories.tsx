@@ -1,8 +1,6 @@
 import { useRouter } from '@/hooks';
 import { CreateCreditPaper } from '@/pages';
-import { useHttpClientContext } from '@/providers';
 import { applicationRoutes } from '@/routes';
-import { HttpClientInterface } from '@/utils';
 import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { RouteObject, RouterProvider } from 'react-router-dom';
@@ -13,20 +11,19 @@ import {
   CurrentUserData,
 } from './CreateCreditPaper.fixtures';
 
-const routes = (client: HttpClientInterface): RouteObject[] => [
+const routes = (): RouteObject[] => [
   {
     path: '/credit-paper/create',
     element: <CreateCreditPaper />,
   },
-  ...applicationRoutes(client),
+  ...applicationRoutes(),
 ];
 
 const meta = {
   title: 'Features/Create Credit Paper/Create Credit Paper',
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), ['/credit-paper/create'], true);
+      const router = useRouter(routes(), ['/credit-paper/create'], true);
 
       return <RouterProvider router={router} />;
     },

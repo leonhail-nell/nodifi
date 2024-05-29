@@ -1,18 +1,16 @@
 import { useRouter } from '@/hooks';
 import { entity, scenario, scenario2, scenarios } from '@/pages/CommercialLending/Scenarios/scenario.fixtures';
-import { useHttpClientContext } from '@/providers';
 import { scenariosRoutes } from '@/routes';
-import { HttpClientInterface } from '@/utils';
 import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { RouteObject, RouterProvider } from 'react-router-dom';
 
 const AppId = 'cfd91ebf-c787-307b-adde-f460fea7c5f2';
 
-const routes = (client: HttpClientInterface): RouteObject[] => [
+const routes = (): RouteObject[] => [
   {
     path: '/v2/applications/:application',
-    children: scenariosRoutes(client),
+    children: scenariosRoutes(),
   },
 ];
 
@@ -36,8 +34,7 @@ export default meta;
 export const ScenariosIndex: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), [`/v2/applications/${AppId}/scenarios`], true);
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/scenarios`], true);
 
       return <RouterProvider router={router} />;
     },
@@ -66,8 +63,7 @@ export const ScenariosIndex: Story = {
 export const EditScenario: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), [`/v2/applications/${AppId}/scenarios/2`], true);
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/scenarios/2`], true);
 
       return <RouterProvider router={router} />;
     },
@@ -90,8 +86,7 @@ export const EditScenario: Story = {
 export const EditScenarioEntity: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), [`/v2/applications/${AppId}/scenarios/2/4`], true);
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/scenarios/2/4`], true);
 
       return <RouterProvider router={router} />;
     },
@@ -108,8 +103,7 @@ export const EditScenarioEntity: Story = {
 export const CreateScenarioEntity: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), [`/v2/applications/${AppId}/scenarios/2/create`], true);
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/scenarios/2/create`], true);
 
       return <RouterProvider router={router} />;
     },

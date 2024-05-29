@@ -10,7 +10,7 @@ import { ErrorBoundary } from '..';
 
 export const referralHubsRoutes = (): RouteObject[] => [
   {
-    path: 'referral-hubs',
+    path: `referral-hubs`,
     errorElement: <ErrorBoundary />,
     children: [
       {

@@ -5,6 +5,7 @@ on:
       - master
 jobs:
   build:
+    environment: prod
     strategy:
       matrix:
         php-versions: ["8.2"]
@@ -51,6 +52,7 @@ jobs:
         run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
       - name: Generate Front-end Assets
         env:
+          VITE_S3_URL: ${{ vars.S3_URL }}
           VITE_APP_VERSION: ${{ env.RELEASE_NAME }}
           VITE_WIDGET_NAME: ${{ vars.WIDGET_NAME }}
           VITE_WIDGET_DATA_URL: ${{ vars.WIDGET_DATA_URL }}

@@ -1,12 +1,14 @@
 import { PageActions } from '@/components';
+import { useRoleTree } from '@/hooks';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
 import { Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useState } from 'react';
-import { Link, Outlet, useLoaderData, useMatch, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useMatch, useNavigate, useParams } from 'react-router-dom';
 
 export const RoleTreeLayout = () => {
-  const data = useLoaderData() as App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData | undefined;
+  const { application } = useParams();
+  const { data } = useRoleTree(application);
   const [currentTab, setCurrentTab] = useState<string | false>(false);
   const navigate = useNavigate();
 

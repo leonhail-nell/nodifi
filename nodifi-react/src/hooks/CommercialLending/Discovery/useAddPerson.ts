@@ -36,6 +36,7 @@ export const useAddPerson = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
       queryClient.invalidateQueries({ queryKey: ['useEnquiryPeople'] });
+      queryClient.invalidateQueries({ queryKey: ['getNode'] });
     },
   });
 };

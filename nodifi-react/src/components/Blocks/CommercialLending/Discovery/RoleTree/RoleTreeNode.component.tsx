@@ -1,6 +1,5 @@
-import { DeleteDialog, NodeControl } from '@/components';
-import { Node } from '@/components/common/Node/Node.component';
-import { useDeleteNode } from '@/hooks/CommercialLending/Discovery/useDeleteNode';
+import { DeleteDialog, Node, NodeControl } from '@/components';
+import { useDeleteNode } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { NodeData } from '@/types';
 import { NodifiEnumKindsBusiness, NodifiEnumKindsPart } from '@/types/enums';

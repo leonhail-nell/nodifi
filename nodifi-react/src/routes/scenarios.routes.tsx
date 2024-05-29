@@ -1,30 +1,21 @@
 import { ErrorBoundary } from '@/components';
 import { EditScenario, EditScenarioEntity, NoPrimaryEntity, ScenariosIndex } from '@/pages';
-import { HttpClientInterface, updateDocumentTitle } from '@/utils';
-import { RouteObject, redirect } from 'react-router-dom';
+import { RouteObject } from 'react-router-dom';
+import { ScenariosLoader } from './loaders';
 
-export const scenariosRoutes = (client: HttpClientInterface): RouteObject[] => {
+export const scenariosRoutes = (): RouteObject[] => {
   return [
     {
       path: 'scenarios',
       errorElement: <ErrorBoundary />,
       children: [
         {
-          loader: async ({ params }) => {
-            updateDocumentTitle('Credit Paper - Scenarios');
-
-            const roleTreeData = await client.get<App.ApplicationForms.RoleTree.Data.Responses.RoleTreeData, unknown>(
-              `applications/${params.application}/forms/role-tree`
-            );
-
-            if (roleTreeData.structures.length === 0) {
-              throw redirect('./no-primary-entity');
-            }
-
-            return true;
-          },
           index: true,
-          element: <ScenariosIndex />,
+          element: (
+            <ScenariosLoader>
+              <ScenariosIndex />
+            </ScenariosLoader>
+          ),
         },
         {
           path: ':scenario',

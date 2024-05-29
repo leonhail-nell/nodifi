@@ -6,7 +6,7 @@ import {
   BrokerHubLenderResourcesPage,
   BrokerHubLenderResourcesSinglePage,
   BrokerHubPage,
-} from '@/pages/BrokerHub';
+} from '@/pages';
 import { BrokerHubProvider } from '@/providers';
 import { ReactElement } from 'react';
 import { Route, Routes } from 'react-router-dom';

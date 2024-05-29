@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 describe('Preferences and Priorities', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <PreferencesAndPriorities />
     </BaseProvider>
   );

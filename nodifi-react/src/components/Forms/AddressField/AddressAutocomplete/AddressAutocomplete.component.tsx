@@ -2,7 +2,6 @@ import { useAddressAutocomplete, useAddressDetails, useDebounce } from '@/hooks'
 import { Search } from '@mui/icons-material';
 import { Autocomplete, Box, InputAdornment, Paper, Stack, TextField } from '@mui/material';
 import { HTMLAttributes, SyntheticEvent, useCallback, useState } from 'react';
-import googleLogo from '../../../../../../public/assets/img/powered_by_google.png';
 
 interface AddressAutocompleteProps {
   currentSelection: App.Google.Data.SimpleAddress | null;
@@ -34,7 +33,7 @@ export const AddressAutocomplete = ({ addressUpdate, currentSelection }: Address
         <Stack alignItems={'flex-end'}>
           <Box
             component={'img'}
-            src={googleLogo}
+            src={`${import.meta.env.VITE_S3_URL}/img/powered_by_google.png`}
             alt={'Google Logo'}
             loading={'lazy'}
             sx={{ maxHeight: 20, margin: 1 }}

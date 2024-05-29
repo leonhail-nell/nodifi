@@ -35,11 +35,11 @@ uses(TenantedTestCase::class)
 describe('Financial Scorecard calculator', function () {
     it('generates a financial analysis from a scorecard', function () {
         $scorecard = new Scorecard(
-            "Ben's Crayon Emporium",
+            "Mike's Crayon Emporium",
             'id',
             '2',
             PeriodType::Financial,
-            "Ben's Elite Crayon Emporium",
+            "Mike's Elite Crayon Emporium",
             '2024',
             Period::collection([periodCle2020(), periodCle2021()])
         );

@@ -14,7 +14,7 @@ import {
 
 describe('SimpleKYC', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/simplekyc']}>
         <SimpleKYC />
       </MemoryRouter>

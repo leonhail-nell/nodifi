@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 
 describe('Quotes', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <Quotes />
     </BaseProvider>
   );

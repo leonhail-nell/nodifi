@@ -2,18 +2,18 @@ import { HttpClientInterface, HttpMethod } from '@/utils';
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 
 export interface NodifiClientProps {
-  baseUrl: string;
+  apiUrl: string;
   token?: string;
 }
 
 export class NodifiClient implements HttpClientInterface {
   private axios: AxiosInstance;
 
-  public constructor({ baseUrl, token }: NodifiClientProps) {
+  public constructor({ apiUrl, token }: NodifiClientProps) {
     const bearerToken = token || window.auth?.authStateManager.getAuthState().accessToken.accessToken;
 
     this.axios = axios.create({
-      baseURL: baseUrl,
+      baseURL: apiUrl,
       withCredentials: false,
       headers: {
         Accept: 'application/json',

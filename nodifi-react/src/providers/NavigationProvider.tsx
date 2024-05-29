@@ -18,7 +18,7 @@ export const NavigationContext = createContext<NavigationContextInterface | null
 
 export const NavigationProvider = (): ReactElement => {
   const { application, node, structure } = useParams();
-  const { data: applicationData } = useApplication(application);
+  const { data: applicationData } = useApplication(application, { useErrorBoundary: true });
   const { data: nodeData } = useNode(application, node);
   const { data: structureData } = useNode(application, structure);
 

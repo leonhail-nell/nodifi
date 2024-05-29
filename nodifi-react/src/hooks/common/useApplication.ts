@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { TypeOfNodifiEnumValuesAppLoanType } from '@/types/enums';
 import { useMutation, useQuery } from '@tanstack/react-query';
 
-export const useApplication = (application?: string) => {
+export const useApplication = (application?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery<
@@ -14,6 +14,7 @@ export const useApplication = (application?: string) => {
     queryKey: ['getApplication', application],
     queryFn: () => client.get(`applications/${application}`),
     enabled: !!application,
+    ...options,
   });
 };
 

@@ -35,6 +35,9 @@ export const useAddBusiness = () => {
       client.post(`applications/${application}/forms/role-tree/${node}/add-business`, {
         ...data,
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useRoleTree'] }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
+      queryClient.invalidateQueries({ queryKey: ['getNode'] });
+    },
   });
 };

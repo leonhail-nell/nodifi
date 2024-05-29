@@ -1,8 +1,8 @@
+import { BrokerHub } from '@/features';
 import { Container } from '@mui/material';
 import type { StoryFn, StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
-import { BrokerHub } from './BrokerHub.component';
 import { data } from './BrokerHub.fixtures';
 
 const meta = {

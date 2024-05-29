@@ -17,7 +17,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { ReactElement, useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 
 export const CreditPaperWizard = (): ReactElement => {
   const navigate = useNavigate();
@@ -190,7 +190,7 @@ export const CreditPaperWizard = (): ReactElement => {
 
   const handleBack = useCallback(() => {
     if (stepper.isFirst) {
-      navigate('../');
+      navigate('../../');
     }
 
     stepper.goToPrevious();
@@ -200,10 +200,14 @@ export const CreditPaperWizard = (): ReactElement => {
     handleUpdateCreditPaper(() => stepper.goToNext());
   }, [handleUpdateCreditPaper, stepper]);
 
+  if (creditPaper.isSuccess && !creditPaper.data.isDraft) {
+    return <Navigate to={'../'} />;
+  }
+
   return (
     <PageContainer size="lg" disableGutters={false}>
       <PageHeader>
-        <NavigationBack label="Papers" buttonProps={{ onClick: () => navigate('../') }} />
+        <NavigationBack label="Papers" buttonProps={{ onClick: () => navigate('../../') }} />
 
         <PageTitle
           title={'Add Paper'}

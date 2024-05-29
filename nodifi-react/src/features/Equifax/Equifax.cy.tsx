@@ -8,7 +8,7 @@ import { equifaxUserData } from './Equifax.fixtures';
 
 describe('Equifax', () => {
   const WrappedComponent = () => (
-    <BaseProvider baseUrl={'http://localhost/'} token={''}>
+    <BaseProvider apiUrl={'http://localhost/'} token={''}>
       <MemoryRouter initialEntries={['/equifax']}>
         <Equifax />
       </MemoryRouter>

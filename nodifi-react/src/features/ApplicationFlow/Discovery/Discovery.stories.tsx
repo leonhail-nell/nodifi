@@ -1,8 +1,6 @@
 import { useRouter } from '@/hooks';
 import { roleTree, structure } from '@/pages/CommercialLending/Discovery/mockStructure.fixtures';
-import { useHttpClientContext } from '@/providers';
 import { discoveryRoutes } from '@/routes';
-import { HttpClientInterface } from '@/utils';
 import type { StoryObj } from '@storybook/react';
 import { HttpResponse, http } from 'msw';
 import { RouteObject, RouterProvider } from 'react-router-dom';
@@ -17,10 +15,10 @@ const AppId = 'cfd91ebf-c787-307b-adde-f460fea7c5f2';
 const Structure = '161600741484507136';
 const PrimaryBorrowerNode = '161600741484507136';
 
-const routes = (client: HttpClientInterface): RouteObject[] => [
+const routes = (): RouteObject[] => [
   {
     path: '/v2/applications/:application',
-    children: discoveryRoutes(client),
+    children: discoveryRoutes(),
   },
 ];
 
@@ -44,8 +42,7 @@ export default meta;
 export const RoleTreeIndex: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), [`/v2/applications/${AppId}/discovery`], true);
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/discovery`], true);
 
       return <RouterProvider router={router} />;
     },
@@ -68,9 +65,8 @@ export const RoleTreeIndex: Story = {
 export const RoleTreeBusinessNode: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
       const router = useRouter(
-        routes(client),
+        routes(),
         [`/v2/applications/${AppId}/discovery/role-tree/${Structure}/${PrimaryBorrowerNode}/details`],
         true
       );
@@ -96,9 +92,8 @@ export const RoleTreeBusinessNode: Story = {
 export const RoleTreePersonNode: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
       const router = useRouter(
-        routes(client),
+        routes(),
         [`/v2/applications/${AppId}/discovery/role-tree/${Structure}/161600741576781824/details`],
         true
       );
@@ -136,12 +131,7 @@ export const RoleTreePersonNode: Story = {
 export const ConsolidatedGroupOverview: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(
-        routes(client),
-        [`/v2/applications/${AppId}/discovery/role-tree/consolidated-group`],
-        true
-      );
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/discovery/role-tree/consolidated-group`], true);
 
       return <RouterProvider router={router} />;
     },
@@ -158,8 +148,7 @@ export const ConsolidatedGroupOverview: Story = {
 export const FinancialAnalysis: Story = {
   decorators: [
     () => {
-      const { client } = useHttpClientContext();
-      const router = useRouter(routes(client), [`/v2/applications/${AppId}/discovery/financial-analysis`], true);
+      const router = useRouter(routes(), [`/v2/applications/${AppId}/discovery/financial-analysis`], true);
 
       return <RouterProvider router={router} />;
     },

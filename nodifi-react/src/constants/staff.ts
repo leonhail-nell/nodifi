@@ -1,21 +1,11 @@
-import ClintHawthorne from '../../../public/assets/img/staff/Clint Hawthorne.png';
-import DanielAdams from '../../../public/assets/img/staff/Daniel Adams.jpg';
-import DanielScollo from '../../../public/assets/img/staff/Daniel Scollo.png';
-import DeeMattaboni from '../../../public/assets/img/staff/Dee Mattaboni.jpg';
-import MattThompson from '../../../public/assets/img/staff/Matt Thompson.png';
-import MichaelMarafiote from '../../../public/assets/img/staff/Michael Marafiote.jpg';
-import PeterFullwood from '../../../public/assets/img/staff/Peter Fullwood.jpg';
-import TomMarshall from '../../../public/assets/img/staff/Tom Marshall.png';
-import ZoeCalderbank from '../../../public/assets/img/staff/Zoe Calderbank.jpg';
-
 export const LMGStaff = {
-  PeterFullwood: PeterFullwood,
-  DanielAdams: DanielAdams,
-  ZoeCalderbank: ZoeCalderbank,
-  MichaelMarafiote: MichaelMarafiote,
-  MattThompson: MattThompson,
-  ClintHawthorne: ClintHawthorne,
-  DanielScollo: DanielScollo,
-  TomMarshall: TomMarshall,
-  DeeMattaboni: DeeMattaboni,
+  PeterFullwood: `${import.meta.env.VITE_S3_URL}/img/staff/Peter Fullwood.jpg`,
+  DanielAdams: `${import.meta.env.VITE_S3_URL}/img/staff/Daniel Adams.jpg`,
+  ZoeCalderbank: `${import.meta.env.VITE_S3_URL}/img/staff/Zoe Calderbank.jpg`,
+  MichaelMarafiote: `${import.meta.env.VITE_S3_URL}/img/staff/Michael Marafiote.jpg`,
+  MattThompson: `${import.meta.env.VITE_S3_URL}/img/staff/Matt Thompson.png`,
+  ClintHawthorne: `${import.meta.env.VITE_S3_URL}/img/staff/Clint Hawthorne.png`,
+  DanielScollo: `${import.meta.env.VITE_S3_URL}/img/staff/Daniel Scollo.png`,
+  TomMarshall: `${import.meta.env.VITE_S3_URL}/img/staff/Tom Marshall.png`,
+  DeeMattaboni: `${import.meta.env.VITE_S3_URL}/img/staff/Dee Mattaboni.jpg`,
 } as const;

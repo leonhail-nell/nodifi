@@ -1,7 +1,7 @@
 name: build-container
 on:
   pull_request:
-    types: [ labeled, synchronize ]
+    types: [labeled, synchronize]
 
 env:
   IS_NOT_MASTER: ${{ github.ref != 'refs/heads/master' }}
@@ -9,6 +9,8 @@ env:
 
 jobs:
   build-and-push-image:
+    environment: dev
+
     if: contains(github.event.pull_request.labels.*.name, 'review')
     runs-on: ubuntu-latest-8-cores
 
@@ -64,6 +66,7 @@ jobs:
             NOVA_USERNAME=${{secrets.NOVA_USERNAME}}
             NOVA_LICENSE_KEY=${{secrets.NOVA_LICENSE_KEY}}
             NPM_TOKEN=${{secrets.NPM_TOKEN}}
+            VITE_S3_URL=${{ vars.S3_URL }}
             VITE_APP_VERSION=${{ env.RELEASE_NAME }}
             VITE_WIDGET_NAME=${{ vars.WIDGET_NAME }}
             VITE_WIDGET_DATA_URL=${{ vars.WIDGET_DATA_URL }}

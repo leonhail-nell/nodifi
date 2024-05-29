@@ -13,7 +13,7 @@ describe('User Settings', () => {
   const WrappedComponent = () => {
     const router = useRouter(accountSettingsRoutes(), ['/settings/user'], true);
     return (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <RouterProvider router={router} />
       </BaseProvider>
     );
@@ -36,7 +36,7 @@ describe('Integration Settings', () => {
   const WrappedComponent = () => {
     const router = useRouter(accountSettingsRoutes(), ['/settings/integrations'], true);
     return (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <RouterProvider router={router} />
       </BaseProvider>
     );
@@ -115,7 +115,7 @@ describe('Group Settings', () => {
   const WrappedComponent = () => {
     const router = useRouter(accountSettingsRoutes(), ['/settings/group'], true);
     return (
-      <BaseProvider baseUrl={'http://localhost/'} token={''}>
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
         <RouterProvider router={router} />
       </BaseProvider>
     );
