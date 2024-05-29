@@ -61,6 +61,7 @@ export const AddSpv = () => {
           businessId: data.id,
           kindId: data.entityType ?? '',
           partKindId: NodifiEnumKindsPart.SpecialPurposeVehicle,
+          purpose: data.purpose ?? '',
           selectExisting: true,
         },
       },

@@ -13,6 +13,7 @@ type AddSpvRequest = AddSpvParams &
           selectExisting: true;
           businessId: string;
           partKindId?: string;
+          purpose: string;
           kindId: string;
         };
       }
