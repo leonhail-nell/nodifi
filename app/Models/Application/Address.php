@@ -177,10 +177,8 @@ class Address extends Model
     public function complete(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => trim(vsprintf('%s %s %s %s %s %s %s', [
-                $this->street_number,
-                $this->street_name,
-                $this->street_type,
+            get: fn ($value) => trim(vsprintf('%s %s %s %s %s', [
+                $this->address_line_1,
                 $this->suburb,
                 $this->state,
                 $this->postcode,

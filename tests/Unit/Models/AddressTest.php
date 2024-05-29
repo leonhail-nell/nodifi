@@ -60,6 +60,10 @@ it('identifies outside australia', function (
     ])->isOutsideAustralia());
 })->with('stateCountryProvider');
 
+it('returns complete address', function (Address $address, string $expected): void {
+    $this->assertEquals($expected, $address->complete);
+})->with('completeAddressProvider');
+
 dataset('itReturnsStreetProvider', function () {
     yield 'Happy path' => [
         new Address([
@@ -198,4 +202,47 @@ dataset('stateCountryProvider', function () {
     yield 'Outside Australia (Country)' => ['Outside Australia', null, true];
     yield 'Outside Australia (State)' => [null, 'Outside Australia', true];
     yield 'Null' => [null, null, true];
+});
+
+dataset('completeAddressProvider', function () {
+    yield 'Address with unit number' => [
+        new Address([
+            'street_number' => '31/266',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'SA',
+            'country' => 'Australia',
+            'postcode' => '5000',
+        ]),
+        '31/266 Marion Road Netley SA 5000 Australia',
+    ];
+
+    yield 'Address w/o unit number' => [
+        new Address([
+            'street_number' => '266',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'SA',
+            'country' => 'Australia',
+            'postcode' => '5000',
+        ]),
+        '266 Marion Road Netley SA 5000 Australia',
+    ];
+
+    yield 'Empty street' => [
+        new Address([
+            'street_number' => '266',
+            'suburb' => 'Netley',
+            'state' => 'SA',
+            'country' => 'Australia',
+            'postcode' => '5000',
+        ]),
+        '266 Netley SA 5000 Australia',
+    ];
+
+    yield 'Empty Address' => [
+        new Address(), '',
+    ];
 });

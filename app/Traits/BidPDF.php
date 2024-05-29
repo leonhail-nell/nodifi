@@ -29,32 +29,17 @@ trait BidPDF
 
     public static function getApplicants($application)
     {
-        $borrower = [];
         $people = $application->people()->has('parentParts')->get();
 
-        foreach ($people as $person) {
-            $primary_address = $person->occupancies()
-                ->where('occupancy_situation', 'Current')
-                ->first()->address()->first();
-
-            if ($person->isNonBorrower()) {
-                $borrower['non-borrower'][] = [
-                    'firstname' => $person->first_name,
-                    'lastname' => $person->last_name,
-                    'address' => self::getAddress($primary_address),
-                    'email' => $person->email,
-                ];
-            } else {
-                $borrower['borrower'][] = [
-                    'firstname' => $person->first_name,
-                    'lastname' => $person->last_name,
-                    'address' => self::getAddress($primary_address),
-                    'email' => $person->email,
-                ];
-            }
-        }
-
-        return $borrower;
+        return $people->map(fn ($person) => [
+            'firstname' => $person->first_name,
+            'lastname' => $person->last_name,
+            'address' => $person->occupancies->first->isCurrent()?->address->complete,
+            'email' => $person->email,
+            'type' => $person->isNonBorrower() ? 'non-borrower' : 'borrower',
+        ])
+            ->groupBy('type')
+            ->toArray();
     }
 
     private static function getIncomeData($income)
@@ -321,12 +306,10 @@ trait BidPDF
                 ];
 
                 foreach ($occupancies as $occupancy) {
-                    $address = $occupancy->address()->first();
-
                     $residential_status = $occupancy->occupancy_situation;
                     $date = ($residential_status == 'Current') ? Helpers::getDateFormat($occupancy->start_date) : Helpers::getDateFormat($occupancy->start_date).' - '.Helpers::getDateFormat($occupancy->end_date);
 
-                    $borrower[$name]['address_history'][] = ['address' => self::getAddress($address), 'date' => $date, 'status' => $residential_status];
+                    $borrower[$name]['address_history'][] = ['address' => $occupancy->address->complete, 'date' => $date, 'status' => $residential_status];
                 }
 
                 //employment history

@@ -1,0 +1,20 @@
+{
+    "borrower": [
+        {
+            "firstname": "Nezuko",
+            "lastname": "Kamado",
+            "address": "31\/266 Marion Road Netley SA 5000 Australia",
+            "email": "nezuko@demonslayer.com",
+            "type": "borrower"
+        }
+    ],
+    "non-borrower": [
+        {
+            "firstname": "Tanjiro",
+            "lastname": "Kamado",
+            "address": "31\/266 Marion Road Netley SA 5000 Australia",
+            "email": "tanj@demonslayer.com",
+            "type": "non-borrower"
+        }
+    ]
+}
