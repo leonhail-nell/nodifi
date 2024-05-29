@@ -1,0 +1,1 @@
+export * from './IndividualIncomePropertyAddress.component';

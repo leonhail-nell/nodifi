@@ -3,6 +3,7 @@ import {
   AssetsAndLiabilitiesIndex,
   ExpensesIndex,
   IncomeIndex,
+  IncomeLayout,
   PeopleIndex,
   PeopleLayout,
   PreferencesConsumerWizard,
@@ -39,15 +40,13 @@ export const consumerApplicationRoutes = (client: HttpClientInterface, queryClie
           path: ':person',
           element: <PeopleLayout />,
           loader: async ({ params: { application } }) => {
-            return (
-              queryClient?.fetchQuery({
-                queryFn: () =>
-                  client.get<App.ApplicationForms.RoleTree.Data.Responses.NodeData[]>(
-                    `applications/${application}/forms/people/applicants`
-                  ),
-                queryKey: ['useApplicants', application],
-              }) ?? []
-            );
+            return await (queryClient?.fetchQuery({
+              queryFn: () =>
+                client.get<App.ApplicationForms.RoleTree.Data.Responses.NodeData[]>(
+                  `applications/${application}/forms/people/applicants`
+                ),
+              queryKey: ['useApplicants', application],
+            }) ?? []);
           },
           children: [
             {
@@ -64,7 +63,13 @@ export const consumerApplicationRoutes = (client: HttpClientInterface, queryClie
     },
     {
       path: 'income',
-      element: <IncomeIndex />,
+      element: <IncomeLayout />,
+      children: [
+        {
+          path: ':person',
+          element: <IncomeIndex />,
+        },
+      ],
     },
     {
       path: 'assets-and-liabilities',

@@ -1,7 +1,6 @@
 import { PageContainer, PageHeader, PageTitle } from '@/components';
 import { Add } from '@mui/icons-material';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
-import startCase from 'lodash/startCase';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useLoaderData, useParams } from 'react-router-dom';
 
@@ -45,7 +44,9 @@ export const PeopleLayout = () => {
                 key={applicant.id}
                 label={
                   <Stack alignItems={'self-start'}>
-                    <Typography color={'inherit'}>{startCase(applicant.entity.name)}</Typography>
+                    <Typography color={'inherit'} textTransform={'capitalize'}>
+                      {applicant.entity.name}
+                    </Typography>
                     {applicant.kind && <Typography color={'inherit'}>{applicant.kind.name}</Typography>}
                   </Stack>
                 }
@@ -69,7 +70,7 @@ export const PeopleLayout = () => {
           </Tabs>
         </Stack>
 
-        <Outlet context={[setCurrentTab]} />
+        <Outlet />
       </Stack>
     </PageContainer>
   );

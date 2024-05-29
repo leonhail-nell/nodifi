@@ -11,6 +11,7 @@ export * from './expenses';
 export * from './filter';
 export * from './financialScorecard';
 export * from './groupLogo';
+export * from './income';
 export * from './integrationSettings';
 export * from './lenders';
 export * from './loans';

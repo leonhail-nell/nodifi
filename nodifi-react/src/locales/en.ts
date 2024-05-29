@@ -1,4 +1,4 @@
-import { NodifiEnumKindsExpense, NodifiEnumKindsPart } from '@/types/enums';
+import { NodifiEnumKindsExpense, NodifiEnumKindsPart, NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
 import translation from 'zod-i18n-map/locales/en/zod.json';
 
 export default {
@@ -11,6 +11,10 @@ export default {
     [NodifiEnumKindsExpense.RenterPrivate]: 'Renter - Private',
     [NodifiEnumKindsPart.Applicant]: 'Applicant',
     [NodifiEnumKindsPart.NonBorrowingSpouse]: 'Non Borrowing Spouse',
+    [NodifiEnumValuesEmploymentJobStatus.FullTime]: 'Full-Time',
+    [NodifiEnumValuesEmploymentJobStatus.PartTime]: 'Part-Time',
+    [NodifiEnumValuesEmploymentJobStatus.Casual]: 'Casual',
+    [NodifiEnumValuesEmploymentJobStatus.Contract]: 'Contract',
   },
   fields: {
     date: {

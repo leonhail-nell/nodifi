@@ -11,6 +11,7 @@ export const PercentageField = <
 >({
   control,
   name,
+  shouldUnregister,
   maxValue = 100,
   decimalScale = 2,
   placeholder = '0.00',
@@ -33,6 +34,7 @@ export const PercentageField = <
     <Controller
       name={name}
       control={control}
+      shouldUnregister={shouldUnregister}
       render={({ field: { ref, ...restField } }) => (
         <NumericFormat
           customInput={TextField}

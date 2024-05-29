@@ -10,6 +10,7 @@ export const ToggleButtonField = <
   name,
   children,
   onChange,
+  shouldUnregister,
   clearable = false,
   ...rest
 }: ToggleButtonFieldProps<TFieldValues, TName>) => {
@@ -17,6 +18,7 @@ export const ToggleButtonField = <
     <Controller
       control={control}
       name={name}
+      shouldUnregister={shouldUnregister}
       render={({ field: { onChange: setFormState, ...field } }) => (
         <ToggleButtonGroup
           onChange={(e, d) => {

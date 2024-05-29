@@ -14,6 +14,7 @@ export const CurrencyField = <
   minValue = MIN_CURRENCY_VALUE,
   control,
   name,
+  shouldUnregister,
   decimalScale = 0,
   placeholder = '0.00',
   thousandSeparator = ',',
@@ -42,6 +43,7 @@ export const CurrencyField = <
     <Controller
       name={name}
       control={control}
+      shouldUnregister={shouldUnregister}
       render={({ field: { ref, ...restField } }) => (
         <NumericFormat
           customInput={TextField}

@@ -1,0 +1,1 @@
+export * from './IndividualIncomeOverview.component';

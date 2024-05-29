@@ -13,6 +13,6 @@
     "build:nodifi-inertia": "yarn workspace nodifi-inertia build",
     "build:nodifi-react": "yarn workspace nodifi-react build",
     "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-react watch",
-    "app:nodifi-react": "yarn workspace nodifi-react storybook"
+    "app:storybook": "yarn workspace nodifi-react storybook"
   }
 }
