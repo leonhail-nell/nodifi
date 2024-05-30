@@ -210,6 +210,13 @@ onMounted(async () => {
         command: () => (showSendPrivacyModal.value = true),
       };
     }
+    if (action.label === ApplicationPages.SendPrivacyCommercial) {
+      return {
+        label: ApplicationPages.SendPrivacyCommercial,
+        disabled: !(privacy?.message === VALID_CREDIT_LICENSE),
+        command: () => (showSendPrivacyModal.value = true),
+      };
+    }
     return action;
   });
 });
