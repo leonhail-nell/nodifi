@@ -6,8 +6,8 @@ namespace App\ReferralHubs\Actions\Agreement;
 
 use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubsAgreements;
-use App\Models\Application\ReferralHubsAgreementTerms;
+use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Gate;
@@ -15,7 +15,7 @@ use RuntimeException;
 
 class ExecuteReferralHubAgreement
 {
-    public function __invoke(User $user, ReferralHub $referralHub): ReferralHubsAgreements
+    public function __invoke(User $user, ReferralHub $referralHub): ReferralHubAgreements
     {
         Gate::forUser($user)
             ->authorize('execute', ReferralHub::class);
@@ -27,14 +27,14 @@ class ExecuteReferralHubAgreement
 
         // Only a single agreement can exist between a referral hub and a group at any one time.
         throw_if(
-            ReferralHubsAgreements::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0,
+            ReferralHubAgreements::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0,
             RuntimeException::class,
             'A referral hub agreement already exists between these two parties'
         );
 
         return $referralHub->agreements()->create([
             'group_id' => $user->defaultGroup->id,
-            'referral_hub_agreement_terms_id' => ReferralHubsAgreementTerms::mostRecent()->firstOrFail()->id,
+            'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::mostRecent()->firstOrFail()->id,
             'created_by_id' => $user->id,
             'executed_by_id' => $user->id,
             'executed_at' => Date::now(),

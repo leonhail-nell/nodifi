@@ -30,5 +30,7 @@ enum ApiGroup: string
 
     case ReferralHubAgreements = 'Referral Hubs - Agreements';
 
+    case ReferralHubsOwned = 'Referral Hubs - Owned';
+
     case RoleTree = 'Application Forms - Role Tree';
 }

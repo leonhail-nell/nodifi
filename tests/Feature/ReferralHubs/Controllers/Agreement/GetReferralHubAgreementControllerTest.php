@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubsAgreements;
-use App\Models\Application\ReferralHubsAgreementTerms;
+use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
@@ -25,7 +25,7 @@ describe(GetReferralHubAgreementController::class, function () {
             ->open()
             ->create();
 
-        $terms = ReferralHubsAgreementTerms::factory()
+        $terms = ReferralHubAgreementTerms::factory()
             ->available()
             ->create();
 
@@ -49,11 +49,11 @@ describe(GetReferralHubAgreementController::class, function () {
             ->open()
             ->create();
 
-        $terms = ReferralHubsAgreementTerms::factory()
+        $terms = ReferralHubAgreementTerms::factory()
             ->available()
             ->create();
 
-        ReferralHubsAgreements::factory()->create([
+        ReferralHubAgreements::factory()->create([
             'referral_hub_id' => $hub->id,
             'group_id' => $this->resolveActor('user')->defaultGroup->id,
             'referral_hub_agreement_terms_id' => $terms->id,

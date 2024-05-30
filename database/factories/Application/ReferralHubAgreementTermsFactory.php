@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Database\Factories\Application;
 
-use App\Models\Application\ReferralHubsAgreementTerms;
+use App\Models\Application\ReferralHubAgreementTerms;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<ReferralHubsAgreementTerms>
+ * @extends Factory<ReferralHubAgreementTerms>
  */
-class ReferralHubsAgreementTermsFactory extends Factory
+class ReferralHubAgreementTermsFactory extends Factory
 {
     private const DATE_FORMAT = 'Y-m-d';
 

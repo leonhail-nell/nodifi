@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Enums;
 
 use App\TypeScriptTransformer\AsConstEnumTransformer;
+use ArchTech\Enums\Options;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
@@ -12,6 +13,8 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum AuState: string
 {
+    use Options;
+
     case ACT = 'ACT';
 
     case NSW = 'NSW';

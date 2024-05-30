@@ -21,5 +21,7 @@ enum ReferralHubLoanType: string
 
     case ConsumerAsset = 'Consumer Asset';
 
+    case NovatedLease = 'Novated Lease';
+
     case PersonalLoan = 'Personal Loan';
 }

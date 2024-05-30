@@ -6,8 +6,8 @@ namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubsAgreements;
-use App\Models\Application\ReferralHubsAgreementTerms;
+use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -27,16 +27,16 @@ class ReferralHubAgreementMetaData extends Data
     public static function fromReferralHubAgreement(
         User $user,
         ReferralHub $referralHub,
-        ?ReferralHubsAgreements $agreement = null,
+        ?ReferralHubAgreements $agreement = null,
     ): self {
         return new self(
             canExecute: $user->isPrincipalInGroup(),
             canSend: ! $user->isPrincipalInGroup(),
-            hub: ReferralHubData::fromReferralHub($referralHub),
-            terms: ReferralHubAgreementTermsData::fromReferralHubsAgreementTerms(
-                $agreement->terms ?? ReferralHubsAgreementTerms::mostRecent()->firstOrFail()
+            hub: ReferralHubData::fromReferralHub($referralHub, $user),
+            terms: ReferralHubAgreementTermsData::fromReferralHubAgreementTerms(
+                $agreement->terms ?? ReferralHubAgreementTerms::mostRecent()->firstOrFail()
             ),
-            agreement: $agreement ? ReferralHubAgreementData::fromReferralHubsAgreements($agreement) : Optional::create(),
+            agreement: $agreement ? ReferralHubAgreementData::fromReferralHubAgreement($agreement) : Optional::create(),
         );
     }
 }

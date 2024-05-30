@@ -12,7 +12,7 @@ uses(TenantedTestCase::class);
 
 describe(GetOwnedReferralHubController::class, function () {
     it('authenticates the endpoint', function () {
-        getJson(route('api.v2.referral-hubs.owned'))->assertUnauthorized();
+        getJson(route('api.v2.referral-hubs.owned.show'))->assertUnauthorized();
     });
 
     it('returns the owned referral hub', function () {
@@ -21,7 +21,7 @@ describe(GetOwnedReferralHubController::class, function () {
         ]);
 
         getJson(
-            uri: route('api.v2.referral-hubs.owned'),
+            uri: route('api.v2.referral-hubs.owned.show'),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager')),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)->assertJsonPath('id', $hub->id));

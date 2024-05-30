@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubsAgreementTerms;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\User;
 use Illuminate\Testing\TestResponse;
@@ -46,7 +46,7 @@ describe(ExecuteReferralHubAgreementController::class, function () {
     });
 
     it('creates and executes a referral hub agreement', function () {
-        ReferralHubsAgreementTerms::factory()->available()->create();
+        ReferralHubAgreementTerms::factory()->available()->create();
 
         postJson(
             uri: route(

@@ -17,7 +17,7 @@ use Illuminate\Http\Response;
 class ToggleOwnedReferralHubAvailabilityController extends Controller
 {
     #[Operation('Toggle Owned Referral Hub Availability')]
-    #[Tag(ApiGroup::ReferralHubs->value)]
+    #[Tag(ApiGroup::ReferralHubsOwned->value)]
     #[OpenApiResponse(ReferralHubData::class)]
     public function __invoke(
         Request $request,

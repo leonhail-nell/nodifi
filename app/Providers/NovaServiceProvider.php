@@ -9,7 +9,7 @@ use App\Nova\Resources\Central\Tenant;
 use App\Nova\Resources\Tenant\Application;
 use App\Nova\Resources\Tenant\Group;
 use App\Nova\Resources\Tenant\ReferralHub;
-use App\Nova\Resources\Tenant\ReferralHubsAgreementTerms;
+use App\Nova\Resources\Tenant\ReferralHubAgreementTerms;
 use App\Nova\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
@@ -53,7 +53,7 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
 
                 MenuSection::make('Referral Hubs', [
                     MenuItem::resource(ReferralHub::class)->name('Hubs'),
-                    MenuItem::resource(ReferralHubsAgreementTerms::class)->name('Agreement Terms'),
+                    MenuItem::resource(ReferralHubAgreementTerms::class)->name('Agreement Terms'),
                 ]),
             ];
 

@@ -4,21 +4,33 @@ declare(strict_types=1);
 
 namespace App\ReferralHubs\Actions;
 
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
+use App\Exceptions\UserException;
 use App\Models\Application\ReferralHub;
+use App\User;
 use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
 
 class GetReferralHubs
 {
     public function __invoke(
+        User $user,
         ?ReferralHubLoanType $loanType = null,
+        ?AuState $state = null,
         bool $hasAgreement = false,
     ): Paginator {
+        throw_if(
+            is_null($user->defaultGroup),
+            UserException::hasNoDefaultGroup($user)
+        );
+
         return ReferralHub::orderBy('created_at', 'desc')
             // By default, only show referral hubs that are open to receiving referrals
             ->acceptingReferrals()
             ->when($loanType, fn (Builder $query) => $query->whereJsonContains('loan_types', $loanType))
+            ->when($state, fn (Builder $query) => $query->whereJsonContains('states', $state))
+            ->when($hasAgreement, fn (Builder $query) => $query->withAgreementWithGroup($user->defaultGroup))
             ->paginate();
     }
 }

@@ -4,15 +4,15 @@ namespace Database\Factories\Application;
 
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubsAgreementTerms;
+use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Date;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ReferralHubsAgreements>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ReferralHubAgreements>
  */
-class ReferralHubsAgreementsFactory extends Factory
+class ReferralHubAgreementsFactory extends Factory
 {
     /**
      * Define the model's default state.
@@ -29,7 +29,7 @@ class ReferralHubsAgreementsFactory extends Factory
         return [
             'group_id' => $group->id,
             'referral_hub_id' => ReferralHub::factory()->open(),
-            'referral_hub_agreement_terms_id' => ReferralHubsAgreementTerms::factory()->available(),
+            'referral_hub_agreement_terms_id' => ReferralHubAgreementTerms::factory()->available(),
             'created_by_id' => $groupAppManager,
             'executed_by_id' => $groupAppManager,
             'executed_at' => Date::now(),

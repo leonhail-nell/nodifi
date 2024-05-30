@@ -24,6 +24,11 @@ class ReferralHubPolicy extends BasePolicy
         return $this->isPrincipalInGroup($user);
     }
 
+    public function viewAgreements(User $user): Response
+    {
+        return $this->isPrincipalInGroup($user);
+    }
+
     private function isPrincipalInGroup(User $user): Response
     {
         return $user->isPrincipalInGroup()

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Nova\Resource;
 use Laravel\Nova\Fields\BelongsTo;
@@ -72,6 +73,20 @@ class ReferralHub extends Resource
                 ->required()
                 ->onlyOnForms()
                 ->options(array_flip(ReferralHubLoanType::options()))
+                ->displayUsingLabels(),
+
+            Text::make('States')
+                ->readonly()
+                ->filterable(fn ($request, $query, $value, $attribute) => $query->where($attribute, 'LIKE', "%{$value}%"))
+                ->showOnIndex()
+                ->showOnDetail()
+                ->hideWhenUpdating()
+                ->hideWhenCreating(),
+
+            MultiSelect::make('States')
+                ->required()
+                ->onlyOnForms()
+                ->options(array_flip(AuState::options()))
                 ->displayUsingLabels(),
 
             Trix::make('Description')

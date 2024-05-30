@@ -5,33 +5,37 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
-use App\Data\UserData;
-use App\Models\Application\ReferralHubsAgreements;
+use App\Data\Groups\GroupListData;
+use App\Data\Users\TeamMember;
+use App\Models\Application\ReferralHubAgreements;
 use Carbon\CarbonInterface;
+use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
 #[TypeScript]
 class ReferralHubAgreementData extends Data
 {
     public function __construct(
-        public readonly UserData $createdBy,
+        public readonly GroupListData $group,
+        public readonly TeamMember $createdBy,
         public readonly CarbonInterface $createdAt,
-        public readonly ?UserData $executedBy = null,
-        public readonly ?CarbonInterface $executedAt = null,
-        public readonly ?UserData $terminatedBy = null,
-        public readonly ?CarbonInterface $terminatedAt = null,
+        public readonly TeamMember $executedBy,
+        public readonly CarbonInterface $executedAt,
+        public readonly TeamMember|Optional $terminatedBy,
+        public readonly CarbonInterface|Optional $terminatedAt,
     ) {
     }
 
-    public static function fromReferralHubsAgreements(ReferralHubsAgreements $agreement): static
+    public static function fromReferralHubAgreement(ReferralHubAgreements $agreement): static
     {
         return new static(
-            createdBy: UserData::fromUser($agreement->createdBy),
+            group: GroupListData::fromGroup($agreement->group),
+            createdBy: TeamMember::fromUser($agreement->createdBy),
             createdAt: $agreement->created_at,
-            executedBy: $agreement->executedBy ? UserData::fromUser($agreement->executedBy) : null,
-            executedAt: $agreement->executed_at,
-            terminatedBy: $agreement->terminatedBy ? UserData::fromUser($agreement->terminatedBy) : null,
-            terminatedAt: $agreement->terminated_at,
+            executedBy: $agreement->executedBy ? TeamMember::fromUser($agreement->executedBy) : Optional::create(),
+            executedAt: $agreement->executed_at ? $agreement->executed_at : Optional::create(),
+            terminatedBy: $agreement->terminatedBy ? TeamMember::fromUser($agreement->terminatedBy) : Optional::create(),
+            terminatedAt: $agreement->terminated_at ? $agreement->terminated_at : Optional::create(),
         );
     }
 }

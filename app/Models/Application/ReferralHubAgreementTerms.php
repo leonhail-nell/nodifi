@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ReferralHubsAgreementTerms extends Model
+class ReferralHubAgreementTerms extends Model
 {
     use HasFactory;
     use HasSnowflakes;
@@ -32,6 +32,6 @@ class ReferralHubsAgreementTerms extends Model
 
     public function agreements(): HasMany
     {
-        return $this->hasMany(ReferralHubsAgreements::class);
+        return $this->hasMany(ReferralHubAgreements::class);
     }
 }

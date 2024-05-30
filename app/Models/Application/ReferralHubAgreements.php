@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ReferralHubsAgreements extends Model
+class ReferralHubAgreements extends Model
 {
     use HasFactory;
     use HasSnowflakes;
@@ -37,7 +37,7 @@ class ReferralHubsAgreements extends Model
 
     public function terms(): BelongsTo
     {
-        return $this->belongsTo(ReferralHubsAgreementTerms::class);
+        return $this->belongsTo(ReferralHubAgreementTerms::class);
     }
 
     public function executedBy(): BelongsTo

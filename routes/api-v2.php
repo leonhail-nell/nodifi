@@ -69,6 +69,7 @@ use App\Http\Controllers\LenderResourceFilesController;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
+use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
@@ -326,16 +327,20 @@ Route::middleware([
         });
 
         Route::prefix('referral-hubs')->name('referral-hubs.')->group(function () {
-            Route::get('/', GetReferralHubsController::class)->name('index');
-            Route::get('/owned', GetOwnedReferralHubController::class)->name('owned');
-            Route::post('/owned/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('owned.toggle-availability');
-            Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
+            Route::prefix('/owned')->name('owned.')->group(function () {
+                Route::get('/', GetOwnedReferralHubController::class)->name('show');
+                Route::get('/agreements', GetOwnedReferralHubAgreementsController::class)->name('agreements');
+                Route::post('/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('toggle-availability');
+            });
 
             Route::prefix('/{referralHub}/agreement')->name('agreement.')->group(function () {
                 Route::get('/', GetReferralHubAgreementController::class)->name('show');
                 Route::post('/execute', ExecuteReferralHubAgreementController::class)->name('execute');
                 Route::post('/send', SendReferralHubAgreementController::class)->name('send');
             });
+
+            Route::get('/', GetReferralHubsController::class)->name('index');
+            Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
         });
 
         Route::prefix('securities')->name('securities.')->group(function () {

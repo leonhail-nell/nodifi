@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\ReferralHubs\Controllers;
 
 use App\Enums\ApiGroup;
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Http\Controllers\Controller;
+use App\Models\Application\ReferralHub;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -21,14 +23,21 @@ class GetReferralHubsController extends Controller
     #[Operation('Get Referral Hubs')]
     #[Tag(ApiGroup::ReferralHubs->value)]
     #[Request(GetReferralHubsRequest::class)]
-    #[Response(ReferralHubData::class, isPaginated: true)]
+    #[Response(ReferralHubData::class, isCollection: true, isPaginated: true)]
     public function __invoke(
         GetReferralHubsRequest $request,
         GetReferralHubs $getReferralHubs,
     ): PaginatedDataCollection {
-        return ReferralHubData::collection($getReferralHubs(
-            loanType: $request->enum('loan_type', ReferralHubLoanType::class),
-            hasAgreement: $request->boolean('has_agreement')
-        ));
+        return ReferralHubData::collection(
+            $getReferralHubs(
+                user: $request->user(),
+                loanType: $request->enum('loan_type', ReferralHubLoanType::class),
+                state: $request->enum('state', AuState::class),
+                hasAgreement: $request->boolean('has_agreement')
+            )->through(fn (ReferralHub $hub) => ReferralHubData::fromReferralHub(
+                referralHub: $hub,
+                user: $request->user(),
+            ))
+        );
     }
 }

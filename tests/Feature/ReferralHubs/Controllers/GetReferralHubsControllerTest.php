@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
@@ -46,6 +47,26 @@ describe(GetReferralHubsController::class, function () {
 
         getJson(
             uri: route('api.v2.referral-hubs.index', ['loan_type' => ReferralHubLoanType::ConsumerAsset]),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
+    });
+
+    it('can filter by state', function () {
+        ReferralHub::factory()
+            ->open()
+            ->createMany(3);
+
+        ReferralHub::factory()
+            ->open()
+            ->create([
+                'states' => [AuState::SA],
+            ]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index', [
+                'state' => AuState::SA,
+            ]),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));

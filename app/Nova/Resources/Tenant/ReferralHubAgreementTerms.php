@@ -11,14 +11,14 @@ use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
 
-class ReferralHubsAgreementTerms extends Resource
+class ReferralHubAgreementTerms extends Resource
 {
     /**
      * The model the resource corresponds to.
      *
-     * @var class-string<\App\Models\Application\ReferralHubsAgreementTerms>
+     * @var class-string<\App\Models\Application\ReferralHubAgreementTerms>
      */
-    public static string $model = \App\Models\Application\ReferralHubsAgreementTerms::class;
+    public static string $model = \App\Models\Application\ReferralHubAgreementTerms::class;
 
     /**
      * The single value that should be used to represent the resource when being displayed.

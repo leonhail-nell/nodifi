@@ -1,0 +1,64 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Exceptions\UserException;
+use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreementTerms;
+use App\ReferralHubs\Actions\GetOwnedReferralHubAgreements;
+use App\User;
+use Illuminate\Auth\Access\AuthorizationException;
+use Tests\TenantedTestCase;
+
+uses(TenantedTestCase::class);
+
+describe(GetOwnedReferralHubAgreements::class, function () {
+    it('fails authorization when not a principal', function () {
+        expect(app(GetOwnedReferralHubAgreements::class)
+            ->__invoke(User::factory()->create()));
+    })->throws(AuthorizationException::class);
+
+    it('throws if no default group', function () {
+        app(GetOwnedReferralHubAgreements::class)->__invoke(
+            User::factory()->groupAppManager()->create([
+                'default_group_id' => null,
+            ])
+        );
+    })->throws(UserException::class);
+
+    it('can get a list of agreements for an owned hub', function () {
+        $hubGroup = Group::factory()->create();
+        $groupAppManager = User::factory()->groupAppManager()->create([
+            'default_group_id' => $hubGroup->id,
+        ]);
+
+        $hub = ReferralHub::factory()->create([
+            'group_id' => $hubGroup->id,
+        ]);
+
+        $terms = ReferralHubAgreementTerms::factory()->create();
+
+        $otherGroup = Group::factory()->create();
+        $otherGroupPrincipal = User::factory()->create([
+            'default_group_id' => $otherGroup->id,
+        ]);
+
+        ReferralHubAgreements::create([
+            'referral_hub_id' => $hub->id,
+            'referral_hub_agreement_terms_id' => $terms->id,
+            'group_id' => $otherGroup->id,
+            'created_by_id' => $otherGroupPrincipal->id,
+            'created_at' => Date::now(),
+            'executed_by_id' => $otherGroupPrincipal->id,
+            'executed_at' => Date::now(),
+        ]);
+
+        expect(app(GetOwnedReferralHubAgreements::class)
+            ->__invoke($groupAppManager))
+            ->toHaveCount(1)
+            ->first()
+            ->referral_hub_id->toBe((int) $hub->id);
+    });
+});

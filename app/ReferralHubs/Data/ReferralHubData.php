@@ -6,6 +6,8 @@ namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
 use App\Models\Application\ReferralHub;
+use App\Models\Application\ReferralHubAgreements;
+use App\User;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -26,7 +28,7 @@ class ReferralHubData extends Data
     ) {
     }
 
-    public static function fromReferralHub(ReferralHub $referralHub): static
+    public static function fromReferralHub(ReferralHub $referralHub, ?User $user = null): static
     {
         return new static(
             id: $referralHub->id,
@@ -36,7 +38,9 @@ class ReferralHubData extends Data
             description: $referralHub->description,
             available: $referralHub->available,
             createdAt: $referralHub->created_at,
-            hasAgreement: true,
+            hasAgreement: filled($user)
+                ? ReferralHubAgreements::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0
+                : Optional::create(),
         );
     }
 }

@@ -16,14 +16,14 @@ use Illuminate\Http\Request;
 class GetOwnedReferralHubController extends Controller
 {
     #[Operation('Get Owned Referral Hub')]
-    #[Tag(ApiGroup::ReferralHubs->value)]
+    #[Tag(ApiGroup::ReferralHubsOwned->value)]
     #[Response(ReferralHubData::class)]
     public function __invoke(
         Request $request,
         GetOwnedReferralHub $getOwnedReferralHub,
     ): ReferralHubData {
         return ReferralHubData::from(
-            $getOwnedReferralHub($request->user())
+            $getOwnedReferralHub($request->user()),
         );
     }
 }

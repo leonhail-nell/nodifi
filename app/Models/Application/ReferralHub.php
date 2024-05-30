@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Enums\AuState;
 use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Model;
 use Glhd\Bits\Database\HasSnowflakes;
@@ -25,6 +26,7 @@ class ReferralHub extends Model
         'id' => 'string',
         'available' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
+        'states' => AsEnumCollection::class.':'.AuState::class,
     ];
 
     protected $guarded = [];
@@ -36,13 +38,13 @@ class ReferralHub extends Model
 
     public function agreements(): HasMany
     {
-        return $this->hasMany(ReferralHubsAgreements::class);
+        return $this->hasMany(ReferralHubAgreements::class);
     }
 
     protected function logoPath(): Attribute
     {
         return Attribute::make(
-            get: fn (?string $logoPath) => filled($logoPath) ? $logoPath : $this->group->logoPath()
+            get: fn (?string $logoPath) => filled($logoPath) ? $logoPath : $this->group?->logoPath()
         );
     }
 
@@ -58,5 +60,14 @@ class ReferralHub extends Model
     public function scopeAcceptingReferrals(Builder $query): void
     {
         $query->where('available', true);
+    }
+
+    public function scopeWithAgreementWithGroup(Builder $query, Group $group): void
+    {
+        $query->whereHas('agreements', function (Builder $query) use ($group) {
+            $query->whereHas('group', function (Builder $query) use ($group) {
+                $query->where('id', $group->id);
+            });
+        });
     }
 }
