@@ -17,7 +17,7 @@ it('maps retrieve search certificate body array correctly', function () {
         'id' => '917307117410582528',
     ]);
 
-    expect($dto = RetrieveSearchCertificateBodyData::fromModel($ppsrDetail))
+    expect($dto = RetrieveSearchCertificateBodyData::fromPpsrDetailModel($ppsrDetail))
         ->toArray()
         ->toMatchSnapshot();
 });
@@ -28,7 +28,7 @@ it('maps retrieve search certificate body objects correctly', function () {
         'id' => '917307117410582528',
     ]);
 
-    expect($dto = RetrieveSearchCertificateBodyData::fromModel($ppsrDetail))
+    expect($dto = RetrieveSearchCertificateBodyData::fromPpsrDetailModel($ppsrDetail))
         ->toBeInstanceOf(RetrieveSearchCertificateBodyData::class)
         ->retrieveSearchCertificateRequest->toBeInstanceOf(RetrieveSearchCertificateData::class)
         ->and($dto->retrieveSearchCertificateRequest->retrieveSearchCertificateRequestType)

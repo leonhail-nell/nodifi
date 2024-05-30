@@ -21,4 +21,12 @@ class EquifaxResponse extends Response
     {
         return preg_replace("/>[\\s\r\n]*</", '><', parent::body());
     }
+
+    public function transactionReferenceId(): ?string
+    {
+        return data_get(
+            XmlToArray::convert($this->body())['env:Envelope'] ?? [],
+            'soap:Header.v:identity.v:transactionReference'
+        );
+    }
 }

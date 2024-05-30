@@ -1,9 +1,0 @@
-<root>
-  <v:obtainSearchCertificateRequest>
-    <data:RequestSearchCertificateRequestType>
-      <data:CustomersRequestMessageId>917307119547437056</data:CustomersRequestMessageId>
-      <data:CustomersUserDefinedFields/>
-      <data:SearchNumber>0000123456</data:SearchNumber>
-    </data:RequestSearchCertificateRequestType>
-  </v:obtainSearchCertificateRequest>
-</root>

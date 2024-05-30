@@ -1,0 +1,36 @@
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope" xmlns:v="http://vedaadvantage.com/v_ppsr-v0-1-0.xsd" xmlns:data="http://vedaadvantage.com/data" xmlns:veda="http://vedaadvantage.com/veda-ppsr-v0-1-0.xsd" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd">
+  <soap:Header>
+    <wsse:Security>
+      <wsse:UsernameToken>
+        <wsse:Username>equifaxUsername</wsse:Username>
+        <wsse:Password>equifaxPassword</wsse:Password>
+      </wsse:UsernameToken>
+    </wsse:Security>
+    <v:identity>
+      <v:clientReference>test-client-reference</v:clientReference>
+      <v:clientCode>test-client-code</v:clientCode>
+      <v:businessUnitCode>test-business-code</v:businessUnitCode>
+      <v:securityCode>security</v:securityCode>
+      <v:version>1</v:version>
+    </v:identity>
+  </soap:Header>
+  <soap:Body>
+    <v:serialNumberSearchRequest>
+      <veda:validateVIN>false</veda:validateVIN>
+      <veda:continueUponVINValidationFailureOrServiceNotAvailable>true</veda:continueUponVINValidationFailureOrServiceNotAvailable>
+      <data:SearchBySerialNumberRequestType>
+        <data:CustomersRequestMessageId>123</data:CustomersRequestMessageId>
+        <data:CustomersUserDefinedFields/>
+        <data:SearchCriteria>
+          <data:IncludeArchived>false</data:IncludeArchived>
+          <data:IncludeCurrent>true</data:IncludeCurrent>
+          <data:IncludeExpired>false</data:IncludeExpired>
+          <data:IncludeRemoved>false</data:IncludeRemoved>
+          <data:SerialNumber>test-serial-number</data:SerialNumber>
+          <data:SerialNumberType>MotorVehicleManufacturersNumber</data:SerialNumberType>
+        </data:SearchCriteria>
+      </data:SearchBySerialNumberRequestType>
+      <veda:searchCertificateRequired>true</veda:searchCertificateRequired>
+    </v:serialNumberSearchRequest>
+  </soap:Body>
+</soap:Envelope>

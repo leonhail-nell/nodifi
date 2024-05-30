@@ -17,10 +17,10 @@ class RetrieveSearchCertificateData extends Data
     ) {
     }
 
-    public static function fromModel(PpsrDetail $ppsrDetail): self
+    public static function fromPpsrDetailModel(PpsrDetail $ppsrDetail): self
     {
         return new self(
-            retrieveSearchCertificateRequestType: RetrieveSearchCertificateRequestTypeData::fromModel($ppsrDetail),
+            retrieveSearchCertificateRequestType: RetrieveSearchCertificateRequestTypeData::fromPpsrDetailModel($ppsrDetail),
         );
     }
 }

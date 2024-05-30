@@ -16,4 +16,10 @@ return [
     'internal_username' => env('EQUIFAX_INTERNAL_USERNAME') ?: 'equifaxInternalUsername',
 
     'internal_password' => env('EQUIFAX_INTERNAL_PASSWORD') ?: 'equifaxInternalPassword',
+
+    'client_code' => env('EQUIFAX_CLIENT_CODE') ?: 'equifaxClientCode',
+
+    'business_unit_code' => env('EQUIFAX_BUSINESS_UNIT_CODE') ?: 'equifaxBusinessCode',
+
+    'security_code' => env('EQUIFAX_SECURITY_CODE') ?: 'equifaxSecurityCode',
 ];

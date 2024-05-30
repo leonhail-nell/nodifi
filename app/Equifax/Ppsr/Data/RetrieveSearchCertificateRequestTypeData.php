@@ -19,7 +19,7 @@ class RetrieveSearchCertificateRequestTypeData extends Data
     ) {
     }
 
-    public static function fromModel(PpsrDetail $ppsrModel): self
+    public static function fromPpsrDetailModel(PpsrDetail $ppsrModel): self
     {
         return new self(
             customersRequestMessageId: $ppsrModel->equifaxReport->id,

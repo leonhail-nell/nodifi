@@ -10,7 +10,7 @@ uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-Data');
 
 it('maps retrieve search certificate request type array correctly', function () {
-    expect($dto = RetrieveSearchCertificateRequestTypeData::fromModel(
+    expect($dto = RetrieveSearchCertificateRequestTypeData::fromPpsrDetailModel(
         $ppsrDetail = PpsrDetail::factory()->withEquifaxReport()->create()->first()
     ))
         ->toArray()
@@ -22,7 +22,7 @@ it('maps retrieve search certificate request type array correctly', function () 
 });
 
 it('maps retrieve search certificate request type object correctly', function () {
-    expect($dto = RetrieveSearchCertificateRequestTypeData::fromModel(
+    expect($dto = RetrieveSearchCertificateRequestTypeData::fromPpsrDetailModel(
         $ppsrDetail = PpsrDetail::factory()->withEquifaxReport()->create()->first()
     ))
         ->toBeInstanceOf(RetrieveSearchCertificateRequestTypeData::class)
