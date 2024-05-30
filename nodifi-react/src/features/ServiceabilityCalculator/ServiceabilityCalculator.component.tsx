@@ -33,7 +33,7 @@ export const ServiceabilityCalculator = forwardRef<ServiceabilityCalculatorHandl
         applicants: '1',
         relationshipStatus:
           NodifiServiceabilityEnumRelationshipStatus.Single as TypeOfNodifiServiceabilityEnumRelationshipStatus,
-        dependantCount: undefined,
+        dependantCount: '1',
         residentialStatus:
           NodifiServiceabilityEnumResidentialStatus.EmployerProvided as TypeOfNodifiServiceabilityEnumResidentialStatus,
         state: EnumsAuState.SA,
