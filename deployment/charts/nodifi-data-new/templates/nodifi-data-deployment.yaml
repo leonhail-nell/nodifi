@@ -60,6 +60,4 @@ spec:
             - name: APP_NODIFI_CLOUD_DOMAIN
               value: {{ printf "%s-new.%s" .Values.review.release .Values.review.domain | default "dev.nodifi.cloud" }}
           {{- end }}
-          resources:
-            requests:
-              memory: '1G'
+

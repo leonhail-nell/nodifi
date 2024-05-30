@@ -19,10 +19,6 @@ spec:
         - name: mysql
           image: mysql:8
           imagePullPolicy: IfNotPresent
-          resources:
-            requests:
-              cpu: "0.5"
-              memory: "1Gi"
           ports:
             - name: mysql
               containerPort: 3306

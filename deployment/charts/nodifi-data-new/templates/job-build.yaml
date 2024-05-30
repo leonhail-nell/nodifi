@@ -33,8 +33,5 @@ spec:
               value: {{ .Values.review.release }}
             - name: REVIEW_TENANT_DOMAIN
               value: {{ printf "%s-new.%s" .Values.review.release .Values.review.domain | default "dev.nodifi.cloud" }}
-          resources:
-            requests:
-              memory: '1G'
       restartPolicy: Never
 {{- end }}
