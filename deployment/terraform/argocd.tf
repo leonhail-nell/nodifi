@@ -1,5 +1,5 @@
 resource "kubernetes_namespace" "argocd" {
-  count = var.argocd_provision ? 1 : 0
+  count = var.environment == "dev" ? 1 : 0
 
   metadata {
     name = "argocd"
@@ -11,23 +11,23 @@ resource "kubernetes_namespace" "argocd" {
 }
 
 data "http" "argocd_manifests" {
-  count = var.argocd_provision ? 1 : 0
+  count = var.environment == "dev" ? 1 : 0
   url   = format("https://raw.githubusercontent.com/argoproj/argo-cd/%s/manifests/install.yaml", var.argocd_version)
 }
 
 data "kubectl_file_documents" "argocd_manifests" {
-  count   = var.argocd_provision ? 1 : 0
+  count   = var.environment == "dev" ? 1 : 0
   content = data.http.argocd_manifests[count.index].response_body
 }
 
 resource "kubectl_manifest" "argocd" {
-  for_each           = var.argocd_provision ? data.kubectl_file_documents.argocd_manifests[0].manifests : {}
+  for_each           = var.environment == "dev" ? data.kubectl_file_documents.argocd_manifests[0].manifests : {}
   override_namespace = "argocd"
   yaml_body          = each.value
 }
 
 resource "kubectl_manifest" "argocd_istio_virtual_service" {
-  count              = var.argocd_provision ? 1 : 0
+  count              = var.environment == "dev" ? 1 : 0
   override_namespace = "argocd"
   yaml_body          = <<YAML
 apiVersion: networking.istio.io/v1alpha3
@@ -36,7 +36,7 @@ metadata:
   name: argocd-server
 spec:
   hosts:
-  - argocd-new.dev.nodifi.cloud
+  - argocd.dev.nodifi.cloud
   gateways:
   - default/default-gateway
   http:
@@ -49,7 +49,7 @@ YAML
 }
 
 resource "kubectl_manifest" "argocd_istio_destination_rule" {
-  count     = var.argocd_provision ? 1 : 0
+  count     = var.environment == "dev" ? 1 : 0
   yaml_body = <<YAML
 apiVersion: networking.istio.io/v1alpha3
 kind: DestinationRule
@@ -64,7 +64,7 @@ YAML
 }
 
 resource "kubectl_manifest" "external_secrets_cluster_secret_store" {
-  count              = var.argocd_provision ? 1 : 0
+  count              = var.environment == "dev" ? 1 : 0
   depends_on         = [helm_release.external_secrets]
   override_namespace = "argocd"
   yaml_body          = <<YAML

@@ -57,6 +57,7 @@ jobs:
           TF_VAR_eks_cluster_name: ${{ vars.TF_VAR_eks_cluster_name }}
           TF_VAR_assets_domain_name: ${{ vars.TF_VAR_assets_domain_name }}
           TF_VAR_domain_zone_id: ${{ vars.TF_VAR_domain_zone_id }}
+          TF_VAR_datadog_api_key: ${{ secrets.DATADOG_API_KEY }}
         run: terraform plan -no-color -input=false
       - uses: actions/github-script@v7
         if: github.event_name == 'pull_request'

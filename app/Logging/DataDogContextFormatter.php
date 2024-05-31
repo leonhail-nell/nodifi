@@ -16,7 +16,7 @@ class DataDogContextFormatter
 
     public function __invoke(Logger $logger)
     {
-        if (! $this->application->environment('production', 'staging')) {
+        if (! $this->application->environment('production', 'staging', 'review')) {
             return;
         }
 

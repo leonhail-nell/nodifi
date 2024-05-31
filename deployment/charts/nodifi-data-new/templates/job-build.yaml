@@ -10,6 +10,8 @@ spec:
     metadata:
       labels:
         sidecar.istio.io/inject: "false"
+      annotations:
+        ad.datadoghq.com/istio-proxy.exclude: "true"
     spec:
       imagePullSecrets:
         - name: "ghcr"

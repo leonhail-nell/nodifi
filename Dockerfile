@@ -70,6 +70,9 @@ RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-av
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl && \
     npm install -g puppeteer-core@v21.11.0 && \
+    curl -LO https://github.com/DataDog/dd-trace-php/releases/latest/download/datadog-setup.php && \
+    php datadog-setup.php --php-bin=all && \
+    rm datadog-setup.php && \
     apt-get purge -y $PHPIZE_DEPS && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/* /var/cache/*

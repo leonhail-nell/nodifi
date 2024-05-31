@@ -2,6 +2,10 @@ apiVersion: networking.istio.io/v1alpha3
 kind: VirtualService
 metadata:
   name: {{ .Chart.Name }}
+  annotations:
+    {{- if .Values.review.enabled | default false }}
+    link.argocd.argoproj.io/external-link: 'https://{{ .Values.review.release }}-new.{{ .Values.review.domain }}'
+    {{- end }}
 spec:
   hosts:
     - {{ .Values.review.release }}-new.{{ .Values.review.domain }}

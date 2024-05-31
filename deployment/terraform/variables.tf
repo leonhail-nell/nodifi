@@ -12,15 +12,14 @@ variable "domain_zone_id" {
   description = "The domain zone ID for the environment, looks like `Z007199530P9MSPHG29NY`"
 }
 
+variable "assets_domain_name" {
+  type        = string
+  description = "The name of the domain to provision for the assets CloudFront distribution"
+}
+
 variable "eks_cluster_name" {
   type        = string
   description = "The name of the existing EKS cluster"
-}
-
-variable "argocd_provision" {
-  type        = bool
-  description = "Provisions ArgoCD into the cluster"
-  default     = false
 }
 
 variable "argocd_version" {
@@ -29,7 +28,8 @@ variable "argocd_version" {
   default     = "v2.11.0"
 }
 
-variable "assets_domain_name" {
+variable "datadog_api_key" {
   type        = string
-  description = "The name of the domain to provision for the assets CloudFront distribution"
+  description = "The DataDog API key"
+  sensitive   = true
 }

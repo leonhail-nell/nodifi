@@ -1,0 +1,86 @@
+schema-version: v2.2
+dd-service: laravel
+application: nodifi
+description: An instance of Laravel
+tier: "1"
+lifecycle: production
+links:
+  - type: repo
+    name: code
+    url: https://github.com/positivegroup/nodifi-data
+    provider: github
+  - type: doc
+    name: docs
+    url: https://laravel.com/docs/10.x/
+type: web
+languages:
+  - php
+ci-pipeline-fingerprints:
+  - gcsC5O_59gWm
+  - -fC1ULsr73EL
+---
+schema-version: v2.2
+dd-service: pdo
+application: nodifi
+description: A PHP database abstraction layer
+tier: "1"
+lifecycle: production
+links:
+  - type: repo
+    name: code
+    url: https://github.com/positivegroup/nodifi-data
+    provider: github
+  - type: doc
+    name: docs
+    url: https://www.php.net/manual/en/book.pdo.php
+type: db
+languages:
+  - php
+ci-pipeline-fingerprints:
+  - gcsC5O_59gWm
+  - -fC1ULsr73EL
+---
+schema-version: v2.2
+dd-service: redis
+application: nodifi
+description: A redis instance that stores sessions and other cached data. Likely
+  an instance of AWS Elasticache.
+tier: "1"
+lifecycle: production
+links:
+  - type: doc
+    name: docs
+    url: https://redis.io/docs/latest/
+  - type: doc
+    name: elasticache docs
+    url: https://docs.aws.amazon.com/elasticache/
+type: cache
+---
+schema-version: v2.2
+dd-service: guzzle
+application: nodifi
+description: A PHP HTTP client
+tier: "1"
+lifecycle: production
+links:
+  - type: repo
+    name: code
+    url: https://github.com/positivegroup/nodifi-data
+    provider: github
+  - type: doc
+    name: docs
+    url: https://docs.guzzlephp.org/en/stable/
+type: custom
+languages:
+  - php
+ci-pipeline-fingerprints:
+  - gcsC5O_59gWm
+  - -fC1ULsr73EL
+---
+schema-version: v2.2
+dd-service: curl
+application: nodifi
+description: Underlying HTTP client implementation
+tier: "1"
+lifecycle: production
+type: custom

@@ -12,6 +12,12 @@ review:
 nodifi:
   # the number of instances of `nodifi-data` pods to run
   replicas: 1
+
+  datadog:
+    agentHost:
+    service:
+    version:
+
   configMap:
     APP_DEBUG: "true"
     APP_ENV: review
