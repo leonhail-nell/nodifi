@@ -2,6 +2,8 @@
 
 namespace App\Nodifi\Enum\Values;
 
+use App\Enums\Concerns\TriesFromNull;
+
 /**
  * @method static self previousFY()
  * @method static self currentFYYTD()
@@ -12,4 +14,5 @@ namespace App\Nodifi\Enum\Values;
  */
 class ReportingPeriod extends Value
 {
+    use TriesFromNull;
 }

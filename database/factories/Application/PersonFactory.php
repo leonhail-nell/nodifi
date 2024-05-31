@@ -82,6 +82,7 @@ class PersonFactory extends Factory
         return $this->state(fn () => [
             'kind_id' => (string) PersonKind::individual(),
             'first_name' => 'Jane',
+            'middle_name' => '',
             'last_name' => 'Smith',
             'date_of_birth' => '1990-05-05',
             'marital_status' => (string) MaritalStatus::single(),

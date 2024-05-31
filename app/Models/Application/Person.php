@@ -20,7 +20,9 @@ use App\Nodifi\Enum\Values\Gender;
 use App\Nodifi\Enum\Values\MaritalStatus;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Nodifi\Enum\Values\OccupancySituation;
+use App\Nodifi\Money\Money;
 use App\Observers\Application\PersonObserver;
+use Carbon\CarbonInterval;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataIdentifier;
 use Flat3\Lodata\Attributes\LodataInt64;
@@ -38,10 +40,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Str;
 
 /**
  * @property-read string $name
+ * @property-read \Carbon\CarbonInterval $total_employment_history
+ * @property-read \App\Nodifi\Money\Money $total_monthly_income
  */
 #[
     LodataIdentifier('People'),
@@ -713,6 +718,35 @@ class Person extends Model implements Nameable, FamResource
     {
         return Attribute::make(
             get: fn () => trim($this->name ?: "Person {$this->id}")
+        );
+    }
+
+    protected function totalEmploymentHistory(): Attribute
+    {
+        return Attribute::make(
+            get: function () {
+                $start = $this->employments->sortBy('start_date')->first()?->start_date;
+
+                $end = ($this->employments->filter->isCurrent()->isNotEmpty())
+                    ? Date::now()
+                    : $this->employments->sortByDesc('end_date')->first()?->end_date;
+
+                return filled($start) && filled($end)
+                    ? CarbonInterval::make($start->diff($end))
+                    : CarbonInterval::years(0);
+            }
+        );
+    }
+
+    protected function totalMonthlyIncome(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make(0)->add(
+                ...$this
+                    ->incomes
+                    ->filter->isCurrent()
+                    ->map->monthly_amount
+            )
         );
     }
 }

@@ -9,6 +9,7 @@ use App\ApplicationForms\Enquiry\Controllers as Enquiry;
 use App\ApplicationForms\Enquiry\Controllers\GetCommercialLendersController;
 use App\ApplicationForms\Expenses\Controllers as Expenses;
 use App\ApplicationForms\Feasibility\Controllers\GetFeasibilityController;
+use App\ApplicationForms\Incomes\Controllers as Incomes;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndPriorities;
@@ -190,6 +191,11 @@ Route::middleware([
 
                 Route::prefix('feasibility')->name('feasibility.')->group(function () {
                     Route::get('/', GetFeasibilityController::class)->name('index');
+                });
+
+                Route::prefix('incomes')->name('incomes.')->group(function () {
+                    Route::get('/applicants/{person:id}', Incomes\GetApplicantController::class)->name('applicant');
+                    Route::get('/incomes/{income:id}', Incomes\GetIncomeController::class)->name('income');
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {

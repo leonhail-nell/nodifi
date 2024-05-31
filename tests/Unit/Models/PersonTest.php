@@ -9,6 +9,7 @@ use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
+use App\Models\Application\Employment;
 use App\Models\Application\Income;
 use App\Models\Application\Kind;
 use App\Models\Application\Liability;
@@ -17,6 +18,8 @@ use App\Models\Application\Part as PartModel;
 use App\Models\Application\Person;
 use App\Models\Application\PrivacyDisclosure;
 use App\Nodifi\Enum\Kinds as Kinds;
+use App\Nodifi\Enum\Values\Frequency;
+use Carbon\CarbonInterval;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithTime;
 use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
@@ -500,6 +503,171 @@ it('resolves a display name', function (array $attributes, string $displayName) 
         'displayName' => 'Scooby Dooby Doo',
     ],
 ]);
+
+it('computes total employment history', function (callable $employments, CarbonInterval $expected) {
+    Date::setTestNow('2020-01-01');
+
+    /** @var \App\Models\Application\Person $person */
+    $person = Person::factory()->create();
+
+    $person->employments()->saveMany($employments());
+
+    expect($person->total_employment_history->equalTo($expected))->toBeTrue();
+})->with([
+    'Current' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2015-01-01',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(5),
+    ],
+    'Current and previous' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2015-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2010-01-01',
+                'end_date' => '2017-01-01',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(10),
+    ],
+    'Current and multiple previous' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2015-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2010-01-01',
+                'end_date' => '2017-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2005-01-01',
+                'end_date' => '2007-01-01',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(15),
+    ],
+    'Multiple current' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2015-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => '2010-01-01',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(10),
+    ],
+    'Multiple previous' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2010-01-01',
+                'end_date' => '2017-01-01',
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2005-01-01',
+                'end_date' => '2007-01-01',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(12),
+    ],
+    'Null start dates' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->current()->create([
+                'start_date' => null,
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => null,
+                'end_date' => '2007-01-01',
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'Null end dates' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2015-01-01',
+                'end_date' => null,
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2010-01-01',
+                'end_date' => null,
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'Null dates' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => null,
+                'end_date' => null,
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'Previous before current' => [
+        'employemnts' => fn () => [
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2015-01-01',
+                'end_date' => null,
+            ]),
+            Employment::factory()->paygEmployment()->previous()->create([
+                'start_date' => '2010-01-01',
+                'end_date' => null,
+            ]),
+        ],
+        'expected' => CarbonInterval::years(0),
+    ],
+    'No Employments' => [
+        'employemnts' => fn () => [],
+        'expected' => CarbonInterval::years(0),
+    ],
+]);
+
+it('computes total monthly income', function () {
+    /** @var \App\Models\Application\Person $person */
+    $person = Person::factory()->create();
+
+    $person->incomes()->saveMany([
+        Income::factory()->current()->create([
+            'net_standard_pay' => 1000.00,
+            'income_period' => Frequency::weekly()->value,
+            'overtime_pay_monthly_net' => 1000.00,
+            'bonus_monthly_net' => 1000.00,
+            'commission_monthly_net' => 1000.00,
+            'work_allowance_net_monthly' => 1000.00,
+        ]),
+        Income::factory()->current()->create([
+            'net_standard_pay' => 1000.00,
+            'income_period' => Frequency::monthly()->value,
+            'overtime_pay_monthly_net' => 1000.00,
+            'bonus_monthly_net' => 1000.00,
+            'commission_monthly_net' => 1000.00,
+            'work_allowance_net_monthly' => 1000.00,
+        ]),
+        Income::factory()->current()->create([
+            'net_standard_pay' => null,
+            'income_period' => null,
+            'overtime_pay_monthly_net' => null,
+            'bonus_monthly_net' => null,
+            'commission_monthly_net' => null,
+            'work_allowance_net_monthly' => null,
+        ]),
+        Income::factory()->previous()->create([
+            'net_standard_pay' => 1000.00,
+            'income_period' => Frequency::weekly()->value,
+            'overtime_pay_monthly_net' => 1000.00,
+            'bonus_monthly_net' => 1000.00,
+            'commission_monthly_net' => 1000.00,
+            'work_allowance_net_monthly' => 1000.00,
+        ]),
+    ]);
+
+    expect($person->total_monthly_income->toDecimal())->toBe('13333.33');
+});
 
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [

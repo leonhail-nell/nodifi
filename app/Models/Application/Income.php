@@ -8,7 +8,9 @@ use App\Models\Concerns\CalculatesAge;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds\Income as IncomeKind;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
+use App\Nodifi\Money\Money;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -22,6 +24,7 @@ use Illuminate\Support\Str;
 /**
  * @property string|null $abn
  * @property \App\DataTransferObjects\Lender\Income $lender
+ * @property-read \App\Nodifi\Money\Money $monthly_amount
  */
 class Income extends Model
 {
@@ -410,6 +413,23 @@ class Income extends Model
     {
         return Attribute::make(
             get: fn ($value) => ($this->isCentrelink() ? $this->benefit_amount : $this->net_monthly_amount) ?: 0
+        );
+    }
+
+    protected function monthlyAmount(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::make($this->net_standard_pay)
+                ->normaliseFrequency(
+                    current: Frequency::tryFrom($this->income_period) ?: Frequency::monthly(),
+                    new: Frequency::monthly()
+                )
+                ->add(
+                    Money::make($this->overtime_pay_monthly_net),
+                    Money::make($this->bonus_monthly_net),
+                    Money::make($this->commission_monthly_net),
+                    Money::make($this->work_allowance_net_monthly)
+                )
         );
     }
 }
