@@ -8,6 +8,7 @@ use App\Calculators\Data\CalculatorInput;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\FinancialScorecards\Requests\FinancialScorecardRequest;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Date;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -24,7 +25,10 @@ class Scorecard extends CalculatorInput
         public string $toYear,
         #[DataCollectionOf(Period::class)]
         public DataCollection $periods,
+        #[DataCollectionOf(Period::class)]
+        public ?DataCollection $collectedPeriods = null,
     ) {
+        $this->collectedPeriods ??= Period::collection([]);
     }
 
     public static function prepareForPipeline(Collection $properties): Collection
@@ -45,6 +49,7 @@ class Scorecard extends CalculatorInput
             toYear: $request->input('toYear'),
             periodType: $request->enum('periodType', PeriodType::class),
             periods: Period::collection($request->input('periods')),
+            collectedPeriods: Period::collection($request->input('collectedPeriods')),
         );
     }
 
@@ -69,7 +74,7 @@ class Scorecard extends CalculatorInput
                     fn (Period $carry, Period $period) => $carry->aggregate($period),
                     Period::blank()
                 ))->values()
-            )
+            ),
         );
     }
 
@@ -81,10 +86,10 @@ class Scorecard extends CalculatorInput
             numberOfPeriods: '1',
             periodType: PeriodType::Financial,
             description: '',
-            toYear: '',
+            toYear: (string) Date::today()->year,
             periods: Period::collection([
                 Period::blank(),
-            ])
+            ]),
         );
     }
 }

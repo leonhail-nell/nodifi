@@ -1156,6 +1156,50 @@ describe('Update application calculators', function () {
             CalculatorType::FinancialScorecard,
             Scorecard::class,
         ],
+        'Financial Scorecard with Collected Periods' => [
+            [
+                'businessName' => "Mike's Crayon Emporium",
+                'businessId' => 'some business id',
+                'numberOfPeriods' => '1',
+                'periodType' => PeriodType::Financial->value,
+                'description' => 'some calculator description',
+                'toYear' => '2024',
+                'periods' => [
+                    [
+                        'year' => '2024',
+                        'dataType' => DataType::Interim->value,
+                        'numberOfMonths' => '1',
+                        'operatingRevenue' => '0',
+                        'costOfGoodsSold' => '0',
+                        'netProfitBeforeTax' => '0',
+                        'taxPaid' => '0',
+                        'interestPaid' => '0',
+                        'depreciationAmount' => '0',
+                        'totalIncomeExpenseAdjustments' => '0',
+                        'ownersSalaryAdjustments' => '0',
+                        'dividends' => '0',
+                    ],
+                ],
+                'collectedPeriods' => [
+                    [
+                        'year' => '2023',
+                        'dataType' => DataType::Interim->value,
+                        'numberOfMonths' => '1',
+                        'operatingRevenue' => '0',
+                        'costOfGoodsSold' => '0',
+                        'netProfitBeforeTax' => '0',
+                        'taxPaid' => '0',
+                        'interestPaid' => '0',
+                        'depreciationAmount' => '0',
+                        'totalIncomeExpenseAdjustments' => '0',
+                        'ownersSalaryAdjustments' => '0',
+                        'dividends' => '0',
+                    ],
+                ],
+            ],
+            CalculatorType::FinancialScorecard,
+            Scorecard::class,
+        ],
         'BAS Calculator' => [
             [
                 'fiscalQuarters' => [

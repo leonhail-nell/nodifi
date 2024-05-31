@@ -8,13 +8,13 @@ import {
   useRoleTree,
 } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { financialScorecardFormSchema, partySchema } from '@/schemas';
+import { CollectedPeriodsType, financialScorecardFormSchema, partySchema } from '@/schemas';
 import {
   CalculatorsEnumsAggregationMethod,
   CalculatorsEnumsCalculatorType,
-  CalculatorsFinancialScorecardsEnumsDataType,
   CalculatorsFinancialScorecardsEnumsPeriodType,
 } from '@/types/enums';
+import { transformPeriodResponseData } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getYear } from 'date-fns';
 import { useCallback } from 'react';
@@ -46,6 +46,14 @@ export const useFinancialScorecardForm = () => {
   const { mutate: createCalculatorMutation } = useCreateFinancialScorecardCalculator();
   const { mutate: editCalculatorMutation } = useEditFinancialScorecardCalculator();
 
+  const collectedPeriods: CollectedPeriodsType = {};
+
+  if (isSuccess && data) {
+    Object.values(data?.input?.collectedPeriods ?? {})?.forEach((period) => {
+      collectedPeriods[period.year] = transformPeriodResponseData(period);
+    });
+  }
+
   const methods = useForm<FinancialScorecardCalculatorSchemaType>({
     resolver: zodResolver(financialScorecardCalculatorSchema),
     defaultValues: {
@@ -58,6 +66,7 @@ export const useFinancialScorecardForm = () => {
         numberOfPeriods: NumberOfPeriodsOptions[0],
         periodType: CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
         periods: [],
+        collectedPeriods: undefined,
         description: '',
         toYear: getYear(new Date()).toString(),
       },
@@ -76,77 +85,8 @@ export const useFinancialScorecardForm = () => {
               businessName: data?.parties?.at(0)?.name || '',
               numberOfPeriods: data?.input?.numberOfPeriods || NumberOfPeriodsOptions[0],
               periodType: data?.input?.periodType || CalculatorsFinancialScorecardsEnumsPeriodType.Financial,
-              periods:
-                data?.input?.periods?.map((period) => ({
-                  ...period,
-                  grossMargin: period.grossMargin.value,
-                  netProfitAfterTax: period.netProfitAfterTax.value,
-                  ebitdao: period.ebitdao.value,
-                  operatingExpenses: period.operatingExpenses.value,
-                  operatingRevenue: period.operatingRevenue.value,
-                  costOfGoodsSold: period.costOfGoodsSold.value,
-                  taxPaid: period.taxPaid.value,
-                  netProfitBeforeTax: period.netProfitBeforeTax.value,
-                  interestPaid: period.interestPaid.value,
-                  depreciationAmount: period.depreciationAmount.value,
-                  totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
-                  ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
-                  dividends: period.dividends.value,
-                  balanceSheet: {
-                    numberOfMonths: period.balanceSheet?.numberOfMonths || '',
-                    cash: period.balanceSheet?.cash.value || '',
-                    accountsReceivable: period.balanceSheet?.accountsReceivable.value || '',
-                    accountsPayable: period.balanceSheet?.accountsPayable.value || '',
-                    totalLiabilities: period.balanceSheet?.totalLiabilities.value || '',
-                    totalCurrentLiabilities: period.balanceSheet?.totalCurrentLiabilities.value || '',
-                    inventory: period.balanceSheet?.inventory.value || '',
-                    fixedAssets: period.balanceSheet?.fixedAssets.value || '',
-                    totalAssets: period.balanceSheet?.totalAssets.value || '',
-                    totalCurrentAssets: period.balanceSheet?.totalCurrentAssets.value || '',
-                  },
-                  lending: {
-                    totalExistingLending: period.lending?.totalExistingLending.value || '',
-                    currentLoans: period.lending?.currentLoans.value || '',
-                    nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
-                  },
-                  cashRatio: period.cashRatio,
-                  annualisationCommentary: period?.annualisationCommentary || {},
-                  annualised: {
-                    ...period,
-                    year: period.year,
-                    dataType: CalculatorsFinancialScorecardsEnumsDataType.Interim,
-                    grossMargin: period.grossMargin.value,
-                    netProfitAfterTax: period.netProfitAfterTax.value,
-                    ebitdao: period.ebitdao.value,
-                    operatingExpenses: period.operatingExpenses.value,
-                    operatingRevenue: period.operatingRevenue.value,
-                    costOfGoodsSold: period.costOfGoodsSold.value,
-                    taxPaid: period.taxPaid.value,
-                    netProfitBeforeTax: period.netProfitBeforeTax.value,
-                    interestPaid: period.interestPaid.value,
-                    depreciationAmount: period.depreciationAmount.value,
-                    totalIncomeExpenseAdjustments: period.totalIncomeExpenseAdjustments.value,
-                    ownersSalaryAdjustments: period.ownersSalaryAdjustments.value,
-                    dividends: period.dividends.value,
-                    balanceSheet: {
-                      numberOfMonths: period.balanceSheet?.numberOfMonths || '',
-                      cash: period.balanceSheet?.cash.value || '',
-                      accountsReceivable: period.balanceSheet?.accountsReceivable.value || '',
-                      accountsPayable: period.balanceSheet?.accountsPayable.value || '',
-                      totalLiabilities: period.balanceSheet?.totalLiabilities.value || '',
-                      totalCurrentLiabilities: period.balanceSheet?.totalCurrentLiabilities.value || '',
-                      inventory: period.balanceSheet?.inventory.value || '',
-                      fixedAssets: period.balanceSheet?.fixedAssets.value || '',
-                      totalAssets: period.balanceSheet?.totalAssets.value || '',
-                      totalCurrentAssets: period.balanceSheet?.totalCurrentAssets.value || '',
-                    },
-                    lending: {
-                      totalExistingLending: period.lending?.totalExistingLending.value || '',
-                      currentLoans: period.lending?.currentLoans.value || '',
-                      nonCurrentLoans: period.lending?.nonCurrentLoans.value || '',
-                    },
-                  },
-                })) || [],
+              periods: data?.input?.periods?.map((period) => transformPeriodResponseData(period)) || [],
+              collectedPeriods: collectedPeriods,
               description: data?.input?.description,
               toYear: data?.input?.toYear || getYear(new Date()).toString(),
             },

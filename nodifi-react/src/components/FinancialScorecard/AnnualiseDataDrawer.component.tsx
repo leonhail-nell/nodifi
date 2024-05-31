@@ -89,7 +89,6 @@ export const AnnualiseDataDrawer = ({
 
   const resetForm = useCallback(() => {
     setValue(`input.periods.${currentPeriodIndex}.annualised`, initialAnnualised?.annualised);
-    console.log('resetForm', initialAnnualised);
     setInitialAnnualisedState(undefined);
     onClose();
   }, [currentPeriodIndex, initialAnnualised, onClose, setValue]);

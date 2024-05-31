@@ -1,37 +1,54 @@
-import { FinancialScorecardDescription, FinancialScorecardReadOnly, FinancialScorecardTable } from '@/components';
+import {
+  FinancialScorecardDescription,
+  FinancialScorecardReadOnly,
+  FinancialScorecardTable,
+  UnsavedChangesDialog,
+} from '@/components';
 import { Modal } from '@/constants';
-import { useDebounce, useFinancialScorecard, useModal } from '@/hooks';
+import { useFinancialScorecard, useModal } from '@/hooks';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
 import { CalculatorsEnumsAggregationMethod, TypeOfCalculatorsEnumsAggregationMethod } from '@/types/enums';
 import { Stack } from '@mui/material';
-import { useEffect, useState } from 'react';
+import { debounce } from 'lodash';
+import { useCallback, useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 
 export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsEnumsAggregationMethod | null }) => {
   const [formState, setFormState] = useState<{ input: FinancialScorecardFormSchemaType }>();
 
-  const debouncedFormState = useDebounce(formState, 100);
-
-  const { watch, handleSubmit } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
+  const {
+    watch,
+    handleSubmit,
+    formState: { isDirty },
+  } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
   const annualisedModal = useModal(Modal.FinancialScorecardAnnualiseData);
-  const drawerOpen = annualisedModal[2];
+  const commentaryModal = useModal(Modal.FinancialScorecardComments);
 
-  const { data } = useFinancialScorecard(debouncedFormState);
+  const [, , isOpen] = annualisedModal || commentaryModal;
+
+  const { data } = useFinancialScorecard(formState);
+
+  const handleSubmitForm = useCallback(() => {
+    handleSubmit((values) => {
+      setFormState(values);
+    })();
+  }, [handleSubmit]);
 
   useEffect(() => {
-    if (drawerOpen) return;
+    if (isOpen) return;
 
-    const formWatch = watch((_, { type }) => {
-      if (type !== 'change') return;
+    const formWatch = watch((_, { name }) => {
+      if (name === 'input.numberOfPeriods' || name === 'input.toYear') {
+        handleSubmitForm();
+        return;
+      }
 
-      handleSubmit((values) => {
-        setFormState(values);
-      })();
+      debounce(() => handleSubmitForm(), 100)();
     });
 
     return () => formWatch.unsubscribe();
-  }, [watch, handleSubmit, drawerOpen]);
+  }, [watch, handleSubmitForm, isOpen]);
 
   return (
     <>
@@ -40,7 +57,12 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
       ) : (
         <Stack spacing={2}>
           <FinancialScorecardDescription />
-          <FinancialScorecardTable scorecardData={data} annualisedDrawerMethods={annualisedModal} />
+          <FinancialScorecardTable
+            scorecardData={data}
+            annualisedDrawerMethods={annualisedModal}
+            commentaryDrawerMethods={commentaryModal}
+          />
+          <UnsavedChangesDialog isDirty={isDirty} />
         </Stack>
       )}
     </>

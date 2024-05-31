@@ -1,5 +1,5 @@
 import { DEFAULT_START_YEAR } from '@/constants';
-import { getYear } from 'date-fns';
+import { format, getYear, subYears } from 'date-fns';
 
 export const generateYearOptions = () => {
   const startYear = DEFAULT_START_YEAR;
@@ -9,5 +9,13 @@ export const generateYearOptions = () => {
 
   return Array.from({ length: numberOfYears }, (_, index) => {
     return (startYear + index).toString();
+  });
+};
+
+export const calculateYearsToAdd = (toYear: string, periodLength: number, isPrepending: boolean = false) => {
+  const startYear = isPrepending ? Number(toYear) - 1 : Number(toYear);
+
+  return Array.from({ length: periodLength }, (_, index) => {
+    return format(subYears(startYear.toString(), index), 'yyyy');
   });
 };

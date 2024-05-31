@@ -5,8 +5,8 @@ import {
   FieldWrapper,
   MaskedNumberField,
 } from '@/components';
-import { DEFAULT_COLUMN_WIDTH, Modal } from '@/constants';
-import { UseModalReturn, useModal } from '@/hooks';
+import { DEFAULT_COLUMN_WIDTH } from '@/constants';
+import { UseModalReturn } from '@/hooks';
 import { FinancialScorecardFormSchemaType } from '@/schemas';
 import {
   CalculatorsFinancialScorecardsEnumsDataType,
@@ -31,9 +31,14 @@ import { Controller, useFormContext } from 'react-hook-form';
 export interface FinancialScorecardTableProps {
   scorecardData?: App.Calculators.FinancialScorecards.Data.Scorecard;
   annualisedDrawerMethods: UseModalReturn;
+  commentaryDrawerMethods: UseModalReturn;
 }
 
-export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods }: FinancialScorecardTableProps) => {
+export const FinancialScorecardTable = ({
+  scorecardData,
+  annualisedDrawerMethods,
+  commentaryDrawerMethods,
+}: FinancialScorecardTableProps) => {
   const [currentPeriodIndex, setCurrentPeriodIndex] = useState<number>(0);
   const currentFormState = useState<{ input: FinancialScorecardFormSchemaType }>();
   const [, setCurrentState] = currentFormState;
@@ -45,7 +50,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
     formState: { errors },
   } = useFormContext<{ input: FinancialScorecardFormSchemaType }>();
 
-  const [setCommentsOpen, closeComments, isCommentsOpen] = useModal(Modal.FinancialScorecardComments);
+  const [setCommentsOpen, closeComments, isCommentsOpen] = commentaryDrawerMethods;
   const [setAnnualiseDataOpen, closeAnnualiseData, isAnnualiseDataOpen] = annualisedDrawerMethods;
 
   const periods = getValues('input.periods');
@@ -93,7 +98,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
         <TableBody>
           <TableRow>
             <TableCell>Data Type</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((currentValue, index) => (
               <TableCell key={`data-type-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.dataType`}
@@ -120,7 +125,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
 
                             onChange(data);
                           }}
-                          value={value ?? null}
+                          value={currentValue?.dataType ?? value ?? null}
                           options={Object.values(CalculatorsFinancialScorecardsEnumsDataType).filter(
                             (type) => type !== CalculatorsFinancialScorecardsEnumsDataType.Annualised
                           )}
@@ -137,9 +142,9 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Number of Months</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`number-of-months-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-                {periods?.[index]?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Interim ? (
+                {value?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Interim ? (
                   <Stack direction={'row'} spacing={2} justifyContent={'center'}>
                     <FieldWrapper
                       fieldId={`input.periods.${index}.numberOfMonths`}
@@ -150,6 +155,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                           control={control}
                           id={`input.periods.${index}.numberOfMonths`}
                           name={`input.periods.${index}.numberOfMonths`}
+                          value={value.numberOfMonths}
                           error={error}
                           maxValue={12}
                           minValue={1}
@@ -187,6 +193,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                         control={control}
                         id={`input.periods.${index}.numberOfMonths`}
                         name={`input.periods.${index}.numberOfMonths`}
+                        value={value.numberOfMonths}
                         error={error}
                         maxValue={12}
                         minValue={1}
@@ -216,31 +223,34 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Operating Revenue</TableCell>
-            {periods.map((_, index) => (
-              <TableCell key={`operating-revenue-${index}`} width={DEFAULT_COLUMN_WIDTH}>
-                <FieldWrapper
-                  fieldId={`input.periods.${index}.operatingRevenue`}
-                  error={!!errors.input?.periods?.[index]?.operatingRevenue}
-                  errorMessage={errors.input?.periods?.[index]?.operatingRevenue?.message}
-                  renderField={(error) => (
-                    <CurrencyField
-                      control={control}
-                      id={`input.periods.${index}.operatingRevenue`}
-                      name={`input.periods.${index}.operatingRevenue`}
-                      decimalScale={0}
-                      placeholder="0"
-                      allowNegative={true}
-                      error={error}
-                    />
-                  )}
-                  disableHelperText
-                />
-              </TableCell>
-            ))}
+            {periods.map((value, index) => {
+              return (
+                <TableCell key={`operating-revenue-${index}`} width={DEFAULT_COLUMN_WIDTH}>
+                  <FieldWrapper
+                    fieldId={`input.periods.${index}.operatingRevenue`}
+                    error={!!errors.input?.periods?.[index]?.operatingRevenue}
+                    errorMessage={errors.input?.periods?.[index]?.operatingRevenue?.message}
+                    renderField={(error) => (
+                      <CurrencyField
+                        control={control}
+                        id={`input.periods.${index}.operatingRevenue`}
+                        name={`input.periods.${index}.operatingRevenue`}
+                        decimalScale={0}
+                        placeholder="0"
+                        allowNegative={true}
+                        error={error}
+                        value={value.operatingRevenue}
+                      />
+                    )}
+                    disableHelperText
+                  />
+                </TableCell>
+              );
+            })}
           </TableRow>
           <TableRow>
             <TableCell>Cost of Goods Sold</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`cost-of-goods-sold-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.costOfGoodsSold`}
@@ -255,6 +265,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       placeholder="0"
                       allowNegative={true}
                       error={error}
+                      value={value.costOfGoodsSold}
                     />
                   )}
                   disableHelperText
@@ -299,7 +310,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Tax Paid</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`tax-paid-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.taxPaid`}
@@ -310,6 +321,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.taxPaid`}
                       name={`input.periods.${index}.taxPaid`}
+                      value={value.taxPaid}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -333,7 +345,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Interest Paid</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`interest-paid-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.interestPaid`}
@@ -344,6 +356,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.interestPaid`}
                       name={`input.periods.${index}.interestPaid`}
+                      value={value.interestPaid}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -357,7 +370,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Depreciation & Amortisation</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`depreciation-and-amortisation-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.decpriciationAmount`}
@@ -368,6 +381,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.depreciationAmount`}
                       name={`input.periods.${index}.depreciationAmount`}
+                      value={value.depreciationAmount}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -381,7 +395,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Total Income/Expense Adjustments</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`total-income-expense-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.totalIncomeExpenseAdjustments`}
@@ -392,6 +406,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.totalIncomeExpenseAdjustments`}
                       name={`input.periods.${index}.totalIncomeExpenseAdjustments`}
+                      value={value.totalIncomeExpenseAdjustments}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -405,7 +420,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Owners' Salary Adjustments</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`owners-salary-adjustments-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.ownersSalaryAdjustments`}
@@ -416,6 +431,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.ownersSalaryAdjustments`}
                       name={`input.periods.${index}.ownersSalaryAdjustments`}
+                      value={value.ownersSalaryAdjustments}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -429,7 +445,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Dividends</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`dividends-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.dividends`}
@@ -440,6 +456,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.dividends`}
                       name={`input.periods.${index}.dividends`}
+                      value={value.dividends}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -480,7 +497,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
             <TableCell>
               <Typography variant="body2">Total Assets</Typography>
             </TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`total-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.totalAssets`}
@@ -491,6 +508,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.totalAssets`}
                       name={`input.periods.${index}.balanceSheet.totalAssets`}
+                      value={value.balanceSheet.totalAssets}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -504,7 +522,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Cash</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`cash-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.cash`}
@@ -515,6 +533,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.cash`}
                       name={`input.periods.${index}.balanceSheet.cash`}
+                      value={value.balanceSheet.cash}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -528,7 +547,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Accounts Receivable</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`accounts-receivable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.accountsReceivable`}
@@ -539,6 +558,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.accountsReceivable`}
                       name={`input.periods.${index}.balanceSheet.accountsReceivable`}
+                      value={value.balanceSheet.accountsReceivable}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -552,7 +572,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Inventory</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`inventory-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.inventory`}
@@ -563,6 +583,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.inventory`}
                       name={`input.periods.${index}.balanceSheet.inventory`}
+                      value={value.balanceSheet.inventory}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -576,7 +597,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Fixed Assets</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`fixed-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.fixedAssets`}
@@ -587,6 +608,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.fixedAssets`}
                       name={`input.periods.${index}.balanceSheet.fixedAssets`}
+                      value={value.balanceSheet.fixedAssets}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -600,7 +622,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Total Current Assets</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`total-current-assets-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
@@ -611,6 +633,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
                       name={`input.periods.${index}.balanceSheet.totalCurrentAssets`}
+                      value={value.balanceSheet.totalCurrentAssets}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -626,7 +649,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
             <TableCell>
               <Typography variant="body2">Total Liabilities</Typography>
             </TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`total-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.totalLiabilities`}
@@ -637,6 +660,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.totalLiabilities`}
                       name={`input.periods.${index}.balanceSheet.totalLiabilities`}
+                      value={value.balanceSheet.totalLiabilities}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -650,7 +674,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Accounts Payable</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`accounts-payable-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.accountsPayable`}
@@ -661,6 +685,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.accountsPayable`}
                       name={`input.periods.${index}.balanceSheet.accountsPayable`}
+                      value={value.balanceSheet.accountsPayable}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -674,7 +699,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow sx={{ '& > MuiTableCell-root': { borderBottom: 'none' } }}>
             <TableCell>Total Current Liabilities</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`total-current-liabilities-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`periods.${index}.balanceSheet.totalCurrentLiabilisites`}
@@ -685,6 +710,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.totalCurrentLiabilities`}
                       name={`input.periods.${index}.balanceSheet.totalCurrentLiabilities`}
+                      value={value.balanceSheet.totalCurrentLiabilities}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -705,7 +731,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Loans - Current</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`loans-current-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.loansCurrent`}
@@ -716,6 +742,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.lending.currentLoans`}
                       name={`input.periods.${index}.lending.currentLoans`}
+                      value={value.lending.currentLoans}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}
@@ -729,7 +756,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
           </TableRow>
           <TableRow>
             <TableCell>Loans - Non Current</TableCell>
-            {periods.map((_, index) => (
+            {periods.map((value, index) => (
               <TableCell key={`loans-current-non-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <FieldWrapper
                   fieldId={`input.periods.${index}.balanceSheet.loansNonCurrent`}
@@ -740,6 +767,7 @@ export const FinancialScorecardTable = ({ scorecardData, annualisedDrawerMethods
                       control={control}
                       id={`input.periods.${index}.balanceSheet.loansNonCurrent`}
                       name={`input.periods.${index}.lending.nonCurrentLoans`}
+                      value={value.lending.nonCurrentLoans}
                       decimalScale={0}
                       placeholder="0"
                       allowNegative={true}

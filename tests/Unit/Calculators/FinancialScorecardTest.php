@@ -41,7 +41,7 @@ describe('Financial Scorecard calculator', function () {
             PeriodType::Financial,
             "Mike's Elite Crayon Emporium",
             '2024',
-            Period::collection([periodCle2020(), periodCle2021()])
+            Period::collection([periodCle2020(), periodCle2021()]),
         );
 
         expect(new FinancialAnalysisData($scorecard))
@@ -352,7 +352,7 @@ describe('Financial Scorecard calculator', function () {
             periods: Period::collection([
                 periodCle2021(),
                 period('2022', DataType::Finalised),
-            ])
+            ]),
         );
 
         expect($aggregated = $consolidatedGroup->aggregate($aggregateChild))

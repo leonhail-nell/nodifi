@@ -60,7 +60,7 @@ class CalculatorFactory extends Factory
                 'businessId' => $this->faker->uuid,
                 'description' => 'something maybe an abn?',
                 'toYear' => '2024',
-                'numberOfPeriods' => '2',
+                'numberOfPeriods' => '4',
                 'periodType' => PeriodType::Financial->value,
                 'periods' => [
                     [

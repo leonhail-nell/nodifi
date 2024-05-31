@@ -120,7 +120,7 @@ export const AddBusiness = () => {
 
   const pageTitle =
     location.state?.partKind.id === NodifiEnumKindsPart.Partner ||
-    location.state?.partKind.id === NodifiEnumKindsPart.BeneficialOwner
+    location.state?.partKind.id === NodifiEnumKindsPart.Trustee
       ? `Add ${location.state?.partKind.name} (Business)`
       : `Add ${location.state?.partKind.name}`;
 

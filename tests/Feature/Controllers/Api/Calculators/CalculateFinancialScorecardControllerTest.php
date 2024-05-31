@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Calculators\FinancialScorecards\Controllers\CalculateFinancialScorecardController;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use Illuminate\Testing\TestResponse;
@@ -68,7 +69,40 @@ describe(CalculateFinancialScorecardController::class, function () {
             ],
         ])
             ->assertOk()
-            ->tap(fn (TestResponse $response) => expect($response)->toMatchSnapshot());
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(Scorecard::class)
+                ->and($response->json())
+                ->businessName->toEqual("Mike's Crayon Emporium")
+                ->businessId->toEqual('something maybe an abn?')
+                ->description->toEqual('something maybe an abn?')
+                ->numberOfPeriods->toEqual(1)
+                ->periodType->toEqual(PeriodType::Financial->value)
+                ->toYear->toEqual('2021')
+                ->periods->toHaveCount(1)
+                ->and($response->json('periods.0'))
+                ->year->toEqual('2021')
+                ->operatingRevenue->value->toEqual(5_000_000)
+                ->costOfGoodsSold->value->toEqual(1_475_000)
+                ->netProfitBeforeTax->value->toEqual(780_000)
+                ->taxPaid->value->toEqual(175_000)
+                ->interestPaid->value->toEqual(82_000)
+                ->depreciationAmount->value->toEqual(12_544)
+                ->totalIncomeExpenseAdjustments->value->toEqual(-23_000)
+                ->ownersSalaryAdjustments->value->toEqual(-150_000)
+                ->dividends->value->toEqual(125_000)
+                ->balanceSheet->numberOfMonths->toEqual(12)
+                ->balanceSheet->cash->value->toEqual(56_338)
+                ->balanceSheet->accountsReceivable->value->toEqual(410_000)
+                ->balanceSheet->inventory->value->toEqual(230_000)
+                ->balanceSheet->fixedAssets->value->toEqual(45_000)
+                ->balanceSheet->totalAssets->value->toEqual(3_371_082)
+                ->balanceSheet->totalCurrentAssets->value->toEqual(800_000)
+                ->balanceSheet->accountsPayable->value->toEqual(275_000)
+                ->balanceSheet->totalLiabilities->value->toEqual(2_800_000)
+                ->balanceSheet->totalCurrentLiabilities->value->toEqual(425_000)
+                ->lending->currentLoans->value->toEqual(100_000)
+                ->lending->nonCurrentLoans->value->toEqual(1_800_000)
+            );
     });
 
     it('validates financial calculator input data', function ($payload, $fields) {

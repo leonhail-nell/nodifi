@@ -107,6 +107,8 @@ export const periodFormSchema = z.object({
     .optional(),
 });
 
+const collectedPeriods = z.record(z.string(), periodFormSchema).optional();
+
 export const financialScorecardFormSchema = z.object({
   selectedBusiness: partySchema?.optional(),
   businessId: z.string(),
@@ -114,9 +116,11 @@ export const financialScorecardFormSchema = z.object({
   numberOfPeriods: z.string(),
   periodType: z.nativeEnum(CalculatorsFinancialScorecardsEnumsPeriodType),
   periods: z.array(periodFormSchema),
+  collectedPeriods: collectedPeriods,
   description: z.string().optional().nullable(),
   toYear: z.string(),
 });
 
+export type CollectedPeriodsType = z.infer<typeof collectedPeriods>;
 export type FinancialScorecardFormSchemaType = z.infer<typeof financialScorecardFormSchema>;
 export type PeriodFormSchemaType = z.infer<typeof periodFormSchema>;
