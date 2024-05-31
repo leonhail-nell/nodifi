@@ -9,7 +9,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const ViewCreditPaper = () => {
   const navigate = useNavigate();
   const { application, creditPaper: creditPaperId } = useParams();
-  const creditPaper = useCreditPaper(application, creditPaperId);
+  const creditPaper = useCreditPaper(application, creditPaperId, { useErrorBoundary: true });
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [

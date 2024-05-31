@@ -45,7 +45,12 @@ const transformScenarioEntity = (
   };
 };
 
-export const useScenarioEntity = (application?: string, scenario?: string, entity?: string) => {
+export const useScenarioEntity = (
+  application?: string,
+  scenario?: string,
+  entity?: string,
+  options?: { useErrorBoundary: boolean }
+) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -56,5 +61,6 @@ export const useScenarioEntity = (application?: string, scenario?: string, entit
       ),
     enabled: !!application && !!scenario && !!entity,
     select: transformScenarioEntity,
+    ...options,
   });
 };

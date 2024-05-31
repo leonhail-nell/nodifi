@@ -1,4 +1,4 @@
-import { PageActions } from '@/components';
+import { PageActions, PageLoader } from '@/components';
 import { useRoleTree } from '@/hooks';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
@@ -8,7 +8,7 @@ import { Link, Outlet, useMatch, useNavigate, useParams } from 'react-router-dom
 
 export const RoleTreeLayout = () => {
   const { application } = useParams();
-  const { data } = useRoleTree(application);
+  const { data, isFetching } = useRoleTree(application);
   const [currentTab, setCurrentTab] = useState<string | false>(false);
   const navigate = useNavigate();
 
@@ -39,6 +39,10 @@ export const RoleTreeLayout = () => {
     isFinancialAnalysisRoute ||
     isFinancialDataRoute ||
     isConsolidatedGroupRoute;
+
+  if (isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <Stack height={'100%'}>

@@ -1,7 +1,7 @@
 import { ErrorBoundary } from '@/components';
 import { FeasibilityAddTool, FeasibilityIndex, FeasibilityTool, NoPrimaryEntity } from '@/pages';
 import { RouteObject } from 'react-router-dom';
-import { FeasibilityLoader } from './loaders';
+import { FeasibilityLoader, FeasibilityToolLoader } from './loaders';
 
 export const feasibilityRoutes = (): RouteObject[] => {
   return [
@@ -33,7 +33,11 @@ export const feasibilityRoutes = (): RouteObject[] => {
                 },
                 {
                   path: ':calculator/edit',
-                  element: <FeasibilityTool />,
+                  element: (
+                    <FeasibilityToolLoader>
+                      <FeasibilityTool />
+                    </FeasibilityToolLoader>
+                  ),
                 },
               ],
             },

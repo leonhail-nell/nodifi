@@ -7,9 +7,9 @@ import { EditPersonDetailsPage } from './EditPersonDetails.page';
 
 export const EditDetails = () => {
   const { application, node: nodeId } = useParams();
-  const node = useNode(application, nodeId);
+  const node = useNode(application, nodeId, { useErrorBoundary: true });
 
-  if (node.isLoading) return <PageLoader isLoading={node.isLoading} />;
+  if (node.isFetching) return <PageLoader isLoading />;
 
   return node.data?.entity.kind.id === NodifiEnumKindsPerson.Individual ? (
     <EditPersonDetailsPage />

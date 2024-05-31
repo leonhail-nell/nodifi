@@ -52,14 +52,14 @@ export const PeopleLayout = () => {
                   </Stack>
                 }
                 component={Link}
-                to={`../${applicant.entity.id}`}
+                to={`./${applicant.entity.id}`}
                 value={applicant.entity.id}
               />
             ))}
             {canAddApplicant && (
               <Tab
                 component={Link}
-                to={`../create`}
+                to={`./create`}
                 label={
                   <Stack spacing={0.5} direction={'row'}>
                     <Add />

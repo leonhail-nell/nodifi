@@ -10,6 +10,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
+import { Fragment } from 'react';
 
 interface ServicingExerciseTableProps {
   servicingExercises?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.ServicingExercise[];
@@ -29,7 +30,7 @@ export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }:
     <TableContainer>
       <Table>
         {servicingExercises?.map((exercise, index) => (
-          <>
+          <Fragment key={`servicingtablerow-${index}`}>
             {exercise.businessName && (
               <TableHead>
                 <TableRow sx={{ cursor: 'auto' }}>
@@ -61,9 +62,9 @@ export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }:
             </TableBody>
             <StyledTableFooter>
               {index === servicingExercises.length - 1 &&
-                surplusOrDeficit?.data.map((data) => {
+                surplusOrDeficit?.data.map((data, index) => {
                   return (
-                    <>
+                    <Fragment key={`tablefooterrow-${index}`}>
                       <StyledTableRow key={'spacer-row'}>
                         <TableCell />
                         {data.values.map(() => (
@@ -80,11 +81,11 @@ export const ServicingExerciseTable = ({ servicingExercises, surplusOrDeficit }:
                           </TableCell>
                         ))}
                       </StyledTableRow>
-                    </>
+                    </Fragment>
                   );
                 })}
             </StyledTableFooter>
-          </>
+          </Fragment>
         ))}
       </Table>
     </TableContainer>

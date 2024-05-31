@@ -1,13 +1,8 @@
 import { PageLoader } from '@/components';
 import { useApplicants } from '@/hooks';
-import { ReactNode } from 'react';
-import { Navigate, useParams } from 'react-router-dom';
+import { Navigate, Outlet, useParams } from 'react-router-dom';
 
-interface PeopleLoaderProps {
-  children: ReactNode;
-}
-
-export const PeopleLoader = ({ children }: PeopleLoaderProps) => {
+export const PeopleLoader = () => {
   const { application } = useParams();
   const { data, isFetching } = useApplicants(application);
 
@@ -19,10 +14,10 @@ export const PeopleLoader = ({ children }: PeopleLoaderProps) => {
     return (
       <>
         <Navigate to={`./${data?.[0]?.entity.id}`} />
-        {children}
+        <Outlet />
       </>
     );
   }
 
-  return children;
+  return <Outlet />;
 };

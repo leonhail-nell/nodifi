@@ -16,7 +16,7 @@ import {
   RoleTree,
   RoleTreeLayout,
 } from '@/pages';
-import { DiscoveryLoader } from '@/routes';
+import { DiscoveryLoader, NodeLoader } from '@/routes';
 import { Navigate, RouteObject } from 'react-router-dom';
 
 export const discoveryRoutes = (): RouteObject[] => {
@@ -42,6 +42,7 @@ export const discoveryRoutes = (): RouteObject[] => {
                 },
                 {
                   path: ':node',
+                  element: <NodeLoader />,
                   children: [
                     {
                       index: true,

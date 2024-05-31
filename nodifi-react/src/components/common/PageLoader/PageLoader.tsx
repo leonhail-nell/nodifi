@@ -5,7 +5,7 @@ interface PageLoaderProps {
   isLoading: boolean;
 }
 
-export const PageLoader = memo(({ isLoading, ...rest }: PageLoaderProps) => {
+export const PageLoader = memo(({ isLoading = false, ...rest }: PageLoaderProps) => {
   if (!isLoading) return null;
 
   return (

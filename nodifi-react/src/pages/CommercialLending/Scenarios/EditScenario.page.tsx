@@ -9,6 +9,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   TextEditorField,
 } from '@/components';
@@ -33,7 +34,7 @@ export const EditScenario = () => {
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
 
-  const scenario = useScenario(application, scenarioId);
+  const scenario = useScenario(application, scenarioId, { useErrorBoundary: true });
   const { data: availableScorecards } = useAvailableScorecards(application, scenarioId);
   const updateScenario = useUpdateScenario();
   const deleteScenario = useDeleteScenario();
@@ -145,6 +146,10 @@ export const EditScenario = () => {
   }, [watch, handleSubmit, setFormState]);
 
   const scenarioName = watch('name');
+
+  if (scenario.isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <PageContainer size="lg" disableGutters={false}>

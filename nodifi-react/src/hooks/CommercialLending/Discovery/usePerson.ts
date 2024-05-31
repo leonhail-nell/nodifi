@@ -85,7 +85,7 @@ const transformResponse = (
   };
 };
 
-export const usePerson = (application?: string, person?: string) => {
+export const usePerson = (application?: string, person?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -94,5 +94,6 @@ export const usePerson = (application?: string, person?: string) => {
       client.get(`applications/${application}/forms/people/${person}`),
     enabled: !!application && !!person,
     select: transformResponse,
+    ...options,
   });
 };

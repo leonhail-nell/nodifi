@@ -6,6 +6,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   PersonalDetails,
 } from '@/components';
@@ -22,7 +23,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 export const EditKeyContact = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
-  const { data: keyContact } = useKeyContact(application, id);
+  const { data: keyContact, isFetching } = useKeyContact(application, id, { useErrorBoundary: true });
 
   const methods = useForm<AddPersonSchemaType>({
     resolver: zodResolver(addPersonSchema),
@@ -88,6 +89,10 @@ export const EditKeyContact = () => {
       });
     })();
   }, [editKeyContact, handleSubmit, handleBack]);
+
+  if (isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

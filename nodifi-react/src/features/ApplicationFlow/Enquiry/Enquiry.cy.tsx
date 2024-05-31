@@ -142,6 +142,9 @@ describe('Enquiry', () => {
         http.get(`http://localhost/applications/${application}/forms/enquiry/commercial-entities`, () => {
           return HttpResponse.json(CommercialEntityDataFactory.createMany(6));
         }),
+        http.get(`http://localhost/applications/${application}/forms/enquiry/business/*`, () => {
+          return HttpResponse.json(CommercialEntityDataFactory.create());
+        }),
       ]);
     });
 

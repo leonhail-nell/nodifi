@@ -7,6 +7,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
   Steps,
 } from '@/components';
@@ -22,7 +23,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 export const CreditPaperWizard = (): ReactElement => {
   const navigate = useNavigate();
   const { application, creditPaper: creditPaperId } = useParams();
-  const creditPaper = useCreditPaper(application, creditPaperId);
+  const creditPaper = useCreditPaper(application, creditPaperId, { useErrorBoundary: true });
   const { mutate: completeCreditPaper, isLoading: completeCreditPaperIsLoading } = useCompleteCreditPaper();
   const { mutate: updateCreditPaper } = useUpdateCreditPaper();
   const { addNotification } = useNotifications();
@@ -158,7 +159,7 @@ export const CreditPaperWizard = (): ReactElement => {
               data,
             },
             {
-              onSuccess: onSuccess ?? (() => navigate('../')),
+              onSuccess: onSuccess ?? (() => navigate('../../')),
               onError: () =>
                 addNotification({
                   title: 'Failed to update draft',
@@ -177,7 +178,7 @@ export const CreditPaperWizard = (): ReactElement => {
       completeCreditPaper(
         { application, creditPaper: creditPaperId },
         {
-          onSuccess: (data) => navigate(`../${data.id}`),
+          onSuccess: () => navigate(`../`),
           onError: () =>
             addNotification({
               title: 'Failed to create credit paper PDF',
@@ -199,6 +200,10 @@ export const CreditPaperWizard = (): ReactElement => {
   const handleNext = useCallback(() => {
     handleUpdateCreditPaper(() => stepper.goToNext());
   }, [handleUpdateCreditPaper, stepper]);
+
+  if (creditPaper.isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   if (creditPaper.isSuccess && !creditPaper.data.isDraft) {
     return <Navigate to={'../'} />;

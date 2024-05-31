@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { transformKeyContactDataResponse } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const useKeyContact = (application?: string, keyContact?: string) => {
+export const useKeyContact = (application?: string, keyContact?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -11,5 +11,6 @@ export const useKeyContact = (application?: string, keyContact?: string) => {
       client.get(`applications/${application}/forms/enquiry/key-contacts/${keyContact}`),
     enabled: !!application,
     select: (data) => transformKeyContactDataResponse(data),
+    ...options,
   });
 };

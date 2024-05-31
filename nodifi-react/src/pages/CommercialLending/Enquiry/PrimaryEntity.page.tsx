@@ -5,6 +5,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
 } from '@/components';
 import { useAddPrimaryEntity, useEditPrimaryEntity, usePrimaryEntity } from '@/hooks';
@@ -18,7 +19,7 @@ export const PrimaryEntity = () => {
   const { application, id } = useParams();
   const navigate = useNavigate();
 
-  const { data: primaryEntity } = usePrimaryEntity(application, id);
+  const { data: primaryEntity, isFetching } = usePrimaryEntity(application, id, { useErrorBoundary: true });
   const addPrimaryEntity = useAddPrimaryEntity(application);
   const editPrimaryEntity = useEditPrimaryEntity();
   const isExisting = !!id;
@@ -72,6 +73,10 @@ export const PrimaryEntity = () => {
       handleBack();
     })();
   }, [addPrimaryEntity, editPrimaryEntity, methods, handleBack, isExisting, application, id]);
+
+  if (isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

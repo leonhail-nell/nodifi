@@ -6,6 +6,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
+  PageLoader,
   PageTitle,
 } from '@/components';
 import { useCreateScenarioEntity, useDeleteScenarioEntity, useScenarioEntity, useUpdateScenarioEntity } from '@/hooks';
@@ -23,7 +24,7 @@ export const EditScenarioEntity = () => {
   const [open, setOpen] = useState(false);
   const notification = useNotifications();
   const navigate = useNavigate();
-  const scenarioEntity = useScenarioEntity(application, scenario, entity);
+  const scenarioEntity = useScenarioEntity(application, scenario, entity, { useErrorBoundary: true });
   const deleteScenarioEntity = useDeleteScenarioEntity();
   const updateScenarioEntity = useUpdateScenarioEntity();
   const createScenarioEntity = useCreateScenarioEntity();
@@ -118,6 +119,10 @@ export const EditScenarioEntity = () => {
   }, [application, deleteScenarioEntity, entity, navigate, notification, scenario]);
 
   const businessName = isExistingEntity ? scenarioEntityBusinessName : '';
+
+  if (scenarioEntity.isFetching) {
+    return <PageLoader isLoading />;
+  }
 
   return (
     <PageContainer size="xl" disableGutters={false}>

@@ -19,10 +19,6 @@ export const creditPaperRoutes = (): RouteObject[] => {
           ),
         },
         {
-          path: 'create',
-          element: <CreditPaperWizard />,
-        },
-        {
           path: ':creditPaper',
           children: [
             {
@@ -31,12 +27,7 @@ export const creditPaperRoutes = (): RouteObject[] => {
             },
             {
               path: 'edit',
-              children: [
-                {
-                  index: true,
-                  element: <CreditPaperWizard />,
-                },
-              ],
+              element: <CreditPaperWizard />,
             },
           ],
         },

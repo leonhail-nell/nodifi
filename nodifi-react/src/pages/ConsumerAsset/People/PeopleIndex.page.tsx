@@ -92,7 +92,7 @@ export const PeopleIndex = () => {
   const [openCopyExistingDrawer] = useModal(Modal.PeopleCopyExistingAddress);
   const [editAddressId, setEditAddressId] = useState<string>();
   const { application, person: personId } = useParams();
-  const person = usePerson(application, personId);
+  const person = usePerson(application, personId, { useErrorBoundary: true });
   const addresses = usePersonAddresses(application, personId);
   const { mutate: updatePerson } = useUpdatePerson();
   const { mutate: changePersonRole } = useChangePersonRole();

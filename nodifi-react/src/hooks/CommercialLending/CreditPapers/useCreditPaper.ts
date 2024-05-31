@@ -59,7 +59,7 @@ const transformResponse = (
   };
 };
 
-export const useCreditPaper = (application?: string, creditPaper?: string) => {
+export const useCreditPaper = (application?: string, creditPaper?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -68,5 +68,6 @@ export const useCreditPaper = (application?: string, creditPaper?: string) => {
       client.get(`applications/${application}/forms/credit-papers/${creditPaper}`),
     enabled: !!application && !!creditPaper,
     select: transformResponse,
+    ...options,
   });
 };

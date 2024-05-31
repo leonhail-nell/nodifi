@@ -2,7 +2,7 @@ import { useHttpClientContext } from '@/providers';
 import { transformBusinessDataResponse } from '@/utils';
 import { useQuery } from '@tanstack/react-query';
 
-export const useScenario = (application?: string, scenario?: string) => {
+export const useScenario = (application?: string, scenario?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -14,5 +14,6 @@ export const useScenario = (application?: string, scenario?: string) => {
       ...data,
       debtServicingBusinesses: data.debtServicingBusinesses.map((business) => transformBusinessDataResponse(business)),
     }),
+    ...options,
   });
 };
