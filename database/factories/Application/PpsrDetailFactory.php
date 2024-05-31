@@ -27,6 +27,7 @@ class PpsrDetailFactory extends Factory
             'description' => 'Search Certificate Number',
             'file_path' => '/s3/ppsr-detail-certificate-pdf.pdf',
             'file_size' => '10MB',
+            'restriction_detail' => 'Sample description detail',
         ];
     }
 

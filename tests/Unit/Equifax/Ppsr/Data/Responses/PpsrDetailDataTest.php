@@ -22,6 +22,7 @@ it('maps ppsr details correctly', function () {
         ->for($equifax = EquifaxReport::factory()->create())
         ->create([
             'file_path' => '/s3/ppsr-search-certificate.pdf',
+            'restriction_detail' => 'Saved restriction access detail',
         ]);
 
     expect($dto = PpsrDetailData::from($equifax))
@@ -36,6 +37,8 @@ it('maps ppsr details correctly', function () {
                 ->toHaveKey('fileSize')
                 ->toHaveKey('fileName')
                 ->toHaveKey('description')
-                ->fileName->toBe('ppsr-search-certificate.pdf');
+                ->toHaveKey('restrictionDetail')
+                ->fileName->toBe('ppsr-search-certificate.pdf')
+                ->restrictionDetail->toBe('Saved restriction access detail');
         });
 });

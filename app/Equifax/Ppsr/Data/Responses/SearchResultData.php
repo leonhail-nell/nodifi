@@ -8,6 +8,8 @@ use App\Data\Data;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
+use Spatie\LaravelData\Attributes\DataCollectionOf;
+use Spatie\LaravelData\DataCollection;
 use Vyuldashev\XmlToArray\XmlToArray;
 
 class SearchResultData extends Data
@@ -17,6 +19,8 @@ class SearchResultData extends Data
         public ?string $searchCertificateNumber,
         public ?string $searchCertificateFile,
         public ?string $searchCertificateFileName,
+        #[DataCollectionOf(PpsrAttachmentDetailData::class)]
+        public DataCollection $attachments,
     ) {
     }
 
@@ -35,6 +39,7 @@ class SearchResultData extends Data
                     Arr::get($result, 'ns6:searchCertificateNumber'),
             searchCertificateFile: Arr::get($result, 'ns5:RetrieveSearchCertificateResponseType.ns5:SearchCertificateFile'),
             searchCertificateFileName: Arr::get($result, 'ns5:RetrieveSearchCertificateResponseType.ns5:SearchCertificateFileName'),
+            attachments: PpsrAttachmentDetailData::fromArray(self::resolveResultDetails($result)),
         );
     }
 
@@ -58,5 +63,14 @@ class SearchResultData extends Data
             Arr::exists($result, 'env:Fault.Detail.ns11:VedaValidationFaultDetail'),
             PpsrException::invalidRequest($result, Response::HTTP_BAD_REQUEST, $xml),
         );
+    }
+
+    private static function resolveResultDetails(array $result): ?array
+    {
+        return match (true) {
+            ! empty(Arr::get($result, 'ns5:SearchBySerialNumberResponseType')) => Arr::get($result, 'ns5:SearchBySerialNumberResponseType.ns5:SearchResult.ns5:ResultDetails'),
+            ! empty(Arr::get($result, 'ns5:SearchByRegistrationNumberResponseType')) => Arr::get($result, 'ns5:SearchByRegistrationNumberResponseType.ns5:SearchResult.ns5:ResultDetails'),
+            default => []
+        };
     }
 }

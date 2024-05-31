@@ -1,0 +1,14 @@
+{
+    "searchNumber": "serial-number-sample",
+    "searchCertificateNumber": "serial-number-sample",
+    "searchCertificateFile": "sample-file",
+    "searchCertificateFileName": "sample-file.pdf",
+    "attachments": [
+        {
+            "restrictionDetail": "Test 1 Restricted Access Reason Description"
+        },
+        {
+            "restrictionDetail": "Test 2 Restricted Access Reason Description"
+        }
+    ]
+}

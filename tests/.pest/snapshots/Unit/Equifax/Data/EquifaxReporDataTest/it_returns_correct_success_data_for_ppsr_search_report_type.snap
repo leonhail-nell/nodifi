@@ -35,14 +35,16 @@
                 "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
                 "fileSize": "10MB",
                 "fileName": "ppsr-detail-certificate-pdf.pdf",
-                "description": "Search Certificate Number"
+                "description": "Search Certificate Number",
+                "restrictionDetail": "Sample description detail"
             },
             {
                 "registrationNumber": "0000123456",
                 "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
                 "fileSize": "10MB",
                 "fileName": "ppsr-detail-certificate-pdf.pdf",
-                "description": "Search Certificate Number"
+                "description": "Search Certificate Number",
+                "restrictionDetail": "Sample description detail"
             }
         ]
     },

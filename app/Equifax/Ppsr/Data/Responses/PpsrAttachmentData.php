@@ -19,6 +19,7 @@ class PpsrAttachmentData extends Data
         public string $fileSize,
         public string $fileName,
         public string $description,
+        public string $restrictionDetail,
     ) {
     }
 
@@ -34,6 +35,7 @@ class PpsrAttachmentData extends Data
                 fileSize: $detail['file_size'] ?? '',
                 fileName: $detail['file_path'] ? basename($filePath) : '',
                 description: $detail['description'] ?? '',
+                restrictionDetail: $detail['restriction_detail'] ?? '',
             );
         })->values());
     }

@@ -30,6 +30,7 @@ class PpsrDetail extends Model
         'description' => 'string',
         'file_path' => 'string',
         'file_size' => 'string',
+        'restriction_detail' => 'string',
     ];
 
     public function equifaxReport(): BelongsTo

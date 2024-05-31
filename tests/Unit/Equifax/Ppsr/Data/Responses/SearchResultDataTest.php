@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
+use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -37,3 +38,17 @@ it('maps the search response data correctly', function (
         null,
     ],
 ]);
+
+it('returns result details from of result data from ppsr response', function () {
+    expect($dto = SearchResultData::from(
+        $this->xmlFixture('equifax/ppsr-serial-number-with-restriction-detail')
+    ))
+        ->toMatchSnapshot()
+        ->and($dto)
+        ->attachments->toBeInstanceOf(DataCollection::class)
+        ->attachments->toHaveCount(2)
+        ->each(function ($detail) {
+            expect($detail->value)
+                ->toHaveKey('restrictionDetail');
+        });
+});

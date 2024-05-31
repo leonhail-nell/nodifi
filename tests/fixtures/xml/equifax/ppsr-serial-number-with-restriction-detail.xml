@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope" xmlns:soapenc="http://www.w3.org/2003/05/soap-encoding" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <soap:Header xmlns:soap="http://www.w3.org/2003/05/soap-envelope">
+        <v:identity xmlns:v="http://vedaadvantage.com/v_ppsr-v0-1-0.xsd">
+            <v:clientReference>Equifax-Test</v:clientReference>
+            <v:transactionReference>transaction-test</v:transactionReference>
+        </v:identity>
+    </soap:Header>
+    <env:Body>
+        <v:serialNumberSearchResponse xmlns:v="http://vedaadvantage.com/v_ppsr-v0-1-0.xsd">
+            <ns5:SearchBySerialNumberResponseType xmlns:ns5="http://vedaadvantage.com/data">
+                <data:CustomersRequestMessageId xmlns:data="http://vedaadvantage.com/data">1</data:CustomersRequestMessageId>
+                <ns5:CustomersUserDefinedFields>
+                    <ns5:CustomersUserDefinedField>
+                        <ns5:FieldName>null</ns5:FieldName>
+                        <ns5:FieldValue>null</ns5:FieldValue>
+                    </ns5:CustomersUserDefinedField>
+                </ns5:CustomersUserDefinedFields>
+                <ns5:RequestProcessedDateTime>2024-05-16T14:59:41</ns5:RequestProcessedDateTime>
+                <ns5:SearchCriteria>
+                    <ns5:IncludeArchived>false</ns5:IncludeArchived>
+                    <ns5:IncludeCurrent>true</ns5:IncludeCurrent>
+                    <ns5:IncludeExpired>false</ns5:IncludeExpired>
+                    <ns5:IncludeRemoved>false</ns5:IncludeRemoved>
+                    <ns5:PointInTimeDateTime xsi:nil="true"/>
+                    <ns5:SerialNumber>serial-number-sample</ns5:SerialNumber>
+                    <ns5:SerialNumberType>SampleType</ns5:SerialNumberType>
+                </ns5:SearchCriteria>
+                <ns5:SearchResult>
+                    <ns5:NevdisData>
+                        <ns5:NevdisVehicles xsi:nil="true"/>
+                        <ns5:VerificationStatus>NotPerformed</ns5:VerificationStatus>
+                    </ns5:NevdisData>
+                    <ns5:ResultDetails>
+                        <ns5:ResultDetail>
+                            <ns5:RestrictionDetail>
+                                <ns5:RestrictedAccessDetail>
+                                    <ns5:RestrictedAccessReasonDescription>Test 1 Restricted Access Reason Description</ns5:RestrictedAccessReasonDescription>
+                                </ns5:RestrictedAccessDetail>
+                            </ns5:RestrictionDetail>
+                        </ns5:ResultDetail>
+                        <ns5:ResultDetail>
+                            <ns5:RestrictionDetail>
+                                <ns5:RestrictedAccessDetail>
+                                    <ns5:RestrictedAccessReasonDescription>Test 2 Restricted Access Reason Description</ns5:RestrictedAccessReasonDescription>
+                                </ns5:RestrictedAccessDetail>
+                            </ns5:RestrictionDetail>
+                        </ns5:ResultDetail>
+                    </ns5:ResultDetails>
+                    <ns5:SearchResultRetrievedDateTime>2024-05-16T14:59:41</ns5:SearchResultRetrievedDateTime>
+                    <ns5:TransitionalPeriodMessage xsi:nil="true"/>
+                </ns5:SearchResult>
+                <ns5:SearchSummary>
+                    <ns5:AccessToSearchResultExpiryTime>2024-05-17T14:59:41</ns5:AccessToSearchResultExpiryTime>
+                    <ns5:ResultCount>0</ns5:ResultCount>
+                    <ns5:SearchExecutedDateTime>2024-05-16T14:59:41</ns5:SearchExecutedDateTime>
+                    <ns5:SearchNumber>serial-number-sample</ns5:SearchNumber>
+                    <ns5:SearchType>SampleType</ns5:SearchType>
+                </ns5:SearchSummary>
+            </ns5:SearchBySerialNumberResponseType>
+            <ns5:RetrieveSearchCertificateResponseType xmlns:ns5="http://vedaadvantage.com/data">
+                <data:CustomersRequestMessageId xmlns:data="http://vedaadvantage.com/data">1</data:CustomersRequestMessageId>
+                <ns5:CustomersUserDefinedFields/>
+                <ns5:RequestProcessedDateTime>2024-05-16T14:59:52</ns5:RequestProcessedDateTime>
+                <ns5:AccessToSearchCertificateExpiryTime>2024-05-17T14:59:42</ns5:AccessToSearchCertificateExpiryTime>
+                <ns5:Attachments/>
+                <ns5:SearchCertificateCreatedDateTime>2024-05-16T14:59:42</ns5:SearchCertificateCreatedDateTime>
+                <ns5:SearchCertificateFile>sample-file</ns5:SearchCertificateFile>
+                <ns5:SearchCertificateFileName>sample-file.pdf</ns5:SearchCertificateFileName>
+                <ns5:SearchCertificateNumber>serial-number-sample</ns5:SearchCertificateNumber>
+            </ns5:RetrieveSearchCertificateResponseType>
+            <ns6:searchCertificateNumber xmlns:ns10="http://vedaadvantage.com/veda-ppsr-ws-faults-v0-1-0.xsd" xmlns:ns11="http://schemas.ppsr.gov.au/2011/04/services" xmlns:ns12="http://schemas.ppsr.gov.au/notifications" xmlns:ns5="http://schemas.ppsr.gov.au/2011/04/data" xmlns:ns6="http://vedaadvantage.com/veda-ppsr-v0-1-0.xsd" xmlns:ns7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:ns8="http://www.vedaadvantage.com/etp/event" xmlns:ns9="http://veda.com/veda-validation-v0-1-0.xsd">8377059962370001</ns6:searchCertificateNumber>
+        </v:serialNumberSearchResponse>
+    </env:Body>
+</env:Envelope>
