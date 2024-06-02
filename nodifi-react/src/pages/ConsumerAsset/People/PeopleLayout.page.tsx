@@ -52,7 +52,7 @@ export const PeopleLayout = () => {
                   </Stack>
                 }
                 component={Link}
-                to={`./${applicant.entity.id}`}
+                to={`../${applicant.entity.id}`}
                 value={applicant.entity.id}
               />
             ))}
