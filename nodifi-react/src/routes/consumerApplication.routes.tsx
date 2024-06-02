@@ -26,22 +26,18 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
           element: <PeopleLoader />,
         },
         {
+          path: ':person',
           element: <PeopleLayout />,
           children: [
             {
-              path: ':person',
-              children: [
-                {
-                  index: true,
-                  element: <PeopleIndex />,
-                },
-              ],
-            },
-            {
-              path: 'create',
-              element: <AddPersonConsumer />,
+              index: true,
+              element: <PeopleIndex />,
             },
           ],
+        },
+        {
+          path: 'create',
+          element: <AddPersonConsumer />,
         },
       ],
     },
