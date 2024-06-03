@@ -31,7 +31,7 @@
         contentExplorer.show(folderId, accessToken, {
             container: '.box-container',
             canDownload: true,
-            canDelete: false,
+            canDelete: true,
             canRename: false,
             canUpload: true,
             canShare: false,

@@ -20,7 +20,7 @@ onMounted(() => {
     logoUrl: logo,
     container: `#boxFolder${props.application.guid}`,
     canDownload: true,
-    canDelete: false,
+    canDelete: true,
     canRename: false,
     canUpload: true,
     canShare: false,

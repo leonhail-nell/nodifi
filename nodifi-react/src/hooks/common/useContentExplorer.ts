@@ -57,7 +57,7 @@ export const useContentExplorer = (boxFolderId: string | number, boxToken: strin
         contentExplorerRef.current.show(boxFolderId, boxToken, {
           container,
           canDownload: true,
-          canDelete: false,
+          canDelete: true,
           canRename: false,
           canUpload: false,
           canShare: false,
