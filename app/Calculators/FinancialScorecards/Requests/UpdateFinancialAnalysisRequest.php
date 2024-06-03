@@ -11,7 +11,6 @@ use App\Calculators\FinancialScorecards\Enums\ProfitabilityChart;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
@@ -86,8 +85,6 @@ class UpdateFinancialAnalysisRequest extends FormRequest implements HasOpenApiSc
             'earningsMultiple.*.year' => [
                 'required',
                 'date_format:Y',
-                'afterOrEqual:'.Date::today()->startOfYear()->subYears(4),
-                'beforeOrEqual:'.Date::today()->endOfYear()->addYear(),
             ],
             'earningsMultiple.*.ebitdaoMultiplier' => [
                 'required',

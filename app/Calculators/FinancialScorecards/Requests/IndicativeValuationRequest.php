@@ -7,7 +7,6 @@ namespace App\Calculators\FinancialScorecards\Requests;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Validation\Validator;
 
 class IndicativeValuationRequest extends FormRequest implements HasOpenApiSchema
@@ -34,8 +33,6 @@ class IndicativeValuationRequest extends FormRequest implements HasOpenApiSchema
             'periods.*.year' => [
                 'required',
                 'date_format:Y',
-                'afterOrEqual:'.Date::today()->startOfYear()->subYears(4),
-                'beforeOrEqual:'.Date::today()->endOfYear()->addYear(),
             ],
             'periods.*.ebitdaoMultiplier' => [
                 'required',
