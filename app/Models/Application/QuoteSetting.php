@@ -2,6 +2,7 @@
 
 namespace App\Models\Application;
 
+use App\Enums\Quote\BrokerageMethod;
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
 use App\User;
@@ -223,5 +224,18 @@ class QuoteSetting extends Model
             'owner',
             fn ($query) => $query->active()->accessible($user)
         );
+    }
+
+    public function resolveBrokerageAmount(): float
+    {
+        return (float) match (true) {
+            $this->brokerage_method === BrokerageMethod::Percentage->value => $this->calculateBrokeragePercentage(),
+            default => $this->brokerage_amount,
+        };
+    }
+
+    protected function calculateBrokeragePercentage(): float
+    {
+        return floatval(bcmul(bcdiv((string) $this->vehicle_purchase_price, '100'), (string) $this->brokerage_amount));
     }
 }

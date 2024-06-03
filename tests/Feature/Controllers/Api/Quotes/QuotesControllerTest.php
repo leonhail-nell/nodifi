@@ -201,6 +201,8 @@ it('can store quote setting', function (): void {
                 'previouslyBankrupt' => false,
                 'propertyOwner' => false,
                 'creditStatus' => CreditStatus::noInfringements()->value,
+                'brokerageAmount' => 54000,
+                'brokerageMethod' => '%',
             ],
             $this->authenticateAs($user))
         ->assertCreated()
@@ -309,6 +311,8 @@ it('returns 403 when editing quote setting', function (): void {
             'previouslyBankrupt' => false,
             'propertyOwner' => false,
             'creditStatus' => CreditStatus::noInfringements()->value,
+            'brokerageAmount' => 54000,
+            'brokerageMethod' => '%',
         ], $this->authenticateAs($this->resolveActor('user')))
         ->assertForbidden();
 
@@ -555,6 +559,8 @@ it('can determine whether the user is asset broker or not', function (
             'previouslyBankrupt' => false,
             'propertyOwner' => false,
             'creditStatus' => CreditStatus::noInfringements()->value,
+            'brokerageAmount' => 54000,
+            'brokerageMethod' => '%',
         ], $this->authenticateAs($user))
         ->assertOk()
         ->tap(fn ($response) => expect($response->json())->toMatchSnapshot());

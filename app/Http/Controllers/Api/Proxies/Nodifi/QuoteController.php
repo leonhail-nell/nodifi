@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Proxies\Nodifi;
 
+use App\Enums\Quote\AssetType;
 use App\Events\Services\TriggeredService;
 use App\Http\Helpers\Nodifi\Api\ProxyHelpers;
 use App\Lenders\Integrations\MoneyPlace\RunQuote as MoneyPlaceRunQuote;
@@ -171,36 +172,21 @@ class QuoteController extends NodifiApiController
     {
         $this->init();
 
-        $result = [
+        $result = collect($quoteSetting->toArray())
+            ->filter(fn ($_, $key) => ProxyHelpers::isNotExclude($key))
+            ->map(fn ($data, $field) => match ($field) {
+                'loan_product' => Str::replace('Secured', 'Asset', $data),
+                'sub_asset_type' => ($data === AssetType::MotorVehicle->value) ? '' : $data,
+                'brokerage_amount' => $quoteSetting->resolveBrokerageAmount(),
+                default => $data,
+            })->toArray();
+
+        $this->setPostParams([
             'data' => [
                 'type' => 'app-quotes',
-                'attributes' => [],
+                'attributes' => $result,
             ],
-        ];
-
-        $map_columns = $quoteSetting->toArray();
-
-        foreach ($map_columns as $key => $data) {
-            // * Fix the value of loan product
-            if ($key == 'loan_product') {
-                $data = str_replace('Secured', 'Asset', $data);
-            }
-
-            // * No Motor Vehicle for sub asset type
-            if ($key == 'sub_asset_type') {
-                if ($data == 'Motor Vehicle') {
-                    $data = '';
-                }
-            }
-
-            if (ProxyHelpers::isNotExclude($key)) {
-                $result['data']['attributes'][$key] = $data;
-            }
-        }
-
-        $this->setPostParams($result);
-
-        // Log::info('Payload: '.json_encode($this->post_params, JSON_PRETTY_PRINT)); // for debug
+        ]);
 
         $this->nodResponse = $this->nodAPICall();
 
