@@ -26,7 +26,7 @@ use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)->group('ApplicationForms');
 
-it('returns applicants with incomes', function () {
+it('returns applicant with incomes', function () {
     Date::setTestNow('2024-01-01');
 
     $application = Application::factory()->withLoan()->create([
@@ -86,11 +86,9 @@ it('returns applicants with incomes', function () {
     ]))
         ->assertOk()
         ->tap(function (TestResponse $response) use ($person, $current, $previous) {
-            expect($response)->toHaveDataStructureInCollection(ApplicantData::class);
+            expect($response)->toHaveDataStructure(ApplicantData::class);
 
-            expect($response->json())->toHaveCount(1);
-
-            expect($response->json()[0])
+            expect($response->json())
                 ->id->toBe($person->id)
                 ->name->toBe('Jane Smith')
                 ->kind->id->toBe(Part::applicant()->value)
@@ -140,4 +138,23 @@ it('returns applicants with incomes', function () {
                 ->previousIncomes->toHaveCount(1)
                 ->previousIncomes->{0}->id->toBe($previous->id);
         });
+});
+
+it('fails when an invalid person is supplied', function () {
+    $application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    $person = Person::factory()
+        ->for($application)
+        ->create();
+
+    getJson(route('api.v2.applications.forms.incomes.applicant', [
+        'application' => $application->guid,
+        'person' => $person->id,
+    ]))
+        ->assertBadRequest()
+        ->assertValidationFields('person');
 });
