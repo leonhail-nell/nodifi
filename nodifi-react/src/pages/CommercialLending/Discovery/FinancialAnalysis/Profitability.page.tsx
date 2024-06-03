@@ -135,32 +135,34 @@ export const Profitability = () => {
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, watch, handleSubmit } = useFormContext<EditFinancialAnalysisSchemaType>();
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
-  const financialAnalysis = useFinancialAnalysis(
-    application,
-    business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId
+  const calculator = useMemo(
+    () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
+    [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
   );
+  const financialAnalysis = useFinancialAnalysis(application, calculator);
 
   const profitabilityCharts = watch('profitabilityCharts');
 
   const notification = useNotifications();
   const handleSave = useCallback(() => {
-    handleSubmit(
-      (data) =>
-        updateFinancialAnalysis(
-          { application, calculator: business.data?.financialScorecardId, data },
-          {
-            onSuccess: () => navigate('../cash-flow'),
-            onError: () =>
-              notification.addNotification({
-                title: 'Failed to update financial analysis',
-                severity: 'error',
-              }),
-          }
-        ),
-      // TODO: Remove after integration
-      (errors) => console.log('Financial analysis, profitability', errors)
+    handleSubmit((data) =>
+      updateFinancialAnalysis(
+        {
+          application,
+          calculator,
+          data,
+        },
+        {
+          onSuccess: () => navigate('../cash-flow'),
+          onError: () =>
+            notification.addNotification({
+              title: 'Failed to update financial analysis',
+              severity: 'error',
+            }),
+        }
+      )
     )();
-  }, [application, business.data?.financialScorecardId, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('profitability');

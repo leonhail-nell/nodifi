@@ -1,41 +1,43 @@
 import { PageActions, PageContainer, PageContent, PageHeader, PageTitle, TextEditorField } from '@/components';
-import { useBusiness, useNode, useUpdateFinancialAnalysis } from '@/hooks';
+import { useBusiness, useNode, useRoleTree, useUpdateFinancialAnalysis } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { Box, Stack, Typography } from '@mui/material';
-import { Dispatch, SetStateAction, useCallback, useEffect } from 'react';
+import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
 
 export const IndustryAnalysis = () => {
   const { mutate: updateFinancialAnalysis } = useUpdateFinancialAnalysis();
   const { application, node: nodeId } = useParams();
+  const roleTree = useRoleTree(application);
   const node = useNode(application, nodeId);
   const business = useBusiness(application, node.data?.entity.id);
   const notification = useNotifications();
   const navigate = useNavigate();
+  const calculator = useMemo(
+    () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
+    [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
+  );
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, handleSubmit } = useFormContext<EditFinancialAnalysisSchemaType>();
 
   const handleSave = useCallback(() => {
-    handleSubmit(
-      (data) =>
-        updateFinancialAnalysis(
-          { application, calculator: business.data?.financialScorecardId, data },
-          {
-            onSuccess: () => navigate('../observations'),
-            onError: () =>
-              notification.addNotification({
-                title: 'Failed to update financial analysis',
-                severity: 'error',
-              }),
-          }
-        ),
-      // TODO: Remove after integration
-      (errors) => console.log('Financial analysis, profitability', errors)
+    handleSubmit((data) =>
+      updateFinancialAnalysis(
+        { application, calculator, data },
+        {
+          onSuccess: () => navigate('../observations'),
+          onError: () =>
+            notification.addNotification({
+              title: 'Failed to update financial analysis',
+              severity: 'error',
+            }),
+        }
+      )
     )();
-  }, [application, business, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('industry-analysis');

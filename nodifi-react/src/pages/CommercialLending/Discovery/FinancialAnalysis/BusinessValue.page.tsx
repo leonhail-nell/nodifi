@@ -158,33 +158,36 @@ export const BusinessValue = () => {
   const notification = useNotifications();
   const navigate = useNavigate();
   const { mutate: updateIndicativeValuation, isLoading } = useIndicativeValuation();
-  const financialAnalysis = useFinancialAnalysis(
-    application,
-    business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId
+  const calculator = useMemo(
+    () => business.data?.financialScorecardId ?? roleTree?.data?.financialScorecardId,
+    [business.data?.financialScorecardId, roleTree?.data?.financialScorecardId]
   );
+
+  const financialAnalysis = useFinancialAnalysis(application, calculator);
   const debounceMutation = debounce(updateIndicativeValuation, 500);
 
   const [setCurrentTab] = useOutletContext<[Dispatch<SetStateAction<string | false>>]>();
   const { control, handleSubmit, watch, setValue, setFocus } = useFormContext<EditFinancialAnalysisSchemaType>();
 
   const handleSave = useCallback(() => {
-    handleSubmit(
-      (data) =>
-        updateFinancialAnalysis(
-          { application, calculator: business.data?.financialScorecardId, data },
-          {
-            onSuccess: () => navigate('../industry-analysis'),
-            onError: () =>
-              notification.addNotification({
-                title: 'Failed to update financial analysis',
-                severity: 'error',
-              }),
-          }
-        ),
-      // TODO: Remove after integration
-      (errors) => console.log('Financial analysis, profitability', errors)
+    handleSubmit((data) =>
+      updateFinancialAnalysis(
+        {
+          application,
+          calculator,
+          data,
+        },
+        {
+          onSuccess: () => navigate('../industry-analysis'),
+          onError: () =>
+            notification.addNotification({
+              title: 'Failed to update financial analysis',
+              severity: 'error',
+            }),
+        }
+      )
     )();
-  }, [application, business.data?.financialScorecardId, handleSubmit, navigate, notification, updateFinancialAnalysis]);
+  }, [application, calculator, handleSubmit, navigate, notification, updateFinancialAnalysis]);
 
   useEffect(() => {
     setCurrentTab('business-value');
@@ -202,7 +205,7 @@ export const BusinessValue = () => {
         debounceMutation(
           {
             application,
-            calculator: business.data?.financialScorecardId,
+            calculator,
             data: value.indicativeValuation?.map((period) => ({
               year: period?.year || '',
               ebitdaoMultiplier: period?.ebitdaoMultiplier || '0',
@@ -233,16 +236,7 @@ export const BusinessValue = () => {
     });
 
     return () => subscription.unsubscribe();
-  }, [
-    application,
-    business.data?.financialScorecardId,
-    debounceMutation,
-    notification,
-    setFocus,
-    setValue,
-    updateIndicativeValuation,
-    watch,
-  ]);
+  }, [application, calculator, debounceMutation, notification, setFocus, setValue, updateIndicativeValuation, watch]);
 
   return (
     <PageContainer size={'md'} disableGutters={false}>
