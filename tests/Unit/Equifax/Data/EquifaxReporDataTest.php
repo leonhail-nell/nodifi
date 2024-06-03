@@ -3,14 +3,17 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Data\Responses\FailedEquifaxData;
 use App\Equifax\Enums\CollateralClass;
 use App\Equifax\Enums\ReportType;
+use App\Equifax\Enums\ScoreSeekerError;
 use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Enums\Status;
 use App\Equifax\Requests\PpsrFormRequest;
 use App\Models\Application\EquifaxReport;
 use App\Models\Application\PpsrDetail;
+use Illuminate\Http\Response;
 use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
 
@@ -74,3 +77,19 @@ it('returns correct description for each search method', function (
         'Registration: 987654321',
     ],
 ]);
+
+it('ensures failed data is not empty if status is failed', function () {
+    $equifaxReport = EquifaxReport::factory()->create([
+        'status' => Status::Failed,
+        'report_type' => ReportType::Apply->value,
+        'response' => $this->xmlFixture('equifax/errors/not-found'),
+    ]);
+
+    expect($data = EquifaxReportData::from($equifaxReport))
+        ->success->toBeNull()
+        ->and($data->failure)
+        ->tobeInstanceOf(FailedEquifaxData::class)
+        ->title->toBe(ScoreSeekerError::NoReportReturned)
+        ->message->toBe('NO EXISTING FILE FOUND FOR THE SUBJECT OF YOUR ENQUIRY')
+        ->code->toBe(Response::HTTP_NOT_FOUND);
+});

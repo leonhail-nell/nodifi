@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\Data;
 
 use App\Data\Data;
-use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreSeekerData;
+use App\Equifax\Data\Responses\FailedEquifaxData;
 use App\Equifax\Data\ScoreSeeker\Responses\ScoreSeekerData;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\Status;
@@ -91,9 +91,8 @@ class EquifaxReportData extends Data implements HasOpenApiSchema
         }
 
         return match ($equifax->report_type) {
-            ReportType::ScoreSeeker => FailedScoreSeekerData::from($equifax),
             ReportType::PpsrSearch => FailedPpsrData::from($equifax),
-            default => null
+            default => FailedEquifaxData::from($equifax)
         };
     }
 

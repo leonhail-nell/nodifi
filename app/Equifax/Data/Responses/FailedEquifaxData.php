@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Equifax\Data\ScoreSeeker\Responses;
+namespace App\Equifax\Data\Responses;
 
 use App\Equifax\Data\EquifaxResponseData;
 use App\Equifax\Enums\ScoreSeekerError;
@@ -14,7 +14,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 use Vyuldashev\XmlToArray\XmlToArray;
 
 #[TypeScript]
-class FailedScoreSeekerData extends EquifaxResponseData
+class FailedEquifaxData extends EquifaxResponseData
 {
     public function __construct(
         public ScoreSeekerError $title,

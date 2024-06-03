@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
-use App\Equifax\Data\ScoreSeeker\Responses\FailedScoreSeekerData;
+use App\Equifax\Data\Responses\FailedEquifaxData;
 use App\Equifax\Enums\ScoreSeekerError;
 use App\Models\Application\EquifaxReport;
 use Illuminate\Http\Response;
@@ -70,7 +70,7 @@ it('returns failed data if response is empty', function () {
         'response' => null,
     ]);
 
-    expect(FailedScoreSeekerData::from($report))
+    expect(FailedEquifaxData::from($report))
         ->title->toBe(ScoreSeekerError::InvalidRequest)
         ->message->toBe(ScoreSeekerError::InvalidRequest->value)
         ->code->toBe(Response::HTTP_BAD_REQUEST);
