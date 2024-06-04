@@ -21,6 +21,12 @@ class ThemesTableSeeder extends ThemeSeeder
                 'name' => 'LMG',
                 'slug' => 'lmg',
             ],
+            [
+                'id' => 2,
+                'name' => 'Loan Market',
+                'slug' => 'loan-market-c',
+                'mail_config' => 'mail.loanmarket',
+            ],
         ];
     }
 }

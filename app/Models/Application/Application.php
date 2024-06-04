@@ -122,6 +122,7 @@ class Application extends Model
         'status' => 'string',
         'stage' => 'string',
         'credit_officer_name' => 'string',
+        'credit_officer_user_id' => 'string',
         'settlement_officer_name' => 'string',
         'settlement_date' => 'date:Y-m-d',
         'approval_date' => 'date:Y-m-d',
@@ -290,6 +291,11 @@ class Application extends Model
     public function creditProposalDisclosures(): HasMany
     {
         return $this->hasMany(CreditProposalDisclosure::class);
+    }
+
+    public function privacyDisclosures(): HasMany
+    {
+        return $this->hasMany(PrivacyDisclosure::class);
     }
 
     /**
