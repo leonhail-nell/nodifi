@@ -104,7 +104,7 @@ jobs:
           files: release.tar.gz
           fail_on_unmatched_files: true
   sync-to-s3:
-    uses: ./.github/workflows/sync_public_to_s3.yml
+    uses: ./.github/workflows/reusable-sync-assets-to-s3.yml
     needs:
       - build
     with:
