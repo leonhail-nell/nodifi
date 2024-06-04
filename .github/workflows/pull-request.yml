@@ -75,20 +75,20 @@ jobs:
             const botComment = comments.find(comment => {
               return comment.user.type === 'Bot' && comment.body.includes('Terraform Plan')
             })
-            
+
             // 2. Prepare format of the comment
             const output = `#### Terraform Plan 📖\`${{ steps.plan.outcome }}\`
-            
+
             <details><summary>Show Plan</summary>
-            
+
             \`\`\`\n
             ${process.env.PLAN}
             \`\`\`
-            
+
             </details>
-            
+
             *Pusher: @${{ github.actor }}, Action: \`${{ github.event_name }}\`, Working Directory: \`"deployment/terraform"\`, Workflow: \`${{ github.workflow }}\`*`;
-            
+
             // 3. If we have a comment, update it, otherwise create a new one
             if (botComment) {
               github.rest.issues.updateComment({
@@ -622,3 +622,20 @@ jobs:
         run: |
           helm lint ./deployment/charts/nodifi-data --strict
           helm lint ./deployment/charts/nodifi-data-new --strict
+  generate-safe-branch-name:
+    runs-on: ubuntu-latest
+    outputs:
+      branch_name: ${{ steps.generate.outputs.branch_name }}
+    steps:
+      - uses: rlespinasse/github-slug-action@v4
+      - id: generate
+        run: echo "branch_name=${GITHUB_HEAD_REF_SLUG//_/-}" >> $GITHUB_OUTPUT
+  sync-to-s3:
+    uses: ./.github/workflows/reusable-sync-assets-to-s3.yml
+    needs:
+      - generate-safe-branch-name
+    with:
+      environment: dev
+      bucket: "nodifi-data-dev-assets-origin"
+      release: ${{ needs.generate-safe-branch-name.outputs.branch_name }}
+    secrets: inherit

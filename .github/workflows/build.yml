@@ -12,6 +12,8 @@ jobs:
         node-versions: ["18"]
       fail-fast: false
     runs-on: ubuntu-latest-8-cores
+    outputs:
+      RELEASE_NAME: ${{ steps.generate_release_name.outputs.RELEASE_NAME }}
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -49,7 +51,11 @@ jobs:
           npm install -g yarn
           yarn
       - name: Add Release Name to Environment
-        run: echo "RELEASE_NAME=$(date +"%Y%m%d%H%M%S")" >> $GITHUB_ENV
+        id: generate_release_name
+        run: |
+          RELEASE_NAME=$(date +"%Y%m%d%H%M%S")
+          echo "RELEASE_NAME=$RELEASE_NAME" >> $GITHUB_ENV
+          echo "RELEASE_NAME=$RELEASE_NAME" >> $GITHUB_OUTPUT
       - name: Generate Front-end Assets
         env:
           VITE_S3_URL: ${{ vars.S3_URL }}
@@ -97,3 +103,12 @@ jobs:
           tag_name: ${{ env.RELEASE_NAME }}
           files: release.tar.gz
           fail_on_unmatched_files: true
+  sync-to-s3:
+    uses: ./.github/workflows/sync_public_to_s3.yml
+    needs:
+      - build
+    with:
+      environment: prod
+      bucket: "nodifi-data-prod-assets-origin"
+      release: ${{ needs.build.outputs.RELEASE_NAME }}
+    secrets: inherit
