@@ -29,4 +29,5 @@ export const Modal = {
   ConfigureSummarisedFinancials: 'configure-summarised-financials-drawer',
   IntegrationSettingsDrawer: 'integration-settings-drawer',
   IntegrationSettingsDeleteDialog: 'integration-settings-delete-dialog',
+  SendAgreementApproval: 'send-agreement-approval-dialog',
 } as const;

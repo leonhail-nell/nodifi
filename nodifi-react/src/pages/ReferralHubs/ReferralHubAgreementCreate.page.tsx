@@ -1,12 +1,56 @@
-import { NavigationBack, PageContainer, PageContent, PageHeader, PageLoader, PageTitle } from '@/components';
-import { useGetReferralHub } from '@/hooks';
+import {
+  AgreementDetails,
+  AgreementExecuteForm,
+  NavigationBack,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageLoader,
+  PageTitle,
+  SendForApprovalDialog,
+} from '@/components';
+import { Modal } from '@/constants';
+import {
+  useCurrentUser,
+  useExecuteReferralHubAgreement,
+  useGetReferralHubAgreement,
+  useModal,
+  useSendAgreementApproval,
+} from '@/hooks';
+import { referralHubAgreementSchema, type ReferralHubAgreementSchemaType } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Chip, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
+import { useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ReferralHubAgreementCreate = () => {
   const { id } = useParams();
-  const { data, isFetching } = useGetReferralHub(id);
+  const { data, isFetching } = useGetReferralHubAgreement(id);
+  const executeAgreement = useExecuteReferralHubAgreement();
+  const sendAgreementApproval = useSendAgreementApproval();
+  const { data: userData } = useCurrentUser();
+
+  const [open, close, isOpen] = useModal(Modal.SendAgreementApproval);
+
   const navigate = useNavigate();
+
+  const methods = useForm<ReferralHubAgreementSchemaType>({
+    resolver: zodResolver(referralHubAgreementSchema),
+    defaultValues: {
+      accept: false,
+    },
+  });
+
+  const { watch, control } = methods;
+
+  const acceptWatch = watch('accept');
+
+  const handleClose = useCallback(() => {
+    close();
+    navigate('../../');
+  }, [close, navigate]);
 
   if (isFetching) {
     return <PageLoader isLoading />;
@@ -16,7 +60,7 @@ export const ReferralHubAgreementCreate = () => {
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack buttonProps={{ onClick: () => navigate('../../') }} />
-        <PageTitle title="Manage Referral Agreement" subtitle={data?.name} />
+        <PageTitle title="Manage Referral Agreement" subtitle={data?.hub.name} />
       </PageHeader>
 
       <PageContent>
@@ -24,22 +68,53 @@ export const ReferralHubAgreementCreate = () => {
           <Box
             component="img"
             maxHeight={40}
-            src={data?.logoPath || ''}
-            alt={`referralHub-${data?.name}`}
+            src={data?.hub.logoPath || ''}
+            alt={`referralHub-${data?.hub.name}`}
             loading="lazy"
           />
-
           <Stack spacing={1}>
             <Typography variant={'h6'}>Application Types Supported</Typography>
             <Stack direction={'row'} spacing={1}>
-              {data?.loanTypes.map((loanType) => <Chip key={loanType} label={loanType} size={'small'} />)}
+              {data?.hub.loanTypes.map((loanType) => <Chip key={loanType} label={loanType} size={'small'} />)}
             </Stack>
           </Stack>
         </Stack>
         <Stack spacing={1} my={2}>
-          <Typography variant={'h4'}>Referral Agreement</Typography>
+          <Typography variant={'h4'}>{data?.terms.name}</Typography>
+          {data?.terms.content}
+        </Stack>
+        <Stack spacing={1} my={2}>
+          <Typography variant={'h4'}>Execute as an Agreement</Typography>
+          <Typography variant={'body2'}>Referrer</Typography>
+
+          <AgreementExecuteForm
+            name={userData?.user.name}
+            email={userData?.user.email}
+            methods={methods}
+            control={control}
+            disabled={acceptWatch}
+            hideExecuteForm={!data?.canExecute || !!data?.agreement?.executedAt}
+            onExecute={() => executeAgreement.mutate({ referralHub: data?.hub.id })}
+          />
+
+          <AgreementDetails
+            name={data?.agreement?.executedBy?.name}
+            email={data?.agreement?.executedBy?.email}
+            executedAt={data?.agreement?.executedAt}
+          />
         </Stack>
       </PageContent>
+
+      {data?.canSend && (
+        <PageActions
+          primaryAction={{
+            text: 'Send for Approval',
+            onClick: () => sendAgreementApproval.mutate({ referralHub: data?.hub.id }, { onSettled: () => open() }),
+          }}
+        />
+      )}
+
+      <SendForApprovalDialog isOpen={isOpen} onClose={handleClose} />
     </PageContainer>
   );
 };

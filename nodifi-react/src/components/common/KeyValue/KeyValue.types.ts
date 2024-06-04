@@ -1,4 +1,4 @@
-import { Typography } from '@mui/material';
+import { StackProps, Typography } from '@mui/material';
 import { ComponentPropsWithoutRef } from 'react';
 
 export type KeyValueProps = {
@@ -6,4 +6,5 @@ export type KeyValueProps = {
   valueText?: string | number | null;
   keyProps?: ComponentPropsWithoutRef<typeof Typography>;
   valueProps?: ComponentPropsWithoutRef<typeof Typography>;
+  direction?: StackProps['direction'];
 };

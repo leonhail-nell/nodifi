@@ -1,3 +1,4 @@
+import { ErrorBoundary } from '@/components';
 import {
   ReferralHubAgreementCreate,
   ReferralHubAgreementDetails,
@@ -5,8 +6,7 @@ import {
   ReferralHubsMarketplace,
   ReferralHubsOwned,
 } from '@/pages';
-import { RouteObject, redirect } from 'react-router-dom';
-import { ErrorBoundary } from '..';
+import { Navigate, RouteObject } from 'react-router-dom';
 
 export const referralHubsRoutes = (): RouteObject[] => [
   {
@@ -22,7 +22,7 @@ export const referralHubsRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            loader: () => redirect('./agreement'), // TODO: might need a loader for auth here
+            element: <Navigate to={'./agreement'} />,
           },
           {
             path: 'agreement',
