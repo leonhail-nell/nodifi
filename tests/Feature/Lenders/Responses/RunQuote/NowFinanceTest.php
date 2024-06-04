@@ -60,4 +60,20 @@ class NowFinanceTest extends TestCase
         $this->assertSame(0.00, $dto->variables->monthlyAccountFee);
         $this->assertSame(0.00, $dto->variables->setupRiskFee);
     }
+
+    /** @test */
+    public function it_correctly_maps_monthly_payment(): void
+    {
+        $dto = RunQuoteResponse::fromNowFinance(
+            $this->fixture('payloads/lender-integrations/requests/run-quote-request-response-now-finance-with-integer-monthly-payment')
+        );
+
+        $this->assertInstanceOf(RunQuoteResponse::class, $dto);
+        $this->assertInstanceOf(RunQuote::class, $dto);
+        $this->assertSame('Now Finance', $dto->name);
+        $this->assertTrue($dto->quotable);
+
+        $this->assertInstanceOf(ActualPayment::class, $dto->actualPayment);
+        $this->assertSame(456.0, $dto->actualPayment->monthlyPayment);
+    }
 }

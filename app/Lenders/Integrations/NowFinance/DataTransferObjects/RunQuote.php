@@ -14,7 +14,7 @@ class RunQuote extends RunQuoteResponse
 
     public function __construct(array $parameters = [])
     {
-        $monthlyPayment = NormalisePaymentFrequency::make(
+        $monthlyPayment = (float) NormalisePaymentFrequency::make(
             Frequency::from(data_get($parameters, 'data.repayment_frequency')),
             data_get($parameters, 'data.repayment_amount'),
         )->toMonthly();
