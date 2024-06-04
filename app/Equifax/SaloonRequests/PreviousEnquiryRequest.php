@@ -24,8 +24,9 @@ class PreviousEnquiryRequest extends EquifaxSoapRequest
 
     public function __construct(
         public PreviousEnquiryData $request,
-        public bool $isInternalUser = false,
+        bool $isInternalUser = false,
     ) {
+        parent::__construct($isInternalUser);
     }
 
     public function defaultData(): array

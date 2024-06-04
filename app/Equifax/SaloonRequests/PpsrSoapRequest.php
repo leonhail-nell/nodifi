@@ -4,20 +4,18 @@ declare(strict_types=1);
 
 namespace App\Equifax\SaloonRequests;
 
-use App\Equifax\Connectors\EquifaxConnector;
 use App\Equifax\Ppsr\Data\BodyData;
 use App\Equifax\Ppsr\Data\IdentityData;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
+use App\Models\Application\EquifaxReport;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Contracts\Response;
-use Saloon\Enums\Method;
-use Saloon\Http\Request;
 use Saloon\Traits\Body\HasXmlBody;
 use Saloon\Traits\Request\HasConnector;
 use Spatie\ArrayToXml\ArrayToXml;
 
-abstract class PpsrSoapRequest extends Request implements HasBody
+abstract class PpsrSoapRequest extends EquifaxSoapRequest implements HasBody
 {
     use HasConnector;
     use HasXmlBody;
@@ -30,19 +28,23 @@ abstract class PpsrSoapRequest extends Request implements HasBody
 
     public const NAMESPACE_VEDA = 'http://vedaadvantage.com/veda-ppsr-v0-1-0.xsd';
 
-    public const NAMESPACE_WSA = 'http://www.w3.org/2005/08/addressing';
+    protected string $clientCode;
 
-    public const NAMESPACE_WSSE = 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd';
+    protected string $businessUnitCode;
 
-    protected ?string $connector = EquifaxConnector::class;
-
-    protected Method $method = Method::POST;
+    protected string $securityCode;
 
     public function __construct(
         public BodyData $request,
-        public IdentityData $identity,
-        public bool $isInternalUser = false,
+        public EquifaxReport $equifaxReport,
     ) {
+        parent::__construct($this->equifaxReport->user->isInternal());
+
+        [
+            'client_code' => $this->clientCode,
+            'business_unit_code' => $this->businessUnitCode,
+            'security_code' => $this->securityCode,
+        ] = $this->credentials;
     }
 
     public function resolveEndpoint(): string
@@ -87,11 +89,16 @@ abstract class PpsrSoapRequest extends Request implements HasBody
         return [
             'wsse:Security' => [
                 'wsse:UsernameToken' => [
-                    'wsse:Username' => $this->isInternalUser === true ? config('equifax.internal_username') : config('equifax.username'),
-                    'wsse:Password' => $this->isInternalUser === true ? config('equifax.internal_password') : config('equifax.password'),
+                    'wsse:Username' => $this->username,
+                    'wsse:Password' => $this->password,
                 ],
             ],
-            'v:identity' => $this->identity->toArray(),
+            'v:identity' => (new IdentityData(
+                clientReference: $this->equifaxReport->id,
+                clientCode: $this->clientCode,
+                businessUnitCode: $this->businessUnitCode,
+                securityCode: $this->securityCode,
+            ))->toArray(),
         ];
     }
 
@@ -109,5 +116,20 @@ abstract class PpsrSoapRequest extends Request implements HasBody
     public function createDtoFromResponse(Response $response): mixed
     {
         return SearchResultData::fromString($response->body());
+    }
+
+    public function soapAction(): string
+    {
+        return '';
+    }
+
+    public function soapTo(): string
+    {
+        return '';
+    }
+
+    public function headerAttributes(): array
+    {
+        return [];
     }
 }

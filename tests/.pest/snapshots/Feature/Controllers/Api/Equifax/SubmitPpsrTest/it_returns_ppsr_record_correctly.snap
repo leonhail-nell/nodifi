@@ -1,0 +1,20 @@
+{
+    "fullName": "testing.group_app_manager",
+    "reportType": "PPSR Search",
+    "description": "Serial: MotorVehicle, MotorVehicleManufacturersNumber, test-serial-number",
+    "status": "Pending",
+    "equifaxId": null,
+    "formRequest": {
+        "validateVIN": false,
+        "searchTerm": "test-serial-number",
+        "numberType": "MotorVehicleManufacturersNumber",
+        "searchMethod": "Serial Number",
+        "collateralClass": "MotorVehicle"
+    },
+    "links": {
+        "pdf": null
+    },
+    "createdAt": "2024-05-17",
+    "success": null,
+    "failure": null
+}

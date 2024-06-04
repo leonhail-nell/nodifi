@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Ppsr\Data\IdentityData;
 use App\Equifax\Ppsr\Data\SerialNumberBodyData;
 use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
+use App\Models\Application\EquifaxReport;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
 use Tests\Fakes\Equifax\FakePpsrRequest;
@@ -22,12 +22,7 @@ it('can fetch the transaction reference id from ppsr response', function () {
         SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
             'searchTerm' => 'test-serial-number',
         ])),
-        IdentityData::from(new FakePpsrRequest([
-            'clientReference' => '123',
-            'clientCode' => 'test-client-code',
-            'businessUnitCode' => 'test-business-unit',
-            'securityCode' => 'test-security-code',
-        ]))
+        EquifaxReport::factory()->create()
     );
     expect($request->send()->transactionReferenceId())->tobe('240521-239D0-0DC4A');
 });

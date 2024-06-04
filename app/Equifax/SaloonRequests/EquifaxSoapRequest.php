@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Equifax\SaloonRequests;
 
 use App\Equifax\Connectors\EquifaxConnector;
+use Illuminate\Support\Arr;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
@@ -25,8 +26,6 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
 
     protected Method $method = Method::POST;
 
-    public bool $isInternalUser = false;
-
     abstract public function soapTo(): string;
 
     abstract public function soapAction(): string;
@@ -34,6 +33,31 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
     abstract public function defaultData(): array;
 
     abstract public function headerAttributes(): array;
+
+    protected readonly array $credentials;
+
+    protected string $password;
+
+    protected string $username;
+
+    public function __construct(
+        protected bool $isInternalUser = false,
+    ) {
+        $this->resolveCredentials();
+
+        [
+            'username' => $this->username,
+            'password' => $this->password,
+        ] = $this->credentials;
+    }
+
+    private function resolveCredentials(): void
+    {
+        $this->credentials = Arr::get(
+            config('equifax.credentials'),
+            $this->isInternalUser === true ? 'internal' : 'default',
+        );
+    }
 
     protected function defaultBody(): ?string
     {
@@ -58,8 +82,8 @@ abstract class EquifaxSoapRequest extends Request implements HasBody
                     'xmlns:wsse' => static::NAMESPACE_WSSE,
                 ],
                 'wsse:UsernameToken' => [
-                    'wsse:Username' => $this->isInternalUser === true ? config('equifax.internal_username') : config('equifax.username'),
-                    'wsse:Password' => $this->isInternalUser === true ? config('equifax.internal_password') : config('equifax.password'),
+                    'wsse:Username' => $this->username,
+                    'wsse:Password' => $this->password,
                 ],
             ],
             'wsa:To' => $this->soapTo(),

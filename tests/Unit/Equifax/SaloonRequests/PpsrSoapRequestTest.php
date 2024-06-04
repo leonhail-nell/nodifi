@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Equifax\Enums\SearchMethod;
 use App\Equifax\Enums\SerialNumberType;
-use App\Equifax\Ppsr\Data\IdentityData;
 use App\Equifax\Ppsr\Data\ObtainSearchCertificateBodyData;
 use App\Equifax\Ppsr\Data\RegistrationNumberBodyData;
 use App\Equifax\Ppsr\Data\Responses\SearchResultData;
@@ -14,6 +13,7 @@ use App\Equifax\SaloonRequests\PpsrObtainSearchCertificateRequest;
 use App\Equifax\SaloonRequests\PpsrRegistrationNumberRequest;
 use App\Equifax\SaloonRequests\PpsrRetrieveSearchCertificateRequest;
 use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
+use App\Models\Application\EquifaxReport;
 use App\Models\Application\PpsrDetail;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Faking\MockResponse;
@@ -24,15 +24,6 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Equifax', 'Equifax-SaloonRequest');
 
-beforeEach(function () {
-    $this->identity = IdentityData::from(new FakePpsrRequest([
-        'clientReference' => 'test-client-reference',
-        'clientCode' => 'test-client-code',
-        'businessUnitCode' => 'test-business-code',
-        'securityCode' => 'security',
-    ]));
-});
-
 it('can search by serial number', function () {
     Saloon::fake([
         PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-serial-number-response'),
@@ -42,7 +33,7 @@ it('can search by serial number', function () {
         SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
             'searchTerm' => 'test-serial-number',
         ])),
-        $this->identity
+        EquifaxReport::factory()->create(['id' => '920851622443114496'])
     );
 
     expect($request->body())
@@ -64,7 +55,7 @@ it('can search by registration number', function () {
             'searchTerm' => 'test-registration-number',
             'searchMethod' => SearchMethod::RegistrationNumber->value,
         ])),
-        $this->identity
+        EquifaxReport::factory()->create(['id' => '920851623269249024'])
     );
 
     expect($request->body())
@@ -91,7 +82,7 @@ it('can retrieve search certificate', function () {
 
     $request = new PpsrRetrieveSearchCertificateRequest(
         RetrieveSearchCertificateBodyData::fromPpsrDetailModel($ppsr->refresh()),
-        $this->identity
+        $ppsr->equifaxReport
     );
 
     expect($request->body())
@@ -117,7 +108,7 @@ it('can obtain search certificate', function () {
 
     $request = new PpsrObtainSearchCertificateRequest(
         ObtainSearchCertificateBodyData::fromPpsrDetailModel($ppsr->refresh()),
-        $this->identity
+        $ppsr->equifaxReport
     );
 
     expect($request->body())
@@ -129,29 +120,33 @@ it('can obtain search certificate', function () {
 });
 
 it('ensures it uses the correct credentials', function (
-    bool $isInteralUser,
+    string $email,
     array $expected,
 ) {
+    $equifaxReport = EquifaxReport::factory()->create();
+    $equifaxReport->user->update([
+        'email' => $email,
+    ]);
+
     $request = new PpsrSerialNumberRequest(
         SerialNumberBodyData::fromPpsrFormRequest(new FakePpsrRequest([
             'searchTerm' => 'test-serial-number',
         ])),
-        $this->identity,
-        $isInteralUser
+        $equifaxReport
     );
 
     expect($request->soapHeaders()['wsse:Security']['wsse:UsernameToken'])
         ->toMatchArray($expected);
 })->with([
     'Internal User' => [
-        true,
+        'test@nodifi.com.au',
         [
             'wsse:Username' => 'equifaxInternalUsername',
             'wsse:Password' => 'equifaxInternalPassword',
         ],
     ],
     'External User' => [
-        false,
+        'test@test.com',
         [
             'wsse:Username' => 'equifaxUsername',
             'wsse:Password' => 'equifaxPassword',
@@ -169,6 +164,6 @@ it('throws error if invalid search term', function () {
             'searchMethod' => SearchMethod::SerialNumber->value,
             'numberType' => SerialNumberType::Vin->value,
         ])),
-        $this->identity
+        EquifaxReport::factory()->create()
     ))->send()->dto();
 })->throws(RequestException::class);

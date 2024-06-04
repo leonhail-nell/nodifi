@@ -7,10 +7,10 @@
       </wsse:UsernameToken>
     </wsse:Security>
     <v:identity>
-      <v:clientReference>test-client-reference</v:clientReference>
-      <v:clientCode>test-client-code</v:clientCode>
-      <v:businessUnitCode>test-business-code</v:businessUnitCode>
-      <v:securityCode>security</v:securityCode>
+      <v:clientReference>916211498125385729</v:clientReference>
+      <v:clientCode>equifaxClientCode</v:clientCode>
+      <v:businessUnitCode>equifaxBusinessCode</v:businessUnitCode>
+      <v:securityCode>equifaxSecurityCode</v:securityCode>
       <v:version>1</v:version>
     </v:identity>
   </soap:Header>

@@ -37,6 +37,7 @@ use App\Equifax\Controllers\EquifaxApplyController;
 use App\Equifax\Controllers\GetEquifaxProductController;
 use App\Equifax\Controllers\GetEquifaxReportController;
 use App\Equifax\Controllers\ListEquifaxReportsController;
+use App\Equifax\Controllers\PpsrController;
 use App\Equifax\Controllers\ScoreSeekerController;
 use App\Features\Equifax;
 use App\Features\Integration;
@@ -287,6 +288,7 @@ Route::middleware([
                 Route::get('/{equifax}', GetEquifaxReportController::class)->name('show');
                 Route::post('score-seeker', ScoreSeekerController::class)->name('score-seeker')->middleware(EnsureFeaturesAreActive::using(InternalUser::class));
                 Route::post('apply', EquifaxApplyController::class)->name('apply');
+                Route::post('ppsr', PpsrController::class)->name('ppsr');
             });
 
             Route::prefix('group')->group(function () {
