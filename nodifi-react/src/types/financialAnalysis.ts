@@ -1,5 +1,8 @@
 export type FinancialAnalysisTableData = {
-  headers: string[];
+  headers: {
+    title: string;
+    isAnnualised: boolean;
+  }[];
   rows: {
     label: string;
     values: {

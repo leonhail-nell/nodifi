@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 use App\Calculators\Data\FinancialAnalysisData;
+use App\Calculators\FinancialScorecards\Data\Scorecard;
 use App\Calculators\FinancialScorecards\Enums\CashFlowChart;
+use App\Calculators\FinancialScorecards\Enums\DataType;
 use App\Calculators\FinancialScorecards\Enums\FundingAndServicingChart;
+use App\Calculators\FinancialScorecards\Enums\PeriodType;
 use App\Calculators\FinancialScorecards\Enums\ProfitabilityChart;
 use App\Models\Application as Models;
 use Illuminate\Testing\TestResponse;
@@ -69,6 +72,77 @@ describe('Show Financial Analysis', function () {
         ]))
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response)->toHaveDataStructure(FinancialAnalysisData::class));
+    });
+
+    it('reports whether the financial analysis periods are annualised', function () {
+        Passport::actingAs($user = test()->resolveActor('user'));
+
+        $scorecard = Models\Calculator::factory()->financialScorecard()
+            ->for(Models\Application::factory()->owned($user))
+            ->create([
+                'input' => Scorecard::from([
+                    'toYear' => '2024',
+                    'numberOfPeriods' => '2',
+                    'periodType' => PeriodType::Financial->value,
+                    'periods' => [
+                        [
+                            'year' => '2023',
+                            'dataType' => DataType::Finalised->value,
+                            'numberOfMonths' => '12',
+                            'operatingRevenue' => 5_000_000,
+                            'costOfGoodsSold' => 1_475_000,
+                            'netProfitBeforeTax' => 780_000,
+                            'taxPaid' => 175_000,
+                            'interestPaid' => 82_000,
+                            'depreciationAmount' => 12_544,
+                            'totalIncomeExpenseAdjustments' => -23_000,
+                            'ownersSalaryAdjustments' => -150_000,
+                            'dividends' => 125_000,
+                        ],
+                        [
+                            'year' => '2024',
+                            'dataType' => DataType::Annualised->value,
+                            'numberOfMonths' => '12',
+                            'operatingRevenue' => 5_000_000,
+                            'costOfGoodsSold' => 1_475_000,
+                            'netProfitBeforeTax' => 780_000,
+                            'taxPaid' => 175_000,
+                            'interestPaid' => 82_000,
+                            'depreciationAmount' => 12_544,
+                            'totalIncomeExpenseAdjustments' => -23_000,
+                            'ownersSalaryAdjustments' => -150_000,
+                            'dividends' => 125_000,
+                        ],
+                    ],
+                ]),
+            ]);
+
+        $analysis = Models\FinancialAnalysis::factory()
+            ->for($scorecard)
+            ->create();
+
+        $analysis->calculator->application->owner()->associate($user)->save();
+
+        getJson(route('api.v2.applications.forms.discovery.financial-analysis.show', [
+            'application' => $analysis->calculator->application,
+            'calculator' => $analysis->calculator,
+        ]))
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(FinancialAnalysisData::class)
+                ->and($response->json())
+                ->profitability->data->{0}->period2->dataType->not->toBe(DataType::Annualised->value)
+                ->fundingAndServicing->data->{0}->isAnnualised->toBeFalse()
+                ->businessValue->data->{0}->isAnnualised->toBeFalse()
+                ->cashFlow->cashFlowData->{0}->period2->dataType->not->toBe(DataType::Annualised->value)
+                ->cashFlow->cashRatioData->{0}->isAnnualised->toBeFalse()
+                // Annualised period
+                ->profitability->data->{1}->period2->dataType->toBe(DataType::Annualised->value)
+                ->fundingAndServicing->data->{1}->isAnnualised->toBeTrue()
+                ->businessValue->data->{1}->isAnnualised->toBeTrue()
+                ->cashFlow->cashFlowData->{1}->period2->dataType->toBe(DataType::Annualised->value)
+                ->cashFlow->cashRatioData->{1}->isAnnualised->toBeTrue()
+            );
     });
 });
 

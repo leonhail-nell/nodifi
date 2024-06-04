@@ -1,4 +1,5 @@
 import {
+  AnalysisTableHeader,
   CheckboxField,
   DebtToAssetsChart,
   DebtToEbitdaoChart,
@@ -24,7 +25,6 @@ import {
   TableBody,
   TableCell,
   TableContainer,
-  TableHead,
   TableRow,
   Typography,
 } from '@mui/material';
@@ -39,7 +39,11 @@ export const ExistingServicingRatiosTable = ({
 }) => {
   const transformedData: FinancialAnalysisTableData = useMemo(
     () => ({
-      headers: data?.map((period) => period.year) || [],
+      headers:
+        data?.map((period) => ({
+          title: period.year,
+          isAnnualised: period.isAnnualised,
+        })) || [],
       rows: [
         {
           label: 'Debt To Assets',
@@ -81,16 +85,7 @@ export const ExistingServicingRatiosTable = ({
   return (
     <TableContainer>
       <Table id="existing-service-ratios-table">
-        <TableHead>
-          <TableRow sx={{ cursor: 'auto' }}>
-            <TableCell width={250}>&nbsp;</TableCell>
-            {transformedData.headers.map((header, index) => (
-              <TableCell key={index} align={'right'}>
-                {header}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
+        <AnalysisTableHeader headers={transformedData.headers} />
         <TableBody>
           <TableRow>
             <TableCell colSpan={5}>

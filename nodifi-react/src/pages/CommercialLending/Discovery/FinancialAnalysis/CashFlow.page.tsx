@@ -1,4 +1,5 @@
 import {
+  AnalysisTableHeader,
   CheckboxField,
   InventoryDays,
   PageActions,
@@ -16,18 +17,8 @@ import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinan
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
-import {
-  Box,
-  FormControlLabel,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
+import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
@@ -39,7 +30,11 @@ export const EfficiencyAndCashRatiosTable = ({
 }) => {
   const transformedData: FinancialAnalysisTableData = useMemo(
     () => ({
-      headers: data?.map((period) => period.year) || [],
+      headers:
+        data?.map((period) => ({
+          title: period.year,
+          isAnnualised: period.isAnnualised,
+        })) || [],
       rows: [
         {
           label: 'Receivable Days',
@@ -81,16 +76,7 @@ export const EfficiencyAndCashRatiosTable = ({
   return (
     <TableContainer>
       <Table id="efficiency-cash-ratios-table">
-        <TableHead>
-          <TableRow sx={{ cursor: 'auto' }}>
-            <TableCell width={250}>&nbsp;</TableCell>
-            {transformedData.headers.map((header, index) => (
-              <TableCell key={index} align={'right'}>
-                {header}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
+        <AnalysisTableHeader headers={transformedData.headers} />
         <TableBody>
           <StyledTableRow>
             <TableCell colSpan={5}>
@@ -123,7 +109,11 @@ export const ProfitToCashFlowComparisonTable = ({
 }) => {
   const transformedData: FinancialAnalysisTableData = useMemo(
     () => ({
-      headers: data?.map((period) => period.year) || [],
+      headers:
+        data?.map((period) => ({
+          title: period.year,
+          isAnnualised: period?.period2?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Annualised,
+        })) || [],
       rows: [
         {
           label: 'Cash Received from Customers',
@@ -173,16 +163,7 @@ export const ProfitToCashFlowComparisonTable = ({
   return (
     <TableContainer>
       <Table id="profit-to-cash-flow-comparison-table">
-        <TableHead>
-          <TableRow sx={{ cursor: 'auto' }}>
-            <TableCell width={250}>&nbsp;</TableCell>
-            {transformedData.headers.map((header, index) => (
-              <TableCell key={index} align={'right'}>
-                {header}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
+        <AnalysisTableHeader headers={transformedData.headers} />
         <TableBody>
           <StyledTableRow>
             <TableCell colSpan={5}>

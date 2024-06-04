@@ -1,4 +1,5 @@
 import {
+  AnalysisTableHeader,
   CheckboxField,
   EbitdaoChart,
   GrossProfitMarginChart,
@@ -18,18 +19,8 @@ import { useBusiness, useFinancialAnalysis, useNode, useRoleTree, useUpdateFinan
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
-import {
-  Box,
-  FormControlLabel,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
+import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useNavigate, useOutletContext, useParams } from 'react-router-dom';
@@ -41,7 +32,11 @@ export const ProfitabilityTable = ({
 }) => {
   const transformedData: FinancialAnalysisTableData = useMemo(
     () => ({
-      headers: data?.map((period) => period.year) || [],
+      headers:
+        data?.map((period) => ({
+          title: period.year,
+          isAnnualised: period?.period2?.dataType === CalculatorsFinancialScorecardsEnumsDataType.Annualised,
+        })) || [],
       rows: [
         {
           label: 'Revenue Growth %',
@@ -91,16 +86,7 @@ export const ProfitabilityTable = ({
   return (
     <TableContainer>
       <Table aria-label="collapsible table" id="securities-table">
-        <TableHead>
-          <TableRow sx={{ cursor: 'auto' }}>
-            <TableCell width={250}>&nbsp;</TableCell>
-            {transformedData.headers.map((header, index) => (
-              <TableCell key={index} align={'right'}>
-                {header}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
+        <AnalysisTableHeader headers={transformedData.headers} />
         <TableBody>
           <StyledTableRow>
             <TableCell colSpan={5}>

@@ -19,6 +19,8 @@ class ServicingRatios extends Data
 
     public float $interestCover;
 
+    public bool $isAnnualised;
+
     public function __construct(private Period $period)
     {
         $this->year = $period->year;
@@ -26,6 +28,7 @@ class ServicingRatios extends Data
         $this->debtToEquity = $this->debtToEquity();
         $this->debtToEbitdao = $this->debtToEbitdao();
         $this->interestCover = $this->interestCover();
+        $this->isAnnualised = $period->isAnnualised();
     }
 
     public static function fromPeriod(Period $period): self

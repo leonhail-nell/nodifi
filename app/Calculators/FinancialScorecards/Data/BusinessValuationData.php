@@ -13,6 +13,8 @@ class BusinessValuationData extends Data
 
     public readonly Money $indicativeValuation;
 
+    public readonly bool $isAnnualised;
+
     public function __construct(
         private Period $period,
         public string $year = '',
@@ -21,6 +23,7 @@ class BusinessValuationData extends Data
         $this->year = $year ?: $period->year;
         $this->ebitdao = $period->ebitdao;
         $this->indicativeValuation = $this->indicativeValuation();
+        $this->isAnnualised = $period->isAnnualised();
     }
 
     public static function fromPeriod(Period $period): static

@@ -17,6 +17,7 @@ class FinancialAnalysisCashRatio extends Data
         public readonly float $receivableDays,
         public readonly float $inventoryDays,
         public readonly float $payablesDays,
+        public readonly bool $isAnnualised,
     ) {
         $this->workingCapitalDays = $this->workingCapitalDays();
     }
@@ -28,6 +29,7 @@ class FinancialAnalysisCashRatio extends Data
             receivableDays: static::receivableDays($period),
             inventoryDays: static::inventoryDays($period),
             payablesDays: static::payablesDays($period),
+            isAnnualised: $period->isAnnualised(),
         );
     }
 

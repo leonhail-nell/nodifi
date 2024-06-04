@@ -1,4 +1,5 @@
 import {
+  AnalysisTableHeader,
   MaskedNumberField,
   PageActions,
   PageContainer,
@@ -19,7 +20,7 @@ import {
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
-import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
@@ -41,7 +42,11 @@ export const BusinessValueTable = ({
 
   const transformedData: FinancialAnalysisTableData = useMemo(
     () => ({
-      headers: data?.map((period) => period.year) || [],
+      headers:
+        data?.map((period) => ({
+          title: period.year,
+          isAnnualised: period.isAnnualised,
+        })) || [],
       rows: [
         {
           label: 'EBITDAO',
@@ -59,16 +64,7 @@ export const BusinessValueTable = ({
   return (
     <TableContainer>
       <Table id="business-valuation-table">
-        <TableHead>
-          <TableRow sx={{ cursor: 'auto' }}>
-            <TableCell width={250}>&nbsp;</TableCell>
-            {transformedData.headers.map((header, index) => (
-              <TableCell key={index} align={'right'}>
-                {header}
-              </TableCell>
-            ))}
-          </TableRow>
-        </TableHead>
+        <AnalysisTableHeader headers={transformedData.headers} />
         <TableBody>
           <TableRow>
             <TableCell colSpan={5}>
