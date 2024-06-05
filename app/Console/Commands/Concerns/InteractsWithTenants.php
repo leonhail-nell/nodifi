@@ -11,13 +11,14 @@ trait InteractsWithTenants
     /**
      * @throws \Stancl\Tenancy\Contracts\TenantCouldNotBeIdentifiedException
      */
-    protected function askForTenant(string $question): Tenant
+    protected function askForTenant(string $question, ?string $default = null): Tenant
     {
         $tenants = Tenancy::model()->all();
 
         $choice = select(
             $question,
-            $tenants->pluck('name', 'id')->toArray()
+            $tenants->pluck('name', 'id')->toArray(),
+            default: $default
         );
 
         return $tenants->firstWhere('id', $choice);
