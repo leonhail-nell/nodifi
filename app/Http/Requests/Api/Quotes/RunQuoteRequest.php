@@ -145,16 +145,16 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
             ],
             'abnRegisteredTerm' => [
                 'sometimes',
-                'date',
+                'date_format:Y-m-d',
             ],
             'gstRegisteredTerm' => [
                 'sometimes',
-                'date',
+                'date_format:Y-m-d',
             ],
             'dateOfBirth' => [
                 'sometimes',
                 'nullable',
-                'date',
+                'date_format:Y-m-d',
             ],
             'employmentStatus' => [
                 'required',

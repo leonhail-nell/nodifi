@@ -129,15 +129,15 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
             ],
             'abnRegisteredTerm' => [
                 'sometimes',
-                'date',
+                'date_format:Y-m-d',
             ],
             'gstRegisteredTerm' => [
                 'sometimes',
-                'date',
+                'date_format:Y-m-d',
             ],
             'dateOfBirth' => [
                 'sometimes',
-                'date',
+                'date_format:Y-m-d',
             ],
             'employmentStatus' => [
                 'sometimes',

@@ -1,4 +1,4 @@
-import { BalloonMethods, BrokerageMethods, QuoteType, TypeOfBrokerageMethods } from '@/constants';
+import { BalloonMethods, BrokerageMethods, DateFormat, QuoteType, TypeOfBrokerageMethods } from '@/constants';
 import { CreateQuoteRequest } from '@/hooks';
 import { QuoteFormSchemaType } from '@/schemas';
 import {
@@ -15,6 +15,7 @@ import {
 } from '@/types/enums';
 import { transformCurrencyToStringNumeric } from '@/utils';
 import { maskitoParseNumber } from '@maskito/kit';
+import { format } from 'date-fns';
 
 export const transformRunQuoteResponse = (
   data: CreateQuoteRequest & { results: App.Data.Quotes.ResultData[] }
@@ -215,7 +216,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
               maskitoParseNumber(data.loanRequirements.balloon)
             ),
       termRequested: data.loanRequirements.preferredLoanTerm,
-      dateOfBirth: data.applicantSituation.dateOfBirth,
+      dateOfBirth: format(data.applicantSituation.dateOfBirth, DateFormat.YEAR_MONTH_DAY),
       employmentStatus: data.applicantSituation.employmentType,
       residentialStatus: data.applicantSituation.residentialStatus,
       propertyOwner: data.applicantSituation.hasInvestmentProperty ?? false,
@@ -244,9 +245,9 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       : undefined,
     assetYear: data.assetInformation.yearOfManufacture,
     businessIncomeVerificationMethod: data.applicantSituationCommercial.incomeVerificationMethod,
-    abnRegisteredTerm: data.applicantSituationCommercial.abnRegisteredDate,
+    abnRegisteredTerm: format(data.applicantSituationCommercial.abnRegisteredDate, DateFormat.YEAR_MONTH_DAY),
     gstRegisteredTerm: data.applicantSituationCommercial.isGstRegistered
-      ? data.applicantSituationCommercial.gstRegistrationDate
+      ? format(data.applicantSituationCommercial.gstRegistrationDate ?? '', DateFormat.YEAR_MONTH_DAY)
       : undefined,
     purchasePrice: data.loanRequirements.purchasePrice ? maskitoParseNumber(data.loanRequirements.purchasePrice) : 0,
     deposit: data.loanRequirements.cashDeposit ? maskitoParseNumber(data.loanRequirements.cashDeposit) : 0,

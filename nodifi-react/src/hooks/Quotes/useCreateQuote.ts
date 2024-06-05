@@ -20,7 +20,7 @@ export interface CreateQuoteRequest {
   balloonRequested?: number;
   termRequested?: string;
   paymentTerms?: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: string;
   employmentStatus?: string;
   businessIncomeVerificationMethod?: string;
   residentialStatus?: string;
@@ -28,8 +28,8 @@ export interface CreateQuoteRequest {
   creditStatus?: string;
   previouslyBankrupt?: boolean;
   creditScore?: string;
-  gstRegisteredTerm?: Date;
-  abnRegisteredTerm?: Date;
+  gstRegisteredTerm?: string;
+  abnRegisteredTerm?: string;
   requestedBrokerFee?: string;
   brokerageAmount?: number;
   customerDiscountRate?: string;
