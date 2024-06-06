@@ -7,7 +7,7 @@ namespace App\ReferralHubs\Data;
 use App\Data\Data;
 use App\Data\Groups\GroupListData;
 use App\Data\Users\TeamMember;
-use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreement;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -16,6 +16,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class ReferralHubAgreementData extends Data
 {
     public function __construct(
+        public readonly string $id,
         public readonly GroupListData $group,
         public readonly TeamMember $createdBy,
         public readonly CarbonInterface $createdAt,
@@ -26,9 +27,10 @@ class ReferralHubAgreementData extends Data
     ) {
     }
 
-    public static function fromReferralHubAgreement(ReferralHubAgreements $agreement): static
+    public static function fromReferralHubAgreement(ReferralHubAgreement $agreement): static
     {
         return new static(
+            id: $agreement->id,
             group: GroupListData::fromGroup($agreement->group),
             createdBy: TeamMember::fromUser($agreement->createdBy),
             createdAt: $agreement->created_at,

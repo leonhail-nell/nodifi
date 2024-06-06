@@ -71,6 +71,7 @@ use App\Http\Controllers\LenderResourceFilesController;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
+use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementController;
 use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementsController;
 use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubController;
@@ -338,6 +339,7 @@ Route::middleware([
             Route::prefix('/owned')->name('owned.')->group(function () {
                 Route::get('/', GetOwnedReferralHubController::class)->name('show');
                 Route::get('/agreements', GetOwnedReferralHubAgreementsController::class)->name('agreements');
+                Route::get('/agreements/{referralHubAgreement}', GetOwnedReferralHubAgreementController::class)->name('agreements.show');
                 Route::post('/toggle-availability', ToggleOwnedReferralHubAvailabilityController::class)->name('toggle-availability');
             });
 

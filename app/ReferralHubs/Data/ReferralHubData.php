@@ -6,7 +6,7 @@ namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreement;
 use App\User;
 use Carbon\CarbonInterface;
 use Spatie\LaravelData\Optional;
@@ -39,7 +39,7 @@ class ReferralHubData extends Data
             available: $referralHub->available,
             createdAt: $referralHub->created_at,
             hasAgreement: filled($user)
-                ? ReferralHubAgreements::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0
+                ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0
                 : Optional::create(),
         );
     }

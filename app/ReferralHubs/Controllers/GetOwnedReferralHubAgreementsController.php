@@ -11,7 +11,7 @@ use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
 use App\ReferralHubs\Actions\GetOwnedReferralHubAgreements;
 use App\ReferralHubs\Data\ReferralHubAgreementData;
-use Illuminate\Http\Request;
+use App\ReferralHubs\Requests\GetOwnedReferralHubAgreementsRequest;
 use Spatie\LaravelData\PaginatedDataCollection;
 
 class GetOwnedReferralHubAgreementsController extends Controller
@@ -20,11 +20,15 @@ class GetOwnedReferralHubAgreementsController extends Controller
     #[Tag(ApiGroup::ReferralHubsOwned->value)]
     #[Response(ReferralHubAgreementData::class, isCollection: true, isPaginated: true)]
     public function __invoke(
-        Request $request,
+        GetOwnedReferralHubAgreementsRequest $request,
         GetOwnedReferralHubAgreements $getOwnedReferralHubAgreements,
     ): PaginatedDataCollection {
         return ReferralHubAgreementData::collection(
-            $getOwnedReferralHubAgreements($request->user())
+            $getOwnedReferralHubAgreements(
+                user: $request->user(),
+                perPage: $request->rowsPerPage(),
+                page: $request->page(),
+            )
         );
     }
 }

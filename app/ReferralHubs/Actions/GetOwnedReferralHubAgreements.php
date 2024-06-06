@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Gate;
 
 class GetOwnedReferralHubAgreements
 {
-    public function __invoke(User $user): Paginator
+    public function __invoke(User $user, int $perPage = 10, int $page = 1): Paginator
     {
         Gate::forUser($user)
             ->authorize('view-agreements', ReferralHub::class);
@@ -28,6 +28,10 @@ class GetOwnedReferralHubAgreements
             ->agreements()
             ->join('groups', 'groups.id', '=', 'referral_hub_agreements.group_id')
             ->orderBy('groups.name')
-            ->paginate();
+            ->selectRaw('referral_hub_agreements.*')
+            ->paginate(
+                perPage: $perPage,
+                page: $page,
+            );
     }
 }

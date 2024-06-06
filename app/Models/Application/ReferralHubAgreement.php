@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class ReferralHubAgreements extends Model
+class ReferralHubAgreement extends Model
 {
     use HasFactory;
     use HasSnowflakes;
@@ -21,6 +21,7 @@ class ReferralHubAgreements extends Model
     protected $guarded = [];
 
     protected $casts = [
+        'id' => 'string',
         'executed_at' => 'datetime',
         'terminated_at' => 'datetime',
     ];
@@ -37,7 +38,7 @@ class ReferralHubAgreements extends Model
 
     public function terms(): BelongsTo
     {
-        return $this->belongsTo(ReferralHubAgreementTerms::class);
+        return $this->belongsTo(ReferralHubAgreementTerms::class, 'referral_hub_agreement_terms_id');
     }
 
     public function executedBy(): BelongsTo

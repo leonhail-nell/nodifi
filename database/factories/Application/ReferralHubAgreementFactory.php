@@ -10,9 +10,9 @@ use Date;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ReferralHubAgreements>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Application\ReferralHubAgreement>
  */
-class ReferralHubAgreementsFactory extends Factory
+class ReferralHubAgreementFactory extends Factory
 {
     /**
      * Define the model's default state.

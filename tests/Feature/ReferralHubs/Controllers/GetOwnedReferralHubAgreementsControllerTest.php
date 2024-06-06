@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Controllers\GetOwnedReferralHubAgreementsController;
 use App\User;
@@ -43,7 +43,7 @@ describe(GetOwnedReferralHubAgreementsController::class, function () {
             'default_group_id' => $otherGroup->id,
         ]);
 
-        ReferralHubAgreements::create([
+        ReferralHubAgreement::create([
             'referral_hub_id' => $hub->id,
             'referral_hub_agreement_terms_id' => $terms->id,
             'group_id' => $otherGroup->id,

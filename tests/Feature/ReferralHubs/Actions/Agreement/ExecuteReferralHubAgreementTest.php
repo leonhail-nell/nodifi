@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Exceptions\UserException;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Actions\Agreement\ExecuteReferralHubAgreement;
 use App\User;
@@ -67,7 +67,7 @@ describe(ExecuteReferralHubAgreement::class, function () {
 
         expect(app(ExecuteReferralHubAgreement::class)
             ->__invoke($this->user, $this->hub)
-        )->toBeInstanceOf(ReferralHubAgreements::class)
+        )->toBeInstanceOf(ReferralHubAgreement::class)
             ->group_id->toBe($this->user->defaultGroup->id)
             ->referral_hub_agreement_terms_id->toBe($terms->id)
             ->created_by_id->toBe($this->user->id)

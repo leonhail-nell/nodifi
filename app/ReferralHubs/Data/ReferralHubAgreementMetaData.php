@@ -6,7 +6,7 @@ namespace App\ReferralHubs\Data;
 
 use App\Data\Data;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreement;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\User;
 use Spatie\LaravelData\Optional;
@@ -27,7 +27,7 @@ class ReferralHubAgreementMetaData extends Data
     public static function fromReferralHubAgreement(
         User $user,
         ReferralHub $referralHub,
-        ?ReferralHubAgreements $agreement = null,
+        ?ReferralHubAgreement $agreement = null,
     ): self {
         return new self(
             canExecute: $user->isPrincipalInGroup(),

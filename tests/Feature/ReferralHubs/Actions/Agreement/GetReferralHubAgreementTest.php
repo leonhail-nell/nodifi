@@ -5,7 +5,7 @@ declare(strict_types=1);
 use App\Exceptions\UserException;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
-use App\Models\Application\ReferralHubAgreements;
+use App\Models\Application\ReferralHubAgreement;
 use App\ReferralHubs\Actions\Agreement\GetReferralHubAgreement;
 use App\User;
 use Tests\TenantedTestCase;
@@ -38,7 +38,7 @@ describe(GetReferralHubAgreement::class, function () {
     });
 
     it('returns an agreement', function () {
-        ReferralHubAgreements::factory()->create([
+        ReferralHubAgreement::factory()->create([
             'group_id' => $this->user->default_group_id,
             'referral_hub_id' => $this->hub->id,
         ]);
@@ -46,6 +46,6 @@ describe(GetReferralHubAgreement::class, function () {
         expect(app(GetReferralHubAgreement::class)->__invoke(
             $this->user,
             $this->hub
-        ))->toBeInstanceOf(ReferralHubAgreements::class);
+        ))->toBeInstanceOf(ReferralHubAgreement::class);
     });
 });

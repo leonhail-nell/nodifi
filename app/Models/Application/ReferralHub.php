@@ -38,7 +38,7 @@ class ReferralHub extends Model
 
     public function agreements(): HasMany
     {
-        return $this->hasMany(ReferralHubAgreements::class);
+        return $this->hasMany(ReferralHubAgreement::class);
     }
 
     protected function logoPath(): Attribute
