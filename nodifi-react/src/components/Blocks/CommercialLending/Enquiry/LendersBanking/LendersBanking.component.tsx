@@ -2,9 +2,35 @@ import { FieldWrapper, LayoutGrid, LayoutGridItem, LenderOptionType, MaskedNumbe
 import { conductRatingOptions } from '@/constants';
 import { useCommercialLenders } from '@/hooks';
 import { LendersBankingSchemaType } from '@/schemas';
-import { Autocomplete, FilterOptionsState, Stack, TextField, Typography, createFilterOptions } from '@mui/material';
-import { useCallback } from 'react';
+import { KeyboardReturn } from '@mui/icons-material';
+import {
+  Autocomplete,
+  FilterOptionsState,
+  ListItemButton,
+  ListItemText,
+  Stack,
+  TextField,
+  Typography,
+  createFilterOptions,
+} from '@mui/material';
+import { memo, useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
+
+const LenderOption = memo(({ option, ...props }: { option: LenderOptionType }) => {
+  const isCustomLenderOption = option.value === 'other';
+
+  return (
+    <ListItemButton {...props}>
+      <ListItemText primary={option.label} />
+      {isCustomLenderOption && (
+        <Stack spacing={1} direction={'row'}>
+          <ListItemText primary={'Use Custom'} primaryTypographyProps={{ variant: 'button', color: 'info.main' }} />
+          <KeyboardReturn color={'info'} sx={{ marginTop: 0.5 }} />
+        </Stack>
+      )}
+    </ListItemButton>
+  );
+});
 
 export type LendersBanking = {
   lendersBanking: LendersBankingSchemaType;
@@ -61,6 +87,7 @@ export const LendersBanking = () => {
                     isOptionEqualToValue={(option, value) => option.value === value.value}
                     options={lenders ?? []}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                    renderOption={(props, option) => <LenderOption {...props} key={option.value} option={option} />}
                     filterOptions={(options, params) => filterOptions(options, params)}
                     selectOnFocus
                     clearOnBlur
@@ -115,6 +142,7 @@ export const LendersBanking = () => {
                     isOptionEqualToValue={(option, value) => option.label === value.label}
                     options={lenders ?? []}
                     renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                    renderOption={(props, option) => <LenderOption {...props} key={option.value} option={option} />}
                     filterOptions={(options, params) => filterOptions(options, params)}
                     multiple
                     selectOnFocus

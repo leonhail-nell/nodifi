@@ -222,7 +222,7 @@ describe('Enquiry', () => {
   it('allows the user to select an existing banker', () => {
     cy.get('[data-testid="lenders-primary-bank"]').should('exist').find('input').should('have.value', '').click();
 
-    cy.get('ul#primaryBank-listbox').find('li').first().click();
+    cy.get('ul#primaryBank-listbox').find('div.MuiListItemButton-root').first().click();
 
     cy.get('[data-testid="lenders-primary-bank"]').find('input').should('not.have.value', '');
   });
@@ -242,7 +242,7 @@ describe('Enquiry', () => {
         .should('have.value', '')
         .click();
 
-      cy.get('ul#otherLenders-listbox').find('li').first().click();
+      cy.get('ul#otherLenders-listbox').find('div.MuiListItemButton-root').first().click();
     }
 
     cy.get('[data-testid="lenders-other-lenders-multi"]').find('div.MuiChip-root').should('have.length', 3);
@@ -252,11 +252,11 @@ describe('Enquiry', () => {
     for (let i = 0; i < 3; i++) {
       cy.get('[data-testid="lenders-other-lenders-multi"]').should('exist').find('input').click();
 
-      cy.get('ul#otherLenders-listbox').find('li').first().click();
+      cy.get('ul#otherLenders-listbox').find('div.MuiListItemButton-root').first().click();
 
       const newLender = `My cool new Lender ${i}`;
       cy.get('[data-testid="lenders-other-lenders-multi"]').find('input').type(newLender);
-      cy.get('ul#otherLenders-listbox').find('li').first().click();
+      cy.get('ul#otherLenders-listbox').find('div.MuiListItemButton-root').first().click();
     }
     cy.get('[data-testid="lenders-other-lenders-multi"]').find('div.MuiChip-root').should('have.length', 6);
   });
