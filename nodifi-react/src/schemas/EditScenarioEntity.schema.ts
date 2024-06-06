@@ -1,4 +1,5 @@
 import { removeNonNumeric } from '@/utils';
+import { t } from 'i18next';
 import { z } from 'zod';
 
 export const scenarioEntitySecuritySchema = z.object({
@@ -24,7 +25,7 @@ export const scenarioEntityFacilitySchema = z.object({
 });
 
 export const editScenarioEntitySchema = z.object({
-  businessId: z.string(),
+  businessId: z.string({ message: t('common.required', { ns: 'fields', field: 'A business' }) }),
   name: z.string(),
   facilities: z.array(scenarioEntityFacilitySchema),
   securities: z.array(scenarioEntitySecuritySchema),

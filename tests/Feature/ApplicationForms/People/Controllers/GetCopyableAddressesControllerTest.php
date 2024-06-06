@@ -48,3 +48,34 @@ it('returns unique addresses regardless of occupancy', function () {
             ]);
         });
 });
+
+it('handles addresses with no occupancy associated to it', function () {
+    $actor = $this->resolveActor('user');
+
+    Passport::actingAs($actor);
+
+    $application = Application::factory()->withPeople()->create([
+        'owner_user_id' => $actor->id,
+    ]);
+
+    Address::factory()
+        ->for($application)
+        ->has(Occupancy::factory()
+            ->for($application)
+        )
+        ->create();
+
+    Address::factory()
+        ->for($application)
+        ->create();
+
+    getJson(route('api.v2.applications.forms.people.copyable-addresses', [
+        'application' => $application->guid,
+        'person' => $application->people->first()->id,
+    ]))
+        ->assertOk()
+        ->tap(function ($response) {
+            expect($response->json())
+                ->toHaveCount(1);
+        });
+});

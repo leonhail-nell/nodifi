@@ -136,7 +136,7 @@ export const CreditPaperWizard = (): ReactElement => {
     if (isInvalid) {
       setError(
         'businessAndFacilityDetails.scenario',
-        { type: 'custom', message: t('autocomplete.scenario', { ns: 'fields' }) },
+        { type: 'custom', message: t('common.required', { ns: 'fields', field: 'A scenario' }) },
         { shouldFocus: true }
       );
     }

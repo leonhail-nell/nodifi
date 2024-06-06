@@ -54,28 +54,24 @@ export const EditBusinessDetails = () => {
   const { handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
-    handleSubmit(
-      (data) => {
-        updateBusiness.mutate(
-          {
-            application,
-            business: node.data?.entity.id,
-            data,
+    handleSubmit((data) => {
+      updateBusiness.mutate(
+        {
+          application,
+          business: node.data?.entity.id,
+          data,
+        },
+        {
+          onSuccess: () => navigate('../..'),
+          onError: () => {
+            notifications.addNotification({
+              title: 'Business failed to update',
+              severity: 'error',
+            });
           },
-          {
-            onSuccess: () => navigate('../..'),
-            onError: () => {
-              notifications.addNotification({
-                title: 'Business failed to update',
-                severity: 'error',
-              });
-            },
-          }
-        );
-      },
-      // TODO: Remove after integration
-      (errors) => console.log('Update business errors: ', errors)
-    )();
+        }
+      );
+    })();
   }, [application, updateBusiness, handleSubmit, navigate, node, notifications]);
 
   return (

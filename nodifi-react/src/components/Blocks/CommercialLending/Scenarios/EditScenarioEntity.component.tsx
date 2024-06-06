@@ -40,7 +40,13 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
   const availableBusinesses = useAvailableBusinesses(application, scenario);
   const [addSecurity, setAddSecurity] = useState('');
 
-  const { control, register, setValue } = useFormContext<EditScenarioEntitySchemaType>();
+  const {
+    control,
+    register,
+    setValue,
+    clearErrors,
+    formState: { errors },
+  } = useFormContext<EditScenarioEntitySchemaType>();
 
   const {
     fields: securities,
@@ -163,17 +169,20 @@ export const EditScenarioEntity = ({ isExisting = false }: { isExisting?: boolea
     <Stack spacing={2}>
       {!isExisting && (
         <FieldWrapper
-          fieldId={'business'}
+          fieldId={'businessId'}
           label={'Select Business'}
+          error={!!errors.businessId}
+          errorMessage={errors.businessId?.message}
           renderField={(error) => (
             <Autocomplete
-              id={'business'}
+              id={'businessId'}
               options={availableBusinesses.data ?? []}
               getOptionKey={(option) => option.id}
               getOptionLabel={(option) => option.name}
               isOptionEqualToValue={(option, value) => option.id === value.id}
-              onChange={(_, value) => {
-                setValue('businessId', value?.id ?? '');
+              onChange={(_, selected) => {
+                setValue('businessId', selected?.id ?? '');
+                selected?.id && clearErrors('businessId');
               }}
               renderInput={(params) => <TextField {...params} error={error} />}
             />

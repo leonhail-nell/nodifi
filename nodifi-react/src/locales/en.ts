@@ -33,14 +33,6 @@ export default {
       phone: 'Invalid phone number',
       mobileNumber: 'Invalid mobile number',
     },
-    autocomplete: {
-      keyContact: 'You must select an existing person to add as a key contact',
-      ownerId: 'You must select an owner for this credit paper application',
-      groupId: 'You must select a group for this credit paper application',
-      parties: 'You must select an entity',
-      scenario: 'Please select a scenario',
-      business: 'Please select a business entity',
-    },
     common: {
       required: '{{field}} is required',
     },

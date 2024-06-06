@@ -100,17 +100,13 @@ export const AddPerson = () => {
   };
 
   const handleAdd = async () => {
-    handleSubmit(
-      (data) => {
-        if (data.selectExisting) {
-          addExistingPerson(data);
-        } else {
-          addNewPerson(data);
-        }
-      },
-      // TODO: Remove errors after integration.
-      (errors) => console.log('Add People Errors:', errors)
-    )();
+    handleSubmit((data) => {
+      if (data.selectExisting) {
+        addExistingPerson(data);
+      } else {
+        addNewPerson(data);
+      }
+    })();
   };
 
   const pageTitle =

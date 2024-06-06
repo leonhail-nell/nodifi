@@ -71,7 +71,7 @@ export const useStatementOfPositionForm = () => {
         if (data.input.parties.length < 1) {
           setError(
             'input.parties',
-            { type: 'custom', message: t('autocomplete.parties', { ns: 'fields' }) },
+            { type: 'custom', message: t('common.required', { ns: 'fields', field: 'An entity' }) },
             { shouldFocus: true }
           );
           return;

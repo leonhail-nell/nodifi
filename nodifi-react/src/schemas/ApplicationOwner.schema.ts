@@ -12,7 +12,7 @@ export const applicationOwnerSchema = z
     if (owner === Owner.OtherUser && ownerId === '') {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: t('autocomplete.ownerId', { ns: 'fields' }),
+        message: t('common.required', { ns: 'fields', field: 'An owner' }),
         path: ['ownerId'],
       });
     }
@@ -20,7 +20,7 @@ export const applicationOwnerSchema = z
     if (owner === Owner.OtherUser && groupId === '') {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: t('autocomplete.groupId', { ns: 'fields' }),
+        message: t('common.required', { ns: 'fields', field: 'A group' }),
         path: ['groupId'],
       });
     }

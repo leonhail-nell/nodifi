@@ -105,17 +105,13 @@ export const AddBusiness = () => {
   };
 
   const handleAdd = () => {
-    handleSubmit(
-      (data) => {
-        if (data.selectExisting) {
-          addExistingBusiness(data);
-        } else {
-          addNewBusiness(data);
-        }
-      },
-      // TODO: Remove errors after integration.
-      (errors) => console.log('Add Business Errors:', errors)
-    )();
+    handleSubmit((data) => {
+      if (data.selectExisting) {
+        addExistingBusiness(data);
+      } else {
+        addNewBusiness(data);
+      }
+    })();
   };
 
   const pageTitle =

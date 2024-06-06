@@ -95,39 +95,33 @@ export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = f
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
 
   const handleAddAddress = useCallback(() => {
-    handleSubmit(
-      (data) =>
-        addAddressMutation.mutate(
-          {
-            application,
-            people: personId,
-            data,
-          },
-          {
-            onSuccess: () => close(),
-          }
-        ),
-      // TODO: Remove after integration
-      (errors) => console.log('Edit Address Drawer Errors - Add Mutation: ', errors)
+    handleSubmit((data) =>
+      addAddressMutation.mutate(
+        {
+          application,
+          people: personId,
+          data,
+        },
+        {
+          onSuccess: () => close(),
+        }
+      )
     )();
   }, [handleSubmit, addAddressMutation, application, personId, close]);
 
   const handleUpdateAddress = useCallback(() => {
-    handleSubmit(
-      (data) =>
-        updateAddressMutation.mutate(
-          {
-            application,
-            people: personId,
-            occupancy: addressId,
-            data,
-          },
-          {
-            onSuccess: () => close(),
-          }
-        ),
-      // TODO: Remove after integration
-      (errors) => console.log('Edit Address Drawer Errors - Update Mutation: ', errors)
+    handleSubmit((data) =>
+      updateAddressMutation.mutate(
+        {
+          application,
+          people: personId,
+          occupancy: addressId,
+          data,
+        },
+        {
+          onSuccess: () => close(),
+        }
+      )
     )();
   }, [handleSubmit, updateAddressMutation, application, personId, addressId, close]);
 

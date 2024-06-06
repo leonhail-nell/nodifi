@@ -53,7 +53,7 @@ export const useWeightedAverageLeaseExpiryForm = () => {
         if (!data.input.selectedBusiness) {
           setError(
             'input.selectedBusiness',
-            { type: 'custom', message: t('autocomplete.business', { ns: 'fields' }) },
+            { type: 'custom', message: t('common.required', { ns: 'fields', field: 'A business' }) },
             { shouldFocus: true }
           );
           return;

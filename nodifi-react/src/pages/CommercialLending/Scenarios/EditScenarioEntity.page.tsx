@@ -34,7 +34,7 @@ export const EditScenarioEntity = () => {
     resolver: zodResolver(editScenarioEntitySchema),
     mode: 'onChange',
     defaultValues: {
-      businessId: '',
+      businessId: undefined,
       name: '',
       facilities: [
         {
@@ -73,7 +73,7 @@ export const EditScenarioEntity = () => {
         }
       );
     },
-    [application, navigate, notification, scenario, createScenarioEntity]
+    [createScenarioEntity, application, scenario, navigate, notification]
   );
 
   const handleUpdateScenario = useCallback(
@@ -95,11 +95,7 @@ export const EditScenarioEntity = () => {
   );
 
   const handleSaveScenarioEntity = useCallback(() => {
-    handleSubmit(
-      (data) => (isExistingEntity ? handleUpdateScenario(data) : handleCreateScenarioEntity(data)),
-      // TODO: Remove after integration
-      (errors) => console.log(errors)
-    )();
+    handleSubmit((data) => (isExistingEntity ? handleUpdateScenario(data) : handleCreateScenarioEntity(data)))();
   }, [handleCreateScenarioEntity, handleSubmit, handleUpdateScenario, isExistingEntity]);
 
   const handleDeleteScenarioEntity = useCallback(() => {

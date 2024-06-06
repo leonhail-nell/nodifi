@@ -13,7 +13,7 @@ export const addPersonSchema = z
     if (selectExisting && personId === '') {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: t('autocomplete.keyContact', { ns: 'fields' }),
+        message: t('common.required', { ns: 'fields', field: 'An existing person' }),
         path: ['personId'],
       });
     }

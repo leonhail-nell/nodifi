@@ -26,6 +26,8 @@ class GetCopyableAddressesController
                 ->load('addresses.occupancies')
                 ->addresses
                 ->map(fn ($address) => $address->occupancies->first())
+                ->filter()
+                ->values()
         );
     }
 }

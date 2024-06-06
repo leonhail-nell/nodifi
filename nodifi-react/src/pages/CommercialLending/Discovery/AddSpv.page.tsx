@@ -101,17 +101,13 @@ export const AddSpv = () => {
   };
 
   const handleAdd = () => {
-    handleSubmit(
-      (data) => {
-        if (data.selectExisting) {
-          addExistingSpv(data);
-        } else {
-          addSpv(data);
-        }
-      },
-      // TODO: Remove errors after integration.
-      (errors) => console.log('Add Business Errors:', errors)
-    )();
+    handleSubmit((data) => {
+      if (data.selectExisting) {
+        addExistingSpv(data);
+      } else {
+        addSpv(data);
+      }
+    })();
   };
 
   return (
