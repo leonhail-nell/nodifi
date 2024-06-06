@@ -37,7 +37,7 @@ class AccessSeeker
 
     public function setPayload()
     {
-        $liabilities = $this->primaryApplicant?->liabilities ?: collect();
+        $liabilities = $this->application->liabilities ?: collect();
         $isJointApplication = $this->isJointApplication($this->calculation->application_type);
         $applicants = $isJointApplication ? $this->people : collect([$this->primaryApplicant]);
         $numOfDebts = $applicants->map(fn ($person) => $this->getNumberOfDebts($this->loan->personal_loan_reason, $person->liabilities))->sum();

@@ -13,6 +13,7 @@ use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability as NodifiLiability;
 use App\Models\Application\Occupancy;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\LoanType;
@@ -858,6 +859,58 @@ it('correctly correctly round up the amount for living expenses', function () {
         'other_living_expenses' => 159,
         'monthly_rental_repayments' => 400,
     ]);
+});
+
+it('correctly combine debt details for 2 persons to be paid out', function () {
+    $application = Application::factory()->create();
+    $application->people()->saveMany([
+        Person::factory()->primaryPerson()->has(
+            $set1liabilities = NodifiLiability::factory()->count(4)->creditCard()->state(new Sequence(
+                [
+                    'amount_owing' => 1000,
+                    'to_be_paid_out' => 'Yes',
+                ],
+                [
+                    'amount_owing' => 12345,
+                    'to_be_paid_out' => 'No',
+                ],
+                [
+                    'amount_owing' => 123456.1,
+                    'to_be_paid_out' => 'Yes',
+                ],
+                [
+                    'amount_owing' => 123456.126,
+                    'to_be_paid_out' => 'Yes',
+                ]
+            ))
+        )->create(),
+        Person::factory()->secondaryPerson()->has(
+            $set2liabilities = NodifiLiability::factory()->count(2)->creditCard()->state(new Sequence(
+                [
+                    'amount_owing' => 5432,
+                    'to_be_paid_out' => 'Yes',
+                ],
+                [
+                    'amount_owing' => 12345,
+                    'to_be_paid_out' => 'No',
+                ],
+            ))
+        )->create(),
+    ]);
+    $application->liabilities()->saveMany($set1liabilities->create());
+    $application->liabilities()->saveMany($set2liabilities->create());
+
+    expect($this->getDebtsDetails($application->liabilities))
+        ->toEqualCanonicalizing([
+            'debt_payee_1' => 'Credit Card',
+            'debt_amount_1' => '1000.00',
+            'debt_payee_2' => 'Credit Card',
+            'debt_amount_2' => '123456.10',
+            'debt_payee_3' => 'Credit Card',
+            'debt_amount_3' => '123456.13',
+            'debt_payee_4' => 'Credit Card',
+            'debt_amount_4' => '5432.00',
+        ]);
 });
 
 dataset('monthlyFrequencyValueProvider', function () {
