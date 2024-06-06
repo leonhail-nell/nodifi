@@ -11,6 +11,7 @@ use Spatie\LaravelData\DataCollection;
 class PpsrAttachmentDetailData extends Data
 {
     public function __construct(
+        public string $registrationNumber,
         public string $restrictionDetail,
     ) {
     }
@@ -24,15 +25,9 @@ class PpsrAttachmentDetailData extends Data
 
         return static::collection(collect($details)->filter()->map(function (array $resultDetail) {
             return new static(
-                restrictionDetail: static::resolveRestrictionDetail($resultDetail),
+                registrationNumber: Arr::get($resultDetail, 'ns5:RegistrationDetail.ns5:RegistrationNumber') ?: '',
+                restrictionDetail: Arr::get($resultDetail, 'ns5:RestrictionDetail.ns5:RestrictedAccessDetail.ns5:RestrictedAccessReasonDescription') ?: '',
             );
         })->values());
-    }
-
-    private static function resolveRestrictionDetail(array $resultDetail): string
-    {
-        return Arr::get($resultDetail, 'ns5:RestrictionDetail')
-            ? Arr::get($resultDetail, 'ns5:RestrictionDetail.ns5:RestrictedAccessDetail.ns5:RestrictedAccessReasonDescription')
-            : '';
     }
 }

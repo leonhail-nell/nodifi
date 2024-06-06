@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\CollateralClass;
 use App\Equifax\Enums\ReportType;
 use App\Equifax\Enums\SearchMethod;
+use App\Equifax\Enums\SerialNumberType;
 use App\Equifax\Enums\Status;
 use App\Equifax\Ppsr\Data\SerialNumberBodyData;
 use App\Equifax\SaloonRequests\PpsrSerialNumberRequest;
@@ -161,4 +163,38 @@ it('requires fields if search method is serial number', function () {
     ]);
 
     Bus::assertNotDispatched(SubmitPpsr::class);
+});
+
+it('handles multiple registration numbers', function () {
+    Saloon::fake([
+        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/ppsr-multiple-registration-number-response'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create();
+
+    SubmitPpsr::dispatch(
+        $equifaxReport,
+        new PpsrSerialNumberRequest(
+            SerialNumberBodyData::fromPpsrFormRequest(
+                new FakePpsrRequest([
+                    'searchTerm' => 'JDAG100S000732580',
+                    'searchMethod' => SearchMethod::SerialNumber->value,
+                    'numberType' => SerialNumberType::Vin->value,
+                    'collateralClass' => CollateralClass::MotorVehicle->value,
+                    'validateVIN' => true,
+                ])
+            ),
+            $equifaxReport
+        )
+    );
+
+    expect($equifaxReport->refresh()->ppsrDetails->toArray())
+        ->toHaveCount(4)
+        ->{0}->registration_number->toBeNull()
+        ->{0}->description->toBe('Search Certificate')
+        ->{1}->registration_number->toBe('201811070000348')
+        ->{2}->registration_number->toBe('202208010001856')
+        ->{3}->registration_number->toBe('202208010001887')
+        ->and($equifaxReport)
+        ->status->toBe(Status::Complete);
 });

@@ -44,11 +44,16 @@ class SubmitPpsr implements ShouldQueue
             ]);
 
             $ppsrDetail = $this->report->ppsrDetails()->create([
-                'registration_number' => '',
                 'search_number' => $dto->searchNumber,
                 'search_certificate_number' => $dto->searchCertificateNumber,
                 'description' => 'Search Certificate',
             ]);
+
+            collect($dto->attachments)->filter()->map(function ($attachment) {
+                $this->report->ppsrDetails()->create([
+                    'registration_number' => $attachment['registrationNumber'],
+                ]);
+            });
 
             if (blank($dto->searchCertificateFile)) {
                 PpsrObtainSearchCertificate::dispatch($ppsrDetail);

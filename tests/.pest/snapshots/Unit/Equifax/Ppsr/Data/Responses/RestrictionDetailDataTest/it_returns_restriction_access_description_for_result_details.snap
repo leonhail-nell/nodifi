@@ -1,8 +1,10 @@
 [
     {
+        "registrationNumber": "",
         "restrictionDetail": "Test 1 Restricted Access Reason Description"
     },
     {
+        "registrationNumber": "",
         "restrictionDetail": "Test 2 Restricted Access Reason Description"
     }
 ]
