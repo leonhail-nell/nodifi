@@ -18,6 +18,7 @@ export * from './Scenarios';
 export * from './Securities';
 export * from './ServiceabilityCalculator';
 export * from './SimpleKYC';
+export * from './SmsWidget';
 export * from './StatementOfPosition';
 export * from './Tables';
 export * from './TaxInvoiceRequest';
