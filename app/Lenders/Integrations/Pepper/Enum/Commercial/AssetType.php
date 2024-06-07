@@ -92,7 +92,7 @@ class AssetType extends BaseEnum implements Nodifiable
             Purchase::yellowGoods()->value => static::otherYellowMachine()->value,
             Purchase::materialHandlingForkLiftsEtc()->value => static::forklift()->value,
             Purchase::horseFloat()->value => static::trailer()->value,
-            Purchase::industrialPlantLathesEtc()->value => static::agriculturalMachine()->value,
+            Purchase::industrialPlantLathesEtc()->value => static::generator()->value,
             Purchase::medicalEquipment()->value => static::medicalEquipment()->value,
             Purchase::computerHardware()->value => static::computerSystems()->value,
             Purchase::officeEquipmentCopiersEtc()->value => static::photocopiers()->value,
