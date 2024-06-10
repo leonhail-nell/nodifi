@@ -54,13 +54,13 @@ spec:
             - name: MAIL_PORT
               value: "1025"
             - name: CENTRAL_DOMAIN
-              value: {{ .Values.review.domain | default "dev.nodifi.cloud" }}
+              value: {{ .Values.domain | default "dev.nodifi.cloud" }}
             - name: REVIEW_TENANT_NAME
-              value: {{ .Values.review.release }}
+              value: {{ .Values.release }}
             - name: REVIEW_TENANT_DOMAIN
-              value: {{ printf "%s-new.%s" .Values.review.release .Values.review.domain | default "dev.nodifi.cloud" }}
+              value: {{ printf "%s.%s" .Values.release .Values.domain | default "dev.nodifi.cloud" }}
             - name: APP_NODIFI_CLOUD_DOMAIN
-              value: {{ printf "%s-new.%s" .Values.review.release .Values.review.domain | default "dev.nodifi.cloud" }}
+              value: {{ printf "%s.%s" .Values.release .Values.domain | default "dev.nodifi.cloud" }}
           {{- end }}
             - name: DD_AGENT_HOST
               value: {{ .Values.nodifi.datadog.agentHost | default "datadog-agent.datadog.svc.cluster.local" }}

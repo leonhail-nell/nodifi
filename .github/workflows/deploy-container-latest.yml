@@ -1,0 +1,32 @@
+name: deploy-container-latest
+
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  build:
+    uses: ./.github/workflows/reusable-build-container.yml
+    permissions:
+      contents: read
+      packages: write
+    with:
+      # The environment needs to be set to `prod` here because the container needs to be built
+      # with a production context as it should then be promoted to a production context,
+      # even though it will be deployed to a staging environment in the next job.
+      environment: 'prod'
+      tag: ${{ github.ref_name }}
+      push: true
+    secrets: inherit
+
+  deploy:
+    uses: ./.github/workflows/reusable-deploy.yml
+    needs:
+      - build
+    with:
+      environment: 'stg'
+      cluster-name: 'nodifi-staging-eks'
+      tag: ${{ github.ref_name }}
+      domain: 'stg.nodifi.cloud'
+    secrets: inherit

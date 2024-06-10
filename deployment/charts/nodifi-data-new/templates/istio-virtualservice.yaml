@@ -4,11 +4,17 @@ metadata:
   name: {{ .Chart.Name }}
   annotations:
     {{- if .Values.review.enabled | default false }}
-    link.argocd.argoproj.io/external-link: 'https://{{ .Values.review.release }}-new.{{ .Values.review.domain }}'
+    link.argocd.argoproj.io/external-link: 'https://{{ .Values.release }}.{{ .Values.domain }}'
     {{- end }}
 spec:
   hosts:
-    - {{ .Values.review.release }}-new.{{ .Values.review.domain }}
+    {{- if .Values.review.enabled | default false }}
+    - {{ .Values.release }}.{{ .Values.domain }}
+    {{- else }}
+    {{- range .Values.nodifi.tenants }}
+    - {{ . }}.{{ $.Values.domain }}
+    {{- end }}
+    {{- end }}
   gateways:
     - default/default-gateway
   http:

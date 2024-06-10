@@ -8,6 +8,15 @@
       "description": "The tag of the image to deploy.",
       "type": "string"
     },
+    "release": {
+      "description": "The name of the release, this will create a namespace matching the name and provision instances inside",
+      "type": "string"
+    },
+    "domain": {
+      "description": "The root domain under which instances are hosted e.g. dev.nodifi.cloud",
+      "type": "string",
+      "default": "dev.nodifi.cloud"
+    },
     "nodifi": {
       "description": "Parameters that control the `nodifi-data` deployment",
       "properties": {
@@ -31,27 +40,17 @@
           "type": "boolean",
           "default": false
         },
-        "release": {
-          "description": "The name of the release, this will create a namespace matching the name and provision instances inside",
-          "type": "string"
-        },
         "sleep": {
           "description": "How long to sleep in ArgoCD prior to attempting to start the main Pods",
           "type": "number",
           "default": 480
-        },
-        "domain": {
-          "description": "The root domain under which reviews are hosted e.g. dev.nodifi.cloud",
-          "type": "string",
-          "default": "dev.nodifi.cloud"
         }
-      },
-      "required": [
-        "release"
-      ]
+      }
     }
   },
   "required": [
-    "tag"
+    "tag",
+    "release",
+    "domain"
   ]
 }

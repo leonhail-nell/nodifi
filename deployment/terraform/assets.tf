@@ -1,6 +1,7 @@
 module "acm_request_certificate" {
   source  = "cloudposse/acm-request-certificate/aws"
   version = "0.18.0"
+  count   = contains(["dev", "prod"], var.environment) ? 1 : 0
 
   providers = {
     aws = aws.us-east-1
@@ -15,6 +16,7 @@ module "acm_request_certificate" {
 module "cdn" {
   source  = "cloudposse/cloudfront-s3-cdn/aws"
   version = "0.94.0"
+  count   = contains(["dev", "prod"], var.environment) ? 1 : 0
 
   namespace         = "nodifi-data"
   stage             = var.environment
@@ -25,7 +27,7 @@ module "cdn" {
   # The default value of `PriceClass_100` is not available in `ap-southeast-2`
   price_class = "PriceClass_All"
 
-  acm_certificate_arn = module.acm_request_certificate.arn
+  acm_certificate_arn = module.acm_request_certificate[0].arn
 
   depends_on = [module.acm_request_certificate]
 }

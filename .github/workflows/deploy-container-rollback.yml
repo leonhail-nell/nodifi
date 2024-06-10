@@ -1,0 +1,23 @@
+on:
+  workflow_dispatch:
+
+jobs:
+  get-previous-release:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.get-previous-release.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: get-previous-release
+        run: echo "release=$(git for-each-ref --sort=-creatordate --count 2 --format="%(refname:short)" "refs/tags/" | sed -n 2p)" >> $GITHUB_OUTPUT
+  deploy:
+    uses: ./.github/workflows/reusable-deploy-helm.yml
+    needs:
+      - get-previous-release
+    with:
+      environment: 'stg'
+      cluster-name: 'nodifi-staging-eks'
+      namespace: 'nodifi-data'
+      tag: ${{ needs.get-previous-release.outputs.release }}
+      domain: 'stg.nodifi.cloud'
+    secrets: inherit

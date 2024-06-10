@@ -22,6 +22,12 @@ variable "eks_cluster_name" {
   description = "The name of the existing EKS cluster"
 }
 
+variable "eks_node_security_group_id" {
+  type        = string
+  description = "The security group which node instances are deployed in. This is used to add this security group as an inbound rule on RDS"
+  default     = ""
+}
+
 variable "argocd_version" {
   type        = string
   description = "The ArgoCD version to install e.g. `v2.11.0`"

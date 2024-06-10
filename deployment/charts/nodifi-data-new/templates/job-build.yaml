@@ -32,8 +32,8 @@ spec:
             - name: CENTRAL_DB_HOST
               value: mysql
             - name: REVIEW_TENANT_NAME
-              value: {{ .Values.review.release }}
+              value: {{ .Values.release }}
             - name: REVIEW_TENANT_DOMAIN
-              value: {{ printf "%s-new.%s" .Values.review.release .Values.review.domain | default "dev.nodifi.cloud" }}
+              value: {{ printf "%s.%s" .Values.release .Values.domain | default "dev.nodifi.cloud" }}
       restartPolicy: Never
 {{- end }}

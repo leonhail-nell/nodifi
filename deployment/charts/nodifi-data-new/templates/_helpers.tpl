@@ -15,7 +15,7 @@ Selector labels for `nodifi-data`
 */}}
 {{- define "nodifi-data.selectorLabels" -}}
 app.kubernetes.io/name: {{ .Chart.Name }}
-app.kubernetes.io/instance: {{ .Values.review.release }}
+app.kubernetes.io/instance: {{ .Chart.Name }}
 {{- end }}
 
 {{/*
@@ -35,7 +35,7 @@ Selector labels for `mysql`
 */}}
 {{- define "mysql.selectorLabels" -}}
 app.kubernetes.io/name: mysql
-app.kubernetes.io/instance: {{ .Values.review.release }}
+app.kubernetes.io/instance: {{ .Chart.Name }}
 {{- end }}
 
 {{/*
@@ -55,5 +55,5 @@ Selector labels for `mailpit`
 */}}
 {{- define "mailpit.selectorLabels" -}}
 app.kubernetes.io/name: mailpit
-app.kubernetes.io/instance: {{ .Values.review.release }}
+app.kubernetes.io/instance: {{ .Chart.Name }}
 {{- end }}

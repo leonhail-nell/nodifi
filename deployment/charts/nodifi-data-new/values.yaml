@@ -1,17 +1,32 @@
 # tag of the image to deploy.
 tag: latest
 
+# the name of the release e.g. chore-fix-something
+release: ''
+
+# the root domain under which instances are hosted e.g. dev.nodifi.cloud
+domain: 'dev.nodifi.cloud'
+
 # determine if this is a review instance of `nodifi-data`
 review:
   # enable a review instance
   enabled: false
-  # the name of the release e.g. chore-fix-something
-  release: ''
 
 # controls features of the `nodifi-data` pod deployment
 nodifi:
   # the number of instances of `nodifi-data` pods to run
   replicas: 1
+
+  tenants:
+    - nodifi
+    - onlineloans
+    - loanmarket
+    - plan
+    - choice
+    - fast
+    - medezi
+    - nectar
+    - app
 
   datadog:
     agentHost:

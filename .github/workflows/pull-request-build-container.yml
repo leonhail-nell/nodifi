@@ -1,0 +1,43 @@
+name: pull-request-review
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+jobs:
+  get-release-info:
+    if: contains(github.event.pull_request.labels.*.name, 'review')
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.get-release-info.outputs.release }}
+      tag: ${{ steps.get-release-info.outputs.tag }}
+    steps:
+      - uses: rlespinasse/github-slug-action@v4
+      - id: get-release-info
+        run: |
+          SHORT_SHA=`echo "${{ github.event.pull_request.head.sha }}" | cut -c1-7`
+          echo "release=${GITHUB_HEAD_REF_SLUG//_/-}" >> $GITHUB_OUTPUT
+          echo "tag=${GITHUB_HEAD_REF_SLUG//_/-}-${SHORT_SHA}" >> $GITHUB_OUTPUT
+  build-and-push-image:
+    if: contains(github.event.pull_request.labels.*.name, 'review')
+    needs:
+      - get-release-info
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/reusable-build-container.yml
+    with:
+      environment: dev
+      tag: ${{ needs.get-release-info.outputs.tag }}
+      push: true
+    secrets: inherit
+  sync-assets-to-s3:
+    if: contains(github.event.pull_request.labels.*.name, 'review')
+    uses: ./.github/workflows/reusable-sync-assets-to-s3.yml
+    needs:
+      - get-release-info
+    with:
+      environment: dev
+      bucket: "nodifi-data-dev-assets-origin"
+      release: ${{ needs.get-release-info.outputs.release }}
+    secrets: inherit
