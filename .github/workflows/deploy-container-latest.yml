@@ -20,7 +20,7 @@ jobs:
       push: true
     secrets: inherit
 
-  deploy:
+  deploy-staging:
     uses: ./.github/workflows/reusable-deploy.yml
     needs:
       - build

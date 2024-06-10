@@ -1,3 +1,5 @@
+name: deploy-container-rollback
+
 on:
   workflow_dispatch:
 
