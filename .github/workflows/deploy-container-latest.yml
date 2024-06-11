@@ -1,13 +1,26 @@
 name: deploy-container-latest
 
 on:
-  push:
-    tags:
-      - '*'
+  workflow_run:
+    workflows: ['build']
+    types: [completed]
+    branches:
+      - master
 
 jobs:
+  get-latest-release:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.get-latest-release.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: get-latest-release
+        run: echo "release=$(git for-each-ref --sort=-creatordate --count 1 --format="%(refname:short)" "refs/tags/")" >> $GITHUB_OUTPUT
+
   build:
     uses: ./.github/workflows/reusable-build-container.yml
+    needs:
+      - get-latest-release
     permissions:
       contents: read
       packages: write
@@ -16,17 +29,18 @@ jobs:
       # with a production context as it should then be promoted to a production context,
       # even though it will be deployed to a staging environment in the next job.
       environment: 'prod'
-      tag: ${{ github.ref_name }}
+      tag: ${{ needs.get-latest-release.outputs.release }}
       push: true
     secrets: inherit
 
   deploy-staging:
     uses: ./.github/workflows/reusable-deploy.yml
     needs:
+      - get-latest-release
       - build
     with:
       environment: 'stg'
       cluster-name: 'nodifi-staging-eks'
-      tag: ${{ github.ref_name }}
+      tag: ${{ needs.get-latest-release.outputs.release }}
       domain: 'stg.nodifi.cloud'
     secrets: inherit
