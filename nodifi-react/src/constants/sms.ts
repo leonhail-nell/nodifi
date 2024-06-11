@@ -6,3 +6,14 @@ export const SmsStatusText = {
   [SMSEnumsSmsStatus.WrongNumber]: 'Wrong Number',
   [SMSEnumsSmsStatus.Delivered]: 'Delivered',
 };
+
+export const SMS_MAGIC_MAX_CHARACTERS_PER_SMS = 160;
+
+export const SMS_MAGIC_MAX_CHARACTER_COUNT = 700;
+
+export const AustralianMobilePatterns = {
+  default: '#### ### ###', // 04XX XXX XXX
+  withCountryCode: '### ### ### ###', // +614 XXX XXX XXX
+  withCountryCodeNoPlus: '##### ### ###', // 614XX XXX XXX
+  noFormatting: '###############', // +614XXXXXXXXX
+};

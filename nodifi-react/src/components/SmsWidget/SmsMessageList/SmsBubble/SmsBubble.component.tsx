@@ -3,7 +3,7 @@ import { SMSEnumsSmsStatus } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
 import { useMemo } from 'react';
 
-interface SmsBubbleProps {
+export interface SmsBubbleProps {
   sms: App.SMS.Data.Responses.SmsMessageData;
 }
 

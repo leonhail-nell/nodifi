@@ -14,6 +14,7 @@ export * from './CommercialEntityForm.schema';
 export * from './CopyExistingAddressDrawer.schema';
 export * from './CreateApplication.schema';
 export * from './CreateCreditPaper.schema';
+export * from './CreateSms.schema';
 export * from './CreditInformation.schema';
 export * from './CreditPaperWizard.schema';
 export * from './CustomerPrioritiesForm.schema';

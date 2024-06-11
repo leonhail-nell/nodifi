@@ -1,6 +1,6 @@
 import { Stack, Typography } from '@mui/material';
 
-interface SmsContactDetailsProps {
+export interface SmsContactDetailsProps {
   sms: App.SMS.Data.Responses.SmsData;
 }
 

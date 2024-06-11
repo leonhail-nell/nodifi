@@ -1,7 +1,7 @@
 import { SmsBubble, SmsContactDetails } from '@/components';
 import { Button, Stack, Typography } from '@mui/material';
 
-interface SmsMessageListProps {
+export interface SmsMessageListProps {
   showLoadMoreButton?: boolean;
   loadNextPage?: () => void;
   messages?: App.SMS.Data.Responses.SmsData[];
