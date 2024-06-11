@@ -123,13 +123,11 @@ export const CommercialLendingIndex = () => {
           count={total}
           page={page - 1}
           component="div"
-          onPageChange={(_event: React.MouseEvent | null, page: number) => setPage(page + 1)}
-          onRowsPerPageChange={(event: React.ChangeEvent) =>
-            setRowsPerPage((event.target as unknown as { value: number; name: undefined }).value)
-          }
+          onPageChange={(_, page: number) => setPage(page + 1)}
+          onRowsPerPageChange={(event) => setRowsPerPage(Number(event.target.value))}
           rowsPerPage={perPage}
-          showFirstButton={true}
-          showLastButton={true}
+          showFirstButton
+          showLastButton
           slotProps={{
             actions: {
               nextButton: {

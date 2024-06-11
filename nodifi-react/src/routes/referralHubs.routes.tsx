@@ -4,7 +4,7 @@ import {
   ReferralHubAgreementDetails,
   ReferralHubAvailability,
   ReferralHubsMarketplace,
-  ReferralHubsOwned,
+  ReferralHubsOwnedAgreements,
 } from '@/pages';
 import { Navigate, RouteObject } from 'react-router-dom';
 
@@ -35,7 +35,7 @@ export const referralHubsRoutes = (): RouteObject[] => [
         children: [
           {
             index: true,
-            element: <ReferralHubsOwned />,
+            element: <ReferralHubsOwnedAgreements />,
           },
           {
             path: ':id',

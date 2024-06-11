@@ -1,4 +1,6 @@
 export * from './useExecuteReferralHubAgreement';
+export * from './useGetOwnedReferralHub';
+export * from './useGetOwnedReferralHubAgreements';
 export * from './useGetReferralHub';
 export * from './useGetReferralHubAgreement';
 export * from './useGetReferralHubOwner';
