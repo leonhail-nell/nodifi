@@ -10,6 +10,9 @@ jobs:
       release: ${{ steps.get-previous-release.outputs.release }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-tags: true
+          fetch-depth: 5
       - id: get-previous-release
         run: echo "release=$(git for-each-ref --sort=-creatordate --count 2 --format="%(refname:short)" "refs/tags/" | sed -n 2p)" >> $GITHUB_OUTPUT
   deploy:
