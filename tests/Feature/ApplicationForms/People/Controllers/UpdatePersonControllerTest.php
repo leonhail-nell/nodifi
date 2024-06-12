@@ -170,7 +170,7 @@ describe('the update person controller endpoint', function () {
                 'passport' => [
                     'number' => '1234 1234',
                     'countryOfIssue' => Country::germany()->value,
-                    'issueDate' => '2022-08-11',
+                    'issueDate' => '2018-06-24',
                     'expiryDate' => '2032-08-11',
                 ],
                 'proofOfAge' => [
@@ -247,7 +247,7 @@ describe('the update person controller endpoint', function () {
                 'passport' => [
                     'number' => '1234 1234',
                     'countryOfIssue' => Country::germany()->value,
-                    'issueDate' => '2022-08-11',
+                    'issueDate' => '2018-06-24',
                     'expiryDate' => '2032-08-11',
                 ],
                 'proofOfAge' => [

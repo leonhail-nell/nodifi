@@ -1,5 +1,5 @@
 import { NodifiEnumValuesCountry, NodifiEnumValuesMedicareColourOfCard, NodifiEnumValuesState } from '@/types/enums';
-import { dateInUtc } from '@/utils';
+import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -27,7 +27,13 @@ export const idInformationSchema = z.object({
     .object({
       number: z.string(),
       countryOfIssue: z.nativeEnum(NodifiEnumValuesCountry).or(z.null()),
-      issueDate: z.date().or(z.null()).transform(dateInUtc),
+      issueDate: z
+        .date()
+        .or(z.null())
+        .transform(dateInUtc)
+        .refine((v) => (isNull(v) ? true : isNonFutureDate(v)), {
+          message: t('date.past', { ns: 'fields' }),
+        }),
       expiryDate: z.date().or(z.null()).transform(dateInUtc),
     })
     .superRefine(({ issueDate, expiryDate }, ctx) => {

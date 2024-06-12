@@ -19,6 +19,7 @@ export * from './CreditInformation.schema';
 export * from './CreditPaperWizard.schema';
 export * from './CustomerPrioritiesForm.schema';
 export * from './Dependants.schema';
+export * from './EditAccommodationExpensesForm.schema';
 export * from './EditAddressDrawer.schema';
 export * from './EditFinancialAnalysis.schema';
 export * from './EditPersonDetails.schema';

@@ -1,12 +1,19 @@
 import { NodifiEnumValuesGender, NodifiEnumValuesMaritalStatus } from '@/types/enums';
-import { dateInUtc, isValidAustralianPhoneNumber } from '@/utils';
+import { dateInUtc, isNull, isOver18, isValidAustralianPhoneNumber } from '@/utils';
+import { t } from 'i18next';
 import z from 'zod';
 
 export const peopleDetailsSchema = z.object({
   firstName: z.string(),
   middleName: z.string(),
   lastName: z.string(),
-  dateOfBirth: z.date().nullable().transform(dateInUtc),
+  dateOfBirth: z
+    .date()
+    .nullable()
+    .transform(dateInUtc)
+    .refine((v) => (isNull(v) ? true : isOver18(v)), {
+      message: t('date.over18', { ns: 'fields' }),
+    }),
   phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   otherPhone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
   email: z.string().email().or(z.literal('')),

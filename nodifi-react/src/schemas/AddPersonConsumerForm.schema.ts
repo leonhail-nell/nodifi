@@ -11,7 +11,7 @@ export const addPersonConsumerFormSchema = z.object({
     firstName: z.string(),
     middleName: z.string(),
     lastName: z.string(),
-    mobileNumber: z
+    phone: z
       .string()
       .refine(isValidAustralianMobileNumber, { message: t('string.mobileNumber', { ns: 'fields' }) })
       .or(z.literal('')),

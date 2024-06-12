@@ -2,10 +2,8 @@ import { FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/c
 import { DateFormat, GenderOptions, MartialStatusOptions } from '@/constants';
 import { PeopleDetailsSchemaType } from '@/schemas';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
-import { DateValidationError, DesktopDatePicker } from '@mui/x-date-pickers';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { sub } from 'date-fns';
-import { t } from 'i18next';
-import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export type PeopleDetails = {
@@ -17,30 +15,7 @@ export const PeopleDetails = () => {
     formState: { errors },
     register,
     control,
-    setError: setFieldError,
-    clearErrors,
   } = useFormContext<{ personalDetails: PeopleDetailsSchemaType }>();
-
-  const handleSetError = useCallback(
-    (error: DateValidationError | null) => {
-      switch (error) {
-        case 'maxDate': {
-          setFieldError('personalDetails.dateOfBirth', { message: t('date.over18', { ns: 'fields' }) });
-          break;
-        }
-
-        case 'invalidDate': {
-          setFieldError('personalDetails.dateOfBirth', { message: t('date.invalid', { ns: 'fields' }) });
-          break;
-        }
-
-        default: {
-          clearErrors('personalDetails.dateOfBirth');
-        }
-      }
-    },
-    [setFieldError, clearErrors]
-  );
 
   return (
     <Stack spacing={2}>
@@ -91,10 +66,15 @@ export const PeopleDetails = () => {
                   onChange={(value) => {
                     onChange(value);
                   }}
-                  onError={(newError) => handleSetError(newError)}
                   maxDate={sub(new Date(), { years: 18 })}
                   {...field}
-                  slotProps={{ textField: { error: !!errors.personalDetails?.dateOfBirth, id: 'dateOfBirth' } }}
+                  slotProps={{
+                    textField: {
+                      error: !!errors.personalDetails?.dateOfBirth,
+                      id: 'dateOfBirth',
+                      onBlur: field.onBlur,
+                    },
+                  }}
                 />
               )}
             />

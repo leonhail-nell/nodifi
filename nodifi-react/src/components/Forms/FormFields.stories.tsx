@@ -1,6 +1,7 @@
 import {
   ColorInputField,
   CurrencyField,
+  DatePickerField,
   FieldWrapper,
   FileInputField,
   IncrementorField,
@@ -253,6 +254,20 @@ export const Default: Story = {
                 fieldId="id"
                 label="File Input Field Field"
                 renderField={() => <FileInputField value={null} />}
+              />
+            </Box>
+          </Box>
+
+          <Box border={1} borderColor={grey[300]} boxShadow={3}>
+            <Box bgcolor={grey[100]} padding={1}>
+              <Typography variant="body2">DatePicker Field</Typography>
+            </Box>
+
+            <Box padding={1} maxWidth={300}>
+              <FieldWrapper
+                fieldId="id"
+                label="Date Picker Field"
+                renderField={() => <DatePickerField name={'datePicker'} control={methods.control} value={null} />}
               />
             </Box>
           </Box>

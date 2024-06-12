@@ -62,7 +62,7 @@ export const FinancialScorecardForm = ({ method }: { method?: TypeOfCalculatorsE
             annualisedDrawerMethods={annualisedModal}
             commentaryDrawerMethods={commentaryModal}
           />
-          <UnsavedChangesDialog isDirty={isDirty} />
+          <UnsavedChangesDialog shouldBlock={isDirty} onNavigate={handleSubmitForm} />
         </Stack>
       )}
     </>

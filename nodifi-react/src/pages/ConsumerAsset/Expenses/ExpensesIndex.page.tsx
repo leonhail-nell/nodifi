@@ -7,30 +7,56 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  UnsavedChangesDialog,
 } from '@/components';
-import { useExpenses } from '@/hooks';
-import { ExpensesSchemaType } from '@/schemas';
+import { Modal } from '@/constants';
+import {
+  useAccommodationExpenses,
+  useApplicants,
+  useEditMonthlyLivingExpenses,
+  useModal,
+  useMonthlyLivingExpenses,
+} from '@/hooks';
+import { useNotifications } from '@/providers';
+import { ExpensesSchemaType, expensesSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Map } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
+import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export const ExpensesIndex = () => {
+  const { application } = useParams();
+  const { data, isSuccess } = useMonthlyLivingExpenses(application);
+  const { data: applicants } = useApplicants(application);
+  const [open] = useModal(Modal.EditAccommodationExpenses);
+  const [accommodationExpense, setAccommodationExpense] =
+    useState<App.ApplicationForms.Expenses.Data.Responses.ExpenseData>();
+  const { addNotification } = useNotifications();
+  const { mutate: editMonthlyLivingExpenses } = useEditMonthlyLivingExpenses({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
+  });
+  const { data: accommodationExpenses } = useAccommodationExpenses(application);
+  const navigate = useNavigate();
+
   const methods = useForm<ExpensesSchemaType>({
     defaultValues: {
+      total: '',
       propertyExpenses: {
         ownerOccupiedPropertyMaintenance: '',
         ownerOccupiedCouncilRates: '',
         investmentPropertyMaintenance: '',
         investmentPropertyCouncilRates: '',
-        corporateStrataAndLandTax: '',
+        bodyCorporateStrataLandTax: '',
       },
       utilitiesAndCommunications: {
         electricity: '',
         gas: '',
         water: '',
         phoneAndInternet: '',
-        payTVandSteamingServices: '',
+        payTvAndStreamingServices: '',
       },
       insurances: {
         homeAndContentsInsurance: '',
@@ -59,7 +85,7 @@ export const ExpensesIndex = () => {
         clothingAndPersonalCare: '',
         medicalAndHealth: '',
         recreationAndEntertainment: '',
-        holidayAndTravel: '',
+        holidaysAndTravel: '',
         gambling: '',
         publicTransportAndParking: '',
         petCare: '',
@@ -67,10 +93,35 @@ export const ExpensesIndex = () => {
         otherGeneralLiving: '',
       },
     },
+    mode: 'onBlur',
+    resolver: zodResolver(expensesSchema),
+    ...(isSuccess && { values: data }),
   });
-  const { application } = useParams();
-  const { data, isSuccess } = useExpenses();
-  const navigate = useNavigate();
+  const {
+    handleSubmit,
+    formState: { isValid, isDirty },
+  } = methods;
+
+  const handleEditAccommodationExpense = useCallback(
+    (data: App.ApplicationForms.Expenses.Data.Responses.ExpenseData) => {
+      setAccommodationExpense(data);
+      open();
+    },
+    [open]
+  );
+
+  const handleSave = useCallback(() => {
+    if (!application) return;
+
+    if (isDirty) {
+      handleSubmit(
+        (data) => {
+          editMonthlyLivingExpenses({ application, data });
+        },
+        (errors) => console.warn('Form errors:', errors)
+      )();
+    }
+  }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -78,20 +129,23 @@ export const ExpensesIndex = () => {
         <PageTitle title="Expenses" />
       </PageHeader>
 
-      <EditAccommodationExpensesDrawer />
+      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
+      <EditAccommodationExpensesDrawer applicants={applicants} data={accommodationExpense} />
+
+      {/* TODO: Add loading state when Income PR is merged */}
       <PageContent>
         <FormProvider {...methods}>
           <Stack spacing={2}>
             <Typography variant="h4">Accommodation Expenses</Typography>
 
-            {isSuccess && <AccommodationExpenses expenses={data} />}
+            <AccommodationExpenses expenses={accommodationExpenses} onClickEditRow={handleEditAccommodationExpense} />
 
             <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
               <Typography variant="h4">Monthly Household Living Expenses</Typography>
 
-              <Link to={`/expenses/${application}/wizard`}>
-                <Button variant="light" onClick={() => methods.reset()} startIcon={<Map />}>
+              <Link to={'./edit'}>
+                <Button variant="light" startIcon={<Map />}>
                   Guided Form
                 </Button>
               </Link>

@@ -188,7 +188,7 @@ Route::middleware([
                     Route::get('/accommodation', Expenses\GetAccommodationExpensesController::class)->name('accommodation');
                     Route::patch('/accommodation/{expense:id}', Expenses\UpdateAccommodationExpenseController::class)->name('accommodation.update');
                     Route::get('/living', Expenses\GetLivingExpensesController::class)->name('living');
-                    Route::patch('/living/{expense:id}', Expenses\UpdateLivingExpenseController::class)->name('living.update');
+                    Route::patch('/living', Expenses\UpdateLivingExpenseController::class)->name('living.update');
                 });
 
                 Route::prefix('feasibility')->name('feasibility.')->group(function () {

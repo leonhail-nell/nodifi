@@ -13,7 +13,7 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
     'propertyExpenses.ownerOccupiedCouncilRates',
     'propertyExpenses.investmentPropertyMaintenance',
     'propertyExpenses.investmentPropertyCouncilRates',
-    'propertyExpenses.corporateStrataAndLandTax',
+    'propertyExpenses.bodyCorporateStrataLandTax',
   ]);
 
   const total = useMemo(() => totalExpenses(expenseValues), [expenseValues]);
@@ -52,8 +52,8 @@ export const PropertyExpenses = ({ headerTotal, footerTotal, ...rest }: Expenses
 
       <ExpenseItem
         title={'Corporate Strata and Land Tax'}
-        name={'propertyExpenses.corporateStrataAndLandTax'}
-        value={getValues('propertyExpenses.corporateStrataAndLandTax')}
+        name={'propertyExpenses.bodyCorporateStrataLandTax'}
+        value={getValues('propertyExpenses.bodyCorporateStrataLandTax')}
         {...rest}
       />
 

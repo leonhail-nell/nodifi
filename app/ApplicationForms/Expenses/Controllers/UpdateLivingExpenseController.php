@@ -15,7 +15,6 @@ use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
 use App\OpenApi\Attributes\Tag;
-use Illuminate\Validation\ValidationException;
 
 class UpdateLivingExpenseController
 {
@@ -26,19 +25,11 @@ class UpdateLivingExpenseController
     public function __invoke(
         UpdateLivingExpenseRequest $request,
         Application $application,
-        Expense $expense,
         UpdateLivingExpenses $updateLivingExpenses,
     ) {
-        throw_unless(
-            is_null($expense->kind_id) || $expense->isLivingExpense(),
-            ValidationException::withMessages([
-                'expense' => 'Expense must be a living expense.',
-            ])
-        );
-
-        $expense->update([
-            'kind_id' => Kinds\Expense::livingExpenses()->value,
-        ]);
+        $expense = $application->expenses->first->isLivingExpense() ?: $application->expenses()->save(Expense::make([
+            'kind_id' => (string) Kinds\Expense::livingExpenses(),
+        ]));
 
         return LivingExpenseData::fromExpense(
             $updateLivingExpenses(

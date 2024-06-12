@@ -1,15 +1,13 @@
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
+import { StyledTableRow } from '@/components';
 import { Edit } from '@mui/icons-material';
 import { IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 
-export const AccommodationExpenses = ({
-  expenses,
-}: {
-  expenses: { name: string; type: string; paymentAmount: string; paymentFrequency: string; monthlyAmount: string }[];
-}) => {
-  const [open] = useModal(Modal.EditAccommodationExpenses);
+type AccommodationExpensesProps = {
+  expenses?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData[];
+  onClickEditRow?: (data: App.ApplicationForms.Expenses.Data.Responses.ExpenseData) => void;
+};
 
+export const AccommodationExpenses = ({ onClickEditRow, expenses = [] }: AccommodationExpensesProps) => {
   return (
     <TableContainer>
       <Table id="expenses-table">
@@ -24,25 +22,25 @@ export const AccommodationExpenses = ({
           </TableRow>
         </TableHead>
         <TableBody>
-          {expenses.length > 0 ? (
+          {expenses && expenses.length > 0 ? (
             expenses.map((expense, index) => (
-              <TableRow key={index} onClick={open}>
-                <TableCell>{expense.name}</TableCell>
-                <TableCell>{expense.type}</TableCell>
-                <TableCell align="right">{expense.paymentAmount}</TableCell>
-                <TableCell>{expense.paymentFrequency}</TableCell>
-                <TableCell align="right">{expense.monthlyAmount}</TableCell>
+              <StyledTableRow key={index} onClick={() => onClickEditRow?.(expense)}>
+                <TableCell>{expense.owner}</TableCell>
+                <TableCell>{expense.kind.name}</TableCell>
+                <TableCell align="right">{expense.amount.currency}</TableCell>
+                <TableCell>{expense.frequency}</TableCell>
+                <TableCell align="right">{expense.monthlyAmount.currency}</TableCell>
                 <TableCell align="center">
                   <IconButton size="small">
                     <Edit fontSize="small" />
                   </IconButton>
                 </TableCell>
-              </TableRow>
+              </StyledTableRow>
             ))
           ) : (
-            <TableRow>
+            <StyledTableRow noHover noCursor>
               <TableCell colSpan={6}>No accommodation expenses found.</TableCell>
-            </TableRow>
+            </StyledTableRow>
           )}
         </TableBody>
       </Table>

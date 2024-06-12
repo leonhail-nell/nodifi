@@ -39,7 +39,7 @@ export const AddPersonConsumer = () => {
         firstName: '',
         middleName: '',
         lastName: '',
-        mobileNumber: '',
+        phone: '',
         email: '',
       },
     },
@@ -169,16 +169,16 @@ export const AddPersonConsumer = () => {
 
           <Grid2 xs={12} sm={6} md={4}>
             <FieldWrapper
-              fieldId="mobileNumber"
+              fieldId="phone"
               label="Mobile Number"
-              error={!!errors.personalDetails?.mobileNumber}
-              errorMessage={errors.personalDetails?.mobileNumber?.message}
+              error={!!errors.personalDetails?.phone}
+              errorMessage={errors.personalDetails?.phone?.message}
               renderField={(error) => (
                 <MaskedField
                   control={control}
-                  name={'personalDetails.mobileNumber'}
+                  name={'personalDetails.phone'}
                   format={'##########'}
-                  id="mobileNumber"
+                  id="phone"
                   error={error}
                 />
               )}

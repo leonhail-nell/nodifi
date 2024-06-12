@@ -1,16 +1,35 @@
-import { BaseDrawer, CheckButton, CurrencyField, FieldWrapper } from '@/components';
+import { BaseDrawer, CheckButton, CheckButtonField, CurrencyField, FieldWrapper } from '@/components';
 import { Modal, expensesFrequencyOptions, situationOptions } from '@/constants';
 import { useModal } from '@/hooks';
-import { Divider, MenuItem, Select, Stack, TextField, Typography } from '@mui/material';
+import { EditAccommodationExpensesFormSchemaType, editAccommodationExpensesFormSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 
-export const EditAccommodationExpensesDrawer = () => {
+export const EditAccommodationExpensesDrawer = ({
+  applicants = [],
+  data,
+}: {
+  applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  data?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData;
+}) => {
   const [, close, isOpen] = useModal(Modal.EditAccommodationExpenses);
-  const methods = useForm<{
-    paymentAmount: string;
-    paymentFrequency: string;
-  }>();
+  const { control } = useForm<EditAccommodationExpensesFormSchemaType>({
+    defaultValues: {
+      kind: null,
+      people: [],
+      paymentAmount: '',
+      paymentFrequency: null,
+    },
+    resolver: zodResolver(editAccommodationExpensesFormSchema),
+    values: {
+      kind: data?.kind.id ?? null,
+      people: [],
+      paymentAmount: data?.amount.currency ?? '',
+      paymentFrequency: data?.frequency ?? null,
+    },
+  });
 
   const handleSave = useCallback(() => {}, []);
 
@@ -32,19 +51,32 @@ export const EditAccommodationExpensesDrawer = () => {
       }}
     >
       <Stack>
-        <FieldWrapper label="Address" fieldId="address" renderField={() => <TextField disabled />} />
+        <FieldWrapper
+          label="Address"
+          fieldId="address"
+          renderField={() => <TextField disabled value={data?.address?.fullAddress} />}
+        />
 
         <FieldWrapper
           label="Situation"
           fieldId="situation"
-          renderField={() => (
-            <Select inputProps={{ id: 'paymentFrequency' }}>
-              {situationOptions.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'kind'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={'situation'}
+                  onChange={(_, data) => {
+                    onChange(data?.value);
+                  }}
+                  value={situationOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={situationOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
           )}
         />
 
@@ -58,10 +90,17 @@ export const EditAccommodationExpensesDrawer = () => {
           label="Assigned to"
           fieldId="assignedTo"
           renderField={() => (
-            <Stack flexDirection={'row'} spacing={2}>
-              <CheckButton title="John Smith" subtitle="Applicant" flexGrow={1} />
-              <CheckButton title="Jane Smith" subtitle="Non Borrowing Spouse" flexGrow={1} />
-            </Stack>
+            <CheckButtonField control={control} name={'people'}>
+              {applicants.map((applicant) => (
+                <CheckButton
+                  fullWidth
+                  key={applicant.entity.id}
+                  title={applicant.entity.name}
+                  subtitle={applicant.kind.name}
+                  value={applicant.entity.id}
+                />
+              ))}
+            </CheckButtonField>
           )}
         />
 
@@ -69,21 +108,30 @@ export const EditAccommodationExpensesDrawer = () => {
           label="Payment Amount"
           fieldId="paymentAmount"
           renderField={() => (
-            <CurrencyField id="paymentAmount" name="paymentAmount" control={methods.control} decimalScale={2} />
+            <CurrencyField id="paymentAmount" name="paymentAmount" control={control} decimalScale={2} />
           )}
         />
 
         <FieldWrapper
           label="Payment Frequency"
           fieldId="paymentFrequency"
-          renderField={() => (
-            <Select inputProps={{ id: 'paymentFrequency' }}>
-              {expensesFrequencyOptions.map((option) => (
-                <MenuItem key={option.value} value={option.value}>
-                  {option.label}
-                </MenuItem>
-              ))}
-            </Select>
+          renderField={(error) => (
+            <Controller
+              control={control}
+              name={'paymentFrequency'}
+              render={({ field: { ref, onChange, value, ...field } }) => (
+                <Autocomplete
+                  id={'paymentFrequency'}
+                  onChange={(_, data) => {
+                    onChange(data?.value);
+                  }}
+                  value={expensesFrequencyOptions.find((o) => o.value === value) ?? null}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  options={expensesFrequencyOptions}
+                  renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                />
+              )}
+            />
           )}
         />
       </Stack>

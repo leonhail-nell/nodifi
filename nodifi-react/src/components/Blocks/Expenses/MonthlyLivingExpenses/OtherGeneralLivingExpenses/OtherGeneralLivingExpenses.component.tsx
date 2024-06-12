@@ -13,7 +13,7 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
     'otherGeneralLiving.clothingAndPersonalCare',
     'otherGeneralLiving.medicalAndHealth',
     'otherGeneralLiving.recreationAndEntertainment',
-    'otherGeneralLiving.holidayAndTravel',
+    'otherGeneralLiving.holidaysAndTravel',
     'otherGeneralLiving.gambling',
     'otherGeneralLiving.publicTransportAndParking',
     'otherGeneralLiving.petCare',
@@ -57,8 +57,8 @@ export const OtherGeneralLivingExpenses = ({ headerTotal, footerTotal, ...rest }
 
       <ExpenseItem
         title={'Holiday and Travel'}
-        name={'otherGeneralLiving.holidayAndTravel'}
-        value={getValues('otherGeneralLiving.holidayAndTravel')}
+        name={'otherGeneralLiving.holidaysAndTravel'}
+        value={getValues('otherGeneralLiving.holidaysAndTravel')}
         {...rest}
       />
 

@@ -1,0 +1,12 @@
+import { NodifiEnumValuesFrequency } from '@/types/enums';
+import { removeNonNumeric } from '@/utils';
+import z from 'zod';
+
+export const editAccommodationExpensesFormSchema = z.object({
+  kind: z.string().nullable(),
+  paymentAmount: z.string().transform(removeNonNumeric),
+  paymentFrequency: z.nativeEnum(NodifiEnumValuesFrequency).nullable(),
+  people: z.array(z.string()),
+});
+
+export type EditAccommodationExpensesFormSchemaType = z.infer<typeof editAccommodationExpensesFormSchema>;

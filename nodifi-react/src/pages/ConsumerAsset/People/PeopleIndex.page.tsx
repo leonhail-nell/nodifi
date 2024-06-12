@@ -148,7 +148,7 @@ export const PeopleIndex = () => {
       },
     },
     ...(person.isSuccess ? { values: person.data } : {}),
-    mode: 'onChange',
+    mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
   const { handleSubmit, getValues } = methods;

@@ -1,9 +1,8 @@
-import { FieldWrapper, LayoutGrid } from '@/components';
+import { DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
 import { IdInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesState } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 export const DriversLicenceIdInformation = () => {
   const {
@@ -35,22 +34,12 @@ export const DriversLicenceIdInformation = () => {
           error={!!errors.idInformation?.driversLicence?.expiryDate}
           errorMessage={errors.idInformation?.driversLicence?.expiryDate?.message}
           renderField={(error) => (
-            <Controller
+            <DatePickerField
+              id={'expiryDate'}
               control={control}
-              name="idInformation.driversLicence.expiryDate"
-              render={({ field: { value, onChange, ...field } }) => (
-                <DesktopDatePicker
-                  format={DateFormat.DAY_MONTH_YEAR}
-                  value={value ?? null}
-                  onChange={(value) => {
-                    onChange(value);
-                  }}
-                  {...field}
-                  slotProps={{
-                    textField: { error, id: 'expiryDate' },
-                  }}
-                />
-              )}
+              name={'idInformation.driversLicence.expiryDate'}
+              format={DateFormat.DAY_MONTH_YEAR}
+              error={error}
             />
           )}
         />

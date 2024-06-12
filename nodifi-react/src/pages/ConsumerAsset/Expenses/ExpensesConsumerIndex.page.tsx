@@ -8,6 +8,7 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
+import { useApplicants } from '@/hooks';
 import { ExpensesSchemaType } from '@/schemas';
 import { formatCurrency } from '@/utils';
 import { Stack, Typography } from '@mui/material';
@@ -26,14 +27,14 @@ export const ExpensesConsumerIndex = () => {
         ownerOccupiedCouncilRates: '',
         investmentPropertyMaintenance: '',
         investmentPropertyCouncilRates: '',
-        corporateStrataAndLandTax: '',
+        bodyCorporateStrataLandTax: '',
       },
       utilitiesAndCommunications: {
         electricity: '',
         gas: '',
         water: '',
         phoneAndInternet: '',
-        payTVandSteamingServices: '',
+        payTvAndStreamingServices: '',
       },
       insurances: {
         homeAndContentsInsurance: '',
@@ -62,7 +63,7 @@ export const ExpensesConsumerIndex = () => {
         clothingAndPersonalCare: '',
         medicalAndHealth: '',
         recreationAndEntertainment: '',
-        holidayAndTravel: '',
+        holidaysAndTravel: '',
         gambling: '',
         publicTransportAndParking: '',
         petCare: '',
@@ -73,6 +74,7 @@ export const ExpensesConsumerIndex = () => {
   });
   const { application } = useParams();
   const navigate = useNavigate();
+  const { data: applicants } = useApplicants(application, { useErrorBoundary: true });
 
   const values = methods.watch([
     'propertyExpenses',
@@ -106,7 +108,7 @@ export const ExpensesConsumerIndex = () => {
         <PageTitle title="Monthly Household Living Expenses" />
       </PageHeader>
 
-      <EditAccommodationExpensesDrawer />
+      <EditAccommodationExpensesDrawer applicants={applicants} />
 
       <PageContent>
         <FormProvider {...methods}>

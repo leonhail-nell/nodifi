@@ -13,7 +13,7 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
     'utilitiesAndCommunications.gas',
     'utilitiesAndCommunications.water',
     'utilitiesAndCommunications.phoneAndInternet',
-    'utilitiesAndCommunications.payTVandSteamingServices',
+    'utilitiesAndCommunications.payTvAndStreamingServices',
   ]);
 
   const total = useMemo(() => totalExpenses(expenseValues), [expenseValues]);
@@ -52,8 +52,8 @@ export const UtilitiesAndCommunicationExpenses = ({ headerTotal, footerTotal, ..
 
       <ExpenseItem
         title={'Pay TV and Streaming Services'}
-        name={'utilitiesAndCommunications.payTVandSteamingServices'}
-        value={getValues('utilitiesAndCommunications.payTVandSteamingServices')}
+        name={'utilitiesAndCommunications.payTvAndStreamingServices'}
+        value={getValues('utilitiesAndCommunications.payTvAndStreamingServices')}
         {...rest}
       />
 

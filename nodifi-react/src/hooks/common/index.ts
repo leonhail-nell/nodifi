@@ -21,7 +21,6 @@ export * from './useDocuments';
 export * from './useDownloadBlob';
 export * from './useEmbed';
 export * from './useEquifaxProducts';
-export * from './useExpenses';
 export * from './useFeatureAccess';
 export * from './useGlassesGuide';
 export * from './useLayoutContext';

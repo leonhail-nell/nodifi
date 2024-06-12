@@ -1,28 +1,33 @@
 import { BaseDialog } from '@/index';
-import { Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { Stack, Typography } from '@mui/material';
 import { useBlocker } from 'react-router-dom';
 
 export interface UnsavedChangesDialogProps {
-  isDirty: boolean;
+  onNavigate?: () => void;
+  shouldBlock: boolean | (() => boolean);
 }
 
-export const UnsavedChangesDialog = ({ isDirty }: UnsavedChangesDialogProps) => {
-  const [navigateDialogOpen, setNavigateDialogOpen] = useState(false);
+export const UnsavedChangesDialog = ({ onNavigate, shouldBlock }: UnsavedChangesDialogProps) => {
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => {
+    const navigateBlocked =
+      typeof shouldBlock === 'function'
+        ? shouldBlock() && currentLocation.pathname !== nextLocation.pathname
+        : shouldBlock && currentLocation.pathname !== nextLocation.pathname;
 
-  const handleNavigation = useCallback(() => {
-    setNavigateDialogOpen(isDirty);
-    return isDirty;
-  }, [isDirty]);
+    if (!navigateBlocked) {
+      onNavigate?.();
+    }
 
-  const blockNavigation = useBlocker(handleNavigation);
+    return navigateBlocked;
+  });
 
   return (
     <BaseDialog
       title={'Unsaved Changes'}
+      open={blocker.state === 'blocked'}
       primaryAction={{
-        text: 'Leave Page',
-        onClick: () => blockNavigation?.proceed?.(),
+        text: 'Discard & Continue',
+        onClick: () => blocker.proceed?.(),
         buttonProps: {
           variant: 'text',
           color: 'error',
@@ -30,18 +35,19 @@ export const UnsavedChangesDialog = ({ isDirty }: UnsavedChangesDialogProps) => 
       }}
       secondaryAction={{
         text: 'Stay On Page',
-        onClick: () => setNavigateDialogOpen(false),
+        onClick: () => blocker.reset?.(),
         buttonProps: {
           variant: 'text',
           color: 'primary',
         },
       }}
-      open={navigateDialogOpen}
-      onClose={() => setNavigateDialogOpen(false)}
+      onClose={() => blocker.reset?.()}
     >
-      <Typography>
-        There are changes which have not been saved. If you leave this page these changes will be lost.
-      </Typography>
+      <Stack spacing={2}>
+        <Typography>There are validation errors.</Typography>
+
+        <Typography>If you leave this page your changes will not be saved.</Typography>
+      </Stack>
     </BaseDialog>
   );
 };

@@ -11,26 +11,27 @@ import {
   PageTitle,
   PropertyExpenses,
   Steps,
+  UnsavedChangesDialog,
   UtilitiesAndCommunicationExpenses,
   VehicleRunningCostExpenses,
 } from '@/components';
-import { useStepper } from '@/hooks';
-import { ExpensesSchemaType } from '@/schemas';
+import { useEditMonthlyLivingExpenses, useMonthlyLivingExpenses, useStepper } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { ExpensesSchemaType, expensesSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 type Step = {
-  isValid: () => boolean | Promise<boolean | undefined> | void;
-  back?: () => void;
+  stepName: ExpensesWizardStepsType;
   subtitle: string;
-  onNext?: () => void;
-  nextLabel?: string;
 };
 
 export const ExpensesWizardSteps = {
   propertyExpenses: 'propertyExpenses',
-  utilityAndCommunications: 'utilityAndCommunications',
+  utilitiesAndCommunications: 'utilitiesAndCommunications',
   insurances: 'insurances',
   education: 'education',
   vehicleRunningCosts: 'vehicleRunningCosts',
@@ -44,21 +45,31 @@ export type ExpensesWizardStepper = {
 };
 
 export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => {
+  const { application } = useParams();
+  const { data, isSuccess } = useMonthlyLivingExpenses(application);
+  const { mutate: editMonthlyLivingExpenses, isLoading: isMutationLoading } = useEditMonthlyLivingExpenses({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
+  });
+  const navigate = useNavigate();
+  const { addNotification } = useNotifications();
+
   const methods = useForm<ExpensesSchemaType>({
     defaultValues: {
+      total: '',
       propertyExpenses: {
         ownerOccupiedPropertyMaintenance: '',
         ownerOccupiedCouncilRates: '',
         investmentPropertyMaintenance: '',
         investmentPropertyCouncilRates: '',
-        corporateStrataAndLandTax: '',
+        bodyCorporateStrataLandTax: '',
       },
       utilitiesAndCommunications: {
         electricity: '',
         gas: '',
         water: '',
         phoneAndInternet: '',
-        payTVandSteamingServices: '',
+        payTvAndStreamingServices: '',
       },
       insurances: {
         homeAndContentsInsurance: '',
@@ -87,7 +98,7 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
         clothingAndPersonalCare: '',
         medicalAndHealth: '',
         recreationAndEntertainment: '',
-        holidayAndTravel: '',
+        holidaysAndTravel: '',
         gambling: '',
         publicTransportAndParking: '',
         petCare: '',
@@ -95,54 +106,86 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
         otherGeneralLiving: '',
       },
     },
+    resolver: zodResolver(expensesSchema),
+    mode: 'onBlur',
+    ...(isSuccess && { values: data }),
   });
+  const {
+    handleSubmit,
+    formState: { isDirty, isValid },
+  } = methods;
+
   const stepper = useStepper<ExpensesWizardStepper>({
     propertyExpenses: {
-      isValid: () => true,
+      stepName: ExpensesWizardSteps.propertyExpenses,
       subtitle: 'Property Expenses',
-      back: () => true,
     },
-    utilityAndCommunications: {
-      isValid: () => true,
+    utilitiesAndCommunications: {
+      stepName: ExpensesWizardSteps.utilitiesAndCommunications,
       subtitle: 'Utilities & Communications',
-      back: () => true,
     },
     insurances: {
-      back: () => {},
+      stepName: ExpensesWizardSteps.insurances,
       subtitle: 'Insurances',
-      isValid: () => true,
     },
     education: {
+      stepName: ExpensesWizardSteps.education,
       subtitle: 'Education',
-      isValid: () => true,
     },
     vehicleRunningCosts: {
+      stepName: ExpensesWizardSteps.vehicleRunningCosts,
       subtitle: 'Vehicle Running Costs',
-      isValid: () => true,
     },
     otherGeneralLiving: {
+      stepName: ExpensesWizardSteps.otherGeneralLiving,
       subtitle: 'Other General Living',
-      isValid: () => true,
     },
   });
-  const navigator = useNavigate();
-  const { application } = useParams();
 
-  const handleNavigateBack = () => {
-    if (stepper.isFirst) {
-      const route = consumer ? `/expenses/${application}/consumer` : `/expenses/${application}`;
-
-      navigator(route);
+  const handleNextStep = useCallback(() => {
+    if (stepper.isLast) {
+      navigate('../');
 
       return;
     }
-    stepper.goToPrevious();
-  };
+
+    stepper.goToNext();
+  }, [navigate, stepper]);
+
+  const handleNext = useCallback(async () => {
+    if (!application) return;
+
+    if (!isDirty) {
+      return handleNextStep();
+    }
+
+    handleSubmit(
+      (data) =>
+        editMonthlyLivingExpenses(
+          { application, data },
+          {
+            onSuccess: handleNextStep,
+          }
+        ),
+      (errors) => console.warn('Form Errors:', errors)
+    )();
+  }, [application, editMonthlyLivingExpenses, handleNextStep, handleSubmit, isDirty]);
+
+  const handleSave = useCallback(() => {
+    if (!application) return;
+
+    if (isDirty) {
+      handleSubmit(
+        (data) => editMonthlyLivingExpenses({ application, data }),
+        (errors) => console.warn('Form Errors:', errors)
+      )();
+    }
+  }, [application, editMonthlyLivingExpenses, handleSubmit, isDirty]);
 
   return (
-    <PageContainer size={consumer ? 'md' : 'lg'}>
+    <PageContainer size={consumer ? 'md' : 'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <NavigationBack buttonProps={{ onClick: handleNavigateBack }} />
+        <NavigationBack buttonProps={{ onClick: () => navigate('../') }} />
 
         <PageTitle
           title="Living Expenses"
@@ -150,6 +193,8 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
           subaction={<Steps index={stepper.index} steps={6} />}
         />
       </PageHeader>
+
+      <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
       <PageContent>
         <Stack spacing={3}>
@@ -162,12 +207,14 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
           <Box>
             {!consumer && <ExpenseHeading title={'Type'} value={'Monthly Total'} background />}
             <FormProvider {...methods}>
-              {stepper.isCurrent('propertyExpenses') && <PropertyExpenses footerTotal />}
-              {stepper.isCurrent('utilityAndCommunications') && <UtilitiesAndCommunicationExpenses footerTotal />}
-              {stepper.isCurrent('insurances') && <InsuranceExpenses footerTotal />}
-              {stepper.isCurrent('education') && <EducationExpenses footerTotal />}
-              {stepper.isCurrent('vehicleRunningCosts') && <VehicleRunningCostExpenses footerTotal />}
-              {stepper.isCurrent('otherGeneralLiving') && <OtherGeneralLivingExpenses footerTotal />}
+              {stepper.isCurrent(ExpensesWizardSteps.propertyExpenses) && <PropertyExpenses footerTotal />}
+              {stepper.isCurrent(ExpensesWizardSteps.utilitiesAndCommunications) && (
+                <UtilitiesAndCommunicationExpenses footerTotal />
+              )}
+              {stepper.isCurrent(ExpensesWizardSteps.insurances) && <InsuranceExpenses footerTotal />}
+              {stepper.isCurrent(ExpensesWizardSteps.education) && <EducationExpenses footerTotal />}
+              {stepper.isCurrent(ExpensesWizardSteps.vehicleRunningCosts) && <VehicleRunningCostExpenses footerTotal />}
+              {stepper.isCurrent(ExpensesWizardSteps.otherGeneralLiving) && <OtherGeneralLivingExpenses footerTotal />}
             </FormProvider>
           </Box>
         </Stack>
@@ -175,8 +222,11 @@ export const ExpensesWizard = ({ consumer = false }: { consumer?: boolean }) => 
 
       <PageActions
         primaryAction={{
-          text: stepper.current.nextLabel ?? 'Next',
-          onClick: () => stepper.goToNext(),
+          text: 'Next',
+          onClick: handleNext,
+          buttonProps: {
+            loading: isMutationLoading,
+          },
         }}
         {...(!stepper.isFirst && {
           tertiaryAction: {

@@ -2,6 +2,7 @@ import {
   AddPersonConsumer,
   AssetsAndLiabilitiesIndex,
   ExpensesIndex,
+  ExpensesWizard,
   IncomeIndex,
   IncomeLayout,
   PeopleIndex,
@@ -57,7 +58,16 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
     },
     {
       path: 'expenses',
-      element: <ExpensesIndex />,
+      children: [
+        {
+          index: true,
+          element: <ExpensesIndex />,
+        },
+        {
+          path: 'edit',
+          element: <ExpensesWizard />,
+        },
+      ],
     },
     {
       path: 'references',

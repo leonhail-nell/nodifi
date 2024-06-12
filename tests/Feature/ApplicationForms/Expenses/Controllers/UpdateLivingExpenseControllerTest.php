@@ -7,7 +7,6 @@ use App\Enums\LivingExpenseType;
 use App\Models\Application\Application;
 use App\Models\Application\Expense;
 use App\Models\Application\LivingExpense;
-use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
@@ -34,7 +33,6 @@ it('updates all the living expenses when they dont exist', function () {
     patchJson(
         uri: route('api.v2.applications.forms.expenses.living.update', [
             'application' => $this->application->guid,
-            'expense' => $this->expense->id,
         ]),
         data: [
             'ownerOccupiedPropertyMaintenance' => '12345.67',
@@ -132,7 +130,6 @@ it('updates a living expenses when it exists', function () {
     patchJson(
         uri: route('api.v2.applications.forms.expenses.living.update', [
             'application' => $this->application->guid,
-            'expense' => $this->expense->id,
         ]),
         data: [
             'ownerOccupiedPropertyMaintenance' => '12345.67',
@@ -154,10 +151,9 @@ it('validates the payload', function () {
     patchJson(
         uri: route('api.v2.applications.forms.expenses.living.update', [
             'application' => $this->application->guid,
-            'expense' => $this->expense->id,
         ]),
         data: [
-            'ownerOccupiedPropertyMaintenance' => null,
+            'ownerOccupiedPropertyMaintenance' => 'not-a-number',
             'ownerOccupiedCouncilRates' => 'null',
             'investmentPropertyMaintenance' => 'not-a-number',
             'investmentPropertyCouncilRates' => '-1',
@@ -236,37 +232,61 @@ it('validates the payload', function () {
         );
 });
 
-it('doesnt update expenses that arent living expenses', function () {
-    $this->expense->update([
-        'kind_id' => Kinds\Expense::mortgageOwnerOccupied()->value,
-    ]);
+it('allows updates with null and empty strings', function () {
+    patchJson(
+        uri: route('api.v2.applications.forms.expenses.living.update', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'gas' => '200',
+            'electricity' => '200',
+        ])
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response)->toHaveDataStructure(LivingExpenseData::class);
+
+            expect($response->json())
+                ->electricity->value->toBe('200.00')
+                ->gas->value->toBe('200.00');
+        });
 
     patchJson(
         uri: route('api.v2.applications.forms.expenses.living.update', [
             'application' => $this->application->guid,
-            'expense' => $this->expense->id,
         ]),
-    )
-        ->assertBadRequest()
-        ->assertValidationFields(
-            'expense'
-        );
+        data: [
+            'gas' => '',
+            'electricity' => null,
+        ])
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response)->toHaveDataStructure(LivingExpenseData::class);
 
-    expect($this->expense->refresh()->livingExpenses)->toBeEmpty();
+            expect($response->json())
+                ->electricity->value->toBe('0.00')
+                ->gas->value->toBe('0.00');
+        });
 });
 
-it('updates expenses with null kinds', function () {
-    $this->expense->update([
-        'kind_id' => null,
+it('creates and updates expense if one does not exist', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $this->actor = $this->resolveActor('user'),
     ]);
 
     patchJson(
         uri: route('api.v2.applications.forms.expenses.living.update', [
-            'application' => $this->application->guid,
-            'expense' => $this->expense->id,
+            'application' => $application->guid,
         ]),
-    )
-        ->assertOk();
+        data: [
+            'phoneAndInternet' => '200',
+        ])
+        ->assertOk()
+        ->tap(function (TestResponse $response) {
+            expect($response)->toHaveDataStructure(LivingExpenseData::class);
 
-    expect($this->expense->refresh()->kind_id)->toBe(Kinds\Expense::livingExpenses()->value);
+            expect($response->json())
+                ->phoneAndInternet->value->toBe('200.00');
+        });
+
+    expect($application->expenses->first->isLivingExpense()->livingExpenses)->toHaveCount(1);
 });

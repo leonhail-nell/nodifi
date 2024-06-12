@@ -121,7 +121,6 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.driversLicence.expiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d', $now),
             ],
             'idInformation.driversLicence.state' => [
                 'nullable',
@@ -140,12 +139,10 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.medicare.expiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d', $now),
             ],
             'idInformation.medicare.cardPosition' => [
                 'nullable',
-                'integer',
-                'max:6',
+                'numeric',
             ],
             'idInformation.medicare.cardType' => [
                 'nullable',
@@ -163,11 +160,11 @@ class UpdatePersonRequest extends FormRequest implements HasOpenApiSchema
             'idInformation.passport.issueDate' => [
                 'nullable',
                 'date',
+                'before:'.date('Y-m-d', $now),
             ],
             'idInformation.passport.expiryDate' => [
                 'nullable',
                 'date',
-                'after:'.date('Y-m-d', $now),
             ],
             'idInformation.proofOfAge.number' => [
                 'nullable',

@@ -1,9 +1,8 @@
-import { FieldWrapper, LayoutGrid } from '@/components';
+import { DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
 import { IdInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesCountry } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 export const PassportIdInformation = () => {
   const {
@@ -62,23 +61,13 @@ export const PassportIdInformation = () => {
           error={!!errors.idInformation?.passport?.issueDate}
           errorMessage={errors.idInformation?.passport?.issueDate?.message}
           renderField={(error) => (
-            <Controller
+            <DatePickerField
+              id={'passportIssueDate'}
               control={control}
-              name="idInformation.passport.issueDate"
-              render={({ field: { value, onChange, ...field } }) => (
-                <DesktopDatePicker
-                  format={DateFormat.DAY_MONTH_YEAR}
-                  value={value ?? null}
-                  onChange={(value) => {
-                    onChange(value);
-                  }}
-                  maxDate={new Date()}
-                  {...field}
-                  slotProps={{
-                    textField: { error, id: 'passportIssueDate' },
-                  }}
-                />
-              )}
+              name={'idInformation.passport.issueDate'}
+              format={DateFormat.DAY_MONTH_YEAR}
+              maxDate={new Date()}
+              error={error}
             />
           )}
         />
@@ -89,23 +78,13 @@ export const PassportIdInformation = () => {
           error={!!errors.idInformation?.passport?.expiryDate}
           errorMessage={errors.idInformation?.passport?.expiryDate?.message}
           renderField={(error) => (
-            <Controller
+            <DatePickerField
+              id={'passportExpiryDate'}
               control={control}
-              name="idInformation.passport.expiryDate"
-              render={({ field: { value, onChange, ...field } }) => (
-                <DesktopDatePicker
-                  format={DateFormat.DAY_MONTH_YEAR}
-                  value={value ?? null}
-                  onChange={(value) => {
-                    onChange(value);
-                  }}
-                  minDate={passportIssueDate}
-                  {...field}
-                  slotProps={{
-                    textField: { error, id: 'passportExpiryDate' },
-                  }}
-                />
-              )}
+              name={'idInformation.passport.expiryDate'}
+              format={DateFormat.DAY_MONTH_YEAR}
+              minDate={passportIssueDate}
+              error={error}
             />
           )}
         />
