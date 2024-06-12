@@ -39,3 +39,15 @@ variable "datadog_api_key" {
   description = "The DataDog API key"
   sensitive   = true
 }
+
+variable "onepassword_connect_credentials_base64" {
+  type        = string
+  description = "The 1password Connect server credentials as base64"
+  sensitive   = true
+}
+
+variable "onepassword_operator_token" {
+  type        = string
+  description = "The token 1Password Connect server access"
+  sensitive   = true
+}

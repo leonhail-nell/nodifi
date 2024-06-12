@@ -54,7 +54,7 @@ jobs:
           role-skip-session-tagging: true
       - run: aws eks update-kubeconfig --region ap-southeast-2 --name ${{ inputs.cluster-name }}
       - run: |
-          helm upgrade --install nodifi-data ${{ inputs.chart }} \
+          helm upgrade --install --debug nodifi-data ${{ inputs.chart }} \
             --create-namespace -n ${{ inputs.namespace }} \
             --set-string tag=${{ inputs.tag }} \
             --set-string domain=${{ inputs.domain }}

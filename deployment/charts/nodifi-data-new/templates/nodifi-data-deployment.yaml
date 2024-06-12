@@ -39,8 +39,6 @@ spec:
               path: /up
               port: http
           envFrom:
-            - configMapRef:
-                name: {{ .Chart.Name }}
             - secretRef:
                 name: {{ .Chart.Name }}
           env:

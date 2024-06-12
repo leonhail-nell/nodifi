@@ -6,30 +6,15 @@
   "properties": {
     "tag": {
       "description": "The tag of the image to deploy.",
-      "type": "string"
+      "type": ["string", "null"]
     },
     "release": {
       "description": "The name of the release, this will create a namespace matching the name and provision instances inside",
-      "type": "string"
+      "type": ["string", "null"]
     },
     "domain": {
       "description": "The root domain under which instances are hosted e.g. dev.nodifi.cloud",
-      "type": "string",
-      "default": "dev.nodifi.cloud"
-    },
-    "nodifi": {
-      "description": "Parameters that control the `nodifi-data` deployment",
-      "properties": {
-        "replicas": {
-          "description": "The number of replicas to run of `nodifi-data`",
-          "type": "number",
-          "default": 1
-        },
-        "config": {
-          "description": "ENV vars that will be created inside the ConfigMap",
-          "type": "object"
-        }
-      }
+      "type": ["string", "null"]
     },
     "review": {
       "description": "Used to determine if this is a review instance of `nodifi-data`",
@@ -46,11 +31,80 @@
           "default": 480
         }
       }
+    },
+    "nodifi": {
+      "description": "Parameters that control the `nodifi-data` deployment",
+      "type": "object",
+      "properties": {
+        "replicas": {
+          "description": "The number of replicas to run of `nodifi-data`",
+          "type": "number",
+          "default": 1
+        },
+        "secrets": {
+          "description": "Config relating to secret management",
+          "type": "object",
+          "properties": {
+            "vault": {
+              "description": "The 1password vault that contains the item",
+              "type": ["string", "null"]
+            },
+            "items": {
+              "description": "The 1password items",
+              "type": "object",
+              "properties": {
+                "env": {
+                  "description": "The 1password item that lists the env values",
+                  "type": ["string", "null"]
+                },
+                "github": {
+                  "description": "The 1password item that lists the github token",
+                  "type": ["string", "null"]
+                }
+              },
+              "required": [
+                "env",
+                "github"
+              ]
+            }
+          },
+          "required": [
+            "vault",
+            "items"
+          ]
+        },
+        "tenants": {
+          "description": "A list of all the tenants to create Istio VirtualService hosts for",
+          "type": "array"
+        },
+        "datadog": {
+          "description": "DataDog configuration options",
+          "type": "object",
+          "properties": {
+            "agentHost": {
+              "description": "Where to send APM traces",
+              "type": ["string", "null"]
+            },
+            "service": {
+              "description": "What to set the `service` to in DataDog for logs/traces that are exported from this container",
+              "type": ["string", "null"]
+            },
+            "version": {
+              "description": "What to set the `version` to in DataDog for logs/traces that are exported from this container",
+              "type": ["string", "null"]
+            }
+          }
+        }
+      },
+      "required": [
+        "secrets"
+      ]
     }
   },
   "required": [
     "tag",
     "release",
-    "domain"
+    "domain",
+    "nodifi"
   ]
 }

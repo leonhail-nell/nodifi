@@ -5,7 +5,7 @@ tag: latest
 release: ''
 
 # the root domain under which instances are hosted e.g. dev.nodifi.cloud
-domain: 'dev.nodifi.cloud'
+domain: dev.nodifi.cloud
 
 # determine if this is a review instance of `nodifi-data`
 review:
@@ -16,6 +16,12 @@ review:
 nodifi:
   # the number of instances of `nodifi-data` pods to run
   replicas: 1
+
+  secrets:
+    vault: 'Web - Development'
+    items:
+      env: 'Kubernetes - Development - nodifi-data - nodifi-data-*'
+      github: 'Kubernetes - Development - ghcr - nodifi-data-*'
 
   tenants:
     - nodifi
@@ -32,106 +38,3 @@ nodifi:
     agentHost:
     service:
     version:
-
-  configMap:
-    APP_DEBUG: "true"
-    APP_ENV: review
-    APP_NAME: dat
-    APP_URL: http://localhost/
-    ABR_API_AUTH_GUID: 02b4f5c6-58e8-4f5a-866a-dd2e598e1474
-    ABR_API_BASE_URL: https://abr.business.gov.au/abrxmlsearch/AbrXmlSearch.asmx
-    AWS_BUCKET: nodifi-dev-assets
-    AWS_DEFAULT_REGION: ap-southeast-2
-    AWS_USE_PATH_STYLE_ENDPOINT: "true"
-    BITS_EPOCH: "2017-06-15"
-    BOX_APP_USER_ID: "2436439530"
-    BOX_APP_USER_NAME: mary.tapar@positivelendingsolutions.com.au
-    BOX_AU_CLIENT_ID: pb0tihco1o38wu26497kzqga7pga9d33
-    BOX_ENTERPRISE_ID: "27019233"
-    BOX_FOLDER_ID: "145279773003"
-    BOX_FOLDER_ITEM_LIMIT: "2000"
-    BOX_PUBLIC_KEY_ID: z31i2a49
-    BROKER_BIBLE_COMMERCIAL_FACILITY_HEALTH_ALLIED: "1218782122"
-    BROKER_BIBLE_COMMERCIAL_FACILITY_HEALTH_MEDICAL: "216731384"
-    BROKER_BIBLE_COMMERCIAL_FACILITY_HEALTH_PHARMACY: "492112286"
-    BROKER_BIBLE_COMMERCIAL_FACILITY_HEALTH_SPECIALIST: "886464078"
-    BROKER_BIBLE_COMMERCIAL_LOW_DOC_SHEET: "791931757"
-    BROKER_BIBLE_COMMERCIAL_SECURED_SHEET: "1008896120"
-    BROKER_BIBLE_COMMERCIAL_UNSECURED_SHEET: "912757133"
-    BROKER_BIBLE_CONSUMER_OTHER_INCOME_SHEET: "1537895899"
-    BROKER_BIBLE_CONSUMER_SECURED_SHEET: "999742605"
-    BROKER_BIBLE_CONSUMER_UNSECURED_SHEET: "1474328516"
-    BROKER_BIBLE_DOCUMENT_ID: 1DdTYp7FmBdZC3OsgCNnLJXmiW2LX2A70gootKpVBoSU
-    BROKER_BIBLE_GOOGLE_DRIVE_CLIENT_ID: 203490676298-qg0uu2qk977ua7ghi9c13e7d00o6l33g.apps.googleusercontent.com
-    CACHE_DRIVER: array
-    CAPITAL_API_CLIENT_ID: testc.nodifi
-    CAPITAL_API_USER_ID: testc.nodifi
-    CENTRAL_DB_DATABASE: dat_central
-    CENTRAL_DB_PASSWORD: root
-    CENTRAL_DB_USERNAME: root
-    CHROME_PROFILE_PATH: /var/www/html
-    DB_DATABASE: dat_central
-    DB_PASSWORD: root
-    DB_USERNAME: root
-    EQUIFAX_BASE_URL: https://ctaau.apiconnect.equifax.com.au/cta/sys2
-    EQUIFAX_INTERNAL_USERNAME: tUvLpr1rib
-    EQUIFAX_USERNAME: tUvLpr1rib
-    FILESYSTEM_DISK: s3
-    FINANCE_ONE_BROKER_ID: BE-SJOHN
-    FINANCE_ONE_URL: https://sandbox.api.financeone.com.au/api/v1
-    GLASS_GUIDE_API_URL: https://www.eurotaxglasswebservices.com.au/GeneralGGWebService.asmx?WSDL
-    GLASS_GUIDE_API_USERNAME: positivews
-    LOG_CHANNEL: stderr
-    MACQUARIE_URL: https://beta.api.macquarieleasing.io
-    METRO_CLIENT_ID: D4738A89-7466-40F8-A5A4-804BED891078
-    METRO_URL: https://connectstg.metrofin.com.au
-    METRO_USERNAME: nodifibroker01
-    MONEY_PLACE_BROKER_CODE: B01234
-    MONEY_PLACE_PARTNER_CODE: Nodifi
-    MONEY_PLACE_URL: https://qa.api.loanpipe.com.au
-    MONEY3_BROKER_ID: "377342"
-    MONEY3_COMPANY_ID: "373890"
-    MONEY3_COMPANY_NAME: Nodifi
-    MONEY3_URL: https://brokerapi-qa.money3.com.au/api/v1
-    NODE_BINARY_PATH: /usr/bin/node
-    NOWFINANCE_URL: https://nfcapi.staging.nowfinance.com.au/api
-    NPM_BINARY_PATH: /usr/bin/npm
-    PEPPER_BASE_URL: https://api-test.pepper.com.au/uat/v3
-    PEPPER_CLIENT_ID: 55053ae23435439cb7bdb00a841cc7d0
-    PEPPER_LOAN_WRITER: vianca.aquino@positivegroup.com.au
-    PEPPER_MERCHANT: "7536"
-    PLENTI_API_FULLAPP_ENDPOINT: lenderApplication
-    PLENTI_ASSET_PARTNER_ID: 67a9e878-a3bd-47fc-ad2a-8cebf10a875e
-    PLENTI_EMAIL: carol.he+positivelending2@plenti.com.au
-    PLENTI_GET_RATE_ENDPOINT: FinanceQuote/application
-    PLENTI_MODE: development
-    PLENTI_PERSONAL_PARTNER_ID: b17317e3-227f-4902-a801-9dc945298f09
-    PLENTI_URL: https://api.test.plenti.cloud
-    PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome-stable
-    SALESFORCE_API_CLIENT_ID: 3MVG9mywN3hwYEwmdNKTUsph28ItFI7IoO__gokypWW.NY14li82ujfTkqIa5PnDaTeRI32XG9O8KeQERemb.
-    SALESFORCE_API_DISABLED: "true"
-    SALESFORCE_API_LM_ENDPOINT: services/apexrest/LoanMarket/
-    SALESFORCE_API_URL: ${SALESFORCE_URL}/services
-    SALESFORCE_URL: https://test.salesforce.com
-    SALESFORCE_USERNAME: api@positivelendingsolutions.com.au.uat
-    SALESFORCE_WSDL: wsdl/enterprise_uat_04apr2021.xml
-    SESSION_SECURE_COOKIE: "true"
-    SIMPLEKYC_API_BASE_URL: https://sandbox-aus-api.simplekyc.com
-    SIMPLEKYC_API_USERNAME: positivelendingsolutions user
-    SIMPLEKYC_VERIFY_API_BASE_URL: https://api-uat.simplekyc.com/nodifi/verify/v1
-    SIMPLEKYC_VERIFY_API_USERNAME: uat-nodifi purple-uat
-    SOCIETYONE_AGGREGATOR_ID: 924b1756-7850-45ff-b22f-32f279f0fbcf
-    SOCIETYONE_BROKER_ID: 5224e4b1-40de-4b7e-b72e-a6217b5d8bba
-    SOCIETYONE_MODE: development
-    SOCIETYONE_URL: https://uat-partner-api.societyone.com.au
-    SOQL_LOG: "false"
-    TENANT_DATABASE_PREFIX: dat_
-    VITE_WIDGET_DATA_URL: ${APP_URL}
-    VITE_WIDGET_NAME: MyLeadGeneratorAssetWidget
-    WESTPAC_API_CLIENT_ID: testw.nodifi
-    WESTPAC_API_URL: https://gw-partner.uat1.api.westpac.com.au
-    WESTPAC_API_USER_ID: testw.nodifi
-    WISR_PARTNER_COMPANY_ID: 24902aab-ebf9-466c-8c4a-1d2b9f2f222d
-    WISR_PARTNER_ID: 94ac99a5-5f62-4bcf-a447-abdc1f66b0e3
-    WISR_SUBSCRIPTION_KEY: 11ffddbbcc0d4df5ab2ea52614b0729d
-    WISR_URL: https://apis.sandbox.wisr.tech/apply/v2

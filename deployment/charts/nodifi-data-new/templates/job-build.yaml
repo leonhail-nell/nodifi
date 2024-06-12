@@ -22,8 +22,6 @@ spec:
             - /bin/bash
             - /var/www/html/build.sh
           envFrom:
-            - configMapRef:
-                name: {{ .Chart.Name }}
             - secretRef:
                 name: {{ .Chart.Name }}
           env:

@@ -58,6 +58,8 @@ jobs:
           TF_VAR_assets_domain_name: ${{ vars.TF_VAR_assets_domain_name }}
           TF_VAR_domain_zone_id: ${{ vars.TF_VAR_domain_zone_id }}
           TF_VAR_datadog_api_key: ${{ secrets.DATADOG_API_KEY }}
+          TF_VAR_onepassword_connect_credentials_base64: ${{ secrets.TF_VAR_onepassword_connect_credentials_base64 }}
+          TF_VAR_onepassword_operator_token: ${{ secrets.TF_VAR_onepassword_operator_token }}
         run: terraform plan -no-color -input=false
       - uses: actions/github-script@v7
         if: github.event_name == 'pull_request'

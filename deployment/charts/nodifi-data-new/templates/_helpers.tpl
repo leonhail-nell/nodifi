@@ -4,7 +4,7 @@ Common labels for `nodifi-data`
 {{- define "nodifi-data.labels" -}}
 helm.sh/chart: {{ .Chart.Name }}
 {{ include "nodifi-data.selectorLabels" . | trim }}
-app.kubernetes.io/version: {{ .Values.tag }}
+app.kubernetes.io/version: {{ .Values.tag | squote }}
 app.kubernetes.io/component: web
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 app.kubernetes.io/part-of: {{ .Chart.Name }}
