@@ -46,4 +46,7 @@ jobs:
       cluster-name: 'nodifi-staging-eks'
       tag: ${{ needs.get-latest-release.outputs.release }}
       domain: 'stg.nodifi.cloud'
+      secret-vault-id: 'ms4abufhdqv5bpwuqodz3hlj7q'
+      secret-item-env: 'Kubernetes - Staging - nodifi-data - nodifi-data'
+      secret-item-github: 'Kubernetes - Staging - ghcr - nodifi-data'
     secrets: inherit

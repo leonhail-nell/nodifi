@@ -19,6 +19,18 @@ on:
         required: true
         description: The domain to deploy to.
         type: string
+      secret-vault-id:
+        required: true
+        description: The id of the 1Password vault the secret items are stored
+        type: string
+      secret-item-env:
+        required: true
+        description: The name of the 1Password item that contains ENV vars
+        type: string
+      secret-item-github:
+        required: true
+        description: The name of the 1Password item that contains the GitHub docker pull config
+        type: string
       namespace:
         required: false
         description: The Kubernetes namespace to install the Helm release in.
@@ -57,4 +69,7 @@ jobs:
           helm upgrade --install --debug nodifi-data ${{ inputs.chart }} \
             --create-namespace -n ${{ inputs.namespace }} \
             --set-string tag=${{ inputs.tag }} \
-            --set-string domain=${{ inputs.domain }}
+            --set-string domain=${{ inputs.domain }} \
+            --set-string nodifi.secrets.vault=${{ inputs.secret-vault-id }} \
+            --set-string nodifi.secrets.items.env="${{ inputs.secret-item-env }}" \
+            --set-string nodifi.secrets.items.github="${{ inputs.secret-item-github }}"
