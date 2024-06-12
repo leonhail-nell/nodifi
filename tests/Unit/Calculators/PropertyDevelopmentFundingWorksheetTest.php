@@ -81,17 +81,17 @@ it('calculates correct values from input', function () {
         ->propertyTotal->grossRealisableValue->toEqual(Money::make(1600000))
         ->developmentCostsTotal->acquisitionCosts->bankFunding->toEqual(Money::make(75000))
         ->developmentCostsTotal->acquisitionCosts->perUnit->toEqual(Money::make(25000))
-        ->profitCalculations->sellingCosts->toEqual(Money::make(123076.92))
-        ->profitCalculations->netRealisationAmount->toEqual(Money::make(1376923.08))
-        ->profitCalculations->projectProfit->toEqual(Money::make(-223076.92))
+        ->profitCalculations->sellingCosts->toEqual(Money::make(208_000.00))
+        ->profitCalculations->netRealisationAmount->toEqual(Money::make(1_292_000.00))
+        ->profitCalculations->projectProfit->toEqual(Money::make(-308_000.00))
         ->profitCalculations->totalDebt->toEqual(Money::make(1275000))
         ->profitCalculations->totalDevelopmentCostsExcluding->toEqual(Money::make(1600000))
         ->profitCalculations->breakevenSalePrice->toEqual(Money::make(318750))
-        ->profitCalculations->returnOnTDC->toBe(-13.94)
-        ->profitCalculations->returnOnEquity->toBe(-55.77)
+        ->profitCalculations->returnOnTDC->toBe(-19.25)
+        ->profitCalculations->returnOnEquity->toBe(-77.0)
         ->profitCalculations->debtCover->toBe(3.92)
         ->profitCalculations->loanToDevelopmentCostRatio->toBe(79.69)
-        ->profitCalculations->lvr->toBe(92.6);
+        ->profitCalculations->lvr->toBe(98.68);
 });
 
 it('returns zero percentage calculation if divisor would be zero', function () {

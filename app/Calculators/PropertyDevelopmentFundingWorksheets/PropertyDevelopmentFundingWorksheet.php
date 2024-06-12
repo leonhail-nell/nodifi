@@ -131,8 +131,9 @@ class PropertyDevelopmentFundingWorksheet
         $totalDebt = $developmentCosts->bankFunding;
 
         $sellingCosts = $input->sellingPercentage > 0
-            ? $propertiesTotal->grossRealisableValue->dividedBy($input->sellingPercentage)
+            ? $propertiesTotal->grossRealisableValue->dividedBy(100)->multipliedBy($input->sellingPercentage)
             : Money::make(0);
+
         $totalDevelopmentCostsExcluding = $developmentCosts->totalCost->minus($gst->totalCost);
         $netRealisationAmount = $propertiesTotal->grossRealisableValue->minus($sellingCosts->add($gst->totalCost));
 
