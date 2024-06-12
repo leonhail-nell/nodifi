@@ -18,7 +18,7 @@ enum AssetTypeHeavyVehicle: string
 
     case PrimeMover = 'Prime Mover';
 
-    case RigidTruck45t = 'Rigid Truck > 4.5t';
+    case RigidTruck45t = 'Rigid Truck (> 4.5t)';
 
     case TrailerTruck = 'Trailer (truck)';
 }
