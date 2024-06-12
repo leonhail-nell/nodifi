@@ -42,6 +42,18 @@ return [
             'default' => 'b2c-consumer-personal-4',
         ],
 
+        'b2c-consumer-personal-7' => [
+            'default' => 'b2c-consumer-personal-7',
+        ],
+
+        'b2c-consumer-personal-7-people-1' => [
+            'default' => 'b2c-consumer-personal-7-people-1',
+        ],
+
+        'b2c-consumer-personal-7-finances-1' => [
+            'default' => 'b2c-consumer-personal-7-finances-1',
+        ],
+
         'b2c-consumer-asset' => [
             'default' => 'b2c-consumer-asset-4',
         ],

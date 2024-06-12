@@ -865,6 +865,25 @@ class BaseData
             'config' => 'b2c/b2c-consumer-1-finances-1.json',
         ],
 
+        // version 7 flow
+        [
+            'slug' => 'b2c-consumer-personal-7',
+            'description' => 'B2C full application for consumer personal loans.',
+            'config' => 'b2c/b2c-consumer-personal-7.json',
+        ],
+
+        [
+            'slug' => 'b2c-consumer-personal-7-finances-1',
+            'description' => 'B2C full application for consumer personal loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-personal-7-finances-1.json',
+        ],
+
+        [
+            'slug' => 'b2c-consumer-personal-7-people-1',
+            'description' => 'B2C full application for consumer personal loans finances sub flow.',
+            'config' => 'b2c/b2c-consumer-personal-7-people-1.json',
+        ],
+
         // test
 
         [
