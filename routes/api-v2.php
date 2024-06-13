@@ -204,6 +204,7 @@ Route::middleware([
                     Route::get('/', People\GetPeopleController::class)->name('index');
                     Route::post('/', People\CreatePersonController::class)->name('store');
                     Route::get('/applicants', People\GetApplicantsController::class)->name('applicants');
+                    Route::get('/orphaned-people', People\GetOrphanedPeopleController::class)->name('orphaned-people');
                     Route::get('/addresses/{occupancy:id}', People\GetAddressController::class)->name('address');
 
                     Route::get('{person:id}', People\GetPersonController::class)->name('show');
