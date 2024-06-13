@@ -25,10 +25,10 @@ export const IntegrationSettingsSecuredFields: string[] = [
 ] as const;
 
 export const IntegrationSettingsAggregatorOptions = [
-  { label: 'Nodifi', value: 'nodifi' },
-  { label: 'LMG', value: 'lmg' },
-  { label: 'Fast', value: 'fast' },
-  { label: 'Plan', value: 'plan' },
-  { label: 'Choice', value: 'choice' },
-  { label: 'Loan Market', value: 'loanmarket' },
+  { label: 'BNODIFI', value: 'nodifi' },
+  { label: 'BDULMGAF', value: 'lmg' },
+  { label: 'BPLAN', value: 'fast' },
+  { label: 'BCAL', value: 'plan' },
+  { label: 'BFAST', value: 'choice' },
+  { label: 'BLMAL', value: 'byob' },
 ] as const;
