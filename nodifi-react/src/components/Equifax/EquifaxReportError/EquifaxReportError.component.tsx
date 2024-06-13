@@ -8,11 +8,11 @@ export interface EquifaxReportErrorProps extends App.Equifax.Data.Responses.Fail
 
 export const EquifaxReportError = ({ title, message, code, equifaxId, buttonProps }: EquifaxReportErrorProps) => {
   return (
-    <Stack spacing={3} justifyContent="center" alignItems="center" height={'100%'}>
+    <Stack spacing={3} justifyContent="center" alignItems="center" flexGrow={1} alignSelf="center">
       <CancelOutlined color="error" sx={{ fontSize: '44px' }} />
       <Stack alignItems="center">
         <Typography variant="body2">{title}</Typography>
-        <Typography maxWidth={800} textAlign={'center'}>
+        <Typography maxWidth={800} textAlign="center">
           {message}
         </Typography>
       </Stack>

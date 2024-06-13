@@ -28,7 +28,7 @@ export const useEquifaxApplyReport = () => {
   const { client } = useHttpClientContext();
 
   return useMutation({
-    mutationKey: ['applyEquifaxReport'],
+    mutationKey: ['useEquifaxApplyReport'],
     mutationFn: async (data: RunApplyReportResquest) => {
       return client.post<App.Equifax.Data.EquifaxReportData, RunApplyReportResquest>(`equifax/apply`, {
         ...data,

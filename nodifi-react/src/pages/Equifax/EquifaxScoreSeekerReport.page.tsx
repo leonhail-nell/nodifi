@@ -11,31 +11,19 @@ import {
 import { EQUIFAX_DEFAULT_ERROR_CODE, EquifaxTabs } from '@/constants';
 import { useEquifaxGetScoreSeekerReport } from '@/hooks';
 import { EquifaxEnumsStatus } from '@/types/enums';
-import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const EquifaxScoreSeekerReportPage = () => {
-  const [statusRunning, setStatusRunning] = useState(true);
   const params = useParams();
   const navigate = useNavigate();
-  const { data: reportData, isError, isFetching } = useEquifaxGetScoreSeekerReport(params?.id, statusRunning);
-
-  useEffect(() => {
-    if (
-      reportData?.status === EquifaxEnumsStatus.Complete ||
-      reportData?.status === EquifaxEnumsStatus.Failed ||
-      isError
-    ) {
-      setStatusRunning(false);
-    }
-  }, [reportData, setStatusRunning, isError]);
+  const { data: reportData, isError, isFetching } = useEquifaxGetScoreSeekerReport(params?.id);
 
   return (
-    <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack
           label="Equifax Reports"
-          buttonProps={{ onClick: () => navigate(`/equifax`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
+          buttonProps={{ onClick: () => navigate(`../../`, { state: { tab: EquifaxTabs.ReportHistory } }) }}
         />
         <PageTitle title={'Score Seeker Report'} />
       </PageHeader>
@@ -54,7 +42,7 @@ export const EquifaxScoreSeekerReportPage = () => {
               title={reportData?.failure?.title}
               message={reportData?.failure?.message ?? ''}
               code={reportData?.failure?.code ?? EQUIFAX_DEFAULT_ERROR_CODE}
-              buttonProps={{ onClick: () => navigate(`/equifax/score-seeker/${params?.id}/edit`) }}
+              buttonProps={{ onClick: () => navigate(`./edit`) }}
             />
           )}
         </>

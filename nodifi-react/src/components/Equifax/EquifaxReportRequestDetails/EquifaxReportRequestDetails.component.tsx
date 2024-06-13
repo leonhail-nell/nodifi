@@ -6,7 +6,7 @@ import {
   LayoutGridProps,
   ToggleButtonField,
 } from '@/components';
-import { DateFormat, equifaxGenderOptions } from '@/constants';
+import { DateFormat, EquifaxGenderOptions } from '@/constants';
 import { EquifaxReportRequestDetailsSchemaType } from '@/schemas';
 import { EquifaxReportMethodEnum } from '@/types';
 import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
@@ -103,7 +103,7 @@ export const EquifaxReportRequestDetails = ({
             errorMessage={errors.reportRequestDetails?.gender?.message}
             renderField={() => (
               <ToggleButtonField name="reportRequestDetails.gender" control={control}>
-                {equifaxGenderOptions.map((option) => (
+                {EquifaxGenderOptions.map((option) => (
                   <ToggleButton key={option.value} value={option.value}>
                     {option.label}
                   </ToggleButton>

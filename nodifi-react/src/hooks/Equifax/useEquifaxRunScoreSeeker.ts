@@ -30,7 +30,7 @@ export const useEquifaxRunScoreSeeker = () => {
   const { client } = useHttpClientContext();
 
   return useMutation({
-    mutationKey: ['createEquifaxScoreSeeker'],
+    mutationKey: ['useEquifaxRunScoreSeeker'],
     mutationFn: async (data: RunScoreSeekerRequest) => {
       return client.post<App.Equifax.Data.EquifaxReportData, RunScoreSeekerRequest>(`equifax/score-seeker`, {
         ...data,

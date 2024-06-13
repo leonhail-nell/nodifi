@@ -177,4 +177,22 @@ describe('Equifax', () => {
         cy.contains('Retrieving Equifax Commercial Apply Report for Matthew Hunt').should('exist');
       });
   });
+
+  it('it can run ppsr search', () => {
+    enableEquifax();
+    cy.contains('PPSR Search').click();
+
+    cy.get('input[name="numberType"]')
+      .click()
+      .then(() => {
+        cy.contains('MotorVehicleManufacturersNumber').click();
+      });
+    cy.get('input[name="searchTerm"]').type('201110200000613');
+
+    cy.contains('Search PPSR')
+      .click()
+      .then(() => {
+        cy.contains('PPSR Search').should('exist');
+      });
+  });
 });

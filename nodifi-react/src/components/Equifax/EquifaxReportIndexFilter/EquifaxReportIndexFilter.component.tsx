@@ -81,7 +81,11 @@ export const EquifaxReportIndexFilter = ({
               }}
             >
               <MenuItem value={EQUIFAX_FILTER_REPORT_DEFAULT_VALUE}>All Reports</MenuItem>
-              {[EquifaxEnumsReportType.ScoreSeeker, EquifaxEnumsReportType.Apply].map((type) => (
+              {[
+                EquifaxEnumsReportType.ScoreSeeker,
+                EquifaxEnumsReportType.Apply,
+                EquifaxEnumsReportType.PpsrSearch,
+              ].map((type) => (
                 <MenuItem value={type} key={type}>
                   {type}
                 </MenuItem>

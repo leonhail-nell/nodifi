@@ -3,5 +3,7 @@ export * from './EquifaxApplyReport.page';
 export * from './EquifaxCommercialApplyReport.page';
 export * from './EquifaxNewApplyReport.page';
 export * from './EquifaxNewCommercialApplyReport.page';
+export * from './EquifaxNewPPSRReport.page';
 export * from './EquifaxNewScoreSeeker.page';
+export * from './EquifaxPPSRDetails.page';
 export * from './EquifaxScoreSeekerReport.page';

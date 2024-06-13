@@ -5,6 +5,7 @@ import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
 import { Equifax } from './Equifax.component';
 import {
+  equifaxPPSRSearchData,
   equifaxScoreSeekerReport,
   equifaxScoreSeekerReportComplete,
   equifaxScoreSeekerReportError,
@@ -54,6 +55,9 @@ const meta = {
       }),
       http.post('/equifax/apply', () => {
         return HttpResponse.json(equifaxScoreSeekerReport);
+      }),
+      http.post('/equifax/ppsr', () => {
+        return HttpResponse.json(equifaxPPSRSearchData);
       }),
       http.get('/equifax/products', () => {
         return HttpResponse.json(EquifaxProductsData);

@@ -28,6 +28,7 @@ export * from './EditScenario.schema';
 export * from './EditScenarioEntity.schema';
 export * from './Enquiry.schema';
 export * from './EquifaxAddressField.schema';
+export * from './EquifaxPPSRSearch.schema';
 export * from './EquifaxReportRequestDetails.schema';
 export * from './EquifaxReportsApplyOptions.schema';
 export * from './EquifaxReportsScoreSeekerOptions.schema';

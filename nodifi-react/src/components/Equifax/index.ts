@@ -1,5 +1,7 @@
 export * from './EquifaxAddressField';
 export * from './EquifaxEnableIntegrationDrawer';
+export * from './EquifaxPPSRDetails';
+export * from './EquifaxPPSRSearch';
 export * from './EquifaxReportCards';
 export * from './EquifaxReportError';
 export * from './EquifaxReportIndex';

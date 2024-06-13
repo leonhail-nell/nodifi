@@ -38,8 +38,7 @@ export const EquifaxNewScoreSeekerPage = () => {
   const { data: userData, isSuccess: isUserSuccess } = useCurrentUser();
   const navigate = useNavigate();
   const params = useParams();
-  const [scoreSeekerReportFetched, setScoreSeekerReportFetched] = useState(true);
-  const { data: reportData, isFetched } = useEquifaxGetScoreSeekerReport(params?.id, scoreSeekerReportFetched);
+  const { data: reportData, isFetched } = useEquifaxGetScoreSeekerReport(params?.id);
 
   const methods = useForm<EquifaxReportsScoreSeekerOptions & EquifaxReportRequestDetails>({
     resolver: zodResolver(newScoreSeekerReportSchema),
@@ -98,7 +97,6 @@ export const EquifaxNewScoreSeekerPage = () => {
 
   const setFormValues = useCallback(() => {
     if (isFetched && reportData) {
-      setScoreSeekerReportFetched(false);
       setValue('scoreSeekerOptions', {
         reportType: EquifaxEnumsFormRequestScoreSeekerReportType.WhatIf,
         accountTypeCode: reportData.formRequest.accountTypeCode,
@@ -122,7 +120,7 @@ export const EquifaxNewScoreSeekerPage = () => {
         }),
       });
     }
-  }, [reportData, isFetched, setScoreSeekerReportFetched, setValue, getValues]);
+  }, [reportData, isFetched, setValue, getValues]);
 
   useEffect(() => {
     if (params?.id) setFormValues();
@@ -135,7 +133,7 @@ export const EquifaxNewScoreSeekerPage = () => {
   }, [userData, isUserSuccess, navigate]);
 
   return (
-    <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={`${loading ? '' : 'New '}Score Seeker Report`} />

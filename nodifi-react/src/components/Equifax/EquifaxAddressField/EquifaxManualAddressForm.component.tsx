@@ -1,5 +1,5 @@
 import { FieldWrapper, LayoutGridProps, MaskedNumberField } from '@/components';
-import { equifaxCountryCodeOptions, equifaxStateOptions, equifaxStreetTypeOptions } from '@/constants';
+import { EquifaxCountryCodeOptions, EquifaxStateOptions, EquifaxStreetTypeOptions } from '@/constants';
 import { EquifaxAddressFieldFormSchemaType } from '@/schemas';
 import { Autocomplete, Grid, TextField } from '@mui/material';
 import { get } from 'lodash';
@@ -93,9 +93,9 @@ export const EquifaxManualAddressForm = ({
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  value={equifaxStreetTypeOptions.find((o) => o.value === value) ?? null}
+                  value={EquifaxStreetTypeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={equifaxStreetTypeOptions}
+                  options={EquifaxStreetTypeOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}
@@ -130,9 +130,9 @@ export const EquifaxManualAddressForm = ({
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  value={equifaxStateOptions.find((o) => o.value === value) ?? null}
+                  value={EquifaxStateOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={equifaxStateOptions}
+                  options={EquifaxStateOptions}
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />
               )}
@@ -178,9 +178,9 @@ export const EquifaxManualAddressForm = ({
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  value={equifaxCountryCodeOptions.find((o) => o.value === value)}
+                  value={EquifaxCountryCodeOptions.find((o) => o.value === value)}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={equifaxCountryCodeOptions}
+                  options={EquifaxCountryCodeOptions}
                   disableClearable
                   renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                 />

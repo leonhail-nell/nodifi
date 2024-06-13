@@ -3,7 +3,9 @@ import {
   EquifaxCommercialApplyReportPage,
   EquifaxNewApplyReportPage,
   EquifaxNewCommercialApplyReportPage,
+  EquifaxNewPPSRReportPage,
   EquifaxNewScoreSeekerPage,
+  EquifaxPPSRDetailsPage,
   EquifaxPage,
   EquifaxScoreSeekerReportPage,
 } from '@/pages/Equifax';
@@ -29,6 +31,11 @@ export const Equifax = (): ReactElement => {
           <Route index element={<EquifaxNewCommercialApplyReportPage />} />
           <Route path=":id" element={<EquifaxCommercialApplyReportPage />} />
           <Route path=":id/edit" element={<EquifaxNewCommercialApplyReportPage />} />
+        </Route>
+        <Route path="ppsr">
+          <Route index element={<EquifaxNewPPSRReportPage />} />
+          <Route path=":id" element={<EquifaxPPSRDetailsPage />} />
+          <Route path=":id/edit" element={<EquifaxNewPPSRReportPage />} />
         </Route>
       </Route>
     </Routes>

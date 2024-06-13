@@ -1,5 +1,6 @@
 import { useHttpClientContext } from '@/providers';
 import { EquifaxReportRequestDetailsSchemaType, EquifaxReportsApplyOptionsSchemaType } from '@/schemas';
+import { EquifaxEnumsStatus } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
 type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
@@ -8,12 +9,19 @@ type ApplyReportResponse = App.Equifax.Data.EquifaxReportData & {
   };
   formRequest: EquifaxReportsApplyOptionsSchemaType & EquifaxReportRequestDetailsSchemaType;
 };
-export const useEquifaxGetApplyReport = (id?: string, enabled?: boolean) => {
+export const useEquifaxGetApplyReport = (id?: string) => {
   const { client } = useHttpClientContext();
+
   return useQuery<ApplyReportResponse>({
-    queryKey: ['getEquifaxApplyReport'],
+    queryKey: ['useEquifaxGetApplyReport', id],
     queryFn: () => client.get(`equifax/${id}`),
-    refetchInterval: 20000,
-    enabled: !!id && !!enabled,
+    enabled: !!id,
+    refetchInterval: (data) => {
+      if (data && (data.status === EquifaxEnumsStatus.Complete || data.status === EquifaxEnumsStatus.Failed)) {
+        return false;
+      } else {
+        return 20000;
+      }
+    },
   });
 };

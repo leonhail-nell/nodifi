@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, LayoutGridProps } from '@/components';
-import { equifaxCommercialAccountTypeOptions, equifaxConsumerAccountTypeOptions } from '@/constants';
+import { EquifaxCommercialAccountTypeOptions, EquifaxConsumerAccountTypeOptions } from '@/constants';
 import { EquifaxReportsApplyOptionsSchemaType } from '@/schemas';
 import { EquifaxAccountTypeCodeOptionsType } from '@/types';
 import {
@@ -40,8 +40,8 @@ export const EquifaxReportsApplyOptions = ({
   const accountTypeCodeOptions: EquifaxAccountTypeCodeOptionsType[] = useMemo(
     () =>
       permissionType === EquifaxEnumsFormRequestPermissionType.Consumer
-        ? equifaxConsumerAccountTypeOptions
-        : equifaxCommercialAccountTypeOptions,
+        ? EquifaxConsumerAccountTypeOptions
+        : EquifaxCommercialAccountTypeOptions,
     [permissionType]
   );
 

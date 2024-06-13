@@ -1,5 +1,5 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, LayoutGridProps } from '@/components';
-import { equifaxConsumerAccountTypeOptions } from '@/constants';
+import { EquifaxConsumerAccountTypeOptions } from '@/constants';
 import { EquifaxReportsScoreSeekerOptionsSchemaType } from '@/schemas';
 import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import {
@@ -86,9 +86,9 @@ export const EquifaxReportsScoreSeekerOptions = ({
                   onChange={(_, data) => {
                     onChange(data?.value);
                   }}
-                  value={equifaxConsumerAccountTypeOptions.find((o) => o.value === value) ?? null}
+                  value={EquifaxConsumerAccountTypeOptions.find((o) => o.value === value) ?? null}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
-                  options={equifaxConsumerAccountTypeOptions}
+                  options={EquifaxConsumerAccountTypeOptions}
                   renderInput={(params) => (
                     <TextField {...params} error={error} {...field} placeholder="Select" inputRef={ref} />
                   )}

@@ -288,3 +288,34 @@ export const equifaxScoreSeekerReportError = {
     errorCode: 'Error ABC123',
   },
 };
+
+export const equifaxPPSRSearchData = {
+  id: '183814221950590976',
+  fullName: 'Joe Broker',
+  reportType: 'PPSR Search',
+  description: 'Serial: MotorVehicle, MotorVehicleManufacturersNumber, 201110200000613',
+  status: 'Complete',
+  equifaxId: '240522-49B49-00C23',
+  formRequest: {
+    validateVIN: false,
+    searchTerm: '201110200000613',
+    numberType: 'MotorVehicleManufacturersNumber',
+    searchMethod: 'Serial Number',
+    collateralClass: 'MotorVehicle',
+  },
+  links: {
+    pdf: null,
+  },
+  createdAt: '2024-05-22',
+  success: {
+    ppsrAttachments: [
+      {
+        registrationNumber: '',
+        link: 'http://nodifi.dat.test/tenancy/assets/equifax/ppsr/183814221950590976/PPSR Search Certificate 8723695095850001.pdf',
+        fileSize: '182266',
+        description: 'Search Certificate',
+      },
+    ],
+  },
+  failure: null,
+};

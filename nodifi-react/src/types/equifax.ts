@@ -60,3 +60,11 @@ export type EquifaxAccountTypeCodeOptionsType = {
 export type EquifaxReportTypeRouteMapType = {
   [key in TypeOfEquifaxEnumsReportType]: string;
 };
+
+export type PpsrAttachmentsType = {
+  registrationNumber: string;
+  fileName: string;
+  link: string;
+  description: string;
+  fileSize: string;
+};

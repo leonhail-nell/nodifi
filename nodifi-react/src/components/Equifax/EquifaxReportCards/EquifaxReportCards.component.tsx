@@ -30,7 +30,10 @@ export const EquifaxReportCards = ({ canUseEquifax = false }: EquifaxBaseProps) 
           label: products?.[index]?.price?.currency,
         },
       };
-    }).filter((report) => data?.user.userSettings.internal || report.title !== EquifaxEnumsReportType.ScoreSeeker);
+    }).filter(
+      (report) =>
+        (data?.user.userSettings.internal || report.title !== EquifaxEnumsReportType.ScoreSeeker) && !!report.route
+    );
   }, [data?.user.userSettings.internal, isFetched, products]);
 
   return (

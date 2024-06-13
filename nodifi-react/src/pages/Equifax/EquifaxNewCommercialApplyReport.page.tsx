@@ -36,8 +36,7 @@ export const EquifaxNewCommercialApplyReportPage = () => {
   const [requestError, setRequestError] = useState<EquifaxRequestErrorType | null>(null);
   const navigate = useNavigate();
   const params = useParams();
-  const [applyReportFetched, setApplyReportFetched] = useState(true);
-  const { data: reportData, isFetched } = useEquifaxGetApplyReport(params?.id, applyReportFetched);
+  const { data: reportData, isFetched } = useEquifaxGetApplyReport(params?.id);
 
   const methods = useForm<EquifaxReportsApplyOptions & EquifaxReportRequestDetails>({
     resolver: zodResolver(newScoreSeekerReportSchema),
@@ -100,7 +99,6 @@ export const EquifaxNewCommercialApplyReportPage = () => {
 
   const setFormValues = useCallback(() => {
     if (reportData) {
-      setApplyReportFetched(false);
       setValue('reportsApplyOptions', {
         ...getValues('reportsApplyOptions'),
         accountTypeCode: reportData.formRequest.accountTypeCode,
@@ -130,14 +128,14 @@ export const EquifaxNewCommercialApplyReportPage = () => {
         }),
       });
     }
-  }, [reportData, setApplyReportFetched, setValue, getValues]);
+  }, [reportData, setValue, getValues]);
 
   useEffect(() => {
     if (params?.id && isFetched) setFormValues();
   }, [params?.id, isFetched, setFormValues]);
 
   return (
-    <PageContainer sx={{ height: 'calc(100vh - 250px)' }} size={'lg'} disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <NavigationBack label="Equifax Reports" buttonProps={{ onClick: () => navigate(`/equifax`) }} />
         <PageTitle title={`${loading ? '' : 'New '}Equifax Commercial Apply Report`} />

@@ -2,7 +2,7 @@ import { BaseDrawer, EquifaxReportsApplyOptions } from '@/components';
 import { Modal } from '@/constants';
 import { useModal } from '@/hooks';
 import { EquifaxReportsApplyOptionsSchema } from '@/schemas';
-import { EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
+import { EquifaxEnumsFormRequestPermissionType, EquifaxEnumsInterfaceScoreCard } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Typography } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -22,6 +22,7 @@ const meta = {
       const methods = useForm<EquifaxReportsApplyOptions>({
         defaultValues: {
           reportsApplyOptions: {
+            permissionType: EquifaxEnumsFormRequestPermissionType.Consumer,
             accountTypeCode: 'AL',
             scorecardId: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
@@ -63,6 +64,7 @@ export const Drawer: Story = {
       const methods = useForm<EquifaxReportsApplyOptions>({
         defaultValues: {
           reportsApplyOptions: {
+            permissionType: EquifaxEnumsFormRequestPermissionType.Consumer,
             accountTypeCode: 'AL',
             scorecardId: [
               EquifaxEnumsInterfaceScoreCard.OneScore,
