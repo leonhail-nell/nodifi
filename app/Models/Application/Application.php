@@ -45,6 +45,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
+ * @property-read string|null $sms_sender
  * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
  */
 #[ObservedBy(ApplicationObserver::class)]
@@ -494,6 +495,11 @@ class Application extends Model
     public function commissions(): HasMany
     {
         return $this->hasMany(Commission::class);
+    }
+
+    public function smsMessages(): HasMany
+    {
+        return $this->hasMany(SmsMessage::class);
     }
 
     /**
@@ -1318,6 +1324,13 @@ class Application extends Model
         return Attribute::make(
             get: fn () => ApplicationType::tryFromNull($this->applicationType()),
             set: fn ($value) => ApplicationType::tryFromNull($value),
+        );
+    }
+
+    protected function smsSender(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->group?->sms_from_name,
         );
     }
 }

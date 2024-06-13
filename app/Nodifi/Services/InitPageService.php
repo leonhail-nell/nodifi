@@ -133,6 +133,7 @@ class InitPageService extends Service
                 'resource' => 'user-groups',
                 'customType' => 'groups',
                 'excludes' => [
+                    'sms_from_name',
                     'created_at',
                     'updated_at',
                 ],
@@ -141,6 +142,7 @@ class InitPageService extends Service
                 'data' => $groups = Group::all(),
                 'resource' => 'groups',
                 'excludes' => [
+                    'sms_from_name',
                     'created_at',
                     'updated_at',
                 ],

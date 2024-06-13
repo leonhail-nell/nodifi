@@ -29,13 +29,13 @@ export const SmsMessageList = ({ messages = [], loadNextPage, showLoadMoreButton
           There are no more messages.
         </Typography>
       )}
-      {messages.map((sms) => (
-        <Stack key={sms.id} spacing={1}>
+      {messages.map((sms, index) => (
+        <Stack key={index} spacing={1}>
           <SmsContactDetails sms={sms} />
 
           <Stack spacing={1}>
-            {sms.messages.map((message, index) => (
-              <SmsBubble key={index} sms={message} />
+            {sms.messages.map((message) => (
+              <SmsBubble key={message.id} sms={message} />
             ))}
           </Stack>
         </Stack>

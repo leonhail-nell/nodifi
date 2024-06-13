@@ -3,10 +3,16 @@
 namespace App\JsonApi\V1\Groups;
 
 use App\JsonApi\V1\BaseSchema;
+use Illuminate\Support\Arr;
 
 class Schema extends BaseSchema
 {
     protected $resourceType = 'groups';
+
+    public function getAttributes($resource)
+    {
+        return Arr::except(parent::getAttributes($resource), ['sms-from-name']);
+    }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {

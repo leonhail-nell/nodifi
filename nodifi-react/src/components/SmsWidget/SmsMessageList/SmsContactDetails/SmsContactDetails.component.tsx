@@ -7,8 +7,8 @@ export interface SmsContactDetailsProps {
 export const SmsContactDetails = ({ sms }: SmsContactDetailsProps) => {
   return (
     <Stack>
-      <Typography variant={'body2'}>To: {sms.recipient?.name ?? sms.other_recipient}</Typography>
-      <Typography variant={'small'}>From: {sms.senderId}</Typography>
+      <Typography variant={'body2'}>To: {sms.to}</Typography>
+      <Typography variant={'small'}>From: {sms.smsSender}</Typography>
     </Stack>
   );
 };

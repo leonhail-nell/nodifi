@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\SMS\Requests\SendSMSRequest;
+use App\SMS\SaloonRequests\SendSMSRequest;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
 use Tests\TestCase;

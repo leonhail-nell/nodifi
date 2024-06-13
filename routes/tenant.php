@@ -53,6 +53,7 @@ use App\Http\Controllers\Pages\Settings\TwoFactorPageController;
 use App\Http\Controllers\Pages\Settings\UserDefaultGroupController;
 use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\SimpleKycController;
+use App\Http\Controllers\Pages\SmsWidgetController;
 use App\Http\Controllers\Pages\StatementOfPositionController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\Pages\WeightedAverageLeaseExpiryController;
@@ -164,6 +165,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
             Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
             Route::get('v2/applications/{applciation:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
+
+            Route::get('applications/{application:guid}/sms-widget', SmsWidgetController::class)->name('applications.sms-widget');
 
             // Referral Hubs
             Route::get('referral-hubs{path?}', ReferralHubsController::class)->where('path', '.*')->name('referral-hubs');

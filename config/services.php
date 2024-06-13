@@ -264,4 +264,9 @@ return [
     'salesforce_nodificrm' => [
         'canvas_secret' => env('SALESFORCE_NODIFICRM_CANVAS_SECRET'),
     ],
+
+    'smsmagic' => [
+        'polling_attempts' => env('SMSMAGIC_POLLING_ATTEMPTS', 5),
+        'polling_interval' => env('SMSMAGIC_POLLING_INTERVAL', 1000), // milliseconds
+    ],
 ];

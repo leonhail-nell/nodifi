@@ -77,6 +77,9 @@ use App\ReferralHubs\Controllers\GetOwnedReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubController;
 use App\ReferralHubs\Controllers\GetReferralHubsController;
 use App\ReferralHubs\Controllers\ToggleOwnedReferralHubAvailabilityController;
+use App\SMS\Controllers\GetAvailableRecipientsController;
+use App\SMS\Controllers\GetSmsMessagesController;
+use App\SMS\Controllers\SendSmsMessageController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
@@ -111,6 +114,12 @@ Route::middleware([
             Route::post('/', CreateApplicationController::class)->name('store');
             Route::patch('{application:guid}/archive', ArchiveApplicationController::class)->name('archive');
             Route::get('{application:guid}/calculators/{calculatorType}', CalculatorApplicantsController::class)->name('calculators.possible-applicants');
+
+            Route::prefix('{application:guid}/sms')->name('sms.')->group(function () {
+                Route::get('/', GetSmsMessagesController::class)->name('index');
+                Route::get('/available-recipients', GetAvailableRecipientsController::class)->name('available-recipients');
+                Route::post('/send', SendSmsMessageController::class)->name('send');
+            });
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('businesses')->name('businesses.')->group(function () {

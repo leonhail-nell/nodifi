@@ -26,21 +26,17 @@ export const WithData: Story = {
     showLoadMoreButton: true,
     messages: [
       {
-        id: '1',
-        senderId: 'Nodifi',
-        recipient: {
-          id: '1',
-          name: 'John Doe',
-          mobilePhone: '1234567890',
-        },
-        other_recipient: null,
+        smsSender: 'Nodifi',
+        to: 'John Doe',
         messages: [
           {
+            id: '1',
             message: 'Hello, how are you?',
             status: SMSEnumsSmsStatus.Delivered,
             deliveredAt: '01/01/2024 at 10:31am',
           },
           {
+            id: '2',
             message: 'Did you get my last one?',
             status: SMSEnumsSmsStatus.Sending,
             deliveredAt: '01/01/2024 at 10:31am',
@@ -48,17 +44,17 @@ export const WithData: Story = {
         ],
       },
       {
-        id: '2',
-        senderId: 'Nodifi',
-        recipient: null,
-        other_recipient: '123420344',
+        smsSender: 'Nodifi',
+        to: '123420344',
         messages: [
           {
+            id: '3',
             message: 'I am fine, thank you.',
             status: SMSEnumsSmsStatus.FailedToSend,
             deliveredAt: '01/01/2024 at 10:32am',
           },
           {
+            id: '4',
             message: 'How are you?',
             status: SMSEnumsSmsStatus.WrongNumber,
             deliveredAt: '01/01/2024 at 10:32am',

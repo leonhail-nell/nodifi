@@ -12,11 +12,11 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum SmsStatus: string
 {
-    case Delivered = 'delivered';
+    case Delivered = 'Delivered';
 
-    case FailedToSend = 'failed_to_send';
+    case FailedToSend = 'Failed to Send';
 
-    case Sending = 'sending';
+    case Sending = 'Sending';
 
-    case WrongNumber = 'wrong_number';
+    case WrongNumber = 'Wrong Number';
 }

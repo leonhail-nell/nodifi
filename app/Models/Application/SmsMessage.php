@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models\Application;
+
+use App\Models\Model;
+use App\SMS\Enums\SmsStatus;
+use Glhd\Bits\Database\HasSnowflakes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class SmsMessage extends Model
+{
+    use HasFactory;
+    use HasSnowflakes;
+
+    protected $fillable = [
+        'message',
+        'mobile_number',
+        'status',
+        'delivered_on',
+        'external_id',
+        'sms_from_name',
+    ];
+
+    protected $casts = [
+        'id' => 'string',
+        'application_id' => 'string',
+        'recipient_id' => 'string',
+        'message' => 'string',
+        'mobile_number' => 'string',
+        'status' => SmsStatus::class,
+        'external_id' => 'string',
+        'sms_from_name' => 'string',
+        'delivered_on' => 'datetime',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    public function application(): BelongsTo
+    {
+        return $this->belongsTo(Application::class);
+    }
+
+    public function recipient(): BelongsTo
+    {
+        return $this->belongsTo(Person::class);
+    }
+}

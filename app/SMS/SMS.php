@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace App\SMS;
 
-use App\SMS\Requests\SendSMSRequest;
+use App\SMS\Connector\MagicSMSConnector;
+use App\SMS\Data\SaloonResponses\SmsMagicStatusData;
+use App\SMS\SaloonRequests\SendSMSRequest;
+use App\SMS\SaloonRequests\SMSStatusRequest;
+use Illuminate\Support\Facades\Config;
 
 class SMS
 {
@@ -13,7 +17,29 @@ class SMS
         return (new SendSMSRequest(
             to: $to,
             message: $message,
-            senderId: $sender
+            smsSender: $sender
         ))->send()->successful();
+    }
+
+    public function sendSync(string $to, string $message, string $sender = 'Nodifi'): SmsMagicStatusData
+    {
+        $smsQueue = (new SendSMSRequest(
+            to: $to,
+            message: $message,
+            smsSender: $sender
+        ))->send()->dto();
+
+        $response = (new MagicSMSConnector)->sendAndRetry(
+            new SMSStatusRequest($smsQueue->id),
+            maxAttempts: intval(Config::get('services.smsmagic.polling_attempts')),
+            interval: intval(Config::get('services.smsmagic.polling_interval')),
+            throw: false
+        );
+
+        if ($response->failed()) {
+            return SmsMagicStatusData::undelivered($smsQueue->id);
+        }
+
+        return $response->dto()[0];
     }
 }
