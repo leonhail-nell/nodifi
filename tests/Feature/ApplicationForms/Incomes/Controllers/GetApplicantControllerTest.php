@@ -92,7 +92,7 @@ it('returns applicant with incomes', function () {
                 ->id->toBe($person->id)
                 ->name->toBe('Jane Smith')
                 ->kind->id->toBe(Part::applicant()->value)
-                ->totalEmploymentHistory->toBe('3 Years, 0 Months')
+                ->totalEmploymentHistory->toBe('3 years')
                 ->hasSufficientEmploymentHistory->toBeTrue()
                 ->totalMonthlyIncome->value->toBe('2685.32')
 

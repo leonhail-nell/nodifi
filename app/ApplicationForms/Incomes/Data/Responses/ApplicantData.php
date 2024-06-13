@@ -11,7 +11,9 @@ use App\Nodifi\Money\Money;
 use RuntimeException;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class ApplicantData extends Data
 {
     private const REQUIRED_EMPLOYMENT_YEARS = 3;
@@ -46,7 +48,11 @@ class ApplicantData extends Data
             id: $person->id,
             name: $person->display_name,
             kind: KindData::from($part->kind),
-            totalEmploymentHistory: $person->total_employment_history->format('%y Years, %m Months'),
+            totalEmploymentHistory: $person->total_employment_history->forHumans([
+                'parts' => 2,
+                'join' => ', ',
+                'minimumUnit' => 'month',
+            ]),
             hasSufficientEmploymentHistory: $person->total_employment_history->y >= static::REQUIRED_EMPLOYMENT_YEARS,
             totalMonthlyIncome: $person->total_monthly_income,
             currentIncomes: IncomeData::collection($person->incomes->filter->isCurrent()->values()),

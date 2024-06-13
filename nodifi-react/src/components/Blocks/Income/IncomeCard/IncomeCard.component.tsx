@@ -27,7 +27,7 @@ export const IncomeCard = ({ title, value, icon }: IncomeCardProps) => {
 
       <Stack>
         <Typography variant={'h6'}>{title}</Typography>
-        <Typography>{value}</Typography>
+        <Typography textTransform={'capitalize'}>{value}</Typography>
       </Stack>
     </Stack>
   );

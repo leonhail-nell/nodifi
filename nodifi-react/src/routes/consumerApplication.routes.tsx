@@ -1,4 +1,5 @@
 import {
+  AddIncome,
   AddPersonConsumer,
   AssetsAndLiabilitiesIndex,
   ExpensesIndex,
@@ -10,8 +11,8 @@ import {
   PreferencesConsumerWizard,
   ReferencesBrokerIndex,
 } from '@/pages';
+import { IncomeLoader, PeopleLoader } from '@/routes';
 import { RouteObject } from 'react-router-dom';
-import { PeopleLoader } from './loaders';
 
 export const consumerApplicationRoutes = (): RouteObject[] => {
   return [
@@ -44,11 +45,33 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
     },
     {
       path: 'income',
-      element: <IncomeLayout />,
       children: [
         {
+          index: true,
+          element: <IncomeLoader />,
+        },
+        {
           path: ':person',
-          element: <IncomeIndex />,
+          children: [
+            {
+              element: <IncomeLayout />,
+              children: [
+                {
+                  index: true,
+                  element: <IncomeIndex />,
+                },
+              ],
+            },
+            {
+              path: 'create',
+              children: [
+                {
+                  index: true,
+                  element: <AddIncome />,
+                },
+              ],
+            },
+          ],
         },
       ],
     },

@@ -28,16 +28,27 @@ export const IndividualIncomeDetails = ({ kind, situation }: IndividualIncomeDet
       <Typography variant={'h4'}>Details</Typography>
 
       <Box>
-        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
-          <FieldWrapper
-            fieldId={'incomeAmount'}
-            label={'Income Amount'}
-            error={!!errors.individualIncomeDetails?.incomeAmount}
-            errorMessage={errors.individualIncomeDetails?.incomeAmount?.message}
-            renderField={() => (
-              <CurrencyField id={'incomeAmount'} control={control} name={'individualIncomeDetails.incomeAmount'} />
+        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
+          {situation === NodifiEnumValuesIncomeSituation.Current &&
+            itemDoesNotExist(
+              [
+                NodifiEnumKindsIncome.CompanyDirector,
+                NodifiEnumKindsIncome.NoIncome,
+                NodifiEnumKindsIncome.SelfEmployed,
+                NodifiEnumKindsIncome.BusinessIncome,
+              ],
+              kind
+            ) && (
+              <FieldWrapper
+                fieldId={'incomeAmount'}
+                label={'Income Amount'}
+                error={!!errors.individualIncomeDetails?.incomeAmount}
+                errorMessage={errors.individualIncomeDetails?.incomeAmount?.message}
+                renderField={() => (
+                  <CurrencyField id={'incomeAmount'} control={control} name={'individualIncomeDetails.incomeAmount'} />
+                )}
+              />
             )}
-          />
 
           {situation === NodifiEnumValuesIncomeSituation.Current &&
             itemDoesNotExist(
@@ -105,8 +116,17 @@ export const IndividualIncomeDetails = ({ kind, situation }: IndividualIncomeDet
           )}
         </LayoutGrid>
 
-        <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12 }}>
-          {itemExists([], kind) && (
+        <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12 }}>
+          {itemExists(
+            [
+              NodifiEnumKindsIncome.OtherInvestment,
+              NodifiEnumKindsIncome.NoIncome,
+              NodifiEnumKindsIncome.IncomeProtectionPayment,
+              NodifiEnumKindsIncome.OtherIncome,
+              NodifiEnumKindsIncome.WorkersCompensation,
+            ],
+            kind
+          ) && (
             <FieldWrapper
               fieldId={'additionalComments'}
               label={'Additional Comments'}

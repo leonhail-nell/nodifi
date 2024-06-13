@@ -1,0 +1,16 @@
+import { PageLoader } from '@/components';
+import { useApplicants } from '@/hooks';
+import { Navigate, useParams } from 'react-router-dom';
+
+export const IncomeLoader = () => {
+  const { application } = useParams();
+  const { data: applicants, isLoading, isSuccess } = useApplicants(application, { useErrorBoundary: true });
+
+  if (isLoading) {
+    return <PageLoader isLoading={true} />;
+  }
+
+  if (isSuccess && applicants[0]?.entity.id) {
+    return <Navigate to={`./${applicants[0]?.entity.id}`} />;
+  }
+};

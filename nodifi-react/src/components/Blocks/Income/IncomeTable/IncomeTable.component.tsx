@@ -2,10 +2,10 @@ import { IncomeTableRow, IncomeTableRowData, StyledTableRow } from '@/components
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 
 type IncomeTableProps = {
-  data: IncomeTableRowData[];
+  data?: IncomeTableRowData[];
 };
 
-export const IncomeTable = ({ data }: IncomeTableProps) => {
+export const IncomeTable = ({ data = [] }: IncomeTableProps) => {
   return (
     <TableContainer>
       <Table>

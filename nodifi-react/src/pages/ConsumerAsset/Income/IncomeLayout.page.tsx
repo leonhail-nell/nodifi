@@ -22,7 +22,8 @@ export const IncomeLayout = () => {
         label: 'Print',
         icon: PrintOutlined,
         variant: 'light',
-        onClick: () => console.log('Print'),
+        onClick: () => undefined,
+        disabled: true,
       },
     ],
     []
@@ -67,7 +68,7 @@ export const IncomeLayout = () => {
                   </Stack>
                 }
                 component={Link}
-                to={`./${applicant.entity.id}`}
+                to={`../${applicant.entity.id}`}
                 value={applicant.entity.id}
               />
             ))}

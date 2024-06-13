@@ -1,0 +1,117 @@
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
+import { DateFormat } from '@/constants';
+import { IndividualIncomeBusinessDetailsFormSchemaType } from '@/schemas';
+import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
+import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { Controller, useFormContext } from 'react-hook-form';
+
+type IndividualIncomeBusinessDetailsProps = {
+  situation: Extract<TypeOfNodifiEnumValuesIncomeSituation, 'Current' | 'Previous'>;
+};
+
+export const IndividualIncomeBusinessDetails = ({ situation }: IndividualIncomeBusinessDetailsProps) => {
+  const {
+    formState: { errors },
+    control,
+    register,
+  } = useFormContext<IndividualIncomeBusinessDetailsFormSchemaType>();
+
+  return (
+    <Stack spacing={2}>
+      <Typography variant={'h4'}>Business Details</Typography>
+
+      <LayoutGrid container columnSpacing={3} breakPoints={{ xs: 12, sm: 6 }}>
+        <FieldWrapper
+          label={'Business Name'}
+          fieldId={'businessName'}
+          error={!!errors.individualIncomeBusinessDetails?.businessName}
+          errorMessage={errors.individualIncomeBusinessDetails?.businessName?.message}
+          renderField={() => (
+            <TextField id={'businessName'} {...register('individualIncomeBusinessDetails.businessName')} />
+          )}
+        />
+
+        <LayoutGridItem breakPoints={{ xs: 12, sm: 3 }}>
+          <FieldWrapper
+            label={'ABN'}
+            fieldId={'abn'}
+            error={!!errors.individualIncomeBusinessDetails?.abn}
+            errorMessage={errors.individualIncomeBusinessDetails?.abn?.message}
+            renderField={() => <TextField id={'abn'} {...register('individualIncomeBusinessDetails.abn')} />}
+          />
+        </LayoutGridItem>
+
+        <FieldWrapper
+          label={'Nature of Business'}
+          fieldId={'natureOfBusiness'}
+          error={!!errors.individualIncomeBusinessDetails?.natureOfBusiness}
+          errorMessage={errors.individualIncomeBusinessDetails?.natureOfBusiness?.message}
+          renderField={() => (
+            <TextField id={'natureOfBusiness'} {...register('individualIncomeBusinessDetails.natureOfBusiness')} />
+          )}
+        />
+
+        {situation === NodifiEnumValuesIncomeSituation.Current && (
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 3 }}>
+            <FieldWrapper
+              fieldId={'gstRegistered'}
+              label={'GST Registered'}
+              error={!!errors.individualIncomeBusinessDetails?.gstRegistered}
+              errorMessage={errors.individualIncomeBusinessDetails?.gstRegistered?.message}
+              renderField={() => (
+                <ToggleButtonField
+                  id={'gstRegistered'}
+                  name={'individualIncomeBusinessDetails.gstRegistered'}
+                  control={control}
+                  shouldUnregister
+                  exclusive
+                  clearable
+                >
+                  <ToggleButton value={true}>Yes</ToggleButton>
+                  <ToggleButton value={false}>No</ToggleButton>
+                </ToggleButtonField>
+              )}
+            />
+          </LayoutGridItem>
+        )}
+
+        {situation === NodifiEnumValuesIncomeSituation.Current && (
+          <LayoutGridItem breakPoints={{ xs: 12, sm: 3 }}>
+            <FieldWrapper
+              fieldId={'gstDateRegistered'}
+              label={'Date Registered'}
+              error={!!errors.individualIncomeBusinessDetails?.gstDateRegistered}
+              errorMessage={errors.individualIncomeBusinessDetails?.gstDateRegistered?.message}
+              renderField={() => (
+                <Controller
+                  control={control}
+                  name="individualIncomeBusinessDetails.gstDateRegistered"
+                  render={({ field }) => (
+                    <DesktopDatePicker
+                      {...field}
+                      disableFuture
+                      format={DateFormat.DAY_MONTH_YEAR}
+                      slotProps={{
+                        textField: {
+                          error: !!errors.individualIncomeBusinessDetails?.gstDateRegistered,
+                          id: 'gstDateRegistered',
+                        },
+                      }}
+                    />
+                  )}
+                />
+              )}
+            />
+          </LayoutGridItem>
+        )}
+
+        {situation === NodifiEnumValuesIncomeSituation.Current && (
+          <LayoutGridItem breakPoints={{ xs: 12 }}>
+            <AddressField name={'address'} fieldId={'address'} label={'Address'} />
+          </LayoutGridItem>
+        )}
+      </LayoutGrid>
+    </Stack>
+  );
+};

@@ -1,11 +1,22 @@
 import { SvgIconComponent } from '@mui/icons-material';
-import { Box, BoxProps, Button, ButtonProps, IconButton, IconButtonProps, Stack, Typography } from '@mui/material';
+import {
+  Box,
+  BoxProps,
+  Button,
+  ButtonProps,
+  IconButton,
+  IconButtonProps,
+  Stack,
+  Typography,
+  TypographyProps,
+} from '@mui/material';
 import { ElementType, ReactElement, ReactNode } from 'react';
 
 export interface PageTitleProps {
   title?: string;
   logo?: Pick<BoxProps<ElementType<HTMLImageElement>>, 'sx' | 'src' | 'alt'>;
   subtitle?: string;
+  subtitleProps?: Pick<TypographyProps, 'textTransform'>;
   actions?: {
     label: string;
     icon?: SvgIconComponent;
@@ -23,7 +34,15 @@ export interface PageTitleProps {
   };
 }
 
-export const PageTitle = ({ title, logo, subtitle, actions, subaction, iconButton }: PageTitleProps): ReactElement => {
+export const PageTitle = ({
+  title,
+  logo,
+  subtitle,
+  subtitleProps,
+  actions,
+  subaction,
+  iconButton,
+}: PageTitleProps): ReactElement => {
   return (
     <Stack>
       <Stack>
@@ -97,6 +116,7 @@ export const PageTitle = ({ title, logo, subtitle, actions, subaction, iconButto
                   xs: 2,
                   md: 0,
                 }}
+                {...subtitleProps}
                 variant="h3"
                 alignSelf={'start'}
                 color={(theme) => theme.palette.text.secondary}

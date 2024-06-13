@@ -1,6 +1,5 @@
 import { IncomeSummary } from '@/components';
 import { Meta, StoryObj } from '@storybook/react';
-import { intervalToDuration } from 'date-fns';
 
 const meta = {
   title: 'Components/Blocks/Income/Income Summary',
@@ -22,7 +21,7 @@ export const WithWarning = {
   args: {
     showWarning: true,
     totalMonthlyIncome: '$9,999,999.00',
-    totalEmployment: intervalToDuration({ start: '2019-05-01', end: '2021-10-01' }),
+    totalEmployment: '1 Years, 2 Months',
   },
 } satisfies Story;
 

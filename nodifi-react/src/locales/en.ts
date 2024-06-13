@@ -1,4 +1,10 @@
-import { NodifiEnumKindsExpense, NodifiEnumKindsPart, NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
+import {
+  NodifiEnumKindsExpense,
+  NodifiEnumKindsIncome,
+  NodifiEnumKindsLiability,
+  NodifiEnumKindsPart,
+  NodifiEnumValuesEmploymentJobStatus,
+} from '@/types/enums';
 import translation from 'zod-i18n-map/locales/en/zod.json';
 
 export default {
@@ -15,6 +21,35 @@ export default {
     [NodifiEnumValuesEmploymentJobStatus.PartTime]: 'Part-Time',
     [NodifiEnumValuesEmploymentJobStatus.Casual]: 'Casual',
     [NodifiEnumValuesEmploymentJobStatus.Contract]: 'Contract',
+    [NodifiEnumKindsIncome.AgePension]: 'Age Pension',
+    [NodifiEnumKindsIncome.CarerAllowance]: 'Carer Allowance',
+    [NodifiEnumKindsIncome.ChildCareBenefit]: 'Child Care Benefit',
+    [NodifiEnumKindsIncome.DefenceServicePension]: 'Defence Service Pension',
+    [NodifiEnumKindsIncome.DisabilitySupportPension]: 'Disability Support Pension',
+    [NodifiEnumKindsIncome.FamilyAllowance]: 'Family Allowance',
+    [NodifiEnumKindsIncome.FamilyTaxBenefit]: 'Family Tax Benefit',
+    [NodifiEnumKindsIncome.Newstart]: 'Newstart',
+    [NodifiEnumKindsIncome.OtherBenefits]: 'Other Benefits',
+    [NodifiEnumKindsIncome.ParentingPayments]: 'Parenting Payments',
+    [NodifiEnumKindsIncome.WidowsAllowance]: 'Widows Allowance',
+    [NodifiEnumKindsIncome.YouthAllowance]: 'Youth Allowance',
+    [NodifiEnumKindsIncome.ChildSupport]: 'Child Support',
+    [NodifiEnumKindsIncome.CompanyDirector]: 'Company Director',
+    [NodifiEnumKindsIncome.InvestmentIncome]: 'Investment Income',
+    [NodifiEnumKindsIncome.Dividends]: 'Dividends',
+    [NodifiEnumKindsIncome.OtherInvestment]: 'Other Investment',
+    [NodifiEnumKindsIncome.PrivatePension]: 'Private Pension',
+    [NodifiEnumKindsIncome.RentalIncome]: 'Rental Income',
+    [NodifiEnumKindsIncome.Superannuation]: 'Superannuation',
+    [NodifiEnumKindsIncome.NoIncome]: 'No Income',
+    [NodifiEnumKindsIncome.OtherIncome]: 'Other Income',
+    [NodifiEnumKindsIncome.IncomeProtectionPayment]: 'Income Protection Payment',
+    [NodifiEnumKindsIncome.WorkersCompensation]: 'Workers Compensation',
+    [NodifiEnumKindsIncome.PAYGEmployment]: 'PAYG Employment',
+    [NodifiEnumKindsIncome.SelfEmployed]: 'Self Employed',
+    [NodifiEnumKindsIncome.BusinessIncome]: 'Business Income',
+    [NodifiEnumKindsLiability.MortgageInvestment]: 'Mortgage - Investment',
+    [NodifiEnumKindsLiability.LineOfCreditSecured]: 'Line Of Credit - Secured',
   },
   fields: {
     date: {
