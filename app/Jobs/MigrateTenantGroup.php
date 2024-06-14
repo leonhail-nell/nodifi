@@ -67,6 +67,8 @@ class MigrateTenantGroup implements ShouldQueue
             $this->group->activeTheme()->associate($this->theme);
             $this->group->activeEmailTheme()->associate($this->theme);
 
+            $this->group->original_tenant_id = $this->source->id;
+
             $this->migrate($this->group);
         });
 
@@ -156,6 +158,18 @@ class MigrateTenantGroup implements ShouldQueue
                 ]);
 
                 $this->target->run(function () use ($application) {
+                    // If an application already exists in the target tenant with a GUID
+                    // matching the from the source tenant, they should not be merged.
+                    if (Models\Application::where('guid', $application->guid)->exists()) {
+                        Log::info('Application with GUID `{guid}` already exists in target. Skipped.', [
+                            'source' => $this->source->id,
+                            'target' => $this->target->id,
+                            'guid' => $application->guid,
+                        ]);
+
+                        return;
+                    }
+
                     DB::transaction(function () use ($application) {
                         // Skip over applications owned by seeded users
                         if ($application->owner && $this->skippableUsers->contains($application->owner->username)) {

@@ -11,7 +11,10 @@ class Schema extends BaseSchema
 
     public function getAttributes($resource)
     {
-        return Arr::except(parent::getAttributes($resource), ['sms-from-name']);
+        return Arr::except(parent::getAttributes($resource), [
+            'original-tenant-id',
+            'sms-from-name',
+        ]);
     }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)

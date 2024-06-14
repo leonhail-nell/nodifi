@@ -134,6 +134,7 @@ class InitPageService extends Service
                 'customType' => 'groups',
                 'excludes' => [
                     'sms_from_name',
+                    'original_tenant_id',
                     'created_at',
                     'updated_at',
                 ],
@@ -143,6 +144,7 @@ class InitPageService extends Service
                 'resource' => 'groups',
                 'excludes' => [
                     'sms_from_name',
+                    'original_tenant_id',
                     'created_at',
                     'updated_at',
                 ],

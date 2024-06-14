@@ -95,6 +95,7 @@ class Group extends Model implements LodataReadonly
         'crm' => Crm::class,
         'mycrm_id' => 'string',
         'sms_from_name' => 'string',
+        'original_tenant_id' => 'string',
     ];
 
     /*
