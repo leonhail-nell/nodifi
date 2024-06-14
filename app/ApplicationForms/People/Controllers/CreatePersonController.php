@@ -11,6 +11,7 @@ use App\ApplicationForms\People\Actions\ReattachPersonToLoan;
 use App\ApplicationForms\People\Requests\CreatePersonRequest;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
@@ -39,7 +40,8 @@ class CreatePersonController
 
         $person = $savePerson(
             application: $application,
-            personData: UpdatePersonData::fromCreatePersonRequest($request)
+            personData: UpdatePersonData::fromCreatePersonRequest($request),
+            person: $request->boolean('selectExisting') ? Person::findOrFail($request->input('existingContact')) : null
         );
 
         $attachPerson($person, Part::from($request->input('partKind')));

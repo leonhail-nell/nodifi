@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use App\ApplicationForms\Data\Responses\PersonData;
 use App\Models\Application\Application;
+use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -148,4 +150,73 @@ it('doesnt allow more than two people', function () {
         ->assertValidationFields('person');
 
     expect($this->application->people)->toHaveCount(2);
+});
+
+it('adds an existing person', function () {
+    $person = Person::factory()->create();
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::nonBorrowingSpouse()->value,
+            'selectExisting' => true,
+            'existingContact' => $person->id,
+        ]
+    )
+        ->assertCreated();
+
+    expect($this->application->people)->toHaveCount(1);
+});
+
+it('respects the select existing flag in the payload', function () {
+    $person = Person::factory()->create();
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::nonBorrowingSpouse()->value,
+            'selectExisting' => false,
+            'existingContact' => $person->id,
+            'personalDetails' => [
+                'firstName' => 'Yeet',
+            ],
+        ]
+    )
+        ->assertCreated();
+
+    expect($this->application->people)
+        ->toHaveCount(1)
+        ->first()->id->not->toBe($person->id)
+        ->first()->first_name->toBe('Yeet');
+});
+
+it('does not add a person already on the loan', function () {
+    $this->application = Application::factory()->withLoan()->create([
+        'owner_user_id' => $this->actor->id,
+    ]);
+
+    AddApplicationPart::make($this->application)
+        ->add($person = Person::factory()->create())
+        ->toLoan()
+        ->asPrimaryApplicant()
+        ->save();
+
+    postJson(
+        uri: route('api.v2.applications.forms.people.store', [
+            'application' => $this->application->guid,
+        ]),
+        data: [
+            'partKind' => Part::nonBorrowingSpouse()->value,
+            'selectExisting' => true,
+            'existingContact' => $person->first()->id,
+        ]
+    )->assertCreated();
+
+    expect($this->application->people)
+        ->toHaveCount(1)
+        ->first()->parentParts->first()->kind->id->toBe(Part::nonBorrowingSpouse()->value);
 });
