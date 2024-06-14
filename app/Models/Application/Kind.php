@@ -4,10 +4,23 @@ namespace App\Models\Application;
 
 use App\Http\Helpers\JsonApi\Resources;
 use App\Models\Model;
+use Flat3\Lodata\Attributes\LodataDateTimeOffset;
+use Flat3\Lodata\Attributes\LodataIdentifier;
+use Flat3\Lodata\Attributes\LodataRelationship;
+use Flat3\Lodata\Attributes\LodataString;
+use Flat3\Lodata\Attributes\LodataTypeIdentifier;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[
+    LodataIdentifier('Kinds'),
+    LodataTypeIdentifier('Kind'),
+    LodataString(name: 'id', key: true, computed: true),
+    LodataString(name: 'name', source: 'name'),
+    LodataDateTimeOffset(name: 'created_at', source: 'created_at'),
+    LodataDateTimeOffset(name: 'updated_at', source: 'updated_at'),
+]
 class Kind extends Model
 {
     use HasFactory;
@@ -96,6 +109,7 @@ class Kind extends Model
         return $this->hasMany(Business::class);
     }
 
+    #[LodataRelationship('Commissions')]
     public function commissions(): HasMany
     {
         return $this->hasMany(Commission::class);

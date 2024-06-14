@@ -30,7 +30,6 @@ use Illuminate\Support\Str;
     LodataInt64(name: 'application_id', source: 'application_id', computed: true),
     LodataString(name: 'reference', source: 'reference'),
     LodataString(name: 'description', source: 'description'),
-    LodataString(name: 'kind_name', source: 'kind_name'),
     LodataString(name: 'supplier_name', source: 'supplier_name'),
     LodataString(name: 'supplier_reference', source: 'supplier_reference'),
     LodataEnum(name: 'type', enum: Enums\Type::class),
@@ -53,6 +52,9 @@ use Illuminate\Support\Str;
     LodataInt64(name: 'partner_split_percentage', source: 'partner_split_percentage', computed: true),
     LodataDouble(name: 'partner_split_value', source: 'partner_split_value', computed: true),
 ]
+/**
+ * @property-read string $kind_name
+ */
 class Commission extends NodifiCommission
 {
     protected $casts = [
@@ -60,8 +62,6 @@ class Commission extends NodifiCommission
     ];
 
     public $writeable = [
-        'kind_id',
-        'kind_name',
         'description',
         'supplier_name',
         'supplier_reference',
@@ -71,24 +71,29 @@ class Commission extends NodifiCommission
         'variance_inc_gst',
     ];
 
-    public function kindName(): Attribute
-    {
-        return Attribute::make(
-            get: fn () => $this->getEnum(Enums\Commission::class, $this->kind_name),
-            set: fn () => $this->getEnum(Enums\Commission::class, $this->kind_name)->toNodifi()
-        );
-    }
-
     #[LodataRelationship(name: 'Application')]
     public function application(): BelongsTo
     {
         return parent::application();
     }
 
+    #[LodataRelationship(name: 'Kind')]
+    public function kind(): BelongsTo
+    {
+        return parent::kind();
+    }
+
     public function reference(): Attribute
     {
         return Attribute::make(
             get: fn ($value) => Str::of((string) $value)->padLeft(8, '0')->toString(),
+        );
+    }
+
+    public function kindName(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->kind?->name,
         );
     }
 }

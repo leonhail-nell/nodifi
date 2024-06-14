@@ -10,6 +10,7 @@ use App\Lodata\Models\Commission;
 use App\Lodata\Models\Lead;
 use App\Models\Application\Business;
 use App\Models\Application\Group;
+use App\Models\Application\Kind;
 use App\Models\Application\Lender;
 use App\Models\Application\Person;
 use App\User;
@@ -30,6 +31,7 @@ class LodataServiceProvider extends ServiceProvider
             (new EloquentEntitySet(User::class))->discover();
             (new EloquentEntitySet(Group::class))->discover();
             (new EloquentEntitySet(Commission::class))->discover();
+            (new EloquentEntitySet(Kind::class))->discover();
         });
     }
 }
