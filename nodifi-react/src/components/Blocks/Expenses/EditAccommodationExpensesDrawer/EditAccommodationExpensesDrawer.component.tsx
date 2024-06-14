@@ -1,21 +1,25 @@
 import { BaseDrawer, CheckButton, CheckButtonField, CurrencyField, FieldWrapper } from '@/components';
 import { Modal, expensesFrequencyOptions, situationOptions } from '@/constants';
-import { useModal } from '@/hooks';
+import { useEditAccommodationExpenses, useModal } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { EditAccommodationExpensesFormSchemaType, editAccommodationExpensesFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, useForm } from 'react-hook-form';
+import { useParams } from 'react-router-dom';
 
 export const EditAccommodationExpensesDrawer = ({
   applicants = [],
-  data,
+  expense,
 }: {
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
-  data?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData;
+  expense?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData;
 }) => {
   const [, close, isOpen] = useModal(Modal.EditAccommodationExpenses);
-  const { control } = useForm<EditAccommodationExpensesFormSchemaType>({
+  const { application } = useParams();
+  const { addNotification } = useNotifications();
+  const { control, handleSubmit } = useForm<EditAccommodationExpensesFormSchemaType>({
     defaultValues: {
       kind: null,
       people: [],
@@ -24,14 +28,39 @@ export const EditAccommodationExpensesDrawer = ({
     },
     resolver: zodResolver(editAccommodationExpensesFormSchema),
     values: {
-      kind: data?.kind.id ?? null,
-      people: [],
-      paymentAmount: data?.amount.currency ?? '',
-      paymentFrequency: data?.frequency ?? null,
+      kind: expense?.kind.id ?? null,
+      people: expense?.assignedPeople.map((p) => p.id) ?? [],
+      paymentAmount: expense?.amount.currency ?? '',
+      paymentFrequency: expense?.frequency ?? null,
     },
   });
+  const { mutate: editAccommodationExpenses } = useEditAccommodationExpenses();
 
-  const handleSave = useCallback(() => {}, []);
+  const handleSave = useCallback(() => {
+    if (!application || !expense?.id) return;
+
+    handleSubmit(
+      (formData) => {
+        editAccommodationExpenses(
+          {
+            application,
+            expense: expense.id,
+            data: {
+              kind: formData.kind,
+              paymentAmount: formData.paymentAmount,
+              paymentFrequency: formData.paymentFrequency,
+              people: formData.people,
+            },
+          },
+          {
+            onSuccess: close,
+            onError: () => addNotification({ title: 'Failed to update accommodation expenses', severity: 'error' }),
+          }
+        );
+      },
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [application, expense?.id, handleSubmit, editAccommodationExpenses, close, addNotification]);
 
   return (
     <BaseDrawer
@@ -40,10 +69,7 @@ export const EditAccommodationExpensesDrawer = ({
       title={'Edit Accommodation Expenses'}
       primaryAction={{
         text: 'Save',
-        onClick: () => {
-          handleSave();
-          close();
-        },
+        onClick: handleSave,
       }}
       secondaryAction={{
         text: 'Cancel',
@@ -54,7 +80,7 @@ export const EditAccommodationExpensesDrawer = ({
         <FieldWrapper
           label="Address"
           fieldId="address"
-          renderField={() => <TextField disabled value={data?.address?.fullAddress} />}
+          renderField={() => <TextField disabled value={expense?.address?.fullAddress} />}
         />
 
         <FieldWrapper

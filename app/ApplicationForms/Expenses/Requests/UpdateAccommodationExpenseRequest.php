@@ -43,7 +43,6 @@ class UpdateAccommodationExpenseRequest extends FormRequest implements HasOpenAp
             ],
             'people' => [
                 'array',
-                'min:1',
                 'max:2',
             ],
             'people.*' => [

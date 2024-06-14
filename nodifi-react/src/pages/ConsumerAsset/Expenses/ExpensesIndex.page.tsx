@@ -28,17 +28,18 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export const ExpensesIndex = () => {
   const { application } = useParams();
-  const { data, isSuccess } = useMonthlyLivingExpenses(application);
-  const { data: applicants } = useApplicants(application);
+  const { addNotification } = useNotifications();
   const [open] = useModal(Modal.EditAccommodationExpenses);
   const [accommodationExpense, setAccommodationExpense] =
     useState<App.ApplicationForms.Expenses.Data.Responses.ExpenseData>();
-  const { addNotification } = useNotifications();
+  const { data: applicants, isLoading: isApplicantsLoading } = useApplicants(application);
+  const { data, isSuccess, isLoading: isMonthlyLivingExpensesLoading } = useMonthlyLivingExpenses(application);
+  const { data: accommodationExpenses, isLoading: isAccommodationExpensesLoading } =
+    useAccommodationExpenses(application);
   const { mutate: editMonthlyLivingExpenses } = useEditMonthlyLivingExpenses({
     onSuccess: () => addNotification({ severity: 'success', title: 'Saved living expenses.' }),
     onError: () => addNotification({ severity: 'error', title: 'Failed to save living expenses.' }),
   });
-  const { data: accommodationExpenses } = useAccommodationExpenses(application);
   const navigate = useNavigate();
 
   const methods = useForm<ExpensesSchemaType>({
@@ -131,10 +132,9 @@ export const ExpensesIndex = () => {
 
       <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleSave} />
 
-      <EditAccommodationExpensesDrawer applicants={applicants} data={accommodationExpense} />
+      <EditAccommodationExpensesDrawer applicants={applicants} expense={accommodationExpense} />
 
-      {/* TODO: Add loading state when Income PR is merged */}
-      <PageContent>
+      <PageContent isLoading={isMonthlyLivingExpensesLoading || isAccommodationExpensesLoading || isApplicantsLoading}>
         <FormProvider {...methods}>
           <Stack spacing={2}>
             <Typography variant="h4">Accommodation Expenses</Typography>

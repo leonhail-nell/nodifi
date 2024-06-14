@@ -1,6 +1,15 @@
 import { StyledTableRow } from '@/components';
 import { Edit } from '@mui/icons-material';
-import { IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import {
+  IconButton,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
 
 type AccommodationExpensesProps = {
   expenses?: App.ApplicationForms.Expenses.Data.Responses.ExpenseData[];
@@ -25,7 +34,9 @@ export const AccommodationExpenses = ({ onClickEditRow, expenses = [] }: Accommo
           {expenses && expenses.length > 0 ? (
             expenses.map((expense, index) => (
               <StyledTableRow key={index} onClick={() => onClickEditRow?.(expense)}>
-                <TableCell>{expense.owner}</TableCell>
+                <TableCell>
+                  <Typography textTransform={'capitalize'}>{expense.owner}</Typography>
+                </TableCell>
                 <TableCell>{expense.kind.name}</TableCell>
                 <TableCell align="right">{expense.amount.currency}</TableCell>
                 <TableCell>{expense.frequency}</TableCell>

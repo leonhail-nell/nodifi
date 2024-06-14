@@ -163,11 +163,6 @@ it('validates the assigning of people', function (
         'errors' => ['people'],
     ],
     [
-        'initial' => ['1', '2'],
-        'updated' => [],
-        'errors' => ['people'],
-    ],
-    [
         'initial' => ['2', '1'],
         'updated' => ['1', '4'],
         'errors' => ['people.1'],
