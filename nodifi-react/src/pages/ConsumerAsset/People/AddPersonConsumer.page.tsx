@@ -1,5 +1,7 @@
 import {
   FieldWrapper,
+  LayoutGrid,
+  LayoutGridItem,
   MaskedField,
   NavigationBack,
   PageActions,
@@ -7,14 +9,14 @@ import {
   PageContent,
   PageHeader,
   PageTitle,
+  ToggleButtonField,
 } from '@/components';
-import { useAddPersonConsumer } from '@/hooks';
+import { useAddPersonConsumer, useOrphanedPeople } from '@/hooks';
 import { useNotifications } from '@/providers';
-import { addPersonConsumerFormSchema, type AddPersonConsumerType } from '@/schemas';
+import { AddPersonConsumerFormSchemaType, addPersonConsumerFormSchema } from '@/schemas';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Autocomplete, TextField } from '@mui/material';
-import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
+import { Autocomplete, ListItem, ListItemText, TextField, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -25,16 +27,20 @@ export const AddPersonConsumer = () => {
   const { application } = useParams();
   const { mutate: addPersonConsumer } = useAddPersonConsumer();
   const { addNotification } = useNotifications();
+  const { data: orphanedPeople } = useOrphanedPeople(application);
 
   const {
     register,
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<AddPersonConsumerType>({
+    watch,
+  } = useForm<AddPersonConsumerFormSchemaType>({
     resolver: zodResolver(addPersonConsumerFormSchema),
     defaultValues: {
       partKind: NodifiEnumKindsPart.Applicant,
+      selectExisting: false,
+      existingContact: '',
       personalDetails: {
         firstName: '',
         middleName: '',
@@ -51,17 +57,19 @@ export const AddPersonConsumer = () => {
   const handleAddPerson = useCallback(() => {
     if (!application) return;
 
-    handleSubmit((data) =>
-      addPersonConsumer(
-        {
-          application,
-          data,
-        },
-        {
-          onSuccess: (data) => navigate(`../${data.id}`),
-          onError: () => addNotification({ title: 'Failed to add person', severity: 'error' }),
-        }
-      )
+    handleSubmit(
+      (data) =>
+        addPersonConsumer(
+          {
+            application,
+            data,
+          },
+          {
+            onSuccess: (data) => navigate(`../${data.id}`),
+            onError: () => addNotification({ title: 'Failed to add person', severity: 'error' }),
+          }
+        ),
+      (errors) => console.warn('Form errors:', errors)
     )();
   }, [addNotification, addPersonConsumer, application, handleSubmit, navigate]);
 
@@ -79,6 +87,15 @@ export const AddPersonConsumer = () => {
     []
   );
 
+  const selectExisting = watch('selectExisting');
+
+  const formatLabelMeta = useCallback((properties: string[]) => properties.filter(Boolean).join(' • '), []);
+
+  const formatOptionLabel = useCallback(
+    (name: string, meta: string[]) => (meta.filter(Boolean).length ? `${name} - ${formatLabelMeta(meta)}` : name),
+    [formatLabelMeta]
+  );
+
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -87,36 +104,92 @@ export const AddPersonConsumer = () => {
       </PageHeader>
 
       <PageContent>
-        <Grid2 container columnSpacing={3} rowSpacing={1}>
-          <Grid2 xs={12} sm={6} md={4}>
+        <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={3}>
+          <FieldWrapper
+            sx={{ marginBottom: 2 }}
+            fieldId="type"
+            label="Type"
+            error={!!errors.partKind}
+            errorMessage={errors.partKind?.message}
+            renderField={(error) => (
+              <Controller
+                control={control}
+                name={'partKind'}
+                render={({ field: { ref, onChange, value, ...field } }) => (
+                  <Autocomplete
+                    id={'type'}
+                    onChange={(_, data) => {
+                      onChange(data?.value ?? null);
+                    }}
+                    value={typeOptions.find((o) => o.value === value) ?? null}
+                    options={typeOptions}
+                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                  />
+                )}
+              />
+            )}
+          />
+
+          <LayoutGridItem breakPoints={{ xs: 0, sm: 6, md: 8 }} />
+
+          <FieldWrapper
+            fieldId="createNew"
+            renderField={() => (
+              <ToggleButtonField id={'createNew'} control={control} name={'selectExisting'}>
+                <ToggleButton value={false}>Create New</ToggleButton>
+                <ToggleButton value={true}>Select Existing</ToggleButton>
+              </ToggleButtonField>
+            )}
+          />
+
+          <LayoutGridItem breakPoints={{ xs: 0, sm: 6, md: 8 }} />
+        </LayoutGrid>
+
+        {selectExisting ? (
+          <LayoutGrid breakPoints={{ xs: 12 }} columnSpacing={3}>
             <FieldWrapper
-              fieldId="type"
-              label="Type"
-              error={!!errors.partKind}
-              errorMessage={errors.partKind?.message}
+              fieldId="existingContact"
+              label="Existing Contact"
+              error={!!errors.existingContact}
+              errorMessage={errors.existingContact?.message}
               renderField={(error) => (
                 <Controller
                   control={control}
-                  name={'partKind'}
+                  name={'existingContact'}
+                  shouldUnregister
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
-                      id={'type'}
+                      id={'existingContact'}
                       onChange={(_, data) => {
-                        onChange(data?.value ?? null);
+                        onChange(data?.id ?? null);
                       }}
-                      value={typeOptions.find((o) => o.value === value) ?? null}
-                      options={typeOptions}
+                      getOptionLabel={(option) => formatOptionLabel(option.name, [option.phone, option.email])}
+                      value={orphanedPeople?.find((o) => o.id === value) ?? null}
+                      options={orphanedPeople ?? []}
+                      renderOption={(props, option) => (
+                        <ListItem {...props}>
+                          <ListItemText
+                            primary={option.name}
+                            secondary={formatLabelMeta([option.phone, option.email])}
+                            secondaryTypographyProps={{
+                              variant: 'small',
+                            }}
+                          />
+                        </ListItem>
+                      )}
                       renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}
                 />
               )}
             />
-          </Grid2>
+          </LayoutGrid>
+        ) : (
+          <LayoutGrid breakPoints={{ xs: 12, sm: 6, md: 4 }} columnSpacing={3}>
+            <LayoutGridItem breakPoints={{ xs: 12 }} marginBottom={1}>
+              <Typography variant={'h4'}>Personal Details</Typography>
+            </LayoutGridItem>
 
-          <Grid2 xs={0} sm={6} md={8} />
-
-          <Grid2 xs={12} sm={6} md={4}>
             <FieldWrapper
               fieldId="firstName"
               label="First Name"
@@ -131,9 +204,7 @@ export const AddPersonConsumer = () => {
                 />
               )}
             />
-          </Grid2>
 
-          <Grid2 xs={12} sm={6} md={4}>
             <FieldWrapper
               fieldId="middleName"
               label="Middle Name"
@@ -148,9 +219,7 @@ export const AddPersonConsumer = () => {
                 />
               )}
             />
-          </Grid2>
 
-          <Grid2 xs={12} sm={6} md={4}>
             <FieldWrapper
               fieldId="lastName"
               label="Last Name"
@@ -165,9 +234,7 @@ export const AddPersonConsumer = () => {
                 />
               )}
             />
-          </Grid2>
 
-          <Grid2 xs={12} sm={6} md={4}>
             <FieldWrapper
               fieldId="phone"
               label="Mobile Number"
@@ -183,25 +250,25 @@ export const AddPersonConsumer = () => {
                 />
               )}
             />
-          </Grid2>
 
-          <Grid2 xs={12} md={8}>
-            <FieldWrapper
-              fieldId="email"
-              label="Email"
-              error={!!errors.personalDetails?.email}
-              errorMessage={errors.personalDetails?.email?.message}
-              renderField={(error) => (
-                <TextField
-                  id="email"
-                  {...register('personalDetails.email')}
-                  error={error}
-                  inputProps={{ maxLength: 255 }}
-                />
-              )}
-            />
-          </Grid2>
-        </Grid2>
+            <LayoutGridItem breakPoints={{ xs: 12, sm: 6, md: 8 }}>
+              <FieldWrapper
+                fieldId="email"
+                label="Email"
+                error={!!errors.personalDetails?.email}
+                errorMessage={errors.personalDetails?.email?.message}
+                renderField={(error) => (
+                  <TextField
+                    id="email"
+                    {...register('personalDetails.email')}
+                    error={error}
+                    inputProps={{ maxLength: 255 }}
+                  />
+                )}
+              />
+            </LayoutGridItem>
+          </LayoutGrid>
+        )}
       </PageContent>
 
       <PageActions

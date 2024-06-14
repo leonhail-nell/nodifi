@@ -1,10 +1,10 @@
 import { useHttpClientContext } from '@/providers';
-import { AddPersonConsumerType } from '@/schemas';
+import { AddPersonConsumerFormSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 type AddPersonConsumerRequest = {
   application: string;
-  data: AddPersonConsumerType;
+  data: AddPersonConsumerFormSchemaType;
 };
 
 export const useAddPersonConsumer = () => {

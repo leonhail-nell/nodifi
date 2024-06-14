@@ -332,7 +332,7 @@ export const PeopleIndex = () => {
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../preferences-and-priorities'),
+          onClick: () => navigate('../../preferences-and-priorities'),
         }}
       />
     </>
