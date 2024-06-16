@@ -12,8 +12,16 @@ export const useAddPersonConsumer = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ application, data }: AddPersonConsumerRequest) =>
-      client.post<App.ApplicationForms.Data.Responses.PersonData>(`applications/${application}/forms/people`, data),
+    mutationFn: ({ application, data }: AddPersonConsumerRequest) => {
+      const requestData = data.selectExisting
+        ? { selectExisting: data.selectExisting, existingContact: data.existingContact, partKind: data.partKind }
+        : data;
+
+      return client.post<App.ApplicationForms.Data.Responses.PersonData>(
+        `applications/${application}/forms/people`,
+        requestData
+      );
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['usePerson'] });
       queryClient.invalidateQueries({ queryKey: ['useApplicants'] });

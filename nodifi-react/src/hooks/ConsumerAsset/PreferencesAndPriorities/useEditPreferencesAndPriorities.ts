@@ -21,7 +21,12 @@ type EditPreferencesAndPrioritiesRequest = {
   };
 };
 
-export const useEditPreferencesAndPriorities = (application?: string) => {
+type useEditPreferencesAndPriorities = {
+  onSuccess?: () => void;
+  onError?: () => void;
+};
+
+export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: useEditPreferencesAndPriorities = {}) => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
@@ -32,6 +37,10 @@ export const useEditPreferencesAndPriorities = (application?: string) => {
         preferences,
         priorities,
       }),
-    onSuccess: () => queryClient.invalidateQueries(['usePreferencesAndPriorities', application]),
+    onSuccess: () => {
+      onSuccess?.();
+      queryClient.invalidateQueries(['usePreferencesAndPriorities']);
+    },
+    onError: () => onError?.(),
   });
 };

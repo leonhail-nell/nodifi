@@ -1,16 +1,10 @@
-import { PreferencesAndPriorities } from '@/features';
 import { BaseProvider } from '@/providers';
+import { applicationRoutes } from '@/routes';
 import { ApplicationDataFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
 describe('Preferences and Priorities', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <PreferencesAndPriorities />
-    </BaseProvider>
-  );
-
   before(() => {
     cy.mockEndpoint([
       http.get('http://localhost/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0', () => {
@@ -19,13 +13,17 @@ describe('Preferences and Priorities', () => {
     ]);
   });
 
-  beforeEach(() =>
+  beforeEach(() => {
+    const router = createMemoryRouter(applicationRoutes(), {
+      initialEntries: ['/v2/applications/d58653d2-96d8-3e74-b4d5-bb65e563d9a0/preferences-and-priorities'],
+    });
+
     cy.mount(
-      <MemoryRouter initialEntries={['/preferences-and-priorities/d58653d2-96d8-3e74-b4d5-bb65e563d9a0']}>
-        <WrappedComponent />
-      </MemoryRouter>
-    )
-  );
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  });
 
   it('renders the preferences and priorities stepper wizard', () => {
     cy.contains('Preferences and Priorities').should('exist');
