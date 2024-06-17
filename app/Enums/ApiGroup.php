@@ -28,6 +28,8 @@ enum ApiGroup: string
 
     case PreferencesAndPriorities = 'Application Forms - Preferences and Priorities';
 
+    case References = 'Application Forms - References';
+
     case ReferralHubs = 'Referral Hubs';
 
     case ReferralHubAgreements = 'Referral Hubs - Agreements';

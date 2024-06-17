@@ -13,6 +13,7 @@ use App\ApplicationForms\Incomes\Controllers as Incomes;
 use App\ApplicationForms\Middleware\AuthorizeApplicationForms;
 use App\ApplicationForms\People\Controllers as People;
 use App\ApplicationForms\PreferencesAndPriorities\Controllers as PreferencesAndPriorities;
+use App\ApplicationForms\References\Controllers as References;
 use App\ApplicationForms\RoleTree\Controllers as RoleTree;
 use App\Calculators\BusinessActivityStatements\Controllers\CalculateBasController;
 use App\Calculators\BusinessActivityStatements\Controllers\DownloadBasController;
@@ -233,6 +234,10 @@ Route::middleware([
                 Route::prefix('preferences-and-priorities')->name('preferences-and-priorities.')->group(function () {
                     Route::get('/', PreferencesAndPriorities\GetPreferencesAndPrioritiesController::class)->name('index');
                     Route::patch('/', PreferencesAndPriorities\UpdatePreferencesAndPrioritiesController::class)->name('update');
+                });
+
+                Route::prefix('references')->name('references.')->group(function () {
+                    Route::get('/', References\GetReferencesController::class)->name('index');
                 });
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {
