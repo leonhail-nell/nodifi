@@ -41,7 +41,7 @@ class MigrateTenantGroup implements ShouldQueue
 
     public function handle(): void
     {
-        $this->group = $this->source->run(fn () => Models\Group::find($this->groupId));
+        $this->group = $this->source->run(fn () => Models\Group::with('users')->find($this->groupId));
         $this->theme = $this->target->run(fn () => Models\Theme::find($this->themeId));
 
         Log::info('Migrating data for group `{group}` from `{source}` to `{target}`...', [
@@ -68,6 +68,10 @@ class MigrateTenantGroup implements ShouldQueue
             $this->group->activeEmailTheme()->associate($this->theme);
 
             $this->group->original_tenant_id = $this->source->id;
+
+            if ($this->group->slug == intval($this->group->slug)) {
+                $this->group->slug = $this->group->id;
+            }
 
             $this->migrate($this->group);
         });
@@ -98,6 +102,8 @@ class MigrateTenantGroup implements ShouldQueue
                     }
 
                     $this->migrateUser($user);
+
+                    $this->group->users()->attach($user);
                 });
             });
         });
@@ -551,8 +557,8 @@ class MigrateTenantGroup implements ShouldQueue
             return;
         }
 
-        // Add the user to the observed users array to prevent running this stuff again
-        $this->users[$user->id] = $user->id;
+        // Resolve the correct user for this tenant, accounting for username collisions
+        $user = $this->resolveUser($user);
 
         Log::info('Migrating user `{username}` ({user_id})...', [
             'source' => $this->source->id,

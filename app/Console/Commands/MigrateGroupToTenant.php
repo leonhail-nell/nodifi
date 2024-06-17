@@ -27,7 +27,8 @@ class MigrateGroupToTenant extends Command
                                                   {--target=  : The ID of the tenant to migrate to}
                                                   {--theme=   : The slug of the theme to use for the group}
                                                   {--exclude= : Provide a comma-separated list of Group IDs to skip}
-                                                  {--limit=   : If specified, migrate no more than the given number of groups}';
+                                                  {--limit=   : If specified, migrate no more than the given number of groups}
+                                                  {--group=   : If specified, migrate only the given group ID}';
 
     /**
      * The console command description.
@@ -73,6 +74,7 @@ class MigrateGroupToTenant extends Command
         ])
             ->unless(empty($exclusions), fn (Builder $query) => $query->whereNotIn('id', $exclusions))
             ->when($this->option('limit'), fn (Builder $query, $limit) => $query->limit($limit))
+            ->when($this->option('group'), fn (Builder $query, $group) => $query->where('id', $group))
             ->get());
 
         $groups->each(function (Group $group) {
