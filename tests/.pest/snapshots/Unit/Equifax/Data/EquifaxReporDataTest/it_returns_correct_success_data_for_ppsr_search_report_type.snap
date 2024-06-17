@@ -31,20 +31,20 @@
     "success": {
         "ppsrAttachments": [
             {
-                "registrationNumber": "0000123456",
+                "registrationNumber": "",
+                "restrictionDetail": "Sample description detail",
                 "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
-                "fileSize": "10MB",
+                "fileSize": "0.25 MB",
                 "fileName": "ppsr-detail-certificate-pdf.pdf",
-                "description": "Search Certificate Number",
-                "restrictionDetail": "Sample description detail"
+                "description": "Search Certificate"
             },
             {
-                "registrationNumber": "0000123456",
+                "registrationNumber": "",
+                "restrictionDetail": "Sample description detail",
                 "link": "http:\/\/localhost\/tenancy\/assets\/s3\/ppsr-detail-certificate-pdf.pdf",
-                "fileSize": "10MB",
+                "fileSize": "0.25 MB",
                 "fileName": "ppsr-detail-certificate-pdf.pdf",
-                "description": "Search Certificate Number",
-                "restrictionDetail": "Sample description detail"
+                "description": "Search Certificate"
             }
         ]
     },

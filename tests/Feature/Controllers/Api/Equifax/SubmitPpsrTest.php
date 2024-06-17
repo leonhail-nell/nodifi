@@ -189,12 +189,10 @@ it('handles multiple registration numbers', function () {
     );
 
     expect($equifaxReport->refresh()->ppsrDetails->toArray())
-        ->toHaveCount(4)
-        ->{0}->registration_number->toBeNull()
-        ->{0}->description->toBe('Search Certificate')
-        ->{1}->registration_number->toBe('201811070000348')
-        ->{2}->registration_number->toBe('202208010001856')
-        ->{3}->registration_number->toBe('202208010001887')
+        ->toHaveCount(3)
+        ->{0}->registration_number->toBe('201811070000348')
+        ->{1}->registration_number->toBe('202208010001856')
+        ->{2}->registration_number->toBe('202208010001887')
         ->and($equifaxReport)
         ->status->toBe(Status::Complete);
 });

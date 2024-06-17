@@ -8,7 +8,7 @@ use App\Data\Data;
 use Illuminate\Support\Arr;
 use Spatie\LaravelData\DataCollection;
 
-class PpsrAttachmentDetailData extends Data
+class PpsrRegistrationData extends Data
 {
     public function __construct(
         public string $registrationNumber,

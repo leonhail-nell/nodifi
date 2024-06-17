@@ -45,8 +45,7 @@ it('returns result details from of result data from ppsr response', function () 
     ))
         ->toMatchSnapshot()
         ->and($dto)
-        ->attachments->toBeInstanceOf(DataCollection::class)
-        ->attachments->toHaveCount(2)
+        ->registrations->toBeInstanceOf(DataCollection::class)
         ->each(function ($detail) {
             expect($detail->value)
                 ->toHaveKey('restrictionDetail');

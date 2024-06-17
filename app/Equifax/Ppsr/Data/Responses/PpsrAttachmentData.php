@@ -15,11 +15,11 @@ class PpsrAttachmentData extends Data
 
     public function __construct(
         public string $registrationNumber,
+        public string $restrictionDetail,
         public string $link,
         public string $fileSize,
         public string $fileName,
         public string $description,
-        public string $restrictionDetail,
     ) {
     }
 
@@ -30,12 +30,12 @@ class PpsrAttachmentData extends Data
     {
         return static::collection(collect($equifax->ppsrDetails)->filter()->map(function ($detail) {
             return new static(
-                registrationNumber: $detail['registration_number'] ?? '',
-                link: $detail['file_path'] ? $filePath = static::fileUrl($detail['file_path'], 10) : '',
-                fileSize: $detail['file_size'] ?? '',
-                fileName: $detail['file_path'] ? basename($filePath) : '',
-                description: $detail['description'] ?? '',
-                restrictionDetail: $detail['restriction_detail'] ?? '',
+                registrationNumber: $detail->registration_number ?: '',
+                restrictionDetail: $detail->restriction_detail ?: '',
+                link: $detail->file_path ? $filePath = static::fileUrl($detail->file_path, 10) : '',
+                fileSize: $detail->formatted_file_size ?? '',
+                fileName: basename($detail->file_path ?: '') ?: '',
+                description: $detail->description ?? '',
             );
         })->values());
     }

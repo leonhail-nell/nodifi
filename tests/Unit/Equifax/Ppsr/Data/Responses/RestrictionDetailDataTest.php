@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Equifax\Ppsr\Data\Responses\PpsrAttachmentDetailData;
+use App\Equifax\Ppsr\Data\Responses\PpsrRegistrationData;
 use Illuminate\Support\Arr;
 use Spatie\LaravelData\DataCollection;
 use Tests\TenantedTestCase;
@@ -17,7 +17,7 @@ it('returns restriction access description for result details', function () {
     )['env:Envelope']['env:Body'] ?? [];
     $serialResponse = Arr::get($result, 'v:serialNumberSearchResponse.ns5:SearchBySerialNumberResponseType.ns5:SearchResult.ns5:ResultDetails');
 
-    expect($dto = PpsrAttachmentDetailData::fromArray($serialResponse))
+    expect($dto = PpsrRegistrationData::fromArray($serialResponse))
         ->toMatchSnapshot()
         ->and($dto)
         ->toBeInstanceOf(DataCollection::class)
@@ -35,7 +35,7 @@ it('returns empty collection if result details is empty in response', function (
 
     $serialResponse = Arr::get($result, 'v:serialNumberSearchResponse.ns5:SearchBySerialNumberResponseType.ns5:SearchResult.ns5:ResultDetails');
 
-    expect($dto = PpsrAttachmentDetailData::fromArray($serialResponse))
+    expect($dto = PpsrRegistrationData::fromArray($serialResponse))
         ->toBeInstanceOf(DataCollection::class)
         ->toBeEmpty();
 });

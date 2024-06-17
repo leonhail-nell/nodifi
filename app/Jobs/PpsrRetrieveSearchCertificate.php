@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Equifax\Enums\PpsrFileDescription;
 use App\Equifax\Enums\Status;
 use App\Equifax\Ppsr\Data\RetrieveSearchCertificateBodyData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
@@ -42,9 +43,11 @@ class PpsrRetrieveSearchCertificate implements ShouldQueue
             $filePath = "equifax/ppsr/{$this->ppsrDetail->equifaxReport->id}/{$response->searchCertificateFileName}";
 
             $this->ensureFilePathExists($filePath, base64_decode($response->searchCertificateFile));
-            $this->ppsrDetail->update([
-                'description' => 'Search Certificate',
+
+            $this->ppsrDetail->equifaxReport->ppsrDetails()->update([
+                'description' => PpsrFileDescription::SearchCertificate->value,
                 'file_path' => $filePath,
+                'file_size' => Storage::size($filePath),
                 'search_certificate_number' => $response->searchCertificateNumber,
             ]);
 

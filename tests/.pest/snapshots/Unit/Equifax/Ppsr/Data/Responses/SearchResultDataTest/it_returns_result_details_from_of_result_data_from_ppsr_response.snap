@@ -3,7 +3,7 @@
     "searchCertificateNumber": "serial-number-sample",
     "searchCertificateFile": "sample-file",
     "searchCertificateFileName": "sample-file.pdf",
-    "attachments": [
+    "registrations": [
         {
             "registrationNumber": "",
             "restrictionDetail": "Test 1 Restricted Access Reason Description"

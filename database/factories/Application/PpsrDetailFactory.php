@@ -24,9 +24,9 @@ class PpsrDetailFactory extends Factory
             'registration_number' => '0000123456',
             'search_number' => '0000123456',
             'search_certificate_number' => '0000123456',
-            'description' => 'Search Certificate Number',
+            'description' => 'Search Certificate',
             'file_path' => '/s3/ppsr-detail-certificate-pdf.pdf',
-            'file_size' => '10MB',
+            'file_size' => '260998',
             'restriction_detail' => 'Sample description detail',
         ];
     }
@@ -35,6 +35,19 @@ class PpsrDetailFactory extends Factory
     {
         return $this->state(fn () => [
             'equifax_report_id' => EquifaxReport::factory(),
+        ]);
+    }
+
+    public function searchCertificate()
+    {
+        return $this->state(fn () => [
+            'registration_number' => null,
+            'search_number' => '0000123456',
+            'search_certificate_number' => '0000123456',
+            'description' => 'Search Certificate',
+            'file_path' => '/s3/ppsr-detail-certificate-pdf.pdf',
+            'file_size' => '260998',
+            'restriction_detail' => 'Sample description detail',
         ]);
     }
 }

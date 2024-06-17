@@ -4,16 +4,20 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Equifax\Enums\PpsrFileDescription;
 use App\Equifax\Enums\Status;
+use App\Equifax\Ppsr\Data\Responses\SearchResultData;
 use App\Equifax\Ppsr\Exceptions\PpsrException;
 use App\Equifax\SaloonRequests\PpsrSoapRequest;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application\EquifaxReport;
+use App\Models\Application\PpsrDetail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 use Saloon\Exceptions\Request\RequestException;
 
@@ -43,31 +47,12 @@ class SubmitPpsr implements ShouldQueue
                 'response' => $response->body(),
             ]);
 
-            $ppsrDetail = $this->report->ppsrDetails()->create([
-                'search_number' => $dto->searchNumber,
-                'search_certificate_number' => $dto->searchCertificateNumber,
-                'description' => 'Search Certificate',
-            ]);
-
-            collect($dto->attachments)->filter()->map(function ($attachment) {
-                $this->report->ppsrDetails()->create([
-                    'registration_number' => $attachment['registrationNumber'],
-                ]);
-            });
-
-            if (blank($dto->searchCertificateFile)) {
-                PpsrObtainSearchCertificate::dispatch($ppsrDetail);
-
-                return;
-            }
-
             $filePath = "equifax/ppsr/{$this->report->id}/{$dto->searchCertificateFileName}";
-            $this->ensureFilePathExists($filePath, base64_decode($dto->searchCertificateFile));
+            $this->ensureFilePathExists($filePath, base64_decode($dto->searchCertificateFile ?: ''));
 
-            $ppsrDetail->update([
-                'file_path' => $filePath,
-                'file_size' => Storage::size($filePath),
-            ]);
+            $ppsrDetail = $this->ensurePpsrDetailsExists($dto, $filePath);
+
+            PpsrObtainSearchCertificate::dispatchIf(blank($dto->searchCertificateFile), $ppsrDetail);
 
             $this->report->fill([
                 'status' => Status::Complete,
@@ -90,6 +75,10 @@ class SubmitPpsr implements ShouldQueue
 
     public function ensureFilePathExists($filePath, $fileContents)
     {
+        if (blank($fileContents)) {
+            return;
+        }
+
         if (Storage::directoryMissing("equifax/ppsr/{$this->report->id}")) {
             Storage::makeDirectory("equifax/ppsr/{$this->report->id}");
         }
@@ -99,5 +88,30 @@ class SubmitPpsr implements ShouldQueue
                 'ContentType' => 'application/pdf',
             ]);
         }
+    }
+
+    public function ensurePpsrDetailsExists(SearchResultData $dto, string $filePath): PpsrDetail
+    {
+        // @phpstan-ignore-next-line
+        return $this->report->ppsrDetails()->createMany(
+            $dto->registrations->map(function ($registration) use ($dto, $filePath) {
+                return $this->mapPpsrDetails($dto, $filePath, $registration->toArray());
+            })->toCollection()->whenEmpty(function (Collection $ppsrDetails) use ($dto, $filePath) {
+                return $ppsrDetails->push($this->mapPpsrDetails($dto, $filePath));
+            })
+        )->first();
+    }
+
+    public function mapPpsrDetails(SearchResultData $dto, string $filePath, array $registration = []): array
+    {
+        return [
+            'registration_number' => $registration['registrationNumber'] ?? null,
+            'restriction_detail' => $registration['restrictionDetail'] ?? null,
+            'search_number' => $dto->searchNumber,
+            'search_certificate_number' => $dto->searchCertificateNumber,
+            'description' => PpsrFileDescription::SearchCertificate->value,
+            'file_path' => $dto->searchCertificateFile ? $filePath : null,
+            'file_size' => $dto->searchCertificateFile ? Storage::size($filePath) : null,
+        ];
     }
 }

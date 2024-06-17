@@ -19,8 +19,8 @@ class SearchResultData extends Data
         public ?string $searchCertificateNumber,
         public ?string $searchCertificateFile,
         public ?string $searchCertificateFileName,
-        #[DataCollectionOf(PpsrAttachmentDetailData::class)]
-        public DataCollection $attachments,
+        #[DataCollectionOf(PpsrRegistrationData::class)]
+        public DataCollection $registrations,
     ) {
     }
 
@@ -39,7 +39,7 @@ class SearchResultData extends Data
                     Arr::get($result, 'ns6:searchCertificateNumber'),
             searchCertificateFile: Arr::get($result, 'ns5:RetrieveSearchCertificateResponseType.ns5:SearchCertificateFile'),
             searchCertificateFileName: Arr::get($result, 'ns5:RetrieveSearchCertificateResponseType.ns5:SearchCertificateFileName'),
-            attachments: PpsrAttachmentDetailData::fromArray(self::resolveResultDetails($result)),
+            registrations: PpsrRegistrationData::fromArray(self::resolveResultDetails($result)),
         );
     }
 
