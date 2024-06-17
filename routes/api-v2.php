@@ -238,6 +238,7 @@ Route::middleware([
 
                 Route::prefix('references')->name('references.')->group(function () {
                     Route::get('/', References\GetReferencesController::class)->name('index');
+                    Route::delete('{reference:id}', References\DeleteReferenceController::class)->name('destroy');
                 });
 
                 Route::prefix('role-tree')->name('role-tree.')->group(function () {
