@@ -41,17 +41,26 @@ export const EquifaxNewPPSRReportPage = () => {
     },
   });
 
-  const { handleSubmit } = methods;
+  const { handleSubmit, watch } = methods;
 
   const equifaxPPSRSearch = useEquifaxRunPPSRSearch();
+  const searchMethod = watch('searchMethod');
 
   const handleRunReport = (values: EquifaxPPSRSearchSchemaType) => {
-    equifaxPPSRSearch.mutate(values, {
-      onSuccess: (response) => {
-        navigate(`/equifax/ppsr/${response?.id}`);
-      },
-      onError: (error) => setRequestError(error?.response),
-    });
+    equifaxPPSRSearch.mutate(
+      searchMethod === EquifaxEnumsSearchMethod.SerialNumber
+        ? values
+        : {
+            searchMethod: values.searchMethod,
+            searchTerm: values.searchTerm,
+          },
+      {
+        onSuccess: (response) => {
+          navigate(`/equifax/ppsr/${response?.id}`);
+        },
+        onError: (error) => setRequestError(error?.response),
+      }
+    );
   };
 
   return (

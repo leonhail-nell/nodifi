@@ -1,25 +1,9 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, PdfEmbed } from '@/components';
 import { EQUIFAX_PPSR_SEARCH_CERTIFICATE, EquifaxPPSRDetailsTabs } from '@/constants';
 import { PpsrAttachmentsType } from '@/types';
-import { ExpandMore } from '@mui/icons-material';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
-import {
-  Accordion,
-  AccordionDetails,
-  AccordionSummary,
-  Alert,
-  AlertTitle,
-  Stack,
-  Tab,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Typography,
-} from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
+import { Alert, AlertTitle, Stack, Tab, Typography } from '@mui/material';
+import { useMemo, useState } from 'react';
 
 export interface EquifaxPPSRDetailsProps {
   equifaxId: string | null;
@@ -29,8 +13,7 @@ export interface EquifaxPPSRDetailsProps {
   searchTerm: string;
   collateralClass: string;
   validateVIN: boolean;
-  attachments: PpsrAttachmentsType[];
-  restrictionDetail?: string;
+  registrations: PpsrAttachmentsType[];
 }
 
 export const EquifaxPPSRDetails = ({
@@ -41,27 +24,13 @@ export const EquifaxPPSRDetails = ({
   equifaxId,
   validateVIN,
   collateralClass,
-  attachments,
-  restrictionDetail,
+  registrations,
 }: EquifaxPPSRDetailsProps) => {
   const [tabValue, setTabValue] = useState(EquifaxPPSRDetailsTabs.certificate);
-  const [expanded, setExpanded] = useState(attachments[0]?.registrationNumber ?? false);
 
-  const handleAccordionChange = useCallback(
-    (panel: string, newExpanded: boolean) => {
-      setExpanded(newExpanded ? panel : false);
-    },
-    [setExpanded]
-  );
-
-  const searchCertificate = useMemo<PpsrAttachmentsType | undefined>(
-    () => attachments.find((attachement) => attachement.description === EQUIFAX_PPSR_SEARCH_CERTIFICATE),
-    [attachments]
-  );
-
-  const filteredAttachments = useMemo<PpsrAttachmentsType[]>(
-    () => attachments.filter((attachement) => attachement.description !== EQUIFAX_PPSR_SEARCH_CERTIFICATE),
-    [attachments]
+  const searchCertificate = useMemo(
+    () => registrations.find((registration) => registration.description === EQUIFAX_PPSR_SEARCH_CERTIFICATE),
+    [registrations]
   );
 
   return (
@@ -81,65 +50,36 @@ export const EquifaxPPSRDetails = ({
         <KeyValue keyText={'Serial Number'} valueText={searchTerm} />
       </LayoutGrid>
 
-      {attachments.map((attachment) => (
-        <Accordion
-          key={attachment.registrationNumber}
-          expanded={expanded === attachment.registrationNumber}
-          onChange={(_e, value) => handleAccordionChange(attachment.registrationNumber, value)}
-        >
-          <AccordionSummary expandIcon={<ExpandMore />}>
-            <Typography>Registration Number: {attachment.registrationNumber}</Typography>
-          </AccordionSummary>
+      <Stack mb={2}>
+        <Typography color="text.secondary">Registration Number</Typography>
+        {registrations.map((registration) => (
+          <Typography variant="body2">{registration.registrationNumber}</Typography>
+        ))}
+      </Stack>
 
-          <AccordionDetails sx={{ p: 0 }}>
-            {!!restrictionDetail && (
-              <Alert severity="warning">
-                <AlertTitle>PPSR Restricted</AlertTitle>
-                <Typography variant="body2">{restrictionDetail}</Typography>
-              </Alert>
-            )}
-            <TabContext value={tabValue}>
-              <TabList onChange={(_e, value) => setTabValue(value)} sx={{ borderBottom: 1, borderColor: 'divider' }}>
-                <Tab value={EquifaxPPSRDetailsTabs.certificate} label="Search Certificate" />
-                <Tab value={EquifaxPPSRDetailsTabs.attachments} label={`Attachments - ${filteredAttachments.length}`} />
-              </TabList>
-              <TabPanel value={EquifaxPPSRDetailsTabs.certificate} sx={{ padding: 0 }}>
-                {searchCertificate ? (
-                  <Stack height={'600px'}>
-                    <PdfEmbed file={searchCertificate.link ?? ''} />
-                  </Stack>
-                ) : (
-                  <Stack alignItems={'center'} py={2}>
-                    <Typography>No Search Certificate</Typography>
-                  </Stack>
-                )}
-              </TabPanel>
-              <TabPanel value={EquifaxPPSRDetailsTabs.attachments} sx={{ padding: 0 }}>
-                <TableContainer>
-                  <Table>
-                    <TableHead>
-                      <TableRow>
-                        <TableCell width={'35%'}>File Name</TableCell>
-                        <TableCell width={'50%'}>Description</TableCell>
-                        <TableCell>File Size</TableCell>
-                      </TableRow>
-                    </TableHead>
-                    <TableBody>
-                      {filteredAttachments?.map((attachement, index) => (
-                        <TableRow key={index}>
-                          <TableCell>{attachement.fileName}</TableCell>
-                          <TableCell>{attachement.description}</TableCell>
-                          <TableCell>{attachement.fileSize}</TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                </TableContainer>
-              </TabPanel>
-            </TabContext>
-          </AccordionDetails>
-        </Accordion>
-      ))}
+      {searchCertificate?.restrictionDetail && (
+        <Alert severity="warning">
+          <AlertTitle>PPSR Restricted</AlertTitle>
+          <Typography variant="body2">{searchCertificate.restrictionDetail}</Typography>
+        </Alert>
+      )}
+
+      <TabContext value={tabValue}>
+        <TabList onChange={(_e, value) => setTabValue(value)} sx={{ borderBottom: 1, borderColor: 'divider' }}>
+          <Tab value={EquifaxPPSRDetailsTabs.certificate} label="Search Certificate" />
+        </TabList>
+        <TabPanel value={EquifaxPPSRDetailsTabs.certificate} sx={{ padding: 0 }}>
+          {searchCertificate?.link ? (
+            <Stack height={'600px'}>
+              <PdfEmbed file={searchCertificate?.link ?? ''} />
+            </Stack>
+          ) : (
+            <Stack alignItems={'center'} py={2}>
+              <Typography>No Search Certificate</Typography>
+            </Stack>
+          )}
+        </TabPanel>
+      </TabContext>
     </Stack>
   );
 };

@@ -62,9 +62,10 @@ export type EquifaxReportTypeRouteMapType = {
 };
 
 export type PpsrAttachmentsType = {
-  registrationNumber: string;
-  fileName: string;
-  link: string;
   description: string;
+  fileName: string;
   fileSize: string;
+  link: string;
+  registrationNumber: string;
+  restrictionDetail: string;
 };

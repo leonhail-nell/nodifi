@@ -319,3 +319,52 @@ export const equifaxPPSRSearchData = {
   },
   failure: null,
 };
+
+export const equifaxPPSRMultipleResponseData = {
+  id: '924826598103683072',
+  fullName: 'developer',
+  reportType: 'PPSR Search',
+  description: 'Serial: GeneralIntangible, MotorVehicleManufacturersNumber, JDAG100S000732580',
+  status: 'Complete',
+  equifaxId: '240610-A094E-197A9',
+  formRequest: {
+    validateVIN: false,
+    searchTerm: 'JDAG100S000732580',
+    numberType: 'MotorVehicleManufacturersNumber',
+    searchMethod: 'Serial Number',
+    collateralClass: 'GeneralIntangible',
+  },
+  links: {
+    pdf: null,
+  },
+  createdAt: '2024-06-10',
+  success: {
+    ppsrAttachments: [
+      {
+        registrationNumber: '201811070000348',
+        restrictionDetail: '',
+        link: '/PPSR Search Certificate 6733804623560001.pdf',
+        fileSize: '261026',
+        fileName: 'PPSR Search Certificate 6733804623560001.pdf',
+        description: 'Search Certificate',
+      },
+      {
+        registrationNumber: '202208010001856',
+        restrictionDetail: '',
+        link: '/PPSR Search Certificate 6733804623560001.pdf',
+        fileSize: '261026',
+        fileName: 'PPSR Search Certificate 6733804623560001.pdf',
+        description: 'Search Certificate',
+      },
+      {
+        registrationNumber: '202208010001887',
+        restrictionDetail: '',
+        link: '/PPSR Search Certificate 6733804623560001.pdf',
+        fileSize: '261026',
+        fileName: 'PPSR Search Certificate 6733804623560001.pdf',
+        description: 'Search Certificate',
+      },
+    ],
+  },
+  failure: null,
+};

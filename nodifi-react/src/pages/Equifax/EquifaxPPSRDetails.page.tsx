@@ -42,8 +42,7 @@ export const EquifaxPPSRDetailsPage = () => {
                 searchTerm={reportData.formRequest.searchTerm}
                 collateralClass={reportData.formRequest.collateralClass}
                 validateVIN={reportData.formRequest.validateVIN}
-                attachments={reportData.success.ppsrAttachments}
-                restrictionDetail={reportData.success.restrictionDetail}
+                registrations={reportData.success.ppsrAttachments}
               />
             </PageContent>
           )}

@@ -4,7 +4,7 @@ import { BaseProvider } from '@/providers';
 import { Container } from '@mui/material';
 import { HttpResponse, http } from 'msw';
 import { MemoryRouter } from 'react-router-dom';
-import { equifaxUserData } from './Equifax.fixtures';
+import { equifaxPPSRMultipleResponseData, equifaxUserData } from './Equifax.fixtures';
 
 describe('Equifax', () => {
   const WrappedComponent = () => (
@@ -34,6 +34,12 @@ describe('Equifax', () => {
       }),
       http.patch('http://localhost/equifax/group/disable', () => {
         return HttpResponse.json({ enabled: false });
+      }),
+      http.post('http://localhost/equifax/ppsr', () => {
+        return HttpResponse.json(equifaxPPSRMultipleResponseData);
+      }),
+      http.get('http://localhost/equifax/924826598103683072', () => {
+        return HttpResponse.json(equifaxPPSRMultipleResponseData);
       }),
     ]);
   });
@@ -192,7 +198,8 @@ describe('Equifax', () => {
     cy.contains('Search PPSR')
       .click()
       .then(() => {
-        cy.contains('PPSR Search').should('exist');
+        cy.contains('240610-A094E-197A9').should('exist');
+        cy.contains('JDAG100S000732580').should('exist');
       });
   });
 });

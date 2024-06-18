@@ -4,9 +4,9 @@ import { useMutation } from '@tanstack/react-query';
 
 interface RunPPSRRequest {
   searchMethod: string;
-  collateralClass: string;
+  collateralClass?: string;
   numberType?: string | null;
-  validateVIN: boolean;
+  validateVIN?: boolean;
   searchTerm: string;
 }
 

@@ -26,7 +26,7 @@ export const Default: Story = {
     numberType: 'MotorVehicleManufacturersNumber',
     searchTerm: 'JDAG100S000732580',
     collateralClass: 'Motor Vehicle',
-    attachments: [],
+    registrations: [],
     validateVIN: false,
   },
 };
