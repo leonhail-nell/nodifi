@@ -120,6 +120,13 @@ final readonly class FinancialObject
             : null;
     }
 
+    public function incomeSplit(): ?HigherOrderTapProxy
+    {
+        return $this->income
+            ? tap(IncomeSplit::make($this->income))
+            : null;
+    }
+
     public function attachParty(Person|Business $entity): self
     {
         $entity->assets()->syncWithoutDetaching($this->asset?->id);

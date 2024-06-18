@@ -1089,6 +1089,26 @@ describe('FinancialObject::assetOwnership()', function () {
     });
 });
 
+describe('FinancialObject::incomeSplit()', function () {
+    it('can split income by proxying to IncomeSplit', function () {
+        $application = Application::factory()->create();
+        $income = $application->incomes()->save(Income::factory()->create());
+        $primary = $application->people()->save(Person::factory()->applicant()->create());
+        $secondary = $application->people()->save(Person::factory()->nonPrimaryApplicant()->create());
+
+        FinancialObject::from($income)->incomeSplit()->split(60);
+
+        expect($income->primary_income_split)->toBe(60);
+
+        expect($income->people)
+            ->toHaveCount(2)
+            ->pluck('id')->toArray()->toEqualCanonicalizing([
+                $primary->id,
+                $secondary->id,
+            ]);
+    });
+});
+
 function paygIncome(): Income
 {
     return Income::factory()->create([

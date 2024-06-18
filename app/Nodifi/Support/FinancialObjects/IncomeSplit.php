@@ -1,0 +1,101 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Nodifi\Support\FinancialObjects;
+
+use App\Models\Application\Income;
+use App\Models\Application\Person;
+use App\Nodifi\Concerns\Makeable;
+
+/**
+ * @method static self make(\App\Models\Application\Income $income)
+ */
+final class IncomeSplit
+{
+    use Makeable;
+
+    public function __construct(
+        private Income $income,
+    ) {
+    }
+
+    public function split(int $percentage): self
+    {
+        $primary = $this->primaryPerson();
+        $secondary = $this->secondaryPerson();
+
+        return match (true) {
+            filled($primary) && is_null($secondary) => $this->assignToPrimary(),
+            is_null($primary) && filled($secondary) => $this->assignToSecondary(),
+            filled($primary) && filled($secondary) => $this
+                ->updatePercentage($percentage)
+                ->syncPeople($primary, $secondary),
+            default => $this
+        };
+    }
+
+    public function assignToPrimary(): self
+    {
+        $this->updatePercentage(100);
+
+        if ($primary = $this->primaryPerson()) {
+            $this->syncPeople($primary);
+        }
+
+        return $this;
+    }
+
+    public function assignToSecondary(): self
+    {
+        $this->updatePercentage(0);
+
+        if ($secondary = $this->secondaryPerson()) {
+            $this->syncPeople($secondary);
+        }
+
+        return $this;
+    }
+
+    public function isSplit(): bool
+    {
+        return $this->income->primary_income_split > 0
+            && $this->income->primary_income_split < 100;
+    }
+
+    public function primarySplit(): int
+    {
+        return $this->income->primary_income_split;
+    }
+
+    public function secondarySplit(): int
+    {
+        return 100 - $this->primarySplit();
+    }
+
+    private function primaryPerson(): ?Person
+    {
+        return $this->income->application?->primaryApplicant();
+    }
+
+    private function secondaryPerson(): ?Person
+    {
+        return $this->income->application?->people->first(fn ($person) => ! $person->isPrimaryApplicant());
+    }
+
+    private function updatePercentage(int $percentage): self
+    {
+        $this->income->update([
+            'primary_income_split' => max(0, min(100, $percentage)),
+        ]);
+
+        return $this;
+    }
+
+    private function syncPeople(Person ...$people): self
+    {
+        $this->income->people()->sync(collect($people)->pluck('id'));
+
+        return $this;
+    }
+}
