@@ -13,6 +13,7 @@ use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use Illuminate\Support\Collection;
+use Illuminate\Support\HigherOrderTapProxy;
 
 final readonly class FinancialObject
 {
@@ -110,6 +111,13 @@ final readonly class FinancialObject
         return $this->asset?->address
             ?: $this->income?->address
             ?: $this->liabilities->map->address->filter()->first();
+    }
+
+    public function assetOwnership(): ?HigherOrderTapProxy
+    {
+        return $this->asset
+            ? tap(AssetOwnership::make($this->asset))
+            : null;
     }
 
     public function attachParty(Person|Business $entity): self

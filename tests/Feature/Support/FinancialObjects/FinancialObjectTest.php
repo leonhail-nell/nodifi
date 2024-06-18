@@ -1079,6 +1079,16 @@ describe('checking constraints on financial objects', function () {
         ]);
 });
 
+describe('FinancialObject::assetOwnership()', function () {
+    it('can set asset ownership through the AssetOwnership proxy', function () {
+        $asset = Asset::factory()->create();
+
+        FinancialObject::from($asset)->assetOwnership()->setOwnedOutright();
+
+        expect($asset->expenses)->toHaveCount(1);
+    });
+});
+
 function paygIncome(): Income
 {
     return Income::factory()->create([
