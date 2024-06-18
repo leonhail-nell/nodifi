@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\SMS\Controllers;
+
+use App\Models\Application\Application;
+use App\SMS\Data\Responses\Template;
+use App\SMS\Data\Responses\TemplateCategory;
+use App\SMS\Requests\GetTemplateRequest;
+
+class GetTemplatesController
+{
+    public function __invoke(
+        Application $application,
+        GetTemplateRequest $request,
+    ) {
+        return TemplateCategory::collection(collect(__('sms.templates', [
+            'broker_name' => $request->user()->name,
+            'broker_group' => $request->user()->defaultGroup->name,
+            'broker_phone' => $request->user()->phone,
+            'broker_email' => $request->user()->email,
+            'first_name' => $application->people->firstWhere('id', $request->validated('peopleId'))?->first_name ?: '{{NAME}}',
+        ]))->map(fn ($templates, $name) => new TemplateCategory(
+            name: $name,
+            templates: Template::collection(
+                collect($templates)->map(fn ($text, $name) => new Template(name: $name, text: $text))
+            ))
+        ));
+    }
+}
