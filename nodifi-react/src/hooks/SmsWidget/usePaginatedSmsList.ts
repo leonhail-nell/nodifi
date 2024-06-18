@@ -1,0 +1,43 @@
+import { useHttpClientContext } from '@/providers';
+import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
+
+export const usePaginatedSmsList = (application?: string, rowsPerPage: number = 40, page: number = 1) => {
+  const { client } = useHttpClientContext();
+
+  const query = useQuery<App.SMS.Data.Responses.SmsListData>({
+    keepPreviousData: true,
+    queryKey: ['usePaginatedSmsList', rowsPerPage],
+    queryFn: () => {
+      const params = new URLSearchParams();
+      params.set('page', page.toString());
+      params.set('per_page', rowsPerPage.toString());
+
+      return client.get(`applications/${application}/sms?${params.toString()}`);
+    },
+    enabled: !!application,
+  });
+
+  const paginatedMessages = useMemo(() => {
+    return query.data?.messages;
+  }, [query.data?.messages]);
+
+  const total = useMemo((): number => {
+    return paginatedMessages?.meta?.total ?? 0;
+  }, [paginatedMessages]);
+
+  const perPage = useMemo((): number => {
+    return paginatedMessages?.meta?.per_page ?? 40;
+  }, [paginatedMessages]);
+
+  const hasNextPage = useMemo((): boolean => {
+    return (paginatedMessages?.meta?.current_page ?? 0) < (paginatedMessages?.meta?.last_page ?? 0);
+  }, [paginatedMessages]);
+
+  return {
+    ...query,
+    total,
+    perPage,
+    hasNextPage,
+  };
+};

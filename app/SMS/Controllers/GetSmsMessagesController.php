@@ -6,6 +6,7 @@ namespace App\SMS\Controllers;
 
 use App\Models\Application\Application;
 use App\SMS\Data\Responses\SmsData;
+use App\SMS\Data\Responses\SmsListData;
 use App\SMS\Requests\GetSmsMessagesRequest;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Spatie\LaravelData\PaginatedDataCollection;
@@ -16,12 +17,16 @@ class GetSmsMessagesController
         Application $application,
         GetSmsMessagesRequest $request,
     ) {
-        return $this->groupPaginatedSmsMessages(
-            $application->smsMessages()
-                ->orderByDesc('created_at')
-                ->paginate(
-                    page: $request->page()
-                )
+        return SmsListData::fromPaginatedSmsData(
+            $application,
+            $this->groupPaginatedSmsMessages(
+                $application->smsMessages()
+                    ->orderByDesc('created_at')
+                    ->paginate(
+                        page: $request->page(),
+                        perPage: $request->rowsPerPage(),
+                    )
+            )
         );
     }
 
@@ -35,8 +40,8 @@ class GetSmsMessagesController
             ->getCollection()
             ->chunkWhile(function ($sms, $key, $chunk) {
                 return $chunk->isEmpty()
-                    || $chunk->last()->recipient_id === $sms->recipient_id
-                    || $chunk->last()->mobile_number === $sms->mobile_number;
+                    || (filled($chunk->last()->recipient_id) && $chunk->last()->recipient_id === $sms->recipient_id)
+                    || (is_null($chunk->last()->recipient_id) && $chunk->last()->mobile_number === $sms->mobile_number);
             })
             ->map(fn ($chunk) => SmsData::fromSmsMessages($chunk));
 

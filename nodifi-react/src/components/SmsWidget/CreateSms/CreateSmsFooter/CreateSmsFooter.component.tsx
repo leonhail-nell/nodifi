@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 
 export interface CreateSmsFooterProps {
   messageContent: string;
-  onClickSend: () => void;
+  onClickSend?: () => void;
 }
 
 export const CreateSmsFooter = ({ messageContent, onClickSend }: CreateSmsFooterProps) => {

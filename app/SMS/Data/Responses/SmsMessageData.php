@@ -18,7 +18,7 @@ class SmsMessageData extends Data
     public function __construct(
         public string $id,
         public string $message,
-        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s')]
+        #[WithTransformer(DateTimeInterfaceTransformer::class, format: 'Y-m-d H:i:s T')]
         public CarbonInterface $deliveredAt,
         public SmsStatus $status,
     ) {

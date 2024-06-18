@@ -1,6 +1,7 @@
 import { SmsStatusLabel } from '@/components';
 import { SMSEnumsSmsStatus } from '@/types/enums';
 import { Stack, Typography } from '@mui/material';
+import { format } from 'date-fns';
 import { useMemo } from 'react';
 
 export interface SmsBubbleProps {
@@ -10,9 +11,13 @@ export interface SmsBubbleProps {
 export const SmsBubble = ({ sms }: SmsBubbleProps) => {
   const showStatusLabel = useMemo(() => sms.status !== SMSEnumsSmsStatus.Delivered, [sms.status]);
 
+  const showDeliveredAt = useMemo(() => {
+    return format(new Date(sms.deliveredAt), "dd/MM/yyyy 'at' h:mmaaa");
+  }, [sms.deliveredAt]);
+
   return (
     <Stack bgcolor={(theme) => theme.palette.grey['200']} borderRadius={2} padding={1.5} spacing={0.5}>
-      <Typography variant={'small'}>{sms.deliveredAt}</Typography>
+      <Typography variant={'small'}>{showDeliveredAt}</Typography>
       <Typography>{sms.message}</Typography>
       {showStatusLabel && <SmsStatusLabel status={sms.status} />}
     </Stack>

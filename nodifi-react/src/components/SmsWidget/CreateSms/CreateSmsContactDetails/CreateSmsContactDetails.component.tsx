@@ -39,7 +39,7 @@ const RecipientOption = memo(({ option, ...props }: { option: App.SMS.Data.Respo
 });
 
 export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsContactDetailsProps) => {
-  const { control } = useFormContext<CreateSmsSchemaType>();
+  const { control, setValue, getValues } = useFormContext<CreateSmsSchemaType>();
 
   const formatMobile = useCallback((numberInput: string) => {
     const patternForMobileNumber = (value: string): string => {
@@ -58,7 +58,7 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
   }, []);
 
   const removeMobileFormat = useCallback((mobile: string) => {
-    return patternFormatter(mobile.replaceAll(' ', ''), { format: AustralianMobilePatterns.noFormatting });
+    return patternFormatter(mobile.replaceAll(' ', ''), { format: AustralianMobilePatterns.noFormatting }).trim();
   }, []);
 
   const filter = createFilterOptions<App.SMS.Data.Responses.RecipientData>();
@@ -90,16 +90,24 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
         </Typography>
         <Controller
           control={control}
-          name={'recipient'}
+          name={'recipientId'}
           render={({ field: { ref, onChange, value, ...field } }) => (
             <Autocomplete
               id={'recipient'}
               fullWidth
               noOptionsText={'No recipients found'}
               onChange={(_, data) => {
-                onChange({ ...data, mobilePhone: removeMobileFormat(data?.mobilePhone ?? '') });
+                if (data?.id === 'other') {
+                  setValue('mobileNumber', removeMobileFormat(data?.mobilePhone ?? ''));
+                }
+
+                onChange(data?.id ?? '');
               }}
-              value={value}
+              value={
+                value === 'other'
+                  ? { id: 'other', name: null, mobilePhone: formatMobile(getValues('mobileNumber')) }
+                  : recipients.find((o) => o.id === value) ?? null
+              }
               options={recipients ?? []}
               isOptionEqualToValue={(option, value) => option.id === value.id}
               getOptionLabel={(option) =>

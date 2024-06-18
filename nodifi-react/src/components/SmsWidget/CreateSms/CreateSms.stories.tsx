@@ -11,11 +11,8 @@ const meta = {
     (Story: StoryFn) => {
       const methods = useForm<CreateSmsSchemaType, CreateSmsSchemaType>({
         defaultValues: {
-          recipient: {
-            id: '',
-            name: '',
-            mobilePhone: '',
-          },
+          recipientId: '',
+          mobileNumber: '',
           message: '',
         },
         resolver: zodResolver(createSmsSchema),

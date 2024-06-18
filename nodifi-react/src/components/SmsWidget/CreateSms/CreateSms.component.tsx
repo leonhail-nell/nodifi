@@ -1,39 +1,33 @@
 import { CreateSmsContactDetails, CreateSmsFooter } from '@/components';
 import { SMS_MAGIC_MAX_CHARACTER_COUNT } from '@/constants';
 import { CreateSmsSchemaType } from '@/schemas';
-import { Stack, TextField } from '@mui/material';
+import { Stack, StackProps, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { useFormContext } from 'react-hook-form';
 
-export interface CreateSmsProps {
+export interface CreateSmsProps extends StackProps {
   recipients?: App.SMS.Data.Responses.RecipientData[];
   senderId?: string;
-  onClickSend?: (data: CreateSmsSchemaType) => void;
+  onClickSend?: () => void;
 }
 
-export const CreateSms = ({ recipients = [], senderId = 'Nodifi', onClickSend }: CreateSmsProps) => {
-  const { register, handleSubmit, watch } = useFormContext<CreateSmsSchemaType>();
-
-  const handleSendSmsMessage = useCallback(() => {
-    handleSubmit((data) => {
-      onClickSend?.(data);
-    })();
-  }, [onClickSend, handleSubmit]);
+export const CreateSms = ({ recipients = [], senderId = 'Nodifi', onClickSend, ...rest }: CreateSmsProps) => {
+  const { register, watch } = useFormContext<CreateSmsSchemaType>();
 
   const handleSendOnEnterKeyPress = useCallback(
     (event: React.KeyboardEvent<HTMLDivElement>) => {
       if (event.key === 'Enter' && !event.shiftKey) {
         event.preventDefault();
-        handleSendSmsMessage();
+        onClickSend?.();
       }
     },
-    [handleSendSmsMessage]
+    [onClickSend]
   );
 
   const messageWatch = watch('message');
 
   return (
-    <Stack spacing={1.5}>
+    <Stack spacing={1.5} {...rest}>
       <CreateSmsContactDetails recipients={recipients} senderId={senderId} />
 
       <TextField
@@ -47,7 +41,7 @@ export const CreateSms = ({ recipients = [], senderId = 'Nodifi', onClickSend }:
         {...register('message')}
       />
 
-      <CreateSmsFooter onClickSend={handleSendSmsMessage} messageContent={messageWatch} />
+      <CreateSmsFooter onClickSend={onClickSend} messageContent={messageWatch} />
     </Stack>
   );
 };

@@ -10,6 +10,7 @@ export * from './PropertyDevelopmentFundingWorksheet';
 export * from './Quotes';
 export * from './ReferralHubs';
 export * from './SimpleKYC';
+export * from './SmsWidget';
 export * from './StatementOfPosition';
 export * from './TaxInvoiceRequest';
 export * from './WeightedAverageLeaseExpiry';

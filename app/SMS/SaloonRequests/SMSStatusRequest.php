@@ -67,4 +67,10 @@ class SMSStatusRequest extends Request implements HasBody
 
         return $smsMagicResponse->smsStatus() === SmsStatus::Sending;
     }
+
+    protected function defaultDelay(): ?int
+    {
+        // Default Delay due to id not being ready immediately once queued
+        return 300;
+    }
 }

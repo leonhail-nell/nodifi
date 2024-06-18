@@ -7,7 +7,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Person;
 use App\Models\Application\SmsMessage;
 use App\SMS\Controllers\GetSmsMessagesController;
-use App\SMS\Data\Responses\SmsData;
+use App\SMS\Data\Responses\SmsListData;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\getJson;
@@ -54,13 +54,15 @@ describe(GetSmsMessagesController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect($response)
-                    ->toHavePaginatedDataCollection(SmsData::class)
-                    ->and($response->json()['data'])
+                    ->toHaveDataStructure(SmsListData::class)
+                    ->and($response->json())
+                    ->smsSender->toBe('My Cool App')
+                    ->and($response->json()['messages']['data'])
                     ->toHaveCount(1)
                     ->{0}->smsSender->toBe('Some Test Thing')
                     ->{0}->messages->toHaveCount(3)
                     ->{0}->to->toBe($this->recipient->display_name)
-                    ->and($response->json()['meta'])
+                    ->and($response->json()['messages']['meta'])
                     ->total->toBe(3)
                     ->current_page->toBe(1);
             });
@@ -108,8 +110,8 @@ describe(GetSmsMessagesController::class, function () {
             ->assertOk()
             ->tap(function ($response) use ($secondRecipient) {
                 expect($response)
-                    ->toHavePaginatedDataCollection(SmsData::class)
-                    ->and($response->json()['data'])
+                    ->toHaveDataStructure(SmsListData::class)
+                    ->and($response->json()['messages']['data'])
                     ->toHaveCount(4)
                     ->{0}->messages->toHaveCount(1)
                     ->{0}->to->toBe($secondRecipient->display_name)
@@ -119,7 +121,69 @@ describe(GetSmsMessagesController::class, function () {
                     ->{2}->to->toBe($secondRecipient->display_name)
                     ->{3}->messages->toHaveCount(11)
                     ->{3}->to->toBe($this->recipient->display_name)
-                    ->and($response->json()['meta'])
+                    ->and($response->json()['messages']['meta'])
+                    ->total->toBe(57)
+                    ->current_page->toBe(1);
+            });
+    });
+
+    it('returns sms data grouped together correctly when receiving just a standalone mobile number', function () {
+        SmsMessage::factory()
+            ->for($this->recipient, 'recipient')
+            ->for($this->application, 'application')
+            ->count(50)
+            ->create();
+
+        $this->travelTo(now()->addSecond());
+
+        SmsMessage::factory()
+            ->for($this->application, 'application')
+            ->create(
+                ['mobile_number' => '1234567890']
+            );
+
+        $this->travelTo(now()->addSecond());
+
+        SmsMessage::factory()
+            ->for($this->application, 'application')
+            ->create(
+                ['mobile_number' => '1234567890']
+            );
+
+        $this->travelTo(now()->addSecond());
+
+        SmsMessage::factory()
+            ->for($this->recipient, 'recipient')
+            ->for($this->application, 'application')
+            ->create();
+
+        $this->travelTo(now()->addSecond());
+
+        SmsMessage::factory()
+            ->for($this->application, 'application')
+            ->create(
+                ['mobile_number' => '1234567890']
+            );
+
+        getJson(
+            route('api.v2.applications.sms.index', $this->application->guid),
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response)
+                    ->toHaveDataStructure(SmsListData::class)
+                    ->and($response->json()['messages']['data'])
+                    ->toHaveCount(4)
+                    ->{0}->messages->toHaveCount(1)
+                    ->{0}->to->toBe('1234567890')
+                    ->{1}->messages->toHaveCount(1)
+                    ->{1}->to->toBe($this->recipient->display_name)
+                    ->{2}->messages->toHaveCount(2)
+                    ->{2}->to->toBe('1234567890')
+                    ->{3}->messages->toHaveCount(11)
+                    ->{3}->to->toBe($this->recipient->display_name)
+                    ->and($response->json()['messages']['meta'])
                     ->total->toBe(57)
                     ->current_page->toBe(1);
             });

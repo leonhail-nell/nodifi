@@ -1,13 +1,18 @@
 import { SmsBubble, SmsContactDetails } from '@/components';
-import { Button, Stack, Typography } from '@mui/material';
+import { Button, Stack, StackProps, Typography } from '@mui/material';
 
-export interface SmsMessageListProps {
+export interface SmsMessageListProps extends StackProps {
   showLoadMoreButton?: boolean;
   loadNextPage?: () => void;
   messages?: App.SMS.Data.Responses.SmsData[];
 }
 
-export const SmsMessageList = ({ messages = [], loadNextPage, showLoadMoreButton = false }: SmsMessageListProps) => {
+export const SmsMessageList = ({
+  messages = [],
+  loadNextPage,
+  showLoadMoreButton = false,
+  ...rest
+}: SmsMessageListProps) => {
   if (messages.length === 0) {
     return (
       <Stack>
@@ -19,7 +24,19 @@ export const SmsMessageList = ({ messages = [], loadNextPage, showLoadMoreButton
   }
 
   return (
-    <Stack spacing={2}>
+    <Stack spacing={2} display={'flex'} flex={1} {...rest}>
+      {messages.map((sms, index) => (
+        <Stack key={index} spacing={1}>
+          <SmsContactDetails sms={sms} />
+
+          <Stack spacing={1} sx={{ overflow: 'auto', flexDirection: 'column-reverse' }}>
+            {sms.messages.map((message) => (
+              <SmsBubble key={message.id} sms={message} />
+            ))}
+          </Stack>
+        </Stack>
+      ))}
+
       {showLoadMoreButton ? (
         <Button variant={'light'} onClick={loadNextPage} sx={{ alignSelf: 'center' }}>
           Load More
@@ -29,17 +46,6 @@ export const SmsMessageList = ({ messages = [], loadNextPage, showLoadMoreButton
           There are no more messages.
         </Typography>
       )}
-      {messages.map((sms, index) => (
-        <Stack key={index} spacing={1}>
-          <SmsContactDetails sms={sms} />
-
-          <Stack spacing={1}>
-            {sms.messages.map((message) => (
-              <SmsBubble key={message.id} sms={message} />
-            ))}
-          </Stack>
-        </Stack>
-      ))}
     </Stack>
   );
 };

@@ -9,11 +9,11 @@ export interface SmsStatusLabelProps {
 
 export const SmsStatusLabel = ({ status }: SmsStatusLabelProps) => {
   return (
-    <Stack borderRadius={2} direction={'row'} spacing={0.5}>
+    <Stack direction={'row'} spacing={0.5} alignItems={'center'}>
       {status === SMSEnumsSmsStatus.Sending ? (
-        <Send fontSize={'small'} color={'info'} />
+        <Send fontSize={'inherit'} color={'info'} />
       ) : (
-        <ErrorOutline fontSize={'small'} color={'error'} />
+        <ErrorOutline fontSize={'inherit'} color={'error'} />
       )}
       <Typography variant={'small'} color={status === SMSEnumsSmsStatus.Sending ? 'info.main' : 'error.main'}>
         {SmsStatusText[status]}

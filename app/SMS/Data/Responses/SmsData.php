@@ -30,7 +30,7 @@ class SmsData extends Data
     {
         return new static(
             to: $smsCollection->first()->recipient?->display_name ?: $smsCollection->first()->mobile_number,
-            messages: SmsMessageData::collection($smsCollection),
+            messages: SmsMessageData::collection($smsCollection->values()),
             smsSender: $smsCollection->first()?->sms_from_name ?: self::DEFAULT_SMS_SENDER,
         );
     }
