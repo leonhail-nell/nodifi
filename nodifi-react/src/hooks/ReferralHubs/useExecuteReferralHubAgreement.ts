@@ -14,6 +14,7 @@ export const useExecuteReferralHubAgreement = () => {
       client.post(`referral-hubs/${referralHub}/agreement/execute`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['useGetReferralHubAgreement'] });
+      queryClient.invalidateQueries({ queryKey: ['useGetOwnedReferralHubAgreement'] });
       queryClient.invalidateQueries({ queryKey: ['useInfiniteReferralHubs'] });
     },
   });

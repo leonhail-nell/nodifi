@@ -7,13 +7,13 @@ import {
   PageLoader,
   PageTitle,
 } from '@/components';
-import { useGetReferralHubAgreement } from '@/hooks';
+import { useGetOwnedReferralHubAgreement } from '@/hooks';
 import { Box, Chip, Stack, Typography } from '@mui/material';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ReferralHubAgreementDetails = () => {
   const { id } = useParams();
-  const { data, isFetching } = useGetReferralHubAgreement(id, { useErrorBoundary: true });
+  const { data, isFetching } = useGetOwnedReferralHubAgreement(id, { useErrorBoundary: true });
 
   const navigate = useNavigate();
 
