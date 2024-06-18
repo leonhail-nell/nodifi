@@ -5,6 +5,7 @@ import { YTDPayCalculatorFormSchema, type YTDPayCalculatorFormSchemaType } from 
 import { CalculatorsYearToDateWagesEnumsFrequency, CalculatorsYearToDateWagesEnumsType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { format, subYears } from 'date-fns';
 import { ReactElement, useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
@@ -17,11 +18,13 @@ export const YTDPayCalculator = (): ReactElement => {
   const methods = useForm<YTDPayCalculatorFormSchemaType>({
     resolver: zodResolver(YTDPayCalculatorFormSchema),
     defaultValues: {
-      financialYearStart: new Date().getFullYear().toString(),
+      financialYearStart: format(subYears(new Date(), 1), 'yyyy'),
       paidToDate: undefined,
       payFrequency: CalculatorsYearToDateWagesEnumsFrequency.Monthly,
       income: '',
       type: CalculatorsYearToDateWagesEnumsType.Gross,
+      isStartedPriorToFinancialYear: true,
+      midYearStartDate: null,
     },
     mode: 'onChange',
   });
@@ -43,6 +46,8 @@ export const YTDPayCalculator = (): ReactElement => {
           payFrequency: getValues('payFrequency'),
           income: getValues('income'),
           type: getValues('type'),
+          isStartedPriorToFinancialYear: getValues('isStartedPriorToFinancialYear'),
+          midYearStartDate: getValues('midYearStartDate'),
         },
         { keepValues: true }
       );

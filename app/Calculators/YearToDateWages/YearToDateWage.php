@@ -7,7 +7,6 @@ namespace App\Calculators\YearToDateWages;
 use App\Calculators\YearToDateWages\Data\YTDWage;
 use App\Calculators\YearToDateWages\Enums\Frequency;
 use App\Nodifi\Money\Money;
-use Carbon\Carbon;
 
 class YearToDateWage
 {
@@ -49,21 +48,31 @@ class YearToDateWage
     private function weeklyAndFortnightly(): int
     {
         return (int) ceil(
-            Carbon::parse($this->wage->financialYearStart)->diffInDays($this->wage->paidToDate) /
+            ($this->wage->midYearStartDate ?: $this->wage->financialYearStart)->diffInDays($this->wage->paidToDate) /
             $this->wage->frequency->toDaysCycle()
         );
     }
 
     private function monthly(): int
     {
-        $date = Carbon::parse($this->wage->paidToDate)->format('m');
+        $monthlyCycle = $this->wage->paidToDate->month > 6
+            ? $this->wage->paidToDate->subMonths(6)->month
+            : $this->wage->paidToDate->addMonths(6)->month;
 
-        return $date > 6 ? ($date - 6) : $date + 6;
+        if ($this->wage->midYearStartDate) {
+            $midYearMonthlyCycle = $this->wage->midYearStartDate->month < 7
+                ? $this->wage->midYearStartDate->addMonths(6)->month
+                : $this->wage->midYearStartDate->subMonths(7)->month % 12;
+
+            return $monthlyCycle - $midYearMonthlyCycle;
+        }
+
+        return $monthlyCycle;
     }
 
     private function biMonthly(): int
     {
-        $day = Carbon::parse($this->wage->paidToDate)->format('d');
+        $day = $this->wage->paidToDate->day;
 
         return ($this->monthly() * 2) - ($day > 14 ? 0 : 1);
     }

@@ -9,6 +9,8 @@ export const YTDPayCalculatorFormSchema = z
     financialYearStart: z.string({
       required_error: 'Financial Year Start Required',
     }),
+    isStartedPriorToFinancialYear: z.boolean().optional(),
+    midYearStartDate: z.date().or(z.null()),
     paidToDate: z.date({
       required_error: 'Pay Period Ending Required',
     }),
@@ -21,6 +23,14 @@ export const YTDPayCalculatorFormSchema = z
   .superRefine((value, ctx) => {
     const financialYearStart = value.financialYearStart ? getFinancialYearStart(value.financialYearStart) : undefined;
     const financialYearEnd = value.financialYearStart ? getFinancialYearEnd(value.financialYearStart) : undefined;
+
+    if (!value.isStartedPriorToFinancialYear && !value.midYearStartDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Start Date Required',
+        path: ['midYearStartDate'],
+      });
+    }
 
     if (
       value.paidToDate &&

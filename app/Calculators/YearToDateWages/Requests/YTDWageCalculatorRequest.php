@@ -45,8 +45,12 @@ class YTDWageCalculatorRequest extends FormRequest implements HasOpenApiSchema
             ],
             'income' => [
                 'required',
-                'integer',
+                'numeric',
                 'max:10000000',
+            ],
+            'mid_year_start_date' => [
+                'nullable',
+                'date:Y-m-d',
             ],
         ];
     }

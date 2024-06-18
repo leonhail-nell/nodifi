@@ -1,6 +1,6 @@
 import { KeyOfYTDPayCalculatorOutput } from '@/types';
 import { CalculatorsYearToDateWagesEnumsFrequency } from '@/types/enums';
-import { getYear } from 'date-fns';
+import { addYears, getYear, subYears } from 'date-fns';
 
 export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculatorOutput }[] = [
   { text: 'Amount Per Cycle', field: 'amountPerCycle' },
@@ -9,10 +9,10 @@ export const ytdPayCalculatorHeader: { text: string; field: KeyOfYTDPayCalculato
 ];
 
 export const ytdPayCalculatorFinancialYear: { label: string; value: string }[] = Array.from(
-  { length: 3 },
+  { length: 4 },
   (_, index) => ({
-    label: `${getYear(new Date()) - (index + 1)}/${(getYear(new Date()) - index) % 100}`,
-    value: (getYear(new Date()) - (index + 1)).toString(),
+    label: `${getYear(subYears(new Date(), index))}/${getYear(subYears(addYears(new Date(), 1), index)) % 100}`,
+    value: getYear(subYears(new Date(), index)).toString(),
   })
 );
 
