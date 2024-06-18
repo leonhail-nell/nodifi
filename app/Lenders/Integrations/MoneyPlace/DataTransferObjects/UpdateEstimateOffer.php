@@ -63,12 +63,16 @@ class UpdateEstimateOffer extends DataTransferObject
 
     public function toArray(): array
     {
-        return array_of_strings([
+        return collect([
             'amount' => $this->amount->toInteger(),
-            'broker_fee' => $this->brokerFee->toInteger(),
             'asset_purchase_type' => $this->assetPurchaseType?->value,
+            'asset_year' => $this->assetYear,
+            'broker_fee' => $this->brokerFee->toInteger(),
+            'id' => $this->id,
             'partner_code' => $this->partnerCode,
-        ]);
+            'product' => $this->product->value,
+            'term' => $this->term,
+        ])->filter()->toArray();
     }
 
     public function withPartnerCode(string $partnerCode): static
