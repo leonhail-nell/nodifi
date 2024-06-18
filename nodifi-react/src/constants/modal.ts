@@ -30,4 +30,5 @@ export const Modal = {
   IntegrationSettingsDrawer: 'integration-settings-drawer',
   IntegrationSettingsDeleteDialog: 'integration-settings-delete-dialog',
   SendAgreementApproval: 'send-agreement-approval-dialog',
+  SmsTemplateDrawer: 'sms-template-drawer',
 } as const;

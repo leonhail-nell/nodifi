@@ -110,9 +110,7 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
               }
               options={recipients ?? []}
               isOptionEqualToValue={(option, value) => option.id === value.id}
-              getOptionLabel={(option) =>
-                option.name ? `${option.name} or ${formatMobile(option.mobilePhone)}` : formatMobile(option.mobilePhone)
-              }
+              getOptionLabel={(option) => (option.name ? `${option.name}` : formatMobile(option.mobilePhone))}
               renderInput={(params) => (
                 <TextField
                   {...params}

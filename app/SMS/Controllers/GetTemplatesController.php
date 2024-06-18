@@ -22,9 +22,10 @@ class GetTemplatesController
             'broker_email' => $request->user()->email,
             'first_name' => $application->people->firstWhere('id', $request->validated('peopleId'))?->first_name ?: '{{NAME}}',
         ]))->map(fn ($templates, $name) => new TemplateCategory(
+            id: uniqid('category_'),
             name: $name,
             templates: Template::collection(
-                collect($templates)->map(fn ($text, $name) => new Template(name: $name, text: $text))
+                collect($templates)->map(fn ($text, $name) => new Template(id: uniqid('template_'), name: $name, text: $text))
             ))
         ));
     }
