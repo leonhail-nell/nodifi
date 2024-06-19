@@ -240,6 +240,8 @@ Route::middleware([
 
                 Route::prefix('references')->name('references.')->group(function () {
                     Route::get('/', References\GetReferencesController::class)->name('index');
+                    Route::post('/', References\CreateReferenceController::class)->name('store');
+                    Route::patch('{reference:id}', References\UpdateReferenceController::class)->name('update');
                     Route::delete('{reference:id}', References\DeleteReferenceController::class)->name('destroy');
                 });
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Data\Applications;
 
+use App\ApplicationForms\References\Requests\UpdateReferenceRequest;
 use App\Data\Data;
 use App\Models\Application\Address;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -34,6 +35,20 @@ class AddressData extends Data
             $address->postcode ?: '',
             $address->country ?: '',
             $address->fullAddress() ?: ''
+        );
+    }
+
+    public static function fromUpdateReferenceRequest(UpdateReferenceRequest $request): AddressData
+    {
+        return new self(
+            $request->input('address.streetNumber') ?: '',
+            $request->input('address.streetName') ?: '',
+            $request->input('address.streetType') ?: '',
+            $request->input('address.suburb') ?: '',
+            $request->input('address.state') ?: '',
+            $request->input('address.postcode') ?: '',
+            $request->input('address.country') ?: '',
+            ''
         );
     }
 }

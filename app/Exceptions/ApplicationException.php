@@ -48,4 +48,9 @@ final class ApplicationException extends Exception
     {
         return new self(sprintf('A business not belonging to application %s cannot be updated.', $application->guid), 8);
     }
+
+    public static function referenceNotAssociated(Application $application): self
+    {
+        return new self(sprintf('A reference not belonging to application %s cannot be updated.', $application->guid), 9);
+    }
 }
