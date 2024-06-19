@@ -16,6 +16,7 @@ review:
 nodifi:
   # the number of instances of `nodifi-data` pods to run
   replicas: 1
+  queueWorkers: 1
 
   secrets:
     vault: 'Web - Development'

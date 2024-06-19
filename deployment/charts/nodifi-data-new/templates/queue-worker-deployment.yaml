@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue-worker
+  {{- if .Values.review.enabled | default false }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  {{- end }}
+  labels:
+    {{- include "queue-worker.labels" . | trim | nindent 4 }}
+spec:
+  replicas: {{ .Values.nodifi.queueWorkers | default 1 }}
+  selector:
+    matchLabels:
+      {{- include "queue-worker.selectorLabels" . | trim | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{ include "queue-worker.labels" . | trim | nindent 8 }}
+      annotations:
+        ad.datadoghq.com/istio-proxy.exclude: "true"
+    spec:
+      imagePullSecrets:
+        - name: "ghcr"
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "ghcr.io/positivegroup/{{ .Chart.Name }}:{{ .Values.tag }}"
+          imagePullPolicy: IfNotPresent
+          command: [ "php" ]
+          args:
+            - artisan
+            - queue:work
+            - database
+            - --tries=3
+            - --max-time=3600
+            - --max-jobs=100
+            - -vvv
+          envFrom:
+            - secretRef:
+                name: {{ .Chart.Name }}
+          env:
+          {{- if .Values.review.enabled }}
+            - name: DB_HOST
+              value: mysql
+            - name: CENTRAL_DB_HOST
+              value: mysql
+            - name: MAIL_HOST
+              value: mailpit
+            - name: MAIL_PORT
+              value: "1025"
+            - name: CENTRAL_DOMAIN
+              value: {{ .Values.domain | default "dev.nodifi.cloud" }}
+            - name: REVIEW_TENANT_NAME
+              value: {{ .Values.release }}
+            - name: REVIEW_TENANT_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.domain | default "dev.nodifi.cloud" }}
+            - name: APP_NODIFI_CLOUD_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.domain | default "dev.nodifi.cloud" }}
+          {{- end }}
+            - name: DD_AGENT_HOST
+              value: {{ .Values.nodifi.datadog.agentHost | default "datadog-agent.datadog.svc.cluster.local" }}
+            - name: DD_SERVICE
+              value: {{ .Values.nodifi.datadog.service | default "laravel" }}
+            - name: DD_VERSION
+              value: '{{ .Values.nodifi.datadog.version | default "latest" }}'

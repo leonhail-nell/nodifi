@@ -7,40 +7,10 @@ on:
         required: true
         description: The environment to deploy to.
         type: string
-      cluster-name:
-        required: true
-        description: The name of the Kubernetes cluster to deploy to.
-        type: string
       tag:
         required: true
         description: The container tag to deploy.
         type: string
-      domain:
-        required: true
-        description: The domain to deploy to.
-        type: string
-      secret-vault-id:
-        required: true
-        description: The id of the 1Password vault the secret items are stored
-        type: string
-      secret-item-env:
-        required: true
-        description: The name of the 1Password item that contains ENV vars
-        type: string
-      secret-item-github:
-        required: true
-        description: The name of the 1Password item that contains the GitHub docker pull config
-        type: string
-      namespace:
-        required: false
-        description: The Kubernetes namespace to install the Helm release in.
-        type: string
-        default: nodifi-data
-      chart:
-        required: false
-        description: The path to the Helm chart to deploy
-        type: string
-        default: deployment/charts/nodifi-data-new
 
     secrets:
       AWS_ACCESS_KEY_ID:
@@ -56,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: azure/setup-helm@v3
+      - uses: azure/setup-helm@v4
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -64,12 +34,15 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
           aws-region: ap-southeast-2
           role-skip-session-tagging: true
-      - run: aws eks update-kubeconfig --region ap-southeast-2 --name ${{ inputs.cluster-name }}
+      - run: aws eks update-kubeconfig --region ap-southeast-2 --name ${{ vars.EKS_CLUSTER_NAME }}
       - run: |
-          helm upgrade --install --debug nodifi-data ${{ inputs.chart }} \
-            --create-namespace -n ${{ inputs.namespace }} \
+          helm package --app-version=${{ inputs.tag }} --version=0.2.0 deployment/charts/nodifi-data-new
+          helm upgrade --install --debug --wait --wait-for-jobs --timeout="10m0s" nodifi-data nodifi-data-0.2.0.tgz \
+            --create-namespace -n ${{ vars.EKS_NAMESPACE }} \
             --set-string tag=${{ inputs.tag }} \
-            --set-string domain=${{ inputs.domain }} \
-            --set-string nodifi.secrets.vault=${{ inputs.secret-vault-id }} \
-            --set-string nodifi.secrets.items.env="${{ inputs.secret-item-env }}" \
-            --set-string nodifi.secrets.items.github="${{ inputs.secret-item-github }}"
+            --set-string domain=${{ vars.EKS_DOMAIN }} \
+            --set-string nodifi.secrets.vault=${{ vars.SECRET_VAULT_ID }} \
+            --set-string nodifi.secrets.items.env="${{ vars.SECRET_ITEM_ENV }}" \
+            --set-string nodifi.secrets.items.github="${{ vars.SECRET_ITEM_GITHUB }}" \
+            --set-string nodifi.datadog.version=${{ inputs.tag }} \
+            --set nodifi.tenants="${{ vars.NODIFI_TENANTS }}"

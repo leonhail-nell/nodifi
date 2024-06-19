@@ -14,11 +14,11 @@ resource "kubernetes_namespace" "nodifi-data" {
   }
 }
 
-resource "kubernetes_namespace" "nodifi-data-lmg" {
+resource "kubernetes_namespace" "nodifi-data-mycrm" {
   count = var.environment == "stg" ? 1 : 0
 
   metadata {
-    name = "nodifi-data-lmg"
+    name = "nodifi-data-mycrm"
 
     labels = {
       istio-injection = "enabled"

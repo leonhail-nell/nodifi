@@ -2,30 +2,30 @@ name: deploy-container-rollback
 
 on:
   workflow_dispatch:
+    inputs:
+      environment:
+        options:
+          - stg
+          - stg-mycrm
+          - prod
+        description: The environment to rollback.
+        default: prod
 
 jobs:
-  get-previous-release:
+  rollback:
     runs-on: ubuntu-latest
-    outputs:
-      release: ${{ steps.get-previous-release.outputs.release }}
+    environment: ${{ inputs.environment }}
     steps:
       - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - uses: aws-actions/configure-aws-credentials@v4
         with:
-          fetch-tags: true
-          fetch-depth: 5
-      - id: get-previous-release
-        run: echo "release=$(git for-each-ref --sort=-creatordate --count 2 --format="%(refname:short)" "refs/tags/" | sed -n 2p)" >> $GITHUB_OUTPUT
-  deploy:
-    uses: ./.github/workflows/reusable-deploy.yml
-    needs:
-      - get-previous-release
-    with:
-      environment: 'stg'
-      cluster-name: 'nodifi-staging-eks'
-      namespace: 'nodifi-data'
-      tag: ${{ needs.get-previous-release.outputs.release }}
-      domain: 'stg.nodifi.cloud'
-      secret-vault-id: 'ms4abufhdqv5bpwuqodz3hlj7q'
-      secret-item-env: 'Kubernetes - Staging - nodifi-data - nodifi-data'
-      secret-item-github: 'Kubernetes - Staging - ghcr - nodifi-data'
-    secrets: inherit
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ap-southeast-2
+          role-skip-session-tagging: true
+      - run: aws eks update-kubeconfig --region ap-southeast-2 --name ${{ vars.EKS_CLUSTER_NAME }}
+      - run: |
+          helm rollback --wait --no-hooks -n ${{ vars.EKS_NAMESPACE }} nodifi-data
+      

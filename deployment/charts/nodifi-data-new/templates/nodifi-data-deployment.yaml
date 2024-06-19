@@ -65,4 +65,4 @@ spec:
             - name: DD_SERVICE
               value: {{ .Values.nodifi.datadog.service | default "laravel" }}
             - name: DD_VERSION
-              value: {{ .Values.nodifi.datadog.version | default "latest" }}
+              value: '{{ .Values.nodifi.datadog.version | default "latest" }}'
