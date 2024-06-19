@@ -7,5 +7,7 @@ export * from './embeddedApplication.routes';
 export * from './enquiryRoutes.routes';
 export * from './exposedNodifiRoutes.routes';
 export * from './feasibility.routes';
-export * from './loaders';
+export * from './loginRoutes.routes';
 export * from './scenarios.routes';
+
+export * from './loaders';
