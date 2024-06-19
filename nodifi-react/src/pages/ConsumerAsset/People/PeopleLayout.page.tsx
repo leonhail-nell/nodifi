@@ -8,13 +8,21 @@ import { Link, Outlet, useParams } from 'react-router-dom';
 export const PeopleLayout = () => {
   const { application, person } = useParams();
   const [tabValue, setCurrentTab] = useState<string | false>(person ?? false);
-  const { data: applicants } = useApplicants(application);
+  const { data: applicants, isSuccess } = useApplicants(application);
 
   const canAddApplicant = useMemo(() => applicants && applicants?.length < 2, [applicants]);
 
   const checkApplicantExists = useCallback(
-    (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
-    [applicants]
+    (person: string | false) => {
+      const applicant = applicants?.find((applicant) => applicant.entity.id === person)?.entity.id;
+
+      if (!applicant && isSuccess) {
+        throw new Error('Applicant not found.');
+      }
+
+      return applicant;
+    },
+    [applicants, isSuccess]
   );
 
   useEffect(() => {

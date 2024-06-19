@@ -1,9 +1,8 @@
-import { FieldWrapper, LayoutGrid } from '@/components';
+import { DatePickerField, FieldWrapper, LayoutGrid } from '@/components';
 import { DateFormat } from '@/constants';
 import { CitizenshipInformationSchemaType } from '@/schemas';
 import { NodifiEnumValuesCountry, NodifiEnumValuesVisa } from '@/types/enums';
 import { Autocomplete, Box, TextField, Typography } from '@mui/material';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -133,23 +132,13 @@ export const CitizenshipInformation = () => {
             error={!!errors.citizenshipInformation?.visaExpiryDate}
             errorMessage={errors.citizenshipInformation?.visaExpiryDate?.message}
             renderField={(error) => (
-              <Controller
+              <DatePickerField
+                id="visaExpiryDate"
                 control={control}
                 name="citizenshipInformation.visaExpiryDate"
-                render={({ field: { value, onChange, ...field } }) => (
-                  <DesktopDatePicker
-                    format={DateFormat.DAY_MONTH_YEAR}
-                    value={value ?? null}
-                    onChange={(value) => {
-                      onChange(value);
-                    }}
-                    minDate={new Date()}
-                    {...field}
-                    slotProps={{
-                      textField: { error, id: 'visaExpiryDate' },
-                    }}
-                  />
-                )}
+                error={error}
+                minDate={new Date()}
+                format={DateFormat.DAY_MONTH_YEAR}
               />
             )}
           />

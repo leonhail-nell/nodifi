@@ -263,6 +263,8 @@ export const PeopleIndex = () => {
     }
   }, [addNotification, application, changePersonRole, personId, revalidator]);
 
+  const hasCurrentAddress = !!addresses.data?.find((address) => address.type === 'Current');
+
   const selectedApplicant = applicants.data?.find((applicant) => applicant.entity.id === personId);
   const greaterThanOneApplicant = applicants.isSuccess && applicants.data?.length > 1;
   const applicantIsNonBorrowingSpouse = selectedApplicant?.kind.id === NodifiEnumKindsPart.NonBorrowingSpouse;
@@ -317,9 +319,10 @@ export const PeopleIndex = () => {
           <EditAddressDrawer
             personId={personId}
             addressId={editAddressId}
+            hasCurrentAddress={!!hasCurrentAddress}
             onClose={() => setEditAddressId(undefined)}
           />
-          <EditAddressDrawer personId={personId} addAddress />
+          <EditAddressDrawer personId={personId} addAddress hasCurrentAddress={!!hasCurrentAddress} />
           <CopyExistingAddressDrawer personId={personId} />
           <CopyApplicantAddressHistoryDrawer personId={personId} />
         </FormProvider>

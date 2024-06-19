@@ -52,6 +52,7 @@ export const CopyApplicantAddressHistoryDrawer = ({ personId }: CopyApplicantAdd
         text: 'Cancel',
         onClick: handleCancel,
       }}
+      PaperProps={{ sx: { overflow: 'hidden', width: { xs: '100%', sm: '95%', md: '80%', lg: '35%', xl: '35%' } } }}
     >
       <FieldWrapper
         fieldId="copyFrom"

@@ -1,6 +1,7 @@
 import {
   EnumsApplicationsBankruptcyClaimed,
   NodifiEnumValuesCreditStatus,
+  NodifiEnumValuesFrequency,
   NodifiEnumValuesGender,
   NodifiEnumValuesMaritalStatus,
 } from '@/types/enums';
@@ -58,3 +59,18 @@ export const MinMaxCreditScoreValues = {
   minValue: -9999,
   maxValue: 9999,
 } as const;
+
+export const PeopleFrequencyOptions = [
+  {
+    value: NodifiEnumValuesFrequency.Weekly,
+    label: NodifiEnumValuesFrequency.Weekly,
+  },
+  {
+    value: NodifiEnumValuesFrequency.Fortnightly,
+    label: NodifiEnumValuesFrequency.Fortnightly,
+  },
+  {
+    value: NodifiEnumValuesFrequency.Monthly,
+    label: NodifiEnumValuesFrequency.Monthly,
+  },
+];

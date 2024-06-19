@@ -1,4 +1,4 @@
-import { FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
+import { DatePickerField, FieldWrapper, LayoutGrid, MaskedNumberField, ToggleButtonField } from '@/components';
 import {
   BankruptcyPart9Options,
   BankruptcyStatusOptions,
@@ -10,9 +10,8 @@ import { CreditInformationSchemaType } from '@/schemas';
 import { EnumsApplicationsBankruptcyClaimed } from '@/types/enums';
 import { Box, Stack, ToggleButton, Typography } from '@mui/material';
 import Grid2 from '@mui/material/Unstable_Grid2/Grid2';
-import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { useCallback, useMemo } from 'react';
-import { Controller, useFormContext } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 
 export type CreditInformation = {
   creditInformation: CreditInformationSchemaType;
@@ -196,26 +195,13 @@ export const CreditInformation = () => {
                   error={!!errors.creditInformation?.bankruptcyDeclaredDate}
                   errorMessage={errors.creditInformation?.bankruptcyDeclaredDate?.message}
                   renderField={(error) => (
-                    <Controller
+                    <DatePickerField
+                      id="bankruptcyDeclaredDate"
                       control={control}
                       name="creditInformation.bankruptcyDeclaredDate"
-                      render={({ field: { value, onChange, ...field } }) => (
-                        <DesktopDatePicker
-                          format={DateFormat.DAY_MONTH_YEAR}
-                          value={value ?? null}
-                          onChange={(value) => {
-                            onChange(value);
-                          }}
-                          maxDate={new Date()}
-                          {...field}
-                          slotProps={{
-                            textField: {
-                              error,
-                              id: 'bankruptcyDeclaredDate',
-                            },
-                          }}
-                        />
-                      )}
+                      maxDate={new Date()}
+                      error={error}
+                      format={DateFormat.DAY_MONTH_YEAR}
                     />
                   )}
                 />
@@ -229,21 +215,13 @@ export const CreditInformation = () => {
                     error={!!errors.creditInformation?.bankruptcyDischargedDate}
                     errorMessage={errors.creditInformation?.bankruptcyDischargedDate?.message}
                     renderField={(error) => (
-                      <Controller
+                      <DatePickerField
+                        id="bankruptcyDischargedDate"
                         control={control}
+                        error={error}
                         name="creditInformation.bankruptcyDischargedDate"
-                        render={({ field: { value, onChange, ...field } }) => (
-                          <DesktopDatePicker
-                            format={DateFormat.DAY_MONTH_YEAR}
-                            value={value ?? null}
-                            onChange={(value) => {
-                              onChange(value);
-                            }}
-                            minDate={bankruptcyDeclaredDate}
-                            {...field}
-                            slotProps={{ textField: { error, id: 'bankruptcyDischargedDate' } }}
-                          />
-                        )}
+                        minDate={bankruptcyDeclaredDate}
+                        format={DateFormat.DAY_MONTH_YEAR}
                       />
                     )}
                   />

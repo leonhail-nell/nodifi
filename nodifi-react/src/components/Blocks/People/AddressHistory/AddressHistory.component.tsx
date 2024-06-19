@@ -15,16 +15,10 @@ export const AddressHistory = ({
   onDelete,
 }: AddressHistoryProps) => {
   const getDateText = useCallback((to?: string | null, from?: string | null) => {
-    const formattedTo = to ? format(to, DateFormat.DAY_MONTH_YEAR) : null;
-    const formattedFrom = from ? format(from, DateFormat.DAY_MONTH_YEAR) : null;
+    const formattedTo = to ? format(to, DateFormat.DAY_MONTH_YEAR) : 'DD/MM/YYYY';
+    const formattedFrom = from ? format(from, DateFormat.DAY_MONTH_YEAR) : 'DD/MM/YYYY';
 
-    if (to && from) {
-      return `${formattedFrom} - ${formattedTo}`;
-    } else if (from) {
-      return `${formattedFrom} - Current`;
-    } else {
-      return 'Current';
-    }
+    return `${formattedFrom} - ${formattedTo}`;
   }, []);
 
   const referenceActions = useCallback(
@@ -97,7 +91,7 @@ export const AddressHistory = ({
                 <StyledTableRow onClick={() => onEdit?.(row.id)} key={row.id}>
                   <TableCell>{row.type}</TableCell>
                   <TableCell>{row.address?.fullAddress}</TableCell>
-                  <TableCell>{getDateText(row.startDate, row.endDate)}</TableCell>
+                  <TableCell>{row.type === 'Current' ? 'Current' : getDateText(row.startDate, row.endDate)}</TableCell>
                   <TableCell size={'small'} width={60}>
                     <ActionsMenu actions={referenceActions(row)} />
                   </TableCell>

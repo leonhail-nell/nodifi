@@ -52,7 +52,7 @@ export const AddressField = ({
               currentSelection={
                 currentSelectionFull && currentSelectionId
                   ? { placeId: currentSelectionId, description: currentSelectionFull }
-                  : null
+                  : { placeId: '', description: currentSelectionFull || '' }
               }
             />
           )}

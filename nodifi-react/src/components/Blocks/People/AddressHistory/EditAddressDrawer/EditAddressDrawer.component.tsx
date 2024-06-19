@@ -1,5 +1,5 @@
 import { AddressField, BaseDrawer, CurrencyField, FieldWrapper } from '@/components';
-import { DateFormat, Modal } from '@/constants';
+import { DateFormat, Modal, PeopleFrequencyOptions } from '@/constants';
 import { useAddAddress, useAddress, useModal, useUpdateAddress } from '@/hooks';
 import { EditAddressDrawerSchemaType, editAddressDrawerSchema } from '@/schemas';
 import {
@@ -10,7 +10,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -19,9 +19,16 @@ interface EditAddressDrawerProps {
   personId?: string;
   addressId?: string;
   addAddress?: boolean;
+  hasCurrentAddress?: boolean;
 }
 
-export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = false }: EditAddressDrawerProps) => {
+export const EditAddressDrawer = ({
+  onClose,
+  personId,
+  addressId,
+  hasCurrentAddress = false,
+  addAddress = false,
+}: EditAddressDrawerProps) => {
   const [, close, isOpen] = useModal(addAddress ? Modal.PeopleAddAddress : Modal.PeopleEditAddress);
   const { application } = useParams();
   const updateAddressMutation = useUpdateAddress();
@@ -94,6 +101,16 @@ export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = f
 
   const hideEndDate = type === NodifiEnumValuesOccupancySituation.Current || type === null;
 
+  const occupancySituationOptions = useMemo(
+    () =>
+      hasCurrentAddress
+        ? Object.values(NodifiEnumValuesOccupancySituation).filter(
+            (o) => o !== NodifiEnumValuesOccupancySituation.Current
+          )
+        : Object.values(NodifiEnumValuesOccupancySituation),
+    [hasCurrentAddress]
+  );
+
   const handleAddAddress = useCallback(() => {
     handleSubmit((data) =>
       addAddressMutation.mutate(
@@ -152,6 +169,7 @@ export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = f
         text: 'Cancel',
         onClick: handleCancel,
       }}
+      PaperProps={{ sx: { overflow: 'hidden', width: { xs: '100%', sm: '95%', md: '80%', lg: '35%', xl: '35%' } } }}
     >
       <FormProvider {...methods}>
         <Stack spacing={1}>
@@ -172,7 +190,7 @@ export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = f
                         onChange(data);
                       }}
                       value={value ?? null}
-                      options={Object.values(NodifiEnumValuesOccupancySituation)}
+                      options={occupancySituationOptions}
                       renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}
@@ -180,7 +198,7 @@ export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = f
               )}
             />
 
-            <AddressField fieldId={'address'} />
+            <AddressField fieldId={'address'} breakPoints={{ xs: 12, md: 4 }} />
 
             <FieldWrapper
               label="Situation"
@@ -299,10 +317,10 @@ export const EditAddressDrawer = ({ onClose, personId, addressId, addAddress = f
                         <Autocomplete
                           id="paymentFrequency"
                           onChange={(_, data) => {
-                            onChange(data);
+                            onChange(data?.value);
                           }}
-                          value={value ?? null}
-                          options={['weekly', 'fortnightly']}
+                          value={PeopleFrequencyOptions.find((o) => o.value === value) ?? null}
+                          options={PeopleFrequencyOptions}
                           renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                         />
                       )}
