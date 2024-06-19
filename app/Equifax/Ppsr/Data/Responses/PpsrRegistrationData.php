@@ -21,7 +21,11 @@ class PpsrRegistrationData extends Data
      */
     public static function fromArray(?array $resultDetails): DataCollection
     {
-        $details = Arr::get($resultDetails, 'ns5:ResultDetail') ?: [];
+        $details = Arr::wrap(Arr::get($resultDetails, 'ns5:ResultDetail'));
+
+        if ((array_keys($details)[0] ?? null) !== 0) {
+            $details = [$details];
+        }
 
         return static::collection(collect($details)->filter()->map(function (array $resultDetail) {
             return new static(

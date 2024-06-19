@@ -196,3 +196,32 @@ it('handles multiple registration numbers', function () {
         ->and($equifaxReport)
         ->status->toBe(Status::Complete);
 });
+
+it('it handles single registration number', function () {
+    Saloon::fake([
+        PpsrSerialNumberRequest::class => MockResponse::fixture('equifax/single-registration-number'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create();
+
+    SubmitPpsr::dispatch(
+        $equifaxReport,
+        new PpsrSerialNumberRequest(
+            SerialNumberBodyData::fromPpsrFormRequest(
+                new FakePpsrRequest([
+                    'searchTerm' => '123123123',
+                    'searchMethod' => SearchMethod::SerialNumber->value,
+                    'numberType' => SerialNumberType::MotorVehicleManufacturersNumber->value,
+                    'collateralClass' => CollateralClass::MotorVehicle->value,
+                    'validateVIN' => false,
+                ])
+            ),
+            $equifaxReport
+        )
+    );
+
+    expect($equifaxReport->ppsrDetails)
+        ->toHaveCount(1)
+        ->and($equifaxReport->fresh())
+        ->status->toBe(Status::Complete);
+});
