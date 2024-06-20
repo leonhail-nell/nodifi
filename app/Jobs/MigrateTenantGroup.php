@@ -41,7 +41,7 @@ class MigrateTenantGroup implements ShouldQueue
 
     public function handle(): void
     {
-        $this->group = $this->source->run(fn () => Models\Group::with('users')->find($this->groupId));
+        $this->group = $this->source->run(fn () => Models\Group::with('users', 'organisation')->find($this->groupId));
         $this->theme = $this->target->run(fn () => Models\Theme::find($this->themeId));
 
         Log::info('Migrating data for group `{group}` from `{source}` to `{target}`...', [
@@ -89,10 +89,11 @@ class MigrateTenantGroup implements ShouldQueue
             ]);
 
             $this->group->users()->with([
+                'creator.defaultGroup.organisation',
+                'defaultGroup.organisation',
                 'userSetting',
                 'roles',
                 'quoteSettings',
-                'eventLogs',
             ])->lazy()->each(function (User $user) {
                 $this->target->run(function () use ($user) {
                     if ($existing = User::firstWhere('username', $user->username)) {
