@@ -49,6 +49,8 @@ class StringableTest extends TestCase
     public function it_handles_mobile_numbers(): void
     {
         $this->assertSame('0498765432', Str::of('0498 765 432')->toMobileNumber()->__toString());
+        $this->assertSame('0498765432', Str::of('61498 765 432')->toMobileNumber(replaceCountryPrefix: true)->__toString());
+        $this->assertSame('', Str::of('61498 765 432')->toMobileNumber()->__toString());
         $this->assertSame('', Str::of('0498 765 43')->toMobileNumber()->toString());
 
         $this->assertSame('', Str::of('13 22 33')->toMobileNumber()->__toString());

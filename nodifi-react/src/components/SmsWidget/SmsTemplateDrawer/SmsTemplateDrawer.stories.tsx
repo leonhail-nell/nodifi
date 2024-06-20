@@ -36,12 +36,18 @@ type Story = StoryObj<typeof meta>;
 
 export const NoData: Story = {
   args: {
+    isOpen: false,
+    onClose: () => {},
+    onTemplateClick: () => {},
     templateCategories: [],
   },
 };
 
 export const WithData: Story = {
   args: {
+    isOpen: false,
+    onClose: () => {},
+    onTemplateClick: () => {},
     templateCategories: [
       {
         id: '1',

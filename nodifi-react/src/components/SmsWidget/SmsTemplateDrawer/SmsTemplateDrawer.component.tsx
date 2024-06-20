@@ -1,23 +1,27 @@
 import { BaseDrawer, SmsTemplateSearch } from '@/components';
-import { Modal } from '@/constants';
-import { useModal } from '@/hooks';
 
 export interface SmsTemplateDrawerProps {
-  templateCategories: App.SMS.Data.Responses.TemplateCategory[];
+  isOpen: boolean;
+  onClose: () => void;
+  onTemplateClick?: (template: App.SMS.Data.Responses.Template) => void;
+  templateCategories?: App.SMS.Data.Responses.TemplateCategory[];
 }
 
-export const SmsTemplateDrawer = ({ templateCategories }: SmsTemplateDrawerProps) => {
-  const [, close, isOpen] = useModal(Modal.SmsTemplateDrawer);
-
+export const SmsTemplateDrawer = ({
+  isOpen,
+  onClose,
+  onTemplateClick,
+  templateCategories = [],
+}: SmsTemplateDrawerProps) => {
   return (
     <BaseDrawer
       data-testid={'sms-template-drawer'}
       open={isOpen}
       title={'Select Message Template'}
-      onClose={() => close()}
+      onClose={onClose}
       disableContentPadding
     >
-      <SmsTemplateSearch categories={templateCategories} />
+      <SmsTemplateSearch categories={templateCategories} onClick={onTemplateClick} />
     </BaseDrawer>
   );
 };

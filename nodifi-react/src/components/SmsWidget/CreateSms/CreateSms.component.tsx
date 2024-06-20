@@ -9,9 +9,16 @@ export interface CreateSmsProps extends StackProps {
   recipients?: App.SMS.Data.Responses.RecipientData[];
   senderId?: string;
   onClickSend?: () => void;
+  onClickTemplate?: () => void;
 }
 
-export const CreateSms = ({ recipients = [], senderId = 'Nodifi', onClickSend, ...rest }: CreateSmsProps) => {
+export const CreateSms = ({
+  recipients = [],
+  senderId = 'Nodifi',
+  onClickSend,
+  onClickTemplate,
+  ...rest
+}: CreateSmsProps) => {
   const { register, watch } = useFormContext<CreateSmsSchemaType>();
 
   const handleSendOnEnterKeyPress = useCallback(
@@ -41,7 +48,7 @@ export const CreateSms = ({ recipients = [], senderId = 'Nodifi', onClickSend, .
         {...register('message')}
       />
 
-      <CreateSmsFooter onClickSend={onClickSend} messageContent={messageWatch} />
+      <CreateSmsFooter onClickSend={onClickSend} onClickTemplate={onClickTemplate} messageContent={messageWatch} />
     </Stack>
   );
 };

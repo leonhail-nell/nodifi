@@ -16,6 +16,7 @@ class SmsListData extends Data
     const DEFAULT_SMS_SENDER = 'Nodifi';
 
     public function __construct(
+        public string $defaultRecipientId,
         public string $smsSender,
         #[DataCollectionOf(SmsData::class)]
         public PaginatedDataCollection $messages,
@@ -27,7 +28,10 @@ class SmsListData extends Data
      */
     public static function fromPaginatedSmsData(Application $application, PaginatedDataCollection $smsCollection): self
     {
+        $availableRecipients = $application->people->filter->mobile_phone;
+
         return new static(
+            defaultRecipientId: $application->primaryApplicant()?->id ?: $availableRecipients->first()?->id ?: '',
             smsSender: $application->sms_sender ?: self::DEFAULT_SMS_SENDER,
             messages: $smsCollection,
         );

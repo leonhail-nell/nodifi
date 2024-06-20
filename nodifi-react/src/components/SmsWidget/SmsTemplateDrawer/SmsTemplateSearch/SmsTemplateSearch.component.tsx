@@ -11,6 +11,7 @@ import {
   ListItemText,
   Stack,
   TextField,
+  Typography,
 } from '@mui/material';
 import { memo, useCallback, useMemo, useState } from 'react';
 
@@ -27,17 +28,27 @@ export const SmsTemplateRow = memo(({ row }: { row: App.SMS.Data.Responses.Templ
         primaryTypographyProps={{
           variant: 'body2',
         }}
-        secondary={row.text}
-        secondaryTypographyProps={{
-          variant: 'small',
-        }}
+        secondary={
+          <Typography
+            variant={'small'}
+            textOverflow={'ellipsis'}
+            overflow={'hidden'}
+            sx={{
+              display: '-webkit-box',
+              WebkitLineClamp: '2',
+              WebkitBoxOrient: 'vertical',
+            }}
+          >
+            {row.text}
+          </Typography>
+        }
       />
     </ListItem>
   );
 });
 
 export const SmsTemplateSearch = ({ categories, onClick }: SmsTemplateSearchProps) => {
-  const [openItems, setOpenItems] = useState<string[]>(categories?.map((category) => category.id) ?? []);
+  const [openItems, setOpenItems] = useState<string[]>([]);
   const [filter, setFilter] = useState('');
 
   const filterTemplates = useMemo(() => {
@@ -106,7 +117,7 @@ export const SmsTemplateSearch = ({ categories, onClick }: SmsTemplateSearchProp
                 }}
               />
               <ListItemIcon sx={{ justifyContent: 'flex-end' }}>
-                <Motion key={templateCategory.id} type={'rotate'} animate={openItems.includes(templateCategory.name)}>
+                <Motion key={templateCategory.id} type={'rotate'} animate={openItems.includes(templateCategory.id)}>
                   <ExpandMore />
                 </Motion>
               </ListItemIcon>

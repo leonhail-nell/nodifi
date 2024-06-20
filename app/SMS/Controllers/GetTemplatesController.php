@@ -25,8 +25,8 @@ class GetTemplatesController
             id: uniqid('category_'),
             name: $name,
             templates: Template::collection(
-                collect($templates)->map(fn ($text, $name) => new Template(id: uniqid('template_'), name: $name, text: $text))
+                collect($templates)->map(fn ($text, $name) => new Template(id: uniqid('template_'), name: $name, text: $text))->values()
             ))
-        ));
+        ))->values();
     }
 }

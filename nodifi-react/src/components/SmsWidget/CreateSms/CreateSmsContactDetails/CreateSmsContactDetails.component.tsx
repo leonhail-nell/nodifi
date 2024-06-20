@@ -97,10 +97,7 @@ export const CreateSmsContactDetails = ({ recipients, senderId }: CreateSmsConta
               fullWidth
               noOptionsText={'No recipients found'}
               onChange={(_, data) => {
-                if (data?.id === 'other') {
-                  setValue('mobileNumber', removeMobileFormat(data?.mobilePhone ?? ''));
-                }
-
+                setValue('mobileNumber', data?.id === 'other' ? removeMobileFormat(data?.mobilePhone ?? '') : '');
                 onChange(data?.id ?? '');
               }}
               value={

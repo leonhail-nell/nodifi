@@ -9,6 +9,8 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Models\Application\SmsMessage;
 use App\SMS\SMS;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class SendAndSaveSmsMessage
@@ -35,10 +37,20 @@ class SendAndSaveSmsMessage
         );
 
         $smsStatus = $this->sms->sendSync(
-            to: $person?->mobile_phone ?: $mobileNumber,
+            to: $receivingMobile = Str::of($person?->mobile_phone ?: $mobileNumber)
+                ->toMobileNumber(true)
+                ->__toString(),
             message: $message,
             sender: $application->smsSender ?: 'Nodifi',
         );
+
+        Log::info('Synchronous sms sent', [
+            'application_guid' => $application->guid,
+            'message' => $message,
+            'receiving_mobile' => $receivingMobile,
+            'status' => $smsStatus->smsStatus(),
+            'external_id' => $smsStatus->id,
+        ]);
 
         return $application->smsMessages()->save(
             SmsMessage::make([

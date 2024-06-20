@@ -9,6 +9,7 @@ use App\SMS\Data\SaloonResponses\SmsMagicStatusData;
 use App\SMS\SaloonRequests\SendSMSRequest;
 use App\SMS\SaloonRequests\SMSStatusRequest;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Log;
 
 class SMS
 {
@@ -23,11 +24,17 @@ class SMS
 
     public function sendSync(string $to, string $message, string $sender = 'Nodifi'): SmsMagicStatusData
     {
-        $smsQueue = (new SendSMSRequest(
+        $queueResponse = (new SendSMSRequest(
             to: $to,
             message: $message,
             smsSender: $sender
-        ))->send()->dto();
+        ))->send();
+
+        if ($queueResponse->failed()) {
+            return SmsMagicStatusData::invalidMobile();
+        }
+
+        $smsQueue = $queueResponse->dto();
 
         $response = (new MagicSMSConnector)->sendAndRetry(
             new SMSStatusRequest($smsQueue->id),
@@ -35,6 +42,11 @@ class SMS
             interval: intval(Config::get('services.smsmagic.polling_interval')),
             throw: false
         );
+
+        Log::info('Status response from SmsMagic', [
+            'response' => $response->json(),
+            'timed_out' => $response->failed(),
+        ]);
 
         if ($response->failed()) {
             return SmsMagicStatusData::undelivered($smsQueue->id);

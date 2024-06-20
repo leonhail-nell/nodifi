@@ -46,11 +46,20 @@ describe(GetTemplatesController::class, function () {
             ->assertOk()
             ->tap(function ($response) {
                 expect(collect($response->json())->pluck('name')->toArray())->toEqual(['Lead', 'Application', 'Supporting Documents', 'Bank Statements']);
-                expect($response->json('Lead.templates'))->toHaveCount(5);
-                expect($response->json('Application.templates'))->toHaveCount(18);
-                expect($response->json('Supporting Documents.templates'))->toHaveCount(4);
-                expect($response->json('Bank Statements.templates'))->toHaveCount(4);
-                expect($response->json('Lead.templates.Attempted 1.text'))->toContain('This is testing.admin from Testing Group');
+
+                expect($response->json()[0])
+                    ->name->toBe('Lead')
+                    ->templates->toHaveCount(5)
+                    ->templates->{0}->text->toContain('This is testing.admin from Testing Group')
+                    ->and($response->json()[1])
+                    ->name->toBe('Application')
+                    ->templates->toHaveCount(18)
+                    ->and($response->json()[2])
+                    ->name->toBe('Supporting Documents')
+                    ->templates->toHaveCount(4)
+                    ->and($response->json()[3])
+                    ->name->toBe('Bank Statements')
+                    ->templates->toHaveCount(4);
             });
     });
 
@@ -62,7 +71,9 @@ describe(GetTemplatesController::class, function () {
             $this->authenticateAsActor()
         )->assertOk()
             ->tap(function ($response) {
-                expect($response->json('Lead.templates.Attempted 1.text'))->toContain('{{NAME}}');
+                expect($response->json()[0])
+                    ->name->toBe('Lead')
+                    ->templates->{0}->text->toContain('{{NAME}}');
             });
     });
 
@@ -81,7 +92,9 @@ describe(GetTemplatesController::class, function () {
         )
             ->assertOk()
             ->tap(function ($response) {
-                expect($response->json('Lead.templates.Attempted 1.text'))->toContain('Bob');
+                expect($response->json()[0])
+                    ->name->toBe('Lead')
+                    ->templates->{0}->text->toContain('Bob');
             });
     });
 });

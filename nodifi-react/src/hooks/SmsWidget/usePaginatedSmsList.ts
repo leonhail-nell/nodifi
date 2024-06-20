@@ -2,7 +2,12 @@ import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
-export const usePaginatedSmsList = (application?: string, rowsPerPage: number = 40, page: number = 1) => {
+export const usePaginatedSmsList = (
+  application?: string,
+  rowsPerPage: number = 40,
+  page: number = 1,
+  options?: { useErrorBoundary: boolean }
+) => {
   const { client } = useHttpClientContext();
 
   const query = useQuery<App.SMS.Data.Responses.SmsListData>({
@@ -16,6 +21,7 @@ export const usePaginatedSmsList = (application?: string, rowsPerPage: number = 
       return client.get(`applications/${application}/sms?${params.toString()}`);
     },
     enabled: !!application,
+    ...options,
   });
 
   const paginatedMessages = useMemo(() => {

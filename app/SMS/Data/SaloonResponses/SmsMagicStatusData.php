@@ -48,6 +48,15 @@ class SmsMagicStatusData extends Data
         );
     }
 
+    public static function invalidMobile(): self
+    {
+        return new self(
+            id: self::STATUS_INVALID_ID,
+            status: self::STATUS_INVALID_MOBILE,
+            deliveredOn: null,
+        );
+    }
+
     public function deliveredDateTime(): ?CarbonInterface
     {
         if (is_null($this->deliveredOn) || $this->deliveredOn === self::DELIVERED_EMPTY) {

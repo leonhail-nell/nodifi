@@ -5,6 +5,7 @@ namespace App\Rules;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Support\Str;
+use Illuminate\Support\Stringable;
 
 class MobilePhone implements ValidationRule
 {
@@ -23,12 +24,13 @@ class MobilePhone implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $value = Str::of(preg_replace('/[^0-9]+/', '', $value));
+        $value = Str::of(preg_replace('/[^0-9]+/', '', $value))
+            ->whenStartsWith('61', fn (Stringable $phone) => $phone->replaceFirst('61', '0'));
 
         match (true) {
             $value->length() > $this->length => $fail(self::TOO_LONG),
             $value->length() !== $this->length => $fail(self::TOO_SHORT),
-            $value->toMobileNumber->isEmpty() => $fail(self::INVALID),
+            $value->toMobileNumber(replaceCountryPrefix: true)->isEmpty() => $fail(self::INVALID),
             default => null
         };
     }

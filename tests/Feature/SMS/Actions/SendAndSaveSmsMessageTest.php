@@ -124,6 +124,30 @@ describe(SendAndSaveSmsMessage::class, function () {
         Saloon::assertSentCount(6);
     });
 
+    it('it will handle a mobile with an Australian country code prefix', function () {
+        Saloon::fake([
+            SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),
+            SMSStatusRequest::class => MockResponse::fixture('sms/successful_sms_status'),
+        ]);
+
+        $application = Application::factory()->create();
+
+        $persistedSms = $this->action->__invoke(
+            application: $application,
+            person: null,
+            mobileNumber: '+61423350768',
+            message: 'This is a test of the computers navigational systems.'
+        );
+
+        expect($application->refresh()->smsMessages)
+            ->toHaveCount(1)
+            ->and($persistedSms)
+            ->toBeInstanceOf(SmsMessage::class)
+            ->mobile_number->toBe('+61423350768');
+
+        Saloon::assertSentCount(2);
+    });
+
     it('it will use the persons mobile number if both are provided', function () {
         Saloon::fake([
             SendSMSRequest::class => MockResponse::fixture('sms/successful_sms'),

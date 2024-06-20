@@ -39,10 +39,11 @@ class StringableServiceProvider extends ServiceProvider
             };
         });
 
-        Stringable::macro('toMobileNumber', function (): Stringable {
+        Stringable::macro('toMobileNumber', function (bool $replaceCountryPrefix = false): Stringable {
             /** @var \Illuminate\Support\Stringable $this */
             return (new Stringable($this->value)) // @phpstan-ignore-line
                 ->toPhoneNumber()
+                ->whenStartsWith('61', fn (Stringable $phone) => $replaceCountryPrefix ? $phone->replaceFirst('61', '0') : $phone)
                 ->whenStartsWith('04', fn (Stringable $phone) => $phone->substr(0, 10), fn () => new Stringable)
                 ->unless(
                     fn (Stringable $value) => $value->length() === 10,

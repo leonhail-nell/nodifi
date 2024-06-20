@@ -15,7 +15,7 @@ export const SmsMessageList = ({
 }: SmsMessageListProps) => {
   if (messages.length === 0) {
     return (
-      <Stack>
+      <Stack display={'flex'} paddingY={1} flexGrow={1} sx={{ flexDirection: 'column-reverse' }}>
         <Typography align={'center'} fontWeight={600} variant={'small'} color={'text.secondary'}>
           No Messages Sent
         </Typography>
@@ -24,7 +24,7 @@ export const SmsMessageList = ({
   }
 
   return (
-    <Stack spacing={2} display={'flex'} flex={1} {...rest}>
+    <Stack spacing={1} display={'flex'} flexGrow={1} paddingTop={1} {...rest}>
       {messages.map((sms, index) => (
         <Stack key={index} spacing={1}>
           <SmsContactDetails sms={sms} />

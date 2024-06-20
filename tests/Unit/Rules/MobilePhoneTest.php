@@ -62,6 +62,26 @@ class MobilePhoneTest extends TestsTestCase
                 true,
                 null,
             ],
+            'Valid with Australian prefix' => [
+                '61484371494',
+                true,
+                null,
+            ],
+            'Valid with + Australian prefix' => [
+                '+61484371494',
+                true,
+                null,
+            ],
+            'Replaces only when starts with Australian prefix' => [
+                '0461616161',
+                true,
+                null,
+            ],
+            'Not Australian prefix' => [
+                '+62484371494',
+                false,
+                fn () => __(MobilePhone::TOO_LONG, ['attribute' => 'mobile-phone']),
+            ],
         ];
     }
 }
