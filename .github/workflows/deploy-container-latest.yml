@@ -55,3 +55,16 @@ jobs:
       environment: 'stg-mycrm'
       tag: ${{ needs.get-latest-release.outputs.release }}
     secrets: inherit
+
+  deploy-production:
+    uses: ./.github/workflows/reusable-deploy.yml
+    needs:
+      - get-latest-release
+      - build
+      - deploy-staging
+      - deploy-staging-mycrm
+    with:
+      environment: 'prod'
+      tag: ${{ needs.get-latest-release.outputs.release }}
+      migrate-and-seed: false
+    secrets: inherit

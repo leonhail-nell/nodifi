@@ -11,6 +11,11 @@ on:
         required: true
         description: The container tag to deploy.
         type: string
+      migrate-and-seed:
+        required: false
+        description: Whether to not run helm hooks (migrate and seed).
+        type: boolean
+        default: true
 
     secrets:
       AWS_ACCESS_KEY_ID:
@@ -37,7 +42,7 @@ jobs:
       - run: aws eks update-kubeconfig --region ap-southeast-2 --name ${{ vars.EKS_CLUSTER_NAME }}
       - run: |
           helm package --app-version=${{ inputs.tag }} --version=0.2.0 deployment/charts/nodifi-data-new
-          helm upgrade --install --debug --wait --wait-for-jobs --timeout="10m0s" nodifi-data nodifi-data-0.2.0.tgz \
+          helm upgrade --install --debug --wait --wait-for-jobs ${{ (!inputs.migrate-and-seed && '--no-hooks') || '' }} --timeout="10m0s" nodifi-data nodifi-data-0.2.0.tgz \
             --create-namespace -n ${{ vars.EKS_NAMESPACE }} \
             --set-string tag=${{ inputs.tag }} \
             --set-string domain=${{ vars.EKS_DOMAIN }} \
