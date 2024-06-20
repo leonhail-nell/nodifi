@@ -34,6 +34,7 @@ export * from './EquifaxReportsApplyOptions.schema';
 export * from './EquifaxReportsScoreSeekerOptions.schema';
 export * from './Expenses.schema';
 export * from './FinancialScorecard.schema';
+export * from './ForgotPassword.schema';
 export * from './GroupSettingColorEdit.schema';
 export * from './GroupSettingLogoEdit.schema';
 export * from './GroupSettingTopSixLenders.schema';
