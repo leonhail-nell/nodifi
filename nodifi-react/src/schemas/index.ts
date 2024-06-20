@@ -11,6 +11,7 @@ export * from './BASCalculatorForm.schema';
 export * from './ChangePassword.schema';
 export * from './CitizenshipInformation.schema';
 export * from './CommercialEntityForm.schema';
+export * from './ConfirmTwoFactorAuth.schema';
 export * from './CopyExistingAddressDrawer.schema';
 export * from './CreateApplication.schema';
 export * from './CreateCreditPaper.schema';
