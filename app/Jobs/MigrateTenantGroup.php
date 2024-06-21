@@ -137,7 +137,7 @@ class MigrateTenantGroup implements ShouldQueue
                 'businesses' => fn ($query) => $query->with('addresses', 'incomes', 'liabilities', 'expenses'),
                 'liabilities',
                 'incomes',
-                'expenses',
+                'expenses.liabilities',
                 'flowStatuses' => fn ($query) => $query->with('flow', 'stepStatuses.step', 'entity'),
                 'sub',
                 'bid',
@@ -274,6 +274,10 @@ class MigrateTenantGroup implements ShouldQueue
                         $this->migrate($application->liabilities);
                         $this->migrate($application->incomes);
                         $this->migrate($application->expenses);
+
+                        $application->expenses->each(function (Models\Expense $expense) {
+                            $expense->liabilities()->sync($expense->liabilities->pluck('id'));
+                        });
 
                         $this->migrateFlowStatuses($application->flowStatuses);
 
