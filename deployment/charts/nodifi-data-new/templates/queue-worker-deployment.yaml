@@ -9,7 +9,11 @@ metadata:
   labels:
     {{- include "queue-worker.labels" . | trim | nindent 4 }}
 spec:
-  replicas: {{ .Values.nodifi.queueWorkers | default 1 }}
+  {{- if kindIs "int64" .Values.nodifi.queueWorkers }}
+  replicas: {{ .Values.nodifi.queueWorkers }}
+  {{- else }}
+  replicas: 1
+  {{- end }}
   selector:
     matchLabels:
       {{- include "queue-worker.selectorLabels" . | trim | nindent 6 }}
@@ -23,7 +27,7 @@ spec:
       imagePullSecrets:
         - name: "ghcr"
       containers:
-        - name: {{ .Chart.Name }}
+        - name: queue-worker
           image: "ghcr.io/positivegroup/{{ .Chart.Name }}:{{ .Values.tag }}"
           imagePullPolicy: IfNotPresent
           command: [ "php" ]
