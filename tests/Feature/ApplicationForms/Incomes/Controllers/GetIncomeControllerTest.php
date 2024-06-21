@@ -61,7 +61,7 @@ it('returns an income', function () {
 
     Passport::actingAs($actor);
 
-    getJson(route('api.v2.applications.forms.incomes.income', [
+    getJson(route('api.v2.applications.forms.incomes.income.show', [
         'application' => $application->guid,
         'income' => $current->id,
     ]))
@@ -115,7 +115,7 @@ it('returns an income with useful data when all the fields are null', function (
 
     Passport::actingAs($actor);
 
-    getJson(route('api.v2.applications.forms.incomes.income', [
+    getJson(route('api.v2.applications.forms.incomes.income.show', [
         'application' => $application->guid,
         'income' => $current->id,
     ]))

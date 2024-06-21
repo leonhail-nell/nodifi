@@ -2,12 +2,15 @@
 
 namespace App\Nodifi\Enum\Kinds;
 
+use App\Enums\Concerns\TriesFromNull;
 use App\Nodifi\Enum\Enum;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\File;
 
 abstract class Kind extends Enum
 {
+    use TriesFromNull;
+
     protected static function source(): string
     {
         return class_basename(static::class);

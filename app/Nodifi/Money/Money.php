@@ -49,6 +49,14 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         $this->money = BaseMoney::of($amount, Currency::of('AUD'), roundingMode: $roundingMode);
     }
 
+    /**
+     * @param  \App\Nodifi\Money\Money|\Brick\Money\Money|string|int|float|null  $amount
+     */
+    public static function makeWhen($amount, $roundingMode = RoundingMode::HALF_EVEN): ?self
+    {
+        return filled($amount) ? self::make($amount, $roundingMode) : null;
+    }
+
     public function add(Money ...$addends): Money
     {
         return static::make(array_reduce($addends, function (BigDecimal $amount, Money $addend) {

@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\Incomes\Actions;
+
+use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
+use App\Models\Application\Income;
+use App\Nodifi\Enum\Kinds;
+
+class SaveIncomeDetails extends SaveIncomeAction
+{
+    public function __invoke(IncomeFormTraveller $traveller): IncomeFormTraveller
+    {
+        if ($this->doesntRequireIncomeDetails($traveller->income)) {
+            return $traveller;
+        }
+
+        $amountColumn = $traveller->income->kind_id === (string) Kinds\Income::rentalIncome()
+            ? 'investment_income'
+            : 'net_standard_pay';
+
+        $traveller->income->update([
+            $amountColumn => $traveller->data->individualIncomeDetails->incomeAmount?->toFloat(),
+            'income_period' => $traveller->data->individualIncomeDetails->incomePeriod?->value,
+            'no_income_reason' => $traveller->data->individualIncomeDetails->noIncomeReason?->value,
+            'income_additional_comments' => $traveller->data->individualIncomeDetails->additionalComments,
+            'other_benefit_description' => $traveller->data->individualIncomeDetails->otherBenefitDescription,
+        ]);
+
+        return $traveller;
+    }
+
+    private function doesntRequireIncomeDetails(Income $income): bool
+    {
+        return $income->isPrevious() || (! in_array($income->kind_id, [
+            (string) Kinds\Income::otherIncome(),
+            (string) Kinds\Income::workersCompensation(),
+            (string) Kinds\Income::incomeProtectionPayment(),
+            (string) Kinds\Income::otherBenefits(),
+            (string) Kinds\Income::otherInvestment(),
+            (string) Kinds\Income::noIncome(),
+            (string) Kinds\Income::rentalIncome(),
+        ]));
+    }
+}

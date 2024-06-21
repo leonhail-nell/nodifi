@@ -14,9 +14,16 @@ use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use Illuminate\Support\Collection;
 use Illuminate\Support\HigherOrderTapProxy;
+use Illuminate\Support\Traits\Tappable;
 
+/**
+ * @property \Illuminate\Support\Collection<array-key, \App\Models\Application\Liability> $liabilities
+ * @property \Illuminate\Support\Collection<array-key, \App\Models\Application\Expense> $expenses
+ */
 final readonly class FinancialObject
 {
+    use Tappable;
+
     public function __construct(
         public ?Asset $asset = null,
         public Collection $liabilities = new Collection,
@@ -91,7 +98,6 @@ final readonly class FinancialObject
     public function people(): Collection
     {
         return $this->asset?->people
-            ?: $this->income?->people
             ?: $this->liabilities->first()?->people
             ?: $this->expenses->first()?->people
             ?: collect();
@@ -100,7 +106,6 @@ final readonly class FinancialObject
     public function businesses(): Collection
     {
         return $this->asset?->businesses
-            ?: $this->income?->businesses
             ?: $this->liabilities->first()?->businesses
             ?: $this->expenses->first()?->businesses
             ?: collect();
@@ -127,18 +132,31 @@ final readonly class FinancialObject
             : null;
     }
 
+    public function attachParties(iterable $parties): self
+    {
+        foreach ($parties as $party) {
+            $this->attachParty($party);
+        }
+
+        return $this;
+    }
+
     public function attachParty(Person|Business $entity): self
     {
         $entity->assets()->syncWithoutDetaching($this->asset?->id);
-        $entity->incomes()->syncWithoutDetaching($this->income?->id);
         $entity->liabilities()->syncWithoutDetaching($this->liabilities->pluck('id'));
         $entity->expenses()->syncWithoutDetaching($this->expenses->pluck('id'));
 
         return $this;
     }
 
-    public function attachAddress(Address $address): self
+    public function attachAddress(?Address $address): self
     {
+        if (is_null($address)) {
+            return $this;
+        }
+
+        $this->application()?->addresses()->save($address);
         $this->asset && $address->assets()->save($this->asset);
         $this->income && $address->incomes()->save($this->income);
         $address->expenses()->saveMany($this->expenses);
@@ -175,6 +193,17 @@ final readonly class FinancialObject
         return $this;
     }
 
+    public function add(Asset|Liability|Expense|Income|null $entity, Liability|Expense|null $attachedEntity = null): self
+    {
+        return match (true) {
+            $entity instanceof Asset => $this->addAsset($entity),
+            $entity instanceof Liability && $attachedEntity instanceof Expense => $this->addLiability($entity, $attachedEntity),
+            $entity instanceof Expense && $attachedEntity instanceof Liability => $this->addExpense($entity, $attachedEntity),
+            $entity instanceof Income => $this->addIncome($entity),
+            default => $this
+        };
+    }
+
     public function addAsset(Asset $asset): self
     {
         FinancialObjectMapping::from($asset)
@@ -184,7 +213,7 @@ final readonly class FinancialObject
             ->isValid();
 
         throw_if(
-            filled($this->asset),
+            filled($this->asset) && ! $this->asset->is($asset),
             FinancialObjectException::assetAlreadyExists($this->asset)
         );
 
@@ -210,7 +239,7 @@ final readonly class FinancialObject
             ->isValid();
 
         throw_if(
-            filled($this->income),
+            filled($this->income) && ! $this->income->is($income),
             FinancialObjectException::incomeAlreadyExists($this->income)
         );
 

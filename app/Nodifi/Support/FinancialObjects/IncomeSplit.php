@@ -7,6 +7,7 @@ namespace App\Nodifi\Support\FinancialObjects;
 use App\Models\Application\Income;
 use App\Models\Application\Person;
 use App\Nodifi\Concerns\Makeable;
+use App\Nodifi\Money\Money;
 
 /**
  * @method static self make(\App\Models\Application\Income $income)
@@ -65,12 +66,24 @@ final class IncomeSplit
 
     public function primarySplit(): int
     {
-        return $this->income->primary_income_split;
+        return $this->income->primary_income_split ?: 100;
+    }
+
+    public function primarySplitAmount(): Money
+    {
+        return Money::make($this->income->investment_income)
+            ->multipliedBy($this->primarySplit() * 0.01);
     }
 
     public function secondarySplit(): int
     {
         return 100 - $this->primarySplit();
+    }
+
+    public function secondarySplitAmount(): Money
+    {
+        return Money::make($this->income->investment_income)
+            ->multipliedBy($this->secondarySplit() * 0.01);
     }
 
     private function primaryPerson(): ?Person

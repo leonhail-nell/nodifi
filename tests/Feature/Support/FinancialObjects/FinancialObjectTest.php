@@ -81,14 +81,13 @@ describe('fetching data from a financial object', function () {
             ->application()->toBeNull();
     });
 
-    it('fetches the person attached to an employment income', function () {
+    it('does not fetch the person attached to an income as this relationship is for income splits', function () {
         $person = Person::factory()
             ->hasAttached($income = paygIncome())
             ->create();
 
         expect(FinancialObject::from($income)->people())
-            ->toHaveCount(1)
-            ->get(0)->id->toBe($person->id);
+            ->toBeEmpty();
     });
 
     it('fetches the people attached to a home loan', function () {
@@ -114,7 +113,7 @@ describe('fetching data from a financial object', function () {
     it('fetches businesses attached to an object', function () {
         $business = Business::factory()->create();
 
-        $income = paygIncome();
+        $income = property();
 
         $income->businesses()->save($business);
 
@@ -143,9 +142,7 @@ describe('attaching entities to the financial object', function () {
             ->asset->people->pluck('id')->toArray()->toEqualCanonicalizing([
                 $person->id,
             ])
-            ->income->people->pluck('id')->toArray()->toEqualCanonicalizing([
-                $person->id,
-            ])
+            ->income->people->toBeEmpty()
             ->liabilities->flatMap->people->pluck('id')->toArray()->toEqualCanonicalizing([
                 $person->id,
                 $person->id,
@@ -166,9 +163,7 @@ describe('attaching entities to the financial object', function () {
             ->asset->people->pluck('id')->toArray()->toEqualCanonicalizing([
                 $person->id,
             ])
-            ->income->people->pluck('id')->toArray()->toEqualCanonicalizing([
-                $person->id,
-            ])
+            ->income->people->toBeEmpty()
             ->liabilities->flatMap->people->pluck('id')->toArray()->toEqualCanonicalizing([
                 $person->id,
                 $person->id,
@@ -200,9 +195,7 @@ describe('attaching entities to the financial object', function () {
             ->asset->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
                 $business->id,
             ])
-            ->income->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
-                $business->id,
-            ])
+            ->income->businesses->toBeEmpty()
             ->liabilities->flatMap->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
                 $business->id,
                 $business->id,
@@ -223,9 +216,7 @@ describe('attaching entities to the financial object', function () {
             ->asset->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
                 $business->id,
             ])
-            ->income->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
-                $business->id,
-            ])
+            ->income->businesses->toBeEmpty()
             ->liabilities->flatMap->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
                 $business->id,
                 $business->id,
@@ -300,8 +291,6 @@ describe('attaching entities to the financial object', function () {
             ->people()->get(0)->id->toBe($person2->id)
             ->asset->people->toHaveCount(1)
             ->asset->people->get(0)->id->toBe($person2->id)
-            ->income->people->toHaveCount(1)
-            ->income->people->get(0)->id->toBe($person2->id)
             ->liabilities->flatMap->people->pluck('id')->toArray()->toEqualCanonicalizing([
                 $person2->id,
                 $person2->id,
@@ -337,8 +326,6 @@ describe('attaching entities to the financial object', function () {
             ->businesses()->get(0)->id->toBe($business2->id)
             ->asset->businesses->toHaveCount(1)
             ->asset->businesses->get(0)->id->toBe($business2->id)
-            ->income->businesses->toHaveCount(1)
-            ->income->businesses->get(0)->id->toBe($business2->id)
             ->liabilities->flatMap->businesses->pluck('id')->toArray()->toEqualCanonicalizing([
                 $business2->id,
                 $business2->id,
@@ -423,7 +410,7 @@ describe('adding financial data to the entities', function () {
 
     it('adds people, businesses, and address to the asset from the financial object', function () {
         $financialObject = FinancialObject::from(
-            Income::factory()
+            Liability::factory()
                 ->hasAttached($person = Person::factory()->create())
                 ->hasAttached($business = Business::factory()->create())
                 ->for($application = Application::factory()->create())
@@ -446,7 +433,7 @@ describe('adding financial data to the entities', function () {
 
     it('adds the assets people, businesses, and application if the financial object has none.', function () {
         $financialObject = FinancialObject::from(
-            Income::factory()
+            Liability::factory()
                 ->create()
         )->addAsset(
             Asset::factory()
@@ -457,11 +444,11 @@ describe('adding financial data to the entities', function () {
         );
 
         expect($financialObject)
-            ->income->people->toHaveCount(1)
-            ->income->people->first()->id->toBe($person->id)
-            ->income->businesses->toHaveCount(1)
-            ->income->businesses->first()->id->toBe($business->id)
-            ->income->application->id->toBe($application->id)
+            ->liabilities->first()->people->toHaveCount(1)
+            ->liabilities->first()->people->first()->id->toBe($person->id)
+            ->liabilities->first()->businesses->toHaveCount(1)
+            ->liabilities->first()->businesses->first()->id->toBe($business->id)
+            ->liabilities->first()->application->id->toBe($application->id)
             ->asset->people->toHaveCount(1)
             ->asset->people->first()->id->toBe($person->id)
             ->asset->businesses->toHaveCount(1)
@@ -885,12 +872,8 @@ describe('adding financial data to the entities', function () {
             ->income->assets->toHaveCount(1)
             ->income->assets->get(0)->id->toBe($asset->id)
             ->income->application->id->toBe($application->id)
-            ->income->people->toHaveCount(2)
-            ->income->people->get(0)->id->toBe($person1->id)
-            ->income->people->get(1)->id->toBe($person2->id)
-            ->income->businesses->toHaveCount(2)
-            ->income->businesses->get(0)->id->toBe($business1->id)
-            ->income->businesses->get(1)->id->toBe($business2->id)
+            ->income->people->toBeEmpty()
+            ->income->businesses->toBeEmpty()
             ->liabilities->toHaveCount(2)
             ->liabilities->get(0)->id->toBe($liability1->id)
             ->liabilities->get(0)->assets->toHaveCount(1)

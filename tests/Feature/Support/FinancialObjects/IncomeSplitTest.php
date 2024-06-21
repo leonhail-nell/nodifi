@@ -13,11 +13,19 @@ uses(TenantedTestCase::class);
 describe('IncomeSplit::split()', function () {
     it('splits the income between two parties', function () {
         $application = Application::factory()->create();
-        $income = $application->incomes()->save(Income::factory()->create());
+        $income = $application->incomes()->save(Income::factory()->create([
+            'investment_income' => 1000.00,
+        ]));
         $primary = $application->people()->save(Person::factory()->applicant()->create());
         $secondary = $application->people()->save(Person::factory()->nonPrimaryApplicant()->create());
 
         IncomeSplit::make($income)->split(60);
+
+        expect(IncomeSplit::make($income))
+            ->primarySplitAmount()->toFloat()->toBe(600.00)
+            ->secondarySplitAmount()->toFloat()->toBe(400.00)
+            ->primarySplit()->toBe(60)
+            ->secondarySplit()->toBe(40);
 
         expect($income->primary_income_split)->toBe(60);
 
