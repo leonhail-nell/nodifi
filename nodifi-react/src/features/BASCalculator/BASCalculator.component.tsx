@@ -5,7 +5,7 @@ import { FormProvider } from 'react-hook-form';
 
 export const BASCalculator = () => {
   const { methods, getValues } = useBusinessActivityStatementForm();
-  const { handleExport } = useBusinessActivityStatementFormExport(getValues);
+  const { handleExport, isLoading } = useBusinessActivityStatementFormExport(getValues);
 
   const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -14,9 +14,10 @@ export const BASCalculator = () => {
         onClick: handleExport,
         variant: 'light',
         disabled: getValues('input.name') === '',
+        loading: isLoading,
       },
     ];
-  }, [handleExport, getValues]);
+  }, [handleExport, getValues, isLoading]);
 
   return (
     <PageContainer>

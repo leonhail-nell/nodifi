@@ -19,7 +19,7 @@ export const PropertyDevelopmentFundingWorksheet = () => {
     handleSubmit,
   } = methods;
 
-  const { handleExport } = usePropertyDevelopmentFundingWorksheetFormExport(getValues, handleSubmit);
+  const { handleExport, isLoading } = usePropertyDevelopmentFundingWorksheetFormExport(getValues, handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -28,9 +28,10 @@ export const PropertyDevelopmentFundingWorksheet = () => {
         variant: 'light',
         disabled: Object.keys(errors).length > 0 || getValues('input.calculatorName') === '',
         onClick: handleExport,
+        loading: isLoading,
       },
     ];
-  }, [getValues, errors, handleExport]);
+  }, [errors, getValues, handleExport, isLoading]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

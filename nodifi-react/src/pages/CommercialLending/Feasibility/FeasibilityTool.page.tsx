@@ -56,22 +56,23 @@ export const FeasibilityTool = () => {
   const { methods: weightedAverageLeaseExpiryMethods, store: weightedAverageLeaseExpiryStore } =
     useWeightedAverageLeaseExpiryForm();
 
-  const { handleExport: statementOfPositionExport } = useStatementOfPositionFormExport(
-    statementOfPositionMethods.getValues,
-    statementOfPositionMethods.handleSubmit
-  );
-  const { handleExport: businessActivityStatementExport } = useBusinessActivityStatementFormExport(
-    getBusinessActivityStatementValues
-  );
-  const { handleExport: propertyDevelopmentFundingWorksheetExport } = usePropertyDevelopmentFundingWorksheetFormExport(
+  const { handleExport: statementOfPositionExport, isLoading: statementOfPositionLoading } =
+    useStatementOfPositionFormExport(statementOfPositionMethods.getValues, statementOfPositionMethods.handleSubmit);
+  const { handleExport: businessActivityStatementExport, isLoading: businessActivityStatementLoading } =
+    useBusinessActivityStatementFormExport(getBusinessActivityStatementValues);
+  const {
+    handleExport: propertyDevelopmentFundingWorksheetExport,
+    isLoading: propertyDevelopmentFundingWorksheetLoading,
+  } = usePropertyDevelopmentFundingWorksheetFormExport(
     propertyDevelopmentFundingWorksheetMethods.getValues,
     propertyDevelopmentFundingWorksheetMethods.handleSubmit
   );
 
-  const { handleExport: weightedAverageLeaseExpiryExport } = useWeightedAverageLeaseExpiryFormExport(
-    weightedAverageLeaseExpiryMethods.getValues,
-    weightedAverageLeaseExpiryMethods.handleSubmit
-  );
+  const { handleExport: weightedAverageLeaseExpiryExport, isLoading: weightedAverageLeaseExpiryLoading } =
+    useWeightedAverageLeaseExpiryFormExport(
+      weightedAverageLeaseExpiryMethods.getValues,
+      weightedAverageLeaseExpiryMethods.handleSubmit
+    );
 
   const navigate = useNavigate();
 
@@ -148,41 +149,50 @@ export const FeasibilityTool = () => {
     {
       handleExport: () => void;
       exportDisabled: boolean;
+      isLoading: boolean;
     }
   > = useMemo(
     () => ({
       ['StatementOfPosition']: {
         exportDisabled: statementOfPositionExportDisabled,
         handleExport: statementOfPositionExport,
+        isLoading: statementOfPositionLoading,
       },
       ['BusinessActivityStatement']: {
         exportDisabled: businessActivityStatementExportDisabled,
         handleExport: businessActivityStatementExport,
+        isLoading: businessActivityStatementLoading,
       },
       ['PropertyDevelopmentFundingWorksheet']: {
         exportDisabled: propertyDevelopmentExportDisabled,
         handleExport: propertyDevelopmentFundingWorksheetExport,
+        isLoading: propertyDevelopmentFundingWorksheetLoading,
       },
       ['WeightedAverageLeaseExpiry']: {
         exportDisabled: weightedAverageLeaseExpiryExportDisabled,
         handleExport: weightedAverageLeaseExpiryExport,
+        isLoading: weightedAverageLeaseExpiryLoading,
       },
     }),
     [
-      propertyDevelopmentFundingWorksheetExport,
-      propertyDevelopmentExportDisabled,
-      statementOfPositionExport,
       statementOfPositionExportDisabled,
-      businessActivityStatementExport,
+      statementOfPositionExport,
+      statementOfPositionLoading,
       businessActivityStatementExportDisabled,
-      weightedAverageLeaseExpiryExport,
+      businessActivityStatementExport,
+      businessActivityStatementLoading,
+      propertyDevelopmentExportDisabled,
+      propertyDevelopmentFundingWorksheetExport,
+      propertyDevelopmentFundingWorksheetLoading,
       weightedAverageLeaseExpiryExportDisabled,
+      weightedAverageLeaseExpiryExport,
+      weightedAverageLeaseExpiryLoading,
     ]
   );
 
   const { title, handleSave, Component } = AvailableTools[toPascalCase(toolType || '') as AvailableToolsType];
 
-  const { handleExport, exportDisabled } = ExportTools[toPascalCase(toolType || '') as AvailableToolsType];
+  const { handleExport, exportDisabled, isLoading } = ExportTools[toPascalCase(toolType || '') as AvailableToolsType];
 
   const pageTitleActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -191,9 +201,10 @@ export const FeasibilityTool = () => {
         onClick: handleExport,
         variant: 'light',
         disabled: exportDisabled,
+        loading: isLoading,
       },
     ];
-  }, [handleExport, exportDisabled]);
+  }, [handleExport, exportDisabled, isLoading]);
 
   const handleDelete = useCallback(() => {
     deleteCalculator(

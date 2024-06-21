@@ -42,5 +42,7 @@ export const usePropertyDevelopmentFundingWorksheetFormExport = (
     [handleSubmit, downloadBlob, calculatorExport]
   );
 
-  return { handleExport };
+  const isLoading = calculatorExport.isLoading;
+
+  return { handleExport, isLoading };
 };

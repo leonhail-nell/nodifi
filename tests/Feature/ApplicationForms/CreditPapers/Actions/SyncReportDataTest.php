@@ -10,6 +10,7 @@ use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
+use Illuminate\Support\Carbon;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
@@ -131,5 +132,24 @@ describe(SyncReportData::class, function () {
             ->proposedScenario->servicing->toBeTrue()
             ->businessFeasibilities->first()->calculators->first()->enabled->toBeTrue()
             ->personFeasibilities->first()->calculators->first()->enabled->toBeTrue();
+    });
+
+    it('will not sync or update the credit paper if already published', function () {
+        $this->freezeTime(function (Carbon $time) {
+            $this->paper->update([
+                'generated_at' => $time,
+            ]);
+
+            expect($this->action->__invoke($this->paper))
+                ->updated_at->timestamp->toBe($time->timestamp)
+                ->and($this->paper)->isPublished()->toBeTrue();
+        });
+
+        $updatedAt = $this->paper->updated_at;
+
+        $this->travelTo(now()->addWeek(), function () use ($updatedAt) {
+            expect($this->action->__invoke($this->paper))
+                ->updated_at->timestamp->toBe($updatedAt->timestamp);
+        });
     });
 });

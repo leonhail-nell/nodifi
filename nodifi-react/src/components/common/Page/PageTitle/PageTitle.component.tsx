@@ -1,8 +1,8 @@
 import { SvgIconComponent } from '@mui/icons-material';
+import { LoadingButton, LoadingButtonProps } from '@mui/lab';
 import {
   Box,
   BoxProps,
-  Button,
   ButtonProps,
   IconButton,
   IconButtonProps,
@@ -26,6 +26,7 @@ export interface PageTitleProps {
     disabled?: ButtonProps['disabled'];
     href?: string;
     download?: string;
+    loading?: LoadingButtonProps['loading'];
   }[];
   subaction?: ReactNode;
   iconButton?: {
@@ -81,7 +82,7 @@ export const PageTitle = ({
             >
               {actions.map((action) => {
                 return (
-                  <Button
+                  <LoadingButton
                     key={action.label}
                     href={action?.href}
                     disabled={action.disabled}
@@ -91,10 +92,11 @@ export const PageTitle = ({
                     color="primary"
                     download={action?.download}
                     onClick={action.onClick}
+                    loading={action?.loading}
                     startIcon={action.icon && <action.icon fontSize="small" />}
                   >
                     <Typography variant="button">{action.label}</Typography>
-                  </Button>
+                  </LoadingButton>
                 );
               })}
             </Stack>

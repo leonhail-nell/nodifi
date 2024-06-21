@@ -25,5 +25,7 @@ export const useBusinessActivityStatementFormExport = (
     downloadBlob();
   }, [getValues, downloadBlob, calculatorExport]);
 
-  return { handleExport };
+  const isLoading = calculatorExport.isLoading;
+
+  return { handleExport, isLoading };
 };

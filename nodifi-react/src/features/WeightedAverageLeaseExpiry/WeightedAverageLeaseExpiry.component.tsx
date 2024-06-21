@@ -15,7 +15,7 @@ export const WeightedAverageLeaseExpiry = () => {
 
   const { getValues, handleSubmit } = methods;
 
-  const { handleExport } = useWeightedAverageLeaseExpiryFormExport(getValues, handleSubmit);
+  const { handleExport, isLoading } = useWeightedAverageLeaseExpiryFormExport(getValues, handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -24,9 +24,10 @@ export const WeightedAverageLeaseExpiry = () => {
         variant: 'light',
         disabled: getValues('input.name') === '',
         onClick: handleExport,
+        loading: isLoading,
       },
     ];
-  }, [getValues, handleExport]);
+  }, [getValues, handleExport, isLoading]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>

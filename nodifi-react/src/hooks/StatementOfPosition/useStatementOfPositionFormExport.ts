@@ -28,5 +28,7 @@ export const useStatementOfPositionFormExport = (
     })();
   }, [handleSubmit, downloadBlob, calculatorExport]);
 
-  return { handleExport };
+  const isLoading = calculatorExport.isLoading;
+
+  return { handleExport, isLoading };
 };

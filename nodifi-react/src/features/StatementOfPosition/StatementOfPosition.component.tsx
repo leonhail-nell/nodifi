@@ -15,7 +15,7 @@ export const StatementOfPosition = () => {
 
   const { getValues, handleSubmit } = methods;
 
-  const { handleExport } = useStatementOfPositionFormExport(getValues, handleSubmit);
+  const { handleExport, isLoading } = useStatementOfPositionFormExport(getValues, handleSubmit);
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
@@ -24,9 +24,10 @@ export const StatementOfPosition = () => {
         variant: 'light',
         onClick: handleExport,
         disabled: getValues('input.name') === '' || getValues('input.description') === '',
+        loading: isLoading,
       },
     ];
-  }, [handleExport, getValues]);
+  }, [handleExport, getValues, isLoading]);
 
   return (
     <PageContainer size="lg">

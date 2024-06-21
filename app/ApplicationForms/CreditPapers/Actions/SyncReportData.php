@@ -23,6 +23,10 @@ class SyncReportData
 {
     public function __invoke(CreditPaper $creditPaper): CreditPaper
     {
+        if ($creditPaper->isPublished()) {
+            return $creditPaper;
+        }
+
         $roleTree = PartTree::make($creditPaper->application);
 
         $businesses = $roleTree->businesses();
