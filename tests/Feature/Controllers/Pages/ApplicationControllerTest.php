@@ -44,13 +44,16 @@ it('returns data', function (string $route, string $component) {
         ->get(route($route))
         ->assertOk()
         ->assertInertiaHasPagination($this->paginatedDataKey)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
-            ->has(sprintf('%s.data.0', $this->paginatedDataKey), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+                ->has(
+                    sprintf('%s.data.0', $this->paginatedDataKey),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->etc()
+                )
         );
 })->with('listDataProvider');
 
@@ -62,9 +65,10 @@ it('filters by name', function (string $route, string $component) {
         ]))
         ->assertOk()
         ->assertInertiaHasPagination($this->paginatedDataKey)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
         );
 })->with('listDataProvider');
 
@@ -76,9 +80,10 @@ it('filters by user', function (string $route, string $component) {
         ]))
         ->assertOk()
         ->assertInertiaHasPagination($this->paginatedDataKey)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
         );
 })->with('listDataProvider');
 
@@ -91,9 +96,10 @@ it('filters by name and user', function (string $route, string $component) {
         ]))
         ->assertOk()
         ->assertInertiaHasPagination($this->paginatedDataKey)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
         );
 })->with('listDataProvider');
 
@@ -106,9 +112,10 @@ it('paginates data', function (string $route, string $component) {
         ]))
         ->assertOk()
         ->assertInertiaHasPagination($this->paginatedDataKey)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 5)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 5)
         );
 })->with('listDataProvider');
 
@@ -120,9 +127,10 @@ it('returns validation errors for bad requests', function (string $route, string
             'sort' => 'uh oh',
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 15)
         )
         ->assertInertiaHasPagination($this->paginatedDataKey)
         ->assertInertiaHasErrors('sort', 'order');
@@ -148,9 +156,10 @@ it('doesnt display for unauthorised users', function (string $route, string $com
             'user' => $this->resolveActor('admin')->id,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($component)
-            ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($component)
+                ->has(sprintf('%s.data', $this->paginatedDataKey), 1)
         )
         ->assertInertiaHasPagination($this->paginatedDataKey)
         ->assertInertiaHasErrors('user');
@@ -206,10 +215,11 @@ it('returns ok and renders people page on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/PeoplePage')
-            ->has('people')
-            ->has('application')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/PeoplePage')
+                ->has('people')
+                ->has('application')
         );
 });
 
@@ -221,11 +231,12 @@ it('returns ok and renders assets page on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/AssetsPage')
-            ->has('people')
-            ->has('application')
-            ->has('application.people')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/AssetsPage')
+                ->has('people')
+                ->has('application')
+                ->has('application.people')
         );
 });
 
@@ -237,10 +248,11 @@ it('returns ok and renders expenses page on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ExpensesPage')
-            ->has('application')
-            ->has('application.people')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ExpensesPage')
+                ->has('application')
+                ->has('application.people')
         );
 });
 
@@ -252,11 +264,12 @@ it('returns ok and renders purchases page on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/PurchasesPage')
-            ->has('purchases')
-            ->has('application')
-            ->has('application.people')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/PurchasesPage')
+                ->has('purchases')
+                ->has('application')
+                ->has('application.people')
         );
 });
 
@@ -283,13 +296,14 @@ it('returns ok and renders services page on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ServicesPage')
-            ->has('application')
-            ->has('application.expenses')
-            ->has('application.people')
-            ->has('application.totalExpenses')
-            ->has('people')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ServicesPage')
+                ->has('application')
+                ->has('application.expenses')
+                ->has('application.people')
+                ->has('application.totalExpenses')
+                ->has('people')
         );
 });
 
@@ -301,11 +315,12 @@ it('returns ok and renders loan details page on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/LoanDetailsPage')
-            ->has('application')
-            ->has('application.loan')
-            ->has('application.people')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/LoanDetailsPage')
+                ->has('application')
+                ->has('application.loan')
+                ->has('application.people')
         );
 });
 
@@ -317,9 +332,10 @@ it('returns application on initial load', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/PeoplePage')
-            ->has('application')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/PeoplePage')
+                ->has('application')
         );
 });
 
@@ -331,9 +347,10 @@ it('will not fail without occupancy data', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/PeoplePage')
-            ->has('application')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/PeoplePage')
+                ->has('application')
         );
 });
 
@@ -346,10 +363,11 @@ it('renders application edit page', function () {
     $this->actingAs($this->resolveActor('admin'))
         ->get(route('inertia.applications.edit', $application->guid))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ApplicationPage')
-            ->where('guid', $application->guid)
-            ->has('nodifiCloudAccessToken')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationPage')
+                ->where('guid', $application->guid)
+                ->has('nodifiCloudAccessToken')
         );
 });
 

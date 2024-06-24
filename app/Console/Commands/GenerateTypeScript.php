@@ -18,22 +18,22 @@ class GenerateTypeScript extends Command
     public function handle(TypeScriptTransformerConfig $config)
     {
         $this->info('Transforming PHP types to TypeScript typedefs for Vue.');
-        $config->outputFile(resource_path('js/Types/generated.d.ts'));
+        $config->outputFile(resource_path('apps/nodifi-inertia/src/Types/generated.d.ts'));
         $config->writer(\App\TypeScriptTransformer\TypeWriter::class);
         $this->runTransformer($config);
 
         $this->info('Transforming PHP enums to TypeScript constants for Vue.');
-        $config->outputFile(resource_path('js/Types/enums.ts'));
+        $config->outputFile(resource_path('apps/nodifi-inertia/src/Types/enums.ts'));
         $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
         $this->runTransformer($config);
 
         $this->info('Transforming PHP types to TypeScript typedefs for React.');
-        $config->outputFile(resource_path('../nodifi-react/src/types/generated.d.ts'));
+        $config->outputFile(resource_path('packages/nodifi-ui/src/types/generated.d.ts'));
         $config->writer(\App\TypeScriptTransformer\TypeWriter::class);
         $this->runTransformer($config);
 
         $this->info('Transforming PHP enums to TypeScript constants for React.');
-        $config->outputFile(resource_path('../nodifi-react/src/types/enums.ts'));
+        $config->outputFile(resource_path('packages/nodifi-ui/src/types/enums.ts'));
         $config->writer(\App\TypeScriptTransformer\EnumWriter::class);
         $this->runTransformer($config);
     }

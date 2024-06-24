@@ -20,8 +20,9 @@ it('clones an application', function () {
         ->post(route('inertia.applications.clone', [
             'application' => $application->guid,
         ]))
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/LoanDetailsPage')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/LoanDetailsPage')
         );
 
     expect(Application::count())->toEqual(2);

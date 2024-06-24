@@ -45,15 +45,18 @@ it('returns data', function (string $list) {
         ->actingAs($this->resolveActor('admin'))
         ->get(route($this->route))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 23)
-            ->has(sprintf('%sApplications', $list), 10)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 23)
+                ->has(sprintf('%sApplications', $list), 10)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 
@@ -64,16 +67,19 @@ it('filters data by name', function (string $list) {
             'filter' => 'hayd',
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 1)
-            ->has(sprintf('%sApplications', $list), 1)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->where('name', sprintf('Haydn %s', ucfirst($list)))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 1)
+                ->has(sprintf('%sApplications', $list), 1)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->where('name', sprintf('Haydn %s', ucfirst($list)))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 
@@ -84,16 +90,19 @@ it('filters data by user', function (string $list) {
             'user' => 1,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 1)
-            ->has(sprintf('%sApplications', $list), 1)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->where('name', sprintf('Morgan %s', ucfirst($list)))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 1)
+                ->has(sprintf('%sApplications', $list), 1)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->where('name', sprintf('Morgan %s', ucfirst($list)))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 
@@ -105,16 +114,19 @@ it('filters data by name and user', function (string $list) {
             'filter' => 'Morgan',
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 1)
-            ->has(sprintf('%sApplications', $list), 1)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->where('name', sprintf('Morgan %s', ucfirst($list)))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 1)
+                ->has(sprintf('%sApplications', $list), 1)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->where('name', sprintf('Morgan %s', ucfirst($list)))
+                        ->etc()
+                )
         );
 
     $this
@@ -124,10 +136,11 @@ it('filters data by name and user', function (string $list) {
             'filter' => 'Haydn',
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 0)
-            ->has(sprintf('%sApplications', $list), 0)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 0)
+                ->has(sprintf('%sApplications', $list), 0)
         );
 })->with('submissionsDataProvider');
 
@@ -138,15 +151,18 @@ it('returns the correct amount of applications', function (string $list) {
             $list => 17,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 23)
-            ->has(sprintf('%sApplications', $list), 17)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 23)
+                ->has(sprintf('%sApplications', $list), 17)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 
@@ -159,15 +175,18 @@ it('returns validation errors on bad request', function (string $list) {
         ]))
         ->assertOk()
         ->assertInertiaHasErrors('user')
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 23)
-            ->has(sprintf('%sApplications', $list), 10)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 23)
+                ->has(sprintf('%sApplications', $list), 10)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 
@@ -176,15 +195,18 @@ it('only shows authororised applications', function (string $list) {
         ->actingAs($this->resolveActor('user'))
         ->get(route($this->route))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 1)
-            ->has(sprintf('%sApplications', $list), 1)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 1)
+                ->has(sprintf('%sApplications', $list), 1)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 
@@ -197,15 +219,18 @@ it('has validation error when filtering by unaccessable user', function (string 
         ]))
         ->assertOk()
         ->assertInertiaHasErrors('user')
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component($this->renderedComponent)
-            ->where(sprintf('total%sApplications', ucfirst($list)), 1)
-            ->has(sprintf('%sApplications', $list), 1)
-            ->has(sprintf('%sApplications.0', $list), fn (AssertableInertia $data) => $data
-                ->hasAll($this->paginatedDataFields)
-                ->where('status', ucfirst($list))
-                ->etc()
-            )
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component($this->renderedComponent)
+                ->where(sprintf('total%sApplications', ucfirst($list)), 1)
+                ->has(sprintf('%sApplications', $list), 1)
+                ->has(
+                    sprintf('%sApplications.0', $list),
+                    fn (AssertableInertia $data) => $data
+                        ->hasAll($this->paginatedDataFields)
+                        ->where('status', ucfirst($list))
+                        ->etc()
+                )
         );
 })->with('submissionsDataProvider');
 

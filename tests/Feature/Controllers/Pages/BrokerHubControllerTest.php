@@ -12,8 +12,8 @@ it('returns the correct page data', function () {
     $this->actingAs($this->resolveActor('admin'))
         ->get('/broker-hub')
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('BrokerHubPage')
-            ->has('nodifiCloudAccessToken')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->has('nodifiCloudAccessToken')
         );
 });

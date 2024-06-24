@@ -7,18 +7,19 @@
 .DS_Store
 openapi.json
 box_private_key.pem
-resources/node_modules
-resources/js/routes.json
-resources/js/Types/routes.d.ts
-resources/js/Types/generated.d.ts
-resources/js/Types/enums.ts
 
-nodifi-react/node_modules
-nodifi-react/build
-nodifi-react/storybook-static
-nodifi-react/src/types/routes.d.ts
-nodifi-react/src/types/generated.d.ts
-nodifi-react/src/types/enums.ts
+resources/apps/nodifi-inertia/node_modules
+resources/apps/nodifi-inertia/routes.json
+resources/apps/nodifi-inertia/src/Types/routes.d.ts
+resources/apps/nodifi-inertia/src/Types/generated.d.ts
+resources/apps/nodifi-inertia/src/Types/enums.ts
+
+resources/packages/nodifi-ui/node_modules
+resources/packages/nodifi-ui/build
+resources/packages/nodifi-ui/storybook-static
+resources/packages/nodifi-ui/src/types/routes.d.ts
+resources/packages/nodifi-ui/src/types/generated.d.ts
+resources/packages/nodifi-ui/src/types/enums.ts
 
 /coverage
 /node_modules
@@ -29,7 +30,7 @@ nodifi-react/src/types/enums.ts
 /public/storybook
 /public/vendor/xhprof
 /public/widget
-/public/nodifi-react
+/public/nodifi-modules
 /storage/*.key
 /storage/*.pem
 /storage/tenant*

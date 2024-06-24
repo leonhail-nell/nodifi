@@ -1,18 +1,18 @@
 {
   "private": true,
   "workspaces": [
-    "resources",
-    "nodifi-react"
+    "resources/apps/nodifi-inertia",
+    "resources/packages/nodifi-ui"
   ],
   "scripts": {
     "pdf": "npx mix",
     "generate": "php artisan app:generate-typescript && php artisan trail:generate",
-    "lint": "yarn workspace nodifi-react lint && yarn workspace nodifi-inertia lint",
-    "lint:fix": "yarn workspace nodifi-react lint --fix && yarn workspace nodifi-inertia lint --fix",
-    "typecheck": "yarn generate && yarn workspace nodifi-react typecheck && yarn workspace nodifi-react build && yarn workspace nodifi-inertia typecheck",
+    "lint": "yarn workspace nodifi-ui lint && yarn workspace nodifi-inertia lint",
+    "lint:fix": "yarn workspace nodifi-ui lint --fix && yarn workspace nodifi-inertia lint --fix",
+    "typecheck": "yarn generate && yarn workspace nodifi-ui typecheck && yarn workspace nodifi-ui build && yarn workspace nodifi-inertia typecheck",
     "build:nodifi-inertia": "yarn workspace nodifi-inertia build",
-    "build:nodifi-react": "yarn workspace nodifi-react build",
-    "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-react watch",
-    "app:storybook": "yarn workspace nodifi-react storybook"
+    "build:nodifi-ui": "yarn workspace nodifi-ui build",
+    "app:nodifi": "yarn workspace nodifi-inertia dev && yarn workspace nodifi-ui watch",
+    "app:storybook": "yarn workspace nodifi-ui storybook"
   }
 }

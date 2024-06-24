@@ -21,10 +21,12 @@ it('displays inertia page', function () {
         ->withBox()
         ->create();
 
-    $this->mock(Box::class, fn (MockInterface $mock) => $mock
-        ->shouldReceive('scopedToken')
-        ->once()
-        ->andReturn('i-am-a-token')
+    $this->mock(
+        Box::class,
+        fn (MockInterface $mock) => $mock
+            ->shouldReceive('scopedToken')
+            ->once()
+            ->andReturn('i-am-a-token')
     );
 
     $this
@@ -33,13 +35,14 @@ it('displays inertia page', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ApplicationFilesPage')
-            ->has('application')
-            ->where('application.guid', (string) $application->guid)
-            ->where('boxReady', true)
-            ->where('boxFolder', (string) $application->box->folder)
-            ->whereNot('boxToken', '')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationFilesPage')
+                ->has('application')
+                ->where('application.guid', (string) $application->guid)
+                ->where('boxReady', true)
+                ->where('boxFolder', (string) $application->box->folder)
+                ->whereNot('boxToken', '')
         );
 
     Queue::assertNotPushed(CreateFoldersForApplication::class);
@@ -50,8 +53,10 @@ it('creates folders if they havent been created', function () {
 
     $application = Application::factory()->create();
 
-    $this->mock(Box::class, fn (MockInterface $mock) => $mock
-        ->shouldNotReceive('scopedToken')
+    $this->mock(
+        Box::class,
+        fn (MockInterface $mock) => $mock
+            ->shouldNotReceive('scopedToken')
     );
 
     $this
@@ -60,13 +65,14 @@ it('creates folders if they havent been created', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ApplicationFilesPage')
-            ->has('application')
-            ->where('application.guid', (string) $application->guid)
-            ->where('boxReady', false)
-            ->where('boxFolder', '')
-            ->where('boxToken', '')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationFilesPage')
+                ->has('application')
+                ->where('application.guid', (string) $application->guid)
+                ->where('boxReady', false)
+                ->where('boxFolder', '')
+                ->where('boxToken', '')
         );
 
     Queue::assertPushed(CreateFoldersForApplication::class);
@@ -80,16 +86,18 @@ it('requests delete permissions for lender target', function () {
         ->withBox()
         ->create();
 
-    $this->mock(Box::class, fn (MockInterface $mock) => $mock
-        ->shouldReceive('scopedToken')
-        ->once()
-        ->withArgs([$application->box->folder, [
-            BoxScope::BaseExplorer,
-            BoxScope::ItemDownload,
-            BoxScope::ItemUpload,
-            BoxScope::ItemDelete,
-        ]])
-        ->andReturn('i-am-a-token')
+    $this->mock(
+        Box::class,
+        fn (MockInterface $mock) => $mock
+            ->shouldReceive('scopedToken')
+            ->once()
+            ->withArgs([$application->box->folder, [
+                BoxScope::BaseExplorer,
+                BoxScope::ItemDownload,
+                BoxScope::ItemUpload,
+                BoxScope::ItemDelete,
+            ]])
+            ->andReturn('i-am-a-token')
     );
 
     $this
@@ -98,13 +106,14 @@ it('requests delete permissions for lender target', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ApplicationFilesPage')
-            ->has('application')
-            ->where('application.guid', (string) $application->guid)
-            ->where('boxReady', true)
-            ->where('boxFolder', (string) $application->box->folder)
-            ->whereNot('boxToken', '')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationFilesPage')
+                ->has('application')
+                ->where('application.guid', (string) $application->guid)
+                ->where('boxReady', true)
+                ->where('boxFolder', (string) $application->box->folder)
+                ->whereNot('boxToken', '')
         );
 });
 
@@ -116,15 +125,17 @@ it('doesnt request delete permissions for assister target', function () {
         ->withBox()
         ->create();
 
-    $this->mock(Box::class, fn (MockInterface $mock) => $mock
-        ->shouldReceive('scopedToken')
-        ->once()
-        ->withArgs([$application->box->folder, [
-            BoxScope::BaseExplorer,
-            BoxScope::ItemDownload,
-            BoxScope::ItemUpload,
-        ]])
-        ->andReturn('i-am-a-token')
+    $this->mock(
+        Box::class,
+        fn (MockInterface $mock) => $mock
+            ->shouldReceive('scopedToken')
+            ->once()
+            ->withArgs([$application->box->folder, [
+                BoxScope::BaseExplorer,
+                BoxScope::ItemDownload,
+                BoxScope::ItemUpload,
+            ]])
+            ->andReturn('i-am-a-token')
     );
 
     $this
@@ -133,13 +144,14 @@ it('doesnt request delete permissions for assister target', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ApplicationFilesPage')
-            ->has('application')
-            ->where('application.guid', (string) $application->guid)
-            ->where('boxReady', true)
-            ->where('boxFolder', (string) $application->box->folder)
-            ->whereNot('boxToken', '')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ApplicationFilesPage')
+                ->has('application')
+                ->where('application.guid', (string) $application->guid)
+                ->where('boxReady', true)
+                ->where('boxFolder', (string) $application->box->folder)
+                ->whereNot('boxToken', '')
         );
 });
 

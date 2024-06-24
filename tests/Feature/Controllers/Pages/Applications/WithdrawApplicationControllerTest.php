@@ -29,9 +29,10 @@ it('displays the withdraw page', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/WithdrawPage')
-            ->has('application')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/WithdrawPage')
+                ->has('application')
         );
 });
 
@@ -72,8 +73,9 @@ it('withdraws an application', function () {
         ])
         ->assertOk()
         ->assertInertiaHasNotification(NotificationType::Success)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ListSubmissionsPage')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ListSubmissionsPage')
         );
 
     expect($application->fileNotes)->toHaveCount(1);

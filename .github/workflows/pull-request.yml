@@ -310,11 +310,11 @@ jobs:
       - run: npm install -g yarn
       - run: yarn
       - run: yarn generate
-      - run: yarn workspace nodifi-react build
+      - run: yarn workspace nodifi-ui build
         env:
           NODE_OPTIONS: --max-old-space-size=6144
       - run: yarn workspace nodifi-inertia build
-      - run: yarn workspace nodifi-react typecheck
+      - run: yarn workspace nodifi-ui typecheck
       - run: yarn workspace nodifi-inertia typecheck
   vitest:
     runs-on: ubuntu-latest
@@ -352,7 +352,7 @@ jobs:
           LARAVEL_BYPASS_ENV_CHECK: 1
         run: |
           yarn workspace nodifi-inertia test
-          yarn workspace nodifi-react test
+          yarn workspace nodifi-ui test
 
   lint:
     runs-on: ubuntu-latest
@@ -365,7 +365,7 @@ jobs:
           node-version: 18
       - run: npm install -g yarn
       - run: yarn
-      - run: yarn workspace nodifi-react lint
+      - run: yarn workspace nodifi-ui lint
       - run: yarn workspace nodifi-inertia lint
   cypress:
     runs-on: ubuntu-latest-8-cores
@@ -398,7 +398,7 @@ jobs:
       - run: npm install -g yarn
       - run: yarn
       - run: yarn generate
-      - run: yarn workspace nodifi-react cypress:component
+      - run: yarn workspace nodifi-ui cypress:component
   dusk:
     runs-on: ubuntu-latest-8-cores
     needs: ["changed-files"]
@@ -510,7 +510,7 @@ jobs:
         run: |
           yarn
           yarn generate
-          yarn workspace nodifi-react build
+          yarn workspace nodifi-ui build
           yarn workspace nodifi-inertia build
       - name: Upgrade Chrome Driver
         run: php artisan dusk:chrome-driver --detect

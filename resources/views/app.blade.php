@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
     <link rel="mask-icon" href="safari-pinned-tab.svg" color="#201547">
 
-    @tenantVite('js/app.ts')
+    @tenantVite('src/app.ts')
     @inertiaHead
 </head>
 

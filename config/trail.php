@@ -2,7 +2,7 @@
 
 return [
     'output' => [
-        'routes' => resource_path('js/routes.json'),
-        'typescript' => resource_path('js/Types/routes.d.ts'),
+        'routes' => resource_path('apps/nodifi-inertia/routes.json'),
+        'typescript' => resource_path('apps/nodifi-inertia/src/Types/routes.d.ts'),
     ],
 ];

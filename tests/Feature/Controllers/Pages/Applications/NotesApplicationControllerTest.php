@@ -17,11 +17,12 @@ it('can render the notes page', function () {
             'application' => $application->guid,
         ]))
         ->assertOk()
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/NotesPage')
-            ->has('application')
-            ->has('application.people')
-            ->where('application.id', $application->id)
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/NotesPage')
+                ->has('application')
+                ->has('application.people')
+                ->where('application.id', $application->id)
         );
 });
 

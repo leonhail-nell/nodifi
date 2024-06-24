@@ -24,8 +24,9 @@ it('archives an application', function () {
             'application' => $application->guid,
         ]))
         ->assertInertiaHasNotification(NotificationType::Success)
-        ->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Applications/ListDraftsPage')
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Applications/ListDraftsPage')
         );
 
     expect($application->refresh()->archived_at)->not->toBeNull();
