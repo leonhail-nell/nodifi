@@ -35,9 +35,13 @@ class SubmitPreviousEnquiry implements ShouldQueue
                 $this->equifaxReport->user->isInternal()
             ))->send()->dto();
 
-            $filePath = "equifax/apply/{$this->equifaxReport->equifax_id}.pdf";
+            if (blank($filePath = $this->ensureFilePathExists(base64_decode($response->data->binaryId)))) {
+                $this->equifaxReport->update([
+                    'status' => Status::Failed,
+                ]);
 
-            $this->ensureFilePathExists($filePath, base64_decode($response->data->binaryId));
+                return;
+            }
 
             $this->equifaxReport->fill([
                 'status' => Status::Complete,
@@ -58,16 +62,22 @@ class SubmitPreviousEnquiry implements ShouldQueue
         $this->equifaxReport->save();
     }
 
-    public static function ensureFilePathExists($filePath, $fileContents)
+    public function ensureFilePathExists($fileContents): ?string
     {
+        if (empty($fileContents)) {
+            return null;
+        }
+
         if (Storage::directoryMissing('equifax/apply')) {
             Storage::makeDirectory('equifax/apply');
         }
 
-        if (Storage::fileMissing($filePath)) {
-            Storage::put($filePath, $fileContents, [
-                'ContentType' => 'application/pdf',
-            ]);
+        if (Storage::fileMissing($filePath = "equifax/apply/{$this->equifaxReport->equifax_id}.pdf")) {
+            if (Storage::put($filePath, $fileContents, ['ContentType' => 'application/pdf']) === true) {
+                return $filePath;
+            }
         }
+
+        return null;
     }
 }

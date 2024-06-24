@@ -1,0 +1,9 @@
+{
+    "statusCode": 200,
+    "headers": {
+        "Date": "Thu, 28 Mar 2024 01:26:50 GMT",
+        "Content-Type": "text\/xml;charset=UTF-8",
+        "Transfer-Encoding": "chunked"
+    },
+    "data": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><soapenv:Envelope xmlns:soapenv=\"http:\/\/schemas.xmlsoap.org\/soap\/envelope\/\" xmlns:ns2=\"http:\/\/vedaxml.com\/vxml2\/idmatrix-v3-0.xsd\" xmlns:vh=\"http:\/\/vedaxml.com\/soap\/header\/v-header-v1-8.xsd\" xmlns:wsa=\"http:\/\/www.w3.org\/2005\/08\/addressing\" xmlns:xsi=\"http:\/\/www.w3.org\/2001\/XMLSchema-instance\">\n   <soapenv:Header>\n      <wsa:MessageID>240328-30D91-8073E<\/wsa:MessageID>\n      <wsa:RelatesTo\/>\n      <wsa:To>http:\/\/www.w3.org\/2005\/08\/addressing\/anonymous<\/wsa:To>\n      <wsa:From>\n         <wsa:Address>https:\/\/ctaau.vedaxml.com\/cta\/sys2\/previous-enquiry-v1<\/wsa:Address>\n      <\/wsa:From>\n      <wsa:Action>http:\/\/vedaxml.com\/previousEnquiry\/ServiceResult<\/wsa:Action>\n   <\/soapenv:Header>\n   <soapenv:Body xmlns:soapenc=\"http:\/\/schemas.xmlsoap.org\/soap\/encoding\/\" xmlns:xsd=\"http:\/\/www.w3.org\/2001\/XMLSchema\">\n\t\t<pe:response xmlns:pe=\"http:\/\/vedaxml.com\/vxml2\/previous-enquiry-v1-0.xsd\" xmlns:xmime=\"http:\/\/www.w3.org\/2005\/05\/xmlmime\" xsi:schemaLocation=\"http:\/\/vedaxml.com\/vxml2\/previous-enquiry-v1-0.xsd previous-enquiry-response-v1-0-0.xsd\">\n\t\t\t<pe:enquiryId>240326-DB35B-77291<\/pe:enquiryId>\n\t\t\t<pe:enquiryTime>2024-03-28T12:26:50.970+11:00<\/pe:enquiryTime>\n\t\t\t<pe:binaryData xmime:contentType=\"application\/pdf\"><\/pe:binaryData>\n\t\t<\/pe:response>\n\n   <\/soapenv:Body>\n<\/soapenv:Envelope>\n"
+}

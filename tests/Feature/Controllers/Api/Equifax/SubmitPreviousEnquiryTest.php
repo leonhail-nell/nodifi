@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Equifax\Data\EquifaxReportData;
+use App\Equifax\Enums\Status;
 use App\Equifax\SaloonRequests\PreviousEnquiryRequest;
 use App\Jobs\SubmitPreviousEnquiry;
 use App\Models\Application\EquifaxReport;
@@ -10,8 +11,8 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Facades\Saloon;
-use Tests\TenantedTestCase;
 
+use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
 
 uses(TenantedTestCase::class)
@@ -137,6 +138,27 @@ it('returns pdf link null if previous enquiry request was unsuccessful', functio
                 ->and($body = $response->json())
                 ->links->pdf->toBeNull();
         });
+
+    Storage::directoryMissing('equifax/apply');
+});
+
+it('will not store the pdf path if upload is failed', function () {
+    Storage::fake();
+
+    Saloon::fake([
+        PreviousEnquiryRequest::class => MockResponse::fixture('equifax/submit-previous-enquiry-response-without-binary'),
+    ]);
+
+    $equifaxReport = EquifaxReport::factory()->create([
+        'status' => Status::Pending,
+        'pdf_path' => null,
+    ]);
+
+    SubmitPreviousEnquiry::dispatch($equifaxReport);
+
+    expect($equifaxReport->fresh())
+        ->pdf_path->toBeNull()
+        ->status->toBe(Status::Failed);
 
     Storage::directoryMissing('equifax/apply');
 });

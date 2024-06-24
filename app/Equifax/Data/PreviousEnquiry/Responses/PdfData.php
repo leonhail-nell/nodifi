@@ -24,7 +24,7 @@ class PdfData extends Data
         static::ensureValidResponse($result);
 
         return new static(
-            binaryId: Arr::get($result, 'pe:response.pe:binaryData._value'),
+            binaryId: Arr::get($result, 'pe:response.pe:binaryData._value') ?: '',
             enquiryId: Arr::get($result, 'pe:response.pe:enquiryId'),
             enquiryTime: Arr::get($result, 'pe:response.pe:enquiryTime'),
         );
