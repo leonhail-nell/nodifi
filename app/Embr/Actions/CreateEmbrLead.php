@@ -8,9 +8,7 @@ use App\Embr\Data\LeadData;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\Models\Model;
-use App\Nodifi\Enum\Values\ApplicationStage;
-use App\Nodifi\Enum\Values\ApplicationStatus;
-use App\Nodifi\Enum\Values\Form;
+use App\Nodifi\Enum\Values;
 use Illuminate\Support\Str;
 
 class CreateEmbrLead
@@ -24,11 +22,12 @@ class CreateEmbrLead
             'guid' => Str::uuid(),
             'owner_user_id' => $data->owner->id,
             'group_id' => $data->group->id,
-            'status' => ApplicationStatus::draft(),
-            'stage' => ApplicationStage::new(),
+            'status' => Values\ApplicationStatus::draft(),
+            'stage' => Values\ApplicationStage::new(),
         ]));
 
         return $application->lead()->create([
+            'application_type' => Values\ApplicationType::consumerIndividual()->value,
             'loan_type' => $data->type,
             'person_1_first_name' => $data->firstName,
             'person_1_last_name' => $data->lastName,
@@ -41,7 +40,7 @@ class CreateEmbrLead
             'purchase_1_make' => $data->purchase->make,
             'purchase_1_model' => $data->purchase->model,
             'purchase_1_variant' => $data->purchase->variant,
-            'form' => Form::embr(),
+            'form' => Values\Form::embr(),
             'notes' => $data->notes,
         ]);
     }

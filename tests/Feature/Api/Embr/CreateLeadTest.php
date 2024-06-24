@@ -6,6 +6,7 @@ use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
@@ -92,6 +93,7 @@ it('can create a lead', function () {
             'method' => 'POST',
             'body' => [
                 'BrokerGroupId__c' => $user->groups->first()->id,
+                'ApplicationType__c' => 'Consumer - Individual',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'aceventura@petdetective.test',
                 'FinanceForBusinessUse__c' => 'No',
@@ -136,6 +138,7 @@ it('can create a lead', function () {
     )->assertCreated();
 
     assertDatabaseHas(Lead::class, [
+        'application_type' => ApplicationType::consumerIndividual()->value,
         'loan_type' => LoanType::assetFinance()->value,
         'form' => Form::embr()->value,
         'person_1_first_name' => 'Ace',
@@ -183,6 +186,7 @@ it('can create a lead with owner user not found in SF', function (array $query) 
             'method' => 'POST',
             'body' => [
                 'BrokerGroupId__c' => $user->groups->first()->id,
+                'ApplicationType__c' => 'Consumer - Individual',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'aceventura@petdetective.test',
                 'FinanceForBusinessUse__c' => 'No',
@@ -226,6 +230,7 @@ it('can create a lead with owner user not found in SF', function (array $query) 
     )->assertCreated();
 
     assertDatabaseHas(Lead::class, [
+        'application_type' => ApplicationType::consumerIndividual()->value,
         'loan_type' => LoanType::assetFinance()->value,
         'form' => Form::embr()->value,
         'person_1_first_name' => 'Ace',
