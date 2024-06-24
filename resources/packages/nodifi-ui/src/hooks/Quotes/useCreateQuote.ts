@@ -36,6 +36,7 @@ export interface CreateQuoteRequest {
   preferredRate?: string;
   template?: boolean;
   brokerageMethod?: string;
+  electricVehicle?: string;
 }
 
 export const useCreateQuote = () => {

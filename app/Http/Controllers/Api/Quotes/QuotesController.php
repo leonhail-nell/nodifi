@@ -15,6 +15,7 @@ use App\Data\Quotes\QuoteSettingData;
 use App\Data\Quotes\QuoteSettingDetailedData;
 use App\Data\Quotes\ResultData;
 use App\Enums\Quote\AssetType;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
 use App\Enums\YesNo;
 use App\Http\Controllers\Api\Proxies\Nodifi\QuoteController;
@@ -109,6 +110,7 @@ class QuotesController extends Controller
             termRequested: $request->termRequested ? TermRequested::from((int) $request->termRequested) : null,
             assetType: $request->assetType ? AssetType::from($request->assetType) : null,
             subAssetType: $request->subAssetType,
+            electricVehicle: $request->electricVehicle ? ElectricVehicle::from($request->electricVehicle) : null,
             assetCondition: $request->assetCondition ? Condition::from($request->assetCondition) : null,
             vehicleYear: $request->assetYear,
             saleType: $request->saleType ? SaleType::from($request->saleType) : null,

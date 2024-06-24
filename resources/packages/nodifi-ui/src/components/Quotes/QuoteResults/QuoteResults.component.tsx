@@ -46,6 +46,7 @@ export const QuoteResults = ({
       assetInformation: {
         assetType: undefined,
         assetSubtype: undefined,
+        electricVehicle: undefined,
         vendorType: undefined,
         assetCondition: undefined,
         vehicleKnown: undefined,
@@ -241,6 +242,7 @@ export const QuoteResults = ({
               <AssetDetailsCard
                 assetType={quote?.assetInformation.assetType}
                 assetSubType={quote?.assetInformation.assetSubtype}
+                electricVehicle={quote?.assetInformation.electricVehicle}
                 vendorType={quote?.assetInformation.vendorType}
                 assetCondition={quote?.assetInformation.assetCondition}
                 assetYear={quote?.assetInformation.yearOfManufacture}

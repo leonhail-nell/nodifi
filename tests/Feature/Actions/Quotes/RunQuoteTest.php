@@ -10,6 +10,7 @@ use App\Data\Quotes\ResultData;
 use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\BrokerageMethod;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
 use App\Enums\Widget\AssetType as WidgetAssetType;
 use App\Http\Requests\Contracts\CanRunQuotes;
@@ -333,5 +334,10 @@ class MockCanRunQuotes implements CanRunQuotes
     public function template(): ?int
     {
         return $this->params['template'];
+    }
+
+    public function electricVehicle(): ?ElectricVehicle
+    {
+        return null;
     }
 }

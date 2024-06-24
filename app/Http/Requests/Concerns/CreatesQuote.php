@@ -9,6 +9,7 @@ use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
 use App\Enums\Quote\BrokerageMethod;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
@@ -262,5 +263,12 @@ trait CreatesQuote
             '$' => BrokerageMethod::from($method),
             default => null,
         };
+    }
+
+    public function electricVehicle(): ?ElectricVehicle
+    {
+        return $this->input('electricVehicle')
+            ? ElectricVehicle::tryFrom($this->input('electricVehicle'))
+            : null;
     }
 }

@@ -85,6 +85,7 @@ class QuoteSetting extends Model
         'dealer_retail',
         'brokerage_amount',
         'brokerage_method',
+        'electric_vehicle',
     ];
 
     /**
@@ -152,6 +153,7 @@ class QuoteSetting extends Model
         'dealer_retail' => 'double',
         'brokerage_amount' => 'double',
         'brokerage_method' => 'string',
+        'electric_vehicle' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

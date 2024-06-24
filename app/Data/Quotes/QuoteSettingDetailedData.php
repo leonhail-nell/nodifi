@@ -58,6 +58,7 @@ class QuoteSettingDetailedData extends Data implements HasOpenApiSchema
         public ?string $abnRegisteredTerm,
         public ?string $gstRegisteredTerm,
         public ?string $businessIncomeVerificationMethod,
+        public ?string $electricVehicle,
         #[DataCollectionOf(ResultData::class)]
         public DataCollection $results,
         public ?int $template,
@@ -103,6 +104,7 @@ class QuoteSettingDetailedData extends Data implements HasOpenApiSchema
             $quoteSetting->abn_registered_term ?: '',
             $quoteSetting->gst_registered_term ?: '',
             $quoteSetting->business_income_verification_method ?: '',
+            $quoteSetting->electric_vehicle ?: '',
             ResultData::fromQuoteSetting($quoteSetting),
             $quoteSetting->template,
             $quoteSetting->created_at,

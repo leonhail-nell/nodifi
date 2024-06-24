@@ -95,6 +95,7 @@ class RunQuote
             'property_owner' => YesNo::fromBooleanValue($request->propertyOwner())?->value,
             'is_gst_registered' => YesNo::fromBooleanValue($request->isGstRegistered())?->value,
             'asset_broker' => YesNo::fromBooleanValue(Auth::user()->userSetting->asset_broker)?->value ?? 'No',
+            'electric_vehicle' => $request->electricVehicle()?->value,
             'use_defaults' => 'No',
         ]);
 
@@ -106,7 +107,7 @@ class RunQuote
             ->where('quotable', 'Yes')
             ->map(fn ($data, $lenderQuoteAlgorithmSlug) => ResultData::fromQuoteResultArray(
                 $lenderQuoteAlgorithmSlug,
-                $lenderQuoteAlgorithms->firstWhere('slug', $lenderQuoteAlgorithmSlug)?->lender->slug ?: '',
+                $lenderQuoteAlgorithms->firstWhere('slug', $lenderQuoteAlgorithmSlug)?->lender?->slug ?: '',
                 $request->amountRequired(),
                 $data,
             ))

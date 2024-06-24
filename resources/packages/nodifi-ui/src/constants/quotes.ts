@@ -3,6 +3,7 @@ import {
   EnumsQuoteAssetTypeHeavyVehicle,
   EnumsQuoteAssetTypeLeisure,
   EnumsQuoteAssetTypeOtherEquipment,
+  EnumsQuoteElectricVehicle,
   EnumsQuoteTermRequested,
   NodifiEnumValuesCondition,
   NodifiEnumValuesCreditStatus,
@@ -416,3 +417,18 @@ export const LoanTermOptions = [
 ] as const;
 
 export const tableRowNumberValue: string[] = ['repayments', 'customerRate', 'balloon', 'totalCommission'] as const;
+
+export const electricVehicleOptions = [
+  {
+    label: 'No',
+    value: EnumsQuoteElectricVehicle.No,
+  },
+  {
+    label: 'Full Electric',
+    value: EnumsQuoteElectricVehicle.FullElectric,
+  },
+  {
+    label: 'PHEV',
+    value: EnumsQuoteElectricVehicle.PHEV,
+  },
+];

@@ -8,6 +8,7 @@ use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
 use App\Http\Requests\Concerns\CreatesQuote;
 use App\Http\Requests\Contracts\CanRunQuotes;
@@ -216,6 +217,11 @@ class RunQuoteRequest extends FormRequest implements CanRunQuotes, HasOpenApiSch
                     '%',
                     'preferredRate',
                 ]),
+            ],
+            'electricVehicle' => [
+                'sometimes',
+                'nullable',
+                new Enum(ElectricVehicle::class),
             ],
         ];
     }

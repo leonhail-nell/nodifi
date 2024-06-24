@@ -4,6 +4,7 @@ import { QuoteFormSchemaType } from '@/schemas';
 import {
   NodifiEnumValuesAppLoanType,
   TypeOfEnumsQuoteAssetType,
+  TypeOfEnumsQuoteElectricVehicle,
   TypeOfEnumsQuoteTermRequested,
   TypeOfNodifiEnumValuesCondition,
   TypeOfNodifiEnumValuesCreditStatus,
@@ -25,6 +26,7 @@ export const transformRunQuoteResponse = (
     assetInformation: {
       assetType: (data.assetType ?? '') as TypeOfEnumsQuoteAssetType,
       assetSubtype: data.subAssetType ?? '',
+      electricVehicle: (data.electricVehicle ?? '') as TypeOfEnumsQuoteElectricVehicle,
       vendorType: (data.saleType ?? '') as Extract<
         TypeOfNodifiEnumValuesSaleType,
         'Dealer' | 'Private Sale' | 'Refinance'
@@ -107,6 +109,7 @@ export const transformQuote = (data: App.Data.Quotes.QuoteSettingDetailedData): 
     assetInformation: {
       assetType: data.assetType,
       assetSubtype: data.assetSubType,
+      electricVehicle: data.electricVehicle as TypeOfEnumsQuoteElectricVehicle,
       vendorType: data.vendorType as Extract<TypeOfNodifiEnumValuesSaleType, 'Dealer' | 'Private Sale' | 'Refinance'>,
       assetCondition: data.vehicleCondition as Extract<TypeOfNodifiEnumValuesCondition, 'New' | 'Used'>,
       vehicleKnown: !!data.nvic,
@@ -193,6 +196,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
       subAssetType: data.assetInformation.assetSubtype,
       saleType: data.assetInformation.vendorType,
       assetCondition: data.assetInformation.assetCondition,
+      electricVehicle: data.assetInformation.electricVehicle || 'No',
       assetNvic: data.assetInformation.assetNvic || '',
       assetRetailValue: parseInt(data.assetInformation.assetRetailValue || '0'),
       assetDealerValue: data.assetInformation.assetDealerValue
@@ -237,6 +241,7 @@ export const transformQuoteForMutation = (data: QuoteFormSchemaType, isTemplate:
     assetType: data.assetInformation.assetType,
     subAssetType: data.assetInformation.assetSubtype,
     saleType: data.assetInformation.vendorType,
+    electricVehicle: data.assetInformation.electricVehicle || 'No',
     assetCondition: data.assetInformation.assetCondition,
     assetNvic: data.assetInformation.assetNvic || '',
     assetRetailValue: parseInt(data.assetInformation.assetRetailValue || '0'),

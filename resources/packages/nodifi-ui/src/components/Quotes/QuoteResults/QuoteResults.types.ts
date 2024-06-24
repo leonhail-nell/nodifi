@@ -8,6 +8,7 @@ export interface BasicTermsAndFeesDrawerProps {
 export interface AssetDetailsCardProps {
   assetType?: string;
   assetSubType?: string;
+  electricVehicle?: string;
   vendorType?: string;
   assetCondition?: string;
   assetYear?: string;

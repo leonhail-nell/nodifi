@@ -4,6 +4,7 @@ import { Grid } from '@mui/material';
 export function AssetDetailsCard({
   assetType,
   assetSubType,
+  electricVehicle,
   vendorType,
   assetCondition,
   assetYear,
@@ -16,6 +17,9 @@ export function AssetDetailsCard({
       </Grid>
       <Grid item md={6} xs={12}>
         <KeyValue keyText={'Sub-Type'} valueText={assetSubType || '-'} />
+      </Grid>
+      <Grid item md={6} xs={12}>
+        <KeyValue keyText={'Electric Vehicle'} valueText={electricVehicle || '-'} />
       </Grid>
       <Grid item md={6} xs={12}>
         <KeyValue keyText={'Vendor Type'} valueText={vendorType || '-'} />

@@ -25,6 +25,7 @@ export const QuoteResultsPage = () => {
       assetInformation: {
         assetType: undefined,
         assetSubtype: undefined,
+        electricVehicle: undefined,
         vendorType: undefined,
         assetCondition: undefined,
         vehicleKnown: undefined,

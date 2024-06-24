@@ -1,14 +1,21 @@
 import { BaseDrawer, FieldWrapper, GlassGuide, LayoutGrid, YearField } from '@/components';
-import { assetConditionOptions, assetTypeOptions, subtypeOptions, vendorTypeOptions } from '@/constants';
+import {
+  assetConditionOptions,
+  assetTypeOptions,
+  electricVehicleOptions,
+  subtypeOptions,
+  vendorTypeOptions,
+} from '@/constants';
 import { QuoteFormSchemaType } from '@/schemas';
 import {
   EnumsQuoteAssetType,
+  EnumsQuoteElectricVehicle,
   TypeOfEnumsQuoteAssetPurchaseType,
   TypeOfEnumsQuoteAssetTypeLeisure,
   TypeOfEnumsQuoteAssetTypeOtherEquipment,
 } from '@/types/enums';
 import { Search } from '@mui/icons-material';
-import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Autocomplete, Box, Button, Stack, TextField, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import { useCallback, useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
@@ -35,6 +42,7 @@ export const AssetInformationForm = () => {
 
   const handleAssetTypeChange = useCallback(() => {
     setValue('assetInformation.assetSubtype', '');
+    setValue('assetInformation.electricVehicle', EnumsQuoteElectricVehicle.No);
   }, [setValue]);
 
   const handleSearchNvic = useCallback(() => {
@@ -103,6 +111,34 @@ export const AssetInformationForm = () => {
                   options={subtypeOptions[assetType] as AssetSubTypeOption[]}
                   renderInput={(params) => <TextField {...params} {...field} inputRef={ref} variant="outlined" />}
                 />
+              )}
+            />
+          )}
+        />
+      ) : isMotorVehicleAsset ? (
+        <FieldWrapper
+          fieldId="electricVehicle"
+          label="Electric Vehicle"
+          error={!!errors.assetInformation?.electricVehicle}
+          errorMessage={errors.assetInformation?.electricVehicle?.message}
+          renderField={() => (
+            <Controller
+              control={control}
+              name="assetInformation.electricVehicle"
+              render={({ field: { onChange, ...field } }) => (
+                <ToggleButtonGroup {...field} onChange={(_e, v) => onChange(v)} exclusive fullWidth>
+                  {electricVehicleOptions.map((option, idx) => (
+                    <ToggleButton
+                      key={idx}
+                      sx={{ flex: option.value === EnumsQuoteElectricVehicle.FullElectric ? 2 : 1 }}
+                      value={option.value}
+                    >
+                      <Tooltip title={option.value}>
+                        <span>{option.label}</span>
+                      </Tooltip>
+                    </ToggleButton>
+                  ))}
+                </ToggleButtonGroup>
               )}
             />
           )}

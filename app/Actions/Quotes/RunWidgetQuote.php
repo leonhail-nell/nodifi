@@ -34,6 +34,7 @@ class RunWidgetQuote
             'term_requested' => $request->termRequestedInMonths()->value,
             'asset_type' => $request->assetType()->value,
             'sub_asset_type' => $request->subAssetType()?->value,
+            'electric_vehicle' => $request->electricVehicle()?->value,
             'vehicle_condition' => $request->assetCondition()->value,
             'vehicle_year' => $request->assetYear(),
             'vendor_type' => $request->saleType()->value,

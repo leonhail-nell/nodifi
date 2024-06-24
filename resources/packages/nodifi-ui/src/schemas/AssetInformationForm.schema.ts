@@ -1,5 +1,10 @@
 import { heavyVehicleSubtypeOptions, leisureGoodsSubtypeOptions, otherEquipmentSubtypeOptions } from '@/constants';
-import { EnumsQuoteAssetType, NodifiEnumValuesCondition, NodifiEnumValuesSaleType } from '@/types/enums';
+import {
+  EnumsQuoteAssetType,
+  EnumsQuoteElectricVehicle,
+  NodifiEnumValuesCondition,
+  NodifiEnumValuesSaleType,
+} from '@/types/enums';
 import { addYears } from 'date-fns';
 import { find, parseInt } from 'lodash';
 import z from 'zod';
@@ -48,6 +53,11 @@ export const assetInformationFormSchema = z
             message: `Year of manufacture must be after 1900 and before ${addYears(new Date(), 2).getFullYear()}.`,
           });
         }
+      })
+      .optional(),
+    electricVehicle: z
+      .enum([EnumsQuoteElectricVehicle.No, EnumsQuoteElectricVehicle.FullElectric, EnumsQuoteElectricVehicle.PHEV], {
+        required_error: 'Electric Vehicle required',
       })
       .optional(),
   })

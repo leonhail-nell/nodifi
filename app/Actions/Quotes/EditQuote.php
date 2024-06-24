@@ -6,6 +6,7 @@ namespace App\Actions\Quotes;
 
 use App\Actions\Users\GetAccessibleUsers;
 use App\Enums\Quote\AssetType;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
 use App\Enums\YesNo;
 use App\Models\Application\QuoteSetting;
@@ -38,6 +39,7 @@ class EditQuote
         ?TermRequested $termRequested = null,
         ?AssetType $assetType = null,
         ?string $subAssetType = null,
+        ?ElectricVehicle $electricVehicle = null,
         ?Condition $assetCondition = null,
         ?string $vehicleYear = null,
         ?SaleType $saleType = null,
@@ -75,6 +77,7 @@ class EditQuote
             'term_requested' => $termRequested?->value,
             'asset_type' => $assetType?->value,
             'sub_asset_type' => $subAssetType,
+            'electric_vehicle' => $electricVehicle?->value,
             'vehicle_condition' => $assetCondition?->value,
             'vehicle_year' => $vehicleYear,
             'vendor_type' => $saleType?->value,

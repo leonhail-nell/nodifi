@@ -318,6 +318,7 @@ export const GetQuote = {
   loanProduct: 'Consumer Asset',
   assetType: 'Motor Vehicle',
   assetSubType: '',
+  electricVehicle: 'No',
   vendorType: 'Dealer',
   vehicleCondition: 'Used',
   nvic: '',

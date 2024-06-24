@@ -8,6 +8,7 @@ use App\Enums\Quote\AssetType;
 use App\Enums\Quote\AssetTypeHeavyVehicle;
 use App\Enums\Quote\AssetTypeLeisure;
 use App\Enums\Quote\AssetTypeOtherEquipment;
+use App\Enums\Quote\ElectricVehicle;
 use App\Enums\Quote\TermRequested;
 use App\Nodifi\Enum\Values\Condition;
 use App\Nodifi\Enum\Values\CreditStatus;
@@ -201,6 +202,11 @@ class EditQuoteRequest extends FormRequest implements HasOpenApiSchema
                     '%',
                     'preferredRate',
                 ]),
+            ],
+            'electricVehicle' => [
+                'sometimes',
+                'nullable',
+                new Enum(ElectricVehicle::class),
             ],
         ];
     }
