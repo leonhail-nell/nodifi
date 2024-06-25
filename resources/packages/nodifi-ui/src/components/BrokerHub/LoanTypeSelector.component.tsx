@@ -3,7 +3,8 @@ import { AppLoanTypeNameMap, ApplicantTypeMap, IndustryEnumMap, IndustryNameMap 
 import { useBrokerHubContext } from '@/providers';
 import { TypeOfApplicantType, TypeOfLoanType } from '@/types';
 import {
-  NodifiEnumValuesAppLoanType,
+  NodifiBrokerBibleEnumsApplicationType,
+  TypeOfNodifiBrokerBibleEnumsApplicationType,
   TypeOfNodifiBrokerBibleEnumsCategory,
   TypeOfNodifiBrokerBibleEnumsIndustry,
   TypeOfNodifiEnumValuesAppLoanType,
@@ -41,6 +42,13 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
   const toggleOptionsOpen = Boolean(anchorEl);
 
   const isCommercialFinance = useMemo(() => !!classification, [classification]);
+  const filteredNodifiBrokerBibleEnumsApplicationType = useMemo(
+    () =>
+      Object.values(NodifiBrokerBibleEnumsApplicationType).filter(
+        (type) => type !== NodifiBrokerBibleEnumsApplicationType.CommercialLending
+      ),
+    []
+  );
 
   const handleToggleOptions = useCallback((event: MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -86,12 +94,14 @@ export const LoanTypeSelector = ({ ...rest }: DataGroupFilterType) => {
           >
             {Object.values(
               !isCommercialFinance
-                ? NodifiEnumValuesAppLoanType
+                ? filteredNodifiBrokerBibleEnumsApplicationType
                 : IndustryEnumMap[classification as TypeOfNodifiBrokerBibleEnumsCategory]
             ).map((type) => (
               <MenuItem key={type} value={type}>
                 {!isCommercialFinance
-                  ? AppLoanTypeNameMap[type as Exclude<TypeOfNodifiEnumValuesAppLoanType, 'Commercial Lending'>]
+                  ? AppLoanTypeNameMap[
+                      type as Exclude<TypeOfNodifiBrokerBibleEnumsApplicationType, 'Commercial Lending'>
+                    ]
                   : IndustryNameMap[type as TypeOfNodifiBrokerBibleEnumsIndustry]}
               </MenuItem>
             ))}
