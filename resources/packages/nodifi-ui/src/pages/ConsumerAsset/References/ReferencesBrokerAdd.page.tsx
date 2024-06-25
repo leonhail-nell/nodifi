@@ -9,54 +9,90 @@ import {
   ReferenceEditor,
   ReferencesTypeSelector,
 } from '@/components';
-import { ReferenceBaseTypeKinds } from '@/constants';
-import { ReferenceEditorSchemaType } from '@/schemas';
-import { TypeOfReferenceBaseTypes } from '@/types';
+import { useAddReference } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
+import { NodifiEnumKindsReferenceType } from '@/types';
+import { NodifiEnumKindsReference } from '@/types/enums';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { t } from 'i18next';
 import { useCallback, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ReferencesBrokerAdd = () => {
-  const [referenceType, setReferenceType] = useState<TypeOfReferenceBaseTypes>();
+  const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();
+  const { application } = useParams();
+  const { mutate: addReference } = useAddReference();
+  const { addNotification } = useNotifications();
 
   const navigate = useNavigate();
-  const { application } = useParams();
 
-  const methods = useForm<ReferenceEditorSchemaType, ReferenceEditorSchemaType>({
+  const methods = useForm<ReferenceEditorSchemaType>({
+    resolver: zodResolver(referenceEditorFormSchema),
     defaultValues: {
-      referenceType: undefined,
-      relationship: undefined,
+      relationship: null,
       businessName: '',
-      contactName: '',
-      contactPhone: '',
+      name: '',
+      phone: '',
       email: '',
-      address: '',
+      address: {
+        placeId: '',
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: '',
+      },
     },
-    mode: 'onChange',
+    mode: 'onBlur',
   });
+  const { handleSubmit, setValue } = methods;
 
   const pageTitle = useMemo(
-    () => (referenceType ? `Add ${referenceType} Reference` : 'Add Reference'),
+    () => (referenceType ? `Add ${t(referenceType, { ns: 'kinds' })} Reference` : 'Add Reference'),
     [referenceType]
   );
 
-  const handleNavigateBack = () => {
-    navigate(`/references/${application}`);
-  };
-
   const handleSelectReferenceType = useCallback(
-    (item: AccordionSelectorItem<TypeOfReferenceBaseTypes>) => {
-      methods.setValue('referenceType', ReferenceBaseTypeKinds[item.value]);
-
+    (item: AccordionSelectorItem<NodifiEnumKindsReferenceType>) => {
+      setValue('kindId', item.value);
       setReferenceType(item.value);
+
+      if (item.value === NodifiEnumKindsReference.Accountant) {
+        setValue('relationship', 'Accountant');
+      }
     },
-    [methods]
+    [setValue]
   );
+
+  const handleSave = useCallback(() => {
+    if (!application) return;
+
+    handleSubmit(
+      (data) => {
+        addReference(
+          { application, data },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to add reference',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.log('Errors: ', errors)
+    )();
+  }, [addNotification, addReference, application, handleSubmit, navigate]);
 
   return (
     <PageContainer size="sm">
       <PageHeader>
-        <NavigationBack label="References" buttonProps={{ onClick: handleNavigateBack }} />
+        <NavigationBack label="References" to={'../'} />
 
         <PageTitle title={pageTitle} />
       </PageHeader>
@@ -73,8 +109,8 @@ export const ReferencesBrokerAdd = () => {
 
       {referenceType && (
         <PageActions
-          primaryAction={{ text: 'Save', onClick: methods.handleSubmit((data) => console.log(data)) }}
-          secondaryAction={{ text: 'Back', onClick: handleNavigateBack }}
+          primaryAction={{ text: 'Save', onClick: handleSave }}
+          secondaryAction={{ text: 'Back', onClick: () => navigate(`../`) }}
         />
       )}
     </PageContainer>

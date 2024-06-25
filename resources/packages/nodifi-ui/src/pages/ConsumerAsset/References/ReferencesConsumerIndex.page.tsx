@@ -52,8 +52,8 @@ export const ReferencesConsumerIndex = () => {
                       name={reference.name}
                       title={reference.relationship || 'no title exists'}
                       company={reference.businessName}
-                      addressOne={reference.address}
-                      addressTwo={reference.address}
+                      addressOne={reference.address?.fullAddress}
+                      addressTwo={reference.address?.fullAddress}
                       phone={reference.phone}
                     />
                   </Link>

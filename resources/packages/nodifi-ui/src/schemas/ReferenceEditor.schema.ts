@@ -1,20 +1,32 @@
 import { NodifiEnumKindsReference, NodifiEnumValuesRelationship } from '@/types/enums';
-import { businessNameRequiredAndExists, isValidAustralianPhoneNumber } from '@/utils';
+import { isValidAustralianPhoneNumber } from '@/utils';
 import { z } from 'zod';
+import { addressFieldFormSchema } from '.';
 
-export const baseReferenceEditorSchema = z.object({
-  referenceType: z.nativeEnum(NodifiEnumKindsReference),
-  relationship: z.nativeEnum(NodifiEnumValuesRelationship),
-  businessName: z.string().optional(),
-  contactName: z.string().min(1),
-  contactPhone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }),
-  email: z.string().email(),
-  address: z.string().min(1),
-});
-
-export const referenceEditorFormSchema = baseReferenceEditorSchema.refine(
-  ({ relationship, businessName }) => businessNameRequiredAndExists(relationship, businessName),
-  { message: 'Business name is required for the selected relationship', path: ['businessName'] }
-);
+export const referenceEditorFormSchema = z
+  .object({
+    kindId: z.union([
+      z.literal(NodifiEnumKindsReference.Accountant),
+      z.literal(NodifiEnumKindsReference.Business),
+      z.literal(NodifiEnumKindsReference.Landlord),
+      z.literal(NodifiEnumKindsReference.Personal),
+    ]),
+    relationship: z.nativeEnum(NodifiEnumValuesRelationship).nullable(),
+    businessName: z.string(),
+    name: z.string(),
+    phone: z.string().refine(isValidAustralianPhoneNumber, { message: 'Invalid phone number' }).or(z.literal('')),
+    email: z.string().email().or(z.literal('')),
+    address: addressFieldFormSchema.nullable(),
+  })
+  .superRefine((data, ctx) => {
+    if (
+      (data.kindId === NodifiEnumKindsReference.Business ||
+        data.kindId === NodifiEnumKindsReference.Landlord ||
+        data.kindId === NodifiEnumKindsReference.Personal) &&
+      !data.relationship
+    ) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Relationship is required', path: ['relationship'] });
+    }
+  });
 
 export type ReferenceEditorSchemaType = z.infer<typeof referenceEditorFormSchema>;

@@ -64,6 +64,10 @@ it('returns complete address', function (Address $address, string $expected): vo
     $this->assertEquals($expected, $address->complete);
 })->with('completeAddressProvider');
 
+it('returns address line 2', function (Address $address, string $expected): void {
+    $this->assertEquals($expected, $address->address_line2);
+})->with('addressLine2Provider');
+
 dataset('itReturnsStreetProvider', function () {
     yield 'Happy path' => [
         new Address([
@@ -240,6 +244,62 @@ dataset('completeAddressProvider', function () {
             'postcode' => '5000',
         ]),
         '266 Netley SA 5000 Australia',
+    ];
+
+    yield 'Empty Address' => [
+        new Address(), '',
+    ];
+});
+
+dataset('addressLine2Provider', function () {
+    yield 'No country' => [
+        new Address([
+            'street_number' => '31/266',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'SA',
+            'country' => null,
+            'postcode' => '5000',
+        ]),
+        'Netley, SA, 5000',
+    ];
+
+    yield 'No suburb' => [
+        new Address([
+            'street_number' => '31/266',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'SA',
+            'country' => 'Australia',
+            'postcode' => '5000',
+        ]),
+        'Netley, SA, 5000, Australia',
+    ];
+
+    yield 'No postcode' => [
+        new Address([
+            'street_number' => '266',
+            'street_name' => 'Marion',
+            'street_type' => 'Road',
+            'suburb' => 'Netley',
+            'state' => 'SA',
+            'country' => 'Australia',
+            'postcode' => null,
+        ]),
+        'Netley, SA, Australia',
+    ];
+
+    yield 'Empty state' => [
+        new Address([
+            'street_number' => '266',
+            'suburb' => 'Netley',
+            'state' => null,
+            'country' => 'Australia',
+            'postcode' => '5000',
+        ]),
+        'Netley, 5000, Australia',
     ];
 
     yield 'Empty Address' => [

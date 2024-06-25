@@ -8,6 +8,7 @@ export * from './filter';
 export * from './financialAnalysis';
 export * from './financialScorecard';
 export * from './integrationSettings';
+export * from './kinds';
 export * from './loans';
 export * from './logos';
 export * from './providers';

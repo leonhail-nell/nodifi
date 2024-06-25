@@ -29,6 +29,7 @@ export * from './itemExistsDoesNotExist';
 export * from './parseLenders';
 export * from './pascalToSentence';
 export * from './passwordRequirements';
+export * from './referenceKindFrom';
 export * from './removeNonNumeric';
 export * from './toPascalCase';
 export * from './transformNumberToCurrency';

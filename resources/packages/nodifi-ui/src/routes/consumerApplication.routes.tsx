@@ -9,6 +9,8 @@ import {
   PeopleIndex,
   PeopleLayout,
   PreferencesConsumerWizard,
+  ReferencesBrokerAdd,
+  ReferencesBrokerEdit,
   ReferencesBrokerIndex,
 } from '@/pages';
 import { IncomeLoader, PeopleLoader } from '@/routes';
@@ -94,7 +96,20 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
     },
     {
       path: 'references',
-      element: <ReferencesBrokerIndex />,
+      children: [
+        {
+          index: true,
+          element: <ReferencesBrokerIndex />,
+        },
+        {
+          path: 'create',
+          element: <ReferencesBrokerAdd />,
+        },
+        {
+          path: ':reference',
+          element: <ReferencesBrokerEdit />,
+        },
+      ],
     },
   ];
 };

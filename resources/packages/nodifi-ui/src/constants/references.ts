@@ -16,13 +16,13 @@ export const ReferenceBaseTypeKinds = {
 } as const;
 
 export const RelationshipOptions = {
-  [ReferenceBaseTypes.Accountant]: [
+  [NodifiEnumKindsReference.Accountant]: [
     {
       label: t(NodifiEnumValuesRelationship.Accountant),
       value: NodifiEnumValuesRelationship.Accountant,
     },
   ],
-  [ReferenceBaseTypes.Business]: [
+  [NodifiEnumKindsReference.Business]: [
     {
       label: t(NodifiEnumValuesRelationship.Trade),
       value: NodifiEnumValuesRelationship.Trade,
@@ -32,7 +32,7 @@ export const RelationshipOptions = {
       value: NodifiEnumValuesRelationship.WorkColleague,
     },
   ],
-  [ReferenceBaseTypes.Personal]: [
+  [NodifiEnumKindsReference.Personal]: [
     {
       label: t(NodifiEnumValuesRelationship.Friend),
       value: NodifiEnumValuesRelationship.Friend,
@@ -42,7 +42,7 @@ export const RelationshipOptions = {
       value: NodifiEnumValuesRelationship.FamilyMember,
     },
   ],
-  [ReferenceBaseTypes.Landlord]: [
+  [NodifiEnumKindsReference.Landlord]: [
     {
       label: t(NodifiEnumValuesRelationship.LandlordREAgent),
       value: NodifiEnumValuesRelationship.LandlordREAgent,

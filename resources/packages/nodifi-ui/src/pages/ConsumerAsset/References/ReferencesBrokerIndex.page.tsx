@@ -1,11 +1,69 @@
-import { ActionsMenu, PageActions, PageContainer, PageContent, PageHeader, PageLoader, PageTitle } from '@/components';
+import {
+  ActionsMenu,
+  PageActions,
+  PageContainer,
+  PageContent,
+  PageHeader,
+  PageTitle,
+  StyledTableRow,
+} from '@/components';
 import { GroupedReferenceType } from '@/constants';
-import { useReferences } from '@/hooks';
-import { TypeOfNodifiEnumValuesRelationship } from '@/types/enums';
+import { useDeleteReference, useReferences } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { Add } from '@mui/icons-material';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import { memo, useMemo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+
+type ReferenceRowProps = {
+  row: App.ApplicationForms.References.Data.Responses.ReferenceData;
+  onClickEdit: (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => void;
+  onClickDelete: (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => void;
+};
+
+const ReferenceRow = memo(({ row, onClickEdit, onClickDelete }: ReferenceRowProps) => {
+  const referenceActions = useMemo(() => {
+    return [
+      {
+        title: 'Edit',
+        onClick: () => onClickEdit(row),
+      },
+      {
+        title: 'Delete',
+        onClick: () => onClickDelete(row),
+      },
+    ];
+  }, [onClickDelete, onClickEdit, row]);
+
+  return (
+    <StyledTableRow id={`reference-${row.id}`} onClick={() => onClickEdit(row)}>
+      <TableCell scope="row">
+        <Typography>{row.relationship ? GroupedReferenceType[row.relationship] : ''}</Typography>
+      </TableCell>
+      <TableCell scope="row">
+        <Stack>
+          <Typography>{row.name}</Typography>
+          <Typography color={'text.secondary'}>{row.businessName}</Typography>
+        </Stack>
+      </TableCell>
+      <TableCell scope="row">
+        <Stack>
+          <Typography>{row.address?.addressLine1}</Typography>
+          <Typography>{row.address?.addressLine2}</Typography>
+        </Stack>
+      </TableCell>
+      <TableCell scope="row">
+        <Stack>
+          <Typography>{row.phone}</Typography>
+          <Typography>{row.email}</Typography>
+        </Stack>
+      </TableCell>
+      <TableCell scope="row" size="small">
+        <ActionsMenu actions={referenceActions} />
+      </TableCell>
+    </StyledTableRow>
+  );
+});
 
 export const ReferencesBrokerIndex = () => {
   const { application } = useParams();
@@ -13,8 +71,9 @@ export const ReferencesBrokerIndex = () => {
     data: references,
     isLoading: isReferencesLoading,
     isSuccess: isReferencesSuccess,
-    isError: isReferencesError,
   } = useReferences(application);
+  const { mutate: deleteReference } = useDeleteReference();
+  const { addNotification } = useNotifications();
 
   const navigate = useNavigate();
 
@@ -23,66 +82,45 @@ export const ReferencesBrokerIndex = () => {
       {
         label: 'References',
         icon: Add,
-        onClick: () => navigate(`/references/${application}/create`),
+        onClick: () => navigate(`./create`),
       },
     ];
-  }, [navigate, application]);
+  }, [navigate]);
 
-  const ReferenceRow = memo((props: { row: App.Data.Applications.ReferenceData }) => {
-    const { row } = props;
+  const handleClickEdit = useCallback(
+    (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => {
+      navigate(`./${row.id}`);
+    },
+    [navigate]
+  );
 
-    const referenceActions = useMemo(() => {
-      return [
+  const handleClickDelete = useCallback(
+    (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => {
+      if (!application || !row.id) return;
+
+      deleteReference(
+        { application, reference: row.id },
         {
-          title: 'Edit',
-          onClick: () => navigate(`/references/${application}/${row.id}/edit`),
-        },
-        {
-          title: 'Delete',
-          onClick: () => navigate(`/references/${application}/${row.id}/delete`),
-        },
-      ];
-    }, [row.id]);
-
-    return (
-      <TableRow id={`reference-${row.id}`} onClick={() => navigate(`/references/${application}/${row.id}/edit`)}>
-        <TableCell scope="row">
-          <Typography>{GroupedReferenceType[row.relationship as TypeOfNodifiEnumValuesRelationship]}</Typography>
-        </TableCell>
-        <TableCell scope="row">
-          <Stack>
-            <Typography>{row.name}</Typography>
-            <Typography variant="small">{row.businessName}</Typography>
-          </Stack>
-        </TableCell>
-        <TableCell scope="row">
-          <Typography>{row.address}</Typography>
-        </TableCell>
-        <TableCell scope="row">
-          <Stack>
-            <Typography>{row.phone}</Typography>
-            <Typography>{row.email}</Typography>
-          </Stack>
-        </TableCell>
-        <TableCell scope="row" size="small">
-          <ActionsMenu actions={referenceActions} />
-        </TableCell>
-      </TableRow>
-    );
-  });
+          onSuccess: () => addNotification({ title: 'Successfully deleted reference', severity: 'success' }),
+          onError: () => addNotification({ title: 'Failed to delete reference', severity: 'error' }),
+        }
+      );
+    },
+    [addNotification, application, deleteReference]
+  );
 
   return (
-    <PageContainer disableGutters={false}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitle title="References" actions={pageActions} />
       </PageHeader>
 
-      <PageContent>
+      <PageContent isLoading={isReferencesLoading}>
         <TableContainer sx={{ width: '100%' }}>
           <Table data-testid="references-table">
             <TableHead>
               <TableRow>
-                <TableCell size="small">
+                <TableCell size="small" width={180}>
                   <Typography variant="body2">Reference Type</Typography>
                 </TableCell>
                 <TableCell size="small">
@@ -94,32 +132,27 @@ export const ReferencesBrokerIndex = () => {
                 <TableCell size="small">
                   <Typography variant="body2">Contact</Typography>
                 </TableCell>
-                <TableCell size="small" />
+                <TableCell size="small" width={55} />
               </TableRow>
             </TableHead>
 
             <TableBody>
-              {isReferencesLoading && <PageLoader isLoading />}
-
-              {isReferencesError && (
-                <TableRow>
-                  <TableCell scope="row" colSpan={5} align="center">
-                    <Typography>Unable to fetch references for this application</Typography>
-                  </TableCell>
-                </TableRow>
-              )}
-
-              {isReferencesSuccess && !references.length && (
-                <TableRow>
-                  <TableCell scope="row" colSpan={5} align="center">
+              {isReferencesSuccess && references.length ? (
+                references.map((reference) => (
+                  <ReferenceRow
+                    key={reference.id}
+                    row={reference}
+                    onClickEdit={handleClickEdit}
+                    onClickDelete={handleClickDelete}
+                  />
+                ))
+              ) : (
+                <StyledTableRow noHover noCursor>
+                  <TableCell scope="row" colSpan={5}>
                     <Typography>No references found.</Typography>
                   </TableCell>
-                </TableRow>
+                </StyledTableRow>
               )}
-
-              {isReferencesSuccess &&
-                !!references.length &&
-                references.map((reference) => <ReferenceRow row={reference} />)}
             </TableBody>
           </Table>
         </TableContainer>

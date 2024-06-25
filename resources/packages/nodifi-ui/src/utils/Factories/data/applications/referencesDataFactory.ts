@@ -1,6 +1,5 @@
 import { RelationshipOptions } from '@/constants';
-import { TypeOfReferenceBaseTypes } from '@/types';
-import { TypeOfNodifiEnumValuesRelationship } from '@/types/enums';
+import { NodifiEnumKindsReference, TypeOfNodifiEnumValuesRelationship } from '@/types/enums';
 import { Factory as BaseFactory } from '@/utils/Factories/factory';
 import { faker } from '@faker-js/faker';
 import { KindDataFactory } from '../kindDataFactory';
@@ -12,7 +11,7 @@ class Factory extends BaseFactory<App.Data.Applications.ReferenceData> {
     return {
       id: faker.helpers.unique(faker.string.uuid),
       kind: ReferenceKind,
-      relationship: RelationshipOptions[ReferenceKind.name as TypeOfReferenceBaseTypes][0]
+      relationship: RelationshipOptions[NodifiEnumKindsReference.Business][0]
         ?.value as TypeOfNodifiEnumValuesRelationship,
       name: faker.name.fullName(),
       businessName: faker.company.name(),

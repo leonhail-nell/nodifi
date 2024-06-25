@@ -169,6 +169,12 @@ class Address extends Model
             ->toString();
     }
 
+    public function getAddressLine2Attribute(): string
+    {
+        return str(collect([$this->suburb, $this->state, $this->postcode, $this->country])->filter()->join(', '))
+            ->squish();
+    }
+
     public function fullAddress(): string
     {
         return (string) FullAddress::from($this);

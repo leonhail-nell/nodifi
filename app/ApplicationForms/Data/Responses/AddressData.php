@@ -23,6 +23,8 @@ class AddressData extends Data
         public ?State $state,
         public ?Country $country,
         public string $fullAddress,
+        public string $addressLine1,
+        public string $addressLine2,
     ) {
     }
 
@@ -38,6 +40,8 @@ class AddressData extends Data
             state: State::tryFrom($address->state),
             country: Country::tryFrom($address->country),
             fullAddress: $address->fullAddress(),
+            addressLine1: $address->addressLine1,
+            addressLine2: $address->addressLine2,
         );
     }
 }

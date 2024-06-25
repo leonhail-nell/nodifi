@@ -1,5 +1,6 @@
 import { ReferenceEditor } from '@/components';
-import { referenceEditorFormSchema } from '@/schemas';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
+import { NodifiEnumKindsReference } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@mui/material';
 import type { Meta, StoryFn, StoryObj } from '@storybook/react';
@@ -23,23 +24,30 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => {
-      const methods = useForm<ReferenceEditor>({
+      const methods = useForm<ReferenceEditorSchemaType>({
         resolver: zodResolver(referenceEditorStorySchema),
         defaultValues: {
-          referenceEditor: {
-            relationship: undefined,
-            businessName: '',
-            contactName: '',
-            contactPhone: '',
-            email: '',
-            address: '',
+          relationship: undefined,
+          businessName: '',
+          name: '',
+          phone: '',
+          email: '',
+          address: {
+            placeId: '',
+            streetNumber: '',
+            streetName: '',
+            streetType: '',
+            suburb: '',
+            state: '',
+            postcode: '',
+            fullAddress: '',
           },
         },
       });
       return (
         <FormProvider {...methods}>
           <Story />
-          <Button onClick={() => methods.trigger('referenceEditor')}>Validate</Button>
+          <Button onClick={() => methods.trigger()}>Validate</Button>
         </FormProvider>
       );
     },
@@ -52,24 +60,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    referenceBaseType: 'Accountant',
+    referenceBaseType: NodifiEnumKindsReference.Accountant,
   },
 };
 
 export const Landlord: Story = {
   args: {
-    referenceBaseType: 'Landlord',
+    referenceBaseType: NodifiEnumKindsReference.Landlord,
   },
 };
 
 export const Business: Story = {
   args: {
-    referenceBaseType: 'Business',
+    referenceBaseType: NodifiEnumKindsReference.Business,
   },
 };
 
 export const Personal: Story = {
   args: {
-    referenceBaseType: 'Personal',
+    referenceBaseType: NodifiEnumKindsReference.Personal,
   },
 };

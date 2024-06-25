@@ -1,29 +1,35 @@
-import { ItemSelector, ReferencesTypeSelectorProps } from '@/components';
-import { ReferenceBaseTypes } from '@/constants';
+import { AccordionSelectorItem, ItemSelector } from '@/components';
+import { NodifiEnumKindsReferenceType } from '@/types';
+import { NodifiEnumKindsReference } from '@/types/enums';
+import { t } from 'i18next';
 import { useMemo } from 'react';
+
+export interface ReferencesTypeSelectorProps {
+  onSelected: (item: AccordionSelectorItem<NodifiEnumKindsReferenceType>) => void;
+}
 
 export const ReferencesTypeSelector = ({ onSelected }: ReferencesTypeSelectorProps) => {
   const referenceTypes = useMemo(
     () => [
       {
-        id: ReferenceBaseTypes.Accountant,
-        label: ReferenceBaseTypes.Accountant,
-        value: ReferenceBaseTypes.Accountant,
+        id: NodifiEnumKindsReference.Accountant,
+        label: t(NodifiEnumKindsReference.Accountant, { ns: 'kinds' }),
+        value: NodifiEnumKindsReference.Accountant,
       },
       {
-        id: ReferenceBaseTypes.Business,
-        label: ReferenceBaseTypes.Business,
-        value: ReferenceBaseTypes.Business,
+        id: NodifiEnumKindsReference.Business,
+        label: t(NodifiEnumKindsReference.Business, { ns: 'kinds' }),
+        value: NodifiEnumKindsReference.Business,
       },
       {
-        id: ReferenceBaseTypes.Landlord,
-        label: ReferenceBaseTypes.Landlord,
-        value: ReferenceBaseTypes.Landlord,
+        id: NodifiEnumKindsReference.Landlord,
+        label: t(NodifiEnumKindsReference.Landlord, { ns: 'kinds' }),
+        value: NodifiEnumKindsReference.Landlord,
       },
       {
-        id: ReferenceBaseTypes.Personal,
-        label: ReferenceBaseTypes.Personal,
-        value: ReferenceBaseTypes.Personal,
+        id: NodifiEnumKindsReference.Personal,
+        label: t(NodifiEnumKindsReference.Personal, { ns: 'kinds' }),
+        value: NodifiEnumKindsReference.Personal,
       },
     ],
     []

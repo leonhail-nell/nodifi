@@ -9,89 +9,124 @@ import {
   ReferenceEditor,
 } from '@/components';
 import { Modal } from '@/constants';
-import { useModal, useReference } from '@/hooks';
-import { referenceEditorFormSchema } from '@/schemas';
-import { TypeOfReferenceBaseTypes } from '@/types';
-import { TypeOfNodifiEnumKindsReference, TypeOfNodifiEnumValuesRelationship } from '@/types/enums';
+import { useDeleteReference, useModal, useReference, useUpdateReference } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Delete } from '@mui/icons-material';
+import { t } from 'i18next';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
 
 export const ReferencesBrokerEdit = () => {
-  const { application, reference: id } = useParams();
-  const { data: reference, isSuccess: isReferenceSuccess } = useReference(application, id);
+  const { application, reference: referenceId } = useParams();
+  const { data: reference, isSuccess: isReferenceSuccess } = useReference(application, referenceId);
   const [open, close, isOpen] = useModal(Modal.DeleteDialog);
   const navigate = useNavigate();
+  const { mutate: deleteReference } = useDeleteReference();
+  const { addNotification } = useNotifications();
+  const { mutate: updateReference } = useUpdateReference();
 
-  const methods = useForm<ReferenceEditor>({
+  const methods = useForm<ReferenceEditorSchemaType>({
     resolver: zodResolver(referenceEditorFormSchema),
     defaultValues: {
-      referenceEditor: {
-        referenceType: reference?.kind?.id as TypeOfNodifiEnumKindsReference,
-        relationship: reference?.relationship as TypeOfNodifiEnumValuesRelationship,
-        businessName: reference?.businessName,
-        contactName: reference?.name,
-        contactPhone: reference?.phone,
-        email: reference?.email,
-        address: reference?.address,
+      kindId: undefined,
+      relationship: null,
+      businessName: '',
+      name: '',
+      phone: '',
+      email: '',
+      address: {
+        placeId: '',
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: '',
       },
     },
-    ...(isReferenceSuccess && reference
-      ? {
-          values: {
-            referenceEditor: {
-              referenceType: reference?.kind?.id as TypeOfNodifiEnumKindsReference,
-              relationship: reference?.relationship as TypeOfNodifiEnumValuesRelationship,
-              businessName: reference?.businessName,
-              contactName: reference?.name,
-              contactPhone: reference?.phone,
-              email: reference?.email,
-              address: reference?.address,
-            },
-          },
-        }
-      : null),
-    mode: 'onChange',
+    ...(isReferenceSuccess && { values: reference }),
+    mode: 'onBlur',
   });
+
+  const handleDelete = useCallback(() => {
+    if (!application || !referenceId) return;
+
+    deleteReference(
+      { application, reference: referenceId },
+      {
+        onSuccess: () => {
+          close();
+          navigate('../');
+        },
+        onError: () =>
+          addNotification({
+            title: 'Failed to delete reference',
+            severity: 'error',
+          }),
+      }
+    );
+  }, [addNotification, application, close, deleteReference, navigate, referenceId]);
+
+  const handleSave = useCallback(() => {
+    if (!application || !referenceId) return;
+
+    methods.handleSubmit(
+      (data) => {
+        updateReference(
+          { application, reference: referenceId, data },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to update reference',
+                severity: 'error',
+              }),
+          }
+        );
+      },
+      (errors) => console.log('Errors: ', errors)
+    )();
+  }, [application, referenceId, methods, updateReference, navigate, addNotification]);
+
+  const pageTitle = useMemo(
+    () => (reference?.kindId ? `Edit ${t(reference.kindId, { ns: 'kinds' })} Reference` : 'Edit Reference'),
+    [reference?.kindId]
+  );
 
   if (!isReferenceSuccess || !reference) {
     return <></>;
   }
 
-  const handleBack = () => {
-    navigate(`/references/${application}`);
-  };
-
   return (
     <>
       <DeleteDialog
-        title="Delete"
+        title="Delete Reference?"
         open={!!isOpen}
-        description={`Are you sure you want to delete the refence ${reference.name} from the application?`}
-        onDelete={() => {
-          // TODO: perform delete here
-          close();
-        }}
+        description={`Are you sure you want to delete the reference ${reference.name} from the application?`}
+        onDelete={handleDelete}
         onClose={() => close()}
         onCancel={() => close()}
       />
 
       <PageContainer size="sm">
         <PageHeader>
-          <NavigationBack label="References" buttonProps={{ onClick: handleBack }} />
-          <PageTitle title={`Edit ${reference.kind?.name} Reference`} />
+          <NavigationBack label="References" to={'../'} />
+          <PageTitle title={pageTitle} />
         </PageHeader>
 
         <PageContent>
           <FormProvider {...methods}>
-            <ReferenceEditor referenceBaseType={reference.kind?.name as TypeOfReferenceBaseTypes} />
+            <ReferenceEditor referenceBaseType={reference.kindId} />
           </FormProvider>
         </PageContent>
 
         <PageActions
-          primaryAction={{ text: 'Save', onClick: () => undefined }}
-          secondaryAction={{ text: 'Back', onClick: handleBack }}
+          primaryAction={{ text: 'Save', onClick: handleSave }}
+          secondaryAction={{ text: 'Back', onClick: () => navigate('../') }}
           tertiaryAction={{
             text: 'Delete',
             onClick: open,

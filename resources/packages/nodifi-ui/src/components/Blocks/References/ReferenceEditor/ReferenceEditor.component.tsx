@@ -1,14 +1,15 @@
-import { FieldWrapper, LayoutGrid, LayoutGridItem, ReferenceEditorProps } from '@/components';
+import { AddressField, FieldWrapper, LayoutGrid, LayoutGridItem } from '@/components';
 import { RelationshipOptions } from '@/constants';
 import { ReferenceEditorSchemaType } from '@/schemas';
+import { NodifiEnumKindsReferenceType } from '@/types';
 import { NodifiEnumValuesRelationship } from '@/types/enums';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export type ReferenceEditor = {
-  referenceEditor: ReferenceEditorSchemaType;
-};
+export interface ReferenceEditorProps {
+  referenceBaseType?: NodifiEnumKindsReferenceType;
+}
 
 export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => {
   const {
@@ -17,9 +18,9 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
     register,
     watch,
     setValue,
-  } = useFormContext<{ referenceEditor: ReferenceEditorSchemaType }>();
+  } = useFormContext<ReferenceEditorSchemaType>();
 
-  const relationship = watch('referenceEditor.relationship');
+  const relationship = watch('relationship');
 
   const businessNameRequired = useMemo(
     () =>
@@ -44,17 +45,17 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
         <FieldWrapper
           fieldId="relationship"
           label="Relationship"
-          error={!!errors.referenceEditor?.relationship}
-          errorMessage={errors.referenceEditor?.relationship?.message}
+          error={!!errors.relationship}
+          errorMessage={errors.relationship?.message}
           renderField={(error) => (
             <Controller
               control={control}
-              name="referenceEditor.relationship"
+              name="relationship"
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete<{ label: string; value: string }>
                   id="relationship"
                   onChange={(_, data) => {
-                    setValue('referenceEditor.businessName', '');
+                    setValue('businessName', '');
                     onChange(data?.value);
                   }}
                   disabled={RelationshipOptions[referenceBaseType].length === 1}
@@ -72,11 +73,9 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
           <FieldWrapper
             fieldId="businessName"
             label="Business Name"
-            error={!!errors.referenceEditor?.businessName}
-            errorMessage={errors.referenceEditor?.businessName?.message}
-            renderField={(error) => (
-              <TextField error={error} id={'businessName'} {...register('referenceEditor.businessName')} />
-            )}
+            error={!!errors.businessName}
+            errorMessage={errors.businessName?.message}
+            renderField={(error) => <TextField error={error} id={'businessName'} {...register('businessName')} />}
           />
         ) : (
           <Box />
@@ -85,30 +84,26 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
         <FieldWrapper
           fieldId="contactName"
           label="Contact Name"
-          error={!!errors.referenceEditor?.contactName}
-          errorMessage={errors.referenceEditor?.contactName?.message}
-          renderField={(error) => (
-            <TextField id={'contactName'} error={error} {...register('referenceEditor.contactName')} />
-          )}
+          error={!!errors.name}
+          errorMessage={errors.name?.message}
+          renderField={(error) => <TextField id={'contactName'} error={error} {...register('name')} />}
         />
 
         <FieldWrapper
           fieldId="contactNumber"
           label="Phone Number"
-          error={!!errors.referenceEditor?.contactPhone}
-          errorMessage={errors.referenceEditor?.contactPhone?.message}
-          renderField={(error) => (
-            <TextField id={'contactNumber'} error={error} {...register('referenceEditor.contactPhone')} />
-          )}
+          error={!!errors.phone}
+          errorMessage={errors.phone?.message}
+          renderField={(error) => <TextField id={'contactNumber'} error={error} {...register('phone')} />}
         />
 
         <LayoutGridItem sm={12}>
           <FieldWrapper
             fieldId="email"
             label="Email"
-            error={!!errors.referenceEditor?.email}
-            errorMessage={errors.referenceEditor?.email?.message}
-            renderField={(error) => <TextField error={error} id={'email'} {...register('referenceEditor.email')} />}
+            error={!!errors.email}
+            errorMessage={errors.email?.message}
+            renderField={(error) => <TextField error={error} id={'email'} {...register('email')} />}
           />
         </LayoutGridItem>
       </LayoutGrid>
@@ -116,15 +111,7 @@ export const ReferenceEditor = ({ referenceBaseType }: ReferenceEditorProps) => 
       <Stack spacing={1}>
         <Typography variant="h4">Address</Typography>
 
-        <LayoutGrid breakPoints={{ xs: 12 }}>
-          <FieldWrapper
-            fieldId="address"
-            label="Address"
-            error={!!errors.referenceEditor?.address}
-            errorMessage={errors.referenceEditor?.address?.message}
-            renderField={(error) => <TextField error={error} id={'address'} {...register('referenceEditor.address')} />}
-          />
-        </LayoutGrid>
+        <AddressField fieldId={'address'} breakPoints={{ xs: 12, md: 6 }} />
       </Stack>
     </Stack>
   );

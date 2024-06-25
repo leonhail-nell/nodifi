@@ -98,6 +98,8 @@ it('returns the correct data', function () {
                 'postcode' => $reference->address->postcode,
                 'country' => $reference->address->country,
                 'fullAddress' => $reference->address->fullAddress(),
+                'addressLine1' => $reference->address->address_line1,
+                'addressLine2' => $reference->address->address_line2,
             ])
             ->where('email', $reference->email)
             ->where('businessName', $reference->business_name)

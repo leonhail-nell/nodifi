@@ -1,33 +1,34 @@
-import { References } from '@/features';
 import { BaseProvider } from '@/providers';
-import { ReferencesFactory } from '@/utils/Factories';
+import { applicationRoutes } from '@/routes';
+import { ApplicationDataFactory, ReferencesFactory } from '@/utils/Factories';
 import { HttpResponse, http } from 'msw';
-import { MemoryRouter } from 'react-router-dom';
+import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
-describe('Securities', () => {
-  const WrappedComponent = () => (
-    <BaseProvider apiUrl={'http://localhost/'} token={''}>
-      <References />
-    </BaseProvider>
-  );
-
+describe('References', () => {
   before(() => {
     cy.mockEndpoint([
-      http.get('http://localhost/references/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
+      http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770', () => {
+        return HttpResponse.json(ApplicationDataFactory.create());
+      }),
+      http.get('http://localhost/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/forms/references', () => {
         return HttpResponse.json(ReferencesFactory.createMany(5));
       }),
     ]);
   });
 
-  beforeEach(() =>
-    cy.mount(
-      <MemoryRouter initialEntries={['/references/69a93505-8f2b-4bc1-8dd5-0f1539660770']}>
-        <WrappedComponent />
-      </MemoryRouter>
-    )
-  );
+  beforeEach(() => {
+    const router = createMemoryRouter(applicationRoutes(), {
+      initialEntries: ['/v2/applications/69a93505-8f2b-4bc1-8dd5-0f1539660770/references'],
+    });
 
-  it('renders with a list of securities', () => {
+    cy.mount(
+      <BaseProvider apiUrl={'http://localhost/'} token={''}>
+        <RouterProvider router={router} />
+      </BaseProvider>
+    );
+  });
+
+  it('renders with a list of references', () => {
     cy.get('[data-testid="references-table"]').should('exist');
     cy.get('[data-testid="references-table"]').find('tbody').find('tr').should('have.length', 5);
   });

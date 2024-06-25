@@ -3,6 +3,7 @@ import {
   NodifiEnumKindsIncome,
   NodifiEnumKindsLiability,
   NodifiEnumKindsPart,
+  NodifiEnumKindsReference,
   NodifiEnumValuesEmploymentJobStatus,
 } from '@/types/enums';
 import translation from 'zod-i18n-map/locales/en/zod.json';
@@ -50,6 +51,10 @@ export default {
     [NodifiEnumKindsIncome.BusinessIncome]: 'Business Income',
     [NodifiEnumKindsLiability.MortgageInvestment]: 'Mortgage - Investment',
     [NodifiEnumKindsLiability.LineOfCreditSecured]: 'Line Of Credit - Secured',
+    [NodifiEnumKindsReference.Accountant]: 'Accountant',
+    [NodifiEnumKindsReference.Business]: 'Business',
+    [NodifiEnumKindsReference.Landlord]: 'Landlord',
+    [NodifiEnumKindsReference.Personal]: 'Personal',
   },
   fields: {
     date: {

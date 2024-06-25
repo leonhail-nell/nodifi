@@ -11,6 +11,7 @@ import {
 import { Modal } from '@/constants';
 import { useModal, useReference } from '@/hooks';
 import { ReferenceEditorSchemaType } from '@/schemas';
+import { NodifiEnumKindsReference } from '@/types/enums';
 import { DeleteForever } from '@mui/icons-material';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -24,13 +25,22 @@ export const ReferencesConsumerEdit = () => {
 
   const methods = useForm<ReferenceEditorSchemaType, ReferenceEditorSchemaType>({
     defaultValues: {
-      referenceType: undefined,
+      kindId: undefined,
       relationship: undefined,
       businessName: '',
-      contactName: '',
-      contactPhone: '',
+      name: '',
+      phone: '',
       email: '',
-      address: '',
+      address: {
+        placeId: '',
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: '',
+      },
     },
     mode: 'onChange',
   });
@@ -62,7 +72,7 @@ export const ReferencesConsumerEdit = () => {
 
       <PageContent>
         <FormProvider {...methods}>
-          <ReferenceEditor referenceBaseType={'Accountant'} />
+          <ReferenceEditor referenceBaseType={NodifiEnumKindsReference.Accountant} />
         </FormProvider>
       </PageContent>
 

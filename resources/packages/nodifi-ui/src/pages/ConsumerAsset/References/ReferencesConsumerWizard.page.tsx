@@ -9,10 +9,9 @@ import {
   ReferenceEditor,
   ReferencesTypeSelector,
 } from '@/components';
-import { ReferenceBaseTypeKinds, RelationshipOptions } from '@/constants';
 import { useStepper } from '@/hooks';
-import { referenceEditorFormSchema } from '@/schemas';
-import { Step, TypeOfReferenceBaseTypes } from '@/types';
+import { ReferenceEditorSchemaType, referenceEditorFormSchema } from '@/schemas';
+import { NodifiEnumKindsReferenceType, Step } from '@/types';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -30,18 +29,25 @@ export type ReferencesWizardStepper = {
 };
 
 export const ReferencesConsumerWizard = () => {
-  const [referenceType, setReferenceType] = useState<TypeOfReferenceBaseTypes>();
+  const [referenceType, setReferenceType] = useState<NodifiEnumKindsReferenceType>();
 
-  const methods = useForm<ReferenceEditor>({
+  const methods = useForm<ReferenceEditorSchemaType>({
     defaultValues: {
-      referenceEditor: {
-        referenceType: undefined,
-        relationship: undefined,
-        businessName: '',
-        contactName: '',
-        contactPhone: '',
-        email: '',
-        address: '',
+      kindId: undefined,
+      relationship: undefined,
+      businessName: '',
+      name: '',
+      phone: '',
+      email: '',
+      address: {
+        placeId: '',
+        streetNumber: '',
+        streetName: '',
+        streetType: '',
+        suburb: '',
+        state: '',
+        postcode: '',
+        fullAddress: '',
       },
     },
     mode: 'onBlur',
@@ -71,13 +77,9 @@ export const ReferencesConsumerWizard = () => {
     stepper.goToPrevious();
   };
 
-  const handleSelectReferenceType = (referenceItem: AccordionSelectorItem<TypeOfReferenceBaseTypes>) => {
-    setValue('referenceEditor.referenceType', ReferenceBaseTypeKinds[referenceItem.value]);
+  const handleSelectReferenceType = (referenceItem: AccordionSelectorItem<NodifiEnumKindsReferenceType>) => {
+    setValue('kindId', referenceItem.value);
     setReferenceType(referenceItem.value);
-
-    if (RelationshipOptions[referenceItem.value].length === 1) {
-      setValue('referenceEditor.relationship', RelationshipOptions[referenceItem.value][0]!.value);
-    }
 
     stepper.goToNext();
   };
