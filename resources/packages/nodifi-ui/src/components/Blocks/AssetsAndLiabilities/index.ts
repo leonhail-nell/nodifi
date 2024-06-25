@@ -1,0 +1,1 @@
+export * from './AssetsAndLiabilitiesTypeSelector.component';

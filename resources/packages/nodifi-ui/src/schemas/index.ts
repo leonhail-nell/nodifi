@@ -7,6 +7,7 @@ export * from './ApplicantSituationForm.schema';
 export * from './ApplicantSituationFormCommercial.schema';
 export * from './ApplicationOwner.schema';
 export * from './AssetInformationForm.schema';
+export * from './AssetsAndLiabilities.schema';
 export * from './BASCalculatorForm.schema';
 export * from './ChangePassword.schema';
 export * from './CitizenshipInformation.schema';

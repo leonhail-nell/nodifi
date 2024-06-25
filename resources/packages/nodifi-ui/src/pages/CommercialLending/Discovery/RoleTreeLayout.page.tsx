@@ -1,44 +1,18 @@
 import { PageActions, PageLoader } from '@/components';
 import { useRoleTree } from '@/hooks';
+import { useDiscoveryLayoutRoute } from '@/hooks/CommercialLending/Discovery/useDiscoveryLayoutRoute';
 import { NodifiEnumKindsPart } from '@/types/enums';
 import { Add } from '@mui/icons-material';
 import { Button, Container, Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useState } from 'react';
-import { Link, Outlet, useMatch, useNavigate, useParams } from 'react-router-dom';
+import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 
 export const RoleTreeLayout = () => {
   const { application } = useParams();
   const { data, isLoading } = useRoleTree(application);
+  const { isRoute } = useDiscoveryLayoutRoute();
   const [currentTab, setCurrentTab] = useState<string | false>(false);
   const navigate = useNavigate();
-
-  const isNodeDetailsRoute = useMatch('/v2/applications/:application/discovery/role-tree/:structure/:node/details');
-
-  const isCreateBusinessRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/business/create'
-  );
-
-  const isCreatePersonRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/person/create'
-  );
-
-  const isFinancialAnalysisRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/financial-analysis/*'
-  );
-
-  const isFinancialDataRoute = useMatch(
-    '/v2/applications/:application/discovery/role-tree/:structure/:node/financial-data'
-  );
-
-  const isConsolidatedGroupRoute = useMatch('/v2/applications/:application/discovery/role-tree/consolidated-group/*');
-
-  const isRoute =
-    isNodeDetailsRoute ||
-    isCreateBusinessRoute ||
-    isCreatePersonRoute ||
-    isFinancialAnalysisRoute ||
-    isFinancialDataRoute ||
-    isConsolidatedGroupRoute;
 
   if (isLoading) {
     return <PageLoader isLoading />;

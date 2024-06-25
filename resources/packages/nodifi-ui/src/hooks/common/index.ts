@@ -23,6 +23,7 @@ export * from './useEmbed';
 export * from './useEquifaxProducts';
 export * from './useFeatureAccess';
 export * from './useGlassesGuide';
+export * from './useIsRoute';
 export * from './useLayoutContext';
 export * from './useLenders';
 export * from './useMenu';
