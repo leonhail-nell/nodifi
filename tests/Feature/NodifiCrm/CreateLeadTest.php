@@ -34,7 +34,6 @@ it('pushes a lead into salesforce', function () {
             'method' => 'POST',
             'body' => [
                 'BrokerGroupId__c' => '885043016017580032',
-                'ApplicationType__c' => 'Consumer - Individual',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'lorenza.ruecker@example.net',
                 'FinanceForBusinessUse__c' => 'No',
@@ -104,7 +103,6 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
             'method' => 'POST',
             'body' => [
                 'BrokerGroupId__c' => '885043016017580032',
-                'ApplicationType__c' => 'Consumer - Individual',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'lorenza.ruecker@example.net',
                 'FinanceForBusinessUse__c' => 'No',

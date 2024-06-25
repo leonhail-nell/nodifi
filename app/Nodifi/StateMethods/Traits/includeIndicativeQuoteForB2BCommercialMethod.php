@@ -19,6 +19,7 @@ trait includeIndicativeQuoteForB2BCommercialMethod
             HybridOptionTenant::fast()->value,
             HybridOptionTenant::byob()->value,
             HybridOptionTenant::nodifi()->value,
+            HybridOptionTenant::app()->value,
         ]);
 
         return $hasHybridOptions ? $application->hybrid_tnf !== 1 : true;
