@@ -1,3 +1,4 @@
+import { passwordRequirements } from '@/utils';
 import z from 'zod';
 
 export const changePasswordSchema = z
@@ -19,6 +20,20 @@ export const changePasswordSchema = z
         message: 'Password did not match',
         path: ['confirmNewPassword'],
       });
+    }
+
+    if (newPassword && confirmNewPassword) {
+      const requirementsMet = passwordRequirements(newPassword, confirmNewPassword).every(
+        (requirement) => requirement.valid
+      );
+
+      if (!requirementsMet) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Requirements were not met',
+          path: ['newPassword'],
+        });
+      }
     }
   });
 

@@ -28,6 +28,7 @@ export * from './isValidVIN';
 export * from './itemExistsDoesNotExist';
 export * from './parseLenders';
 export * from './pascalToSentence';
+export * from './passwordRequirements';
 export * from './removeNonNumeric';
 export * from './toPascalCase';
 export * from './transformNumberToCurrency';

@@ -72,5 +72,5 @@ export interface PaginatorMeta {
 
 export type PasswordRequiremetTypes = {
   text: string;
-  valid: () => boolean;
+  valid: (inputPassword?: string, confirmPassword?: string) => boolean;
 };

@@ -81,23 +81,26 @@ export const PasswordRequiremetsText = {
 export const PasswordRequiremets = <PasswordRequiremetTypes[]>[
   {
     text: PasswordRequiremetsText.minimumCharacters,
-    valid: () => false,
+    valid: (inputPassword?: string) => inputPassword && inputPassword?.length >= 12,
   },
   {
     text: PasswordRequiremetsText.uppercaseCharacters,
-    valid: () => false,
+    valid: (inputPassword?: string) => inputPassword && /[A-Z]/.test(inputPassword),
   },
   {
     text: PasswordRequiremetsText.specialCharacters,
-    valid: () => false,
+    valid: (inputPassword?: string) => inputPassword && /[^A-Za-z0-9]/.test(inputPassword),
   },
   {
     text: PasswordRequiremetsText.numbers,
-    valid: () => false,
+    valid: (inputPassword?: string) => inputPassword && /\d/.test(inputPassword),
   },
   {
     text: PasswordRequiremetsText.matchPassword,
-    valid: () => false,
+    valid: (inputPassword?: string, confirmPassword?: string) => {
+      if (!inputPassword || !confirmPassword) return false;
+      return inputPassword === confirmPassword;
+    },
   },
 ];
 
