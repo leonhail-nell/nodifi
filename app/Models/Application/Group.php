@@ -236,7 +236,7 @@ class Group extends Model implements LodataReadonly
     }
 
     /**
-     * @return Collection<MailAddress>
+     * @return \Illuminate\Support\Collection<\Illuminate\Mail\Mailables\Address>
      */
     public function principalEmailAddresses(): Collection
     {
@@ -245,5 +245,15 @@ class Group extends Model implements LodataReadonly
             ->filter->isPrincipalInGroup()
             ->map(fn (User $user) => new MailAddress($user->email, $user->name))
             ->collect();
+    }
+
+    /**
+     * @return \Illuminate\Support\Collection<\App\User>
+     */
+    public function principals(): Collection
+    {
+        return $this
+            ->users
+            ->filter->isPrincipalInGroup();
     }
 }

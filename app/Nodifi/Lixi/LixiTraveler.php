@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -16,6 +17,8 @@ class LixiTraveler
     protected LixiPackage $package;
 
     protected Collection $famResources;
+
+    protected ?ReferralHub $referralHub;
 
     public function __construct()
     {
@@ -61,5 +64,17 @@ class LixiTraveler
     public function hasFamResource(?string $key): bool
     {
         return $this->famResources->has($key);
+    }
+
+    public function getReferralHub(): ?ReferralHub
+    {
+        return $this->referralHub;
+    }
+
+    public function setReferralHub(?ReferralHub $referralHub): self
+    {
+        $this->referralHub = $referralHub;
+
+        return $this;
     }
 }

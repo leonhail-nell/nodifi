@@ -6,6 +6,7 @@ use App\Models\Application\Application;
 use App\Nodifi\Enum\Values\ApplicationTarget;
 use App\User;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class CreateApplication extends LixiAction
 {
@@ -16,6 +17,29 @@ class CreateApplication extends LixiAction
             $application->target = $this->applicationTarget();
             $application->hybrid_tnf = $this->applicationTarget()?->isLender() ? false : null;
             $application->tnf = ($this->applicationTarget()?->isAssister() && $this->isReferral()) ? true : null;
+
+            if ($referralHub = $this->getReferralHub()) {
+                $principals = $referralHub->group->principals();
+
+                throw_if(
+                    $principals->isEmpty(),
+                    ValidationException::withMessages([
+                        'Referral hub owners should be the principal of the group, but no principals exist. Unable to associate this referral.',
+                    ]),
+                );
+
+                $application->group()->associate($referralHub->group);
+
+                // Attach the referring user
+                $application->referredBy()->associate(User::findOrFail($this->request->input('users.id')));
+
+                $application->owner()->associate($principals->first());
+
+                $application->save();
+
+                return;
+            }
+
             $application->group()->associate($this->request->input('groups.id'));
 
             $this->attachOwner($application);

@@ -8,6 +8,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\Models\Application\Person;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Loan as LoanKind;
 use App\Nodifi\Enum\Kinds\Part;
 use App\Nodifi\Enum\Values\ApplicationType;
@@ -785,6 +786,53 @@ it('correctly sets the part when application is company', function () {
     expect($application->businesses->count())->toBe(1);
     expect($application->parts->count())->toBe(2);
     expect($application->lead->person_1_part)->toBe(Part::director()->value);
+});
+
+it('assigns a referral hub referral to that hub', function () {
+    Storage::fake();
+    Event::fake([
+        TriggeredService::class,
+        Created::class,
+    ]);
+
+    $referralHubGroup = Group::factory()->create();
+    $principal = User::factory()->groupAppManager()->create([
+        'default_group_id' => $referralHubGroup->id,
+    ]);
+    $referralHubGroup->users()->attach($principal);
+    $hub = ReferralHub::factory()->create([
+        'group_id' => $referralHubGroup->id,
+    ]);
+
+    $submittingGroup = Group::factory()->create([
+        'name' => 'Submitting Group',
+        'can_own_applications' => true,
+    ]);
+
+    $submittingUser = tap(User::factory()->active()->create([
+        'email' => 'chris.sims@introducer.test',
+    ]), fn (User $user) => $user->groups()->attach($submittingGroup));
+
+    Passport::actingAs($this->resolveActor('admin'));
+
+    $response = $this
+        ->postJson(route('run-service', 'lixi-transaction'), [
+            'lixi' => $this->fixture('lixi/package/mycrm-2521439-tnf-company'),
+            'groups' => [
+                'id' => $submittingGroup->id,
+            ],
+            'users' => [
+                'id' => $submittingUser->id,
+            ],
+            'referralHubId' => $hub->id,
+        ])->assertCreated();
+
+    $application = Application::firstWhere('guid', $response->json('application.guid'));
+
+    expect($application)->not->toBeNull()
+        ->group->id->toBe($referralHubGroup->id)
+        ->owner->id->toBe($principal->id)
+        ->referred_by_id->toBe($submittingUser->id);
 });
 
 dataset('missingPersonApplicantLeadDetailsProvider', function () {

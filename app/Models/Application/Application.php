@@ -138,6 +138,7 @@ class Application extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
         'archived_at' => 'datetime',
+        'referred_by_id' => 'string',
     ];
 
     protected $dispatchesEvents = [
@@ -1332,5 +1333,10 @@ class Application extends Model
         return new Attribute(
             get: fn () => $this->group?->sms_from_name,
         );
+    }
+
+    public function referredBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Http\Requests\LixiTransactionRequest;
 use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Lixi\LixiPackage;
 use App\Nodifi\Lixi\TransformLixi;
 use App\Nodifi\Service;
@@ -27,11 +28,13 @@ class LixiTransactionService extends Service
 
     protected LixiPackage $package;
 
+    protected ?ReferralHub $referralHub = null;
+
     protected function runService(): void
     {
         $this->ensureValidPayload();
 
-        $application = TransformLixi::make($this->package)->toNodifi();
+        $application = TransformLixi::make($this->package, $this->referralHub)->toNodifi();
 
         $this->responseStatus = Response::HTTP_CREATED;
         $this->responseData = [
@@ -58,6 +61,10 @@ class LixiTransactionService extends Service
 
             $this->package = new LixiPackage(static::$request->json('lixi'));
             $this->group = Group::find(static::$request->json('groups.id'));
+
+            if (filled(static::$request->json('referralHubId'))) {
+                $this->referralHub = ReferralHub::find(static::$request->json('referralHubId'));
+            }
         } catch (Throwable $e) {
             Log::warning("Invalid Lixi transaction request. {$e->getMessage()}", [
                 'request-id' => $this->requestId(),

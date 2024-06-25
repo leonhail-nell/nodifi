@@ -3,6 +3,7 @@
 namespace App\Nodifi\Lixi;
 
 use App\Models\Application\Application;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Concerns\Makeable;
 use App\Nodifi\Lixi\Actions\AssociateAddresses;
 use App\Nodifi\Lixi\Actions\AssociateCompanyApplicantIncome;
@@ -32,9 +33,11 @@ class TransformLixi
 
     protected LixiTraveler $traveler;
 
-    public function __construct(LixiPackage $package)
+    public function __construct(LixiPackage $package, ?ReferralHub $referralHub = null)
     {
-        $this->traveler = LixiTraveler::make()->setLixiPackage($package);
+        $this->traveler = LixiTraveler::make()
+            ->setLixiPackage($package)
+            ->setReferralHub($referralHub);
     }
 
     public function toNodifi(): Application

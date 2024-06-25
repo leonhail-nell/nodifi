@@ -62,3 +62,22 @@ it('can find all principal email addresses', function () {
         ->first()->address->toBe($principal->email)
         ->first()->name->toBe($principal->name);
 });
+
+it('can find all the principals', function () {
+    $group = Group::factory()->create();
+
+    $principal = User::factory()->groupAppManager()->create([
+        'default_group_id' => $group->id,
+    ]);
+
+    $group->users()->saveMany([
+        $principal,
+        ...User::factory(3)->create([
+            'default_group_id' => $group->id,
+        ]),
+    ]);
+
+    expect($group->principals())
+        ->toHaveCount(1)
+        ->first()->id->toBe($principal->id);
+});
