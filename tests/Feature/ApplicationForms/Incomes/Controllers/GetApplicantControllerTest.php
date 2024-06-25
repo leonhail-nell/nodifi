@@ -80,7 +80,7 @@ it('returns applicant with incomes', function () {
 
     Passport::actingAs($actor);
 
-    getJson(route('api.v2.applications.forms.incomes.applicant', [
+    getJson(route('api.v2.applications.forms.incomes.applicants.show', [
         'application' => $application->guid,
         'person' => $person->id,
     ]))
@@ -151,7 +151,7 @@ it('fails when an invalid person is supplied', function () {
         ->for($application)
         ->create();
 
-    getJson(route('api.v2.applications.forms.incomes.applicant', [
+    getJson(route('api.v2.applications.forms.incomes.applicants.show', [
         'application' => $application->guid,
         'person' => $person->id,
     ]))

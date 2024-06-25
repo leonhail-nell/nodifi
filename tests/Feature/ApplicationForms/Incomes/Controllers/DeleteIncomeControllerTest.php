@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Models\Application\Income;
+use App\Models\Application\Person;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
 
@@ -13,14 +15,21 @@ uses(TenantedTestCase::class);
 it('deletes an income', function () {
     Passport::actingAs($actor = $this->resolveActor('user'));
 
-    $application = Application::factory()->withFinancialObjectsWithoutRelatedKinds()->create([
+    $application = Application::factory()->create([
         'owner_user_id' => $actor->id,
     ]);
 
-    $income = $application->incomes->first();
+    $income = Income::factory()
+        ->currentPaygEmployment()
+        ->for($application)
+        ->hasAttached($person = Person::factory()
+            ->for($application)
+            ->create())
+        ->create();
 
-    deleteJson(route('api.v2.applications.forms.incomes.income.destroy', [
+    deleteJson(route('api.v2.applications.forms.incomes.applicants.incomes.destroy', [
         'application' => $application->guid,
+        'person' => $person->id,
         'income' => $income->id,
     ]))->assertNoContent();
 

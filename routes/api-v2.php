@@ -208,10 +208,10 @@ Route::middleware([
                 });
 
                 Route::prefix('incomes')->name('incomes.')->group(function () {
-                    Route::get('/applicants/{person:id}', Incomes\GetApplicantController::class)->name('applicant');
-                    Route::post('/applicants/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('income.store');
-                    Route::get('/incomes/{income:id}', Incomes\GetIncomeController::class)->name('income.show');
-                    Route::delete('/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('income.destroy');
+                    Route::get('/applicants/{person:id}', Incomes\GetApplicantController::class)->name('applicants.show');
+                    Route::post('/applicants/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('applicants.incomes.store');
+                    Route::get('/applicants/{person:id}/incomes/{income:id}', Incomes\GetIncomeController::class)->name('applicants.incomes.show');
+                    Route::delete('/applicants/{person:id}/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('applicants.incomes.destroy');
                 });
 
                 Route::prefix('people')->name('people.')->group(function () {

@@ -34,7 +34,7 @@ beforeEach(function () {
 
 it('saves the individual income data', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application->guid,
             'person' => $this->person->id,
         ]),
@@ -76,7 +76,7 @@ it('saves the individual income data', function () {
 
 it('saves the income details data', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -106,7 +106,7 @@ it('saves the income details data', function () {
 
 it('saves base salary data', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -134,7 +134,7 @@ it('saves base salary data', function () {
 
 it('saves additional package data', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -162,7 +162,7 @@ it('saves additional package data', function () {
 
 it('saves the employer data', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -210,7 +210,7 @@ it('saves the employer data', function () {
 
 it('saves the correct employer address', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -269,7 +269,7 @@ it('saves the correct employer address', function () {
 
 it('saves the business data', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -317,7 +317,7 @@ it('saves the rental data', function () {
     $this->person = $this->application->people->get(0);
 
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -387,7 +387,7 @@ it('can be owned outright', function () {
     $this->person = $this->application->people->get(0);
 
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -428,7 +428,7 @@ it('can split income', function () {
     ]);
 
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $person1->id,
         ]),
@@ -465,7 +465,7 @@ it('can split income', function () {
 
 it('only splits a rental income', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
@@ -500,7 +500,7 @@ it('only splits a rental income', function () {
 
 it('validates for a full and present payload', function () {
     postJson(
-        uri: route('api.v2.applications.forms.incomes.income.store', [
+        uri: route('api.v2.applications.forms.incomes.applicants.incomes.store', [
             'application' => $this->application,
             'person' => $this->person->id,
         ]),
