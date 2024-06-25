@@ -93,7 +93,6 @@ it('can create a lead', function () {
             'method' => 'POST',
             'body' => [
                 'BrokerGroupId__c' => $user->groups->first()->id,
-                'ApplicationType__c' => 'Consumer - Individual',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'aceventura@petdetective.test',
                 'FinanceForBusinessUse__c' => 'No',
@@ -186,7 +185,6 @@ it('can create a lead with owner user not found in SF', function (array $query) 
             'method' => 'POST',
             'body' => [
                 'BrokerGroupId__c' => $user->groups->first()->id,
-                'ApplicationType__c' => 'Consumer - Individual',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'aceventura@petdetective.test',
                 'FinanceForBusinessUse__c' => 'No',

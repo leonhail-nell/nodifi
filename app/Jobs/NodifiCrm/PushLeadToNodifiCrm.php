@@ -43,7 +43,6 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
 
         $data = array_filter([
             'BrokerGroupId__c' => $this->lead->application->group->id,
-            'ApplicationType__c' => $this->lead->application_type?->value,
             'LoanType__c' => $this->lead->loan_type,
             'Email' => $this->lead->person_1_email,
             'FinanceForBusinessUse__c' => $this->lead->finance_for_business_purposes ?: YesNo::No->value,
