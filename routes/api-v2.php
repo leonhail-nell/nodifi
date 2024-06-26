@@ -211,6 +211,7 @@ Route::middleware([
                 Route::prefix('incomes')->name('incomes.')->group(function () {
                     Route::get('/applicants/{person:id}', Incomes\GetApplicantController::class)->name('applicants.show');
                     Route::post('/applicants/{person:id}/incomes', Incomes\CreateIncomeController::class)->name('applicants.incomes.store');
+                    Route::patch('/applicants/{person:id}/incomes/{income:id}', Incomes\UpdateIncomeController::class)->name('applicants.incomes.update');
                     Route::get('/applicants/{person:id}/incomes/{income:id}', Incomes\GetIncomeController::class)->name('applicants.incomes.show');
                     Route::delete('/applicants/{person:id}/incomes/{income:id}', Incomes\DeleteIncomeController::class)->name('applicants.incomes.destroy');
                 });
