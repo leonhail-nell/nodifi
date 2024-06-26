@@ -9,10 +9,21 @@ use App\Models\Application\Group;
 use App\Models\Application\Lead;
 use App\User;
 use Mockery\MockInterface;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class)
+use function Pest\Laravel\assertDatabaseHas;
+
+uses(TenantedTestCase::class, MocksSnowflakes::class)
     ->group('SalesforceNodifiCrm');
+
+beforeEach(function () {
+    test()->travelTo('2024-06-26 12:50:00');
+
+    config(['bits.epoch' => test()->now()]);
+
+    $this->withWorker(1)->withSequence(1)->mockSnowflakes();
+});
 
 it('pushes a lead into salesforce', function () {
     $this->mockForrest(function (MockInterface $mock) {
@@ -33,6 +44,8 @@ it('pushes a lead into salesforce', function () {
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
             'body' => [
+                'NodifiLead__c' => '135170',
+                'NodifiApplication__c' => '885042140821524480',
                 'BrokerGroupId__c' => '885043016017580032',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'lorenza.ruecker@example.net',
@@ -49,7 +62,10 @@ it('pushes a lead into salesforce', function () {
                 'LeadSource' => 'Referral - Private Introducer',
                 'OwnerId' => '0059200000B4ZbxAAF',
             ],
-        ])->once();
+        ])->once()->andReturn([
+            'id' => 'abc123DEf',
+            'success' => true,
+        ]);
     });
 
     $owner = User::factory()->create([
@@ -79,6 +95,10 @@ it('pushes a lead into salesforce', function () {
         'person_1_mobile' => '0400000000',
         'application_id' => $application->id,
     ]);
+
+    assertDatabaseHas(Lead::class, [
+        'nodifi_crm_reference' => 'abc123DEf',
+    ]);
 });
 
 it('doesnt push a lead back to NodifiCRM if created by NodifiCRM', function () {
@@ -102,6 +122,8 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
             'body' => [
+                'NodifiLead__c' => '135170',
+                'NodifiApplication__c' => '885042140821524480',
                 'BrokerGroupId__c' => '885043016017580032',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'lorenza.ruecker@example.net',

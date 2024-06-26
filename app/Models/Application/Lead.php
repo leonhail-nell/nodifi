@@ -41,6 +41,7 @@ class Lead extends Model implements FamResource
     protected const FOREIGN_KEY_NAME = 'lead_id';
 
     protected $fillable = [
+        'nodifi_crm_reference',
         'application_type',
         'loan_type',
         'form',

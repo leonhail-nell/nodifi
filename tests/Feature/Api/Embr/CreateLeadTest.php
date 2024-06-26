@@ -13,6 +13,7 @@ use App\User;
 use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksForrest;
+use Tests\Concerns\MocksSnowflakes;
 use Tests\TenantedTestCase;
 
 use function Pest\Laravel\assertDatabaseEmpty;
@@ -23,7 +24,16 @@ uses(
     TenantedTestCase::class,
     AuthenticatesApiUsers::class,
     MocksForrest::class,
+    MocksSnowflakes::class,
 );
+
+beforeEach(function () {
+    test()->travelTo('2024-06-26 12:50:00');
+
+    config(['bits.epoch' => test()->now()]);
+
+    $this->withWorker(1)->withSequence(1)->mockSnowflakes();
+});
 
 it('forbids unauthorised lead creation', function () {
     postJson(
@@ -69,13 +79,13 @@ it('wont create lead without all required information', function () {
 
 it('can create a lead', function () {
     $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create([
-        'id' => '885043203943370752',
+        'id' => '135168',
     ]);
 
     Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
 
     test()->mockForrest(function ($mock) use ($user) {
-        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn([
+        $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168'")->andReturn([
             'totalSize' => 1,
             'done' => true,
             'records' => [
@@ -92,6 +102,8 @@ it('can create a lead', function () {
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
             'body' => [
+                'NodifiLead__c' => '135172',
+                'NodifiApplication__c' => '135171',
                 'BrokerGroupId__c' => $user->groups->first()->id,
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'aceventura@petdetective.test',
@@ -108,7 +120,10 @@ it('can create a lead', function () {
                 'LeadSource' => 'Purchased',
                 'OwnerId' => '0059200000B4ZbxAAF',
             ],
-        ])->once();
+        ])->once()->andReturn([
+            'id' => 'abc123DEf',
+            'success' => true,
+        ]);
     });
 
     postJson(
@@ -137,6 +152,7 @@ it('can create a lead', function () {
     )->assertCreated();
 
     assertDatabaseHas(Lead::class, [
+        'nodifi_crm_reference' => 'abc123DEf',
         'application_type' => ApplicationType::consumerIndividual()->value,
         'loan_type' => LoanType::assetFinance()->value,
         'form' => Form::embr()->value,
@@ -178,13 +194,15 @@ it('can create a lead with owner user not found in SF', function (array $query) 
 
     Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
 
-    test()->mockForrest(function ($mock) use ($user, $query) {
+    test()->mockForrest(function ($mock) use ($query) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
 
         $mock->shouldReceive('sobjects')->with('Lead', [
             'method' => 'POST',
             'body' => [
-                'BrokerGroupId__c' => $user->groups->first()->id,
+                'NodifiLead__c' => '135172',
+                'NodifiApplication__c' => '135171',
+                'BrokerGroupId__c' => '135168',
                 'LoanType__c' => 'Asset Finance',
                 'Email' => 'aceventura@petdetective.test',
                 'FinanceForBusinessUse__c' => 'No',

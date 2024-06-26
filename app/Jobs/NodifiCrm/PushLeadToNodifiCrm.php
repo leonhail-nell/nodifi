@@ -42,6 +42,8 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
         }
 
         $data = array_filter([
+            'NodifiLead__c' => $this->lead->id,
+            'NodifiApplication__c' => $this->lead->application->id,
             'BrokerGroupId__c' => $this->lead->application->group->id,
             'LoanType__c' => $this->lead->loan_type,
             'Email' => $this->lead->person_1_email,
@@ -70,7 +72,16 @@ class PushLeadToNodifiCrm extends NodifiCrmJob implements ShouldQueue
                 'method' => 'POST',
                 'body' => $data,
             ]);
-            Log::info('Lead Pushed to NodifiCRM', ['response' => $response]);
+
+            if (data_get($response, 'success') === true) {
+                Log::info('Lead pushed to NodifiCRM', ['response' => $response]);
+
+                $this->lead->update([
+                    'nodifi_crm_reference' => data_get($response, 'id'),
+                ]);
+            } else {
+                Log::info('Lead not pushed to NodifiCRM', ['response' => $response]);
+            }
         } catch (Exception $e) {
             Log::error('Error pushing lead to NodifiCrm', [
                 'data' => $data,
