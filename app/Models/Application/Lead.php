@@ -79,6 +79,8 @@ class Lead extends Model implements FamResource
         'strengths',
         'concerns',
         'lead_type',
+        'employer_name',
+        'client_permission_given',
     ];
 
     /**
@@ -121,6 +123,8 @@ class Lead extends Model implements FamResource
         'name' => 'string',
         'description' => 'string',
         'strengths' => 'string',
+        'employer_name' => 'string',
+        'client_permission_given' => 'boolean',
         'concerns' => 'string',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

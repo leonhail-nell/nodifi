@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Jobs\PopulateActualFromQuotedFields;
 use App\Models\Application\Application;
@@ -280,7 +281,7 @@ it('will return the correct primary applicant if the loan kind is sole trader', 
 it('correctly identifies the referral type', function (
     ?string $form,
     $hybrid_tnf,
-    string $expected,
+    ReferralType $expected,
 ) {
     $application = Application::factory()->create([
         'hybrid_tnf' => $hybrid_tnf,
@@ -292,7 +293,25 @@ it('correctly identifies the referral type', function (
         ])
     );
 
-    $this->assertSame($expected, $application->salesforce_referral_type);
+    $this->assertSame($expected->value, $application->salesforce_referral_type);
+})->with('referralTypeProvider');
+
+it('correctly returns the referral type enum', function (
+    ?string $form,
+    $hybrid_tnf,
+    ReferralType $expected,
+) {
+    $application = Application::factory()->create([
+        'hybrid_tnf' => $hybrid_tnf,
+    ]);
+
+    $application->leads()->save(
+        Lead::factory()->make([
+            'form' => $form,
+        ])
+    );
+
+    $this->assertSame($expected, $application->referral_type);
 })->with('referralTypeProvider');
 
 it('correctly identifies if it should submit to actual lender', function (
@@ -962,14 +981,14 @@ dataset('applicationLoanTypeProvider', function () {
 
 dataset('referralTypeProvider', function () {
     return [
-        'Hybrid' => ['Scenario', 1, 'Hybrid'],
-        'Tick n Flick' => ['Tick n Flick', null, 'Tick n Flick'],
-        'Co-Pilot' => [null, null, 'Co-Pilot'],
-        'Empty state' => [null, null, 'Co-Pilot'],
-        'Empty hybrid' => [null, 1, 'Hybrid'],
-        'Empty Co-Pilot' => [null, 0, 'Co-Pilot'],
-        'Agility Referral' => ['Agility Referral', null, 'Tick n Flick'],
-        'NodifiCX' => ['NodifiCX', null, 'Tick n Flick'],
+        'Hybrid' => ['Scenario', 1, ReferralType::Hybrid],
+        'Tick n Flick' => ['Tick n Flick', null, ReferralType::TickFlick],
+        'Co-Pilot' => [null, null,  ReferralType::CoPilot],
+        'Empty state' => [null, null, ReferralType::CoPilot],
+        'Empty hybrid' => [null, 1, ReferralType::Hybrid],
+        'Empty Co-Pilot' => [null, 0, ReferralType::CoPilot],
+        'Agility Referral' => ['Agility Referral', null, ReferralType::TickFlick],
+        'NodifiCX' => ['NodifiCX', null, ReferralType::TickFlick],
     ];
 });
 

@@ -3,6 +3,7 @@
 namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Application as LenderApplication;
+use App\Enums\ReferralType;
 use App\Events\Application\UpdatedWebhook;
 use App\Http\Controllers\SalesforceDataController;
 use App\Http\Helpers\JsonApi\Resources;
@@ -47,6 +48,7 @@ use Illuminate\Support\Str;
 /**
  * @property-read string|null $sms_sender
  * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
+ * @property-read \App\Enums\ReferralType $referral_type
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1290,6 +1292,13 @@ class Application extends Model
             ApplicationType::commercialSoleTrader(),
             ApplicationType::commercialPAYGChattelMortgage(),
         ]);
+    }
+
+    protected function referralType(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => ReferralType::from($this->getSalesforceReferralTypeAttribute())
+        );
     }
 
     public function lixiPayload(): string

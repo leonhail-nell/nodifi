@@ -1,0 +1,156 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\ReferralType;
+use App\Models\Application\Application;
+use App\Models\Application\Lead;
+use App\Models\Application\ReferralHub;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Money\Money;
+use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
+use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
+use App\User;
+use Illuminate\Testing\TestResponse;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\getJson;
+
+uses(TenantedTestCase::class)
+    ->group('PartnerPortals');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+
+    $this->referralHub = ReferralHub::factory()
+        ->for($this->group = $this->actor->defaultGroup)
+        ->create();
+
+    $this->application = Application::factory()
+        ->for($this->group)
+        ->for($this->actor, 'referredBy')
+        ->for($this->group->principals()->first(), 'owner')
+        ->create();
+
+    $this->application->leads()->save(
+        $this->lead = Lead::factory()->tickNFlick()->make([
+            'notes' => 'This is a test note',
+            'employer_name' => 'Joey Joe Joe',
+            'client_permission_given' => true,
+        ])
+    );
+});
+
+describe(GetReferralController::class, function () {
+    it('authenticates the endpoint', function () {
+        getJson(route('api.v2.partner-portal.referrals.show', [
+            'application' => $this->application,
+        ]))
+            ->assertUnauthorized();
+    });
+
+    it('prevents the user seeing a referral they have not created within the same group', function () {
+        $colleague = User::factory()
+            ->active()
+            ->for($this->group, 'defaultGroup')
+            ->create();
+
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $this->application,
+            ]),
+            $this->authenticateAs($colleague)
+        )
+            ->assertForbidden();
+    });
+
+    it('allows a group app manager to access a referral created within their specified group', function () {
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $this->application,
+            ]),
+            $this->authenticateAs($this->resolveActor('group_app_manager'))
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->fullName->toBe($this->lead->leadName)
+                ->proposedLoanAmount->currency->toBe(Money::make($this->lead->purchase_1_purchase_price)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->employerName->toBe('Joey Joe Joe')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->isForBusiness->toBeFalse()
+                ->createdAt->toBe($this->application->created_at->format(DATE_ATOM))
+            );
+    });
+
+    it('allows a group app support to access a referral created within their specified group', function () {
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $this->application,
+            ]),
+            $this->authenticateAs($this->resolveActor('group_app_support'))
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->fullName->toBe($this->lead->leadName)
+                ->proposedLoanAmount->currency->toBe(Money::make($this->lead->purchase_1_purchase_price)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->employerName->toBe('Joey Joe Joe')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->isForBusiness->toBeFalse()
+                ->createdAt->toBe($this->application->created_at->format(DATE_ATOM))
+            );
+    });
+
+    it('allows the user to see their own referrals', function () {
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $this->application,
+            ]),
+            $this->authenticateAs($this->actor)
+        )
+            ->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->fullName->toBe($this->lead->leadName)
+                ->proposedLoanAmount->currency->toBe(Money::make($this->lead->purchase_1_purchase_price)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->employerName->toBe('Joey Joe Joe')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->isForBusiness->toBeFalse()
+                ->createdAt->toBe($this->application->created_at->format(DATE_ATOM))
+            );
+    });
+
+    it('will return a not found if the submission user and group does not have a referral hub', function () {
+        $this->referralHub->delete();
+
+        $application = Application::factory()
+            ->for($this->group)
+            ->for($this->actor, 'referredBy')
+            ->for($this->group->principals()->first(), 'owner')
+            ->create();
+
+        getJson(
+            route('api.v2.partner-portal.referrals.show', [
+                'application' => $application,
+            ]),
+            $this->authenticateAs($this->actor)
+        )
+            ->assertNotFound();
+    });
+});

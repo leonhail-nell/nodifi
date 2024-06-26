@@ -35,7 +35,10 @@ class ApplicationPolicy
             return true;
         }
 
-        if ($user->id === $application->owner_user_id) {
+        if (
+            $application->owner?->is($user)
+            || $application->referredBy?->is($user)
+        ) {
             return true;
         }
 

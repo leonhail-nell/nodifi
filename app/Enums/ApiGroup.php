@@ -24,6 +24,8 @@ enum ApiGroup: string
 
     case Incomes = 'Application Forms - Incomes';
 
+    case PartnerPortalReferrals = 'Partner Portal - Referrals';
+
     case People = 'Application Forms - People';
 
     case PreferencesAndPriorities = 'Application Forms - Preferences and Priorities';

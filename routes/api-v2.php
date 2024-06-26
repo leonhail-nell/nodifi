@@ -69,6 +69,7 @@ use App\Http\Controllers\Api\User\DefaultGroupUsersController;
 use App\Http\Controllers\KycApplicationController;
 use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
+use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
@@ -374,6 +375,12 @@ Route::middleware([
 
             Route::get('/', GetReferralHubsController::class)->name('index');
             Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
+        });
+
+        Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
+            Route::prefix('/referrals')->name('referrals.')->group(function () {
+                Route::get('/{application:guid}', GetReferralController::class)->name('show');
+            });
         });
 
         Route::prefix('securities')->name('securities.')->group(function () {
