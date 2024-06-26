@@ -4,13 +4,15 @@ tag: latest
 # the name of the release e.g. chore-fix-something
 release: ''
 
-# the root domain under which instances are hosted e.g. dev.nodifi.cloud
-domain: dev.nodifi.cloud
+# A list of all domains
+domains:
+  - ''
 
 # determine if this is a review instance of `nodifi-data`
 review:
   # enable a review instance
   enabled: false
+  centralDomain: dev.nodifi.cloud
 
 # controls features of the `nodifi-data` pod deployment
 nodifi:
@@ -23,17 +25,6 @@ nodifi:
     items:
       env: 'Kubernetes - Development - nodifi-data - nodifi-data-*'
       github: 'Kubernetes - Development - ghcr - nodifi-data-*'
-
-  tenants:
-    - nodifi
-    - onlineloans
-    - loanmarket
-    - plan
-    - choice
-    - fast
-    - medezi
-    - nectar
-    - app
 
   datadog:
     agentHost:

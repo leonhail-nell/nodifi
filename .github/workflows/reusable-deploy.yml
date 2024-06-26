@@ -45,11 +45,10 @@ jobs:
           helm upgrade --install --debug --wait --wait-for-jobs ${{ (!inputs.migrate-and-seed && '--no-hooks') || '' }} --timeout="10m0s" nodifi-data nodifi-data-0.2.0.tgz \
             --create-namespace -n ${{ vars.EKS_NAMESPACE }} \
             --set-string tag=${{ inputs.tag }} \
-            --set-string domain=${{ vars.EKS_DOMAIN }} \
+            --set domains="${{ vars.NODIFI_DOMAINS }}" \
             --set-string nodifi.secrets.vault=${{ vars.SECRET_VAULT_ID }} \
             --set-string nodifi.secrets.items.env="${{ vars.SECRET_ITEM_ENV }}" \
             --set-string nodifi.secrets.items.github="${{ vars.SECRET_ITEM_GITHUB }}" \
             --set-string nodifi.datadog.version=${{ inputs.tag }} \
             --set nodifi.replicas=${{ vars.NODIFI_REPLICAS }} \
-            --set nodifi.queueWorkers=${{ vars.NODIFI_QUEUE_WORKERS }} \
-            --set nodifi.tenants="${{ vars.NODIFI_TENANTS }}"
+            --set nodifi.queueWorkers=${{ vars.NODIFI_QUEUE_WORKERS }}

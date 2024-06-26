@@ -32,6 +32,6 @@ spec:
             - name: REVIEW_TENANT_NAME
               value: {{ .Values.release }}
             - name: REVIEW_TENANT_DOMAIN
-              value: {{ printf "%s.%s" .Values.release .Values.domain | default "dev.nodifi.cloud" }}
+              value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
       restartPolicy: Never
 {{- end }}

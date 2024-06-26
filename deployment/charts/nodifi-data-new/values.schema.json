@@ -12,9 +12,12 @@
       "description": "The name of the release, this will create a namespace matching the name and provision instances inside",
       "type": ["string", "null"]
     },
-    "domain": {
-      "description": "The root domain under which instances are hosted e.g. dev.nodifi.cloud",
-      "type": ["string", "null"]
+    "domains": {
+      "description": "A list of domains to create in the istio VirtualService, works only for production. To create review domains use the keys under `review`",
+      "type": ["array", "null"],
+      "items": {
+        "type": "string"
+      }
     },
     "review": {
       "description": "Used to determine if this is a review instance of `nodifi-data`",
@@ -29,6 +32,10 @@
           "description": "How long to sleep in ArgoCD prior to attempting to start the main Pods",
           "type": "number",
           "default": 480
+        },
+        "centralDomain":{
+          "description": "The 'root' domain for the review environment, can also be referred to as the central domain",
+          "type": "string"
         }
       }
     },
@@ -104,7 +111,6 @@
   "required": [
     "tag",
     "release",
-    "domain",
     "nodifi"
   ]
 }
