@@ -23,6 +23,9 @@ export const datadog = () => {
     defaultPrivacyLevel: 'mask-user-input',
     allowedTracingUrls: [/https:\/\/.*\.nodifi.cloud\/api.+/],
     usePartitionedCrossSiteSessionCookie: true,
+    ...(import.meta.env.VITE_DATADOG_PROXY_URL
+      ? { proxy: ({ path, parameters }) => `${import.meta.env.VITE_DATADOG_PROXY_URL}${path}?${parameters}` }
+      : {}),
   });
 
   const updateUserContext = () => {
