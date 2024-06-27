@@ -62,10 +62,10 @@ ARG COMPOSER_ALLOW_SUPERUSER=1
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --chown=www-data:www-data . /var/www/html
+COPY ./deployment/docker/000-default.conf /etc/apache2/sites-available/000-default.conf
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-available/*.conf && \
-    curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
+RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     apt-get update && \
     apt-get install git unzip bc xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev nodejs chromium --yes --no-install-recommends && \
     curl -sLO https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \

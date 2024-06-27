@@ -25,6 +25,7 @@ resources/apps/nodifi-inertia/src/Types/generated.d.ts
 database/telescope.sqlite
 phpstan-temp
 deployment/
+!deployment/docker
 deploy
 .phpunit.cache
 .github
