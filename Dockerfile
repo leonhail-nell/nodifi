@@ -67,7 +67,10 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 RUN sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" /etc/apache2/sites-available/*.conf && \
     curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     apt-get update && \
-    apt-get install git unzip bc libzip-dev libpng-dev libxml2-dev wkhtmltopdf nodejs chromium --yes --no-install-recommends && \
+    apt-get install git unzip bc xfonts-75dpi xfonts-base xfonts-utils xfonts-encodings libzip-dev libpng-dev libxml2-dev nodejs chromium --yes --no-install-recommends && \
+    curl -sLO https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
+    dpkg -i wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
+    rm wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl && \
     npm install -g puppeteer-core@v21.11.0 && \
