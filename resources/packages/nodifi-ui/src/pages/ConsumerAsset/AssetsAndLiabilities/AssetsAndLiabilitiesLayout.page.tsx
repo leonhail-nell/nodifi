@@ -15,7 +15,7 @@ import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
 
 export const AssetsAndLiabilitiesLayout = () => {
   const { person, application } = useParams();
-  const { data: people, isFetching } = usePeople(application, { useErrorBoundary: true });
+  const { data: people, isFetching, isSuccess } = usePeople(application, { useErrorBoundary: true });
   const [currentTab, setCurrentTab] = useState<string | false>(person ?? false);
 
   const navigate = useNavigate();
@@ -30,18 +30,28 @@ export const AssetsAndLiabilitiesLayout = () => {
       },
       {
         label: 'Add',
-        onClick: () => navigate('./create'),
+        onClick: () => {
+          if (currentTab === 'household') {
+            return navigate('./household/create');
+          }
+
+          return navigate(`./${currentTab}/create`);
+        },
         icon: Add,
         variant: 'contained',
       },
     ];
-  }, [navigate]);
+  }, [currentTab, navigate]);
 
   useEffect(() => {
+    if (isSuccess && !person) {
+      return setCurrentTab('household');
+    }
+
     if (person) {
       setCurrentTab(person);
     }
-  }, [person]);
+  }, [isSuccess, person]);
 
   if (isFetching) {
     <PageLoader isLoading />;
@@ -64,7 +74,7 @@ export const AssetsAndLiabilitiesLayout = () => {
           }}
         >
           <Tabs value={currentTab} onChange={(_, value) => setCurrentTab(value)}>
-            {people && people?.length > 0 && (
+            {people && people?.length > 1 && (
               <Tab
                 key={'household'}
                 label={
@@ -118,11 +128,11 @@ export const AssetsAndLiabilitiesLayout = () => {
       <PageActions
         primaryAction={{
           text: 'Next',
-          onClick: () => navigate('../../expenses'),
+          onClick: () => navigate('../expenses'),
         }}
         tertiaryAction={{
           text: 'Back',
-          onClick: () => navigate('../../income'),
+          onClick: () => navigate('../income'),
         }}
       />
     </PageContainer>

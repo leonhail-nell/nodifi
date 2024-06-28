@@ -38,7 +38,7 @@ export const CheckButtonGroup = ({ value, onChange, children }: CheckButtonGroup
 
   return (
     <CheckButtonGroupContext.Provider value={context}>
-      <Stack spacing={1} direction={'row'}>
+      <Stack spacing={3} direction={'row'}>
         {children}
       </Stack>
     </CheckButtonGroupContext.Provider>

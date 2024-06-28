@@ -1,9 +1,9 @@
 import {
+  AddAssetsAndLiabilities,
   AddIncome,
   AddPersonConsumer,
   AssetsAndLiabilitiesIndex,
   AssetsAndLiabilitiesLayout,
-  EditAssetsAndLiabilities,
   ExpensesIndex,
   ExpensesWizard,
   IncomeIndex,
@@ -15,8 +15,8 @@ import {
   ReferencesBrokerEdit,
   ReferencesBrokerIndex,
 } from '@/pages';
-import { IncomeLoader, PeopleLoader } from '@/routes';
-import { Navigate, RouteObject } from 'react-router-dom';
+import { AssetsAndLiabilitiesLoader, IncomeLoader, PeopleLoader } from '@/routes';
+import { RouteObject } from 'react-router-dom';
 
 export const consumerApplicationRoutes = (): RouteObject[] => {
   return [
@@ -86,7 +86,7 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
       children: [
         {
           index: true,
-          element: <Navigate to={'./household'} />,
+          element: <AssetsAndLiabilitiesLoader />,
         },
         {
           element: <AssetsAndLiabilitiesLayout />,
@@ -102,15 +102,29 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
           ],
         },
         {
-          path: 'create',
-          element: <EditAssetsAndLiabilities />,
+          path: 'household',
+          children: [
+            {
+              path: 'create',
+              element: <AddAssetsAndLiabilities household />,
+            },
+          ],
+        },
+        {
+          path: ':person',
+          children: [
+            {
+              path: 'create',
+              element: <AddAssetsAndLiabilities />,
+            },
+          ],
         },
         {
           path: ':asset',
           children: [
             {
               path: 'edit',
-              element: <EditAssetsAndLiabilities />,
+              element: <AddAssetsAndLiabilities />,
             },
           ],
         },

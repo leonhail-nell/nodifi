@@ -1,22 +1,23 @@
-import { AccordionSelector, AccordionSelectorItem } from '@/components';
-import { AssetsAndLiabilitiesTypes } from '@/constants';
+import { AccordionSelector, AccordionSelectorItem, AccordionSelectorProps } from '@/components';
+import { AssetsAndLiabilitiesTypeSelectorValue, AssetsAndLiabilitiesTypes } from '@/constants';
 import { useCallback, useState } from 'react';
 
 export interface AssetsAndLiabilitiesTypeSelectorProps {
   noChildren: boolean;
-  onSelected: (item: AccordionSelectorItem<string>) => void;
+  onSelected: AccordionSelectorProps<AssetsAndLiabilitiesTypeSelectorValue>['onClick'];
 }
 
 export const AssetsAndLiabilitiesTypeSelector = ({ onSelected, noChildren }: AssetsAndLiabilitiesTypeSelectorProps) => {
-  const [selectorItems, setSelectorItems] = useState<AccordionSelectorItem<string>[]>(AssetsAndLiabilitiesTypes);
+  const [selectorItems, setSelectorItems] =
+    useState<AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>[]>(AssetsAndLiabilitiesTypes);
 
   const handleOnClick = useCallback(
-    (item: AccordionSelectorItem<string>) => {
+    (item: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>) => {
       if (item && item.children && item.children.length > 0) {
         setSelectorItems(item.children);
       }
 
-      onSelected(item);
+      onSelected?.(item);
     },
     [onSelected]
   );

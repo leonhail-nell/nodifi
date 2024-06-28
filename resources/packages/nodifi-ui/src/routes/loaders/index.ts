@@ -1,3 +1,4 @@
+export * from './AssetsAndLiabilitiesLoader.loader';
 export * from './CreditPapersLoader.loader';
 export * from './DiscoveryLoader.loader';
 export * from './FeasibilityLoader.loader';
