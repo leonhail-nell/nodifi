@@ -19,4 +19,9 @@ resource "helm_release" "onepassword_operator" {
     name  = "operator.token.value"
     value = var.onepassword_operator_token
   }
+
+  set {
+    name = "operator.pollingInterval"
+    value = "120"
+  }
 }
