@@ -468,14 +468,4 @@ class User extends Authenticatable implements LodataReadonly
     {
         return $this->hasRole(RoleName::GroupAppManager);
     }
-
-    public function isTwoFactorEnabled(): bool
-    {
-        return filled($this->two_factor_secret);
-    }
-
-    public function isTwoFactorConfirmed(): bool
-    {
-        return $this->isTwoFactorEnabled() && boolval($this->two_factor_confirmed);
-    }
 }

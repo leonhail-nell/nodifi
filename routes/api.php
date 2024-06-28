@@ -35,8 +35,6 @@ use App\Http\Controllers\Api\Widget\SubmitController;
 use App\Http\Controllers\Api\WisrPartnerController;
 use App\Http\Controllers\ApiDocsController;
 use App\Http\Controllers\ApplicationsController;
-use App\Http\Controllers\Auth\ConfirmTwoFactorAuthenticationController;
-use App\Http\Controllers\Auth\DisableTwoFactorAuthenticationController;
 use App\Http\Controllers\BidPdfSignController;
 use App\Http\Controllers\BoxController;
 use App\Http\Controllers\CreditProposalDisclosureController;
@@ -58,9 +56,6 @@ use App\Http\Middleware\InitializeTenancyByWidgetSecret;
 use App\Http\Middleware\PreventAccessFromTenantDomains;
 use CloudCreativity\LaravelJsonApi\Facades\JsonApi;
 use Illuminate\Support\Facades\Route;
-use Laravel\Fortify\Http\Controllers\RecoveryCodeController;
-use Laravel\Fortify\Http\Controllers\TwoFactorAuthenticationController;
-use Laravel\Fortify\Http\Controllers\TwoFactorQrCodeController;
 use Spatie\Csp\AddCspHeaders;
 use Spatie\Health\Http\Controllers\SimpleHealthCheckController;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
@@ -117,12 +112,6 @@ Route::middleware([
         // Proxies
         Route::middleware(['auth.token', 'auth.guest:api', 'nodifi.services', 'request.identify'])->group(function () {
             Route::get('box-token', [BoxController::class, 'token'])->name('box-token');
-
-            Route::post('two-factor-enable', [TwoFactorAuthenticationController::class, 'store'])->name('api.v1.2fa.enable');
-            Route::delete('two-factor-disable', DisableTwoFactorAuthenticationController::class)->name('api.v1.2fa.disable');
-            Route::post('two-factor-confirm', ConfirmTwoFactorAuthenticationController::class)->name('api.v1.2fa.confirm');
-            Route::get('two-factor-qr-code', [TwoFactorQrCodeController::class, 'show'])->name('api.v1.2fa.qr-code');
-            Route::get('two-factor-recovery-codes', [RecoveryCodeController::class, 'index'])->name('api.v1.2fa.recovery-codes');
 
             Route::prefix('run')->group(function () {
                 // These endpoints are proxied through to the Lightning platform API

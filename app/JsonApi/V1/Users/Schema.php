@@ -8,14 +8,6 @@ class Schema extends BaseSchema
 {
     protected $resourceType = 'users';
 
-    public function getAttributes($resource)
-    {
-        return array_merge(parent::getAttributes($resource), [
-            'is-two-factor-enabled' => $resource->isTwoFactorEnabled(),
-            'is-two-factor-confirmed' => $resource->isTwoFactorConfirmed(),
-        ]);
-    }
-
     public function getRelationships($resource, $isPrimary, array $includeRelationships)
     {
         return $this->formatRelationships($resource, [
