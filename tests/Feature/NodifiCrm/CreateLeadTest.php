@@ -58,7 +58,7 @@ it('pushes a lead into salesforce', function () {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
                 'OwnerId' => '0059200000B4ZbxAAF',
             ],
@@ -81,7 +81,6 @@ it('pushes a lead into salesforce', function () {
 
     $application = Application::factory()->create([
         'id' => '885042140821524480',
-        'guid' => '5f16935a-62df-471c-b492-01c5d3203c28',
         'owner_user_id' => $owner->id,
     ]);
 
@@ -136,7 +135,7 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
                 'IndividualLastName__c' => 'Ruecker',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'NodifiApplicationExternalID__c' => '885042140821524480',
                 'LeadSource' => 'Referral - Private Introducer',
             ],
         ])->once();
@@ -155,7 +154,6 @@ it('pushes a lead with no found owner user from SF', function (array $query) {
 
     $application = Application::factory()->create([
         'id' => '885042140821524480',
-        'guid' => '5f16935a-62df-471c-b492-01c5d3203c28',
         'owner_user_id' => $owner->id,
     ]);
 

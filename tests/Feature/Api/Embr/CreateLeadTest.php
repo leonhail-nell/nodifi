@@ -10,7 +10,6 @@ use App\Nodifi\Enum\Values\ApplicationType;
 use App\Nodifi\Enum\Values\Form;
 use App\Nodifi\Enum\Values\LoanType;
 use App\User;
-use Illuminate\Support\Str;
 use Tests\Concerns\AuthenticatesApiUsers;
 use Tests\Concerns\MocksForrest;
 use Tests\Concerns\MocksSnowflakes;
@@ -82,8 +81,6 @@ it('can create a lead', function () {
         'id' => '135168',
     ]);
 
-    Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
-
     test()->mockForrest(function ($mock) use ($user) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '135168'")->andReturn([
             'totalSize' => 1,
@@ -116,7 +113,7 @@ it('can create a lead', function () {
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
                 'OwnerId' => '0059200000B4ZbxAAF',
             ],
@@ -183,16 +180,12 @@ NOTES,
         'status' => ApplicationStatus::draft()->value,
         'stage' => ApplicationStage::new()->value,
     ]);
-
-    Str::createUuidsNormally();
 });
 
 it('can create a lead with owner user not found in SF', function (array $query) {
     $user = User::factory()->hasAttached(Group::factory()->canOwnApplications()->nodifiCrm())->create([
         'id' => '885043203943370752',
     ]);
-
-    Str::createUuidsUsing(fn () => '5f16935a-62df-471c-b492-01c5d3203c28');
 
     test()->mockForrest(function ($mock) use ($query) {
         $mock->shouldReceive('query')->with("SELECT Id FROM User WHERE NodifiUserId__c = '885043203943370752'")->andReturn($query)->once();
@@ -214,7 +207,7 @@ it('can create a lead with owner user not found in SF', function (array $query) 
                 'IndividualLastName__c' => 'Ventura',
                 'IndividualMobilePhone__c' => '0400000000',
                 'LeadType__c' => 'Individual',
-                'NodifiApplicationExternalID__c' => '5f16935a-62df-471c-b492-01c5d3203c28',
+                'NodifiApplicationExternalID__c' => '135171',
                 'LeadSource' => 'Purchased',
             ],
         ])->once();
@@ -276,8 +269,6 @@ NOTES,
         'status' => ApplicationStatus::draft()->value,
         'stage' => ApplicationStage::new()->value,
     ]);
-
-    Str::createUuidsNormally();
 })->with([
     'No users found' => [
         [
