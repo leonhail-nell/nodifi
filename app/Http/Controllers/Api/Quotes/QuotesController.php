@@ -120,7 +120,7 @@ class QuotesController extends Controller
             termCurrentEmployment: Date::parse($request->termCurrentEmployment),
             creditHistory: $request->creditStatus ? CreditStatus::from($request->creditStatus) : null,
             propertyOwner: $request->propertyOwner,
-            previousBankrupt: $request->previousBankrupt,
+            previousBankrupt: $request->previouslyBankrupt,
             vehiclePurchasePrice: $request->purchasePrice,
             deposit: $request->deposit,
             payoutAmount: $request->payoutAmount,

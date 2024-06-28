@@ -23,7 +23,7 @@
     "residentialStatus": "Boarder",
     "propertyOwner": false,
     "creditDefaults": "No Infringements",
-    "previousBankrupt": null,
+    "previousBankrupt": false,
     "creditScore": "",
     "requestedBrokerFee": "0",
     "customerRateReduction": "0",

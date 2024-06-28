@@ -16,6 +16,7 @@ use App\Nodifi\Enum\Values\SaleType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\Log;
 
 class RunQuote
 {
@@ -58,7 +59,7 @@ class RunQuote
             'nvic' => $request->nvic(),
             'payment_terms' => $request->paymentTerms()->value,
             'payout_amount' => $request->payoutAmount(),
-            'previous_bankrupt' => filled($request->previouslyBankrupt()) ? YesNo::fromBooleanValue($request->previouslyBankrupt())?->value : null,
+            'previous_bankrupt' => filled($request->previouslyBankrupt()) ? YesNo::fromBooleanValue($request->previouslyBankrupt())?->value : YesNo::No->value,
             'brokerage_amount' => $request->brokerageMethod()?->value === BrokerageMethod::Percentage?->value
                 ? floatval(bcmul(bcdiv((string) $request->vehiclePurchasePrice(), '100'), (string) $request->brokerageAmount()))
                 : $request->brokerageAmount(),
@@ -98,6 +99,8 @@ class RunQuote
             'electric_vehicle' => $request->electricVehicle()?->value,
             'use_defaults' => 'No',
         ]);
+
+        Log::info('Payload: '.json_encode($request->toArray(), JSON_PRETTY_PRINT));
 
         $response = $this->proxy->run($request);
 

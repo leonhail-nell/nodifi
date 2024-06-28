@@ -87,7 +87,7 @@ class EditQuote
             'employment_type' => $employmentType?->value,
             'credit_history' => $creditHistory?->value,
             'property_owner' => is_bool($propertyOwner) ? YesNo::fromBooleanValue($propertyOwner)->value : null,
-            'previous_bankrupt' => is_bool($previousBankrupt) ? YesNo::fromBooleanValue($previousBankrupt)->value : null,
+            'previous_bankrupt' => is_bool($previousBankrupt) ? YesNo::fromBooleanValue($previousBankrupt)->value : YesNo::No->value,
             'vehicle_purchase_price' => $vehiclePurchasePrice,
             'deposit' => $deposit,
             'payout_amount' => $payoutAmount,

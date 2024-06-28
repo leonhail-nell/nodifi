@@ -67,7 +67,7 @@ class GenerateQuotePDF
             'nod-asset-flexi-commercial' => 'Flexi Commercial',
             'nod-asset-selfco-leasing' => 'Selfco Leasing',
             'nod-asset-finance-one-commercial' => 'Finance One',
-            'nod-asset-plenti-auto-mortgage' => 'Plenti',
+            'nod-asset-plenti-auto-mortgage' => 'Plenti Auto Mortgage',
             'api-money-place' => 'Money Place',
             'api-secured-money-3' => 'Money 3',
             'api-finance-one' => 'Finance Once',
