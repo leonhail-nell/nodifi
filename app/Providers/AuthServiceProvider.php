@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Auth\MyCrmGuard;
 use App\Enums\ClientApi\Scope;
+use App\Observers\TokenObserver;
 use App\Policies\TenantPolicy;
 use App\Policies\UserPolicy;
 use App\Tenant;
@@ -12,6 +13,7 @@ use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvid
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passport\Passport;
+use Laravel\Passport\Token;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
@@ -38,6 +40,9 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Observe token creation to add two factor authentication checks.
+        Token::observe(TokenObserver::class);
+
         // Laravel Passport
         Passport::loadKeysFrom(storage_path('/'));
 
