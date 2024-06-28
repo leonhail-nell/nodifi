@@ -73,7 +73,7 @@ RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     rm wkhtmltox_0.12.6.1-3.bookworm_amd64.deb && \
     a2enmod rewrite headers && \
     docker-php-ext-install bcmath opcache pdo_mysql zip pcntl gd soap intl && \
-    npm install -g puppeteer-core@v21.11.0 && \
+    PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install -g puppeteer@v21.11.0 && \
     curl -LO https://github.com/DataDog/dd-trace-php/releases/latest/download/datadog-setup.php && \
     php datadog-setup.php --php-bin=all && \
     rm datadog-setup.php && \
