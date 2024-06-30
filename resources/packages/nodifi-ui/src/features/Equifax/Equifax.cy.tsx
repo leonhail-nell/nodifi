@@ -191,7 +191,7 @@ describe('Equifax', () => {
     cy.get('input[name="numberType"]')
       .click()
       .then(() => {
-        cy.contains('MotorVehicleManufacturersNumber').click();
+        cy.contains('Motor Vehicle Manufacturers Number').click();
       });
     cy.get('input[name="searchTerm"]').type('201110200000613');
 

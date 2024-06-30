@@ -12,7 +12,7 @@ import {
 import { useEquifaxGetPPSRDetails, useEquifaxRunPPSRSearch } from '@/hooks';
 import { EquifaxPPSRSearchSchema, EquifaxPPSRSearchSchemaType } from '@/schemas';
 import { EquifaxRequestErrorType } from '@/types';
-import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod } from '@/types/enums';
+import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -29,13 +29,14 @@ export const EquifaxNewPPSRReportPage = () => {
     defaultValues: {
       searchMethod: EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: EquifaxEnumsCollateralClass.MotorVehicle,
+      numberType: EquifaxEnumsSerialNumberType.Vin,
       validateVIN: false,
     },
     mode: 'onSubmit',
     values: {
       searchMethod: reportData?.formRequest.searchMethod ?? EquifaxEnumsSearchMethod.SerialNumber,
       collateralClass: reportData?.formRequest.collateralClass ?? EquifaxEnumsCollateralClass.MotorVehicle,
-      numberType: reportData?.formRequest.numberType ?? '',
+      numberType: reportData?.formRequest.numberType ?? EquifaxEnumsSerialNumberType.Vin,
       validateVIN: !!reportData?.formRequest.validateVIN,
       searchTerm: reportData?.formRequest.searchTerm ?? '',
     },

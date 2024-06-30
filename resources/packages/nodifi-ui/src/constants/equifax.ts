@@ -185,121 +185,124 @@ export const EquifaxPPSRSearchMethodOptions = [
 export const EquifaxEnumsCollateralClassOptions = [
   { label: 'Account', value: EquifaxEnumsCollateralClass.Account },
   { label: 'Airframe', value: EquifaxEnumsCollateralClass.Airframe },
-  { label: 'AircraftEngine', value: EquifaxEnumsCollateralClass.AircraftEngine },
+  { label: 'Aircraft Engine', value: EquifaxEnumsCollateralClass.AircraftEngine },
   { label: 'Agriculture', value: EquifaxEnumsCollateralClass.Agriculture },
-  { label: 'AllPapNoExcept', value: EquifaxEnumsCollateralClass.AllPapNoExcept },
-  { label: 'AllPapWithExcept', value: EquifaxEnumsCollateralClass.AllPapWithExcept },
-  { label: 'ChattelPaper', value: EquifaxEnumsCollateralClass.ChattelPaper },
-  { label: 'CircuitLayout', value: EquifaxEnumsCollateralClass.CircuitLayout },
+  { label: 'All Pap No Except', value: EquifaxEnumsCollateralClass.AllPapNoExcept },
+  { label: 'All Pap With Except', value: EquifaxEnumsCollateralClass.AllPapWithExcept },
+  { label: 'Chattel Paper', value: EquifaxEnumsCollateralClass.ChattelPaper },
+  { label: 'Circuit Layout', value: EquifaxEnumsCollateralClass.CircuitLayout },
   { label: 'Copyright', value: EquifaxEnumsCollateralClass.Copyright },
   { label: 'Crops', value: EquifaxEnumsCollateralClass.Crops },
   { label: 'Currency', value: EquifaxEnumsCollateralClass.Currency },
   { label: 'Design', value: EquifaxEnumsCollateralClass.Design },
-  { label: 'DocumentOfTitle', value: EquifaxEnumsCollateralClass.DocumentOfTitle },
-  { label: 'FinancialProperty', value: EquifaxEnumsCollateralClass.FinancialProperty },
-  { label: 'GeneralIntangible', value: EquifaxEnumsCollateralClass.GeneralIntangible },
+  { label: 'Document Of Title', value: EquifaxEnumsCollateralClass.DocumentOfTitle },
+  { label: 'Financial Property', value: EquifaxEnumsCollateralClass.FinancialProperty },
+  { label: 'General Intangible', value: EquifaxEnumsCollateralClass.GeneralIntangible },
   { label: 'Helicopter', value: EquifaxEnumsCollateralClass.Helicopter },
-  { label: 'IntangibleProperty', value: EquifaxEnumsCollateralClass.IntangibleProperty },
-  { label: 'IntellectualProperty', value: EquifaxEnumsCollateralClass.IntellectualProperty },
-  { label: 'IntermediatedSecurity', value: EquifaxEnumsCollateralClass.IntermediatedSecurity },
-  { label: 'InvestmentInstrument', value: EquifaxEnumsCollateralClass.InvestmentInstrument },
+  { label: 'Intangible Property', value: EquifaxEnumsCollateralClass.IntangibleProperty },
+  { label: 'Intellectual Property', value: EquifaxEnumsCollateralClass.IntellectualProperty },
+  { label: 'Intermediated Security', value: EquifaxEnumsCollateralClass.IntermediatedSecurity },
+  { label: 'Investment Instrument', value: EquifaxEnumsCollateralClass.InvestmentInstrument },
   { label: 'Livestock', value: EquifaxEnumsCollateralClass.Livestock },
-  { label: 'MotorVehicle', value: EquifaxEnumsCollateralClass.MotorVehicle },
-  { label: 'NegotiableInstrument', value: EquifaxEnumsCollateralClass.NegotiableInstrument },
-  { label: 'OtherGoods', value: EquifaxEnumsCollateralClass.OtherGoods },
+  { label: 'Motor Vehicle', value: EquifaxEnumsCollateralClass.MotorVehicle },
+  { label: 'Negotiable Instrument', value: EquifaxEnumsCollateralClass.NegotiableInstrument },
+  { label: 'Other Goods', value: EquifaxEnumsCollateralClass.OtherGoods },
   { label: 'Patent', value: EquifaxEnumsCollateralClass.Patent },
-  { label: 'PlantBreedersRight', value: EquifaxEnumsCollateralClass.PlantBreedersRight },
-  { label: 'SmallAircraft', value: EquifaxEnumsCollateralClass.SmallAircraft },
+  { label: 'Plant Breeders Right', value: EquifaxEnumsCollateralClass.PlantBreedersRight },
+  { label: 'Small Aircraft', value: EquifaxEnumsCollateralClass.SmallAircraft },
   { label: 'TradeMark', value: EquifaxEnumsCollateralClass.TradeMark },
   { label: 'Unsupported', value: EquifaxEnumsCollateralClass.Unsupported },
   { label: 'Watercraft', value: EquifaxEnumsCollateralClass.Watercraft },
 ];
 
 export const EquifaxEnumsSerialNumberTypeOptions = [
-  { label: 'AircraftEngineManufacturersNumber', value: EquifaxEnumsSerialNumberType.AircraftEngineManufacturersNumber },
   {
-    label: 'AircraftNationalityCodeAndRegistrationMark',
+    label: 'Aircraft Engine Manufacturers Number',
+    value: EquifaxEnumsSerialNumberType.AircraftEngineManufacturersNumber,
+  },
+  {
+    label: 'Aircraft Nationality Code And Registration Mark',
     value: EquifaxEnumsSerialNumberType.AircraftNationalityCodeAndRegistrationMark,
   },
-  { label: 'AirframeManufacturersNumber', value: EquifaxEnumsSerialNumberType.AirframeManufacturersNumber },
-  { label: 'ChassisNumber', value: EquifaxEnumsSerialNumberType.ChassisNumber },
-  { label: 'DesignNumber', value: EquifaxEnumsSerialNumberType.DesignNumber },
-  { label: 'HelicopterManufacturersNumber', value: EquifaxEnumsSerialNumberType.HelicopterManufacturersNumber },
+  { label: 'Airframe Manufacturers Number', value: EquifaxEnumsSerialNumberType.AirframeManufacturersNumber },
+  { label: 'Chassis Number', value: EquifaxEnumsSerialNumberType.ChassisNumber },
+  { label: 'Design Number', value: EquifaxEnumsSerialNumberType.DesignNumber },
+  { label: 'Helicopter Manufacturers Number', value: EquifaxEnumsSerialNumberType.HelicopterManufacturersNumber },
   { label: 'Hin', value: EquifaxEnumsSerialNumberType.Hin },
-  { label: 'MotorVehicleManufacturersNumber', value: EquifaxEnumsSerialNumberType.MotorVehicleManufacturersNumber },
-  { label: 'OfficialNumber', value: EquifaxEnumsSerialNumberType.OfficialNumber },
-  { label: 'PatentNumber', value: EquifaxEnumsSerialNumberType.PatentNumber },
-  { label: 'PlantBreedersRightNumber', value: EquifaxEnumsSerialNumberType.PlantBreedersRightNumber },
-  { label: 'TradeMarkNumber', value: EquifaxEnumsSerialNumberType.TradeMarkNumber },
+  { label: 'Motor Vehicle Manufacturers Number', value: EquifaxEnumsSerialNumberType.MotorVehicleManufacturersNumber },
+  { label: 'Official Number', value: EquifaxEnumsSerialNumberType.OfficialNumber },
+  { label: 'Patent Number', value: EquifaxEnumsSerialNumberType.PatentNumber },
+  { label: 'Plant Breeders Right Number', value: EquifaxEnumsSerialNumberType.PlantBreedersRightNumber },
+  { label: 'Trade Mark Number', value: EquifaxEnumsSerialNumberType.TradeMarkNumber },
   { label: 'Unsupported', value: EquifaxEnumsSerialNumberType.Unsupported },
-  { label: 'UnknownMotorVehicleIdentifier', value: EquifaxEnumsSerialNumberType.UnknownMotorVehicleIdentifier },
+  { label: 'Unknown Motor Vehicle Identifier', value: EquifaxEnumsSerialNumberType.UnknownMotorVehicleIdentifier },
   { label: 'Vin', value: EquifaxEnumsSerialNumberType.Vin },
 ];
 
 export const EquifaxCollateralClassMotorVehicleOptions = [
   {
-    label: EquifaxEnumsSerialNumberType.Vin,
+    label: 'Vin',
     value: EquifaxEnumsSerialNumberType.Vin,
   },
   {
-    label: EquifaxEnumsSerialNumberType.ChassisNumber,
+    label: 'Chassis Number',
     value: EquifaxEnumsSerialNumberType.ChassisNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.MotorVehicleManufacturersNumber,
+    label: 'Motor Vehicle Manufacturers Number',
     value: EquifaxEnumsSerialNumberType.MotorVehicleManufacturersNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.UnknownMotorVehicleIdentifier,
+    label: 'Unknown Motor Vehicle Identifier',
     value: EquifaxEnumsSerialNumberType.UnknownMotorVehicleIdentifier,
   },
 ];
 
 export const EquifaxCollateralClassWatercraftOptions = [
   {
-    label: EquifaxEnumsSerialNumberType.Hin,
+    label: 'Hin',
     value: EquifaxEnumsSerialNumberType.Hin,
   },
   {
-    label: EquifaxEnumsSerialNumberType.OfficialNumber,
+    label: 'Official Number',
     value: EquifaxEnumsSerialNumberType.OfficialNumber,
   },
 ];
 
 export const EquifaxCollateralClassAircraftOptions = [
   {
-    label: EquifaxEnumsSerialNumberType.AircraftEngineManufacturersNumber,
+    label: 'Aircraft Engine Manufacturers Number',
     value: EquifaxEnumsSerialNumberType.AircraftEngineManufacturersNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.AirframeManufacturersNumber,
+    label: 'Airframe Manufacturers Number',
     value: EquifaxEnumsSerialNumberType.AirframeManufacturersNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.HelicopterManufacturersNumber,
+    label: 'Helicopter Manufacturers Number',
     value: EquifaxEnumsSerialNumberType.HelicopterManufacturersNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.AircraftNationalityCodeAndRegistrationMark,
+    label: 'Aircraft Nationality Code And Registration Mark',
     value: EquifaxEnumsSerialNumberType.AircraftNationalityCodeAndRegistrationMark,
   },
 ];
 
 export const EquifaxCollateralClassIntellectualPropertyOptions = [
   {
-    label: EquifaxEnumsSerialNumberType.PatentNumber,
+    label: 'Patent Number',
     value: EquifaxEnumsSerialNumberType.PatentNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.TradeMarkNumber,
+    label: 'Trade Mark Number',
     value: EquifaxEnumsSerialNumberType.TradeMarkNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.DesignNumber,
+    label: 'Design Number',
     value: EquifaxEnumsSerialNumberType.DesignNumber,
   },
   {
-    label: EquifaxEnumsSerialNumberType.PlantBreedersRightNumber,
+    label: 'Plant Breeders Right Number',
     value: EquifaxEnumsSerialNumberType.PlantBreedersRightNumber,
   },
 ];

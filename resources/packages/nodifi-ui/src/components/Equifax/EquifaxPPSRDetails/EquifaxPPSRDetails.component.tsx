@@ -1,6 +1,7 @@
 import { KeyValue, LayoutGrid, LayoutGridItem, PdfEmbed } from '@/components';
 import { EQUIFAX_PPSR_SEARCH_CERTIFICATE, EquifaxPPSRDetailsTabs } from '@/constants';
 import { PpsrAttachmentsType } from '@/types';
+import { pascalToSentence } from '@/utils';
 import { TabContext, TabList, TabPanel } from '@mui/lab';
 import { Alert, AlertTitle, Stack, Tab, Typography } from '@mui/material';
 import { useMemo, useState } from 'react';
@@ -33,6 +34,11 @@ export const EquifaxPPSRDetails = ({
     [registrations]
   );
 
+  const registrationNumbers = useMemo(
+    () => registrations.filter((registration) => !!registration.registrationNumber),
+    [registrations]
+  );
+
   return (
     <Stack>
       <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 3 }} mb={1}>
@@ -45,16 +51,25 @@ export const EquifaxPPSRDetails = ({
         <LayoutGridItem breakPoints={{ xs: 12 }} mb={1}>
           <Typography variant="h4">Search Summary</Typography>
         </LayoutGridItem>
-        <KeyValue keyText={'Collateral Class'} valueText={collateralClass} />
-        <KeyValue keyText={'Serial Number Type'} valueText={`${numberType} ${validateVIN ? '(Validated)' : ''}`} />
+        <KeyValue keyText={'Collateral Class'} valueText={pascalToSentence(collateralClass)} />
+        <KeyValue
+          keyText={'Serial Number Type'}
+          valueText={`${pascalToSentence(numberType ?? '')} ${validateVIN ? '(Validated)' : ''}`}
+        />
         <KeyValue keyText={'Serial Number'} valueText={searchTerm} />
       </LayoutGrid>
 
       <Stack mb={2}>
         <Typography color="text.secondary">Registration Number</Typography>
-        {registrations.map((registration) => (
-          <Typography variant="body2">{registration.registrationNumber}</Typography>
-        ))}
+        {registrationNumbers.length ? (
+          registrationNumbers.map((registration) => (
+            <Typography variant="body2" key={registration.registrationNumber}>
+              {registration.registrationNumber}
+            </Typography>
+          ))
+        ) : (
+          <Typography variant="body2">None Found</Typography>
+        )}
       </Stack>
 
       {searchCertificate?.restrictionDetail && (
