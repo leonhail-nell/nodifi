@@ -69,7 +69,7 @@ if (! function_exists('getCurrentTenant')) {
 if (! function_exists('getCurrentTenantSubDomain')) {
     function getCurrentTenantSubDomain(): ?string
     {
-        return Arr::first(explode('.', tenant()->domains->first()?->domain ?: ''));
+        return Arr::first(explode('.', tenant()->domains->first()?->domain ?: '')) ?: 'app';
     }
 }
 

@@ -291,6 +291,18 @@ class GlobalHelpersTest extends TenantedTestCase
             [],
         ], array_of_strings(['string', []]));
     }
+
+    /** @test */
+    public function it_handles_no_linked_domains_when_resolving_subdomain()
+    {
+        $this->assertSame('nodifi', getCurrentTenantSubdomain());
+
+        tenant()->domains->each->delete();
+
+        tenant()->refresh();
+
+        $this->assertSame('app', getCurrentTenantSubdomain());
+    }
 }
 
 class ValueObject
