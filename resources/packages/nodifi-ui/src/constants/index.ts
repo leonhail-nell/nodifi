@@ -2,6 +2,7 @@ export * from './YTDPayCalculator';
 export * from './abn';
 export * from './accountSettings';
 export * from './applicationOwner';
+export * from './assetFinanceExchange';
 export * from './assetsAndLiabilities';
 export * from './businessActivityStatement';
 export * from './commercialLending';

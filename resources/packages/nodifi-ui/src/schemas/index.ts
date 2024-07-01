@@ -54,6 +54,7 @@ export * from './IntegrationSettings.schema';
 export * from './LendersBanking.schema';
 export * from './LoanRequirementsForm.schema';
 export * from './LoginForm.schema';
+export * from './NewReferralForm.schema';
 export * from './Party.schema';
 export * from './PasswordResetForm.schema';
 export * from './PeopleDetails.schema';

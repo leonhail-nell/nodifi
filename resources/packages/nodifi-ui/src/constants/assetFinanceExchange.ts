@@ -1,0 +1,209 @@
+import { NodifiEnumKindsPurchase, NodifiEnumValuesLoanType } from '@/types/enums';
+import { t } from 'i18next';
+import '../i18n';
+
+export const CommercialLoanTypeOptions = [
+  {
+    category: NodifiEnumValuesLoanType.Unsecured,
+    label: NodifiEnumValuesLoanType.Unsecured,
+    value: NodifiEnumValuesLoanType.Unsecured,
+  },
+  {
+    category: NodifiEnumKindsPurchase.MotorVehicle,
+    label: t(NodifiEnumKindsPurchase.MotorVehicle, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MotorVehicle,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.BoatMoared, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.BoatMoared,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.Jetski, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Jetski,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.CamperTrailer, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.CamperTrailer,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.HorseFloat, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.HorseFloat,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.LightTrailer, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.LightTrailer,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.Caravan, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Caravan,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.MotorbikeRoadRegistered, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.Motorhome, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Motorhome,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.TrailBikeUnregistered, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.TrailBikeUnregistered,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.MarineEngine, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MarineEngine,
+  },
+  {
+    category: NodifiEnumKindsPurchase.AgriculturalMachinery,
+    label: t(NodifiEnumKindsPurchase.AgriculturalMachinery, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.AgriculturalMachinery,
+  },
+  {
+    category: NodifiEnumKindsPurchase.HeavyVehicles,
+    label: t(NodifiEnumKindsPurchase.Bus, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Bus,
+  },
+  {
+    category: NodifiEnumKindsPurchase.HeavyVehicles,
+    label: t(NodifiEnumKindsPurchase.PrimeMover, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.PrimeMover,
+  },
+  {
+    category: NodifiEnumKindsPurchase.HeavyVehicles,
+    label: t(NodifiEnumKindsPurchase.TrailerTruck, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.TrailerTruck,
+  },
+  {
+    category: NodifiEnumKindsPurchase.HeavyVehicles,
+    label: t(NodifiEnumKindsPurchase.Crane, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Crane,
+  },
+  {
+    category: NodifiEnumKindsPurchase.HeavyVehicles,
+    label: t(NodifiEnumKindsPurchase.RigidTruck45t, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.RigidTruck45t,
+  },
+  {
+    category: NodifiEnumKindsPurchase.YellowGoods,
+    label: t(NodifiEnumKindsPurchase.YellowGoods, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.YellowGoods,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.ComputerHardware, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.ComputerHardware,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MaterialHandlingForkLiftsEtc,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.OfficeEquipmentCopiersEtc,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.POSSystems, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.POSSystems,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.IndustrialPlantLathesEtc, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.IndustrialPlantLathesEtc,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.MedicalEquipment, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MedicalEquipment,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.SolarEquipment, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.SolarEquipment,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.OtherNotListed, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.OtherNotListed,
+  },
+];
+
+export const ConsumerLoanTypeOptions = [
+  {
+    category: NodifiEnumValuesLoanType.Unsecured,
+    label: NodifiEnumValuesLoanType.Unsecured,
+    value: NodifiEnumValuesLoanType.Unsecured,
+  },
+  {
+    category: NodifiEnumKindsPurchase.MotorVehicle,
+    label: t(NodifiEnumKindsPurchase.MotorVehicle, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MotorVehicle,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.BoatMoared, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.BoatMoared,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.Jetski, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Jetski,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.CamperTrailer, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.CamperTrailer,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.HorseFloat, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.HorseFloat,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.LightTrailer, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.LightTrailer,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.Caravan, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Caravan,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.MotorbikeRoadRegistered, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MotorbikeRoadRegistered,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.Motorhome, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.Motorhome,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.TrailBikeUnregistered, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.TrailBikeUnregistered,
+  },
+  {
+    category: NodifiEnumKindsPurchase.LeisureGoods,
+    label: t(NodifiEnumKindsPurchase.MarineEngine, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.MarineEngine,
+  },
+  {
+    category: NodifiEnumKindsPurchase.OtherEquipment,
+    label: t(NodifiEnumKindsPurchase.OtherNotListed, { ns: 'kinds' }),
+    value: NodifiEnumKindsPurchase.OtherNotListed,
+  },
+];

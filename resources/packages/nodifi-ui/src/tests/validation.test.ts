@@ -1,5 +1,9 @@
 import { isNonFutureDate, isValidABN, isValidACN, isValidAustralianPhoneNumber, isValidVIN } from '@/utils';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+beforeAll(() => {
+  vi.setSystemTime(new Date(2020, 0, 1));
+});
 
 describe('isValidAustralianPhoneNumber function', () => {
   it('should check if number is a valid AU phone number', () => {
@@ -14,7 +18,7 @@ describe('isValidAustralianPhoneNumber function', () => {
   });
 
   it('should check if date is non future date', () => {
-    expect(isNonFutureDate(new Date(2021, 6, 1))).toBe(true);
+    expect(isNonFutureDate(new Date(2000, 6, 1))).toBe(true);
     expect(isNonFutureDate(new Date(2024, 6, 1))).toBe(false);
   });
 
