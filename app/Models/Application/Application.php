@@ -46,9 +46,10 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
- * @property-read string|null $sms_sender
  * @property \App\Nodifi\Enum\Values\ApplicationType|null $type
  * @property-read \App\Enums\ReferralType $referral_type
+ * @property-read \App\User|null $loan_writer
+ * @property-read string|null $sms_sender
  */
 #[ObservedBy(ApplicationObserver::class)]
 class Application extends Model
@@ -1347,5 +1348,12 @@ class Application extends Model
     public function referredBy(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    protected function loanWriter(): Attribute
+    {
+        return new Attribute(
+            get: fn () => $this->creditOfficer ?: $this->owner
+        );
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models\Salesforce;
 
 use App\Nodifi\Concerns\Makeable;
+use Illuminate\Support\Facades\Date;
 
 abstract class Model
 {
@@ -19,13 +20,20 @@ abstract class Model
     public static function find(string $id): ?static
     {
         $table = static::$table;
-        $data = app('forrest.levin')->sobjects("{$table}/{$id}");
+        $objectKey = "{$table}/{$id}";
+        $cacheKey = 'sf.levin.'.$objectKey;
+
+        $data = cache()->remember(
+            $cacheKey,
+            Date::now()->addDay(),
+            fn () => app('forrest.levin')->sobjects($objectKey)
+        );
 
         if (! $data) {
             return null;
         }
 
-        return new static($data);
+        return new static((array) $data);
     }
 
     public function __get(string $name)

@@ -11,8 +11,6 @@ use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
 use App\Jobs\Concerns\TagsJobs;
 use App\Models\Application as Models;
-use App\Models\Salesforce\Partner;
-use App\Models\Salesforce\Relationship;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -25,10 +23,6 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
     private readonly Models\Application $application;
-
-    private ?Partner $partner;
-
-    private ?Relationship $relationship;
 
     private readonly ?Models\PrivacyDisclosure $privacyDisclosure;
 
