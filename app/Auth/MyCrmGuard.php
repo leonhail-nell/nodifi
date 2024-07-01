@@ -12,13 +12,20 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\HttpFactory;
 use Illuminate\Auth\GuardHelpers;
 use Illuminate\Contracts\Auth\Guard;
+use Illuminate\Support\Facades\App;
 
 class MyCrmGuard implements Guard
 {
     use GuardHelpers;
 
+    private Client $client;
+
+    private HttpFactory $factory;
+
     public function __construct(private string $token)
     {
+        $this->client = App::make(Client::class);
+        $this->factory = App::make(HttpFactory::class);
     }
 
     public function user()
@@ -46,8 +53,8 @@ class MyCrmGuard implements Guard
 
         $keySet = new CachedKeySet(
             $jwksUrl,
-            app(Client::class),
-            app(HttpFactory::class),
+            $this->client,
+            $this->factory,
             app('cache.psr6'),
             null,
             true
