@@ -16,11 +16,11 @@ class CreditGuideAndQuote
     public function __invoke(Person $person): Documents\CreditGuideAndQuote
     {
         throw_if(
-            is_null($person->application->owner),
-            new RuntimeException("Application {$person->application->guid} has no owner.")
+            is_null($person->application->loan_writer),
+            new RuntimeException("Application {$person->application->guid} has loan writer..")
         );
 
-        $relationship = Relationship::findByNodifiUsername($person->application->owner->username);
+        $relationship = Relationship::findByNodifiUsername($person->application->loan_writer->username);
 
         throw_if(
             is_null($relationship),

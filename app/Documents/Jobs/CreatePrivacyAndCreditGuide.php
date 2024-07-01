@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Documents\Jobs;
 
 use App\Box\Box;
-use App\Documents\Actions\CreditGuideAndQuote as ActionsCreditGuideAndQuote;
+use App\Documents\Actions\CreditGuideAndQuote;
 use App\Documents\Actions\PrivacyForApplicant;
 use App\Documents\Documents;
 use App\Documents\Exceptions\DocumentGenerationFailed;
@@ -39,7 +39,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         Box $box,
         Documents $documents,
         PrivacyForApplicant $privacyForApplicant,
-        ActionsCreditGuideAndQuote $creditGuideAndQuote,
+        CreditGuideAndQuote $creditGuideAndQuote,
     ) {
         throw_if(
             is_null($this->privacyDisclosure),
