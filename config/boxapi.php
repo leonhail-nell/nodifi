@@ -12,7 +12,7 @@ return [
     'temp_folder_id' => ENV('BOX_TEMP_FOLDER_ID'),
 
     'public_key_id' => env('BOX_PUBLIC_KEY_ID'),
-    'private_key_file' => base_path().'/box_private_key.pem',
+    'private_key_file' => env('BOX_PRIVATE_KEY') ?: base_path().'/box_private_key.pem',
     'passphrase' => env('BOX_PASSPHRASE'),
 
     'url' => env('BOX_API_URL', 'https://api.box.com/2.0'),

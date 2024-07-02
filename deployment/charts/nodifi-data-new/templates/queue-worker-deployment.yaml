@@ -39,6 +39,10 @@ spec:
             - --max-time=3600
             - --max-jobs=100
             - -vvv
+          volumeMounts:
+            - name: secrets
+              mountPath: "/var/run/secrets/nodifi"
+              readOnly: true
           envFrom:
             - secretRef:
                 name: {{ .Chart.Name }}
@@ -67,3 +71,12 @@ spec:
               value: {{ .Values.nodifi.datadog.service | default "laravel" }}
             - name: DD_VERSION
               value: '{{ .Values.nodifi.datadog.version | default "latest" }}'
+      volumes:
+        - name: secrets
+          secret:
+            secretName: {{ .Chart.Name }}
+            items:
+              - key: WESTPAC_API_CERT_VALUE
+                path: westpac_api_cert.pem
+              - key: BOX_PRIVATE_KEY_VALUE
+                path: box_private_key.pem
