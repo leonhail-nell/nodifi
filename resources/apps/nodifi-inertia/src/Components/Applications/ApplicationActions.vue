@@ -37,8 +37,10 @@ const VALID_CREDIT_LICENSE = 'Valid credit license details';
 
 const statusMap = ref();
 const showInviteModal = ref(false);
+const sendingInvite = ref(false);
 const showStatusModal = ref(false);
 const showSendPrivacyModal = ref(false);
+const sendingPrivacy = ref(false);
 const showPrintApplicationModal = ref(false);
 const statusOptions = ref([
   { id: NodifiEnumValuesApplicationStatus.Draft, value: 'Draft' },
@@ -132,6 +134,7 @@ const ApplicationMoreActionsMap = ref([
 
 async function handleSubmit() {
   if (await v.value.$validate()) {
+    sendingInvite.value = true;
     useForm(form).submit(
       'put',
       route(ApplicationInertia.Invite, {
@@ -140,6 +143,7 @@ async function handleSubmit() {
       {
         onSuccess: () => {
           showInviteModal.value = false;
+          sendingInvite.value = false;
         },
       }
     );
@@ -163,6 +167,8 @@ async function handleStatusSubmit() {
 }
 
 async function handlePrivacySubmit() {
+  sendingPrivacy.value = true;
+
   const privacy = await sendPrivacyDisclosure(props.application.guid, selectedPersonId.value ?? '', {
     first_name: selectedPersonData?.value?.firstname,
     last_name: selectedPersonData?.value?.lastname,
@@ -180,6 +186,7 @@ async function handlePrivacySubmit() {
   });
 
   showSendPrivacyModal.value = false;
+  sendingPrivacy.value = false;
 }
 
 async function handlePrintApplication() {
@@ -302,8 +309,9 @@ onMounted(async () => {
     <template #footer>
       <div class="flex w-full items-center justify-end p-4 pb-6 pt-0">
         <Button class="!w-32" label="Cancel" outlined @click="() => (showInviteModal = false)" />
-        <Button class="!w-32" label="Submit" @click="handleSubmit" /></div
-    ></template>
+        <Button class="!w-32" label="Submit" @click="handleSubmit" :disabled="sendingInvite" :loading="sendingInvite" />
+      </div>
+    </template>
   </Dialog>
 
   <Dialog
@@ -331,7 +339,13 @@ onMounted(async () => {
       <Divider unstyled />
       <div class="flex w-full items-center justify-end p-4 pb-6 pt-0">
         <Button class="!w-32" label="Cancel" outlined @click="() => (showSendPrivacyModal = false)" />
-        <Button class="!w-32" label="Submit" @click="handlePrivacySubmit" />
+        <Button
+          class="!w-32"
+          label="Submit"
+          @click="handlePrivacySubmit"
+          :disabled="sendingPrivacy"
+          :loading="sendingPrivacy"
+        />
       </div>
     </template>
   </Dialog>
@@ -351,7 +365,8 @@ onMounted(async () => {
     <template #footer>
       <div class="flex w-full items-center justify-end p-4 pb-6 pt-0">
         <Button class="!w-32" label="Cancel" outlined @click="() => (showPrintApplicationModal = false)" />
-        <Button class="!w-32" label="Print" @click="handlePrintApplication" /></div
-    ></template>
+        <Button class="!w-32" label="Print" @click="handlePrintApplication" />
+      </div>
+    </template>
   </Dialog>
 </template>
