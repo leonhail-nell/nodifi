@@ -1,7 +1,7 @@
-FROM composer:2 as composer
+FROM composer:2 AS composer
 
 # This stage installs everything necessary to run the TypeScript transformer files
-FROM php:8.3-cli as php_types_build
+FROM php:8.3-cli AS php_types_build
 
 ARG NOVA_USERNAME
 ARG NOVA_LICENSE_KEY
@@ -21,7 +21,7 @@ RUN apt-get update && \
 
 # This stage installs and builds all the Javascript code after
 # copying the previously generated type files.
-FROM node:18 as node_build
+FROM node:18 AS node_build
 
 ARG NPM_TOKEN
 ARG VITE_S3_URL
@@ -52,7 +52,7 @@ RUN echo "//npm.pkg.github.com/:_authToken=${NPM_TOKEN}" > ~/.npmrc && \
 
 # This stage installs everything to run nodifi-data in production
 # including puppeteer and PHP extensions.
-FROM php:8.3-apache as production
+FROM php:8.3-apache AS production
 
 ARG APP_ENV=production
 ARG NOVA_USERNAME

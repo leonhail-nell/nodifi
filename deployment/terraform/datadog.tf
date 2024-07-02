@@ -81,11 +81,11 @@ resource "kubectl_manifest" "datadog_agent" {
                 },
                 {
                   "name"  = "DD_CONTAINER_INCLUDE"
-                  "value" = "kube_namespace:nodifi-data.*"
+                  "value" = "kube_namespace:nodifi-data.* kube_namespace:lightning-platform.*"
                 },
                 {
                   "name"  = "DD_APM_FILTER_TAGS_REJECT"
-                  "value" = "http.route:up"
+                  "value" = "http.route:up http.route:ping"
                 },
                 {
                   "name"  = "DD_LOGS_CONFIG_PROCESSING_RULES"
@@ -107,11 +107,11 @@ resource "kubectl_manifest" "datadog_agent" {
             },
             {
               "name"  = "DD_CONTAINER_INCLUDE"
-              "value" = "kube_namespace:nodifi-data.*"
+              "value" = "kube_namespace:nodifi-data.* kube_namespace:lightning-platform.*"
             },
             {
               "name"  = "DD_APM_FILTER_TAGS_REJECT"
-              "value" = "http.route:up"
+              "value" = "http.route:up http.route:ping"
             },
             {
               "name"  = "DD_LOGS_CONFIG_PROCESSING_RULES"
