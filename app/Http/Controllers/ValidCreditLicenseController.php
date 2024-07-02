@@ -20,7 +20,7 @@ class ValidCreditLicenseController extends Controller
         ValidateCreditLicenceDataInSalesforce $validate,
     ) {
         try {
-            $relationship = Relationship::findByNodifiUsername($application->owner->username);
+            $relationship = Relationship::forApplication($application);
             $partner = Partner::find($relationship->Partner__c);
 
             throw_if(

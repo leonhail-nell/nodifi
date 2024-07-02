@@ -8,6 +8,7 @@ use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Contracts\FamResource;
 use App\Models\Model;
 use App\Observers\Application\PrivacyDisclosureObserver;
+use App\User;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
@@ -41,6 +42,7 @@ class PrivacyDisclosure extends Model implements FamResource
         'id' => 'string',
         'application_id' => 'string',
         'person_id' => 'string',
+        'loan_writer_id' => 'string',
         'status' => PrivacyDisclosureStatus::class,
         'sent_at' => 'datetime',
         'signed_at' => 'datetime',
@@ -55,6 +57,11 @@ class PrivacyDisclosure extends Model implements FamResource
     public function recipient(): BelongsTo
     {
         return $this->belongsTo(Person::class, 'person_id');
+    }
+
+    public function loanWriter(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'loan_writer_id');
     }
 
     public function expire(): void
@@ -103,6 +110,7 @@ class PrivacyDisclosure extends Model implements FamResource
             'last_name',
             'phone',
             'email',
+            'loan_writer_id',
         ]);
     }
 

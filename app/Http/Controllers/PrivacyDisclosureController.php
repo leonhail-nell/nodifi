@@ -42,13 +42,17 @@ class PrivacyDisclosureController
         Application $application,
         Person $person,
     ) {
-        if ($person->privacyDisclosure?->willBeVoid($request->validated())) {
+        if ($person->privacyDisclosure?->willBeVoid([
+            'loan_writer_id' => $application->loan_writer->id,
+            ...$request->validated(),
+        ])) {
             $person->privacyDisclosure->void();
             $person->load('privacyDisclosure');
         }
 
         $disclosure = $person->privacyDisclosure ?: $person->privacyDisclosures()->create([
             'application_id' => $application->id,
+            'loan_writer_id' => $application->loan_writer->id,
             ...$request->validated(),
         ]);
 

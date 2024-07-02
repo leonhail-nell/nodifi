@@ -17,10 +17,10 @@ class CreditGuideAndQuote
     {
         throw_if(
             is_null($person->application->loan_writer),
-            new RuntimeException("Application {$person->application->guid} has loan writer..")
+            new RuntimeException("Application {$person->application->guid} has loan writer.")
         );
 
-        $relationship = Relationship::findByNodifiUsername($person->application->loan_writer->username);
+        $relationship = Relationship::forApplication($person->application);
 
         throw_if(
             is_null($relationship),

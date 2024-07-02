@@ -2,6 +2,8 @@
 
 namespace App\Models\Salesforce;
 
+use App\Models\Application\Application;
+
 class Relationship extends Model
 {
     protected static string $table = 'Relationship__c';
@@ -15,6 +17,11 @@ class Relationship extends Model
         }
 
         return static::find($data['records'][0]['Id']);
+    }
+
+    public static function forApplication(Application $application): ?self
+    {
+        return self::findByNodifiUsername($application->loan_writer->username);
     }
 
     public function isEmployee(): bool

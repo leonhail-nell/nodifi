@@ -21,7 +21,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
 {
     private function createPersonWithParts(): Person
     {
-        $person = Person::factory()->for(Application::factory())->create();
+        $person = Person::factory()->for(Application::factory()->owned())->create();
         $person->application->people()->save($person);
         $person->parentParts()->forceCreate([
             'kind_id' => Kinds\Part::applicant(),
@@ -327,6 +327,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
                 'last_name' => 'Privacy',
                 'email' => 'disclosed.privacy@nodifi.test',
                 'phone' => '0498765432',
+                'loan_writer_id' => $person->application->loan_writer->id,
             ])
         );
 
@@ -334,7 +335,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
             ->postJson(route('applications.people.privacy-disclosures.store', [
                 $person->application,
                 $person,
-            ]), $disclosure->only(['first_name', 'last_name', 'email', 'phone']))
+            ]), $disclosure->only(['first_name', 'last_name', 'email', 'phone', 'loan_writer_id']))
             ->assertOk();
 
         $this->assertDatabaseHas(PrivacyDisclosure::class, [
