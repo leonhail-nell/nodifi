@@ -4,6 +4,7 @@ import ForgotPassword from './ForgotPassword.vue';
 import Login from './Login.vue';
 import Logo from './Logo.vue';
 import NavItem from './NavItem.vue';
+import PageContent from './PageContent.vue';
 import PageTopNavigation from './PageTopNavigation.vue';
 import ResetPassword from './ResetPassword.vue';
 import Sidebar from './Sidebar.vue';
@@ -16,6 +17,7 @@ export {
   Login,
   Logo,
   NavItem,
+  PageContent,
   PageTopNavigation,
   ResetPassword,
   Sidebar,

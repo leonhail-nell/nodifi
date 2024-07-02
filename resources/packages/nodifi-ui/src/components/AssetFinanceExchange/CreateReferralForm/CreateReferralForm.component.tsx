@@ -1,6 +1,6 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
 import { CommercialLoanTypeOptions, ConsumerLoanTypeOptions } from '@/constants';
-import { NewReferralFormSchemaType } from '@/schemas';
+import { CreateReferralWizardSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import {
   Autocomplete,
@@ -18,18 +18,18 @@ import { t } from 'i18next';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const NewReferralForm = () => {
+export const CreateReferralForm = () => {
   const {
     register,
     control,
     setValue,
     watch,
     formState: { errors },
-  } = useFormContext<NewReferralFormSchemaType>();
+  } = useFormContext<CreateReferralWizardSchemaType>();
 
-  const isBusinessUse = watch('newReferralForm.isBusinessUse');
-  const loanType = watch('newReferralForm.loanType');
-  const isNovatedLease = watch('newReferralForm.isNovatedLease');
+  const isBusinessUse = watch('createReferralForm.isBusinessUse');
+  const loanType = watch('createReferralForm.loanType');
+  const isNovatedLease = watch('createReferralForm.isNovatedLease');
 
   const enabledNovatedLease = useMemo(
     () => !isBusinessUse && loanType === NodifiEnumKindsPurchase.MotorVehicle,
@@ -52,12 +52,12 @@ export const NewReferralForm = () => {
           <FieldWrapper
             fieldId={'loanAmount'}
             label={'Preffered Loan Amount'}
-            error={!!errors?.newReferralForm?.loanAmount}
-            errorMessage={errors?.newReferralForm?.loanAmount?.message}
+            error={!!errors?.createReferralForm?.loanAmount}
+            errorMessage={errors?.createReferralForm?.loanAmount?.message}
             renderField={(error) => (
               <CurrencyField
                 id="loanAmount"
-                name="newReferralForm.loanAmount"
+                name="createReferralForm.loanAmount"
                 control={control}
                 error={error}
                 decimalScale={2}
@@ -68,12 +68,12 @@ export const NewReferralForm = () => {
           <FieldWrapper
             fieldId={'isBusinessUse'}
             label="Is this for more than 50% business use?"
-            error={!!errors?.newReferralForm?.isBusinessUse}
-            errorMessage={errors?.newReferralForm?.isBusinessUse?.message}
+            error={!!errors?.createReferralForm?.isBusinessUse}
+            errorMessage={errors?.createReferralForm?.isBusinessUse?.message}
             renderField={() => (
               <ToggleButtonField
                 id={'isBusinessUse'}
-                name={'newReferralForm.isBusinessUse'}
+                name={'createReferralForm.isBusinessUse'}
                 control={control}
                 exclusive
               >
@@ -86,12 +86,12 @@ export const NewReferralForm = () => {
           <FieldWrapper
             fieldId={'loanType'}
             label={'What is the loan type?'}
-            error={!!errors?.newReferralForm?.loanType}
-            errorMessage={errors?.newReferralForm?.loanType?.message}
+            error={!!errors?.createReferralForm?.loanType}
+            errorMessage={errors?.createReferralForm?.loanType?.message}
             renderField={(error) => (
               <Controller
                 control={control}
-                name={'newReferralForm.loanType'}
+                name={'createReferralForm.loanType'}
                 render={({ field: { value, onChange, ref, ...field } }) => (
                   <Autocomplete
                     id={'loanType'}
@@ -104,7 +104,7 @@ export const NewReferralForm = () => {
                     onChange={(_, selected) => {
                       onChange(selected?.value);
                       if (!enabledNovatedLease) {
-                        setValue('newReferralForm.isNovatedLease', false);
+                        setValue('createReferralForm.isNovatedLease', false);
                       }
                     }}
                     {...field}
@@ -128,12 +128,12 @@ export const NewReferralForm = () => {
             fieldId={'isNovatedLease'}
             label="Novated Lease?"
             tooltip={'Only available when the loan is for a motor vehicle and not for business use.'}
-            error={!!errors?.newReferralForm?.isNovatedLease}
-            errorMessage={errors?.newReferralForm?.isNovatedLease?.message}
+            error={!!errors?.createReferralForm?.isNovatedLease}
+            errorMessage={errors?.createReferralForm?.isNovatedLease?.message}
             renderField={() => (
               <ToggleButtonField
                 id={'isNovatedLease'}
-                name={'newReferralForm.isNovatedLease'}
+                name={'createReferralForm.isNovatedLease'}
                 control={control}
                 disabled={!enabledNovatedLease}
                 exclusive
@@ -149,12 +149,12 @@ export const NewReferralForm = () => {
               <FieldWrapper
                 fieldId={'employerName'}
                 label={'Employer Name'}
-                error={!!errors?.newReferralForm?.employerName}
-                errorMessage={errors?.newReferralForm?.employerName?.message}
+                error={!!errors?.createReferralForm?.employerName}
+                errorMessage={errors?.createReferralForm?.employerName?.message}
                 renderField={(error) => (
                   <TextField
                     id={'employerName'}
-                    {...register('newReferralForm.employerName', { shouldUnregister: true })}
+                    {...register('createReferralForm.employerName', { shouldUnregister: true })}
                     error={error}
                   />
                 )}
@@ -166,14 +166,14 @@ export const NewReferralForm = () => {
             <FieldWrapper
               fieldId={'submissionNotes'}
               label={'Submission Notes'}
-              error={!!errors?.newReferralForm?.submissionNotes}
-              errorMessage={errors?.newReferralForm?.submissionNotes?.message}
+              error={!!errors?.createReferralForm?.submissionNotes}
+              errorMessage={errors?.createReferralForm?.submissionNotes?.message}
               renderField={(error) => (
                 <TextField
                   id={'submissionNotes'}
                   rows={4}
                   multiline
-                  {...register('newReferralForm.submissionNotes')}
+                  {...register('createReferralForm.submissionNotes')}
                   error={error}
                 />
               )}
@@ -194,40 +194,44 @@ export const NewReferralForm = () => {
           <FieldWrapper
             fieldId={'firstName'}
             label={'Fist Name'}
-            error={!!errors?.newReferralForm?.firstName}
-            errorMessage={errors?.newReferralForm?.firstName?.message}
+            error={!!errors?.createReferralForm?.firstName}
+            errorMessage={errors?.createReferralForm?.firstName?.message}
             renderField={(error) => (
-              <TextField id={'firstName'} {...register('newReferralForm.firstName')} error={error} />
+              <TextField id={'firstName'} {...register('createReferralForm.firstName')} error={error} />
             )}
           />
 
           <FieldWrapper
             fieldId={'lastName'}
             label={'Last Name'}
-            error={!!errors?.newReferralForm?.lastName}
-            errorMessage={errors?.newReferralForm?.lastName?.message}
+            error={!!errors?.createReferralForm?.lastName}
+            errorMessage={errors?.createReferralForm?.lastName?.message}
             renderField={(error) => (
-              <TextField id={'lastName'} {...register('newReferralForm.lastName')} error={error} />
+              <TextField id={'lastName'} {...register('createReferralForm.lastName')} error={error} />
             )}
           />
 
           <FieldWrapper
             fieldId={'mobileNumber'}
             label={'Mobile Number'}
-            error={!!errors?.newReferralForm?.mobileNumber}
-            errorMessage={errors?.newReferralForm?.mobileNumber?.message}
+            error={!!errors?.createReferralForm?.mobileNumber}
+            errorMessage={errors?.createReferralForm?.mobileNumber?.message}
             renderField={(error) => (
-              <TextField id={'mobileNumber'} {...register('newReferralForm.mobileNumber')} error={error} />
+              <TextField id={'mobileNumber'} {...register('createReferralForm.mobileNumber')} error={error} />
             )}
           />
 
           <FieldWrapper
             fieldId={'otherContactNumber'}
             label={'Other Contact Number'}
-            error={!!errors?.newReferralForm?.otherContactNumber}
-            errorMessage={errors?.newReferralForm?.otherContactNumber?.message}
+            error={!!errors?.createReferralForm?.otherContactNumber}
+            errorMessage={errors?.createReferralForm?.otherContactNumber?.message}
             renderField={(error) => (
-              <TextField id={'otherContactNumber'} {...register('newReferralForm.otherContactNumber')} error={error} />
+              <TextField
+                id={'otherContactNumber'}
+                {...register('createReferralForm.otherContactNumber')}
+                error={error}
+              />
             )}
           />
 
@@ -235,9 +239,11 @@ export const NewReferralForm = () => {
             <FieldWrapper
               fieldId={'email'}
               label={'Email'}
-              error={!!errors?.newReferralForm?.email}
-              errorMessage={errors?.newReferralForm?.email?.message}
-              renderField={(error) => <TextField id={'email'} {...register('newReferralForm.email')} error={error} />}
+              error={!!errors?.createReferralForm?.email}
+              errorMessage={errors?.createReferralForm?.email?.message}
+              renderField={(error) => (
+                <TextField id={'email'} {...register('createReferralForm.email')} error={error} />
+              )}
             />
           </LayoutGridItem>
 
@@ -246,14 +252,14 @@ export const NewReferralForm = () => {
               control={
                 <Checkbox
                   onChange={(_, value) =>
-                    setValue('newReferralForm.isSupplyClientDetails', value, { shouldValidate: true })
+                    setValue('createReferralForm.isSupplyClientDetails', value, { shouldValidate: true })
                   }
                 />
               }
               label="I have obtained permission to supply these client details"
             />
-            {errors?.newReferralForm?.isSupplyClientDetails && (
-              <FormHelperText error>{errors.newReferralForm.isSupplyClientDetails?.message}</FormHelperText>
+            {errors?.createReferralForm?.isSupplyClientDetails && (
+              <FormHelperText error>{errors.createReferralForm.isSupplyClientDetails?.message}</FormHelperText>
             )}
           </LayoutGridItem>
         </LayoutGrid>

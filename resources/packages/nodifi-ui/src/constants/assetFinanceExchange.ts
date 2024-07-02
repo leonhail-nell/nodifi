@@ -1,6 +1,23 @@
-import { NodifiEnumKindsPurchase, NodifiEnumValuesLoanType } from '@/types/enums';
+import { EnumsReferralType, NodifiEnumKindsPurchase, NodifiEnumValuesLoanType } from '@/types/enums';
 import { t } from 'i18next';
 import '../i18n';
+
+export const LMGAssetFinance = 'LMG Asset Finance';
+
+export const ReferralTypeOptions = [
+  {
+    title: 'Tick’n’Flick',
+    subTitle:
+      'Submit the quick referral form so LMG Asset Finance can get in contact with your client and process the application.',
+    value: EnumsReferralType.TickFlick,
+  },
+  {
+    title: 'Co-Pilot Full Application',
+    subTitle:
+      'This referral type allows you to maintain 100% control of the customer communication and loan setup details while using the LMG Asset Finance team for guidance and processing support.',
+    value: EnumsReferralType.CoPilot,
+  },
+];
 
 export const CommercialLoanTypeOptions = [
   {

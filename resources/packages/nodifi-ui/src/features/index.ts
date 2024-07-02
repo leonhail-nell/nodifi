@@ -1,6 +1,7 @@
 export * from './AbnLookup';
 export * from './AccountSettings';
 export * from './ApplicationFlow';
+export * from './AssetFinanceExchange';
 export * from './BASCalculator';
 export * from './BrokerHub';
 export * from './BrokerageAndOriginationFeeInvoice';
