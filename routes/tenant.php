@@ -30,13 +30,16 @@ use App\Http\Controllers\Pages\BrokerHubController;
 use App\Http\Controllers\Pages\ContactPageController;
 use App\Http\Controllers\Pages\CreateApplicationController;
 use App\Http\Controllers\Pages\CreateCreditPaperController;
+use App\Http\Controllers\Pages\CreateReferralController;
 use App\Http\Controllers\Pages\CreditPaperController;
+use App\Http\Controllers\Pages\DashboardController;
 use App\Http\Controllers\Pages\Documents\BrokerageAndOriginationFeeInvoice;
 use App\Http\Controllers\Pages\EquifaxController;
 use App\Http\Controllers\Pages\FinancialScorecardController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
+use App\Http\Controllers\Pages\MarketplaceController;
 use App\Http\Controllers\Pages\NodifiToolsController;
 use App\Http\Controllers\Pages\PropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Pages\QuoteController;
@@ -170,6 +173,15 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
 
             // Referral Hubs
             Route::get('referral-hubs{path?}', ReferralHubsController::class)->where('path', '.*')->name('referral-hubs');
+
+            // Marketplace
+            Route::get('marketplace{path?}', MarketplaceController::class)->where('path', '.*')->name('marketplace');
+
+            // Referrals
+            Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
+
+            // Afx Dashbaord
+            Route::get('dashboard', DashboardController::class)->where('path', '.*')->name('dashboard');
 
             // Settings.
             Route::name('settings.')->group(function () {

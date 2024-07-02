@@ -6,12 +6,23 @@ import { getFallbackLogo } from '@/Services/tenant';
 import { ref } from 'vue';
 
 export function useTheme() {
-  const { tenant, user } = useSharedData();
+  const { tenant, user, afx } = useSharedData();
   const fallbackLogo = ref<LogoType>(getFallbackLogo(tenant));
   const logoUrl = ref<string | null>(null);
 
   function setColours() {
-    const { user } = useSharedData();
+    if (afx) {
+      return Color.setColorConfig({
+        primaryColour: '#52BC77',
+        secondaryColour: '#072221',
+        tertiaryColour: '#A2D5AE',
+        sidebarColour: '#072221',
+        sidebarTextColour: '#072221',
+        buttonColour: '#072221',
+        buttonTextColour: '#52BC77',
+      });
+    }
+
     if (
       user.defaultGroup?.primaryColour &&
       user.defaultGroup?.secondaryColour &&

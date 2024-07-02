@@ -3,18 +3,33 @@ import type { PaletteConfig } from './ColorUtility/types';
 /**
  * Provides global functions for setting CSS color variables.
  */
+export interface ThemeType {
+  primaryColour: string;
+  secondaryColour: string;
+  tertiaryColour: string;
+  sidebarColour: string;
+  sidebarTextColour: string;
+  buttonColour?: string;
+  buttonTextColour?: string;
+}
+
 export default class Color {
-  public static setColorConfig(
-    theme: Pick<
-      App.Data.ThemeData,
-      'primaryColour' | 'secondaryColour' | 'tertiaryColour' | 'sidebarColour' | 'sidebarTextColour'
-    >
-  ) {
+  public static setColorConfig(theme: ThemeType) {
     this.setPrimary(theme.primaryColour);
     this.setSecondary(theme.secondaryColour);
     this.setTertiary(theme.tertiaryColour);
     this.setSidebar(theme.sidebarColour);
     this.setSidebarText(theme.sidebarTextColour);
+    this.setButton(theme.buttonColour || theme.primaryColour);
+    this.setButtonText(theme.buttonTextColour || theme.secondaryColour);
+  }
+
+  public static setButton(color: string) {
+    this.setColor('--button-color-tw', color);
+  }
+
+  public static setButtonText(color: string) {
+    this.setColor('--button-text-color-tw', color);
   }
   /**
    * Set the primary color. This will change the color of all components

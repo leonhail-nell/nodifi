@@ -23,20 +23,20 @@ class FortifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Fortify::loginView(function () {
-            return Inertia::render('Auth/LoginPage', [
+            return Inertia::render(isAfx() ? 'Afx/Auth/LoginPage' : 'Auth/LoginPage', [
                 'canResetPassword' => Route::has('password.request'),
                 'status' => session('status'),
             ]);
         });
 
         Fortify::requestPasswordResetLinkView(function () {
-            return Inertia::render('Auth/ForgotPasswordPage', [
+            return Inertia::render(isAfx() ? 'Afx/Auth/ForgotPasswordPage' : 'Auth/ForgotPasswordPage', [
                 'status' => session('status'),
             ]);
         });
 
         Fortify::resetPasswordView(function (Request $request) {
-            return Inertia::render('Auth/ResetPasswordPage', [
+            return Inertia::render(isAfx() ? 'Afx/Auth/ResetPasswordPage' : 'Auth/ResetPasswordPage', [
                 'email' => $request->input('email'),
                 'token' => $request->route('token'),
             ]);
@@ -45,10 +45,13 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::authenticateUsing(function (Request $request) {
             $user = User::where('email', $request->input(Fortify::username()))
                 ->orWhere('username', $request->input(Fortify::username()))
+                ->active()
                 ->first();
 
-            if ($user &&
-                Hash::check($request->password, $user->password)) {
+            if (
+                $user &&
+                Hash::check($request->password, $user->password)
+            ) {
                 return $user;
             }
         });
@@ -65,11 +68,11 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
 
         Fortify::confirmPasswordView(function () {
-            return Inertia::render('Auth/ConfirmPasswordPage');
+            return Inertia::render(isAfx() ? 'Afx/Auth/ConfirmPasswordPage' : 'Auth/ConfirmPasswordPage');
         });
 
         Fortify::twoFactorChallengeView(function () {
-            return Inertia::render('Auth/TwoFactorChallenge');
+            return Inertia::render(isAfx() ? 'Afx/Auth/TwoFactorChallenge' : 'Auth/TwoFactorChallenge');
         });
 
         RateLimiter::for('login', function (Request $request) {

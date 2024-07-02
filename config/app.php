@@ -103,6 +103,8 @@ return [
 
     'asset_url' => env('ASSET_URL', null),
 
+    'afx_domains' => array_merge(explode(',', env('AFX_DOMAINS') ?: ''), ['assetfinanceexchange.com.au', 'assetfinance.exchange']),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

@@ -19,7 +19,7 @@ class TwoFactorPageController
             $enableTwoFactorAuthentication($request->user());
         }
 
-        return Inertia::render('Settings/TwoFactorSettingsPage', [
+        return Inertia::render(isAfx() ? 'Afx/Settings/TwoFactorSettingsPage' : 'Settings/TwoFactorSettingsPage', [
             'qrCode' => $request->user()->twoFactorQrCodeSvg(),
             'recoveryCodes' => $request->user()->recoveryCodes(),
         ]);

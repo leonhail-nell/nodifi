@@ -221,6 +221,13 @@ module.exports = {
           900: 'rgb(var(--sidebar-text-color-tw-900) / <alpha-value>)',
           950: 'rgb(var(--sidebar-text-color-tw-950) / <alpha-value>)',
         },
+        afx: {
+          primary: '#52BC77',
+          secondary: '#072221',
+          tertiary: '#A2D5AE',
+          button: '#031110',
+          buttonLight: '#A2D5AE',
+        },
       },
       screens: {
         xs: '460px',

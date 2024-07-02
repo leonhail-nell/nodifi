@@ -71,6 +71,8 @@ const LogoList = {
   wisr_white: 'wisr_white',
   zip: 'zip',
   zip_white: 'zip_white',
+  'asset-finance-exchange-light': 'asset-finance-exchange-light',
+  'asset-finance-exchange-dark': 'asset-finance-exchange-dark',
 } as const;
 
 export type LogoType = keyof typeof LogoList;

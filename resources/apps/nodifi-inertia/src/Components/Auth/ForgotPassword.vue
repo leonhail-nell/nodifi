@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Logo } from '@/Components';
 import { useSharedData } from '@/Composables';
-import { PlainLayout } from '@/Layouts';
 import { isLogo } from '@/Services/logo';
 import Button from 'primevue/button';
 import InputText from 'primevue/inputtext';
@@ -24,8 +23,6 @@ withDefaults(
     status: '',
   }
 );
-
-defineOptions({ layout: PlainLayout });
 
 defineEmits<{
   (e: 'submit-clicked'): void;

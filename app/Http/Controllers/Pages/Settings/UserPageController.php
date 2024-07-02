@@ -11,7 +11,7 @@ class UserPageController
 {
     public function __invoke(Request $request)
     {
-        return Inertia::render('Settings/UserSettingsPage', [
+        return Inertia::render(isAfx() ? 'Afx/Settings/UserSettingsPage' : 'Settings/UserSettingsPage', [
             'status2FA' => (bool) $request->user()->two_factor_confirmed,
         ]);
     }

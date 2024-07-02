@@ -7,7 +7,7 @@ export type NavItemType = {
   href: RouteName | '#' | string;
   linkElement: DefineComponent<InertiaLinkProps> | 'a';
   label: string;
-  children: NavItemType[];
-  icon: FunctionalComponent | null;
+  children?: NavItemType[];
+  icon?: FunctionalComponent;
   visible?: boolean;
 };

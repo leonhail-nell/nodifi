@@ -1,0 +1,23 @@
+import AfxLayout from './AfxLayout.vue';
+import ConfirmPassword from './ConfirmPassword.vue';
+import ForgotPassword from './ForgotPassword.vue';
+import Login from './Login.vue';
+import Logo from './Logo.vue';
+import NavItem from './NavItem.vue';
+import PageTopNavigation from './PageTopNavigation.vue';
+import ResetPassword from './ResetPassword.vue';
+import Sidebar from './Sidebar.vue';
+import TwoFactorAuthentication from './TwoFactorAuthentication.vue';
+
+export {
+  AfxLayout,
+  ConfirmPassword,
+  ForgotPassword,
+  Login,
+  Logo,
+  NavItem,
+  PageTopNavigation,
+  ResetPassword,
+  Sidebar,
+  TwoFactorAuthentication,
+};

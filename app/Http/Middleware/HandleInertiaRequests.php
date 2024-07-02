@@ -23,6 +23,8 @@ class HandleInertiaRequests extends Middleware
                     ? UserData::fromUser(Auth::user())
                     : UserData::empty(),
                 'route' => Route::currentRouteName(),
+                'afx' => isAfx(),
+                'nodifi' => isNodifi(),
             ])
             ->toArray() : [];
     }

@@ -8,6 +8,7 @@ import {
   ChatBubbleLeftEllipsisIcon,
   CheckBadgeIcon,
   ClipboardIcon,
+  CubeTransparentIcon,
   DocumentTextIcon,
   FolderIcon,
   HomeIcon,
@@ -16,16 +17,59 @@ import {
   PaperAirplaneIcon,
   PencilIcon,
   PencilSquareIcon,
+  PlusCircleIcon,
   PlusIcon,
+  RectangleGroupIcon,
+  UserCircleIcon,
   UsersIcon,
   XCircleIcon,
 } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 
+function afxNavigation(): NavItemType[] {
+  return [
+    {
+      id: '0',
+      href: route('inertia.create-referral'),
+      linkElement: Link,
+      label: 'New Referral',
+      icon: PlusCircleIcon,
+    },
+    {
+      id: '1',
+      href: route('inertia.dashboard'),
+      linkElement: Link,
+      label: 'Dashboard',
+      icon: RectangleGroupIcon,
+    },
+    {
+      id: '2',
+      href: route('inertia.marketplace'),
+      linkElement: Link,
+      label: 'Marketplace',
+      icon: CubeTransparentIcon,
+    },
+    {
+      id: '3',
+      href: route('inertia.settings.user'),
+      linkElement: Link,
+      label: 'My Account',
+      icon: UserCircleIcon,
+    },
+  ];
+}
+
 function navConfig(user: App.Data.UserData): NavItemType[] {
   return [
-    { id: '0', href: route('inertia.home'), linkElement: Link, label: 'Home', children: [], icon: HomeIcon },
+    {
+      id: '0',
+      href: route('inertia.home'),
+      linkElement: Link,
+      label: 'Home',
+      children: [],
+      icon: HomeIcon,
+    },
     {
       id: '1',
       href: '#',
@@ -37,7 +81,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: '/quotes/create',
           linkElement: Link,
           label: 'Quote',
-          children: [],
           icon: ChatBubbleLeftEllipsisIcon,
           visible: features.selectQuote(user),
         },
@@ -46,7 +89,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.applications.create'),
           linkElement: Link,
           label: 'Application',
-          children: [],
           icon: PencilSquareIcon,
         },
         {
@@ -54,7 +96,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: '/credit-paper/create',
           linkElement: Link,
           label: 'Credit Paper',
-          children: [],
           icon: ClipboardIcon,
         },
         {
@@ -62,7 +103,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.tickflick.index'),
           linkElement: Link,
           label: 'Tick n Flick',
-          children: [],
           icon: CheckBadgeIcon,
           visible: features.selectTickNFlick(user),
         },
@@ -71,7 +111,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.scenarios.create'),
           linkElement: Link,
           label: 'Scenario',
-          children: [],
           icon: DocumentTextIcon,
           visible: features.selectScenario(user),
         },
@@ -89,7 +128,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.scenarios.index'),
           linkElement: Link,
           label: 'Scenarios',
-          children: [],
           icon: DocumentTextIcon,
           visible: features.selectScenario(user),
         },
@@ -98,7 +136,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.applications.drafts'),
           linkElement: Link,
           label: 'Drafts',
-          children: [],
           icon: PencilIcon,
         },
         {
@@ -106,7 +143,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.applications.submissions'),
           linkElement: Link,
           label: 'Submissions',
-          children: [],
           icon: PaperAirplaneIcon,
         },
         {
@@ -114,7 +150,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.applications.settled'),
           linkElement: Link,
           label: 'Settled',
-          children: [],
           icon: CheckBadgeIcon,
         },
         {
@@ -122,7 +157,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.applications.lost'),
           linkElement: Link,
           label: 'Lost',
-          children: [],
           icon: XCircleIcon,
         },
         {
@@ -130,7 +164,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
           href: route('inertia.applications.archived'),
           linkElement: Link,
           label: 'Archived',
-          children: [],
           icon: ArchiveBoxIcon,
         },
       ],
@@ -141,7 +174,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       href: '/quotes',
       linkElement: Link,
       label: 'Quotes',
-      children: [],
       icon: ChatBubbleLeftEllipsisIcon,
       visible: features.selectQuote(user),
     },
@@ -150,7 +182,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       href: '/credit-paper',
       linkElement: Link,
       label: 'Credit Papers',
-      children: [],
       icon: ClipboardIcon,
       visible: features.selectCreditPapers(user),
     },
@@ -159,7 +190,6 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
       href: route('inertia.contacts'),
       linkElement: Link,
       label: 'Contacts',
-      children: [],
       icon: UsersIcon,
     },
   ];
@@ -168,83 +198,73 @@ function navConfig(user: App.Data.UserData): NavItemType[] {
 function toolConfig(): NavItemType[] {
   return [
     {
-      id: '5',
+      id: 't-0',
       href: route('inertia.glass-guide'),
       linkElement: Link,
       label: "Glass's Guide",
-      children: [],
       icon: NewspaperIcon,
     },
     {
-      id: '6',
+      id: 't-1',
       href: route('inertia.abn-lookup'),
       linkElement: Link,
       label: 'ABN Lookup',
-      children: [],
       icon: MagnifyingGlassIcon,
     },
     {
-      id: '7',
+      id: 't-2',
       href: '/broker-hub',
       linkElement: Link,
       label: 'Broker Hub',
-      children: [],
       icon: AcademicCapIcon,
     },
     {
-      id: '8',
+      id: 't-3',
       href: route('inertia.servicing-calculator.index'),
       linkElement: Link,
       label: 'Servicing Calculator',
-      children: [],
       icon: CalculatorIcon,
     },
     {
-      id: '9',
+      id: 't-4',
       href: route('inertia.ytd-pay-calculator'),
       linkElement: Link,
       label: 'Year to Date Pay Calculator',
-      children: [],
       icon: CalculatorIcon,
     },
     {
-      id: '10',
+      id: 't-5',
       href: route('inertia.bas-calculator'),
       linkElement: Link,
       label: 'BAS Profit Calculator',
-      children: [],
       icon: CalculatorIcon,
     },
     {
-      id: '11',
+      id: 't-6',
       href: route('inertia.statement-of-position'),
       linkElement: Link,
       label: 'Statement Of Position',
-      children: [],
       icon: CalculatorIcon,
     },
     {
-      id: '12',
+      id: 't-7',
       href: route('inertia.property-development-funding-worksheet'),
       linkElement: Link,
       label: 'Property Development Funding Worksheet',
-      children: [],
       icon: CalculatorIcon,
     },
     {
-      id: '13',
+      id: 't-8',
       href: route('inertia.weighted-average-lease-expiry'),
       linkElement: Link,
       label: 'Weighted Average Lease Expiry',
-      children: [],
       icon: CalculatorIcon,
     },
     {
-      id: '14',
+      id: 't-9',
       href: '/simplekyc',
       linkElement: Link,
       label: 'SimpleKYC',
-      children: [],
       icon: BookOpenIcon,
     },
   ];
@@ -252,16 +272,16 @@ function toolConfig(): NavItemType[] {
 
 function userDropdownConfig(user: App.Data.UserData) {
   return [
-    { id: '1', href: route('inertia.settings.user'), label: 'User Settings' },
+    { id: '0', href: route('inertia.settings.user'), label: 'User Settings' },
     {
-      id: '2',
+      id: '1',
       href: route('inertia.settings.integrations.index'),
       label: 'Integration Settings',
       visible: features.selectIntegrations(user),
     },
-    { id: '3', href: route('inertia.settings.group.index'), label: 'Group Settings' },
-    { id: '0', href: route('logout'), label: 'Logout' },
+    { id: '2', href: route('inertia.settings.group.index'), label: 'Group Settings' },
+    { id: '3', href: route('logout'), label: 'Logout' },
   ];
 }
 
-export { navConfig, toolConfig, userDropdownConfig };
+export { afxNavigation, navConfig, toolConfig, userDropdownConfig };

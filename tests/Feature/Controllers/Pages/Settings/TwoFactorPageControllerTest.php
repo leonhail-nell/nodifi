@@ -137,3 +137,15 @@ it('fails when no code is supplied', function () {
 
     expect((bool) $user->two_factor_confirmed)->toBeFalse();
 });
+
+it('renders the correct page for afx', function () {
+    config(['app.afx_domains' => ['nodifi.testing.localhost']]);
+
+    $this->actingAs($this->resolveActor('admin'))
+        ->get(route('inertia.settings.user.two-factor-authentication.index'))
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Afx/Settings/TwoFactorSettingsPage')
+                ->has('qrCode')
+        );
+});

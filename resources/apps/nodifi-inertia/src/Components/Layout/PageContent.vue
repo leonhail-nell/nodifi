@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  isV2Page: boolean;
+  isV2Page?: boolean;
 }>();
 </script>
 <template>

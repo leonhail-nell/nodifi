@@ -24,7 +24,7 @@ defineExpose({
 </script>
 
 <template>
-  <li v-if="!item.children.length" @click="emits('clicked', item)">
+  <li v-if="!item.children?.length" @click="emits('clicked', item)">
     <component
       :is="item.linkElement"
       :class="[
@@ -35,11 +35,8 @@ defineExpose({
       :href="item.href"
       v-ripple
     >
-      <component
-        :class="['h-6 w-6 shrink-0 text-sidebar-text-500 opacity-50']"
-        :is="item.icon"
-        v-if="item.icon"
-      ></component>
+      <component :class="['h-6 w-6 shrink-0 text-sidebar-text-500 opacity-50']" :is="item.icon" v-if="item.icon">
+      </component>
       <span class="text-sm font-medium">{{ item.label }}</span>
     </component>
   </li>
@@ -53,11 +50,8 @@ defineExpose({
       v-ripple
       as="div"
     >
-      <component
-        :class="['h-6 w-6 shrink-0 text-sidebar-text-500 opacity-50']"
-        :is="item.icon"
-        v-if="item.icon"
-      ></component>
+      <component :class="['h-6 w-6 shrink-0 text-sidebar-text-500 opacity-50']" :is="item.icon" v-if="item.icon">
+      </component>
       <span class="flex-1 text-sm font-medium">{{ item.label }}</span>
       <ChevronDownIcon
         :class="['h-8 w-8 shrink-0 text-sidebar-text-500 opacity-30 transition-all', open ? '-rotate-180' : '']"

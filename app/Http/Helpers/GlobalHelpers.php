@@ -4,12 +4,14 @@ use App\Nodifi\Enum\Values\Assister;
 use App\Nodifi\Money\Money;
 use GuzzleHttp\Psr7\Utils;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 
 /*
  * note:.
  *
  * * Add functions here that can be accessed globally. An example of this is the laravel config() function.
  */
+
 if (! function_exists('debug')) {
     /**
      * Output data from request by using debug=name in the query parameter.
@@ -224,5 +226,19 @@ if (! function_exists('getCurrentTenantDomain')) {
     function getCurrentTenantDomain(): ?string
     {
         return tenant()->domains->first()?->domain;
+    }
+}
+
+if (! function_exists('isAfx')) {
+    function isAfx(): bool
+    {
+        return Str::of(request()->header('host'))->contains(config('app.afx_domains'));
+    }
+}
+
+if (! function_exists('isNodifi')) {
+    function isNodifi(): bool
+    {
+        return ! isAfx();
     }
 }

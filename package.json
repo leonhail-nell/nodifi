@@ -1,8 +1,8 @@
 {
   "private": true,
   "workspaces": [
-    "resources/apps/nodifi-inertia",
-    "resources/packages/nodifi-ui"
+    "resources/apps/*",
+    "resources/packages/*"
   ],
   "scripts": {
     "pdf": "npx mix",
