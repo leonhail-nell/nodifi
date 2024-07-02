@@ -1140,6 +1140,7 @@ class Application extends Model
             Form::agilityReferral(),
             Form::tickNFlick(),
             Form::nodifiCx(),
+            Form::afxTickFlick(),
         ])->isNotEmpty()) {
             return 'Tick n Flick';
         }

@@ -1,0 +1,335 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Enums\ReferralType;
+use App\Events\Application\Created as ApplicationCreated;
+use App\Events\Lead\Created as LeadCreated;
+use App\Models\Application\Group;
+use App\Models\Application\ReferralHub;
+use App\Nodifi\Enum\Kinds\Purchase;
+use App\Nodifi\Enum\Values\ApplicationStatus;
+use App\Nodifi\Money\Money;
+use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
+use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
+use App\User;
+use Illuminate\Testing\TestResponse;
+use Tests\TenantedTestCase;
+
+use function Pest\Laravel\postJson;
+use function Pest\Laravel\withoutExceptionHandling;
+
+uses(TenantedTestCase::class)
+    ->group('PartnerPortals');
+
+beforeEach(function () {
+    $this->actor = $this->resolveActor('user');
+
+    $this->referralHub = ReferralHub::factory()
+        ->for($this->group = $this->actor->defaultGroup)
+        ->create();
+});
+
+describe(CreateReferralController::class, function () {
+    it('authenticates the endpoint', function () {
+        postJson(route('api.v2.partner-portal.referrals.store'))
+            ->assertUnauthorized();
+    });
+
+    it('allows the user to submit a commercial referral with a security', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => true,
+                'loanAmount' => 25_000,
+                'securityType' => Purchase::primeMover()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherPhoneNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->fullName->toBe('John Doe')
+                ->client->mobile->toBe('0412345678')
+                ->client->phone->toBe('0882345678')
+                ->proposedLoanAmount->currency->toBe(Money::make(25_000)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->security->toBe(Purchase::primeMover()->label)
+                ->isForBusiness->toBeTrue()
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('allows the user to submit a consumer referral with a security', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'securityType' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherPhoneNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->mobile->toBe('0412345678')
+                ->client->phone->toBe('0882345678')
+                ->client->fullName->toBe('John Doe')
+                ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->security->toBe(Purchase::motorbikeRoadRegistered()->label)
+                ->isForBusiness->toBeFalse()
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('allows the user to submit a novated lease referral', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => true,
+                'loanAmount' => 12_000,
+                'securityType' => Purchase::motorVehicle()->value,
+                'isNovatedLease' => true,
+                'employerName' => 'Test Employer',
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherPhoneNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->mobile->toBe('0412345678')
+                ->client->phone->toBe('0882345678')
+                ->client->fullName->toBe('John Doe')
+                ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->security->toBe(Purchase::motorVehicle()->label)
+                ->employerName->toBe('Test Employer')
+                ->isForBusiness->toBeTrue()
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('allows the user to submit a co-pilot referral', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        $principal = User::factory()
+            ->groupAppManager()
+            ->withDefaultGroup()
+            ->create();
+
+        $supportsCoPilot = ReferralHub::factory()
+            ->for($principal->defaultGroup)
+            ->create([
+                'supports_co_pilot' => true,
+            ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $supportsCoPilot->id,
+                'isForBusiness' => true,
+                'loanAmount' => 12_000,
+                'securityType' => null,
+                'coPilot' => true,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherPhoneNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($supportsCoPilot->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->mobile->toBe('0412345678')
+                ->client->phone->toBe('0882345678')
+                ->client->fullName->toBe('John Doe')
+                ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->referralType->toBe(ReferralType::CoPilot->value)
+                ->security->toBe('No')
+                ->isForBusiness->toBeTrue()
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
+    it('returns request validation errors for empty referral', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'referralHubId',
+                'loanAmount',
+                'isForBusiness',
+                'firstName',
+                'lastName',
+                'mobileNumber',
+                'email',
+                'hasClientsConsent',
+            );
+    });
+
+    it('expects an employer name when the referral is for a novated lease', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            ['isForBusiness' => true, 'securityType' => Purchase::motorVehicle()->value, 'isNovatedLease' => true],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'referralHubId',
+                'loanAmount',
+                'employerName',
+                'firstName',
+                'lastName',
+                'mobileNumber',
+                'email',
+                'hasClientsConsent',
+            );
+    });
+
+    it('prevents the use of a commercial security if for a consumer referral', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'isForBusiness' => false,
+                'loanAmount' => 1000,
+                'securityType' => Purchase::primeMover()->value,
+                'hasClientsConsent' => true,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'email' => 'test@a.com',
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'referralHubId',
+                'securityType',
+            );
+    });
+
+    it('rejects a co-pilot referral if the selected hub does not support it', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => true,
+                'loanAmount' => 12_000,
+                'securityType' => null,
+                'coPilot' => true,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherPhoneNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'coPilot',
+            );
+    });
+
+    it('throws a runtime error if the selected hub does not have a principal user', function () {
+        withoutExceptionHandling();
+
+        $noPrincipal = ReferralHub::factory()
+            ->for(Group::factory()->create())
+            ->create();
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $noPrincipal->id,
+                'isForBusiness' => true,
+                'loanAmount' => 12_000,
+                'securityType' => null,
+                'coPilot' => true,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherPhoneNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => true,
+            ],
+            $this->authenticateAs($this->actor)
+        );
+    })->throws(RuntimeException::class, 'Referral hub does not have a group with principals.');
+});

@@ -94,6 +94,10 @@ class ReferralHub extends Resource
 
             Boolean::make('Available')
                 ->required(),
+
+            Boolean::make('Supports Co-Pilot')
+                ->default(false)
+                ->required(),
         ];
     }
 

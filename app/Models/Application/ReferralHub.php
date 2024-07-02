@@ -25,6 +25,7 @@ class ReferralHub extends Model
     protected $casts = [
         'id' => 'string',
         'available' => 'boolean',
+        'supports_co_pilot' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
         'states' => AsEnumCollection::class.':'.AuState::class,
     ];
@@ -55,6 +56,11 @@ class ReferralHub extends Model
         ]);
 
         return $this;
+    }
+
+    public function scopeSupportsCoPilot(Builder $query): void
+    {
+        $query->where('supports_co_pilot', true);
     }
 
     public function scopeAcceptingReferrals(Builder $query): void

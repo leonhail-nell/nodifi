@@ -1,0 +1,47 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\PartnerPortal\Referrals\Http\Controllers;
+
+use App\Actions\TickFlick\CreateTickFlick;
+use App\Data\TickFlick\TickFlickData;
+use App\Enums\ApiGroup;
+use App\Http\Controllers\Controller;
+use App\Models\Application\ReferralHub;
+use App\OpenApi\Attributes\Operation;
+use App\OpenApi\Attributes\Response as OpenApiResponse;
+use App\OpenApi\Attributes\Tag;
+use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
+use App\PartnerPortal\Referrals\Http\Requests\CreateReferralRequest;
+use Illuminate\Validation\ValidationException;
+use RuntimeException;
+
+class CreateReferralController extends Controller
+{
+    #[Operation('Create Partner Portal Referral')]
+    #[Tag(ApiGroup::PartnerPortalReferrals->value)]
+    #[OpenApiResponse(ReferralData::class)]
+    public function __invoke(
+        CreateReferralRequest $request,
+        CreateTickFlick $createTickFlick,
+    ): ReferralData {
+        $referralHub = ReferralHub::find($request->input('referralHubId'));
+
+        throw_if(
+            is_null($referralHub?->group) || $referralHub->group->principals()->isEmpty(),
+            new RuntimeException('Referral hub does not have a group with principals.')
+        );
+
+        throw_if(
+            ! $referralHub->supports_co_pilot && $request->boolean('coPilot'),
+            ValidationException::withMessages(['coPilot' => 'You may not submit co-pilot referrals to this referral hub.'])
+        );
+
+        return ReferralData::fromApplication(
+            $createTickFlick(
+                TickFlickData::fromCreateReferralRequest($request, $referralHub)
+            )
+        );
+    }
+}

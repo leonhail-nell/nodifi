@@ -669,6 +669,8 @@ return [
         'EMBR',
         'Pre-Approval',
         'Credit Check',
+        'AFX Tick Flick',
+        'AFX Co-Pilot',
     ],
     'loan_products' => [
         'Consumer Asset',

@@ -4,39 +4,46 @@ declare(strict_types=1);
 
 namespace App\Actions\TickFlick;
 
+use App\Data\TickFlick\TickFlickData;
+use App\Enums\YesNo;
 use App\Events\Application\Created;
 use App\Events\Lead\Created as LeadCreated;
-use App\Http\Requests\Pages\CreateTickFlickRequest;
 use App\Models\Application\Application;
-use App\Nodifi\Enum\Values\Form;
 
 class CreateTickFlick
 {
-    public function __invoke(CreateTickFlickRequest $request)
+    public function __invoke(TickFlickData $tickFlickData): Application
     {
         /** @var \App\Models\Application\Application */
         $application = Application::forceCreate([
-            'group_id' => $request->input('group_id'),
-            'owner_user_id' => $request->input('owner_user_id'),
+            'group_id' => $tickFlickData->groupId,
+            'owner_user_id' => $tickFlickData->ownerId,
+            'referred_by_id' => $tickFlickData->referredById,
         ]);
 
         /** @var \App\Models\Application\Lead */
         $lead = $application->leads()->forceCreate([
             'application_id' => $application->id,
-            'application_type' => $request->input('application_type'),
-            'loan_type' => $request->input('loan_type'),
-            'form' => Form::tickNFlick(),
+            'application_type' => $tickFlickData->applicationType,
+            'loan_type' => $tickFlickData->loanType,
+            'form' => $tickFlickData->formType,
             'form_version' => 1,
-            'finance_for_business_purposes' => $request->input('finance_for_business_purposes'),
-            'person_1_first_name' => $request->input('person_1_first_name'),
-            'person_1_last_name' => $request->input('person_1_last_name'),
-            'person_1_email' => $request->input('person_1_email'),
-            'person_1_mobile' => $request->input('person_1_mobile'),
-            'person_1_other_phone' => $request->input('person_1_other_phone'),
-            'notes' => $request->input('notes'),
+            'finance_for_business_purposes' => YesNo::fromBooleanValue($tickFlickData->isForBusinessPurposes),
+            'person_1_first_name' => $tickFlickData->clientFirstName,
+            'person_1_last_name' => $tickFlickData->clientLastName,
+            'person_1_email' => $tickFlickData->clientEmail,
+            'person_1_mobile' => $tickFlickData->clientMobile,
+            'person_1_other_phone' => $tickFlickData->clientOtherPhone,
+            'purchase_1_purchase_price' => $tickFlickData->loanAmount?->toFloat(),
+            'purchase_1_kind' => $tickFlickData->security?->value,
+            'notes' => $tickFlickData->notes,
+            'employer_name' => $tickFlickData->employerName,
+            'client_permission_given' => $tickFlickData->clientPermissionGiven,
         ]);
 
         event(new Created($application));
         event(new LeadCreated($lead));
+
+        return $application->refresh();
     }
 }
