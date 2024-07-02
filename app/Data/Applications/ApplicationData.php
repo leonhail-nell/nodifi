@@ -59,7 +59,7 @@ class ApplicationData extends Data
         $assets = $application->assets()->whereNotOrphaned()->get();
         $liabilities = $application->liabilities()->whereNotOrphaned()->get();
         $expenses = $application->expenses()->whereNotOrphaned()->get();
-        $incomes = $application->incomes()->whereNotOrphaned()->get();
+        $incomes = $application->incomes()->whereNotOrphaned()->get()->reject->isPrevious();
 
         return new static(
             $application->id,

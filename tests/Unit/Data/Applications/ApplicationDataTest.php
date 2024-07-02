@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Data\Applications\ApplicationData;
 use App\Models\Application\Application;
+use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\AppLoanType;
 use Tests\TenantedTestCase;
 
@@ -46,4 +47,29 @@ it('uses correct lender data in the object', function () {
     $this->assertEquals('Co-Pilot', $data->referralType);
     $this->assertEquals(AppLoanType::consumerAsset(), $data->type);
     $this->assertEquals('now-finance', $data->activeLender);
+});
+
+it('excludes previous income from the total monthly income', function () {
+    $application = Application::factory()
+        ->consumerIndividual()
+        ->submitted()
+        ->withOwner()
+        ->create();
+
+    $application->incomes()->delete();
+    $application->incomes()->saveMany([
+        $prevIncome = Income::factory()->previousPaygEmployment()->make([
+            'net_monthly_amount' => '5000',
+        ]),
+        $currIncome = Income::factory()->currentPaygEmployment()->make([
+            'net_monthly_amount' => '2500',
+        ]),
+    ]);
+
+    $prevIncome->people()->attach($application->primaryApplicant());
+    $currIncome->people()->attach($application->primaryApplicant());
+
+    expect(
+        ApplicationData::from($application)->totalMonthlyIncome
+    )->currency->toBe('$2,500.00');
 });
