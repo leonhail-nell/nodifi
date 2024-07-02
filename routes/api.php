@@ -66,8 +66,6 @@ use Spatie\Health\Http\Controllers\SimpleHealthCheckController;
 use Stancl\Tenancy\Middleware\InitializeTenancyByDomain;
 use Stancl\Tenancy\Middleware\PreventAccessFromCentralDomains;
 
-Route::webhooks('webhooks/box-sign', 'box-sign');
-
 Route::get('up', SimpleHealthCheckController::class);
 
 Route::middleware([
@@ -90,6 +88,8 @@ Route::middleware([
     PreventAccessFromCentralDomains::class,
     'throttle:tenant',
 ])->group(function () {
+    Route::webhooks('webhooks/box-sign', 'box-sign');
+
     require __DIR__.'/api-v2.php';
 
     Route::middleware(['internal.only'])->group(function () {
