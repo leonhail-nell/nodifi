@@ -22,14 +22,14 @@ class TokenObserver
     public function created(Token $token)
     {
         throw_if(
-            $this->has2FA($token->user) && ! $this->hasCode(),
+            $this->has2FA($token) && ! $this->hasCode(),
             ValidationException::withMessages([
                 'code' => 'Two factor authentication code is required.',
             ])
         );
 
         throw_if(
-            $this->has2FA($token->user) && $this->hasCode() && ! $this->codePasses($token->user),
+            $this->has2FA($token) && $this->hasCode() && ! $this->codePasses($token->user),
             ValidationException::withMessages([
                 'code' => 'Two factor authentication code is invalid.',
             ]),
@@ -38,12 +38,13 @@ class TokenObserver
         // Noop if two factor check passes.
     }
 
-    private function has2FA(?User $user): bool
+    private function has2FA(Token $token): bool
     {
         return
-            filled(optional($user)->two_factor_secret)
-            && optional($user)->two_factor_confirmed
-            && in_array(TwoFactorAuthenticatable::class, class_uses_recursive($user));
+            $token->client?->password_client
+            && filled(optional($token->user)->two_factor_secret)
+            && optional($token->user)->two_factor_confirmed
+            && in_array(TwoFactorAuthenticatable::class, class_uses_recursive($token->user));
     }
 
     private function hasCode(): bool

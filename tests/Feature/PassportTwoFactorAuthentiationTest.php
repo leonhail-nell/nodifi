@@ -57,6 +57,24 @@ it('authenticates a user that does not have 2FA confimed', function () {
         ->assertOk();
 });
 
+it('allows personal access tokens without 2fa', function () {
+    $user = User::factory()->create([
+        'username' => 'testing.2fa',
+        'active' => true,
+        'password' => Hash::make('secret'),
+    ]);
+
+    $this->partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
+        $mock->shouldReceive('generateSecretKey')->andReturn('foo');
+        $mock->shouldReceive('verify')->andReturn(true);
+    });
+
+    app(EnableTwoFactorAuthentication::class)->__invoke($user);
+    app(ConfirmTwoFactor::class)->__invoke($user, 'foo');
+
+    expect($user->createToken('test-token')->accessToken)->not->toBeNull();
+});
+
 it('requests a 2FA code if 2FA is set up and no code is provided', function () {
     $user = User::factory()->create([
         'username' => 'testing.2fa',
