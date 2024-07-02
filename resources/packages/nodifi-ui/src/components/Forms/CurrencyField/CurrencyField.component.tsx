@@ -1,6 +1,6 @@
 import { CurrencyFieldProps } from '@/components';
 import { MAX_CURRENCY_VALUE, MIN_CURRENCY_VALUE } from '@/constants';
-import { isNumber } from '@/utils';
+import { isNumber, removeNonNumeric } from '@/utils';
 import { InputAdornment, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, FieldPath, FieldValues } from 'react-hook-form';
@@ -44,7 +44,7 @@ export const CurrencyField = <
       name={name}
       control={control}
       shouldUnregister={shouldUnregister}
-      render={({ field: { ref, ...restField } }) => (
+      render={({ field: { ref, onChange, ...restField } }) => (
         <NumericFormat
           customInput={TextField}
           placeholder={placeholder}
@@ -52,6 +52,7 @@ export const CurrencyField = <
           thousandSeparator={thousandSeparator}
           allowNegative={allowNegative}
           isAllowed={isAllowed}
+          onChange={(e) => onChange(removeNonNumeric(e.target.value))}
           {...restField}
           InputProps={{
             startAdornment: <InputAdornment position="start">$</InputAdornment>,

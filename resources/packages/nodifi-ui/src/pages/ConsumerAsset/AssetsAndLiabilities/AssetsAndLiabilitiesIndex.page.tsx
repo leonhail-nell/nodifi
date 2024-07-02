@@ -5,5 +5,7 @@ export interface AssetsAndLiabilitiesIndexProps {
 }
 
 export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabilitiesIndexProps) => {
-  return <Typography>Assets and Liabilities index page content {household}</Typography>;
+  console.log('index for household?', household);
+
+  return <Typography>Assets and Liabilities index page content</Typography>;
 };

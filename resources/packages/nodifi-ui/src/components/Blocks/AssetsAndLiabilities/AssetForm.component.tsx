@@ -10,50 +10,62 @@ import {
 import { useApplicants } from '@/hooks';
 import { NodifiEnumKindsAsset, NodifiEnumValuesFinancialInstitution } from '@/types/enums';
 import { itemExists } from '@/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
+import { z } from 'zod';
 
 type AssetFormProps = {
   kind: string;
   household?: boolean;
 };
 
-type AssetFormType = {
-  assignTo: string[];
-  assetDetails: {
-    assetValue: number;
-    amountOwing: number;
-    amountFinanced: number;
-    financialInstitution: string | null;
-    otherInstitution: string;
-    description: string;
-  };
-};
+const assetFormSchema = z.object({
+  assignTo: z.array(z.string()).min(1),
+  assetDetails: z.object({
+    assetValue: z.string(),
+    financialInstitution: z.string().nullable(),
+    otherInstitution: z.string(),
+    description: z.string(),
+  }),
+});
+
+type AssetFormSchemaType = z.infer<typeof assetFormSchema>;
 
 export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
   const { application } = useParams();
   const { data: applicants, isSuccess } = useApplicants(application);
+  const navigate = useNavigate();
 
   const {
     register,
     control,
     setValue,
     watch,
+    handleSubmit,
     formState: { errors },
-  } = useForm<AssetFormType>({
+  } = useForm<AssetFormSchemaType>({
+    resolver: zodResolver(assetFormSchema),
     defaultValues: {
       assignTo: [],
       assetDetails: {
-        assetValue: 0,
+        assetValue: '',
         financialInstitution: null,
-        amountFinanced: 0,
         otherInstitution: '',
         description: '',
       },
     },
+    mode: 'onBlur',
   });
+
+  const handleSave = useCallback(() => {
+    handleSubmit(
+      (data) => console.log('Success!', data),
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [handleSubmit]);
 
   const financialInstitution = watch('assetDetails.financialInstitution');
 
@@ -76,6 +88,8 @@ export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
             <FieldWrapper
               label="Assigned to"
               fieldId="assignedTo"
+              error={!!errors.assignTo}
+              errorMessage={errors.assignTo?.message}
               renderField={() => (
                 <CheckButtonField control={control} name={'assignTo'}>
                   {applicants.map((applicant) => (
@@ -197,11 +211,11 @@ export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
       <PageActions
         primaryAction={{
           text: 'Save',
-          onClick: () => undefined,
+          onClick: handleSave,
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => undefined,
+          onClick: () => navigate('../'),
         }}
       />
     </Stack>

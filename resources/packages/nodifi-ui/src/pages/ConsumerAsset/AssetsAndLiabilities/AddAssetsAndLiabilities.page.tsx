@@ -9,6 +9,7 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
+import { AssetAndLiabilityForm } from '@/components/Blocks/AssetsAndLiabilities/AssetAndLiabilityForm/AssetAndLiabilityForm.component';
 import { AssetsAndLiabilitiesTypeSelectorValue } from '@/constants';
 import { useApplicant } from '@/hooks';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
@@ -42,10 +43,7 @@ export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabi
     }
   }, []);
 
-  const noChildren = useMemo(
-    () => selected.category === '' || !currentValue?.children?.find((child) => child?.children),
-    [currentValue?.children, selected.category]
-  );
+  const noChildren = useMemo(() => !currentValue?.children?.find((child) => child?.children), [currentValue?.children]);
 
   const pageTitle = useMemo(() => {
     if (showSelector) {
@@ -115,10 +113,6 @@ const AssetsAndLiabilitiesFormMapper = ({ household, category, kind }: AssetsAnd
         NodifiEnumKindsAsset.Equipment,
         NodifiEnumKindsAsset.Stock,
         NodifiEnumKindsAsset.ToolsOfTrade,
-        // TODO: These will be added in a following PR
-        // NodifiEnumKindsAsset.PropertyInvestment,
-        // NodifiEnumKindsAsset.Machinery,
-        // NodifiEnumKindsAsset.VehicleMotor,
       ] as string[]
     ).includes(kind)
   ) {
@@ -145,8 +139,123 @@ const AssetsAndLiabilitiesFormMapper = ({ household, category, kind }: AssetsAnd
       ] as string[]
     ).includes(kind)
   ) {
-    return <LiabilityForm />;
+    return <LiabilityForm household={household} kind={kind} />;
   }
 
-  throw new Error('Invalid category or kind');
+  if (
+    category === NodifiEnumKindsLiability.Liability &&
+    (
+      [
+        NodifiEnumKindsLiability.CreditCard,
+        NodifiEnumKindsLiability.FuelCard,
+        NodifiEnumKindsLiability.LineOfCreditUnsecured,
+        NodifiEnumKindsLiability.Overdraft,
+        NodifiEnumKindsLiability.StoreCard,
+        NodifiEnumKindsLiability.InterestFreeNoncard,
+        NodifiEnumKindsLiability.LoanAsGuarantor,
+        NodifiEnumKindsLiability.PayDayLoan,
+        NodifiEnumKindsLiability.UnsecuredPersonalLoan,
+        NodifiEnumKindsLiability.OtherLoan,
+        NodifiEnumKindsLiability.OtherLiability,
+        NodifiEnumKindsLiability.HECSHELP,
+        NodifiEnumKindsLiability.OutstandingTaxation,
+      ] as string[]
+    ).includes(kind)
+  ) {
+    return <LiabilityForm household={household} kind={kind} />;
+  }
+
+  if (
+    category === NodifiEnumKindsLiability.Liability &&
+    (
+      [
+        NodifiEnumKindsAsset.Boat,
+        NodifiEnumKindsAsset.CamperTrailer,
+        NodifiEnumKindsAsset.Caravan,
+        NodifiEnumKindsAsset.MotorBike,
+        NodifiEnumKindsAsset.VehicleOther,
+        NodifiEnumKindsAsset.Jetski,
+        NodifiEnumKindsAsset.MotorHome,
+        NodifiEnumKindsAsset.LightTrailer,
+        NodifiEnumKindsAsset.HorseFloat,
+        NodifiEnumKindsAsset.Equipment,
+        NodifiEnumKindsAsset.Machinery,
+        NodifiEnumKindsAsset.Stock,
+        NodifiEnumKindsAsset.ToolsOfTrade,
+        NodifiEnumKindsAsset.AgriculturalMachinery,
+        NodifiEnumKindsAsset.YellowGoods,
+        NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+        NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+        NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+        NodifiEnumKindsAsset.ComputerHardware,
+        NodifiEnumKindsAsset.POSSystems,
+        NodifiEnumKindsAsset.SolarEquipment,
+        NodifiEnumKindsAsset.OtherNotListed,
+        NodifiEnumKindsAsset.PrimeMover,
+        NodifiEnumKindsAsset.RigidTruck45t,
+        NodifiEnumKindsAsset.TrailerTruck,
+        NodifiEnumKindsAsset.Bus,
+        NodifiEnumKindsAsset.Crane,
+      ] as string[]
+    ).includes(kind)
+  ) {
+    return (
+      <AssetAndLiabilityForm household={household} kind={kind} liability={NodifiEnumKindsLiability.OtherAssetLoan} />
+    );
+  }
+
+  if (
+    category === NodifiEnumKindsAsset.Asset &&
+    (
+      [
+        NodifiEnumKindsAsset.Boat,
+        NodifiEnumKindsAsset.CamperTrailer,
+        NodifiEnumKindsAsset.Caravan,
+        NodifiEnumKindsAsset.MotorBike,
+        NodifiEnumKindsAsset.OtherVehicle,
+        NodifiEnumKindsAsset.Jetski,
+        NodifiEnumKindsAsset.MotorHome,
+        NodifiEnumKindsAsset.LightTrailer,
+        NodifiEnumKindsAsset.HorseFloat,
+        NodifiEnumKindsAsset.Machinery,
+        NodifiEnumKindsAsset.VehicleMotor,
+        NodifiEnumKindsAsset.AgriculturalMachinery,
+        NodifiEnumKindsAsset.YellowGoods,
+        NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+        NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+        NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+        NodifiEnumKindsAsset.ComputerHardware,
+        NodifiEnumKindsAsset.POSSystems,
+        NodifiEnumKindsAsset.SolarEquipment,
+        NodifiEnumKindsAsset.OtherNotListed,
+        NodifiEnumKindsAsset.PrimeMover,
+        NodifiEnumKindsAsset.RigidTruck45t,
+        NodifiEnumKindsAsset.TrailerTruck,
+        NodifiEnumKindsAsset.Bus,
+        NodifiEnumKindsAsset.Crane,
+      ] as string[]
+    ).includes(kind)
+  ) {
+    return <AssetAndLiabilityForm household={household} kind={kind} />;
+  }
+
+  if (
+    category === NodifiEnumKindsLiability.Liability &&
+    ([NodifiEnumKindsLiability.NovatedLease, NodifiEnumKindsLiability.CarLoan] as string[]).includes(kind)
+  ) {
+    return (
+      <AssetAndLiabilityForm
+        household={household}
+        kind={NodifiEnumKindsAsset.VehicleMotor}
+        liability={
+          kind === NodifiEnumKindsLiability.CarLoan
+            ? NodifiEnumKindsLiability.CarLoan
+            : NodifiEnumKindsLiability.NovatedLease
+        }
+      />
+    );
+  }
+
+  console.error('Invalid category or kind', category, kind);
+  throw new Error();
 };

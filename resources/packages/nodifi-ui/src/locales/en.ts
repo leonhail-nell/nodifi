@@ -86,7 +86,7 @@ export default {
     [NodifiEnumKindsAsset.YellowGoods]: 'Yellow Goods',
     [NodifiEnumKindsAsset.Stock]: 'Stock',
     [NodifiEnumKindsAsset.ToolsOfTrade]: 'Tools Of Trade',
-    [NodifiEnumKindsAsset.VehicleMotor]: 'Vehicle Motor',
+    [NodifiEnumKindsAsset.VehicleMotor]: 'Vehicle - Motor',
     [NodifiEnumKindsAsset.MotorVehicle]: 'Motor Vehicle',
     [NodifiEnumKindsAsset.VehicleOther]: 'Vehicle Other',
     [NodifiEnumKindsAsset.Boat]: 'Boat',

@@ -1,7 +1,21 @@
-import { FieldWrapperProps } from '@/components';
 import { InfoOutlined } from '@mui/icons-material';
-import { FormControl, FormHelperText, FormLabel, Stack, Tooltip } from '@mui/material';
+import { FormControl, FormControlProps, FormHelperText, FormLabel, Stack, Tooltip } from '@mui/material';
+import { ReactNode } from 'react';
 import { Counter } from './FieldWrapperCounter.component';
+
+export interface FieldWrapperProps extends FormControlProps {
+  fieldId: string;
+  label?: string;
+  renderField?: (error: boolean, id: string) => ReactNode;
+  error?: boolean;
+  helpText?: string;
+  errorMessage?: string;
+  counter?: boolean;
+  length?: number;
+  maxLength?: number;
+  tooltip?: string;
+  disableHelperText?: boolean;
+}
 
 export const FieldWrapper = ({
   fieldId,
@@ -29,7 +43,7 @@ export const FieldWrapper = ({
           </Tooltip>
         )}
       </Stack>
-      {renderField && renderField(error)}
+      {renderField && renderField(error, fieldId)}
       {!disableHelperText && (
         <FormHelperText id={`${fieldId}Helper`} error={error} sx={{ marginTop: 0.5, mx: 0 }}>
           {errorMessage || helpText || ' '}
