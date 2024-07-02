@@ -41,7 +41,8 @@ class TokenObserver
     private function has2FA(Token $token): bool
     {
         return
-            $token->client?->password_client
+            $this->request->input('grant_type') === 'password'
+            && $token->client?->password_client
             && filled(optional($token->user)->two_factor_secret)
             && optional($token->user)->two_factor_confirmed
             && in_array(TwoFactorAuthenticatable::class, class_uses_recursive($token->user));

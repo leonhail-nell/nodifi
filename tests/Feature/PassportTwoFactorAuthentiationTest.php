@@ -171,3 +171,46 @@ it('verifies 2FA code and returns a token', function () {
             'refresh_token',
         ]);
 });
+
+it('does not require a two factor code when refreshing a token', function () {
+    $user = User::factory()->create([
+        'username' => 'testing.2fa',
+        'active' => true,
+        'password' => Hash::make('secret'),
+    ]);
+
+    $this->partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
+        $mock->shouldReceive('generateSecretKey')->andReturn('foo');
+        $mock->shouldReceive('verify')->andReturn(true);
+    });
+
+    app(EnableTwoFactorAuthentication::class)->__invoke($user);
+    app(ConfirmTwoFactor::class)->__invoke($user, 'foo');
+
+    $this->partialMock(TwoFactorAuthenticationProvider::class, function ($mock) {
+        $mock->shouldReceive('verify')->andReturn(true);
+    });
+
+    $client = $this->createClient($user);
+
+    $refreshToken = postJson(route('passport.token'), [
+        'client_id' => $client->id,
+        'client_secret' => $client->secret,
+        'username' => 'testing.2fa',
+        'password' => 'secret',
+        'code' => 'I will pass',
+        'grant_type' => 'password',
+    ])->json('refresh_token');
+
+    postJson(route('passport.token'), [
+        'client_id' => $client->id,
+        'client_secret' => $client->secret,
+        'refresh_token' => $refreshToken,
+        'grant_type' => 'refresh_token',
+    ])
+        ->assertOk()
+        ->assertJsonStructure([
+            'access_token',
+            'refresh_token',
+        ]);
+});
