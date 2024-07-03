@@ -4,7 +4,6 @@ import {
   DocumentIcon,
   IdentificationIcon,
   InboxIcon,
-  PencilSquareIcon,
   ShoppingCartIcon,
   Squares2X2Icon,
   UserGroupIcon,
@@ -102,11 +101,6 @@ export function useApplicationTabs(application: Partial<App.Data.Applications.Ap
           },
         ]
       : []),
-    {
-      icon: PencilSquareIcon,
-      label: ApplicationPages.Notes,
-      route: route(ApplicationInertia.Notes, application.guid),
-    },
     {
       icon: DocumentIcon,
       label: ApplicationPages.Documents,
