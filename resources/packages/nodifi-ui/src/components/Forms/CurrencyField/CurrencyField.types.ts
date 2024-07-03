@@ -5,11 +5,12 @@ import { NumericFormatProps } from 'react-number-format';
 export interface CurrencyFieldProps<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> extends NumericFormatProps<TextFieldProps> {
+> extends Omit<NumericFormatProps<TextFieldProps>, 'onChange'> {
   maxValue?: number;
   minValue?: number;
   allowNegative?: boolean;
   name: TName;
+  onChange?: (value: string) => void;
   control: Control<TFieldValues>;
   shouldUnregister?: ControllerProps['shouldUnregister'];
   rules?: Omit<RegisterOptions<TFieldValues, TName>, 'valueAsNumber' | 'valueAsDate' | 'setValueAs' | 'disabled'>;

@@ -202,15 +202,15 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
       //     parentKind: NodifiEnumKindsAsset.PropertyOwnerOccupied,
       //   },
       // },
-      // {
-      //   id: 'property-investment',
-      //   label: 'Property - Investment',
-      //   value: {
-      //     category: NodifiEnumKindsAsset.Asset,
-      //     kind: NodifiEnumKindsAsset.PropertyInvestment,
-      //     parentKind: NodifiEnumKindsAsset.PropertyInvestment,
-      //   },
-      // },
+      {
+        id: 'property-investment',
+        label: 'Property - Investment',
+        value: {
+          category: NodifiEnumKindsAsset.Asset,
+          kind: NodifiEnumKindsAsset.PropertyInvestment,
+          parentKind: NodifiEnumKindsAsset.PropertyInvestment,
+        },
+      },
       {
         id: 'stock-and-equipment',
         label: 'Stock & Equipment',
@@ -570,7 +570,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
           },
           {
             id: 'mortgage-owner-occupied',
-            label: 'Mortgage - Investment',
+            label: 'Mortgage - Owner Occupied',
             value: {
               category: NodifiEnumKindsLiability.Liability,
               kind: NodifiEnumKindsLiability.MortgageOwnerOccupied,

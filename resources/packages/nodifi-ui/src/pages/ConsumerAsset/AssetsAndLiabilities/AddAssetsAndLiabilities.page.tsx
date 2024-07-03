@@ -10,6 +10,7 @@ import {
   PageTitle,
 } from '@/components';
 import { AssetAndLiabilityForm } from '@/components/Blocks/AssetsAndLiabilities/AssetAndLiabilityForm/AssetAndLiabilityForm.component';
+import { PropertyInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/PropertyInvestmentForm/PropertyInvestmentForm.component';
 import { AssetsAndLiabilitiesTypeSelectorValue } from '@/constants';
 import { useApplicant } from '@/hooks';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
@@ -252,6 +253,26 @@ const AssetsAndLiabilitiesFormMapper = ({ household, category, kind }: AssetsAnd
             ? NodifiEnumKindsLiability.CarLoan
             : NodifiEnumKindsLiability.NovatedLease
         }
+      />
+    );
+  }
+
+  if (
+    category === NodifiEnumKindsAsset.Asset &&
+    ([NodifiEnumKindsAsset.PropertyInvestment] as string[]).includes(kind)
+  ) {
+    return <PropertyInvestmentForm household={household} kind={kind} />;
+  }
+
+  if (
+    category === NodifiEnumKindsLiability.Liability &&
+    ([NodifiEnumKindsLiability.MortgageInvestment, NodifiEnumKindsAsset.PropertyInvestment] as string[]).includes(kind)
+  ) {
+    return (
+      <PropertyInvestmentForm
+        household={household}
+        kind={kind}
+        liability={NodifiEnumKindsLiability.MortgageInvestment}
       />
     );
   }

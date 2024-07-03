@@ -1,5 +1,5 @@
 import { PercentageFieldProps } from '@/components';
-import { isNumber } from '@/utils';
+import { isNumber, removeNonNumeric } from '@/utils';
 import { InputAdornment, TextField } from '@mui/material';
 import { useCallback } from 'react';
 import { Controller, FieldPath, FieldValues } from 'react-hook-form';
@@ -12,6 +12,7 @@ export const PercentageField = <
   control,
   name,
   shouldUnregister,
+  onChange,
   maxValue = 100,
   decimalScale = 2,
   placeholder = '0.00',
@@ -35,13 +36,17 @@ export const PercentageField = <
       name={name}
       control={control}
       shouldUnregister={shouldUnregister}
-      render={({ field: { ref, ...restField } }) => (
+      render={({ field: { ref, onChange: setFormState, ...restField } }) => (
         <NumericFormat
           customInput={TextField}
           placeholder={placeholder}
           decimalScale={decimalScale}
           allowNegative={false}
           isAllowed={isAllowed}
+          onChange={(e) => {
+            onChange?.(removeNonNumeric(e.target.value));
+            setFormState(e.target.value);
+          }}
           {...restField}
           InputProps={{
             endAdornment: <InputAdornment position="end">%</InputAdornment>,
