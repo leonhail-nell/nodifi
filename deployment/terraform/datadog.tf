@@ -89,7 +89,7 @@ resource "kubectl_manifest" "datadog_agent" {
                 },
                 {
                   "name"  = "DD_LOGS_CONFIG_PROCESSING_RULES"
-                  "value" = "[{\"type\": \"exclude_at_match\", \"name\": \"exclude_healthcheck\", \"pattern\" : \"kube-probe\"}]"
+                  "value" = "[{\"type\": \"exclude_at_match\", \"name\": \"exclude_healthcheck\", \"pattern\" : \"kube-probe\"}, {\"type\": \"exclude_at_match\", \"name\": \"exclude_apache_startup\", \"pattern\" : \"(apache2: Could not reliably determine the server|mpm_prefork:notice|core:notice)\"}]"
                 },
               ]
             }
@@ -115,7 +115,7 @@ resource "kubectl_manifest" "datadog_agent" {
             },
             {
               "name"  = "DD_LOGS_CONFIG_PROCESSING_RULES"
-              "value" = "[{\"type\": \"exclude_at_match\", \"name\": \"exclude_healthcheck\", \"pattern\" : \"kube-probe\"}]"
+              "value" = "[{\"type\": \"exclude_at_match\", \"name\": \"exclude_healthcheck\", \"pattern\" : \"kube-probe\"}, {\"type\": \"exclude_at_match\", \"name\": \"exclude_apache_startup\", \"pattern\" : \"(apache2: Could not reliably determine the server|mpm_prefork:notice|core:notice)\"}]"
             },
           ]
         }
