@@ -66,7 +66,7 @@ class AppCloneService extends Service
             return;
         }
 
-        $this->clone();
+        $this->cloneInto(Application::find(data_get($data, 'destination-application-id')) ?? Application::make());
 
         if ($this->success) {
             $this->responseData = [
@@ -113,16 +113,23 @@ class AppCloneService extends Service
         }
     }
 
-    private function clone()
+    private function cloneInto(Application $application)
     {
-        $this->clone = tap(Application::make()->forceFill([
+        $this->clone = $application;
+
+        $this->clone->forceFill([
             'clone' => 1,
             'source_application_id' => $this->app->id,
-        ]), fn (Application $app) => $app->save());
+        ])->save();
 
-        $this->clone->owner()->associate($this->app->owner()->first())->save();
-        $this->clone->users()->attach($this->app->owner_user_id);
-        $this->clone->group()->associate($this->app->group)->save();
+        if (! $this->clone->owner_user_id) {
+            $this->clone->owner()->associate($this->app->owner()->first())->save();
+            $this->clone->users()->attach($this->app->owner_user_id);
+        }
+
+        if (! $this->clone->group_id) {
+            $this->clone->group()->associate($this->app->group)->save();
+        }
 
         $relationships = $this->getRelationships($this->app);
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Lodata\Models;
 
 use App\Models\Application\Application as NodifiApplication;
+use App\Nodifi\Services\AppCloneService;
 use Flat3\Lodata\Attributes\LodataDate;
 use Flat3\Lodata\Attributes\LodataDateTimeOffset;
 use Flat3\Lodata\Attributes\LodataGuid;
@@ -21,10 +22,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     LodataIdentifier('Applications'),
     LodataTypeIdentifier('Application'),
     LodataInt64(name: 'id', key: true, computed: true),
+    LodataInt64(name: 'source_application_id', source: 'source_application_id'),
     LodataString(name: 'name', source: 'name', computed: true),
     LodataInt64(name: 'user_id', computed: true, source: 'owner_user_id'),
     LodataInt64(name: 'group_id', computed: true, source: 'group_id'),
-    LodataInt64(name: 'id', key: true, computed: true),
     LodataGuid(name: 'guid', source: 'guid'),
     LodataDate(name: 'submitted_to_lender_date', source: 'submitted_to_lender_date'),
     LodataDate(name: 'approval_date', source: 'approval_date'),
@@ -67,8 +68,26 @@ class Application extends NodifiApplication
         'user_id',
         'group_id',
         'owner_user_id',
+        'source_application_id',
     ];
 
+    public static function boot()
+    {
+        parent::boot();
+
+        self::created(function ($model) {
+            if (! is_null($model->source_application_id && $model->clone == 0)) {
+                AppCloneService::$routeName = 'clone';
+
+                tap(new AppCloneService([
+                    'data' => [
+                        'source-application-id' => $model->source_application_id,
+                        'destination-application-id' => $model->id,
+                    ],
+                ], false))->run();
+            }
+        });
+    }
     public function financeForBusinessPurposes(): Attribute
     {
         return Attribute::make(
