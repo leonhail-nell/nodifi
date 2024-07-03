@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\AssetsAndLiabilities;
+
+use App\Nodifi\Enum\Kinds;
+
+class LiabilityKindsMap
+{
+    public static function cardsAndCredit(): array
+    {
+        return [
+            Kinds\Liability::cardsCredit(),
+            Kinds\Liability::creditCard(),
+            Kinds\Liability::fuelCard(),
+            Kinds\Liability::lineOfCreditUnsecured(),
+            Kinds\Liability::overdraft(),
+            Kinds\Liability::storeCard(),
+        ];
+    }
+
+    public static function otherLoans(): array
+    {
+        return [
+            Kinds\Liability::loanOther(),
+            Kinds\Liability::interestFreeNonCard(),
+            Kinds\Liability::loanAsGuarantor(),
+            Kinds\Liability::otherLoan(),
+            Kinds\Liability::payDayLoan(),
+            Kinds\Liability::unsecuredPersonalLoan(),
+        ];
+    }
+
+    public static function otherLiabilities(): array
+    {
+        return [
+            Kinds\Liability::otherLiability(),
+            Kinds\Liability::HECSHELP(),
+            Kinds\Liability::outstandingTaxation(),
+        ];
+    }
+}

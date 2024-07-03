@@ -47,6 +47,7 @@ use Illuminate\Support\Str;
  * @property-read string $name
  * @property-read \Carbon\CarbonInterval $total_employment_history
  * @property-read \App\Nodifi\Money\Money $total_monthly_income
+ * @property-read string $display_name
  */
 #[
     LodataIdentifier('People'),
@@ -418,6 +419,11 @@ class Person extends Model implements Nameable, FamResource
             return $part->kind_id === (string) Kinds\Part::applicant()
                 && $part->priority === 1;
         })->isNotEmpty();
+    }
+
+    public function isSecondaryPerson()
+    {
+        return $this->isNonPrimaryApplicant() || $this->isNonBorrower();
     }
 
     public function isNonPrimaryApplicant()

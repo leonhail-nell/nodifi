@@ -669,6 +669,16 @@ it('computes total monthly income', function () {
     expect($person->total_monthly_income->toDecimal())->toBe('13333.33');
 });
 
+it('checks if the person is secondary', function () {
+    $secondaryPersonNbs = Person::factory()->nonBorrowingSpouse()->create();
+    $secondaryPersonApplicant = Person::factory()->nonPrimaryApplicant()->create();
+    $primaryPerson = Person::factory()->primaryPerson()->create();
+
+    expect($secondaryPersonNbs->isSecondaryPerson())->toBeTrue();
+    expect($secondaryPersonApplicant->isSecondaryPerson())->toBeTrue();
+    expect($primaryPerson->isSecondaryPerson())->toBeFalse();
+});
+
 dataset('personTitleProvider', function () {
     yield 'Male - Unmarried' => [
         [

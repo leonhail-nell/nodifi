@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\Contracts\Nameable;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -29,6 +30,7 @@ class Asset extends Model implements Nameable
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
+    use InteractsWithKinds;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'asset_id';

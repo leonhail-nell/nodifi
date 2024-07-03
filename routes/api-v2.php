@@ -2,6 +2,7 @@
 
 use App\AccountSettings\Integrations\Controllers as AccountSettings;
 use App\Actions\ServicingCalculator\CalculateServiceability;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Controllers as AssetsAndLiabilities;
 use App\ApplicationForms\Businesses\Controllers as Businesses;
 use App\ApplicationForms\CommercialScenarios\Controllers as CommercialScenarios;
 use App\ApplicationForms\CreditPapers\Controllers as CreditPapers;
@@ -127,6 +128,10 @@ Route::middleware([
             });
 
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
+                Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
+                    Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
+                });
+
                 Route::prefix('businesses')->name('businesses.')->group(function () {
                     Route::get('{business:id}', Businesses\GetBusinessController::class)->name('show');
                     Route::patch('{business:id}', Businesses\UpdateBusinessController::class)->name('update');

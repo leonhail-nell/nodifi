@@ -1,0 +1,89 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
+
+use App\ApplicationForms\AssetsAndLiabilities\AssetKindsMap;
+use App\ApplicationForms\AssetsAndLiabilities\LiabilityKindsMap;
+use App\Data\Data;
+use App\Data\KindData;
+use App\Models\Application\Person;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Illuminate\Support\Collection;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+
+#[TypeScript]
+class IndexApplicantData extends Data
+{
+    public function __construct(
+        public string $name,
+        public IndexTotalsData $totals,
+        public IndexGroupedRowData $property,
+        public IndexGroupedRowData $vehicles,
+        public IndexGroupedRowData $cashInBank,
+        public IndexGroupedRowData $otherInvestments,
+        public IndexGroupedRowData $cardsAndCredit,
+        public IndexGroupedRowData $otherLoans,
+        public IndexGroupedRowData $otherLiabilities,
+        public IndexGroupedRowData $homeContents,
+        public ?KindData $kind = null,
+    ) {
+    }
+
+    public static function fromHousehold(
+        Person $primaryPerson,
+        ?Person $secondaryPerson,
+    ): self {
+        $assets = $primaryPerson->assets
+            ->concat($secondaryPerson?->assets ?: []);
+
+        $liabilities = $primaryPerson->liabilities
+            ->concat($secondaryPerson?->liabilities ?: []);
+
+        return new self(
+            name: 'Household',
+            totals: IndexTotalsData::fromHousehold($primaryPerson, $secondaryPerson),
+            property: self::group($assets, AssetKindsMap::property()),
+            vehicles: self::group($assets, AssetKindsMap::vehicles()),
+            cashInBank: self::group($assets, AssetKindsMap::cashInBank()),
+            otherInvestments: self::group($assets, AssetKindsMap::otherInvestmentsStockAndEquipment()),
+            cardsAndCredit: self::group($liabilities, LiabilityKindsMap::cardsAndCredit()),
+            otherLoans: self::group($liabilities, LiabilityKindsMap::otherLoans()),
+            otherLiabilities: self::group($liabilities, LiabilityKindsMap::otherLiabilities()),
+            homeContents: self::group($assets, AssetKindsMap::homeContents()),
+        );
+    }
+
+    public static function fromPerson(?Person $person): ?self
+    {
+        if (is_null($person)) {
+            return null;
+        }
+
+        return new self(
+            name: $person->display_name,
+            kind: KindData::tryFrom($person->parentParts->first()?->kind),
+            totals: IndexTotalsData::fromPerson($person),
+            property: self::group($person->assets, AssetKindsMap::property()),
+            vehicles: self::group($person->assets, AssetKindsMap::vehicles()),
+            cashInBank: self::group($person->assets, AssetKindsMap::cashInBank()),
+            otherInvestments: self::group($person->assets, AssetKindsMap::otherInvestmentsStockAndEquipment()),
+            cardsAndCredit: self::group($person->liabilities, LiabilityKindsMap::cardsAndCredit()),
+            otherLoans: self::group($person->liabilities, LiabilityKindsMap::otherLoans()),
+            otherLiabilities: self::group($person->liabilities, LiabilityKindsMap::otherLiabilities()),
+            homeContents: self::group($person->assets, AssetKindsMap::homeContents()),
+        );
+    }
+
+    private static function group(Collection $assetsOrLiabilities, iterable $kinds): IndexGroupedRowData
+    {
+        return IndexGroupedRowData::fromFinancialObjects(
+            ...$assetsOrLiabilities
+                ->filter->hasKind(...$kinds)
+                ->unique('id')
+                ->values()
+                ->map(FinancialObject::from(...))
+        );
+    }
+}

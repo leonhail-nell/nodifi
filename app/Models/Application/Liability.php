@@ -4,6 +4,7 @@ namespace App\Models\Application;
 
 use App\DataTransferObjects\Lender\Liability as LenderLiability;
 use App\Models\Application\Concerns\ExternallyIdentifiable;
+use App\Models\Application\Concerns\InteractsWithKinds;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -20,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 
 /**
  * @property \App\DataTransferObjects\Lender\Liability $lender
+ * @property-read string $financial_institution_name
  */
 class Liability extends Model
 {
@@ -27,6 +29,7 @@ class Liability extends Model
     use ExternallyIdentifiable;
     use HasFactory;
     use HasSnowflakes;
+    use InteractsWithKinds;
 
     // foreign key name
     protected const FOREIGN_KEY_NAME = 'liability_id';
@@ -236,7 +239,7 @@ class Liability extends Model
 
     protected function financialInstitutionName(): Attribute
     {
-        return Attribute::make(fn ($value) => ($this->financial_institution === FinancialInstitution::other()->value
+        return Attribute::make(fn ($value) => ($this->financial_institution === FinancialInstitution::other()->value || is_null($this->financial_institution)
             ? $this->other_institution
             : $this->financial_institution
         ) ?: '');

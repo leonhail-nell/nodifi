@@ -71,7 +71,7 @@ final readonly class FinancialObject
     {
         return new self(
             asset: $asset = $expense->liabilities->first()?->assets->first(),
-            liabilities: $asset?->liabilities ?: collect(),
+            liabilities: $asset?->liabilities ?: $expense->liabilities,
             expenses: $asset?->liabilities->flatMap->expenses ?: collect([$expense]),
             income: $asset?->incomes->first()
         );
@@ -132,6 +132,9 @@ final readonly class FinancialObject
             : null;
     }
 
+    /**
+     * @param  array<\App\Models\Application\Business|\App\Models\Application\Person>  $parties
+     */
     public function attachParties(iterable $parties): self
     {
         foreach ($parties as $party) {

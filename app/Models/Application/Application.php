@@ -663,9 +663,14 @@ class Application extends Model
 
     // gets the primary application (person) through a person's priority in part
 
-    public function primaryApplicant()
+    public function primaryApplicant(): ?Person
     {
         return $this->people->first->isPrimaryApplicant();
+    }
+
+    public function secondaryPerson(): ?Person
+    {
+        return $this->people->first->isSecondaryPerson();
     }
 
     // the same as the primary applicant, instead of a person, the business is the primary applicant
