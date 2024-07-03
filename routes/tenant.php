@@ -19,7 +19,6 @@ use App\Http\Controllers\Pages\Applications\CloneApplicationController;
 use App\Http\Controllers\Pages\Applications\CloseApplicationController;
 use App\Http\Controllers\Pages\Applications\InviteApplicantController;
 use App\Http\Controllers\Pages\Applications\LoanSpecificDetailsController;
-use App\Http\Controllers\Pages\Applications\NotesApplicationController;
 use App\Http\Controllers\Pages\Applications\PrintApplicationController;
 use App\Http\Controllers\Pages\Applications\StatusStageController;
 use App\Http\Controllers\Pages\Applications\SubmitApplicationController;
@@ -158,8 +157,6 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
             Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
             Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
-            Route::get('applications/{application:guid}/notes', [NotesApplicationController::class, 'index'])->name('applications.notes');
-            Route::put('applications/{application:guid}/notes', [NotesApplicationController::class, 'update'])->name('applications.notes.update');
             Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
             Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
             Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
