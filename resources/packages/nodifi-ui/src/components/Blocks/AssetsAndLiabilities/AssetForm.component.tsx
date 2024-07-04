@@ -8,6 +8,7 @@ import {
   PageActions,
 } from '@/components';
 import { useApplicants } from '@/hooks';
+import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
 import { NodifiEnumKindsAsset, NodifiEnumValuesFinancialInstitution } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,24 +16,11 @@ import { Autocomplete, Stack, TextField, Typography } from '@mui/material';
 import { useCallback, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { z } from 'zod';
 
 type AssetFormProps = {
   kind: string;
   household?: boolean;
 };
-
-const assetFormSchema = z.object({
-  assignTo: z.array(z.string()).min(1),
-  assetDetails: z.object({
-    assetValue: z.string(),
-    financialInstitution: z.string().nullable(),
-    otherInstitution: z.string(),
-    description: z.string(),
-  }),
-});
-
-type AssetFormSchemaType = z.infer<typeof assetFormSchema>;
 
 export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
   const { application } = useParams();
@@ -46,8 +34,8 @@ export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
     watch,
     handleSubmit,
     formState: { errors },
-  } = useForm<AssetFormSchemaType>({
-    resolver: zodResolver(assetFormSchema),
+  } = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
     defaultValues: {
       assignTo: [],
       assetDetails: {
@@ -126,7 +114,6 @@ export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
                 NodifiEnumKindsAsset.BusinessAccount,
                 NodifiEnumKindsAsset.PersonalAccount,
                 NodifiEnumKindsAsset.TermDeposit,
-                NodifiEnumKindsAsset.HomeContents,
               ],
               kind
             ) && (
@@ -160,7 +147,6 @@ export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
                 NodifiEnumKindsAsset.BusinessAccount,
                 NodifiEnumKindsAsset.PersonalAccount,
                 NodifiEnumKindsAsset.TermDeposit,
-                NodifiEnumKindsAsset.HomeContents,
               ],
               kind
             ) &&
@@ -182,6 +168,7 @@ export const AssetForm = ({ kind, household = false }: AssetFormProps) => {
             {itemExists(
               [
                 NodifiEnumKindsAsset.OtherInvestment,
+                NodifiEnumKindsAsset.BusinessEquity,
                 NodifiEnumKindsAsset.GoodwillOfBusiness,
                 NodifiEnumKindsAsset.ManagedFunds,
                 NodifiEnumKindsAsset.Shares,

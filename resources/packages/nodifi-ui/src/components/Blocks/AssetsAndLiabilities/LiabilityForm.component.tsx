@@ -8,39 +8,23 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { useApplicants } from '@/hooks';
+import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
 import {
   NodifiEnumKindsLiability,
   NodifiEnumValuesFinancialInstitution,
   NodifiEnumValuesFrequency,
 } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { useCallback, useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { z } from 'zod';
 
 type LiabilityFormProps = {
   kind: string;
   household?: boolean;
 };
-
-const liabilityFormSchema = z.object({
-  assignTo: z.array(z.string()).min(1),
-  liabilityDetails: z.object({
-    description: z.string(),
-    amountOwing: z.string(),
-    creditLimit: z.string(),
-    amountFinanced: z.string(),
-    financialInstitution: z.string().nullable(),
-    otherInstitution: z.string(),
-    toBePaidOut: z.boolean().nullable(),
-    paymentAmount: z.string(),
-    paymentFrequency: z.string().nullable(),
-  }),
-});
-
-type LiabilityFormSchemaType = z.infer<typeof liabilityFormSchema>;
 
 export const LiabilityForm = ({ kind, household = false }: LiabilityFormProps) => {
   const { application } = useParams();
@@ -54,7 +38,8 @@ export const LiabilityForm = ({ kind, household = false }: LiabilityFormProps) =
     watch,
     handleSubmit,
     formState: { errors },
-  } = useForm<LiabilityFormSchemaType>({
+  } = useForm<AssetsAndLiabilitiesLiabilityFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesLiabilityFormSchema),
     defaultValues: {
       assignTo: [],
       liabilityDetails: {
@@ -69,6 +54,7 @@ export const LiabilityForm = ({ kind, household = false }: LiabilityFormProps) =
         paymentFrequency: null,
       },
     },
+    mode: 'onBlur',
   });
 
   const handleSave = useCallback(() => {

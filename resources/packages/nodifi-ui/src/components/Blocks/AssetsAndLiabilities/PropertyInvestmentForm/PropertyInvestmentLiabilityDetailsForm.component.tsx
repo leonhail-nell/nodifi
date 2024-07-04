@@ -1,9 +1,10 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
+import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesFinancialInstitution, NodifiEnumValuesFrequency } from '@/types/enums';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
-import { PropertyInvestmentFormProps, PropertyInvestmentFormSchemaType } from './PropertyInvestmentForm.component';
+import { PropertyInvestmentFormProps } from './PropertyInvestmentForm.component';
 
 type LiabilityDetailsProps = {
   liability: NonNullable<PropertyInvestmentFormProps['liability']>;
@@ -21,7 +22,7 @@ export const PropertyInvestmentLiabilityDetailsForm = ({
     formState: { errors },
     register,
     getValues,
-  } = useFormContext<PropertyInvestmentFormSchemaType>();
+  } = useFormContext<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>();
 
   return (
     <>

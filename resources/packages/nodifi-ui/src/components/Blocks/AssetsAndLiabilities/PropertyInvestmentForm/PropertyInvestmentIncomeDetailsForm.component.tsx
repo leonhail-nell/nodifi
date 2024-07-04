@@ -8,6 +8,7 @@ import {
   ToggleButtonField,
 } from '@/components';
 import { DateFormat } from '@/constants';
+import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesFrequency } from '@/types/enums';
 import {
   Autocomplete,
@@ -24,13 +25,13 @@ import {
 } from '@mui/material';
 import { useCallback, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { PropertyInvestmentFormSchemaType } from './PropertyInvestmentForm.component';
 
 export type PropertyInvestmentIncomeDetailsFormProps = {
   applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   applicantOneName?: string;
   applicantTwoName?: string;
   showSplitIncomeSection: boolean;
+  onRemoveIncomeDetails: () => void;
 };
 
 export const PropertyInvestmentIncomeDetailsForm = ({
@@ -43,7 +44,7 @@ export const PropertyInvestmentIncomeDetailsForm = ({
     control,
     watch,
     setValue,
-  } = useFormContext<PropertyInvestmentFormSchemaType>();
+  } = useFormContext<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>();
 
   const [splitRentalIncome, incomeAmount, primaryApplicantSplit] = watch([
     'incomeDetails.splitRentalIncome',
@@ -91,9 +92,7 @@ export const PropertyInvestmentIncomeDetailsForm = ({
   );
 
   return (
-    <Stack spacing={1}>
-      <Typography variant={'h3'}>Income Details</Typography>
-
+    <>
       <Typography color={'text.secondary'} variant={'h6'}>
         Rental Income
       </Typography>
@@ -252,6 +251,6 @@ export const PropertyInvestmentIncomeDetailsForm = ({
           )}
         </Stack>
       )}
-    </Stack>
+    </>
   );
 };

@@ -1,9 +1,9 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, YearField } from '@/components';
+import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
 import { NodifiEnumKindsAsset } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Stack, TextField, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
-import { AssetAndLiabilityFormSchemaType } from './AssetAndLiabilityForm.component';
 
 type AssetDetailsProps = {
   kind: string;
@@ -14,7 +14,7 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
     control,
     formState: { errors },
     register,
-  } = useFormContext<AssetAndLiabilityFormSchemaType>();
+  } = useFormContext<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>();
 
   return (
     <Stack spacing={1}>
@@ -31,7 +31,7 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
           )}
         />
 
-        {itemExists([NodifiEnumKindsAsset.VehicleOther], kind) && (
+        {itemExists([NodifiEnumKindsAsset.OtherVehicle], kind) && (
           <LayoutGridItem breakPoints={{ xs: 12, sm: 9 }}>
             <FieldWrapper
               label={'Description'}
@@ -49,7 +49,19 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
           </LayoutGridItem>
         )}
 
-        {itemDoesNotExist([NodifiEnumKindsAsset.OtherVehicle], kind) && (
+        {itemDoesNotExist(
+          [
+            NodifiEnumKindsAsset.OtherVehicle,
+            NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+            NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+            NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+            NodifiEnumKindsAsset.ComputerHardware,
+            NodifiEnumKindsAsset.POSSystems,
+            NodifiEnumKindsAsset.SolarEquipment,
+            NodifiEnumKindsAsset.OtherNotListed,
+          ],
+          kind
+        ) && (
           <FieldWrapper
             label={'Year of Manufacture'}
             fieldId={'yearOfManufacture'}
@@ -61,7 +73,19 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
           />
         )}
 
-        {itemDoesNotExist([NodifiEnumKindsAsset.OtherVehicle], kind) && (
+        {itemDoesNotExist(
+          [
+            NodifiEnumKindsAsset.OtherVehicle,
+            NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+            NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+            NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+            NodifiEnumKindsAsset.ComputerHardware,
+            NodifiEnumKindsAsset.POSSystems,
+            NodifiEnumKindsAsset.SolarEquipment,
+            NodifiEnumKindsAsset.OtherNotListed,
+          ],
+          kind
+        ) && (
           <FieldWrapper
             label={'Make'}
             fieldId={'make'}
@@ -71,7 +95,19 @@ export const AssetDetails = ({ kind }: AssetDetailsProps) => {
           />
         )}
 
-        {itemDoesNotExist([NodifiEnumKindsAsset.OtherVehicle], kind) && (
+        {itemDoesNotExist(
+          [
+            NodifiEnumKindsAsset.OtherVehicle,
+            NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
+            NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
+            NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
+            NodifiEnumKindsAsset.ComputerHardware,
+            NodifiEnumKindsAsset.POSSystems,
+            NodifiEnumKindsAsset.SolarEquipment,
+            NodifiEnumKindsAsset.OtherNotListed,
+          ],
+          kind
+        ) && (
           <FieldWrapper
             label={'Model'}
             fieldId={'model'}

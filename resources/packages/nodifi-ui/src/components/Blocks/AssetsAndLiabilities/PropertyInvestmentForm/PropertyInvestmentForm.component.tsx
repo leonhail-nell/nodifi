@@ -8,16 +8,19 @@ import {
   PropertyInvestmentIncomeDetailsForm,
   PropertyInvestmentLiabilityDetailsForm,
 } from '@/components';
+import { MAX_LIABILITIES } from '@/constants';
 import { useApplicants } from '@/hooks';
-import { addressFieldFormSchema } from '@/schemas';
+import {
+  AssetsAndLiabilitiesPropertyInvestmentFormSchemaType,
+  assetsAndLiabilitiesPropertyInvestmentFormSchema,
+} from '@/schemas';
 import { NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Add } from '@mui/icons-material';
-import { Button, Stack, Typography } from '@mui/material';
-import { useCallback, useEffect, useMemo } from 'react';
+import { Box, Button, Stack, Typography } from '@mui/material';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useFieldArray, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { z } from 'zod';
 
 export type PropertyInvestmentFormProps = {
   kind: string;
@@ -25,53 +28,14 @@ export type PropertyInvestmentFormProps = {
   household?: boolean;
 };
 
-const propertyInvestmentFormSchema = z.object({
-  assignTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
-  assetDetails: z.object({
-    kind: z.string(),
-    assetValue: z.string(),
-    address: addressFieldFormSchema,
-  }),
-  liabilityDetails: z.array(
-    z.object({
-      kind: z.union([
-        z.literal(NodifiEnumKindsLiability.LineOfCreditSecured),
-        z.literal(NodifiEnumKindsLiability.MortgageInvestment),
-      ]),
-      description: z.string(),
-      amountOwing: z.string(),
-      creditLimit: z.string(),
-      amountFinanced: z.string(),
-      financialInstitution: z.string().nullable(),
-      otherInstitution: z.string(),
-      toBePaidOut: z.boolean().nullable(),
-      paymentAmount: z.string(),
-      paymentFrequency: z.string().nullable(),
-    })
-  ),
-  incomeDetails: z.object({
-    startDate: z.string(),
-    incomeAmount: z.string(),
-    incomePeriod: z.string().nullable(),
-    splitRentalIncome: z.boolean().nullable(),
-    primaryApplicant: z.object({
-      percentage: z.string(),
-      amount: z.string(),
-    }),
-  }),
-});
-
-export type PropertyInvestmentFormSchemaType = z.infer<typeof propertyInvestmentFormSchema>;
-
-const MAX_LIABILITIES = 50;
-
 export const PropertyInvestmentForm = ({ kind, liability, household = false }: PropertyInvestmentFormProps) => {
   const { application } = useParams();
   const { data: applicants, isSuccess } = useApplicants(application);
   const navigate = useNavigate();
+  const [showIncomeDetails, setShowIncomeDetails] = useState(false);
 
-  const methods = useForm<PropertyInvestmentFormSchemaType>({
-    resolver: zodResolver(propertyInvestmentFormSchema),
+  const methods = useForm<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesPropertyInvestmentFormSchema),
     defaultValues: {
       assignTo: [],
       assetDetails: {
@@ -240,11 +204,24 @@ export const PropertyInvestmentForm = ({ kind, liability, household = false }: P
             )}
           </Stack>
 
-          <PropertyInvestmentIncomeDetailsForm
-            applicantOneName={applicants?.at(0)?.entity.name}
-            applicantTwoName={applicants?.at(1)?.entity.name}
-            showSplitIncomeSection={applicants?.length === 2}
-          />
+          <Stack spacing={1}>
+            <Typography variant={'h3'}>Income Details</Typography>
+
+            {showIncomeDetails ? (
+              <PropertyInvestmentIncomeDetailsForm
+                applicantOneName={applicants?.at(0)?.entity.name}
+                applicantTwoName={applicants?.at(1)?.entity.name}
+                showSplitIncomeSection={applicants?.length === 2}
+                onRemoveIncomeDetails={() => setShowIncomeDetails(false)}
+              />
+            ) : (
+              <Box>
+                <Button variant="light" startIcon={<Add />} onClick={() => setShowIncomeDetails(true)}>
+                  Rental Income
+                </Button>
+              </Box>
+            )}
+          </Stack>
         </Stack>
       </FormProvider>
 

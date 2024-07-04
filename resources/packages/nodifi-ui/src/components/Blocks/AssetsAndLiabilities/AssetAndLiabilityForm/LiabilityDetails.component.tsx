@@ -1,9 +1,10 @@
 import { CurrencyField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
+import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
 import { NodifiEnumValuesFinancialInstitution, NodifiEnumValuesFrequency } from '@/types/enums';
 import { Autocomplete, Button, Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
-import { AssetAndLiabilityFormProps, AssetAndLiabilityFormSchemaType } from './AssetAndLiabilityForm.component';
+import { AssetAndLiabilityFormProps } from './AssetAndLiabilityForm.component';
 
 type LiabilityDetailsProps = {
   liability: NonNullable<AssetAndLiabilityFormProps['liability']>;
@@ -16,7 +17,7 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
     formState: { errors },
     register,
     watch,
-  } = useFormContext<AssetAndLiabilityFormSchemaType>();
+  } = useFormContext<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>();
 
   const financialInstitution = watch('liabilityDetails.financialInstitution');
 

@@ -1,13 +1,13 @@
 import { AddressField, CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
+import { AssetsAndLiabilitiesPropertyInvestmentFormSchemaType } from '@/schemas';
 import { Stack, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
-import { PropertyInvestmentFormSchemaType } from './PropertyInvestmentForm.component';
 
 export const PropertyInvestmentAssetDetailsForm = () => {
   const {
     control,
     formState: { errors },
-  } = useFormContext<PropertyInvestmentFormSchemaType>();
+  } = useFormContext<AssetsAndLiabilitiesPropertyInvestmentFormSchemaType>();
 
   return (
     <Stack spacing={1}>

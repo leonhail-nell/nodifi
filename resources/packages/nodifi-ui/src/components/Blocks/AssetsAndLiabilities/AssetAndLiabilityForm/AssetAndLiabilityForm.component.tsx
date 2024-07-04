@@ -1,5 +1,9 @@
 import { CheckButton, CheckButtonField, FieldWrapper, LayoutGrid, PageActions } from '@/components';
 import { useApplicants } from '@/hooks';
+import {
+  AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
+  assetsAndLiabilitiesAssetAndLiabilityFormSchema,
+} from '@/schemas';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability, TypeOfNodifiEnumKindsLiability } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Add } from '@mui/icons-material';
@@ -7,40 +11,14 @@ import { Button, Stack, Typography } from '@mui/material';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate, useParams } from 'react-router-dom';
-import { z } from 'zod';
 import { AssetDetails } from './AssetDetails.component';
 import { LiabilityDetails } from './LiabilityDetails.component';
 
 export type AssetAndLiabilityFormProps = {
   kind: string;
-  liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-11' | '13-9' | '13-10'>;
+  liability?: Extract<TypeOfNodifiEnumKindsLiability, '13-9' | '13-10' | '13-11'>;
   household?: boolean;
 };
-
-const assetAndLiabilityFormSchema = z.object({
-  assignTo: z.array(z.string()).min(1, { message: 'Assigned to is required' }),
-  assetDetails: z.object({
-    kind: z.string(),
-    assetValue: z.string(),
-    description: z.string(),
-    yearOfManufacture: z.string().nullable(),
-    make: z.string(),
-    model: z.string(),
-  }),
-  liabilityDetails: z.object({
-    description: z.string(),
-    amountOwing: z.string(),
-    creditLimit: z.string(),
-    amountFinanced: z.string(),
-    financialInstitution: z.string().nullable(),
-    otherInstitution: z.string(),
-    toBePaidOut: z.boolean().nullable(),
-    paymentAmount: z.string(),
-    paymentFrequency: z.string().nullable(),
-  }),
-});
-
-export type AssetAndLiabilityFormSchemaType = z.infer<typeof assetAndLiabilityFormSchema>;
 
 export const AssetAndLiabilityForm = ({ kind, liability, household = false }: AssetAndLiabilityFormProps) => {
   const { application } = useParams();
@@ -48,8 +26,8 @@ export const AssetAndLiabilityForm = ({ kind, liability, household = false }: As
   const [liabilityKind, setLiabilityKind] = useState(liability);
   const navigate = useNavigate();
 
-  const methods = useForm<AssetAndLiabilityFormSchemaType>({
-    resolver: zodResolver(assetAndLiabilityFormSchema),
+  const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
     defaultValues: {
       assignTo: [],
       assetDetails: {
@@ -97,7 +75,9 @@ export const AssetAndLiabilityForm = ({ kind, liability, household = false }: As
 
   const addLiabilityButtons = useMemo(
     () =>
-      kind === NodifiEnumKindsAsset.VehicleMotor
+      kind === NodifiEnumKindsAsset.VehicleMotor ||
+      kind === NodifiEnumKindsLiability.NovatedLease ||
+      kind === NodifiEnumKindsLiability.CarLoan
         ? [
             {
               value: NodifiEnumKindsLiability.CarLoan,
