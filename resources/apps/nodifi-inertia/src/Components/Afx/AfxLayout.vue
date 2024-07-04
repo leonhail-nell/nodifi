@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PageContent, PageTopNavigation, Sidebar } from '@/Components/Afx';
+import { PageContent, PageFooter, PageTopNavigation, Sidebar } from '@/Components/Afx';
 import { useHideNavigation, useTheme } from '@/Composables';
 import { onBeforeMount } from 'vue';
 
@@ -20,6 +20,7 @@ onBeforeMount(() => {
       <PageContent>
         <slot></slot>
       </PageContent>
+      <PageFooter />
     </div>
   </div>
 </template>

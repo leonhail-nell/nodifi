@@ -40,6 +40,7 @@ use App\Http\Controllers\Pages\HomePageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\MarketplaceController;
 use App\Http\Controllers\Pages\NodifiToolsController;
+use App\Http\Controllers\Pages\PrivacyPolicyController;
 use App\Http\Controllers\Pages\PropertyDevelopmentFundingWorksheetController;
 use App\Http\Controllers\Pages\QuoteController;
 use App\Http\Controllers\Pages\ReferralHubsController;
@@ -57,6 +58,7 @@ use App\Http\Controllers\Pages\Settings\UserPageController;
 use App\Http\Controllers\Pages\SimpleKycController;
 use App\Http\Controllers\Pages\SmsWidgetController;
 use App\Http\Controllers\Pages\StatementOfPositionController;
+use App\Http\Controllers\Pages\TermsOfUseController;
 use App\Http\Controllers\Pages\TickFlickController;
 use App\Http\Controllers\Pages\WeightedAverageLeaseExpiryController;
 use App\Http\Controllers\Pages\YTDPayCalculatorController;
@@ -96,6 +98,8 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     });
 
     Route::get('/report-incident', SecurityIncidentReportController::class)->name('report-incident');
+    Route::get('/terms-of-use', TermsOfUseController::class)->name('terms-of-use');
+    Route::get('/privacy-policy', PrivacyPolicyController::class)->name('privacy-policy');
 
     Route::middleware(
         PreventAccessFromCentralDomains::class,
@@ -178,7 +182,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
             Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
 
             // Afx Dashbaord
-            Route::get('dashboard', DashboardController::class)->where('path', '.*')->name('dashboard');
+            Route::get('dashboard{path?}', DashboardController::class)->where('path', '.*')->name('dashboard');
 
             // Settings.
             Route::name('settings.')->group(function () {

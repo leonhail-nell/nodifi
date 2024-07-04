@@ -10,7 +10,7 @@ import { Navigate, RouteObject } from 'react-router-dom';
 
 export const referralHubsRoutes = (): RouteObject[] => [
   {
-    path: `referral-hubs`,
+    path: `marketplace`,
     errorElement: <ErrorBoundary />,
     children: [
       {

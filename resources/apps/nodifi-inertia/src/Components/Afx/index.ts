@@ -5,6 +5,8 @@ import Login from './Login.vue';
 import Logo from './Logo.vue';
 import NavItem from './NavItem.vue';
 import PageContent from './PageContent.vue';
+import PageFooter from './PageFooter.vue';
+import PageFooterTerms from './PageFooterTerms.vue';
 import PageTopNavigation from './PageTopNavigation.vue';
 import ResetPassword from './ResetPassword.vue';
 import Sidebar from './Sidebar.vue';
@@ -18,6 +20,8 @@ export {
   Logo,
   NavItem,
   PageContent,
+  PageFooter,
+  PageFooterTerms,
   PageTopNavigation,
   ResetPassword,
   Sidebar,

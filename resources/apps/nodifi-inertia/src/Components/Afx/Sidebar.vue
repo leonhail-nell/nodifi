@@ -71,7 +71,6 @@ const selectedNavItem = ref<string | null>(null);
             <Link
               class="p-ripple flex w-full items-center gap-x-3 rounded-md px-3 py-3 text-base text-white hover:bg-afx-tertiary hover:text-black"
               method="post"
-              ho
               href="/logout"
               as="button"
             >

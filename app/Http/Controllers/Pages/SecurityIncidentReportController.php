@@ -10,6 +10,6 @@ class SecurityIncidentReportController
 {
     public function __invoke()
     {
-        return Inertia::render('SecurityIncidentReportPage', []);
+        return Inertia::render(isAfx() ? 'Afx/SecurityIncidentReportPage' : 'SecurityIncidentReportPage', []);
     }
 }

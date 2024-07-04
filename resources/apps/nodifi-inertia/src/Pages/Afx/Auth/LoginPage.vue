@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Login } from '@/Components/Afx';
+import { Login, PageContent, PageFooterTerms, Sidebar } from '@/Components/Afx';
 import { useQuery } from '@/Composables';
 import { PlainLayout } from '@/Layouts';
 import { Head, router, useForm } from '@inertiajs/vue3';
@@ -35,16 +35,26 @@ const submit = () => {
 <template>
   <Head title="Login" />
 
-  <Login
-    v-model:email="form.email"
-    v-model:password="form.password"
-    v-model:remember-me="form.remember"
-    :input-error="form.errors.email"
-    :password-error="form.errors.password"
-    :disabled="form.processing"
-    :loading="form.processing"
-    :status="status"
-    @submit-clicked="submit"
-    @forgot-password-clicked="router.visit(route('password.request'))"
-  />
+  <div class="flex h-full overflow-hidden">
+    <Sidebar :show-navigation="false" :open="true" />
+
+    <div class="relative flex h-full grow flex-col overflow-auto">
+      <PageContent>
+        <Login
+          v-model:email="form.email"
+          v-model:password="form.password"
+          v-model:remember-me="form.remember"
+          :input-error="form.errors.email"
+          :password-error="form.errors.password"
+          :disabled="form.processing"
+          :loading="form.processing"
+          :status="status"
+          @submit-clicked="submit"
+          @forgot-password-clicked="router.visit(route('password.request'))"
+        />
+      </PageContent>
+
+      <PageFooterTerms />
+    </div>
+  </div>
 </template>

@@ -10,4 +10,3 @@ export * from './Quotes';
 export * from './ReferralHubs';
 export * from './SimpleKYC';
 export * from './SmsWidget';
-export * from './TermsAndPrivacy';
