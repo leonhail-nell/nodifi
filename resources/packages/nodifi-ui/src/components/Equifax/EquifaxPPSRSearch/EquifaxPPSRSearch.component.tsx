@@ -11,7 +11,7 @@ import {
 import { EquifaxPPSRSearchSchemaType } from '@/schemas';
 import { EquifaxEnumsCollateralClass, EquifaxEnumsSearchMethod, EquifaxEnumsSerialNumberType } from '@/types/enums';
 import { Autocomplete, Checkbox, Divider, FormControlLabel, Stack, TextField } from '@mui/material';
-import { useMemo } from 'react';
+import { useCallback } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 export interface EquifaxPPSRSearchProps {
@@ -31,8 +31,8 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
   const collateralClass = watch('collateralClass');
   const validateVIN = watch('validateVIN');
 
-  const filteredSerialNumberTypeOptions = useMemo(() => {
-    switch (collateralClass) {
+  const getSerialNumberTypeOptions = useCallback((value: string) => {
+    switch (value) {
       case EquifaxEnumsCollateralClass.MotorVehicle:
         return EquifaxCollateralClassMotorVehicleOptions;
       case EquifaxEnumsCollateralClass.Watercraft:
@@ -56,11 +56,12 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
       default:
         return EquifaxEnumsSerialNumberTypeOptions;
     }
-  }, [collateralClass]);
+  }, []);
 
-  const SerialNumberTypeDefault = useMemo(() => {
-    return filteredSerialNumberTypeOptions[0];
-  }, [filteredSerialNumberTypeOptions]);
+  const getSerialNumberTypeDefault = useCallback(
+    (value: string) => getSerialNumberTypeOptions(value)[0],
+    [getSerialNumberTypeOptions]
+  );
 
   return (
     <Stack spacing={2}>
@@ -77,9 +78,7 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
               render={({ field: { ref, onChange, value, ...field } }) => (
                 <Autocomplete
                   id={'searchMethod'}
-                  onChange={(_, data) => {
-                    onChange(data?.value);
-                  }}
+                  onChange={(_, data) => onChange(data.value)}
                   disableClearable
                   value={EquifaxPPSRSearchMethodOptions.find((o) => o.value === value)}
                   isOptionEqualToValue={(option, value) => option.value === value.value}
@@ -111,8 +110,10 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
                   <Autocomplete
                     id={'collateralClass'}
                     onChange={(_, data) => {
-                      onChange(data?.value);
-                      setValue('numberType', SerialNumberTypeDefault?.value, { shouldValidate: true });
+                      onChange(data.value);
+                      setValue('numberType', getSerialNumberTypeDefault(data.value)?.value, {
+                        shouldValidate: true,
+                      });
                     }}
                     disableClearable
                     value={EquifaxEnumsCollateralClassOptions.find((o) => o.value === value)}
@@ -139,11 +140,14 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
                 render={({ field: { ref, onChange, value, ...field } }) => (
                   <Autocomplete
                     id={'numberType'}
-                    onChange={(_, data) => onChange(data?.value)}
+                    onChange={(_, data) => onChange(data.value)}
                     disableClearable
-                    value={filteredSerialNumberTypeOptions.find((o) => o.value === value) ?? SerialNumberTypeDefault}
+                    value={
+                      getSerialNumberTypeOptions(collateralClass).find((o) => o.value === value) ??
+                      getSerialNumberTypeDefault(collateralClass)
+                    }
                     isOptionEqualToValue={(option, value) => option.value === value.value}
-                    options={filteredSerialNumberTypeOptions}
+                    options={getSerialNumberTypeOptions(collateralClass)}
                     renderInput={(params) => (
                       <TextField {...params} error={error} {...field} placeholder="Select" inputRef={ref} />
                     )}
@@ -153,7 +157,7 @@ export const EquifaxPPSRSearch = ({ breakPoints = { xs: 12, sm: 6, md: 3 } }: Eq
             )}
           />
 
-          {SerialNumberTypeDefault?.value === EquifaxEnumsSerialNumberType.Vin && (
+          {getSerialNumberTypeDefault(collateralClass)?.value === EquifaxEnumsSerialNumberType.Vin && (
             <FieldWrapper
               fieldId={'validateVIN'}
               label={''}
