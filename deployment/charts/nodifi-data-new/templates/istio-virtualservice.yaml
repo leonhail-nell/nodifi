@@ -29,6 +29,21 @@ spec:
           port:
             number: 8025
     {{- end }}
+    - name: {{ .Chart.Name }}-module-federation
+      match:
+      - uri:
+          prefix: '/nodifi-modules/assets/'
+        method:
+          exact: 'GET'
+      route:
+      - destination:
+          host: {{ .Chart.Name }}
+          port:
+            number: 80
+      headers:
+        response:
+          set:
+            'Access-Control-Allow-Origin': '*'
     - name: {{ .Chart.Name }}
       route:
       - destination:
