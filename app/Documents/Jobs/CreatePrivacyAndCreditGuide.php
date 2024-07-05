@@ -76,7 +76,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             fileIds: $fileIds,
             destinationFolderId: $this->tempFolderId,
             externalId: $this->application->guid,
-            recipients: [$this->application->owner?->email]
+            recipients: [$this->application->loan_writer->email]
         );
 
         $this->privacyDisclosure->update([
