@@ -153,6 +153,19 @@ class AppServiceProvider extends ServiceProvider
         });
 
         /**
+         * This is a macro added to the Arr class to snake_case all keys in an array. Is used in
+         * conjunction with safeSnake() macro below to allow the frontend to handle when the request
+         * sends an array structure as the value.
+         *
+         * @return array<string, mixed>
+         */
+        Arr::macro('snakeCaseKey', function (array &$array) {
+            return collect($array)->mapWithKeys(fn (mixed $value, string $key) => [
+                Str::of($key)->snake()->toString() => is_array($value) ? Arr::snakeCaseKey($value) : $value,
+            ])->all();
+        });
+
+        /**
          * In order to allow the frontend to pass us camelCased input, but store it in the database
          * seamlessly, which is using snake_cased keys, provide a macro that takes the validated
          * input, re-key those values to snake_cased values, and return them all in one array.
@@ -162,7 +175,7 @@ class AppServiceProvider extends ServiceProvider
         FormRequest::macro('safeSnake', function () {
             /** @var \Illuminate\Foundation\Http\FormRequest $this */
             return $this->safe()->collect()->mapWithKeys(fn (mixed $value, string $key) => [
-                Str::of($key)->snake()->toString() => $value,
+                Str::of($key)->snake()->toString() => is_array($value) ? Arr::snakeCaseKey($value) : $value,
             ])->all();
         });
     }

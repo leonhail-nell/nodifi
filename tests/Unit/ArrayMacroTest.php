@@ -1,15 +1,13 @@
 <?php
 
-namespace Tests\Unit;
-
+declare(strict_types=1);
 use Illuminate\Support\Arr;
 use Tests\TestCase;
 
-class ArrayMacroTest extends TestCase
-{
-    /** @test */
-    public function it_recursively_removes_a_key_from_an_array()
-    {
+uses(TestCase::class);
+
+describe('Arr Macros', function () {
+    it('can recursively remove a key from an array', function () {
         $input = [
             'keep' => 'this',
             'remove' => 'this',
@@ -27,7 +25,7 @@ class ArrayMacroTest extends TestCase
             ],
         ];
 
-        $this->assertEqualsCanonicalizing([
+        expect(Arr::forgetRecursive($input, 'remove'))->toMatchArray([
             'keep' => 'this',
             'look' => [
                 'in' => 'here',
@@ -38,6 +36,66 @@ class ArrayMacroTest extends TestCase
                     ],
                 ],
             ],
-        ], Arr::forgetRecursive($input, 'remove'));
-    }
-}
+        ]);
+    });
+
+    it('can recursively make the keys formatted in snake case', function () {
+        $input = [
+            [
+                'camelCase' => 'this',
+                'snake_case' => 'this',
+                'TitleCase' => 'this',
+                'space case' => 'this',
+                'array' => [
+                    'camelCase' => 'here',
+                    'TitleCase' => 'this',
+                    'and' => [
+                        'space case' => 'in here',
+                        'TitleCase' => 'this',
+                        'but' => [
+                            'camelCase' => 'there is more',
+                            'space case' => 'this',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'camelCase' => 'this',
+                'snake_case' => 'this',
+                'array' => [
+                    'camelCase' => 'here',
+                    'TitleCase' => 'this',
+                ],
+            ],
+        ];
+
+        expect(Arr::snakeCaseKey($input))->toMatchArray([
+            [
+                'camel_case' => 'this',
+                'snake_case' => 'this',
+                'title_case' => 'this',
+                'space_case' => 'this',
+                'array' => [
+                    'camel_case' => 'here',
+                    'title_case' => 'this',
+                    'and' => [
+                        'space_case' => 'in here',
+                        'title_case' => 'this',
+                        'but' => [
+                            'camel_case' => 'there is more',
+                            'space_case' => 'this',
+                        ],
+                    ],
+                ],
+            ],
+            [
+                'camel_case' => 'this',
+                'snake_case' => 'this',
+                'array' => [
+                    'camel_case' => 'here',
+                    'title_case' => 'this',
+                ],
+            ],
+        ]);
+    });
+});

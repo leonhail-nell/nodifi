@@ -252,7 +252,7 @@ describe('Update Financial Analysis', function () {
             ->earnings_multiple->toMatchArray([
                 [
                     'year' => '2021',
-                    'ebitdaoMultiplier' => '5.0',
+                    'ebitdao_multiplier' => '5.0',
                 ],
             ]);
     });
