@@ -1,0 +1,34 @@
+import { ClientDetails, KeyValue, LayoutGrid, LendingRequirements, PageTitle } from '@/components';
+import { Stack } from '@mui/material';
+import { format } from 'date-fns';
+import { useMemo } from 'react';
+
+export interface ReferralDetailsProps {
+  referral: App.PartnerPortal.Referrals.Data.Responses.ReferralData;
+}
+
+export const ReferralDetails = ({ referral }: ReferralDetailsProps) => {
+  const dateCreated = useMemo(() => {
+    return format(new Date(referral?.createdAt), "dd/MM/yyyy 'at' h:mmaaa");
+  }, [referral?.createdAt]);
+
+  return (
+    <Stack spacing={4} marginY={4}>
+      <PageTitle
+        title={'Referral Details'}
+        subtitle={`#${referral.id}`}
+        statusChip={{ label: referral.stage ?? '', props: { variant: 'info' } }}
+      />
+
+      <LayoutGrid container spacing={2} breakPoints={{ xs: 12, sm: 6 }}>
+        <KeyValue keyText={'Submitted To'} valueText={referral.submittedTo.name} />
+        <KeyValue keyText={'Submitted By'} valueText={`${referral.submittedBy.name} (${referral.submittedBy.email})`} />
+        <KeyValue keyText={'Date Created'} valueText={dateCreated} />
+      </LayoutGrid>
+
+      <LendingRequirements referral={referral} />
+
+      <ClientDetails client={referral.client} />
+    </Stack>
+  );
+};

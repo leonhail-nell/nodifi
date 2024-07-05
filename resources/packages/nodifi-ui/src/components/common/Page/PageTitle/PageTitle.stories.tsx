@@ -54,3 +54,13 @@ export const Icon: Story = {
     },
   },
 };
+
+export const StatusChip: Story = {
+  args: {
+    title: 'Page Title',
+    statusChip: {
+      label: 'My Test Status',
+      props: { variant: 'info' },
+    },
+  },
+};

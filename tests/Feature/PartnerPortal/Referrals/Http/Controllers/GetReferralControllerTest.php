@@ -6,6 +6,7 @@ use App\Enums\ReferralType;
 use App\Models\Application\Application;
 use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
@@ -75,11 +76,13 @@ describe(GetReferralController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(ReferralData::class)
                 ->and($response->json())
+                ->applicationGuid->toBe($this->application->guid)
                 ->submittedTo->id->toBe($this->referralHub->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->fullName->toBe($this->lead->leadName)
                 ->proposedLoanAmount->currency->toBe(Money::make($this->lead->purchase_1_purchase_price)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
+                ->stage->toBe(ApplicationStage::active()->value)
                 ->notes->toBe('This is a test note')
                 ->employerName->toBe('Joey Joe Joe')
                 ->referralType->toBe(ReferralType::TickFlick->value)
@@ -99,11 +102,13 @@ describe(GetReferralController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(ReferralData::class)
                 ->and($response->json())
+                ->applicationGuid->toBe($this->application->guid)
                 ->submittedTo->id->toBe($this->referralHub->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->fullName->toBe($this->lead->leadName)
                 ->proposedLoanAmount->currency->toBe(Money::make($this->lead->purchase_1_purchase_price)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
+                ->stage->toBe(ApplicationStage::active()->value)
                 ->notes->toBe('This is a test note')
                 ->employerName->toBe('Joey Joe Joe')
                 ->referralType->toBe(ReferralType::TickFlick->value)
@@ -123,11 +128,13 @@ describe(GetReferralController::class, function () {
             ->tap(fn (TestResponse $response) => expect($response)
                 ->toHaveDataStructure(ReferralData::class)
                 ->and($response->json())
+                ->applicationGuid->toBe($this->application->guid)
                 ->submittedTo->id->toBe($this->referralHub->id)
                 ->submittedBy->id->toBe($this->actor->id)
                 ->client->fullName->toBe($this->lead->leadName)
                 ->proposedLoanAmount->currency->toBe(Money::make($this->lead->purchase_1_purchase_price)->toDollars())
                 ->status->toBe(ApplicationStatus::draft()->value)
+                ->stage->toBe(ApplicationStage::active()->value)
                 ->notes->toBe('This is a test note')
                 ->employerName->toBe('Joey Joe Joe')
                 ->referralType->toBe(ReferralType::TickFlick->value)

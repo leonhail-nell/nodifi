@@ -101,7 +101,7 @@ export const CreateReferralWizard = () => {
       createReferral.mutate(
         { ...data.createReferralForm, ...data.createReferralFormSummary },
         {
-          onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.id}`),
+          onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.applicationGuid}`),
           onError: () =>
             addNotification({
               title: 'Failed to create referral',

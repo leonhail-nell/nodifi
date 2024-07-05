@@ -9,6 +9,7 @@ use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
+use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
 use Carbon\CarbonInterface;
@@ -21,6 +22,7 @@ class ReferralData extends Data
 {
     public function __construct(
         public string $id,
+        public string $applicationGuid,
         public ReferralHubData $submittedTo,
         public ReferrerData $submittedBy,
         public ClientData $client,
@@ -33,6 +35,7 @@ class ReferralData extends Data
         public CarbonInterface $createdAt,
         public ?Money $proposedLoanAmount,
         public ?ApplicationStatus $status,
+        public ?ApplicationStage $stage,
     ) {
     }
 
@@ -40,6 +43,7 @@ class ReferralData extends Data
     {
         return new static(
             id: $application->id,
+            applicationGuid: $application->guid,
             submittedTo: ReferralHubData::fromReferralHub($application->group->referralHub),
             submittedBy: ReferrerData::fromUser($application->referredBy),
             referralType: $application->referral_type,
@@ -50,6 +54,7 @@ class ReferralData extends Data
             notes: $application->lead->notes ?: '',
             client: ClientData::fromLead($application->lead),
             status: $application->status,
+            stage: $application->stage,
             createdAt: $application->created_at,
         );
     }

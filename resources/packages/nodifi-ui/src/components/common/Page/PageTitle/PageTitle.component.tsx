@@ -4,6 +4,8 @@ import {
   Box,
   BoxProps,
   ButtonProps,
+  Chip,
+  ChipProps,
   IconButton,
   IconButtonProps,
   Stack,
@@ -33,6 +35,10 @@ export interface PageTitleProps {
     icon: SvgIconComponent;
     props?: IconButtonProps;
   };
+  statusChip?: {
+    label: string;
+    props?: ChipProps;
+  };
 }
 
 export const PageTitle = ({
@@ -43,6 +49,7 @@ export const PageTitle = ({
   actions,
   subaction,
   iconButton,
+  statusChip,
 }: PageTitleProps): ReactElement => {
   return (
     <Stack>
@@ -63,6 +70,7 @@ export const PageTitle = ({
               <iconButton.icon />
             </IconButton>
           )}
+          {statusChip && <Chip label={statusChip.label} {...statusChip.props} />}
           {actions && (
             <Stack
               direction={{
