@@ -125,7 +125,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             'IsDeleted' => false,
         ]);
 
-        $application = Application::factory()->consumerIndividual()->create();
+        $application = Application::factory()->consumerIndividual()->owned()->create();
 
         $this->creditGuideAndQuote = new CreditGuideAndQuote(
             $application,
@@ -175,7 +175,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $this->freezeTime();
 
         /** @var Application $application */
-        $application = Application::factory()->consumerIndividual()->targetAssister()->create();
+        $application = Application::factory()->consumerIndividual()->targetAssister()->owned()->create();
 
         $privacyDisclosure = $application->primaryApplicant()->privacyDisclosures()->save(
             PrivacyDisclosure::factory()->current()->make()
@@ -216,7 +216,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $this->expectException(DocumentGenerationFailed::class);
 
         CreatePrivacyAndCreditGuide::dispatch(
-            Application::factory()->consumerIndividual()->targetAssister()->create()->primaryApplicant(),
+            Application::factory()->consumerIndividual()->targetAssister()->owned()->create()->primaryApplicant(),
         );
     }
 
@@ -226,7 +226,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         $this->expectException(DocumentGenerationFailed::class);
 
         /** @var \App\Models\Application\Application */
-        $application = Application::factory()->consumerIndividual()->targetAssister()->create();
+        $application = Application::factory()->consumerIndividual()->targetAssister()->owned()->create();
 
         $application->primaryApplicant()->privacyDisclosures()->save(
             PrivacyDisclosure::factory()->expired()->make()
@@ -245,7 +245,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         ]);
 
         /** @var Application $application */
-        $application = Application::factory()->consumerIndividual()->targetAssister()->create();
+        $application = Application::factory()->consumerIndividual()->owned()->targetAssister()->create();
 
         $application->primaryApplicant()->privacyDisclosures()->save(
             PrivacyDisclosure::factory()->current()->make()
@@ -278,7 +278,7 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
     {
         $this->freezeTime();
 
-        $application = Application::factory()->targetAssister()->create();
+        $application = Application::factory()->targetAssister()->owned()->create();
         $application->loan()->save(
             Loan::factory()->commercialEntity()->make()
         );
