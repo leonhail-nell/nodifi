@@ -7,6 +7,7 @@ namespace App\PartnerPortal\Referrals\Http\Controllers;
 use App\Actions\TickFlick\CreateTickFlick;
 use App\Data\TickFlick\TickFlickData;
 use App\Enums\ApiGroup;
+use App\Enums\ReferralType;
 use App\Http\Controllers\Controller;
 use App\Models\Application\ReferralHub;
 use App\OpenApi\Attributes\Operation;
@@ -34,8 +35,8 @@ class CreateReferralController extends Controller
         );
 
         throw_if(
-            ! $referralHub->supports_co_pilot && $request->boolean('coPilot'),
-            ValidationException::withMessages(['coPilot' => 'You may not submit co-pilot referrals to this referral hub.'])
+            ! $referralHub->supports_co_pilot && $request->enum('referralType', ReferralType::class) === ReferralType::CoPilot,
+            ValidationException::withMessages(['referralType' => 'You may not submit co-pilot referrals to this referral hub.'])
         );
 
         return ReferralData::fromApplication(

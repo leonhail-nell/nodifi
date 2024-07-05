@@ -7,105 +7,131 @@ import {
   PageHeader,
   PageTitle,
 } from '@/components';
-import { useStepper } from '@/hooks';
-import {
-  CreateReferralWizardSchemaType,
-  createReferralFormSchema,
-  createReferralFormSummarySchema,
-  createReferralWizardSchema,
-} from '@/schemas';
+import { useCreateReferral, useGetReferralHubs, useStepper } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/schemas';
+import { TypeOfEnumsReferralType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ChevronLeft, ChevronRight, ForwardToInbox, Send } from '@mui/icons-material';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { t } from 'i18next';
+import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
-type Step = {
-  stepName: CreateReferralWizardStepsType;
-  isValid: () => boolean | Promise<boolean | undefined> | void;
-  onNext?: () => void;
-};
-
-export const CreateReferralWizardSteps = {
-  createReferralForm: 'createReferralForm',
-  createReferralSummaryForm: 'createReferralSummaryForm',
-} as const;
-
-export type CreateReferralWizardStepsType = keyof typeof CreateReferralWizardSteps;
-
-export type CreateReferralWizardStepper = {
-  [Key in CreateReferralWizardStepsType]: Step;
-};
-
 export const CreateReferralWizard = () => {
+  const createReferral = useCreateReferral();
+  const { addNotification } = useNotifications();
+  const { items: referralHubs } = useGetReferralHubs({ perPage: 6 });
+
   const methods = useForm<CreateReferralWizardSchemaType>({
     defaultValues: {
       createReferralForm: {
         loanAmount: '',
-        isBusinessUse: undefined,
-        loanType: 'Unsecured',
+        isForBusiness: undefined,
+        loanPurpose: '',
         isNovatedLease: false,
-        employerName: null,
+        employerName: '',
         submissionNotes: '',
         firstName: '',
         lastName: '',
         mobileNumber: '',
         otherContactNumber: '',
         email: '',
-        isSupplyClientDetails: undefined,
+        hasClientsConsent: false,
       },
       createReferralFormSummary: {
         referralHubId: '',
-        referralType: '',
+        referralType: null,
       },
     },
     resolver: zodResolver(createReferralWizardSchema),
     mode: 'onBlur',
   });
 
-  const { handleSubmit, trigger, getValues } = methods;
-
-  const onSubmit = useCallback(() => {}, []);
-
-  const validateCreateReferralFormStep = useCallback(() => {
-    trigger('createReferralForm');
-
-    createReferralFormSchema.safeParse(getValues('createReferralForm')).success;
-  }, [trigger, getValues]);
-
-  const validateCreateReferralSummaryFormStep = useCallback(() => {
-    trigger('createReferralFormSummary');
-
-    return createReferralFormSummarySchema.safeParse(getValues('createReferralFormSummary')).success;
-  }, [trigger, getValues]);
-
-  const handleSubmitWizard = async () => {
-    if (await stepper.current.isValid()) {
-      await handleSubmit(onSubmit)();
-    }
+  type Step = {
+    stepName: CreateReferralWizardStepsType;
   };
+
+  const CreateReferralWizardSteps = {
+    createReferralForm: 'createReferralForm',
+    createReferralSummaryForm: 'createReferralSummaryForm',
+  } as const;
+
+  type CreateReferralWizardStepsType = keyof typeof CreateReferralWizardSteps;
+
+  type CreateReferralWizardStepper = {
+    [Key in CreateReferralWizardStepsType]: Step;
+  };
+
+  const { handleSubmit, trigger, watch, setError } = methods;
+
+  const { referralHubId } = watch('createReferralFormSummary');
+
+  const selectedReferralHub = useMemo(
+    () => referralHubs.find((referralHub) => referralHub.id === referralHubId),
+    [referralHubId, referralHubs]
+  );
+
+  const isReferralTypeRequired = useCallback(
+    (isForBusiness: boolean, referralType: TypeOfEnumsReferralType | null) => {
+      if (isForBusiness && selectedReferralHub?.supportsCoPilot && !referralType) {
+        setError(
+          'createReferralFormSummary.referralType',
+          {
+            message: t('common.required', { ns: 'fields', field: 'A Referral Type' }),
+          },
+          { shouldFocus: true }
+        );
+        return true;
+      }
+
+      return false;
+    },
+    [selectedReferralHub?.supportsCoPilot, setError]
+  );
+
+  const handleSubmitWizard = useCallback(async () => {
+    handleSubmit((data) => {
+      const { isForBusiness } = data.createReferralForm;
+      const { referralType } = data.createReferralFormSummary;
+
+      if (isReferralTypeRequired(isForBusiness, referralType)) {
+        return;
+      }
+
+      createReferral.mutate(
+        { ...data.createReferralForm, ...data.createReferralFormSummary },
+        {
+          onSuccess: (data) => (window.location.href = `/dashboard/referrals/${data.id}`),
+          onError: () =>
+            addNotification({
+              title: 'Failed to create referral',
+              severity: 'error',
+            }),
+        }
+      );
+    })();
+  }, [addNotification, createReferral, handleSubmit, isReferralTypeRequired]);
 
   const stepper = useStepper<CreateReferralWizardStepper>({
     createReferralForm: {
       stepName: CreateReferralWizardSteps.createReferralForm,
-      isValid: () => validateCreateReferralFormStep(),
     },
     createReferralSummaryForm: {
       stepName: CreateReferralWizardSteps.createReferralSummaryForm,
-      isValid: () => validateCreateReferralSummaryFormStep(),
-      onNext: () => handleSubmitWizard(),
     },
   });
 
   const handleNextStep = useCallback(async () => {
-    if (stepper.current.onNext) {
-      return stepper.current.onNext();
+    if (stepper.isLast) {
+      handleSubmitWizard();
+      return;
     }
 
-    if (await stepper.current.isValid()) {
-      return stepper.goToNext();
+    if (await trigger('createReferralForm')) {
+      stepper.goToNext();
     }
-  }, [stepper]);
+  }, [handleSubmitWizard, stepper, trigger]);
 
   return (
     <PageContainer size={'lg'} disableGutters={false}>
@@ -119,7 +145,12 @@ export const CreateReferralWizard = () => {
       <PageContent>
         <FormProvider {...methods}>
           {stepper.isCurrent(CreateReferralWizardSteps.createReferralForm) && <CreateReferralForm />}
-          {stepper.isCurrent(CreateReferralWizardSteps.createReferralSummaryForm) && <CreateReferralSummaryForm />}
+          {stepper.isCurrent(CreateReferralWizardSteps.createReferralSummaryForm) && (
+            <CreateReferralSummaryForm
+              selectedReferralHub={selectedReferralHub}
+              referralHubsList={referralHubs ?? []}
+            />
+          )}
         </FormProvider>
       </PageContent>
 
@@ -129,8 +160,8 @@ export const CreateReferralWizard = () => {
           onClick: handleNextStep,
           buttonProps: {
             loading: false,
-            endIcon: stepper.isFirst ? <ChevronRight /> : undefined,
-            startIcon: stepper.isLast ? <Send /> : undefined,
+            endIcon: stepper.isFirst && <ChevronRight />,
+            startIcon: stepper.isLast && <Send />,
           },
         }}
         {...(!stepper.isFirst && {

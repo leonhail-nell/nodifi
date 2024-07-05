@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Data\TickFlick;
 
 use App\Data\Data;
+use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
 use App\Models\Application\ReferralHub;
@@ -33,7 +34,7 @@ class TickFlickData extends Data
         public ?bool $clientPermissionGiven = false,
         public ?string $employerName = '',
         public ?string $referredById = null,
-        public ?Purchase $security = null,
+        public ?Purchase $purchase = null,
         public ?Money $loanAmount = null,
     ) {
     }
@@ -76,7 +77,7 @@ class TickFlickData extends Data
                 ? ApplicationType::commercialCompany()
                 : ApplicationType::consumerIndividual(),
             loanType: $loanType,
-            formType: $request->boolean('coPilot')
+            formType: $request->enum('referralType', ReferralType::class) === ReferralType::CoPilot
                 ? Form::afxCoPilot()
                 : Form::afxTickFlick(),
             notes: $request->input('submissionNotes', ''),
@@ -84,11 +85,11 @@ class TickFlickData extends Data
             clientLastName: $request->input('lastName'),
             clientEmail: $request->input('email'),
             clientMobile: $request->input('mobileNumber'),
-            clientOtherPhone: $request->input('otherPhoneNumber'),
+            clientOtherPhone: $request->input('otherContactNumber'),
             employerName: $request->input('employerName', ''),
             clientPermissionGiven: $request->boolean('hasClientsConsent'),
-            security: filled($request->input('securityType'))
-                ? Purchase::from($request->input('securityType'))
+            purchase: filled($request->input('loanPurpose'))
+                ? Purchase::from($request->input('loanPurpose'))
                 : null,
         );
     }

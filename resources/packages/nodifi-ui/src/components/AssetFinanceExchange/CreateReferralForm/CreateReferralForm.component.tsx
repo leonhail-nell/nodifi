@@ -1,11 +1,17 @@
-import { CurrencyField, FieldWrapper, LayoutGrid, LayoutGridItem, ToggleButtonField } from '@/components';
-import { CommercialLoanTypeOptions, ConsumerLoanTypeOptions } from '@/constants';
+import {
+  CheckboxField,
+  CurrencyField,
+  FieldWrapper,
+  LayoutGrid,
+  LayoutGridItem,
+  ToggleButtonField,
+} from '@/components';
+import { CommercialLoanPurposeOptions, ConsumerLoanPurposeOptions } from '@/constants';
 import { CreateReferralWizardSchemaType } from '@/schemas';
 import { NodifiEnumKindsPurchase } from '@/types/enums';
 import {
   Autocomplete,
   Box,
-  Checkbox,
   Divider,
   FormControlLabel,
   FormHelperText,
@@ -24,20 +30,19 @@ export const CreateReferralForm = () => {
     control,
     setValue,
     watch,
+    trigger,
     formState: { errors },
   } = useFormContext<CreateReferralWizardSchemaType>();
 
-  const isBusinessUse = watch('createReferralForm.isBusinessUse');
-  const loanType = watch('createReferralForm.loanType');
-  const isNovatedLease = watch('createReferralForm.isNovatedLease');
+  const { loanPurpose, isNovatedLease, isForBusiness } = watch('createReferralForm');
 
-  const enabledNovatedLease = useMemo(
-    () => !isBusinessUse && loanType === NodifiEnumKindsPurchase.MotorVehicle,
-    [isBusinessUse, loanType]
+  const disableNovatedLeaseField = useMemo(
+    () => !(isForBusiness && loanPurpose === NodifiEnumKindsPurchase.MotorVehicle),
+    [isForBusiness, loanPurpose]
   );
-  const loanTypeOptions = useMemo(
-    () => (isBusinessUse ? CommercialLoanTypeOptions : ConsumerLoanTypeOptions),
-    [isBusinessUse]
+  const loanPurposeOptions = useMemo(
+    () => (isForBusiness ? CommercialLoanPurposeOptions : ConsumerLoanPurposeOptions),
+    [isForBusiness]
   );
 
   return (
@@ -51,7 +56,7 @@ export const CreateReferralForm = () => {
         <LayoutGrid container breakPoints={{ xs: 12, sm: 6 }} columnSpacing={3} rowSpacing={2}>
           <FieldWrapper
             fieldId={'loanAmount'}
-            label={'Preffered Loan Amount'}
+            label={'Preferred Loan Amount'}
             error={!!errors?.createReferralForm?.loanAmount}
             errorMessage={errors?.createReferralForm?.loanAmount?.message}
             renderField={(error) => (
@@ -66,16 +71,23 @@ export const CreateReferralForm = () => {
           />
 
           <FieldWrapper
-            fieldId={'isBusinessUse'}
+            fieldId={'isForBusiness'}
             label="Is this for more than 50% business use?"
-            error={!!errors?.createReferralForm?.isBusinessUse}
-            errorMessage={errors?.createReferralForm?.isBusinessUse?.message}
+            error={!!errors?.createReferralForm?.isForBusiness}
+            errorMessage={errors?.createReferralForm?.isForBusiness?.message}
             renderField={() => (
               <ToggleButtonField
-                id={'isBusinessUse'}
-                name={'createReferralForm.isBusinessUse'}
+                id={'isForBusiness'}
+                name={'createReferralForm.isForBusiness'}
                 control={control}
                 exclusive
+                onChange={(_, value) => {
+                  trigger('createReferralForm.isForBusiness');
+
+                  if (!value) {
+                    setValue('createReferralForm.isNovatedLease', false);
+                  }
+                }}
               >
                 <ToggleButton value={true}>Yes</ToggleButton>
                 <ToggleButton value={false}>No</ToggleButton>
@@ -84,37 +96,37 @@ export const CreateReferralForm = () => {
           />
 
           <FieldWrapper
-            fieldId={'loanType'}
-            label={'What is the loan type?'}
-            error={!!errors?.createReferralForm?.loanType}
-            errorMessage={errors?.createReferralForm?.loanType?.message}
-            renderField={(error) => (
+            fieldId={'loanPurpose'}
+            label={'What is the loan purpose?'}
+            renderField={() => (
               <Controller
                 control={control}
-                name={'createReferralForm.loanType'}
+                name={'createReferralForm.loanPurpose'}
                 render={({ field: { value, onChange, ref, ...field } }) => (
                   <Autocomplete
-                    id={'loanType'}
-                    options={loanTypeOptions}
+                    id={'loanPurpose'}
+                    options={loanPurposeOptions}
                     groupBy={(option) => option.category}
                     getOptionLabel={(option) => option.label}
-                    value={loanTypeOptions.find((loan) => loan.value === value) ?? null}
                     isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={loanPurposeOptions.find((loan) => loan.value === value) ?? null}
                     autoSelect={false}
                     onChange={(_, selected) => {
                       onChange(selected?.value);
-                      if (!enabledNovatedLease) {
+
+                      if (selected?.value !== NodifiEnumKindsPurchase.MotorVehicle) {
                         setValue('createReferralForm.isNovatedLease', false);
                       }
                     }}
                     {...field}
-                    renderInput={(params) => <TextField {...params} error={error} inputRef={ref} />}
+                    renderInput={(params) => <TextField {...params} inputRef={ref} />}
                     renderGroup={(params) => (
                       <li key={params.key}>
                         <Divider />
                         <Box sx={(theme) => ({ paddingX: 2, paddingY: 1, color: theme.palette.text.secondary })}>
                           {t(`kinds:${params.group}`)}
                         </Box>
+                        <Divider />
                         <ul style={{ padding: 0 }}>{params.children}</ul>
                       </li>
                     )}
@@ -135,7 +147,10 @@ export const CreateReferralForm = () => {
                 id={'isNovatedLease'}
                 name={'createReferralForm.isNovatedLease'}
                 control={control}
-                disabled={!enabledNovatedLease}
+                onChange={() => {
+                  trigger('createReferralForm.isNovatedLease');
+                }}
+                disabled={disableNovatedLeaseField}
                 exclusive
               >
                 <ToggleButton value={true}>Yes</ToggleButton>
@@ -152,11 +167,7 @@ export const CreateReferralForm = () => {
                 error={!!errors?.createReferralForm?.employerName}
                 errorMessage={errors?.createReferralForm?.employerName?.message}
                 renderField={(error) => (
-                  <TextField
-                    id={'employerName'}
-                    {...register('createReferralForm.employerName', { shouldUnregister: true })}
-                    error={error}
-                  />
+                  <TextField id={'employerName'} {...register('createReferralForm.employerName')} error={error} />
                 )}
               />
             </LayoutGridItem>
@@ -193,7 +204,7 @@ export const CreateReferralForm = () => {
         <LayoutGrid container breakPoints={{ xs: 12, sm: 6 }} columnSpacing={3} rowSpacing={2}>
           <FieldWrapper
             fieldId={'firstName'}
-            label={'Fist Name'}
+            label={'First Name'}
             error={!!errors?.createReferralForm?.firstName}
             errorMessage={errors?.createReferralForm?.firstName?.message}
             renderField={(error) => (
@@ -249,17 +260,19 @@ export const CreateReferralForm = () => {
 
           <LayoutGridItem breakPoints={{ xs: 12 }}>
             <FormControlLabel
+              label={'I have obtained permission to supply these client details'}
               control={
-                <Checkbox
-                  onChange={(_, value) =>
-                    setValue('createReferralForm.isSupplyClientDetails', value, { shouldValidate: true })
-                  }
+                <CheckboxField
+                  control={control}
+                  onChange={() => {
+                    trigger('createReferralForm.hasClientsConsent');
+                  }}
+                  name={'createReferralForm.hasClientsConsent'}
                 />
               }
-              label="I have obtained permission to supply these client details"
             />
-            {errors?.createReferralForm?.isSupplyClientDetails && (
-              <FormHelperText error>{errors.createReferralForm.isSupplyClientDetails?.message}</FormHelperText>
+            {errors.createReferralForm?.hasClientsConsent && (
+              <FormHelperText error>{errors.createReferralForm?.hasClientsConsent?.message}</FormHelperText>
             )}
           </LayoutGridItem>
         </LayoutGrid>

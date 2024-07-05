@@ -5,14 +5,12 @@ import z from 'zod';
 export const createReferralFormSchema = z
   .object({
     loanAmount: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Loan Amount' }) }),
-    isBusinessUse: z
-      .boolean({
-        required_error: t('common.required', { ns: 'fields', field: 'Business Use' }),
-      })
-      .nullable(),
-    loanType: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Loan Type' }) }),
+    isForBusiness: z.boolean({
+      required_error: t('common.required', { ns: 'fields', field: 'Business Use' }),
+    }),
+    loanPurpose: z.string().or(z.literal('')),
     isNovatedLease: z.boolean().nullable(),
-    employerName: z.string().nullable(),
+    employerName: z.string(),
     submissionNotes: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Submission Notes' }) }),
     firstName: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'First Name' }) }),
     lastName: z.string().min(1, { message: t('common.required', { ns: 'fields', field: 'Last Name' }) }),
@@ -27,14 +25,14 @@ export const createReferralFormSchema = z
       .refine(isValidAustralianPhoneNumber, { message: t('string.mobileNumber', { ns: 'fields' }) })
       .or(z.literal('')),
     email: z.string().email(),
-    isSupplyClientDetails: z
-      .boolean({
-        required_error: t('common.required', { ns: 'fields', field: 'Client Details' }),
-      })
-      .nullable(),
+    hasClientsConsent: z
+      .boolean({ message: t('common.required', { ns: 'fields', field: 'Confirming the client has consented' }) })
+      .refine((val) => val, {
+        message: t('common.required', { ns: 'fields', field: 'Confirming the client has consented' }),
+      }),
   })
   .superRefine(({ isNovatedLease, employerName }, ctx) => {
-    if (isNovatedLease && employerName) {
+    if (isNovatedLease && !employerName) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: t('common.required', { ns: 'fields', field: 'Employer Name' }),

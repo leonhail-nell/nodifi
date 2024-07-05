@@ -35,7 +35,7 @@ class CreateTickFlick
             'person_1_mobile' => $tickFlickData->clientMobile,
             'person_1_other_phone' => $tickFlickData->clientOtherPhone,
             'purchase_1_purchase_price' => $tickFlickData->loanAmount?->toFloat(),
-            'purchase_1_kind' => $tickFlickData->security?->value,
+            'purchase_1_kind' => $tickFlickData->purchase?->value,
             'notes' => $tickFlickData->notes,
             'employer_name' => $tickFlickData->employerName,
             'client_permission_given' => $tickFlickData->clientPermissionGiven,

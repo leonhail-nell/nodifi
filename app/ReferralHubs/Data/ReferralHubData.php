@@ -23,6 +23,7 @@ class ReferralHubData extends Data
         public readonly array $loanTypes,
         public readonly string $description,
         public readonly bool $available,
+        public readonly bool $supportsCoPilot,
         public readonly CarbonInterface $createdAt,
         public readonly bool|Optional $hasAgreement,
     ) {
@@ -37,6 +38,7 @@ class ReferralHubData extends Data
             loanTypes: $referralHub->loan_types?->all() ?? [],
             description: $referralHub->description,
             available: $referralHub->available,
+            supportsCoPilot: $referralHub->supports_co_pilot,
             createdAt: $referralHub->created_at,
             hasAgreement: filled($user)
                 ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0

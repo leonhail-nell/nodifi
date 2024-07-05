@@ -48,11 +48,11 @@ describe(CreateReferralController::class, function () {
                 'referralHubId' => $this->referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 25_000,
-                'securityType' => Purchase::primeMover()->value,
+                'loanPurpose' => Purchase::primeMover()->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -92,11 +92,11 @@ describe(CreateReferralController::class, function () {
                 'referralHubId' => $this->referralHub->id,
                 'isForBusiness' => false,
                 'loanAmount' => 12_000,
-                'securityType' => Purchase::motorbikeRoadRegistered()->value,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -136,13 +136,13 @@ describe(CreateReferralController::class, function () {
                 'referralHubId' => $this->referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 12_000,
-                'securityType' => Purchase::motorVehicle()->value,
+                'loanPurpose' => Purchase::motorVehicle()->value,
                 'isNovatedLease' => true,
                 'employerName' => 'Test Employer',
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -192,12 +192,12 @@ describe(CreateReferralController::class, function () {
                 'referralHubId' => $supportsCoPilot->id,
                 'isForBusiness' => true,
                 'loanAmount' => 12_000,
-                'securityType' => null,
-                'coPilot' => true,
+                'loanPurpose' => null,
+                'referralType' => ReferralType::CoPilot->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -223,6 +223,31 @@ describe(CreateReferralController::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
+    it('enforces the flag for a clients consent', function () {
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => true,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorVehicle()->value,
+                'isNovatedLease' => true,
+                'employerName' => 'Test Employer',
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'hasClientsConsent' => false,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertBadRequest()
+            ->assertValidationFields(
+                'hasClientsConsent',
+            );
+    });
+
     it('returns request validation errors for empty referral', function () {
         postJson(
             route('api.v2.partner-portal.referrals.store'),
@@ -245,7 +270,7 @@ describe(CreateReferralController::class, function () {
     it('expects an employer name when the referral is for a novated lease', function () {
         postJson(
             route('api.v2.partner-portal.referrals.store'),
-            ['isForBusiness' => true, 'securityType' => Purchase::motorVehicle()->value, 'isNovatedLease' => true],
+            ['isForBusiness' => true, 'loanPurpose' => Purchase::motorVehicle()->value, 'isNovatedLease' => true],
             $this->authenticateAs($this->actor)
         )
             ->assertBadRequest()
@@ -267,7 +292,7 @@ describe(CreateReferralController::class, function () {
             [
                 'isForBusiness' => false,
                 'loanAmount' => 1000,
-                'securityType' => Purchase::primeMover()->value,
+                'loanPurpose' => Purchase::primeMover()->value,
                 'hasClientsConsent' => true,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
@@ -279,7 +304,7 @@ describe(CreateReferralController::class, function () {
             ->assertBadRequest()
             ->assertValidationFields(
                 'referralHubId',
-                'securityType',
+                'loanPurpose',
             );
     });
 
@@ -290,12 +315,12 @@ describe(CreateReferralController::class, function () {
                 'referralHubId' => $this->referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 12_000,
-                'securityType' => null,
-                'coPilot' => true,
+                'loanPurpose' => null,
+                'referralType' => ReferralType::CoPilot->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],
@@ -303,7 +328,7 @@ describe(CreateReferralController::class, function () {
         )
             ->assertBadRequest()
             ->assertValidationFields(
-                'coPilot',
+                'referralType',
             );
     });
 
@@ -320,12 +345,12 @@ describe(CreateReferralController::class, function () {
                 'referralHubId' => $noPrincipal->id,
                 'isForBusiness' => true,
                 'loanAmount' => 12_000,
-                'securityType' => null,
-                'coPilot' => true,
+                'loanPurpose' => null,
+                'referralType' => ReferralType::CoPilot->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'hasClientsConsent' => true,
             ],

@@ -1,8 +1,8 @@
 import { Box, Card, CardProps, Stack, Typography, styled } from '@mui/material';
 
 interface ReferralPartnerCardProps {
-  selected: string;
-  onSelect: (selected: string) => void;
+  selected?: string;
+  onSelect: (selected?: string) => void;
   referralHubId: string;
   logo: string;
   name: string;

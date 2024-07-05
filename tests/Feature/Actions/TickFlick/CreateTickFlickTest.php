@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Actions\TickFlick\CreateTickFlick;
 use App\Data\TickFlick\TickFlickData;
+use App\Enums\ReferralType;
 use App\Events\Application\Created as ApplicationCreated;
 use App\Events\Lead\Created as LeadCreated;
 use App\Http\Requests\Pages\CreateTickFlickRequest;
@@ -92,11 +93,11 @@ describe(CreateTickFlick::class, function () {
                 'referralHubId' => $this->referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 25_000,
-                'securityType' => Purchase::primeMover()->value,
+                'loanPurpose' => Purchase::primeMover()->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
@@ -148,15 +149,15 @@ describe(CreateTickFlick::class, function () {
                 'referralHubId' => $this->referralHub->id,
                 'isForBusiness' => true,
                 'loanAmount' => 25_000,
-                'securityType' => Purchase::primeMover()->value,
+                'loanPurpose' => Purchase::primeMover()->value,
                 'firstName' => 'John',
                 'lastName' => 'Doe',
                 'mobileNumber' => '0412345678',
-                'otherPhoneNumber' => '0882345678',
+                'otherContactNumber' => '0882345678',
                 'email' => 'john@doe.com',
                 'submissionNotes' => 'This is a test note',
                 'hasClientsConsent' => true,
-                'coPilot' => true,
+                'referralType' => ReferralType::CoPilot->value,
             ])->setUserResolver(fn () => $this->actor),
             $this->referralHub
         );

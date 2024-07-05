@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\PartnerPortal\Referrals\Http\Requests;
 
+use App\Enums\ReferralType;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Kinds\Purchase;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
@@ -12,6 +13,7 @@ use App\Rules\AustralianPhone;
 use App\Rules\MobilePhone;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
 {
@@ -34,12 +36,13 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                 'required',
                 'numeric',
             ],
-            'securityType' => [
+            'loanPurpose' => [
                 'nullable',
-                Rule::in($this->acceptedSecurityTypes($isForBusiness)),
+                Rule::in($this->acceptedLoanPurpose($isForBusiness)),
             ],
-            'coPilot' => [
-                'boolean',
+            'referralType' => [
+                'nullable',
+                new Enum(ReferralType::class),
                 Rule::requiredIf(
                     fn () => $isForBusiness
                         && ReferralHub::find($this->input('referralHubId'))?->supports_co_pilot
@@ -53,9 +56,10 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                 ),
             ],
             'employerName' => [
-                'requiredIfAccepted:isNovatedLease',
                 'string',
+                'nullable',
                 'max:255',
+                'requiredIfAccepted:isNovatedLease',
             ],
             'submissionNotes' => [
                 'nullable',
@@ -77,7 +81,7 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
                 'string',
                 new MobilePhone,
             ],
-            'otherPhoneNumber' => [
+            'otherContactNumber' => [
                 'nullable',
                 'string',
                 new AustralianPhone,
@@ -90,11 +94,12 @@ class CreateReferralRequest extends FormRequest implements HasOpenApiSchema
             'hasClientsConsent' => [
                 'required',
                 'boolean',
+                'accepted',
             ],
         ];
     }
 
-    private function acceptedSecurityTypes(bool $isForBusiness): array
+    private function acceptedLoanPurpose(bool $isForBusiness): array
     {
         if ($isForBusiness) {
             return collect(Purchase::toArray())

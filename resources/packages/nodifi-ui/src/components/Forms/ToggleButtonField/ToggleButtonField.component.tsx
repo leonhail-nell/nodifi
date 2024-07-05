@@ -22,9 +22,9 @@ export const ToggleButtonField = <
       render={({ field: { onChange: setFormState, ...field } }) => (
         <ToggleButtonGroup
           onChange={(e, d) => {
-            onChange?.(e, d);
             if (d === null && !clearable) return undefined;
             setFormState(d);
+            onChange?.(e, d);
           }}
           fullWidth
           exclusive

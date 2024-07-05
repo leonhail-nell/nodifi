@@ -71,4 +71,26 @@ describe(GetReferralHubsController::class, function () {
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json('data'))->toHaveCount(1));
     });
+
+    it('will return whether the referral hub supports co-pilot applications', function () {
+        ReferralHub::factory()
+            ->open()
+            ->create(['supports_co_pilot' => true]);
+
+        ReferralHub::factory()
+            ->open()
+            ->create(['supports_co_pilot' => false]);
+
+        getJson(
+            uri: route('api.v2.referral-hubs.index'),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('data'))
+                ->toHaveCount(2)
+                ->and($response->json('data.0'))
+                ->supportsCoPilot->toBeTrue()
+                ->and($response->json('data.1'))
+                ->supportsCoPilot->toBeFalse()
+            );
+    });
 });

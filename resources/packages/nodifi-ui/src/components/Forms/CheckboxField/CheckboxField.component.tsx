@@ -7,6 +7,7 @@ export type CheckboxFieldProps<
 > = {
   name: TName;
   control: Control<TFieldValues>;
+  onChange?: (value: boolean) => void;
 };
 
 export const CheckboxField = <
@@ -15,12 +16,23 @@ export const CheckboxField = <
 >({
   control,
   name,
+  onChange,
 }: CheckboxFieldProps<TFieldValues, TName>) => {
   return (
     <Controller
       name={name}
       control={control}
-      render={({ field: { ref, value, ...rest } }) => <Checkbox {...rest} checked={value} inputRef={ref} />}
+      render={({ field: { ref, value, onChange: setFormState, ...rest } }) => (
+        <Checkbox
+          {...rest}
+          checked={value}
+          inputRef={ref}
+          onChange={(e) => {
+            setFormState(e.target.checked);
+            onChange?.(e.target.checked);
+          }}
+        />
+      )}
     />
   );
 };

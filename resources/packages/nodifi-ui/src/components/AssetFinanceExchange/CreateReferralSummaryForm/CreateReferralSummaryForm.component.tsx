@@ -1,15 +1,22 @@
 import { FieldWrapper, KeyValue, LayoutGrid, ReferralPartnerCard } from '@/components';
-import { LMGAssetFinance, ReferralTypeOptions } from '@/constants';
-import { useGetReferralHubs } from '@/hooks';
+import { ReferralTypeOptions } from '@/constants';
 import { CreateReferralWizardSchemaType } from '@/schemas';
+import { NodifiEnumValuesLoanType } from '@/types/enums';
+import { formatCurrency } from '@/utils';
 import { FormControlLabel, FormHelperText, Radio, RadioGroup, Stack, Typography } from '@mui/material';
 import { t } from 'i18next';
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
-export const CreateReferralSummaryForm = () => {
-  const { items, isSuccess } = useGetReferralHubs({ perPage: 6 });
+export interface CreateReferralSummaryFormProps {
+  selectedReferralHub?: App.ReferralHubs.Data.ReferralHubData;
+  referralHubsList: App.ReferralHubs.Data.ReferralHubData[];
+}
 
+export const CreateReferralSummaryForm = ({
+  selectedReferralHub,
+  referralHubsList,
+}: CreateReferralSummaryFormProps) => {
   const {
     control,
     watch,
@@ -17,17 +24,12 @@ export const CreateReferralSummaryForm = () => {
     setValue,
   } = useFormContext<CreateReferralWizardSchemaType>();
 
-  const createReferralForm = watch('createReferralForm');
-  const isBusinessUse = watch('createReferralForm.isBusinessUse');
-  const selectedReferralHubId = watch('createReferralFormSummary.referralHubId');
+  const { isForBusiness, firstName, lastName, mobileNumber, email, loanAmount, loanPurpose } =
+    watch('createReferralForm');
 
-  const referralHub = useMemo(
-    () => items.find((referralHub) => referralHub.id.toString() === selectedReferralHubId),
-    [selectedReferralHubId, items]
-  );
   const showReferralType = useMemo(
-    () => referralHub?.name.includes(LMGAssetFinance) && isBusinessUse,
-    [isBusinessUse, referralHub]
+    () => selectedReferralHub?.supportsCoPilot && isForBusiness,
+    [isForBusiness, selectedReferralHub]
   );
 
   return (
@@ -35,35 +37,34 @@ export const CreateReferralSummaryForm = () => {
       <Stack spacing={2}>
         <Typography variant={'h4'}>Referral Summary</Typography>
         <LayoutGrid spacing={3} breakPoints={{ xs: 12, sm: 4, md: 3 }}>
+          <KeyValue keyText="Client Name" valueText={`${firstName} ${lastName}`} />
+          <KeyValue keyText="Mobile Number" valueText={mobileNumber} />
+          <KeyValue keyText="Email" valueText={email} />
+          <KeyValue keyText="Preferred Loan Amount" valueText={formatCurrency(loanAmount, 0)} />
+          {isForBusiness && <KeyValue keyText="For greater than 50% business use" valueText={'Yes'} />}
           <KeyValue
-            keyText="Client Name"
-            valueText={`${createReferralForm.firstName} ${createReferralForm.lastName}`}
+            keyText="Loan Purpose"
+            valueText={loanPurpose ? t(`kinds:${loanPurpose}`) : NodifiEnumValuesLoanType.Unsecured}
           />
-          <KeyValue keyText="Mobile Number" valueText={createReferralForm.mobileNumber} />
-          <KeyValue keyText="Email" valueText={createReferralForm.email} />
-          <KeyValue keyText="Preffered Loan Amount" valueText={createReferralForm.loanAmount} />
-          {isBusinessUse && <KeyValue keyText="For greater than 50% business use" valueText={'Yes'} />}
-          <KeyValue keyText="Loan Purpose" valueText={t(`kinds:${createReferralForm.loanType}`)} />
         </LayoutGrid>
       </Stack>
 
       <Stack spacing={2}>
         <Typography variant={'h4'}>Select the partner to send this referral to.</Typography>
         <LayoutGrid spacing={2} breakPoints={{ xs: 12, sm: 6, md: 4 }}>
-          {isSuccess &&
-            items.map((referralHub) => (
-              <ReferralPartnerCard
-                key={referralHub.id}
-                referralHubId={referralHub.id.toString()}
-                name={referralHub.name}
-                logo={referralHub.logoPath || ''}
-                loanTypes={referralHub.loanTypes}
-                selected={selectedReferralHubId}
-                onSelect={(selected) =>
-                  setValue('createReferralFormSummary.referralHubId', selected, { shouldValidate: true })
-                }
-              />
-            ))}
+          {referralHubsList.map((referralHub) => (
+            <ReferralPartnerCard
+              key={referralHub.id}
+              referralHubId={referralHub.id}
+              name={referralHub.name}
+              logo={referralHub.logoPath || ''}
+              loanTypes={referralHub.loanTypes}
+              selected={selectedReferralHub?.id}
+              onSelect={(selected) =>
+                selected && setValue('createReferralFormSummary.referralHubId', selected, { shouldValidate: true })
+              }
+            />
+          ))}
         </LayoutGrid>
         {errors?.createReferralFormSummary?.referralHubId && (
           <FormHelperText error>{errors.createReferralFormSummary.referralHubId?.message}</FormHelperText>
@@ -73,7 +74,7 @@ export const CreateReferralSummaryForm = () => {
       {showReferralType && (
         <FieldWrapper
           fieldId={'referralType'}
-          label={'LMG Asset Finance Referral Type'}
+          label={`${selectedReferralHub?.name} Referral Type`}
           fullWidth
           error={!!errors?.createReferralFormSummary?.referralType}
           errorMessage={errors?.createReferralFormSummary?.referralType?.message}
@@ -84,7 +85,7 @@ export const CreateReferralSummaryForm = () => {
               render={({ field }) => (
                 <RadioGroup {...field}>
                   <Stack spacing={1} pt={1}>
-                    {ReferralTypeOptions.map((referral) => (
+                    {ReferralTypeOptions(selectedReferralHub).map((referral) => (
                       <FormControlLabel
                         key={referral.value}
                         value={referral.value}

@@ -2,28 +2,24 @@ import { EnumsReferralType, NodifiEnumKindsPurchase, NodifiEnumValuesLoanType } 
 import { t } from 'i18next';
 import '../i18n';
 
-export const LMGAssetFinance = 'LMG Asset Finance';
-
-export const ReferralTypeOptions = [
+export const ReferralTypeOptions = (referralHub?: App.ReferralHubs.Data.ReferralHubData) => [
   {
     title: 'Tick’n’Flick',
-    subTitle:
-      'Submit the quick referral form so LMG Asset Finance can get in contact with your client and process the application.',
+    subTitle: `Submit the quick referral form so ${referralHub?.name} can get in contact with your client and process the application.`,
     value: EnumsReferralType.TickFlick,
   },
   {
     title: 'Co-Pilot Full Application',
-    subTitle:
-      'This referral type allows you to maintain 100% control of the customer communication and loan setup details while using the LMG Asset Finance team for guidance and processing support.',
+    subTitle: `This referral type allows you to maintain 100% control of the customer communication and loan setup details while using the ${referralHub?.name} team for guidance and processing support.`,
     value: EnumsReferralType.CoPilot,
   },
 ];
 
-export const CommercialLoanTypeOptions = [
+export const CommercialLoanPurposeOptions = [
   {
     category: NodifiEnumValuesLoanType.Unsecured,
     label: NodifiEnumValuesLoanType.Unsecured,
-    value: NodifiEnumValuesLoanType.Unsecured,
+    value: '',
   },
   {
     category: NodifiEnumKindsPurchase.MotorVehicle,
@@ -157,11 +153,11 @@ export const CommercialLoanTypeOptions = [
   },
 ];
 
-export const ConsumerLoanTypeOptions = [
+export const ConsumerLoanPurposeOptions = [
   {
     category: NodifiEnumValuesLoanType.Unsecured,
     label: NodifiEnumValuesLoanType.Unsecured,
-    value: NodifiEnumValuesLoanType.Unsecured,
+    value: '',
   },
   {
     category: NodifiEnumKindsPurchase.MotorVehicle,
