@@ -1,6 +1,5 @@
 import { ErrorBoundary } from '@/components';
-import { SecurityIncidentReport } from '@/features';
-import { CreateReferralWizard, PrivacyPolicy, TermsOfUse } from '@/pages';
+import { CreateReferralWizard, DashboardIndex, PrivacyPolicy, TermsOfUse } from '@/pages';
 import { RouteObject } from 'react-router-dom';
 import { referralHubsRoutes } from './referralHubs.routes';
 
@@ -10,7 +9,7 @@ export const assetFinanceExchange = (): RouteObject[] => [
     children: [
       {
         path: 'dashboard',
-        element: <SecurityIncidentReport />,
+        element: <DashboardIndex />,
       },
       {
         path: 'create-referral',

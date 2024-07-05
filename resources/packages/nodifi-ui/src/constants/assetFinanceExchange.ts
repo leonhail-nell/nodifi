@@ -1,6 +1,80 @@
-import { EnumsReferralType, NodifiEnumKindsPurchase, NodifiEnumValuesLoanType } from '@/types/enums';
+import { DashboardFiltersType } from '@/types';
+import {
+  EnumsReferralType,
+  NodifiEnumKindsPurchase,
+  NodifiEnumValuesApplicationStatus,
+  NodifiEnumValuesLoanType,
+} from '@/types/enums';
 import { t } from 'i18next';
 import '../i18n';
+
+export const ApplicationStatusFilterOptions = [
+  {
+    label: 'All',
+    value: 'All',
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.Approved,
+    value: NodifiEnumValuesApplicationStatus.Approved,
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.ClosedLost,
+    value: NodifiEnumValuesApplicationStatus.ClosedLost,
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.ClosedWon,
+    value: NodifiEnumValuesApplicationStatus.ClosedWon,
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.Committed,
+    value: NodifiEnumValuesApplicationStatus.Committed,
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.Draft,
+    value: NodifiEnumValuesApplicationStatus.Draft,
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.Review,
+    value: NodifiEnumValuesApplicationStatus.Review,
+  },
+  {
+    label: NodifiEnumValuesApplicationStatus.Submitted,
+    value: NodifiEnumValuesApplicationStatus.Submitted,
+  },
+];
+
+export const DashboardFilterFields = {
+  dateFrom: 'dateFrom',
+  dateTo: 'dateTo',
+  submittedBy: 'submittedBy',
+  partner: 'partner',
+  status: 'status',
+} as const;
+
+export const DashboardDefaultFilter: DashboardFiltersType = {
+  dateFrom: {
+    active: false,
+    value: null,
+  },
+  dateTo: {
+    active: false,
+    value: null,
+  },
+  submittedBy: {
+    active: true,
+    value: 'All Users',
+  },
+  partner: {
+    active: true,
+    value: 'All',
+  },
+  status: {
+    active: true,
+    value: 'All',
+  },
+};
+
+export const LMGAssetFinance = 'LMG Asset Finance';
 
 export const ReferralTypeOptions = (referralHub?: App.ReferralHubs.Data.ReferralHubData) => [
   {

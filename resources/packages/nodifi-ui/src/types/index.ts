@@ -1,5 +1,6 @@
 export * from './YTDCalculator';
 export * from './abn';
+export * from './assetFinanceExchange';
 export * from './bas';
 export * from './calculators';
 export * from './common';

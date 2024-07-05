@@ -5,7 +5,7 @@ import {
   PageContainer,
   PageContent,
   PageHeader,
-  PageTitle,
+  PageTitleWithIcon,
 } from '@/components';
 import { useCreateReferral, useGetReferralHubs, useStepper } from '@/hooks';
 import { useNotifications } from '@/providers';
@@ -13,7 +13,6 @@ import { CreateReferralWizardSchemaType, createReferralWizardSchema } from '@/sc
 import { TypeOfEnumsReferralType } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ChevronLeft, ChevronRight, ForwardToInbox, Send } from '@mui/icons-material';
-import { Stack } from '@mui/material';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -136,10 +135,7 @@ export const CreateReferralWizard = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
-        <Stack direction={'row'} spacing={2}>
-          <ForwardToInbox fontSize="large" color={'primary'} />
-          <PageTitle title="New Referral" />
-        </Stack>
+        <PageTitleWithIcon title={'New Referral'} icon={ForwardToInbox} />
       </PageHeader>
 
       <PageContent>

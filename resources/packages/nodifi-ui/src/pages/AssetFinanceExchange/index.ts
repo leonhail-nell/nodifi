@@ -1,4 +1,5 @@
 export * from './CreateReferralWizard.page';
+export * from './Dashboard.page';
 export * from './Login.page';
 export * from './PrivacyPolicy.page';
 export * from './TermsOfUse.page';
