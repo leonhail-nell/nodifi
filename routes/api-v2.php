@@ -130,6 +130,11 @@ Route::middleware([
             Route::prefix('{application:guid}/forms')->name('forms.')->group(function () {
                 Route::prefix('assets-liabilities')->name('assets-liabilities.')->group(function () {
                     Route::get('/', AssetsAndLiabilities\GetAssetsAndLiabilitiesController::class)->name('index');
+
+                    Route::post('/liabilities', AssetsAndLiabilities\CreateLiabilityController::class)->name('liabilities.store');
+                    Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');
+                    Route::patch('/liabilities/{liability:id}', AssetsAndLiabilities\UpdateLiabilityController::class)->name('liabilities.update');
+                    Route::delete('/liabilities/{liability:id}', AssetsAndLiabilities\DeleteLiabilityController::class)->name('liabilities.destroy');
                 });
 
                 Route::prefix('businesses')->name('businesses.')->group(function () {

@@ -57,6 +57,24 @@ final readonly class FinancialObjectMapping
         ));
     }
 
+    /**
+     * @return \Illuminate\Support\Collection<array-key, \App\Nodifi\Enum\Kinds\Kind>
+     */
+    public function validKinds(): Collection
+    {
+        return $this->toEntities
+            ->flatMap(fn ($toEntity) => $this->mapping($this->fromEntity, $toEntity)[$this->fromEntity->kind_id] ?? [])
+            ->map($this->stringToKind(...));
+    }
+
+    private function stringToKind(string $kindId): Kinds\Kind
+    {
+        return Kinds\Asset::tryFrom($kindId)
+            ?: Kinds\Expense::tryFrom($kindId)
+            ?: Kinds\Income::tryFrom($kindId)
+            ?: Kinds\Liability::from($kindId);
+    }
+
     private function isValidForEntities(): bool
     {
         return $this->toEntities
