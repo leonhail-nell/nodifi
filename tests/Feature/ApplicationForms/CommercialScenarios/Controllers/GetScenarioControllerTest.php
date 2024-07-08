@@ -9,6 +9,7 @@ use App\ApplicationForms\CommercialScenarios\Data\Responses\CommercialScenarioDa
 use App\Models\Application\Application;
 use App\Models\Application\Business;
 use App\Models\Application\CommercialScenario;
+use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -73,6 +74,30 @@ describe(GetScenarioController::class, function () {
                 expect($response->json())
                     ->id->toBe($this->scenario->id)
                     ->debtServicingBusinesses->toHaveCount(1)
+                    ->hasConsolidatedGroup->toBeFalse()
+                    ->entities->toHaveCount(1);
+            });
+    });
+
+    it('returns whether the scenario has access to a consolidated group', function () {
+        AddApplicationPart::make($this->application)
+            ->add($this->business)
+            ->toLoan()
+            ->as(Kinds\Part::specialPurposeVehicle())
+            ->save();
+
+        getJson(route('api.v2.applications.forms.commercial-scenarios.show', [
+            'application' => $this->application->guid,
+            'commercialScenario' => $this->scenario->id,
+        ]))
+            ->assertOk()
+            ->tap(function ($response) {
+                expect($response)->toHaveDataStructure(CommercialScenarioData::class);
+
+                expect($response->json())
+                    ->id->toBe($this->scenario->id)
+                    ->debtServicingBusinesses->toHaveCount(1)
+                    ->hasConsolidatedGroup->toBeTrue()
                     ->entities->toHaveCount(1);
             });
     });

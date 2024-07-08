@@ -111,6 +111,7 @@ export const scenario: App.ApplicationForms.CommercialScenarios.Data.Responses.C
       securities: [],
     },
   ],
+  hasConsolidatedGroup: false,
 };
 
 export const scenario2: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData = {
@@ -151,6 +152,7 @@ export const scenario2: App.ApplicationForms.CommercialScenarios.Data.Responses.
       securities: [],
     },
   ],
+  hasConsolidatedGroup: false,
 };
 
 export const scenarios: App.ApplicationForms.CommercialScenarios.Data.Responses.CommercialScenarioData[] = [

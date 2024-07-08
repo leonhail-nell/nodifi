@@ -13,6 +13,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
+use App\Nodifi\Support\PartTree\PartTree;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response;
@@ -30,13 +31,11 @@ class CalculateDebtServicingRatiosController extends Controller
         CommercialScenario $commercialScenario,
         DebtServicingRatioRequest $request,
     ) {
-        if (is_null($request->debtServicingMethod)) {
-            return response(DebtServicingRatioOutput::from(
-                $calculateDebtServicingRatios($commercialScenario, collect([]))
-            ));
-        }
+        $selectedBusinesses = $request->input('debtServicingBusinesses')
+            ?: PartTree::make($application)->businesses()->pluck('id');
 
-        $calculators = DebtServicingMethod::from($request->debtServicingMethod) === DebtServicingMethod::ConsolidatedGroup
+        $calculators = PartTree::make($application)->hasConsolidatedGroup()
+            && $request->enum('debtServicingMethod', DebtServicingMethod::class) === DebtServicingMethod::ConsolidatedGroup
             ? Calculator::financialScorecards()
                 ->forApplication($application)
                 ->forConsolidatedGroup()
@@ -45,7 +44,7 @@ class CalculateDebtServicingRatiosController extends Controller
                 ->get()
             : Calculator::financialScorecards()
                 ->forApplication($application)
-                ->forBusinesses(...$request->input('debtServicingBusinesses', []))
+                ->forBusinesses(...$selectedBusinesses)
                 ->get()
                 ->filter->isForBusiness();
 

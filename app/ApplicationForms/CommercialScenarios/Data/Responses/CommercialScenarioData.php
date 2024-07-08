@@ -9,6 +9,7 @@ use App\Data\Data;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\CommercialScenario;
 use App\Nodifi\Money\Money;
+use App\Nodifi\Support\PartTree\PartTree;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
@@ -24,6 +25,7 @@ class CommercialScenarioData extends Data
         public string $proposedCreditConditions,
         public string $proposedPricing,
         public string $recommendations,
+        public bool $hasConsolidatedGroup,
         public Money $proposedLending,
         public DebtServicingMethod $debtServicingMethod,
         #[DataCollectionOf(BusinessData::class)]
@@ -55,7 +57,8 @@ class CommercialScenarioData extends Data
             proposedLending: Money::make(0)->add(...$entities->toCollection()->map->proposedLending),
             debtServicingMethod: $commercialScenario->debt_servicing_method,
             debtServicingBusinesses: $businesses,
-            entities: $entities
+            entities: $entities,
+            hasConsolidatedGroup: PartTree::make($commercialScenario->application)->hasConsolidatedGroup(),
         );
     }
 }

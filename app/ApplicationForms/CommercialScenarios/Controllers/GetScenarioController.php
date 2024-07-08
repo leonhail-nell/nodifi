@@ -14,6 +14,6 @@ class GetScenarioController
         Application $application,
         CommercialScenario $commercialScenario,
     ) {
-        return CommercialScenarioData::from($commercialScenario);
+        return CommercialScenarioData::fromCommercialScenario($commercialScenario);
     }
 }

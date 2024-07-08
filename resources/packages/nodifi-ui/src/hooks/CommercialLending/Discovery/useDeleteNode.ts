@@ -15,6 +15,7 @@ export const useDeleteNode = () => {
       queryClient.invalidateQueries({ queryKey: ['useExistingBusinesses'] });
       queryClient.invalidateQueries({ queryKey: ['useExistingPeople'] });
       queryClient.invalidateQueries({ queryKey: ['getNode'] });
+      queryClient.invalidateQueries({ queryKey: ['useScenario'] });
     },
   });
 };

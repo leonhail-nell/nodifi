@@ -22,6 +22,7 @@ import {
 } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { EditScenarioSchemaType, editScenarioSchema } from '@/schemas';
+import { EnumsCommercialLendingDebtServicingMethod } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { DeleteOutlined } from '@mui/icons-material';
 import { Stack, TextField } from '@mui/material';
@@ -74,7 +75,9 @@ export const EditScenario = () => {
             proposedCreditConditions: scenario.data.proposedCreditConditions,
             proposedPricing: scenario.data.proposedPricing,
             recommendations: scenario.data.recommendations,
-            debtServicingMethod: scenario.data.debtServicingMethod,
+            debtServicingMethod: scenario.data.hasConsolidatedGroup
+              ? scenario.data.debtServicingMethod
+              : EnumsCommercialLendingDebtServicingMethod.SelectBusinesses,
             debtServicingBusinesses: scenario.data.debtServicingBusinesses.map((business) => business.id),
           },
         }
@@ -199,7 +202,11 @@ export const EditScenario = () => {
               }}
             />
 
-            <DebtServicingRatios debtRatios={debtRatios} scorecards={availableScorecards} />
+            <DebtServicingRatios
+              debtRatios={debtRatios}
+              scorecards={availableScorecards}
+              hasConsolidatedGroup={scenario.data?.hasConsolidatedGroup}
+            />
 
             <CommentaryFields />
           </Stack>

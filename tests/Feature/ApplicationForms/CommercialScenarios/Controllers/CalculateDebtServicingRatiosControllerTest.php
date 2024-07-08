@@ -14,6 +14,7 @@ use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Calculator;
 use App\Models\Application\CommercialScenario;
+use App\Nodifi\Support\AddApplicationPart\AddApplicationPart;
 use Database\Seeders\Tests\Applications\CommercialLendingSeeder;
 use Illuminate\Support\Facades\Date;
 use Laravel\Passport\Passport;
@@ -100,6 +101,42 @@ describe(CalculateDebtServicingRatiosController::class, function () {
             [
                 'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
                 'debtServicingBusinesses' => $this->businesses->pluck('id')->all(),
+            ],
+            $this->authenticateAsActor()
+        )
+            ->assertOk()
+            ->tap(
+                fn ($response) => expect($response)
+                    ->toHaveDataStructure(DebtServicingRatioOutput::class)
+                    ->and($response->json())
+                    ->existingServicingRatios
+                    ->years->toHaveLength(4)
+                    ->availableServicing->{0}
+                    ->years->toHaveLength(4)
+                    ->proposedServicingRatios
+                    ->years->toHaveLength(4)
+            );
+    });
+
+    it('defaults the calculation of debt servicing to all scorecards on the application part tree if specific range not selected', function () {
+        $this->businesses->each(
+            fn ($business) => AddApplicationPart::make($this->application)
+                ->add($business)
+                ->toLoan()
+                ->asPrimaryApplicant()
+                ->save()
+        );
+
+        postJson(
+            route(
+                'api.v2.applications.forms.commercial-scenarios.calculate-debt-servicing', [
+                    'application' => $this->application->guid,
+                    'commercialScenario' => $this->scenario->id,
+                ]
+            ),
+            [
+                'debtServicingMethod' => DebtServicingMethod::SelectBusinesses,
+                'debtServicingBusinesses' => [],
             ],
             $this->authenticateAsActor()
         )

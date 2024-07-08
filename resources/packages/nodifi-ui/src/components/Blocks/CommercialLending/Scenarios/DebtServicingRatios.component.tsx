@@ -7,33 +7,42 @@ import { Controller, useFormContext } from 'react-hook-form';
 interface DebtServicingRatiosProps {
   debtRatios?: App.ApplicationForms.CommercialScenarios.Data.Responses.DebtServicingRatios.DebtServicingRatioOutput;
   scorecards?: App.ApplicationForms.Data.Responses.BusinessData[];
+  hasConsolidatedGroup?: boolean;
 }
 
-export const DebtServicingRatios = ({ debtRatios, scorecards = [] }: DebtServicingRatiosProps) => {
+export const DebtServicingRatios = ({
+  debtRatios,
+  scorecards = [],
+  hasConsolidatedGroup = false,
+}: DebtServicingRatiosProps) => {
   const { control, watch } = useFormContext<EditScenarioSchemaType>();
   const debtServicingMethod = watch('debtServicingMethod');
+  const selectedScorecards = watch('debtServicingBusinesses');
 
   return (
     <Stack spacing={3}>
       <Stack spacing={1}>
         <Typography variant="h2">Debt Servicing Ratios</Typography>
 
-        <FieldWrapper
-          sx={{ maxWidth: 350 }}
-          label={'Debt Servicing Method'}
-          fieldId={'debtServicingMethod'}
-          renderField={() => (
-            <ToggleButtonField id={'debtServicingMethod'} name={'debtServicingMethod'} control={control} exclusive>
-              {Object.values(EnumsCommercialLendingDebtServicingMethod).map((value) => (
-                <ToggleButton key={value} value={value}>
-                  {value}
-                </ToggleButton>
-              ))}
-            </ToggleButtonField>
-          )}
-        />
+        {hasConsolidatedGroup && (
+          <FieldWrapper
+            sx={{ maxWidth: 350 }}
+            label={'Debt Servicing Method'}
+            fieldId={'debtServicingMethod'}
+            renderField={() => (
+              <ToggleButtonField id={'debtServicingMethod'} name={'debtServicingMethod'} control={control} exclusive>
+                {Object.values(EnumsCommercialLendingDebtServicingMethod).map((value) => (
+                  <ToggleButton key={value} value={value}>
+                    {value}
+                  </ToggleButton>
+                ))}
+              </ToggleButtonField>
+            )}
+          />
+        )}
 
-        {debtServicingMethod === EnumsCommercialLendingDebtServicingMethod.SelectBusinesses && (
+        {(debtServicingMethod === EnumsCommercialLendingDebtServicingMethod.SelectBusinesses ||
+          !hasConsolidatedGroup) && (
           <FieldWrapper
             fieldId={'debtServicingBusinesses'}
             label={'Select Servicing Scorecard'}
@@ -54,7 +63,15 @@ export const DebtServicingRatios = ({ debtRatios, scorecards = [] }: DebtServici
                     getOptionLabel={(option) => option.name}
                     isOptionEqualToValue={(option, value) => option.id === value.id}
                     options={scorecards ?? []}
-                    renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        error={error}
+                        {...field}
+                        inputRef={ref}
+                        placeholder={selectedScorecards.length > 0 ? '' : 'All Scorecards'}
+                      />
+                    )}
                     multiple
                     selectOnFocus
                     clearOnBlur
