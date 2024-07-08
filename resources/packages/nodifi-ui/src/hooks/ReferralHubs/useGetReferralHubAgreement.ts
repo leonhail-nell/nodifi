@@ -1,7 +1,7 @@
 import { useHttpClientContext } from '@/providers';
 import { useQuery } from '@tanstack/react-query';
 
-export const useGetReferralHubAgreement = (id?: string) => {
+export const useGetReferralHubAgreement = (id?: string, options?: { useErrorBoundary: boolean }) => {
   const { client } = useHttpClientContext();
 
   return useQuery({
@@ -9,5 +9,6 @@ export const useGetReferralHubAgreement = (id?: string) => {
     queryFn: (): Promise<App.ReferralHubs.Data.ReferralHubAgreementMetaData> =>
       client.get(`referral-hubs/${id}/agreement`),
     enabled: !!id,
+    ...options,
   });
 };

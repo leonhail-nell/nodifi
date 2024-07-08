@@ -52,6 +52,10 @@ export const ReferralHubAgreementCreate = () => {
     navigate('../../');
   }, [close, navigate]);
 
+  const handleExecute = useCallback(() => {
+    executeAgreement.mutate({ referralHub: data?.hub.id }, { onSuccess: () => navigate('../executed') });
+  }, [data?.hub.id, executeAgreement, navigate]);
+
   if (isFetching) {
     return <PageLoader isLoading />;
   }
@@ -94,7 +98,7 @@ export const ReferralHubAgreementCreate = () => {
             control={control}
             disabled={acceptWatch}
             hideExecuteForm={!data?.canExecute || !!data?.agreement?.executedAt}
-            onExecute={() => executeAgreement.mutate({ referralHub: data?.hub.id })}
+            onExecute={handleExecute}
           />
 
           <AgreementDetails

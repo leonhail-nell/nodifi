@@ -2,6 +2,7 @@ import { ErrorBoundary } from '@/components';
 import {
   ReferralHubAgreementCreate,
   ReferralHubAgreementDetails,
+  ReferralHubAgreementExecuted,
   ReferralHubAvailability,
   ReferralHubsMarketplace,
   ReferralHubsOwnedAgreements,
@@ -27,6 +28,10 @@ export const referralHubsRoutes = (): RouteObject[] => [
           {
             path: 'agreement',
             element: <ReferralHubAgreementCreate />,
+          },
+          {
+            path: 'executed',
+            element: <ReferralHubAgreementExecuted />,
           },
         ],
       },
