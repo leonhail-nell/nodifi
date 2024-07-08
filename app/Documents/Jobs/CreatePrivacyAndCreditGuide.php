@@ -78,7 +78,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             externalId: $this->application->guid,
             recipients: array_filter([
                 $this->application->loan_writer->email,
-                $this->application->target->isAssister() ? 'asset.support@loanmarketgroup.com' : null,
+                $this->application->target?->isAssister() ? 'asset.support@loanmarketgroup.com' : null,
             ])
         );
 
