@@ -278,7 +278,7 @@ export const FinancialScorecardTable = ({
             {periods.map((_, index) => (
               <TableCell key={`gross-margin-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {scorecardData?.periods?.[index]?.grossMargin.currency || formatCurrency(0)}
+                  {formatCurrency(scorecardData?.periods?.[index]?.grossMargin.value, 0) || formatCurrency(0, 0)}
                 </Typography>
               </TableCell>
             ))}
@@ -338,7 +338,7 @@ export const FinancialScorecardTable = ({
             {periods.map((_, index) => (
               <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {scorecardData?.periods?.[index]?.netProfitAfterTax.currency || formatCurrency(0)}
+                  {formatCurrency(scorecardData?.periods?.[index]?.netProfitAfterTax.value, 0) || formatCurrency(0, 0)}
                 </Typography>
               </TableCell>
             ))}
@@ -473,7 +473,7 @@ export const FinancialScorecardTable = ({
             {periods.map((_, index) => (
               <TableCell key={`net-profit-after-tax-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {scorecardData?.periods?.[index]?.ebitdao.currency || formatCurrency(0)}
+                  {formatCurrency(scorecardData?.periods?.[index]?.ebitdao.value, 0) || formatCurrency(0, 0)}
                 </Typography>
               </TableCell>
             ))}
@@ -792,7 +792,8 @@ export const FinancialScorecardTable = ({
             {periods.map((_, index) => (
               <TableCell key={`total-existing-lending-${index}`} width={DEFAULT_COLUMN_WIDTH}>
                 <Typography align="right">
-                  {scorecardData?.periods?.[index]?.lending?.totalExistingLending.currency || formatCurrency(0)}
+                  {formatCurrency(scorecardData?.periods?.[index]?.lending?.totalExistingLending?.value, 0) ||
+                    formatCurrency(0, 0)}
                 </Typography>
               </TableCell>
             ))}

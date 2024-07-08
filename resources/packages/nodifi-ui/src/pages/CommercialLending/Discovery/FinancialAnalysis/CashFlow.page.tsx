@@ -18,6 +18,7 @@ import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
 import { CalculatorsFinancialScorecardsEnumsDataType } from '@/types/enums';
+import { formatCurrency } from '@/utils';
 import { Box, FormControlLabel, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -120,7 +121,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period?.cashReceivedFromCustomers?.currency || '',
+              value: period?.cashReceivedFromCustomers?.value || '',
             })) || [],
         },
         {
@@ -128,7 +129,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period?.cashPaidToSuppliers?.currency || '',
+              value: period?.cashPaidToSuppliers?.value || '',
             })) || [],
         },
         {
@@ -136,7 +137,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period?.grossCashMargin?.currency || '',
+              value: period?.grossCashMargin?.value || '',
             })) || [],
         },
         {
@@ -144,7 +145,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period?.netCashProfit?.currency || '',
+              value: period?.netCashProfit?.value || '',
             })) || [],
         },
         {
@@ -152,7 +153,7 @@ export const ProfitToCashFlowComparisonTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: period?.differenceBetweenEbitdaoAndProfit?.currency || '',
+              value: period?.differenceBetweenEbitdaoAndProfit?.value || '',
             })) || [],
         },
       ],
@@ -178,7 +179,7 @@ export const ProfitToCashFlowComparisonTable = ({
               </TableCell>
               {row.values.map((value, index) => (
                 <TableCell key={index} align="right">
-                  {value.value}
+                  {value.value !== '' ? formatCurrency(value.value, 0) : value.value}
                 </TableCell>
               ))}
             </StyledTableRow>

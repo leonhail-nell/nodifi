@@ -20,6 +20,7 @@ import {
 import { useNotifications } from '@/providers';
 import { EditFinancialAnalysisSchemaType } from '@/schemas';
 import { FinancialAnalysisTableData } from '@/types';
+import { formatCurrency } from '@/utils';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
 import debounce from 'lodash/debounce';
 import { Dispatch, SetStateAction, useCallback, useEffect, useMemo } from 'react';
@@ -53,7 +54,7 @@ export const BusinessValueTable = ({
           values:
             data?.map((period) => ({
               year: period.year,
-              value: String(period.ebitdao.currency),
+              value: period.ebitdao.value,
             })) || [],
         },
       ],
@@ -81,7 +82,7 @@ export const BusinessValueTable = ({
               {row.values.map((value, index) => {
                 return (
                   <TableCell key={index} align="right">
-                    {value.value}
+                    {formatCurrency(value.value, 0)}
                   </TableCell>
                 );
               })}
@@ -117,7 +118,7 @@ export const BusinessValueTable = ({
 
             {fields.map((field) => (
               <TableCell key={field.id} align={'right'}>
-                <Typography>{field.indicativeValuation}</Typography>
+                <Typography>{formatCurrency(field.indicativeValuation, 0)}</Typography>
               </TableCell>
             ))}
           </StyledTableRow>
@@ -132,7 +133,7 @@ export const BusinessValueTable = ({
 
               return lastColumn ? (
                 <TableCell key={field.id} align={'right'}>
-                  <Typography>{field.indicativeValuationAverageEbitdao}</Typography>
+                  <Typography>{formatCurrency(field.indicativeValuationAverageEbitdao, 0)}</Typography>
                 </TableCell>
               ) : (
                 <TableCell key={field.id} align={'right'}></TableCell>
@@ -214,8 +215,8 @@ export const BusinessValue = () => {
                 response.data.map((period) => ({
                   year: period.year,
                   ebitdaoMultiplier: String(period.ebitdaoMultiplier),
-                  indicativeValuation: period.indicativeValuation.currency,
-                  indicativeValuationAverageEbitdao: response.indicativeValuationAveEbitdao.currency,
+                  indicativeValuation: period.indicativeValuation.value,
+                  indicativeValuationAverageEbitdao: response.indicativeValuationAveEbitdao.value,
                 }))
               );
 

@@ -72,8 +72,8 @@ const transformResponse = (
     indicativeValuation: data.businessValue.data.map((period) => ({
       year: period.year,
       ebitdaoMultiplier: String(period.ebitdaoMultiplier),
-      indicativeValuation: period.indicativeValuation.currency,
-      indicativeValuationAverageEbitdao: data.businessValue.indicativeValuationAveEbitdao.currency,
+      indicativeValuation: period.indicativeValuation.value,
+      indicativeValuationAverageEbitdao: data.businessValue.indicativeValuationAveEbitdao.value,
     })),
     industryAnalysis: data.industryAnalysis,
     observations: data.observations,
