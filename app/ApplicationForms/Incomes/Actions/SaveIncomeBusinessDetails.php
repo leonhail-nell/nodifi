@@ -20,6 +20,7 @@ class SaveIncomeBusinessDetails extends SaveIncomeAction
 
         $traveller->income->update([
             'business_name' => $traveller->data->individualIncomeBusinessDetails->businessName,
+            'nature_of_business' => $traveller->data->individualIncomeBusinessDetails->natureOfBusiness,
             'abn' => $traveller->data->individualIncomeBusinessDetails->abn,
             'self_employed_gst_registered' => YesNo::fromBooleanValue($traveller->data->individualIncomeBusinessDetails->gstRegistered)?->value,
             'self_employed_date_registered_gst' => $traveller->data->individualIncomeBusinessDetails->gstDateRegistered,

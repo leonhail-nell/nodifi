@@ -26,8 +26,10 @@ class IncomeData extends Data
         public ?IncomeSituation $situation,
         public ?DateTimeInterface $startDate,
         public ?DateTimeInterface $endDate,
+        public string $duration,
         public ?Money $amount,
         public ?Frequency $period,
+        public ?Money $monthlyAmount,
         public ?bool $isOnProbation,
         public ?EmploymentJobStatus $employmentStatus,
         public string $jobTitle,
@@ -65,6 +67,11 @@ class IncomeData extends Data
             situation: IncomeSituation::tryFromNull($income->income_situation),
             startDate: $income->start_date,
             endDate: $income->end_date,
+            duration: $income->duration->forHumans([
+                'parts' => 2,
+                'join' => ', ',
+                'minimumUnit' => 'month',
+            ]),
             isOnProbation: YesNo::tryFromNull($income->employment_on_probation)?->toBoolean(),
             employmentStatus: EmploymentJobStatus::whenFilled($income->employment_job_status),
             jobTitle: $income->job_title ?: '',
@@ -82,6 +89,7 @@ class IncomeData extends Data
                 ? Money::make($income->net_standard_pay)
                 : null,
             period: Frequency::tryFromNull($income->income_period),
+            monthlyAmount: $income->monthly_amount,
             grossAnnualIncome: filled($income->gross_annual_income)
                 ? Money::make($income->gross_annual_income)
                 : null,

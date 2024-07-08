@@ -196,6 +196,12 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
                 'string',
                 'max:128',
             ],
+            'individualIncomeBusinessDetails.natureOfBusiness' => [
+                'present',
+                'nullable',
+                'string',
+                'max:128',
+            ],
             'individualIncomeBusinessDetails.abn' => [
                 'present',
                 'nullable',
@@ -253,7 +259,7 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
             ],
             'incomeSplit.primaryPerson.percentage' => [
                 'present',
-                'integer',
+                'numeric',
                 'nullable',
             ],
             'propertyAddress.streetNumber' => [

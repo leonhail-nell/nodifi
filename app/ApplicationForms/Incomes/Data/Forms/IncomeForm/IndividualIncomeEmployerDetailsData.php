@@ -54,7 +54,8 @@ class IndividualIncomeEmployerDetailsData extends Data
                 streetType: $income->address?->street_type ?: '',
                 suburb: $income->address?->suburb ?: '',
                 state: State::whenFilled($income->address?->state),
-                postcode: $income->address?->postcode ?: ''
+                postcode: $income->address?->postcode ?: '',
+                fullAddress: $income->address?->fullAddress() ?: '',
             ),
             contactPerson: new ContactPersonData(
                 name: $income->employment_contact_person ?: '',

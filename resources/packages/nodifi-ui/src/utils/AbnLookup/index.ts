@@ -26,9 +26,9 @@ export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.Bus
     const entityData = businessEntity[detail.key];
     const getCurrentObject = Array.isArray(entityData) && entityData.length > 0 ? entityData.find(Boolean) : undefined;
     const filteredData = getCurrentObject
-      ? getAbnDetailsCurrentValue(getCurrentObject, detail.keyName)
+      ? getAbnDetailsCurrentValue(getCurrentObject as BusinessEntityData, detail.keyName)
       : !isEmpty(entityData)
-        ? getAbnDetailsCurrentValue(entityData, detail.keyName)
+        ? getAbnDetailsCurrentValue(entityData as BusinessEntityData, detail.keyName)
         : undefined;
     return {
       headerText: detail.text,
@@ -39,7 +39,7 @@ export const getAbnCurrentEntityTable = (businessEntity: App.Nodifi.Abr.Data.Bus
 
 export const getAbnHistoricalEntityTable = (businessEntity: App.Nodifi.Abr.Data.BusinessEntity) => {
   return AbnBusinessDetailsHistorical.map((detail) => {
-    const entityData = businessEntity[detail.key];
+    const entityData = businessEntity[detail.key] as BusinessEntityData[];
     const filteredData =
       Array.isArray(entityData) && entityData.length > 0
         ? entityData.map((data: BusinessEntityData) => {
@@ -111,7 +111,7 @@ const getEntityData = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   return {
     value: data.organisationName,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
-    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo ?? undefined) : undefined,
   };
 };
 
@@ -119,7 +119,7 @@ const getAbnStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   return {
     value: isHistorical(type) ? data.entityStatusCode : `Active From ${format(data.effectiveFrom, 'dd MMM yyyy')}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
-    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo ?? undefined) : undefined,
   };
 };
 
@@ -127,7 +127,7 @@ const getGstStatus = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   return {
     value: isHistorical(type) ? 'Registered' : `Active From ${format(data.effectiveFrom, 'dd MMM yyyy')}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
-    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo ?? undefined) : undefined,
   };
 };
 
@@ -135,7 +135,7 @@ const getAddress = (data: BusinessEntityData, type: TypeofAbnTabItem) => {
   return {
     value: `${data.stateCode ? data.stateCode : ''} ${data.postcode ? data.postcode : ''}`,
     startDate: isHistorical(type) ? format(data.effectiveFrom, 'dd MMM yyyy') : undefined,
-    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo) : undefined,
+    endDate: isHistorical(type) ? formatHistoricalDate(data.effectiveTo ?? undefined) : undefined,
   };
 };
 

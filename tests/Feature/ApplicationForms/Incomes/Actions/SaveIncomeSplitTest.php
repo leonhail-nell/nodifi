@@ -16,7 +16,7 @@ it('saves the income split', function () {
     $data = IncomeFormData::fromIncome(Income::factory()
         ->create([
             'kind_id' => Kinds\Income::otherIncome()->value,
-            'primary_income_split' => 30,
+            'primary_income_split' => '30.0',
         ]));
 
     $traveller = (new SaveIncomeSplit)->__invoke(new IncomeFormTraveller(

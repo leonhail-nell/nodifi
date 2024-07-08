@@ -15,7 +15,7 @@ import { faker } from '@faker-js/faker';
 class Factory extends BaseFactory<App.Nodifi.Abr.Data.BusinessEntity> {
   protected override definition() {
     return {
-      recordLastUpdatedDate: faker.date.recent(),
+      recordLastUpdatedDate: faker.date.recent().toJSON(),
       ABN: IdentifierDataFactory.createMany(1),
       entityStatus: EntityStatusDataFactory.createMany(2),
       ASICNumber: faker.number.int({ min: 100000000 }).toString(),

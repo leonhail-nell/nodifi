@@ -25,11 +25,11 @@ class IncomeSplitData extends Data
             splitRentalIncome: $request->input('incomeSplit.splitRentalIncome'),
             primaryPerson: new IncomeSplitApplicantData(
                 amount: Money::makeWhen($request->input('incomeSplit.primaryPerson.amount')),
-                percentage: $request->input('incomeSplit.primaryPerson.percentage'),
+                percentage: intval($request->input('incomeSplit.primaryPerson.percentage')),
             ),
             secondaryPerson: new IncomeSplitApplicantData(
                 amount: Money::makeWhen($request->input('incomeSplit.secondaryPerson.amount')),
-                percentage: $request->input('incomeSplit.secondaryPerson.percentage'),
+                percentage: intval($request->input('incomeSplit.secondaryPerson.percentage')),
             )
         );
     }

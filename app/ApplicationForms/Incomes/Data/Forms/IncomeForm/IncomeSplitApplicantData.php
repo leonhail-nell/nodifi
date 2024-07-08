@@ -23,7 +23,7 @@ class IncomeSplitApplicantData extends Data
                 'nullable',
             ],
             'percentage' => [
-                'integer',
+                'numeric',
                 'nullable',
             ],
         ];

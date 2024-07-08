@@ -238,6 +238,7 @@ it('saves the correct employer address', function () {
             ],
             'individualIncomeBusinessDetails' => [
                 'businessName' => 'Happy Place Co',
+                'natureOfBusiness' => 'foo',
                 'abn' => '11111111111',
                 'gstRegistered' => true,
                 'gstDateRegistered' => '1996-01-01',
@@ -279,6 +280,7 @@ it('saves the business data', function () {
             'situation' => IncomeSituation::current()->value,
             'individualIncomeBusinessDetails' => [
                 'businessName' => 'Happy Business',
+                'natureOfBusiness' => 'Very happy.',
                 'abn' => '11111111111',
                 'gstRegistered' => true,
                 'gstDateRegistered' => '1996-01-01',
@@ -297,6 +299,7 @@ it('saves the business data', function () {
         ->tap(function (TestResponse $response) {
             expect($response->json())
                 ->individualIncomeBusinessDetails->businessName->toBe('Happy Business')
+                ->individualIncomeBusinessDetails->natureOfBusiness->toBe('Very happy.')
                 ->individualIncomeBusinessDetails->abn->toBe('11111111111')
                 ->individualIncomeBusinessDetails->gstRegistered->toBeTrue()
                 ->individualIncomeBusinessDetails->gstDateRegistered->toBe('1996-01-01')
@@ -538,6 +541,7 @@ it('validates for a full and present payload', function () {
             'individualIncomeEmployerDetails.address.state',
             'individualIncomeEmployerDetails.address.postcode',
             'individualIncomeBusinessDetails.businessName',
+            'individualIncomeBusinessDetails.natureOfBusiness',
             'individualIncomeBusinessDetails.abn',
             'individualIncomeBusinessDetails.gstRegistered',
             'individualIncomeBusinessDetails.gstDateRegistered',
@@ -618,6 +622,7 @@ function payload(): array
         ],
         'individualIncomeBusinessDetails' => [
             'businessName' => null,
+            'natureOfBusiness' => null,
             'abn' => null,
             'gstRegistered' => null,
             'gstDateRegistered' => null,

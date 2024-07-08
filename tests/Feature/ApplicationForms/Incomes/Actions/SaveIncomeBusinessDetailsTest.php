@@ -20,6 +20,7 @@ it('saves the business details for self employed income', function () {
         ->create([
             'kind_id' => Kinds\Income::otherIncome()->value,
             'business_name' => 'Super Business Co',
+            'nature_of_business' => 'This is the nature of things.',
             'abn' => '11111111111',
             'self_employed_gst_registered' => YesNo::Yes->value,
             'self_employed_date_registered_gst' => '1994-06-24',
@@ -42,6 +43,7 @@ it('saves the business details for self employed income', function () {
     expect($traveller->income)
         ->address->application->id->toBe($traveller->income->application->id)
         ->business_name->toBe('Super Business Co')
+        ->nature_of_business->toBe('This is the nature of things.')
         ->abn->toBe('11111111111')
         ->self_employed_gst_registered->toBe(YesNo::Yes->value)
         ->self_employed_date_registered_gst->format('Y-m-d')->toBe('1994-06-24')

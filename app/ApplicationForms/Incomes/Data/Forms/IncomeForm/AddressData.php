@@ -16,6 +16,7 @@ class AddressData extends Data
         public string $suburb,
         public ?State $state,
         public string $postcode,
+        public string $fullAddress = '',
     ) {
     }
 }

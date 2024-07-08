@@ -15,6 +15,7 @@ class IndividualIncomeBusinessDetailsData extends Data
 {
     public function __construct(
         public string $businessName,
+        public string $natureOfBusiness,
         public string $abn,
         public ?bool $gstRegistered,
         public ?CarbonInterface $gstDateRegistered,
@@ -26,6 +27,7 @@ class IndividualIncomeBusinessDetailsData extends Data
     {
         return new static(
             businessName: $request->input('individualIncomeBusinessDetails.businessName') ?: '',
+            natureOfBusiness: $request->input('individualIncomeBusinessDetails.natureOfBusiness') ?: '',
             abn: $request->input('individualIncomeBusinessDetails.abn') ?: '',
             gstRegistered: $request->input('individualIncomeBusinessDetails.gstRegistered'),
             gstDateRegistered: $request->date('individualIncomeBusinessDetails.gstDateRegistered'),
@@ -44,6 +46,7 @@ class IndividualIncomeBusinessDetailsData extends Data
     {
         return new static(
             businessName: $income->business_name ?: '',
+            natureOfBusiness: $income->nature_of_business ?: '',
             abn: $income->abn ?: '',
             gstRegistered: YesNo::tryFromNull($income->self_employed_gst_registered)?->toBoolean(),
             gstDateRegistered: $income->self_employed_date_registered_gst,
@@ -53,7 +56,8 @@ class IndividualIncomeBusinessDetailsData extends Data
                 streetType: $income->address?->street_type ?: '',
                 suburb: $income->address?->suburb ?: '',
                 state: State::whenFilled($income->address?->state),
-                postcode: $income->address?->postcode ?: ''
+                postcode: $income->address?->postcode ?: '',
+                fullAddress: $income->address?->fullAddress() ?: '',
             ),
         );
     }

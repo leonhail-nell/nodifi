@@ -73,7 +73,8 @@ class IncomeFormData extends Data
                 streetType: $income->address?->street_type ?: '',
                 suburb: $income->address?->suburb ?: '',
                 state: State::whenFilled($income->address?->state),
-                postcode: $income->address?->postcode ?: ''
+                postcode: $income->address?->postcode ?: '',
+                fullAddress: $income->address?->fullAddress() ?: '',
             ),
             individualIncomeRentalAssetDetails: IndividualIncomeRentalAssetDetailsData::fromIncome($income),
         );

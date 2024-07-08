@@ -639,6 +639,8 @@ it('computes total monthly income', function () {
             'bonus_monthly_net' => 1000.00,
             'commission_monthly_net' => 1000.00,
             'work_allowance_net_monthly' => 1000.00,
+            'investment_income' => 1000.00,
+            'revenue' => 1000.00,
         ]),
         Income::factory()->current()->create([
             'net_standard_pay' => 1000.00,
@@ -647,6 +649,8 @@ it('computes total monthly income', function () {
             'bonus_monthly_net' => 1000.00,
             'commission_monthly_net' => 1000.00,
             'work_allowance_net_monthly' => 1000.00,
+            'investment_income' => 1000.00,
+            'revenue' => 1000.00,
         ]),
         Income::factory()->current()->create([
             'net_standard_pay' => null,
@@ -655,6 +659,8 @@ it('computes total monthly income', function () {
             'bonus_monthly_net' => null,
             'commission_monthly_net' => null,
             'work_allowance_net_monthly' => null,
+            'investment_income' => null,
+            'revenue' => null,
         ]),
         Income::factory()->previous()->create([
             'net_standard_pay' => 1000.00,
@@ -663,10 +669,12 @@ it('computes total monthly income', function () {
             'bonus_monthly_net' => 1000.00,
             'commission_monthly_net' => 1000.00,
             'work_allowance_net_monthly' => 1000.00,
+            'investment_income' => 1000.00,
+            'revenue' => 1000.00,
         ]),
     ]);
 
-    expect($person->total_monthly_income->toDecimal())->toBe('13333.33');
+    expect($person->total_monthly_income->toDecimal())->toBe('24000.00');
 });
 
 it('checks if the person is secondary', function () {

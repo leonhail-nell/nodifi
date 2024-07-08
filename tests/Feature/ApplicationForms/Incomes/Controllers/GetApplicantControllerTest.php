@@ -47,6 +47,7 @@ it('returns applicant with incomes', function () {
                 'employment_contact_phone' => '0412 345 678',
                 'contact_person_direct_mobile' => '0412 222 222',
                 'net_standard_pay' => 1234.56,
+                'investment_income' => null,
                 'income_period' => Frequency::fortnightly()->value,
                 'overtime_pay_monthly_net' => 1.11,
                 'bonus_monthly_net' => 2.11,
@@ -94,8 +95,7 @@ it('returns applicant with incomes', function () {
                 ->kind->id->toBe(Part::applicant()->value)
                 ->totalEmploymentHistory->toBe('3 years')
                 ->hasSufficientEmploymentHistory->toBeTrue()
-                ->totalMonthlyIncome->value->toBe('2685.32')
-
+                ->totalMonthlyIncome->value->toBe('2696.39')
                 ->currentIncomes->toHaveCount(1)
                 ->currentIncomes->{0}->id->toBe($current->id)
                 ->currentIncomes->{0}->kind->id->toBe(Kinds\Income::PAYGEmployment()->value)

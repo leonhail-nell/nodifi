@@ -94,6 +94,7 @@ it('updates a PAYG income', function () {
             ],
             'individualIncomeBusinessDetails' => [
                 'businessName' => null,
+                'natureOfBusiness' => null,
                 'abn' => null,
                 'gstRegistered' => null,
                 'gstDateRegistered' => null,
@@ -243,6 +244,7 @@ it('updates a rental income', function () {
             ],
             'individualIncomeBusinessDetails' => [
                 'businessName' => null,
+                'natureOfBusiness' => null,
                 'abn' => null,
                 'gstRegistered' => null,
                 'gstDateRegistered' => null,
@@ -407,6 +409,7 @@ it('updates a rental income with existing financial objects', function () {
             ],
             'individualIncomeBusinessDetails' => [
                 'businessName' => null,
+                'natureOfBusiness' => null,
                 'abn' => null,
                 'gstRegistered' => null,
                 'gstDateRegistered' => null,
@@ -568,6 +571,7 @@ it('updates an "other" income', function () {
             ],
             'individualIncomeBusinessDetails' => [
                 'businessName' => null,
+                'natureOfBusiness' => 'My Business Nature',
                 'abn' => null,
                 'gstRegistered' => null,
                 'gstDateRegistered' => null,
@@ -699,6 +703,7 @@ it('updates a self employed income', function () {
             ],
             'individualIncomeBusinessDetails' => [
                 'businessName' => 'My Business',
+                'natureOfBusiness' => 'My Business Nature',
                 'abn' => '11111111111',
                 'gstRegistered' => true,
                 'gstDateRegistered' => '2020-01-01',
@@ -760,6 +765,7 @@ it('updates a self employed income', function () {
         ->gross_annual_income->toBe(30000.0)
         ->net_monthly_amount->toBe(400.0)
         ->business_name->toBe('My Business')
+        ->nature_of_business->toBe('My Business Nature')
         ->abn->toBe('11111111111')
         ->self_employed_gst_registered->toBe(YesNo::Yes->value)
         ->self_employed_date_registered_gst->format('Y-m-d')->toBe('2020-01-01')

@@ -11,6 +11,7 @@ use App\Nodifi\Enum\Kinds\Income as IncomeKind;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonInterval;
 use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -25,6 +26,7 @@ use Illuminate\Support\Str;
  * @property string|null $abn
  * @property \App\DataTransferObjects\Lender\Income $lender
  * @property-read \App\Nodifi\Money\Money $monthly_amount
+ * @property-read \Carbon\CarbonInterval $duration
  */
 class Income extends Model
 {
@@ -420,6 +422,10 @@ class Income extends Model
     {
         return Attribute::make(
             get: fn () => Money::make($this->net_standard_pay)
+                ->add(
+                    Money::make($this->revenue),
+                    Money::make($this->investment_income),
+                )
                 ->normaliseFrequency(
                     current: Frequency::tryFrom($this->income_period) ?: Frequency::monthly(),
                     new: Frequency::monthly()
@@ -430,6 +436,15 @@ class Income extends Model
                     Money::make($this->commission_monthly_net),
                     Money::make($this->work_allowance_net_monthly)
                 )
+        );
+    }
+
+    protected function duration(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => filled($this->start_date) && filled($this->end_date)
+                ? CarbonInterval::make($this->start_date->diff($this->end_date))
+                : CarbonInterval::years(0)
         );
     }
 }

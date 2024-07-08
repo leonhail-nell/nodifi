@@ -81,7 +81,7 @@ export const createSmsData = (
         id: newSms.id ?? 'pending',
         message: newSms.message,
         status: newSms.status ?? SMSEnumsSmsStatus.Sending,
-        deliveredAt: new Date(),
+        deliveredAt: new Date().toJSON(),
       },
       ...(existingSms?.messages ?? []),
     ],

@@ -46,7 +46,9 @@ return [
         Money::class => MoneyData::class,
         DateTime::class => 'string',
         DateTimeImmutable::class => 'string',
+        DateTimeInterface::class => 'string',
         Carbon\CarbonImmutable::class => 'string',
+        Carbon\CarbonInterface::class => 'string',
         Carbon\Carbon::class => 'string',
     ],
 
