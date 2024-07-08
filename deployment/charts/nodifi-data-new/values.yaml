@@ -20,6 +20,10 @@ nodifi:
   replicas: 1
   queueWorkers: 1
 
+  # resource management
+  memoryRequest: 128Mi
+  memoryLimit: 1024Mi
+
   secrets:
     vault: 'Web - Development'
     items:

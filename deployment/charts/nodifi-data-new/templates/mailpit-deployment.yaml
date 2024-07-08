@@ -15,6 +15,7 @@ spec:
       labels:
         {{ include "mailpit.labels" . | trim | nindent 8 }}
       annotations:
+        ad.datadoghq.com/istio-init.exclude: "true"
         ad.datadoghq.com/istio-proxy.exclude: "true"
     spec:
       containers:

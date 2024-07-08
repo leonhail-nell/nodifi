@@ -59,6 +59,7 @@ ARG NOVA_USERNAME
 ARG NOVA_LICENSE_KEY
 ARG APACHE_DOCUMENT_ROOT=/var/www/html/public
 ARG COMPOSER_ALLOW_SUPERUSER=1
+ARG PHP_MEMORY_LIMIT=128M
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --chown=www-data:www-data . /var/www/html
@@ -79,7 +80,8 @@ RUN curl -sL https://deb.nodesource.com/setup_16.x | bash - && \
     rm datadog-setup.php && \
     apt-get purge -y $PHPIZE_DEPS && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/* /var/cache/*
+    rm -rf /var/lib/apt/lists/* /var/cache/* && \
+    echo "memory_limit=${PHP_MEMORY_LIMIT}" > /usr/local/etc/php/conf.d/docker-php-memory-limit.ini
 
 RUN composer config http-basic.nova.laravel.com ${NOVA_USERNAME} ${NOVA_LICENSE_KEY} && \
     composer install --no-progress --prefer-dist --optimize-autoloader --no-cache

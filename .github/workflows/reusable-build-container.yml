@@ -62,6 +62,7 @@ jobs:
             VITE_WIDGET_NAME=${{ vars.WIDGET_NAME }}
             VITE_WIDGET_DATA_URL=${{ vars.WIDGET_DATA_URL }}
             VITE_DATADOG_PROXY_URL=${{ vars.DATADOG_PROXY_URL }}
+            PHP_MEMORY_LIMIT=${{ vars.PHP_MEMORY_LIMIT }}
           push: ${{ inputs.push }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

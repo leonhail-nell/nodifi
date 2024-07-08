@@ -48,6 +48,21 @@
           "type": "number",
           "default": 1
         },
+        "queueWorkers": {
+          "description": "The number of replicas to run of `nodifi-data` queue workers",
+          "type": "number",
+          "default": 1
+        },
+        "memoryRequest": {
+          "description": "How much memory each `nodifi-data` container is allowed to request from Kubernetes",
+          "type": "string",
+          "default": "128Mi"
+        },
+        "memoryLimit": {
+          "description": "The limit of memory each `nodifi-data` container can utilise before getting killed by Kubernetes",
+          "type": "string",
+          "default": "1024Mi"
+        },
         "secrets": {
           "description": "Config relating to secret management",
           "type": "object",

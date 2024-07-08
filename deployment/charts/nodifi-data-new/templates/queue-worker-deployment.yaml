@@ -22,6 +22,7 @@ spec:
       labels:
         {{ include "queue-worker.labels" . | trim | nindent 8 }}
       annotations:
+        ad.datadoghq.com/istio-init.exclude: "true"
         ad.datadoghq.com/istio-proxy.exclude: "true"
     spec:
       imagePullSecrets:
@@ -30,6 +31,11 @@ spec:
         - name: queue-worker
           image: "ghcr.io/positivegroup/{{ .Chart.Name }}:{{ .Values.tag }}"
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              memory: {{ .Values.nodifi.memoryRequest }}
+            limits:
+              memory: {{ .Values.nodifi.memoryLimit }}
           command: [ "php" ]
           args:
             - artisan

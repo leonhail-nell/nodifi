@@ -17,6 +17,7 @@ spec:
         sidecar.istio.io/inject: "false"
         {{- include "nodifi-data.labels" . | trim | nindent 8 }}
       annotations:
+        ad.datadoghq.com/istio-init.exclude: "true"
         ad.datadoghq.com/istio-proxy.exclude: "true"
     spec:
       imagePullSecrets:

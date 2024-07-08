@@ -13,6 +13,7 @@ spec:
       labels:
         sidecar.istio.io/inject: "false"
       annotations:
+        ad.datadoghq.com/istio-init.exclude: "true"
         ad.datadoghq.com/istio-proxy.exclude: "true"
     spec:
       containers:
