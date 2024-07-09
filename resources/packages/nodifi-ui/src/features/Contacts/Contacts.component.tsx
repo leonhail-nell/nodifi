@@ -58,6 +58,15 @@ export const Contacts = ({ teams, referralHubPhoneNumber }: ContactsDataProps): 
               </Typography>
             </Link>
           </Box>
+          <Box>
+            <Typography color={(theme) => theme.palette.text.secondary}> Data Request </Typography>
+            <Link to={'/data-request'} target="blank">
+              <Typography fontWeight={500} color={(theme) => theme.palette.info.main}>
+                Request your data
+                <OpenInNew fontSize="inherit" />
+              </Typography>
+            </Link>
+          </Box>
         </LayoutGrid>
         <LayoutGrid container columnSpacing={2} rowSpacing={2} breakPoints={{ xs: 12 }}>
           <KeyValue keyText={'Opening Hours'} valueText={'Monday to Friday 9am to 5pm (Sydney Time)'} />
