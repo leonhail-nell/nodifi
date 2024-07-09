@@ -4,6 +4,7 @@ namespace App\Nodifi\Services;
 
 use App\Models\Application\Application;
 use App\Models\Flex\Flow;
+use App\Models\Flex\StepStatus;
 use App\Nodifi\Service;
 use App\Nodifi\StateMethods\StateMethod;
 use Illuminate\Support\Collection;
@@ -34,14 +35,9 @@ class EvaluateStepStatesService extends Service
     public function process()
     {
         $flowStatus = $this->data();
-
         $flowStatus->flow->load('stepStatuses.flowStatus.stepStatuses.step', 'stepStatuses.step');
 
-        $this->app = $flowStatus->application;
-        $stepStatuses = $flowStatus->stepStatuses;
-        $stepsWithStates = self::getStepWithStates($flowStatus->flow);
-
-        $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
+        $this->processInitialStates($flowStatus->flow, $flowStatus->application);
     }
 
     private function evaluateStepStatuses($stepStatuses, $stepsWithStates)
@@ -62,15 +58,18 @@ class EvaluateStepStatesService extends Service
         }
     }
 
+    private function stepStatusesForApplicationAndFlow(Application $application, Flow $flow)
+    {
+        return StepStatus::with('step', 'flowStatus.stepStatuses.step')->whereHas('flowStatus', fn ($q) => $q->where('application_id', $application->id)->where('flow_id', $flow->id))->get();
+    }
+
     public function processInitialStates(Flow $flow, Application $app): void
     {
         $this->app = $app;
         $stepsWithStates = self::getStepWithStates($flow);
 
-        // Load the relationships that will be needed for subsequent evaluation
-        $flow->load('stepStatuses.flowStatus.stepStatuses.step', 'stepStatuses.step');
-
-        $this->evaluateStepStatuses($flow->stepStatuses, $stepsWithStates);
+        $stepStatuses = $this->stepStatusesForApplicationAndFlow($app, $flow);
+        $this->evaluateStepStatuses($stepStatuses, $stepsWithStates);
     }
 
     public static function getStepWithStates(Flow $flow): Collection
