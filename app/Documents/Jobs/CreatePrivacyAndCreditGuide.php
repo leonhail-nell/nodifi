@@ -29,7 +29,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
     public function __construct(public readonly Models\Person $person)
     {
-        $this->tempFolderId = (int) (config('boxapi.temp_folder_id') ?? config('boxapi.folder_id'));
+        $this->tempFolderId = (int) config('boxapi.temp_folder_id');
         $this->application = $person->application;
         $this->privacyDisclosure = $this->person?->privacyDisclosure;
     }
@@ -83,7 +83,7 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         $signRequest = $box->createSignRequest(
             email: $this->privacyDisclosure->email,
             fileIds: $fileIds,
-            destinationFolderId: $this->application->box?->folder_id ?: $this->tempFolderId,
+            destinationFolderId: $this->application->box?->folder ?: $this->tempFolderId,
             externalId: $this->application->guid,
             recipients: array_filter([
                 $this->application->loan_writer->email,

@@ -26,9 +26,10 @@ it('handles a signed privacy disclosure', function () {
         ->create();
 
     $this
-        ->get(route('privacy', Hashids::encode($person->id)))
-        ->assertRedirect($person->privacyDisclosure->url);
+        ->get(route('privacy', Hashids::encode($person->privacyDisclosure->id)))
+        ->assertInertia(fn ($response) => $response->where('signed', true));
 });
+
 it('fails if person does not exist', function () {
     $this->get(route('privacy', Hashids::encode(1)))->assertInertia(fn ($response) => $response->where('notFound', true));
 });

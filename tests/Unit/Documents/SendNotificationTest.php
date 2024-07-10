@@ -32,7 +32,11 @@ class SendNotificationTest extends TenantedTestCase
 
         $this->mock(SMS::class)->shouldReceive('send')->withSomeOfArgs('0400000000', __('sms.privacy', [
             'name' => $person->privacyDisclosure->name,
-            'url' => route('privacy', Hashids::encode($person->privacyDisclosure->id)),
+            'url' => vsprintf('%s/%s/%s', [
+                getNodifiDataUrl(),
+                'privacy',
+                Hashids::encode($person->privacyDisclosure->id),
+            ]),
         ]),
         )->once()->andReturn(true);
 

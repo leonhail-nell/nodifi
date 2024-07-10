@@ -17,13 +17,13 @@ class PrivacyController
         $id = Arr::first(Hashids::decode($hashId));
         $privacyDisclosure = PrivacyDisclosure::find($id) ?? Person::find($id)?->privacyDisclosure;
 
-        if ($privacyDisclosure && ! $privacyDisclosure->signed && $privacyDisclosure->url) {
+        if ($privacyDisclosure && ! $privacyDisclosure->isSigned() && $privacyDisclosure->url) {
             return redirect()->away($privacyDisclosure->url);
         }
 
         return Inertia::render('Pages/Privacy', [
             'notFound' => is_null($privacyDisclosure),
-            'signed' => $privacyDisclosure?->signed,
+            'signed' => $privacyDisclosure?->isSigned(),
         ]);
     }
 }
