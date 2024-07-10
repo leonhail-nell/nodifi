@@ -76,6 +76,8 @@ spec:
               value: {{ .Values.nodifi.datadog.service | default "laravel" }}
             - name: DD_VERSION
               value: '{{ .Values.nodifi.datadog.version | default "latest" }}'
+            - name: DD_TRACE_128_BIT_TRACEID_LOGGING_ENABLED
+              value: "1"
       volumes:
         - name: secrets
           secret:

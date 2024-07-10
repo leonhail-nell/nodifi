@@ -85,6 +85,8 @@ spec:
               value: "true"
             - name: DD_TRACE_SAMPLING_RULES
               value: '[{"service": "pdo", "sample_rate": 0}]'
+            - name: DD_TRACE_128_BIT_TRACEID_LOGGING_ENABLED
+              value: "1"
       volumes:
         - name: secrets
           secret:

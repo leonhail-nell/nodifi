@@ -100,6 +100,12 @@ return [
             'driver' => 'monolog',
             'level' => env('LOG_LEVEL', 'debug'),
             'handler' => StreamHandler::class,
+            'tap' => [
+                DataDogContextFormatter::class,
+                HeaderContextFormatter::class,
+                TenantContextFormatter::class,
+                RequestTraceContextFormatter::class,
+            ],
             'formatter' => env('LOG_STDERR_FORMATTER'),
             'with' => [
                 'stream' => 'php://stderr',
@@ -131,4 +137,16 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | DataDog Configuration
+    |--------------------------------------------------------------------------
+    |
+    | Allows configuration of DataDog
+    |
+    */
+    'datadog' => [
+        // Whether to use more modern DataDog methods to extract trace_id and span_id
+        'modern' => env('LOG_DATADOG_MODERN', false)
+    ]
 ];
