@@ -72,6 +72,7 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
+use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
@@ -392,6 +393,7 @@ Route::middleware([
         Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
             Route::prefix('/referrals')->name('referrals.')->group(function () {
                 Route::post('/', CreateReferralController::class)->name('store');
+                Route::get('/', ListReferralsController::class)->name('index');
                 Route::get('/{application:guid}', GetReferralController::class)->name('show');
             });
         });

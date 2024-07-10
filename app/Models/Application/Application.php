@@ -1006,7 +1006,12 @@ class Application extends Model
         // we query for that name.
         $query->where(
             fn ($query) => $query
-                ->whereHas('leads', fn ($query) => $query->where('name', 'like', '%'.$partialName.'%'))
+                ->whereHas(
+                    'leads',
+                    fn ($query) => $query
+                        ->where('name', 'like', '%'.$partialName.'%')
+                        ->orWhereRaw('CONCAT(`person_1_first_name`, \' \', `person_1_last_name`) like ?', '%'.$partialName.'%')
+                )
                 ->orWhereHas('businesses', fn ($query) => $query->where('registered_business_name', 'like', '%'.$partialName.'%'))
                 ->orWhereHas(
                     'people',
@@ -1361,5 +1366,15 @@ class Application extends Model
         return new Attribute(
             get: fn () => $this->creditOfficer ?: $this->owner
         );
+    }
+
+    public function scopeReferral(Builder $query, User $user = null): void
+    {
+        $query
+            ->where(function ($query) use ($user) {
+                $query->whereHas('owner', fn ($query) => $query->active()->accessible($user))
+                    ->orWhereHas('referredBy', fn ($query) => $query->active()->accessible($user));
+            })
+            ->whereNotNull('referred_by_id');
     }
 }
