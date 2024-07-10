@@ -17,6 +17,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static self insurance()
  * @method static self referralFee()
  * @method static self clawback()
+ * @method static self lenderRebate()
  * @method static bool isOriginationFee(int|string $value = null)
  * @method static bool isBrokerage(int|string $value = null)
  * @method static bool isAggregatorCommission(int|string $value = null)
@@ -25,6 +26,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
  * @method static bool isInsurance(int|string $value = null)
  * @method static bool isReferralFee(int|string $value = null)
  * @method static bool isClawback(int|string $value = null)
+ * @method static bool isLenderRebate(int|string $value = null)
  */
 #[TypeScript]
 #[TypeScriptTransformer(AsConstEnumTransformer::class)]

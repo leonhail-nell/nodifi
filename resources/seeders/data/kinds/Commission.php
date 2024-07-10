@@ -14,4 +14,5 @@ return [
     ['id' => '7', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Insurance'],
     ['id' => '8', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Referral Fee'],
     ['id' => '9', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Clawback'],
+    ['id' => '10', 'active' => 1, 	'parent_kind_id' => '1', 'name' => 'Lender Rebate'],
 ];
