@@ -41,6 +41,22 @@ class SaveIncomeDetails extends SaveIncomeAction
             (string) Kinds\Income::otherInvestment(),
             (string) Kinds\Income::noIncome(),
             (string) Kinds\Income::rentalIncome(),
+            (string) Kinds\Income::privatePension(),
+            (string) Kinds\Income::superannuation(),
+            (string) Kinds\Income::agePension(),
+            (string) Kinds\Income::carerAllowance(),
+            (string) Kinds\Income::childCareBenefit(),
+            (string) Kinds\Income::defenceServicePension(),
+            (string) Kinds\Income::familyAllowance(),
+            (string) Kinds\Income::familyTaxBenefit(),
+            (string) Kinds\Income::newstart(),
+            (string) Kinds\Income::parentingPayments(),
+            (string) Kinds\Income::widowsAllowance(),
+            (string) Kinds\Income::youthAllowance(),
+            (string) Kinds\Income::childSupport(),
+            (string) Kinds\Income::dividends(),
+            (string) Kinds\Income::disabilitySupportPension(),
+            (string) Kinds\Income::rentalIncome(),
         ]));
     }
 }
