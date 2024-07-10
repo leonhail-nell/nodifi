@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
+use App\Documents\Jobs\SendPrivacyAndCreditGuideNotification;
 use App\Http\Requests\ShowPrivacyDisclosureRequest;
 use App\Http\Requests\StorePrivacyDisclosureRequest;
 use App\Http\Requests\ViewPrivacyDisclosuresRequest;
@@ -61,6 +62,7 @@ class PrivacyDisclosureController
         if ($disclosure->wasRecentlyCreated) {
             try {
                 CreatePrivacyAndCreditGuide::dispatchSync($person);
+                SendPrivacyAndCreditGuideNotification::dispatch($disclosure);
             } catch (Exception $e) {
                 $disclosure->delete();
 
@@ -68,6 +70,8 @@ class PrivacyDisclosureController
 
                 return response()->json(['message' => 'Unable to generate Privacy, please contact your account manager'], Response::HTTP_BAD_REQUEST);
             }
+        } else {
+            SendPrivacyAndCreditGuideNotification::dispatch($disclosure);
         }
 
         return PrivacyDisclosureResource::make($disclosure);

@@ -5,24 +5,25 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Models\Application\Person;
-use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Redirect;
+use App\Models\Application\PrivacyDisclosure;
+use Illuminate\Support\Arr;
+use Inertia\Inertia;
 use Vinkla\Hashids\Facades\Hashids;
 
 class PrivacyController
 {
-    public function __invoke(string $personHashId)
+    public function __invoke(string $hashId)
     {
-        $person = Person::with('privacyDisclosure:person_id,url')
-            ->where('id', Hashids::decode($personHashId))
-            ->firstOrFail();
+        $id = Arr::first(Hashids::decode($hashId));
+        $privacyDisclosure = PrivacyDisclosure::find($id) ?? Person::find($id)?->privacyDisclosure;
 
-        abort_unless(
-            $person->privacyDisclosure,
-            Response::HTTP_BAD_REQUEST,
-            'Applicant does not have a current privacy disclosure record.'
-        );
+        if ($privacyDisclosure && ! $privacyDisclosure->signed && $privacyDisclosure->url) {
+            return redirect()->away($privacyDisclosure->url);
+        }
 
-        return Redirect::away($person->privacyDisclosure->url);
+        return Inertia::render('Pages/Privacy', [
+            'notFound' => is_null($privacyDisclosure),
+            'signed' => $privacyDisclosure?->signed,
+        ]);
     }
 }

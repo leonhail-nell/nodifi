@@ -30,26 +30,17 @@ class SendNotificationTest extends TenantedTestCase
             ])->current()->generated())
             ->create();
 
-        $this->mock(SMS::class)->shouldReceive('send')->with('0400000000', trans('sms.privacy', [
+        $this->mock(SMS::class)->shouldReceive('send')->withSomeOfArgs('0400000000', __('sms.privacy', [
             'name' => $person->privacyDisclosure->name,
-            'url' => vsprintf('%s/%s/%s', [
-                getNodifiDataUrl(),
-                'privacy',
-                Hashids::encode($person->id),
-            ]),
-        ]))->once()->andReturn(true);
+            'url' => route('privacy', Hashids::encode($person->privacyDisclosure->id)),
+        ]),
+        )->once()->andReturn(true);
 
-        SendPrivacyAndCreditGuideNotification::dispatch($person);
-    }
+        expect($person->privacyDisclosure->send_at)->toBeNull();
 
-    /** @test */
-    public function it_doesnt_send_if_no_current_privacy_disclosure_exists()
-    {
-        $person = Person::factory()->create();
+        SendPrivacyAndCreditGuideNotification::dispatch($person->privacyDisclosure);
 
-        $this->mock(SMS::class)->shouldNotReceive('send');
-
-        SendPrivacyAndCreditGuideNotification::dispatch($person);
+        expect($person->privacyDisclosure->refresh()->sent_at)->not->toBeNull();
     }
 
     /** @test */
@@ -61,7 +52,7 @@ class SendNotificationTest extends TenantedTestCase
 
         $this->mock(SMS::class)->shouldNotReceive('send');
 
-        SendPrivacyAndCreditGuideNotification::dispatch($person);
+        SendPrivacyAndCreditGuideNotification::dispatch($person->privacyDisclosure);
     }
 
     /** @test */
@@ -75,6 +66,6 @@ class SendNotificationTest extends TenantedTestCase
 
         $this->mock(SMS::class)->shouldNotReceive('send');
 
-        SendPrivacyAndCreditGuideNotification::dispatch($person);
+        SendPrivacyAndCreditGuideNotification::dispatch($person->privacyDisclosure);
     }
 }

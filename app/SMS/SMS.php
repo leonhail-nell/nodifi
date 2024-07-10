@@ -15,15 +15,17 @@ class SMS
 {
     public function send(string $to, string $message, string $sender = 'Nodifi'): bool
     {
-        return (new SendSMSRequest(
-            to: $to,
-            message: $message,
-            smsSender: $sender
-        ))->send()->successful();
+        return $this->sendSync(to: $to, message: $message, sender: $sender)->success();
     }
 
     public function sendSync(string $to, string $message, string $sender = 'Nodifi'): SmsMagicStatusData
     {
+        Log::debug('SMS Queued', [
+            'to' => $to,
+            'message' => $message,
+            'sender' => $sender,
+        ]);
+
         $queueResponse = (new SendSMSRequest(
             to: $to,
             message: $message,
@@ -43,7 +45,7 @@ class SMS
             throw: false
         );
 
-        Log::info('Status response from SmsMagic', [
+        Log::debug('SMS Response', [
             'response' => $response->json(),
             'timed_out' => $response->failed(),
         ]);

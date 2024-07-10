@@ -11,7 +11,7 @@ class ProcessBoxSignWebhook extends SpatieProcessWebhookJob
 {
     public function handle()
     {
-        $signRequestId = (int) data_get($this->webhookCall->payload, 'additional_info.sign_request_id');
+        $signRequestId = data_get($this->webhookCall->payload, 'additional_info.sign_request_id');
 
         if (! $signRequestId) {
             return;

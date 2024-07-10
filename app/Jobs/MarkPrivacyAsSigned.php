@@ -17,9 +17,8 @@ class MarkPrivacyAsSigned implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    public function __construct(public int $signRequestId)
+    public function __construct(public string $signRequestId)
     {
-        //
     }
 
     public function handle(): void

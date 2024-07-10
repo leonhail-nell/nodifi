@@ -87,10 +87,10 @@ class ApplicationFactory extends Factory
         ]);
     }
 
-    public function grouped()
+    public function grouped(array $attributes = [])
     {
         return $this->state(fn () => [
-            'group_id' => Group::factory()->canOwnApplications(),
+            'group_id' => Group::factory()->canOwnApplications()->create($attributes),
         ]);
     }
 

@@ -1352,7 +1352,7 @@ class Application extends Model
     protected function smsSender(): Attribute
     {
         return new Attribute(
-            get: fn () => $this->group?->sms_from_name,
+            get: fn () => $this->creditOfficer ? 'LMGAF' : $this->group?->sms_from_name ?? 'Nodifi'
         );
     }
 

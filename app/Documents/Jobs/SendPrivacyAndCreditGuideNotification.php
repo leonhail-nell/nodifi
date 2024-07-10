@@ -12,6 +12,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Vinkla\Hashids\Facades\Hashids;
@@ -20,49 +21,41 @@ class SendPrivacyAndCreditGuideNotification implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels, TagsJobs;
 
-    private readonly ?Models\PrivacyDisclosure $privacyDisclosure;
-
-    public function __construct(private readonly Models\Person $person)
+    public function __construct(public readonly Models\PrivacyDisclosure $privacyDisclosure)
     {
-        $this->privacyDisclosure = $person->privacyDisclosure;
     }
 
     public function handle(SMS $sms)
     {
-        if (! $this->privacyDisclosure) {
-            Log::error('No current privacy disclosure record for {person}', [
-                'person' => $this->person->id,
-            ]);
-
-            return;
-        }
-
         if (Str::of($this->privacyDisclosure->phone)->toMobileNumber()->isEmpty()) {
-            Log::error('PCCG for person {person} has no mobile phone', [
-                'person' => $this->person->id,
+            Log::error('Privacy Disclosure {id} has no mobile phone', [
+                'id' => $this->privacyDisclosure->id,
             ]);
 
             return;
         }
 
         if (! $this->privacyDisclosure->url) {
-            Log::error('PCCG not generated for person {person}', [
-                'person' => $this->person->id,
+            Log::error('Privacy Disclosure {id} has no URL', [
+                'id' => $this->privacyDisclosure->id,
             ]);
 
             return;
         }
 
-        $sms->send(
+        $success = $sms->send(
             to: $this->privacyDisclosure->phone,
             message: __('sms.privacy', [
                 'name' => $this->privacyDisclosure->name,
-                'url' => vsprintf('%s/%s/%s', [
-                    getNodifiDataUrl(),
-                    'privacy',
-                    Hashids::encode($this->person->id),
-                ]),
-            ])
+                'url' => route('privacy', Hashids::encode($this->privacyDisclosure->id)),
+            ]),
+            sender: $this->privacyDisclosure->application->sms_sender,
         );
+
+        if ($success) {
+            $this->privacyDisclosure->update([
+                'sent_at' => Date::now(),
+            ]);
+        }
     }
 }

@@ -83,6 +83,11 @@ class SmsMagicStatusData extends Data
         return SmsStatus::Sending;
     }
 
+    public function success(): bool
+    {
+        return ! $this->failed();
+    }
+
     private function failed(): bool
     {
         // Note the status of the SMSMagic API is not consistent with the documentation.

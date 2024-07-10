@@ -3,6 +3,7 @@
 namespace Tests\Feature\Controllers\PrivacyDisclosures;
 
 use App\Documents\Jobs\CreatePrivacyAndCreditGuide;
+use App\Documents\Jobs\SendPrivacyAndCreditGuideNotification;
 use App\Enums\PrivacyDisclosureStatus;
 use App\Models\Application\Application;
 use App\Models\Application\Person;
@@ -62,6 +63,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
 
         Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->person->is($person));
+        Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
     /** @test */
@@ -307,10 +309,11 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 2);
 
         Queue::assertPushed(fn (CreatePrivacyAndCreditGuide $job) => $job->person->is($person));
+        Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
     /** @test */
-    public function it_does_not_create_a_new_privacy_disclosure_if_nothing_changes()
+    public function it_does_not_create_a_new_privacy_disclosure_if_nothing_changes_and_sends_a_notification()
     {
         Queue::fake();
 
@@ -350,6 +353,7 @@ class StorePrivacyDisclosureTest extends TenantedTestCase
         $this->assertDatabaseCount(PrivacyDisclosure::class, 1);
 
         Queue::assertNotPushed(CreatePrivacyAndCreditGuide::class);
+        Queue::assertPushed(fn (SendPrivacyAndCreditGuideNotification $job) => $job->privacyDisclosure->is($person->privacyDisclosure));
     }
 
     public static function permissionProvider(): array

@@ -16,7 +16,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Date;
 
 class CreatePrivacyAndCreditGuide implements ShouldQueue
 {
@@ -84,20 +83,17 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
         $signRequest = $box->createSignRequest(
             email: $this->privacyDisclosure->email,
             fileIds: $fileIds,
-            destinationFolderId: $this->tempFolderId,
+            destinationFolderId: $this->application->box?->folder_id ?: $this->tempFolderId,
             externalId: $this->application->guid,
             recipients: array_filter([
                 $this->application->loan_writer->email,
-                $this->application->target?->isAssister() ? 'asset.support@loanmarketgroup.com' : null,
+                $this->application->creditOfficer ? 'asset.support@loanmarketgroup.com' : null,
             ])
         );
 
         $this->privacyDisclosure->update([
             'document_id' => $signRequest->id,
             'url' => $signRequest->url,
-            'sent_at' => Date::now(),
         ]);
-
-        SendPrivacyAndCreditGuideNotification::dispatch($this->person);
     }
 }

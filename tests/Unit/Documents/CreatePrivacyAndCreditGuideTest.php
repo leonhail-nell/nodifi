@@ -23,7 +23,6 @@ use App\Models\Application\PrivacyDisclosure;
 use App\Models\Salesforce\Partner;
 use App\Models\Salesforce\Relationship;
 use Illuminate\Foundation\Testing\WithFaker;
-use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\Storage;
 use Mockery\MockInterface;
 use Saloon\Http\Faking\MockResponse;
@@ -215,7 +214,6 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             $this->assertEquals($signRequest->id, $privacyDisclosure->document_id);
             $this->assertEquals($signRequest->url, $privacyDisclosure->url);
 
-            $this->assertSame($privacyDisclosure->sent_at->toDateTimeString(), Date::now()->toDateTimeString());
             $this->assertNull($privacyDisclosure->signed_at);
             $this->assertFalse($privacyDisclosure->isSigned());
         });
@@ -338,7 +336,6 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
             $this->assertEquals($signRequest->id, $privacyDisclosure->document_id);
             $this->assertEquals($signRequest->url, $privacyDisclosure->url);
 
-            $this->assertSame($privacyDisclosure->sent_at->toDateTimeString(), Date::now()->toDateTimeString());
             $this->assertNull($privacyDisclosure->signed_at);
             $this->assertFalse($privacyDisclosure->isSigned());
         });
