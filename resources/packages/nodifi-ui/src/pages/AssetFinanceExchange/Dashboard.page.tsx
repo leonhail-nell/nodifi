@@ -45,7 +45,7 @@ export const DashboardIndex = () => {
   }, [searchTerm]);
 
   return (
-    <PageContainer size={'lg'}>
+    <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
         <PageTitleWithIcon title={'Dashboard'} icon={Dashboard} />
       </PageHeader>

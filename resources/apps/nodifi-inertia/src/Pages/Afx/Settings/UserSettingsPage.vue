@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { PageContainer } from '@/Components';
-import { Title } from '@/Components/Common/Page';
+import { Title } from '@/Components/Afx';
 import { useSharedData } from '@/Composables';
+import { UserCircleIcon } from '@heroicons/vue/24/outline';
 import { Head, useForm } from '@inertiajs/vue3';
 import { route } from 'momentum-trail';
 import Button from 'primevue/button';
@@ -33,7 +34,7 @@ function onDisable2FA() {
 
   <PageContainer>
     <div class="p-6">
-      <Title page="My Account" />
+      <Title page="My Account" :icon="UserCircleIcon" />
 
       <div class="divide-y divide-white/5">
         <div class="mx-auto grid grid-cols-1 gap-6 px-4 md:grid-cols-3">

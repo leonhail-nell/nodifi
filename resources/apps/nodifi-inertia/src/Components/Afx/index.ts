@@ -10,6 +10,7 @@ import PageFooterTerms from './PageFooterTerms.vue';
 import PageTopNavigation from './PageTopNavigation.vue';
 import ResetPassword from './ResetPassword.vue';
 import Sidebar from './Sidebar.vue';
+import Title from './Title.vue';
 import TwoFactorAuthentication from './TwoFactorAuthentication.vue';
 
 export {
@@ -25,5 +26,6 @@ export {
   PageTopNavigation,
   ResetPassword,
   Sidebar,
+  Title,
   TwoFactorAuthentication,
 };
