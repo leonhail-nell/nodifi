@@ -6,8 +6,10 @@ use App\Actions\Fortify\PrepareTokenOrAuthenticatedSession;
 use App\Actions\Fortify\RedirectIfTwoFactorConfirmed;
 use App\Actions\Fortify\ResetUserPassword;
 use App\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
@@ -84,5 +86,18 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
+
+        if (isAfx()) {
+            ResetPassword::toMailUsing(function ($user, string $token) {
+                return (new MailMessage)
+                    ->subject('Reset Password')
+                    ->view('emails.templates.asset-finance-exchange.reset-password', [
+                        'body' => [
+                            'name' => $user->name,
+                            'url' => route('password.reset', ['token' => $token, 'email' => $user->email]),
+                        ],
+                    ]);
+            });
+        }
     }
 }

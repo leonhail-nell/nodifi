@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        @include('emails.templates.asset-finance-exchange.shared.head-elements')
+        @yield('head')
+    </head>
+    <body>
+        <div class="content-wrapper">
+            @yield('content')
+            <div class="footer">
+                assetfinance.exchange  •  contact@assetfinance.exchange • 1800 000 000
+            </div>
+        </div>
+    </body>
+</html>
