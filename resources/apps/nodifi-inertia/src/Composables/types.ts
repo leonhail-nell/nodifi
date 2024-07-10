@@ -7,4 +7,5 @@ export interface InertiaPage extends Page<PageProps> {
   user: App.Data.UserData;
   notification: App.Data.NotificationData;
   route: string;
+  afx?: boolean;
 }

@@ -10,15 +10,17 @@ import {
 } from '@mui/material';
 import { ReactNode, useCallback, useMemo } from 'react';
 import '../globals.css?url';
+import { palette as afxPalette } from './assetFinanceExchange';
 
 export type ThemeMode = 'light' | 'dark';
 
 interface ThemeProps {
   children: ReactNode;
+  afx?: boolean;
 }
 
-export const ThemeProvider = ({ children }: ThemeProps) => {
-  const { data, isLoading } = useCurrentUser();
+export const ThemeProvider = ({ children, afx }: ThemeProps) => {
+  const { data, isFetching } = useCurrentUser(!afx);
 
   const mode: ThemeMode = 'light';
   const hasColorData = useMemo(() => data && (data.user.defaultGroup || data.tenant.theme), [data]);
@@ -48,20 +50,21 @@ export const ThemeProvider = ({ children }: ThemeProps) => {
     () => ({
       palette: {
         ...palette['light'],
+        ...(afx && { ...afxPalette['light'] }),
         ...(hasColorData && { ...paletteOverrides }),
       },
       typography,
       breakpoints,
       shadows: shadows[mode],
     }),
-    [paletteOverrides, mode, hasColorData]
+    [paletteOverrides, mode, hasColorData, afx]
   );
 
   const defaultTheme = createTheme(themeOptions);
 
   defaultTheme.components = componentsOverride(defaultTheme);
 
-  if (isLoading) {
+  if (isFetching) {
     return <CircularProgress sx={{ position: 'absolute', top: '50%', left: '50%' }} />;
   }
 

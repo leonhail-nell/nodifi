@@ -10,7 +10,7 @@ const props = defineProps<{
   router?: boolean;
 }>();
 
-const { tenant } = useSharedData();
+const { tenant, afx } = useSharedData();
 
 const reactRoot = ref<Element | null>(null);
 const reactRef = ref<ReactWrapperRoot | null>(null);
@@ -22,6 +22,7 @@ onMounted(() => {
     data: props.data,
     root: reactRoot.value,
     router: props.router,
+    afx,
   });
 });
 

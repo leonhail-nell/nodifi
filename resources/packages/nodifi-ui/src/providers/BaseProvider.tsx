@@ -21,11 +21,12 @@ interface BaseProvidersInterface {
   apiUrl: string;
   token?: string;
   children?: ReactNode;
+  afx?: boolean;
 }
 
 export const BaseProvidersContext = createContext<BaseProvidersInterface | null>(null);
 
-export const BaseProvider = ({ apiUrl, token, children }: BaseProvidersInterface) => {
+export const BaseProvider = ({ apiUrl, token, children, afx }: BaseProvidersInterface) => {
   const [nodifiClient] = useState(() => new NodifiClient({ apiUrl, token }));
   const [queryClient] = useState(
     () =>
@@ -45,7 +46,7 @@ export const BaseProvider = ({ apiUrl, token, children }: BaseProvidersInterface
       <HttpClientProvider client={nodifiClient}>
         <QueryClientProvider client={queryClient}>
           <ReactQueryDevtools initialIsOpen={false} />
-          <ThemeProvider>
+          <ThemeProvider afx={afx}>
             <NotificationsProvider>
               <LayoutProvider>{children}</LayoutProvider>
             </NotificationsProvider>
