@@ -9,7 +9,7 @@ type IndividualIncomeBaseSalaryProps = {
   kind: string;
 };
 
-export const IndividualIncomeBaseSalary = ({ kind }: IndividualIncomeBaseSalaryProps) => {
+export const AddPAYGFormBaseSalaryDetails = ({ kind }: IndividualIncomeBaseSalaryProps) => {
   const {
     formState: { errors },
     control,

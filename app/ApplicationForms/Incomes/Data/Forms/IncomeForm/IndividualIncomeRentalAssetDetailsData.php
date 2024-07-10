@@ -10,7 +10,9 @@ use App\Models\Application\Income;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\AssetOwnership;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualIncomeRentalAssetDetailsData extends Data
 {
     public function __construct(

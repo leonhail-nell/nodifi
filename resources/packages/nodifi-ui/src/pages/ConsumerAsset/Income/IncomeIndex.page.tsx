@@ -1,48 +1,70 @@
 import { IncomeSummary, IncomeTable, PageActions, PageContent } from '@/components';
-import { useApplicant, useIncome } from '@/hooks';
+import { useIncomes } from '@/hooks';
 import { NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Add } from '@mui/icons-material';
 import { Button, Stack, Typography } from '@mui/material';
+import { useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 
 export const IncomeIndex = () => {
   const navigate = useNavigate();
   const { application, person } = useParams();
-  const { data, isLoading } = useApplicant(application, person, { useErrorBoundary: true });
-  const { data: incomeData } = useIncome(application, person, { useErrorBoundary: true });
+  const { data: incomeData, isFetching } = useIncomes(application, person, { useErrorBoundary: true });
+
+  const handleClickIncomeRow = useCallback(
+    (id: string) => {
+      navigate(`./${id}`);
+    },
+    [navigate]
+  );
+
+  const handleClickEmploymentRow = useCallback(
+    (id: string) => {
+      navigate(`./employment/${id}`);
+    },
+    [navigate]
+  );
 
   return (
     <>
-      <PageContent spacing={1} isLoading={isLoading}>
+      <PageContent spacing={1} isLoading={isFetching}>
         <IncomeSummary
-          totalEmployment={data?.totalEmploymentHistory}
-          totalMonthlyIncome={data?.totalMonthlyIncome.currency}
-          showWarning={true}
+          totalEmployment={incomeData?.totalEmploymentHistory}
+          totalMonthlyIncome={incomeData?.totalMonthlyIncome.currency}
+          showWarning={!incomeData?.hasSufficientEmploymentHistory}
         />
 
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Typography variant="h5">Current Income</Typography>
 
-          <Link to={'./create'} state={{ situation: NodifiEnumValuesIncomeSituation.Current }}>
+          <Link to={'./create'}>
             <Button variant={'contained'} startIcon={<Add />}>
               Income
             </Button>
           </Link>
         </Stack>
 
-        <IncomeTable data={incomeData?.current} />
+        <IncomeTable
+          data={incomeData?.currentIncomes}
+          onClick={handleClickIncomeRow}
+          situation={NodifiEnumValuesIncomeSituation.Current}
+        />
 
         <Stack direction={'row'} justifyContent={'space-between'} alignItems={'center'}>
           <Typography variant="h5">Previous Employment</Typography>
 
-          <Link to={'./create'} state={{ situation: NodifiEnumValuesIncomeSituation.Previous }}>
+          <Link to={'./employment/create'}>
             <Button variant={'contained'} startIcon={<Add />}>
               Employment
             </Button>
           </Link>
         </Stack>
 
-        <IncomeTable data={incomeData?.previous} />
+        <IncomeTable
+          data={incomeData?.previousIncomes}
+          onClick={handleClickEmploymentRow}
+          situation={NodifiEnumValuesIncomeSituation.Previous}
+        />
       </PageContent>
 
       <PageActions

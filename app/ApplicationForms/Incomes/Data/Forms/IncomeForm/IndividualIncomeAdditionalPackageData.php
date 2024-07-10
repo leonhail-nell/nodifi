@@ -8,7 +8,9 @@ use App\ApplicationForms\Incomes\Requests\SaveIncomeRequest;
 use App\Data\Data;
 use App\Models\Application\Income;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualIncomeAdditionalPackageData extends Data
 {
     public function __construct(

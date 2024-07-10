@@ -1,22 +1,15 @@
 import { CurrencyField, FieldWrapper, LayoutGrid } from '@/components';
 import { IndividualIncomeDetailsFormSchemaType } from '@/schemas';
-import {
-  EnumsApplicationsNoIncomeReason,
-  NodifiEnumKindsIncome,
-  NodifiEnumValuesFrequency,
-  NodifiEnumValuesIncomeSituation,
-  TypeOfNodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
+import { EnumsApplicationsNoIncomeReason, NodifiEnumKindsIncome, NodifiEnumValuesFrequency } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Autocomplete, Box, Stack, TextField, Typography } from '@mui/material';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type IndividualIncomeDetailsProps = {
   kind: string;
-  situation: Extract<TypeOfNodifiEnumValuesIncomeSituation, 'Current' | 'Previous'>;
 };
 
-export const IndividualIncomeDetails = ({ kind, situation }: IndividualIncomeDetailsProps) => {
+export const IndividualIncomeDetails = ({ kind }: IndividualIncomeDetailsProps) => {
   const {
     formState: { errors },
     register,
@@ -29,63 +22,61 @@ export const IndividualIncomeDetails = ({ kind, situation }: IndividualIncomeDet
 
       <Box>
         <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
-          {situation === NodifiEnumValuesIncomeSituation.Current &&
-            itemDoesNotExist(
-              [
-                NodifiEnumKindsIncome.CompanyDirector,
-                NodifiEnumKindsIncome.NoIncome,
-                NodifiEnumKindsIncome.SelfEmployed,
-                NodifiEnumKindsIncome.BusinessIncome,
-              ],
-              kind
-            ) && (
-              <FieldWrapper
-                fieldId={'incomeAmount'}
-                label={'Income Amount'}
-                error={!!errors.individualIncomeDetails?.incomeAmount}
-                errorMessage={errors.individualIncomeDetails?.incomeAmount?.message}
-                renderField={() => (
-                  <CurrencyField id={'incomeAmount'} control={control} name={'individualIncomeDetails.incomeAmount'} />
-                )}
-              />
-            )}
+          {itemDoesNotExist(
+            [
+              NodifiEnumKindsIncome.CompanyDirector,
+              NodifiEnumKindsIncome.NoIncome,
+              NodifiEnumKindsIncome.SelfEmployed,
+              NodifiEnumKindsIncome.BusinessIncome,
+            ],
+            kind
+          ) && (
+            <FieldWrapper
+              fieldId={'incomeAmount'}
+              label={'Income Amount'}
+              error={!!errors.individualIncomeDetails?.incomeAmount}
+              errorMessage={errors.individualIncomeDetails?.incomeAmount?.message}
+              renderField={() => (
+                <CurrencyField id={'incomeAmount'} control={control} name={'individualIncomeDetails.incomeAmount'} />
+              )}
+            />
+          )}
 
-          {situation === NodifiEnumValuesIncomeSituation.Current &&
-            itemDoesNotExist(
-              [
-                NodifiEnumKindsIncome.CompanyDirector,
-                NodifiEnumKindsIncome.NoIncome,
-                NodifiEnumKindsIncome.SelfEmployed,
-                NodifiEnumKindsIncome.BusinessIncome,
-              ],
-              kind
-            ) && (
-              <FieldWrapper
-                fieldId={'incomePeriod'}
-                label={'Income Period'}
-                error={!!errors.individualIncomeDetails?.incomePeriod}
-                errorMessage={errors.individualIncomeDetails?.incomePeriod?.message}
-                renderField={(error) => (
-                  <Controller
-                    shouldUnregister
-                    control={control}
-                    name={'individualIncomeDetails.incomePeriod'}
-                    render={({ field: { ref, onChange, value, ...field } }) => (
-                      <Autocomplete
-                        id={'incomePeriod'}
-                        onChange={(_, data) => {
-                          onChange(data ?? null);
-                        }}
-                        value={value ?? null}
-                        isOptionEqualToValue={(option, value) => option === value}
-                        options={Object.values(NodifiEnumValuesFrequency)}
-                        renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
-                      />
-                    )}
-                  />
-                )}
-              />
-            )}
+          {itemDoesNotExist(
+            [
+              NodifiEnumKindsIncome.CompanyDirector,
+              NodifiEnumKindsIncome.NoIncome,
+              NodifiEnumKindsIncome.SelfEmployed,
+              NodifiEnumKindsIncome.BusinessIncome,
+            ],
+            kind
+          ) && (
+            <FieldWrapper
+              fieldId={'incomePeriod'}
+              label={'Income Period'}
+              error={!!errors.individualIncomeDetails?.incomePeriod}
+              errorMessage={errors.individualIncomeDetails?.incomePeriod?.message}
+              renderField={(error) => (
+                <Controller
+                  shouldUnregister
+                  control={control}
+                  name={'individualIncomeDetails.incomePeriod'}
+                  render={({ field: { ref, onChange, value, ...field } }) => (
+                    <Autocomplete
+                      id={'incomePeriod'}
+                      onChange={(_, data) => {
+                        onChange(data ?? null);
+                      }}
+                      value={value ?? null}
+                      isOptionEqualToValue={(option, value) => option === value}
+                      options={Object.values(NodifiEnumValuesFrequency)}
+                      renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
+                    />
+                  )}
+                />
+              )}
+            />
+          )}
 
           {itemExists([NodifiEnumKindsIncome.NoIncome], kind) && (
             <FieldWrapper

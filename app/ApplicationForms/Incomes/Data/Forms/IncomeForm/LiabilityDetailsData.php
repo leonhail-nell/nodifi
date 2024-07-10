@@ -13,7 +13,9 @@ use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use Illuminate\Http\Request;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class LiabilityDetailsData extends Data
 {
     public function __construct(

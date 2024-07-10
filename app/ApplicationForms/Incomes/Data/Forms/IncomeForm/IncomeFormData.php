@@ -10,7 +10,9 @@ use App\Models\Application\Income;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\State;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IncomeFormData extends Data
 {
     public function __construct(

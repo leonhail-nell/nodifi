@@ -17,7 +17,9 @@ use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\ReportingPeriod;
 use App\Nodifi\Money\Money;
 use DateTimeInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IncomeData extends Data
 {
     public function __construct(

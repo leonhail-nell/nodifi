@@ -19,17 +19,33 @@ import { itemDoesNotExist, itemExists } from '@/utils';
 import { Stack } from '@mui/material';
 
 type IncomeTableCardProps = {
+  row: App.ApplicationForms.Incomes.Data.Responses.IncomeData;
   kind: string;
-  situation: Extract<TypeOfNodifiEnumValuesIncomeSituation, 'Current' | 'Previous'>;
+  situation: TypeOfNodifiEnumValuesIncomeSituation | null;
 };
 
-export const IncomeTableDetails = ({ kind, situation }: IncomeTableCardProps) => {
+export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProps) => {
   return (
     <Stack spacing={2} padding={3}>
       {itemExists([NodifiEnumKindsIncome.BusinessIncome], kind) ? (
-        <BusinessIncomeSituationRow />
+        <BusinessIncomeSituationRow
+          incomeSituation={row.situation}
+          reportingPeriod={row.reportingPeriod}
+          revenue={row.revenue?.currency}
+          depreciation={row.depreciation?.currency}
+          profitBeforeTax={row.annualProfitBeforeTax?.currency}
+        />
       ) : (
-        <IncomeSituationRow kind={kind} />
+        <IncomeSituationRow
+          kind={kind}
+          incomeSituation={row.situation}
+          startDate={row.startDate || ''}
+          endDate={row.endDate || ''}
+          time={'TIME-UNSET'}
+          noIncomeReason={row.noIncomeReason}
+          employmentStatus={row.employmentStatus}
+          jobTitle={row.jobTitle}
+        />
       )}
 
       {itemExists(
@@ -39,11 +55,23 @@ export const IncomeTableDetails = ({ kind, situation }: IncomeTableCardProps) =>
           NodifiEnumKindsIncome.SelfEmployed,
         ],
         kind
-      ) && <BusinessDetailsRow kind={kind} />}
+      ) && (
+        <BusinessDetailsRow
+          kind={kind}
+          businessName={row.businessName}
+          employerName={row.employerName}
+          abn={row.abn}
+          address={row.address?.fullAddress}
+        />
+      )}
 
-      {itemExists([NodifiEnumKindsIncome.SelfEmployed], kind) && <SelfEmployedRow />}
+      {itemExists([NodifiEnumKindsIncome.SelfEmployed], kind) && (
+        <SelfEmployedRow gstRegistered={row.gstRegisteredDate || ''} natureOfBusiness={row.natureOfBusiness} />
+      )}
 
-      {itemExists([NodifiEnumKindsIncome.RentalIncome], kind) && <RentalIncomeRow />}
+      {itemExists([NodifiEnumKindsIncome.RentalIncome], kind) && (
+        <RentalIncomeRow propertyAddress={row.address?.fullAddress} />
+      )}
 
       {situation === NodifiEnumValuesIncomeSituation.Current &&
         itemDoesNotExist(
@@ -54,17 +82,32 @@ export const IncomeTableDetails = ({ kind, situation }: IncomeTableCardProps) =>
             NodifiEnumKindsIncome.CompanyDirector,
           ],
           kind
-        ) && <IncomeAmountAndPeriodRow />}
+        ) && <IncomeAmountAndPeriodRow amount={row.amount?.currency} period={row.period} />}
 
-      {itemExists([NodifiEnumKindsIncome.OtherBenefits], kind) && <OtherBenefitsRow />}
+      {itemExists([NodifiEnumKindsIncome.OtherBenefits], kind) && (
+        <OtherBenefitsRow description={row.otherBenefitDescritpion} />
+      )}
 
-      {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) && <OnProbationRow />}
+      {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) && <OnProbationRow onProbation={row.isOnProbation} />}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment, NodifiEnumKindsIncome.SelfEmployed], kind) &&
-        situation === NodifiEnumValuesIncomeSituation.Current && <BaseSalaryWageDetailsRow kind={kind} />}
+        situation === NodifiEnumValuesIncomeSituation.Current && (
+          <BaseSalaryWageDetailsRow
+            kind={kind}
+            netStandardPay={'UNSET NET STANDARD PAY'}
+            incomePeriod={row.period}
+            grossAnnualIncome={row.grossAnnualIncome?.currency}
+            netMonthlyAmount={row.monthlyAmount?.currency}
+          />
+        )}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) && NodifiEnumValuesIncomeSituation.Current && (
-        <AdditionalPackageRow />
+        <AdditionalPackageRow
+          overtimePay={row.netMonthlyOvertimePay?.currency}
+          bonus={row.netMonthlyBonuses?.currency}
+          commission={row.netMonthlyComission?.currency}
+          workAllowance={row.netMonthlyWorkAllowance?.currency}
+        />
       )}
     </Stack>
   );

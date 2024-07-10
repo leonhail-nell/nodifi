@@ -1,5 +1,5 @@
 import { NodifiEnumValuesEmploymentJobStatus } from '@/types/enums';
-import { isNonFutureDate, isNull } from '@/utils';
+import { dateInUtc, isNonFutureDate, isNull } from '@/utils';
 import { isBefore } from 'date-fns';
 import { t } from 'i18next';
 import z from 'zod';
@@ -12,17 +12,11 @@ export const individualIncomeOverviewFormSchema = z.object({
         .nullable()
         .refine((date) => (isNull(date) ? true : isNonFutureDate(date)), {
           message: t('date.past', { ns: 'fields', date: 'Start date' }),
-        }),
-      endDate: z.date().nullable(),
+        })
+        .transform(dateInUtc),
+      endDate: z.date().nullable().transform(dateInUtc),
       onProbation: z.boolean().nullable(),
-      employmentStatus: z
-        .enum([
-          NodifiEnumValuesEmploymentJobStatus.FullTime,
-          NodifiEnumValuesEmploymentJobStatus.PartTime,
-          NodifiEnumValuesEmploymentJobStatus.Casual,
-          NodifiEnumValuesEmploymentJobStatus.Contract,
-        ])
-        .nullable(),
+      employmentStatus: z.nativeEnum(NodifiEnumValuesEmploymentJobStatus).nullable(),
       jobTitle: z.string(),
     })
     .superRefine(({ startDate, endDate }, ctx) => {

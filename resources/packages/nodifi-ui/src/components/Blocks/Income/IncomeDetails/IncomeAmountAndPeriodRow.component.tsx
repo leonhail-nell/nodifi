@@ -1,8 +1,8 @@
 import { KeyValue, LayoutGrid, LayoutGridItem } from '@/components';
 
 type IncomeAmountAndPeriodRowProps = {
+  period: string | null;
   amount?: string;
-  period?: string;
 };
 
 export const IncomeAmountAndPeriodRow = ({ amount, period }: IncomeAmountAndPeriodRowProps) => {

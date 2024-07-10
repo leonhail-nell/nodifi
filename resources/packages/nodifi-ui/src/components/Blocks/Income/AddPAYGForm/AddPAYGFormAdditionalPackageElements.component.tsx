@@ -3,7 +3,7 @@ import { IndividualIncomeAdditionalPackageFormSchemaType } from '@/schemas';
 import { Stack, Typography } from '@mui/material';
 import { useFormContext } from 'react-hook-form';
 
-export const IndividualIncomeAdditionalPackage = () => {
+export const AddPAYGFormAdditionalPackageElements = () => {
   const {
     formState: { errors },
     control,

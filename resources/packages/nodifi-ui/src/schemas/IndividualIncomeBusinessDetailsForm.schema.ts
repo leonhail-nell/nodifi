@@ -1,3 +1,4 @@
+import { dateInUtc } from '@/utils';
 import z from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 
@@ -7,7 +8,7 @@ export const individualIncomeBusinessDetailsFormSchema = z.object({
     natureOfBusiness: z.string(),
     abn: z.string(),
     gstRegistered: z.boolean().nullable(),
-    gstDateRegistered: z.string().date().nullable(),
+    gstDateRegistered: z.date().nullable().transform(dateInUtc),
     address: addressFieldFormSchema,
   }),
 });

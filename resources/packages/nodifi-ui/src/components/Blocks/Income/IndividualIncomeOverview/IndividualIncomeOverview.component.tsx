@@ -1,11 +1,7 @@
 import { DatePickerField, FieldWrapper, LayoutGrid, ToggleButtonField } from '@/components';
 import { DateFormat, EmploymentJobStatusOptions } from '@/constants';
-import { IndividualIncomeOverviewFormSchemaType } from '@/schemas/IndividualIncomeOverviewForm.schema';
-import {
-  NodifiEnumKindsIncome,
-  NodifiEnumValuesIncomeSituation,
-  TypeOfNodifiEnumValuesIncomeSituation,
-} from '@/types/enums';
+import { IndividualIncomeOverviewFormSchemaType } from '@/schemas';
+import { NodifiEnumKindsIncome } from '@/types/enums';
 import { itemExists } from '@/utils';
 import { Autocomplete, TextField, ToggleButton } from '@mui/material';
 import { differenceInMonths } from 'date-fns';
@@ -13,10 +9,9 @@ import { Controller, useFormContext } from 'react-hook-form';
 
 type IndividualIncomeOverviewProps = {
   kind: string;
-  situation: Extract<TypeOfNodifiEnumValuesIncomeSituation, 'Current' | 'Previous'>;
 };
 
-export const IndividualIncomeOverview = ({ kind, situation }: IndividualIncomeOverviewProps) => {
+export const IndividualIncomeOverview = ({ kind }: IndividualIncomeOverviewProps) => {
   const {
     formState: { errors },
     register,
@@ -48,48 +43,27 @@ export const IndividualIncomeOverview = ({ kind, situation }: IndividualIncomeOv
           )}
         />
 
-        {situation === NodifiEnumValuesIncomeSituation.Previous && (
+        {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) && isStartDateWithin6Months && (
           <FieldWrapper
-            fieldId={'endDate'}
-            label={'End Date'}
-            error={!!errors.individualIncome?.endDate}
-            errorMessage={errors.individualIncome?.endDate?.message}
-            renderField={(error) => (
-              <DatePickerField
-                id="endDate"
+            fieldId={'onProbation'}
+            label={'On Probation'}
+            error={!!errors.individualIncome?.onProbation}
+            errorMessage={errors.individualIncome?.onProbation?.message}
+            renderField={() => (
+              <ToggleButtonField
+                id={'onProbation'}
+                name={'individualIncome.onProbation'}
                 control={control}
-                name="individualIncome.endDate"
-                disableFuture
-                format={DateFormat.DAY_MONTH_YEAR}
-                error={error}
-              />
+                shouldUnregister
+                exclusive
+                clearable
+              >
+                <ToggleButton value={true}>Yes</ToggleButton>
+                <ToggleButton value={false}>No</ToggleButton>
+              </ToggleButtonField>
             )}
           />
         )}
-
-        {situation === NodifiEnumValuesIncomeSituation.Current &&
-          itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) &&
-          isStartDateWithin6Months && (
-            <FieldWrapper
-              fieldId={'onProbation'}
-              label={'On Probation'}
-              error={!!errors.individualIncome?.onProbation}
-              errorMessage={errors.individualIncome?.onProbation?.message}
-              renderField={() => (
-                <ToggleButtonField
-                  id={'onProbation'}
-                  name={'individualIncome.onProbation'}
-                  control={control}
-                  shouldUnregister
-                  exclusive
-                  clearable
-                >
-                  <ToggleButton value={true}>Yes</ToggleButton>
-                  <ToggleButton value={false}>No</ToggleButton>
-                </ToggleButtonField>
-              )}
-            />
-          )}
       </LayoutGrid>
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment, NodifiEnumKindsIncome.SelfEmployed], kind) && (

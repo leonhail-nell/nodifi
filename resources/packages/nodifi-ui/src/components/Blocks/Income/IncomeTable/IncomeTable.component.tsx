@@ -1,11 +1,14 @@
-import { IncomeTableRow, IncomeTableRowData, StyledTableRow } from '@/components';
+import { IncomeTableRow, StyledTableRow } from '@/components';
+import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 
 type IncomeTableProps = {
-  data?: IncomeTableRowData[];
+  data?: App.ApplicationForms.Incomes.Data.Responses.IncomeData[];
+  situation?: TypeOfNodifiEnumValuesIncomeSituation;
+  onClick?: (id: string) => void;
 };
 
-export const IncomeTable = ({ data = [] }: IncomeTableProps) => {
+export const IncomeTable = ({ onClick, situation, data = [] }: IncomeTableProps) => {
   return (
     <TableContainer>
       <Table>
@@ -14,15 +17,17 @@ export const IncomeTable = ({ data = [] }: IncomeTableProps) => {
             <TableCell>Income Type</TableCell>
             <TableCell></TableCell>
             <TableCell>Start Date</TableCell>
-            <TableCell>End Date</TableCell>
+            {situation === NodifiEnumValuesIncomeSituation.Previous && <TableCell>End Date</TableCell>}
             <TableCell>Time</TableCell>
-            <TableCell align={'right'}>Net Monthly</TableCell>
+            {situation === NodifiEnumValuesIncomeSituation.Current && (
+              <TableCell align={'right'}>Net Monthly</TableCell>
+            )}
             <TableCell width={60}></TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {data.length ? (
-            data.map((row) => <IncomeTableRow key={row.id} row={row} />)
+            data.map((row) => <IncomeTableRow key={row.id} row={row} situation={situation} onClick={onClick} />)
           ) : (
             <StyledTableRow noHover noCursor>
               <TableCell colSpan={7}>

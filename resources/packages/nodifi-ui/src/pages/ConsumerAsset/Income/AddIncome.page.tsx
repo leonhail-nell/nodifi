@@ -1,5 +1,8 @@
 import {
   AddIncomeForm,
+  AddPAYGForm,
+  AddRentalIncomeForm,
+  AddSelfEmployedForm,
   IncomeTypeSelector,
   NavigationBack,
   PageActions,
@@ -10,54 +13,17 @@ import {
 } from '@/components';
 import { useApplicant, useApplicants, useCreateIncome } from '@/hooks';
 import { useNotifications } from '@/providers';
-import {
-  addressFieldFormSchema,
-  incomeSplitFormSchema,
-  individualIncomeAdditionalPackageFormSchema,
-  individualIncomeBaseSalaryFormSchema,
-  individualIncomeBusinessDetailsFormSchema,
-  individualIncomeDetailsFormSchema,
-  individualIncomeEmployerDetailsFormSchema,
-  individualIncomeOverviewFormSchema,
-  individualIncomeRentalAssetDetailsFormSchema,
-} from '@/schemas';
-import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { EditIncomeFormSchemaType, editIncomeFormSchema } from '@/schemas';
+import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { t } from 'i18next';
 import { useCallback, useMemo } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Location, useLocation, useNavigate, useParams } from 'react-router-dom';
-import { z } from 'zod';
-
-type AddIncomeLocationState =
-  | { situation: Extract<TypeOfNodifiEnumValuesIncomeSituation, 'Current' | 'Previous'> }
-  | undefined;
-
-const editIncomeFormSchema = z
-  .object({
-    kind: z.string(),
-    situation: z.enum([NodifiEnumValuesIncomeSituation.Current, NodifiEnumValuesIncomeSituation.Previous]),
-  })
-  .merge(individualIncomeDetailsFormSchema)
-  .merge(individualIncomeOverviewFormSchema)
-  .merge(individualIncomeEmployerDetailsFormSchema)
-  .merge(individualIncomeBusinessDetailsFormSchema)
-  .merge(incomeSplitFormSchema)
-  .merge(individualIncomeBaseSalaryFormSchema)
-  .merge(individualIncomeAdditionalPackageFormSchema)
-  .merge(individualIncomeRentalAssetDetailsFormSchema)
-  .merge(
-    z.object({
-      propertyAddress: addressFieldFormSchema,
-    })
-  );
-
-export type EditIncomeFormSchemaType = z.infer<typeof editIncomeFormSchema>;
+import { useNavigate, useParams } from 'react-router-dom';
 
 export const AddIncome = () => {
   const { application, person } = useParams();
   const { data } = useApplicant(application, person, { useErrorBoundary: true });
-  const { state }: Location<AddIncomeLocationState> = useLocation();
   const { mutate: createIncome } = useCreateIncome();
   const { addNotification } = useNotifications();
   const navigate = useNavigate();
@@ -67,7 +33,7 @@ export const AddIncome = () => {
     resolver: zodResolver(editIncomeFormSchema),
     defaultValues: {
       kind: '',
-      situation: state?.situation,
+      situation: NodifiEnumValuesIncomeSituation.Current,
       individualIncomeDetails: {
         incomeAmount: '',
         incomePeriod: null,
@@ -84,6 +50,7 @@ export const AddIncome = () => {
       },
       individualIncomeBusinessDetails: {
         businessName: '',
+        natureOfBusiness: '',
         abn: '',
         gstRegistered: null,
         gstDateRegistered: null,
@@ -117,6 +84,17 @@ export const AddIncome = () => {
           landline: '',
           directMobile: '',
         },
+        baseSalary: {
+          netStandardPay: '',
+          incomePeriod: null,
+          grossAnnualIncome: '',
+        },
+        additionalPackageElements: {
+          overtimePay: '',
+          bonus: '',
+          commission: '',
+          workAllowance: '',
+        },
       },
       individualIncomeBaseSalary: {
         netStandardPay: '',
@@ -141,17 +119,16 @@ export const AddIncome = () => {
         fullAddress: undefined,
       },
       individualIncomeRentalAssetDetails: {
-        assignedTo: [],
+        assignedTo: [person],
         assetValue: '',
         ownedOutright: null,
-        liabilityDetails: {
-          amountOwing: '',
-          amountFinanced: '',
-          financialInstitution: null,
-          otherInstitution: null,
-          toBePaidOut: null,
-          paymentAmount: '',
-          paymentFrequency: null,
+        liabilityDetails: [],
+      },
+      incomeSplit: {
+        splitRentalIncome: null,
+        primaryPerson: {
+          amount: '',
+          percentage: '',
         },
       },
     },
@@ -167,29 +144,30 @@ export const AddIncome = () => {
   );
 
   const kind = watch('kind');
-  const situation = watch('situation');
 
   const title = useMemo(() => {
-    const kindName = t(`kinds:${kind}`);
-    return situation === NodifiEnumValuesIncomeSituation.Current ? `Add ${kindName} Income` : `Add ${kindName} History`;
-  }, [kind, situation]);
+    return kind ? `Add ${t(`kinds:${kind}`)} Income` : `Add Income`;
+  }, [kind]);
 
   const handleSave = useCallback(() => {
     if (!application || !person) return;
 
-    handleSubmit((data) => {
-      createIncome(
-        { application, person, data },
-        {
-          onSuccess: () => {
-            navigate('../');
-          },
-          onError: () => {
-            addNotification({ title: 'Failed to add income', severity: 'error' });
-          },
-        }
-      );
-    });
+    handleSubmit(
+      (data) => {
+        createIncome(
+          { application, person, data },
+          {
+            onSuccess: () => {
+              navigate('../');
+            },
+            onError: () => {
+              addNotification({ title: 'Failed to add income', severity: 'error' });
+            },
+          }
+        );
+      },
+      (errors) => console.warn('Form errors:', errors)
+    )();
   }, [addNotification, application, createIncome, handleSubmit, navigate, person]);
 
   return (
@@ -206,7 +184,7 @@ export const AddIncome = () => {
             <IncomeTypeSelector onSelected={handleSelect} />
           ) : (
             <FormProvider {...methods}>
-              <AddIncomeForm kind={kind} situation={situation} applicants={applicants} />
+              <IncomeFormMapper kind={kind} applicants={applicants} />
             </FormProvider>
           )}
         </PageContent>
@@ -220,4 +198,23 @@ export const AddIncome = () => {
       </PageContainer>
     </>
   );
+};
+
+export const IncomeFormMapper = ({
+  kind,
+  applicants = [],
+}: {
+  kind: string;
+  applicants?: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+}) => {
+  switch (kind) {
+    case NodifiEnumKindsIncome.SelfEmployed:
+      return <AddSelfEmployedForm situation={NodifiEnumValuesIncomeSituation.Current} />;
+    case NodifiEnumKindsIncome.PAYGEmployment:
+      return <AddPAYGForm situation={NodifiEnumValuesIncomeSituation.Current} />;
+    case NodifiEnumKindsIncome.RentalIncome:
+      return <AddRentalIncomeForm applicants={applicants} />;
+    default:
+      return <AddIncomeForm kind={kind} applicants={applicants} />;
+  }
 };

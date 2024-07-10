@@ -10,7 +10,9 @@ use App\Enums\YesNo;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\State;
 use Carbon\CarbonInterface;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualIncomeBusinessDetailsData extends Data
 {
     public function __construct(

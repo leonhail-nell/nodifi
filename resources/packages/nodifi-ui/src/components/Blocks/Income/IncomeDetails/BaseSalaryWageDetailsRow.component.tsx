@@ -6,7 +6,7 @@ import { Stack, Typography } from '@mui/material';
 export type BaseSalaryWageDetailsRowProps = {
   kind: string;
   netStandardPay?: string;
-  incomePeriod?: string;
+  incomePeriod: string | null;
   grossAnnualIncome?: string;
   netMonthlyAmount?: string;
 };

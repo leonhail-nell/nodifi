@@ -9,7 +9,9 @@ use App\Data\Data;
 use App\Models\Application\Income;
 use App\Nodifi\Money\Money;
 use App\Nodifi\Support\FinancialObjects\IncomeSplit;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IncomeSplitData extends Data
 {
     public function __construct(

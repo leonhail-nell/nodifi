@@ -10,7 +10,9 @@ use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
 use App\Rules\AcceptedEnum;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualIncomeBaseSalaryData extends Data
 {
     public function __construct(

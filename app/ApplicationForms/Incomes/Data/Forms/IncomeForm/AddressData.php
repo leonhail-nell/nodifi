@@ -6,7 +6,9 @@ namespace App\ApplicationForms\Incomes\Data\Forms\IncomeForm;
 
 use App\Data\Data;
 use App\Nodifi\Enum\Values\State;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class AddressData extends Data
 {
     public function __construct(

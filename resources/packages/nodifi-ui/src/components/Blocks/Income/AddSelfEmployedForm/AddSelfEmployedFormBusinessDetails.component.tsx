@@ -6,16 +6,19 @@ import { Stack, TextField, ToggleButton, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
 import { Controller, useFormContext } from 'react-hook-form';
 
-type IndividualIncomeBusinessDetailsProps = {
-  situation: Extract<TypeOfNodifiEnumValuesIncomeSituation, 'Current' | 'Previous'>;
+type AddSelfEmployedFormBusinessDetailsProps = {
+  situation?: TypeOfNodifiEnumValuesIncomeSituation;
 };
 
-export const IndividualIncomeBusinessDetails = ({ situation }: IndividualIncomeBusinessDetailsProps) => {
+export const AddSelfEmployedFormBusinessDetails = ({ situation }: AddSelfEmployedFormBusinessDetailsProps) => {
   const {
     formState: { errors },
     control,
     register,
+    watch,
   } = useFormContext<IndividualIncomeBusinessDetailsFormSchemaType>();
+
+  const gstRegistered = watch('individualIncomeBusinessDetails.gstRegistered');
 
   return (
     <Stack spacing={2}>
@@ -76,7 +79,7 @@ export const IndividualIncomeBusinessDetails = ({ situation }: IndividualIncomeB
           </LayoutGridItem>
         )}
 
-        {situation === NodifiEnumValuesIncomeSituation.Current && (
+        {situation === NodifiEnumValuesIncomeSituation.Current && gstRegistered && (
           <LayoutGridItem breakPoints={{ xs: 12, sm: 3 }}>
             <FieldWrapper
               fieldId={'gstDateRegistered'}

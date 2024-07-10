@@ -10,7 +10,9 @@ use App\Enums\Applications\NoIncomeReason;
 use App\Models\Application\Income;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 class IndividualIncomeDetailsData extends Data
 {
     public function __construct(

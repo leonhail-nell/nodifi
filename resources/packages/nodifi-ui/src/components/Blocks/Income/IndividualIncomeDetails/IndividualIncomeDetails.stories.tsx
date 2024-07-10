@@ -1,6 +1,6 @@
 import { IndividualIncomeDetails } from '@/components';
 import { IndividualIncomeDetailsFormSchemaType, individualIncomeDetailsFormSchema } from '@/schemas';
-import { NodifiEnumKindsIncome, NodifiEnumValuesIncomeSituation } from '@/types/enums';
+import { NodifiEnumKindsIncome } from '@/types/enums';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Meta, StoryFn, StoryObj } from '@storybook/react';
 import { FormProvider, useForm } from 'react-hook-form';
@@ -30,12 +30,6 @@ const meta = {
     },
   ],
   argTypes: {
-    situation: {
-      options: [NodifiEnumValuesIncomeSituation.Current, NodifiEnumValuesIncomeSituation.Previous],
-      control: {
-        type: 'select',
-      },
-    },
     kind: {
       options: Object.values(NodifiEnumKindsIncome),
       control: {
@@ -90,6 +84,5 @@ type Story = StoryObj<typeof meta>;
 export const Default = {
   args: {
     kind: '12-23',
-    situation: NodifiEnumValuesIncomeSituation.Previous,
   },
 } satisfies Story;
