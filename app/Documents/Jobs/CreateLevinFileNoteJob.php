@@ -13,6 +13,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Vinkla\Hashids\Facades\Hashids;
 
 class CreateLevinFileNoteJob implements ShouldQueue
 {
@@ -42,7 +43,7 @@ class CreateLevinFileNoteJob implements ShouldQueue
                 'application_id' => $this->privacyDisclosure->application_id,
                 'sf_creator_name' => $this->privacyDisclosure->application->creditOfficer->username,
                 'sf_comment_body' => vsprintf('Privacy Sent to %s - %s', [
-                    $this->privacyDisclosure->person->name(),
+                    $this->privacyDisclosure->recipient->name(),
                     vsprintf('%s/%s/%s', [
                         getNodifiDataUrl(),
                         'privacy',
