@@ -190,8 +190,22 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         );
 
         $this->mock(Box::class, function (MockInterface $mock) use ($application, $primaryApplicant, $signRequest, $privacyDisclosure) {
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"]));
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => "CreditGuideAndQuote-{$application->id}-{$primaryApplicant->id}-{$privacyDisclosure->id}.pdf"]));
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs(
+                ($privacyFilename = vsprintf('Privacy-%s-%s-%s-%s.pdf', [
+                    $primaryApplicant->name(),
+                    $application->id,
+                    $primaryApplicant->id,
+                    $privacyDisclosure->id,
+                ])),
+            )->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => $privacyFilename]));
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs(
+                ($creditGuideQuoteFilename = vsprintf('CreditGuideAndQuote-%s-%s-%s-%s.pdf', [
+                    $primaryApplicant->name(),
+                    $application->id,
+                    $primaryApplicant->id,
+                    $privacyDisclosure->id,
+                ]))
+            )->once()->andReturn(new File(['id' => 'pccg-file-id', 'name' => $creditGuideQuoteFilename]));
             $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($application->primaryApplicant()->privacyDisclosure->email, ['privacy-file-id', 'pccg-file-id'])->andReturn($signRequest);
         });
 
@@ -298,8 +312,22 @@ class CreatePrivacyAndCreditGuideTest extends TenantedTestCase
         );
 
         $this->mock(Box::class, function (MockInterface $mock) use ($application, $person, $signRequest, $privacyDisclosure) {
-            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs("Privacy-{$application->id}-{$person->id}-{$privacyDisclosure->id}.pdf")->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$person->id}-{$privacyDisclosure->id}.pdf"]));
-            $mock->shouldNotReceive('uploadFromContent')->withSomeOfArgs("CreditGuideAndQuote-{$application->id}-{$person->id}-{$privacyDisclosure->id}.pdf");
+            $mock->shouldReceive('uploadFromContent')->once()->withSomeOfArgs(
+                vsprintf('Privacy-%s-%s-%s-%s.pdf', [
+                    $person->name(),
+                    $application->id,
+                    $person->id,
+                    $privacyDisclosure->id,
+                ])
+            )->once()->andReturn(new File(['id' => 'privacy-file-id', 'name' => "Privacy-{$application->id}->{$person->id}-{$privacyDisclosure->id}.pdf"]));
+            $mock->shouldNotReceive('uploadFromContent')->withSomeOfArgs(
+                vsprintf('CreditGuideAndQuote-%s-%s-%s-%s.pdf', [
+                    $person->name(),
+                    $application->id,
+                    $person->id,
+                    $privacyDisclosure->id,
+                ])
+            );
 
             $mock->shouldReceive('createSignRequest')->once()->withSomeOfArgs($person->privacyDisclosure->email, ['privacy-file-id'])->andReturn($signRequest);
         });

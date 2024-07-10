@@ -51,7 +51,12 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
 
         // Upload both files to our box working directory
         $privacyFile = $box->uploadFromContent(
-            "Privacy-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.pdf",
+            vsprintf('Privacy-%s-%s-%s-%s.pdf', [
+                $this->person->name(),
+                $this->application->id,
+                $this->person->id,
+                $this->privacyDisclosure->id,
+            ]),
             $documents->generatePdf($privacy)->content(),
             $this->tempFolderId
         );
@@ -62,7 +67,12 @@ class CreatePrivacyAndCreditGuide implements ShouldQueue
             $creditGuide = $creditGuideAndQuote($this->person);
 
             $creditGuideAndQuoteFile = $box->uploadFromContent(
-                "CreditGuideAndQuote-{$this->application->id}-{$this->person->id}-{$this->privacyDisclosure->id}.pdf",
+                vsprintf('CreditGuideAndQuote-%s-%s-%s-%s.pdf', [
+                    $this->person->name(),
+                    $this->application->id,
+                    $this->person->id,
+                    $this->privacyDisclosure->id,
+                ]),
                 $documents->generatePdf($creditGuide)->content(),
                 $this->tempFolderId
             );
