@@ -56,6 +56,16 @@ jobs:
       tag: ${{ needs.get-latest-release.outputs.release }}
     secrets: inherit
 
+  deploy-staging-nodificrm:
+    uses: ./.github/workflows/reusable-deploy.yml
+    needs:
+      - get-latest-release
+      - build
+    with:
+      environment: 'stg-nodificrm'
+      tag: ${{ needs.get-latest-release.outputs.release }}
+    secrets: inherit
+
   deploy-production:
     uses: ./.github/workflows/reusable-deploy.yml
     needs:
@@ -63,6 +73,7 @@ jobs:
       - build
       - deploy-staging
       - deploy-staging-mycrm
+      - deploy-staging-nodificrm
     with:
       environment: 'prod'
       tag: ${{ needs.get-latest-release.outputs.release }}
