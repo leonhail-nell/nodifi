@@ -13,7 +13,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Vinkla\Hashids\Facades\Hashids as FacadesHashids;
 
 class CreateLevinFileNoteJob implements ShouldQueue
 {
@@ -44,7 +43,11 @@ class CreateLevinFileNoteJob implements ShouldQueue
                 'sf_creator_name' => $this->privacyDisclosure->application->creditOfficer->username,
                 'sf_comment_body' => vsprintf('Privacy Sent to %s - %s', [
                     $this->privacyDisclosure->person->name(),
-                    route('privacy', FacadesHashids::encode($this->privacyDisclosure->id)),
+                    vsprintf('%s/%s/%s', [
+                        getNodifiDataUrl(),
+                        'privacy',
+                        Hashids::encode($this->privacyDisclosure->id),
+                    ]),
                 ]),
             ]);
 
