@@ -90,7 +90,7 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     Route::get('login/{provider}/callback', [Auth\ProviderLoginController::class, 'handleProviderCallback'])->name('sso-callback');
 
     Route::get('/two-factor-setup', SetupTwoFactorAuthenticationController::class)->name('two-factor.setup');
-    Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm');
+    Route::post('/two-factor-confirm', ConfirmTwoFactorAndLogInController::class)->name('two-factor.confirm-setup');
 
     Route::get('privacy/{hashId}', PrivacyController::class)->name('privacy');
 

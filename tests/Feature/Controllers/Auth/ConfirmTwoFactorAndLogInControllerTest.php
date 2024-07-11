@@ -26,7 +26,7 @@ it('logs in a user with a valid code', function () {
         $mock->shouldReceive('verify')->andReturn(true);
     });
 
-    post(route('two-factor.confirm', [
+    post(route('two-factor.confirm-setup', [
         'code' => 'foo',
     ]))
         ->assertRedirect(route('inertia.index'));
@@ -47,7 +47,7 @@ it('rejects a user with an invalid code', function () {
 
     from(route('two-factor.setup'));
 
-    post(route('two-factor.confirm', [
+    post(route('two-factor.confirm-setup', [
         'code' => 'foo',
     ]))
         ->assertSessionHasErrors('code')
