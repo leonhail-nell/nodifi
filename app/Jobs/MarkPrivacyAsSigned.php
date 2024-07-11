@@ -23,6 +23,6 @@ class MarkPrivacyAsSigned implements ShouldQueue
 
     public function handle(): void
     {
-        PrivacyDisclosure::firstWhere('document_id', $this->signRequestId)->update(['signed_at' => Date::now()]);
+        PrivacyDisclosure::firstWhere('document_id', $this->signRequestId)?->update(['signed_at' => Date::now()]);
     }
 }
