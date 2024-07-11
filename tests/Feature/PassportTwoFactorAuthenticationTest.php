@@ -13,6 +13,10 @@ use function Pest\Laravel\postJson;
 
 uses(TenantedTestCase::class);
 
+beforeEach(function () {
+    config(['features.enforce_2fa.enabled' => false]);
+});
+
 it('authenticates a user that does not have 2FA set up', function () {
     $user = User::factory()->create([
         'username' => 'testing.2fa',

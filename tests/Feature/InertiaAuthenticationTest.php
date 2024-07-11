@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class)
     ->group('Inertia');
+
+beforeEach(function () {
+    $this->resolveActor('admin')->defaultGroup->forceFill([
+        'crm' => Crm::NodifiCRM,
+    ])->save();
+});
 
 it('should redirect to login if unauthenticated', function () {
     $this

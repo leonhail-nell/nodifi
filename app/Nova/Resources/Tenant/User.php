@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Nova\Resources\Tenant;
 
+use App\Nova\Actions\Tenants\DisableTwoFactor;
 use App\Nova\Resource;
 use App\User as UserModel;
 use Illuminate\Http\Request;
@@ -124,6 +125,8 @@ class User extends Resource
      */
     public function actions(NovaRequest $request): array
     {
-        return [];
+        return [
+            new DisableTwoFactor,
+        ];
     }
 }

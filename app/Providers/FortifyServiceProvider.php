@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Actions\Fortify\PrepareTokenOrAuthenticatedSession;
+use App\Actions\Fortify\PreventLoginIfMyCrmUser;
 use App\Actions\Fortify\RedirectIfTwoFactorConfirmed;
+use App\Actions\Fortify\RedirectToTwoFactorSetup;
 use App\Actions\Fortify\ResetUserPassword;
 use App\User;
 use Illuminate\Auth\Notifications\ResetPassword;
@@ -61,6 +63,8 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::authenticateThrough(function (Request $request) {
             return array_filter([
                 config('fortify.limiters.login') ? null : EnsureLoginIsNotThrottled::class,
+                PreventLoginIfMyCrmUser::class,
+                RedirectToTwoFactorSetup::class,
                 Features::enabled(Features::twoFactorAuthentication()) ? RedirectIfTwoFactorConfirmed::class : null,
                 AttemptToAuthenticate::class,
                 PrepareTokenOrAuthenticatedSession::class,

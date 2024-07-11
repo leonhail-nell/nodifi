@@ -69,8 +69,8 @@ function onDisable2FA() {
                     <div class="col-span-3 mt-2 flex items-center">
                       <Button
                         type="submit"
-                        :label="!status2FA ? 'Enable 2FA' : 'Disable 2FA'"
-                        :disabled="authenticationForm.processing"
+                        :label="!status2FA ? 'Enable 2FA' : '2FA is Enabled'"
+                        :disabled="authenticationForm.processing || status2FA"
                         @click="!status2FA ? onSetup2FA() : onDisable2FA()"
                       />
                     </div>

@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\Fortify;
+
+use App\Auth\Concerns\ConfiguresTwoFactorAuthentication;
+use Illuminate\Validation\ValidationException;
+use Laravel\Fortify\Actions\RedirectIfTwoFactorAuthenticatable;
+use Laravel\Fortify\Fortify;
+
+class PreventLoginIfMyCrmUser extends RedirectIfTwoFactorAuthenticatable
+{
+    use ConfiguresTwoFactorAuthentication;
+
+    public function handle($request, $next)
+    {
+        $user = $this->validateCredentials($request);
+
+        throw_if(
+            $this->shouldLogInWithMyCrm($user),
+            ValidationException::withMessages([
+                Fortify::username() => [__('auth.mycrm_login_required')],
+            ])
+        );
+
+        return $next($request);
+    }
+}

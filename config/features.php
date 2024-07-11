@@ -26,4 +26,8 @@ return [
             'enabled' => env('FEATURE_CREATE_ENGAGEMENT_FOR_ENTITY_ENABLED', false),
         ],
     ],
+
+    'enforce_2fa' => [
+        'enabled' => env('FEATURE_ENFORCE_2FA_ENABLED', false),
+    ],
 ];
