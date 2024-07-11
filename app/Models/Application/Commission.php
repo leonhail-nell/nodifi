@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models\Application;
 
+use App\Models\Application\Contracts\FamResource;
 use App\Models\Concerns\CastsEnums;
 use App\Models\Model;
 use App\Nodifi\Enum\Kinds;
@@ -27,7 +28,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property string|null $owner_user_name
  * @property \App\Nodifi\Enum\Kinds\Commission $kind_name
  */
-class Commission extends Model
+class Commission extends Model implements FamResource
 {
     use CastsEnums;
     use HasFactory;

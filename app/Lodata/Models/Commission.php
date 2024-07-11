@@ -27,7 +27,7 @@ use Illuminate\Support\Str;
     LodataTypeIdentifier('Commission'),
     LodataInt64(name: 'id', key: true, computed: true),
     LodataString(name: 'kind_id', source: 'kind_id', computed: true),
-    LodataInt64(name: 'application_id', source: 'application_id', computed: true),
+    LodataInt64(name: 'application_id', source: 'application_id'),
     LodataString(name: 'reference', source: 'reference'),
     LodataString(name: 'description', source: 'description'),
     LodataString(name: 'supplier_name', source: 'supplier_name'),
@@ -62,6 +62,8 @@ class Commission extends NodifiCommission
     ];
 
     public $writeable = [
+        'application_id',
+        'kind_id',
         'description',
         'supplier_name',
         'supplier_reference',
@@ -69,6 +71,7 @@ class Commission extends NodifiCommission
         'date_paid',
         'paid_value_inc_gst',
         'variance_inc_gst',
+        'type',
     ];
 
     #[LodataRelationship(name: 'Application')]
