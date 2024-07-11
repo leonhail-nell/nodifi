@@ -10,6 +10,7 @@ spec:
   hosts:
     {{- if .Values.review.enabled | default false }}
     - {{ .Values.release }}.{{ .Values.review.centralDomain }}
+    - {{ .Values.release }}.{{ .Values.review.afxDomain }}
     {{- else }}
     {{- range .Values.domains }}
     - {{ . }}

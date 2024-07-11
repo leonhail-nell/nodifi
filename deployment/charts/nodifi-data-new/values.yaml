@@ -13,6 +13,7 @@ review:
   # enable a review instance
   enabled: false
   centralDomain: dev.nodifi.cloud
+  afxDomain: dev.assetfinance.exchange
 
 # controls features of the `nodifi-data` pod deployment
 nodifi:

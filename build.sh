@@ -35,7 +35,7 @@ num_tenants=`echo "$(php artisan tenant:list | wc -l)-1" | bc`
 if [ "$num_tenants" -lt 1 ]; then
     echo "# Adding initial tenant #"
 
-    php artisan tinker --execute='$tenant = Tenant::create(['\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);'
+    php artisan tinker --execute='$tenant = Tenant::create(['\''name'\'' => '\'${REVIEW_TENANT_NAME}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_TENANT_DOMAIN}\'']);$tenant->createDomain(['\''domain'\'' => '\'${REVIEW_AFX_DOMAIN}\'']);'
 
     echo "# Migrate and seed #"
 

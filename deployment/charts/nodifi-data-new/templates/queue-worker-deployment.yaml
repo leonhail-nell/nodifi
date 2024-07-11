@@ -68,6 +68,8 @@ spec:
               value: {{ .Values.release }}
             - name: REVIEW_TENANT_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
+            - name: REVIEW_AFX_DOMAIN
+              value: {{ printf "%s.%s" .Values.release .Values.review.afxDomain | default "dev.assetfinance.exchange" }}
             - name: APP_NODIFI_CLOUD_DOMAIN
               value: {{ printf "%s.%s" .Values.release .Values.review.centralDomain | default "dev.nodifi.cloud" }}
           {{- end }}
