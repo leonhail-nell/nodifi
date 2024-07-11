@@ -10,6 +10,7 @@ use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Actions\GetOwnedReferralHubAgreements;
 use App\User;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\Date;
 use Tests\TenantedTestCase;
 
 uses(TenantedTestCase::class);

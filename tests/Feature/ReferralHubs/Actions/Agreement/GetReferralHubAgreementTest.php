@@ -6,6 +6,7 @@ use App\Exceptions\UserException;
 use App\Models\Application\Group;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementFee;
 use App\ReferralHubs\Actions\Agreement\GetReferralHubAgreement;
 use App\User;
 use Tests\TenantedTestCase;
@@ -38,14 +39,21 @@ describe(GetReferralHubAgreement::class, function () {
     });
 
     it('returns an agreement', function () {
-        ReferralHubAgreement::factory()->create([
-            'group_id' => $this->user->default_group_id,
-            'referral_hub_id' => $this->hub->id,
-        ]);
+        ReferralHubAgreement::factory()
+            ->has(ReferralHubAgreementFee::factory()->businessFunding()->percentage(), 'fees')
+            ->has(ReferralHubAgreementFee::factory()->commercialAsset()->flatFee(), 'fees')
+            ->has(ReferralHubAgreementFee::factory()->consumerAsset()->flatFee(), 'fees')
+            ->has(ReferralHubAgreementFee::factory()->novatedLease()->flatFee(), 'fees')
+            ->has(ReferralHubAgreementFee::factory()->personalLoan()->percentage(), 'fees')
+            ->for($this->user->defaultGroup)
+            ->for($this->hub)
+            ->create();
 
         expect(app(GetReferralHubAgreement::class)->__invoke(
             $this->user,
             $this->hub
-        ))->toBeInstanceOf(ReferralHubAgreement::class);
+        ))
+            ->toBeInstanceOf(ReferralHubAgreement::class)
+            ->fees->toHaveCount(5);
     });
 });

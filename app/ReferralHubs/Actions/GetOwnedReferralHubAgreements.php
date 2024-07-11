@@ -26,6 +26,7 @@ class GetOwnedReferralHubAgreements
             ->defaultGroup
             ->referralHub
             ->agreements()
+            ->with('fees')
             ->join('groups', 'groups.id', '=', 'referral_hub_agreements.group_id')
             ->orderBy('groups.name')
             ->selectRaw('referral_hub_agreements.*')

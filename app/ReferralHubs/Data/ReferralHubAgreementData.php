@@ -8,7 +8,9 @@ use App\Data\Data;
 use App\Data\Groups\GroupListData;
 use App\Data\Users\TeamMember;
 use App\Models\Application\ReferralHubAgreement;
+use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -24,6 +26,8 @@ class ReferralHubAgreementData extends Data
         public readonly CarbonInterface $executedAt,
         public readonly TeamMember|Optional $terminatedBy,
         public readonly CarbonInterface|Optional $terminatedAt,
+        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees\ReferralFeeData> $fees */
+        public readonly Collection $fees,
     ) {
     }
 
@@ -38,6 +42,7 @@ class ReferralHubAgreementData extends Data
             executedAt: $agreement->executed_at ? $agreement->executed_at : Optional::create(),
             terminatedBy: $agreement->terminatedBy ? TeamMember::fromUser($agreement->terminatedBy) : Optional::create(),
             terminatedAt: $agreement->terminated_at ? $agreement->terminated_at : Optional::create(),
+            fees: ReferralFeeData::fromReferralHubAgreement($agreement),
         );
     }
 }

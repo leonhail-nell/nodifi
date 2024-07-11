@@ -32,14 +32,19 @@ class ReferralHub extends Model
 
     protected $guarded = [];
 
-    public function group(): BelongsTo
-    {
-        return $this->belongsTo(Group::class);
-    }
-
     public function agreements(): HasMany
     {
         return $this->hasMany(ReferralHubAgreement::class);
+    }
+
+    public function fees(): HasMany
+    {
+        return $this->hasMany(ReferralHubFee::class);
+    }
+
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
     }
 
     protected function logoPath(): Attribute

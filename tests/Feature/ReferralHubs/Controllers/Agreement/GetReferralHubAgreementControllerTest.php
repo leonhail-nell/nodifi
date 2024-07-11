@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+use App\Enums\ReferralHubs\ReferralHubFeeType;
+use App\Enums\ReferralHubs\ReferralHubLoanType;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
+use App\Models\Application\ReferralHubAgreementFee;
 use App\Models\Application\ReferralHubAgreementTerms;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
+use Illuminate\Testing\Fluent\AssertableJson;
 use Illuminate\Testing\TestResponse;
 use Tests\TenantedTestCase;
 use function Pest\Laravel\getJson;
@@ -68,6 +72,66 @@ describe(GetReferralHubAgreementController::class, function () {
             ),
             headers: $this->authenticateAs($this->resolveActor('user')),
         )->assertOk()
+            ->tap(fn (TestResponse $response) => expect($response->json('agreement'))->not->toBeNull());
+    });
+
+    it('returns the agreement with fees', function () {
+        $hub = ReferralHub::factory()
+            ->open()
+            ->create();
+
+        $terms = ReferralHubAgreementTerms::factory()
+            ->available()
+            ->create();
+
+        ReferralHubAgreement::factory()
+            ->has(ReferralHubAgreementFee::factory()->businessFunding()->percentage(), 'fees')
+            ->has(ReferralHubAgreementFee::factory()->consumerAsset()->flatFee(), 'fees')
+            ->create([
+                'referral_hub_id' => $hub->id,
+                'group_id' => $this->resolveActor('user')->defaultGroup->id,
+                'referral_hub_agreement_terms_id' => $terms->id,
+            ]);
+
+        getJson(
+            uri: route(
+                name: 'api.v2.referral-hubs.agreement.show',
+                parameters: [
+                    'referralHub' => $hub->id,
+                ]
+            ),
+            headers: $this->authenticateAs($this->resolveActor('user')),
+        )
+            ->assertOk()
+            ->assertJson(fn (AssertableJson $json) => $json
+                ->has('agreement.fees')
+                ->has('agreement.fees.0', fn (AssertableJson $json) => $json
+                    ->where('loanType', ReferralHubLoanType::BusinessFunding->value)
+                    ->where('feeType', ReferralHubFeeType::Percentage->value)
+                    ->where('description', '10.0% up to $10,000')
+                    ->has('fees', 1)
+                    ->has('fees.0', fn (AssertableJson $json) => $json
+                        ->where('amount', 10)
+                        ->where('maximum.value', '10000.00')
+                        ->where('maximum.currency', '$10,000.00')
+                    )
+                )
+                ->has('agreement.fees.1', fn (AssertableJson $json) => $json
+                    ->where('loanType', ReferralHubLoanType::ConsumerAsset->value)
+                    ->where('feeType', ReferralHubFeeType::FlatFee->value)
+                    ->where('description', '$100 to $250')
+                    ->has('fees', 2)
+                    ->has('fees.0', fn (AssertableJson $json) => $json
+                        ->where('minimumNaf.value', '0.00')
+                        ->where('minimumNaf.currency', '$0.00')
+                        ->where('maximumNaf.value', '1000.00')
+                        ->where('maximumNaf.currency', '$1,000.00')
+                        ->where('feePaid.value', '100.00')
+                        ->where('feePaid.currency', '$100.00')
+                    )
+                )
+                ->etc()
+            )
             ->tap(fn (TestResponse $response) => expect($response->json('agreement'))->not->toBeNull());
     });
 });

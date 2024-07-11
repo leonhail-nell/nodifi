@@ -10,6 +10,7 @@ use Glhd\Bits\Database\HasSnowflakes;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ReferralHubAgreement extends Model
@@ -26,6 +27,21 @@ class ReferralHubAgreement extends Model
         'terminated_at' => 'datetime',
     ];
 
+    public function createdBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function executedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function fees(): HasMany
+    {
+        return $this->hasMany(ReferralHubAgreementFee::class);
+    }
+
     public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
@@ -36,24 +52,14 @@ class ReferralHubAgreement extends Model
         return $this->belongsTo(ReferralHub::class);
     }
 
-    public function terms(): BelongsTo
-    {
-        return $this->belongsTo(ReferralHubAgreementTerms::class, 'referral_hub_agreement_terms_id');
-    }
-
-    public function executedBy(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
-    public function createdBy(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
-
     public function terminatedBy(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function terms(): BelongsTo
+    {
+        return $this->belongsTo(ReferralHubAgreementTerms::class, 'referral_hub_agreement_terms_id');
     }
 
     public function scopeForHubAndGroup(Builder $query, ReferralHub $hub, Group $group): void

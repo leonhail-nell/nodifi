@@ -133,9 +133,9 @@ class Money extends AbstractMoney implements HasOpenApiSchema
         return $this->getAmount()->__toString();
     }
 
-    public function toDollars(): string
+    public function toDollars(bool $allowWholeNumber = false): string
     {
-        return $this->money->formatTo('en_AU');
+        return $this->money->formatTo('en_AU', allowWholeNumber: $allowWholeNumber);
     }
 
     public function toFloat(): float

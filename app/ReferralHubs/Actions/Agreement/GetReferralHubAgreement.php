@@ -18,6 +18,6 @@ class GetReferralHubAgreement
             UserException::hasNoDefaultGroup($user)
         );
 
-        return ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->first();
+        return ReferralHubAgreement::with('fees')->forHubAndGroup($referralHub, $user->defaultGroup)->first();
     }
 }

@@ -7,8 +7,10 @@ namespace App\ReferralHubs\Data;
 use App\Data\Data;
 use App\Models\Application\ReferralHub;
 use App\Models\Application\ReferralHubAgreement;
+use App\ReferralHubs\Data\ReferralFees\ReferralFeeData;
 use App\User;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
 use Spatie\LaravelData\Optional;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -26,6 +28,8 @@ class ReferralHubData extends Data
         public readonly bool $supportsCoPilot,
         public readonly CarbonInterface $createdAt,
         public readonly bool|Optional $hasAgreement,
+        /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\Responses\ReferralFees\FlatFeeData|\App\ReferralHub\Data\Responses\ReferralFees\PercentageFeeData> $fees */
+        public readonly Collection $fees,
     ) {
     }
 
@@ -41,8 +45,9 @@ class ReferralHubData extends Data
             supportsCoPilot: $referralHub->supports_co_pilot,
             createdAt: $referralHub->created_at,
             hasAgreement: filled($user)
-                ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->count() > 0
+                ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->exists()
                 : Optional::create(),
+            fees: ReferralFeeData::fromReferralHub($referralHub),
         );
     }
 }
