@@ -7,11 +7,11 @@ export type DashboardFiltersType = {
     active: boolean;
     value: string | null;
   };
-  submittedBy: {
+  user: {
     active: boolean;
     value: string;
   };
-  partner: {
+  referralHub: {
     active: boolean;
     value: string;
   };

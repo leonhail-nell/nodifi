@@ -21,7 +21,7 @@ class GetTotalReferrals
         ?User $userFilter,
     ): int {
         return Application::with(['owner', 'referredBy'])
-            ->referral($user)
+            ->referrals($user)
             ->when($interval, fn (Builder $query) => $query->whereBetween('created_at', [
                 $interval->start()->toDateTimeString(),
                 $interval->end()->toDateTimeString(),

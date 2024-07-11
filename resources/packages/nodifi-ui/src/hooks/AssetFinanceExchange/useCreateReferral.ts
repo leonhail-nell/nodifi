@@ -10,7 +10,7 @@ export const useCreateReferral = () => {
     mutationFn: (data: CreateReferralFormSchemaType & CreateReferralFormSummarySchemaType) =>
       client.post<App.PartnerPortal.Referrals.Data.Responses.ReferralData>(`/partner-portal/referrals/`, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useListReferrals'] });
+      queryClient.invalidateQueries({ queryKey: ['usePaginatedReferrals'] });
     },
   });
 };

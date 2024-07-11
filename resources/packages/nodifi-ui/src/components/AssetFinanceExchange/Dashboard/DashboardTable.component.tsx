@@ -10,34 +10,29 @@ import {
   TablePagination,
   Typography,
 } from '@mui/material';
-
-// TODO: will replace with DTO
-type resultTypes = {
-  name: string;
-  isBusinessUse: string;
-  amount: string;
-  dateCreated: string;
-  submittedBy: string;
-  partner: string;
-  status: string;
-};
+import { format } from 'date-fns';
+import { useNavigate } from 'react-router-dom';
 
 export const DashboardTable = ({
   page = 0,
   perPage = 10,
+  total = 0,
   onChangePage,
   onChangePerPage,
-  results,
+  referrals,
 }: {
   page: number;
   perPage: number;
+  total: number;
   onChangePage: (value: number) => void;
   onChangePerPage: (value: number) => void;
-  results: resultTypes[];
+  referrals: App.PartnerPortal.Referrals.Data.Responses.ReferralData[];
 }) => {
+  const navigate = useNavigate();
+
   return (
     <TableContainer>
-      {results.length > 0 ? (
+      {referrals.length > 0 ? (
         <Table data-testid={'dashboard-table'} stickyHeader aria-label="sticky table">
           <TableHead>
             <StyledTableRow>
@@ -55,26 +50,31 @@ export const DashboardTable = ({
             </StyledTableRow>
           </TableHead>
           <TableBody>
-            {results.map((result, index) => {
+            {referrals.map((referral) => {
               return (
-                <StyledTableRow hover tabIndex={-1} key={index} sx={{ cursor: 'pointer' }}>
+                <StyledTableRow
+                  hover
+                  tabIndex={-1}
+                  key={referral.id}
+                  onClick={() => navigate(`./referrals/${referral.applicationGuid}`)}
+                >
                   <TableCell sx={{ textWrap: 'nowrap' }}>
-                    <Typography>{result.name}</Typography>
+                    <Typography>{referral.client.fullName}</Typography>
                   </TableCell>
                   <TableCell sx={{ textWrap: 'nowrap' }}>
-                    <Typography>{result.isBusinessUse}</Typography>
+                    <Typography>{referral.isForBusiness ? 'Yes' : 'No'}</Typography>
                   </TableCell>
                   <TableCell sx={{ textWrap: 'nowrap' }} align={'right'}>
-                    <Typography>{result.amount}</Typography>
+                    <Typography>{referral.proposedLoanAmount?.currency ?? '-'}</Typography>
                   </TableCell>
                   <TableCell sx={{ textWrap: 'nowrap' }} align={'right'}>
-                    <Typography>{result.dateCreated}</Typography>
+                    <Typography>{format(new Date(referral.createdAt), 'dd/MM/yyyy')}</Typography>
                   </TableCell>
                   <TableCell sx={{ textWrap: 'nowrap' }}>
-                    <Typography>{result.submittedBy}</Typography>
+                    <Typography>{referral.submittedBy.name}</Typography>
                   </TableCell>
                   <TableCell sx={{ textWrap: 'nowrap' }}>
-                    <Typography>{result.partner}</Typography>
+                    <Typography>{referral.submittedTo.name}</Typography>
                   </TableCell>
                   <TableCell>
                     <Chip
@@ -83,7 +83,7 @@ export const DashboardTable = ({
                         backgroundColor: theme.palette.info.lighter,
                         color: theme.palette.info.main,
                       })}
-                      label={result.status}
+                      label={referral.status}
                     />
                   </TableCell>
                 </StyledTableRow>
@@ -96,7 +96,7 @@ export const DashboardTable = ({
       )}
       <TablePagination
         component="div"
-        count={results.length}
+        count={total}
         rowsPerPage={perPage}
         page={page}
         onPageChange={(_, newPage) => onChangePage(newPage)}

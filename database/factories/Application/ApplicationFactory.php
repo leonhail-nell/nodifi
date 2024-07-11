@@ -1815,4 +1815,13 @@ class ApplicationFactory extends Factory
             );
         });
     }
+
+    public function withReferral(array $attributes = [])
+    {
+        return $this->afterCreating(function (Application $application) use ($attributes) {
+            $application->lead()->save(
+                Lead::factory()->tickNFlick()->make($attributes)
+            );
+        });
+    }
 }

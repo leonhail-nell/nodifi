@@ -7,11 +7,11 @@ import { useParams } from 'react-router-dom';
 export const ViewReferral = (): ReactElement => {
   const { referralId } = useParams();
   const { data: referral } = useGetReferral(referralId, { useErrorBoundary: true });
-  const { data: current } = useCurrentUser();
+  const { data: current, isFetching: isUserFetching } = useCurrentUser();
 
-  if (!referral || !current) return <PageLoader isLoading />;
+  if (!referral || isUserFetching) return <PageLoader isLoading />;
 
-  return referral.referralType === EnumsReferralType.CoPilot ? (
+  return referral?.referralType === EnumsReferralType.CoPilot ? (
     <iframe
       width={'100%'}
       height={'100%'}

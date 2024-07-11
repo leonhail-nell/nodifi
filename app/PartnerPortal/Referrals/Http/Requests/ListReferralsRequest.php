@@ -23,13 +23,6 @@ class ListReferralsRequest extends FormRequest implements HasPagination, HasAppl
     use FiltersApplications;
     use ResolvesOpenApiParameters;
 
-    private UserAccessible $userAccessible;
-
-    public function __construct()
-    {
-        $this->userAccessible = app(UserAccessible::class);
-    }
-
     public function rules(): array
     {
         return [
@@ -52,8 +45,9 @@ class ListReferralsRequest extends FormRequest implements HasPagination, HasAppl
             'referralHub' => [
                 'nullable',
                 Rule::exists(ReferralHub::class, 'id'),
-            ]]
-            + $this->paginationRules()
-            + $this->filterRules($this->userAccessible);
+            ],
+            ...$this->paginationRules(),
+            ...$this->filterRules(new UserAccessible($this)),
+        ];
     }
 }

@@ -46,8 +46,8 @@ export const ApplicationStatusFilterOptions = [
 export const DashboardFilterFields = {
   dateFrom: 'dateFrom',
   dateTo: 'dateTo',
-  submittedBy: 'submittedBy',
-  partner: 'partner',
+  user: 'user',
+  referralHub: 'referralHub',
   status: 'status',
 } as const;
 
@@ -60,11 +60,11 @@ export const DashboardDefaultFilter: DashboardFiltersType = {
     active: false,
     value: null,
   },
-  submittedBy: {
+  user: {
     active: true,
     value: 'All Users',
   },
-  partner: {
+  referralHub: {
     active: true,
     value: 'All',
   },

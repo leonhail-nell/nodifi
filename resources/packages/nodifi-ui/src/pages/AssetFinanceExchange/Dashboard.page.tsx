@@ -8,18 +8,20 @@ import {
   SearchField,
 } from '@/components';
 import { DashboardDefaultFilter } from '@/constants';
+import { useDebounce, usePaginatedReferrals } from '@/hooks';
 import { DashboardFiltersType } from '@/types';
-import { isKeywordPresent } from '@/utils';
 import { Dashboard } from '@mui/icons-material';
 import { Stack, Typography } from '@mui/material';
-import { useCallback, useMemo, useState } from 'react';
-import { DashboardData } from './Dashboard.fixtures';
+import { useCallback, useState } from 'react';
 
 export const DashboardIndex = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [page, setPage] = useState(0);
   const [perPage, setPerPage] = useState(10);
   const [filter, setFilter] = useState<DashboardFiltersType>(DashboardDefaultFilter);
+
+  const debouncedSearchFilter = useDebounce(searchTerm, 200);
+  const { data, total } = usePaginatedReferrals(page, perPage, filter, debouncedSearchFilter);
 
   const handleClear = useCallback(
     () =>
@@ -39,11 +41,6 @@ export const DashboardIndex = () => {
     [setFilter]
   );
 
-  const filteredResults = useMemo(() => {
-    const keyword = searchTerm.toLocaleLowerCase().trim();
-    return DashboardData.filter((data) => isKeywordPresent(keyword, data.name));
-  }, [searchTerm]);
-
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader>
@@ -57,7 +54,7 @@ export const DashboardIndex = () => {
             endInputAdornment={
               <Stack direction="row" spacing={1} alignItems={'center'} justifyContent="space-between">
                 <Typography variant="small" noWrap>
-                  {filteredResults.length} {filteredResults.length === 1 ? 'Result' : 'Results'}
+                  {total} {total === 1 ? 'Result' : 'Results'}
                 </Typography>
                 <DashboardFilters filter={filter} onChange={handleChangeFilter} onClear={handleClear} />
               </Stack>
@@ -68,7 +65,8 @@ export const DashboardIndex = () => {
             perPage={perPage}
             onChangePage={setPage}
             onChangePerPage={setPerPage}
-            results={filteredResults}
+            total={total}
+            referrals={data?.data ?? []}
           />
         </Stack>
       </PageContent>

@@ -1030,6 +1030,16 @@ class Application extends Model
             ->where('type', ApplicationType::commercialLending());
     }
 
+    public function scopeReferrals(Builder $query, User $user): void
+    {
+        $query
+            ->whereNotNull('referred_by_id')
+            ->where(function ($query) use ($user) {
+                $query->whereHas('owner', fn ($query) => $query->active()->accessible($user))
+                    ->orWhereHas('referredBy', fn ($query) => $query->active()->accessible($user));
+            });
+    }
+
     /**************************************************
      * ! ATTENTION:
      * * These functions are used by other classes.
@@ -1366,15 +1376,5 @@ class Application extends Model
         return new Attribute(
             get: fn () => $this->creditOfficer ?: $this->owner
         );
-    }
-
-    public function scopeReferral(Builder $query, User $user = null): void
-    {
-        $query
-            ->where(function ($query) use ($user) {
-                $query->whereHas('owner', fn ($query) => $query->active()->accessible($user))
-                    ->orWhereHas('referredBy', fn ($query) => $query->active()->accessible($user));
-            })
-            ->whereNotNull('referred_by_id');
     }
 }

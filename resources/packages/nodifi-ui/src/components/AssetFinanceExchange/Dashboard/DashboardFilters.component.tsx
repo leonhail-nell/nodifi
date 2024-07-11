@@ -99,12 +99,12 @@ export const DashboardFilters = ({
             )}
           />
           <FieldWrapper
-            fieldId="submittedBy"
+            fieldId="user"
             label="Submitted By"
             renderField={() => (
               <Select
-                value={filter.submittedBy.value}
-                onChange={(e) => handleChangeFilter(DashboardFilterFields.submittedBy, e.target.value)}
+                value={filter.user.value}
+                onChange={(e) => handleChangeFilter(DashboardFilterFields.user, e.target.value)}
               >
                 <MenuItem value={'All Users'}>All Users</MenuItem>
                 {users?.map((user) => (
@@ -120,13 +120,13 @@ export const DashboardFilters = ({
             label="Partner"
             renderField={() => (
               <Select
-                value={filter.partner.value}
-                onChange={(e) => handleChangeFilter(DashboardFilterFields.partner, e.target.value)}
+                value={filter.referralHub.value}
+                onChange={(e) => handleChangeFilter(DashboardFilterFields.referralHub, e.target.value)}
               >
                 <MenuItem value={'All'}>All</MenuItem>
-                {partners.map((partner) => (
-                  <MenuItem key={partner.id} value={partner.id}>
-                    {partner.name}
+                {partners.map((referralHub) => (
+                  <MenuItem key={referralHub.id} value={referralHub.id}>
+                    {referralHub.name}
                   </MenuItem>
                 ))}
               </Select>

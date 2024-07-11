@@ -15,6 +15,7 @@ use App\PartnerPortal\Referrals\Actions\ListReferrals;
 use App\PartnerPortal\Referrals\Data\Responses\ReferralData;
 use App\PartnerPortal\Referrals\Http\Requests\ListReferralsRequest;
 use App\User;
+use Spatie\LaravelData\PaginatedDataCollection;
 
 readonly class ListReferralsController
 {
@@ -23,17 +24,21 @@ readonly class ListReferralsController
     #[Request(ListReferralsRequest::class)]
     #[Response(ReferralData::class, isCollection: true, isPaginated: true)]
     public function __invoke(
-        ListReferrals $listReferrals,
         ListReferralsRequest $request,
-    ) {
-        return $listReferrals(
-            user: $request->user(),
-            referralHub: ReferralHub::find($request->input('referralHub')),
-            status: ApplicationStatus::tryFrom($request->input('status')),
-            dateFrom: $request->date('dateFrom'),
-            dateTo: $request->date('dateTo'),
-            name: $request->nameFilter(),
-            userFilter: User::find($request->userFilter()),
+        ListReferrals $listReferrals,
+    ): PaginatedDataCollection {
+        return ReferralData::collection(
+            $listReferrals(
+                user: $request->user(),
+                page: $request->page(),
+                perPage: $request->rowsPerPage(),
+                referralHub: ReferralHub::find($request->input('referralHub')),
+                status: ApplicationStatus::tryFrom($request->input('status')),
+                dateFrom: $request->date('dateFrom'),
+                dateTo: $request->date('dateTo'),
+                name: $request->nameFilter(),
+                userFilter: User::find($request->userFilter()),
+            )
         );
     }
 }

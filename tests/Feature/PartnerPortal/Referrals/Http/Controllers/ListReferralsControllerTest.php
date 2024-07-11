@@ -8,7 +8,9 @@ use App\Models\Application\Lead;
 use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
+use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\User;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Testing\TestResponse;
 
@@ -51,7 +53,7 @@ beforeEach(function () {
     );
 });
 
-describe(ListReferralController::class, function () {
+describe(ListReferralsController::class, function () {
     it('authenticates the endpoint', function () {
         getJson(
             uri: route('api.v2.partner-portal.referrals.index'))
