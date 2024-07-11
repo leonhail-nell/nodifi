@@ -21,7 +21,7 @@ class PrivacyController
             return redirect()->away($privacyDisclosure->url);
         }
 
-        return Inertia::render('Pages/Privacy', [
+        return Inertia::render('Privacy', [
             'notFound' => is_null($privacyDisclosure),
             'signed' => $privacyDisclosure?->isSigned(),
         ]);
