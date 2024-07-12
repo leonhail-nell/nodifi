@@ -15,6 +15,7 @@ use Spatie\Enum\Enum;
  * @method static self rateEstimateNoRecord()
  * @method static self rateEstimateInValid()
  * @method static self rateEstimateError()
+ * @method static self rateEstimateValidationError()
  * @method static self rateEstimateAccountSuspended()
  * @method static bool isRateEstimatePending(int|string $value = null)
  * @method static bool isRateEstimateSuccessful(int|string $value = null)
@@ -24,6 +25,7 @@ use Spatie\Enum\Enum;
  * @method static bool isRateEstimateNoRecord(int|string $value = null)
  * @method static bool isRateEstimateInValid(int|string $value = null)
  * @method static bool isRateEstimateError(int|string $value = null)
+ * @method static bool isRateEstimateValidationError(int|string $value = null)
  * @method static bool isRateEstimateAccountSuspended(int|string $value = null)
  */
 class RateEstimateStatus extends Enum
@@ -50,6 +52,7 @@ class RateEstimateStatus extends Enum
             'rateEstimateNoRecord' => 'RateEstimateNoRecord',
             'rateEstimateInValid' => 'RateEstimateInValid',
             'rateEstimateError' => 'RateEstimateError',
+            'rateEstimateValidationError' => 'RateEstimateValidationError',
             'rateEstimateAccountSuspended' => 'RateEstimateAccountSuspended',
         ];
     }
@@ -68,6 +71,7 @@ class RateEstimateStatus extends Enum
             static::rateEstimateNoRecord(),
             static::rateEstimateInValid(),
             static::rateEstimateError(),
+            static::rateEstimateValidationError(),
             static::rateEstimateAccountSuspended(),
         ]);
     }
@@ -93,6 +97,7 @@ class RateEstimateStatus extends Enum
             static::rateEstimateExpired(),
             static::rateEstimateInValid(),
             static::rateEstimateError(),
+            static::rateEstimateValidationError(),
             static::rateEstimateAccountSuspended(),
         ]);
     }

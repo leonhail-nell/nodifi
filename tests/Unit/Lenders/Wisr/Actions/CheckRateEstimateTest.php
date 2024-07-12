@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Lenders\Integrations\Wisr\Actions\ApplicationSubmission\CheckRateEstimateStatus;
+use App\Lenders\Integrations\Wisr\Enum\RateEstimateStatus;
 use App\Lenders\Integrations\Wisr\Exceptions\RateEstimateException;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -123,3 +124,23 @@ it('handles not found for check rate estimate status then success', function () 
 
     expect($this->traveler->getWisrOfferId())->toBe('030e25ad-0873-4981-9a72-da2f194e21db');
 });
+
+it('handles rate estimate validation error', function () {
+    Saloon::fake([
+        // Initial request to rate estimate status returns not found
+        MockResponse::make(
+            body: [
+                'wisrApplicationId' => '',
+                'status' => RateEstimateStatus::rateEstimateValidationError()->value,
+                'allowApplication' => false,
+                'description' => '', // Wisr don't (at the time of writing) return a description
+            ],
+            status: Response::HTTP_OK),
+    ]);
+
+    $this->traveler->setWisrApplicationId('unsuccessful-wisr-application-id');
+
+    $this->invokeAction(CheckRateEstimateStatus::class);
+
+    expect($this->traveler->getWisrOfferId())->toBeNull();
+})->throws(RateEstimateException::class, 'Wisr rate estimate request was not successful: `200` - RateEstimateValidationError [Additional context not available]');
