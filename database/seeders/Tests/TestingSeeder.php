@@ -2,7 +2,6 @@
 
 namespace Database\Seeders\Tests;
 
-use App\Enums\Crm;
 use App\Models\Application\Field;
 use App\Models\Application\Group;
 use App\Models\Application\Kind;
@@ -84,7 +83,6 @@ class TestingSeeder extends Seeder
             'slug' => 'testing-group',
             'organisation_id' => $this->organisation->id,
             'can_own_applications' => 1,
-            'crm' => Crm::MyCRM->value,
         ]);
 
         $this->group->themes()->sync([$this->theme->id]);

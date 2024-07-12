@@ -40,7 +40,6 @@ use App\Http\Controllers\Pages\EquifaxController;
 use App\Http\Controllers\Pages\FinancialScorecardController;
 use App\Http\Controllers\Pages\GlassGuidePageController;
 use App\Http\Controllers\Pages\HomePageController;
-use App\Http\Controllers\Pages\IndexPageController;
 use App\Http\Controllers\Pages\IntegrationsPageController;
 use App\Http\Controllers\Pages\MarketplaceController;
 use App\Http\Controllers\Pages\NodifiToolsController;
@@ -117,13 +116,80 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
     )->group(function () {
         // Inertia page routes.
         Route::name('inertia.')->group(function () {
-            Route::get('/', IndexPageController::class)->name('index');
+            // Dashboards.
+            Route::get('/home', HomePageController::class)->name('home');
+            Route::redirect('/', '/home')->name('index');
+            Route::get('/contacts', ContactPageController::class)->name('contacts');
+
+            // Applications.
+            Route::get('credit-paper', CreditPaperController::class)->name('credit-papers');
+            Route::get('credit-paper/create', CreateCreditPaperController::class)->name('credit-paper');
+            Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
+                ->name('scenarios.convert.show')
+                ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+            Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])
+                ->name('scenarios.convert.update')
+                ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+            Route::resource('scenarios', ScenarioController::class)->only([
+                'index',
+                'create',
+                'store',
+            ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
+            Route::resource('tickflick', TickFlickController::class)->only([
+                'index',
+                'store',
+            ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
+
+            Route::get('quotes{path}', [QuoteController::class, 'index'])->name('quotes')->where(['path' => '.*']);
+
+            Route::get('applications/startapp/{quoteSetting:id}', [CreateApplicationController::class, 'convertQuoteSetting'])->name('applications.create.quote-setting');
+            Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
+            Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');
+            Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
+            Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
+            Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
+            Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
+            Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
+            Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
+            Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'edit'])->name('applications.edit');
+            Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
+            Route::get('applications/{application:guid}/roles', [ApplicationController::class, 'roles'])->name('applications.roles');
+            Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
+            Route::get('applications/{application:guid}/expenses', [ApplicationController::class, 'expenses'])->name('applications.expenses');
+            Route::get('applications/{application:guid}/purchases', [ApplicationController::class, 'purchases'])->name('applications.purchases');
+            Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
+            Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
+            Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
+            Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
+            Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
+            Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
+            Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
+            Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
+            Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
+            Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
+            Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
+            Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
+            Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
+            Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
+            Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
+            Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
+            Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
+            Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
+            Route::get('v2/applications/{applciation:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
+
+            Route::get('applications/{application:guid}/sms-widget', SmsWidgetController::class)->name('applications.sms-widget');
 
             // Referral Hubs
             Route::get('referral-hubs{path?}', ReferralHubsController::class)->where('path', '.*')->name('referral-hubs');
 
             // Marketplace
             Route::get('marketplace{path?}', MarketplaceController::class)->where('path', '.*')->name('marketplace');
+
+            // Referrals
+            Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
+
+            // Afx Dashbaord
+            Route::get('dashboard{path?}', DashboardController::class)->where('path', '.*')->name('dashboard');
 
             // Settings.
             Route::name('settings.')->group(function () {
@@ -149,98 +215,26 @@ Route::middleware(['universal', 'tenant', 'web'])->group(function () {
                 Route::delete('settings/user/two-factor-authentication', [TwoFactorPageController::class, 'delete'])->name('user.two-factor-authentication.delete');
             });
 
-            Route::middleware('can:accessAfx')->group(function () {
-                // Referrals
-                Route::get('create-referral{path?}', CreateReferralController::class)->where('path', '.*')->name('create-referral');
+            // Tools.
+            Route::get('tools', NodifiToolsController::class)->name('tools');
+            Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
+            Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
+            Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
+            Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
+            Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
+            Route::get('equifax{path?}', EquifaxController::class)->where('path', '.*')->name('equifax');
+            Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
+            Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
+            Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
+            Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
+            Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
+            Route::get('weighted-average-lease-expiry', WeightedAverageLeaseExpiryController::class)->name('weighted-average-lease-expiry');
 
-                // Afx Dashboard
-                Route::get('dashboard{path?}', DashboardController::class)->where('path', '.*')->name('dashboard');
-            });
-
-            Route::middleware('can:accessNodifi')->group(function () {
-                // Dashboards.
-                Route::get('/home', HomePageController::class)->name('home');
-                Route::get('/contacts', ContactPageController::class)->name('contacts');
-
-                // Applications.
-                Route::get('credit-paper', CreditPaperController::class)->name('credit-papers');
-                Route::get('credit-paper/create', CreateCreditPaperController::class)->name('credit-paper');
-                Route::get('scenarios/{application:guid}/convert', [ScenarioController::class, 'showConvert'])
-                    ->name('scenarios.convert.show')
-                    ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-                Route::put('scenarios/{application:guid}/convert', [ScenarioController::class, 'convert'])
-                    ->name('scenarios.convert.update')
-                    ->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-                Route::resource('scenarios', ScenarioController::class)->only([
-                    'index',
-                    'create',
-                    'store',
-                ])->middleware(EnsureFeaturesAreActive::using(Scenario::class));
-                Route::resource('tickflick', TickFlickController::class)->only([
-                    'index',
-                    'store',
-                ])->middleware(EnsureFeaturesAreActive::using(TickNFlick::class));
-
-                Route::get('quotes{path}', [QuoteController::class, 'index'])->name('quotes')->where(['path' => '.*']);
-
-                Route::get('applications/startapp/{quoteSetting:id}', [CreateApplicationController::class, 'convertQuoteSetting'])->name('applications.create.quote-setting');
-                Route::get('applications/create', [CreateApplicationController::class, 'create'])->name('applications.create');
-                Route::post('applications/create', [CreateApplicationController::class, 'store'])->name('applications.store');
-                Route::get('applications/drafts', [ApplicationController::class, 'drafts'])->name('applications.drafts');
-                Route::get('applications/submissions', [ApplicationController::class, 'submissions'])->name('applications.submissions');
-                Route::get('applications/settled', [ApplicationController::class, 'settled'])->name('applications.settled');
-                Route::get('applications/lost', [ApplicationController::class, 'lost'])->name('applications.lost');
-                Route::get('applications/archived', [ApplicationController::class, 'archived'])->name('applications.archived');
-                Route::get('applications/{application:guid}', [ApplicationController::class, 'show'])->name('applications.show');
-                Route::get('applications/{application:guid}/edit', [ApplicationController::class, 'edit'])->name('applications.edit');
-                Route::get('applications/{application:guid}/people', [ApplicationController::class, 'people'])->name('applications.people');
-                Route::get('applications/{application:guid}/roles', [ApplicationController::class, 'roles'])->name('applications.roles');
-                Route::get('applications/{application:guid}/assets', [ApplicationController::class, 'assets'])->name('applications.assets');
-                Route::get('applications/{application:guid}/expenses', [ApplicationController::class, 'expenses'])->name('applications.expenses');
-                Route::get('applications/{application:guid}/purchases', [ApplicationController::class, 'purchases'])->name('applications.purchases');
-                Route::get('applications/{application:guid}/references', [ApplicationController::class, 'references'])->name('applications.references');
-                Route::get('applications/{application:guid}/services', [ApplicationController::class, 'services'])->name('applications.services');
-                Route::get('applications/{application:guid}/loan-details', [ApplicationController::class, 'loanDetails'])->name('applications.loan-details');
-                Route::get('applications/{application:guid}/documents', [ApplicationController::class, 'documents'])->name('applications.documents');
-                Route::post('applications/{application:guid}/clone', CloneApplicationController::class)->name('applications.clone');
-                Route::post('applications/{application:guid}/archive', ArchiveApplicationController::class)->name('applications.archive');
-                Route::post('applications/{application:guid}/unarchive', UnarchiveApplicationController::class)->name('applications.unarchive');
-                Route::get('applications/{application:guid}/print', PrintApplicationController::class)->name('applications.print');
-                Route::get('applications/{application:guid}/files', ApplicationFilesController::class)->name('applications.files');
-                Route::put('applications/{application:guid}/invite', InviteApplicantController::class)->name('applications.invite');
-                Route::put('applications/{application:guid}/submit', SubmitApplicationController::class)->name('applications.submit');
-                Route::get('applications/{application:guid}/withdraw', [WithdrawApplicationController::class, 'show'])->name('applications.withdraw.show');
-                Route::post('applications/{application:guid}/withdraw', WithdrawApplicationController::class)->name('applications.withdraw');
-                Route::post('applications/{application:guid}/close', CloseApplicationController::class)->name('applications.close');
-                Route::post('applications/{application:guid}/status-stage', StatusStageController::class)->name('applications.statusstage');
-                Route::post('applications/{application:guid}/loan-specific-details', LoanSpecificDetailsController::class)->name('applications.loanspecificdetails');
-                Route::get('applications/{application:guid}/tax-invoice-request', [ApplicationController::class, 'taxInvoiceRequest'])->name('applications.tax-invoice-request');
-                Route::get('applications/{application:guid}/brokerage-and-origination-invoice', [ApplicationController::class, 'brokerageAndOriginationInvoice'])->name('applications.brokerage-and-origination-invoice');
-                Route::get('v2/applications/{applciation:guid}{path?}', ApplicationFlowController::class)->where('path', '.*')->name('applications.v2.show');
-
-                Route::get('applications/{application:guid}/sms-widget', SmsWidgetController::class)->name('applications.sms-widget');
-
-                // Tools.
-                Route::get('tools', NodifiToolsController::class)->name('tools');
-                Route::get('glass-guide', GlassGuidePageController::class)->name('glass-guide');
-                Route::get('abn-lookup', AbnLookupController::class)->name('abn-lookup');
-                Route::get('broker-hub{path}', BrokerHubController::class)->where('path', '.*')->name('broker-hub');
-                Route::get('servicing-calculator', [ServicingCalculatorController::class, 'index'])->name('servicing-calculator.index');
-                Route::get('simplekyc{path?}', SimpleKycController::class)->where('path', '.*')->name('simplekyc');
-                Route::get('equifax{path?}', EquifaxController::class)->where('path', '.*')->name('equifax');
-                Route::get('ytd-pay-calculator', YTDPayCalculatorController::class)->name('ytd-pay-calculator');
-                Route::get('bas-calculator', BasCalculatorController::class)->name('bas-calculator');
-                Route::get('statement-of-position', StatementOfPositionController::class)->name('statement-of-position');
-                Route::get('financial-scorecard', FinancialScorecardController::class)->name('financial-scorecard');
-                Route::get('property-development-funding-worksheet', PropertyDevelopmentFundingWorksheetController::class)->name('property-development-funding-worksheet');
-                Route::get('weighted-average-lease-expiry', WeightedAverageLeaseExpiryController::class)->name('weighted-average-lease-expiry');
-
-                // Download documents.
-                Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
-                    ->name('brokerage-and-origination-invoice.download');
-                Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
-                    ->name('brokerage-and-origination-invoice.preview');
-            });
+            // Download documents.
+            Route::get('brokerage-and-origination-invoice/download', BrokerageAndOriginationFeeInvoice\DownloadDocumentController::class)
+                ->name('brokerage-and-origination-invoice.download');
+            Route::get('brokerage-and-origination-invoice/preview', BrokerageAndOriginationFeeInvoice\PreviewDocumentController::class)
+                ->name('brokerage-and-origination-invoice.preview');
         });
 
         // Sanctum API routes.

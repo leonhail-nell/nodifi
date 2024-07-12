@@ -20,18 +20,6 @@ it('should redirect to login if unauthenticated', function () {
         ->assertRedirect(route('login'));
 });
 
-it('should show an error if the Nodifi user default group is set to null', function () {
-    $this->resolveActor('admin')->defaultGroup()->update(['crm' => null]);
-
-    $this
-        ->post(route('login'), [
-            'email' => 'testing.admin@nodifi.com.au',
-            'password' => 'secret',
-        ])
-        ->assertSessionHas('errors')
-        ->assertRedirect(route('inertia.index'));
-});
-
 it('should redirect to home after successful login', function () {
     $this
         ->post(route('login'), [
@@ -89,32 +77,4 @@ it('should fail on unsuccessful passport token login', function () {
         ])
         ->assertSessionHas('errors')
         ->assertRedirect(route('inertia.index'));
-});
-
-describe(('Asset Finance Exchange Authentication'), function () {
-    beforeEach(function () {
-        config(['app.afx_domains' => ['nodifi.testing.localhost']]);
-    });
-
-    it('should show an error if the users default group crm is set', function () {
-        $this
-            ->post(route('login'), [
-                'email' => 'testing.admin@nodifi.com.au',
-                'password' => 'secret',
-            ])
-            ->assertSessionHas('errors')
-            ->assertRedirect(route('inertia.index'));
-    });
-
-    it('should redirect to dashboard after successful login', function () {
-        $this->resolveActor('admin')->defaultGroup()->update(['crm' => null]);
-
-        $this
-            ->post(route('login'), [
-                'email' => 'testing.admin@nodifi.com.au',
-                'password' => 'secret',
-            ])
-            ->assertSessionMissing('errors')
-            ->assertRedirect(route('inertia.index'));
-    });
 });

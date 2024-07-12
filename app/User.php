@@ -478,9 +478,4 @@ class User extends Authenticatable implements LodataReadonly
     {
         return $this->isTwoFactorEnabled() && boolval($this->two_factor_confirmed);
     }
-
-    public function isAfxUser(): bool
-    {
-        return filled($this->defaultGroup) && is_null($this->defaultGroup->crm);
-    }
 }

@@ -22,7 +22,6 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
-    $this->actor->defaultGroup()->update(['crm' => null]);
 
     $this->referralHub = ReferralHub::factory()
         ->for($this->group = $this->actor->defaultGroup)

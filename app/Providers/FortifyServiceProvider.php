@@ -53,9 +53,8 @@ class FortifyServiceProvider extends ServiceProvider
                 ->first();
 
             if (
-                $user
-                && Hash::check($request->password, $user->password)
-                && $this->checkPortalAccess($user)
+                $user &&
+                Hash::check($request->password, $user->password)
             ) {
                 return $user;
             }
@@ -104,10 +103,5 @@ class FortifyServiceProvider extends ServiceProvider
                     ]);
             });
         }
-    }
-
-    private function checkPortalAccess(User $user): bool
-    {
-        return $user->isAfxUser() && isAfx() || ! $user->isAfxUser() && isNodifi();
     }
 }

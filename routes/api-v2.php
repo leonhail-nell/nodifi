@@ -72,8 +72,8 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
-use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
 use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
+use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
@@ -115,7 +115,7 @@ Route::middleware([
             Route::get('/autocomplete', AutocompleteController::class)->name('autocomplete');
         });
 
-        Route::prefix('applications')->middleware([AuthorizeApplicationForms::class, 'can:accessNodifi'])->name('applications.')->group(function () {
+        Route::prefix('applications')->middleware(AuthorizeApplicationForms::class)->name('applications.')->group(function () {
             Route::get('/', GetApplicationsController::class)->name('index');
             Route::get('{application:guid}', GetApplicationController::class)->name('show');
             Route::post('/', CreateApplicationController::class)->name('store');
@@ -283,7 +283,7 @@ Route::middleware([
             });
         });
 
-        Route::prefix('calculators')->name('calculators.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('calculators')->name('calculators.')->group(function () {
             Route::post('ytd-wage', CalculateYearToDateWageController::class)
                 ->name('ytd-wage');
             Route::post('business-activity-statement', CalculateBasController::class)
@@ -308,7 +308,7 @@ Route::middleware([
                 ->name('weighted-average-lease-expiry.download');
         });
 
-        Route::prefix('documents')->name('documents.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('documents')->name('documents.')->group(function () {
             Route::get('/', ListDocumentsController::class)->name('index');
             Route::get('lenders', GetLendersController::class)->name('lenders');
 
@@ -319,7 +319,7 @@ Route::middleware([
                 ->name('brokerage-and-origination-invoice.suggested-target');
         });
 
-        Route::prefix('equifax')->name('equifax-reports.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('equifax')->name('equifax-reports.')->group(function () {
             Route::get('products', GetEquifaxProductController::class)->name('products.index');
 
             Route::middleware(EnsureFeaturesAreActive::using(Equifax::class))->group(function () {
@@ -336,7 +336,7 @@ Route::middleware([
             });
         });
 
-        Route::prefix('glass-guide')->name('glass-guide.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('glass-guide')->name('glass-guide.')->group(function () {
             Route::get('/years', [GlassGuideController::class, 'years'])->name('years');
             Route::get('/manufacturers', [GlassGuideController::class, 'manufacturers'])->name('manufacturers');
             Route::get('/models', [GlassGuideController::class, 'models'])->name('models');
@@ -346,7 +346,7 @@ Route::middleware([
             Route::get('/kilometer-adjustment', [GlassGuideController::class, 'kilometerAdjustment'])->name('kilometer-adjustment');
         });
 
-        Route::prefix('kyc')->name('kyc.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('kyc')->name('kyc.')->group(function () {
             Route::post('/search', KycSearchController::class)->name('search');
 
             Route::get('/', [KycLookupController::class, 'index'])->name('lookups.index');
@@ -355,7 +355,7 @@ Route::middleware([
             Route::get('/{lookup}', [KycLookupController::class, 'show'])->name('lookups.show');
         });
 
-        Route::prefix('lender-resources')->name('lender-resources.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('lender-resources')->name('lender-resources.')->group(function () {
             Route::get('box-token', LenderResourceFilesController::class)->name('box-token');
 
             Route::middleware('feature:broker_bible')->prefix('broker-bible')->group(function () {
@@ -363,7 +363,7 @@ Route::middleware([
             });
         });
 
-        Route::prefix('quotes')->name('quotes.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('quotes')->name('quotes.')->group(function () {
             Route::get('/', [QuotesController::class, 'index'])->name('index');
             Route::post('/', [QuotesController::class, 'store'])->name('store');
             Route::post('/run', [QuotesController::class, 'run'])->name('run');
@@ -391,7 +391,7 @@ Route::middleware([
             Route::get('/{referralHub}', GetReferralHubController::class)->name('show');
         });
 
-        Route::prefix('partner-portal')->name('partner-portal.')->middleware('can:accessAfx')->group(function () {
+        Route::prefix('partner-portal')->name('partner-portal.')->group(function () {
             Route::prefix('/referrals')->name('referrals.')->group(function () {
                 Route::post('/', CreateReferralController::class)->name('store');
                 Route::get('/', ListReferralsController::class)->name('index');
@@ -400,7 +400,7 @@ Route::middleware([
             });
         });
 
-        Route::prefix('securities')->name('securities.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('securities')->name('securities.')->group(function () {
             Route::get('{application:guid}', SecuritiesController::class)->name('securities');
             Route::get('{application:guid}/{security}', [SecuritiesController::class, 'edit'])->name('edit');
         });
@@ -412,7 +412,7 @@ Route::middleware([
             Route::get('default-group', DefaultGroupUsersController::class)->name('default-group');
         });
 
-        Route::prefix('account-settings')->name('account.settings.')->middleware('can:accessNodifi')->group(function () {
+        Route::prefix('account-settings')->name('account.settings.')->group(function () {
             Route::middleware(EnsureFeaturesAreActive::using(Integration::class))->prefix('integrations')->name('integrations.')->group(function () {
                 Route::get('/', AccountSettings\GetUserConnectorsController::class)->name('index');
                 Route::post('/add-connector', AccountSettings\AddUserConnectorController::class)->name('store');
