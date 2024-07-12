@@ -223,6 +223,52 @@ describe(CreateReferralController::class, function () {
         Event::assertDispatched(LeadCreated::class);
     });
 
+    it('will handle a request when the employer name is null', function () {
+        Event::fake([
+            ApplicationCreated::class,
+            LeadCreated::class,
+        ]);
+
+        postJson(
+            route('api.v2.partner-portal.referrals.store'),
+            [
+                'referralHubId' => $this->referralHub->id,
+                'isForBusiness' => false,
+                'loanAmount' => 12_000,
+                'loanPurpose' => Purchase::motorbikeRoadRegistered()->value,
+                'firstName' => 'John',
+                'lastName' => 'Doe',
+                'mobileNumber' => '0412345678',
+                'otherContactNumber' => '0882345678',
+                'email' => 'john@doe.com',
+                'submissionNotes' => 'This is a test note',
+                'hasClientsConsent' => true,
+                'employerName' => null,
+            ],
+            $this->authenticateAs($this->actor)
+        )
+            ->assertCreated()
+            ->tap(fn (TestResponse $response) => expect($response)
+                ->toHaveDataStructure(ReferralData::class)
+                ->and($response->json())
+                ->submittedTo->id->toBe($this->referralHub->id)
+                ->submittedBy->id->toBe($this->actor->id)
+                ->client->mobile->toBe('0412345678')
+                ->client->phone->toBe('0882345678')
+                ->client->fullName->toBe('John Doe')
+                ->proposedLoanAmount->currency->toBe(Money::make(12_000)->toDollars())
+                ->status->toBe(ApplicationStatus::draft()->value)
+                ->notes->toBe('This is a test note')
+                ->referralType->toBe(ReferralType::TickFlick->value)
+                ->security->toBe(Purchase::motorbikeRoadRegistered()->label)
+                ->employerName->toBe('')
+                ->isForBusiness->toBeFalse()
+            );
+
+        Event::assertDispatched(ApplicationCreated::class);
+        Event::assertDispatched(LeadCreated::class);
+    });
+
     it('enforces the flag for a clients consent', function () {
         postJson(
             route('api.v2.partner-portal.referrals.store'),

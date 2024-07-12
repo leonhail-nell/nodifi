@@ -66,11 +66,16 @@ class TickFlickData extends Data
             $request->boolean('isNovatedLease') => LoanType::novatedLease(),
             default => LoanType::unsecured(),
         };
+        $currentUser = $request->user();
 
         return new static(
-            groupId: $referralHub->group->id,
-            ownerId: $referralHub->group->principals()->first()->id,
-            referredById: $request->user()->id,
+            groupId: $referralHub->supports_co_pilot
+                ? $currentUser->default_group_id
+                : $referralHub->group->id,
+            ownerId: $referralHub->supports_co_pilot
+                ? $currentUser->id
+                : $referralHub->group->principals()->first()->id,
+            referredById: $currentUser->id,
             isForBusinessPurposes: $isForBusiness,
             loanAmount: Money::makeWhen($request->input('loanAmount')),
             applicationType: $isForBusiness
@@ -86,7 +91,7 @@ class TickFlickData extends Data
             clientEmail: $request->input('email'),
             clientMobile: $request->input('mobileNumber'),
             clientOtherPhone: $request->input('otherContactNumber'),
-            employerName: $request->input('employerName', ''),
+            employerName: $request->input('employerName') ?? '',
             clientPermissionGiven: $request->boolean('hasClientsConsent'),
             purchase: filled($request->input('loanPurpose'))
                 ? Purchase::from($request->input('loanPurpose'))
