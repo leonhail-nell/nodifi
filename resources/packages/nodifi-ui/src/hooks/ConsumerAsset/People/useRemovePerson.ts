@@ -17,6 +17,7 @@ export const useRemovePerson = () => {
       queryClient.invalidateQueries({ queryKey: ['useApplicants'] });
       queryClient.invalidateQueries({ queryKey: ['usePerson'] });
       queryClient.invalidateQueries({ queryKey: ['useOrphanedPeople'] });
+      queryClient.resetQueries({ queryKey: ['usePeople'] });
     },
   });
 };

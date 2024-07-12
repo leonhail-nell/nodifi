@@ -8,7 +8,7 @@ import {
   PageTitleProps,
 } from '@/components';
 import { usePeople } from '@/hooks';
-import { Add, PeopleOutlined, PersonOutlined, Print } from '@mui/icons-material';
+import { Add, PeopleOutlined, PersonOutlined } from '@mui/icons-material';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, Outlet, useNavigate, useParams } from 'react-router-dom';
@@ -22,12 +22,6 @@ export const AssetsAndLiabilitiesLayout = () => {
 
   const pageActions = useMemo((): PageTitleProps['actions'] => {
     return [
-      {
-        label: 'Print',
-        onClick: () => console.log('Please print'),
-        icon: Print,
-        variant: 'light',
-      },
       {
         label: 'Add',
         onClick: () => {
@@ -63,7 +57,7 @@ export const AssetsAndLiabilitiesLayout = () => {
         <PageTitle title="Assets & Liabilities" actions={pageActions} />
       </PageHeader>
 
-      <Stack flexGrow={1} spacing={3}>
+      <Stack spacing={3}>
         <Stack
           direction={'row'}
           justifyContent={'space-between'}
@@ -101,7 +95,7 @@ export const AssetsAndLiabilitiesLayout = () => {
                     <PersonOutlined />
 
                     <Stack alignItems={'self-start'} width={'100%'}>
-                      <Typography align={'left'} variant={'body2'} width={'100%'} noWrap>
+                      <Typography align={'left'} variant={'body2'} width={'100%'} noWrap textTransform={'capitalize'}>
                         {person.name}
                       </Typography>
                       {person.kind && (
@@ -121,7 +115,7 @@ export const AssetsAndLiabilitiesLayout = () => {
         </Stack>
       </Stack>
 
-      <PageContent>
+      <PageContent flexGrow={1}>
         <Outlet />
       </PageContent>
 

@@ -9,8 +9,8 @@ import {
   IdInformation,
   PageActions,
   PageContent,
-  PageLoader,
   PeopleDetails,
+  UnsavedChangesDialog,
 } from '@/components';
 import { IdInformationDefaultValues, Modal } from '@/constants';
 import {
@@ -32,7 +32,7 @@ import { Box, Button, Stack } from '@mui/material';
 import { grey } from '@mui/material/colors';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate, useParams, useRevalidator } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 interface PeopleActionsProps {
   onClickRemoveFromApplication: () => void;
@@ -94,11 +94,13 @@ export const PeopleIndex = () => {
   const { application, person: personId } = useParams();
   const person = usePerson(application, personId, { useErrorBoundary: true });
   const addresses = usePersonAddresses(application, personId);
-  const { mutate: updatePerson } = useUpdatePerson();
+  const { mutate: updatePerson } = useUpdatePerson({
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved people details' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save people details' }),
+  });
   const { mutate: changePersonRole } = useChangePersonRole();
   const { mutate: deleteAddress } = useDeleteAddress();
   const { addNotification } = useNotifications();
-  const revalidator = useRevalidator();
   const navigate = useNavigate();
   const applicants = useApplicants(application);
   const { mutate: removePerson } = useRemovePerson();
@@ -151,7 +153,11 @@ export const PeopleIndex = () => {
     mode: 'onBlur',
     resolver: zodResolver(editPersonDetailsSchema),
   });
-  const { handleSubmit, getValues } = methods;
+  const {
+    handleSubmit,
+    getValues,
+    formState: { isDirty, isValid },
+  } = methods;
 
   const handleOpenEditAddress = (id?: string | null) => {
     setEditAddressId(id ?? undefined);
@@ -210,16 +216,25 @@ export const PeopleIndex = () => {
         },
         {
           onSuccess: () => navigate('../../income'),
-          onError: () => {
-            addNotification({
-              title: 'Person details failed to update',
-              severity: 'error',
-            });
-          },
         }
       );
     })();
-  }, [addNotification, application, getIdInformation, handleSubmit, navigate, personId, updatePerson]);
+  }, [application, getIdInformation, handleSubmit, navigate, personId, updatePerson]);
+
+  const handleUpdateOnNavigation = useCallback(() => {
+    if (!isDirty) return;
+
+    handleSubmit((data) => {
+      updatePerson({
+        application,
+        person: personId,
+        data: {
+          ...data,
+          idInformation: getIdInformation(),
+        },
+      });
+    })();
+  }, [application, getIdInformation, handleSubmit, isDirty, personId, updatePerson]);
 
   const handleChangeToApplicant = useCallback(() => {
     if (application && personId) {
@@ -228,13 +243,12 @@ export const PeopleIndex = () => {
         {
           onSuccess: () => {
             addNotification({ title: 'Successfully changed to applicant', severity: 'success' });
-            revalidator.revalidate();
           },
           onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
         }
       );
     }
-  }, [addNotification, application, changePersonRole, personId, revalidator]);
+  }, [addNotification, application, changePersonRole, personId]);
 
   const handleRemoveFromApplication = useCallback(() => {
     if (application && personId) {
@@ -255,13 +269,12 @@ export const PeopleIndex = () => {
         {
           onSuccess: () => {
             addNotification({ title: 'Successfully changed to non borrowing spouse', severity: 'success' });
-            revalidator.revalidate();
           },
           onError: () => addNotification({ title: 'Failed to change person role', severity: 'error' }),
         }
       );
     }
-  }, [addNotification, application, changePersonRole, personId, revalidator]);
+  }, [addNotification, application, changePersonRole, personId]);
 
   const hasCurrentAddress = !!addresses.data?.find((address) => address.type === 'Current');
 
@@ -280,8 +293,8 @@ export const PeopleIndex = () => {
 
   return (
     <>
-      <PageContent>
-        <PageLoader isLoading={person.isLoading} />
+      <PageContent isLoading={person.isFetching}>
+        <UnsavedChangesDialog shouldBlock={!isValid} onNavigate={handleUpdateOnNavigation} />
 
         <FormProvider {...methods}>
           <Stack spacing={1}>

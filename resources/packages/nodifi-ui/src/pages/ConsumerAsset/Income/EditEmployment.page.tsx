@@ -156,7 +156,7 @@ export const EditEmployment = () => {
               navigate('../..');
             },
             onError: () => {
-              addNotification({ title: 'Failed to add employment', severity: 'error' });
+              addNotification({ title: 'Failed to add employment history', severity: 'error' });
             },
           }
         );
@@ -176,7 +176,7 @@ export const EditEmployment = () => {
           navigate('../..');
         },
         onError: () => {
-          addNotification({ title: 'Failed to delete income', severity: 'error' });
+          addNotification({ title: 'Failed to delete employment history', severity: 'error' });
         },
       }
     );

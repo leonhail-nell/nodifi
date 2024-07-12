@@ -17,6 +17,7 @@ use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 class IndexApplicantData extends Data
 {
     public function __construct(
+        public string $id,
         public string $name,
         public IndexTotalsData $totals,
         public IndexGroupedRowData $property,
@@ -43,6 +44,7 @@ class IndexApplicantData extends Data
 
         return new self(
             name: 'Household',
+            id: 'household',
             totals: IndexTotalsData::fromHousehold($primaryPerson, $secondaryPerson),
             property: self::group($assets, AssetKindsMap::property()),
             vehicles: self::group($assets, AssetKindsMap::vehicles()),
@@ -63,6 +65,7 @@ class IndexApplicantData extends Data
 
         return new self(
             name: $person->display_name,
+            id: $person->id,
             kind: KindData::tryFrom($person->parentParts->first()?->kind),
             totals: IndexTotalsData::fromPerson($person),
             property: self::group($person->assets, AssetKindsMap::property()),

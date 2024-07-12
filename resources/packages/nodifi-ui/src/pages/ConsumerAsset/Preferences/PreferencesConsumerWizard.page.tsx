@@ -48,8 +48,8 @@ export const PreferencesConsumerWizard = () => {
   const preferences = usePreferencesAndPriorities(application);
   const { data: applicationData, isSuccess: isApplicationSuccess } = useApplication(application || '');
   const { mutate: editPreferences, isLoading: editPreferencesIsLoading } = useEditPreferencesAndPriorities({
-    onSuccess: () => addNotification({ severity: 'success', title: 'Saved preferences and priorities.' }),
-    onError: () => addNotification({ severity: 'error', title: 'Failed to save preferences and priorities.' }),
+    onSuccess: () => addNotification({ severity: 'success', title: 'Saved preferences and priorities' }),
+    onError: () => addNotification({ severity: 'error', title: 'Failed to save preferences and priorities' }),
   });
 
   const methods = useForm<EditPreferencesAndPrioritiesFormSchemaType>({
@@ -76,7 +76,7 @@ export const PreferencesConsumerWizard = () => {
     ...(preferences.isSuccess && { values: preferences.data }),
   });
   const {
-    formState: { isValid },
+    formState: { isValid, isDirty },
   } = methods;
 
   const stepper = useStepper<PreferencesWizardStepper>({
@@ -127,8 +127,10 @@ export const PreferencesConsumerWizard = () => {
   }, [handlePreferencesNext, navigate, stepper]);
 
   const handleSaveOnNavigate = useCallback(async () => {
+    if (!isDirty) return;
+
     handlePreferencesNext(stepper.current.step);
-  }, [handlePreferencesNext, stepper]);
+  }, [handlePreferencesNext, isDirty, stepper]);
 
   if (!isApplicationSuccess) {
     return <PageLoader isLoading={true} />;

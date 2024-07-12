@@ -1,7 +1,7 @@
 import { KeyValue, LayoutGrid } from '@/components';
 
 type SelfEmployedRowProps = {
-  gstRegistered?: string;
+  gstRegistered?: string | null;
   natureOfBusiness?: string;
 };
 

@@ -7,7 +7,7 @@ type OtherBenefitsRowProps = {
 export const OtherBenefitsRow = ({ description }: OtherBenefitsRowProps) => {
   return (
     <LayoutGrid breakPoints={{ sm: 12 }}>
-      <KeyValue keyText={'Other Benefit Description / Additional Comments'} valueText={description} />
+      <KeyValue keyText={'Other Benefit Description'} valueText={description} />
     </LayoutGrid>
   );
 };

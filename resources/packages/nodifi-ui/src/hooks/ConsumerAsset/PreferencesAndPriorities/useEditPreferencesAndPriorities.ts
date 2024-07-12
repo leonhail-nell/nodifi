@@ -39,7 +39,7 @@ export const useEditPreferencesAndPriorities = ({ onSuccess, onError }: useEditP
       }),
     onSuccess: () => {
       onSuccess?.();
-      queryClient.invalidateQueries(['usePreferencesAndPriorities']);
+      queryClient.resetQueries(['usePreferencesAndPriorities']);
     },
     onError: () => onError?.(),
   });

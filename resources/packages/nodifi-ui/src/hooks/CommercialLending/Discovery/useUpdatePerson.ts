@@ -2,7 +2,12 @@ import { useHttpClientContext } from '@/providers';
 import { EditPersonDetailsSchemaType } from '@/schemas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useUpdatePerson = () => {
+type useUpdatePerson = {
+  onSuccess?: () => void;
+  onError?: () => void;
+};
+
+export const useUpdatePerson = ({ onSuccess, onError }: useUpdatePerson = {}) => {
   const { client } = useHttpClientContext();
   const queryClient = useQueryClient();
 
@@ -23,9 +28,11 @@ export const useUpdatePerson = () => {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['useRoleTree'] });
       queryClient.invalidateQueries({ queryKey: ['usePeople'] });
-      queryClient.invalidateQueries({ queryKey: ['usePerson', data.id] });
+      queryClient.resetQueries({ queryKey: ['usePerson'] });
       queryClient.invalidateQueries({ queryKey: ['useApplicationApplicants', data.applicationGuid] });
       queryClient.invalidateQueries({ queryKey: ['useApplicants', data.applicationGuid] });
+      onSuccess?.();
     },
+    onError: () => onError?.(),
   });
 };

@@ -17,6 +17,7 @@ import {
 } from '@/types/enums';
 import { itemDoesNotExist, itemExists } from '@/utils';
 import { Stack } from '@mui/material';
+import { AdditionalCommentsRow } from './AdditionalCommentsRow.component';
 
 type IncomeTableCardProps = {
   row: App.ApplicationForms.Incomes.Data.Responses.IncomeData;
@@ -39,9 +40,9 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
         <IncomeSituationRow
           kind={kind}
           incomeSituation={row.situation}
-          startDate={row.startDate || ''}
-          endDate={row.endDate || ''}
-          time={'TIME-UNSET'}
+          startDate={row.startDate}
+          endDate={row.endDate}
+          time={row.duration}
           noIncomeReason={row.noIncomeReason}
           employmentStatus={row.employmentStatus}
           jobTitle={row.jobTitle}
@@ -66,7 +67,7 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
       )}
 
       {itemExists([NodifiEnumKindsIncome.SelfEmployed], kind) && (
-        <SelfEmployedRow gstRegistered={row.gstRegisteredDate || ''} natureOfBusiness={row.natureOfBusiness} />
+        <SelfEmployedRow gstRegistered={row.gstRegisteredDate} natureOfBusiness={row.natureOfBusiness} />
       )}
 
       {itemExists([NodifiEnumKindsIncome.RentalIncome], kind) && (
@@ -80,35 +81,49 @@ export const IncomeTableDetails = ({ kind, situation, row }: IncomeTableCardProp
             NodifiEnumKindsIncome.BusinessIncome,
             NodifiEnumKindsIncome.NoIncome,
             NodifiEnumKindsIncome.CompanyDirector,
+            NodifiEnumKindsIncome.PAYGEmployment,
           ],
           kind
-        ) && <IncomeAmountAndPeriodRow amount={row.amount?.currency} period={row.period} />}
+        ) && <IncomeAmountAndPeriodRow amount={row.amount?.currency} period={row.period} kind={kind} />}
 
       {itemExists([NodifiEnumKindsIncome.OtherBenefits], kind) && (
-        <OtherBenefitsRow description={row.otherBenefitDescritpion} />
+        <OtherBenefitsRow description={row.otherBenefitDescritpion || row.additionalComments} />
       )}
 
-      {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) && <OnProbationRow onProbation={row.isOnProbation} />}
+      {itemExists(
+        [
+          NodifiEnumKindsIncome.OtherInvestment,
+          NodifiEnumKindsIncome.IncomeProtectionPayment,
+          NodifiEnumKindsIncome.OtherIncome,
+          NodifiEnumKindsIncome.WorkersCompensation,
+          NodifiEnumKindsIncome.NoIncome,
+        ],
+        kind
+      ) && <AdditionalCommentsRow additionalComments={row.additionalComments} />}
+
+      {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) &&
+        situation === NodifiEnumValuesIncomeSituation.Current && <OnProbationRow onProbation={row.isOnProbation} />}
 
       {itemExists([NodifiEnumKindsIncome.PAYGEmployment, NodifiEnumKindsIncome.SelfEmployed], kind) &&
         situation === NodifiEnumValuesIncomeSituation.Current && (
           <BaseSalaryWageDetailsRow
             kind={kind}
-            netStandardPay={'UNSET NET STANDARD PAY'}
+            netStandardPay={row.monthlyAmount?.currency}
             incomePeriod={row.period}
             grossAnnualIncome={row.grossAnnualIncome?.currency}
             netMonthlyAmount={row.monthlyAmount?.currency}
           />
         )}
 
-      {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) && NodifiEnumValuesIncomeSituation.Current && (
-        <AdditionalPackageRow
-          overtimePay={row.netMonthlyOvertimePay?.currency}
-          bonus={row.netMonthlyBonuses?.currency}
-          commission={row.netMonthlyComission?.currency}
-          workAllowance={row.netMonthlyWorkAllowance?.currency}
-        />
-      )}
+      {itemExists([NodifiEnumKindsIncome.PAYGEmployment], kind) &&
+        situation === NodifiEnumValuesIncomeSituation.Current && (
+          <AdditionalPackageRow
+            overtimePay={row.netMonthlyOvertimePay?.currency}
+            bonus={row.netMonthlyBonuses?.currency}
+            commission={row.netMonthlyComission?.currency}
+            workAllowance={row.netMonthlyWorkAllowance?.currency}
+          />
+        )}
     </Stack>
   );
 };

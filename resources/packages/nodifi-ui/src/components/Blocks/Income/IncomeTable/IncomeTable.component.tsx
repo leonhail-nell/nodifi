@@ -1,6 +1,6 @@
 import { IncomeTableRow, StyledTableRow } from '@/components';
 import { NodifiEnumValuesIncomeSituation, TypeOfNodifiEnumValuesIncomeSituation } from '@/types/enums';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { Table, TableBody, TableCell, TableContainer, TableHead, Typography } from '@mui/material';
 
 type IncomeTableProps = {
   data?: App.ApplicationForms.Incomes.Data.Responses.IncomeData[];
@@ -13,8 +13,8 @@ export const IncomeTable = ({ onClick, situation, data = [] }: IncomeTableProps)
     <TableContainer>
       <Table>
         <TableHead>
-          <TableRow>
-            <TableCell>Income Type</TableCell>
+          <StyledTableRow noCursor>
+            <TableCell width={200}>Income Type</TableCell>
             <TableCell></TableCell>
             <TableCell>Start Date</TableCell>
             {situation === NodifiEnumValuesIncomeSituation.Previous && <TableCell>End Date</TableCell>}
@@ -23,7 +23,7 @@ export const IncomeTable = ({ onClick, situation, data = [] }: IncomeTableProps)
               <TableCell align={'right'}>Net Monthly</TableCell>
             )}
             <TableCell width={60}></TableCell>
-          </TableRow>
+          </StyledTableRow>
         </TableHead>
         <TableBody>
           {data.length ? (

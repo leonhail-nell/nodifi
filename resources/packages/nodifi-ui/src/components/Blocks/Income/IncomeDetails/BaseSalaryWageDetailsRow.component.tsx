@@ -1,6 +1,6 @@
 import { KeyValue, LayoutGrid } from '@/components';
 import { NodifiEnumKindsIncome } from '@/types/enums';
-import { itemExists } from '@/utils';
+import { itemDoesNotExist, itemExists } from '@/utils';
 import { Stack, Typography } from '@mui/material';
 
 export type BaseSalaryWageDetailsRowProps = {
@@ -27,7 +27,9 @@ export const BaseSalaryWageDetailsRow = ({
           <KeyValue keyText={'Net Standard Pay'} valueText={netStandardPay} />
         )}
 
-        <KeyValue keyText={'Income Period'} valueText={incomePeriod} />
+        {itemDoesNotExist([NodifiEnumKindsIncome.SelfEmployed], kind) && (
+          <KeyValue keyText={'Income Period'} valueText={incomePeriod} />
+        )}
 
         <KeyValue keyText={'Gross Annual Income'} valueText={grossAnnualIncome} />
 

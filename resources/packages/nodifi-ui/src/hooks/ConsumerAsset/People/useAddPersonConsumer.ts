@@ -23,8 +23,9 @@ export const useAddPersonConsumer = () => {
       );
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['usePerson'] });
-      queryClient.invalidateQueries({ queryKey: ['useApplicants'] });
+      queryClient.resetQueries({ queryKey: ['usePerson'] });
+      queryClient.resetQueries({ queryKey: ['usePeople'] });
+      queryClient.resetQueries({ queryKey: ['useApplicants'] });
     },
   });
 };

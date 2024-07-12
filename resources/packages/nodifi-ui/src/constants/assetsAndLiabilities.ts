@@ -1281,3 +1281,49 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
     ],
   },
 ];
+
+export type ColumnConfig = {
+  name: string;
+  width: number;
+  align: 'left' | 'center' | 'right';
+};
+
+export type KeyOfAssetsAndLiabilitiesTableColumnConfig = keyof typeof AssetsAndLiabilitiesTableColumnConfig;
+
+export const AssetsAndLiabilitiesTableColumnConfig = {
+  Details: {
+    name: 'Details',
+    width: 275,
+    align: 'left',
+  },
+  Owners: {
+    name: 'Owners',
+    width: 100,
+    align: 'left',
+  },
+  AssetValue: {
+    name: 'Asset Value',
+    width: 105,
+    align: 'right',
+  },
+  Borrowed: {
+    name: 'Borrowed',
+    width: 105,
+    align: 'right',
+  },
+  Owing: {
+    name: 'Owing',
+    width: 105,
+    align: 'right',
+  },
+  Expenses: {
+    name: 'Expense /month',
+    width: 105,
+    align: 'right',
+  },
+  Actions: {
+    name: '',
+    width: 50,
+    align: 'center',
+  },
+} as const;

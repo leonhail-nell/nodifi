@@ -38,7 +38,7 @@ const IncomeTypeContent = memo(({ data }: { data: App.ApplicationForms.Incomes.D
       return (
         <Stack>
           <Typography>{data.kind.name}</Typography>
-          <Typography>{data.businessName}</Typography>
+          <Typography noWrap>{data.businessName}</Typography>
         </Stack>
       );
     default:
@@ -48,30 +48,24 @@ const IncomeTypeContent = memo(({ data }: { data: App.ApplicationForms.Incomes.D
 
 const MetaContent = memo(({ data }: { data: App.ApplicationForms.Incomes.Data.Responses.IncomeData }) => {
   switch (data.kind?.id) {
-    case NodifiEnumKindsIncome.DisabilitySupportPension:
-    case NodifiEnumKindsIncome.OtherBenefits:
-    case NodifiEnumKindsIncome.NoIncome:
-    case NodifiEnumKindsIncome.IncomeProtectionPayment:
-    case NodifiEnumKindsIncome.OtherIncome:
-      return (
-        <Stack>
-          <Typography>{data.jobTitle}</Typography>
-          <Typography>{data.businessName}</Typography>
-        </Stack>
-      );
     case NodifiEnumKindsIncome.PAYGEmployment:
       return (
         <Stack>
           <Typography>{data.jobTitle}</Typography>
-          <Typography>{data.employerName}</Typography>
+          <Typography noWrap>{data.employerName}</Typography>
         </Stack>
       );
+    case NodifiEnumKindsIncome.NoIncome:
+    case NodifiEnumKindsIncome.OtherIncome:
+    case NodifiEnumKindsIncome.OtherBenefits:
     case NodifiEnumKindsIncome.WorkersCompensation:
-      return <Typography>{data.additionalComments}</Typography>;
+    case NodifiEnumKindsIncome.IncomeProtectionPayment:
+    case NodifiEnumKindsIncome.DisabilitySupportPension:
+      return <Typography noWrap>{data.additionalComments}</Typography>;
     case NodifiEnumKindsIncome.RentalIncome:
-      return <Typography>{data.address?.fullAddress}</Typography>;
+      return <Typography noWrap>{data.address?.fullAddress}</Typography>;
     case NodifiEnumKindsIncome.CompanyDirector:
-      return <Typography>{'DIRECTOR - UNSET'}</Typography>;
+      return <Typography noWrap>{data.businessName}</Typography>;
     default:
       return undefined;
   }
@@ -91,11 +85,11 @@ export const IncomeTableRow = ({
   return (
     <>
       <StyledTableRow onClick={() => onClick?.(row.id)}>
-        <TableCell>
+        <TableCell sx={{ maxWidth: 200 }}>
           <IncomeTypeContent data={row} />
         </TableCell>
 
-        <TableCell>
+        <TableCell sx={{ maxWidth: 300 }}>
           <MetaContent data={row} />
         </TableCell>
 

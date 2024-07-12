@@ -6,8 +6,8 @@ import { Box } from '@mui/material';
 type IncomeSituationRowProps = {
   kind: string;
   incomeSituation: string | null;
-  startDate: string;
-  endDate: string;
+  startDate: string | null;
+  endDate: string | null;
   time: string;
   noIncomeReason: string | null;
   employmentStatus: string | null;
