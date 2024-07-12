@@ -8,6 +8,7 @@ use App\Data\Data;
 use App\Data\KindData;
 use App\Models\Application\Part;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
 use RuntimeException;
 use Spatie\LaravelData\Attributes\DataCollectionOf;
 use Spatie\LaravelData\DataCollection;
@@ -52,6 +53,7 @@ class ApplicantData extends Data
                 'parts' => 2,
                 'join' => ', ',
                 'minimumUnit' => 'month',
+                'options' => CarbonInterface::ROUND,
             ]),
             hasSufficientEmploymentHistory: $person->total_employment_history->y >= static::REQUIRED_EMPLOYMENT_YEARS,
             totalMonthlyIncome: $person->total_monthly_income,

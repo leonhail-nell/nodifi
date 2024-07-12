@@ -16,6 +16,7 @@ use App\Nodifi\Enum\Values\IncomeSituation;
 use App\Nodifi\Enum\Values\IncomeVerificationMethod;
 use App\Nodifi\Enum\Values\ReportingPeriod;
 use App\Nodifi\Money\Money;
+use Carbon\CarbonInterface;
 use DateTimeInterface;
 use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
@@ -73,6 +74,7 @@ class IncomeData extends Data
                 'parts' => 2,
                 'join' => ', ',
                 'minimumUnit' => 'month',
+                'options' => CarbonInterface::ROUND,
             ]),
             isOnProbation: YesNo::tryFromNull($income->employment_on_probation)?->toBoolean(),
             employmentStatus: EmploymentJobStatus::whenFilled($income->employment_job_status),
