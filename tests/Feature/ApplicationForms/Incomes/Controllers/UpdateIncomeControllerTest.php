@@ -628,7 +628,7 @@ it('updates an "other" income', function () {
         ->net_standard_pay->toBe(0.0)
         ->income_period->toBe((string) Frequency::monthly())
         ->no_income_reason->toBe(NoIncomeReason::Travel->value)
-        ->income_additional_comments->toBe('Work is for the common bourgeoisie.')
+        ->additional_notes->toBe('Work is for the common bourgeoisie.')
         ->other_benefit_description->toBe('No benefits.');
 });
 

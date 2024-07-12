@@ -41,7 +41,7 @@ class IndividualIncomeDetailsData extends Data
             incomeAmount: Money::makeWhen($income->net_standard_pay),
             incomePeriod: Frequency::tryFromNull($income->income_period),
             noIncomeReason: NoIncomeReason::tryFromNull($income->no_income_reason),
-            additionalComments: $income->income_additional_comments ?: '',
+            additionalComments: $income->additional_notes ?: '',
             otherBenefitDescription: $income->other_benefit_description ?: '',
         );
     }

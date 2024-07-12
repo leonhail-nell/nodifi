@@ -24,7 +24,7 @@ class SaveIncomeDetails extends SaveIncomeAction
             $amountColumn => $traveller->data->individualIncomeDetails->incomeAmount?->toFloat(),
             'income_period' => $traveller->data->individualIncomeDetails->incomePeriod?->value,
             'no_income_reason' => $traveller->data->individualIncomeDetails->noIncomeReason?->value,
-            'income_additional_comments' => $traveller->data->individualIncomeDetails->additionalComments,
+            'additional_notes' => $traveller->data->individualIncomeDetails->additionalComments,
             'other_benefit_description' => $traveller->data->individualIncomeDetails->otherBenefitDescription,
         ]);
 

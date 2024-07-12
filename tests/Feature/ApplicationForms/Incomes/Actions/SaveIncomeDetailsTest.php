@@ -19,7 +19,7 @@ it('saves the income detals data', function () {
         'net_standard_pay' => 123.45,
         'income_period' => Frequency::daily()->value,
         'no_income_reason' => NoIncomeReason::Prison->value,
-        'income_additional_comments' => 'The additional comments.',
+        'additional_notes' => 'The additional comments.',
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
@@ -34,7 +34,7 @@ it('saves the income detals data', function () {
         ->net_standard_pay->toBe(123.45)
         ->income_period->toBe(Frequency::daily()->value)
         ->no_income_reason->toBe(NoIncomeReason::Prison->value)
-        ->income_additional_comments->toBe('The additional comments.')
+        ->additional_notes->toBe('The additional comments.')
         ->other_benefit_description->toBe('The other benefits description.');
 });
 
@@ -44,7 +44,7 @@ it('does not save data if income is self employed', function () {
         'net_standard_pay' => 123.45,
         'income_period' => Frequency::daily()->value,
         'no_income_reason' => NoIncomeReason::Prison->value,
-        'income_additional_comments' => 'The additional comments.',
+        'additional_notes' => 'The additional comments.',
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
@@ -54,7 +54,7 @@ it('does not save data if income is self employed', function () {
             'net_standard_pay' => 0.0,
             'income_period' => Frequency::monthly()->value,
             'no_income_reason' => NoIncomeReason::Travel->value,
-            'income_additional_comments' => 'Unchanged',
+            'additional_notes' => 'Unchanged',
             'other_benefit_description' => 'Unchanged',
         ]),
         $data
@@ -64,7 +64,7 @@ it('does not save data if income is self employed', function () {
         ->net_standard_pay->toBe(0.0)
         ->income_period->toBe(Frequency::monthly()->value)
         ->no_income_reason->toBe(NoIncomeReason::Travel->value)
-        ->income_additional_comments->toBe('Unchanged')
+        ->additional_notes->toBe('Unchanged')
         ->other_benefit_description->toBe('Unchanged');
 });
 
@@ -74,7 +74,7 @@ it('does not save data if income is payg employment', function () {
         'net_standard_pay' => 123.45,
         'income_period' => Frequency::daily()->value,
         'no_income_reason' => NoIncomeReason::Prison->value,
-        'income_additional_comments' => 'The additional comments.',
+        'additional_notes' => 'The additional comments.',
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
@@ -84,7 +84,7 @@ it('does not save data if income is payg employment', function () {
             'net_standard_pay' => 0.0,
             'income_period' => Frequency::monthly()->value,
             'no_income_reason' => NoIncomeReason::Travel->value,
-            'income_additional_comments' => 'Unchanged',
+            'additional_notes' => 'Unchanged',
             'other_benefit_description' => 'Unchanged',
         ]),
         $data
@@ -94,7 +94,7 @@ it('does not save data if income is payg employment', function () {
         ->net_standard_pay->toBe(0.0)
         ->income_period->toBe(Frequency::monthly()->value)
         ->no_income_reason->toBe(NoIncomeReason::Travel->value)
-        ->income_additional_comments->toBe('Unchanged')
+        ->additional_notes->toBe('Unchanged')
         ->other_benefit_description->toBe('Unchanged');
 });
 
@@ -104,7 +104,7 @@ it('does not save for previous employments', function () {
         'net_standard_pay' => 123.45,
         'income_period' => Frequency::daily()->value,
         'no_income_reason' => NoIncomeReason::Prison->value,
-        'income_additional_comments' => 'The additional comments.',
+        'additional_notes' => 'The additional comments.',
         'other_benefit_description' => 'The other benefits description.',
     ]));
 
@@ -114,7 +114,7 @@ it('does not save for previous employments', function () {
             'net_standard_pay' => 0.0,
             'income_period' => Frequency::monthly()->value,
             'no_income_reason' => NoIncomeReason::Travel->value,
-            'income_additional_comments' => 'Unchanged',
+            'additional_notes' => 'Unchanged',
             'other_benefit_description' => 'Unchanged',
         ]),
         $data
@@ -124,7 +124,7 @@ it('does not save for previous employments', function () {
         ->net_standard_pay->toBe(0.0)
         ->income_period->toBe(Frequency::monthly()->value)
         ->no_income_reason->toBe(NoIncomeReason::Travel->value)
-        ->income_additional_comments->toBe('Unchanged')
+        ->additional_notes->toBe('Unchanged')
         ->other_benefit_description->toBe('Unchanged');
 });
 
