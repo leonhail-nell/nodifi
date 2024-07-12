@@ -19,6 +19,7 @@ uses(TenantedTestCase::class)
 
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
+    $this->actor->defaultGroup()->update(['crm' => null]);
 
     ReferralHub::factory()
         ->for($this->group = $this->actor->defaultGroup)
@@ -235,8 +236,12 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns this financial year number of referrals by default', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
-        $group = Group::factory()->create();
+        $user = User::factory()
+            ->groupAppManager()
+            ->withDefaultGroup(['crm' => null])
+            ->active()
+            ->create();
+        $group = Group::factory()->create(['crm' => null]);
         $group->users()->saveMany([
             $user,
             ...User::factory(3)->create([
@@ -277,7 +282,11 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns number of referrals last financial year', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->groupAppManager()
+            ->withDefaultGroup(['crm' => null])
+            ->active()
+            ->create();
         $group = Group::factory()->create();
         $group->users()->saveMany([
             $user,
@@ -312,7 +321,11 @@ describe(GetTotalReferralsController::class, function () {
     });
 
     it('returns number of referrals for this month', function () {
-        $user = User::factory()->groupAppManager()->active()->create();
+        $user = User::factory()
+            ->groupAppManager()
+            ->withDefaultGroup(['crm' => null])
+            ->active()
+            ->create();
         $group = Group::factory()->create();
         $group->users()->saveMany([
             $user,

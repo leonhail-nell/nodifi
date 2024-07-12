@@ -8,9 +8,26 @@ use Tests\TenantedTestCase;
 uses(TenantedTestCase::class)
     ->group('Tools');
 
-it('returns ok response', function () {
+beforeEach(function () {
+    $this->actor = $this->resolveActor('admin');
+});
+
+it('returns ok response when trying to access with authenticated Nodifi User', function () {
     $this
-        ->actingAs($this->resolveActor('admin'))
+        ->actingAs($this->actor)
+        ->get(route('inertia.marketplace'))
+        ->assertInertia(
+            fn (AssertableInertia $page) => $page
+                ->component('Afx/MarketplacePage')
+        );
+});
+
+it('returns ok response when trying to access with authenticated AFX User', function () {
+    config(['app.afx_domains' => ['nodifi.testing.localhost']]);
+    $this->actor->defaultGroup()->update(['crm' => null]);
+
+    $this
+        ->actingAs($this->actor)
         ->get(route('inertia.marketplace'))
         ->assertInertia(
             fn (AssertableInertia $page) => $page

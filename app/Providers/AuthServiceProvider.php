@@ -5,12 +5,14 @@ namespace App\Providers;
 use App\Auth\MyCrmGuard;
 use App\Enums\ClientApi\Scope;
 use App\Observers\TokenObserver;
+use App\Policies\PlatformPolicy;
 use App\Policies\TenantPolicy;
 use App\Policies\UserPolicy;
 use App\Tenant;
 use App\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passport\Passport;
 use Laravel\Passport\Token;
@@ -67,5 +69,9 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         Auth::extend('mycrm', fn () => new MyCrmGuard(request()->bearerToken() ?? ''));
+
+        // Global authorization gates for handling Partner Portals and Nodifi Resources
+        Gate::define('accessAfx', [PlatformPolicy::class, 'accessAfx']);
+        Gate::define('accessNodifi', [PlatformPolicy::class, 'accessNodifi']);
     }
 }

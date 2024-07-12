@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Enums\Crm;
 use App\Equifax\Data\ScoreSeeker\ScoreSeekerData;
 use App\Equifax\Enums\FormRequest\ScoreSeekerReportType;
 use App\Equifax\Enums\InterfaceScoreCard;
@@ -213,7 +214,7 @@ it('does not allows non-internal user', function () {
         'email' => 'test@test.com',
     ]));
 
-    tap(Group::factory()->canUseEquifax()->create(), function ($group) use ($actor) {
+    tap(Group::factory()->canUseEquifax()->create(['crm' => Crm::NodifiCRM]), function ($group) use ($actor) {
         $actor->groups()->attach($group);
         $actor->defaultGroup()->associate($group)->save();
     });
@@ -236,7 +237,7 @@ it('allows internal user', function () {
         'email' => 'testing_admin@lmg.broker',
     ]));
 
-    tap(Group::factory()->canUseEquifax()->create(), function ($group) use ($actor) {
+    tap(Group::factory()->canUseEquifax()->create(['crm' => Crm::NodifiCRM]), function ($group) use ($actor) {
         $actor->groups()->attach($group);
         $actor->defaultGroup()->associate($group)->save();
     });
