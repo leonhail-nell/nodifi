@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Lenders\Integrations\Wisr\Requests\GetPartners;
 use Illuminate\Http\Request;
+use Saloon\Contracts\Response;
 
 class WisrPartnerController extends Controller
 {
@@ -17,7 +18,9 @@ class WisrPartnerController extends Controller
                 ->map(fn (string $partnerCompanyId) => (new GetPartners(
                     partnerCompanyId: $partnerCompanyId,
                     email: $request->get('email')
-                ))->send()->dto())
+                ))->send())
+                ->filter(fn (Response $response) => $response->ok())
+                ->map(fn (Response $response) => $response->dto())
                 ->flatten(1)
                 ->filter()
                 ->values()

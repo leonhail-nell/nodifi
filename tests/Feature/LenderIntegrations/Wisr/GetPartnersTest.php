@@ -9,7 +9,8 @@ use Saloon\Http\Faking\MockResponse;
 use Saloon\Laravel\Saloon;
 use Tests\TenantedTestCase;
 
-uses(TenantedTestCase::class);
+uses(TenantedTestCase::class)
+    ->group('Lenders', 'Lenders-Wisr');
 
 it('can get a partner from email', function () {
     Saloon::fake([

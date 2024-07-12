@@ -160,7 +160,7 @@ jobs:
       matrix:
         php-versions: ["8.2"]
         test-group:
-          - "--parallel tests/Unit"
+          - "--parallel tests/Unit -v"
           - "--parallel tests/Feature --group FAM,Slow --exclude-group Central,Lenders"
           - "--parallel tests/Feature --group Lixi,Serviceability"
           - "--parallel tests/Feature --group Lenders"

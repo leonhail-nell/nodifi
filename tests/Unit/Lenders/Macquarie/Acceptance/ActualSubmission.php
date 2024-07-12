@@ -31,7 +31,6 @@ abstract class ActualSubmission extends TenantedTestCase
                     'application' => $application->guid,
                 ],
             ], $this->authenticateAs($this->resolveActor('admin')))
-            ->tap(fn ($r) => ray($r->json()))
             ->assertOk()
             ->json('message');
 
