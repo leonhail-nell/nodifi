@@ -10,7 +10,7 @@ import { t } from 'i18next';
 import { Controller, useFormContext } from 'react-hook-form';
 
 type AddRentalIncomeLiabilityDetailsProps = {
-  liability: Extract<TypeOfNodifiEnumKindsLiability, '13-19' | '13-20'>;
+  liability: TypeOfNodifiEnumKindsLiability;
   index: number;
   onRemoveLiability: () => void;
 };

@@ -20,7 +20,8 @@ class IndividualIncomeRentalAssetDetailsData extends Data
         public array $assignedTo,
         public ?Money $assetValue,
         public ?bool $ownedOutright,
-        public LiabilityDetailsData $liabilityDetails,
+        /** @var array<\App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData> $liabilityDetails */
+        public array $liabilityDetails,
     ) {
     }
 
@@ -30,7 +31,7 @@ class IndividualIncomeRentalAssetDetailsData extends Data
             assignedTo: $request->collect('individualIncomeRentalAssetDetails.assignedTo')->toArray(),
             assetValue: Money::makeWhen($request->input('individualIncomeRentalAssetDetails.assetValue')),
             ownedOutright: $request->input('individualIncomeRentalAssetDetails.ownedOutright'),
-            liabilityDetails: LiabilityDetailsData::fromRequest($request),
+            liabilityDetails: LiabilityDetailsData::fromRequest($request)->all(),
         );
     }
 
@@ -44,7 +45,7 @@ class IndividualIncomeRentalAssetDetailsData extends Data
             ownedOutright: $financialObject->asset
                 ? AssetOwnership::make($financialObject->asset)->isOwnedOutright()
                 : null,
-            liabilityDetails: LiabilityDetailsData::fromIncome($income),
+            liabilityDetails: LiabilityDetailsData::fromIncome($income)->all(),
         );
     }
 }

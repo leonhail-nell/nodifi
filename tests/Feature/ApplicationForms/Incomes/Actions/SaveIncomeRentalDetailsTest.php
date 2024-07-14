@@ -10,7 +10,6 @@ use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData;
 use App\Enums\YesNo;
 use App\Models\Application\Address;
 use App\Models\Application\Application;
-use App\Models\Application\Asset;
 use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
@@ -43,16 +42,19 @@ it('saves rental details', function () {
         ],
         assetValue: Money::make(123.45),
         ownedOutright: false,
-        liabilityDetails: new LiabilityDetailsData(
-            kind: Kinds\Liability::lineOfCreditSecured(),
-            amountOwing: Money::make(111.11),
-            amountFinanced: Money::make(222.22),
-            financialInstitution: FinancialInstitution::AMP(),
-            otherInstitution: 'Other Institution',
-            toBePaidOut: false,
-            paymentAmount: Money::make(11.11),
-            paymentFrequency: Frequency::weekly(),
-        )
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
     );
 
     $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
@@ -107,16 +109,19 @@ it('does not save liability details if owned outright', function () {
         ],
         assetValue: Money::make(123.45),
         ownedOutright: true,
-        liabilityDetails: new LiabilityDetailsData(
-            kind: Kinds\Liability::lineOfCreditSecured(),
-            amountOwing: Money::make(111.11),
-            amountFinanced: Money::make(222.22),
-            financialInstitution: FinancialInstitution::AMP(),
-            otherInstitution: 'Other Institution',
-            toBePaidOut: false,
-            paymentAmount: Money::make(11.11),
-            paymentFrequency: Frequency::weekly(),
-        )
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
     );
 
     $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
@@ -161,16 +166,19 @@ it('does not save rental details for another kind', function () {
         ],
         assetValue: Money::make(123.45),
         ownedOutright: false,
-        liabilityDetails: new LiabilityDetailsData(
-            kind: Kinds\Liability::lineOfCreditSecured(),
-            amountOwing: Money::make(111.11),
-            amountFinanced: Money::make(222.22),
-            financialInstitution: FinancialInstitution::AMP(),
-            otherInstitution: 'Other Institution',
-            toBePaidOut: false,
-            paymentAmount: Money::make(11.11),
-            paymentFrequency: Frequency::weekly(),
-        )
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
     );
 
     $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
@@ -202,16 +210,19 @@ it('associates people to the asset', function () {
         ],
         assetValue: Money::make(123.45),
         ownedOutright: false,
-        liabilityDetails: new LiabilityDetailsData(
-            kind: Kinds\Liability::lineOfCreditSecured(),
-            amountOwing: Money::make(111.11),
-            amountFinanced: Money::make(222.22),
-            financialInstitution: FinancialInstitution::AMP(),
-            otherInstitution: 'Other Institution',
-            toBePaidOut: false,
-            paymentAmount: Money::make(11.11),
-            paymentFrequency: Frequency::weekly(),
-        )
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
     );
 
     $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
@@ -251,16 +262,19 @@ it('updates existing rental details', function () {
         ],
         assetValue: Money::make(123.45),
         ownedOutright: false,
-        liabilityDetails: new LiabilityDetailsData(
-            kind: Kinds\Liability::lineOfCreditSecured(),
-            amountOwing: Money::make(111.11),
-            amountFinanced: Money::make(222.22),
-            financialInstitution: FinancialInstitution::AMP(),
-            otherInstitution: 'Other Institution',
-            toBePaidOut: false,
-            paymentAmount: Money::make(11.11),
-            paymentFrequency: Frequency::weekly(),
-        )
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
     );
 
     // Run the action twice and ensure it doesn't create multiple financial objects.
@@ -268,10 +282,93 @@ it('updates existing rental details', function () {
         $incomeToUpdate,
         $data
     ));
-    $traveller = (new SaveIncomeRentalDetails)->__invoke($traveller);
 
-    expect(Asset::count())->toBeOne();
-    expect(Liability::count())->toBeOne();
-    expect(Expense::count())->toBeOne();
+    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+        $incomeToUpdate->refresh(),
+        IncomeFormData::fromIncome($incomeToUpdate->refresh())
+    ));
+
+    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke($secondTraveller);
+
+    expect($application->assets->count())->toBeOne();
+    expect($application->liabilities->count())->toBeOne();
+    expect($application->expenses->count())->toBeOne();
     expect($incomeToUpdate->application->addresses->count())->toBeOne();
+});
+
+it('removes existing liabilities if they are not in the payload', function () {
+    $incomeToUpdate = Income::factory()
+        ->current()
+        ->for($application = Application::factory()->consumerNonBorrowingSpouse()->create())
+        ->create([
+            'kind_id' => Kinds\Income::rentalIncome()->value,
+        ]);
+
+    $application->assets()->delete();
+    $application->liabilities()->delete();
+    $application->expenses()->delete();
+    $application->addresses()->delete();
+
+    $data = IncomeFormData::fromIncome(Income::factory()
+        ->for(Address::factory()->business())
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+        ]));
+
+    $data->individualIncomeRentalAssetDetails = new IndividualIncomeRentalAssetDetailsData(
+        assignedTo: [
+            $incomeToUpdate->application->people->get(0)->id,
+            $incomeToUpdate->application->people->get(1)->id,
+        ],
+        assetValue: Money::make(123.45),
+        ownedOutright: false,
+        liabilityDetails: [
+            new LiabilityDetailsData(
+                id: null,
+                kind: Kinds\Liability::lineOfCreditSecured(),
+                amountOwing: Money::make(111.11),
+                amountFinanced: Money::make(222.22),
+                financialInstitution: FinancialInstitution::AMP(),
+                otherInstitution: 'Other Institution',
+                toBePaidOut: false,
+                paymentAmount: Money::make(11.11),
+                paymentFrequency: Frequency::weekly(),
+            ),
+        ]
+    );
+
+    $secondData = IncomeFormData::fromIncome(Income::factory()
+        ->for(Address::factory()->business())
+        ->create([
+            'kind_id' => Kinds\Income::otherIncome()->value,
+        ]));
+
+    $secondData->individualIncomeRentalAssetDetails = new IndividualIncomeRentalAssetDetailsData(
+        assignedTo: [
+            $incomeToUpdate->application->people->get(0)->id,
+            $incomeToUpdate->application->people->get(1)->id,
+        ],
+        assetValue: Money::make(123.45),
+        ownedOutright: false,
+        liabilityDetails: []
+    );
+
+    // Run the action twice and ensure it doesn't create multiple financial objects.
+    $traveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+        $incomeToUpdate,
+        $data
+    ));
+
+    expect(Liability::count())->toBe(1);
+    expect(Expense::count())->toBe(1);
+
+    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke(new IncomeFormTraveller(
+        $incomeToUpdate->refresh(),
+        $secondData
+    ));
+
+    $secondTraveller = (new SaveIncomeRentalDetails)->__invoke($secondTraveller);
+
+    expect(Liability::count())->toBe(0);
+    expect(Expense::count())->toBe(0);
 });

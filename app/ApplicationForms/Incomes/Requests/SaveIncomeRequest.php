@@ -8,6 +8,7 @@ use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormData;
 use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
 use App\Enums\Applications\NoIncomeReason;
 use App\Models\Application\Income;
+use App\Models\Application\Liability;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\EmploymentJobStatus;
@@ -317,7 +318,16 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
                 'nullable',
                 'boolean',
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.kind' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails' => [
+                'present',
+                'array',
+            ],
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.id' => [
+                'nullable',
+                'present',
+                Rule::exists(Liability::class, 'id'),
+            ],
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.kind' => [
                 'present',
                 'nullable',
                 Rule::in([
@@ -325,40 +335,40 @@ class SaveIncomeRequest extends FormRequest implements HasOpenApiSchema
                     (string) Kinds\Liability::lineOfCreditSecured(),
                 ]),
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.amountOwing' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.amountOwing' => [
                 'present',
                 'nullable',
                 'numeric',
                 'min:0',
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.amountFinanced' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.amountFinanced' => [
                 'present',
                 'nullable',
                 'numeric',
                 'min:0',
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.financialInstitution' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.financialInstitution' => [
                 'present',
                 'nullable',
                 new AcceptedEnum(FinancialInstitution::class),
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.otherInstitution' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.otherInstitution' => [
                 'present',
                 'nullable',
                 'string',
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.toBePaidOut' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.toBePaidOut' => [
                 'present',
                 'nullable',
                 'boolean',
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.paymentAmount' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.paymentAmount' => [
                 'present',
                 'nullable',
                 'numeric',
                 'min:0',
             ],
-            'individualIncomeRentalAssetDetails.liabilityDetails.paymentFrequency' => [
+            'individualIncomeRentalAssetDetails.liabilityDetails.*.paymentFrequency' => [
                 'present',
                 'nullable',
                 new AcceptedEnum(Frequency::class),

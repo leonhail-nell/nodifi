@@ -9,10 +9,8 @@ export const individualIncomeRentalAssetDetailsFormSchema = z.object({
     ownedOutright: z.boolean().nullable(),
     liabilityDetails: z.array(
       z.object({
-        kind: z.union([
-          z.literal(NodifiEnumKindsLiability.LineOfCreditSecured),
-          z.literal(NodifiEnumKindsLiability.MortgageInvestment),
-        ]),
+        id: z.string().nullable(),
+        kind: z.nativeEnum(NodifiEnumKindsLiability),
         amountOwing: z.string().transform(removeNonNumeric),
         amountFinanced: z.string().transform(removeNonNumeric),
         financialInstitution: z.string().nullable(),

@@ -344,14 +344,17 @@ it('saves the rental data', function () {
                 'assetValue' => '666.66',
                 'ownedOutright' => false,
                 'liabilityDetails' => [
-                    'kind' => (string) Kinds\Liability::mortgageInvestment(),
-                    'amountOwing' => '333.33',
-                    'amountFinanced' => '600.12',
-                    'financialInstitution' => FinancialInstitution::AMP()->value,
-                    'otherInstitution' => 'Some Bank',
-                    'toBePaidOut' => true,
-                    'paymentAmount' => '10.00',
-                    'paymentFrequency' => Frequency::monthly()->value,
+                    [
+                        'id' => null,
+                        'kind' => (string) Kinds\Liability::mortgageInvestment(),
+                        'amountOwing' => '333.33',
+                        'amountFinanced' => '600.12',
+                        'financialInstitution' => FinancialInstitution::AMP()->value,
+                        'otherInstitution' => 'Some Bank',
+                        'toBePaidOut' => true,
+                        'paymentAmount' => '10.00',
+                        'paymentFrequency' => Frequency::monthly()->value,
+                    ],
                 ],
             ],
         ]
@@ -371,14 +374,14 @@ it('saves the rental data', function () {
                 ])
                 ->individualIncomeRentalAssetDetails->assetValue->value->toBe('666.66')
                 ->individualIncomeRentalAssetDetails->ownedOutright->toBeFalse()
-                ->individualIncomeRentalAssetDetails->liabilityDetails->kind->toBe((string) Kinds\Liability::mortgageInvestment())
-                ->individualIncomeRentalAssetDetails->liabilityDetails->amountOwing->value->toBe('333.33')
-                ->individualIncomeRentalAssetDetails->liabilityDetails->amountFinanced->value->toBe('600.12')
-                ->individualIncomeRentalAssetDetails->liabilityDetails->financialInstitution->toBe(FinancialInstitution::AMP()->value)
-                ->individualIncomeRentalAssetDetails->liabilityDetails->otherInstitution->toBe('Some Bank')
-                ->individualIncomeRentalAssetDetails->liabilityDetails->toBePaidOut->toBeTrue()
-                ->individualIncomeRentalAssetDetails->liabilityDetails->paymentAmount->value->toBe('10.00')
-                ->individualIncomeRentalAssetDetails->liabilityDetails->paymentFrequency->toBe(Frequency::monthly()->value);
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->kind->toBe((string) Kinds\Liability::mortgageInvestment())
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->amountOwing->value->toBe('333.33')
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->amountFinanced->value->toBe('600.12')
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->financialInstitution->toBe(FinancialInstitution::AMP()->value)
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->otherInstitution->toBe('Some Bank')
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->toBePaidOut->toBeTrue()
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->paymentAmount->value->toBe('10.00')
+                ->individualIncomeRentalAssetDetails->liabilityDetails->{0}->paymentFrequency->toBe(Frequency::monthly()->value);
         });
 });
 
@@ -403,14 +406,17 @@ it('can be owned outright', function () {
                 'assetValue' => '666.66',
                 'ownedOutright' => true,
                 'liabilityDetails' => [
-                    'kind' => null,
-                    'amountOwing' => '333.33',
-                    'amountFinanced' => '600.12',
-                    'financialInstitution' => FinancialInstitution::AMP()->value,
-                    'otherInstitution' => 'Some Bank',
-                    'toBePaidOut' => true,
-                    'paymentAmount' => '10.00',
-                    'paymentFrequency' => Frequency::monthly()->value,
+                    [
+                        'id' => null,
+                        'kind' => null,
+                        'amountOwing' => '333.33',
+                        'amountFinanced' => '600.12',
+                        'financialInstitution' => FinancialInstitution::AMP()->value,
+                        'otherInstitution' => 'Some Bank',
+                        'toBePaidOut' => true,
+                        'paymentAmount' => '10.00',
+                        'paymentFrequency' => Frequency::monthly()->value,
+                    ],
                 ],
             ],
         ]
@@ -562,14 +568,7 @@ it('validates for a full and present payload', function () {
             'individualIncomeRentalAssetDetails.assignedTo',
             'individualIncomeRentalAssetDetails.assetValue',
             'individualIncomeRentalAssetDetails.ownedOutright',
-            'individualIncomeRentalAssetDetails.liabilityDetails.kind',
-            'individualIncomeRentalAssetDetails.liabilityDetails.amountOwing',
-            'individualIncomeRentalAssetDetails.liabilityDetails.amountFinanced',
-            'individualIncomeRentalAssetDetails.liabilityDetails.financialInstitution',
-            'individualIncomeRentalAssetDetails.liabilityDetails.otherInstitution',
-            'individualIncomeRentalAssetDetails.liabilityDetails.toBePaidOut',
-            'individualIncomeRentalAssetDetails.liabilityDetails.paymentAmount',
-            'individualIncomeRentalAssetDetails.liabilityDetails.paymentFrequency',
+            'individualIncomeRentalAssetDetails.liabilityDetails',
         );
 });
 
@@ -659,14 +658,17 @@ function payload(): array
             'assetValue' => null,
             'ownedOutright' => null,
             'liabilityDetails' => [
-                'kind' => null,
-                'amountOwing' => null,
-                'amountFinanced' => null,
-                'financialInstitution' => null,
-                'otherInstitution' => null,
-                'toBePaidOut' => null,
-                'paymentAmount' => null,
-                'paymentFrequency' => null,
+                [
+                    'id' => null,
+                    'kind' => null,
+                    'amountOwing' => null,
+                    'amountFinanced' => null,
+                    'financialInstitution' => null,
+                    'otherInstitution' => null,
+                    'toBePaidOut' => null,
+                    'paymentAmount' => null,
+                    'paymentFrequency' => null,
+                ],
             ],
         ],
     ];

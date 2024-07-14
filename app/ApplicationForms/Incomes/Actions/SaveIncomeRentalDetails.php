@@ -5,10 +5,8 @@ declare(strict_types=1);
 namespace App\ApplicationForms\Incomes\Actions;
 
 use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\IncomeFormTraveller;
+use App\ApplicationForms\Incomes\Data\Forms\IncomeForm\LiabilityDetailsData;
 use App\Enums\YesNo;
-use App\Models\Application\Address;
-use App\Models\Application\Asset;
-use App\Models\Application\Expense;
 use App\Models\Application\Income;
 use App\Models\Application\Liability;
 use App\Models\Application\Person;
@@ -49,7 +47,8 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
     {
         $this
             ->saveAsset($traveller)
-            ->saveLiability($traveller)
+            ->syncLiabilities($traveller)
+            ->saveLiabilities($traveller)
             ->savePeople($traveller)
             ->saveAddress($traveller);
 
@@ -60,7 +59,7 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
     {
         $financialObject = FinancialObject::from($traveller->income);
 
-        $financialObject->add(tap($financialObject->asset ?: Asset::create())->update([
+        $financialObject->add(tap($financialObject->asset ?: $financialObject->income->application->assets()->create())->update([
             'kind_id' => (string) Kinds\Asset::investmentProperty(),
             'asset_value' => $traveller->data->individualIncomeRentalAssetDetails->assetValue?->toFloat(),
         ]));
@@ -68,30 +67,51 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
         return $this;
     }
 
-    private function saveLiability(IncomeFormTraveller $traveller): self
+    private function saveLiabilities(IncomeFormTraveller $traveller): self
     {
         $financialObject = FinancialObject::from($traveller->income->refresh());
 
-        $liability = tap($financialObject->liabilities->first() ?: Liability::create())->update([
-            'kind_id' => (string) $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->kind
-                ?: (string) Kinds\Liability::mortgageInvestment(),
-            'amount_owing' => $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->amountOwing?->toFloat(),
-            'amount_financed' => $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->amountFinanced?->toFloat(),
-            'financial_institution' => $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->financialInstitution?->value,
-            'other_institution' => $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->otherInstitution,
-            'to_be_paid_out' => YesNo::fromBooleanValue($traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->toBePaidOut)?->value,
-        ]);
+        collect($traveller->data->individualIncomeRentalAssetDetails->liabilityDetails)->each(function (LiabilityDetailsData $liabilityDetails) use ($financialObject) {
+            $liability = $financialObject->liabilities->firstWhere('id', $liabilityDetails->id)
+                ?: $financialObject->income->application->liabilities()->create();
 
-        $expense = tap($financialObject->expenses->first() ?: Expense::create())->update([
-            'kind_id' => match ($liability->kind_id) {
-                (string) Kinds\Liability::lineOfCreditSecured() => (string) Kinds\Expense::lineOfCreditSecured(),
-                default => (string) Kinds\Expense::mortgageInvestment(),
-            },
-            'payment_amount' => $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->paymentAmount?->toFloat(),
-            'payment_frequency' => $traveller->data->individualIncomeRentalAssetDetails->liabilityDetails->paymentFrequency?->value,
-        ]);
+            $expense = $liability->expenses->first()
+                ?: $financialObject->income->application->expenses()->create();
 
-        $financialObject->add($liability, $expense);
+            $liability->update([
+                'kind_id' => (string) $liabilityDetails->kind
+                    ?: (string) Kinds\Liability::mortgageInvestment(),
+                'amount_owing' => $liabilityDetails->amountOwing?->toFloat(),
+                'amount_financed' => $liabilityDetails->amountFinanced?->toFloat(),
+                'financial_institution' => $liabilityDetails->financialInstitution?->value,
+                'other_institution' => $liabilityDetails->otherInstitution,
+                'to_be_paid_out' => YesNo::fromBooleanValue($liabilityDetails->toBePaidOut)?->value,
+            ]);
+
+            $expense->update([
+                'kind_id' => match ($liability->kind_id) {
+                    (string) Kinds\Liability::lineOfCreditSecured() => (string) Kinds\Expense::lineOfCreditSecured(),
+                    default => (string) Kinds\Expense::mortgageInvestment(),
+                },
+                'payment_amount' => $liabilityDetails->paymentAmount?->toFloat(),
+                'payment_frequency' => $liabilityDetails->paymentFrequency?->value,
+            ]);
+
+            $financialObject->add($liability, $expense);
+        });
+
+        return $this;
+    }
+
+    private function syncLiabilities(IncomeFormTraveller $traveller): self
+    {
+        $financialObject = FinancialObject::from($traveller->income->refresh());
+
+        collect($financialObject->liabilities)
+            ->reject(fn ($details) => collect($traveller->data->individualIncomeRentalAssetDetails->liabilityDetails)
+                ->contains('id', $details->id))
+            ->each(fn (Liability $liability) => $liability->expenses()->delete())
+            ->each(fn (Liability $liability) => $liability->delete());
 
         return $this;
     }
@@ -100,7 +120,7 @@ class SaveIncomeRentalDetails extends SaveIncomeAction
     {
         $financialObject = FinancialObject::from($traveller->income->refresh());
 
-        $financialObject->attachAddress(tap($financialObject->address() ?: Address::create())->update([
+        $financialObject->attachAddress(tap($financialObject->address() ?: $traveller->income->application->addresses()->create())->update([
             'street_number' => $traveller->data->propertyAddress->streetNumber,
             'street_name' => $traveller->data->propertyAddress->streetName,
             'street_type' => $traveller->data->propertyAddress->streetType,

@@ -48,6 +48,7 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
   const handleAddLiability = useCallback(
     (liabilityKind: Extract<TypeOfNodifiEnumKindsLiability, '13-19' | '13-20'>) => {
       appendLiability({
+        id: null,
         kind: liabilityKind,
         amountOwing: '',
         amountFinanced: '',

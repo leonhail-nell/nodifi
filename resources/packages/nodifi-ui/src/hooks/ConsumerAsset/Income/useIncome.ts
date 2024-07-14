@@ -1,5 +1,5 @@
 import { useHttpClientContext } from '@/providers';
-import { EditIncomeFormSchemaType } from '@/schemas';
+import { EditIncomeFormSchemaType, IndividualIncomeRentalAssetDetailsFormSchemaType } from '@/schemas';
 import { useQuery } from '@tanstack/react-query';
 
 const transformResponse = (
@@ -97,9 +97,17 @@ const transformResponse = (
       assignedTo: data.individualIncomeRentalAssetDetails.assignedTo,
       assetValue: data.individualIncomeRentalAssetDetails.assetValue?.value || '',
       ownedOutright: data.individualIncomeRentalAssetDetails.ownedOutright,
-      liabilityDetails: [
-        // data.individualIncomeRentalAssetDetails.liabilityDetails,
-      ] as unknown as EditIncomeFormSchemaType['individualIncomeRentalAssetDetails']['liabilityDetails'], // TODO FIX THIS!!
+      // This needs to be cast as the filter doesn't narrow the type when we exclude null kind's
+      liabilityDetails: data.individualIncomeRentalAssetDetails.liabilityDetails
+        .map((liabilityDetails) => ({
+          ...liabilityDetails,
+          amountOwing: liabilityDetails.amountOwing?.value || '',
+          amountFinanced: liabilityDetails.amountFinanced?.value || '',
+          paymentAmount: liabilityDetails.paymentAmount?.value || '',
+        }))
+        .filter(
+          (liabilityDetails) => liabilityDetails.kind !== null
+        ) as IndividualIncomeRentalAssetDetailsFormSchemaType['individualIncomeRentalAssetDetails']['liabilityDetails'],
     },
     incomeSplit: {
       splitRentalIncome: data.incomeSplit.splitRentalIncome,
