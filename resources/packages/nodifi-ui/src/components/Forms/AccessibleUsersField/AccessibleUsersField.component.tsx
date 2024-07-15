@@ -7,7 +7,7 @@ export const AccessibleUsersInput = (props: AccessibleUsersProps) => {
   const [inputValue, setInputValue] = useState('');
   const deboundedFilter = useDebounce(inputValue, 400);
 
-  const { data: users, isFetching } = useAccessibleUsers(deboundedFilter);
+  const { data: users, isFetching } = useAccessibleUsers({ filter: deboundedFilter });
 
   return (
     <Autocomplete

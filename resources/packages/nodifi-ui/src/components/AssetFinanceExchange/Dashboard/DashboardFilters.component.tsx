@@ -1,23 +1,27 @@
 import { FieldWrapper } from '@/components';
 import { ApplicationStatusFilterOptions, DashboardFilterFields, DateFormat } from '@/constants';
-import { useAccessibleUsers, useGetReferralHubs } from '@/hooks';
+import { useAccessibleUsers } from '@/hooks';
 import { DashboardFiltersType } from '@/types';
 import { FilterList } from '@mui/icons-material';
 import { Button, MenuItem, Popover, Select, Stack, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
+import { format } from 'date-fns';
 import { MouseEvent, ReactElement, useCallback, useMemo, useRef, useState } from 'react';
 
 export const DashboardFilters = ({
+  referralHubs,
   filter,
   onChange,
   onClear,
+  showUserFilter,
 }: {
+  referralHubs: App.ReferralHubs.Data.ReferralHubData[];
   filter: DashboardFiltersType;
   onChange: (data: DashboardFiltersType) => void;
   onClear: () => void;
+  showUserFilter: boolean;
 }): ReactElement => {
-  const { items: partners } = useGetReferralHubs({ perPage: 10 });
-  const { data: users } = useAccessibleUsers();
+  const { data: users } = useAccessibleUsers({ enabled: showUserFilter });
 
   const showFilterPopover = useRef(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -31,6 +35,11 @@ export const DashboardFilters = ({
     setAnchorEl(null);
     showFilterPopover.current = false;
   }, []);
+
+  const formatDateSelector = useCallback(
+    (value: string | null) => (value ? format(new Date(value), 'yyyy-MM-dd') : null),
+    []
+  );
 
   const handleChangeFilter = useCallback(
     (type: string, value: string | null) =>
@@ -82,7 +91,7 @@ export const DashboardFilters = ({
             renderField={() => (
               <DesktopDatePicker
                 value={filter.dateFrom.value}
-                onChange={(value) => handleChangeFilter(DashboardFilterFields.dateFrom, value)}
+                onChange={(value) => handleChangeFilter(DashboardFilterFields.dateFrom, formatDateSelector(value))}
                 format={DateFormat.DAY_MONTH_YEAR}
               />
             )}
@@ -93,28 +102,30 @@ export const DashboardFilters = ({
             renderField={() => (
               <DesktopDatePicker
                 value={filter.dateTo.value}
-                onChange={(value) => handleChangeFilter(DashboardFilterFields.dateTo, value)}
+                onChange={(value) => handleChangeFilter(DashboardFilterFields.dateTo, formatDateSelector(value))}
                 format={DateFormat.DAY_MONTH_YEAR}
               />
             )}
           />
-          <FieldWrapper
-            fieldId="user"
-            label="Submitted By"
-            renderField={() => (
-              <Select
-                value={filter.user.value}
-                onChange={(e) => handleChangeFilter(DashboardFilterFields.user, e.target.value)}
-              >
-                <MenuItem value={'All Users'}>All Users</MenuItem>
-                {users?.map((user) => (
-                  <MenuItem key={user.id} value={user.id}>
-                    {user.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            )}
-          />
+          {showUserFilter && (
+            <FieldWrapper
+              fieldId="user"
+              label="Submitted By"
+              renderField={() => (
+                <Select
+                  value={filter.user.value}
+                  onChange={(e) => handleChangeFilter(DashboardFilterFields.user, e.target.value)}
+                >
+                  <MenuItem value={'all-users'}>All Users</MenuItem>
+                  {users?.map((user) => (
+                    <MenuItem key={user.id} value={user.id}>
+                      {user.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              )}
+            />
+          )}
           <FieldWrapper
             fieldId="partner"
             label="Partner"
@@ -123,8 +134,8 @@ export const DashboardFilters = ({
                 value={filter.referralHub.value}
                 onChange={(e) => handleChangeFilter(DashboardFilterFields.referralHub, e.target.value)}
               >
-                <MenuItem value={'All'}>All</MenuItem>
-                {partners.map((referralHub) => (
+                <MenuItem value={'all'}>All</MenuItem>
+                {referralHubs.map((referralHub) => (
                   <MenuItem key={referralHub.id} value={referralHub.id}>
                     {referralHub.name}
                   </MenuItem>

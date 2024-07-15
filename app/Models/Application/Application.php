@@ -1000,6 +1000,15 @@ class Application extends Model
             ->whereNotNull('archived_at');
     }
 
+    public function scopeActive(Builder $query): void
+    {
+        $query
+            ->whereNot(fn ($query) => $query
+                ->where('status', ApplicationStatus::closedWon())
+                ->orWhere('status', ApplicationStatus::closedLost()))
+            ->whereNull('archived_at');
+    }
+
     public function scopeWhereNameLike(Builder $query, string $partialName): void
     {
         // There are a few places the application name can be derived from. Here

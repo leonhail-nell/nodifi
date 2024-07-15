@@ -39,7 +39,6 @@ beforeEach(function () {
     $otherUser->defaultGroup()->associate($this->actor->defaultGroup)->save();
 
     $this->application2 = Application::factory()
-        ->withLoan()
         ->draft()
         ->for($this->group)
         ->for($otherUser, 'referredBy')
@@ -65,7 +64,9 @@ describe(GetTotalReferralsController::class, function () {
             ->create();
 
         getJson(
-            uri: route('api.v2.partner-portal.referrals.total'),
+            uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
+            ]),
             headers: $this->authenticateAs($otherUser)
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
@@ -77,12 +78,14 @@ describe(GetTotalReferralsController::class, function () {
 
     it('allows a group app manager to view the number of referrals within the same group', function () {
         getJson(
-            uri: route('api.v2.partner-portal.referrals.total'),
+            uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
+            ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(1)
-                ->active->toBe(1)
+                ->submitted->toBe(2)
+                ->active->toBe(2)
                 ->settled->toBe(0)
             );
     });
@@ -111,25 +114,29 @@ describe(GetTotalReferralsController::class, function () {
         );
 
         getJson(
-            uri: route('api.v2.partner-portal.referrals.total'),
+            uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
+            ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(1)
-                ->active->toBe(1)
+                ->submitted->toBe(2)
+                ->active->toBe(2)
                 ->settled->toBe(0)
             );
     });
 
     it('allows a group app support to view the number of referrals within the same group', function () {
         getJson(
-            uri: route('api.v2.partner-portal.referrals.total'),
+            uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
+            ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_support'))
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(1)
-                ->active->toBe(1)
+                ->submitted->toBe(2)
+                ->active->toBe(2)
                 ->settled->toBe(0)
             );
     });
@@ -158,13 +165,15 @@ describe(GetTotalReferralsController::class, function () {
         );
 
         getJson(
-            uri: route('api.v2.partner-portal.referrals.total'),
+            uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
+            ]),
             headers: $this->authenticateAs($this->actor)
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(2)
-                ->active->toBe(0)
+                ->submitted->toBe(3)
+                ->active->toBe(2)
                 ->settled->toBe(1)
             );
     });
@@ -204,14 +213,15 @@ describe(GetTotalReferralsController::class, function () {
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
-                'user' => $groupAppManager->id,
+                'interval' => Interval::ThisFinancialYear->value,
+                'showOwnReferrals' => true,
             ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(3)
-                ->active->toBe(6)
+                ->submitted->toBe(14)
+                ->active->toBe(9)
                 ->settled->toBe(5)
             );
     });
@@ -222,13 +232,14 @@ describe(GetTotalReferralsController::class, function () {
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
                 'referralHub' => $referralHubId,
             ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(0)
+                ->submitted->toBe(1)
                 ->active->toBe(1)
                 ->settled->toBe(0)
             );
@@ -246,7 +257,7 @@ describe(GetTotalReferralsController::class, function () {
 
         ReferralHub::factory()->for($group)->create();
 
-        $application = Application::factory([
+        Application::factory([
             'created_at' => Date::now()->subYears(2),
         ])
             ->settled()
@@ -255,7 +266,7 @@ describe(GetTotalReferralsController::class, function () {
             ->for($group->principals()->first(), 'owner')
             ->create();
 
-        $application2 = Application::factory([
+        Application::factory([
             'created_at' => Date::now(),
         ])
             ->settled()
@@ -265,12 +276,14 @@ describe(GetTotalReferralsController::class, function () {
             ->create();
 
         getJson(
-            uri: route('api.v2.partner-portal.referrals.total'),
+            uri: route('api.v2.partner-portal.referrals.total', [
+                'interval' => Interval::ThisFinancialYear->value,
+            ]),
             headers: $this->authenticateAs($user)
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(0)
+                ->submitted->toBe(1)
                 ->active->toBe(0)
                 ->settled->toBe(1)
             );
@@ -288,7 +301,7 @@ describe(GetTotalReferralsController::class, function () {
 
         ReferralHub::factory()->for($group)->create();
 
-        $application = Application::factory([
+        Application::factory([
             'created_at' => Date::now()->subYears(1),
         ])
             ->settled()
@@ -305,7 +318,7 @@ describe(GetTotalReferralsController::class, function () {
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(0)
+                ->submitted->toBe(1)
                 ->active->toBe(0)
                 ->settled->toBe(1)
             );
@@ -323,7 +336,7 @@ describe(GetTotalReferralsController::class, function () {
 
         ReferralHub::factory()->for($group)->create();
 
-        $application = Application::factory([
+        Application::factory([
             'created_at' => Date::now(),
         ])
             ->withLoan()
@@ -341,7 +354,7 @@ describe(GetTotalReferralsController::class, function () {
         )
             ->assertOk()
             ->tap(fn (TestResponse $response) => expect($response->json())
-                ->submitted->toBe(0)
+                ->submitted->toBe(1)
                 ->active->toBe(1)
                 ->settled->toBe(0)
             );

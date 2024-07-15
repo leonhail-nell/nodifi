@@ -1,17 +1,33 @@
-import { DashboardFiltersType } from '@/types';
+import { DashboardFiltersType, OverviewFiltersType } from '@/types';
 import {
   EnumsReferralType,
   NodifiEnumKindsPurchase,
   NodifiEnumValuesApplicationStatus,
   NodifiEnumValuesLoanType,
+  PartnerPortalReferralsEnumsInterval,
 } from '@/types/enums';
 import { t } from 'i18next';
 import '../i18n';
 
+export const FinancialYearOptions = [
+  {
+    label: PartnerPortalReferralsEnumsInterval.ThisFinancialYear,
+    value: PartnerPortalReferralsEnumsInterval.ThisFinancialYear,
+  },
+  {
+    label: PartnerPortalReferralsEnumsInterval.LastFinancialYear,
+    value: PartnerPortalReferralsEnumsInterval.LastFinancialYear,
+  },
+  {
+    label: PartnerPortalReferralsEnumsInterval.ThisMonth,
+    value: PartnerPortalReferralsEnumsInterval.ThisMonth,
+  },
+];
+
 export const ApplicationStatusFilterOptions = [
   {
     label: 'All',
-    value: 'All',
+    value: 'all',
   },
   {
     label: NodifiEnumValuesApplicationStatus.Approved,
@@ -43,6 +59,27 @@ export const ApplicationStatusFilterOptions = [
   },
 ];
 
+export const OverviewFilterFields = {
+  interval: 'interval',
+  referralHub: 'referralHub',
+  showOwnReferrals: 'showOwnReferrals',
+} as const;
+
+export const OverviewDefaultFilter: OverviewFiltersType = {
+  interval: {
+    active: true,
+    value: PartnerPortalReferralsEnumsInterval.ThisFinancialYear,
+  },
+  showOwnReferrals: {
+    active: true,
+    value: '0',
+  },
+  referralHub: {
+    active: true,
+    value: 'all',
+  },
+};
+
 export const DashboardFilterFields = {
   dateFrom: 'dateFrom',
   dateTo: 'dateTo',
@@ -62,15 +99,15 @@ export const DashboardDefaultFilter: DashboardFiltersType = {
   },
   user: {
     active: true,
-    value: 'All Users',
+    value: 'all-users',
   },
   referralHub: {
     active: true,
-    value: 'All',
+    value: 'all',
   },
   status: {
     active: true,
-    value: 'All',
+    value: 'all',
   },
 };
 

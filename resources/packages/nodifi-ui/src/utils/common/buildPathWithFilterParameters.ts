@@ -1,8 +1,6 @@
-import { format } from 'date-fns';
-
 export type FilterObject = {
   active: boolean;
-  value?: string | number | null;
+  value?: string | null;
 };
 
 export type FiltersType = Record<string, FilterObject>;
@@ -15,7 +13,11 @@ export type FiltersType = Record<string, FilterObject>;
  * @returns
  */
 
-export const buildPathWithFilterParameters = (basePath: string, filters?: FiltersType, searchTerm?: string) => {
+export const buildPathWithFilterParameters = <T extends FiltersType>(
+  basePath: string,
+  filters?: T,
+  searchTerm?: string
+) => {
   const params = new URLSearchParams();
 
   if (searchTerm) {
@@ -25,10 +27,8 @@ export const buildPathWithFilterParameters = (basePath: string, filters?: Filter
   if (filters) {
     Object.entries(filters).forEach(([key, value]) => {
       const { value: setValue } = value;
-      if (value.active && setValue && !setValue.toString().includes('All')) {
-        key.includes('date')
-          ? params.set(key, format(new Date(setValue), 'yyyy-MM-dd'))
-          : params.set(key, setValue.toString());
+      if (value.active && setValue && !setValue.includes('all')) {
+        params.set(key, setValue);
       }
     });
   }

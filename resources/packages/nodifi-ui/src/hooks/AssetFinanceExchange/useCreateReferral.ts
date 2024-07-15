@@ -11,6 +11,7 @@ export const useCreateReferral = () => {
       client.post<App.PartnerPortal.Referrals.Data.Responses.ReferralData>(`/partner-portal/referrals/`, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['usePaginatedReferrals'] });
+      queryClient.invalidateQueries({ queryKey: ['useGetReferralStatistics'] });
     },
   });
 };

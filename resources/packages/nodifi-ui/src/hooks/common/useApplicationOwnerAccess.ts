@@ -4,7 +4,7 @@ import { useAccessibleGroups, useAccessibleUsers, useFeatureAccess } from '@/hoo
 export const useApplicationOwnerAccess = (): ApplicationOwnerAccess => {
   const { isAccessible, currentUser } = useFeatureAccess();
   const { data: groups } = useAccessibleGroups();
-  const { data: users } = useAccessibleUsers('', currentUser?.user?.defaultGroup?.id ?? '');
+  const { data: users } = useAccessibleUsers({ groupId: currentUser?.user?.defaultGroup?.id ?? '' });
 
   const defaultUserId = currentUser?.user?.id ?? users?.at(0)?.id ?? '';
   const defaultUserGroupId = currentUser?.user?.defaultGroup?.id ?? groups?.at(0)?.id ?? '';

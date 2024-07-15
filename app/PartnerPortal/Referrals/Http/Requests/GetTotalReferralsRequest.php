@@ -4,19 +4,15 @@ declare(strict_types=1);
 
 namespace App\PartnerPortal\Referrals\Http\Requests;
 
-use App\Http\Requests\Concerns\FiltersApplications;
-use App\Http\Requests\Contracts\HasApplicationFilters;
 use App\Models\Application\ReferralHub;
 use App\OpenApi\Concerns\ResolvesOpenApiSchema;
 use App\OpenApi\Contracts\HasOpenApiSchema;
 use App\PartnerPortal\Referrals\Enums\Interval;
-use App\Rules\UserAccessible;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class GetTotalReferralsRequest extends FormRequest implements HasOpenApiSchema, HasApplicationFilters
+class GetTotalReferralsRequest extends FormRequest implements HasOpenApiSchema
 {
-    use FiltersApplications;
     use ResolvesOpenApiSchema;
 
     public function rules()
@@ -27,10 +23,13 @@ class GetTotalReferralsRequest extends FormRequest implements HasOpenApiSchema, 
                 Rule::exists(ReferralHub::class, 'id'),
             ],
             'interval' => [
-                'nullable',
+                'required',
                 Rule::enum(Interval::class),
             ],
-            ...$this->filterRules(new UserAccessible($this)),
+            'showOwnReferrals' => [
+                'sometimes',
+                'boolean',
+            ],
         ];
     }
 }

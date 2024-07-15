@@ -1,0 +1,13 @@
+import { useHttpClientContext } from '@/providers';
+import { OverviewFiltersType } from '@/types';
+import { buildPathWithFilterParameters } from '@/utils';
+import { useQuery } from '@tanstack/react-query';
+
+export const useGetReferralStatistics = (filters?: OverviewFiltersType) => {
+  const { client } = useHttpClientContext();
+
+  return useQuery<App.PartnerPortal.Referrals.Data.Responses.TotalReferralsData>({
+    queryKey: ['useGetReferralStatistics', filters],
+    queryFn: () => client.get(buildPathWithFilterParameters('partner-portal/referrals/total', filters)),
+  });
+};

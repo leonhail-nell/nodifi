@@ -4,9 +4,14 @@ declare(strict_types=1);
 
 namespace App\PartnerPortal\Referrals\Enums;
 
+use App\TypeScriptTransformer\AsConstEnumTransformer;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\Date;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
+use Spatie\TypeScriptTransformer\Attributes\TypeScriptTransformer;
 
+#[TypeScript]
+#[TypeScriptTransformer(AsConstEnumTransformer::class)]
 enum Interval: string
 {
     case ThisFinancialYear = 'This Financial Year';

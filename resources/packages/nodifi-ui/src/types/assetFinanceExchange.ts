@@ -20,3 +20,18 @@ export type DashboardFiltersType = {
     value: string;
   };
 };
+
+export type OverviewFiltersType = {
+  interval: {
+    active: boolean;
+    value: string;
+  };
+  referralHub: {
+    active: boolean;
+    value: string;
+  };
+  showOwnReferrals: {
+    active: boolean;
+    value: string;
+  };
+};
