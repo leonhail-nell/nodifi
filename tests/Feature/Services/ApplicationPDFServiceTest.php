@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Models\Application\Application;
+use App\Models\Application\Expense;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\MedicareColourOfCard;
 use App\Traits\AppPDF;
 use Illuminate\Support\Facades\Date;
@@ -108,4 +110,49 @@ it('includes medicare details', function () {
 
     expect($appPDFResult['Detailed Information']['Identification']['Medicare Number'])->toBe('1029384756');
     expect($appPDFResult['Detailed Information']['Identification']['Medicare Position On Card'])->toBe(1);
+});
+
+it('correctly computes expenses based on frequency', function () {
+    /** @var \App\Models\Application\Application */
+    $application = Application::factory()->consumerIndividual()->create();
+    $application->primaryApplicant()->update([
+        'medicare_number' => '1029384756',
+        'medicare_expiry' => today()->endOfYear(),
+        'medicare_colour_of_card' => MedicareColourOfCard::green(),
+        'medicare_position_on_card' => 1,
+    ]);
+
+    $application->expenses()->delete();
+
+    $expenses = $application->expenses()->saveMany([
+        Expense::factory()->renterAgent()->create([
+            'payment_frequency' => (string) Frequency::fortnightly(),
+            'payment_amount' => 800,
+        ]),
+        Expense::factory()->livingExpenses()->create([
+            'payment_frequency' => (string) Frequency::monthly(),
+            'payment_amount' => 1010,
+            'living_food_and_clothing' => 100,
+            'living_transport' => 100,
+            'living_utilities_and_rates' => 100,
+            'living_lifestyle' => 100,
+            'living_tv_and_communications' => 100,
+            'living_child_care_fees' => 100,
+            'living_family_maintenance' => 100,
+            'living_insurance' => 100,
+            'living_education' => 110,
+            'living_other_living_expenses' => 100,
+        ]),
+    ]);
+
+    $appPDFResult = self::getExpenses($application->expenses);
+
+    expect($appPDFResult[0])
+        ->toContain([
+            'Type' => 'Renter - Agent',
+            'Owners' => '',
+            'Amount' => '$1,733',
+        ]);
+
+    expect($appPDFResult[1])->toBe('$2,743');
 });

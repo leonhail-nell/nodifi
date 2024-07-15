@@ -113,39 +113,39 @@ trait AppPDF
             ->sort()
             ->values();
 
-        foreach ($expenses as $key => $expense) {
-            $owners = self::getOwners($expense);
+        $combined = $expenses->reject->isLivingExpenses()
+            ->reject(fn ($expense) => empty($expense->kind))
+            ->map(function ($expense) {
+                $expensePaymentAmount = static::getPayment($expense->payment_amount ?: 0, $expense->payment_frequency);
 
-            if (! empty($expense->kind)) {
-                $kind = Helpers::getKindName('Expense', $expense->kind_id);
+                return [
+                    'Type' => $expense->kind->name,
+                    'Owners' => self::getOwners($expense),
+                    'Amount' => self::formatMoney($expensePaymentAmount),
+                    'RawAmount' => $expensePaymentAmount,
+                ];
+            });
 
-                if ($kind == 'Living Expenses') {
-                    foreach ($livingExpenseColumns as $field) {
-                        $livingArr[] = [
-                            'Type' => $field === 'living_tv_and_communications' ? str_replace('Tv', 'TV', self::formatLabel($field)) : self::formatLabel($field),
-                            'Owners' => $owners,
-                            'Amount' => self::formatMoney($expense->{$field}),
-                        ];
+        $livingExpenses = $livingExpenseColumns->map(function ($field) use ($expenses) {
+            $livingExpense = $expenses->filter->isLivingExpenses()->first();
 
-                        $combined += $expense->{$field};
-                    }
-                } else {
-                    $array[] = [
-                        'Type' => $kind,
-                        'Owners' => $owners,
-                        'Amount' => self::formatMoney($expense->payment_amount),
-                    ];
-
-                    $combined += $expense->payment_amount;
-                }
-
-                $owners = '';
+            if ($livingExpense) {
+                return [
+                    'Type' => str_replace('Tv', 'TV', self::formatLabel($field)),
+                    'Owners' => self::getOwners($livingExpense),
+                    'Amount' => self::formatMoney($livingExpense->{$field}),
+                    'RawAmount' => $livingExpense->{$field},
+                ];
             }
-        }
+        })->filter();
+
+        $combined = $combined->isEmpty() ? $livingExpenses : $combined->merge($livingExpenses);
 
         return [
-            array_merge($array, $livingArr),
-            self::formatMoney($combined),
+            $combined->map(function ($item) {
+                return collect($item)->except('RawAmount')->toArray();
+            })->toArray(),
+            self::formatMoney($combined->sum('RawAmount')),
         ];
     }
 
