@@ -46,7 +46,6 @@ class MyCrmGuard implements Guard
     {
         $jwksUrl = match (app()->environment()) {
             'production' => config('auth.mycrm.production.jwks'),
-            'staging' => config('auth.mycrm.uat.jwks'),
             'dev' => config('auth.mycrm.qa.jwks'),
             default => config('auth.mycrm.sit.jwks'),
         };
