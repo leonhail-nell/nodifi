@@ -8,6 +8,7 @@ import {
   PageHeader,
   PageLoader,
   PageTitle,
+  ReferralHubFees,
   SendForApprovalDialog,
 } from '@/components';
 import { Modal } from '@/constants';
@@ -82,6 +83,9 @@ export const ReferralHubAgreementCreate = () => {
               {data?.hub.loanTypes.map((loanType) => <Chip key={loanType} label={loanType} size={'small'} />)}
             </Stack>
           </Stack>
+        </Stack>
+        <Stack spacing={2} my={2}>
+          <ReferralHubFees fees={data?.hub?.fees} />
         </Stack>
         <Stack spacing={1} my={2}>
           <Typography variant={'h4'}>{data?.terms.name}</Typography>

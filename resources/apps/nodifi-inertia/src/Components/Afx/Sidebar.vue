@@ -4,7 +4,6 @@ import { afxNavigation } from '@/Layouts/NavConfig';
 import { ArrowRightStartOnRectangleIcon, XMarkIcon } from '@heroicons/vue/24/outline';
 import { Link } from '@inertiajs/vue3';
 import Button from 'primevue/button';
-import { ref } from 'vue';
 
 withDefaults(
   defineProps<{
@@ -19,19 +18,17 @@ withDefaults(
 defineEmits<{
   (event: 'on-close'): void;
 }>();
-
-const selectedNavItem = ref<string | null>(null);
 </script>
 
 <template>
   <div
     id="sideBar"
-    class="overflow-hiden fixed z-50 h-full min-w-[448px] max-w-[448px] transition-all ease-in-out md:relative"
+    class="overflow-hiden fixed h-full max-w-[448px] transition-all ease-in-out md:relative"
     :class="[open ? 'w-full' : 'w-0']"
     style="background: var(--grey, #072221)"
   >
     <div
-      class="absolute h-full w-full"
+      class="h-full min-w-[448px]"
       :class="[open ? 'overflow-auto' : 'overflow-hidden']"
       style="background-image: url('../../../../../../assets/img/afx-background-graphic.png')"
     >
@@ -56,13 +53,7 @@ const selectedNavItem = ref<string | null>(null);
             <nav class="flex flex-col">
               <ul role="list" class="mt-px flex flex-1 flex-col gap-y-7">
                 <div class="space-y-4">
-                  <NavItem
-                    @clicked="({ id }) => (selectedNavItem = id)"
-                    :item="item"
-                    v-for="item in afxNavigation()"
-                    :key="item.label"
-                    :selected="selectedNavItem"
-                  />
+                  <NavItem :item="item" v-for="item in afxNavigation()" :key="item.label" />
                 </div>
               </ul>
             </nav>

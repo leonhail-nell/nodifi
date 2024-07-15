@@ -1,9 +1,9 @@
 import { Stack, Typography } from '@mui/material';
 import { KeyValueProps } from './KeyValue.types';
 
-export const KeyValue = ({ keyText, valueText, keyProps, valueProps, direction = 'column' }: KeyValueProps) => {
+export const KeyValue = ({ keyText, valueText, keyProps, valueProps, ...rest }: KeyValueProps) => {
   return (
-    <Stack direction={direction}>
+    <Stack {...rest}>
       <Typography {...keyProps} color={(theme) => theme.palette.text.secondary}>
         {keyText || <>&nbsp;</>}
       </Typography>

@@ -1,4 +1,4 @@
-import { LayoutGrid } from '@/components';
+import { KeyValue, LayoutGrid } from '@/components';
 import { useGetReferralHubs } from '@/hooks';
 import { Box, Card, CardProps, Chip, Stack, Typography, alpha, styled } from '@mui/material';
 import { Link } from 'react-router-dom';
@@ -8,6 +8,7 @@ interface ReferralHubNavigationCardProps {
   name: string;
   loanTypes: string[];
   description: string;
+  fees: App.ReferralHubs.Data.ReferralFees.ReferralFeeData[];
   hasAgreement?: boolean;
 }
 
@@ -33,6 +34,7 @@ export const ReferralHubNavigationCard = ({
   name,
   loanTypes,
   description,
+  fees,
   hasAgreement = false,
   ...rest
 }: ReferralHubNavigationCardProps) => {
@@ -56,6 +58,11 @@ export const ReferralHubNavigationCard = ({
             />
           )}
           <Typography variant={'body2'}>{name}</Typography>
+          <LayoutGrid spacing={1} breakPoints={{ xs: 12, sm: 6 }}>
+            {fees.map((fee, index) => (
+              <KeyValue key={`fee-${index}`} keyText={fee.loanType} valueText={fee.description} />
+            ))}
+          </LayoutGrid>
           <Typography variant={'small'} color={(theme) => theme.palette.text.secondary}>
             {loanTypes.join(', ')}
           </Typography>
@@ -82,6 +89,7 @@ export const ReferralHubsMarketplaceList = () => {
               loanTypes={referralHub.loanTypes}
               description={referralHub.description}
               hasAgreement={referralHub.hasAgreement}
+              fees={referralHub.fees}
             />
           </Link>
         ))}

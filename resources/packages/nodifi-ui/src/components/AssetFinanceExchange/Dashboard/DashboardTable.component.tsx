@@ -32,7 +32,7 @@ export const DashboardTable = ({
 
   return (
     <TableContainer>
-      {referrals.length > 0 ? (
+      {referrals && referrals.length > 0 ? (
         <Table data-testid={'dashboard-table'} stickyHeader aria-label="sticky table">
           <TableHead>
             <StyledTableRow>

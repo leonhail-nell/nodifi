@@ -1,21 +1,37 @@
 <script setup lang="ts">
 import { type NavItemType } from '@/Layouts';
+import { usePage } from '@inertiajs/vue3';
 import { usePrimeVue } from 'primevue/config';
+import { ref, watch } from 'vue';
 
 defineProps<{
   item: NavItemType;
-  selected: string | null;
+  selected?: string | null;
 }>();
 
 const emits = defineEmits<{
   (e: 'clicked', item: NavItemType): void;
 }>();
 
+const page = usePage();
+const currentUrl = ref(page.url);
+
 const $primevue = usePrimeVue();
 
 defineExpose({
   $primevue,
 });
+
+watch(
+  () => page.url,
+  (newUrl) => {
+    currentUrl.value = newUrl;
+  }
+);
+
+const isActiveRoute = (path: string) => {
+  return currentUrl.value.startsWith(path);
+};
 </script>
 
 <template>
@@ -25,7 +41,7 @@ defineExpose({
       :class="[
         'group flex w-full items-center gap-x-3 rounded-md p-3 text-base transition-all',
         'hover:bg-afx-tertiary hover:text-black',
-        selected === item.id ? 'bg-afx-primary text-black' : 'text-white',
+        isActiveRoute(item.href) ? 'bg-afx-primary text-black' : 'text-white',
       ]"
       :href="item.href"
     >
