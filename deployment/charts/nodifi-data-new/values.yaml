@@ -21,6 +21,8 @@ nodifi:
   replicas: 1
   queueWorkers: 1
 
+  tenants:
+
   # resource management
   memoryRequest: 128Mi
   memoryLimit: 1024Mi

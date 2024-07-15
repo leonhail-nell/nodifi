@@ -97,7 +97,8 @@
         },
         "tenants": {
           "description": "A list of all the tenants to create Istio VirtualService hosts for",
-          "type": "array"
+          "type": ["array", "null"],
+          "default": null
         },
         "datadog": {
           "description": "DataDog configuration options",

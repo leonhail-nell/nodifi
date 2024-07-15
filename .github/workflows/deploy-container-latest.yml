@@ -77,5 +77,4 @@ jobs:
     with:
       environment: 'prod'
       tag: ${{ needs.get-latest-release.outputs.release }}
-      migrate-and-seed: false
     secrets: inherit

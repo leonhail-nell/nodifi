@@ -19,6 +19,13 @@ app.kubernetes.io/instance: {{ .Chart.Name }}
 {{- end }}
 
 {{/*
+Tenant helper for migrations and seeding
+*/}}
+{{- define "nodifi.tenants" -}}
+{{ range .Values.nodifi.tenants }} --tenants='{{ . }}'{{ end }}
+{{- end }}
+
+{{/*
 Common labels for `queue-worker`
 */}}
 {{- define "queue-worker.labels" -}}
