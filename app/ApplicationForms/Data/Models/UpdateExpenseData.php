@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\ApplicationForms\Expenses\Requests\UpdateAccommodationExpenseRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
@@ -11,7 +12,7 @@ use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Optional;
 
-class UpdateExpenseData extends Data
+final class UpdateExpenseData extends Data
 {
     public function __construct(
         public Optional|string $kind_id,
@@ -22,7 +23,7 @@ class UpdateExpenseData extends Data
 
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {
-        return new static(
+        return new self(
             kind_id: $request->optional(
                 'situation',
                 fn ($value) => ResidentialSituation::from($value)->toExpenseKind()->value
@@ -37,7 +38,7 @@ class UpdateExpenseData extends Data
 
     public static function fromUpdateAccommodationExpenseRequest(UpdateAccommodationExpenseRequest $request): self
     {
-        return new static(
+        return new self(
             kind_id: $request->optional('kind'),
             payment_amount: $request->optional(
                 'paymentAmount',
@@ -45,5 +46,16 @@ class UpdateExpenseData extends Data
             ),
             payment_frequency: $request->optional('paymentFrequency')
         );
+    }
+
+    public static function fromSaveLiabilityRequest(SaveLiabilityRequest $request): self
+    {
+        return self::defaultOptional([
+            'payment_amount' => $request->optional(
+                'paymentAmount',
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            'payment_frequency' => $request->optional('paymentFrequency'),
+        ]);
     }
 }

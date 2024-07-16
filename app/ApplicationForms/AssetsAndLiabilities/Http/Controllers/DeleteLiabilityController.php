@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Http\Controllers;
 
-use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\AccessLiabilityRequest;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Liability;
+use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Response as OpenApiResponse;
 use App\OpenApi\Attributes\Tag;
@@ -19,13 +19,15 @@ class DeleteLiabilityController
     #[Tag(ApiGroup::AssetsAndLiabilities->value)]
     #[OpenApiResponse(status: Response::HTTP_NO_CONTENT)]
     public function __invoke(
-        AccessLiabilityRequest $request,
         Application $application,
         Liability $liability,
     ) {
-        $liability->expenses()->delete();
+        $financialObject = FinancialObject::from($liability);
 
-        $liability->delete();
+        $financialObject->asset?->delete();
+        $financialObject->income?->delete();
+        $financialObject->liabilities->each->delete();
+        $financialObject->expenses->each->delete();
 
         return response()->noContent();
     }

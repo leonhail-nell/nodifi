@@ -4,48 +4,43 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Actions;
 
-use App\ApplicationForms\AssetsAndLiabilities\Data\Forms\LiabilityFormData;
-use App\Enums\YesNo;
+use App\ApplicationForms\Data\Models\UpdateExpenseData;
+use App\ApplicationForms\Data\Models\UpdateLiabilityData;
 use App\Models\Application\Application;
 use App\Models\Application\Liability;
-use App\Models\Application\Person;
 use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\Nodifi\Support\FinancialObjects\FinancialObjectMapping;
+use Illuminate\Support\Collection;
 
 class SaveLiability
 {
+    /**
+     * @param  \Illuminate\Support\Collection<array-key, \App\Models\Application\Person>  $people
+     */
     public function __invoke(
-        LiabilityFormData $data,
+        UpdateLiabilityData $liabilityData,
+        UpdateExpenseData $expenseData,
         Application $application,
+        Collection $people,
         ?Liability $liability = null,
     ): Liability {
         $liability ??= Liability::create();
-
-        $liability->update([
-            'kind_id' => (string) $data->kind,
-            'description_other' => $data->description ?: null,
-            'amount_owing' => $data->amountOwing?->toFloat(),
-            'amount_financed' => $data->amountFinanced?->toFloat(),
-            'credit_limit' => $data->creditLimit?->toFloat(),
-            'financial_institution' => $data->financialInstitution?->value,
-            'other_institution' => $data->otherInstitution ?: null,
-            'to_be_paid_out' => YesNo::fromBooleanValue($data->toBePaidOut)->value,
-        ]);
+        $liability->update($liabilityData->toArray());
 
         $expense = $liability->expenses->first() ?: $liability->expenses()->create();
-
         $expense->update([
             'kind_id' => (string) FinancialObjectMapping::from($liability)
                 ->to($expense)
                 ->validKinds()
                 ->first(),
-            'payment_amount' => $data->paymentAmount?->toFloat(),
-            'payment_frequency' => $data->paymentFrequency?->value,
+            ...$expenseData->toArray(),
         ]);
 
+        $liability->people()->detach();
+        $expense->people()->detach();
         FinancialObject::from($liability->refresh())
             ->attachApplication($application)
-            ->attachParties(array_map(fn ($id) => Person::find($id), $data->assignedTo));
+            ->attachParties($people);
 
         return $liability;
     }

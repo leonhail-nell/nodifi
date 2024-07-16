@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Http\Controllers;
 
-use App\ApplicationForms\AssetsAndLiabilities\Data\Forms\LiabilityFormData;
-use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\AccessLiabilityRequest;
+use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\LiabilityFormData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Liability;
@@ -19,7 +18,6 @@ class GetLiabilityController
     #[Tag(ApiGroup::AssetsAndLiabilities->value)]
     #[Response(LiabilityFormData::class)]
     public function __invoke(
-        AccessLiabilityRequest $request,
         Application $application,
         Liability $liability,
     ) {

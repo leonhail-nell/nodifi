@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\ApplicationForms\AssetsAndLiabilities\Data\Forms;
+namespace App\ApplicationForms\AssetsAndLiabilities\Data\Responses;
 
-use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\MutateLiabilityRequest;
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\Data\Data;
 use App\Enums\YesNo;
 use App\Models\Application\Liability;
@@ -12,7 +12,9 @@ use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
 use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Money\Money;
+use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
+#[TypeScript]
 final class LiabilityFormData extends Data
 {
     public function __construct(
@@ -31,7 +33,7 @@ final class LiabilityFormData extends Data
     ) {
     }
 
-    public static function fromRequest(MutateLiabilityRequest $request): self
+    public static function fromRequest(SaveLiabilityRequest $request): self
     {
         return new self(
             kind: Kinds\Liability::from($request->input('kind')),

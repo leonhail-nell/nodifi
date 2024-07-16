@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\ApplicationForms\AssetsAndLiabilities\Data\Forms\LiabilityFormData;
+use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\LiabilityFormData;
 use App\Models\Application\Application;
 use App\Models\Application\Liability;
 use App\Nodifi\Enum\Kinds;
