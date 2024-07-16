@@ -72,8 +72,8 @@ use App\Http\Controllers\KycLookupController;
 use App\Http\Controllers\LenderResourceFilesController;
 use App\PartnerPortal\Referrals\Http\Controllers\CreateReferralController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetReferralController;
-use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\PartnerPortal\Referrals\Http\Controllers\GetTotalReferralsController;
+use App\PartnerPortal\Referrals\Http\Controllers\ListReferralsController;
 use App\ReferralHubs\Controllers\Agreement\ExecuteReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\GetReferralHubAgreementController;
 use App\ReferralHubs\Controllers\Agreement\SendReferralHubAgreementController;
@@ -137,6 +137,11 @@ Route::middleware([
                     Route::get('/liabilities/{liability:id}', AssetsAndLiabilities\GetLiabilityController::class)->name('liabilities.show');
                     Route::patch('/liabilities/{liability:id}', AssetsAndLiabilities\UpdateLiabilityController::class)->name('liabilities.update');
                     Route::delete('/liabilities/{liability:id}', AssetsAndLiabilities\DeleteLiabilityController::class)->name('liabilities.destroy');
+
+                    Route::post('/assets', AssetsAndLiabilities\CreateAssetController::class)->name('assets.store');
+                    Route::get('/assets/{asset:id}', AssetsAndLiabilities\GetAssetController::class)->name('assets.show');
+                    Route::patch('/assets/{asset:id}', AssetsAndLiabilities\UpdateAssetController::class)->name('assets.update');
+                    Route::delete('/assets/{asset:id}', AssetsAndLiabilities\DeleteAssetController::class)->name('assets.destroy');
                 });
 
                 Route::prefix('businesses')->name('businesses.')->group(function () {

@@ -4,25 +4,41 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
 use App\Nodifi\Money\Money;
 use Spatie\LaravelData\Optional;
 
-class UpdateAssetData extends Data
+final class UpdateAssetData extends Data
 {
     public function __construct(
+        public Optional|string $kind_id,
         public Optional|float|null $asset_value,
+        public Optional|string|null $financial_institution,
+        public Optional|string|null $other_institution,
+        public Optional|string|null $asset_description,
     ) {
     }
 
     public static function fromUpdateAddressRequest(UpdateAddressRequest $request): self
     {
-        return new static(
-            asset_value: $request->optional(
+        return self::defaultOptional([
+            'asset_value' => $request->optional(
                 'assetDetails.assetValue',
                 fn ($value) => Money::make($value)->toFloat()
-            )
-        );
+            ),
+        ]);
+    }
+
+    public static function fromSaveAssetRequest(SaveAssetRequest $request): self
+    {
+        return self::defaultOptional([
+            'kind_id' => $request->optional('kind'),
+            'asset_value' => $request->optional('value'),
+            'financial_institution' => $request->optional('financialInstitution'),
+            'other_institution' => $request->optional('otherInstitution'),
+            'asset_description' => $request->optional('description'),
+        ]);
     }
 }
