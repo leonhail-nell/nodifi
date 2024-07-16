@@ -15,7 +15,7 @@ export const useAddReference = () => {
     mutationFn: ({ application, data }: AddReferenceRequest) =>
       client.post<App.ApplicationForms.Data.Responses.PersonData>(`applications/${application}/forms/references`, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useReferences'] });
+      queryClient.resetQueries({ queryKey: ['useReferences'] });
     },
   });
 };

@@ -1,7 +1,17 @@
-import { AssetsAndLiabilitiesTableRow, Motion, StyledTableRow, TableRowCollapse } from '@/components';
+import { AssetsAndLiabilitiesTableRow, Motion, TableRowCollapse } from '@/components';
 import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '@/constants';
 import { ExpandMoreOutlined } from '@mui/icons-material';
-import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
+import {
+  Chip,
+  IconButton,
+  Stack,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableRow,
+  Typography,
+} from '@mui/material';
 
 type AssetsAndLiabilitiesTableCategoryProps = {
   name: string;
@@ -9,6 +19,7 @@ type AssetsAndLiabilitiesTableCategoryProps = {
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexGroupedRowData;
   expanded: boolean;
   onClick?: (id: string) => void;
+  onClickRow?: (row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData) => void;
 };
 
 export const AssetsAndLiabilitiesTableCategory = ({
@@ -17,10 +28,11 @@ export const AssetsAndLiabilitiesTableCategory = ({
   data,
   expanded,
   onClick,
+  onClickRow,
 }: AssetsAndLiabilitiesTableCategoryProps) => {
   return (
     <>
-      <StyledTableRow onClick={() => onClick?.(name)}>
+      <TableRow onClick={() => onClick?.(name)}>
         <TableCell {...columns.Details}>
           <Stack flexDirection={'row'} alignItems={'center'} spacing={1}>
             <Typography variant={'body2'} textTransform={'capitalize'}>
@@ -48,7 +60,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
             </Motion>
           </IconButton>
         </TableCell>
-      </StyledTableRow>
+      </TableRow>
 
       <TableRowCollapse
         open={expanded}
@@ -61,29 +73,9 @@ export const AssetsAndLiabilitiesTableCategory = ({
               tableLayout: 'fixed',
             }}
           >
-            <TableBody
-              sx={(theme) => ({
-                '& tr': {
-                  '.MuiTableCell-root': {
-                    borderBottom: 'none',
-                  },
-                },
-                '& tr:nth-of-type(2n)': {
-                  '.MuiTableCell-root': {
-                    borderBottom: '1px solid',
-                    borderColor: theme.palette.divider,
-                  },
-                },
-                '& tr:last-child': {
-                  '.MuiTableCell-root': {
-                    borderBottom: '1px solid',
-                    borderColor: theme.palette.divider,
-                  },
-                },
-              })}
-            >
+            <TableBody>
               {data.rows.map((row, idx) => (
-                <AssetsAndLiabilitiesTableRow key={idx} row={row} columns={columns} />
+                <AssetsAndLiabilitiesTableRow key={idx} row={row} columns={columns} onClick={onClickRow} />
               ))}
             </TableBody>
           </Table>

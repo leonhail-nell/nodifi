@@ -22,5 +22,5 @@ export const AssetsAndLiabilitiesIndex = ({ household = false }: AssetsAndLiabil
     throw new Error('No data found');
   }
 
-  return <AssetsAndLiabilitiesTable data={data} />;
+  return <AssetsAndLiabilitiesTable key={data.id} data={data} />;
 };

@@ -1,16 +1,30 @@
 import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '@/constants';
 import { Filter2Outlined, MonetizationOnOutlined } from '@mui/icons-material';
 import { Stack, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
+import { useMemo } from 'react';
 
 type AssetsAndLiabilitiesTableRowProps = {
+  onClick?: (row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData) => void;
   row: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexRowData;
   columns: Record<KeyOfAssetsAndLiabilitiesTableColumnConfig, Omit<ColumnConfig, 'name'>>;
 };
 
-export const AssetsAndLiabilitiesTableRow = ({ row, columns }: AssetsAndLiabilitiesTableRowProps) => {
+export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAndLiabilitiesTableRowProps) => {
+  const showSplitsRow = useMemo(() => row.splits.length > 0, [row.splits]);
+
   return (
     <>
-      <TableRow sx={{ paddingBottom: 0.5 }}>
+      <TableRow
+        sx={{
+          paddingBottom: 0.5,
+          ...(showSplitsRow && {
+            '.MuiTableCell-root': {
+              borderBottom: 'none',
+            },
+          }),
+        }}
+        onClick={() => onClick?.(row)}
+      >
         <TableCell {...columns.Details}>
           <Stack>
             <Typography variant={'body2'} noWrap textTransform={'capitalize'}>
@@ -54,7 +68,7 @@ export const AssetsAndLiabilitiesTableRow = ({ row, columns }: AssetsAndLiabilit
         </TableCell>
       </TableRow>
 
-      {row.splits.length > 0 && <SplitsRow row={row} columns={columns} />}
+      {showSplitsRow && <SplitsRow row={row} columns={columns} />}
     </>
   );
 };

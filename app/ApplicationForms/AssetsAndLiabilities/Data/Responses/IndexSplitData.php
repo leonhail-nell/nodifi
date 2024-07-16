@@ -29,7 +29,7 @@ class IndexSplitData extends Data
             borrowed: Money::make($liability->amount_financed),
             owing: Money::make($liability->amount_owing),
             monthlyExpense: Money::makeWhen($liability->expenses->first()?->monthly_amount),
-            toBePaidOut: YesNo::tryFrom($liability->to_be_paid_out)?->toBoolean() ?: false,
+            toBePaidOut: YesNo::tryFromNull($liability->to_be_paid_out)?->toBoolean() ?: false,
         );
     }
 }

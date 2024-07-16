@@ -24,7 +24,7 @@ export const LiabilityDetails = ({ liability, onRemoveLiability }: LiabilityDeta
   return (
     <>
       <Stack direction={'row'} justifyContent={'space-between'}>
-        <Typography variant={'h6'}>{t(liability, { ns: 'kinds' })}</Typography>
+        <Typography variant={'h6'}>{t(`ns:kinds.${liability}`)}</Typography>
 
         <Button variant={'text'} color={'error'} onClick={onRemoveLiability}>
           Remove

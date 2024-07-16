@@ -1,0 +1,108 @@
+import { DeleteDialog, LiabilityForm, PageActions } from '@/components';
+import { useDeleteLiability, useLiability, useUpdateLiability } from '@/hooks';
+import { useNotifications } from '@/providers';
+import { AssetsAndLiabilitiesLiabilityFormSchemaType, assetsAndLiabilitiesLiabilityFormSchema } from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Stack } from '@mui/material';
+import { useCallback, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useNavigate, useParams } from 'react-router-dom';
+
+type EditLiabilityFormProps = {
+  kind: string;
+  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
+  household?: boolean;
+};
+
+export const EditLiabilityForm = ({ kind, applicants }: EditLiabilityFormProps) => {
+  const { application, asset: liability } = useParams();
+  const { data, isSuccess } = useLiability(application, liability, { useErrorBoundary: true });
+  const { mutate: updateLiability } = useUpdateLiability();
+  const { mutate: deleteLiability } = useDeleteLiability();
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const { addNotification } = useNotifications();
+
+  const methods = useForm<AssetsAndLiabilitiesLiabilityFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesLiabilityFormSchema),
+    defaultValues: {
+      assignedTo: [],
+      description: '',
+      amountOwing: '',
+      creditLimit: '',
+      amountFinanced: '',
+      financialInstitution: null,
+      otherInstitution: '',
+      toBePaidOut: null,
+      paymentAmount: '',
+      paymentFrequency: null,
+    },
+    mode: 'onBlur',
+    ...(isSuccess && { values: data }),
+  });
+  const { handleSubmit } = methods;
+
+  const handleDelete = useCallback(() => {
+    if (!application || !liability) return;
+
+    deleteLiability(
+      { application, liability: liability },
+      {
+        onSuccess: () => navigate('../../..'),
+        onError: () => addNotification({ title: 'Failed to delete liability' }),
+      }
+    );
+  }, [addNotification, application, deleteLiability, liability, navigate]);
+
+  const handleSave = useCallback(() => {
+    if (!application || !liability) return;
+
+    handleSubmit(
+      (data) =>
+        updateLiability(
+          { application, liability: liability, data },
+          {
+            onSuccess: () => navigate('../../..'),
+            onError: () => addNotification({ title: 'Failed to update liability', severity: 'error' }),
+          }
+        ),
+      (errors) => console.warn('Form errors:', errors)
+    )();
+  }, [addNotification, application, handleSubmit, liability, navigate, updateLiability]);
+
+  return (
+    <Stack height={'100%'}>
+      <FormProvider {...methods}>
+        <LiabilityForm kind={kind} applicants={applicants} />
+      </FormProvider>
+
+      <DeleteDialog
+        open={open}
+        title={'Delete Liability?'}
+        description="Are you sure you want to delete this liability from the application?"
+        onDelete={handleDelete}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+      />
+
+      <PageActions
+        primaryAction={{
+          text: 'Save',
+          onClick: handleSave,
+        }}
+        secondaryAction={{
+          text: 'Cancel',
+          onClick: () => navigate('../../..'),
+        }}
+        tertiaryAction={{
+          text: 'Delete',
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+          onClick: () => setOpen(true),
+        }}
+      />
+    </Stack>
+  );
+};

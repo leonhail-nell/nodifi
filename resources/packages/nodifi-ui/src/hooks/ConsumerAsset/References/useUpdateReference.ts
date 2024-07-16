@@ -19,8 +19,8 @@ export const useUpdateReference = () => {
         data
       ),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useReferences'] });
-      queryClient.invalidateQueries({ queryKey: ['useReference'] });
+      queryClient.resetQueries({ queryKey: ['useReferences'] });
+      queryClient.resetQueries({ queryKey: ['useReference'] });
     },
   });
 };

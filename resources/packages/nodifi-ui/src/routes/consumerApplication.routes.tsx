@@ -5,6 +5,7 @@ import {
   AddPersonConsumer,
   AssetsAndLiabilitiesIndex,
   AssetsAndLiabilitiesLayout,
+  EditAssetsAndLiabilities,
   EditEmployment,
   EditIncome,
   ExpensesIndex,
@@ -133,6 +134,20 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
               path: 'create',
               element: <AddAssetsAndLiabilities household />,
             },
+            {
+              path: ':asset',
+              children: [
+                {
+                  path: ':kind',
+                  children: [
+                    {
+                      path: 'edit',
+                      element: <EditAssetsAndLiabilities />,
+                    },
+                  ],
+                },
+              ],
+            },
           ],
         },
         {
@@ -142,14 +157,19 @@ export const consumerApplicationRoutes = (): RouteObject[] => {
               path: 'create',
               element: <AddAssetsAndLiabilities />,
             },
-          ],
-        },
-        {
-          path: ':asset',
-          children: [
             {
-              path: 'edit',
-              element: <AddAssetsAndLiabilities />,
+              path: ':asset',
+              children: [
+                {
+                  path: ':kind',
+                  children: [
+                    {
+                      path: 'edit',
+                      element: <EditAssetsAndLiabilities />,
+                    },
+                  ],
+                },
+              ],
             },
           ],
         },

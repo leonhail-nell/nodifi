@@ -15,6 +15,6 @@ export const useCreateIncome = () => {
     mutationKey: ['useCreateIncome'],
     mutationFn: ({ application, person, data }: CreateIncomeRequest) =>
       client.post(`applications/${application}/forms/incomes/applicants/${person}/incomes`, data),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['useIncomes'] }),
+    onSuccess: () => queryClient.resetQueries({ queryKey: ['useIncomes'] }),
   });
 };

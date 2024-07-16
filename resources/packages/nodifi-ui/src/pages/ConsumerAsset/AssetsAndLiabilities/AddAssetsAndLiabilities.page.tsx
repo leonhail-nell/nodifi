@@ -1,19 +1,19 @@
 import {
   AccordionSelectorItem,
-  AssetForm,
+  AddAssetAndLiabilitiesForm,
+  AddAssetForm,
+  AddLiabilityForm,
   AssetsAndLiabilitiesTypeSelector,
-  LiabilityForm,
   MortgageOwnerOccupiedForm,
   NavigationBack,
   PageContainer,
   PageContent,
   PageHeader,
   PageTitle,
+  PropertyInvestmentForm,
 } from '@/components';
-import { AssetAndLiabilityForm } from '@/components/Blocks/AssetsAndLiabilities/AssetAndLiabilityForm/AssetAndLiabilityForm.component';
-import { PropertyInvestmentForm } from '@/components/Blocks/AssetsAndLiabilities/PropertyInvestmentForm/PropertyInvestmentForm.component';
 import { AssetsAndLiabilitiesTypeSelectorValue } from '@/constants';
-import { useApplicant } from '@/hooks';
+import { useApplicant, useApplicants } from '@/hooks';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -24,6 +24,7 @@ type AddAssetsAndLiabilitiesProps = {
 export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabilitiesProps) => {
   const { application, person } = useParams();
   const { data: applicant } = useApplicant(application, person, { useErrorBoundary: true });
+  const { data: applicants } = useApplicants(application);
   const [showSelector, setShowSelector] = useState(true);
   const [currentValue, setCurrentValue] = useState<AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>>();
 
@@ -62,7 +63,7 @@ export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabi
 
       <PageContent pb={0}>
         {currentValue && !showSelector ? (
-          <ComponentMapper option={currentValue.value} household={household} />
+          <ComponentMapper option={currentValue.value} household={household} applicants={applicants ?? []} />
         ) : (
           <AssetsAndLiabilitiesTypeSelector onSelected={handleTypeSelected} noChildren={noChildren} />
         )}
@@ -73,17 +74,25 @@ export const AddAssetsAndLiabilities = ({ household = false }: AddAssetsAndLiabi
 
 type ComponentMapperProps = {
   option: AssetsAndLiabilitiesTypeSelectorValue;
+  applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
   household: boolean;
 };
 
-export const ComponentMapper = memo(({ option, household }: ComponentMapperProps) => {
+export const ComponentMapper = memo(({ option, household, applicants }: ComponentMapperProps) => {
   switch (option.type) {
     case 'AssetForm':
-      return <AssetForm kind={option.kind} household={household} />;
+      return <AddAssetForm kind={option.kind} household={household} applicants={applicants} />;
     case 'LiabilityForm':
-      return <LiabilityForm kind={option.kind} household={household} />;
+      return <AddLiabilityForm kind={option.kind} household={household} applicants={applicants} />;
     case 'AssetAndLiabilityForm':
-      return <AssetAndLiabilityForm kind={option.kind} liability={option.liability} household={household} />;
+      return (
+        <AddAssetAndLiabilitiesForm
+          kind={option.kind}
+          liability={option.liability}
+          household={household}
+          applicants={applicants}
+        />
+      );
     case 'MortgageOwnerOccupiedForm':
       return <MortgageOwnerOccupiedForm kind={option.kind} liability={option.liability} household={household} />;
     case 'PropertyInvestmentForm':

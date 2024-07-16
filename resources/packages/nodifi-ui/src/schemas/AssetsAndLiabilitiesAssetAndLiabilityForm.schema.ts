@@ -10,17 +10,20 @@ export const assetsAndLiabilitiesAssetAndLiabilityFormSchema = z.object({
     make: z.string(),
     model: z.string(),
   }),
-  liabilityDetails: z.object({
-    description: z.string(),
-    amountOwing: z.string(),
-    creditLimit: z.string(),
-    amountFinanced: z.string(),
-    financialInstitution: z.string().nullable(),
-    otherInstitution: z.string(),
-    toBePaidOut: z.boolean().nullable(),
-    paymentAmount: z.string(),
-    paymentFrequency: z.string().nullable(),
-  }),
+  liabilityDetails: z
+    .object({
+      kind: z.string(),
+      description: z.string(),
+      amountOwing: z.string(),
+      creditLimit: z.string(),
+      amountFinanced: z.string(),
+      financialInstitution: z.string().nullable(),
+      otherInstitution: z.string(),
+      toBePaidOut: z.boolean().nullable(),
+      paymentAmount: z.string(),
+      paymentFrequency: z.string().nullable(),
+    })
+    .nullable(),
 });
 
 export type AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType = z.infer<

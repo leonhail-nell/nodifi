@@ -14,9 +14,9 @@ export const useRemovePerson = () => {
     mutationFn: ({ application, person }: RemovePersonRequest) =>
       client.patch(`applications/${application}/forms/people/${person}/remove`),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['useApplicants'] });
-      queryClient.invalidateQueries({ queryKey: ['usePerson'] });
-      queryClient.invalidateQueries({ queryKey: ['useOrphanedPeople'] });
+      queryClient.resetQueries({ queryKey: ['useApplicants'] });
+      queryClient.resetQueries({ queryKey: ['usePerson'] });
+      queryClient.resetQueries({ queryKey: ['useOrphanedPeople'] });
       queryClient.resetQueries({ queryKey: ['usePeople'] });
     },
   });

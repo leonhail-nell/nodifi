@@ -122,6 +122,253 @@ export const equipmentTypeOptions = [
   },
 ];
 
+export const subtitleMap = (kind?: string) => {
+  switch (kind) {
+    case NodifiEnumKindsAsset.BusinessAccount:
+      return [
+        t(NodifiEnumKindsAsset.CashInBank, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.BusinessAccount, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.PersonalAccount:
+      return [
+        t(NodifiEnumKindsAsset.CashInBank, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.PersonalAccount, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.TermDeposit:
+      return [
+        t(NodifiEnumKindsAsset.CashInBank, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.TermDeposit, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.BusinessEquity:
+      return [
+        t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.BusinessEquity, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.GoodwillOfBusiness:
+      return [
+        t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.GoodwillOfBusiness, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.ManagedFunds:
+      return [
+        t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.ManagedFunds, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.Shares:
+      return [
+        t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Shares, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.Superannuation:
+      return [
+        t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Superannuation, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.HomeContents:
+      return t(NodifiEnumKindsAsset.HomeContents, { ns: 'kinds' });
+    case NodifiEnumKindsAsset.PropertyOwnerOccupied:
+    case NodifiEnumKindsLiability.MortgageOwnerOccupied:
+      return ['Property', t(NodifiEnumKindsAsset.PropertyOwnerOccupied, { ns: 'kinds' })].join(' - ');
+    case NodifiEnumKindsAsset.PropertyInvestment:
+    case NodifiEnumKindsLiability.MortgageInvestment:
+      return [t(NodifiEnumKindsAsset.PropertyInvestment, { ns: 'kinds' }), 'Investment Property'].join(' - ');
+    case NodifiEnumKindsAsset.Stock:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Stock, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.ToolsOfTrade:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.ToolsOfTrade, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.VehicleMotor:
+    case NodifiEnumKindsLiability.CarLoan:
+      return t(NodifiEnumKindsAsset.VehicleMotor, { ns: 'kinds' });
+    case NodifiEnumKindsAsset.Boat:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Boat, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.CamperTrailer:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.CamperTrailer, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.Caravan:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Caravan, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.MotorBike:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.MotorBike, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.OtherVehicle:
+      return [t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }), 'Other'].join(' - ');
+    case NodifiEnumKindsAsset.Jetski:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Jetski, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.MotorHome:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.MotorHome, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.LightTrailer:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.LightTrailer, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.HorseFloat:
+      return [
+        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.HorseFloat, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.AgriculturalMachinery:
+      return [
+        t(NodifiEnumKindsAsset.Machinery, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.AgriculturalMachinery, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.YellowGoods:
+      return [
+        t(NodifiEnumKindsAsset.Machinery, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.YellowGoods, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.IndustrialPlantLathesEtc:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.IndustrialPlantLathesEtc, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.ComputerHardware:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.ComputerHardware, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.POSSystems:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.POSSystems, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.SolarEquipment:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.SolarEquipment, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.OtherNotListed:
+      return [
+        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.OtherNotListed, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.PrimeMover:
+      return [
+        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.PrimeMover, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.RigidTruck45t:
+      return [
+        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.RigidTruck45t, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.TrailerTruck:
+      return [
+        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.TrailerTruck, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.Bus:
+      return [
+        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Bus, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsAsset.Crane:
+      return [
+        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
+        t(NodifiEnumKindsAsset.Crane, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.NovatedLease:
+      return t(NodifiEnumKindsAsset.VehicleMotor, { ns: 'kinds' });
+    case NodifiEnumKindsLiability.CreditCard:
+      return [
+        t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.CreditCard, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.FuelCard:
+      return [
+        t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.FuelCard, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.LineOfCreditUnsecured:
+      return [
+        t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.LineOfCreditUnsecured, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.Overdraft:
+      return [
+        t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.Overdraft, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.StoreCard:
+      return [
+        t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.StoreCard, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.InterestFreeNoncard:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.InterestFreeNoncard, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.LoanAsGuarantor:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.LoanAsGuarantor, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.OtherLoan:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.OtherLoan, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.PayDayLoan:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.PayDayLoan, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.UnsecuredPersonalLoan:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.UnsecuredPersonalLoan, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.HECSHELP:
+      return [
+        t(NodifiEnumKindsLiability.HECSHELP, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.OtherLiability, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.OutstandingTaxation:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.OutstandingTaxation, { ns: 'kinds' }),
+      ].join(' - ');
+    case NodifiEnumKindsLiability.OtherLiability:
+      return [
+        t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
+        t(NodifiEnumKindsLiability.OtherLiability, { ns: 'kinds' }),
+      ].join(' - ');
+    default:
+      return '';
+  }
+};
+
 export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabilitiesTypeSelectorValue>[] = [
   {
     id: 'asset',
@@ -145,10 +392,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.BusinessAccount,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.CashInBank, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.BusinessAccount, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.BusinessAccount),
             },
           },
           {
@@ -157,10 +401,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.PersonalAccount,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.CashInBank, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.PersonalAccount, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.PersonalAccount),
             },
           },
           {
@@ -169,10 +410,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.TermDeposit,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.CashInBank, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.TermDeposit, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.TermDeposit),
             },
           },
         ],
@@ -183,7 +421,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
         value: {
           kind: NodifiEnumKindsAsset.HomeContents,
           type: AssetsAndLiabilitiesFormTypes.AssetForm,
-          subtitle: t(NodifiEnumKindsAsset.HomeContents, { ns: 'kinds' }),
+          subtitle: subtitleMap(NodifiEnumKindsAsset.HomeContents),
         },
       },
       {
@@ -200,10 +438,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.BusinessEquity,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.BusinessEquity, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.BusinessEquity),
             },
           },
           {
@@ -212,10 +447,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.GoodwillOfBusiness,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.GoodwillOfBusiness, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.GoodwillOfBusiness),
             },
           },
           {
@@ -224,10 +456,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.ManagedFunds,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.ManagedFunds, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.ManagedFunds),
             },
           },
           {
@@ -236,10 +465,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Shares,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Shares, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Shares),
             },
           },
           {
@@ -248,10 +474,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Superannuation,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.OtherInvestment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Superannuation, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Superannuation),
             },
           },
         ],
@@ -261,8 +484,8 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
         label: 'Property - Owner Occupied',
         value: {
           kind: NodifiEnumKindsAsset.PropertyOwnerOccupied,
-          subtitle: t(NodifiEnumKindsAsset.PropertyOwnerOccupied, { ns: 'kinds' }),
           type: AssetsAndLiabilitiesFormTypes.MortgageOwnerOccupiedForm,
+          subtitle: subtitleMap(NodifiEnumKindsAsset.PropertyOwnerOccupied),
         },
       },
       {
@@ -271,7 +494,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
         value: {
           kind: NodifiEnumKindsAsset.PropertyInvestment,
           type: AssetsAndLiabilitiesFormTypes.PropertyInvestmentForm,
-          subtitle: [t(NodifiEnumKindsAsset.PropertyInvestment, { ns: 'kinds' }), 'Investment Property'].join(' - '),
+          subtitle: subtitleMap(NodifiEnumKindsAsset.PropertyInvestment),
         },
       },
       {
@@ -288,10 +511,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Stock,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Stock, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Stock),
             },
           },
           {
@@ -300,10 +520,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.ToolsOfTrade,
               type: AssetsAndLiabilitiesFormTypes.AssetForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.ToolsOfTrade, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.ToolsOfTrade),
             },
           },
         ],
@@ -314,7 +531,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
         value: {
           kind: NodifiEnumKindsAsset.VehicleMotor,
           type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-          subtitle: t(NodifiEnumKindsAsset.VehicleMotor, { ns: 'kinds' }),
+          subtitle: subtitleMap(NodifiEnumKindsAsset.VehicleMotor),
         },
       },
       {
@@ -331,10 +548,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Boat,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Boat, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Boat),
             },
           },
           {
@@ -343,10 +557,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.CamperTrailer,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.CamperTrailer, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.CamperTrailer),
             },
           },
           {
@@ -355,10 +566,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Caravan,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Caravan, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Caravan),
             },
           },
           {
@@ -367,10 +575,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.MotorBike,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.MotorBike, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.MotorBike),
             },
           },
           {
@@ -379,7 +584,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.OtherVehicle,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }), 'Other'].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.OtherVehicle),
             },
           },
           {
@@ -388,10 +593,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Jetski,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Jetski, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Jetski),
             },
           },
           {
@@ -400,10 +602,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.MotorHome,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.MotorHome, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.MotorHome),
             },
           },
           {
@@ -412,10 +611,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.LightTrailer,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.LightTrailer, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.LightTrailer),
             },
           },
           {
@@ -424,10 +620,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.HorseFloat,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.HorseFloat, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.HorseFloat),
             },
           },
         ],
@@ -446,10 +639,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.AgriculturalMachinery,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.Machinery, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.AgriculturalMachinery, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.AgriculturalMachinery),
             },
           },
           {
@@ -458,10 +648,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.YellowGoods,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.Machinery, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.YellowGoods, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.YellowGoods),
             },
           },
         ],
@@ -480,10 +667,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.IndustrialPlantLathesEtc, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.IndustrialPlantLathesEtc),
             },
           },
           {
@@ -492,10 +676,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc),
             },
           },
           {
@@ -504,10 +685,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc),
             },
           },
           {
@@ -516,10 +694,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.ComputerHardware,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.ComputerHardware, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.ComputerHardware),
             },
           },
           {
@@ -528,10 +703,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.POSSystems,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.ComputerHardware, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.POSSystems),
             },
           },
           {
@@ -540,10 +712,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.SolarEquipment,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.SolarEquipment, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.SolarEquipment),
             },
           },
           {
@@ -552,10 +721,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.OtherNotListed,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.OtherNotListed, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.OtherNotListed),
             },
           },
         ],
@@ -574,10 +740,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.PrimeMover,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.PrimeMover, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.PrimeMover),
             },
           },
           {
@@ -586,10 +749,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.RigidTruck45t,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.RigidTruck45t, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.RigidTruck45t),
             },
           },
           {
@@ -598,10 +758,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.TrailerTruck,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.TrailerTruck, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.TrailerTruck),
             },
           },
           {
@@ -610,10 +767,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Bus,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Bus, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Bus),
             },
           },
           {
@@ -622,10 +776,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsAsset.Crane,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.Crane, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsAsset.Crane),
             },
           },
         ],
@@ -663,10 +814,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                   kind: NodifiEnumKindsLiability.MortgageInvestment,
                   type: AssetsAndLiabilitiesFormTypes.PropertyInvestmentForm,
                   liability: NodifiEnumKindsLiability.MortgageInvestment,
-                  subtitle: [
-                    t(NodifiEnumKindsAsset.PropertyInvestment, { ns: 'kinds' }),
-                    t(NodifiEnumKindsAsset.InvestmentProperty, { ns: 'kinds' }),
-                  ].join(' - '),
+                  subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageInvestment),
                 },
               },
               {
@@ -676,7 +824,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                   kind: NodifiEnumKindsLiability.MortgageOwnerOccupied,
                   type: AssetsAndLiabilitiesFormTypes.MortgageOwnerOccupiedForm,
                   liability: NodifiEnumKindsLiability.MortgageOwnerOccupied,
-                  subtitle: t(NodifiEnumKindsAsset.PropertyOwnerOccupied, { ns: 'kinds' }),
+                  subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageOwnerOccupied),
                 },
               },
             ],
@@ -688,10 +836,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
               kind: NodifiEnumKindsLiability.MortgageInvestment,
               type: AssetsAndLiabilitiesFormTypes.PropertyInvestmentForm,
               liability: NodifiEnumKindsLiability.MortgageInvestment,
-              subtitle: [
-                t(NodifiEnumKindsAsset.PropertyInvestment, { ns: 'kinds' }),
-                t(NodifiEnumKindsAsset.InvestmentProperty, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageInvestment),
             },
           },
           {
@@ -701,7 +846,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
               kind: NodifiEnumKindsLiability.MortgageOwnerOccupied,
               type: AssetsAndLiabilitiesFormTypes.MortgageOwnerOccupiedForm,
               liability: NodifiEnumKindsLiability.MortgageOwnerOccupied,
-              subtitle: ['Property', t(NodifiEnumKindsAsset.PropertyOwnerOccupied, { ns: 'kinds' })].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.MortgageOwnerOccupied),
             },
           },
         ],
@@ -721,7 +866,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
               kind: NodifiEnumKindsLiability.NovatedLease,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
               liability: NodifiEnumKindsLiability.NovatedLease,
-              subtitle: t(NodifiEnumKindsAsset.VehicleMotor, { ns: 'kinds' }),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.NovatedLease),
             },
           },
           {
@@ -747,10 +892,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.Boat,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.OtherVehicle, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.Boat, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.Boat),
                     },
                   },
                   {
@@ -760,10 +902,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.CamperTrailer,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.OtherVehicle, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.CamperTrailer, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.CamperTrailer),
                     },
                   },
                   {
@@ -773,10 +912,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.Caravan,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.OtherVehicle, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.Caravan, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.Caravan),
                     },
                   },
                   {
@@ -786,10 +922,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.MotorBike,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.MotorBike, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.MotorBike),
                     },
                   },
                   {
@@ -799,7 +932,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.OtherVehicle,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }), 'Other'].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.OtherVehicle),
                     },
                   },
                   {
@@ -809,10 +942,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.Jetski,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.Jetski, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.Jetski),
                     },
                   },
                   {
@@ -822,10 +952,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.MotorHome,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.MotorHome, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.MotorHome),
                     },
                   },
                   {
@@ -835,10 +962,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.LightTrailer,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.LightTrailer, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.LightTrailer),
                     },
                   },
                   {
@@ -848,10 +972,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.HorseFloat,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.VehicleOther, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.HorseFloat, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.HorseFloat),
                     },
                   },
                 ],
@@ -871,10 +992,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.IndustrialPlantLathesEtc,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.IndustrialPlantLathesEtc, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.IndustrialPlantLathesEtc),
                     },
                   },
                   {
@@ -884,10 +1002,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.MaterialHandlingForkLiftsEtc),
                     },
                   },
                   {
@@ -897,10 +1012,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.OfficeEquipmentCopiersEtc),
                     },
                   },
                   {
@@ -910,10 +1022,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.ComputerHardware,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.ComputerHardware, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.ComputerHardware),
                     },
                   },
                   {
@@ -923,10 +1032,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.POSSystems,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.POSSystems, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.POSSystems),
                     },
                   },
                   {
@@ -936,10 +1042,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.SolarEquipment,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.SolarEquipment, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.SolarEquipment),
                     },
                   },
                   {
@@ -949,10 +1052,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.OtherNotListed,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.StockEquipment, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.OtherNotListed, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.OtherNotListed),
                     },
                   },
                 ],
@@ -972,10 +1072,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.AgriculturalMachinery,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.Machinery, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.AgriculturalMachinery, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.AgriculturalMachinery),
                     },
                   },
                   {
@@ -985,10 +1082,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.YellowGoods,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.YellowGoods, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.Machinery, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.YellowGoods),
                     },
                   },
                 ],
@@ -1008,10 +1102,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.PrimeMover,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.PrimeMover, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.PrimeMover),
                     },
                   },
                   {
@@ -1021,10 +1112,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.RigidTruck45t,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.RigidTruck45t, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.RigidTruck45t),
                     },
                   },
                   {
@@ -1034,10 +1122,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.TrailerTruck,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.TrailerTruck, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.TrailerTruck),
                     },
                   },
                   {
@@ -1047,10 +1132,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.Bus,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.Bus, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.Bus),
                     },
                   },
                   {
@@ -1060,10 +1142,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                       kind: NodifiEnumKindsAsset.Crane,
                       type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
                       liability: NodifiEnumKindsLiability.OtherAssetLoan,
-                      subtitle: [
-                        t(NodifiEnumKindsAsset.HeavyVehicles, { ns: 'kinds' }),
-                        t(NodifiEnumKindsAsset.Crane, { ns: 'kinds' }),
-                      ].join(' - '),
+                      subtitle: subtitleMap(NodifiEnumKindsAsset.Crane),
                     },
                   },
                 ],
@@ -1077,7 +1156,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
               kind: NodifiEnumKindsLiability.CarLoan,
               type: AssetsAndLiabilitiesFormTypes.AssetAndLiabilityForm,
               liability: NodifiEnumKindsLiability.CarLoan,
-              subtitle: t(NodifiEnumKindsAsset.VehicleMotor, { ns: 'kinds' }),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.CarLoan),
             },
           },
         ],
@@ -1106,10 +1185,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.CreditCard,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.CreditCard, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.CreditCard),
             },
           },
           {
@@ -1118,10 +1194,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.FuelCard,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.FuelCard, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.FuelCard),
             },
           },
           {
@@ -1130,10 +1203,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.LineOfCreditUnsecured,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.LineOfCreditUnsecured, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.LineOfCreditUnsecured),
             },
           },
           {
@@ -1142,10 +1212,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.Overdraft,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.Overdraft, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.Overdraft),
             },
           },
           {
@@ -1154,10 +1221,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.StoreCard,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.CardsCredit, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.StoreCard, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.StoreCard),
             },
           },
         ],
@@ -1176,10 +1240,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.InterestFreeNoncard,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.InterestFreeNoncard, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.InterestFreeNoncard),
             },
           },
           {
@@ -1188,10 +1249,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.LoanAsGuarantor,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.LoanAsGuarantor, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.LoanAsGuarantor),
             },
           },
           {
@@ -1200,10 +1258,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.OtherLoan,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.OtherLoan, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.OtherLoan),
             },
           },
           {
@@ -1212,10 +1267,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.PayDayLoan,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.PayDayLoan, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.PayDayLoan),
             },
           },
           {
@@ -1224,10 +1276,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.UnsecuredPersonalLoan,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.UnsecuredPersonalLoan, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.UnsecuredPersonalLoan),
             },
           },
         ],
@@ -1246,10 +1295,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.HECSHELP,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.HECSHELP, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.OtherLiability, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.HECSHELP),
             },
           },
           {
@@ -1258,10 +1304,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.OutstandingTaxation,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.OutstandingTaxation, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.OutstandingTaxation),
             },
           },
           {
@@ -1270,10 +1313,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             value: {
               kind: NodifiEnumKindsLiability.OtherLiability,
               type: AssetsAndLiabilitiesFormTypes.LiabilityForm,
-              subtitle: [
-                t(NodifiEnumKindsLiability.LoanOther, { ns: 'kinds' }),
-                t(NodifiEnumKindsLiability.OtherLiability, { ns: 'kinds' }),
-              ].join(' - '),
+              subtitle: subtitleMap(NodifiEnumKindsLiability.OtherLiability),
             },
           },
         ],
