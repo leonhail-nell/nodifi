@@ -295,6 +295,8 @@ class GlobalHelpersTest extends TenantedTestCase
     /** @test */
     public function it_handles_no_linked_domains_when_resolving_subdomain()
     {
+        $originalDomain = tenant()->domains->first()->domain;
+
         $this->assertSame('nodifi', getCurrentTenantSubdomain());
 
         tenant()->domains->each->delete();
@@ -302,6 +304,8 @@ class GlobalHelpersTest extends TenantedTestCase
         tenant()->refresh();
 
         $this->assertSame('app', getCurrentTenantSubdomain());
+
+        $this->setTenantDomain($originalDomain);
     }
 }
 
