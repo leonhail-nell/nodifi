@@ -218,7 +218,7 @@ onMounted(async () => {
           currency="AUD"
           locale="en-AU"
           placeholder="Balloon"
-          :max="100000"
+          :max="1000000"
           :min="0"
         />
       </div>
