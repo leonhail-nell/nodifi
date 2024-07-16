@@ -1,17 +1,7 @@
-import { AssetsAndLiabilitiesTableRow, Motion, TableRowCollapse } from '@/components';
+import { AssetsAndLiabilitiesTableRow, Motion, StyledTableRow, TableRowCollapse } from '@/components';
 import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '@/constants';
 import { ExpandMoreOutlined } from '@mui/icons-material';
-import {
-  Chip,
-  IconButton,
-  Stack,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableRow,
-  Typography,
-} from '@mui/material';
+import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 
 type AssetsAndLiabilitiesTableCategoryProps = {
   name: string;
@@ -32,7 +22,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
 }: AssetsAndLiabilitiesTableCategoryProps) => {
   return (
     <>
-      <TableRow onClick={() => onClick?.(name)}>
+      <StyledTableRow onClick={() => onClick?.(name)}>
         <TableCell {...columns.Details}>
           <Stack flexDirection={'row'} alignItems={'center'} spacing={1}>
             <Typography variant={'body2'} textTransform={'capitalize'}>
@@ -60,7 +50,7 @@ export const AssetsAndLiabilitiesTableCategory = ({
             </Motion>
           </IconButton>
         </TableCell>
-      </TableRow>
+      </StyledTableRow>
 
       <TableRowCollapse
         open={expanded}

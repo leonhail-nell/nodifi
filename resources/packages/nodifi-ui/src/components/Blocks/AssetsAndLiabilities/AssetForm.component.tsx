@@ -19,7 +19,7 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
     formState: { errors },
   } = useFormContext<AssetsAndLiabilitiesAssetFormSchemaType>();
 
-  const financialInstitution = watch('assetDetails.financialInstitution');
+  const financialInstitution = watch('financialInstitution');
 
   const showAssignTo = applicants && applicants.length > 1;
 
@@ -30,10 +30,10 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
           <FieldWrapper
             label="Assigned to"
             fieldId="assignedTo"
-            error={!!errors.assignTo}
-            errorMessage={errors.assignTo?.message}
+            error={!!errors.assignedTo}
+            errorMessage={errors.assignedTo?.message}
             renderField={() => (
-              <CheckButtonField control={control} name={'assignTo'}>
+              <CheckButtonField control={control} name={'assignedTo'}>
                 {applicants.map((applicant) => (
                   <CheckButton
                     fullWidth
@@ -55,12 +55,10 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
         <LayoutGrid columnSpacing={3} breakPoints={{ xs: 12, sm: 3 }}>
           <FieldWrapper
             label={'Asset Value'}
-            fieldId={'assetValue'}
-            error={!!errors.assetDetails?.assetValue}
-            errorMessage={errors.assetDetails?.assetValue?.message}
-            renderField={(error) => (
-              <CurrencyField id={'assetValue'} control={control} error={error} name={'assetDetails.assetValue'} />
-            )}
+            fieldId={'value'}
+            error={!!errors.value}
+            errorMessage={errors.value?.message}
+            renderField={(error) => <CurrencyField id={'assetValue'} control={control} error={error} name={'value'} />}
           />
 
           {itemExists(
@@ -74,13 +72,13 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
             <FieldWrapper
               label={'Financial Institution'}
               fieldId={'financialInstitution'}
-              error={!!errors.assetDetails?.financialInstitution}
-              errorMessage={errors.assetDetails?.financialInstitution?.message}
+              error={!!errors.financialInstitution}
+              errorMessage={errors.financialInstitution?.message}
               renderField={(error) => (
                 <Controller
                   shouldUnregister
                   control={control}
-                  name={'assetDetails.financialInstitution'}
+                  name={'financialInstitution'}
                   render={({ field: { ref, onChange, value, ...field } }) => (
                     <Autocomplete
                       id={'financialInstitution'}
@@ -108,13 +106,10 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
               <FieldWrapper
                 label={'Other Institution'}
                 fieldId={'otherInstitution'}
-                error={!!errors.assetDetails?.otherInstitution}
-                errorMessage={errors.assetDetails?.otherInstitution?.message}
+                error={!!errors.otherInstitution}
+                errorMessage={errors.otherInstitution?.message}
                 renderField={() => (
-                  <TextField
-                    id={'otherInstitution'}
-                    {...register('assetDetails.otherInstitution', { shouldUnregister: true })}
-                  />
+                  <TextField id={'otherInstitution'} {...register('otherInstitution', { shouldUnregister: true })} />
                 )}
               />
             )}
@@ -134,10 +129,10 @@ export const AssetForm = ({ kind, applicants }: AssetFormProps) => {
               <FieldWrapper
                 label={'Description'}
                 fieldId={'description'}
-                error={!!errors.assetDetails?.description}
-                errorMessage={errors.assetDetails?.description?.message}
+                error={!!errors.description}
+                errorMessage={errors.description?.message}
                 renderField={() => (
-                  <TextField id={'description'} {...register('assetDetails.description', { shouldUnregister: true })} />
+                  <TextField id={'description'} {...register('description', { shouldUnregister: true })} />
                 )}
               />
             </LayoutGridItem>

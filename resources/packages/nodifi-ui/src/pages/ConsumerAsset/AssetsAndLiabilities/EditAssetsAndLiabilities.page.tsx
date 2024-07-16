@@ -12,6 +12,7 @@ import {
 import { subtitleMap } from '@/constants';
 import { useApplicants } from '@/hooks';
 import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
+import { useIsFetching } from '@tanstack/react-query';
 import { memo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -19,6 +20,8 @@ export const EditAssetsAndLiabilities = () => {
   const { application, kind } = useParams();
   const { data: applicants, isSuccess } = useApplicants(application);
   const navigate = useNavigate();
+  const isAssetFetching = Boolean(useIsFetching({ queryKey: ['useAsset'] }));
+  const isLiabilityFetching = Boolean(useIsFetching({ queryKey: ['useLiability'] }));
 
   if (!kind) {
     throw new Error('Kind is required');
@@ -32,7 +35,7 @@ export const EditAssetsAndLiabilities = () => {
         <PageTitle title={'Edit Record'} subtitle={subtitleMap(kind)} />
       </PageHeader>
 
-      <PageContent pb={0}>
+      <PageContent pb={0} isLoading={isAssetFetching || isLiabilityFetching}>
         {isSuccess && kind ? <ComponentMapper kind={kind} applicants={applicants} /> : <PageLoader isLoading />}
       </PageContent>
     </PageContainer>

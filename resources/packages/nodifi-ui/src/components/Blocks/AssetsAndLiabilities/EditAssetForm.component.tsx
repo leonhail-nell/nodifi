@@ -1,10 +1,12 @@
-import { AssetForm, PageActions } from '@/components';
+import { AssetForm, DeleteDialog, PageActions } from '@/components';
+import { useAsset, useDeleteAsset, useUpdateAsset } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 type EditAssetFormProps = {
   applicants: App.ApplicationForms.RoleTree.Data.Responses.NodeData[];
@@ -13,34 +15,75 @@ type EditAssetFormProps = {
 
 export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
   const navigate = useNavigate();
+  const { application, asset } = useParams();
+  const { data, isSuccess } = useAsset(application, asset, { useErrorBoundary: true });
+  const { mutate: updateAsset } = useUpdateAsset();
+  const { addNotification } = useNotifications();
+  const [open, setOpen] = useState(false);
+  const { mutate: deleteAsset } = useDeleteAsset();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
     defaultValues: {
-      assignTo: [],
-      assetDetails: {
-        assetValue: '',
-        financialInstitution: null,
-        otherInstitution: '',
-        description: '',
-      },
+      assignedTo: [],
+      kind,
+      value: '',
+      financialInstitution: null,
+      otherInstitution: '',
+      description: '',
     },
     mode: 'onBlur',
+    ...(isSuccess && { values: data }),
   });
   const { handleSubmit } = methods;
 
+  const handleDelete = useCallback(() => {
+    if (!application || !asset) return;
+
+    deleteAsset(
+      { application, asset },
+      {
+        onSuccess: () => navigate('../../..'),
+        onError: () => addNotification({ title: 'Failed to delete asset' }),
+      }
+    );
+  }, [addNotification, application, asset, deleteAsset, navigate]);
+
   const handleSave = useCallback(() => {
+    if (!application || !asset) return;
+
     handleSubmit(
-      (data) => console.log('Success!', data),
+      (data) => {
+        updateAsset(
+          { application, asset, data },
+          {
+            onSuccess: () => navigate('../../..'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to add asset',
+                severity: 'error',
+              }),
+          }
+        );
+      },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [handleSubmit]);
+  }, [addNotification, application, asset, handleSubmit, navigate, updateAsset]);
 
   return (
     <Stack height={'100%'}>
       <FormProvider {...methods}>
         <AssetForm kind={kind} applicants={applicants} />
       </FormProvider>
+
+      <DeleteDialog
+        open={open}
+        title={'Delete Asset?'}
+        description="Are you sure you want to delete this asset from the application?"
+        onDelete={handleDelete}
+        onClose={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+      />
 
       <PageActions
         primaryAction={{
@@ -49,7 +92,15 @@ export const EditAssetForm = ({ kind, applicants }: EditAssetFormProps) => {
         }}
         secondaryAction={{
           text: 'Cancel',
-          onClick: () => navigate('../'),
+          onClick: () => navigate('../../..'),
+        }}
+        tertiaryAction={{
+          text: 'Delete',
+          buttonProps: {
+            variant: 'text',
+            color: 'error',
+          },
+          onClick: () => setOpen(true),
         }}
       />
     </Stack>

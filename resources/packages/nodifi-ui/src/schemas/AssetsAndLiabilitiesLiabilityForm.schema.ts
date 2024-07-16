@@ -1,7 +1,8 @@
+import { t } from 'i18next';
 import { z } from 'zod';
 
 export const assetsAndLiabilitiesLiabilityFormSchema = z.object({
-  assignedTo: z.array(z.string()).min(1),
+  assignedTo: z.array(z.string()).min(1, { message: t('common.required', { ns: 'fields', field: 'Assigned to' }) }),
   kind: z.string(),
   description: z.string(),
   amountOwing: z.string(),

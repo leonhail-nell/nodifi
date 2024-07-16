@@ -1,10 +1,12 @@
 import { AssetForm, PageActions } from '@/components';
+import { useCreateAsset } from '@/hooks';
+import { useNotifications } from '@/providers';
 import { AssetsAndLiabilitiesAssetFormSchemaType, assetsAndLiabilitiesAssetFormSchema } from '@/schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 type AssetFormProps = {
   kind: string;
@@ -14,33 +16,49 @@ type AssetFormProps = {
 
 export const AddAssetForm = ({ kind, applicants, household = false }: AssetFormProps) => {
   const navigate = useNavigate();
+  const { application } = useParams();
+  const { mutate: createAsset } = useCreateAsset();
+  const { addNotification } = useNotifications();
 
   const methods = useForm<AssetsAndLiabilitiesAssetFormSchemaType>({
     resolver: zodResolver(assetsAndLiabilitiesAssetFormSchema),
     defaultValues: {
-      assignTo: [],
-      assetDetails: {
-        assetValue: '',
-        financialInstitution: null,
-        otherInstitution: '',
-        description: '',
-      },
+      assignedTo: [],
+      kind,
+      value: '',
+      financialInstitution: null,
+      otherInstitution: '',
+      description: '',
     },
     mode: 'onBlur',
   });
   const { setValue, handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
+    if (!application) return;
+
     handleSubmit(
-      (data) => console.log('Success!', data),
+      (data) => {
+        createAsset(
+          { application, data },
+          {
+            onSuccess: () => navigate('../'),
+            onError: () =>
+              addNotification({
+                title: 'Failed to add asset',
+                severity: 'error',
+              }),
+          }
+        );
+      },
       (errors) => console.warn('Form errors:', errors)
     )();
-  }, [handleSubmit]);
+  }, [addNotification, application, createAsset, handleSubmit, navigate]);
 
   useEffect(() => {
     if (household) {
       setValue(
-        'assignTo',
+        'assignedTo',
         applicants.map((applicant) => applicant.entity.id)
       );
     }

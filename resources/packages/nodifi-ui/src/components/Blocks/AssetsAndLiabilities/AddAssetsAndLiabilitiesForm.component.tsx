@@ -1,8 +1,12 @@
 import { AssetAndLiabilityForm, PageActions } from '@/components';
-import { AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType } from '@/schemas';
+import {
+  AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType,
+  assetsAndLiabilitiesAssetAndLiabilityFormSchema,
+} from '@/schemas';
+import { zodResolver } from '@hookform/resolvers/zod';
 import { Stack } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
-import { FormProvider, useFormContext } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 
 export type AddAssetAndLiabilityFormProps = {
@@ -21,7 +25,33 @@ export const AddAssetAndLiabilitiesForm = ({
   const [liabilityKind, setLiabilityKind] = useState(liability);
   const navigate = useNavigate();
 
-  const methods = useFormContext<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>();
+  const methods = useForm<AssetsAndLiabilitiesAssetAndLiabilityFormSchemaType>({
+    resolver: zodResolver(assetsAndLiabilitiesAssetAndLiabilityFormSchema),
+    defaultValues: {
+      assignTo: [],
+      assetDetails: {
+        kind,
+        assetValue: '',
+        description: '',
+        yearOfManufacture: null,
+        make: '',
+        model: '',
+      },
+      liabilityDetails: {
+        kind: '',
+        description: '',
+        amountOwing: '',
+        creditLimit: '',
+        amountFinanced: '',
+        financialInstitution: null,
+        otherInstitution: '',
+        toBePaidOut: null,
+        paymentAmount: '',
+        paymentFrequency: null,
+      },
+    },
+    mode: 'onBlur',
+  });
   const { setValue, handleSubmit } = methods;
 
   const handleSave = useCallback(() => {
