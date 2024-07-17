@@ -45,6 +45,19 @@ spec:
         response:
           set:
             'Access-Control-Allow-Origin': '*'
+    - name: {{ .Chart.Name }}-datadog
+      match:
+        - uri:
+            prefix: '/dd/'
+      rewrite:
+        uriRegexRewrite:
+          match: '^/dd(.*)'
+          rewrite: '\1'
+      route:
+        - destination:
+            host: browser-intake-datadoghq.com
+            port:
+              number: 443
     - name: {{ .Chart.Name }}
       route:
       - destination:
