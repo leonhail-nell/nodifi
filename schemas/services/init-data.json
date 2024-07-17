@@ -1738,6 +1738,12 @@
                                                             "null"
                                                         ]
                                                     },
+                                                    "referred-to-id": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
                                                     "referred-by-id": {
                                                         "type": [
                                                             "string",

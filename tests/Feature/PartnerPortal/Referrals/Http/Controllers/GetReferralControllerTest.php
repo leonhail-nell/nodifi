@@ -28,6 +28,7 @@ beforeEach(function () {
         ->create();
 
     $this->application = Application::factory()
+        ->for($this->referralHub, 'referredTo')
         ->for($this->group)
         ->for($this->actor, 'referredBy')
         ->for($this->group->principals()->first(), 'owner')

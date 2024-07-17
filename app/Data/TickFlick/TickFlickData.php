@@ -33,6 +33,7 @@ class TickFlickData extends Data
         public ?string $clientOtherPhone = null,
         public ?bool $clientPermissionGiven = false,
         public ?string $employerName = '',
+        public ?string $referredToId = null,
         public ?string $referredById = null,
         public ?Purchase $purchase = null,
         public ?Money $loanAmount = null,
@@ -69,12 +70,13 @@ class TickFlickData extends Data
         $currentUser = $request->user();
 
         return new static(
-            groupId: $referralHub->supports_co_pilot
+            groupId: $referralHub->trigger_assister_submission
                 ? $currentUser->default_group_id
                 : $referralHub->group->id,
-            ownerId: $referralHub->supports_co_pilot
+            ownerId: $referralHub->trigger_assister_submission
                 ? $currentUser->id
                 : $referralHub->group->principals()->first()->id,
+            referredToId: $referralHub->id,
             referredById: $currentUser->id,
             isForBusinessPurposes: $isForBusiness,
             loanAmount: Money::makeWhen($request->input('loanAmount')),

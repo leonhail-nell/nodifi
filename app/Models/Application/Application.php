@@ -142,6 +142,7 @@ class Application extends Model
         'updated_at' => 'datetime',
         'archived_at' => 'datetime',
         'referred_by_id' => 'string',
+        'referred_to_id' => 'string',
     ];
 
     protected $dispatchesEvents = [
@@ -1042,6 +1043,7 @@ class Application extends Model
     public function scopeReferrals(Builder $query, User $user): void
     {
         $query
+            ->whereNotNull('referred_to_id')
             ->whereNotNull('referred_by_id')
             ->where(function ($query) use ($user) {
                 $query->whereHas('owner', fn ($query) => $query->active()->accessible($user))
@@ -1360,6 +1362,16 @@ class Application extends Model
         return $this->hasMany(Calculator::class);
     }
 
+    public function referredTo(): BelongsTo
+    {
+        return $this->belongsTo(ReferralHub::class);
+    }
+
+    public function referredBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
     protected function type(): Attribute
     {
         return Attribute::make(
@@ -1373,11 +1385,6 @@ class Application extends Model
         return new Attribute(
             get: fn () => $this->creditOfficer ? 'LMGAF' : $this->group?->sms_from_name ?? 'Nodifi'
         );
-    }
-
-    public function referredBy(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
     }
 
     protected function loanWriter(): Attribute

@@ -3,6 +3,7 @@
 namespace App\JsonApi\V1\Applications;
 
 use App\JsonApi\V1\BaseSchema;
+use Illuminate\Support\Arr;
 
 class Schema extends BaseSchema
 {
@@ -10,9 +11,10 @@ class Schema extends BaseSchema
 
     public function getAttributes($resource)
     {
-        return tap(parent::getAttributes($resource), function (&$arr) {
-            unset($arr['type']);
-        });
+        return Arr::except(parent::getAttributes($resource), [
+            'type',
+            'referred-to-id',
+        ]);
     }
 
     public function getRelationships($resource, $isPrimary, array $includeRelationships)

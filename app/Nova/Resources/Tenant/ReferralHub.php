@@ -98,6 +98,10 @@ class ReferralHub extends Resource
             Boolean::make('Supports Co Pilot')
                 ->default(false)
                 ->required(),
+
+            Boolean::make('Trigger Assister Submission')
+                ->default(false)
+                ->required(),
         ];
     }
 

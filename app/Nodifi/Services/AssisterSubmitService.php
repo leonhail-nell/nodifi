@@ -63,6 +63,12 @@ class AssisterSubmitService extends ApplicationSubmitService
         );
 
         abort_if(
+            filled($this->application->referredTo) && ! $this->application->referredTo->trigger_assister_submission,
+            422,
+            'Cannot submit to assister when referral hub submission not supported'
+        );
+
+        abort_if(
             is_null($this->getApplicableFlow()),
             422,
             'Invalid related flow. Cannot submit the application to assister.'
@@ -87,7 +93,7 @@ class AssisterSubmitService extends ApplicationSubmitService
             return true;
         }
 
-        return $this->application->leads()->form(Form::tickNFlick())->exists();
+        return $this->hasTickNFlick();
     }
 
     protected function submit(): void
@@ -167,7 +173,10 @@ class AssisterSubmitService extends ApplicationSubmitService
 
     private function hasTickNFlick()
     {
-        return $this->application->leads->contains('form', Form::tickNFlick()->value);
+        return $this->application->leads()->where(
+            fn ($lead) => $lead->form(Form::tickNFlick())
+                ->orWhere('form', Form::afxTickFlick())
+        )->exists();
     }
 
     private function getApplicableFlow(): ?Flow

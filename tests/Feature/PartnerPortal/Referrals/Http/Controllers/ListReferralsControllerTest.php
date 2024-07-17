@@ -31,6 +31,7 @@ beforeEach(function () {
         'created_at' => Date::now()->subDays(6),
     ])
         ->for($this->group)
+        ->for($this->referralHub, 'referredTo')
         ->for($this->actor, 'referredBy')
         ->for($this->group->principals()->first(), 'owner')
         ->create();
@@ -44,6 +45,7 @@ beforeEach(function () {
 
     $this->application2 = Application::factory()
         ->for($this->group)
+        ->for($this->referralHub, 'referredTo')
         ->for($this->otherUser, 'referredBy')
         ->for($this->group->principals()->first(), 'owner')
         ->create();
@@ -197,6 +199,7 @@ describe(ListReferralsController::class, function () {
             'created_at' => Date::now()->subDays(5),
         ])
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->create();
@@ -209,6 +212,7 @@ describe(ListReferralsController::class, function () {
             'created_at' => Date::now()->subDays(2),
         ])
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->create();
@@ -221,6 +225,7 @@ describe(ListReferralsController::class, function () {
             'created_at' => Date::now()->subDays(3),
         ])
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->create();
@@ -262,12 +267,16 @@ describe(ListReferralsController::class, function () {
     });
 
     it('can filter by partner', function () {
-        $this->application2->group()->associate($group = Group::factory()->create())->save();
-        $referralHubId = ReferralHub::factory()->for($group)->create();
+        $referralHub = ReferralHub::factory()->create();
+
+        $this->application2
+            ->group()->associate($referralHub->group)
+            ->referredTo()->associate($referralHub)
+            ->save();
 
         getJson(
             uri: route('api.v2.partner-portal.referrals.index', [
-                'referralHub' => $referralHubId,
+                'referralHub' => $referralHub,
             ]),
             headers: $this->authenticateAs($this->resolveActor('group_app_manager'))
         )
@@ -275,8 +284,8 @@ describe(ListReferralsController::class, function () {
             ->tap(fn (TestResponse $response) => expect(Arr::get($response->json(), 'data'))
                 ->toHaveCount(1)
                 ->{0}->id->toBe($this->application2->id)
-                ->{0}->submittedTo->id->toBe($referralHubId->id)
-                ->{0}->submittedTo->name->toBe($referralHubId->name)
+                ->{0}->submittedTo->id->toBe($referralHub->id)
+                ->{0}->submittedTo->name->toBe($referralHub->name)
             );
     });
 

@@ -11,6 +11,7 @@ use App\Models\Application\Assister;
 use App\Models\Application\AssisterSubmission;
 use App\Models\Application\Calculation;
 use App\Models\Application\Lead;
+use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Enum\Values\ApplicationTarget;
@@ -135,8 +136,6 @@ it('disallows submitting to assister for b2c invite flows when not from tick n f
 
     $application = Application::factory()->withFlowStatusesInviteFlowTag()->create();
 
-    // dd($application->leads->first());
-    // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
     $this
         ->postJson(route('run-service', 'assister-submit'), [
             'data' => [
@@ -156,8 +155,6 @@ it('allows submitting to assister for b2c invite flows when is from tick n flick
 
     $application = Application::factory()->withFlowStatusesInviteFlowTag()->withTickNFlick()->create();
 
-    // dd($application->leads->first());
-    // dd($application->flowStatuses->first()->flow->tags->first()->toArray());
     $this
         ->postJson(route('run-service', 'assister-submit'), [
             'data' => [
@@ -508,6 +505,49 @@ it('will push to sf if application is b2c and has related tick n flick', functio
         EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
         EnumAssertions::assertSameEnum(ApplicationStatus::review(), $application->status);
         EnumAssertions::assertSameEnum(ApplicationStage::applicationReview(), $application->stage);
+    });
+});
+
+it('will not push to sf if application if referredTo a hub without assister submissions enabled', function () {
+    Bus::fake(FlowCompleted::class);
+    Event::fake(TriggeredService::class);
+
+    $referralHub = ReferralHub::factory()->create([
+        'trigger_assister_submission' => false,
+    ]);
+
+    $application = Application::factory()
+        ->targetAssister()
+        ->withFlowStatusesInviteFlowTag()
+        ->for($referralHub, 'referredTo')
+        ->create();
+
+    $application->leads()->save(
+        Lead::factory()->tickNFlick()->make()
+    );
+
+    AssisterSubmission::factory()->active()->create([
+        'assister_id' => Assister::where('slug', 'nodifi-referral-hub')->value('id'),
+    ])->application()->associate($application)->save();
+
+    $this
+        ->postJson(route('run-service', 'assister-submit'), [
+            'data' => [
+                'application' => $application->guid,
+                'flow' => $application->flowStatuses->first()->flow->slug,
+            ],
+        ], $this->authenticateAs($this->resolveActor('admin')))
+        ->assertStatus(422);
+
+    expect($application->assisterSubmissions()->active()->count())->toEqual(1);
+
+    Bus::assertNotDispatched(FlowCompleted::class);
+    Event::assertNotDispatched(TriggeredService::class);
+
+    tap($application->fresh(), function (Application $application) {
+        EnumAssertions::assertSameEnum(ApplicationTarget::assister(), $application->target);
+        EnumAssertions::assertSameEnum(ApplicationStatus::draft(), $application->status);
+        EnumAssertions::assertSameEnum(ApplicationStage::active(), $application->stage);
     });
 });
 

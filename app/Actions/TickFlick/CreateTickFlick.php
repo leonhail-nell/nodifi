@@ -19,6 +19,7 @@ class CreateTickFlick
             'group_id' => $tickFlickData->groupId,
             'owner_user_id' => $tickFlickData->ownerId,
             'referred_by_id' => $tickFlickData->referredById,
+            'referred_to_id' => $tickFlickData->referredToId,
         ]);
 
         /** @var \App\Models\Application\Lead */

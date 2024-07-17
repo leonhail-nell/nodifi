@@ -9,7 +9,6 @@ use App\Enums\ReferralType;
 use App\Enums\YesNo;
 use App\Models\Application\Application;
 use App\Models\Application\Kind;
-use App\Models\Application\ReferralHub;
 use App\Nodifi\Enum\Values\ApplicationStage;
 use App\Nodifi\Enum\Values\ApplicationStatus;
 use App\Nodifi\Money\Money;
@@ -42,16 +41,10 @@ class ReferralData extends Data
 
     public static function fromApplication(Application $application): self
     {
-        $referralHub = $application->group->referralHub;
-        // Temporary while LEVIN exists - group isn't the referral hub in this use case
-        if (filled($application->submitted_to_assister_date) || $application->referral_type === ReferralType::CoPilot) {
-            $referralHub = ReferralHub::firstWhere('supports_co_pilot', true);
-        }
-
         return new static(
             id: $application->id,
             applicationGuid: $application->guid,
-            submittedTo: ReferralHubData::fromReferralHub($referralHub),
+            submittedTo: ReferralHubData::fromReferralHub($application->referredTo),
             submittedBy: ReferrerData::fromUser($application->referredBy),
             referralType: $application->referral_type,
             isForBusiness: YesNo::tryFromNull($application->lead->finance_for_business_purposes)?->toBoolean() ?: false,

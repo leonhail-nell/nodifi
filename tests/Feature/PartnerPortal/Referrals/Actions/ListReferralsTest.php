@@ -31,6 +31,7 @@ describe(ListReferrals::class, function () {
             ->create();
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user = $this->resolveActor('user'), 'referredBy')
             ->for($this->group)
             ->for($this->group->principals()->first(), 'owner')
@@ -38,6 +39,7 @@ describe(ListReferrals::class, function () {
             ->createMany(10);
 
         Application::factory()
+            ->for($this->referralHub2, 'referredTo')
             ->for($this->user2 = User::factory()->active()->for($this->group, 'defaultGroup')->hasAttached($this->group)->create(), 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)
@@ -45,6 +47,7 @@ describe(ListReferrals::class, function () {
             ->createMany(35);
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user3 = User::factory()->active()->for($this->group, 'defaultGroup')->hasAttached($this->group)->create(), 'referredBy')
             ->for($this->principal, 'owner')
             ->for($this->group2)
@@ -222,6 +225,7 @@ describe(ListReferrals::class, function () {
             ->lastPage()->toBe(5);
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)
@@ -270,6 +274,7 @@ describe(ListReferrals::class, function () {
         $this->travelTo('2020-01-01 00:00:00');
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)
@@ -302,6 +307,7 @@ describe(ListReferrals::class, function () {
         $this->travelTo('2020-01-02 00:00:00');
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)
@@ -311,6 +317,7 @@ describe(ListReferrals::class, function () {
         $this->travelTo('2020-01-03 00:00:00');
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)
@@ -333,6 +340,7 @@ describe(ListReferrals::class, function () {
 
     it('will filter to results to the leads full name if provided', function () {
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)
@@ -343,6 +351,7 @@ describe(ListReferrals::class, function () {
             ->createMany(5);
 
         Application::factory()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->user, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->for($this->group)

@@ -20,13 +20,14 @@ uses(TenantedTestCase::class)
 beforeEach(function () {
     $this->actor = $this->resolveActor('user');
 
-    ReferralHub::factory()
+    $this->referralHub = ReferralHub::factory()
         ->for($this->group = $this->actor->defaultGroup)
         ->create();
 
     $application = Application::factory()
         ->submitted()
         ->for($this->group)
+        ->for($this->referralHub, 'referredTo')
         ->for($this->actor, 'referredBy')
         ->for($this->group->principals()->first(), 'owner')
         ->create();
@@ -40,6 +41,7 @@ beforeEach(function () {
 
     $this->application2 = Application::factory()
         ->draft()
+        ->for($this->referralHub, 'referredTo')
         ->for($this->group)
         ->for($otherUser, 'referredBy')
         ->for($this->group->principals()->first(), 'owner')
@@ -144,6 +146,7 @@ describe(GetTotalReferralsController::class, function () {
     it('allows user to see their own number of referrals', function () {
         $application = Application::factory()
             ->submitted()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->group)
             ->for($this->actor, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
@@ -155,6 +158,7 @@ describe(GetTotalReferralsController::class, function () {
 
         $application2 = Application::factory()
             ->settled()
+            ->for($this->referralHub, 'referredTo')
             ->for($this->group)
             ->for($this->actor, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
@@ -184,6 +188,7 @@ describe(GetTotalReferralsController::class, function () {
         Application::factory()
             ->submitted()
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($groupAppManager, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->createMany(3);
@@ -191,6 +196,7 @@ describe(GetTotalReferralsController::class, function () {
         Application::factory()
             ->settled()
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($groupAppManager, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->createMany(5);
@@ -199,6 +205,7 @@ describe(GetTotalReferralsController::class, function () {
             ->withLoan()
             ->draft()
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($groupAppManager, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->createMany(6);
@@ -207,6 +214,7 @@ describe(GetTotalReferralsController::class, function () {
             ->withLoan()
             ->draft()
             ->for($this->group)
+            ->for($this->referralHub, 'referredTo')
             ->for($this->actor, 'referredBy')
             ->for($this->group->principals()->first(), 'owner')
             ->createMany(2);
@@ -255,13 +263,14 @@ describe(GetTotalReferralsController::class, function () {
             ]),
         ]);
 
-        ReferralHub::factory()->for($group)->create();
+        $referralHub = ReferralHub::factory()->for($group)->create();
 
         Application::factory([
             'created_at' => Date::now()->subYears(2),
         ])
             ->settled()
             ->for($group)
+            ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($group->principals()->first(), 'owner')
             ->create();
@@ -271,6 +280,7 @@ describe(GetTotalReferralsController::class, function () {
         ])
             ->settled()
             ->for($group)
+            ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($group->principals()->first(), 'owner')
             ->create();
@@ -299,13 +309,14 @@ describe(GetTotalReferralsController::class, function () {
             ]),
         ]);
 
-        ReferralHub::factory()->for($group)->create();
+        $referralHub = ReferralHub::factory()->for($group)->create();
 
         Application::factory([
             'created_at' => Date::now()->subYears(1),
         ])
             ->settled()
             ->for($group)
+            ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($group->principals()->first(), 'owner')
             ->create();
@@ -334,7 +345,7 @@ describe(GetTotalReferralsController::class, function () {
             ]),
         ]);
 
-        ReferralHub::factory()->for($group)->create();
+        $referralHub = ReferralHub::factory()->for($group)->create();
 
         Application::factory([
             'created_at' => Date::now(),
@@ -342,6 +353,7 @@ describe(GetTotalReferralsController::class, function () {
             ->withLoan()
             ->draft()
             ->for($group)
+            ->for($referralHub, 'referredTo')
             ->for($user, 'referredBy')
             ->for($group->principals()->first(), 'owner')
             ->create();
