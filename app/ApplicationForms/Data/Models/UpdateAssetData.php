@@ -18,6 +18,9 @@ final class UpdateAssetData extends Data
         public Optional|string|null $financial_institution,
         public Optional|string|null $other_institution,
         public Optional|string|null $asset_description,
+        public Optional|string|null $year_of_manufacture,
+        public Optional|string|null $make,
+        public Optional|string|null $model,
     ) {
     }
 
@@ -39,6 +42,9 @@ final class UpdateAssetData extends Data
             'financial_institution' => $request->optional('financialInstitution'),
             'other_institution' => $request->optional('otherInstitution'),
             'asset_description' => $request->optional('description'),
+            'year_of_manufacture' => $request->optional('year'),
+            'make' => $request->optional('make'),
+            'model' => $request->optional('model'),
         ]);
     }
 }

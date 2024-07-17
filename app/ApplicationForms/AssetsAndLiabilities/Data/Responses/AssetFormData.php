@@ -21,8 +21,12 @@ final class AssetFormData extends Data
         public ?FinancialInstitution $financialInstitution,
         public string $otherInstitution,
         public string $description,
+        public string $year,
+        public string $make,
+        public string $model,
         /** @var array<string> $assignedTo */
         public array $assignedTo,
+        public ?LiabilityFormData $liability = null,
     ) {
     }
 
@@ -35,7 +39,13 @@ final class AssetFormData extends Data
             financialInstitution: FinancialInstitution::whenFilled($asset->financial_institution),
             otherInstitution: $asset->other_institution ?: '',
             description: $asset->asset_description ?: '',
+            year: $asset->year_of_manufacture ?: '',
+            make: $asset->make ?: '',
+            model: $asset->model ?: '',
             assignedTo: $asset->people->pluck('id')->all(),
+            // This form supports up to one liability. Assets with multiple
+            // liabilities are handled by other forms.
+            liability: LiabilityFormData::tryFrom($asset->liabilities->first()),
         );
     }
 }

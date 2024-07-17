@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\AssetsAndLiabilities\Http\Controllers;
 
+use App\ApplicationForms\AssetsAndLiabilities\Actions\SaveAsset;
+use App\ApplicationForms\AssetsAndLiabilities\Actions\SaveAssetWithLiability;
 use App\ApplicationForms\AssetsAndLiabilities\Data\Responses\AssetFormData;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
-use App\ApplicationForms\Data\Models\UpdateAssetData;
 use App\Enums\ApiGroup;
 use App\Models\Application\Application;
 use App\Models\Application\Asset;
-use App\Models\Application\Person;
-use App\Nodifi\Support\FinancialObjects\FinancialObject;
 use App\OpenApi\Attributes\Operation;
 use App\OpenApi\Attributes\Request;
 use App\OpenApi\Attributes\Response as OpenApiResponse;
@@ -27,16 +26,12 @@ class UpdateAssetController
         SaveAssetRequest $request,
         Application $application,
         Asset $asset,
+        SaveAsset $saveAsset,
+        SaveAssetWithLiability $saveAssetWithLiability,
     ) {
-        $asset->update(
-            UpdateAssetData::fromSaveAssetRequest($request)->toArray()
-        );
-
-        $asset->people()->detach();
-
-        FinancialObject::from($asset)
-            ->attachParties(array_map(fn ($id) => Person::find($id), $request->input('assignedTo', [])));
-
-        return AssetFormData::fromAsset($asset->refresh());
+        return AssetFormData::fromAsset($request->saveAsset(
+            saveAsset: $saveAsset,
+            saveAssetWithLiability: $saveAssetWithLiability
+        ));
     }
 }

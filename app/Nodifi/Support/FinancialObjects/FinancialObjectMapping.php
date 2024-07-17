@@ -196,6 +196,7 @@ final readonly class FinancialObjectMapping
             ],
             Kinds\Liability::otherAssetLoan()->value => [
                 Kinds\Asset::boat()->value,
+                Kinds\Asset::bus()->value,
                 Kinds\Asset::camperTrailer()->value,
                 Kinds\Asset::caravan()->value,
                 Kinds\Asset::equipment()->value,

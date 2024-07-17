@@ -129,7 +129,7 @@ it('updates null values', function () {
         ->credit_limit->toBeNull()
         ->financial_institution->toBeNull()
         ->other_institution->toBeNull()
-        ->to_be_paid_out->toBe(YesNo::No->value);
+        ->to_be_paid_out->toBeNull();
 
     expect($application->expenses->first())
         ->kind_id->toBe((string) Kinds\Expense::otherLoan())

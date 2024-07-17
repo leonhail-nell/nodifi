@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\ApplicationForms\Expenses\Requests\UpdateAccommodationExpenseRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
@@ -56,6 +57,17 @@ final class UpdateExpenseData extends Data
                 fn ($value) => Money::make($value)->toFloat()
             ),
             'payment_frequency' => $request->optional('paymentFrequency'),
+        ]);
+    }
+
+    public static function fromSaveAssetRequest(SaveAssetRequest $request): self
+    {
+        return self::defaultOptional([
+            'payment_amount' => $request->optional(
+                'liability.paymentAmount',
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            'payment_frequency' => $request->optional('liability.paymentFrequency'),
         ]);
     }
 }

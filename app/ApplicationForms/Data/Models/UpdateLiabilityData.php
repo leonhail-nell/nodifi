@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ApplicationForms\Data\Models;
 
+use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveAssetRequest;
 use App\ApplicationForms\AssetsAndLiabilities\Http\Requests\SaveLiabilityRequest;
 use App\ApplicationForms\People\Requests\UpdateAddressRequest;
 use App\Data\Data;
@@ -45,7 +46,7 @@ final class UpdateLiabilityData extends Data
     {
         return new self(
             kind_id: $request->input('kind'),
-            description_other: $request->input('description'),
+            description_other: $request->optional('description'),
             amount_owing: $request->optional(
                 'amountOwing',
                 fn ($value) => Money::make($value)->toFloat()
@@ -60,7 +61,36 @@ final class UpdateLiabilityData extends Data
             ),
             financial_institution: $request->optional('financialInstitution'),
             other_institution: $request->optional('otherInstitution'),
-            to_be_paid_out: YesNo::fromBooleanValue($request->boolean('toBePaidOut'))->value,
+            to_be_paid_out: $request->optional(
+                'toBePaidOut',
+                fn ($value) => YesNo::fromBooleanValue(filter_var($value, FILTER_VALIDATE_BOOLEAN))->value
+            ),
+        );
+    }
+
+    public static function fromSaveAssetRequest(SaveAssetRequest $request): self
+    {
+        return new self(
+            kind_id: $request->input('liability.kind'),
+            description_other: $request->optional('liability.description'),
+            amount_owing: $request->optional(
+                'liability.amountOwing',
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            amount_financed: $request->optional(
+                'liability.amountFinanced',
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            credit_limit: $request->optional(
+                'liability.creditLimit',
+                fn ($value) => Money::make($value)->toFloat()
+            ),
+            financial_institution: $request->optional('liability.financialInstitution'),
+            other_institution: $request->optional('liability.otherInstitution'),
+            to_be_paid_out: $request->optional(
+                'liability.toBePaidOut',
+                fn ($value) => YesNo::fromBooleanValue(filter_var($value, FILTER_VALIDATE_BOOLEAN))->value
+            ),
         );
     }
 }

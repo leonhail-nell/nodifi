@@ -7,6 +7,7 @@ use App\Models\Application\Application;
 use App\Models\Application\Person;
 use App\Nodifi\Enum\Kinds;
 use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Enum\Values\Frequency;
 use Illuminate\Testing\TestResponse;
 use Laravel\Passport\Passport;
 use Tests\TenantedTestCase;
@@ -91,4 +92,72 @@ it('validates an asset', function () {
             'assignedTo.1',
             'assignedTo.2',
         );
+});
+
+it('creates an asset with a liability', function () {
+    $application = Application::factory()->create([
+        'owner_user_id' => $actor = $this->resolveActor('user'),
+    ]);
+
+    Passport::actingAs($actor);
+
+    postJson(
+        uri: route('api.v2.applications.forms.assets-liabilities.assets.store', [
+            'application' => $application->guid,
+        ]),
+        data: [
+            'kind' => (string) Kinds\Asset::bus(),
+            'value' => '123.45',
+            'financialInstitution' => (string) FinancialInstitution::CBA(),
+            'otherInstitution' => 'Bank of Haydn',
+            'description' => 'Foo bar baz',
+            'assignedTo' => [
+                $person1 = Person::factory()->for($application)->create()->id,
+                $person2 = Person::factory()->for($application)->create()->id,
+            ],
+            'liability' => [
+                'kind' => (string) Kinds\Liability::otherAssetLoan(),
+                'description' => 'My bus has a loan.',
+                'amountOwing' => '100.00',
+                'amountFinanced' => '120.12',
+                'creditLimit' => '2001.12',
+                'financialInstitution' => (string) FinancialInstitution::CBA(),
+                'otherInstitution' => 'Bank of James',
+                'toBePaidOut' => true,
+                'paymentAmount' => 12.12,
+                'paymentFrequency' => (string) Frequency::weekly(),
+            ],
+        ]
+    )
+        ->assertCreated()
+        ->tap(function (TestResponse $response) use ($person1, $person2) {
+            expect($response)->toHaveDataStructure(AssetFormData::class);
+
+            expect($response->json())
+                ->kind->toBe((string) Kinds\Asset::bus())
+                ->value->value->toBe('123.45')
+                ->financialInstitution->toBe((string) FinancialInstitution::CBA())
+                ->otherInstitution->toBe('Bank of Haydn')
+                ->description->toBe('Foo bar baz')
+                ->assignedTo->toEqualCanonicalizing([
+                    $person1,
+                    $person2,
+                ]);
+
+            expect($response->json('liability'))
+                ->kind->toBe((string) Kinds\Liability::otherAssetLoan())
+                ->description->toBe('My bus has a loan.')
+                ->amountOwing->value->toBe('100.00')
+                ->amountFinanced->value->toBe('120.12')
+                ->creditLimit->value->toBe('2001.12')
+                ->financialInstitution->toBe((string) FinancialInstitution::CBA())
+                ->otherInstitution->toBe('Bank of James')
+                ->toBePaidOut->toBeTrue()
+                ->paymentAmount->value->toBe('12.12')
+                ->paymentFrequency->toBe((string) Frequency::weekly())
+                ->assignedTo->toEqualCanonicalizing([
+                    $person1,
+                    $person2,
+                ]);
+        });
 });

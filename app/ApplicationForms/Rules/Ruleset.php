@@ -8,6 +8,9 @@ use App\Enums\CommercialLending\AnzsicDescription;
 use App\Enums\CommercialLending\DebtServicingMethod;
 use App\Models\Application\Application;
 use App\Models\Application\Business;
+use App\Nodifi\Enum\Kinds;
+use App\Nodifi\Enum\Values\FinancialInstitution;
+use App\Nodifi\Enum\Values\Frequency;
 use App\Nodifi\Enum\Values\OccupancySituation;
 use App\Nodifi\Enum\Values\ResidentialSituation;
 use App\Nodifi\Enum\Values\State;
@@ -209,6 +212,102 @@ class Ruleset
                     Business::class,
                     $application
                 ),
+            ],
+        ];
+    }
+
+    public static function asset(string $prefix = ''): array
+    {
+        return [
+            "{$prefix}kind" => [
+                $prefix ? 'required_with:'.trim($prefix, '.') : 'required',
+                new AcceptedEnum(Kinds\Asset::class),
+            ],
+            "{$prefix}value" => [
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            "{$prefix}financialInstitution" => [
+                'nullable',
+                new AcceptedEnum(FinancialInstitution::class),
+            ],
+            "{$prefix}otherInstitution" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}description" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}year" => [
+                'nullable',
+                'string',
+                'max:4',
+            ],
+            "{$prefix}make" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}model" => [
+                'nullable',
+                'string',
+                'max:100',
+            ],
+        ];
+    }
+
+    public static function liability(string $prefix = ''): array
+    {
+        return [
+            "{$prefix}kind" => [
+                $prefix ? 'required_with:'.trim($prefix, '.') : 'required',
+                new AcceptedEnum(Kinds\Liability::class),
+            ],
+            "{$prefix}description" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}amountOwing" => [
+                'min:0',
+                'nullable',
+                'numeric',
+            ],
+            "{$prefix}amountFinanced" => [
+                'min:0',
+                'nullable',
+                'numeric',
+            ],
+            "{$prefix}creditLimit" => [
+                'min:0',
+                'nullable',
+                'numeric',
+            ],
+            "{$prefix}financialInstitution" => [
+                'nullable',
+                new AcceptedEnum(FinancialInstitution::class),
+            ],
+            "{$prefix}otherInstitution" => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+            "{$prefix}toBePaidOut" => [
+                'nullable',
+                'boolean',
+            ],
+            "{$prefix}paymentAmount" => [
+                'min:0',
+                'nullable',
+                'numeric',
+            ],
+            "{$prefix}paymentFrequency" => [
+                'nullable',
+                new AcceptedEnum(Frequency::class),
             ],
         ];
     }
