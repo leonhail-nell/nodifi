@@ -36,15 +36,9 @@ spec:
               memory: {{ .Values.nodifi.memoryRequest }}
             limits:
               memory: {{ .Values.nodifi.memoryLimit }}
-          command: [ "php" ]
+          command: [ "/bin/bash", "-c" ]
           args:
-            - artisan
-            - queue:work
-            - database
-            - --tries=3
-            - --max-time=3600
-            - --max-jobs=100
-            - -vvv
+            - "sleep 10 && php artisan queue:work database --tries=3 --max-time=3600 --max-jobs=100 -vvv"
           volumeMounts:
             - name: secrets
               mountPath: "/var/run/secrets/nodifi"
