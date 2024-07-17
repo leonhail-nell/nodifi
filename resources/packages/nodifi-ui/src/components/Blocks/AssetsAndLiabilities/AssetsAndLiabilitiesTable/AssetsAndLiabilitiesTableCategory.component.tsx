@@ -1,10 +1,16 @@
 import { AssetsAndLiabilitiesTableRow, Motion, StyledTableRow, TableRowCollapse } from '@/components';
-import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '@/constants';
+import {
+  AssetsAndLiabilitiesTableSections,
+  ColumnConfig,
+  KeyOfAssetsAndLiabilitiesTableColumnConfig,
+  TypeOfAssetsAndLiabilitiesTableSections,
+} from '@/constants';
+import { itemExists } from '@/utils';
 import { ExpandMoreOutlined } from '@mui/icons-material';
 import { Chip, IconButton, Stack, Table, TableBody, TableCell, TableContainer, Typography } from '@mui/material';
 
 type AssetsAndLiabilitiesTableCategoryProps = {
-  name: string;
+  name: TypeOfAssetsAndLiabilitiesTableSections;
   columns: Record<KeyOfAssetsAndLiabilitiesTableColumnConfig, Omit<ColumnConfig, 'name'>>;
   data: App.ApplicationForms.AssetsAndLiabilities.Data.Responses.IndexGroupedRowData;
   expanded: boolean;
@@ -33,10 +39,56 @@ export const AssetsAndLiabilitiesTableCategory = ({
           </Stack>
         </TableCell>
         <TableCell {...columns.Owners}></TableCell>
-        <TableCell {...columns.AssetValue}>{data.assetValue.currency}</TableCell>
-        <TableCell {...columns.Borrowed}>{data.borrowed.currency}</TableCell>
-        <TableCell {...columns.Owing}>{data.owing.currency}</TableCell>
-        <TableCell {...columns.Expenses}>{data.monthlyExpense.currency}</TableCell>
+        <TableCell {...columns.AssetValue}>
+          {itemExists(
+            [
+              AssetsAndLiabilitiesTableSections.Property,
+              AssetsAndLiabilitiesTableSections.Vehicles,
+              AssetsAndLiabilitiesTableSections.CashInBank,
+              AssetsAndLiabilitiesTableSections.OtherInvestments,
+              AssetsAndLiabilitiesTableSections.HomeContents,
+            ],
+            name
+          ) && data.assetValue.currency}
+        </TableCell>
+        <TableCell {...columns.Borrowed}>
+          {itemExists(
+            [
+              AssetsAndLiabilitiesTableSections.Property,
+              AssetsAndLiabilitiesTableSections.Vehicles,
+              AssetsAndLiabilitiesTableSections.OtherInvestments,
+              AssetsAndLiabilitiesTableSections.CardsAndCredit,
+              AssetsAndLiabilitiesTableSections.OtherLoans,
+              AssetsAndLiabilitiesTableSections.OtherLiabilities,
+            ],
+            name
+          ) && data.borrowed.currency}
+        </TableCell>
+        <TableCell {...columns.Owing}>
+          {itemExists(
+            [
+              AssetsAndLiabilitiesTableSections.Property,
+              AssetsAndLiabilitiesTableSections.Vehicles,
+              AssetsAndLiabilitiesTableSections.OtherInvestments,
+              AssetsAndLiabilitiesTableSections.CardsAndCredit,
+              AssetsAndLiabilitiesTableSections.OtherLoans,
+              AssetsAndLiabilitiesTableSections.OtherLiabilities,
+            ],
+            name
+          ) && data.owing.currency}
+        </TableCell>
+        <TableCell {...columns.Expenses}>
+          {itemExists(
+            [
+              AssetsAndLiabilitiesTableSections.Property,
+              AssetsAndLiabilitiesTableSections.Vehicles,
+              AssetsAndLiabilitiesTableSections.OtherInvestments,
+              AssetsAndLiabilitiesTableSections.OtherLoans,
+              AssetsAndLiabilitiesTableSections.OtherLiabilities,
+            ],
+            name
+          ) && data.monthlyExpense.currency}
+        </TableCell>
         <TableCell {...columns.Actions} size={'small'}>
           <IconButton
             size={'small'}

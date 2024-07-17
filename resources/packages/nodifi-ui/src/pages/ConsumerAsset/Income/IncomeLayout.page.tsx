@@ -1,9 +1,8 @@
-import { PageContainer, PageHeader, PageLoader, PageTitle, PageTitleProps } from '@/components';
+import { PageContainer, PageHeader, PageLoader, PageTitle } from '@/components';
 import { useApplicants } from '@/hooks';
-import { PrintOutlined } from '@mui/icons-material';
 import { Stack, Tab, Tabs, Typography } from '@mui/material';
 import startCase from 'lodash/startCase';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, Outlet, useParams } from 'react-router-dom';
 
 export const IncomeLayout = () => {
@@ -14,19 +13,6 @@ export const IncomeLayout = () => {
   const checkApplicantExists = useCallback(
     (person: string | false) => applicants?.find((applicant) => applicant.entity.id === person)?.entity.id ?? false,
     [applicants]
-  );
-
-  const pageActions = useMemo(
-    (): PageTitleProps['actions'] => [
-      {
-        label: 'Print',
-        icon: PrintOutlined,
-        variant: 'light',
-        onClick: () => undefined,
-        disabled: true,
-      },
-    ],
-    []
   );
 
   useEffect(() => {
@@ -42,7 +28,7 @@ export const IncomeLayout = () => {
   return (
     <PageContainer size={'lg'} disableGutters={false}>
       <PageHeader paddingX={{ xs: 2, sm: 0 }}>
-        <PageTitle title="Income" actions={pageActions} />
+        <PageTitle title="Income" />
       </PageHeader>
 
       <Stack height={'auto'} flexGrow={1} spacing={3}>

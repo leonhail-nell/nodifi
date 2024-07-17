@@ -107,7 +107,7 @@ export const AddRentalIncomeForm = ({ applicants }: AddRentalIncomeFormProps) =>
       <Box>
         <Typography variant={'h4'}>Property Address</Typography>
 
-        <AddressField name={'address'} fieldId={'address'} label={'Address'} />
+        <AddressField name={'propertyAddress'} fieldId={'address'} label={'Address'} />
       </Box>
 
       {twoApplicants && (

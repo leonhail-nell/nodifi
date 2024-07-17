@@ -735,7 +735,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
         },
         children: [
           {
-            id: 'prime-mover',
+            id: 'prime-mover-asset',
             label: 'Prime Mover',
             value: {
               kind: NodifiEnumKindsAsset.PrimeMover,
@@ -744,7 +744,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             },
           },
           {
-            id: 'rigid-truck',
+            id: 'rigid-truck-asset',
             label: 'Rigid Truck (>4,5t)',
             value: {
               kind: NodifiEnumKindsAsset.RigidTruck45t,
@@ -753,7 +753,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             },
           },
           {
-            id: 'trailer-truck',
+            id: 'trailer-truck-asset',
             label: 'Trailer (Truck)',
             value: {
               kind: NodifiEnumKindsAsset.TrailerTruck,
@@ -762,7 +762,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             },
           },
           {
-            id: 'bus',
+            id: 'bus-asset',
             label: 'Bus',
             value: {
               kind: NodifiEnumKindsAsset.Bus,
@@ -771,7 +771,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
             },
           },
           {
-            id: 'crane',
+            id: 'crane-asset',
             label: 'Crane',
             value: {
               kind: NodifiEnumKindsAsset.Crane,
@@ -1096,7 +1096,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                 },
                 children: [
                   {
-                    id: 'prime-mover',
+                    id: 'prime-mover-liability',
                     label: 'Prime Mover',
                     value: {
                       kind: NodifiEnumKindsAsset.PrimeMover,
@@ -1106,7 +1106,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                     },
                   },
                   {
-                    id: 'rigid-truck',
+                    id: 'rigid-truck-liability',
                     label: 'Rigid Truck (>4,5t)',
                     value: {
                       kind: NodifiEnumKindsAsset.RigidTruck45t,
@@ -1116,7 +1116,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                     },
                   },
                   {
-                    id: 'trailer-truck',
+                    id: 'trailer-truck-liability',
                     label: 'Trailer (Truck)',
                     value: {
                       kind: NodifiEnumKindsAsset.TrailerTruck,
@@ -1126,7 +1126,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                     },
                   },
                   {
-                    id: 'bus',
+                    id: 'bus-liability',
                     label: 'Bus',
                     value: {
                       kind: NodifiEnumKindsAsset.Bus,
@@ -1136,7 +1136,7 @@ export const AssetsAndLiabilitiesTypes: AccordionSelectorItem<AssetsAndLiabiliti
                     },
                   },
                   {
-                    id: 'crane',
+                    id: 'crane-liability',
                     label: 'Crane',
                     value: {
                       kind: NodifiEnumKindsAsset.Crane,
@@ -1329,6 +1329,20 @@ export type ColumnConfig = {
 };
 
 export type KeyOfAssetsAndLiabilitiesTableColumnConfig = keyof typeof AssetsAndLiabilitiesTableColumnConfig;
+
+export const AssetsAndLiabilitiesTableSections = {
+  Property: 'Property',
+  Vehicles: 'Vehicles',
+  CashInBank: 'Cash in Bank',
+  OtherInvestments: 'Other (Investments, Stock & Equipment)',
+  CardsAndCredit: 'Cards & Credit',
+  OtherLoans: 'Other Loans',
+  OtherLiabilities: 'Other Liabilities',
+  HomeContents: 'Home Contents',
+} as const;
+
+export type TypeOfAssetsAndLiabilitiesTableSections =
+  (typeof AssetsAndLiabilitiesTableSections)[keyof typeof AssetsAndLiabilitiesTableSections];
 
 export const AssetsAndLiabilitiesTableColumnConfig = {
   Details: {

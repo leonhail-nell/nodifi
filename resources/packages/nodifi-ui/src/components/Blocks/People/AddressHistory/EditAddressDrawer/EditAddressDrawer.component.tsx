@@ -10,7 +10,7 @@ import {
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Autocomplete, Divider, Stack, TextField, Typography } from '@mui/material';
 import { DesktopDatePicker } from '@mui/x-date-pickers';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { Controller, FormProvider, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
 
@@ -76,6 +76,7 @@ export const EditAddressDrawer = ({
     reset,
     formState: { errors },
     handleSubmit,
+    setValue,
   } = methods;
 
   const type = watch('type');
@@ -156,6 +157,13 @@ export const EditAddressDrawer = ({
     close();
   };
 
+  useEffect(() => {
+    setValue(
+      'type',
+      hasCurrentAddress ? NodifiEnumValuesOccupancySituation.Previous : NodifiEnumValuesOccupancySituation.Current
+    );
+  }, [hasCurrentAddress, setValue]);
+
   return (
     <BaseDrawer
       title={`${addAddress ? 'Add' : 'Edit'} Address`}
@@ -191,6 +199,7 @@ export const EditAddressDrawer = ({
                       }}
                       value={value ?? null}
                       options={occupancySituationOptions}
+                      isOptionEqualToValue={(option, value) => option === value}
                       renderInput={(params) => <TextField {...params} error={error} {...field} inputRef={ref} />}
                     />
                   )}

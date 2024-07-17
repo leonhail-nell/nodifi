@@ -152,8 +152,6 @@ export const EditIncome = () => {
 
     handleSubmit(
       (data) => {
-        console.log('data', data);
-
         updateIncome(
           { application, person, income: incomeId, data },
           {

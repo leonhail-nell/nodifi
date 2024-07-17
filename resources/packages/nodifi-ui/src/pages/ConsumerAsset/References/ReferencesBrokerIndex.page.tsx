@@ -1,5 +1,6 @@
 import {
   ActionsMenu,
+  DeleteDialog,
   PageActions,
   PageContainer,
   PageContent,
@@ -7,12 +8,12 @@ import {
   PageTitle,
   StyledTableRow,
 } from '@/components';
-import { GroupedReferenceType } from '@/constants';
-import { useDeleteReference, useReferences } from '@/hooks';
+import { GroupedReferenceType, Modal } from '@/constants';
+import { useDeleteReference, useModal, useReferences } from '@/hooks';
 import { useNotifications } from '@/providers';
 import { Add } from '@mui/icons-material';
 import { Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 type ReferenceRowProps = {
@@ -74,13 +75,16 @@ export const ReferencesBrokerIndex = () => {
   } = useReferences(application);
   const { mutate: deleteReference } = useDeleteReference();
   const { addNotification } = useNotifications();
+  const [open, close, isOpen] = useModal(Modal.DeleteDialog);
+  const [clickedReference, setClickedReference] =
+    useState<App.ApplicationForms.References.Data.Responses.ReferenceData>();
 
   const navigate = useNavigate();
 
   const pageActions = useMemo(() => {
     return [
       {
-        label: 'References',
+        label: 'Reference',
         icon: Add,
         onClick: () => navigate(`./create`),
       },
@@ -96,17 +100,25 @@ export const ReferencesBrokerIndex = () => {
 
   const handleClickDelete = useCallback(
     (row: App.ApplicationForms.References.Data.Responses.ReferenceData) => {
-      if (!application || !row.id) return;
+      setClickedReference(row);
+      open();
+    },
+    [open]
+  );
+
+  const handleDeleteMutation = useCallback(
+    (row?: App.ApplicationForms.References.Data.Responses.ReferenceData) => {
+      if (!application || !row?.id) return;
 
       deleteReference(
         { application, reference: row.id },
         {
-          onSuccess: () => addNotification({ title: 'Successfully deleted reference', severity: 'success' }),
+          onSuccess: () => close(),
           onError: () => addNotification({ title: 'Failed to delete reference', severity: 'error' }),
         }
       );
     },
-    [addNotification, application, deleteReference]
+    [addNotification, application, close, deleteReference]
   );
 
   return (
@@ -120,13 +132,13 @@ export const ReferencesBrokerIndex = () => {
           <Table data-testid="references-table">
             <TableHead>
               <TableRow>
-                <TableCell size="small" width={180}>
+                <TableCell size="small" width={180} sx={{ minWidth: 115 }}>
                   <Typography variant="body2">Reference Type</Typography>
                 </TableCell>
-                <TableCell size="small">
+                <TableCell size="small" sx={{ minWidth: 130 }}>
                   <Typography variant="body2">Contact Name</Typography>
                 </TableCell>
-                <TableCell size="small">
+                <TableCell size="small" sx={{ minWidth: 200 }}>
                   <Typography variant="body2">Address</Typography>
                 </TableCell>
                 <TableCell size="small">
@@ -157,6 +169,15 @@ export const ReferencesBrokerIndex = () => {
           </Table>
         </TableContainer>
       </PageContent>
+
+      <DeleteDialog
+        title="Delete Reference?"
+        open={!!isOpen}
+        description={`Are you sure you want to delete the reference ${clickedReference?.name} from the application?`}
+        onDelete={() => handleDeleteMutation(clickedReference)}
+        onClose={() => close()}
+        onCancel={() => close()}
+      />
 
       <PageActions
         primaryAction={{ text: 'Next', onClick: () => undefined }}

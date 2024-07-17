@@ -1,10 +1,11 @@
+import { t } from 'i18next';
 import z from 'zod';
 import { addressFieldFormSchema } from './AddressField.schema';
 
 export const individualIncomeEmployerDetailsFormSchema = z.object({
   individualIncomeEmployerDetails: z.object({
     employerName: z.string(),
-    abn: z.string(),
+    abn: z.string().length(11, t('maskedNumber.abn', { ns: 'fields' })),
     natureOfBusiness: z.string(),
     address: addressFieldFormSchema,
     contactPerson: z.object({

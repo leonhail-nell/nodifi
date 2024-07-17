@@ -22,5 +22,13 @@ export const AssetsAndLiabilitiesTypeSelector = ({ onSelected, noChildren }: Ass
     [onSelected]
   );
 
-  return <AccordionSelector items={selectorItems} onClick={handleOnClick} noChildren={noChildren} collapsed />;
+  return (
+    <AccordionSelector
+      items={selectorItems}
+      onClick={handleOnClick}
+      noChildren={noChildren}
+      collapsed
+      search={!noChildren}
+    />
+  );
 };

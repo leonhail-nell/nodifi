@@ -1,4 +1,6 @@
 import { ColumnConfig, KeyOfAssetsAndLiabilitiesTableColumnConfig } from '@/constants';
+import { NodifiEnumKindsAsset, NodifiEnumKindsLiability } from '@/types/enums';
+import { itemExists } from '@/utils';
 import { Filter2Outlined, MonetizationOnOutlined } from '@mui/icons-material';
 import { Stack, TableCell, TableRow, Tooltip, Typography } from '@mui/material';
 import { useMemo } from 'react';
@@ -48,16 +50,148 @@ export const AssetsAndLiabilitiesTableRow = ({ onClick, row, columns }: AssetsAn
           </Stack>
         </TableCell>
         <TableCell {...columns.AssetValue}>
-          <Typography>{row.assetValue.currency}</Typography>
+          <Typography>
+            {itemExists(
+              [
+                NodifiEnumKindsAsset.OwnerOccupied,
+                NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.MotorVehicle,
+                NodifiEnumKindsAsset.Boat,
+                NodifiEnumKindsAsset.CamperTrailer,
+                NodifiEnumKindsAsset.Caravan,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.MotorBike,
+                NodifiEnumKindsAsset.OtherVehicle,
+                NodifiEnumKindsAsset.Jetski,
+                NodifiEnumKindsAsset.MotorHome,
+                NodifiEnumKindsAsset.LightTrailer,
+                NodifiEnumKindsAsset.HorseFloat,
+                NodifiEnumKindsAsset.BusinessAccount,
+                NodifiEnumKindsAsset.PersonalAccount,
+                NodifiEnumKindsAsset.TermDeposit,
+                NodifiEnumKindsAsset.ManagedFunds,
+                NodifiEnumKindsAsset.Shares,
+                NodifiEnumKindsAsset.BusinessEquity,
+                NodifiEnumKindsAsset.GoodwillOfBusiness,
+                NodifiEnumKindsAsset.Superannuation,
+                NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.Machinery,
+                NodifiEnumKindsAsset.Stock,
+                NodifiEnumKindsAsset.ToolsOfTrade,
+                NodifiEnumKindsAsset.HomeContents,
+              ],
+              row.kind || ''
+            ) && row.assetValue.currency}
+          </Typography>
         </TableCell>
         <TableCell {...columns.Borrowed}>
-          <Typography>{row.borrowed.currency}</Typography>
+          <Typography>
+            {itemExists(
+              [
+                NodifiEnumKindsAsset.OwnerOccupied,
+                NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.MotorVehicle,
+                NodifiEnumKindsAsset.Boat,
+                NodifiEnumKindsAsset.CamperTrailer,
+                NodifiEnumKindsAsset.Caravan,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.MotorBike,
+                NodifiEnumKindsAsset.OtherVehicle,
+                NodifiEnumKindsAsset.Jetski,
+                NodifiEnumKindsAsset.MotorHome,
+                NodifiEnumKindsAsset.LightTrailer,
+                NodifiEnumKindsAsset.HorseFloat,
+                NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.Machinery,
+                NodifiEnumKindsLiability.CreditCard,
+                NodifiEnumKindsLiability.FuelCard,
+                NodifiEnumKindsLiability.LineOfCreditUnsecured,
+                NodifiEnumKindsLiability.Overdraft,
+                NodifiEnumKindsLiability.StoreCard,
+                NodifiEnumKindsLiability.InterestFreeNoncard,
+                NodifiEnumKindsLiability.LoanAsGuarantor,
+                NodifiEnumKindsLiability.OtherLoan,
+                NodifiEnumKindsLiability.PayDayLoan,
+                NodifiEnumKindsLiability.UnsecuredPersonalLoan,
+                NodifiEnumKindsLiability.OtherLiability,
+              ],
+              row.kind || ''
+            ) && row.borrowed.currency}
+          </Typography>
         </TableCell>
         <TableCell {...columns.Owing}>
-          <Typography>{row.owing.currency}</Typography>
+          <Typography>
+            {itemExists(
+              [
+                NodifiEnumKindsAsset.OwnerOccupied,
+                NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.MotorVehicle,
+                NodifiEnumKindsAsset.Boat,
+                NodifiEnumKindsAsset.CamperTrailer,
+                NodifiEnumKindsAsset.Caravan,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.MotorBike,
+                NodifiEnumKindsAsset.OtherVehicle,
+                NodifiEnumKindsAsset.Jetski,
+                NodifiEnumKindsAsset.MotorHome,
+                NodifiEnumKindsAsset.LightTrailer,
+                NodifiEnumKindsAsset.HorseFloat,
+                NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.Machinery,
+                NodifiEnumKindsLiability.CreditCard,
+                NodifiEnumKindsLiability.FuelCard,
+                NodifiEnumKindsLiability.LineOfCreditUnsecured,
+                NodifiEnumKindsLiability.Overdraft,
+                NodifiEnumKindsLiability.StoreCard,
+                NodifiEnumKindsLiability.InterestFreeNoncard,
+                NodifiEnumKindsLiability.LoanAsGuarantor,
+                NodifiEnumKindsLiability.OtherLoan,
+                NodifiEnumKindsLiability.PayDayLoan,
+                NodifiEnumKindsLiability.UnsecuredPersonalLoan,
+                NodifiEnumKindsLiability.HECSHELP,
+                NodifiEnumKindsLiability.OtherLiability,
+                NodifiEnumKindsLiability.OutstandingTaxation,
+              ],
+              row.kind || ''
+            ) && row.owing.currency}
+          </Typography>
         </TableCell>
         <TableCell {...columns.Expenses}>
-          <Typography>{row.monthlyExpense.currency}</Typography>
+          <Typography>
+            {itemExists(
+              [
+                NodifiEnumKindsAsset.OwnerOccupied,
+                NodifiEnumKindsAsset.InvestmentProperty,
+                NodifiEnumKindsAsset.MotorVehicle,
+                NodifiEnumKindsAsset.Boat,
+                NodifiEnumKindsAsset.CamperTrailer,
+                NodifiEnumKindsAsset.Caravan,
+                NodifiEnumKindsAsset.PrimeMover,
+                NodifiEnumKindsAsset.MotorBike,
+                NodifiEnumKindsAsset.OtherVehicle,
+                NodifiEnumKindsAsset.Jetski,
+                NodifiEnumKindsAsset.MotorHome,
+                NodifiEnumKindsAsset.LightTrailer,
+                NodifiEnumKindsAsset.HorseFloat,
+                NodifiEnumKindsAsset.Equipment,
+                NodifiEnumKindsAsset.Machinery,
+                NodifiEnumKindsLiability.CreditCard,
+                NodifiEnumKindsLiability.FuelCard,
+                NodifiEnumKindsLiability.LineOfCreditUnsecured,
+                NodifiEnumKindsLiability.Overdraft,
+                NodifiEnumKindsLiability.StoreCard,
+                NodifiEnumKindsLiability.InterestFreeNoncard,
+                NodifiEnumKindsLiability.LoanAsGuarantor,
+                NodifiEnumKindsLiability.OtherLoan,
+                NodifiEnumKindsLiability.PayDayLoan,
+                NodifiEnumKindsLiability.UnsecuredPersonalLoan,
+                NodifiEnumKindsLiability.HECSHELP,
+                NodifiEnumKindsLiability.OtherLiability,
+                NodifiEnumKindsLiability.OutstandingTaxation,
+              ],
+              row.kind || ''
+            ) && row.monthlyExpense.currency}
+          </Typography>
         </TableCell>
         <TableCell {...columns.Actions} size={'small'}>
           {row.toBePaidOut && (

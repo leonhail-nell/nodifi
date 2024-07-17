@@ -1,5 +1,5 @@
 import { AssetsAndLiabilitiesTableCategory, StyledTableRow } from '@/components';
-import { AssetsAndLiabilitiesTableColumnConfig } from '@/constants';
+import { AssetsAndLiabilitiesTableColumnConfig, AssetsAndLiabilitiesTableSections } from '@/constants';
 import { UnfoldMore } from '@mui/icons-material';
 import {
   Button,
@@ -24,14 +24,14 @@ export const AssetsAndLiabilitiesTable = ({ data }: AssetsAndLiabilitiesTablePro
 
   const sections = useMemo(
     () => [
-      { name: 'Property', data: data.property },
-      { name: 'Vehicles', data: data.vehicles },
-      { name: 'Cash in Bank', data: data.cashInBank },
-      { name: 'Other (Investments, Stock & Equipment)', data: data.otherInvestments },
-      { name: 'Cards & Credit', data: data.cardsAndCredit },
-      { name: 'Other Loans', data: data.otherLoans },
-      { name: 'Other Liabilities', data: data.otherLiabilities },
-      { name: 'Home Contents', data: data.homeContents },
+      { name: AssetsAndLiabilitiesTableSections.Property, data: data.property },
+      { name: AssetsAndLiabilitiesTableSections.Vehicles, data: data.vehicles },
+      { name: AssetsAndLiabilitiesTableSections.CashInBank, data: data.cashInBank },
+      { name: AssetsAndLiabilitiesTableSections.OtherInvestments, data: data.otherInvestments },
+      { name: AssetsAndLiabilitiesTableSections.CardsAndCredit, data: data.cardsAndCredit },
+      { name: AssetsAndLiabilitiesTableSections.OtherLoans, data: data.otherLoans },
+      { name: AssetsAndLiabilitiesTableSections.OtherLiabilities, data: data.otherLiabilities },
+      { name: AssetsAndLiabilitiesTableSections.HomeContents, data: data.homeContents },
     ],
     [data]
   );
