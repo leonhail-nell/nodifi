@@ -5,10 +5,12 @@
         @yield('head')
     </head>
     <body>
-        <div class="content-wrapper">
-            @yield('content')
-            <div class="footer">
-                assetfinance.exchange  •  contact@assetfinance.exchange • 1800 000 000
+        <div class="background">
+            <div class="content-wrapper">
+                @yield('content')
+                <div class="footer">
+                    assetfinance.exchange  •  contact@assetfinance.exchange • 1800 000 000
+                </div>
             </div>
         </div>
     </body>

@@ -4,27 +4,44 @@ declare(strict_types=1);
 
 namespace App\ReferralHubs\Mail;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Mail\Mailable;
+use App\Enums\Crm;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
-use Illuminate\Queue\SerializesModels;
 
-class SendReferralHubAgreement extends Mailable
+class SendReferralHubAgreement extends ReferralHubMailable
 {
-    use Queueable, SerializesModels;
-
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Send Referral Hub Agreement',
+            subject: $this->getSubject(),
         );
     }
 
     public function content(): Content
     {
         return new Content(
-            htmlString: 'Something',
+            view: $this->getView(),
+            with: [
+                'referredByName' => $this->referredBy->name,
+                'referralHubName' => $this->referralHub->name,
+                'urlRedirect' => $this->resolveRedirectUrl("/marketplace/{$this->referralHub->id}/agreement"),
+            ],
         );
+    }
+
+    private function getView(): string
+    {
+        return match ($this->referredBy->defaultGroup->crm) {
+            Crm::MyCRM => 'emails.templates.asset-finance-exchange.request-referral-agreement',
+            default => 'emails.templates.asset-finance-exchange.approve-referral-agreement',
+        };
+    }
+
+    private function getSubject(): string
+    {
+        return match ($this->referredBy->defaultGroup->crm) {
+            Crm::MyCRM => 'Referral Agreement Request | Asset Finance Exchange',
+            default => 'Referral Agreement for Approval | Asset Finance Exchange',
+        };
     }
 }

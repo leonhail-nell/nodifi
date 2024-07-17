@@ -1,12 +1,27 @@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
 <style>
     body {
         font-family: 'Inter';
         color: black;
-        background: url('/assets/img/afx-background-graphic.png');
-        background-color: #F5F5F5;
-        background-repeat: repeat;
-        padding: 30px;
         font-size:15px;
+    }
+
+    .background {
+        padding: 30px;
+    }
+
+    .background::before {
+        content: '';
+        z-index: -1;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('/assets/img/afx-background-graphic.png');
+        background-repeat: repeat;
+        opacity: 0.2;
     }
 
     .content-wrapper {
@@ -38,10 +53,14 @@
         font-size: 24px;
         font-weight: 600;
         line-height: 28px;
+        font-family: 'Inter';
+        font-style: normal;
     }
 
     p {
+        font-family: 'Inter';
         font-size: 16px;
+        font-style: normal;
         font-weight: 400;
         line-height: 24px;
         overflow-wrap: break-word;
@@ -55,6 +74,10 @@
         &.small {
             font-size: 12px;
             line-height: 18px;
+        }
+
+        &.bold {
+            font-weight: 600;
         }
     }
 
@@ -81,5 +104,5 @@
         font-size: 14px;
         font-weight: 400;
         line-height: 24px;
-    }
+    }    
 </style>

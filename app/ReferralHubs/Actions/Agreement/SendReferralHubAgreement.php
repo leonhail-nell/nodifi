@@ -21,7 +21,7 @@ class SendReferralHubAgreement
 
         foreach ($user->defaultGroup->principalEmailAddresses() as $recipient) {
             Mail::to($recipient)
-                ->queue(new SendReferralHubAgreementMailable());
+                ->queue(new SendReferralHubAgreementMailable($referralHub, $user));
         }
     }
 }

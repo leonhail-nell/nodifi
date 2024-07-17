@@ -53,6 +53,9 @@ return [
             'client_id' => env('MYCRM_NODIFI_CLIENT_ID') ?: 'nodifi-client-id',
             'client_secret' => env('MYCRM_NODIFI_CLIENT_SECRET') ?: 'nodifi-client-secret',
         ],
+        'marketplace' => [
+            'url' => env('MYCRM_MARKETPLACE_URL') ?: 'https://mycrm.finance/nodifi/referral-hub-marketplace',
+        ],
     ],
 
     'simplekyc' => [
