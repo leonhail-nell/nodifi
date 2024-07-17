@@ -28,6 +28,9 @@ class ReferralHub extends Model
         'supports_co_pilot' => 'boolean',
         'loan_types' => AsEnumCollection::class.':'.ReferralHubLoanType::class,
         'states' => AsEnumCollection::class.':'.AuState::class,
+        'phone' => 'string',
+        'email' => 'string',
+        'description' => 'string',
     ];
 
     protected $guarded = [];

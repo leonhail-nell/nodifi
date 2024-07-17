@@ -30,6 +30,8 @@ class ReferralHubData extends Data
         public readonly bool|Optional $hasAgreement,
         /** @var \Illuminate\Support\Collection<\App\ReferralHubs\Data\ReferralFees> $fees */
         public readonly Collection $fees,
+        public readonly ?string $email,
+        public readonly ?string $phone,
     ) {
     }
 
@@ -48,6 +50,8 @@ class ReferralHubData extends Data
                 ? ReferralHubAgreement::forHubAndGroup($referralHub, $user->defaultGroup)->exists()
                 : Optional::create(),
             fees: ReferralFeeData::fromReferralHub($referralHub),
+            email: $referralHub->email,
+            phone: $referralHub->phone,
         );
     }
 }
